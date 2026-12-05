@@ -5,6 +5,7 @@ using Crpg.Data;
 using Crpg.Game.Characters;
 using Crpg.Game.Combat;
 using Crpg.Game.Inventory;
+using Crpg.Rules.Conditions;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Progression;
 
@@ -23,11 +24,15 @@ namespace Crpg.Game.Party
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Build = build ?? throw new ArgumentNullException(nameof(build));
             Built = CharacterFactory.Create(build, registry);
+            Buffs = new TimedBuffs(Character);
             Inventory = new CharacterInventory();
             Inventory.LoadStartingKit(Built);
             Inventory.Changed += () => Replace(Build);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
         }
+
+        /// <summary>Elixirs working on this member.</summary>
+        public TimedBuffs Buffs { get; }
 
         /// <summary>Reactions the player has switched off for this character (by reaction ID); all are on by default.</summary>
         public ISet<string> DisabledReactions { get; } = new HashSet<string>();
@@ -36,7 +41,13 @@ namespace Crpg.Game.Party
         public void JoinFight(Combatant combatant, PartyClock clock = null)
         {
             combatant.DisabledReactions = DisabledReactions;
-            combatant.Pack = new CombatPack(PartyCare.Consumables(this).GroupBy(i => i.ItemId).Select(g => ((ConsumableData)g.First().Item, g.Sum(i => i.Quantity))));
+            combatant.Buffs = Buffs;
+            combatant.TracksAmmunition = true;
+            combatant.Pack = new CombatPack(PartyCare.Consumables(this).GroupBy(i => i.ItemId).Select(g =>
+            {
+                var item = (ConsumableData)g.First().Item;
+                return (item, (g.Sum(i => i.Quantity) * item.BundleSize) + LooseCount(item.Id));
+            }));
             foreach (var healer in clock?.ImmuneFrom(PartyCare.BattleMedicineImmunity, Build.Id) ?? Enumerable.Empty<string>())
             {
                 combatant.BattleMedicineFrom.Add(healer);
@@ -56,14 +67,7 @@ namespace Crpg.Game.Party
         {
             foreach (var used in combatant.Pack.Used)
             {
-                for (var n = 0; n < used.Value; n++)
-                {
-                    var item = PartyCare.Consumables(this).FirstOrDefault(i => i.ItemId == used.Key);
-                    if (item != null)
-                    {
-                        PartyCare.TakeOne(this, item);
-                    }
-                }
+                SpendUses(used.Key, used.Value);
             }
 
             foreach (var healer in combatant.BattleMedicineFrom.Where(h => clock != null && !clock.IsImmune(PartyCare.BattleMedicineImmunity, Build.Id, h)))
@@ -75,6 +79,42 @@ namespace Crpg.Game.Party
             if (shield != null)
             {
                 shield.Damage = combatant.Shield.Damage;
+            }
+        }
+
+        /// <summary>
+        /// Uses left in opened bundles (shots left in a bundle of arrows), by item ID. An opened bundle has already
+        /// left the inventory; its remaining uses live here.
+        /// </summary>
+        public IDictionary<string, int> LooseUses { get; } = new Dictionary<string, int>();
+
+        private int LooseCount(string itemId) => LooseUses.TryGetValue(itemId, out var n) ? n : 0;
+
+        /// <summary>Takes uses of a consumable from the inventory: loose ones first, then opening bundles as needed.</summary>
+        public void SpendUses(string itemId, int uses)
+        {
+            var loose = LooseCount(itemId);
+            while (uses > loose)
+            {
+                var item = PartyCare.Consumables(this).FirstOrDefault(i => i.ItemId == itemId);
+                if (item == null)
+                {
+                    loose = uses;
+                    break;
+                }
+
+                loose += ((ConsumableData)item.Item).BundleSize;
+                PartyCare.TakeOne(this, item);
+            }
+
+            loose -= uses;
+            if (loose > 0)
+            {
+                LooseUses[itemId] = loose;
+            }
+            else
+            {
+                LooseUses.Remove(itemId);
             }
         }
 
@@ -172,9 +212,20 @@ namespace Crpg.Game.Party
                 throw new ArgumentNullException(nameof(build));
             }
 
-            var damage = Character.MaxHitPoints - Character.HitPoints;
+            var old = Character;
+            var damage = old.MaxHitPoints - old.HitPoints;
             Build = WithEquipment(build);
             Built = CharacterFactory.Create(Build, _registry);
+
+            // The rebuilt character keeps what happened to the old one: conditions (wounded, drained...), temporary
+            // HP, elixirs and damage. Encumbered is worked out again from the new load.
+            foreach (var condition in old.Conditions.Active.Where(c => c.PersistentDamage == null && c.Id != ConditionCatalog.Encumbered).ToList())
+            {
+                Character.Conditions.Add(condition.Definition, condition.Value);
+            }
+
+            Character.GainTemporaryHitPoints(old.TemporaryHitPoints);
+            Buffs?.Attach(Character);
             Character.SetHitPoints(Character.MaxHitPoints - damage);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
             Changed?.Invoke(this);
@@ -196,7 +247,18 @@ namespace Crpg.Game.Party
             copy.Gear = Inventory.Grid.Items.Concat(equipment.Worn)
                 .Where(i => !(i.Item is WeaponData) && !(i.Item is ArmorData) && !(i.Item is ShieldData))
                 .Select(i => i.ItemId).ToList();
+            copy.Worn = equipment.Worn.Select(i => i.ItemId).ToList();
             return copy;
+        }
+
+        /// <summary>A fresh start (the combat scene's Restart): rebuilt at full HP with no conditions, elixirs or temporary HP.</summary>
+        public void StartFresh()
+        {
+            Buffs.Clear();
+            Built = CharacterFactory.Create(Build, _registry);
+            Buffs.Attach(Character);
+            Character.UpdateEncumbrance(Inventory.TotalBulk);
+            Changed?.Invoke(this);
         }
 
         /// <summary>Starts over at level 1 with a new build; the lost levels come back as free level-ups (see <see cref="Respec"/>).</summary>

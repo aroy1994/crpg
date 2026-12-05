@@ -241,6 +241,13 @@ namespace Crpg.Unity.Combat
             Encounter = new Encounter(fighters, Terrain, DiceRoller ?? new RandomDiceRoller());
             Encounter.TurnStarted += OnTurnStarted;
             Encounter.Ended += OnEnded;
+            var clock = GameSession.Party?.Clock;
+            if (clock != null)
+            {
+                // Each round is 6 seconds on the party clock, so elixirs drunk in the fight run out on time.
+                Encounter.Now = () => clock.Seconds;
+                Encounter.RoundStarted += _ => clock.AdvanceSeconds(Rules.Actions.TurnState.SecondsPerRound);
+            }
             PendingAction = null;
             CombatStarted?.Invoke();
             Encounter.Start(reason);
@@ -266,8 +273,7 @@ namespace Crpg.Unity.Combat
             // A fresh start for the party too: rebuilt characters at full HP, no conditions.
             foreach (var member in Party.Members)
             {
-                member.Replace(member.Build);
-                member.Character.SetHitPoints(member.Character.MaxHitPoints);
+                member.StartFresh();
             }
 
             GameSession.ClearLoot();
@@ -542,9 +548,6 @@ namespace Crpg.Unity.Combat
             {
                 MemberOf(view)?.LeaveFight(view.Combatant, GameSession.Party?.Clock);
             }
-
-            // A round is 6 seconds; call a fight at least a minute of the party's time.
-            GameSession.Party?.Clock.Advance(System.Math.Max(1, (Encounter.Round + 9) / 10));
 
             HidePreviews();
             FlushFloatingText();

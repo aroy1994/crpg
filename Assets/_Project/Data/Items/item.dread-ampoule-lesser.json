@@ -20,7 +20,16 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "bomb",
-  "activation": "1"
+  "activation": "1",
+  "bomb": {
+    "damage": "1d6",
+    "damageType": "mental",
+    "splash": 1,
+    "effect": {
+      "kind": "frightened",
+      "value": 1,
+      "criticalValue": 2
+    }
+  }
 }

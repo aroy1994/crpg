@@ -161,6 +161,14 @@ namespace Crpg.UI.Party
                 return;
             }
 
+            if (item.Item is ConsumableData elixir && elixir.Elixir != null)
+            {
+                // Elixirs and mutagens with timed bonuses: drink to start them on the party clock.
+                _screens.Say(PartyCare.UseElixir(_screens.Party, member, item));
+                _screens.RefreshAll();
+                return;
+            }
+
             var slot = CharacterInventory.DefaultSlotFor(item);
             if (slot == null)
             {

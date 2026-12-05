@@ -74,10 +74,17 @@ namespace Crpg.Game.Combat
 
         public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.Side == combatant.Side);
 
+        /// <summary>Raised when a new round begins (after the first); a round is 6 seconds of game time.</summary>
+        public event Action<int> RoundStarted;
+
+        /// <summary>The party clock in seconds, for elixirs drunk mid-fight (0 when nothing sets it, as in tests).</summary>
+        public Func<long> Now { get; set; } = () => 0;
+
         /// <summary>Puts a timed effect on a combatant (see <see cref="CombatEffect"/>).</summary>
         public void AddEffect(Combatant owner, CombatEffect effect)
         {
             owner.Effects.Add(effect);
+            CombatEffects.Begin(owner, effect);
         }
 
         /// <summary>
@@ -226,6 +233,7 @@ namespace Crpg.Game.Combat
                     _turnIndex = 0;
                     Round++;
                     Log.Add($"Round {Round}");
+                    RoundStarted?.Invoke(Round);
                 }
 
                 var next = _order[_turnIndex];

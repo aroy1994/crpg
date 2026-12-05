@@ -17,7 +17,16 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "bomb",
-  "activation": "1"
+  "activation": "1",
+  "bomb": {
+    "attackBonus": 1,
+    "damage": "2d4",
+    "damageType": "sonic",
+    "splash": 2,
+    "effect": {
+      "kind": "deafen",
+      "value": 20
+    }
+  }
 }

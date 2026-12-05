@@ -17,7 +17,31 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "elixir",
-  "activation": "1"
+  "activation": "1",
+  "elixir": {
+    "durationMinutes": 10,
+    "modifiers": [
+      {
+        "value": 2,
+        "type": "item",
+        "targets": [
+          "skill.acrobatics",
+          "skill.stealth",
+          "skill.thievery",
+          "reflex",
+          "dex-based-attack"
+        ]
+      },
+      {
+        "value": -2,
+        "type": "untyped",
+        "targets": [
+          "fortitude"
+        ]
+      }
+    ],
+    "speedBonus": 10,
+    "damagePerLevel": 2
+  }
 }

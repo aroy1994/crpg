@@ -54,11 +54,17 @@ namespace Crpg.Game.Combat
         /// <summary>Weapons with reload start loaded; firing empties them.</summary>
         public bool Loaded { get; set; } = true;
 
+        /// <summary>The ammunition item each shot uses (arrows, bolts...), or null.</summary>
+        public string AmmunitionId { get; private set; }
+
         public int WeaponDieSides => Profile.DamageDice.Sides;
 
         public static CombatWeapon From(WeaponData data)
         {
-            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits), hands: data.Hands);
+            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits), hands: data.Hands)
+            {
+                AmmunitionId = data.Ammunition,
+            };
         }
 
         public static CombatWeapon From(StrikeData strike)

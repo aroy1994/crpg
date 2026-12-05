@@ -11,5 +11,14 @@
   "bulk": "1",
   "gridWidth": 2,
   "gridHeight": 2,
-  "needsEngineSupport": true
+  "constantModifiers": [
+    {
+      "value": 1,
+      "type": "item",
+      "targets": [
+        "skill.medicine"
+      ]
+    }
+  ],
+  "modifiersWhen": "carried"
 }

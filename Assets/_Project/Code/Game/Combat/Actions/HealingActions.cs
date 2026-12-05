@@ -101,8 +101,8 @@ namespace Crpg.Game.Combat.Actions
     }
 
     /// <summary>
-    /// Drink a healing potion or elixir, or give it to an adjacent ally: 2 actions in combat (Interact to draw it, then
-    /// the 1-action manipulate activation). Can be disrupted like any manipulate action.
+    /// Drink a potion or elixir (healing, or an elixir's timed bonuses), or give it to an adjacent ally: 2 actions in
+    /// combat (Interact to draw it, then the 1-action manipulate activation). Can be disrupted like any manipulate action.
     /// </summary>
     public sealed class UseHealingItemAction : ICombatAction
     {
@@ -130,6 +130,11 @@ namespace Crpg.Game.Combat.Actions
                 return $"No {Item.Name} left.";
             }
 
+            if (Item.Elixir != null && target.Creature != null && !(target.Creature.Creature is Character))
+            {
+                return "Only party members can use elixirs here.";
+            }
+
             return Touch.WhyNot(actor, target.Creature);
         }
 
@@ -142,10 +147,21 @@ namespace Crpg.Game.Combat.Actions
             }
 
             actor.Pack.Use(Item.Id);
+            var who = patient == actor ? $"{actor.Name} drinks" : $"{actor.Name} gives {patient.Name}";
+            if (Item.Elixir != null)
+            {
+                patient.Buffs = patient.Buffs ?? new Characters.TimedBuffs((Character)patient.Creature);
+                var line = patient.Buffs.Drink(Item, encounter.Now());
+                encounter.Log.Float(patient, Item.Name);
+                var drank = $"{who} a {Item.Name}. {line}";
+                encounter.Log.Add(drank);
+                encounter.CheckForEnd();
+                return new ActionOutcome(drank);
+            }
+
             var rolled = DiceExpression.Parse(Item.Healing).Roll(encounter.Roller).Total;
             var restored = patient.Creature.Heal(rolled);
             encounter.Log.Float(patient, $"+{restored} HP", FloatingTextKind.Heal);
-            var who = patient == actor ? $"{actor.Name} drinks" : $"{actor.Name} gives {patient.Name}";
             var summary = $"{who} a {Item.Name}: {restored} HP.";
             encounter.Log.Add(summary, $"{Item.Healing} = {rolled}");
             encounter.CheckForEnd();

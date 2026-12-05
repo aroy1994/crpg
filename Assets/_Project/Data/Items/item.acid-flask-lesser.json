@@ -17,7 +17,12 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "bomb",
-  "activation": "1"
+  "activation": "1",
+  "bomb": {
+    "damage": "1",
+    "damageType": "acid",
+    "splash": 1,
+    "persistent": "1d6"
+  }
 }

@@ -107,6 +107,16 @@ namespace Crpg.UI.Party
                 }
 
                 Camp(left);
+                if (member.Buffs.Active.Count > 0)
+                {
+                    left.Add(UiKit.Section("Elixirs"));
+                    foreach (var buff in member.Buffs.Active)
+                    {
+                        var minutesLeft = System.Math.Max(1, (buff.EndsAtSecond - _screens.Party.Clock.Seconds + 59) / 60);
+                        left.Add(UiKit.Label($"{buff.Item.Name}: {minutesLeft} min left", "muted"));
+                    }
+                }
+
                 left.Add(UiKit.Section("Debug"));
                 left.Add(UiKit.Button($"+{ExperienceRules.PerLevel} XP", () => member.AddExperience(ExperienceRules.PerLevel)));
                 left.Add(UiKit.Button($"Respec ({Game.Inventory.Purse.Format(Respec.Fee(member.Level))})", () => _screens.OpenRespec(member)));

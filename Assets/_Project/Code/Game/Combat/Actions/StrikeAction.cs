@@ -129,10 +129,15 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>Extra AC modifiers (Twin Feint's second attack: off-guard).</summary>
         protected virtual IEnumerable<Modifier> ExtraArmorClassModifiers(Combatant actor, Combatant target) => Enumerable.Empty<Modifier>();
 
+        /// <summary>Hook to change the rolled damage after doubling (a bomb's splash, which isn't doubled).</summary>
+        protected virtual DamageRollResult AdjustDamage(DamageRollResult damage, Combatant actor, Combatant foe) => damage;
+
         /// <summary>Hook for variants with an effect after the Strike resolves (Intimidating Strike, Snagging Strike).</summary>
         protected virtual void AfterStrike(Encounter encounter, Combatant actor, Combatant foe, StrikeResult result)
         {
         }
+
+        private bool NeedsAmmunition(Combatant actor) => actor.TracksAmmunition && Weapon.AmmunitionId != null;
 
         /// <summary>Hook for variants that set state when used (a flourish).</summary>
         protected virtual void OnUse(Combatant actor)
@@ -167,6 +172,11 @@ namespace Crpg.Game.Combat.Actions
                 if (CombatGeometry.RangePenalty(CombatGeometry.Distance(actor, foe), Weapon) == null)
                 {
                     return "Out of range.";
+                }
+
+                if (NeedsAmmunition(actor) && actor.Pack.Count(Weapon.AmmunitionId) <= 0)
+                {
+                    return "No ammunition left.";
                 }
             }
             else if (!CombatGeometry.InReach(actor, foe, Weapon, ReachBonusFeet))
@@ -245,6 +255,12 @@ namespace Crpg.Game.Combat.Actions
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
             OnUse(actor);
+            if (NeedsAmmunition(actor))
+            {
+                // A shot spends its arrow (or bolt...) whether it hits or not.
+                actor.Pack.Use(Weapon.AmmunitionId);
+            }
+
             var foe = target.Creature;
             var details = new List<string>();
             if (!Weapon.Loaded)
@@ -315,6 +331,8 @@ namespace Crpg.Game.Combat.Actions
                     deadly = new DiceExpression(1, Weapon.DeadlyDieSides).Roll(encounter.Roller).Total;
                     damage = AddDeadly(damage, deadly);
                 }
+
+                damage = AdjustDamage(damage, actor, foe);
 
                 if (damage.Amounts.Any(a => ShieldBlockReaction.IsPhysical(a.Type) && a.Amount > 0))
                 {

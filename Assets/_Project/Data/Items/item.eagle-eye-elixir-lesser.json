@@ -15,7 +15,18 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "elixir",
-  "activation": "1"
+  "activation": "1",
+  "elixir": {
+    "durationMinutes": 60,
+    "modifiers": [
+      {
+        "value": 1,
+        "type": "item",
+        "targets": [
+          "perception"
+        ]
+      }
+    ]
+  }
 }

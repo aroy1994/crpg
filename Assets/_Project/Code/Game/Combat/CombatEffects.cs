@@ -21,6 +21,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>The owner gets a bonus (or penalty) to Perception and Reflex (Distracting Feint).</summary>
         PerceptionAndReflex,
+
+        /// <summary>A status penalty of Value feet to the owner's Speed (frost vial, glue bomb); only the largest counts.</summary>
+        SpeedPenalty,
+
+        /// <summary>Holds a condition on the owner; when the effect ends, so does the condition (ghost charge: enfeebled).</summary>
+        Condition,
     }
 
     /// <summary>
@@ -52,6 +58,9 @@ namespace Crpg.Game.Combat
         /// <summary>Used up by the next attack it applies to.</summary>
         public bool NextAttackOnly { get; set; }
 
+        /// <summary>For <see cref="CombatEffectKind.Condition"/>: the condition it holds.</summary>
+        public string ConditionId { get; set; }
+
         /// <summary>Extra condition that must still hold (Snagging Strike: still within reach of the free hand).</summary>
         public Func<Combatant, bool> StillApplies { get; set; }
 
@@ -73,6 +82,18 @@ namespace Crpg.Game.Combat
             Clock = who;
             EndsAtStart = false;
             TurnsLeft = next && encounter.Active == who ? 2 : 1;
+            return this;
+        }
+
+        /// <summary>Rounds in a minute (6 seconds a round).</summary>
+        public const int RoundsPerMinute = 10;
+
+        /// <summary>Lasts this many of <paramref name="who"/>'s turns, ending at the end of the last.</summary>
+        public CombatEffect ForRounds(Combatant who, int rounds)
+        {
+            Clock = who;
+            EndsAtStart = false;
+            TurnsLeft = rounds;
             return this;
         }
 
@@ -159,7 +180,40 @@ namespace Crpg.Game.Combat
         {
             foreach (var combatant in combatants)
             {
-                combatant.Effects.RemoveAll(e => e.Tick(turnOf, atStart));
+                var ended = combatant.Effects.Where(e => e.Tick(turnOf, atStart)).ToList();
+                foreach (var effect in ended)
+                {
+                    combatant.Effects.Remove(effect);
+                    End(combatant, effect);
+                }
+
+                Refresh(combatant);
+            }
+        }
+
+        /// <summary>Starts an effect's side (a condition) and updates the owner's Speed.</summary>
+        public static void Begin(Combatant owner, CombatEffect effect)
+        {
+            if (effect.Kind == CombatEffectKind.Condition && effect.ConditionId != null && owner.Creature.Conditions.ValueOf(effect.ConditionId) < effect.Value)
+            {
+                owner.Creature.Conditions.SetValue(effect.ConditionId, effect.Value);
+            }
+
+            Refresh(owner);
+        }
+
+        /// <summary>The status Speed penalty is the largest from the effects that still hold.</summary>
+        public static void Refresh(Combatant owner)
+        {
+            owner.Creature.StatusSpeedPenalty = owner.Effects.Where(e => e.Kind == CombatEffectKind.SpeedPenalty && e.Holds(owner)).Select(e => e.Value).DefaultIfEmpty(0).Max();
+        }
+
+        private static void End(Combatant owner, CombatEffect effect)
+        {
+            // Only take the condition away if no other effect still holds it.
+            if (effect.Kind == CombatEffectKind.Condition && effect.ConditionId != null && !owner.Effects.Any(e => e.ConditionId == effect.ConditionId))
+            {
+                owner.Creature.Conditions.Remove(effect.ConditionId);
             }
         }
     }

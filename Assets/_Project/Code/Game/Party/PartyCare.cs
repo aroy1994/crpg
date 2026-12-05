@@ -153,6 +153,19 @@ namespace Crpg.Game.Party
             return Carried(member).Where(i => i.Item is ConsumableData c && !string.IsNullOrEmpty(c.Healing));
         }
 
+        /// <summary>Drinks an elixir with timed bonuses outside combat (on the drinker).</summary>
+        public static string UseElixir(PartyState party, PartyMember member, InventoryItem item)
+        {
+            if (!(item.Item is ConsumableData consumable) || consumable.Elixir == null)
+            {
+                return $"{item.Item.Name} can't be drunk for an effect.";
+            }
+
+            var line = member.Buffs.Drink(consumable, party.Clock.Seconds);
+            TakeOne(member, item);
+            return $"{member.Name} drinks a {consumable.Name}. {line}";
+        }
+
         /// <summary>Drinks (or gives) one healing consumable outside combat: 1 action, so no time passes worth counting.</summary>
         public static string UseHealingItem(PartyMember user, InventoryItem item, PartyMember patient, IDiceRoller roller)
         {

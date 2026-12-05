@@ -56,6 +56,15 @@ namespace Crpg.Data
         /// <summary>True when the description has rules the engine doesn't apply yet (activations, special abilities...).</summary>
         public bool NeedsEngineSupport { get; set; }
 
+        /// <summary>Bonuses (and penalties) the item gives all the time: a worn item's +1 to a skill, a toolkit's bonus.</summary>
+        public List<ItemModifierData> ConstantModifiers { get; set; } = new List<ItemModifierData>();
+
+        /// <summary>When the constant modifiers apply: "worn" (invested magic items) or "carried" (tools).</summary>
+        public string ModifiersWhen { get; set; } = WhenWorn;
+
+        public const string WhenWorn = "worn";
+        public const string WhenCarried = "carried";
+
         /// <summary>The Bulk as an engine value.</summary>
         public Crpg.Rules.Items.Bulk BulkValue => Crpg.Rules.Items.Bulk.Parse(Bulk);
 
@@ -105,6 +114,16 @@ namespace Crpg.Data
             foreach (var m in CheckItemFields())
             {
                 yield return m;
+            }
+
+            if (ModifiersWhen != WhenWorn && ModifiersWhen != WhenCarried)
+            {
+                yield return $"modifiersWhen must be \"{WhenWorn}\" or \"{WhenCarried}\"";
+            }
+
+            foreach (var problem in ItemModifierData.CheckAll(ConstantModifiers))
+            {
+                yield return "constantModifiers: " + problem;
             }
         }
 
@@ -299,6 +318,151 @@ namespace Crpg.Data
         public int? Hands { get; set; }
     }
 
+    /// <summary>
+    /// An alchemical bomb (Player Core 2 / GM Core): a thrown martial weapon (20-foot range increment, no Strength to
+    /// damage) with an item bonus to the attack, damage, persistent damage and splash, and maybe an effect on a hit.
+    /// </summary>
+    public sealed class BombData
+    {
+        public static readonly IReadOnlyCollection<string> EffectKinds = new[] { "slow", "glue", "offGuard", "frightened", "enfeebled", "bleedSlow", "deafen" };
+
+        /// <summary>Item bonus to the attack roll.</summary>
+        public int AttackBonus { get; set; }
+
+        public int RangeIncrementFeet { get; set; } = 20;
+
+        /// <summary>Damage on a hit, dice or flat ("1d8", "1"); null if it deals none (glue).</summary>
+        public string Damage { get; set; }
+
+        public string DamageType { get; set; }
+
+        /// <summary>Persistent damage on a hit (doubled on a critical), e.g. "1d6"; its type is the damage type unless set.</summary>
+        public string Persistent { get; set; }
+
+        public string PersistentType { get; set; }
+
+        /// <summary>Splash damage: to the target on anything but a critical failure, and to creatures within 5 feet on a hit.</summary>
+        public int Splash { get; set; }
+
+        /// <summary>What a hit does besides damage.</summary>
+        public BombEffectData Effect { get; set; }
+
+        public IEnumerable<string> Check()
+        {
+            if (Damage != null && !Known.IsDice(Damage))
+            {
+                yield return $"damage \"{Damage}\" is not a dice expression";
+            }
+
+            if (Persistent != null && !Known.IsDice(Persistent))
+            {
+                yield return $"persistent \"{Persistent}\" is not a dice expression";
+            }
+
+            if ((Damage != null || Splash > 0) && string.IsNullOrEmpty(DamageType))
+            {
+                yield return "damageType is needed with damage or splash";
+            }
+
+            if (Effect != null && !EffectKinds.Contains(Effect.Kind))
+            {
+                yield return $"effect kind \"{Effect.Kind}\" must be one of {string.Join(", ", EffectKinds)}";
+            }
+        }
+    }
+
+    /// <summary>
+    /// A bomb's effect on a hit. Kinds: slow (−Value ft Speed, status, to the end of the target's next turn), glue (−Value ft
+    /// for 1 minute), offGuard (until the start of the thrower's next turn), frightened (Value, CriticalValue on a
+    /// critical), enfeebled (Value until the start of the thrower's next turn), bleedSlow (−Value ft while the persistent
+    /// damage lasts), deafen (Fortitude save against Value or deafened; not modeled yet).
+    /// </summary>
+    public sealed class BombEffectData
+    {
+        public string Kind { get; set; }
+
+        public int Value { get; set; }
+
+        public int CriticalValue { get; set; }
+    }
+
+    /// <summary>
+    /// An elixir or mutagen whose effect is a set of timed numbers: bonuses and penalties to statistics, a status bonus to
+    /// Speed, temporary HP, and (quicksilver) damage to the drinker.
+    /// </summary>
+    public sealed class ElixirData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public int DurationMinutes { get; set; }
+
+        public List<ItemModifierData> Modifiers { get; set; } = new List<ItemModifierData>();
+
+        public int SpeedBonus { get; set; }
+
+        public int TemporaryHitPoints { get; set; }
+
+        /// <summary>Damage the drinker takes, per level (quicksilver mutagen: 2).</summary>
+        public int DamagePerLevel { get; set; }
+
+        public IEnumerable<string> Check()
+        {
+            if (DurationMinutes <= 0)
+            {
+                yield return "durationMinutes must be positive";
+            }
+
+            foreach (var problem in ItemModifierData.CheckAll(Modifiers))
+            {
+                yield return problem;
+            }
+        }
+    }
+
+    /// <summary>A bonus or penalty to the statistics with these tags or IDs (e.g. "fortitude", "skill.stealth", "dex-based-attack").</summary>
+    public sealed class ItemModifierData
+    {
+        public static readonly IReadOnlyCollection<string> ModifierTypes = new[] { "item", "status", "circumstance", "untyped" };
+
+        public static IEnumerable<string> CheckAll(IEnumerable<ItemModifierData> modifiers)
+        {
+            foreach (var m in modifiers ?? Enumerable.Empty<ItemModifierData>())
+            {
+                if (!ModifierTypes.Contains(m.Type))
+                {
+                    yield return $"modifier type \"{m.Type}\" must be one of {string.Join(", ", ModifierTypes)}";
+                }
+
+                if (m.Targets == null || m.Targets.Count == 0)
+                {
+                    yield return "every modifier needs targets";
+                }
+            }
+        }
+
+        /// <summary>The engine modifier, credited to <paramref name="source"/> in breakdowns.</summary>
+        public Crpg.Rules.Modifiers.Modifier ToModifier(string source)
+        {
+            return new Crpg.Rules.Modifiers.Modifier(source, Value, TypeOf(Type), Targets);
+        }
+
+        private static Crpg.Rules.Modifiers.ModifierType TypeOf(string type)
+        {
+            switch (type)
+            {
+                case "item": return Crpg.Rules.Modifiers.ModifierType.Item;
+                case "status": return Crpg.Rules.Modifiers.ModifierType.Status;
+                case "circumstance": return Crpg.Rules.Modifiers.ModifierType.Circumstance;
+                default: return Crpg.Rules.Modifiers.ModifierType.Untyped;
+            }
+        }
+
+        public int Value { get; set; }
+
+        public string Type { get; set; } = "item";
+
+        public List<string> Targets { get; set; } = new List<string>();
+    }
+
     public sealed class ConsumableData : ItemData
     {
         /// <summary>Kind of consumable, e.g. "potion", "scroll", "ammunition".</summary>
@@ -313,6 +477,15 @@ namespace Crpg.Data
 
         /// <summary>HP restored, if it heals, e.g. "1d8".</summary>
         public string Healing { get; set; }
+
+        /// <summary>For alchemical bombs: the thrown Strike and what a hit does.</summary>
+        public BombData Bomb { get; set; }
+
+        /// <summary>How many uses one inventory item holds (ammunition comes in bundles of 10).</summary>
+        public int BundleSize { get; set; } = 1;
+
+        /// <summary>For elixirs and mutagens that grant timed bonuses (and drawbacks).</summary>
+        public ElixirData Elixir { get; set; }
 
         protected override IEnumerable<string> CheckItemFields()
         {
@@ -329,6 +502,16 @@ namespace Crpg.Data
             if (Healing != null && !Known.IsDice(Healing))
             {
                 yield return $"healing \"{Healing}\" is not a dice expression";
+            }
+
+            foreach (var problem in Bomb?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return "bomb: " + problem;
+            }
+
+            foreach (var problem in Elixir?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return "elixir: " + problem;
             }
         }
     }

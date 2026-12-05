@@ -206,6 +206,8 @@ namespace Crpg.Data
                 }
             }
 
+            ApplyItemModifiers(character, build, registry);
+
             if (character.IgnoresArmorSpeedPenalty)
             {
                 character.BaseSpeed -= character.ArmorSpeedPenalty;
@@ -220,6 +222,23 @@ namespace Crpg.Data
                 build.Gear.Select(registry.Get<ItemData>).ToList(),
                 feats,
                 instances.Where(i => i.Values != null).Select(i => new BuildFeatChoiceData { Feat = i.Id, Values = i.Values }).ToList());
+        }
+
+        /// <summary>
+        /// Constant bonuses from items: worn ones (a magic item works only when invested) and carried tools. Each item
+        /// counts once; two of the same item bonus don't stack anyway.
+        /// </summary>
+        private static void ApplyItemModifiers(Character character, BuildData build, ContentRegistry registry)
+        {
+            var worn = new HashSet<string>(build.Worn);
+            foreach (var id in build.Gear.Concat(build.Worn).Distinct())
+            {
+                var item = registry.Get<ItemData>(id);
+                if (item.ModifiersWhen == ItemData.WhenCarried || worn.Contains(id))
+                {
+                    character.ConstantModifiers.AddRange(item.ConstantModifiers.Select(m => m.ToModifier(item.Name)));
+                }
+            }
         }
 
         /// <summary>

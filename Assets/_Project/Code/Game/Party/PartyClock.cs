@@ -13,7 +13,13 @@ namespace Crpg.Game.Party
 
         private readonly Dictionary<string, long> _immuneUntil = new Dictionary<string, long>();
 
-        public long Minutes { get; private set; }
+        /// <summary>Seconds since the start (combat moves it 6 seconds a round).</summary>
+        public long Seconds { get; private set; }
+
+        public long Minutes => Seconds / 60;
+
+        /// <summary>Raised after the clock moves (timed effects check whether they've run out).</summary>
+        public event Action Advanced;
 
         /// <summary>When the last 8-hour rest started (resting helps only once every 24 hours); null if never.</summary>
         public long? LastRestStarted { get; set; }
@@ -27,7 +33,18 @@ namespace Crpg.Game.Party
                 throw new ArgumentOutOfRangeException(nameof(minutes));
             }
 
-            Minutes += minutes;
+            AdvanceSeconds(minutes * 60L);
+        }
+
+        public void AdvanceSeconds(long seconds)
+        {
+            if (seconds < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            }
+
+            Seconds += seconds;
+            Advanced?.Invoke();
         }
 
         /// <summary>Marks a creature immune to something (a healing kind, optionally from one healer) until a time.</summary>

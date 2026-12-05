@@ -63,9 +63,11 @@ namespace Crpg.Data
         /// <summary>Faction the creature belongs to, if any.</summary>
         public string FactionId { get; set; }
 
+        public const string UndeadTrait = "trait.undead";
+
         public StatBlockCreature ToStatBlockCreature()
         {
-            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints) { Speed = Speed };
+            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints) { Speed = Speed, HarmedByVitality = Traits.Contains(UndeadTrait) };
             creature.With(StandardStatistics.Perception, Perception)
                 .With(StandardStatistics.Fortitude, Saves.Fortitude)
                 .With(StandardStatistics.Reflex, Saves.Reflex)

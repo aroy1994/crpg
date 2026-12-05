@@ -35,9 +35,15 @@ namespace Crpg.Rules.Statistics
 
         public const string StrengthBased = "str-based";
         public const string DexterityBased = "dex-based";
+
+        /// <summary>Attack rolls made with Dexterity (quicksilver mutagen), as opposed to every Dexterity-based statistic (which includes AC).</summary>
+        public const string DexterityBasedAttack = "dex-based-attack";
         public const string ConstitutionBased = "con-based";
         public const string IntelligenceBased = "int-based";
         public const string WisdomBased = "wis-based";
         public const string CharismaBased = "cha-based";
+
+        /// <summary>The tag for attack rolls using an attribute, e.g. "dex-based" gives "dex-based-attack".</summary>
+        public static string AttackWith(string attributeTag) => attributeTag + "-attack";
     }
 }

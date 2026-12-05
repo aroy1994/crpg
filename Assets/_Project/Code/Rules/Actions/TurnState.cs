@@ -16,6 +16,9 @@ namespace Crpg.Rules.Actions
 
         public int ReactionsRemaining { get; private set; } = ReactionsPerTurn;
 
+        /// <summary>A round lasts about 6 seconds.</summary>
+        public const int SecondsPerRound = 6;
+
         /// <summary>Attacks made this turn. Some activities count as more than one (see <see cref="RecordAttack"/>).</summary>
         public int AttacksThisTurn { get; private set; }
 

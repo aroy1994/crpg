@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Rules.Creatures;
+using Crpg.Rules.Modifiers;
+
+namespace Crpg.Game.Characters
+{
+    /// <summary>One elixir's effect on a character, with when it ends (in party-clock seconds).</summary>
+    public sealed class TimedBuff
+    {
+        public TimedBuff(ConsumableData item, long endsAtSecond)
+        {
+            Item = item;
+            EndsAtSecond = endsAtSecond;
+            Modifiers = item.Elixir.Modifiers.Select(m => m.ToModifier(item.Name)).ToList();
+        }
+
+        public ConsumableData Item { get; }
+
+        public long EndsAtSecond { get; }
+
+        public IReadOnlyList<Modifier> Modifiers { get; }
+    }
+
+    /// <summary>
+    /// The elixirs working on a character: their modifiers sit in the character's constant modifiers, plus a status
+    /// bonus to Speed. Drinking the same elixir again restarts it rather than stacking (same-type bonuses don't stack
+    /// anyway). Re-attached when the character is rebuilt (an equipment change).
+    /// </summary>
+    public sealed class TimedBuffs
+    {
+        private readonly List<TimedBuff> _active = new List<TimedBuff>();
+        private Character _character;
+
+        public TimedBuffs(Character character)
+        {
+            _character = character;
+        }
+
+        public IReadOnlyList<TimedBuff> Active => _active;
+
+        /// <summary>Starts an elixir: its bonuses now, temporary HP, and any damage it deals the drinker. Returns a line for the log.</summary>
+        public string Drink(ConsumableData item, long nowSecond)
+        {
+            var elixir = item.Elixir;
+            _active.RemoveAll(b => b.Item.Id == item.Id);
+            _active.Add(new TimedBuff(item, nowSecond + (elixir.DurationMinutes * 60L)));
+            if (elixir.TemporaryHitPoints > 0)
+            {
+                _character.GainTemporaryHitPoints(elixir.TemporaryHitPoints);
+            }
+
+            var hurt = elixir.DamagePerLevel * _character.Level;
+            if (hurt > 0)
+            {
+                _character.TakeDamage(hurt);
+            }
+
+            Apply();
+            return hurt > 0 ? $"{item.Name} takes hold ({hurt} damage as it does)." : $"{item.Name} takes hold for {elixir.DurationMinutes} min.";
+        }
+
+        /// <summary>Ends elixirs whose time is up. Returns the ones that ended.</summary>
+        public IReadOnlyList<TimedBuff> Expire(long nowSecond)
+        {
+            var ended = _active.Where(b => b.EndsAtSecond <= nowSecond).ToList();
+            if (ended.Count == 0)
+            {
+                return ended;
+            }
+
+            foreach (var buff in ended)
+            {
+                _active.Remove(buff);
+                if (buff.Item.Elixir.TemporaryHitPoints > 0)
+                {
+                    _character.RemoveTemporaryHitPoints();
+                }
+            }
+
+            Apply();
+            return ended;
+        }
+
+        /// <summary>Ends every elixir at once (a fresh start).</summary>
+        public void Clear()
+        {
+            _active.Clear();
+            Apply();
+        }
+
+        /// <summary>Points at a rebuilt character and puts the active bonuses on it.</summary>
+        public void Attach(Character character)
+        {
+            _character = character;
+            Apply();
+        }
+
+        private void Apply()
+        {
+            _character.ConstantModifiers.RemoveAll(m => m.Source.StartsWith(Prefix));
+            foreach (var buff in _active)
+            {
+                _character.ConstantModifiers.AddRange(buff.Modifiers.Select(m => new Modifier(Prefix + m.Source, m.Value, m.Type, m.Targets)));
+            }
+
+            // Status bonuses to Speed don't stack: the best one counts.
+            _character.StatusSpeedBonus = _active.Select(b => b.Item.Elixir.SpeedBonus).DefaultIfEmpty(0).Max();
+        }
+
+        // Marks the modifiers this class owns, so it can take them off again without touching feat or rune modifiers.
+        private const string Prefix = "elixir: ";
+    }
+}

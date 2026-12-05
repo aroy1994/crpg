@@ -17,6 +17,7 @@ namespace Crpg.Game.Party
         {
             Registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Purse = new Purse(startingCopper);
+            Clock.Advanced += ExpireBuffs;
         }
 
         public ContentRegistry Registry { get; }
@@ -32,6 +33,15 @@ namespace Crpg.Game.Party
 
         /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
         public PartyClock Clock { get; } = new PartyClock();
+
+        /// <summary>Elixirs run out as the clock moves.</summary>
+        private void ExpireBuffs()
+        {
+            foreach (var member in _members)
+            {
+                member.Buffs.Expire(Clock.Seconds);
+            }
+        }
 
         public event Action Changed;
 

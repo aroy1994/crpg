@@ -14,7 +14,15 @@
   "bulk": "-",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "category": "worn",
-  "usage": "worn"
+  "usage": "worn",
+  "constantModifiers": [
+    {
+      "value": 1,
+      "type": "item",
+      "targets": [
+        "skill.deception"
+      ]
+    }
+  ]
 }

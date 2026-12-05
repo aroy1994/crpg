@@ -46,7 +46,7 @@
     "item.shortbow"
   ],
   "armor": "item.leather-armor",
-  "gear": [],
+  "gear": [ "item.arrows", "item.arrows" ],
   "appearance": {
     "body": "body.slender",
     "head": "head.3",

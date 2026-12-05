@@ -34,14 +34,21 @@ namespace Crpg.Rules.Creatures
             // Penalties (encumbered...) can't drop a Speed below 5 feet.
             get
             {
-                var penalty = Math.Max(0, Conditions.SpeedPenalty - SpeedPenaltyReduction);
-                return penalty == 0 ? BaseSpeed : Math.Max(Math.Min(5, BaseSpeed), BaseSpeed - penalty);
+                var penalty = Math.Max(0, Conditions.SpeedPenalty + StatusSpeedPenalty - SpeedPenaltyReduction);
+                var speed = BaseSpeed + StatusSpeedBonus;
+                return penalty == 0 ? speed : Math.Max(Math.Min(5, speed), speed - penalty);
             }
             set => BaseSpeed = value;
         }
 
         /// <summary>Speed before condition penalties. Setting <see cref="Speed"/> sets this.</summary>
         public int BaseSpeed { get; set; } = 25;
+
+        /// <summary>A status bonus to Speed (cheetah's elixir), in feet.</summary>
+        public int StatusSpeedBonus { get; set; }
+
+        /// <summary>A status penalty to Speed from effects that aren't conditions (a frost vial), in feet.</summary>
+        public int StatusSpeedPenalty { get; set; }
 
         /// <summary>Feet taken off the Speed penalty from conditions (Unburdened Iron: 5).</summary>
         public int SpeedPenaltyReduction { get; set; }
@@ -114,9 +121,20 @@ namespace Crpg.Rules.Creatures
             TemporaryHitPoints = 0;
         }
 
+        /// <summary>
+        /// Vitality damage harms only undead and creatures with void healing (Player Core); everyone else ignores it.
+        /// </summary>
+        public bool HarmedByVitality { get; set; }
+
         /// <summary>Applies rolled damage: defenses per type, then <see cref="TakeDamage(int, bool)"/>.</summary>
         public DamageTaken TakeDamage(DamageRollResult damage)
         {
+            if (!HarmedByVitality && damage.Amounts.Any(a => a.Type == DamageTypes.Vitality))
+            {
+                var amounts = damage.Amounts.Select(a => a.Type == DamageTypes.Vitality ? new DamageAmount(a.Type, a.BeforeCritical, 0) : a).ToList();
+                damage = new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical);
+            }
+
             var outcomes = DamageCalculator.ApplyDefenses(damage, Defenses);
             var result = TakeDamage(outcomes.Sum(o => o.Final), damage.Critical);
             result.ByType = outcomes;
@@ -422,6 +440,7 @@ namespace Crpg.Rules.Creatures
                 StatTags.Attack,
                 weapon.IsRanged ? StatTags.RangedAttack : StatTags.MeleeAttack,
                 AttributeSet.Tag(attribute),
+                StatTags.AttackWith(AttributeSet.Tag(attribute)),
             };
 
             return Combine("attack." + weapon.Name, tags, AttackBaseModifiers(weapon, attribute), extraModifiers);

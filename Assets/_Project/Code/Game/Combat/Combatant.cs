@@ -86,6 +86,15 @@ namespace Crpg.Game.Combat
 
         public bool HasFreeHand => HandsInUse < 2;
 
+        /// <summary>Elixirs working on this combatant (a party member's own, shared, so they outlast the fight).</summary>
+        public Characters.TimedBuffs Buffs { get; set; }
+
+        /// <summary>
+        /// Whether shots use up ammunition from the pack. On for party members; creature stat blocks and test builds
+        /// are assumed to carry what they need.
+        /// </summary>
+        public bool TracksAmmunition { get; set; }
+
         /// <summary>Consumables at hand in this fight (potions, elixirs, bombs).</summary>
         public CombatPack Pack { get; set; } = new CombatPack();
 
@@ -143,6 +152,7 @@ namespace Crpg.Game.Combat
             InitiativeRoll = null;
             DemoralizedBy.Clear();
             Effects.Clear();
+            Creature.StatusSpeedPenalty = 0;
             Stance = null;
             foreach (var weapon in Weapons)
             {

@@ -48,6 +48,9 @@ namespace Crpg.Data
 
         public List<string> Gear { get; set; } = new List<string>();
 
+        /// <summary>Which of the gear is worn (invested): a worn magic item's constant bonuses apply only then.</summary>
+        public List<string> Worn { get; set; } = new List<string>();
+
         /// <summary>The cleric's saint (gives the divine skill and favored weapon).</summary>
         public string SaintId { get; set; }
 
@@ -181,6 +184,11 @@ namespace Crpg.Data
             foreach (var id in Gear)
             {
                 yield return new ContentReference("gear", id, typeof(ItemData));
+            }
+
+            foreach (var id in Worn)
+            {
+                yield return new ContentReference("worn", id, typeof(ItemData));
             }
         }
     }

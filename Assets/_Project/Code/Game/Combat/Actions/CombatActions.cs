@@ -82,9 +82,14 @@ namespace Crpg.Game.Combat.Actions
                 }
             }
 
-            foreach (var item in combatant.Pack.Items.Where(i => !string.IsNullOrEmpty(i.Healing)))
+            foreach (var item in combatant.Pack.Items.Where(i => !string.IsNullOrEmpty(i.Healing) || i.Elixir != null))
             {
                 actions.Add(new UseHealingItemAction(item));
+            }
+
+            foreach (var item in combatant.Pack.Items.Where(i => i.Bomb != null))
+            {
+                actions.Add(new BombStrikeAction(item, combatant));
             }
 
             return actions;
