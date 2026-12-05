@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using Crpg.Rules.Modifiers;
+using Crpg.Rules.Statistics;
+
+namespace Crpg.Rules.Creatures
+{
+    /// <summary>
+    /// A creature defined by a stat block: its statistics are given as finished numbers rather than built from
+    /// attributes and proficiency. Level has no cap (stat blocks run from −1 to 25 and beyond).
+    /// </summary>
+    public sealed class StatBlockCreature : Creature
+    {
+        private const string StatBlockSource = "stat block";
+
+        private readonly Dictionary<string, int> _modifiers = new Dictionary<string, int>();
+
+        public StatBlockCreature(string name, int level, int armorClass, int maxHitPoints)
+            : base(name, level)
+        {
+            ArmorClassValue = armorClass;
+            BaseMaxHitPoints = maxHitPoints;
+        }
+
+        public int ArmorClassValue { get; set; }
+
+        public int BaseMaxHitPoints { get; set; }
+
+        public override int MaxHitPoints => BaseMaxHitPoints;
+
+        /// <summary>Sets a statistic's modifier (e.g. "perception" +12, or class/spell DC as its full DC value).</summary>
+        public StatBlockCreature With(string statisticId, int value)
+        {
+            _modifiers[statisticId] = value;
+            return this;
+        }
+
+        protected override IEnumerable<Modifier> BaseModifiers(StatisticDefinition definition)
+        {
+            if (!_modifiers.TryGetValue(definition.Id, out var value))
+            {
+                // Stat blocks list only notable skills; anything else uses the attribute modifier the
+                // block gives, or 0 when it gives none.
+                _modifiers.TryGetValue(AttributeKey(definition.Attribute), out value);
+            }
+
+            // DC statistics in a stat block are written as the full DC; store the part above 10.
+            var number = definition.IsDc && _modifiers.ContainsKey(definition.Id) ? value - StatisticValue.DcBase : value;
+            yield return new Modifier(StatBlockSource, number, ModifierType.Base);
+        }
+
+        protected override IEnumerable<Modifier> ArmorClassBaseModifiers()
+        {
+            yield return new Modifier(StatBlockSource, ArmorClassValue - StatisticValue.DcBase, ModifierType.Base);
+        }
+
+        protected override IEnumerable<Modifier> AttackBaseModifiers(WeaponProfile weapon, CoreAttribute attribute)
+        {
+            if (weapon.FixedAttackBonus == null)
+            {
+                throw new InvalidOperationException($"{Name}'s attack \"{weapon.Name}\" needs a fixed attack bonus.");
+            }
+
+            yield return new Modifier(StatBlockSource, weapon.FixedAttackBonus.Value, ModifierType.Base);
+        }
+
+        /// <summary>Key for an attribute modifier given in the stat block, e.g. AttributeKey(Strength) = "attribute.strength".</summary>
+        public static string AttributeKey(CoreAttribute attribute)
+        {
+            return "attribute." + attribute.ToString().ToLowerInvariant();
+        }
+    }
+}

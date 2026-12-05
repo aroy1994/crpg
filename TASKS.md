@@ -56,7 +56,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2c Rules engine: attributes, proficiency and core statistics
+## [x] 4-2c Rules engine: attributes, proficiency and core statistics
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2c".
 
@@ -69,7 +69,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass and the work is committed.
 
-**Result:**
+**Result:** Added `Statistics` (`CoreAttribute`, `AttributeSet`, proficiency ranks/bonus, stat tags, standard statistics incl. all skills and Lore, `StatisticValue` with modifier and 10+mod DC) and `Creatures` (`Character` levels 1-20 from attributes + proficiency, AC with Dex cap, HP formula; `StatBlockCreature` any level with fixed numbers). 36 new tests pass. **Decisions Log:** attribute enum is `CoreAttribute` (avoids clash with .NET `Attribute`); armor check penalty and Strength requirement not yet modelled (needs item data, 4-3).
 
 ---
 
