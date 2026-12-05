@@ -1,0 +1,16 @@
+{
+  "id": "feat.familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Familiar",
+  "description": "You bind yourself in a pact to a creature that works for you and supports your spellcasting. You gain a familiar.",
+  "traits": [
+    "trait.magus",
+    "trait.sorcerer",
+    "trait.thaumaturge",
+    "trait.wizard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

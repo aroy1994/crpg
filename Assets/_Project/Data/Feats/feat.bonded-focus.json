@@ -1,0 +1,18 @@
+{
+  "id": "feat.bonded-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bonded Focus",
+  "description": "Your bond with your item deepens your focus reserves. Whenever you Refocus while you have your bonded item with you, your focus pool refills completely.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.arcane-bond"
+    }
+  ],
+  "needsEngineSupport": true
+}

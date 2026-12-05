@@ -1,0 +1,24 @@
+{
+  "id": "feat.enhanced-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enhanced Familiar",
+  "description": "You pour extra primal energy into your familiar. Each day you can pick four familiar or master abilities rather than two. If you are a witch, add the bonus abilities your familiar already gets from your class on top of that total. If you are a wizard with the improved familiar attunement thesis, your familiar's base count is four before the thesis adds its extras.",
+  "traits": [
+    "trait.animist",
+    "trait.druid",
+    "trait.magus",
+    "trait.sorcerer",
+    "trait.thaumaturge",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "a familiar"
+    }
+  ],
+  "needsEngineSupport": true
+}

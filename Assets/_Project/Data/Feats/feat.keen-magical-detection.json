@@ -1,0 +1,14 @@
+{
+  "id": "feat.keen-magical-detection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Keen Magical Detection",
+  "description": "You sense magical danger coming. If you are Detecting Magic as an exploration activity and at least one opponent within your detect magic's range has a magical effect or a magic item, you can roll initiative twice and keep the better result.",
+  "traits": [
+    "trait.fortune",
+    "trait.wizard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

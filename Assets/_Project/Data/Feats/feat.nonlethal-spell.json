@@ -1,0 +1,16 @@
+{
+  "id": "feat.nonlethal-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nonlethal Spell",
+  "description": "You soften your harmful magic. Your next action must be casting a damaging spell that lacks the death and void traits; that spell gains the nonlethal trait.",
+  "traits": [
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

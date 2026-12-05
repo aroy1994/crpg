@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-crossblooded-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Crossblooded Evolution",
+  "description": "From the sorcerous gift spells of your secondary bloodline, pick as many as three and add them to your repertoire. Each is heightened to your highest castable rank, or to its own maximum heightened rank if that is lower than your highest. You cast them using the tradition of your primary bloodline.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.crossblooded-evolution"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.propelling-sorcery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Propelling Sorcery",
+  "description": "You learn a new blood magic effect, Propelling Sorcery, which turns your magic into a burst of motion. You can Step for free, or shove the target 5 feet in any direction you choose.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

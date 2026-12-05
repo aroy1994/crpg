@@ -1,0 +1,13 @@
+{
+  "id": "feat.spell-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Mastery",
+  "description": "Pick four spells from your spellbook, all different ranks, none higher than 9th. They are prepared automatically each time you do your daily preparations, and each grants you one bonus spell slot. Swapping to a new set means retraining: study the spellbook for a full week of downtime.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

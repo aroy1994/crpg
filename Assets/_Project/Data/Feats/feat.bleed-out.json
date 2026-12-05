@@ -1,0 +1,16 @@
+{
+  "id": "feat.bleed-out",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bleed Out",
+  "description": "Turn the leftover energy of your last spell into a wound that bleeds at range. Roll a ranged spell attack against a target up to 60 feet away, comparing to its AC. A hit leaves persistent bleed damage whose amount equals the rank of the spell that you cast last.",
+  "traits": [
+    "trait.attack",
+    "trait.sorcerer"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was casting a non-cantrip spell that gave you a blood magic effect.",
+  "needsEngineSupport": true
+}

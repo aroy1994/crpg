@@ -1,0 +1,13 @@
+{
+  "id": "feat.bloodline-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodline Resistance",
+  "description": "Your magical blood helps ward off hostile magic. Your saving throws against spells and magical effects get a +1 status bonus.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

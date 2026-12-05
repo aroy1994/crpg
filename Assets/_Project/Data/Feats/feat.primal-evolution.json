@@ -1,0 +1,19 @@
+{
+  "id": "feat.primal-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Evolution",
+  "description": "You gain one extra spell slot of your highest rank. It can only cast summon plant or fungus or summon animal, and you can use it for either spell even if neither is in your repertoire.",
+  "traits": [
+    "trait.primal",
+    "trait.sorcerer"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "bloodline that grants primal spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

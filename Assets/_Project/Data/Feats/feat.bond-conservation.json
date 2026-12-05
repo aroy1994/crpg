@@ -1,0 +1,22 @@
+{
+  "id": "feat.bond-conservation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bond Conservation",
+  "description": "You carefully ration the energy from your bonded item so a little remains for another, weaker spell. You get one bonus use of Drain Bonded Item, which can cast a spell at least 2 ranks below the previous one. If you don't use it before your next turn ends, it is lost.",
+  "traits": [
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was casting a spell through Drain Bonded Item.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.arcane-bond"
+    }
+  ],
+  "needsEngineSupport": true
+}

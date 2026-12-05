@@ -1,0 +1,20 @@
+{
+  "id": "feat.interweave-dispel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interweave Dispel",
+  "description": "You work dispelling energy into another spell. Your next action must be casting a spell on a single enemy. If you hit with the attack roll or the enemy fails its save, you may cast dispel magic on that enemy as a free action, spending a slot as usual, aimed at one spell effect on the enemy.",
+  "traits": [
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "_dispel magic_ in your spell repertoire"
+    }
+  ],
+  "needsEngineSupport": true
+}

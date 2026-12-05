@@ -1,0 +1,13 @@
+{
+  "id": "feat.reflect-harm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflect Harm",
+  "description": "You learn a new blood magic effect, Reflect Harm, which punishes those who hurt you with magic. Once you are damaged by a spell before your next turn begins, make a spell attack roll against whoever cast it. A hit makes that creature suffer the identical damage, of the same type, that you took. A critical hit doubles it.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.archwizards-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Archwizard's Might",
+  "description": "You have mastered the highest secrets of arcane magic and gain an additional 10th-rank spell slot.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.archwizards-spellcraft"
+    }
+  ],
+  "needsEngineSupport": true
+}

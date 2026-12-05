@@ -1,0 +1,13 @@
+{
+  "id": "feat.spell-combination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Combination",
+  "description": "You can fuse two spells into one casting. For each spell rank you can cast, apart from 1st and 2nd, one of your slots becomes a combination slot (cantrips are excluded). When preparing spells, you may fill such a slot with a pair of spells. Each must be at least 2 ranks lower than the slot, must be able to target a single creature or object, and both must work the same way: both need a ranged spell attack, both call for the same type of save, or both affect the target automatically. The combined spell hits just one target, obeys every restriction of either spell, and uses the shorter of the two ranges. Resolve it as one spell that applies both sets of effects. For instance, a given save result applies that result's effect from each spell.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.tap-into-blood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tap Into Blood",
+  "description": "Your blood lets you do a small bit of magic, which depends on your bloodline's tradition. Arcane: Recall Knowledge with Arcana replacing the usual skill; a critical failure counts as a plain failure. Divine: Step, or Reposition a target in reach, rolling Religion for it. Occult: Step up to 10 feet, concealed by mist and colors. Primal: roll Nature to Demoralize a target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "A blood magic effect is currently benefiting you.",
+  "needsEngineSupport": true
+}

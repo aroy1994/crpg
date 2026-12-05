@@ -1,0 +1,16 @@
+{
+  "id": "feat.spell-protection-array",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Protection Array",
+  "description": "You draw a circle of arcane runes that weakens hostile magic. It glows in a 5-foot burst centered within 30 feet of you, and creatures standing in it get a +1 status bonus on saving throws against magic. It remains through the end of your following turn, and you can Sustain it, up to a total of 1 minute.",
+  "traits": [
+    "trait.arcane",
+    "trait.manipulate",
+    "trait.wizard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.anoint-ally",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anoint Ally",
+  "description": "Using a drop of your blood, you mark an adjacent ally with a blood rune for 1 minute. Whenever a blood magic effect would come to you or one of your allies, you may forgo it and give it to the marked ally, even if that ally was not a target of the spell. Only one ally can bear the rune; placing a new one ends the old one.",
+  "traits": [
+    "trait.manipulate",
+    "trait.sorcerer"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

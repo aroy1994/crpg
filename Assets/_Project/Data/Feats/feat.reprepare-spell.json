@@ -1,0 +1,13 @@
+{
+  "id": "feat.reprepare-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reprepare Spell",
+  "description": "You can spend 10 minutes to prepare again a spell you already cast today and regain its slot. The spell must be 4th rank or lower and have no duration. You can do this repeatedly, even for a spell you already reprepared that day. With the spell substitution thesis, you may put a different durationless spell in the used slot, and can repeat the substitution on it, though that slot holds only durationless spells until your next daily preparations.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

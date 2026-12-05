@@ -1,0 +1,22 @@
+{
+  "id": "feat.quickened-casting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quickened Casting",
+  "description": "Once per day, just before you cast a cantrip or a spell whose rank is at least 2 lower than your highest-rank spell slot, you can make it cost 1 fewer action (to a minimum of 1 action). Your next action must be that casting. The lower-rank comparison uses only spell slots from the class or archetype that gave you this feat.",
+  "traits": [
+    "trait.bard",
+    "trait.concentrate",
+    "trait.necromancer",
+    "trait.oracle",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

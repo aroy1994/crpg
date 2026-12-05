@@ -1,0 +1,13 @@
+{
+  "id": "feat.bloodline-perfection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodline Perfection",
+  "description": "You gain one extra 10th-rank spell slot.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

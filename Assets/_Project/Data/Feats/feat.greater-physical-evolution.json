@@ -1,0 +1,25 @@
+{
+  "id": "feat.greater-physical-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Physical Evolution",
+  "description": "Once a day, you may spend a sorcerer spell slot on any common polymorph battle form spell of that slot's rank, treating it as a signature spell of yours. The bonus slot from Primal Evolution can be spent this way too, in place of a sorcerer slot.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.primal-evolution"
+        },
+        {
+          "feat": "feat.arcane-evolution"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

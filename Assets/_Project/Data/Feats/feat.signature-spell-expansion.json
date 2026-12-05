@@ -1,0 +1,14 @@
+{
+  "id": "feat.signature-spell-expansion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Signature Spell Expansion",
+  "description": "Your natural bond with magic gives you more freedom in what you cast. You gain two more signature spells, each with a base rank of 3rd or lower.",
+  "traits": [
+    "trait.psychic",
+    "trait.sorcerer"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

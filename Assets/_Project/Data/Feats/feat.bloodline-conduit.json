@@ -1,0 +1,16 @@
+{
+  "id": "feat.bloodline-conduit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodline Conduit",
+  "description": "You draw ambient energy to power your magic. When your next action is casting a spell of 5th rank or lower with no duration, the spell slot is not used up.",
+  "traits": [
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per minute",
+  "needsEngineSupport": true
+}

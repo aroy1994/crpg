@@ -1,0 +1,16 @@
+{
+  "id": "feat.counterspell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Counterspell",
+  "description": "When you can see a foe's spellcasting, you can spend a prepared spell to disrupt it. You expend the matching prepared spell, losing the slot as though you had cast it, and then attempt to counteract the triggering spell. This feat takes the trait of your spell tradition: arcane, divine, primal or occult.",
+  "traits": [
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature casts a spell that is among your prepared spells.",
+  "needsEngineSupport": true
+}

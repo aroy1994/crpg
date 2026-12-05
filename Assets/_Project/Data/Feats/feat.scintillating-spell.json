@@ -1,0 +1,18 @@
+{
+  "id": "feat.scintillating-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scintillating Spell",
+  "description": "You turn your spells into a display of dazzling color. Your next action must be casting a spell without the darkness trait and without a duration that calls for Reflex saves; it also bursts into scintillating lights. Creatures that fail the save are dazzled for 1 round, and those that critically fail are blinded for 1 round instead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.light",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

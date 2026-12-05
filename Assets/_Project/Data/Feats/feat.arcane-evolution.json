@@ -1,0 +1,19 @@
+{
+  "id": "feat.arcane-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Evolution",
+  "description": "You gain training in a skill of your choice. You can also tinker with your spells: during daily preparations, one spell from your repertoire can be designated as your signature spell for that day. Learn a Spell can widen the arcane spells you pick from. If you prepare a spell outside your repertoire, it joins the repertoire temporarily at a rank you choose, instead of becoming a signature spell.",
+  "traits": [
+    "trait.arcane",
+    "trait.sorcerer"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "bloodline that grants arcane spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

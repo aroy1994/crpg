@@ -1,0 +1,17 @@
+{
+  "id": "feat.explosive-arrival",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explosive Arrival",
+  "description": "Your summoned creature appears amid a blast of arcane runes. When your next action is casting a spell with the summon trait, each creature within a 10-foot emanation of the summoned creature takes 1d4 fire damage per spell rank. Should the summoned creature carry the sonic, spirit, acid, cold or electricity trait, you may deal that damage type in place of fire.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

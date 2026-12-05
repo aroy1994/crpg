@@ -1,0 +1,18 @@
+{
+  "id": "feat.bloodline-mutation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodline Mutation",
+  "description": "Your body permanently changes toward that of your bloodline's creatures. You gain the trait or traits matching them (for example, aberrant gives aberration; angelic gives angel and celestial; demonic gives demon and fiend), plus low-light vision or darkvision if such creatures have it. Then pick one option. If they can fly, you gain a flight speed matching your land Speed. If they are aquatic or amphibious, you become amphibious, breathing air and water equally well, and gain a swim speed matching your land Speed. If they resist or are immune to sonic, void, fire, electricity, cold, or acid, choose one such energy type and gain resistance 20 against it.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "a bloodline based on a specific type of creature"
+    }
+  ],
+  "needsEngineSupport": true
+}

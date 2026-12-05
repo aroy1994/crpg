@@ -1,0 +1,19 @@
+{
+  "id": "feat.conceal-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conceal Spell",
+  "description": "You trim your incantations and gestures down until they are nearly unnoticeable. If your next action is to Cast a Spell, it gains the subtle trait, hiding the runes, sparks and other signs of casting. Only the casting itself is hidden, not the results, so onlookers may still see a ray fly out or watch you vanish.",
+  "traits": [
+    "trait.animist",
+    "trait.concentrate",
+    "trait.necromancer",
+    "trait.spellshape",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

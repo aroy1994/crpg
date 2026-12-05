@@ -1,0 +1,18 @@
+{
+  "id": "feat.bespell-strikes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bespell Strikes",
+  "description": "Once per turn, after casting a non-cantrip spell, you channel its leftover energy into one wielded weapon or one unarmed attack, such as a fist. Through the end of your turn, that attack adds 1d6 force damage and takes on the trait listed below if it lacked it. If the spell did another damage type, the Strike uses that type instead, or a type you choose if the spell offered several. Oracle: the strike becomes divine. Sorcerer: it takes the trait matching your bloodline's tradition. Wizard: it becomes arcane.",
+  "traits": [
+    "trait.oracle",
+    "trait.sorcerer",
+    "trait.wizard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per turn",
+  "requirements": "Your last action was casting a non-cantrip spell.",
+  "needsEngineSupport": true
+}

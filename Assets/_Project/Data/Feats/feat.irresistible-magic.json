@@ -1,0 +1,13 @@
+{
+  "id": "feat.irresistible-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Irresistible Magic",
+  "description": "You know how to get around the natural magic resistance of dragons, otherworldly beings and other powerful creatures. Against your spells, any creature's status bonus to saving throws against magic is reduced by 1.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

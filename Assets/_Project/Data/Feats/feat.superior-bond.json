@@ -1,0 +1,18 @@
+{
+  "id": "feat.superior-bond",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Superior Bond",
+  "description": "When you draw on your bonded item, you can leave some energy in it for later. You get one more daily use of Drain Bonded Item, usable only for a spell at least 2 ranks beneath your top wizard spell slot rank.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.arcane-bond"
+    }
+  ],
+  "needsEngineSupport": true
+}

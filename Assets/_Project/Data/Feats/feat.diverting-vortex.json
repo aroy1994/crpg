@@ -1,0 +1,15 @@
+{
+  "id": "feat.diverting-vortex",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diverting Vortex",
+  "description": "Leftover magic spins around you as a protective vortex. Until your next turn begins, your AC gets a +1 status bonus versus ranged weapon attacks and ranged physical unarmed attacks.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was casting a non-cantrip spell.",
+  "needsEngineSupport": true
+}

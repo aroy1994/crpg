@@ -1,0 +1,16 @@
+{
+  "id": "feat.energy-ward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Ward",
+  "description": "You turn the energy of your last spell into a ward. Pick one energy type: void, vitality, sonic, force, fire, electricity, cold, or acid. You gain resistance to it equal to 4 plus the spell's rank, lasting until your next turn begins.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per turn",
+  "requirements": "Your last action was casting a spell, not a cantrip, that dealt energy damage.",
+  "needsEngineSupport": true
+}

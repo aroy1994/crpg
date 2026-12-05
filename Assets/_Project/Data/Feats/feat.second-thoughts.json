@@ -1,0 +1,17 @@
+{
+  "id": "feat.second-thoughts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Second Thoughts",
+  "description": "When a target resists your mental trickery, you try it on someone else. You cast the triggering spell again at a different creature without spending another spell slot. You must do it by the close of your next turn, and this second casting can't be reused with Second Thoughts.",
+  "traits": [
+    "trait.concentrate",
+    "trait.mental",
+    "trait.wizard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You cast a mental spell aimed at a single creature, and that creature rolls a critical success on the Will save.",
+  "needsEngineSupport": true
+}

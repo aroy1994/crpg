@@ -1,0 +1,13 @@
+{
+  "id": "feat.split-slot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Split Slot",
+  "description": "When you prepare spells for the day, you can pick one spell slot that is at least 1 rank below your highest and prepare two different spells in it. When you cast from that slot, you choose which of the two to use. The other one then fades as though you had never prepared it, so for example Drain Bonded Item can't be used on it.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-bloodline",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Bloodline",
+  "description": "You gain the greater bloodline spell that goes with your bloodline.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "bloodline spell"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.form-retention",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Form Retention",
+  "description": "You have trained yourself to endure transformation magic for longer, provided you prepare for it. When preparing a battle-form polymorph spell with a 1-minute duration, you can place it in a slot that is 2 ranks above its normal rank. You don't get any heightening benefits, but the duration becomes as long as 10 minutes. For example, animal form prepared in a 4th-rank slot is cast as 2nd rank and can last 10 minutes. Spells that you can Dismiss can still be dismissed.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

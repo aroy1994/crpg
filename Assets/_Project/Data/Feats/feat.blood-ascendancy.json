@@ -1,0 +1,18 @@
+{
+  "id": "feat.blood-ascendancy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Ascendancy",
+  "description": "When Blood Rising gives you a blood magic effect, you may benefit from two different blood magic effects that you know. Each follows the normal Blood Rising rules and can have a different target.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.blood-rising"
+    }
+  ],
+  "needsEngineSupport": true
+}

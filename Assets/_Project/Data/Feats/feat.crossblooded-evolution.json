@@ -1,0 +1,13 @@
+{
+  "id": "feat.crossblooded-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crossblooded Evolution",
+  "description": "Your lineage has an unexpected mixture. Choose a second bloodline and learn its blood magic effect. If that effect varies depending on a selection you'd have made at 1st level, like an elemental bloodline's elemental influence, you make that selection when taking this feat.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

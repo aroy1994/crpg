@@ -1,0 +1,21 @@
+{
+  "id": "feat.linked-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Linked Focus",
+  "description": "Your bonded item connects to the energy fueling your school spells. Once each day, when you Drain your Bonded Item in order to cast a spell from your arcane school's curriculum, you also regain 1 Focus Point.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.arcane-bond"
+    },
+    {
+      "classFeature": "feature.wizard.arcane-school"
+    }
+  ],
+  "needsEngineSupport": true
+}

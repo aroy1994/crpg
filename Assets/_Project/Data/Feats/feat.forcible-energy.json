@@ -1,0 +1,16 @@
+{
+  "id": "feat.forcible-energy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forcible Energy",
+  "description": "You shape your spell's energy so enemies stay vulnerable to it. Your next action must be casting a spell dealing sonic, acid, cold, electricity or fire damage. Choose one creature it damaged; that creature gains weakness 5 to that damage type through the end of your following turn. If the spell deals several energy types, pick one. Nothing happens to a creature that resists or is immune to the type you pick.",
+  "traits": [
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

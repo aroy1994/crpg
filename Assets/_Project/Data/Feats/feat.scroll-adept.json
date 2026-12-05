@@ -1,0 +1,13 @@
+{
+  "id": "feat.scroll-adept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scroll Adept",
+  "description": "During your daily preparations, you can make two temporary scrolls of arcane spells from your spellbook. They must be of different spell ranks, and both ranks must be at least 2 below your highest spell rank. They lose their magic the next time you make daily preparations and are worthless if sold. Otherwise they are ordinary light-Bulk consumables that anyone holding one in a hand can cast from if the spell is on their list, using their own spell attack modifier and spell DC. With master proficiency in spell DC you can make three scrolls, and with legendary proficiency, four.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

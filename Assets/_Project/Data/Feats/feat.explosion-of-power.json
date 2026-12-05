@@ -1,0 +1,13 @@
+{
+  "id": "feat.explosion-of-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explosion of Power",
+  "description": "You learn a new blood magic effect, Explosion of Power. Raw magic bursts out from you, and each creature in a 5-foot emanation suffers 1d6 damage for every rank of the spell you just cast, with a basic Reflex save. The damage type follows your tradition: force for arcane, spirit for divine, mental for occult, fire for primal.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feat.greater-vital-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Vital Evolution",
+  "description": "Vital power surges through you. Two times per day you may cast a spell after running out of slots of its rank. The two spells cast this way must have different ranks.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.primal-evolution"
+        },
+        {
+          "feat": "feat.divine-evolution"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

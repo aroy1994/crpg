@@ -1,0 +1,13 @@
+{
+  "id": "feat.infinite-possibilities",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infinite Possibilities",
+  "description": "Once during daily preparations, you can keep one spell slot open as pure potential instead of preparing a spell in it. That slot can then cast any spell in your spellbook that ranks at least 2 below the slot, and it behaves in every way as a spell of that lower rank. Nothing is prepared in it until you cast.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

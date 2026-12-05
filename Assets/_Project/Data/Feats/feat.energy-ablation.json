@@ -1,0 +1,15 @@
+{
+  "id": "feat.energy-ablation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Ablation",
+  "description": "You turn part of your destructive magic into a protective ward. When the very next thing you do is cast a spell capable of dealing energy damage, gain resistance equal to that spell's rank against one energy type you pick. Energy types are acid, cold, electricity, fire, force, sonic, vitality and void. The resistance ends after your following turn finishes, and you get it even if the spell ends up dealing no damage.",
+  "traits": [
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feat.greater-mental-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Mental Evolution",
+  "description": "Your bloodline's tie to the mind expands what you know. For every spell rank you are able to cast, add one spell to your repertoire.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.arcane-evolution"
+        },
+        {
+          "feat": "feat.occult-evolution"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

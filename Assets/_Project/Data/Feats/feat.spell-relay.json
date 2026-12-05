@@ -1,0 +1,16 @@
+{
+  "id": "feat.spell-relay",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Relay",
+  "description": "You lend your ally's spell the reach of your own blood magic. The ally may treat your space as the spell's origin point, measuring range and cover from you instead of from themselves.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally casts a spell while you are within its range.",
+  "needsEngineSupport": true
+}

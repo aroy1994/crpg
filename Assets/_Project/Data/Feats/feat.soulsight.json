@@ -1,0 +1,14 @@
+{
+  "id": "feat.soulsight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soulsight",
+  "description": "You gain spiritsense, an imprecise sense with a 60-foot range that perceives the spirits of living creatures, most mindful undead and haunts. As with hearing, it only tells you something is there, so you still need to Seek to find an undetected creature. Since it reads spirit instead of flesh, it also notices spirits cast out by magic like project image, and spirits possessing objects that would otherwise have none. Soulless bodies, constructs and objects stay invisible to it, and solid barriers block it.",
+  "traits": [
+    "trait.bard",
+    "trait.sorcerer"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

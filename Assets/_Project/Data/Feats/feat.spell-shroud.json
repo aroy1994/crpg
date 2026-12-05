@@ -1,0 +1,16 @@
+{
+  "id": "feat.spell-shroud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Shroud",
+  "description": "A dense magical mist forms in a 15-foot emanation around you if your next action is casting a spell that targets you. It remains until your next turn begins. Creatures inside are concealed, and creatures outside are concealed from those inside.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

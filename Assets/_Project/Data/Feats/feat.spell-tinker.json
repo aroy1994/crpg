@@ -1,0 +1,15 @@
+{
+  "id": "feat.spell-tinker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Tinker",
+  "description": "After you cast a spell on yourself alone that lets you choose among effects (resist energy, or a polymorph with several forms, for instance), you can change your selection, such as picking a different damage type for resist energy. You can't do this if the spell's benefits are already used up, if the original choice would leave any lasting effect after the switch (a consumable item already used, or healing already received), or if the result would beat the base spell's power. The GM has the final say on what qualifies.",
+  "traits": [
+    "trait.concentrate",
+    "trait.wizard"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

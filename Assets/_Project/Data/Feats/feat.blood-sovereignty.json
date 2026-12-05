@@ -1,0 +1,13 @@
+{
+  "id": "feat.blood-sovereignty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Sovereignty",
+  "description": "When you would gain a blood magic effect, you may choose to lose Hit Points equal to double the spell's rank, drawing out your blood's energy. This costs no action, and you then benefit from two different blood magic effects that you know. The two effects may have different targets.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

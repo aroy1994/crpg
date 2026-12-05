@@ -1,0 +1,19 @@
+{
+  "id": "feat.divine-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Evolution",
+  "description": "You gain one extra spell slot of your highest rank. It can only be used to cast heal or harm, and you can cast either one with it even if it is not in your repertoire.",
+  "traits": [
+    "trait.divine",
+    "trait.sorcerer"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "bloodline that grants divine spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

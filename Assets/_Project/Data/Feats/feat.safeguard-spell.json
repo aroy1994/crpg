@@ -1,0 +1,16 @@
+{
+  "id": "feat.safeguard-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Safeguard Spell",
+  "description": "You are immune to your own magic. When the next action you take is casting an area spell, you are unaffected by it even if you stand inside the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

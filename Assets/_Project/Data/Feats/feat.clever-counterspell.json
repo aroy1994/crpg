@@ -1,0 +1,21 @@
+{
+  "id": "feat.clever-counterspell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clever Counterspell",
+  "description": "You can use Counterspell against far more enemy magic. Having the enemy's spell in your spellbook is enough, rather than needing it prepared. You still expend a prepared spell, and that spell and the one cast must have a shared trait, ignoring concentrate, manipulate and the tradition trait. The GM may also permit a spell with an opposing trait or one that logically counters it, such as a cold or water spell against fireball, or clear mind against a fear spell.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.counterspell"
+    },
+    {
+      "feat": "feat.quick-recognition"
+    }
+  ],
+  "needsEngineSupport": true
+}

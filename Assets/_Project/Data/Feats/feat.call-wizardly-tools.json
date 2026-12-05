@@ -1,0 +1,21 @@
+{
+  "id": "feat.call-wizardly-tools",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call Wizardly Tools",
+  "description": "Your bond with your tools lets you recall them when they go missing. You teleport your bonded item or your spellbook to you, into your hand if one is free or onto the ground at your feet otherwise. The item has to be 1 Bulk or less and no farther than 1 mile away.",
+  "traits": [
+    "trait.concentrate",
+    "trait.teleportation",
+    "trait.wizard"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.wizard.arcane-bond"
+    }
+  ],
+  "needsEngineSupport": true
+}

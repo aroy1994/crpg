@@ -1,0 +1,20 @@
+{
+  "id": "feat.widen-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Widen Spell",
+  "description": "You push your magic outward to cover more ground. If your next action is to Cast a Spell with a burst, cone or line area and no duration, its area grows. A burst with a radius of 10 feet or more gets 5 extra feet of radius (smaller bursts are unchanged). A cone or line that is 15 feet long or shorter gains 5 feet of length, and a longer one gains 10 feet.",
+  "traits": [
+    "trait.druid",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

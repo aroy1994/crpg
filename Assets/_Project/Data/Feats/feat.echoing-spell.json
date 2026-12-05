@@ -1,0 +1,16 @@
+{
+  "id": "feat.echoing-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Echoing Spell",
+  "description": "The very next thing you do must be casting a spell with no duration, of 4th rank or lower; its energy echoes. Before your next turn ends, you may cast it once more without using a spell slot.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

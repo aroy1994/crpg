@@ -1,0 +1,19 @@
+{
+  "id": "feat.spellbook-prodigy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellbook Prodigy",
+  "description": "You learn new spells for your spellbook with unusual ease. You gain the Magical Shorthand skill feat and don't need to meet its prerequisites. Also, a critical failure on a check to Learn a Spell counts as a plain failure instead.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.arcana",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

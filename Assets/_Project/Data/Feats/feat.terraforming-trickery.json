@@ -1,0 +1,16 @@
+{
+  "id": "feat.terraforming-trickery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terraforming Trickery",
+  "description": "You learn a new blood magic effect, Terraforming Trickery. Every space next to you either turns into difficult terrain, or stops being difficult terrain. It does not change greater difficult terrain and does not remove the damage from hazardous terrain.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.sorcerer"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

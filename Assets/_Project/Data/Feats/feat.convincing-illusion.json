@@ -1,0 +1,22 @@
+{
+  "id": "feat.convincing-illusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Convincing Illusion",
+  "description": "You back up your illusion with some skilled lying. Roll Deception against the target's Perception DC; on a success, the target does not manage to disbelieve the illusion.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature succeeds, but doesn't critically succeed, on a Perception check or Will save to see through an illusion spell you cast.",
+  "requirements": "You are within 30 feet of both the observer and the illusion.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

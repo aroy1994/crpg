@@ -1,0 +1,13 @@
+{
+  "id": "feat.knowledge-is-power-wizard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knowledge is Power",
+  "description": "Scholarly insight into a creature lets you tweak your magic against it. On a critical success with Recall Knowledge about a creature, you can impose a -1 circumstance penalty on it, applied either to its AC and saves against your next attack, or to its saves against your next spell it must defend against. It suffers the same penalty on its attack rolls or DCs the next time it attacks you or makes you save against one of its effects. Allies you tell gain the benefit too. Unused, the penalties vanish after 1 minute.",
+  "traits": [
+    "trait.wizard"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.blood-rising",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Rising",
+  "description": "Your blood's magic surges when a foe's spell is aimed at you. You produce one blood magic effect you know, even with another one already active. It must affect you or the creature that triggered this reaction. Any AC or matching-save bonus it grants also counts against the spell that set it off. An effect with a duration instead ends at the start of your next turn. This feat has the trait of your bloodline's tradition.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You are targeted by a spell whose tradition matches your bloodline.",
+  "needsEngineSupport": true
+}

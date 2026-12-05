@@ -1,0 +1,21 @@
+{
+  "id": "feat.effortless-concentration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Effortless Concentration",
+  "description": "Keeping magic going costs you almost no thought. As your turn starts, you immediately gain the benefit of the Sustain action, so you can prolong one spell you currently have active. It only works with a cantrip or spell belonging to the class that granted you this feat.",
+  "traits": [
+    "trait.bard",
+    "trait.druid",
+    "trait.necromancer",
+    "trait.sorcerer",
+    "trait.summoner",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.magic-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Sense",
+  "description": "You have an instinctive sixth sense for magic nearby. You continually perceive magic auras as if under a 1st-rank detect magic spell, though only within your sight. When you Seek, you also get a 3rd-rank detect magic's effects on what you see, alongside normal Seeking. A free action at the start or end of your turn turns the sense on or off.",
+  "traits": [
+    "trait.arcane",
+    "trait.detection",
+    "trait.magus",
+    "trait.oracle",
+    "trait.sorcerer",
+    "trait.wizard"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

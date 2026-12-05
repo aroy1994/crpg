@@ -1,0 +1,14 @@
+{
+  "id": "feat.spellshape-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellshape Mastery",
+  "description": "Altering your magic is now as easy as casting it. Any spellshape feat that takes a single action can instead be used as a free action.",
+  "traits": [
+    "trait.sorcerer",
+    "trait.wizard"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

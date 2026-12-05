@@ -1,0 +1,16 @@
+{
+  "id": "feat.secondary-detonation-array",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Secondary Detonation Array",
+  "description": "You divert some of your spell's power into an unstable rune circle. Your next action must be casting a damaging area spell that has no duration; a glowing circle then appears in a 5-foot burst inside the area. When your following turn begins, it detonates for 1d6 force damage per spell rank to all creatures inside. They get a basic Reflex save, and the DC is your spell DC. If the spell dealt another damage type, the circle uses that type, or one of your choice if there were several.",
+  "traits": [
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

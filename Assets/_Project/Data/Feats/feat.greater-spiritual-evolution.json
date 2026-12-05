@@ -1,0 +1,25 @@
+{
+  "id": "feat.greater-spiritual-evolution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Spiritual Evolution",
+  "description": "Your spells work fully against incorporeal beings, as if you had a ghost touch property rune. They can also reach a creature projecting its consciousness, such as with project image, or possessing another creature, even when its body is elsewhere, provided you know about it and decide to do so. Spells you cast can also affect creatures in the ethereal realm, though you gain no means of finding them.",
+  "traits": [
+    "trait.sorcerer"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.divine-evolution"
+        },
+        {
+          "feat": "feat.occult-evolution"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

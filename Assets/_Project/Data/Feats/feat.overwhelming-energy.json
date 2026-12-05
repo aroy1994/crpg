@@ -1,0 +1,18 @@
+{
+  "id": "feat.overwhelming-energy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overwhelming Energy",
+  "description": "You shape your spell to punch through energy defenses. If your next action is to Cast a Spell, it ignores an amount of the target's energy resistance equal to your level. This covers all of the spell's damage, including persistent damage and ongoing effects such as the wall from wall of fire. Immunities still work normally.",
+  "traits": [
+    "trait.druid",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.wizard"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

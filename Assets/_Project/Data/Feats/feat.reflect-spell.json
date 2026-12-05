@@ -1,0 +1,19 @@
+{
+  "id": "feat.reflect-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflect Spell",
+  "description": "When Counterspell succeeds in counteracting a spell that targets creatures or an area, you can send its effect back at its caster. The reflected spell affects only that original caster, even if it is an area spell or would normally hit several creatures. The caster still gets any save and other defenses against it as usual.",
+  "traits": [
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.counterspell"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.split-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Split Shot",
+  "description": "You divide a ranged spell between two targets. When the very next thing you do is Cast a Spell that has no duration and needs an attack roll against one target, you may choose a second target in range. Roll once and compare the result with both targets' AC. For your multiple attack penalty, it is a single attack. The second target takes half the usual damage and none of the spell's further effects, such as conditions or penalties.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

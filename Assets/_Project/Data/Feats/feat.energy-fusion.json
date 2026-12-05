@@ -1,0 +1,16 @@
+{
+  "id": "feat.energy-fusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Fusion",
+  "description": "You merge the energy of two spells. If the very next thing you do is Cast a Spell dealing energy damage, choose a non-cantrip spell in your repertoire that deals a different energy type, and spend an additional slot of that second spell's rank. Your spell deals extra damage equal to the extra slot's rank. All of its damage is then split evenly between the two energy types.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}
