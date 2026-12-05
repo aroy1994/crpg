@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Crpg.Data
+{
+    /// <summary>A kind of content: the folder its files live in, its ID prefix and its C# class.</summary>
+    public sealed class ContentType
+    {
+        public ContentType(string folder, string prefix, Type clrType)
+        {
+            Folder = folder;
+            Prefix = prefix;
+            ClrType = clrType;
+        }
+
+        /// <summary>Folder under the data root, e.g. "Classes".</summary>
+        public string Folder { get; }
+
+        /// <summary>ID prefix before the first dot, e.g. "class".</summary>
+        public string Prefix { get; }
+
+        /// <summary>C# class (abstract for items, whose concrete class comes from "itemType").</summary>
+        public Type ClrType { get; }
+    }
+
+    public static class ContentTypes
+    {
+        /// <summary>The schema version this build reads. Older files will need migrations when it goes up.</summary>
+        public const int CurrentSchemaVersion = 1;
+
+        public static readonly IReadOnlyList<ContentType> All = new[]
+        {
+            new ContentType("Traits", "trait", typeof(TraitData)),
+            new ContentType("Conditions", "condition", typeof(ConditionData)),
+            new ContentType("Classes", "class", typeof(ClassData)),
+            new ContentType("Ancestries", "ancestry", typeof(AncestryData)),
+            new ContentType("Heritages", "heritage", typeof(HeritageData)),
+            new ContentType("Backgrounds", "background", typeof(BackgroundData)),
+            new ContentType("Feats", "feat", typeof(FeatData)),
+            new ContentType("Spells", "spell", typeof(SpellData)),
+            new ContentType("Items", "item", typeof(ItemData)),
+            new ContentType("Creatures", "creature", typeof(CreatureData)),
+            new ContentType("Saints", "saint", typeof(SaintData)),
+            new ContentType("Factions", "faction", typeof(FactionData)),
+            new ContentType("Companions", "companion", typeof(CompanionData)),
+        };
+
+        public static ContentType ForPrefix(string prefix)
+        {
+            return All.FirstOrDefault(t => t.Prefix == prefix);
+        }
+
+        public static ContentType ForClrType(Type type)
+        {
+            return All.FirstOrDefault(t => t.ClrType.IsAssignableFrom(type));
+        }
+    }
+}

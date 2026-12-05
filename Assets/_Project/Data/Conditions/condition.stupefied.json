@@ -1,0 +1,9 @@
+{
+  "id": "condition.stupefied",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "stupefied",
+  "description": "Your thoughts are foggy. You take a status penalty equal to the value to Intelligence-, Wisdom- and Charisma-based checks and DCs, including Will saves, Perception, spell attacks and spell DCs. Casting a spell needs a flat check to avoid losing it.",
+  "hasValue": true,
+  "modifiers": [ { "type": "status", "perValue": -1, "targets": [ "int-based", "wis-based", "cha-based" ] } ]
+}

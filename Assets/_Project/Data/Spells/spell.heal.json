@@ -1,0 +1,18 @@
+{
+  "id": "spell.heal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heal",
+  "description": "You channel living energy. With 1 action, touch a willing living creature to restore 1d8 Hit Points. With 2 actions, you can reach a creature 30 feet away and restore 1d8 + 8. With 3 actions, every living creature in a 30-foot emanation regains 1d8. Undead are harmed instead, taking the same amount as vitality damage with a basic Fortitude save.",
+  "traits": [ "trait.healing", "trait.manipulate", "trait.vitality" ],
+  "rank": 1,
+  "traditions": [ "divine", "primal" ],
+  "castActions": [ 1, 2, 3 ],
+  "range": "touch (1 action) or 30 feet (2 actions)",
+  "area": "30-foot emanation (3 actions)",
+  "targets": "1 willing living creature or 1 undead (1 or 2 actions)",
+  "defense": "basic fortitude (undead only)",
+  "heightened": [
+    { "step": "+1", "description": "Healing or damage goes up by 1d8, and the 2-action version's extra healing goes up by 8." }
+  ]
+}

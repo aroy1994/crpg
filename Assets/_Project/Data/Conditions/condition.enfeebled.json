@@ -1,0 +1,9 @@
+{
+  "id": "condition.enfeebled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "enfeebled",
+  "description": "Your strength is sapped. You take a status penalty equal to the value to Strength-based rolls and DCs, including melee attacks, Strength-based damage and Athletics.",
+  "hasValue": true,
+  "modifiers": [ { "type": "status", "perValue": -1, "targets": [ "str-based" ] } ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "item.weapon-potency-rune-1",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Potency Rune (+1)",
+  "description": "Etched into a weapon, this rune makes it strike truer: a +1 item bonus to attack rolls with it, and room for one property rune.",
+  "traits": [ "trait.magical" ],
+  "itemType": "rune",
+  "level": 2,
+  "priceCopper": 3500,
+  "bulk": "-",
+  "runeKind": "fundamental",
+  "appliesTo": "weapon",
+  "itemBonus": 1,
+  "propertyRuneSlots": 1
+}

@@ -1,0 +1,60 @@
+{
+  "id": "class.fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fighter",
+  "description": "A trained warrior who wins through skill at arms: better accuracy than anyone with weapons, and the toughness to stand at the front. (Sample: levels 1 and 2 only; the full progression comes in 4-3b.)",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "hitPoints": 10,
+  "keyAttributeOptions": [ "strength", "dexterity" ],
+  "skillTraining": {
+    "trainedOneOf": [ "skill.acrobatics", "skill.athletics" ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "features": [
+    {
+      "id": "feature.fighter.reactive-strike",
+      "name": "Reactive Strike",
+      "description": "You punish openings. When an enemy within your reach uses a manipulate action, a move action, or a ranged attack, or leaves a square while moving, you can use your reaction to make a melee Strike against it. A critical hit disrupts a manipulate action."
+    },
+    {
+      "id": "feature.fighter.fighter-feats",
+      "name": "Fighter Feats",
+      "description": "You gain a fighter class feat at 1st level and at every even level."
+    },
+    {
+      "id": "feature.fighter.shield-block",
+      "name": "Shield Block",
+      "description": "You start with the Shield Block general feat."
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        { "key": "perception", "rank": "expert" },
+        { "key": "fortitude", "rank": "expert" },
+        { "key": "reflex", "rank": "expert" },
+        { "key": "will", "rank": "trained" },
+        { "key": "weapon.unarmed", "rank": "expert" },
+        { "key": "weapon.simple", "rank": "expert" },
+        { "key": "weapon.martial", "rank": "expert" },
+        { "key": "weapon.advanced", "rank": "trained" },
+        { "key": "armor.unarmored", "rank": "trained" },
+        { "key": "armor.light", "rank": "trained" },
+        { "key": "armor.medium", "rank": "trained" },
+        { "key": "armor.heavy", "rank": "trained" },
+        { "key": "class-dc", "rank": "trained" }
+      ],
+      "features": [ "feature.fighter.reactive-strike", "feature.fighter.fighter-feats", "feature.fighter.shield-block" ],
+      "featSlots": [ "ancestry", "class" ],
+      "grantedFeats": [ "feat.shield-block" ]
+    },
+    {
+      "level": 2,
+      "featSlots": [ "class", "skill" ]
+    }
+  ]
+}

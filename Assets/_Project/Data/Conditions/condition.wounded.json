@@ -1,0 +1,8 @@
+{
+  "id": "condition.wounded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "wounded",
+  "description": "You've come close to death recently. If you start dying again, add this value to your dying value. It goes away when you're fully healed and have rested for a while, or someone tends your wounds successfully.",
+  "hasValue": true
+}

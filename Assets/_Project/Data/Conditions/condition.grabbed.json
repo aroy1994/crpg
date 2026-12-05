@@ -1,0 +1,10 @@
+{
+  "id": "condition.grabbed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "grabbed",
+  "description": "Something is holding you in place. You're off-guard and can't move from your space, and manipulating things takes a flat check to succeed.",
+  "hasValue": false,
+  "implies": [ "condition.off-guard" ],
+  "immobilizes": true
+}

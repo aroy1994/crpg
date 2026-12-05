@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// All loaded content, by permanent ID. Refuses duplicate IDs and reports references to content that
+    /// doesn't exist (or exists but is the wrong type).
+    /// </summary>
+    public sealed class ContentRegistry
+    {
+        private readonly Dictionary<string, ContentItem> _items = new Dictionary<string, ContentItem>();
+
+        public IReadOnlyCollection<ContentItem> All => _items.Values;
+
+        public int Count => _items.Count;
+
+        /// <summary>Adds an item. Returns a problem (and doesn't add it) if the ID is already taken.</summary>
+        public ContentProblem TryAdd(ContentItem item)
+        {
+            if (item == null)
+            {
+                throw new ArgumentNullException(nameof(item));
+            }
+
+            if (_items.TryGetValue(item.Id, out var existing))
+            {
+                return new ContentProblem(item.SourceFile, item.Id, $"duplicate ID \"{item.Id}\" (already defined in {existing.SourceFile ?? "code"})");
+            }
+
+            _items.Add(item.Id, item);
+            return null;
+        }
+
+        public bool Contains(string id) => id != null && _items.ContainsKey(id);
+
+        public bool TryGet<T>(string id, out T item)
+            where T : ContentItem
+        {
+            if (id != null && _items.TryGetValue(id, out var found) && found is T typed)
+            {
+                item = typed;
+                return true;
+            }
+
+            item = null;
+            return false;
+        }
+
+        public T Get<T>(string id)
+            where T : ContentItem
+        {
+            if (TryGet<T>(id, out var item))
+            {
+                return item;
+            }
+
+            throw new KeyNotFoundException(Contains(id)
+                ? $"\"{id}\" is not a {typeof(T).Name}."
+                : $"No content with ID \"{id}\".");
+        }
+
+        public IEnumerable<T> OfType<T>()
+            where T : ContentItem
+        {
+            return _items.Values.OfType<T>().OrderBy(i => i.Id, StringComparer.Ordinal);
+        }
+
+        /// <summary>Every broken or wrong-type reference across all content.</summary>
+        public IReadOnlyList<ContentProblem> CheckReferences()
+        {
+            var problems = new List<ContentProblem>();
+            foreach (var item in _items.Values.OrderBy(i => i.Id, StringComparer.Ordinal))
+            {
+                foreach (var reference in item.References())
+                {
+                    if (string.IsNullOrEmpty(reference.TargetId))
+                    {
+                        problems.Add(new ContentProblem(item.SourceFile, item.Id, $"{reference.Field}: empty reference"));
+                        continue;
+                    }
+
+                    if (!_items.TryGetValue(reference.TargetId, out var target))
+                    {
+                        problems.Add(new ContentProblem(item.SourceFile, item.Id, $"{reference.Field}: broken reference to \"{reference.TargetId}\""));
+                        continue;
+                    }
+
+                    if (reference.ExpectedType != null && !reference.ExpectedType.IsInstanceOfType(target))
+                    {
+                        problems.Add(new ContentProblem(item.SourceFile, item.Id,
+                            $"{reference.Field}: \"{reference.TargetId}\" is a {target.GetType().Name}, expected {reference.ExpectedType.Name}"));
+                    }
+                }
+            }
+
+            return problems;
+        }
+    }
+}

@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Crpg.Rules.Modifiers;
-using Crpg.Rules.Statistics;
 
 namespace Crpg.Rules.Conditions
 {
     /// <summary>
-    /// The conditions the first release needs, defined as data. Task 4-3 can load these from content assets
-    /// instead; the IDs here are permanent. Summaries are in our own words.
+    /// The condition definitions in play. They're content: loaded from JSON (Data/Conditions) at startup by
+    /// Crpg.Data, so the engine has no condition rules written into code. The ID constants are permanent and
+    /// let engine code refer to the conditions it has special handling for (dying, unconscious and so on).
     /// </summary>
     public static class ConditionCatalog
     {
@@ -31,92 +30,44 @@ namespace Crpg.Rules.Conditions
         public const string Doomed = "condition.doomed";
         public const string PersistentDamage = "condition.persistent-damage";
 
-        private static readonly Dictionary<string, ConditionDefinition> Definitions = Build().ToDictionary(d => d.Id);
+        private static Dictionary<string, ConditionDefinition> _definitions = new Dictionary<string, ConditionDefinition>();
 
-        public static IEnumerable<ConditionDefinition> All => Definitions.Values;
+        public static IEnumerable<ConditionDefinition> All => _definitions.Values;
+
+        public static bool IsLoaded => _definitions.Count > 0;
+
+        /// <summary>Replaces the catalog with these definitions (normally everything in Data/Conditions).</summary>
+        public static void Load(IEnumerable<ConditionDefinition> definitions)
+        {
+            if (definitions == null)
+            {
+                throw new ArgumentNullException(nameof(definitions));
+            }
+
+            var byId = new Dictionary<string, ConditionDefinition>();
+            foreach (var definition in definitions)
+            {
+                if (byId.ContainsKey(definition.Id))
+                {
+                    throw new ArgumentException($"Condition \"{definition.Id}\" is defined twice.", nameof(definitions));
+                }
+
+                byId.Add(definition.Id, definition);
+            }
+
+            _definitions = byId;
+        }
 
         public static ConditionDefinition Get(string id)
         {
-            if (Definitions.TryGetValue(id, out var definition))
+            if (_definitions.TryGetValue(id, out var definition))
             {
                 return definition;
             }
 
-            throw new ArgumentException($"Unknown condition \"{id}\".", nameof(id));
-        }
-
-        private static IEnumerable<ConditionDefinition> Build()
-        {
-            const ModifierType status = ModifierType.Status;
-            const ModifierType circumstance = ModifierType.Circumstance;
-
-            // Fear: penalty to everything, fading by 1 each turn.
-            yield return new ConditionDefinition(Frightened, "frightened", true,
-                new[] { ConditionModifier.PerValue(status, -1) },
-                ending: ConditionEnding.DecreasesAtEndOfTurn);
-
-            // Nausea: penalty to everything; doesn't fade on its own.
-            yield return new ConditionDefinition(Sickened, "sickened", true,
-                new[] { ConditionModifier.PerValue(status, -1) });
-
-            yield return new ConditionDefinition(Clumsy, "clumsy", true,
-                new[] { ConditionModifier.PerValue(status, -1, StatTags.DexterityBased) });
-
-            // Includes Strength-based damage rolls, which carry the str-based tag.
-            yield return new ConditionDefinition(Enfeebled, "enfeebled", true,
-                new[] { ConditionModifier.PerValue(status, -1, StatTags.StrengthBased) });
-
-            yield return new ConditionDefinition(Drained, "drained", true,
-                new[] { ConditionModifier.PerValue(status, -1, StatTags.ConstitutionBased) },
-                ending: ConditionEnding.DecreasesAfterRest,
-                maxHitPointsLostPerLevelPerValue: 1);
-
-            yield return new ConditionDefinition(Stupefied, "stupefied", true,
-                new[] { ConditionModifier.PerValue(status, -1, StatTags.IntelligenceBased, StatTags.WisdomBased, StatTags.CharismaBased) });
-
-            yield return new ConditionDefinition(OffGuard, "off-guard", false,
-                new[] { ConditionModifier.Fixed(circumstance, -2, StatTags.ArmorClass) });
-
-            yield return new ConditionDefinition(Prone, "prone", false,
-                new[] { ConditionModifier.Fixed(circumstance, -2, StatTags.Attack) },
-                implies: new[] { OffGuard });
-
-            yield return new ConditionDefinition(Grabbed, "grabbed", false,
-                implies: new[] { OffGuard },
-                immobilizes: true);
-
-            yield return new ConditionDefinition(Restrained, "restrained", false,
-                implies: new[] { OffGuard },
-                immobilizes: true);
-
-            yield return new ConditionDefinition(Slowed, "slowed", true,
-                actionEffect: ConditionActionEffect.LoseActionsEqualToValue);
-
-            yield return new ConditionDefinition(Quickened, "quickened", false,
-                actionEffect: ConditionActionEffect.GainOneAction);
-
-            yield return new ConditionDefinition(Stunned, "stunned", true,
-                ending: ConditionEnding.ConsumedByLostActions,
-                actionEffect: ConditionActionEffect.Stunned);
-
-            yield return new ConditionDefinition(Dying, "dying", true,
-                implies: new[] { Unconscious },
-                ending: ConditionEnding.RecoveryCheck);
-
-            yield return new ConditionDefinition(Wounded, "wounded", true);
-
-            yield return new ConditionDefinition(Unconscious, "unconscious", false,
-                new[] { ConditionModifier.Fixed(status, -4, StatTags.ArmorClass, StatTags.Perception, StatTags.Reflex) },
-                implies: new[] { OffGuard },
-                actionEffect: ConditionActionEffect.NoActions);
-
-            // Lowers the dying value at which a creature dies.
-            yield return new ConditionDefinition(Doomed, "doomed", true,
-                ending: ConditionEnding.DecreasesAfterRest);
-
-            // Value is not used; each instance carries its own damage dice and type.
-            yield return new ConditionDefinition(PersistentDamage, "persistent damage", false,
-                ending: ConditionEnding.FlatCheckAtEndOfTurn);
+            throw new ArgumentException(IsLoaded
+                ? $"Unknown condition \"{id}\"."
+                : $"Unknown condition \"{id}\": no conditions are loaded yet (load Data/Conditions first).", nameof(id));
         }
     }
 }

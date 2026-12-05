@@ -1,0 +1,192 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>A trait (agile, fire, healing…): just a name and what it means.</summary>
+    public sealed class TraitData : ContentItem
+    {
+    }
+
+    /// <summary>A saint of the setting, used as a deity for divine characters.</summary>
+    public sealed class SaintData : ContentItem
+    {
+        /// <summary>Who or what the saint watches over.</summary>
+        public List<string> PatronOf { get; set; } = new List<string>();
+
+        /// <summary>Domain names (domains become content with the cleric in 4-3b).</summary>
+        public List<string> Domains { get; set; } = new List<string>();
+
+        /// <summary>"heal", "harm" or "either".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string DivineFont { get; set; }
+
+        /// <summary>"holy", "unholy", "none", or "holy-or-none" / "unholy-or-none" when followers choose.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Sanctification { get; set; }
+
+        /// <summary>Skill statistic ID, e.g. "skill.athletics".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string DivineSkill { get; set; }
+
+        /// <summary>Weapon item ID.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string FavoredWeapon { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public List<string> Edicts { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public List<string> Anathema { get; set; }
+
+        /// <summary>True while edicts and anathema are still drafts awaiting the owner.</summary>
+        public bool Draft { get; set; }
+
+        private static readonly string[] Fonts = { "heal", "harm", "either" };
+        private static readonly string[] Sanctifications = { "holy", "unholy", "none", "holy-or-none", "unholy-or-none" };
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (System.Array.IndexOf(Fonts, DivineFont) < 0)
+            {
+                yield return $"divineFont \"{DivineFont}\" must be heal, harm or either";
+            }
+
+            if (System.Array.IndexOf(Sanctifications, Sanctification) < 0)
+            {
+                yield return $"unknown sanctification \"{Sanctification}\"";
+            }
+
+            if (!Known.IsSkill(DivineSkill))
+            {
+                yield return $"divineSkill \"{DivineSkill}\" is not a skill";
+            }
+
+            if (Edicts.Count == 0 || Anathema.Count == 0)
+            {
+                yield return "a saint needs at least one edict and one anathema";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            yield return new ContentReference("favoredWeapon", FavoredWeapon, typeof(WeaponData));
+        }
+    }
+
+    public sealed class FactionData : ContentItem
+    {
+        public List<string> Wants { get; set; } = new List<string>();
+
+        /// <summary>Moral leaning: "good", "neutral" or "evil".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Leaning { get; set; }
+
+        public List<string> Rivals { get; set; } = new List<string>();
+
+        public List<string> Allies { get; set; } = new List<string>();
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (!Known.GoodEvil.Contains(Leaning))
+            {
+                yield return $"leaning \"{Leaning}\" must be good, neutral or evil";
+            }
+
+            if (Rivals.Contains(Id) || Allies.Contains(Id))
+            {
+                yield return "a faction can't be its own rival or ally";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var rival in Rivals)
+            {
+                yield return new ContentReference("rivals", rival, typeof(FactionData));
+            }
+
+            foreach (var ally in Allies)
+            {
+                yield return new ContentReference("allies", ally, typeof(FactionData));
+            }
+        }
+    }
+
+    public sealed class CompanionData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string AncestryId { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string ClassId { get; set; }
+
+        public string FactionId { get; set; }
+
+        /// <summary>Starting point on the Law/Chaos axis: "lawful", "neutral" or "chaotic".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string LawChaos { get; set; }
+
+        /// <summary>Starting point on the Good/Evil axis: "good", "neutral" or "evil".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string GoodEvil { get; set; }
+
+        public string Personality { get; set; }
+
+        public string Backstory { get; set; }
+
+        /// <summary>Kinds of player choices that raise approval (player standing, task 4-6, turns these into rules).</summary>
+        public List<string> Approves { get; set; } = new List<string>();
+
+        public List<string> Disapproves { get; set; } = new List<string>();
+
+        /// <summary>Where the party meets them.</summary>
+        public string JoinsAt { get; set; }
+
+        public int StartingLevel { get; set; } = 1;
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (!Known.LawChaos.Contains(LawChaos))
+            {
+                yield return $"lawChaos \"{LawChaos}\" must be lawful, neutral or chaotic";
+            }
+
+            if (!Known.GoodEvil.Contains(GoodEvil))
+            {
+                yield return $"goodEvil \"{GoodEvil}\" must be good, neutral or evil";
+            }
+
+            if (StartingLevel < 1 || StartingLevel > 20)
+            {
+                yield return "startingLevel must be 1 to 20";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            yield return new ContentReference("ancestryId", AncestryId, typeof(AncestryData));
+            yield return new ContentReference("classId", ClassId, typeof(ClassData));
+            if (FactionId != null)
+            {
+                yield return new ContentReference("factionId", FactionId, typeof(FactionData));
+            }
+        }
+    }
+}

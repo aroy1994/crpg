@@ -1,0 +1,9 @@
+{
+  "id": "condition.slowed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "slowed",
+  "description": "You can't act as quickly. At the start of each of your turns, you get that many fewer actions.",
+  "hasValue": true,
+  "actionEffect": "loseActionsEqualToValue"
+}

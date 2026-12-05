@@ -1,0 +1,9 @@
+{
+  "id": "condition.quickened",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "quickened",
+  "description": "You're moving faster than usual. You get one extra action at the start of each of your turns; the effect that quickened you says what that action can be used for.",
+  "hasValue": false,
+  "actionEffect": "gainOneAction"
+}

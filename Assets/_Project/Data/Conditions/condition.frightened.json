@@ -1,0 +1,10 @@
+{
+  "id": "condition.frightened",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "frightened",
+  "description": "Fear shakes your focus. You take a status penalty equal to the value to all your checks and DCs. At the end of each of your turns, the value drops by 1.",
+  "hasValue": true,
+  "modifiers": [ { "type": "status", "perValue": -1 } ],
+  "ending": "decreasesAtEndOfTurn"
+}

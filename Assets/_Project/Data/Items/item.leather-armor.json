@@ -1,0 +1,19 @@
+{
+  "id": "item.leather-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leather Armor",
+  "description": "A coat of boiled and stiffened leather that turns a glancing blow without slowing you down much.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "category": "light",
+  "acBonus": 1,
+  "dexCap": 4,
+  "checkPenalty": -1,
+  "speedPenalty": 0,
+  "strength": 0,
+  "group": "leather"
+}

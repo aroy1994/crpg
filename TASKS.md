@@ -134,7 +134,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-3a Content data: format, loader and validator
+## [x] 4-3a Content data: format, loader and validator
 
 **Spec:** `docs/systems/content-data.md` (read all of it; this task is "4-3a Format and loader").
 
@@ -150,4 +150,4 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** all content (samples + conditions) loads with zero validator errors, all existing tests still pass, no UnityEngine reference in the loader or schemas, committed and pushed.
 
-**Result:**
+**Result:** New Unity-free `Crpg.Data` assembly (keeps JSON out of `Crpg.Rules`): schemas for all content types, `ContentLoader`, `ContentRegistry` (duplicates, lookups, broken/wrong-type refs), validator EditMode test; 18 conditions moved to `Data/Conditions` JSON (`ConditionCatalog` now loaded, engine use unchanged); 36 sample files incl. the owner's saint, factions, companion and cutthroat; `LICENSES/ORC-NOTICE.md` draft. Newtonsoft 3.2.1 (already present) added to manifest explicitly. 191 tests pass. **Decisions Log:** strict JSON (unknown fields are errors), file name = ID, prices in copper; added `faction.hollow-banners` (rival link); cutthroat numbers and leather armor Strength need owner spot-check; saint domains are plain names until domains become content.

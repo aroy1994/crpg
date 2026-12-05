@@ -1,0 +1,10 @@
+{
+  "id": "condition.prone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "prone",
+  "description": "You're lying on the ground. You're off-guard and take a -2 circumstance penalty to attack rolls. You can only move by crawling, and standing up takes an action.",
+  "hasValue": false,
+  "modifiers": [ { "type": "circumstance", "fixed": -2, "targets": [ "attack" ] } ],
+  "implies": [ "condition.off-guard" ]
+}

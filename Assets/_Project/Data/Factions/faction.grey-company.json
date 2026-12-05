@@ -1,0 +1,12 @@
+{
+  "id": "faction.grey-company",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Grey Company",
+  "description": "Veterans of the Succession War who now hire out to protect villages that can't protect themselves. They fight for coin, but most of them are still looking for something worth fighting for.",
+  "traits": [],
+  "wants": [ "pay", "purpose", "a home" ],
+  "leaning": "good",
+  "rivals": [ "faction.hollow-banners" ],
+  "allies": []
+}

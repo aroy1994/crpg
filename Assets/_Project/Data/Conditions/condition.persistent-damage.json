@@ -1,0 +1,9 @@
+{
+  "id": "condition.persistent-damage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "persistent damage",
+  "description": "Ongoing harm such as burning or bleeding. You take the damage at the end of each of your turns, then attempt a DC 15 flat check to end it. A second source of the same damage type doesn't stack; the stronger one stays.",
+  "hasValue": false,
+  "ending": "flatCheckAtEndOfTurn"
+}

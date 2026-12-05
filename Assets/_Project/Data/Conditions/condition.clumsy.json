@@ -1,0 +1,9 @@
+{
+  "id": "condition.clumsy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "clumsy",
+  "description": "Your movements are awkward. You take a status penalty equal to the value to Dexterity-based checks and DCs, including AC, Reflex saves, ranged attacks, and skills such as Acrobatics, Stealth and Thievery.",
+  "hasValue": true,
+  "modifiers": [ { "type": "status", "perValue": -1, "targets": [ "dex-based" ] } ]
+}

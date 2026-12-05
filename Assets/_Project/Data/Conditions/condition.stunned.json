@@ -1,0 +1,10 @@
+{
+  "id": "condition.stunned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "stunned",
+  "description": "You're dazed and can't act, not even with reactions. As your turns start, you lose actions equal to the value, and the value drops by the actions lost, so it can span several turns. Actions lost this way also count toward any slowed you have.",
+  "hasValue": true,
+  "ending": "consumedByLostActions",
+  "actionEffect": "stunned"
+}

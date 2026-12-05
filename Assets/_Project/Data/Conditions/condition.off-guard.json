@@ -1,0 +1,9 @@
+{
+  "id": "condition.off-guard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "off-guard",
+  "description": "You can't defend yourself properly. You take a -2 circumstance penalty to AC.",
+  "hasValue": false,
+  "modifiers": [ { "type": "circumstance", "fixed": -2, "targets": [ "ac" ] } ]
+}

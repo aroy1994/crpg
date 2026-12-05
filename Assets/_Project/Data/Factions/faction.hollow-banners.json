@@ -1,0 +1,12 @@
+{
+  "id": "faction.hollow-banners",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hollow Banners",
+  "description": "Veterans of the Succession War who came home to nothing and took what they wanted instead. They raid roads, sabotage work sites and sell their swords to whoever pays.",
+  "traits": [],
+  "wants": [ "coin", "plunder" ],
+  "leaning": "evil",
+  "rivals": [ "faction.grey-company" ],
+  "allies": []
+}

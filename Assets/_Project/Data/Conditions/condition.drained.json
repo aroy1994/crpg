@@ -1,0 +1,11 @@
+{
+  "id": "condition.drained",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "drained",
+  "description": "Your vitality has been drawn out of you. You take a status penalty equal to the value to Constitution-based checks such as Fortitude saves. Your maximum Hit Points drop by your level times the value, and you lose that many Hit Points. The value drops by 1 after a full night's rest.",
+  "hasValue": true,
+  "modifiers": [ { "type": "status", "perValue": -1, "targets": [ "con-based" ] } ],
+  "ending": "decreasesAfterRest",
+  "maxHitPointsLostPerLevelPerValue": 1
+}

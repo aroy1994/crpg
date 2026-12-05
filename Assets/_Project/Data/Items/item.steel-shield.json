@@ -1,0 +1,16 @@
+{
+  "id": "item.steel-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steel Shield",
+  "description": "A heavy round shield of hammered steel. Raise it to add to your AC; it can take a beating before it breaks.",
+  "traits": [],
+  "itemType": "shield",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "acBonus": 2,
+  "hardness": 5,
+  "hitPoints": 20,
+  "breakThreshold": 10
+}

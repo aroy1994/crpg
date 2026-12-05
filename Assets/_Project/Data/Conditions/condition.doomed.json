@@ -1,0 +1,9 @@
+{
+  "id": "condition.doomed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "doomed",
+  "description": "Death has its eye on you. The dying value at which you die is lowered by this value. It drops by 1 after a full night's rest.",
+  "hasValue": true,
+  "ending": "decreasesAfterRest"
+}

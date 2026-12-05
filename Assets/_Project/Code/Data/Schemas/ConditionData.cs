@@ -1,0 +1,103 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Conditions;
+using Crpg.Rules.Modifiers;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>A condition as JSON. Converts to the rules engine's <see cref="ConditionDefinition"/>.</summary>
+    public sealed class ConditionData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public bool HasValue { get; set; }
+
+        public List<ConditionModifierData> Modifiers { get; set; } = new List<ConditionModifierData>();
+
+        /// <summary>Condition IDs this one brings with it.</summary>
+        public List<string> Implies { get; set; } = new List<string>();
+
+        public ConditionEnding Ending { get; set; } = ConditionEnding.Manual;
+
+        public ConditionActionEffect ActionEffect { get; set; } = ConditionActionEffect.None;
+
+        public bool Immobilizes { get; set; }
+
+        public int MaxHitPointsLostPerLevelPerValue { get; set; }
+
+        public ConditionDefinition ToDefinition()
+        {
+            return new ConditionDefinition(
+                Id,
+                Name,
+                HasValue,
+                Modifiers.Select(m => new ConditionModifier(m.Type, m.Fixed, m.PerValue, m.Targets.ToArray())),
+                Implies,
+                Ending,
+                ActionEffect,
+                Immobilizes,
+                MaxHitPointsLostPerLevelPerValue);
+        }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            foreach (var modifier in Modifiers)
+            {
+                if (modifier.Fixed == 0 && modifier.PerValue == 0)
+                {
+                    yield return "a modifier needs a fixed or perValue amount";
+                }
+
+                if (modifier.PerValue != 0 && !HasValue)
+                {
+                    yield return "perValue modifiers need hasValue: true";
+                }
+
+                foreach (var m in Checks.Each(modifier.Targets, Known.IsStatTag, t => $"modifier target \"{t}\" is not a statistic tag"))
+                {
+                    yield return m;
+                }
+            }
+
+            if (Implies.Contains(Id))
+            {
+                yield return "a condition can't imply itself";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var implied in Implies)
+            {
+                yield return new ContentReference("implies", implied, typeof(ConditionData));
+            }
+        }
+    }
+
+    public sealed class ConditionModifierData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public ModifierType Type { get; set; }
+
+        public int Fixed { get; set; }
+
+        public int PerValue { get; set; }
+
+        /// <summary>Statistic tags affected; empty means every check and DC.</summary>
+        public List<string> Targets { get; set; } = new List<string>();
+    }
+
+    public static class ConditionContent
+    {
+        /// <summary>Puts every loaded condition into the rules engine's catalog, replacing what was there.</summary>
+        public static void LoadIntoCatalog(ContentRegistry registry)
+        {
+            ConditionCatalog.Load(registry.OfType<ConditionData>().Select(c => c.ToDefinition()));
+        }
+    }
+}

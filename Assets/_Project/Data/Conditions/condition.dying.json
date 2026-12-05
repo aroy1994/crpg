@@ -1,0 +1,10 @@
+{
+  "id": "condition.dying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "dying",
+  "description": "You're unconscious and close to death. At the start of each turn you attempt a recovery check (a flat check against 10 + the value) that can raise or lower the value. You die when the value reaches 4, or less if you're doomed. When you stop dying, your wounded value goes up by 1.",
+  "hasValue": true,
+  "implies": [ "condition.unconscious" ],
+  "ending": "recoveryCheck"
+}

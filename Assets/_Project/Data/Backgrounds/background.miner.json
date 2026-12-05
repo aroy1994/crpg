@@ -1,0 +1,13 @@
+{
+  "id": "background.miner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miner",
+  "description": "You've worked the deep seams with pick and lamp, learning to read the rock and to keep your head when the tunnel groans.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "mining",
+  "skillFeat": "feat.terrain-expertise"
+}

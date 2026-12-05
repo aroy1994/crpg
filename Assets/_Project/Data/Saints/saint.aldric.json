@@ -1,0 +1,17 @@
+{
+  "id": "saint.aldric",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Aldric the Shield",
+  "description": "The saint of those who stand between harm and the helpless. Knights swear their oaths in his name, and town guards carve his shield above their gates.",
+  "traits": [],
+  "patronOf": [ "knights", "oaths", "guards" ],
+  "domains": [ "protection", "duty" ],
+  "divineFont": "heal",
+  "sanctification": "holy",
+  "divineSkill": "skill.athletics",
+  "favoredWeapon": "item.longsword",
+  "edicts": [ "keep your oaths", "protect those in your charge", "stand your ground" ],
+  "anathema": [ "break a sworn oath", "abandon a ward to danger" ],
+  "draft": true
+}

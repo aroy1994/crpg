@@ -1,0 +1,17 @@
+{
+  "id": "ancestry.human",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Human",
+  "description": "Humans fill the villages, mines and war camps of the land. They're adaptable and ambitious, and they learn quickly whatever their lives demand of them.",
+  "traits": [ "trait.human", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "size": "medium",
+  "speed": 25,
+  "attributeBoosts": [ "free", "free" ],
+  "attributeFlaws": [],
+  "languages": [ "common" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "normal"
+}
