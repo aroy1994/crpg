@@ -41,7 +41,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2b Rules engine: modifiers and stacking
+## [x] 4-2b Rules engine: modifiers and stacking
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2b".
 
@@ -52,7 +52,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass and the work is committed.
 
-**Result:**
+**Result:** Added `ModifierType` (Base, Untyped, Circumstance, Status, Item), modifier target tags and `ModifierBreakdown` stacking (highest typed bonus / worst typed penalty per type, untyped stack, untyped bonuses flagged); checks now report applied vs ignored. 10 new tests pass. **Decisions Log:** added a `Base` type for attribute and proficiency so they never stack-compete or get flagged; equal typed modifiers: first listed applies.
 
 ---
 

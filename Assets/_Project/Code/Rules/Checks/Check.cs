@@ -6,7 +6,7 @@ using Crpg.Rules.Modifiers;
 
 namespace Crpg.Rules.Checks
 {
-    /// <summary>A d20 check: d20 + modifiers against a DC.</summary>
+    /// <summary>A d20 check: d20 + modifiers (after stacking) against a DC.</summary>
     public static class Check
     {
         public const int DieSides = 20;
@@ -35,20 +35,18 @@ namespace Crpg.Rules.Checks
                 throw new ArgumentOutOfRangeException(nameof(naturalRoll), naturalRoll, "A d20 roll must be 1 to 20.");
             }
 
-            var list = (modifiers ?? Enumerable.Empty<Modifier>()).ToList();
-            return new CheckResult(naturalRoll, list, dc);
+            return new CheckResult(naturalRoll, ModifierBreakdown.Resolve(modifiers), dc);
         }
     }
 
     /// <summary>Everything about a resolved check, so the UI can show the full breakdown.</summary>
     public sealed class CheckResult
     {
-        public CheckResult(int naturalRoll, IReadOnlyList<Modifier> modifiers, int dc)
+        public CheckResult(int naturalRoll, ModifierBreakdown breakdown, int dc)
         {
             NaturalRoll = naturalRoll;
-            Modifiers = modifiers;
+            Breakdown = breakdown ?? ModifierBreakdown.Empty;
             Dc = dc;
-            TotalModifier = modifiers.Sum(m => m.Value);
             Total = naturalRoll + TotalModifier;
             DegreeBeforeDieAdjustment = DegreeOfSuccessRules.FromTotal(Total, dc);
             Degree = DegreeOfSuccessRules.Determine(Total, dc, naturalRoll);
@@ -56,9 +54,13 @@ namespace Crpg.Rules.Checks
 
         public int NaturalRoll { get; }
 
-        public IReadOnlyList<Modifier> Modifiers { get; }
+        /// <summary>Every modifier considered, which ones applied, and which were ignored by stacking.</summary>
+        public ModifierBreakdown Breakdown { get; }
 
-        public int TotalModifier { get; }
+        /// <summary>All modifiers considered, in order (applied and ignored). See <see cref="Breakdown"/> for outcomes.</summary>
+        public IReadOnlyList<Modifier> Modifiers => Breakdown.Entries.Select(e => e.Modifier).ToList();
+
+        public int TotalModifier => Breakdown.Total;
 
         public int Total { get; }
 
