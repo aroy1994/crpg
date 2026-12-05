@@ -1,0 +1,29 @@
+{
+  "id": "spell.punishing-winds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Punishing Winds",
+  "description": "Fierce winds and a crushing downdraft fill the area and form a cyclone. Every flying creature within it drops 40 feet. Flying creatures find the entire area to be greater difficult terrain, while creatures on the ground or Climbing find it difficult terrain. A creature that ends its turn Flying in the area drops 20 feet. A creature slammed into a surface by the winds takes bludgeoning damage as if it had fallen. The squares along the outer vertical edges of the cylinder keep creatures in. They are greater difficult terrain, and to get past, a creature must beat your spell DC with an Athletics check or an Acrobatics check to Maneuver in Flight. On a failure, the creature's current action ends, though it may try again.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 8,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "area": {
+    "shape": "other",
+    "text": "30-foot radius, 100-foot-tall cylinder"
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

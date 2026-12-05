@@ -1,0 +1,27 @@
+{
+  "id": "spell.quandary",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quandary",
+  "description": "You send the target into a puzzle room in another plane, of unknown origin, and lock it inside. On each of its turns the target can spend a single action to attempt Thievery, Perception or Occultism against your spell DC in order to solve the puzzle. Teleportation cannot carry the target out of the room unless it also crosses planes, as interplanar teleport does. Once the spell is over, the target comes back to the space it left, or to the closest open space if that one is now occupied. Critical success: The target works out the puzzle and gets free. Success: The target is on the right track. If it already was, it finishes the puzzle and breaks out. Failure: The target makes no headway. Critical failure: The target makes no headway, and if it was on the right track, it is no longer.",
+  "traits": [
+    "trait.concentrate",
+    "trait.extradimensional",
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.monstrosity-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monstrosity Form",
+  "description": "You change into a legendary monster in a Huge battle form. When you cast the spell, choose sea serpent, cave worm or phoenix. You gain the beast trait as a phoenix, or the animal trait as a cave worm or sea serpent. Dismissing the spell is allowed. Whatever you choose, you gain these statistics: AC equal to 20 + your level; armor never applies its check penalty or Speed reduction to you; darkvision; 20 temporary Hit Points; and unarmed melee attacks (at least one) tied to your form, the sole attacks you may Strike with, in which you count as trained. These attacks use a +28 modifier and the damage listed below, with Strength as the key ability for these attacks (for the enfeebled condition, for instance); if your own unarmed attack modifier is higher, use it. Your Athletics is +30 unless your own modifier is better. Each form adds its own abilities. Phoenix: Speed 30 feet and a 90-foot fly Speed; melee beak (reach 15 feet), dealing 2d6+12 piercing, with 2d4 fire and 2d4 persistent fire added; melee talon (agile, reach 15 feet), dealing 2d8+12 slashing; and the Shroud of Flame ability, a 20-foot aura (fire, primal): flames surround you, and a creature that enters the aura or ends its turn in it takes 2d6 fire damage, at most once per turn; a Sustain action switches the aura on or off. Cave worm: Speed 40 feet, with a 30-foot burrow Speed and a 20-foot swim Speed; melee jaws (reach 10 feet), dealing 2d12+20 piercing; melee stinger (agile, reach 10 feet), dealing 2d8+15 piercing, along with 2d6 persistent poison; melee body (reach 10 feet), dealing 2d8+20 bludgeoning; Inexorable: each of your turns finishes with you automatically recovering from the paralyzed, slowed and stunned conditions, you cannot be immobilized, and neither difficult terrain nor greater difficult terrain slows you. Sea serpent: Speed 20 feet, with a 90-foot swim Speed; melee jaws (reach 15 feet), dealing 2d12+20 piercing; melee tail (reach 25 feet), dealing 2d8+20 bludgeoning; the Spine Rake move ability (2 actions): extend your spines and Swim or Stride, and each creature adjacent to you at any point in that movement takes 4d8+10 slashing damage, with a basic Reflex save against your spell DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "Instead you have AC equal to 22 + your level, 25 temporary Hit Points, an attack modifier of +31, an Athletics modifier of +33, and each of your attacks' damage increases by one damage die."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spell.divine-decree",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Decree",
+  "description": "You speak a powerful verse of your faith, a decree that punishes those who stand against your ideals. Your enemies in the area take 7d10 spirit damage and each attempts a Fortitude save. Critical success: No effect. Success: Half damage. Failure: Full damage plus enfeebled 2 for 1 minute. Critical failure: Double damage plus enfeebled 2 for 1 minute. Additionally, when you stand on your home plane and the creature does not, it is returned to its own. If the creature is level 10 or lower, it must also pass a Will save or become paralyzed for 1 minute; a critical failure on that save kills it outright, as a death effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 7,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 40
+  },
+  "defense": "fortitude",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d10, and the creature level that must make the second save on a critical failure goes up by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

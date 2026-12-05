@@ -1,0 +1,35 @@
+{
+  "id": "spell.earthquake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earthquake",
+  "description": "You shake the earth, drop creatures into cracks in the ground, and bring down buildings. The GM may add further effects in some places, such as collapsing cliffs that make creatures fall, or a lake draining into fissures and leaving quicksand behind. Shaking Ground: All ground in the area counts as difficult terrain, and creatures on it suffer a -2 (circumstance) penalty to their attack rolls, AC and skill checks. Fissures: At the start of its turn, each creature on the ground makes a Reflex save to keep its footing, or else falls into a fissure that opens under it, 40 feet deep. Fissures are permanent, and climbing out of one requires a successful DC 15 Athletics check. Collapse: Structures and ceilings may fall. For each one, the GM makes a flat check: sturdy structures use DC 16, average ones and most natural formations use DC 14, and shoddy ones use DC 9, with the GM free to raise or lower these. Anyone caught in a collapse takes 11d6 bludgeoning damage (basic Reflex save). Creatures end up prone unless they critically succeed; a critical failure drops them into a fissure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 60
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "10",
+      "description": "You produce a gigantic quake capable of ruining a settlement. The range becomes half a mile and the area becomes a quarter-mile burst."
+    }
+  ],
+  "needsEngineSupport": true
+}

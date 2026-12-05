@@ -1,0 +1,26 @@
+{
+  "id": "spell.pinpoint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pinpoint",
+  "description": "You learn exactly where the target is, named down to its building, community and country, along with the plane it is on. A creature is a valid target only if you have seen it in person, hold one of its important possessions, or hold part of its body, for example a lock of hair. An object can be targeted only if you have touched it or hold a piece of it. Pinpoint automatically defeats any protection against detection that is of a lower rank than pinpoint, even those that would usually have a chance of blocking it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "unlimited",
+  "targets": "1 creature or object",
+  "needsEngineSupport": true
+}

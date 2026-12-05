@@ -1,0 +1,32 @@
+{
+  "id": "spell.arctic-rift",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arctic Rift",
+  "description": "A jagged tear splits the air and bleeds away heat, dealing 12d8 cold damage to every creature along the rift, and each of them rolls Fortitude. Critical success: No effect. Success: Half damage. Failure: Full damage, and the creature is slowed 1 until the start of your next turn. Critical failure: The creature takes double damage and is slowed 1 for as long as it stays immobilized, because a shell of ice locks it in place. As an object, the ice has Hardness 5 and 60 Hit Points. It is immune to cold, has vulnerability 10 to fire, has the usual object immunities, and shatters if the creature successfully Escapes.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 120
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d8 to the damage and 5 to the ice's Hit Points."
+    }
+  ],
+  "needsEngineSupport": true
+}

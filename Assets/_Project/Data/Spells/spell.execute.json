@@ -1,0 +1,32 @@
+{
+  "id": "spell.execute",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Execute",
+  "description": "You point at a creature and call down the end that comes for everything. The target takes 70 void damage, with a basic Fortitude save. If the target is undead or otherwise heals from void energy, the spell swaps its death and void traits for the vitality trait, and the target instead takes 70 vitality damage with a basic Fortitude save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 7,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 10."
+    }
+  ],
+  "needsEngineSupport": true
+}

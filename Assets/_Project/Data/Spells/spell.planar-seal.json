@@ -1,0 +1,30 @@
+{
+  "id": "spell.planar-seal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Planar Seal",
+  "description": "You raise a visible magical barrier that tries to counteract teleportation and travel between planes in either direction through the area, and for items that open onto extradimensional spaces. It likewise tries to counteract summoning a creature into the area, but it does not stop a summoned creature from leaving once its summoning ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 60
+  },
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

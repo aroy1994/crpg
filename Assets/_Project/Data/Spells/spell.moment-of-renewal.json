@@ -1,0 +1,24 @@
+{
+  "id": "spell.moment-of-renewal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moment of Renewal",
+  "description": "The targets get a full day of recovery in a single instant. Harmful effects that would end within 24 hours are removed, though the durations of active spells on the targets are not shortened. Hit Points return and conditions fade for each target as though it had rested for 24 hours, but they do not repeat their daily preparations or gain any benefit of resting other than healing. Afterward the targets are temporarily immune for 1 day.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate"
+  ],
+  "rank": 8,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "up to 6 creatures",
+  "needsEngineSupport": true
+}

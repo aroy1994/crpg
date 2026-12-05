@@ -1,0 +1,26 @@
+{
+  "id": "spell.disappearance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disappearance",
+  "description": "You wrap a creature so that no one can sense it. The target is invisible, and this is more than invisibility to sight: it hides the target from every precise sense an observer has. A creature can still locate the target by Seeking, such as by noticing stirred-up dust or a gap in the surrounding sound, or by any other clever means of spotting a creature that would otherwise go unnoticed.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 target",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

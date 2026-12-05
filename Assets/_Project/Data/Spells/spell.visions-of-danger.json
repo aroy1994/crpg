@@ -1,0 +1,37 @@
+{
+  "id": "spell.visions-of-danger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Visions of Danger",
+  "description": "An illusion of horrifying creatures fills the area. They appear as Tiny swarming monsters with a particular look that you decide on, for instance fiendish flies or living saw blades. The burst deals 8d8 mental damage, with a basic Will save, to each creature inside it when it appears, each creature that enters it, and each creature that starts its turn in it. On a critical success on its Will save, a creature may immediately try to disbelieve the illusion. Interacting with the monsters, or observing one with a Seek action, also lets a creature attempt to disbelieve. Once a creature disbelieves, the illusion deals it no more damage.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 7,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 30
+  },
+  "defense": "basic will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The mental damage increases by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

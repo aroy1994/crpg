@@ -1,0 +1,25 @@
+{
+  "id": "spell.migration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Migration",
+  "description": "The targets take on animal shapes that suit their surroundings and way of moving. Each target gains land, burrow, climb, fly and swim Speeds of 40 feet, and can become a Tiny or Small animal best fitted to the movement and environment at hand. Each also becomes immune to cold and heat of every level (mild, severe and extreme), plus any other immunities typical of local wildlife, as the GM decides. During exploration, a target travels far faster, at 20 miles per hour. While an animal, a target cannot use Strike, cast spells, or take most manipulate actions, but it can return to its normal form by Sustaining the spell, and can Sustain again to go back to animal form.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 8,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "20 feet",
+  "rangeFeet": 20,
+  "targets": "you and up to 5 willing creatures",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

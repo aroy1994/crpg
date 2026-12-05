@@ -1,0 +1,32 @@
+{
+  "id": "spell.spirit-song",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Song",
+  "description": "Your eerie song sends pulsing waves of ethereal energy against the spirits of creatures in the area, dealing 14d6 spirit damage and briefly freezing their bodies with its hypnotic rhythm, depending on their Fortitude save. The waves soak into solid barriers but do not pass through them, so they hurt incorporeal creatures hiding inside solid objects in the area but do not carry on to hurt anyone in another room. Critical success: No damage. Success: Half damage, and the creature cannot use reactions until the start of its turn. Failure: Full damage, no reactions until the start of its turn, and stunned 1. Critical failure: Double damage, no reactions until the start of its turn, and stunned 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spirit"
+  ],
+  "rank": 8,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 60
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "spell.canticle-of-everlasting-grief",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Canticle of Everlasting Grief",
+  "description": "You sing a mournful tune made of pure sorrow, which only your target can hear and which tells of losing everything it holds dear. The target takes 10d6 mental damage and makes a Will save. While cursed by this spell, a creature cannot gain circumstance bonuses or status bonuses, for a length of time set by the result. Critical success: Nothing happens. Success: Half damage, frightened 1, and is cursed for 1 round. Failure: Full damage, frightened 3, and is cursed for 1 week. Critical failure: Double damage, frightened 4, and is cursed with no time limit. As long as the curse lasts, any of the target's allies within 15 feet of it suffer the curse too.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.curse",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 8,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

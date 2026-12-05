@@ -1,0 +1,29 @@
+{
+  "id": "spell.interplanar-teleport",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interplanar Teleport",
+  "description": "You carry yourself and your allies across the barriers between planes of existence, to a destination plane, for instance the Netherworld, the Outer Rifts or the Plane of Fire. You must know that the destination plane exists, and you need a magical planar key made from that plane's material to act as the locus. Keys for well-known planes are uncommon, as is this spell, while keys for obscure planes and demiplanes can be rare or even one of a kind. The spell is very inexact: you arrive 1d20 x 25 miles from the place where one of the targets (your choice) last was the previous time that target visited that plane. If none of the targets has been to that plane before, you arrive at a random spot on it. The spell gives no way back, but casting it again can bring you to your previous plane unless something unusual prevents it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "requirements": "A planar key for the destination plane, which serves as the locus.",
+  "range": "5 feet",
+  "rangeFeet": 5,
+  "targets": "up to 8 willing creatures",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spell.confusing-colors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Confusing Colors",
+  "description": "A cloud of swirling, constantly shifting colors appears in the air. Creatures inside the cloud are dazzled, as are creatures up to 20 feet outside the cloud. A creature makes a Will save if it is in the cloud when you cast the spell, enters it, ends its turn in it, or targets it with a Seek or Interact action. Creatures already affected need not save again. Success: No effect. Failure: Confused for 1d4 rounds. Critical failure: Stunned for 1d4 rounds, and once the stunned condition ends, it is confused for the rest of the spell's duration.",
+  "traits": [
+    "trait.illusion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.subtle",
+    "trait.visual"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spell.regenerate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Regenerate",
+  "description": "A surge of life energy gives a creature steady healing. The target temporarily gains regeneration 15, restoring 15 Hit Points when each of its turns begins. While it has regeneration, it cannot die from Hit Point damage, and its dying condition cannot rise to a value that would kill it (for most creatures, it stops at dying 3). If its wounded value reaches 4 or more, it remains unconscious until someone treats its wounds. Acid or fire damage dealt to the target switches its regeneration off until its next turn is over. Every regeneration healing also restores a damaged or destroyed organ, when there is one. While the spell lasts, it can also reattach a severed body part by using an Interact action to hold the part against where it was cut off.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 7,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing living creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "The regeneration is 20."
+    }
+  ],
+  "needsEngineSupport": true
+}

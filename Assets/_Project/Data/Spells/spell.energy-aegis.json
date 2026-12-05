@@ -1,0 +1,32 @@
+{
+  "id": "spell.energy-aegis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Aegis",
+  "description": "You wrap the target in a strong, enduring barrier of energy. The target gains resistance 5 against void, vitality, sonic, force, fire, electricity, cold and acid damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "9",
+      "description": "Each resistance becomes 10."
+    }
+  ],
+  "needsEngineSupport": true
+}

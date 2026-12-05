@@ -1,0 +1,36 @@
+{
+  "id": "spell.sunburst",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sunburst",
+  "description": "A blazing sphere of searing sunlight bursts in the area, dealing 8d10 fire damage to every creature in it, plus an extra 8d10 vitality damage to undead. Each creature in the area makes a Reflex save. Critical success: No effect. Success: Half damage. Failure: Full damage. Critical failure: Full damage, and the creature is blinded for good. If the sphere overlaps an area of magical darkness, sunburst tries to counteract the darkness.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.light",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 7,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 60
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d10 to the fire damage and 1d10 to the vitality damage dealt to undead."
+    }
+  ],
+  "needsEngineSupport": true
+}

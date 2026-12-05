@@ -1,0 +1,30 @@
+{
+  "id": "spell.fiery-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fiery Body",
+  "description": "You turn into living fire, gaining immunity to fire, resistance 10 against precision damage, and weakness 5 against both cold and water. A creature that touches you, or hits you with an unarmed attack or a melee weapon without reach, takes 3d6 fire damage. Your unarmed attacks deal 1d4 extra fire damage, and your fire spells deal one extra die of fire damage, using the same die size the spell already uses. You can also cast ignition innately, and for you it costs 1 action rather than 2. While in this form you can fly at a Speed of 40 feet and do not need to breathe.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "The touch damage becomes 4d6 fire rather than 3d6, your unarmed attacks add 2d4 fire damage, and you fly at 60 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

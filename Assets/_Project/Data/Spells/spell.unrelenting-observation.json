@@ -1,0 +1,29 @@
+{
+  "id": "spell.unrelenting-observation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unrelenting Observation",
+  "description": "This scrying-based spell gives flawless sight, letting several willing targets follow the exact movements or location of one creature or object. Choose the creature or object to track from within the area; it becomes the spell's sensor. As many as five willing creatures you pick within the area see a ghostly image of it whenever it is out of their sight. They perceive it perfectly, so concealed and invisible states do not hinder them, although physical barriers still provide cover. They see the tracked target through all barriers except lead or running water, which block the view. Distance does not matter, though the target could get so far away that it is too small to make out. The watchers see none of the surroundings, but they do see gear the target wears or carries and can tell if it takes items off itself. A willing tracked target means a 1-hour duration. An unwilling one makes a Will save. Critical success: Nothing happens to it. Success: It works as above, lasting 1 minute. Failure: It works as above, lasting 1 hour.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "targets": "1 creature or object tracked and up to 5 other willing creatures",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

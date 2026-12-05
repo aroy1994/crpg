@@ -1,0 +1,23 @@
+{
+  "id": "spell.divine-inspiration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Inspiration",
+  "description": "You fill a willing creature you touch with spiritual power and restore its magic. If the target prepares its spells, it regains one spell of 6th rank or lower that it already cast today and can cast it once more. If it casts spells spontaneously, it regains one spell slot of 6th rank or lower. A target with a focus pool also gets its Focus Points back, as though it had Refocused.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 8,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "needsEngineSupport": true
+}

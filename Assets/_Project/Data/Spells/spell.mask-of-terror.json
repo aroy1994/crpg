@@ -1,0 +1,37 @@
+{
+  "id": "spell.mask-of-terror",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mask of Terror",
+  "description": "The target seems to be a hideous, frightening creature. What each observer sees is different: a human might see a bloody-fanged demon, while a demon might see a radiant angelic face. Whenever a creature takes a hostile action against the target, it must make a Will save, and afterward it is temporarily immune until the end of its next turn. Success: No effect. Failure: The creature is frightened 2 before acting. Critical failure: The creature is frightened 2 and its action is wasted.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "The spell can affect as many as 5 creatures. A creature using a hostile action or reaction that hits several targets at once needs only one save against mask of terror."
+    }
+  ],
+  "needsEngineSupport": true
+}

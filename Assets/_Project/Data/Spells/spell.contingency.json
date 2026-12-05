@@ -1,0 +1,34 @@
+{
+  "id": "spell.contingency",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Contingency",
+  "description": "You set up a spell to go off at a later moment. As part of casting contingency, you also cast a second spell of 4th rank or lower whose casting time is 3 actions or fewer, and it must be one that is able to affect you. Make every choice that spell needs right then, such as the damage type for resist energy. Also pick a trigger, following the same limits that apply to the trigger of a Ready action. Afterward, when that trigger occurs, you can use a reaction to make the stored spell take effect. Only you are affected, no matter how many creatures the spell would usually reach. If the conditions you describe are complicated, the GM may rule that the trigger fails. Casting contingency again replaces the earlier casting.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "8",
+      "description": "The stored spell can be 5th rank or lower."
+    },
+    {
+      "step": "9",
+      "description": "The stored spell can be 6th rank or lower."
+    },
+    {
+      "step": "10",
+      "description": "The stored spell can be 7th rank or lower."
+    }
+  ],
+  "needsEngineSupport": true
+}

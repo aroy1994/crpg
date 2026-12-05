@@ -1,0 +1,25 @@
+{
+  "id": "spell.true-target",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "True Target",
+  "description": "You peer ahead through the likely futures of the next several moments to see every way your foe might dodge harm, then share that vision with those around you. Designate one creature. Each target, on its first attack roll against that creature while the spell lasts, rolls twice and keeps the better result. That attacker also disregards circumstance penalties on the roll and any flat check the designated creature's concealment or hidden state would normally call for.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.prediction"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "4 creatures",
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true
+}

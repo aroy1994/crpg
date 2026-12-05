@@ -1,0 +1,22 @@
+{
+  "id": "spell.spell-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Riposte",
+  "description": "You try to counteract the spell that targets you. If it would be counteracted, it instead continues on with the caster as its target in place of you. Spell riposte cannot affect spells that have no target, such as area spells.",
+  "traits": [
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A spell you are aware of targets you.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "spell.unfettered-pack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfettered Pack",
+  "description": "You clear the way for your travel companions by lifting environmental obstacles. The targets take no circumstance penalties to Speed from plants, rubble, wind or other natural obstacles, and difficult terrain of that kind does not slow them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 7,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "up to 10 creatures",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "The targets also ignore greater difficult terrain caused by environmental features."
+    }
+  ],
+  "needsEngineSupport": true
+}

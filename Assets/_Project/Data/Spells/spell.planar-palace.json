@@ -1,0 +1,26 @@
+{
+  "id": "spell.planar-palace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Planar Palace",
+  "description": "You grow a pocket plane holding a roomy residence with one door. The door links to whichever plane you were on when casting and appears anywhere within range as a faint, shimmering upright rectangle 5 feet wide and 10 feet tall. While casting, you decide who may enter. Once inside, you can close the door so it becomes invisible, and you and those you named can open it again whenever you wish. Inside, the plane looks like a mansion with a grand foyer and many lavish rooms. You imagine the floor plan as you cast, so long as it fits in a footprint of 40 by 40 feet with a 30-foot height. While the door is closed, effects cannot pass in or out, with the exception of interplanar teleport, which works as a way in. Scrying and similar effects can see outside only if they can cross planes. Up to 24 servants look after anyone in the mansion; they resemble the servant from the phantasmal minion spell, but are visible and have an appearance you choose when casting. The mansion holds enough food for a nine-course feast for 150 people.",
+  "traits": [
+    "trait.concentrate",
+    "trait.extradimensional",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

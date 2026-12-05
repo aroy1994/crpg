@@ -1,0 +1,36 @@
+{
+  "id": "spell.possession",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Possession",
+  "description": "You send your mind and spirit into the target's body to try to seize it. The target makes a Will save. If you want less control, you may use the effect of any degree of success that is better for the target. While you possess the target, your own body is unconscious and cannot be woken normally, and you sense everything the possessed target senses. You can Dismiss the spell. Should the possessed body die, the spell ends, and you then need to pass a Fortitude save, using your spell DC, or you are paralyzed for 1 hour, or 24 hours if you critically fail. Should the spell end in an encounter, you take your turn immediately ahead of the possessed creature in initiative. Critical success: Nothing happens. Success: You possess the target but cannot control it, and simply ride along in its body for the duration. Failure: You possess the target and partly control it. You no longer have your own turn, and you might control the target instead. Each of the target's turns begins with a fresh Will save for it: on a failure you control it that turn, on a success it picks its own actions, and on a critical success it expels you and the spell ends. Critical failure: You take complete possession; it can only watch while you move it like a puppet, and you control it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.possession",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 living creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "It lasts 10 minutes, and you can physically step into the creature's body, which keeps your own body safe while the spell lasts."
+    }
+  ],
+  "needsEngineSupport": true
+}

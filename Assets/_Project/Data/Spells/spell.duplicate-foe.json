@@ -1,0 +1,33 @@
+{
+  "id": "spell.duplicate-foe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duplicate Foe",
+  "description": "You conjure a short-lived copy of an enemy of level 15 or lower and make it fight for you. The target may disrupt the spell by succeeding on a Fortitude save. The copy appears in an empty space next to the target. Its attack modifier, AC, save modifiers, Perception and skill modifiers all match the target's, but it has just 70 Hit Points and has none of the special abilities the target does, immunities, resistances and weaknesses among them. It carries no magic items except weapon potency runes. It has the minion trait and is limited to the Stride and Strike actions; its Strikes do the target's usual damage without any added effects. The spell ends at once if the copy drops to 0 Hit Points. The copy attacks your enemies as well as it can. You may try to direct it: Sustaining the spell lets you add Command a Minion to that same action, though the GM decides whether the copy obeys. The copy is unstable, and each turn after it acts it loses 4d6 Hit Points; it is not alive and can never recover lost Hit Points. Critical success: No copy is created. Success: The copy's Strikes do half damage, and the spell lasts 2 rounds at most. Failure: The copy works as described.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 enemy of level 15 or lower",
+  "defense": "fortitude",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The maximum level of the creature you can target increases by 2, and the copy has 10 more Hit Points."
+    }
+  ],
+  "needsEngineSupport": true
+}

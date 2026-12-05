@@ -1,0 +1,31 @@
+{
+  "id": "spell.desiccate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desiccate",
+  "description": "You draw the water out of the bodies of your targets, dealing 10d10 void damage to each. Water-bodied creatures (water elementals, for instance) and plant creatures treat their save as one degree of success worse. Creatures with no meaningful moisture in them, such as earth elementals, are immune to this spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "targets": "any number of living creatures",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

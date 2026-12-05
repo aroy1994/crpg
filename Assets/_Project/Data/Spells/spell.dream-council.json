@@ -1,0 +1,27 @@
+{
+  "id": "spell.dream-council",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dream Council",
+  "description": "When you cast this spell, each target, including you, may choose to fall asleep right away. The spell ends for any creature that does not choose to sleep. Sleepers enter a shared dream where they can talk to one another as if in the same room. A target leaves the dream when it wakes up, and the spell ends once every target has woken.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.sleep"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "planetary",
+  "targets": "up to 12 creatures you know by name and have met in person",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

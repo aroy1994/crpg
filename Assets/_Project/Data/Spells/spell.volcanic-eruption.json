@@ -1,0 +1,33 @@
+{
+  "id": "spell.volcanic-eruption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Volcanic Eruption",
+  "description": "The ground splits and throws a vertical cylinder of lava shooting skyward, scorching creatures in the area for 14d6 fire damage. The lava then quickly hardens and traps creatures in stone. Being encased in rock makes a creature clumsy 1 and lowers each of its Speeds by 10 feet (a status penalty). Normal terrain counts as difficult terrain for flying creatures, which immediately drop 20 feet when encased but take no damage from the fall. An encased creature can end the effect by Escaping against your spell DC; otherwise it stays encased until it has taken 50 damage in total, which frees it. On top of that, every creature in the area or within 5 feet of the lava column takes, automatically, 3d6 fire damage from the intense heat, whatever their save results. Critical success: No effect. Success: Half damage. Failure: Full damage, and the creature is encased. Critical failure: Double damage, and the creature is encased.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 7,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "other",
+    "text": "5-foot radius, 80-foot-tall cylinder"
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The area damage increases by 2d6, and the heat damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

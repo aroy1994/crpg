@@ -1,0 +1,32 @@
+{
+  "id": "spell.lifewood-cage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lifewood Cage",
+  "description": "You create a motionless, invisible prison of hardened wood charged with life energy that comes out of the Forge of Creation. The cage takes the form of a 20-foot cube of wooden bars, each half an inch thick and half an inch apart. When the cage forms, each creature in its area makes a Reflex save. On a failure it is trapped inside; on a success it is shoved out to any space it picks. If a creature standing in the area cannot physically fit in the cage, the spell simply fails. The cage's statistics are 40 Hit Points, Hardness 20 and AC 10; it is immune to critical hits and precision damage, and is weak to void (weakness 5). A creature small enough to slip between the bars, usually a Tiny one, can leave; all others are held in. The vitality energy in the wood stops incorporeal undead from passing through the bars. Weapons too big to fit between the bars cannot pass through, and the bars give standard cover even versus attacks able to squeeze between them. The cage does not block spells or most area effects (dragon breath, for example).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.vitality",
+    "trait.wood"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "1 cube 20 feet on each side"
+  },
+  "defense": "reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

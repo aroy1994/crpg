@@ -1,0 +1,27 @@
+{
+  "id": "spell.uncontrollable-dance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uncontrollable Dance",
+  "description": "The target is gripped by a compulsion to dance. While the spell lasts, it is off-guard and cannot use reactions. It also cannot use move actions except to dance, meaning a Stride of at most half its Speed. Critical success: Nothing happens. Success: The spell lasts 3 rounds, during which the target must dance with at least 1 action each turn. Failure: The spell lasts 1 minute, with at least 2 actions each turn spent dancing. Critical failure: The spell lasts 1 minute, and every action each turn goes to dancing.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

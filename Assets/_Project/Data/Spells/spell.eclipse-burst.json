@@ -1,0 +1,37 @@
+{
+  "id": "spell.eclipse-burst",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eclipse Burst",
+  "description": "A sphere of freezing darkness bursts in the area, dealing 8d10 cold damage to creatures there, and living creatures also take 8d4 void damage. Every creature in the area makes a Reflex save. If the sphere overlaps an area of magical light, or hits a creature under a magical light effect, eclipse burst tries to counteract that light. Critical success: No effect. Success: Half damage. Failure: Full damage. Critical failure: Double damage, and the creature is blinded by the dark with no time limit.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.darkness",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 60
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d10 to the cold damage and 1d4 to the void damage against living creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

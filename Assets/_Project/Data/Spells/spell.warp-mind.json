@@ -1,0 +1,27 @@
+{
+  "id": "spell.warp-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warp Mind",
+  "description": "You scramble a creature's thoughts and senses. The target makes a Will save, and whatever the result, it is then temporarily immune for 10 minutes. Because warp mind acts instantly, dispel magic and similar spell-counteracting effects cannot undo it, though wish rituals and abilities that remove non-magical effects still can. Critical success: The target is unaffected. Success: The target is confused during the first action of its next turn. Failure: Confused for 1 minute. Critical failure: Confused permanently.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "will",
+  "needsEngineSupport": true
+}

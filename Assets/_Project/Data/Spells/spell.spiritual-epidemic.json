@@ -1,0 +1,27 @@
+{
+  "id": "spell.spiritual-epidemic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Epidemic",
+  "description": "You lay a curse on the target that drains its spirit and plants a contagious snare in its being. The target makes a Will save. While it is affected, any creature that targets it with a divine or occult spell becomes a target of spiritual epidemic and must also make a Will save, and the curse keeps spreading in that way. Critical success: No effect. Success: Enfeebled 2 and stupefied 2 for 1 round. Failure: Enfeebled 2 and stupefied 2 for 1 minute, plus enfeebled 1 and stupefied 1 forever. Critical failure: Enfeebled 3 and stupefied 3 for 1 minute, plus enfeebled 2 and stupefied 2 forever.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.spirit"
+  ],
+  "rank": 8,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

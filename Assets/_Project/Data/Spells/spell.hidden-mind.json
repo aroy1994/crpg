@@ -1,0 +1,26 @@
+{
+  "id": "spell.hidden-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hidden Mind",
+  "description": "Strong wards shield a creature against spying magic and against magic that affects its mind. The target gets a +4 status bonus to saves against mental effects. Hidden mind also tries to counteract detection, revelation and scrying effects, treating its spell rank as 1 higher than it really is. If it succeeds, the effect works normally but learns nothing about the target or its belongings. For example, detect magic would still pick up other magic nearby, but not any magic on the target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 8,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

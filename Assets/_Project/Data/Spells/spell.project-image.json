@@ -1,0 +1,33 @@
+{
+  "id": "spell.project-image",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Project Image",
+  "description": "You send out an illusory image of yourself. You must remain within range of it, and the spell ends if you ever lose sight of the image. When you Cast a Spell whose area is not an emanation, you can have its effect come from either you or the image. Since the image is an illusion, spells cannot benefit it, although they show visual effects. The image has your AC and saves. If an attack hits it or it fails a save, the spell ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 7,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The longest time you can Sustain the spell becomes 10 minutes."
+    }
+  ],
+  "needsEngineSupport": true
+}
