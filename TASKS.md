@@ -311,7 +311,7 @@ The 4-3d/4-3f data flags most feats and items `needsEngineSupport`. Make the one
 
 ---
 
-## [ ] 4-3e Content data: spells (cantrips, ranks 1–10, focus spells)
+## [x] 4-3e Content data: spells (cantrips, ranks 1–10, focus spells)
 
 **Spec:** `docs/systems/m4-spellcasting.md`, section "4-3e Spell data". Follow "Rules accuracy" in CLAUDE.md.
 
@@ -319,7 +319,7 @@ Every spell on the arcane, divine, occult and primal lists (cantrips and ranks 1
 
 **Done when:** all spells load with zero validator errors and no broken references, tests pass, pushed. Result line per the spec.
 
-**Result:**
+**Result:** Done (commits 0595844, then one per batch, and the final one). 495 spells: 32 cantrips; rank 1: 72, 2: 68, 3: 45, 4: 44, 5: 50, 6: 29, 7: 23, 8: 19, 9: 16, 10: 11; 86 focus spells. By tradition (non-focus): arcane 278, occult 246, primal 203, divine 168 (elemental-only spells left out). 122 are uncommon or rare. All 495 are needsEngineSupport: true until M4 makes them castable. Schema: SpellData gains cast time (reactions, free actions, 1-minute+ casts), trigger/requirements/cost, range in feet, structured area (burst/cone/line/emanation/other), defense, duration in seconds, sustain, rarity; new Data/Domains content (21 domains: every domain the saints use, each with its initial and advanced domain spell); subclasses link their spells (bloodline sorcerous gifts and three focus spells, with draconic variants by tradition and elemental variants by element; school curricula and two school spells); saints get grantedSpells. 13 new spell traits. All 8 saints built (drafts) with these granted cleric spells for review: Aldric: Sure Strike (1), Mountain Resilience (4), Wall of Force (6); Mara: Soothe (1), Cozy Cabin (3), Tree of Seasons (6); Corvin: Sleep (1), Ghostly Weapon (3), Blanket of Stars (6); Wendel: Ant Haul (1), Shape Stone (4), Wall of Stone (5); Isolde: Object Reading (1), Clairvoyance (4), Retrocognition (7); Gerard: Fleet Step (1), Haste (3), Collective Transposition (6); Hilde: Breathe Fire (1), Fireball (3), Fiery Body (7); Morwen: Charm (1), Suggestion (4), Mislead (6). None of them is on the divine list already. Saint descriptions (Mara to Morwen) are short drafts in my words from the patronages. Checked: rank, traditions, traits, actions, range, area, targets, defense, duration, heightening, trigger, rarity come from the Archives of Nethys search data (Player Core and Player Core 2 entries only; the duty, repose, soul and toil domains and their spells use their Remaster versions in Divine Mysteries). Descriptions are in our own words and pass an automated check (no 8-word run shared with the AoN text after stripping stock rules phrases), plus a check that every dice expression is kept. Renamed: no spell names (Hellfire Plume kept: 'hellfire' is ordinary English); setting names inside the rules text (Netherworld, Outer Rifts, Ethereal Plane, Creation's Forge, named gods) were replaced with generic phrases; the AoN 'Deities' header lists were dropped. Not confirmed / simplified: Avatar keeps only its shared statistics (the per-god forms are Paizo content; our saints will need their own forms); Dragon Form doesn't include the Monster Core dragon table; the 'specific draconic exemplar' option isn't modeled; the quick-start sorcerer now picks 5 cantrips and Heal, Bless, Command.
 
 ---
 
