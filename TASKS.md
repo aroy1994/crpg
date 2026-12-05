@@ -38,3 +38,96 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 **Done when:** all tests pass in Unity's Test Runner, `Crpg.Rules` still has no UnityEngine references, and the work is committed and pushed.
 
 **Result:**
+
+---
+
+## [ ] 4-2b Rules engine: modifiers and stacking
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2b".
+
+1. Add modifier types: circumstance, status, item and untyped. Each modifier has a value and a source (e.g. "frightened 2").
+2. Stacking: for each typed bonus only the highest applies; for each typed penalty only the worst applies; untyped penalties all stack; untyped bonuses stack (and are flagged in the breakdown, since they're rare).
+3. Make checks from 4-2a use this system, so the result breakdown shows which modifiers applied and which were ignored.
+4. EditMode tests: mixed stacks, two status bonuses, a status bonus with a status penalty, multiple untyped penalties.
+
+**Done when:** tests pass and the work is committed.
+
+**Result:**
+
+---
+
+## [ ] 4-2c Rules engine: attributes, proficiency and core statistics
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2c".
+
+1. Attribute modifiers (Str, Dex, Con, Int, Wis, Cha).
+2. Proficiency ranks: untrained 0; trained, expert, master, legendary = level + 2 / 4 / 6 / 8.
+3. Statistics: skills, Perception, Fortitude/Reflex/Will, attack modifiers, class DC, spell attack and spell DC (DC = 10 + modifier), AC (10 + Dex up to armor's cap + proficiency + item bonus).
+4. Hit Points: ancestry HP + (class HP + Con) × level.
+5. No level cap in the creature path (creatures can be −1 to 25+). Character levels 1–20.
+6. EditMode tests: level 1 and level 20 for each proficiency rank; untrained at level 20 is still 0; AC with a Dex cap; HP at levels 1 and 20.
+
+**Done when:** tests pass and the work is committed.
+
+**Result:**
+
+---
+
+## [ ] 4-2d Rules engine: actions, turns and the multiple attack penalty
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2d".
+
+1. Turn economy: 3 actions and 1 reaction per turn, free actions, and activities costing 1, 2 or 3 actions. Track what's spent; refresh at turn start.
+2. Multiple attack penalty: −5 then −10; agile weapons −4 then −8. Resets each turn.
+3. Stride: one action gives movement up to Speed in feet. The engine reports feet available; it does not path.
+4. EditMode tests: MAP across three attacks, agile vs not, a 2-action activity leaving 1 action, reaction refresh.
+
+**Done when:** tests pass and the work is committed.
+
+**Result:**
+
+---
+
+## [ ] 4-2e Rules engine: conditions
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2e".
+
+1. A data-driven condition system: each condition defines its name, optional value, what it modifies (through the 4-2b modifier system) and how it ends.
+2. First-release conditions: frightened, sickened, clumsy, enfeebled, drained, stupefied, off-guard, prone, grabbed, restrained, slowed, quickened, stunned, dying, wounded, unconscious, persistent damage.
+3. Value rules: frightened drops by 1 at end of turn; slowed/quickened/stunned change actions; dying and wounded interact per the Remaster rules.
+4. EditMode tests: frightened 2 gives −2 status to checks and DCs and decays; two status penalties don't stack; slowed 1 removes an action.
+5. If any condition's exact rule is unclear, ask the owner instead of guessing.
+
+**Done when:** tests pass and the work is committed.
+
+**Result:**
+
+---
+
+## [ ] 4-2f Rules engine: damage
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2f".
+
+1. Damage rolls: dice + modifiers; critical hits double the total.
+2. Damage types, with resistances, weaknesses and immunities.
+3. Applying damage: temporary HP first, then HP; reaching 0 HP makes a character dying (dying value increased on a critical hit, plus wounded); healing.
+4. EditMode tests: crit doubling, resistance and weakness on the same hit, temp HP absorbing first, dying value from a crit.
+
+**Done when:** tests pass and the work is committed.
+
+**Result:**
+
+---
+
+## [ ] 4-2g Rules engine: experience and leveling
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2g".
+
+1. XP: 1,000 per level; level up from 1 to 20.
+2. What a class gains at each level comes from data (task 4-3), not code. For now, use a simple test progression defined in the tests.
+3. EditMode tests: leveling 1→20 updates proficiency-based statistics correctly.
+4. Wrap-up: confirm all of 4-2 meets the spec's "Done for all of 4-2" list (no UnityEngine references in `Crpg.Rules`, no class/ancestry/creature names in engine code). Note anything for the Decisions Log in this Result line.
+
+**Done when:** tests pass, the work is committed, and everything is pushed.
+
+**Result:**
