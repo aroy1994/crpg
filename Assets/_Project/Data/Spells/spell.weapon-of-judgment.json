@@ -1,0 +1,33 @@
+{
+  "id": "spell.weapon-of-judgment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon of Judgment",
+  "description": "A huge weapon of spirit energy appears hovering above the target, looking like your saint's favored weapon. When you cast the spell, name either war or peace. War: mentally pick one creature visible to both you and the target; the target instinctively knows who it is. When each of the target's turns ends, the weapon Strikes it unless it used a hostile action against that creature during the turn. Peace: select as many as five allies in your mind; the target instinctively knows who they are. Each time the target takes a hostile action against you or a chosen ally, the weapon Strikes it, limited to one Strike per action even when that action affects multiple allies (like a fireball or Whirlwind Strike). Its Strikes are melee weapon attacks using your spell attack modifier, and each deals 4d10 damage, whatever the weapon looks like. The damage type matches the chosen weapon (any of its types if versatile), or is spirit if that would hurt the creature more, as the GM decides. No other weapon statistics apply, and even a ranged weapon attacks only adjacent creatures. The weapon takes a multiple attack penalty that grows through the target's turn, separate from yours. It counts as a weapon for triggers, resistances and so on, but takes up no space, gives no flanking, and has no other creature traits. Its Strike is the only attack it can make, and it is immune to feats and spells that modify weapons.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 9,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "requirements": "You have a saint.",
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "spell.primal-herd",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primal Herd",
+  "description": "Calling on the natural world, you turn the targets into a herd of mammoths, each taking a Huge battle form. A target without enough room to expand is not affected. Each target gains the animal trait and can Dismiss the spell's effect on itself. While transformed, each target has AC equal to 22 + its level; no armor check penalty and no Speed reduction from armor; 20 temporary Hit Points; Speed 40 feet; and low-light vision. Its only attacks are these unarmed melee Strikes, with the target's attack modifier built from the best proficiency and item bonuses among its weapons and unarmed Strikes, dealing the damage given: tusk (reach 15 feet), 4d8+19 piercing; trunk (agile, reach 15 feet), 4d6+16 bludgeoning; foot (agile, reach 15 feet), 4d6+13 bludgeoning. These are Strength-based (for enfeebled and similar purposes). Each target has an Athletics modifier of +30 unless its own is higher, and can use Trample (three actions): move up to twice your Speed, passing through the spaces of Large or smaller creatures; each creature whose space you enter takes damage from your foot Strike, who gets a basic Reflex save at DC 19 + your level.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 10,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you and up to 5 willing targets",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

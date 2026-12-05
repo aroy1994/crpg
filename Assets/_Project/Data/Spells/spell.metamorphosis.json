@@ -1,0 +1,23 @@
+{
+  "id": "spell.metamorphosis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Metamorphosis",
+  "description": "Using your mastery of transformation, you hide forms inside forms. You turn into any form available from a polymorph spell of 8th rank or lower you know or could prepare, including heightened versions of such spells up to 8th rank. You gain 40 temporary Hit Points instead of the amount the form would normally give. You can Sustain the spell to take another form that you have not yet used in this casting, which restores your temporary Hit Points from this spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

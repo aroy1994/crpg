@@ -1,0 +1,28 @@
+{
+  "id": "spell.foresight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foresight",
+  "description": "A sixth sense alerts you to dangers that threaten the target. If the target is another creature, you form a mental link that lets you pass warnings to it, and the link is a mental effect. Because of the amount of information involved, you can have only one foresight active at a time; casting it again ends the earlier one. While it lasts, the target gains a +2 status bonus to initiative rolls and is not off-guard to undetected creatures or when flanked. You also gain a reaction. Foresight Reaction. Trigger: a hostile creature or other danger is acting against the target of foresight. If the threat makes the target roll dice, such as a saving throw, the target rolls twice and takes the higher result, and the spell gains the fortune trait. If instead the threat rolls against the target, such as an attack roll or skill check, the threat rolls twice and takes the lower result, and the spell gains the misfortune trait.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.prediction"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

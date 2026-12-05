@@ -1,0 +1,23 @@
+{
+  "id": "spell.indestructibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Indestructibility",
+  "description": "You cut yourself off from cause and effect. Until the start of your next turn, you are immune to every effect and all damage that would harm you, except effects from artifacts, divine power and other similarly mighty sources. You may choose to let yourself be affected by anything you are willing to accept.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true
+}

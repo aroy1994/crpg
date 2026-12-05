@@ -1,0 +1,30 @@
+{
+  "id": "spell.natures-enmity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nature’s Enmity",
+  "description": "The area's animals, plants and fungi rise against the targets. Each target suffers these effects while it stays in the area. Vegetation erupts from every surface, giving the target a -10-foot circumstance penalty to Speed whenever it is next to plants or fungi. Aggressive animals strike without warning: at the beginning of its turn each target makes a DC 8 flat check, and if it fails, creatures assail it for 2d10 slashing damage. The target makes a basic Reflex save, and, on every result except a critical success, is also off-guard for 1 round. The target also loses its tie to nature: whenever it casts a primal spell it makes a DC 5 flat check and the spell fails if the check does, and animal, fungus and plant creatures turn hostile to it, even a bonded one such as an animal companion. The GM may rule that some creatures, like an envoy of a nature saint, can't be subjected to nature's anger.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 9,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 500
+  },
+  "targets": "up to 5 creatures",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

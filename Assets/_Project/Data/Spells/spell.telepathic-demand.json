@@ -1,0 +1,28 @@
+{
+  "id": "spell.telepathic-demand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telepathic Demand",
+  "description": "Your message to the target can be at most 25 words, and it can answer right away with a reply of up to 25 words. Your message works as a suggestion spell, with the message serving as the suggestion. A target that saves successfully is temporarily immune for 1 day; on a critical success the immunity lasts 1 month. You can target only a creature you have been in telepathic contact with before, such as through the telepathy spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "planetary",
+  "targets": "1 creature you’ve telepathically contacted before",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

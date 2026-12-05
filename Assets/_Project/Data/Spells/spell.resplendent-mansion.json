@@ -1,0 +1,24 @@
+{
+  "id": "spell.resplendent-mansion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resplendent Mansion",
+  "description": "You conjure a towering mansion of up to four stories, no wider than 300 feet along any side. While casting, you hold in mind a picture of the mansion and how it looks. It may hold any number of rooms, furnished the way you picture them, and you can give each room a purpose so the fitting furnishings appear. Furniture and other ordinary fixtures work normally for anyone inside but vanish if carried out past the walls. Fixtures made by this spell can't produce magical effects, though magic devices you bring in work normally. The mansion holds the same kinds and amounts of food and servants as the planar palace spell. Every outside doorway and window is guarded by an alarm spell. While casting, decide for each alarm if it is audible or mental, and each has its own sound or sensation, so you can tell at once which entrance was used.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.structure"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

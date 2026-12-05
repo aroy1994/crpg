@@ -1,0 +1,36 @@
+{
+  "id": "spell.wrathful-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wrathful Storm",
+  "description": "A vast storm cloud gathers overhead, bringing rain and gales. The wind gives a -4 circumstance penalty to physical ranged attacks, and flying creatures treat the air there as greater difficult terrain. Choose one storm effect when you Cast the Spell and again on the first Sustain each round; you can't pick the same one twice in a row. Blizzard: each creature in or beneath the storm is hit by snow for 4d8 cold damage (no save), and everything in or beneath the cloud is concealed, with ground becoming difficult terrain. Hail: each creature in or beneath the storm takes 4d10 bludgeoning damage, with a basic Fortitude save. Lightning: pick up to 10 creatures in or beneath the storm; each takes 7d6 electricity damage, with a basic Reflex save. Tornado: a whirlwind with a 30-foot radius forms in or beneath the cloud, and each creature in it is thrown 40 feet upward.",
+  "traits": [
+    "trait.air",
+    "trait.cold",
+    "trait.electricity",
+    "trait.manipulate"
+  ],
+  "rank": 9,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "800 feet",
+  "rangeFeet": 800,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 400
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "10",
+      "description": "Range becomes 2,000 feet, and the cloud spans a 1,000-foot burst."
+    }
+  ],
+  "needsEngineSupport": true
+}

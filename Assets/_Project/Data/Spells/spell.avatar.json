@@ -1,0 +1,22 @@
+{
+  "id": "spell.avatar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Avatar",
+  "description": "You take on the battle form of an avatar of your saint, growing to Huge size. The form has hands, so you can still use manipulate actions, and you can Dismiss the spell. Whichever saint's form you take, you gain these benefits: AC equal to 25 + your level; no armor check penalty and no Speed reduction from armor; 30 temporary Hit Points; darkvision; and one or more attacks tied to your saint's form, and you can Strike with nothing else. You are trained with those attacks; the modifier is +33 and the damage is whatever the form lists. Ranged attacks all use Dexterity; melee attacks use Strength (for enfeebled and similar purposes), except those with finesse, which use Dexterity. Your Athletics modifier is +35, or your own if it is better. Each saint's form adds its own movement types, immunities and attacks, which come from that saint's data.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 10,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

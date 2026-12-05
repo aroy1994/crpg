@@ -1,0 +1,27 @@
+{
+  "id": "spell.remake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Remake",
+  "description": "You rebuild an object from nothing, even one that has been destroyed, as long as you can picture it clearly. You need a remnant of the item, which can be tiny, even a speck of dust left by disintegrate. The spell fails if your mental image depends on too much guesswork, if the object is bigger than a 5-foot cube, if it still exists and you merely didn't know that, or if it is an artifact, is above level 20, or has similarly vast magical power. The item returns in perfect condition, even if you pictured it damaged or worn. A magic item usually regains its constant magical properties though not temporary ones like remaining charges or single-use effects. An item with charges or daily uses has all of them spent when remade, but they refresh normally afterward.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 hour",
+  "castMinutes": 60,
+  "cost": "A remnant of the item being remade.",
+  "range": "5 feet",
+  "rangeFeet": 5,
+  "needsEngineSupport": true
+}

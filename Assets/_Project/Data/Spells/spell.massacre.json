@@ -1,0 +1,34 @@
+{
+  "id": "spell.massacre",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Massacre",
+  "description": "A wave of death rolls down the line, snuffing out life. In the line, every living creature at or below 17th level makes a Fortitude save. A creature reduced to 0 Hit Points by this spell dies at once. If the spell fails to kill even one creature, the void energy rebounds, every living creature in the line takes an extra 30 void damage (even ones above 17th level), and you take 30 void damage as well. Critical success: No effect. Success: 9d6 void damage. Failure: 100 void damage. Critical failure: The creature dies.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 60
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "10",
+      "description": "The spell can affect living creatures of 19th level or lower. The damage is 10d6 on a success and 115 on a failure."
+    }
+  ],
+  "needsEngineSupport": true
+}

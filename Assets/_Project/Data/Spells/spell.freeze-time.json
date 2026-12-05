@@ -1,0 +1,20 @@
+{
+  "id": "spell.freeze-time",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Freeze Time",
+  "description": "You halt time for everyone but yourself, so you can act many times in what looks to others like no time at all. Right after casting, you get up to 9 actions, taken as 3 sets of up to 3 actions. After each set, 1 round passes, but only for you, for effects aimed at or affecting you, and for effects you create during the pause. Every other creature and object is immune to your attacks, and you cannot target or affect them. When you finish, time resumes for the world. An effect you made that lasts longer than the pause, such as wall of fire, immediately affects others again, but it does not repeat anything that happens only when you first Cast the Spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "needsEngineSupport": true
+}

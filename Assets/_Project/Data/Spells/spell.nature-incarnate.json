@@ -1,0 +1,22 @@
+{
+  "id": "spell.nature-incarnate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nature Incarnate",
+  "description": "Primal power from the whole world fills you, and you become an incarnation of nature: a green man or a kaiju. A green man is Medium and gains the plant trait; a kaiju is Gargantuan (a 30-foot-by-30-foot space) and gains the beast trait. You can Dismiss the spell. In either form you gain AC equal to 25 + your level; no armor check penalty and no Speed reduction from armor; 30 temporary Hit Points; darkvision; and attacks specific to the form, and you can Strike with nothing else. You are trained with them; the modifier is +34 and the damage is as listed. These attacks are Strength-based (for enfeebled and similar purposes), though you may use your unarmed attack modifier if it is higher. Your Athletics modifier is +36, or your own if that is higher. Green man: Speed 40 feet, climb Speed 40 feet. Melee vines (reach 30 feet, versatile piercing), 6d8+12 bludgeoning. Ranged thorns (range 100 feet), 6d6+6 piercing. Green Caress is a 60-foot primal aura: any enemy that isn't a plant needs a successful Fortitude save against your spell DC, or it becomes clumsy 1 for 1 round, or clumsy 2 if they critically fail. Kaiju: resistance 5 to physical damage and Speed 50 feet. Melee jaws (reach 30 feet), 6d10+10 piercing. Melee claws (agile, reach 30 feet), 6d8+8 slashing. Melee foot (agile, reach 15 feet), 6d6+10 bludgeoning. Unstoppable: you cannot be immobilized, and neither difficult terrain nor greater difficult terrain slows you. Trample (three actions): travel up to twice your Speed, moving through any square occupied by a creature of Huge size or less; every creature you trample takes damage as from your foot attack, and rolls a basic Reflex save versus your spell DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 10,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

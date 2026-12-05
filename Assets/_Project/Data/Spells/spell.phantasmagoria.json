@@ -1,0 +1,27 @@
+{
+  "id": "spell.phantasmagoria",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phantasmagoria",
+  "description": "You flood the targets' minds with an endless rush of images, like countless dreams and lives crashing together. Each target takes 16d6 mental damage, with the result set by its Will save. Critical success: No effect. Success: Half damage, and no reactions for the target until your next turn begins. Failure: Full damage, and the target is confused until the start of your next turn. Critical failure: Double damage, and the target is confused for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "any number of creatures",
+  "defense": "will",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.gate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gate",
+  "description": "You rip open a rift to another plane, forming a portal that creatures can pass through in either direction. The portal is a vertical circle with a 40-foot radius. It opens at a spot of your choice on the destination plane, as long as you have a clear idea of where that spot is on the plane and what it looks like. A saint or comparably mighty being can block a gate that would lead to or from that being's own realm.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

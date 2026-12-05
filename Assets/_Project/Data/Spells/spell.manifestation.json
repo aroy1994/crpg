@@ -1,0 +1,22 @@
+{
+  "id": "spell.manifestation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Manifestation",
+  "description": "You draw on the deepest secrets of magic and shape them into a power with almost no limit. You duplicate any spell of 9th rank or lower in the tradition you are casting manifestation from, or any spell up to 7th rank from any tradition at all. You are normally limited to spells that are common or that you have access to, though the GM may allow a wider choice.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "needsEngineSupport": true
+}

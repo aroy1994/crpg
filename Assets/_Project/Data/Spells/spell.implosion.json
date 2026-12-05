@@ -1,0 +1,33 @@
+{
+  "id": "spell.implosion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implosion",
+  "description": "You make the target collapse inward, crushing it for 75 damage, with a basic Fortitude save. Each round, the first time you Sustain the spell, you must pick a new target to suffer the same effect. No creature can be targeted twice by one casting, and you can affect only one creature per turn. The spell can't target creatures that are incorporeal, gaseous, liquid, or otherwise without a solid body.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 corporeal creature",
+  "defense": "basic fortitude",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 10."
+    }
+  ],
+  "needsEngineSupport": true
+}

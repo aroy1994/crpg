@@ -1,0 +1,26 @@
+{
+  "id": "spell.detonate-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Detonate Magic",
+  "description": "You force the magic in a target item or spell effect to burst apart violently. Make a counteract attempt against the target. If it succeeds, the released energy explodes for 8d6 force damage, with a basic Reflex save. If you counteracted a magic item, it stops working for 1 week (or is destroyed on a critical success), and the blast spreads as a 5-foot emanation around the item. If you counteracted a spell, the spell ends, and the explosion hits either every creature in that spell's area, or the spell's target plus all creatures within a 5-foot emanation around that target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 magic item or spell effect",
+  "defense": "basic reflex (see text)",
+  "needsEngineSupport": true
+}

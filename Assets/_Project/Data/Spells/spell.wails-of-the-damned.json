@@ -1,0 +1,28 @@
+{
+  "id": "spell.wails-of-the-damned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wails of the Damned",
+  "description": "Your voice becomes the lament of damned souls. Living enemies in the area take 8d10 void damage, based on their Fortitude saves. Critical success: No effect. Success: Full damage. Failure: Full damage, plus drained 1d4. Critical failure: Double damage, plus drained 4.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.death",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 9,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 40
+  },
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

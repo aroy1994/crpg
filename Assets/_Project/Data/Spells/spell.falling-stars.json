@@ -1,0 +1,33 @@
+{
+  "id": "spell.falling-stars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Falling Stars",
+  "description": "You call a barrage of burning stars out of the sky to crash into the ground. Pick a star type: airbursts deal sonic, asteroids fire, comets cold, and plasma electricity. The spell takes on the matching trait. The four stars' 10-foot central bursts can't overlap. Each star first deals 6d10 bludgeoning damage to creatures in the 10-foot burst at its center, then detonates, dealing 14d6 damage of the energy type you picked to everything within its 40-foot burst. A creature caught in several overlapping areas still makes just one basic Reflex save, and each damage type can hurt it only once.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 9,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "other",
+    "text": "4 40-foot bursts"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d10 to the bludgeoning damage and 2d6 to the energy damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

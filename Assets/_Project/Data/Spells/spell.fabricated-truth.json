@@ -1,0 +1,26 @@
+{
+  "id": "spell.fabricated-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fabricated Truth",
+  "description": "Pick one statement for the targets to accept as fact. It can be narrow (a dragon is circling overhead and means to kill me), sweeping (every humanoid is a disguised monster), or abstract (if I do not live more kindly, I will be punished after death). Each target's own experiences shape how it reacts and how its behavior shifts. If the statement alters what the target perceives, it treats that change as a sudden revelation. If a target is already under fabricated truth, your casting tries to counteract the old one, and if that counteract check fails, the target's save result can be no worse than a success. Critical success: The target rejects the statement and knows you tried to deceive it. Success: The target rejects the statement and does not realize you tried to deceive it. Failure: For 1 week, the target accepts the statement as true. Critical failure: The target believes the statement permanently.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 10,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "up to 5 creatures",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

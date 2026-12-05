@@ -1,0 +1,31 @@
+{
+  "id": "spell.overwhelming-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overwhelming Presence",
+  "description": "You wrap yourself in supernatural grandeur, looking like a saint or some equally majestic being, with whatever appearance, regalia and symbols you choose. Each target makes a Will save, and afterward is temporarily immune for 1 minute whatever the result. Paying tribute costs a single action with either the move trait (a bow) or the manipulate trait (offering a token), and an affected target must pay at least once on each of its turns if it can. An affected target is fascinated by you and unable to take hostile actions against you. Critical success: No effect. Success: The target must pay tribute twice. Failure: Six payments are required. Critical failure: Six payments are required, and the target spends every action on tribute, doing nothing else until done.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "rank": 9,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 40
+  },
+  "targets": "any number of creatures",
+  "defense": "will",
+  "duration": "until full tribute is paid",
+  "needsEngineSupport": true
+}

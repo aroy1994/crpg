@@ -1,0 +1,28 @@
+{
+  "id": "spell.revival",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revival",
+  "description": "A burst of healing energy soothes the living and briefly rouses the recently dead. Every living target regains 10d8+40 Hit Points. Each dead target returns to life temporarily, following the same effects and limits that raise dead has. A raised creature has no normal Hit Points, only temporary ones equal to the healing the living received; they cannot get Hit Points back or gain more temporary ones from other sources, and at the spell's end those temporary Hit Points vanish and the creature dies. Anyone slain by disintegrate or a death effect stays dead, and undead are unaffected.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 10,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "dead creatures and living creatures of your choice within range",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

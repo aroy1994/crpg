@@ -1,0 +1,31 @@
+{
+  "id": "spell.unfathomable-song",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfathomable Song",
+  "description": "Snatches of a strange, unnatural melody fill the air and seize the mind. Every target makes a Will save as you cast, and makes another the first time you Sustain the spell in each round. A creature makes only one save against the song per round, and the targets must stay the same each time you Sustain. Critical success: No effect now or in later rounds, and the target is temporarily immune for 1 minute. Success: No effect this round, but later rounds can still affect it. Failure: Roll 1d4 on the table below. Critical failure: Roll 1d4+1 on the table. Table results. 1: frightened 2. 2: confused for 1 round. 3: stupefied 4 for 1 round. 4: blinded for 1 round. 5: stunned for 1 round, plus stupefied 1 with no end.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 9,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "up to 5 creatures",
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

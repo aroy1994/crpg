@@ -1,0 +1,28 @@
+{
+  "id": "spell.seize-soul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seize Soul",
+  "description": "Before the target's soul can depart for the afterlife, you trap it in an item. Any item works if it has enough value. For defense, the item has AC 16, along with its usual Hardness and HP. While the soul is held, the target can't be restored to life by any means, not even a wish ritual. Destroying the item (breaking it isn't enough) or counteracting seize soul on it frees the soul. An item holds only one soul, and trying to put in a second wastes the spell. You can also cast seize soul a second time on an item that already holds a soul, which destroys the item and then either frees the soul or moves it to another item, as you choose. The second casting does nothing if the item is an artifact, or if the soul inside came from a creature of 19th level or higher.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.unholy"
+  ],
+  "rank": 9,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "requirements": "An item worth at least 100 gp times the target's level.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature that died within the last minute",
+  "duration": "unlimited",
+  "needsEngineSupport": true
+}

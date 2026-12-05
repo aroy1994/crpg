@@ -1,0 +1,34 @@
+{
+  "id": "spell.cataclysm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cataclysm",
+  "description": "You pull a sliver from several world-ending disasters and fuse them into one devastating blast. When working out damage, reduce every resistance held by creatures in the area by 10. Each creature makes a single basic Reflex save that covers every damage type below. Acid rain deals 3d10 acid damage. An earthquake deals 3d10 bludgeoning damage to creatures on the ground. Freezing wind deals 3d10 cold damage. Lightning deals 3d10 electricity damage. Violent gales deal 3d10 bludgeoning damage to flying creatures. A sudden tidal wave deals 3d10 bludgeoning damage, doubled against swimming creatures. A raging firestorm deals 3d10 fire damage.",
+  "traits": [
+    "trait.acid",
+    "trait.air",
+    "trait.cold",
+    "trait.concentrate",
+    "trait.earth",
+    "trait.electricity",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 10,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "1,000 feet",
+  "rangeFeet": 1000,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 60
+  },
+  "defense": "basic reflex",
+  "needsEngineSupport": true
+}
