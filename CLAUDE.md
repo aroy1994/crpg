@@ -8,6 +8,7 @@ An isometric, turn-based party RPG built on **Pathfinder 2e (Remaster)** rules, 
 System specs for build tasks are copied into `docs/systems/` in this repo; read the one a task points to. The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. When a task needs design detail that isn't in this file, **ask the owner to paste the relevant doc section** rather than guessing.
 
 ## Key design facts (summary)
+- **Visuals: full 3D world, isometric camera at a fixed angle** (pans and zooms, no rotation), like Owlcat's Pathfinder games.
 - Party of up to 4: a custom main character plus companions.
 - Combat: turn-based, initiative, PF2e 3-action economy, multiple attack penalty, degrees of success. **Free movement measured in feet, no grid.**
 - Levels 1–20 and every PF2e class and ancestry are supported by the engine. First release: levels 1–3; player classes Fighter, Rogue, Cleric, Sorcerer (plus Wizard for a companion); ancestries Human, Dwarf, Elf, Halfling.

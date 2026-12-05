@@ -57,9 +57,9 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 ## Phase 5: Milestones (the playable game)
 
 ### M1 Movement on a test map
-- **Covers:** an isometric camera (pan, rotate in 90° steps or free, zoom), click-to-move with pathfinding on a simple test map, party of up to 4 following the leader, selecting characters.
+- **Covers:** a 3D isometric camera at a **fixed angle** (pan and zoom, no rotation; Owlcat Pathfinder style), click-to-move with pathfinding on a simple test map, party of up to 4 following the leader, selecting characters.
 - **Depends on:** 4-1. (Can start in parallel with 4-3 onward.)
-- **Decide first:** camera rotation style; Unity NavMesh vs another pathfinding approach; placeholder art from the Asset Store.
+- **Decide first:** camera angle and zoom range; Unity NavMesh vs another pathfinding approach; placeholder art from the Asset Store.
 
 ### M2 One turn-based fight
 - **Covers:** start combat, roll initiative, turn order UI, 3-action bar, movement measured in feet with a range preview, Strike with attack roll breakdown, enemy turns with basic AI, end of combat.
