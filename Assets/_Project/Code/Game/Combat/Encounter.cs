@@ -74,6 +74,12 @@ namespace Crpg.Game.Combat
 
         public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.Side == combatant.Side);
 
+        /// <summary>Puts a timed effect on a combatant (see <see cref="CombatEffect"/>).</summary>
+        public void AddEffect(Combatant owner, CombatEffect effect)
+        {
+            owner.Effects.Add(effect);
+        }
+
         /// <summary>
         /// Lets every combatant with a matching reaction answer a trigger (one reaction each per round, skipping ones
         /// the player switched off), in initiative order. Stops once the triggering creature is out of the fight.
@@ -172,6 +178,7 @@ namespace Crpg.Game.Combat
             }
 
             var report = actor.Creature.EndTurn(Roller);
+            CombatEffects.Tick(Combatants, actor, atStart: false);
             foreach (var tick in report.PersistentDamage)
             {
                 Log.Add($"{actor.Name} takes {tick.DamageTaken} persistent {tick.DamageType} damage.");
@@ -246,6 +253,7 @@ namespace Crpg.Game.Combat
 
         private void BeginTurn(Combatant actor)
         {
+            CombatEffects.Tick(Combatants, actor, atStart: true);
             actor.ShieldRaised = false;
             actor.UsedFlourish = false;
             var dyingBefore = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);

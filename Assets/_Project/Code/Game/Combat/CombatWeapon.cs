@@ -11,8 +11,9 @@ namespace Crpg.Game.Combat
         public const string DeadlyTraitPrefix = "trait.deadly-d";
         public const int DefaultReachFeet = 5;
 
-        public CombatWeapon(string id, WeaponProfile profile, int? rangeIncrementFeet, int reload = 0, int deadlyDieSides = 0, int reachFeet = DefaultReachFeet)
+        public CombatWeapon(string id, WeaponProfile profile, int? rangeIncrementFeet, int reload = 0, int deadlyDieSides = 0, int reachFeet = DefaultReachFeet, int hands = 1)
         {
+            Hands = hands;
             Id = id;
             Profile = profile;
             RangeIncrementFeet = rangeIncrementFeet;
@@ -22,6 +23,9 @@ namespace Crpg.Game.Combat
         }
 
         public string Id { get; }
+
+        /// <summary>Hands needed to wield it (1 or 2).</summary>
+        public int Hands { get; }
 
         public string Name => Profile.Name;
 
@@ -54,7 +58,7 @@ namespace Crpg.Game.Combat
 
         public static CombatWeapon From(WeaponData data)
         {
-            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits));
+            return new CombatWeapon(data.Id, data.ToWeaponProfile(), data.RangeFeet, data.Reload ?? 0, DeadlySides(data.Traits), hands: data.Hands);
         }
 
         public static CombatWeapon From(StrikeData strike)

@@ -37,9 +37,15 @@ namespace Crpg.Game.Combat
         /// A target is within reach when its center is no farther than the reach plus half a space. On a grid that's
         /// exactly the adjacent squares (straight 5 ft, diagonal ~7.1 ft) for 5-ft reach, and not a square farther.
         /// </summary>
-        public static bool InReach(Combatant attacker, Combatant target, CombatWeapon weapon)
+        public static bool InReach(Combatant attacker, Combatant target, CombatWeapon weapon, float extraReachFeet = 0f)
         {
-            return weapon != null && !weapon.IsRanged && Distance(attacker, target) <= weapon.ReachFeet + HalfSpace + ToleranceFeet;
+            return weapon != null && !weapon.IsRanged && InReach(attacker, target, weapon.ReachFeet + extraReachFeet);
+        }
+
+        /// <summary>Within this reach in feet (a free hand reaches 5 feet).</summary>
+        public static bool InReach(Combatant attacker, Combatant target, float reachFeet)
+        {
+            return Distance(attacker, target) <= reachFeet + HalfSpace + ToleranceFeet;
         }
 
         /// <summary>

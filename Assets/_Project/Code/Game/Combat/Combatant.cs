@@ -66,6 +66,26 @@ namespace Crpg.Game.Combat
         /// <summary>Reactions the player has switched off for this character (by reaction ID).</summary>
         public ISet<string> DisabledReactions { get; set; } = new HashSet<string>();
 
+        /// <summary>Short-lived effects on this combatant (off-guard to someone, a parry bonus...).</summary>
+        public List<CombatEffect> Effects { get; } = new List<CombatEffect>();
+
+        /// <summary>The stance this combatant is in (a feat ID such as Point Blank Stance), or null. Lasts the fight.</summary>
+        public string Stance { get; set; }
+
+        /// <summary>
+        /// IDs of the weapons in hand; the others are carried (there's no draw action yet, so they can still Strike).
+        /// Null when unknown (monsters): hand requirements are then taken as met.
+        /// </summary>
+        public IList<string> HeldWeaponIds { get; set; }
+
+        /// <summary>Weapons in hand (all of them when that's unknown).</summary>
+        public IEnumerable<CombatWeapon> HeldWeapons => HeldWeaponIds == null ? Weapons : Weapons.Where(w => HeldWeaponIds.Contains(w.Id));
+
+        /// <summary>Hands taken by held weapons and a shield (a shield counts as held whenever there is one).</summary>
+        public int HandsInUse => HeldWeaponIds == null ? 0 : HeldWeapons.Sum(w => w.Hands) + (Shield != null ? 1 : 0);
+
+        public bool HasFreeHand => HandsInUse < 2;
+
         /// <summary>Combatants whose Demoralize this one has already faced (it's immune to them for the fight).</summary>
         public ISet<string> DemoralizedBy { get; } = new HashSet<string>();
 
@@ -116,6 +136,8 @@ namespace Crpg.Game.Combat
             UsedFlourish = false;
             InitiativeRoll = null;
             DemoralizedBy.Clear();
+            Effects.Clear();
+            Stance = null;
             foreach (var weapon in Weapons)
             {
                 weapon.Loaded = true;

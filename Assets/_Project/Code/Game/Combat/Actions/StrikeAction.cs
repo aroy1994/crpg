@@ -15,8 +15,9 @@ namespace Crpg.Game.Combat.Actions
     /// <summary>The numbers for a Strike before the die is rolled (used by the Strike itself, the hover preview and the AI).</summary>
     public sealed class StrikePreview
     {
-        public StrikePreview(StatisticValue attack, StatisticValue armorClass, bool flanked, CoverLevel cover, int rangeIncrement)
+        public StrikePreview(StatisticValue attack, StatisticValue armorClass, bool flanked, CoverLevel cover, int rangeIncrement, bool offGuard = false)
         {
+            OffGuard = offGuard || flanked;
             Attack = attack;
             ArmorClass = armorClass;
             Flanked = flanked;
@@ -29,6 +30,9 @@ namespace Crpg.Game.Combat.Actions
         public StatisticValue ArmorClass { get; }
 
         public bool Flanked { get; }
+
+        /// <summary>The target is off-guard to this attack (flanked, Feinted...), which lets sneak attack in.</summary>
+        public bool OffGuard { get; }
 
         public CoverLevel Cover { get; }
 
@@ -84,6 +88,10 @@ namespace Crpg.Game.Combat.Actions
     public class StrikeAction : ICombatAction
     {
         public const string FlankedSource = "off-guard (flanked)";
+        public const string VolleyTraitPrefix = "trait.volley-";
+        public const string PointBlankStanceFeatId = "feat.point-blank-stance";
+        public const string UnbalancingBlowFeatId = "feat.unbalancing-blow";
+        public const string BrutalBeatingFeatId = "feat.brutal-beating";
 
         public StrikeAction(CombatWeapon weapon)
         {
@@ -108,6 +116,23 @@ namespace Crpg.Game.Combat.Actions
 
         /// <summary>False for Strikes outside the turn's attack sequence (Reactive Strike).</summary>
         protected virtual bool UsesMultipleAttackPenalty => true;
+
+        /// <summary>Extra reach for this Strike (Lunge).</summary>
+        protected virtual float ReachBonusFeet => 0f;
+
+        /// <summary>Whether this result adds to the multiple attack penalty (Exacting Strike's failure doesn't).</summary>
+        protected virtual bool CountsTowardPenalty(DegreeOfSuccess degree) => true;
+
+        /// <summary>Extra attack modifiers (Double Slice's −2 on a non-agile second weapon).</summary>
+        protected virtual IEnumerable<Modifier> ExtraAttackModifiers(Combatant actor, Combatant target) => Enumerable.Empty<Modifier>();
+
+        /// <summary>Extra AC modifiers (Twin Feint's second attack: off-guard).</summary>
+        protected virtual IEnumerable<Modifier> ExtraArmorClassModifiers(Combatant actor, Combatant target) => Enumerable.Empty<Modifier>();
+
+        /// <summary>Hook for variants with an effect after the Strike resolves (Intimidating Strike, Snagging Strike).</summary>
+        protected virtual void AfterStrike(Encounter encounter, Combatant actor, Combatant foe, StrikeResult result)
+        {
+        }
 
         /// <summary>Hook for variants that set state when used (a flourish).</summary>
         protected virtual void OnUse(Combatant actor)
@@ -144,7 +169,7 @@ namespace Crpg.Game.Combat.Actions
                     return "Out of range.";
                 }
             }
-            else if (!CombatGeometry.InReach(actor, foe, Weapon))
+            else if (!CombatGeometry.InReach(actor, foe, Weapon, ReachBonusFeet))
             {
                 return "Not in reach.";
             }
@@ -159,6 +184,14 @@ namespace Crpg.Game.Combat.Actions
             if (penalty != null)
             {
                 attackModifiers.Add(penalty);
+            }
+
+            attackModifiers.AddRange(ExtraAttackModifiers(actor, target));
+            attackModifiers.AddRange(CombatEffects.AttackModifiers(actor, target));
+            var volley = VolleyFeet(Weapon);
+            if (volley > 0 && actor.Stance != PointBlankStanceFeatId && CombatGeometry.Distance(actor, target) <= volley + CombatGeometry.ToleranceFeet)
+            {
+                attackModifiers.Add(new Modifier($"volley {volley} ft", -2, ModifierType.Untyped));
             }
 
             var increment = CombatGeometry.RangeIncrement(CombatGeometry.Distance(actor, target), Weapon);
@@ -187,8 +220,26 @@ namespace Crpg.Game.Combat.Actions
             }
 
             acModifiers.AddRange(extraArmorClass ?? Enumerable.Empty<Modifier>());
+            acModifiers.AddRange(ExtraArmorClassModifiers(actor, target));
+            acModifiers.AddRange(CombatEffects.ArmorClassModifiers(target, actor, !Weapon.IsRanged));
+            var offGuard = acModifiers.Any(m => m.Source.StartsWith("off-guard"));
+            return new StrikePreview(actor.Creature.AttackRoll(Weapon.Profile, attackModifiers), target.Creature.ArmorClass(acModifiers), flanked, cover, increment, offGuard);
+        }
 
-            return new StrikePreview(actor.Creature.AttackRoll(Weapon.Profile, attackModifiers), target.Creature.ArmorClass(acModifiers), flanked, cover, increment);
+        /// <summary>The volley distance in feet (longbows: attacks this close take −2), or 0.</summary>
+        public static int VolleyFeet(CombatWeapon weapon)
+        {
+            var trait = weapon.Profile.Traits?.FirstOrDefault(t => t.StartsWith(VolleyTraitPrefix));
+            return trait != null && int.TryParse(trait.Substring(VolleyTraitPrefix.Length), out var feet) ? feet : 0;
+        }
+
+        /// <summary>Point Blank Stance: +2 circumstance damage with a non-volley ranged weapon in its first range increment.</summary>
+        private IEnumerable<Modifier> DamageModifiers(Combatant actor, StrikePreview preview)
+        {
+            if (actor.Stance == PointBlankStanceFeatId && Weapon.IsRanged && VolleyFeet(Weapon) == 0 && preview.RangeIncrement <= 1)
+            {
+                yield return new Modifier("Point Blank Stance", 2, ModifierType.Circumstance);
+            }
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
@@ -224,7 +275,8 @@ namespace Crpg.Game.Combat.Actions
                 }
             }
 
-            if (UsesMultipleAttackPenalty)
+            CombatEffects.UseUpAfterAttack(actor, foe, !Weapon.IsRanged);
+            if (UsesMultipleAttackPenalty && CountsTowardPenalty(check.Degree))
             {
                 actor.Creature.Turn.RecordAttack(CountsAsAttacks);
             }
@@ -243,7 +295,7 @@ namespace Crpg.Game.Combat.Actions
             if (check.Degree.IsSuccess())
             {
                 var critical = check.Degree == DegreeOfSuccess.CriticalSuccess;
-                var offGuard = preview.Flanked || foe.Creature.Conditions.IsAffectedBy(ConditionCatalog.OffGuard);
+                var offGuard = preview.OffGuard || foe.Creature.Conditions.IsAffectedBy(ConditionCatalog.OffGuard);
                 var parts = new List<DamagePart>();
                 var extraDice = ExtraWeaponDice(actor);
                 if (extraDice > 0)
@@ -257,7 +309,7 @@ namespace Crpg.Game.Combat.Actions
                     details.Add($"Sneak attack: +{actor.PrecisionDiceVsOffGuard} precision (target is off-guard).");
                 }
 
-                damage = actor.Creature.WeaponDamage(Weapon.Profile, null, parts).Roll(encounter.Roller, critical);
+                damage = actor.Creature.WeaponDamage(Weapon.Profile, DamageModifiers(actor, preview).ToList(), parts).Roll(encounter.Roller, critical);
                 if (critical && Weapon.DeadlyDieSides > 0)
                 {
                     deadly = new DiceExpression(1, Weapon.DeadlyDieSides).Roll(encounter.Roller).Total;
@@ -290,12 +342,38 @@ namespace Crpg.Game.Combat.Actions
             var summary = Summarize(actor, foe, result);
             encounter.Log.Add(summary, details.ToArray());
             encounter.Log.Float(foe, FloatingFor(result), KindFor(result));
+            CriticalFeats(encounter, actor, foe, result);
+            AfterStrike(encounter, actor, foe, result);
             if (downedFoe)
             {
                 encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.ReducedFoeToZero, actor, foe));
             }
 
             return new ActionOutcome(summary, strike: result);
+        }
+
+        /// <summary>
+        /// Rogue racket feats on a critical hit that deals damage: Unbalancing Blow (off-guard to your attacks until the
+        /// end of your next turn) and Brutal Beating (frightened 1).
+        /// </summary>
+        private static void CriticalFeats(Encounter encounter, Combatant actor, Combatant foe, StrikeResult result)
+        {
+            if (result.Degree != DegreeOfSuccess.CriticalSuccess || result.Taken == null || result.Taken.Amount <= 0 || foe.IsRemoved)
+            {
+                return;
+            }
+
+            if (actor.Feats.Contains(UnbalancingBlowFeatId))
+            {
+                encounter.AddEffect(foe, new CombatEffect("Unbalancing Blow", CombatEffectKind.OffGuardToSource, actor).UntilEndOfTurn(encounter, actor, next: true));
+                encounter.Log.Add($"{foe.Name} is off-guard to {actor.Name}'s attacks (Unbalancing Blow).");
+            }
+
+            if (actor.Feats.Contains(BrutalBeatingFeatId))
+            {
+                DemoralizeAction.Frighten(foe, 1);
+                encounter.Log.Add($"{foe.Name} is frightened (Brutal Beating).");
+            }
         }
 
         private string Summarize(Combatant actor, Combatant foe, StrikeResult result)

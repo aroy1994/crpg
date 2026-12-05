@@ -36,6 +36,8 @@ namespace Crpg.Game.Party
         public void JoinFight(Combatant combatant)
         {
             combatant.DisabledReactions = DisabledReactions;
+            combatant.HeldWeaponIds = new[] { Inventory.Equipment.MainHand, Inventory.Equipment.OffHand }
+                .Where(i => i?.Item is WeaponData).Select(i => i.ItemId).ToList();
             var shield = EquippedShield(combatant);
             if (shield != null)
             {

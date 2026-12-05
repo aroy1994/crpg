@@ -10,6 +10,13 @@ namespace Crpg.Game.Combat.Actions
         public static readonly StepAction Step = new StepAction();
         public static readonly RaiseShieldAction RaiseShield = new RaiseShieldAction();
         public static readonly DemoralizeAction Demoralize = new DemoralizeAction();
+        public static readonly FeintAction Feint = new FeintAction();
+        public static readonly FeintAction OverextendingFeint = new FeintAction(overextending: true);
+        public static readonly SuddenChargeAction SuddenCharge = new SuddenChargeAction();
+        public static readonly DuelingParryAction DuelingParry = new DuelingParryAction();
+        public static readonly PointBlankStanceAction PointBlankStance = new PointBlankStanceAction();
+        public static readonly DualStrikeAction DoubleSlice = new DualStrikeAction(twinFeint: false);
+        public static readonly DualStrikeAction TwinFeint = new DualStrikeAction(twinFeint: true);
         public static readonly TakeCoverAction TakeCover = new TakeCoverAction();
         public static readonly AdministerFirstAidAction FirstAid = new AdministerFirstAidAction();
 
@@ -18,15 +25,40 @@ namespace Crpg.Game.Combat.Actions
             return combatant.Weapons.Select(w => new StrikeAction(w)).ToList();
         }
 
+        /// <summary>Actions granted by feats (each needs its feat; Strike variants use the main melee weapon).</summary>
+        private static IEnumerable<ICombatAction> FeatActionsFor(Combatant combatant)
+        {
+            bool Has(string featId) => combatant.Feats.Contains(featId);
+            var melee = combatant.MeleeWeapon;
+            if (melee != null)
+            {
+                if (Has(ViciousSwingAction.FeatId)) yield return new ViciousSwingAction(melee);
+                if (Has(SuddenChargeAction.FeatId)) yield return SuddenCharge;
+                if (Has(IntimidatingStrikeAction.FeatId)) yield return new IntimidatingStrikeAction(melee);
+                if (Has(LungeAction.FeatId)) yield return new LungeAction(melee);
+                if (Has(SnaggingStrikeAction.FeatId)) yield return new SnaggingStrikeAction(melee);
+            }
+
+            if (Has(ExactingStrikeAction.FeatId))
+            {
+                foreach (var weapon in new[] { melee, combatant.RangedWeapon }.Where(w => w != null))
+                {
+                    yield return new ExactingStrikeAction(weapon);
+                }
+            }
+
+            if (Has(DualStrikeAction.DoubleSliceFeatId)) yield return DoubleSlice;
+            if (Has(DualStrikeAction.TwinFeintFeatId)) yield return TwinFeint;
+            if (Has(DuelingParryAction.FeatId)) yield return DuelingParry;
+            if (Has(StrikeAction.PointBlankStanceFeatId) && combatant.RangedWeapon != null) yield return PointBlankStance;
+        }
+
         /// <summary>Everything to show on the action bar, in a sensible order.</summary>
         public static IReadOnlyList<ICombatAction> For(Combatant combatant)
         {
             var actions = new List<ICombatAction> { Stride, Step };
             actions.AddRange(StrikesFor(combatant));
-            if (combatant.Feats.Contains(ViciousSwingAction.FeatId) && combatant.MeleeWeapon != null)
-            {
-                actions.Add(new ViciousSwingAction(combatant.MeleeWeapon));
-            }
+            actions.AddRange(FeatActionsFor(combatant));
 
             if (combatant.ShieldBonus > 0)
             {
@@ -35,6 +67,11 @@ namespace Crpg.Game.Combat.Actions
 
             actions.Add(TakeCover);
             actions.Add(Demoralize);
+            actions.Add(Feint);
+            if (combatant.Feats.Contains(FeintAction.OverextendingFeintFeatId))
+            {
+                actions.Add(OverextendingFeint);
+            }
             if (combatant.HasHealersToolkit)
             {
                 actions.Add(FirstAid);

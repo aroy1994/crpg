@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
 using Crpg.Rules.Creatures;
@@ -18,6 +19,7 @@ namespace Crpg.Game.Combat
                 HasHealersToolkit = built.HasGear(HealersToolkitId),
                 PrecisionDiceVsOffGuard = SneakAttackDice(built.Character, registry),
             };
+            combatant.HeldWeaponIds = DefaultHeld(combatant);
 
             foreach (var feat in built.Feats)
             {
@@ -30,6 +32,29 @@ namespace Crpg.Game.Combat
             }
 
             return combatant;
+        }
+
+        /// <summary>
+        /// Without an inventory to ask (a bare build), the first weapon is in hand, and a second one-handed melee weapon
+        /// goes in the other hand when the first is one-handed melee too and there's no shield.
+        /// </summary>
+        private static IList<string> DefaultHeld(Combatant combatant)
+        {
+            var held = new List<string>();
+            var first = combatant.Weapons.FirstOrDefault();
+            if (first == null)
+            {
+                return held;
+            }
+
+            held.Add(first.Id);
+            var second = combatant.Weapons.Skip(1).FirstOrDefault();
+            if (combatant.Shield == null && first.Hands == 1 && !first.IsRanged && second != null && second.Hands == 1 && !second.IsRanged)
+            {
+                held.Add(second.Id);
+            }
+
+            return held;
         }
 
         public static Combatant FromCreature(CreatureData data, string id, int order)
