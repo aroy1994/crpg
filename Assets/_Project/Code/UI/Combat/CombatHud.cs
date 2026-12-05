@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Crpg.Game.Combat;
 using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Spells;
+using Crpg.Game.Spells;
 using Crpg.Rules.Conditions;
 using Crpg.Unity.Combat;
 using UnityEngine;
@@ -24,6 +26,12 @@ namespace Crpg.UI.Combat
         private readonly HashSet<CombatLogEntry> _expanded = new HashSet<CombatLogEntry>();
         private readonly Dictionary<Combatant, IReadOnlyList<ICombatAction>> _actions = new Dictionary<Combatant, IReadOnlyList<ICombatAction>>();
         private bool _logOpen = true;
+        private bool _spellsOpen;
+        private Vector2 _spellScroll;
+        private string _spellTip;
+        private int _spellListFrame = -1;
+        private Combatant _spellListOwner;
+        private IReadOnlyList<CastSpellAction> _spellList = new List<CastSpellAction>();
         private CombatLogEntry _autoExpanded;
         private bool _bannerDismissed;
         private Vector2 _logScroll;
@@ -61,6 +69,7 @@ namespace Crpg.UI.Combat
         private void OnCombatStarted()
         {
             _bannerDismissed = false;
+            _spellsOpen = false;
             _actions.Clear();
             _expanded.Clear();
             _autoExpanded = null;
@@ -98,6 +107,7 @@ namespace Crpg.UI.Combat
             {
                 DrawTurnOrder(encounter);
                 DrawActionBar(encounter);
+                DrawSpellList(encounter);
                 DrawHoverText();
             }
 
@@ -161,13 +171,18 @@ namespace Crpg.UI.Combat
 
             var x = area.x + 8f;
             var y = area.y + 34f;
+            var hasSpells = actor.Caster != null && SpellsFor(actor).Count > 0;
+            if (!hasSpells)
+            {
+                _spellsOpen = false;
+            }
             foreach (var action in actions)
             {
                 var cost = action.Cost(encounter, actor, ActionTarget.None);
                 var label = $"{action.Name}\n{CombatController.Pips(cost)}";
                 var usable = cost <= turn.ActionsRemaining && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
                 var width = Mathf.Max(78f, _small.CalcSize(new GUIContent(action.Name)).x + 16f);
-                if (x + width > area.xMax - 96f)
+                if (x + width > area.xMax - (hasSpells ? 180f : 96f))
                 {
                     break;
                 }
@@ -183,10 +198,221 @@ namespace Crpg.UI.Combat
                 x += width + 4f;
             }
 
+            if (hasSpells)
+            {
+                var castingNow = controller.PendingAction is CastSpellAction;
+                if (GUI.Toggle(new Rect(area.xMax - 176f, y, 80f, 52f), _spellsOpen || castingNow, $"Spells\n{FocusText(actor)}", GUI.skin.button) != (_spellsOpen || castingNow))
+                {
+                    _spellsOpen = !(_spellsOpen || castingNow);
+                    if (castingNow)
+                    {
+                        controller.CancelPendingAction();
+                    }
+                }
+            }
+
             if (GUI.Button(new Rect(area.xMax - 92f, y, 84f, 52f), "End Turn\n(Space)"))
             {
                 controller.EndPlayerTurn();
             }
+        }
+
+        private static string FocusText(Combatant actor)
+        {
+            var focus = actor.Caster.Focus;
+            return focus != null && focus.Max > 0 ? $"<size=10>Focus {focus.Current}/{focus.Max}</size>" : string.Empty;
+        }
+
+        // ---- Spell list ----
+
+        /// <summary>Rebuilt once a frame so spent slots and Focus Points show at once.</summary>
+        private IReadOnlyList<CastSpellAction> SpellsFor(Combatant actor)
+        {
+            if (_spellListFrame != Time.frameCount || _spellListOwner != actor)
+            {
+                _spellList = CastSpellAction.For(actor);
+                _spellListFrame = Time.frameCount;
+                _spellListOwner = actor;
+            }
+
+            return _spellList;
+        }
+
+        private void DrawSpellList(Encounter encounter)
+        {
+            var actor = encounter.Active;
+            if (!_spellsOpen || actor == null || !controller.IsPlayerTurn || actor.Caster == null)
+            {
+                return;
+            }
+
+            var spells = SpellsFor(actor);
+            var groups = spells.GroupBy(GroupName).ToList();
+            const float rowHeight = 24f;
+            var contentHeight = groups.Sum(g => 22f + (g.Count() * (rowHeight + 2f))) + 6f;
+            var width = 520f;
+            var height = Mathf.Min(contentHeight + 40f, Screen.height * 0.5f);
+            var area = Panel(new Rect((Screen.width - 760f) / 2f, Screen.height - 104f - height, width, height));
+            DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.95f));
+            GUI.Box(area, GUIContent.none);
+            GUI.Label(new Rect(area.x + 10f, area.y + 6f, width - 20f, 22f), $"<b>Spells</b>    {SlotSummary(actor.Caster)}    <color=#c8d2e6>Spell DC {actor.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.SpellDc).Dc}</color>", _small);
+            _spellTip = null;
+            var inner = new Rect(area.x + 4f, area.y + 32f, width - 8f, height - 36f);
+            _spellScroll = GUI.BeginScrollView(inner, _spellScroll, new Rect(0f, 0f, inner.width - 20f, contentHeight));
+            var y = 0f;
+            var turn = actor.Creature.Turn;
+            foreach (var group in groups)
+            {
+                GUI.Label(new Rect(6f, y, inner.width - 30f, 20f), $"<color=#ffd77a><b>{group.Key}</b></color>", _small);
+                y += 22f;
+                foreach (var spell in group)
+                {
+                    var row = new Rect(6f, y, inner.width - 32f, rowHeight);
+                    var why = spell.WhyNot(encounter, actor, ActionTarget.None);
+                    var blocked = !spell.IsSupported || !spell.Option.Usable;
+                    var usable = !blocked && spell.Actions <= turn.ActionsRemaining && (spell.TargetKind != ActionTargetKind.None || why == null);
+                    GUI.enabled = usable;
+                    var selected = controller.PendingAction is CastSpellAction pending && pending.Id == spell.Id;
+                    var label = $"{CombatController.Pips(spell.Actions)}  {spell.Spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=11>{Describe(spell)}</size></color>";
+                    if (GUI.Toggle(row, selected, label, Left()) != selected)
+                    {
+                        if (selected)
+                        {
+                            controller.CancelPendingAction();
+                        }
+                        else
+                        {
+                            controller.ChooseAction(spell);
+                            _spellsOpen = spell.TargetKind != ActionTargetKind.None && controller.PendingAction != null;
+                        }
+                    }
+
+                    GUI.enabled = true;
+                    if (row.Contains(Event.current.mousePosition))
+                    {
+                        _spellTip = !spell.IsSupported ? $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md)." : blocked ? why : Tip(spell);
+                    }
+
+                    y += rowHeight + 2f;
+                }
+            }
+
+            GUI.EndScrollView();
+            if (!string.IsNullOrEmpty(_spellTip))
+            {
+                var size = _small.CalcSize(new GUIContent(_spellTip));
+                var tipWidth = Mathf.Min(size.x + 14f, 360f);
+                var tipHeight = _small.CalcHeight(new GUIContent(_spellTip), tipWidth - 14f) + 8f;
+                var tip = new Rect(area.xMax + 6f, area.y, tipWidth, tipHeight);
+                DrawRect(tip, new Color(0.05f, 0.05f, 0.07f, 0.95f));
+                GUI.Label(new Rect(tip.x + 7f, tip.y + 4f, tipWidth - 14f, tipHeight), _spellTip, _small);
+            }
+        }
+
+        private GUIStyle _left;
+
+        private GUIStyle Left()
+        {
+            if (_left == null)
+            {
+                _left = new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft, richText = true, fontSize = 12, padding = new RectOffset(8, 8, 2, 2) };
+            }
+
+            return _left;
+        }
+
+        private static string GroupName(CastSpellAction spell)
+        {
+            switch (spell.Option.Kind)
+            {
+                case SpellSourceKind.Cantrip: return "Cantrips (at will)";
+                case SpellSourceKind.Focus: return "Focus spells (1 Focus Point)";
+                default: return $"Rank {spell.Option.Rank}";
+            }
+        }
+
+        private static string SlotSummary(Spellcaster caster)
+        {
+            if (caster.Slots != null)
+            {
+                return string.Join("  ", Enumerable.Range(1, caster.HighestRank).Where(r => caster.Slots.Total(r) > 0).Select(r => $"R{r} {caster.Slots.Remaining(r)}/{caster.Slots.Total(r)}"));
+            }
+
+            if (caster.Prepared != null)
+            {
+                var ready = caster.Prepared.Slots.Count(s => s.IsReady);
+                return $"{ready}/{caster.Prepared.Slots.Count} prepared slots ready";
+            }
+
+            return string.Empty;
+        }
+
+        private static string Heightened(CastSpellAction spell) => spell.Option.IsHeightened ? $" <size=10>(heightened to {spell.Option.Rank})</size>" : string.Empty;
+
+        private static string Describe(CastSpellAction spell)
+        {
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(spell.Option.Label))
+            {
+                parts.Add(spell.Option.Label);
+            }
+
+            if (spell.Option.Kind == SpellSourceKind.PreparedSlot && !spell.Option.Usable)
+            {
+                parts.Add("spent");
+            }
+
+            var numbers = spell.Numbers;
+            if (numbers.Area != null && numbers.Area.SizeFeet > 0)
+            {
+                parts.Add($"{numbers.Area.SizeFeet}-ft {numbers.Area.Shape}");
+            }
+
+            if (!string.IsNullOrEmpty(numbers.Defense))
+            {
+                parts.Add(numbers.Defense == "ac" ? "attack" : numbers.Defense);
+            }
+
+            if (!spell.IsSupported)
+            {
+                parts.Add("not in combat yet");
+            }
+
+            return string.Join(" · ", parts);
+        }
+
+        private static string Tip(CastSpellAction spell)
+        {
+            var effect = spell.Spell.Effect;
+            var numbers = spell.Numbers;
+            var lines = new List<string> { $"<b>{spell.Spell.Name}</b>  {CombatController.Pips(spell.Actions)}" };
+            var range = SpellResolver.RangeFeet(spell.Spell, numbers);
+            if (range > 0f)
+            {
+                lines.Add(range <= SpellResolver.TouchReachFeet ? "Range: touch" : $"Range: {range} ft");
+            }
+
+            if (numbers.Damage.Count > 0)
+            {
+                lines.Add("Damage: " + string.Join(" + ", numbers.Damage.Select(d => $"{d.Dice} {d.Type}")));
+            }
+
+            if (numbers.Healing != null)
+            {
+                lines.Add($"Healing: {numbers.Healing}{(numbers.HealingBonus > 0 ? " + " + numbers.HealingBonus : string.Empty)}");
+            }
+
+            if (!string.IsNullOrEmpty(spell.Spell.Description))
+            {
+                lines.Add(spell.Spell.Description);
+            }
+
+            if (effect != null && effect.Narrative)
+            {
+                lines.Add("<i>No combat effect.</i>");
+            }
+
+            return string.Join("\n", lines);
         }
 
         private static string MapText(Rules.Actions.TurnState turn)
@@ -198,7 +424,7 @@ namespace Crpg.UI.Combat
 
         private void DrawHoverText()
         {
-            if (string.IsNullOrEmpty(controller.HoverText))
+            if (string.IsNullOrEmpty(controller.HoverText) || (_spellsOpen && !string.IsNullOrEmpty(_spellTip)))
             {
                 return;
             }

@@ -5,6 +5,7 @@ using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Combat;
 using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Spells;
 using Crpg.Game.Combat.Ai;
 using Crpg.Game.Movement;
 using Crpg.Rules.Dice;
@@ -51,6 +52,10 @@ namespace Crpg.Unity.Combat
         private float _nextAiStep;
         private int _aiStepsThisTurn;
         private float _nextTriggerCheck;
+        private LineRenderer _areaLine;
+        private readonly List<CombatantView> _areaHighlighted = new List<CombatantView>();
+        private static readonly Color FoeInArea = new Color(1f, 0.25f, 0.2f);
+        private static readonly Color AllyInArea = new Color(0.3f, 0.6f, 1f);
 
         /// <summary>The current or last fight; null before the first.</summary>
         public Encounter Encounter { get; private set; }
@@ -302,6 +307,7 @@ namespace Crpg.Unity.Combat
 
             if (action.TargetKind == ActionTargetKind.None)
             {
+                ClearAreaPreview();
                 TryPerform(action, ActionTarget.None, out _);
                 PendingAction = null;
                 return;
@@ -378,6 +384,7 @@ namespace Crpg.Unity.Combat
 
             ShowRangeRing(actor);
             HoverText = null;
+            ClearAreaPreview();
             if (mouse == null || viewCamera == null)
             {
                 return;
@@ -403,7 +410,16 @@ namespace Crpg.Unity.Combat
 
             var clickedView = hit.collider.GetComponentInParent<CombatantView>();
             var clicked = mouse.leftButton.wasPressedThisFrame;
-            if (clickedView != null && clickedView.Combatant != null && clickedView.Combatant != actor)
+            if (PendingAction is CastSpellAction aimed && aimed.TargetKind == ActionTargetKind.Ground)
+            {
+                // Area spells aim at the ground; a creature under the mouse just marks the spot.
+                HidePath();
+                AimArea(actor, aimed, clickedView != null && clickedView.Combatant != null ? clickedView.transform.position : hit.point, clicked);
+                return;
+            }
+
+            var targetsSelf = PendingAction != null && PendingAction.TargetKind == ActionTargetKind.Ally;
+            if (clickedView != null && clickedView.Combatant != null && (clickedView.Combatant != actor || targetsSelf))
             {
                 HidePath();
                 HoverCreature(actor, clickedView.Combatant, clicked);
@@ -417,7 +433,11 @@ namespace Crpg.Unity.Combat
         private void HoverCreature(Combatant actor, Combatant target, bool clicked)
         {
             ICombatAction action;
-            if (actor.IsFoeOf(target))
+            if (PendingAction is CastSpellAction spell)
+            {
+                action = spell;
+            }
+            else if (actor.IsFoeOf(target))
             {
                 action = PendingAction is StrikeAction pending ? pending : DefaultStrike(actor, target);
             }
@@ -499,6 +519,130 @@ namespace Crpg.Unity.Combat
                 TryPerform(action, target, out _);
                 PendingAction = null;
             }
+        }
+
+        /// <summary>Shows an area spell's shape where the mouse is, tints who it would catch, and casts it on a click.</summary>
+        private void AimArea(Combatant actor, CastSpellAction spell, Vector3 point, bool clicked)
+        {
+            var aim = ActionTarget.At(Terrain.ToFeet(point));
+            var whyNot = spell.WhyNot(Encounter, actor, aim);
+            var cost = spell.Cost(Encounter, actor, aim);
+            if (whyNot == null && cost > actor.Creature.Turn.ActionsRemaining)
+            {
+                whyNot = "Not enough actions left.";
+            }
+
+            var affected = spell.Preview(Encounter, actor, aim);
+            ShowArea(actor, spell, point, whyNot == null ? new Color(1f, 0.8f, 0.3f) : new Color(0.9f, 0.25f, 0.2f));
+            foreach (var creature in affected)
+            {
+                var view = ViewOf(creature);
+                if (view != null)
+                {
+                    view.SetAreaHighlight(actor.IsFoeOf(creature) ? FoeInArea : AllyInArea);
+                    _areaHighlighted.Add(view);
+                }
+            }
+
+            var foes = affected.Count(actor.IsFoeOf);
+            var allies = affected.Count - foes;
+            HoverText = whyNot != null
+                ? $"{spell.Name}: {whyNot}"
+                : $"{spell.Name} ({Pips(cost)}): {foes} {(foes == 1 ? "enemy" : "enemies")}, {allies} {(allies == 1 ? "ally" : "allies")}{SpellDefenseNote(spell)}";
+            if (clicked && whyNot == null)
+            {
+                ClearAreaPreview();
+                TryPerform(spell, aim, out _);
+                PendingAction = null;
+            }
+        }
+
+        private static string SpellDefenseNote(CastSpellAction spell)
+        {
+            var defense = spell.Numbers.Defense;
+            return string.IsNullOrEmpty(defense) ? string.Empty : $"\n{(defense == "ac" ? "spell attack vs AC" : defense + " save")}";
+        }
+
+        private void ShowArea(Combatant actor, CastSpellAction spell, Vector3 point, Color color)
+        {
+            var area = spell.Numbers.Area;
+            if (area == null || !SpellArea.TryParseShape(area.Shape, out var shape))
+            {
+                return;
+            }
+
+            if (_areaLine == null && pathLine != null)
+            {
+                _areaLine = Instantiate(pathLine, pathLine.transform.parent);
+                _areaLine.name = "Spell Area";
+                _areaLine.loop = true;
+            }
+
+            if (_areaLine == null)
+            {
+                return;
+            }
+
+            var caster = ViewOf(actor).transform.position;
+            var size = Feet.ToUnits(area.SizeFeet);
+            var direction = point - caster;
+            direction.y = 0f;
+            direction = direction.sqrMagnitude < 1e-4f ? Vector3.forward : direction.normalized;
+            var points = new List<Vector3>();
+            switch (shape)
+            {
+                case AreaShape.Burst:
+                case AreaShape.Emanation:
+                    var centre = shape == AreaShape.Burst ? point : caster;
+                    for (var i = 0; i < 64; i++)
+                    {
+                        var angle = i * Mathf.PI * 2f / 64;
+                        points.Add(centre + new Vector3(Mathf.Cos(angle) * size, 0f, Mathf.Sin(angle) * size));
+                    }
+
+                    break;
+                case AreaShape.Cone:
+                    points.Add(caster);
+                    for (var i = 0; i <= 24; i++)
+                    {
+                        var angle = Mathf.Lerp(-SpellArea.ConeHalfAngleDegrees, SpellArea.ConeHalfAngleDegrees, i / 24f);
+                        points.Add(caster + (Quaternion.Euler(0f, angle, 0f) * direction * size));
+                    }
+
+                    break;
+                default:
+                    var side = Vector3.Cross(Vector3.up, direction) * Feet.ToUnits(SpellArea.LineWidthFeet / 2f);
+                    points.Add(caster + side);
+                    points.Add(caster + side + (direction * size));
+                    points.Add(caster - side + (direction * size));
+                    points.Add(caster - side);
+                    break;
+            }
+
+            _areaLine.enabled = true;
+            _areaLine.positionCount = points.Count;
+            for (var i = 0; i < points.Count; i++)
+            {
+                _areaLine.SetPosition(i, new Vector3(points[i].x, caster.y + 0.1f, points[i].z));
+            }
+
+            _areaLine.startColor = color;
+            _areaLine.endColor = color;
+        }
+
+        private void ClearAreaPreview()
+        {
+            if (_areaLine != null)
+            {
+                _areaLine.enabled = false;
+            }
+
+            foreach (var view in _areaHighlighted.Where(v => v != null))
+            {
+                view.SetAreaHighlight(null);
+            }
+
+            _areaHighlighted.Clear();
         }
 
         // ---- Enemy turn ----
@@ -797,6 +941,11 @@ namespace Crpg.Unity.Combat
 
             var view = ViewOf(actor);
             var radius = Feet.ToUnits(actor.Creature.Speed);
+            if (PendingAction is CastSpellAction spell)
+            {
+                // While a spell is chosen the ring shows its range instead of the Stride distance.
+                radius = Feet.ToUnits(Mathf.Max(SpellResolver.RangeFeet(spell.Spell, spell.Numbers), 1f));
+            }
             const int segments = 64;
             rangeRing.enabled = actor.Creature.Turn.ActionsRemaining > 0;
             rangeRing.positionCount = segments + 1;
@@ -836,6 +985,7 @@ namespace Crpg.Unity.Combat
         private void HidePreviews()
         {
             HidePath();
+            ClearAreaPreview();
             HoverText = null;
             if (rangeRing != null)
             {

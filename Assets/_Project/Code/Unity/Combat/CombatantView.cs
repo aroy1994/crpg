@@ -68,6 +68,19 @@ namespace Crpg.Unity.Combat
             _recordedStart = true;
         }
 
+        /// <summary>Tints the creature while a spell's area preview covers it; null puts its own look back.</summary>
+        public void SetAreaHighlight(Color? tint)
+        {
+            if (tint.HasValue)
+            {
+                Tint(Color.Lerp(color, tint.Value, 0.65f));
+            }
+            else
+            {
+                ShowState();
+            }
+        }
+
         public void SetTurnHighlight(bool on)
         {
             if (turnRing != null)
