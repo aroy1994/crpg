@@ -3,21 +3,68 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Vance",
-  "description": "Test-party wizard: an academy-trained battle mage. Until spells arrive (M4) he fights with a crossbow and a dagger.",
+  "description": "Test-party wizard: an academy-trained battle mage who prepares force and fire spells, with a crossbow as backup.",
   "ancestryId": "ancestry.human",
   "heritageId": "heritage.versatile-human",
   "backgroundId": "background.scholar",
   "classId": "class.wizard",
-  "subclassIds": [ "subclass.wizard.battle-magic", "subclass.wizard.spell-substitution" ],
+  "subclassIds": [
+    "subclass.wizard.battle-magic",
+    "subclass.wizard.spell-substitution"
+  ],
   "boosts": {
-    "ancestry": [ "intelligence", "dexterity" ],
+    "ancestry": [
+      "intelligence",
+      "dexterity"
+    ],
     "background": "intelligence",
     "backgroundFree": "dexterity",
     "key": "intelligence",
-    "free": [ "intelligence", "constitution", "wisdom", "charisma" ]
+    "free": [
+      "intelligence",
+      "constitution",
+      "wisdom",
+      "charisma"
+    ]
   },
-  "feats": [ "feat.adapted-cantrip", "feat.toughness" ],
-  "trainedSkills": [ "skill.occultism", "skill.crafting", "skill.medicine", "skill.society", "skill.nature", "skill.religion", "skill.diplomacy" ],
-  "weapons": [ "item.crossbow", "item.dagger" ],
-  "gear": [ "item.bolts", "item.bolts" ]
+  "feats": [
+    "feat.adapted-cantrip",
+    "feat.toughness"
+  ],
+  "trainedSkills": [
+    "skill.occultism",
+    "skill.crafting",
+    "skill.medicine",
+    "skill.society",
+    "skill.nature",
+    "skill.religion",
+    "skill.diplomacy"
+  ],
+  "weapons": [
+    "item.crossbow",
+    "item.dagger"
+  ],
+  "gear": [
+    "item.bolts",
+    "item.bolts"
+  ],
+  "spells": [
+    "spell.shield",
+    "spell.telekinetic-projectile",
+    "spell.frostbite",
+    "spell.ignition",
+    "spell.electric-arc",
+    "spell.detect-magic",
+    "spell.light",
+    "spell.prestidigitation",
+    "spell.daze",
+    "spell.gale-blast",
+    "spell.sleep",
+    "spell.grease",
+    "spell.fear",
+    "spell.sure-strike",
+    "spell.runic-weapon",
+    "spell.force-barrage",
+    "spell.breathe-fire"
+  ]
 }

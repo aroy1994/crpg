@@ -34,6 +34,9 @@ namespace Crpg.Game.Characters
         /// <summary>The class's trait, e.g. "trait.rogue".</summary>
         public string ClassTrait { get; }
 
+        /// <summary>The cleric's saint, whose domains a domain feat picks from.</summary>
+        public string SaintId { get; set; }
+
         public int Level => Character.Level;
     }
 
@@ -153,7 +156,7 @@ namespace Crpg.Game.Characters
             var ancestry = registry.Get<AncestryData>(build.AncestryId);
             var heritage = registry.Get<HeritageData>(build.HeritageId);
             var traits = ancestry.Traits.Concat(heritage.Traits).Concat(FeatChoiceRules.AdoptedAncestryTraits(built.FeatChoices, registry)).Concat(extraAncestryTraits ?? Enumerable.Empty<string>());
-            return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId));
+            return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId)) { SaintId = build.SaintId };
         }
 
         /// <summary>Feats the character could take in a slot now: fits, qualifies, not already taken (unless repeatable).</summary>

@@ -1,0 +1,91 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+
+namespace Crpg.Game.Spells
+{
+    public enum SpellSourceKind
+    {
+        /// <summary>At will, auto-heightened.</summary>
+        Cantrip,
+
+        /// <summary>A prepared caster's slot (spent when cast).</summary>
+        PreparedSlot,
+
+        /// <summary>One of a spontaneous caster's slots of the cast rank.</summary>
+        SpontaneousSlot,
+
+        /// <summary>Costs 1 Focus Point, auto-heightened.</summary>
+        Focus,
+    }
+
+    /// <summary>One way to cast a spell: which spell, at what rank, and what it spends.</summary>
+    public sealed class SpellCastOption
+    {
+        public SpellCastOption(SpellSourceKind kind, SpellData spell, int rank)
+        {
+            Kind = kind;
+            Spell = spell;
+            Rank = rank;
+        }
+
+        public SpellSourceKind Kind { get; }
+
+        public SpellData Spell { get; }
+
+        /// <summary>The rank it is cast at (heightened when above the spell's own rank).</summary>
+        public int Rank { get; }
+
+        /// <summary>Prepared slots: which slot.</summary>
+        public int SlotIndex { get; set; } = -1;
+
+        /// <summary>The kind of extra slot ("divine font", "curriculum"), if any.</summary>
+        public string Label { get; set; }
+
+        /// <summary>False when the slot is spent or the focus pool is empty (shown greyed out).</summary>
+        public bool Usable { get; set; } = true;
+
+        public bool IsHeightened => !Spell.IsCantrip && !Spell.IsFocus && Rank > Spell.Rank;
+    }
+
+    /// <summary>A Spell Blending trade: two slots of a rank for one up to 2 ranks higher, or one slot for two cantrips (ToRank 0).</summary>
+    public sealed class SpellBlend
+    {
+        public int FromRank { get; set; }
+
+        public int ToRank { get; set; }
+    }
+
+    /// <summary>What a prepared caster puts in their slots (by slot order), remembered as the next day's default.</summary>
+    public sealed class SpellPreparation
+    {
+        public List<string> Cantrips { get; set; } = new List<string>();
+
+        public List<string> Slots { get; set; } = new List<string>();
+
+        public List<SpellBlend> Blends { get; set; } = new List<SpellBlend>();
+
+        public SpellPreparation Clone() => new SpellPreparation
+        {
+            Cantrips = Cantrips.ToList(),
+            Slots = Slots.ToList(),
+            Blends = Blends.Select(b => new SpellBlend { FromRank = b.FromRank, ToRank = b.ToRank }).ToList(),
+        };
+    }
+
+    /// <summary>Spell IDs the rules name directly (a divine font holds only these).</summary>
+    public static class SpellIds
+    {
+        public const string Heal = "spell.heal";
+        public const string Harm = "spell.harm";
+    }
+
+    /// <summary>Arcane theses whose rules the engine applies.</summary>
+    public static class WizardTheses
+    {
+        public const string SpellBlending = "subclass.wizard.spell-blending";
+        public const string SpellSubstitution = "subclass.wizard.spell-substitution";
+        public const string StaffNexus = "subclass.wizard.staff-nexus";
+        public const string ExperimentalSpellshaping = "subclass.wizard.experimental-spellshaping";
+    }
+}

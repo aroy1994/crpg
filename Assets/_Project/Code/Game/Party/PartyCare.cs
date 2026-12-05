@@ -138,6 +138,10 @@ namespace Crpg.Game.Party
                 }
 
                 lines.Add($"{member.Name} regains {regained} HP ({c.HitPoints}/{c.MaxHitPoints}).");
+                foreach (var problem in member.Spells.PrepareDaily(member.Spells.LastPreparation ?? member.Spells.DefaultPreparation()))
+                {
+                    lines.Add($"{member.Name}: {problem}");
+                }
             }
 
             clock.Advance(RestMinutes);

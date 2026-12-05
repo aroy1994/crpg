@@ -21,7 +21,11 @@
     "type": "prepared",
     "tradition": "arcane",
     "attribute": "intelligence",
-    "extraSlots": [ { "level": 1, "count": 1, "rank": "each", "name": "curriculum" } ],
+    "spellbook": true,
+    "extraSlots": [
+      { "level": 1, "count": 1, "rank": "each", "name": "curriculum", "only": "curriculum" },
+      { "level": 1, "count": 1, "rank": "cantrip", "name": "curriculum", "only": "curriculum" }
+    ],
     "slots": [
         { "level": 1, "cantrips": 5, "ranks": [ 2 ] },
         { "level": 2, "cantrips": 5, "ranks": [ 3 ] },

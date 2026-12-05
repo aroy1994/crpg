@@ -19,9 +19,9 @@
     "tradition": "divine",
     "attribute": "wisdom",
     "extraSlots": [
-      { "level": 1, "count": 4, "rank": "highest", "name": "divine font" },
-      { "level": 5, "count": 5, "rank": "highest", "name": "divine font" },
-      { "level": 15, "count": 6, "rank": "highest", "name": "divine font" }
+      { "level": 1, "count": 4, "rank": "highest", "name": "divine font", "only": "font" },
+      { "level": 5, "count": 5, "rank": "highest", "name": "divine font", "only": "font" },
+      { "level": 15, "count": 6, "rank": "highest", "name": "divine font", "only": "font" }
     ],
     "slots": [
         { "level": 1, "cantrips": 5, "ranks": [ 2 ] },

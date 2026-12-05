@@ -52,5 +52,13 @@
     "eyeColor": "#3a5a8a",
     "clothingColor": "#8a7a5a"
   },
-  "portrait": "portrait.placeholder-7"
+  "portrait": "portrait.placeholder-7",
+  "featChoices": [
+    {
+      "feat": "feat.domain-initiate",
+      "values": [
+        "domain.protection"
+      ]
+    }
+  ]
 }

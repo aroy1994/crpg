@@ -50,6 +50,9 @@ namespace Crpg.Data
         /// <summary>Something the player picks when taking the feat (a skill, a save, a feat...); null for none.</summary>
         public FeatChoiceData Choice { get; set; }
 
+        /// <summary>The focus spell this feat grants (each one also adds a Focus Point, up to 3).</summary>
+        public FocusSpellGrantData FocusSpell { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Level < 1 || Level > 20)
@@ -80,6 +83,11 @@ namespace Crpg.Data
             if (Effects.Any(e => e.FromChoice) && Choice == null)
             {
                 yield return "an effect uses the choice, but the feat has no choice";
+            }
+
+            foreach (var problem in FocusSpell?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
             }
 
             foreach (var problem in Choice?.Problems() ?? Enumerable.Empty<string>())
@@ -248,6 +256,9 @@ namespace Crpg.Data
 
         /// <summary>An ancestry whose ancestry feats become available (Adopted Ancestry).</summary>
         Ancestry,
+
+        /// <summary>One of the saint's domains, by content ID (Domain Initiate, Advanced Domain).</summary>
+        Domain,
     }
 
     /// <summary>What a feat asks the player to pick, and which options are allowed.</summary>
@@ -377,5 +388,37 @@ namespace Crpg.Data
         Circumstance,
         Status,
         Item,
+    }
+
+    /// <summary>
+    /// Which focus spell a feat grants: from the domain the player picked for this feat (cleric), or from the
+    /// character's subclass (a sorcerer's bloodline, a wizard's school).
+    /// </summary>
+    public sealed class FocusSpellGrantData
+    {
+        public const string FromDomain = "domain";
+        public const string FromSubclass = "subclass";
+        public const string Initial = "initial";
+        public const string Advanced = "advanced";
+        public const string Greater = "greater";
+
+        [JsonProperty(Required = Required.Always)]
+        public string From { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Which { get; set; }
+
+        public IEnumerable<string> Problems()
+        {
+            if (From != FromDomain && From != FromSubclass)
+            {
+                yield return "focusSpell.from must be \"domain\" or \"subclass\"";
+            }
+
+            if (Which != Initial && Which != Advanced && Which != Greater)
+            {
+                yield return "focusSpell.which must be \"initial\", \"advanced\" or \"greater\"";
+            }
+        }
     }
 }

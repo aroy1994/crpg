@@ -14,5 +14,8 @@
       "text": "bloodline spell"
     }
   ],
-  "needsEngineSupport": true
+  "focusSpell": {
+    "from": "subclass",
+    "which": "greater"
+  }
 }

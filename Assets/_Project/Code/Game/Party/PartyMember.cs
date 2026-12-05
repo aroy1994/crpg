@@ -5,6 +5,7 @@ using Crpg.Data;
 using Crpg.Game.Characters;
 using Crpg.Game.Combat;
 using Crpg.Game.Inventory;
+using Crpg.Game.Spells;
 using Crpg.Rules.Conditions;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Progression;
@@ -24,6 +25,8 @@ namespace Crpg.Game.Party
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Build = build ?? throw new ArgumentNullException(nameof(build));
             Built = CharacterFactory.Create(build, registry);
+            Spells = new Spellcaster(Built, registry);
+            Spells.CarryOver(null);
             Buffs = new TimedBuffs(Character);
             Inventory = new CharacterInventory();
             Inventory.LoadStartingKit(Built);
@@ -131,6 +134,9 @@ namespace Crpg.Game.Party
 
         public BuiltCharacter Built { get; private set; }
 
+        /// <summary>Spell slots, cantrips, focus spells and today's preparation.</summary>
+        public Spellcaster Spells { get; private set; }
+
         public Character Character => Built.Character;
 
         public string Name => Build.Name;
@@ -216,6 +222,9 @@ namespace Crpg.Game.Party
             var damage = old.MaxHitPoints - old.HitPoints;
             Build = WithEquipment(build);
             Built = CharacterFactory.Create(Build, _registry);
+            var oldSpells = Spells;
+            Spells = new Spellcaster(Built, _registry);
+            Spells.CarryOver(oldSpells);
 
             // The rebuilt character keeps what happened to the old one: conditions (wounded, drained...), temporary
             // HP, elixirs and damage. Encumbered is worked out again from the new load.
@@ -256,6 +265,9 @@ namespace Crpg.Game.Party
         {
             Buffs.Clear();
             Built = CharacterFactory.Create(Build, _registry);
+            var lastPreparation = Spells?.LastPreparation;
+            Spells = new Spellcaster(Built, _registry);
+            Spells.PrepareDaily(lastPreparation ?? Spells.DefaultPreparation());
             Buffs.Attach(Character);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
             Changed?.Invoke(this);

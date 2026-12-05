@@ -186,13 +186,14 @@ namespace Crpg.Data
             // Each feat taken, with what was picked for it. Feats picked through another feat (General Training)
             // follow the feat that granted them.
             var instances = new List<(string Id, List<string> Values)>();
-            AddTaken(instances, build.Feats, build.FeatChoices, registry);
+            // Picks left over after the chosen feats belong to granted feats (a cloistered cleric's Domain Initiate).
+            var leftover = AddTaken(instances, build.Feats, build.FeatChoices, registry);
             foreach (var levelUp in build.LevelUps)
             {
                 AddTaken(instances, levelUp.Feats, levelUp.FeatChoices, registry);
             }
 
-            AddTaken(instances, granted.Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()), new List<BuildFeatChoiceData>(), registry);
+            AddTaken(instances, granted.Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()), leftover, registry);
             var feats = instances.Select(i => i.Id).Distinct().ToList();
 
             // Granted feats can name class features that aren't feat content; only real feats carry effects. A
@@ -245,7 +246,8 @@ namespace Crpg.Data
         /// Adds feats in order, matching each feat that asks for a choice to the next unused pick for it. A feat that
         /// grants a feat (General Training) adds the granted feat right after itself.
         /// </summary>
-        private static void AddTaken(List<(string Id, List<string> Values)> instances, IEnumerable<string> featIds, List<BuildFeatChoiceData> choices, ContentRegistry registry)
+        /// <summary>Adds each feat with its pick; returns the picks no feat used.</summary>
+        private static List<BuildFeatChoiceData> AddTaken(List<(string Id, List<string> Values)> instances, IEnumerable<string> featIds, List<BuildFeatChoiceData> choices, ContentRegistry registry)
         {
             var unused = choices.ToList();
             void Add(string id, int depth)
@@ -276,6 +278,8 @@ namespace Crpg.Data
             {
                 Add(id, 0);
             }
+
+            return unused;
         }
     }
 }

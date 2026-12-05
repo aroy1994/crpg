@@ -9,6 +9,12 @@
   ],
   "level": 1,
   "featType": "class",
-  "needsEngineSupport": true,
-  "repeatable": true
+  "repeatable": true,
+  "focusSpell": {
+    "from": "domain",
+    "which": "initial"
+  },
+  "choice": {
+    "kind": "domain"
+  }
 }

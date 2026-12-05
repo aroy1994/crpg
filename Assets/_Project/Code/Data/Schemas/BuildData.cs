@@ -57,8 +57,17 @@ namespace Crpg.Data
         /// <summary>The skill picked for a heritage that trains one (Skilled Human).</summary>
         public string HeritageSkill { get; set; }
 
-        /// <summary>Spells chosen at creation and level-up (a list only until spellcasting arrives).</summary>
+        /// <summary>
+        /// Spells chosen at creation: a sorcerer's repertoire or a wizard's spellbook (each at its own rank). Prepared
+        /// casters choose what to prepare each day instead (see the party member's preparation).
+        /// </summary>
         public List<string> Spells { get; set; } = new List<string>();
+
+        /// <summary>The subclass variant picked, by name (a draconic exemplar's tradition, an elemental influence).</summary>
+        public string SubclassVariant { get; set; }
+
+        /// <summary>A spontaneous caster's signature spells (one per rank, from level 3).</summary>
+        public List<string> SignatureSpells { get; set; } = new List<string>();
 
         /// <summary>What was picked for level-1 feats that ask for a choice, in the order the feats are listed.</summary>
         public List<BuildFeatChoiceData> FeatChoices { get; set; } = new List<BuildFeatChoiceData>();
@@ -161,7 +170,7 @@ namespace Crpg.Data
                 yield return new ContentReference("saintId", SaintId, typeof(SaintData));
             }
 
-            foreach (var id in Spells)
+            foreach (var id in Spells.Concat(SignatureSpells).Concat(LevelUps.SelectMany(l => l.Spells)))
             {
                 yield return new ContentReference("spells", id, typeof(SpellData));
             }
@@ -209,6 +218,9 @@ namespace Crpg.Data
 
         /// <summary>Picks for this level's feats that ask for a choice.</summary>
         public List<BuildFeatChoiceData> FeatChoices { get; set; } = new List<BuildFeatChoiceData>();
+
+        /// <summary>Spells learned at this level: repertoire additions (sorcerer) or spellbook additions (wizard).</summary>
+        public List<string> Spells { get; set; } = new List<string>();
     }
 
     /// <summary>

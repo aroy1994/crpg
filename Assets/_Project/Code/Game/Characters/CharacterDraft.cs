@@ -418,7 +418,7 @@ namespace Crpg.Game.Characters
             var chosen = Feats.Where((f, i) => f != null && i != exceptSlot).Concat(FeatPicks.GrantedFeatIds(Feats, exceptSlot));
             var traits = (Ancestry?.Traits ?? new List<string>()).Concat(Heritage?.Traits ?? new List<string>())
                 .Concat(FeatChoiceRules.AdoptedAncestryTraits(FeatPicks.ToChoices(Feats, exceptSlot), _registry));
-            return new FeatContext(preview.Character, AutomaticFeats.Concat(chosen), HeritageId, Subclasses.Values, traits, FeatRules.ClassTraitFor(ClassId));
+            return new FeatContext(preview.Character, AutomaticFeats.Concat(chosen), HeritageId, Subclasses.Values, traits, FeatRules.ClassTraitFor(ClassId)) { SaintId = SaintId };
         }
 
         // ---------- spells ----------

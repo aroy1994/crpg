@@ -148,6 +148,12 @@ namespace Crpg.Data
         /// <summary>Slots on top of the table, e.g. a cleric's divine font or a wizard's curriculum slot.</summary>
         public List<ExtraSlotData> ExtraSlots { get; set; } = new List<ExtraSlotData>();
 
+        /// <summary>Prepared from a spellbook (wizard) instead of the whole tradition list (cleric).</summary>
+        public bool Spellbook { get; set; }
+
+        /// <summary>Spontaneous casters: the level signature spells start (one per spell rank); null for none.</summary>
+        public int? SignatureSpellsFrom { get; set; }
+
         public const int MaxRank = 10;
 
         /// <summary>Slots at a spell rank (1–10) for a character of this level.</summary>
@@ -184,9 +190,14 @@ namespace Crpg.Data
             foreach (var extra in ExtraSlots)
             {
                 if (extra.Level < 1 || extra.Level > 20 || extra.Count <= 0 || Checks.IsBlank(extra.Name)
-                    || (extra.Rank != ExtraSlotData.Highest && extra.Rank != ExtraSlotData.Each))
+                    || (extra.Rank != ExtraSlotData.Highest && extra.Rank != ExtraSlotData.Each && extra.Rank != ExtraSlotData.Cantrip))
                 {
-                    yield return $"spellcasting: extra slot \"{extra.Name}\" needs a level 1–20, a count above 0 and rank \"highest\" or \"each\"";
+                    yield return $"spellcasting: extra slot \"{extra.Name}\" needs a level 1–20, a count above 0 and rank \"highest\", \"each\" or \"cantrip\"";
+                }
+
+                if (extra.Only != null && extra.Only != ExtraSlotData.FromFont && extra.Only != ExtraSlotData.FromCurriculum)
+                {
+                    yield return $"spellcasting: extra slot \"{extra.Name}\" only must be \"font\" or \"curriculum\"";
                 }
             }
         }
@@ -226,6 +237,11 @@ namespace Crpg.Data
     {
         public const string Highest = "highest";
         public const string Each = "each";
+        public const string Cantrip = "cantrip";
+
+        /// <summary>What the slot may hold: "font" (the saint's heal or harm) or "curriculum" (the school's spells), or null for anything.</summary>
+        public const string FromFont = "font";
+        public const string FromCurriculum = "curriculum";
 
         /// <summary>Level this count starts at (a later entry with the same name replaces it).</summary>
         [JsonProperty(Required = Required.Always)]
@@ -234,11 +250,14 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int Count { get; set; }
 
-        /// <summary>"highest" (only the highest rank the character can cast) or "each" (every rank they can cast).</summary>
+        /// <summary>"highest" (only the highest rank the character can cast), "each" (every rank they can cast) or "cantrip" (extra prepared cantrips).</summary>
         [JsonProperty(Required = Required.Always)]
         public string Rank { get; set; }
 
         [JsonProperty(Required = Required.Always)]
         public string Name { get; set; }
+
+        /// <summary>"font" or "curriculum" to limit what the slot holds; null for anything the caster could prepare.</summary>
+        public string Only { get; set; }
     }
 }

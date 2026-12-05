@@ -17,6 +17,7 @@
     "type": "spontaneous",
     "tradition": null,
     "attribute": "charisma",
+    "signatureSpellsFrom": 3,
     "slots": [
         { "level": 1, "cantrips": 5, "ranks": [ 3 ] },
         { "level": 2, "cantrips": 5, "ranks": [ 4 ] },
