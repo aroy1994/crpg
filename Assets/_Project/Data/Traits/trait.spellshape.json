@@ -1,0 +1,7 @@
+{
+  "id": "trait.spellshape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "spellshape",
+  "description": "An action that modifies a spell and must be used right before casting it. Taking any other action first, or ending your turn, wastes the benefit, and any added effects belong to the spell itself."
+}

@@ -420,9 +420,15 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>Modifiers from the creature's own state (its conditions) that might apply to any statistic.</summary>
+        /// <summary>
+        /// Bonuses and penalties that are always on (from feats, items, ancestry): they apply to every statistic whose
+        /// tags or ID they target.
+        /// </summary>
+        public List<Modifier> ConstantModifiers { get; } = new List<Modifier>();
+
         protected virtual IEnumerable<Modifier> SituationalModifiers()
         {
-            return Conditions.Modifiers();
+            return Conditions.Modifiers().Concat(ConstantModifiers);
         }
 
         private StatisticValue Build(StatisticDefinition definition, IEnumerable<Modifier> extraModifiers)
@@ -435,7 +441,7 @@ namespace Crpg.Rules.Creatures
             var all = baseModifiers
                 .Concat(SituationalModifiers())
                 .Concat(extraModifiers ?? Enumerable.Empty<Modifier>())
-                .Where(m => m.AppliesTo(tags));
+                .Where(m => m.AppliesTo(tags.Append(id)));
 
             return new StatisticValue(id, tags, ModifierBreakdown.Resolve(all));
         }

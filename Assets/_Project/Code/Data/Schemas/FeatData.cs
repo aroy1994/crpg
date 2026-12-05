@@ -1,0 +1,262 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Statistics;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    public enum FeatType
+    {
+        Ancestry,
+        Class,
+        General,
+        Skill,
+    }
+
+    public sealed class FeatData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public int Level { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public FeatType FeatType { get; set; }
+
+        /// <summary>"1", "2", "3", "free", "reaction", or a range like "1-3"; null for a passive feat.</summary>
+        public string Actions { get; set; }
+
+        public string Trigger { get; set; }
+
+        public string Frequency { get; set; }
+
+        /// <summary>What must be true to use it (holding a shield, being in a stance...), in our words.</summary>
+        public string Requirements { get; set; }
+
+        /// <summary>What a character needs before taking it. All must be met.</summary>
+        public List<FeatPrerequisite> Prerequisites { get; set; } = new List<FeatPrerequisite>();
+
+        /// <summary>The parts of the feat the engine applies by itself. Empty when it's all text for now.</summary>
+        public List<FeatEffect> Effects { get; set; } = new List<FeatEffect>();
+
+        /// <summary>
+        /// True when the description has rules the engine doesn't apply yet (new actions, reactions, spell changes...).
+        /// Lets us find and implement them later.
+        /// </summary>
+        public bool NeedsEngineSupport { get; set; }
+
+        /// <summary>Can be taken more than once (usually choosing something different each time).</summary>
+        public bool Repeatable { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Level < 1 || Level > 20)
+            {
+                yield return "level must be 1 to 20";
+            }
+
+            if (Actions != null && !Known.ActionCosts.Contains(Actions))
+            {
+                yield return $"actions \"{Actions}\" must be one of {string.Join(", ", Known.ActionCosts)}";
+            }
+
+            if (Actions == "reaction" && Checks.IsBlank(Trigger))
+            {
+                yield return "a reaction needs a trigger";
+            }
+
+            foreach (var problem in Prerequisites.SelectMany(p => p.Problems()))
+            {
+                yield return "prerequisite: " + problem;
+            }
+
+            foreach (var problem in Effects.SelectMany(e => e.Problems()))
+            {
+                yield return "effect: " + problem;
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            return base.References().Concat(Prerequisites.SelectMany(p => p.References()));
+        }
+    }
+
+    /// <summary>
+    /// One prerequisite. Exactly one kind is set: a feat, a proficiency rank, an attribute minimum, a class feature,
+    /// a heritage, a subclass, a list of alternatives (any one will do), or plain text when it can't be checked yet.
+    /// </summary>
+    public sealed class FeatPrerequisite
+    {
+        public string Feat { get; set; }
+
+        /// <summary>A proficiency key: "skill.athletics", "perception", "fortitude"...</summary>
+        public string Proficiency { get; set; }
+
+        public ProficiencyRank? Rank { get; set; }
+
+        /// <summary>"strength", "dexterity"... with <see cref="Minimum"/> as the modifier needed.</summary>
+        public string Attribute { get; set; }
+
+        public int? Minimum { get; set; }
+
+        public string ClassFeature { get; set; }
+
+        public string Heritage { get; set; }
+
+        public string Subclass { get; set; }
+
+        public List<FeatPrerequisite> AnyOf { get; set; }
+
+        public string Text { get; set; }
+
+        private int KindsSet => new object[] { Feat, Proficiency, Attribute, ClassFeature, Heritage, Subclass, AnyOf, Text }.Count(v => v != null);
+
+        public IEnumerable<string> Problems()
+        {
+            if (KindsSet != 1)
+            {
+                yield return "set exactly one of feat, proficiency, attribute, classFeature, heritage, subclass, anyOf, text";
+                yield break;
+            }
+
+            if (Proficiency != null && Rank == null)
+            {
+                yield return $"proficiency {Proficiency} needs a rank";
+            }
+
+            if (Attribute != null && (Minimum == null || !Enum.TryParse<CoreAttribute>(Attribute, true, out _)))
+            {
+                yield return $"attribute \"{Attribute}\" needs a real attribute name and a minimum";
+            }
+
+            if (AnyOf != null)
+            {
+                if (AnyOf.Count < 2)
+                {
+                    yield return "anyOf needs at least two alternatives";
+                }
+
+                foreach (var problem in AnyOf.SelectMany(a => a.Problems()))
+                {
+                    yield return problem;
+                }
+            }
+
+            if (Text != null && Checks.IsBlank(Text))
+            {
+                yield return "text is blank";
+            }
+        }
+
+        public IEnumerable<ContentReference> References()
+        {
+            if (Feat != null)
+            {
+                yield return new ContentReference("prerequisites.feat", Feat, typeof(FeatData));
+            }
+
+            if (ClassFeature != null)
+            {
+                yield return new ContentReference("prerequisites.classFeature", ClassFeature, typeof(ClassFeatureData));
+            }
+
+            if (Heritage != null)
+            {
+                yield return new ContentReference("prerequisites.heritage", Heritage, typeof(HeritageData));
+            }
+
+            if (Subclass != null)
+            {
+                yield return new ContentReference("prerequisites.subclass", Subclass, typeof(SubclassData));
+            }
+
+            foreach (var reference in (AnyOf ?? new List<FeatPrerequisite>()).SelectMany(a => a.References()))
+            {
+                yield return reference;
+            }
+        }
+    }
+
+    public enum FeatEffectType
+    {
+        /// <summary>A constant bonus or penalty to statistics, chosen by tag or statistic ID.</summary>
+        Modifier,
+
+        /// <summary>Raise a proficiency to at least a rank (becoming trained in a skill, expert in Perception...).</summary>
+        Proficiency,
+
+        /// <summary>Extra maximum HP: a flat amount plus an amount per level.</summary>
+        HitPoints,
+
+        /// <summary>A change to Speed in feet.</summary>
+        Speed,
+    }
+
+    /// <summary>A rule change the engine applies by itself when a character has the feat.</summary>
+    public sealed class FeatEffect
+    {
+        [JsonProperty(Required = Required.Always)]
+        public FeatEffectType Type { get; set; }
+
+        /// <summary>Modifier value, flat HP, or Speed change.</summary>
+        public int Value { get; set; }
+
+        /// <summary>For HitPoints: extra HP per character level.</summary>
+        public int PerLevel { get; set; }
+
+        /// <summary>For Modifier: circumstance, status, item or untyped.</summary>
+        public ModifierTypeName BonusType { get; set; } = ModifierTypeName.Untyped;
+
+        /// <summary>For Modifier: statistic tags or IDs it applies to ("will", "initiative", "skill.medicine"...).</summary>
+        public List<string> Targets { get; set; } = new List<string>();
+
+        /// <summary>For Proficiency: the key ("skill.athletics", "perception", "weapon.martial"...).</summary>
+        public string Key { get; set; }
+
+        public ProficiencyRank Rank { get; set; } = ProficiencyRank.Trained;
+
+        public IEnumerable<string> Problems()
+        {
+            switch (Type)
+            {
+                case FeatEffectType.Modifier:
+                    if (Value == 0 || Targets.Count == 0)
+                    {
+                        yield return "a modifier needs a non-zero value and at least one target";
+                    }
+
+                    break;
+                case FeatEffectType.Proficiency:
+                    if (Checks.IsBlank(Key))
+                    {
+                        yield return "a proficiency effect needs a key";
+                    }
+
+                    break;
+                case FeatEffectType.HitPoints:
+                    if (Value == 0 && PerLevel == 0)
+                    {
+                        yield return "a hit point effect needs a value or perLevel";
+                    }
+
+                    break;
+                case FeatEffectType.Speed:
+                    if (Value == 0)
+                    {
+                        yield return "a speed effect needs a value";
+                    }
+
+                    break;
+            }
+        }
+    }
+
+    /// <summary>Bonus types as written in data (the engine's Base type isn't allowed for content).</summary>
+    public enum ModifierTypeName
+    {
+        Untyped,
+        Circumstance,
+        Status,
+        Item,
+    }
+}

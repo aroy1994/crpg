@@ -1,0 +1,7 @@
+{
+  "id": "trait.consecration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "consecration",
+  "description": "A spell that empowers an area for a long time. An area can hold only one such effect, and a new one tries to counteract the old one where they overlap."
+}

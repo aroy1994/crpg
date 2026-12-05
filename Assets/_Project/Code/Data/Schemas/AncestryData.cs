@@ -269,49 +269,4 @@ namespace Crpg.Data
             yield return new ContentReference("skillFeat", SkillFeat, typeof(FeatData));
         }
     }
-
-    public enum FeatType
-    {
-        Ancestry,
-        Class,
-        General,
-        Skill,
-    }
-
-    public sealed class FeatData : ContentItem
-    {
-        [JsonProperty(Required = Required.Always)]
-        public int Level { get; set; }
-
-        [JsonProperty(Required = Required.Always)]
-        public FeatType FeatType { get; set; }
-
-        /// <summary>"1", "2", "3", "free" or "reaction"; null for a passive feat.</summary>
-        public string Actions { get; set; }
-
-        public string Trigger { get; set; }
-
-        public string Frequency { get; set; }
-
-        /// <summary>Prerequisites, described in words for now (structured checks come with character building).</summary>
-        public List<string> Prerequisites { get; set; } = new List<string>();
-
-        public override IEnumerable<string> CheckFields()
-        {
-            if (Level < 1 || Level > 20)
-            {
-                yield return "level must be 1 to 20";
-            }
-
-            if (Actions != null && !Known.ActionCosts.Contains(Actions))
-            {
-                yield return $"actions \"{Actions}\" must be 1, 2, 3, free or reaction";
-            }
-
-            if (Actions == "reaction" && Checks.IsBlank(Trigger))
-            {
-                yield return "a reaction needs a trigger";
-            }
-        }
-    }
 }

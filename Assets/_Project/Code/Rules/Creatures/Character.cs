@@ -37,7 +37,13 @@ namespace Crpg.Rules.Creatures
         public ArmorProfile Armor { get; set; } = ArmorProfile.None;
 
         /// <summary>Ancestry HP + (class HP + Constitution) × level.</summary>
-        public override int BaseMaxHitPoints => AncestryHitPoints + ((ClassHitPoints + Attributes[CoreAttribute.Constitution]) * Level);
+        public override int BaseMaxHitPoints => AncestryHitPoints + BonusHitPoints + ((ClassHitPoints + Attributes[CoreAttribute.Constitution] + BonusHitPointsPerLevel) * Level);
+
+        /// <summary>Extra max HP that doesn't grow with level (from feats or items).</summary>
+        public int BonusHitPoints { get; set; }
+
+        /// <summary>Extra max HP per level, e.g. Toughness's +1 per level.</summary>
+        public int BonusHitPointsPerLevel { get; set; }
 
         public void SetLevel(int level)
         {

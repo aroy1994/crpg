@@ -118,6 +118,17 @@ namespace Crpg.Data
                 .Where(l => l.Level <= build.Level)
                 .SelectMany(l => l.GrantedFeats);
 
+            var feats = build.Feats.Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).Distinct().ToList();
+
+            // Granted feats can name class features that aren't feat content; only real feats carry effects.
+            foreach (var featId in feats)
+            {
+                if (registry.TryGet<FeatData>(featId, out var feat))
+                {
+                    FeatEffects.Apply(character, feat);
+                }
+            }
+
             return new BuiltCharacter(
                 build,
                 character,
@@ -125,7 +136,7 @@ namespace Crpg.Data
                 armor,
                 build.Shield != null ? registry.Get<ShieldData>(build.Shield) : null,
                 build.Gear.Select(registry.Get<ItemData>).ToList(),
-                build.Feats.Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).Distinct().ToList());
+                feats);
         }
     }
 }

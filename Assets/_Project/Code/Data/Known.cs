@@ -26,7 +26,7 @@ namespace Crpg.Data
 
         public static readonly IReadOnlyCollection<string> Visions = new[] { "normal", "low-light", "darkvision" };
 
-        public static readonly IReadOnlyCollection<string> ActionCosts = new[] { "1", "2", "3", "free", "reaction" };
+        public static readonly IReadOnlyCollection<string> ActionCosts = new[] { "1", "2", "3", "free", "reaction", "1-2", "1-3", "2-3" };
 
         public static readonly IReadOnlyCollection<string> GoodEvil = new[] { "good", "neutral", "evil" };
 
