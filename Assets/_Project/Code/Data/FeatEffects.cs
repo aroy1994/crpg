@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Modifiers;
+using Crpg.Rules.Statistics;
 
 namespace Crpg.Data
 {
@@ -41,6 +43,46 @@ namespace Crpg.Data
                 case FeatEffectType.BulkLimit:
                     character.BulkLimitBonus += effect.Value;
                     break;
+                case FeatEffectType.WeaponFamiliarity:
+                    character.WeaponFamiliarities.UnionWith(effect.Targets);
+                    break;
+                case FeatEffectType.RecoveryCheckDc:
+                    character.RecoveryCheckDcAdjustment += effect.Value;
+                    break;
+                case FeatEffectType.DeathThreshold:
+                    character.DeathThresholdBonus += effect.Value;
+                    break;
+                case FeatEffectType.FrightenedRecovery:
+                    character.FrightenedDecreasePerTurn = Math.Max(character.FrightenedDecreasePerTurn, effect.Value);
+                    break;
+                case FeatEffectType.UnburdenedSpeed:
+                    character.IgnoresArmorSpeedPenalty = true;
+                    character.SpeedPenaltyReduction = Math.Max(character.SpeedPenaltyReduction, effect.Value);
+                    break;
+                case FeatEffectType.NextArmorTraining:
+                    TrainNextArmor(character);
+                    break;
+                case FeatEffectType.MartialWeaponTraining:
+                    character.Proficiencies.RaiseTo(ProficiencyKeys.MartialWeapons, character.Level >= WeaponProficiencyExpertLevel ? ProficiencyRank.Expert : ProficiencyRank.Trained);
+                    break;
+            }
+        }
+
+        /// <summary>Armor Proficiency makes you an expert in the armor it trains you in from this level.</summary>
+        public const int ArmorProficiencyExpertLevel = 13;
+
+        /// <summary>Weapon Proficiency makes you an expert in its weapons from this level.</summary>
+        public const int WeaponProficiencyExpertLevel = 11;
+
+        private static readonly string[] ArmorOrder = { ProficiencyKeys.LightArmor, ProficiencyKeys.MediumArmor, ProficiencyKeys.HeavyArmor };
+
+        /// <summary>The first armor category you aren't trained in becomes trained (or expert from level 13).</summary>
+        private static void TrainNextArmor(Character character)
+        {
+            var next = ArmorOrder.FirstOrDefault(key => character.Proficiencies[key] == ProficiencyRank.Untrained);
+            if (next != null)
+            {
+                character.Proficiencies.RaiseTo(next, character.Level >= ArmorProficiencyExpertLevel ? ProficiencyRank.Expert : ProficiencyRank.Trained);
             }
         }
 

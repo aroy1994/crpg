@@ -9,5 +9,10 @@
   ],
   "level": 1,
   "featType": "general",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "deathThreshold",
+      "value": 1
+    }
+  ]
 }

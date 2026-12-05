@@ -165,6 +165,7 @@ namespace Crpg.Data
                     penalty = Math.Min(0, penalty + StrengthSpeedPenaltyReduction);
                 }
 
+                character.ArmorSpeedPenalty = penalty;
                 speed += penalty;
             }
 
@@ -175,15 +176,26 @@ namespace Crpg.Data
                 .Where(l => l.Level <= build.Level)
                 .SelectMany(l => l.GrantedFeats);
 
-            var feats = build.Feats.Concat(build.LevelUps.SelectMany(l => l.Feats)).Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).Distinct().ToList();
+            var taken = build.Feats.Concat(build.LevelUps.SelectMany(l => l.Feats)).Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).ToList();
+            var feats = taken.Distinct().ToList();
 
-            // Granted feats can name class features that aren't feat content; only real feats carry effects.
+            // Granted feats can name class features that aren't feat content; only real feats carry effects. A
+            // repeatable feat (Armor Proficiency) applies once per time it was taken; any other feat once.
             foreach (var featId in feats)
             {
                 if (registry.TryGet<FeatData>(featId, out var feat))
                 {
-                    FeatEffects.Apply(character, feat);
+                    var times = feat.Repeatable ? taken.Count(id => id == featId) : 1;
+                    for (var i = 0; i < times; i++)
+                    {
+                        FeatEffects.Apply(character, feat);
+                    }
                 }
+            }
+
+            if (character.IgnoresArmorSpeedPenalty)
+            {
+                character.BaseSpeed -= character.ArmorSpeedPenalty;
             }
 
             return new BuiltCharacter(

@@ -9,6 +9,10 @@
   ],
   "level": 1,
   "featType": "general",
-  "needsEngineSupport": true,
+  "effects": [
+    {
+      "type": "nextArmorTraining"
+    }
+  ],
   "repeatable": true
 }

@@ -6,7 +6,7 @@ using Crpg.Rules.Statistics;
 namespace Crpg.Game.Combat
 {
     /// <summary>
-    /// Initiative is a Perception check. Ties go to enemies before the party (the default PF2e tie rule), then to the
+    /// Initiative is a Perception check (plus anything aimed at initiative, like Incredible Initiative). Ties go to enemies before the party (the default PF2e tie rule), then to the
     /// higher Perception modifier, then to the creature's fixed order on its side.
     /// </summary>
     public static class Initiative
@@ -16,7 +16,7 @@ namespace Crpg.Game.Combat
             var list = combatants.ToList();
             foreach (var combatant in list)
             {
-                combatant.InitiativeRoll = Perception(combatant).Roll(roller, 0);
+                combatant.InitiativeRoll = combatant.Creature.Initiative().Roll(roller, 0);
             }
 
             return Order(list);

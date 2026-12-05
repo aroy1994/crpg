@@ -305,9 +305,9 @@ namespace Crpg.Tests.EditMode.Game
             var encounter = StartWithFirstActing(dice, null, wren, vance, Enemy(100, 100));
             vance.Creature.TakeDamage(vance.Creature.HitPoints);
             Assert.IsTrue(vance.IsDying);
-            Assert.AreEqual(16, AdministerFirstAidAction.DcFor(vance), "5 + (10 + dying 1)");
+            Assert.AreEqual(15, AdministerFirstAidAction.DcFor(vance), "5 + (10 + dying 1 - 1 for Toughness)");
 
-            dice.Enqueue(12); // 12 + 5 Medicine = 17 vs 16
+            dice.Enqueue(12); // 12 + 5 Medicine = 17 vs 15
             encounter.Perform(CombatActions.FirstAid, ActionTarget.For(vance));
 
             Assert.IsFalse(vance.IsDying);

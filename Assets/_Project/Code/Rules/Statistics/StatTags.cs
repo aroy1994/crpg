@@ -14,6 +14,9 @@ namespace Crpg.Rules.Statistics
 
         public const string ArmorClass = "ac";
         public const string Perception = "perception";
+
+        /// <summary>Added to Perception when it's rolled for initiative.</summary>
+        public const string Initiative = "initiative";
         public const string Save = "save";
         public const string Fortitude = "fortitude";
         public const string Reflex = "reflex";

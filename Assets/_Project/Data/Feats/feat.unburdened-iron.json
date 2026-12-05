@@ -9,5 +9,10 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "unburdenedSpeed",
+      "value": 5
+    }
+  ]
 }

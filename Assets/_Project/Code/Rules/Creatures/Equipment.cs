@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Statistics;
 
@@ -83,6 +85,20 @@ namespace Crpg.Rules.Creatures
 
         /// <summary>Stat-block creatures give a total attack bonus instead of attribute + proficiency.</summary>
         public int? FixedAttackBonus { get; private set; }
+
+        /// <summary>The weapon's content ID (e.g. "item.warhammer"), for weapon familiarity and single-weapon training.</summary>
+        public string WeaponId { get; private set; }
+
+        /// <summary>The weapon's traits (e.g. "trait.dwarf"), for weapon familiarity.</summary>
+        public IReadOnlyCollection<string> Traits { get; private set; } = Array.Empty<string>();
+
+        public WeaponProfile WithIdentity(string weaponId, IEnumerable<string> traits)
+        {
+            var copy = (WeaponProfile)MemberwiseClone();
+            copy.WeaponId = weaponId;
+            copy.Traits = traits?.ToList() ?? new List<string>();
+            return copy;
+        }
 
         public WeaponProfile WithFixedAttackBonus(int bonus)
         {

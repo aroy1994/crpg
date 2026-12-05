@@ -9,5 +9,14 @@
   ],
   "level": 1,
   "featType": "general",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "modifier",
+      "value": 2,
+      "bonusType": "circumstance",
+      "targets": [
+        "initiative"
+      ]
+    }
+  ]
 }

@@ -93,7 +93,7 @@ namespace Crpg.Game.Combat.Actions
 
         public static int DcFor(Combatant patient)
         {
-            return DcAboveRecoveryDc + Rules.Creatures.DyingRules.RecoveryCheckBaseDc + patient.Creature.Conditions.ValueOf(ConditionCatalog.Dying);
+            return DcAboveRecoveryDc + patient.Creature.RecoveryCheckDc;
         }
 
         public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)

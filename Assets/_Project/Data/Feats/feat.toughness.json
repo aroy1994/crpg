@@ -13,7 +13,10 @@
     {
       "type": "hitPoints",
       "perLevel": 1
+    },
+    {
+      "type": "recoveryCheckDc",
+      "value": -1
     }
-  ],
-  "needsEngineSupport": true
+  ]
 }

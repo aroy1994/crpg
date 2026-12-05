@@ -9,5 +9,14 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "targets": [
+        "trait.halfling",
+        "item.sling",
+        "item.shortsword"
+      ]
+    }
+  ]
 }

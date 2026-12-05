@@ -193,6 +193,27 @@ namespace Crpg.Data
 
         /// <summary>Raises both Bulk limits (encumbered and maximum) by the value.</summary>
         BulkLimit,
+
+        /// <summary>Weapon familiarity with the weapon IDs and weapon traits in Targets (martial counts as simple...).</summary>
+        WeaponFamiliarity,
+
+        /// <summary>Changes the DC of recovery checks by the value (Toughness: -1).</summary>
+        RecoveryCheckDc,
+
+        /// <summary>Raises the dying value that kills by the value (Diehard: 1).</summary>
+        DeathThreshold,
+
+        /// <summary>Frightened drops by the value at the end of each turn instead of by 1 (Dwarven Doughtiness: 2).</summary>
+        FrightenedRecovery,
+
+        /// <summary>Ignore armor's Speed penalty, and take the value off other Speed penalties (Unburdened Iron: 5).</summary>
+        UnburdenedSpeed,
+
+        /// <summary>Trained in the next armor category (light, then medium, then heavy); expert from level 13 (Armor Proficiency).</summary>
+        NextArmorTraining,
+
+        /// <summary>Trained in martial weapons; expert from level 11 (Weapon Proficiency).</summary>
+        MartialWeaponTraining,
     }
 
     /// <summary>A rule change the engine applies by itself when a character has the feat.</summary>
@@ -243,8 +264,18 @@ namespace Crpg.Data
                     }
 
                     break;
+                case FeatEffectType.WeaponFamiliarity:
+                    if (Targets.Count == 0)
+                    {
+                        yield return "weapon familiarity needs weapon IDs or traits in targets";
+                    }
+
+                    break;
                 case FeatEffectType.Speed:
                 case FeatEffectType.BulkLimit:
+                case FeatEffectType.RecoveryCheckDc:
+                case FeatEffectType.DeathThreshold:
+                case FeatEffectType.FrightenedRecovery:
                     if (Value == 0)
                     {
                         yield return $"a {Type} effect needs a value";

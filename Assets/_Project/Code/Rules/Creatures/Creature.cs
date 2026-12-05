@@ -32,12 +32,28 @@ namespace Crpg.Rules.Creatures
         public int Speed
         {
             // Penalties (encumbered...) can't drop a Speed below 5 feet.
-            get => Conditions.SpeedPenalty == 0 ? BaseSpeed : Math.Max(Math.Min(5, BaseSpeed), BaseSpeed - Conditions.SpeedPenalty);
+            get
+            {
+                var penalty = Math.Max(0, Conditions.SpeedPenalty - SpeedPenaltyReduction);
+                return penalty == 0 ? BaseSpeed : Math.Max(Math.Min(5, BaseSpeed), BaseSpeed - penalty);
+            }
             set => BaseSpeed = value;
         }
 
         /// <summary>Speed before condition penalties. Setting <see cref="Speed"/> sets this.</summary>
         public int BaseSpeed { get; set; } = 25;
+
+        /// <summary>Feet taken off the Speed penalty from conditions (Unburdened Iron: 5).</summary>
+        public int SpeedPenaltyReduction { get; set; }
+
+        /// <summary>Added to the death threshold (Diehard: +1, so dying 5 kills instead of dying 4).</summary>
+        public int DeathThresholdBonus { get; set; }
+
+        /// <summary>Added to recovery check DCs (Toughness: -1). Administer First Aid's DC follows it.</summary>
+        public int RecoveryCheckDcAdjustment { get; set; }
+
+        /// <summary>How much frightened drops at the end of each turn (Dwarven Doughtiness: 2).</summary>
+        public int FrightenedDecreasePerTurn { get; set; } = 1;
 
         /// <summary>Max HP before conditions (from ancestry/class/level, or the stat block).</summary>
         public abstract int BaseMaxHitPoints { get; }
@@ -209,8 +225,11 @@ namespace Crpg.Rules.Creatures
 
         public bool IsDying => Conditions.ValueOf(ConditionCatalog.Dying) > 0;
 
-        /// <summary>The dying value at which the creature dies: 4, lowered by doomed.</summary>
-        public int DeathThreshold => Math.Max(1, DyingRules.BaseDeathThreshold - Conditions.ValueOf(ConditionCatalog.Doomed));
+        /// <summary>The dying value at which the creature dies: 4 (plus feats like Diehard), lowered by doomed.</summary>
+        public int DeathThreshold => Math.Max(1, DyingRules.BaseDeathThreshold + DeathThresholdBonus - Conditions.ValueOf(ConditionCatalog.Doomed));
+
+        /// <summary>DC of this creature's recovery check right now: 10 + dying, adjusted by feats.</summary>
+        public int RecoveryCheckDc => DyingRules.RecoveryCheckBaseDc + Conditions.ValueOf(ConditionCatalog.Dying) + RecoveryCheckDcAdjustment;
 
         /// <summary>
         /// Starts this creature's turn: a recovery check if dying, then actions refreshed with conditions
@@ -250,6 +269,12 @@ namespace Crpg.Rules.Creatures
             }
 
             Conditions.DecreaseAtEndOfTurn();
+            var frightened = Conditions.ValueOf(ConditionCatalog.Frightened);
+            if (FrightenedDecreasePerTurn > 1 && frightened > 0)
+            {
+                Conditions.SetValue(ConditionCatalog.Frightened, Math.Max(0, frightened - (FrightenedDecreasePerTurn - 1)));
+            }
+
             return new TurnEndReport(ticks);
         }
 
@@ -294,7 +319,7 @@ namespace Crpg.Rules.Creatures
         public CheckResult RecoveryCheck(IDiceRoller roller)
         {
             var dying = Conditions.ValueOf(ConditionCatalog.Dying);
-            var result = Check.Flat(roller, DyingRules.RecoveryCheckBaseDc + dying);
+            var result = Check.Flat(roller, RecoveryCheckDc);
             SetDying(dying + DyingRules.RecoveryChange(result.Degree));
             return result;
         }
@@ -366,6 +391,15 @@ namespace Crpg.Rules.Creatures
         public StatisticValue GetStatistic(StatisticDefinition definition, IEnumerable<Modifier> extraModifiers = null)
         {
             return Build(definition, extraModifiers);
+        }
+
+        /// <summary>
+        /// Initiative: a Perception check that bonuses aimed at "initiative" also apply to (Incredible Initiative).
+        /// </summary>
+        public StatisticValue Initiative(IEnumerable<Modifier> extraModifiers = null)
+        {
+            var perception = DefinitionFor(StandardStatistics.Perception);
+            return Combine(StandardStatistics.Perception, perception.Tags.Append(StatTags.Initiative).ToList(), BaseModifiers(perception), extraModifiers);
         }
 
         public StatisticValue ArmorClass(IEnumerable<Modifier> extraModifiers = null)

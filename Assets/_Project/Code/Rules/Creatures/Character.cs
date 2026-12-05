@@ -235,6 +235,12 @@ namespace Crpg.Rules.Creatures
             return !Armor.StrengthRequirement.HasValue || Attributes[CoreAttribute.Strength] < Armor.StrengthRequirement.Value;
         }
 
+        /// <summary>The Speed penalty of the armor worn (negative or 0); see <see cref="IgnoresArmorSpeedPenalty"/>.</summary>
+        public int ArmorSpeedPenalty { get; set; }
+
+        /// <summary>Unburdened Iron: armor doesn't slow the character.</summary>
+        public bool IgnoresArmorSpeedPenalty { get; set; }
+
         /// <summary>Extra encumbered and maximum Bulk limits (Hefty Hauler gives 2).</summary>
         public int BulkLimitBonus { get; set; }
 
@@ -277,10 +283,43 @@ namespace Crpg.Rules.Creatures
             }
         }
 
+        /// <summary>
+        /// Weapons (by ID) and weapon traits the character has familiarity with (Dwarven Weapon Familiarity...): for
+        /// proficiency, martial ones count as simple and advanced ones as martial.
+        /// </summary>
+        public ISet<string> WeaponFamiliarities { get; } = new HashSet<string>();
+
+        /// <summary>
+        /// The best rank that applies to a weapon: its category, the category familiarity treats it as, or training
+        /// in that one weapon (a proficiency keyed by its content ID, from Weapon Proficiency's advanced weapon).
+        /// </summary>
+        public ProficiencyRank WeaponRank(WeaponProfile weapon)
+        {
+            var rank = Proficiencies[weapon.ProficiencyKey];
+            var familiar = (weapon.WeaponId != null && WeaponFamiliarities.Contains(weapon.WeaponId)) || weapon.Traits.Any(WeaponFamiliarities.Contains);
+            if (familiar)
+            {
+                var easier = weapon.ProficiencyKey == ProficiencyKeys.MartialWeapons ? ProficiencyKeys.SimpleWeapons
+                    : weapon.ProficiencyKey == ProficiencyKeys.AdvancedWeapons ? ProficiencyKeys.MartialWeapons : null;
+                if (easier != null && Proficiencies[easier] > rank)
+                {
+                    rank = Proficiencies[easier];
+                }
+            }
+
+            if (weapon.WeaponId != null && Proficiencies[weapon.WeaponId] > rank)
+            {
+                rank = Proficiencies[weapon.WeaponId];
+            }
+
+            return rank;
+        }
+
         protected override IEnumerable<Modifier> AttackBaseModifiers(WeaponProfile weapon, CoreAttribute attribute)
         {
             yield return AttributeModifier(attribute, Attributes[attribute]);
-            yield return ProficiencyModifier(weapon.ProficiencyKey);
+            var rank = WeaponRank(weapon);
+            yield return new Modifier(Proficiency.Name(rank), Proficiency.Bonus(rank, Level), ModifierType.Base);
             if (weapon.ItemBonus != 0)
             {
                 yield return new Modifier(weapon.Name, weapon.ItemBonus, ModifierType.Item);
