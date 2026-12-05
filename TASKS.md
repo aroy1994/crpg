@@ -10,7 +10,7 @@ The build task queue. The project manager (Claude in the CRPG planning chat) add
 
 ---
 
-## [ ] 4-1 Folder structure and code assemblies
+## [x] 4-1 Folder structure and code assemblies
 
 Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
@@ -21,4 +21,4 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** the folders exist, the placeholder test passes in Unity's Test Runner, you've told the owner how to run tests, and the work is committed.
 
-**Result:**
+**Result:** Created `Assets/_Project` folders and six asmdefs (`Crpg.Rules` has No Engine References); 2 placeholder EditMode tests pass (run via Unity batch mode). No packages installed; Test Framework 1.4.6 was already present. **Decisions Log:** tests live in `Assets/_Project/Tests/` (not root `Tests/`, which Unity can't compile); Addressables and Yarn Spinner proposed, awaiting OK.
