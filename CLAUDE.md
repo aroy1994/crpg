@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+Instructions for Claude Code in this repo. Read this at the start of every session.
+
+## What this project is
+An isometric, turn-based party RPG built on **Pathfinder 2e (Remaster)** rules, in an original setting. Unity (LTS), Universal Render Pipeline, C#, Windows PC only. Hobby project. Owner: Anthony Roy.
+
+The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. When a task needs design detail that isn't in this file, **ask the owner to paste the relevant doc section** rather than guessing.
+
+## Key design facts (summary)
+- Party of up to 4: a custom main character plus companions.
+- Combat: turn-based, initiative, PF2e 3-action economy, multiple attack penalty, degrees of success. **Free movement measured in feet, no grid.**
+- Levels 1–20 and every PF2e class and ancestry are supported by the engine. First release: levels 1–3; player classes Fighter, Rogue, Cleric, Sorcerer (plus Wizard for a companion); ancestries Human, Dwarf, Elf, Halfling.
+- Story systems: Good/Evil and Law/Chaos scores, a hidden Mark score, faction and individual reputation, companion approval, and global story flags.
+- Later releases are **DLC content packs** that continue the same save.
+- Dialogue: **Yarn Spinner**.
+
+## Architecture rules (do not break these)
+1. **Rules engine is plain C#.** Put PF2e math (checks, proficiency, degrees of success, actions, conditions, damage, leveling) in its own assembly with **no reference to UnityEngine**. It must be unit-testable without Unity running.
+2. **Content is data, not code.** Classes, ancestries, feats, spells, items, creatures, saints (deities), factions and companions are data assets. Adding content should never require changing engine code.
+3. **Every content item has a permanent unique ID** (a string like `class.fighter` or `item.longsword`). Never change or reuse an ID once created. Saves refer to IDs, never to names or file paths.
+4. **Build for levels 1–20 and any class from the start.** No hard-coded level caps, class lists or "first release only" shortcuts in engine code. A class's full 1–20 progression lives in its data, even if only early levels have content.
+5. **Saves are versioned.** Every save has a version number, and older saves must keep loading (write migrations when the format changes).
+6. **One "player standing" framework** handles morality scores, the Mark score, faction and individual reputation, and companion approval, so dialogue and quests check them the same way.
+7. **Story flags** are a single global store any content pack can read and write.
+8. **Base game and DLC are separate content packs** (Unity Addressables) loaded into one game. Engine code never assumes which packs exist.
+9. Keep game logic out of MonoBehaviours where possible: MonoBehaviours connect Unity to the plain C# systems.
+
+## Proposed folder layout (to be confirmed in task 4-1)
+```
+Assets/_Project/
+  Code/
+    Rules/        plain C# PF2e engine (no UnityEngine)  -> Crpg.Rules.asmdef
+    Game/         game systems: party, standing, flags, quests, saves -> Crpg.Game.asmdef
+    Unity/        MonoBehaviours, scene glue, camera, input -> Crpg.Unity.asmdef
+    UI/           UI code -> Crpg.UI.asmdef
+  Data/           content data assets (by type: Classes, Ancestries, Spells, Items, Creatures, Saints, Factions, Companions)
+  Dialogue/       Yarn Spinner scripts
+  Scenes/
+  Art/  Audio/
+Tests/
+  EditMode/       unit tests for Rules and Game (Unity Test Framework / NUnit)
+  PlayMode/
+```
+Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
+
+## Coding conventions
+- C# standard naming: PascalCase for types, methods and properties; camelCase for locals and parameters; `_camelCase` for private fields.
+- Small, focused classes. Prefer clear code over clever code; the owner reviews changes and is still learning.
+- Write unit tests for all rules math. Test level 1 and level 20 cases.
+- No magic strings for content IDs scattered in code: use constants or data references.
+- Comments explain *why*, not *what*.
+
+## How to work in this repo
+- **One task per session**, with a clear "done" test. Before a large change, explain the plan in a few lines and wait for an OK.
+- **Ask before** adding packages, changing `ProjectSettings/`, renaming or moving existing assets, or deleting anything.
+- Run tests before committing. Commit with a short, clear message. Push only when the owner asks.
+- Never commit `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` or IDE files (the .gitignore covers these). Large binary assets go through Git LFS.
+- At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
+
+## Content rules
+- Original setting only. Pathfinder **mechanics** are fine; **no Paizo setting content** (no Golarion places, gods or characters, no Paizo setting text).
+- Rated Teen: darkness by implication, no gore. **No nudity or sexual content of any kind. No romance.**
+- Keep a license notice for Pathfinder mechanics used under the ORC license (add `LICENSES/ORC-NOTICE.md` when the first rules data is created; the owner will confirm the wording).
