@@ -1,0 +1,105 @@
+# Backlog
+
+**Claude Code: do not work from this file.** It's the project manager's list of every task we know is coming, in build order. Tasks move into `TASKS.md` (with a full spec in `docs/systems/`) when it's their turn. Work only from `TASKS.md`.
+
+Each entry lists what the task covers, what it depends on, and what must be decided before its spec is written.
+
+---
+
+## Phase 4: Architecture foundations (after the rules engine)
+
+### 4-3 Content data formats
+- **Covers:** data assets for classes (full 1–20 progression tables), ancestries and heritages, backgrounds, feats, spells, items (weapons, armor, gear, runes), creatures (stat blocks), conditions (moved out of the 4-2 code catalog), saints (as PF2e deities), factions and companions. Every asset has a permanent ID. Classes and ancestries carry a "player-selectable from release X" setting.
+- **Includes:** an ID registry that refuses duplicate IDs; a loader the rules engine reads through (so `Crpg.Rules` stays Unity-free); the ORC license notice (`LICENSES/ORC-NOTICE.md`).
+- **First content:** the 5 first-release classes (Fighter, Rogue, Cleric, Sorcerer, Wizard) at levels 1–3 with full 1–20 tables stubbed; Human, Dwarf, Elf, Halfling; the 8 saints; enough spells, items and creatures to test with.
+- **Depends on:** 4-2.
+- **Decide first:** ScriptableObjects vs JSON for authoring (proposal: ScriptableObjects in the editor, with IDs as the stable key).
+
+### 4-6 Player standing framework
+- **Covers:** one system for Good/Evil and Law/Chaos scores, the hidden Mark score, faction reputation, individual reputation and companion approval. Words shown to the player ("Friendly", "Uneasy"), rival-faction reactions, and companion reactions to morality drift. Any dialogue line or quest can read or change any score the same way.
+- **Depends on:** 4-3 (factions and companions as data).
+- **Decide first:** score ranges and the thresholds behind each word; rival pairs; Mark score thresholds and effects; companion warning/leave thresholds. (Open items in the Decisions Log.)
+
+### 4-7 Story flags
+- **Covers:** one global store of named choices (e.g. `flag.spared_harwick`) that any content pack can read and write; flags have permanent IDs; main-story DLC can check the previous chapter's ending flags.
+- **Depends on:** 4-3 (IDs).
+- **Decide first:** flag naming convention.
+
+### 4-4 Save system
+- **Covers:** versioned saves that carry forward across DLC: character, party, inventory, scores (4-6), story flags (4-7), quest states, current area. Old saves must load in newer versions (migrations). Multiple save slots, quicksave, autosave.
+- **Depends on:** 4-3, 4-6, 4-7.
+- **Decide first:** save format (proposal: JSON with a version number); number of slots; autosave points.
+
+### 4-5 Dialogue (Yarn Spinner)
+- **Covers:** install Yarn Spinner (pre-approved); connect it to skill checks (rolled by the rules engine), story flags, player standing, and **[The Mark]** whisper lines; companion interjections.
+- **Depends on:** 4-2, 4-6, 4-7.
+- **Decide first:** how checks show in dialogue (e.g. "[Diplomacy DC 15]"); whether failed checks can be retried.
+
+### 4-8 Encounter builder
+- **Covers:** encounters defined by a PF2e XP budget and a level type (fixed, or scaled with a min and max level). Scaling uses elite/weak templates and adding or removing creatures. Under-level warning for side content.
+- **Depends on:** 4-2, 4-3.
+- **Decide first:** default difficulty per encounter type; whether there's a player-facing difficulty setting.
+
+### 4-9 Hero points
+- **Covers:** hero points (gain, spend to reroll, spend all to avoid death).
+- **Depends on:** 4-2.
+- **Decide first:** how the game awards them (per session doesn't apply to a video game; proposal: at story milestones and rests).
+
+### 4-10 Content packs (Addressables)
+- **Covers:** install Addressables (pre-approved); the base game as the first content pack; loading packs at startup; engine code never assumes which packs exist.
+- **Depends on:** 4-3.
+- **Decide first:** nothing major; follow the 1l rule (DLC continue one save).
+
+---
+
+## Phase 5: Milestones (the playable game)
+
+### M1 Movement on a test map
+- **Covers:** an isometric camera (pan, rotate in 90° steps or free, zoom), click-to-move with pathfinding on a simple test map, party of up to 4 following the leader, selecting characters.
+- **Depends on:** 4-1. (Can start in parallel with 4-3 onward.)
+- **Decide first:** camera rotation style; Unity NavMesh vs another pathfinding approach; placeholder art from the Asset Store.
+
+### M2 One turn-based fight
+- **Covers:** start combat, roll initiative, turn order UI, 3-action bar, movement measured in feet with a range preview, Strike with attack roll breakdown, enemy turns with basic AI, end of combat.
+- **Depends on:** M1, 4-2, 4-3 (creatures and weapons).
+- **Decide first:** enemy AI depth for the first release; how much of the roll breakdown to show by default.
+
+### M3 Character creation, inventory and stats
+- **Covers:** character creation (ancestry, heritage, background, class, attributes, starting feats and skills), character sheet, inventory and equipment, leveling up through levels 1–3 with feat and skill choices.
+- **Depends on:** M2, 4-3.
+- **Decide first:** character creation flow; inventory style (grid vs list); encumbrance (Bulk) on or off.
+
+### M4 Spellcasting
+- **Covers:** prepared casting (Cleric, Wizard) and spontaneous casting (Sorcerer), spell slots, cantrips, focus spells, spell targeting and areas, saves against spells.
+- **Depends on:** M2, M3, 4-3.
+- **Decide first:** which spells are in the first release.
+
+### M5 Dialogue, quests and story systems
+- **Covers:** dialogue UI, quest log, story flags, player standing in action (morality, Mark score, reputation, approval), companions joining and leaving, [The Mark] whispers and dream bargains on rest, the inquisitor's suspicion track.
+- **Depends on:** 4-4, 4-5, 4-6, 4-7.
+- **Decide first:** quest log design; how dreams play out (scene vs dialogue).
+
+### M6 Save and load in play
+- **Covers:** save/load menus, autosave, saves surviving a game update.
+- **Depends on:** 4-4, M5.
+
+### M7 Exploration and resting
+- **Covers:** searching, traps and secret doors (Perception checks), locks (Thievery), rest and healing, the dream-bargain trigger on rest, light and darkness in the mine.
+- **Depends on:** M1, M2, 4-2.
+- **Decide first:** how resting works (anywhere vs safe spots; time pressure).
+
+### M8 Vertical slice content
+- **Covers:** Silverdell (Old Dell, the Diggings, outskirts), the Deepdelve mine's three levels, all first-release NPCs, the three companions with joining scenes, the main quest through the slice ending, side quests, encounters, loot, and the cliffhanger.
+- **Depends on:** everything above.
+- **Decide first:** side quest list; encounter list and monster roster; art and audio plan.
+
+### M9 Polish and first release
+- **Covers:** main menu, options (graphics, audio, controls), tutorial hints, bug fixing, performance, a Windows build.
+- **Depends on:** M8.
+
+---
+
+## Not yet scheduled
+- Level bands for later DLC, and which classes and ancestries unlock in which release.
+- Companion banter writing.
+- Art direction and audio direction docs.
