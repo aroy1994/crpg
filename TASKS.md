@@ -151,3 +151,39 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 **Done when:** all content (samples + conditions) loads with zero validator errors, all existing tests still pass, no UnityEngine reference in the loader or schemas, committed and pushed.
 
 **Result:** New Unity-free `Crpg.Data` assembly (keeps JSON out of `Crpg.Rules`): schemas for all content types, `ContentLoader`, `ContentRegistry` (duplicates, lookups, broken/wrong-type refs), validator EditMode test; 18 conditions moved to `Data/Conditions` JSON (`ConditionCatalog` now loaded, engine use unchanged); 36 sample files incl. the owner's saint, factions, companion and cutthroat; `LICENSES/ORC-NOTICE.md` draft. Newtonsoft 3.2.1 (already present) added to manifest explicitly. 191 tests pass. **Decisions Log:** strict JSON (unknown fields are errors), file name = ID, prices in copper; added `faction.hollow-banners` (rival link); cutthroat numbers and leather armor Strength need owner spot-check; saint domains are plain names until domains become content.
+
+---
+
+## [ ] 4-3b Content data: the five classes
+
+**Spec:** `docs/systems/content-data.md` (decisions 4-3-2 and 4-3-3; build order "4-3b").
+
+1. Full level 1–20 data for **Fighter, Rogue, Cleric, Sorcerer and Wizard** (PF2e Remaster): key attribute choices, HP per level, starting proficiencies, every proficiency increase, every class feature by level, class/skill/general/ancestry feat slots, skill increases, attribute boosts at 5/10/15/20, and spell slots per level for the casters.
+2. Subclass choices as data: Rogue rackets, Cleric doctrines, all Sorcerer bloodlines (with their tradition), all Wizard arcane schools and arcane theses. Class features are their own content items with IDs, so feats and later systems can reference them.
+3. `playerSelectableFrom`: Fighter, Rogue, Cleric, Sorcerer = 1; Wizard = null (NPC/companion only in release 1).
+4. Add attribute boosts at 5/10/15/20 to the engine if 4-2g didn't (it's listed as a 4-2h follow-up).
+5. All descriptions in your own words. Feats and spells themselves come in 4-3d and 4-3e; reference them by ID only where a class feature grants a specific one, and add placeholder stubs only if the validator needs them.
+6. Tests: each class levels 1→20 with the engine and ends with the right proficiency ranks; validator passes.
+7. List anything you weren't sure about in the Result line so the owner can check it against the books.
+
+**Done when:** all five classes load with zero validator errors, tests pass, committed and pushed.
+
+**Result:**
+
+---
+
+## [ ] 4-3c Content data: ancestries, heritages and backgrounds
+
+**Spec:** `docs/systems/content-data.md` (decision 4-3-4; build order "4-3c").
+
+1. **Human, Dwarf, Elf, Halfling** (PF2e Remaster): HP, size, speed, attribute boosts and flaws, languages, senses, traits, and **all heritages** for each, plus the versatile heritages half-elf and half-orc (the setting's names for Paizo's aiuvarin and dromaar) since they attach to Human.
+2. `playerSelectableFrom` = 1 for all four ancestries.
+3. **10 backgrounds**, reskinned to the setting (original names and text, standard PF2e background structure: two attribute boosts, a trained skill, a Lore skill, a skill feat): miner, Succession War veteran, acolyte, farmhand, guard, scholar, street urchin, merchant, minor noble, hunter. Lore skills should fit the world (e.g. "Thornvale Lore", "Mining Lore").
+4. Setting rules: original names and lore only (no Paizo setting content), Teen rating. Humans rule the Empire; dwarves run the mining guilds around the Thornvale; halflings farm the river valleys; elves live in the deep old forests and are rarely seen.
+5. Ancestry feats come in 4-3d; reference them only by ID if needed.
+6. Tests: a level-1 character of each ancestry gets the right HP, speed and boosts; validator passes.
+7. List anything you weren't sure about in the Result line.
+
+**Done when:** all content loads with zero validator errors, tests pass, committed and pushed.
+
+**Result:**
