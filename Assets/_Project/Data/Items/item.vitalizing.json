@@ -1,0 +1,19 @@
+{
+  "id": "item.vitalizing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vitalizing",
+  "description": "Life energy pulses through this weapon. Undead you hit take an additional 1d6 persistent vitality damage, and on a critical hit they are enfeebled 1 until your next turn ends.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 5,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

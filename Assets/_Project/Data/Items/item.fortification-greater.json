@@ -1,0 +1,19 @@
+{
+  "id": "item.fortification-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortification (Greater)",
+  "description": "A stronger version of the fortification rune. When you are critically hit, the flat check to downgrade it to a normal hit is DC 14. As with the lesser rune, the armor gains 1 Bulk and a Strength requirement 1 higher.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 18,
+  "priceCopper": 2400000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

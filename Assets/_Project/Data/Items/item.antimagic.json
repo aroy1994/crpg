@@ -1,0 +1,20 @@
+{
+  "id": "item.antimagic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Antimagic",
+  "description": "An intricate rune that scatters spell energy; against magical effects, your saving throws get a status bonus of +1. Activate (reaction, concentrate; once per day): if a spell targets you or catches you in its area, the armor attempts to counteract it as a 7th-rank dispel magic, with a counteract modifier of +26.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

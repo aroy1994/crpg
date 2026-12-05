@@ -1,0 +1,20 @@
+{
+  "id": "item.shockwave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shockwave",
+  "description": "When swung, this weapon briefly gains great density and momentum, sending a heavy thud through everything near the target. Each of your Strikes causes bludgeoning splash damage, with one point per damage die the weapon has. You are immune to the splash.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

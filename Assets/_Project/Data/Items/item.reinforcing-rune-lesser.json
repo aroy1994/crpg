@@ -1,0 +1,19 @@
+{
+  "id": "item.reinforcing-rune-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforcing Rune (Lesser)",
+  "description": "A rune that toughens a shield so it can withstand heavier blows. The shield gains +3 Hardness, +52 Hit Points and +26 Broken Threshold, up to a limit of 10 Hardness, 80 HP and 40 BT.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 7,
+  "priceCopper": 30000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "fundamental",
+  "appliesTo": "shield"
+}

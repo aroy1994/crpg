@@ -1,0 +1,20 @@
+{
+  "id": "item.armor-potency-rune-1",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Potency (+1)",
+  "description": "A ward etched into armor that turns aside blows. The armor's item bonus to AC rises by 1, and the armor can carry one property rune.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 5,
+  "priceCopper": 16000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "armor",
+  "itemBonus": 1,
+  "propertyRuneSlots": 1
+}

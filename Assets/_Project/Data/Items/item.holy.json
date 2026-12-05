@@ -1,0 +1,20 @@
+{
+  "id": "item.holy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Holy",
+  "description": "Radiant power from the saints courses through this weapon. Its Strikes gain the holy trait and add 1d4 spirit damage, rising to 2d4 against unholy targets. If you are yourself unholy, you are enfeebled 2 for as long as you carry or wield it. Activate (reaction, concentrate; once per day; trigger: you critically succeed on a Strike with it against an unholy creature): you regain Hit Points equal to twice that creature's level.",
+  "traits": [
+    "trait.holy",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 11,
+  "priceCopper": 140000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.shadow-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow (Major)",
+  "description": "Armor with this rune takes on a hazy, dark look and helps you stay unseen: Stealth checks get an item bonus of +3 while you wear it.",
+  "traits": [
+    "trait.magical",
+    "trait.shadow"
+  ],
+  "itemType": "rune",
+  "level": 17,
+  "priceCopper": 1400000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

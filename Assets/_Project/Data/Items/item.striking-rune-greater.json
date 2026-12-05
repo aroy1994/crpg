@@ -1,0 +1,19 @@
+{
+  "id": "item.striking-rune-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Striking (Greater)",
+  "description": "Stored destructive magic raises the weapon's number of weapon damage dice to three. An existing striking rune can be upgraded to this one.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 12,
+  "priceCopper": 106500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "weapon",
+  "strikingDice": 2
+}

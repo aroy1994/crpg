@@ -1,0 +1,19 @@
+{
+  "id": "item.resilient-rune-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resilient (Major)",
+  "description": "The finest protective rune, giving the wearer a +3 item bonus to all saving throws.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 20,
+  "priceCopper": 4944000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "armor",
+  "saveBonus": 3
+}

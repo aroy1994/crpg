@@ -1,0 +1,20 @@
+{
+  "id": "item.decaying-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Decaying (Greater)",
+  "description": "Eerie purple energy crawls over the weapon. Each hit adds 1d4 void damage that ignores the target's void resistance or immunity. On a critical hit the target also takes 4d4 persistent void damage; a raised shield takes it instead, with its wielder (or the GM, if unheld) making the flat check to end it. This void damage erodes objects and constructs as well.",
+  "traits": [
+    "trait.magical",
+    "trait.void"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

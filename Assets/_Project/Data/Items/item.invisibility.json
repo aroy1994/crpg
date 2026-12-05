@@ -1,0 +1,20 @@
+{
+  "id": "item.invisibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invisibility",
+  "description": "Light seems to slip partway through this armor. Activate (1 action, concentrate; once per day): you turn invisible for 1 minute, as the 2nd-rank invisibility spell.",
+  "traits": [
+    "trait.illusion",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

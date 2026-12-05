@@ -1,0 +1,19 @@
+{
+  "id": "item.wounding",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wounding",
+  "description": "Weapons bearing this rune seem to hunger for blood. Each time you hit a creature with it, the target also takes 1d6 persistent bleed damage.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 7,
+  "priceCopper": 34000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

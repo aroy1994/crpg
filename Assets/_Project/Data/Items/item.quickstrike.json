@@ -1,0 +1,20 @@
+{
+  "id": "item.quickstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quickstrike",
+  "description": "While you hold this weapon you are quickened, moving with uncanny speed. The extra action that condition grants may only be spent to Strike with the etched weapon.",
+  "traits": [
+    "trait.rare",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 16,
+  "priceCopper": 1000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

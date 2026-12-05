@@ -1,0 +1,19 @@
+{
+  "id": "item.ghost-touch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Touch",
+  "description": "A weapon with this rune can harm creatures that have no physical body, and incorporeal creatures are often especially vulnerable to it. Incorporeal creatures can also touch, hold and wield it, which they cannot do with most physical objects.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 4,
+  "priceCopper": 7500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

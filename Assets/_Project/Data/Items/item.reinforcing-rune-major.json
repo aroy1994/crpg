@@ -1,0 +1,19 @@
+{
+  "id": "item.reinforcing-rune-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforcing Rune (Major)",
+  "description": "A rune that toughens a shield so it can withstand heavier blows. The shield gains +5 Hardness, +84 Hit Points and +42 Broken Threshold, up to a limit of 17 Hardness, 136 HP and 68 BT.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 16,
+  "priceCopper": 800000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "fundamental",
+  "appliesTo": "shield"
+}

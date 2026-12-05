@@ -1,0 +1,19 @@
+{
+  "id": "item.brilliant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brilliant",
+  "description": "The weapon turns to pure radiant energy. A successful Strike adds 1d4 fire damage, plus 1d4 spirit damage against fiends or 1d4 vitality damage against undead. A critical hit blinds the target for 1 round unless it succeeds at a DC 29 Fortitude save. Activate (1 action, concentrate, light): thrust the weapon into magical darkness within its reach and attempt to counteract it at rank 5 with a +19 modifier.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 12,
+  "priceCopper": 200000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

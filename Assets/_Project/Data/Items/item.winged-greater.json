@@ -1,0 +1,19 @@
+{
+  "id": "item.winged-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winged (Greater)",
+  "description": "A swirling glyph on the chest, with ghostly wings floating behind. Activate (2 actions, concentrate, manipulate): trace the glyph and the wings turn solid, granting a fly Speed equal to 25 feet, or your land Speed if that is slower. They remain solid until you choose to Dismiss them, and then you may activate the rune again at once, with no hourly wait.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 19,
+  "priceCopper": 3500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

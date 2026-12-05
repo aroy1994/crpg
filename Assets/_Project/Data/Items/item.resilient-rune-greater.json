@@ -1,0 +1,19 @@
+{
+  "id": "item.resilient-rune-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resilient (Greater)",
+  "description": "A strengthened protective rune that gives the wearer a +2 item bonus to all saving throws.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 14,
+  "priceCopper": 344000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "armor",
+  "saveBonus": 2
+}

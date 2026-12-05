@@ -1,0 +1,19 @@
+{
+  "id": "item.winged",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winged",
+  "description": "A swirling glyph on the chest, with ghostly wings floating behind. Activate (2 actions, concentrate, manipulate; once per hour): trace the glyph and the wings turn solid, granting a fly Speed equal to 25 feet, or your land Speed if that is slower. This lasts 5 minutes or until you Dismiss it; the wings then vanish and only return in ghostly form an hour later.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 250000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

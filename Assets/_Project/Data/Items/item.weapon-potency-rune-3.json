@@ -1,0 +1,20 @@
+{
+  "id": "item.weapon-potency-rune-3",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Potency (+3)",
+  "description": "Magic that guides the weapon true. Attack rolls with it gain a +3 item bonus, and the weapon can carry up to three property runes.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 16,
+  "priceCopper": 893500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "weapon",
+  "itemBonus": 3,
+  "propertyRuneSlots": 3
+}

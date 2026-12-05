@@ -1,0 +1,19 @@
+{
+  "id": "item.resilient-rune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resilient",
+  "description": "A protective rune that hardens the wearer against harmful effects, giving a +1 item bonus to all saving throws while the armor is worn.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 34000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "armor",
+  "saveBonus": 1
+}

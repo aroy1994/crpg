@@ -1,0 +1,20 @@
+{
+  "id": "item.armor-potency-rune-3",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Potency (+3)",
+  "description": "The mightiest armor ward, adding +3 to the armor's item bonus to AC. The armor can carry up to three property runes.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 18,
+  "priceCopper": 2056000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "armor",
+  "itemBonus": 3,
+  "propertyRuneSlots": 3
+}

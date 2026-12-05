@@ -1,0 +1,20 @@
+{
+  "id": "item.decaying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Decaying",
+  "description": "Eerie purple energy crawls over the weapon. Each hit adds 1d4 void damage. On a critical hit, the target also takes 2d4 persistent void damage; if it has a shield raised, the shield takes that persistent damage instead (its wielder makes the flat check to end it, or the GM does if no one holds the shield). This void damage eats away at objects and constructs too, unlike ordinary void damage.",
+  "traits": [
+    "trait.magical",
+    "trait.void"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

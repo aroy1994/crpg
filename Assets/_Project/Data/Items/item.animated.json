@@ -1,0 +1,20 @@
+{
+  "id": "item.animated",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animated",
+  "description": "The weapon can fight on its own. Activate (2 actions, concentrate, manipulate): you Release it, and it drifts off to battle whichever foe you struck last, or the closest foe if that one has fallen. At the end of each of your turns it can Fly up to 40 feet, then either Fly again or Strike a creature within reach. Its attack modifier is +24 plus its potency bonus; damage is normal but with a +0 Strength modifier. It occupies 5 feet without blocking enemies or giving flanking, cannot enter an enemy's space, and cannot take reactions. Its on-hit and on-crit effects still apply, but you cannot activate it or apply your own abilities to it while it is loose. Whenever it finishes acting, a DC 6 flat check that fails drops it to the ground and cannot be Set Free for 10 minutes.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 270000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

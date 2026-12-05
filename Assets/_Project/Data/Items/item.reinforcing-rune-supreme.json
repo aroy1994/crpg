@@ -1,0 +1,19 @@
+{
+  "id": "item.reinforcing-rune-supreme",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforcing Rune (Supreme)",
+  "description": "A rune that toughens a shield so it can withstand heavier blows. The shield gains +7 Hardness, +108 Hit Points and +54 Broken Threshold, up to a limit of 20 Hardness, 160 HP and 80 BT.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 19,
+  "priceCopper": 3200000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "fundamental",
+  "appliesTo": "shield"
+}

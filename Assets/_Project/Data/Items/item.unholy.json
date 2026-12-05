@@ -1,0 +1,20 @@
+{
+  "id": "item.unholy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unholy",
+  "description": "Fiendish power is bound into this weapon. Its Strikes gain the unholy trait and add 1d4 spirit damage, or 2d4 against holy targets. Holy wielders suffer enfeebled 2 for as long as they carry or wield it. Activate (reaction, concentrate; once per day; trigger: your attack roll with it critically succeeds against a holy creature): the victim takes persistent bleed damage of 1d8 for each damage die of the weapon.",
+  "traits": [
+    "trait.magical",
+    "trait.unholy"
+  ],
+  "itemType": "rune",
+  "level": 11,
+  "priceCopper": 140000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

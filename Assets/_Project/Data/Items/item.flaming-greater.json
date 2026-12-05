@@ -1,0 +1,20 @@
+{
+  "id": "item.flaming-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flaming (Greater)",
+  "description": "Flickering flame empowers the weapon. A successful Strike deals an extra 1d6 fire damage, and a critical hit also deals 2d10 persistent fire damage. All fire damage from the weapon, persistent included, ignores the target's fire resistance.",
+  "traits": [
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

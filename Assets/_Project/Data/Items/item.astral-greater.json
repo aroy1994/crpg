@@ -1,0 +1,20 @@
+{
+  "id": "item.astral-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Astral (Greater)",
+  "description": "A stronger astral rune. It acts as a ghost touch rune, and its Strikes deal an additional 1d6 spirit damage that bypasses spirit resistance. A creature possessing another creature takes no damage from it while inside its host. If you critically hit such a possessor, it needs a Will save against DC 36 to avoid being expelled; on a failure, it cannot possess anyone for 1d4 rounds.",
+  "traits": [
+    "trait.magical",
+    "trait.spirit"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 600000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

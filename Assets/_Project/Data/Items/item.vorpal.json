@@ -1,0 +1,20 @@
+{
+  "id": "item.vorpal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vorpal",
+  "description": "Made to cut down monsters of legend, a vorpal weapon is deadly to almost anything with a head. Activate (reaction, concentrate, death, incapacitation; trigger: a Strike with it against a headed creature comes up a natural 20, is a critical success, and deals slashing damage): the target makes a DC 37 Fortitude save, and if it fails it is decapitated. That kills any creature that needs its head to live. Against multi-headed creatures it normally kills only if you take off the last head.",
+  "traits": [
+    "trait.rare",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

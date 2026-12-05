@@ -1,0 +1,19 @@
+{
+  "id": "item.fortification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortification",
+  "description": "A rune that guards against the deadliest strikes. When an attack critically hits you, roll a flat check against DC 17; if it succeeds, the hit counts as a normal hit. The extra plating adds 1 Bulk to the armor and raises the Strength needed to reduce its penalties by 1.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 12,
+  "priceCopper": 200000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

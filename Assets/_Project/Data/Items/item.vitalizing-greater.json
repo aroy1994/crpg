@@ -1,0 +1,19 @@
+{
+  "id": "item.vitalizing-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vitalizing (Greater)",
+  "description": "Life energy pulses through this weapon. Undead you hit take 2d6 persistent vitality damage. On a critical hit they become enfeebled 1 and stupefied 1, lasting while the rune's persistent damage continues to afflict them.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 14,
+  "priceCopper": 430000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

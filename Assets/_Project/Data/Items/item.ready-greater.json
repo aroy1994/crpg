@@ -1,0 +1,19 @@
+{
+  "id": "item.ready-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ready (Greater)",
+  "description": "The armor's pieces snap together almost on their own. You can don any armor bearing this rune with a single action.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 11,
+  "priceCopper": 120000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

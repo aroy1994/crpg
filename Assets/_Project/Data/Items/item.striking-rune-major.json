@@ -1,0 +1,19 @@
+{
+  "id": "item.striking-rune-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Striking (Major)",
+  "description": "Stored destructive magic raises the weapon's number of weapon damage dice to four. An existing striking rune can be upgraded to this one.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 19,
+  "priceCopper": 3106500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "weapon",
+  "strikingDice": 3
+}

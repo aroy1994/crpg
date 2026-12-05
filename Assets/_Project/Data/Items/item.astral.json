@@ -1,0 +1,20 @@
+{
+  "id": "item.astral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Astral",
+  "description": "The weapon draws on spiritual energy from beyond the material world. It acts as a ghost touch rune, and its Strikes deal an additional 1d6 spirit damage. A creature possessing another creature takes no damage from it while inside its host. If you critically hit such a possessor, it needs a Will save against DC 26 to avoid being expelled; on a failure, it cannot possess anyone for 1d4 rounds.",
+  "traits": [
+    "trait.magical",
+    "trait.spirit"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 45000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

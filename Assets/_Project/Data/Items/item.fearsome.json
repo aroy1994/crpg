@@ -1,0 +1,22 @@
+{
+  "id": "item.fearsome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fearsome",
+  "description": "A critical hit with this weapon leaves the target frightened 1.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.magical",
+    "trait.mental"
+  ],
+  "itemType": "rune",
+  "level": 5,
+  "priceCopper": 16000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

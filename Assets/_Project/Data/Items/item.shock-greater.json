@@ -1,0 +1,20 @@
+{
+  "id": "item.shock-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shock (Greater)",
+  "description": "Crackling arcs of lightning wreathe this weapon, adding 1d6 electricity damage to every hit. When you score a critical hit, the lightning leaps outward, dealing that same electricity damage to up to two further creatures you pick, each within 10 feet of your target. The greater version's electricity damage bypasses electricity resistance, whether on the main target or the creatures the lightning jumps to.",
+  "traits": [
+    "trait.electricity",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

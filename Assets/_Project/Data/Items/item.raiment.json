@@ -1,0 +1,20 @@
+{
+  "id": "item.raiment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raiment",
+  "description": "Armor with this rune can hide itself with a thought. Activate (1 action, concentrate): you reshape the armor's look into ordinary or fine clothing of your choice. Its statistics do not change. Only a creature using truesight or a similar effect can try to see through the illusion, against DC 25.",
+  "traits": [
+    "trait.illusion",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 5,
+  "priceCopper": 14000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

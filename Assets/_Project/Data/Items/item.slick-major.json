@@ -1,0 +1,19 @@
+{
+  "id": "item.slick-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slick (Major)",
+  "description": "A greasy sheen coats the armor. Acrobatics checks made to Escape or Squeeze get an item bonus of +3.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 16,
+  "priceCopper": 900000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

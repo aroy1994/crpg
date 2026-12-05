@@ -1,0 +1,19 @@
+{
+  "id": "item.energy-resistant-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy-Resistant (Greater)",
+  "description": "A stronger elemental sigil. You gain resistance 10 to the one damage type (acid, cold, electricity or fire) chosen when it was made. Several can share an armor if each covers a different type.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 12,
+  "priceCopper": 165000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

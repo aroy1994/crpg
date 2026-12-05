@@ -1,0 +1,19 @@
+{
+  "id": "item.striking-rune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Striking",
+  "description": "Destructive magic stored in the weapon raises its number of weapon damage dice to two. A +1 striking dagger, for example, rolls 2d4 instead of 1d4. An existing striking rune can be upgraded to a stronger one.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 4,
+  "priceCopper": 6500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "runeKind": "fundamental",
+  "appliesTo": "weapon",
+  "strikingDice": 1
+}

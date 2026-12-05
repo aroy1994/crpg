@@ -1,0 +1,19 @@
+{
+  "id": "item.energy-resistant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy-Resistant",
+  "description": "Sigils that channel protective elemental forces. You gain resistance 5 to one of acid, cold, electricity or fire, chosen by the crafter when the rune is made. An armor can hold several of these runes, but each must cover a different damage type, and each gives its own resistance.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 42000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

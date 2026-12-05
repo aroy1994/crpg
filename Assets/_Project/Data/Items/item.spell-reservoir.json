@@ -1,0 +1,20 @@
+{
+  "id": "item.spell-reservoir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Reservoir",
+  "description": "This rune holds a pool of arcane energy inside the weapon. A spellcaster can spend 1 minute casting a spell into it, as long as the spell is rank 3 or lower, takes 2 actions or fewer, and can target someone besides the caster. The spell does nothing yet; it waits in storage, and whoever wields the weapon knows its name and rank. Treasure weapons have a 50% chance to hold a spell of the GM's choice. Activate Channeled Release (2 actions, concentrate; requires a stored spell): Strike with the weapon and expend the stored spell as part of it, freeing the weapon for a new spell. On a hit, the spell targets the one you struck. If it needs an attack roll, your weapon attack roll sets its degree of success; if it calls for a save, the DC used is 30. Activate Safe Release (1 action, concentrate): harmlessly discharge the stored spell so a new one can be cast in.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 270000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

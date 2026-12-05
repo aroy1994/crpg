@@ -1,0 +1,22 @@
+{
+  "id": "item.fearsome-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fearsome (Greater)",
+  "description": "A critical hit with this weapon leaves the target frightened 2.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.magical",
+    "trait.mental"
+  ],
+  "itemType": "rune",
+  "level": 12,
+  "priceCopper": 200000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

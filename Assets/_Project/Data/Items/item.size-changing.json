@@ -1,0 +1,19 @@
+{
+  "id": "item.size-changing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Size-Changing",
+  "description": "This armor can quickly change its own size and its wearer's. Activate (1 action, concentrate; once per day): the armor casts either enlarge or shrink on you, your choice.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 7,
+  "priceCopper": 35000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

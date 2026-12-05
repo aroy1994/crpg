@@ -1,0 +1,19 @@
+{
+  "id": "item.ready",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ready",
+  "description": "The pieces of armor pull themselves toward each other, making it very quick to put on. Light armor can be donned with 1 action, and medium or heavy armor with a 2-action activity.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 6,
+  "priceCopper": 20000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "armor"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "item.extending-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extending (Greater)",
+  "description": "The weapon can stretch to impossible lengths. Activate (2 actions, manipulate): you Strike with the weapon as though it had a reach of 120 feet for that Strike.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

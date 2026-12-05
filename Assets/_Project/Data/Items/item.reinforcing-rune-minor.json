@@ -1,0 +1,19 @@
+{
+  "id": "item.reinforcing-rune-minor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforcing Rune (Minor)",
+  "description": "A rune that toughens a shield so it can withstand heavier blows. The shield gains +3 Hardness, +44 Hit Points and +22 Broken Threshold, up to a limit of 8 Hardness, 64 HP and 32 BT.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 4,
+  "priceCopper": 7500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "fundamental",
+  "appliesTo": "shield"
+}

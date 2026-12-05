@@ -1,0 +1,19 @@
+{
+  "id": "item.reinforcing-rune-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforcing Rune (Moderate)",
+  "description": "A rune that toughens a shield so it can withstand heavier blows. The shield gains +3 Hardness, +64 Hit Points and +32 Broken Threshold, up to a limit of 13 Hardness, 104 HP and 52 BT.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "fundamental",
+  "appliesTo": "shield"
+}

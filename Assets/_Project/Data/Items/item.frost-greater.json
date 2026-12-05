@@ -1,0 +1,20 @@
+{
+  "id": "item.frost-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frost (Greater)",
+  "description": "Freezing ice empowers the weapon, adding 1d6 cold damage to each successful Strike, which bypasses cold resistance. A critical hit also slows the target 1 until your next turn ends, unless it passes a DC 34 Fortitude save.",
+  "traits": [
+    "trait.cold",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

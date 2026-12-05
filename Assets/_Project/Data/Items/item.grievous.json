@@ -1,0 +1,19 @@
+{
+  "id": "item.grievous",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grievous",
+  "description": "A critical hit with this weapon that also applies its critical specialization effect gains an extra benefit that depends on the weapon group. Axe: a third creature can be hit, with the same limits. Bow: freeing the missile takes an Athletics check of DC 20. Brawling: -4 circumstance penalty to the target's save. Club: the target can be knocked back up to 15 feet. Crossbow: a target next to a surface is pinned to it by the missile, like the bow effect. Dart: base persistent bleed rises to 2d6. Firearm: -4 circumstance penalty to the target's save. Flail: you shift the target 5 feet in any direction except directly away from you. Hammer: the target is also knocked 5 feet away. Knife: while bleeding, the target has a -5-foot status penalty to Speed. Pick: the bonus damage is 4 per weapon die. Polearm: the target may be shoved up to 10 feet by you. Shield: the target can be knocked back up to 10 feet. Sling: a target that fails its save also has a -10-foot status penalty to Speed for 1 round. Spear: the clumsy condition runs 2 rounds. Sword: target becomes off-guard until your next turn ends.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 9,
+  "priceCopper": 70000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

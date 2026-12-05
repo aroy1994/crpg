@@ -1,0 +1,20 @@
+{
+  "id": "item.keen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Keen",
+  "description": "The edges of this weapon are unnaturally fine. A natural 19 on your attack die counts as a critical hit, provided the total would already be a success. A 19 that would miss stays a miss.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

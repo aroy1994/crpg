@@ -1,0 +1,20 @@
+{
+  "id": "item.corrosive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Corrosive",
+  "description": "Acid sizzles along the weapon, adding 1d6 acid damage to each hit. A critical hit also splashes the target's armor with 3d6 acid damage (before Hardness); a raised shield takes that damage in its place.",
+  "traits": [
+    "trait.acid",
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

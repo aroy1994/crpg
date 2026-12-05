@@ -1,0 +1,19 @@
+{
+  "id": "item.returning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Returning",
+  "description": "Whenever you throw this weapon in a Strike, it zips back into your palm once the attack resolves. Should your hands be occupied, it instead lands on the ground where you stand.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 3,
+  "priceCopper": 5500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}

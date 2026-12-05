@@ -1,0 +1,19 @@
+{
+  "id": "item.shifting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shifting",
+  "description": "A quick twist of will lets this weapon change into another one of similar build. Activate (1 action, manipulate): the weapon becomes a different melee weapon that needs the same number of hands to wield. Its runes and any precious material carry over to the new shape, but property runes that can't work on the new form are suppressed until it changes into one they can. Check the base hands requirement, not bonus grips: a bastard sword counts as one-handed, so it could become a longsword but not a greatsword. Activating does not change how many hands you are currently using.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "rune",
+  "level": 6,
+  "priceCopper": 22500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "runeKind": "property",
+  "appliesTo": "weapon"
+}
