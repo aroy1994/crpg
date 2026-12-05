@@ -33,6 +33,56 @@ namespace Crpg.Data
 
         public string Vision { get; set; } = "normal";
 
+        /// <summary>Extra languages of the player's choice on top of Intelligence (humans get 1).</summary>
+        public int AdditionalLanguages { get; set; }
+
+        /// <summary>Abilities every member of the ancestry has (e.g. a halfling's keen eyes), described in words.</summary>
+        public List<AncestryFeatureData> Features { get; set; } = new List<AncestryFeatureData>();
+
+        public const string FreeBoost = "free";
+
+        /// <summary>
+        /// Applies this ancestry's boosts and flaws. <paramref name="freeBoosts"/> fills its free boosts in order.
+        /// With <paramref name="twoFreeBoostsInstead"/>, the ancestry's listed boosts and flaws are replaced by two
+        /// free boosts (an option the rules give every ancestry).
+        /// </summary>
+        public void ApplyBoosts(AttributeSet attributes, IEnumerable<CoreAttribute> freeBoosts, bool twoFreeBoostsInstead = false)
+        {
+            var free = (freeBoosts ?? Enumerable.Empty<CoreAttribute>()).ToList();
+            var boosts = twoFreeBoostsInstead
+                ? free
+                : AttributeBoosts.Where(b => b != FreeBoost).Select(Parse).Concat(free).ToList();
+            var expectedFree = twoFreeBoostsInstead ? 2 : AttributeBoosts.Count(b => b == FreeBoost);
+            if (free.Count != expectedFree)
+            {
+                throw new System.ArgumentException($"{Name} needs {expectedFree} free boosts, got {free.Count}.", nameof(freeBoosts));
+            }
+
+            if (boosts.Distinct().Count() != boosts.Count)
+            {
+                throw new System.ArgumentException($"{Name}'s boosts must go to different attributes.", nameof(freeBoosts));
+            }
+
+            foreach (var boost in boosts)
+            {
+                attributes.Boost(boost);
+            }
+
+            if (!twoFreeBoostsInstead)
+            {
+                foreach (var flaw in AttributeFlaws)
+                {
+                    attributes.Flaw(Parse(flaw));
+                }
+            }
+        }
+
+        private static CoreAttribute Parse(string name)
+        {
+            Known.TryParseAttribute(name, out var attribute);
+            return attribute;
+        }
+
         public override IEnumerable<string> CheckFields()
         {
             if (HitPoints <= 0)
@@ -64,7 +114,29 @@ namespace Crpg.Data
             {
                 yield return m;
             }
+
+            if (AdditionalLanguages < 0)
+            {
+                yield return "additionalLanguages can't be negative";
+            }
+
+            foreach (var feature in Features)
+            {
+                if (Checks.IsBlank(feature.Name) || Checks.IsBlank(feature.Description))
+                {
+                    yield return "every ancestry feature needs a name and description";
+                }
+            }
         }
+    }
+
+    public sealed class AncestryFeatureData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Name { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Description { get; set; }
     }
 
     public sealed class HeritageData : ContentItem
@@ -74,11 +146,22 @@ namespace Crpg.Data
         public string AncestryId { get; set; }
 
         /// <summary>Extra feat slots the heritage gives (e.g. a general feat).</summary>
+        /// <summary>Vision the heritage gives, if better than the ancestry's (e.g. "darkvision"); null to keep the ancestry's.</summary>
+        public string Vision { get; set; }
+
         public List<string> GrantedFeatSlots { get; set; } = new List<string>();
 
         public override IEnumerable<string> CheckFields()
         {
-            return Checks.Each(GrantedFeatSlots, Known.FeatSlotTypes.Contains, s => $"grantedFeatSlots: unknown feat slot type \"{s}\"");
+            if (Vision != null && !Known.Visions.Contains(Vision))
+            {
+                yield return $"unknown vision \"{Vision}\"";
+            }
+
+            foreach (var m in Checks.Each(GrantedFeatSlots, Known.FeatSlotTypes.Contains, s => $"grantedFeatSlots: unknown feat slot type \"{s}\""))
+            {
+                yield return m;
+            }
         }
 
         public override IEnumerable<ContentReference> References()
@@ -104,8 +187,33 @@ namespace Crpg.Data
         /// <summary>A second boost to any attribute.</summary>
         public bool FreeAttributeBoost { get; set; } = true;
 
-        [JsonProperty(Required = Required.Always)]
-        public List<string> TrainedSkills { get; set; }
+        public List<string> TrainedSkills { get; set; } = new List<string>();
+
+        /// <summary>The player becomes trained in one of these (e.g. a scholar's field of study).</summary>
+        public List<string> TrainedOneOf { get; set; } = new List<string>();
+
+        /// <summary>The skill a skill feat like Assurance applies to; null if the feat doesn't need one or the player picks.</summary>
+        public string SkillFeatSkill { get; set; }
+
+        /// <summary>Applies the background's two boosts: one from <see cref="AttributeBoostOptions"/>, one free.</summary>
+        public void ApplyBoosts(AttributeSet attributes, CoreAttribute fromOptions, CoreAttribute? free)
+        {
+            if (!AttributeBoostOptions.Contains(fromOptions))
+            {
+                throw new System.ArgumentException($"{Name} can't boost {fromOptions}.", nameof(fromOptions));
+            }
+
+            if (FreeAttributeBoost != free.HasValue || free == fromOptions)
+            {
+                throw new System.ArgumentException($"{Name} needs one free boost to a different attribute.", nameof(free));
+            }
+
+            attributes.Boost(fromOptions);
+            if (free.HasValue)
+            {
+                attributes.Boost(free.Value);
+            }
+        }
 
         /// <summary>Lore topic the background trains, e.g. "mining" (becomes skill.lore.mining).</summary>
         public string LoreTopic { get; set; }
@@ -123,6 +231,21 @@ namespace Crpg.Data
             foreach (var m in Checks.Each(TrainedSkills, Known.IsSkill, s => $"trainedSkills: \"{s}\" is not a skill"))
             {
                 yield return m;
+            }
+
+            foreach (var m in Checks.Each(TrainedOneOf, Known.IsSkill, s => $"trainedOneOf: \"{s}\" is not a skill"))
+            {
+                yield return m;
+            }
+
+            if (TrainedSkills.Count == 0 && TrainedOneOf.Count == 0)
+            {
+                yield return "a background trains at least one skill (trainedSkills or trainedOneOf)";
+            }
+
+            if (SkillFeatSkill != null && !Known.IsSkill(SkillFeatSkill))
+            {
+                yield return $"skillFeatSkill \"{SkillFeatSkill}\" is not a skill";
             }
 
             if (LoreTopic != null && !Known.IsId("lore." + LoreTopic))

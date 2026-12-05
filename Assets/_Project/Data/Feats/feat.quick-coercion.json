@@ -1,0 +1,11 @@
+{
+  "id": "feat.quick-coercion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Coercion",
+  "description": "You lean on people fast. You can Coerce someone after only 1 round of talk instead of a minute, though you still can't coerce in the middle of combat.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Intimidation" ]
+}

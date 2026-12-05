@@ -1,0 +1,11 @@
+{
+  "id": "feat.assurance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Assurance",
+  "description": "Pick a skill you're trained in. Instead of rolling for it, you can take a result of 10 plus your proficiency bonus, ignoring all other bonuses and penalties. You can take this feat more than once, for different skills.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in at least one skill" ]
+}

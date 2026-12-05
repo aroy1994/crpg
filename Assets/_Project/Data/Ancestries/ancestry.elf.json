@@ -1,0 +1,17 @@
+{
+  "id": "ancestry.elf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elf",
+  "description": "Elves live for centuries in the deep old forests and are rarely seen in human lands. They're graceful and keen-minded, slow to trust and slower to forget.",
+  "traits": [ "trait.elf", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "medium",
+  "speed": 30,
+  "attributeBoosts": [ "dexterity", "intelligence", "free" ],
+  "attributeFlaws": [ "constitution" ],
+  "languages": [ "common", "elven" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "low-light"
+}

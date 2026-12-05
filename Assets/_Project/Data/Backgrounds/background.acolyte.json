@@ -1,0 +1,13 @@
+{
+  "id": "background.acolyte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acolyte",
+  "description": "You served at a shrine of the saints, copying prayers, tending candles and learning the lives of the holy dead. Choose Intelligence or Wisdom for one boost, and another of your choice. You're trained in Religion and Saints Lore, and you gain Student of the Canon.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.religion" ],
+  "loreTopic": "saints",
+  "skillFeat": "feat.student-of-the-canon"
+}

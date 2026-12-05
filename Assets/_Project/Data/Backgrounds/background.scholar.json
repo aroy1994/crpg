@@ -1,0 +1,13 @@
+{
+  "id": "background.scholar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scholar",
+  "description": "You studied at one of the Empire's academies, and you still reach for a book before a sword. Choose Intelligence or Wisdom for one boost, and another of your choice. You're trained in Academia Lore and your choice of Arcana, Nature, Occultism or Religion, and you gain Assurance with the skill you chose.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedOneOf": [ "skill.arcana", "skill.nature", "skill.occultism", "skill.religion" ],
+  "loreTopic": "academia",
+  "skillFeat": "feat.assurance"
+}

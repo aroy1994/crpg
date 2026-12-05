@@ -1,0 +1,13 @@
+{
+  "id": "background.guard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guard",
+  "description": "You kept the peace on a town wall or a lord's gate, and you know how to make a troublemaker think twice. Choose Strength or Charisma for one boost, and another of your choice. You're trained in Intimidation and Imperial Law Lore, and you gain Quick Coercion.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.intimidation" ],
+  "loreTopic": "imperial-law",
+  "skillFeat": "feat.quick-coercion"
+}

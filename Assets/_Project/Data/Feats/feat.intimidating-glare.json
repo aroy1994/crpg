@@ -1,0 +1,11 @@
+{
+  "id": "feat.intimidating-glare",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Intimidating Glare",
+  "description": "You can Demoralize with a look instead of words. It loses the auditory trait and gains the visual trait, and you don't take a penalty if the target doesn't share your language.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Intimidation" ]
+}

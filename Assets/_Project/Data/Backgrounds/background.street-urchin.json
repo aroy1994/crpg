@@ -1,0 +1,13 @@
+{
+  "id": "background.street-urchin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Street Urchin",
+  "description": "You grew up on the streets of Silverdell, living on your wits, quick hands and knowledge of every alley. Choose Dexterity or Constitution for one boost, and another of your choice. You're trained in Thievery and Silverdell Lore, and you gain Pickpocket.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "constitution" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.thievery" ],
+  "loreTopic": "silverdell",
+  "skillFeat": "feat.pickpocket"
+}

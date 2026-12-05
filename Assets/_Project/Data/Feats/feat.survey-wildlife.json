@@ -1,0 +1,11 @@
+{
+  "id": "feat.survey-wildlife",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Survey Wildlife",
+  "description": "After 10 minutes studying the area, you can roll Survival to learn what creatures live nearby, and use Survival in place of other skills to Recall Knowledge about creatures you track this way.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Survival" ]
+}

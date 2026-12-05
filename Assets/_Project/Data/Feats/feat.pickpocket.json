@@ -1,0 +1,11 @@
+{
+  "id": "feat.pickpocket",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pickpocket",
+  "description": "You can Steal or Palm an Object that's closely guarded, like something in a pocket, without the usual penalty. With master Thievery you can steal from a creature in combat with two actions.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Thievery" ]
+}

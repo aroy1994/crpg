@@ -1,0 +1,13 @@
+{
+  "id": "background.succession-war-veteran",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Succession War Veteran",
+  "description": "You fought in the Succession War, for whichever claimant your lord chose, and came home with scars and a soldier's habits. Choose Strength or Constitution for one boost, and another of your choice. You're trained in Intimidation and Warfare Lore, and you gain Intimidating Glare.",
+  "traits": [],
+  "attributeBoostOptions": [ "strength", "constitution" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.intimidation" ],
+  "loreTopic": "warfare",
+  "skillFeat": "feat.intimidating-glare"
+}

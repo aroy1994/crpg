@@ -1,0 +1,14 @@
+{
+  "id": "background.farmhand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Farmhand",
+  "description": "You grew up working someone else's fields, up before dawn and hauling until dark. Choose Constitution or Wisdom for one boost, and another of your choice. You're trained in Athletics and Farming Lore, and you gain Assurance with Athletics.",
+  "traits": [],
+  "attributeBoostOptions": [ "constitution", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.athletics" ],
+  "loreTopic": "farming",
+  "skillFeat": "feat.assurance",
+  "skillFeatSkill": "skill.athletics"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feat.bargain-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bargain Hunter",
+  "description": "You know where to find a good deal. Spend downtime haggling to earn income using Diplomacy, and you start play with an extra 2 gold pieces.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Diplomacy" ]
+}

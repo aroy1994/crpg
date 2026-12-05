@@ -1,0 +1,13 @@
+{
+  "id": "background.hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter",
+  "description": "You tracked game through the hills and woods of the Thornvale, and you can read a trail like others read a page. Choose Dexterity or Wisdom for one boost, and another of your choice. You're trained in Survival and Thornvale Lore, and you gain Survey Wildlife.",
+  "traits": [],
+  "attributeBoostOptions": [ "dexterity", "wisdom" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.survival" ],
+  "loreTopic": "thornvale",
+  "skillFeat": "feat.survey-wildlife"
+}

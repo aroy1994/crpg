@@ -1,0 +1,10 @@
+{
+  "id": "heritage.half-orc",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Half-Orc",
+  "description": "One of your parents was an orc. You gain the orc trait and low-light vision, and you can take orc ancestry feats as well as human ones. (A versatile heritage: in the rules it could attach to other ancestries too.)",
+  "traits": [ "trait.orc" ],
+  "ancestryId": "ancestry.human",
+  "vision": "low-light"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "background.minor-noble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Minor Noble",
+  "description": "Your family holds a title and a little land, but not enough of either to keep you at home. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Society and Heraldry Lore, and you gain Courtly Graces.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.society" ],
+  "loreTopic": "heraldry",
+  "skillFeat": "feat.courtly-graces"
+}

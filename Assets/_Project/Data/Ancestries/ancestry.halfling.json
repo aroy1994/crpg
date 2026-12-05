@@ -1,0 +1,20 @@
+{
+  "id": "ancestry.halfling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halfling",
+  "description": "Halflings are small, sturdy folk who farm the river valleys. They're friendly, practical and luckier than they have any right to be, and they notice more than people expect.",
+  "traits": [ "trait.halfling", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "size": "small",
+  "speed": 25,
+  "attributeBoosts": [ "dexterity", "wisdom", "free" ],
+  "attributeFlaws": [ "strength" ],
+  "languages": [ "common", "halfling" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "normal",
+  "features": [
+    { "name": "Keen Eyes", "description": "You get a +2 circumstance bonus to Seek hidden or undetected creatures within 30 feet, and the flat check to target a concealed or hidden creature is easier for you (DC 3 and 9 instead of 5 and 11)." }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feat.courtly-graces",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Courtly Graces",
+  "description": "You were raised among nobles. You can use Society to Make an Impression on nobles or pass yourself off as one with Impersonate, instead of Diplomacy or Deception.",
+  "traits": [ "trait.general", "trait.skill" ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [ "trained in Society" ]
+}

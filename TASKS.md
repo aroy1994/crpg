@@ -172,7 +172,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-3c Content data: ancestries, heritages and backgrounds
+## [x] 4-3c Content data: ancestries, heritages and backgrounds
 
 **Spec:** `docs/systems/content-data.md` (decision 4-3-4; build order "4-3c").
 
@@ -186,4 +186,4 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** all content loads with zero validator errors, tests pass, committed and pushed.
 
-**Result:**
+**Result:** Human, Dwarf, Elf, Halfling (all `playerSelectableFrom: 1`) with HP, size, speed, boosts/flaws, languages, vision and ancestry features (clan dagger, keen eyes); 22 heritages (2 human, half-elf and half-orc on Human with elf/orc trait and low-light vision, 5 dwarf, 6 elf, 7 halfling); 10 backgrounds with setting Lores (Mining, Warfare, Saints, Farming, Imperial Law, Academia, Silverdell, Mercantile, Heraldry, Thornvale); 8 background skill feats written in full (Assurance, Intimidating Glare, Student of the Canon, Quick Coercion, Pickpocket, Bargain Hunter, Courtly Graces, Survey Wildlife); traits dwarf/elf/halfling/orc. Schema: ancestry `additionalLanguages` + `features` + `ApplyBoosts` (with the two-free-boosts option), heritage `vision`, background `trainedOneOf` + `skillFeatSkill` + `ApplyBoosts`. 218 tests pass. **Owner to check:** the halfling heritage list (I included Jinxed and Observant), heritage effect numbers, Human getting 1 extra language, Succession War Veteran using Warfare Lore rather than a war-specific Lore, background boost pairs. **Decisions Log:** language names are generic (Common, Dwarven, Elven, Halfling); half-elf/half-orc attach only to Human for now.

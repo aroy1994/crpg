@@ -1,0 +1,20 @@
+{
+  "id": "ancestry.dwarf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarf",
+  "description": "Dwarves are short, broad and patient as stone. Their clans run the mining guilds around the Thornvale, and a dwarf's word, once given, is as good as a signed contract and usually comes with one.",
+  "traits": [ "trait.dwarf", "trait.humanoid" ],
+  "playerSelectableFrom": 1,
+  "hitPoints": 10,
+  "size": "medium",
+  "speed": 20,
+  "attributeBoosts": [ "constitution", "wisdom", "free" ],
+  "attributeFlaws": [ "charisma" ],
+  "languages": [ "common", "dwarven" ],
+  "additionalLanguagesFromIntelligence": true,
+  "vision": "darkvision",
+  "features": [
+    { "name": "Clan Dagger", "description": "You start with a dagger marked with your clan's sign, free of charge. Selling it shames your clan." }
+  ]
+}

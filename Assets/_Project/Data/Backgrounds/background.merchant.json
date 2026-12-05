@@ -1,0 +1,13 @@
+{
+  "id": "background.merchant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Merchant",
+  "description": "You bought and sold along the Empire's roads and rivers, and you can smell a bad bargain from across the market. Choose Intelligence or Charisma for one boost, and another of your choice. You're trained in Diplomacy and Mercantile Lore, and you gain Bargain Hunter.",
+  "traits": [],
+  "attributeBoostOptions": [ "intelligence", "charisma" ],
+  "freeAttributeBoost": true,
+  "trainedSkills": [ "skill.diplomacy" ],
+  "loreTopic": "mercantile",
+  "skillFeat": "feat.bargain-hunter"
+}
