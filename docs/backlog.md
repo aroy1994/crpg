@@ -66,10 +66,19 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Depends on:** M1, 4-2, 4-3 (creatures and weapons).
 - **Decide first:** enemy AI depth for the first release; how much of the roll breakdown to show by default.
 
-### M3 Character creation, inventory and stats
-- **Covers:** character creation (ancestry, heritage, background, class, attributes, starting feats and skills), character sheet, inventory and equipment, leveling up through levels 1–3 with feat and skill choices.
-- **Depends on:** M2, 4-3.
-- **Decide first:** character creation flow; inventory style (grid vs list); encumbrance (Bulk) on or off.
+### M3a Character creation
+- **Covers:** step-by-step creation (ancestry, heritage, background, class and subclass, attribute boosts, skills, starting feats, saint for Clerics, spells for casters), appearance, portrait, name; a running character sheet beside each step; pre-built quick-start characters.
+- **Depends on:** M2, 4-3b, 4-3c (and 4-3d/4-3e for feat and spell picks).
+- **Decide first (CG-1 to CG-6):** creation flow; appearance presets vs sliders; portraits; starting morality; quick-start characters; respec.
+
+### M3b Character sheet and leveling up
+- **Covers:** full character sheet (stats, skills, feats, spells, conditions, morality label, Mark), level-up screen with feat, skill, boost and spell choices, levels 1–3 playable (engine supports 1–20).
+- **Depends on:** M3a.
+
+### M3c Inventory and equipment
+- **Covers:** party inventory, equipping weapons/armor/shields, runes, consumables, shops and gold, loot.
+- **Depends on:** M2, 4-3f.
+- **Decide first:** grid vs list inventory; Bulk (encumbrance) on or off; shared vs per-character inventory.
 
 ### M4 Spellcasting
 - **Covers:** prepared casting (Cleric, Wizard) and spontaneous casting (Sorcerer), spell slots, cantrips, focus spells, spell targeting and areas, saves against spells.
