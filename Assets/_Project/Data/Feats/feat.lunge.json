@@ -1,0 +1,15 @@
+{
+  "id": "feat.lunge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lunge",
+  "description": "You strike at an enemy just beyond your normal reach. Make a melee Strike with your reach extended by 5 feet for that attack. If your weapon carries the disarm, shove or trip trait, you may use the matching action instead of a Strike.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a melee weapon.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.resounding-bravery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resounding Bravery",
+  "description": "Fear and danger sharpen you. Critically succeeding on a Will save against a foe's ability gives you, for 1 minute, a +1 status bonus to saves and temporary Hit Points totaling half your level. If the effect was a fear effect, both the bonus and the temporary Hit Points are doubled.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.fighter.bravery"
+    }
+  ],
+  "needsEngineSupport": true
+}

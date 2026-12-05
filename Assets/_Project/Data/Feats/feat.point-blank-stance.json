@@ -1,0 +1,16 @@
+{
+  "id": "feat.point-blank-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Point Blank Stance",
+  "description": "You settle into a stance for sniping at close range. Volley weapons you fire in it ignore their volley attack penalty. Ranged weapons without volley deal +2 damage (circumstance bonus) whenever the target is within the weapon's first range increment.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a ranged weapon.",
+  "needsEngineSupport": true
+}

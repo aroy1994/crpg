@@ -1,0 +1,17 @@
+{
+  "id": "feat.two-weapon-flurry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Two-Weapon Flurry",
+  "description": "Strike twice, once with each of your two weapons.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish",
+    "trait.press"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield two weapons, one in each hand.",
+  "needsEngineSupport": true
+}

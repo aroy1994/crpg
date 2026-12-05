@@ -1,0 +1,22 @@
+{
+  "id": "feat.barreling-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barreling Charge",
+  "description": "You barge past enemies on the way to your target. Stride, trying to pass through the spaces of enemies in your path. For each such creature, roll an Athletics check against its Fortitude DC. On a success you move through its space. On a failure you stop before entering it. Afterward you can Strike no matter how the Stride ended. If you have a burrow, climb, fly or swim speed, you can use that movement instead of Striding.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

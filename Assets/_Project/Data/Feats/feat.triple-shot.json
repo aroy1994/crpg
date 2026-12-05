@@ -1,0 +1,18 @@
+{
+  "id": "feat.triple-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Triple Shot",
+  "description": "Your rapid shooting gains precision. Double Shot may now be aimed at a single target. You can also spend one more action on it to make three ranged Strikes rather than two, in which case the penalty is -4. Every shot counts toward your multiple attack penalty, which only climbs after the last one is resolved.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.double-shot"
+    }
+  ],
+  "needsEngineSupport": true
+}

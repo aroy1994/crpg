@@ -1,0 +1,16 @@
+{
+  "id": "feat.shatter-defenses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shatter Defenses",
+  "description": "Strike in melee at a frightened foe. A hit that deals damage leaves it off-guard for as long as it stays frightened. Should it already have been off-guard to you at that moment, its frightened value additionally can't fall under 1 before your next turn begins.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "A frightened creature is within your melee reach.",
+  "needsEngineSupport": true
+}

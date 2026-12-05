@@ -1,0 +1,22 @@
+{
+  "id": "feat.disarming-twist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disarming Twist",
+  "description": "Strike in melee with a one-handed weapon, and the Strike also carries the Disarm action's success and critical success results. On a miss, the target is instead off-guard through the end of the current turn. While in Disarming Stance, your attack roll also gets +1 (circumstance).",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield one one-handed melee weapon and your other hand is empty.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

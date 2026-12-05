@@ -1,0 +1,17 @@
+{
+  "id": "feat.impossible-volley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Volley",
+  "description": "Strike every enemy inside a burst with a 10-foot radius whose center is at your weapon's volley range or farther. Each Strike takes a -2 penalty, and damage is rolled once and shared by all targets. All the attacks count toward your multiple attack penalty, which only rises after the last one.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish",
+    "trait.ranger"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You hold a ranged weapon that has volley and reload 0.",
+  "needsEngineSupport": true
+}

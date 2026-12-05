@@ -1,0 +1,16 @@
+{
+  "id": "feat.brutish-shove",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brutish Shove",
+  "description": "You use the force of your previous attack to drive a second one that sends your enemy stumbling. Strike with a two-handed melee weapon. On a hit against a target your size or smaller, it is off-guard through the end of your turn, and you automatically Shove it, gaining everything the Shove action provides (including its critical success result when your Strike crit). Following the target doesn't provoke reactions. On a failed Strike, the target is still off-guard through the end of your turn.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a melee weapon that takes two hands.",
+  "needsEngineSupport": true
+}

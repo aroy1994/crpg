@@ -1,0 +1,16 @@
+{
+  "id": "feat.dashing-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dashing Strike",
+  "description": "Move up to your Speed, ending within melee reach of an enemy other than the one you began beside. After moving, Strike an enemy in reach with a melee attack. With a burrow, climb, fly or swim speed, you may use that movement type instead of a Stride.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are adjacent to an enemy.",
+  "needsEngineSupport": true
+}

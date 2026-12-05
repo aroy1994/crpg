@@ -1,0 +1,16 @@
+{
+  "id": "feat.positioning-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Positioning Assault",
+  "description": "Strike using the weapon this feat calls for. On a hit, you Reposition the target 5 feet.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You wield a two-handed melee weapon and the target is within your reach.",
+  "needsEngineSupport": true
+}

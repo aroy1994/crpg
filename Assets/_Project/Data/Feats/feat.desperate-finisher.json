@@ -1,0 +1,16 @@
+{
+  "id": "feat.desperate-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desperate Finisher",
+  "description": "Perform a single action you know that carries the press trait. Afterward you cannot react until your next turn starts. The action takes your multiple attack penalty as normal.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You finish the last action of your turn, before the turn has ended.",
+  "needsEngineSupport": true
+}

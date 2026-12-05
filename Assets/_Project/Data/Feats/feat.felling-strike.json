@@ -1,0 +1,14 @@
+{
+  "id": "feat.felling-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felling Strike",
+  "description": "Make a Strike. If it hits and damages a flying target, that target drops up to 120 feet. The descent is soft enough that landing deals no fall damage. On a critical hit, until your next turn ends the target is also barred from Flying, Leaping, levitating, or any other way of leaving the ground.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

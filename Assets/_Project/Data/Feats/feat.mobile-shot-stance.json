@@ -1,0 +1,15 @@
+{
+  "id": "feat.mobile-shot-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mobile Shot Stance",
+  "description": "While in this stance, your ranged Strikes don't set off Reactive Strike or any other reaction that responds to ranged attacks. If you have Reactive Strike, you can also use it with a loaded ranged weapon you wield, as long as the triggering creature is within 5 feet of you.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

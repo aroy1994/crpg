@@ -1,0 +1,13 @@
+{
+  "id": "feat.fearsome-brute",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fearsome Brute",
+  "description": "You get a circumstance bonus to damage on Strikes against frightened creatures, equal to twice the target's frightened value. If you are a master in Intimidation, it is three times that value instead.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

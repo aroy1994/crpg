@@ -1,0 +1,16 @@
+{
+  "id": "feat.rebounding-toss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rebounding Toss",
+  "description": "You bounce a thrown weapon off one enemy and into another. Make a ranged Strike using a thrown weapon. On a hit, the weapon ricochets toward a second enemy no more than 10 feet from the first target, and you make another Strike against that enemy. Both attacks count for your multiple attack penalty, but the penalty only increases after both have been made.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a thrown weapon.",
+  "needsEngineSupport": true
+}

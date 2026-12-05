@@ -1,0 +1,18 @@
+{
+  "id": "feat.smash-from-the-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smash from the Air",
+  "description": "Cut from the Air also works against ranged spell attacks.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.cut-from-the-air"
+    }
+  ],
+  "needsEngineSupport": true
+}

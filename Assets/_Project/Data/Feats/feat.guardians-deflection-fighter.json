@@ -1,0 +1,16 @@
+{
+  "id": "feat.guardians-deflection-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guardian's Deflection",
+  "description": "You knock aside an attack aimed at a friend. They get a +2 circumstance bonus to AC against that attack, which turns a critical hit into a normal hit, or a hit into a miss.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within your reach is hit, you can see the attacker, and +2 AC would downgrade the critical hit to a hit or the hit to a miss.",
+  "requirements": "You wield one one-handed melee weapon and your other hand is empty.",
+  "needsEngineSupport": true
+}

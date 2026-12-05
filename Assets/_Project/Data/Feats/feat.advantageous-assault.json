@@ -1,0 +1,15 @@
+{
+  "id": "feat.advantageous-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advantageous Assault",
+  "description": "Strike a target that is grabbed, prone, or restrained. This Strike gets a circumstance bonus to damage equal to its count of weapon dice, or that count plus 2 if you hold the weapon in both hands. If the Strike misses, the target still takes that same amount as damage, using the weapon's damage type.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

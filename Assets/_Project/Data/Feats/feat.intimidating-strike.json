@@ -1,0 +1,18 @@
+{
+  "id": "feat.intimidating-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Intimidating Strike",
+  "description": "Your blow wounds and also breaks your enemy's nerve. Make a melee Strike. If it hits and deals damage, the target becomes frightened 1. On a critical hit it becomes frightened 2.",
+  "traits": [
+    "trait.barbarian",
+    "trait.emotion",
+    "trait.fear",
+    "trait.fighter",
+    "trait.mental"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.weapon-supremacy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Supremacy",
+  "description": "You are permanently quickened. You can use the extra action only to Strike.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

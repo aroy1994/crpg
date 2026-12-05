@@ -1,0 +1,14 @@
+{
+  "id": "feat.overwhelming-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overwhelming Blow",
+  "description": "Make a melee Strike that counts as three attacks toward your multiple attack penalty. A hit becomes a critical hit automatically. If the result is a critical hit, the weapon or unarmed attack gains deadly d12 for that Strike, replacing any deadly trait it had. Whether it lands or not, you become stunned 1 and off-guard until your next turn starts.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

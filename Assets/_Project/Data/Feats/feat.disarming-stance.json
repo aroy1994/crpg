@@ -1,0 +1,22 @@
+{
+  "id": "feat.disarming-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disarming Stance",
+  "description": "You take a dueling posture that gives you better command of your blade. In it, your Athletics checks to Disarm get +1 (circumstance), and your Reflex DC gets +2 (circumstance) when someone tries to Disarm you. You can also Disarm targets as much as two sizes bigger than you.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield one one-handed melee weapon and your other hand is empty.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

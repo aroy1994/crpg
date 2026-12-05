@@ -1,0 +1,14 @@
+{
+  "id": "feat.reflexive-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflexive Shield",
+  "description": "Your shield protects you from blasts and similar area effects. Whenever you Raise a Shield, you also get the shield's circumstance bonus on Reflex saves. If you have the Shield Block reaction, you can use it against damage from a failed or rolled Reflex save, even when that damage isn't physical.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

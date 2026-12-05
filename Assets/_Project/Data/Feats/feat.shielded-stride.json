@@ -1,0 +1,13 @@
+{
+  "id": "feat.shielded-stride",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielded Stride",
+  "description": "While your shield is raised, you can Stride up to half your Speed without triggering reactions that respond to movement, such as Reactive Strike. If you have a fly or swim speed, you can use it in place of Striding.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

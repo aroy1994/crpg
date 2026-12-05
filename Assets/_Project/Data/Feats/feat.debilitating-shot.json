@@ -1,0 +1,15 @@
+{
+  "id": "feat.debilitating-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Debilitating Shot",
+  "description": "Make a ranged weapon Strike aimed at a vulnerable spot. On a hit that deals damage, the target is slowed 1 through the end of its next turn.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

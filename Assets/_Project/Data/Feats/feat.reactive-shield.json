@@ -1,0 +1,17 @@
+{
+  "id": "feat.reactive-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Shield",
+  "description": "You whip your shield into place at the last instant. You use the Raise a Shield action, and the shield's circumstance bonus to AC counts when deciding whether the triggering attack hits.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A melee Strike from an enemy hits you.",
+  "requirements": "You are wielding a shield.",
+  "needsEngineSupport": true
+}

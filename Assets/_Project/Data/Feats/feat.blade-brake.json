@@ -1,0 +1,17 @@
+{
+  "id": "feat.blade-brake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blade Brake",
+  "description": "You jam your weapon into a solid surface to hold your ground. If the forced movement would push you 20 feet or more, you end up moving just 5 feet. For anything shorter, you stay put.",
+  "traits": [
+    "trait.fighter",
+    "trait.manipulate"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A forced movement effect would move you.",
+  "requirements": "You are wielding a melee weapon and a hard surface is within your reach.",
+  "needsEngineSupport": true
+}

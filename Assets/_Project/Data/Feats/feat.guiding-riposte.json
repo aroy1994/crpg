@@ -1,0 +1,18 @@
+{
+  "id": "feat.guiding-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guiding Riposte",
+  "description": "When your Dueling Riposte Strike hits, you can also Reposition the target up to 10 feet.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.dueling-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

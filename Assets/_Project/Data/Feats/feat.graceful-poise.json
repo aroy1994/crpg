@@ -1,0 +1,20 @@
+{
+  "id": "feat.graceful-poise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Graceful Poise",
+  "description": "You enter a stance in which Double Slice counts as only one attack for your multiple attack penalty, provided the second Strike uses an agile weapon.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.double-slice"
+    }
+  ],
+  "needsEngineSupport": true
+}

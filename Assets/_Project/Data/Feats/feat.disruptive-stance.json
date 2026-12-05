@@ -1,0 +1,15 @@
+{
+  "id": "feat.disruptive-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disruptive Stance",
+  "description": "While in this stance, Reactive Strike can also respond to a creature in your reach using a concentrate action, not just manipulate or move actions. Also, your Strike disrupts a triggering concentrate or manipulate action on any hit, not only a critical hit.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.mirror-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirror Shield",
+  "description": "You turn the spell back on its caster. Make a ranged attack against them using your best ranged weapon proficiency, or a spell attack roll if you can cast spells. On a success, the caster suffers what their own spell would do on a successful spell attack, or the critical success result if your roll was a critical success.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy casting a spell at you critically fails the spell attack roll against your AC.",
+  "requirements": "Your shield is raised.",
+  "needsEngineSupport": true
+}

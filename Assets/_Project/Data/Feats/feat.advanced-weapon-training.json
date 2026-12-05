@@ -1,0 +1,13 @@
+{
+  "id": "feat.advanced-weapon-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Weapon Training",
+  "description": "You have trained with the most difficult weapons. Choose a weapon group. You are proficient with every advanced weapon in that group, treating them as martial weapons of that group.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

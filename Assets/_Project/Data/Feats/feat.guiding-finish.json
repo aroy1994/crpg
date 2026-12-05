@@ -1,0 +1,16 @@
+{
+  "id": "feat.guiding-finish",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guiding Finish",
+  "description": "Strike with a one-handed melee weapon. On a hit, you may Reposition the target by up to 10 feet, and it can pass through your space. If the Strike misses, you can still Reposition the target, but by only 5 feet.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a single one-handed melee weapon and nothing else in your hands.",
+  "needsEngineSupport": true
+}

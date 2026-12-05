@@ -1,0 +1,15 @@
+{
+  "id": "feat.parting-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Parting Shot",
+  "description": "You hop back and fire a quick shot that catches your target unprepared. Step, then fire a ranged Strike using the weapon you meet the requirement with. The target is off-guard against that attack.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a ranged weapon that is loaded or has reload 0.",
+  "needsEngineSupport": true
+}

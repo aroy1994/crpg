@@ -1,0 +1,15 @@
+{
+  "id": "feat.combat-assessment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combat Assessment",
+  "description": "You make a deliberately obvious attack to size up your enemy. Make a melee Strike. If it hits, you can immediately attempt a Recall Knowledge check about the target, and if the Strike was a critical hit, that check gets a +2 circumstance bonus. Once you use this on a creature, it can't be affected by Combat Assessment again for 1 day.",
+  "traits": [
+    "trait.commander",
+    "trait.fighter"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

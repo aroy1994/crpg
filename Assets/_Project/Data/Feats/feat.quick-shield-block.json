@@ -1,0 +1,19 @@
+{
+  "id": "feat.quick-shield-block",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Shield Block",
+  "description": "Your shield comes up almost without thought. Every turn, as it begins, you get one extra reaction that can be used only for Shield Block.",
+  "traits": [
+    "trait.champion",
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-block"
+    }
+  ],
+  "needsEngineSupport": true
+}

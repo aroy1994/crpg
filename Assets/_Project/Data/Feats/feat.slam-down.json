@@ -1,0 +1,21 @@
+{
+  "id": "feat.slam-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slam Down",
+  "description": "You hit an enemy to throw it off balance, then sweep it off its feet. Make a melee Strike. If it connects and does damage, you may attempt an Athletics check to Trip that creature. With a two-handed melee weapon, Trip's free-hand requirement doesn't apply to you. Both attacks count for your multiple attack penalty, but the penalty only increases after both have been made.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

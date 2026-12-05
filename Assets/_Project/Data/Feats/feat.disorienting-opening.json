@@ -1,0 +1,18 @@
+{
+  "id": "feat.disorienting-opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disorienting Opening",
+  "description": "A creature you hit with a Reactive Strike is off-guard from then until your next turn starts.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.fighter.reactive-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

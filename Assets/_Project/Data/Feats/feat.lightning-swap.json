@@ -1,0 +1,16 @@
+{
+  "id": "feat.lightning-swap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Swap",
+  "description": "You can change weapons and gear with remarkable speed. Use a single Interact action to stow any number of items you're holding, then draw either up to two weapons, or one shield and one weapon.",
+  "traits": [
+    "trait.exemplar",
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.combat-grab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combat Grab",
+  "description": "You follow your previous attack by swinging again and seizing your foe. Make a melee Strike while keeping a hand free. On a hit, you grab the target with that hand. The grab ends when the target Escapes or when your next turn finishes, whichever is sooner.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a free hand, and your target is within that hand's reach.",
+  "needsEngineSupport": true
+}

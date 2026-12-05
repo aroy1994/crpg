@@ -1,0 +1,15 @@
+{
+  "id": "feat.flinging-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flinging Charge",
+  "description": "Stride twice, and at any point along the way throw a weapon as a ranged Strike. If it hits, your next melee attack against that target before your turn ends finds it off-guard.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

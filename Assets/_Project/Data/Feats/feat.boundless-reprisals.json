@@ -1,0 +1,14 @@
+{
+  "id": "feat.boundless-reprisals",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boundless Reprisals",
+  "description": "As every enemy's turn begins, you gain one reaction, usable only on that turn. It can pay for any reaction granted by a feat or feature of the class that gave you this feat.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

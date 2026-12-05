@@ -1,0 +1,16 @@
+{
+  "id": "feat.twin-parry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Parry",
+  "description": "You block attacks using both of your weapons. Until your following turn begins, you get +1 AC (circumstance bonus), or +2 if either weapon has the parry trait. Stop meeting the requirement and the bonus is lost.",
+  "traits": [
+    "trait.fighter",
+    "trait.ranger"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a melee weapon in each hand.",
+  "needsEngineSupport": true
+}

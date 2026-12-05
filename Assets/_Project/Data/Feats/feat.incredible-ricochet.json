@@ -1,0 +1,21 @@
+{
+  "id": "feat.incredible-ricochet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Ricochet",
+  "description": "Fire a ranged weapon Strike at a creature you have already attacked during this turn. Concealment on the target and every kind of cover are ignored for this shot.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.incredible-aim"
+    }
+  ],
+  "needsEngineSupport": true
+}

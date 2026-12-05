@@ -1,0 +1,19 @@
+{
+  "id": "feat.improved-reflexive-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Reflexive Shield",
+  "description": "When you use Shield Block against damage from a Reflex save, adjacent allies who take damage from the same effect through their own Reflex saves also get the damage reduction.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.reflexive-shield"
+    }
+  ],
+  "needsEngineSupport": true
+}

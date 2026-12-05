@@ -1,0 +1,21 @@
+{
+  "id": "feat.dueling-dance-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dueling Dance",
+  "description": "You enter a stance that lets you pivot on your free hand to fight and defend at once. While in it, you always have the benefits of Dueling Parry.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a single one-handed melee weapon and nothing else in your hands.",
+  "prerequisites": [
+    {
+      "feat": "feat.dueling-parry-fighter"
+    }
+  ],
+  "needsEngineSupport": true
+}

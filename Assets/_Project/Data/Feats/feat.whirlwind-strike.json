@@ -1,0 +1,16 @@
+{
+  "id": "feat.whirlwind-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirlwind Strike",
+  "description": "Attack every enemy you can reach in melee, one melee Strike each. All of these count for your multiple attack penalty, which only rises once the whole sweep is finished.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

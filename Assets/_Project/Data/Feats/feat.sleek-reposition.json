@@ -1,0 +1,16 @@
+{
+  "id": "feat.sleek-reposition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleek Reposition",
+  "description": "While your enemy is still reeling from your last attack, you hook onto it and move it where you want. Strike in melee with a finesse weapon or polearm. When it hits a target your size or smaller, you automatically Reposition it, gaining everything the Reposition action provides (including its critical success result when your Strike crit). If your weapon has reach, use that reach for the Reposition. On a failed Strike, the target is still off-guard through the end of your turn.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a finesse weapon or a polearm.",
+  "needsEngineSupport": true
+}

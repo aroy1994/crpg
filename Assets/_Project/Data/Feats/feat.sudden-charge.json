@@ -1,0 +1,16 @@
+{
+  "id": "feat.sudden-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sudden Charge",
+  "description": "You sprint at your enemy and attack. Stride twice. If you finish within melee reach of an enemy, you may make a melee Strike against it. If you have a burrow, climb, fly or swim speed, you can use that movement in place of Striding.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

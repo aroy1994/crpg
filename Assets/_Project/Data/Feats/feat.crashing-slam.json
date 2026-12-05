@@ -1,0 +1,18 @@
+{
+  "id": "feat.crashing-slam",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crashing Slam",
+  "description": "Slam Down becomes a single attack. Make just one Strike, and if it hits, the Trip succeeds as a critical success with no roll needed. The Strike and the Trip both still add to your multiple attack penalty. If the Strike used a two-handed melee weapon, damage from the critical Trip can use that weapon's die size instead of the usual one.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.slam-down"
+    }
+  ],
+  "needsEngineSupport": true
+}

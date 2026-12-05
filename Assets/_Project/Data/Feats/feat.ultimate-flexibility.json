@@ -1,0 +1,18 @@
+{
+  "id": "feat.ultimate-flexibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ultimate Flexibility",
+  "description": "When you gain fighter feats through combat flexibility, you gain three instead of two. The first must be 8th level or lower, the second up to 14th level, and the third up to 18th level. Earlier picks can satisfy the prerequisites of later ones; you must meet all other prerequisites normally. You can also spend 1 hour training to reselect the combat flexibility feats as if after daily preparations, but you can't swap out limited-use abilities you've already used, such as Determination.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.fighter.improved-flexibility"
+    }
+  ],
+  "needsEngineSupport": true
+}

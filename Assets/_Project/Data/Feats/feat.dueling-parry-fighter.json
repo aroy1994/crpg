@@ -1,0 +1,15 @@
+{
+  "id": "feat.dueling-parry-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dueling Parry",
+  "description": "You turn aside blows with your single weapon. Until your following turn begins, you get +2 AC (circumstance bonus), provided you keep meeting the requirements.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield exactly one one-handed melee weapon and nothing else in your hands.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.determination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Determination",
+  "description": "Pick one nonpermanent condition, spell or magical effect affecting you. A condition simply ends for you. For a spell or magical effect, attempt to counteract it using a counteract rank of half your level (rounded up) and a Will save as the counteract check. Damage already taken stays, and only you are freed, not other creatures or the surroundings. It can't end an ongoing affliction or stop it from imposing conditions later, nor remove conditions that arise from your situation or position, such as prone or flanked.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fighter"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

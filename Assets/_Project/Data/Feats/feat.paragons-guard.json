@@ -1,0 +1,17 @@
+{
+  "id": "feat.paragons-guard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paragon's Guard",
+  "description": "You enter a stance in which your shield stays constantly raised, as though you had used Raise a Shield, without spending actions to keep it up.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian",
+    "trait.stance"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a shield.",
+  "needsEngineSupport": true
+}

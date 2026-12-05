@@ -1,0 +1,16 @@
+{
+  "id": "feat.aggressive-block",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aggressive Block",
+  "description": "You shove back with your shield as you block. Against the triggering creature, you either automatically Shove it 5 feet or leave it off-guard through the beginning of your following turn. The creature picks which one happens. If it picks being moved, the direction is yours to decide. If the Shove would slam it into a solid object, push it onto difficult terrain, or move it into another creature's space, it must be off-guard instead.",
+  "traits": [
+    "trait.fighter",
+    "trait.guardian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You use Shield Block, and the creature that caused it is adjacent to you and no larger than you.",
+  "needsEngineSupport": true
+}

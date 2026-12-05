@@ -1,0 +1,21 @@
+{
+  "id": "feat.dueling-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dueling Riposte",
+  "description": "Answer a clumsy foe with a counter. Either make a melee Strike against the triggering creature or try to Disarm it.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature in your reach rolls a critical failure on a Strike aimed at you.",
+  "requirements": "You are gaining the benefit of Dueling Parry.",
+  "prerequisites": [
+    {
+      "feat": "feat.dueling-parry-fighter"
+    }
+  ],
+  "needsEngineSupport": true
+}

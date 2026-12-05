@@ -1,0 +1,15 @@
+{
+  "id": "feat.revealing-stab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revealing Stab",
+  "description": "Strike with a piercing melee weapon at a foe you can't clearly perceive. Against a concealed target you skip the flat check, and against a hidden one the flat check is DC 5. If you hit and deal damage to a corporeal target, you leave the weapon lodged in it (you Release it), exposing where it is. For anyone who can see the embedded weapon, a concealed target needs no flat check, a hidden target needs only a DC 5 flat check, and the target can't become undetected. An invisible target's lodged weapon stays visible. This lasts until the weapon is removed, which takes two Interact actions from the target or an adjacent creature.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You wield a melee weapon capable of piercing damage.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.sudden-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sudden Leap",
+  "description": "Do a Leap, a High Jump, or a Long Jump, then, while airborne, attempt a single melee Strike. As soon as the Strike is done, you come down if airborne, even short of your full distance. A drop no greater than your jump's height causes no damage and you land standing. For a High Jump or Long Jump used here, work out distance by the Long Jump rules, with a cap of double your Speed. With Felling Strike, you may swap it in for the normal Strike at no change to the action cost.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

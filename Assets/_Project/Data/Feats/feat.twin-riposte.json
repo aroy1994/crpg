@@ -1,0 +1,17 @@
+{
+  "id": "feat.twin-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Riposte",
+  "description": "Your parry with one weapon opens the foe up to the other. Make a melee Strike or a Disarm attempt against the creature that triggered this.",
+  "traits": [
+    "trait.fighter",
+    "trait.ranger"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach rolls a critical failure on a Strike against you.",
+  "requirements": "Twin Parry is currently protecting you.",
+  "needsEngineSupport": true
+}

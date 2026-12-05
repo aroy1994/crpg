@@ -1,0 +1,16 @@
+{
+  "id": "feat.dual-handed-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual-Handed Assault",
+  "description": "You briefly bring your free hand to your weapon for a harder hit. Make a Strike with that weapon, gripping it in two hands for the attack. If the weapon lacks the two-hand trait, raise its damage die by one step for this Strike. If it has the two-hand trait, you get that trait's benefit and also a circumstance bonus to damage matching its number of weapon damage dice. Afterward you go back to a one-handed grip. Stances and other fighter feat effects needing a free hand stay active.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You hold a one-handed melee weapon in one hand and your other hand is empty.",
+  "needsEngineSupport": true
+}

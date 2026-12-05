@@ -1,0 +1,15 @@
+{
+  "id": "feat.double-slice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Slice",
+  "description": "You attack with a weapon in each hand in one flurry. Make two Strikes, one per weapon, both against the same target and both using your current multiple attack penalty. If the second weapon lacks the agile trait, that Strike takes an extra -2 penalty. When both Strikes hit, add their damage together into a single total, apply the effects from both weapons, and apply resistances and weaknesses just once. Precision damage is added only once, to whichever attack you choose. Together the two Strikes count as two attacks for your multiple attack penalty.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You hold a melee weapon in each hand.",
+  "needsEngineSupport": true
+}

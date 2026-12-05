@@ -1,0 +1,16 @@
+{
+  "id": "feat.assisting-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Assisting Shot",
+  "description": "You fire a quick shot that disrupts an enemy and helps your allies. Make a ranged Strike. On a hit, the first creature besides you that attacks that target before your following turn begins gets a +1 circumstance bonus to its attack roll, or +2 if your Strike was a critical hit.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a ranged weapon.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.quick-reversal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Reversal",
+  "description": "You punish enemies who are flanking you. Make a melee Strike against one flanking enemy, then a second Strike against a different flanking enemy, using the same weapon or unarmed attack. That second Strike takes the same multiple attack penalty as the first, and it is not counted when your penalty is figured.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish",
+    "trait.press"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Two or more enemies are flanking you.",
+  "needsEngineSupport": true
+}

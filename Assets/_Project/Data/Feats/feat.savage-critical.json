@@ -1,0 +1,13 @@
+{
+  "id": "feat.savage-critical",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Savage Critical",
+  "description": "With a weapon or unarmed attack you are legendary in, a natural 19 on your Strike is a critical success if it would otherwise be a plain success. A 19 that would be a failure stays a failure.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

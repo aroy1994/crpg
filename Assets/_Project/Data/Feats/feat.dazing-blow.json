@@ -1,0 +1,16 @@
+{
+  "id": "feat.dazing-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dazing Blow",
+  "description": "Your melee Strike against a grabbed target deals bludgeoning damage. When it lands, the target rolls a Fortitude save versus your class DC, as an incapacitation effect. Critical success: unaffected. Success: stunned 1. Failure: stunned 2. Critical failure: stunned 3.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a creature grabbed.",
+  "needsEngineSupport": true
+}

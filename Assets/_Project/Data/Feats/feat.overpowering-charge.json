@@ -1,0 +1,19 @@
+{
+  "id": "feat.overpowering-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overpowering Charge",
+  "description": "Barreling Charge now tramples. Any creature whose space you pass through successfully suffers bludgeoning damage matching your Strength modifier. A critical success doubles that damage and leaves the creature off-guard through the end of your following turn.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.barreling-charge"
+    }
+  ],
+  "needsEngineSupport": true
+}

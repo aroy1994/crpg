@@ -1,0 +1,25 @@
+{
+  "id": "feat.flinging-shove",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flinging Shove",
+  "description": "Shoves from Aggressive Block and Brutish Shove carry the target farther: 10 feet when you succeed, 20 when you critically succeed. Aggressive Block lets you pick between leaving the target off-guard and shoving it. A Brutish Shove that fails still pushes the target 5 feet.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.aggressive-block"
+        },
+        {
+          "feat": "feat.brutish-shove"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

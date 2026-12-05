@@ -1,0 +1,18 @@
+{
+  "id": "feat.furious-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Focus",
+  "description": "Swinging wildly no longer throws you off balance. When you use Vicious Swing with a melee weapon held in both hands, the attack adds only once to your multiple attack penalty instead of twice.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.power-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

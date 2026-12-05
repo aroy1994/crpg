@@ -1,0 +1,24 @@
+{
+  "id": "feat.lunging-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lunging Stance",
+  "description": "You enter a stance that lets you Reactive Strike creatures beyond your normal reach, out to the reach you'd have with Lunge. When you do, the Strike's reach is increased by a further 5 feet.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a melee weapon.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.fighter.reactive-strike"
+    },
+    {
+      "feat": "feat.lunge"
+    }
+  ],
+  "needsEngineSupport": true
+}

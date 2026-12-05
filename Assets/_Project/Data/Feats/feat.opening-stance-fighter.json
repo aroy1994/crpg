@@ -1,0 +1,15 @@
+{
+  "id": "feat.opening-stance-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opening Stance",
+  "description": "Use one action that has the stance trait.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

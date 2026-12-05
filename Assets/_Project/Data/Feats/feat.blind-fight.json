@@ -1,0 +1,22 @@
+{
+  "id": "feat.blind-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blind-Fight",
+  "description": "You sense foes you can't see. You need no flat check to target concealed creatures. A creature that is hidden from you doesn't make you off-guard (unless something else already does), and you only need to pass a DC 5 flat check to target it. If an undetected creature of equal or lesser level is adjacent to you, it counts as merely hidden from you.",
+  "traits": [
+    "trait.fighter",
+    "trait.investigator",
+    "trait.ranger",
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "perception",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

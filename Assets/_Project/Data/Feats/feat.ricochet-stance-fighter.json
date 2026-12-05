@@ -1,0 +1,15 @@
+{
+  "id": "feat.ricochet-stance-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Stance",
+  "description": "You stand ready to bounce thrown weapons back to yourself. While in this stance, a thrown weapon you use for a ranged Strike dealing bludgeoning or slashing damage flies straight back to your hand, so you can throw it again. You need a free hand and the target must be inside the weapon's range increment. If you throw beyond that range increment, the weapon instead returns a distance equal to one range increment and drops to the ground.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

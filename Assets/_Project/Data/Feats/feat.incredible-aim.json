@@ -1,0 +1,15 @@
+{
+  "id": "feat.incredible-aim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Aim",
+  "description": "Take a steadying moment and make a ranged weapon Strike. The attack roll gets a +2 circumstance bonus, and the target's concealment doesn't affect you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fighter"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

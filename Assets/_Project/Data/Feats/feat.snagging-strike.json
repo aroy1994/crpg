@@ -1,0 +1,15 @@
+{
+  "id": "feat.snagging-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snagging Strike",
+  "description": "You blend an attack with grappling moves to unbalance an enemy that stays within your reach. Make a Strike, keeping one hand free. On a hit, the target is off-guard. This lasts until your next turn begins, ending sooner if it leaves your free hand's reach.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a free hand, and your target is within that hand's reach.",
+  "needsEngineSupport": true
+}

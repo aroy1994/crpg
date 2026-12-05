@@ -1,0 +1,20 @@
+{
+  "id": "feat.shield-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Warden",
+  "description": "While your shield is raised, you can use Shield Block when an attack targets an ally next to you. The shield then absorbs the damage for that ally rather than for you, following the usual Shield Block rules.",
+  "traits": [
+    "trait.champion",
+    "trait.commander",
+    "trait.fighter"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-block"
+    }
+  ],
+  "needsEngineSupport": true
+}

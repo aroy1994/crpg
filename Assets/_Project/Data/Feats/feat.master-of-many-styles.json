@@ -1,0 +1,24 @@
+{
+  "id": "feat.master-of-many-styles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master of Many Styles",
+  "description": "Use one action that has the stance trait.",
+  "traits": [
+    "trait.fighter",
+    "trait.monk"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "prerequisites": [
+    {
+      "feat": "feat.opening-stance-fighter"
+    },
+    {
+      "text": "[Monk] Reflexive Stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feat.powerful-shove",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Powerful Shove",
+  "description": "You can push around bigger enemies. Aggressive Block and Brutish Shove work on creatures up to two sizes larger than you. Also, if a creature you Shove, or knock back using the critical specialization of a shield, polearm or club, has to halt because it strikes an object, it suffers damage equal to your Strength modifier, with a minimum of 1.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.aggressive-block"
+        },
+        {
+          "feat": "feat.brutish-shove"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

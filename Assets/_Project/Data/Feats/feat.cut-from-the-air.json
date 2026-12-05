@@ -1,0 +1,16 @@
+{
+  "id": "feat.cut-from-the-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cut from the Air",
+  "description": "You swat a missile away. Against the triggering attack your AC rises by 4 (circumstance), and if the attack misses, you have batted or sliced it out of the air.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A physical ranged Strike targets you.",
+  "requirements": "You know about the attack, aren't off-guard to it, and have a free hand or wield a melee weapon.",
+  "needsEngineSupport": true
+}

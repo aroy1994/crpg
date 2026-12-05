@@ -1,0 +1,21 @@
+{
+  "id": "feat.multishot-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Multishot Stance",
+  "description": "You brace into a firing stance that cuts the Double Shot penalty to -1. Leaving your position ends it. Special: with Triple Shot, a Double Shot made as three Strikes has a -2 penalty.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a ranged weapon with reload 0.",
+  "prerequisites": [
+    {
+      "feat": "feat.triple-shot"
+    }
+  ],
+  "needsEngineSupport": true
+}

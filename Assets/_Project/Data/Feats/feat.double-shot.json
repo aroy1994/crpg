@@ -1,0 +1,16 @@
+{
+  "id": "feat.double-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Shot",
+  "description": "You loose two shots in very quick succession. Make two Strikes against two different targets, each with a -2 penalty. Both count for your multiple attack penalty, but the penalty only increases after both have been made.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You wield a ranged weapon that has reload 0.",
+  "needsEngineSupport": true
+}

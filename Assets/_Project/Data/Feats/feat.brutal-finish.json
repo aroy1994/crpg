@@ -1,0 +1,16 @@
+{
+  "id": "feat.brutal-finish",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brutal Finish",
+  "description": "Strike with a melee weapon held in both hands, then your turn ends. The Strike adds one weapon damage die (two dice once you reach 18th level). Should it miss, it still inflicts a single weapon die of damage from that weapon, or two dice at 18th level or higher.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You hold a melee weapon in two hands.",
+  "needsEngineSupport": true
+}

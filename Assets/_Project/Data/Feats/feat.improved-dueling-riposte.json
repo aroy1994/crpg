@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-dueling-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Dueling Riposte",
+  "description": "Dueling Riposte no longer needs Dueling Parry to be active, though you must hold one one-handed weapon and nothing in your other hand. Each turn, as it begins, you get a bonus reaction that can only fuel Dueling Riposte.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.dueling-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

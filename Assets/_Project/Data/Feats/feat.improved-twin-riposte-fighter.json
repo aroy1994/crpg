@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-twin-riposte-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Twin Riposte",
+  "description": "Twin Riposte works even if Twin Parry isn't active, provided you hold a melee weapon in each hand. As each of your turns begins, you gain a bonus reaction that can only power Twin Riposte.",
+  "traits": [
+    "trait.fighter"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.twin-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

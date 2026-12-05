@@ -1,0 +1,15 @@
+{
+  "id": "feat.exacting-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exacting Strike",
+  "description": "You follow up an earlier attack with a careful, well-timed blow. Make a Strike. If it fails, it doesn't count toward your multiple attack penalty.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

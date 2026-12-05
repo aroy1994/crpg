@@ -1,0 +1,16 @@
+{
+  "id": "feat.swipe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swipe",
+  "description": "You make a broad sweeping attack. Make one melee Strike and compare its result against the AC of up to two enemies within your reach who are adjacent to each other. Roll damage a single time and use it against every creature hit. For multiple attack penalty purposes, a Swipe is two attacks. If your weapon has the sweep trait, its bonus applies to all Swipe attacks.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fighter",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

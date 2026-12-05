@@ -3,9 +3,13 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Vicious Swing",
-  "description": "You put your whole body behind one heavy blow. Make a melee Strike; it counts as two attacks for your multiple attack penalty. If it hits, add one extra die of weapon damage (two extra dice at 10th level, three at 18th).",
-  "traits": [ "trait.fighter", "trait.flourish" ],
+  "description": "You put everything into one heavy blow, leaving yourself a little off balance. Make a melee Strike that counts as two attacks for your multiple attack penalty. If it hits, it deals one extra weapon damage die. This becomes two extra dice at 10th level and three extra dice at 18th level.",
+  "traits": [
+    "trait.fighter",
+    "trait.flourish"
+  ],
   "level": 1,
   "featType": "class",
-  "actions": "2"
+  "actions": "2",
+  "needsEngineSupport": false
 }

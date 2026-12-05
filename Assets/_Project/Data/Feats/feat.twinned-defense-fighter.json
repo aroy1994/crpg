@@ -1,0 +1,21 @@
+{
+  "id": "feat.twinned-defense-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twinned Defense",
+  "description": "You enter a stance in which you always have the benefits of Twin Parry.",
+  "traits": [
+    "trait.fighter",
+    "trait.stance"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield two melee weapons, one in each hand.",
+  "prerequisites": [
+    {
+      "feat": "feat.twin-parry"
+    }
+  ],
+  "needsEngineSupport": true
+}

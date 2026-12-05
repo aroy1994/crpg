@@ -1,0 +1,15 @@
+{
+  "id": "feat.certain-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Certain Strike",
+  "description": "Make a melee Strike. If it misses, you still deal whatever damage a hit would have dealt, minus every damage die, whether from the weapon itself, weapon runes, spells, or special abilities.",
+  "traits": [
+    "trait.fighter",
+    "trait.press"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}
