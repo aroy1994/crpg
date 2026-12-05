@@ -240,5 +240,24 @@ namespace Crpg.Tests.EditMode.Game
             CollectionAssert.IsEmpty(draft.Problems(CreationStep.Class));
             Assert.Contains("skill.athletics", draft.TrainedSkills.ToList(), "St. Aldric's divine skill");
         }
+
+        [Test]
+        public void WizardDraft_FillsASpellbook_AndRoundTripsVance()
+        {
+            var registry = TestContent.Loaded.Registry;
+            var vance = registry.Get<BuildData>("build.vance");
+            var draft = CharacterDraft.FromBuild(vance.Clone(), registry);
+
+            Assert.IsTrue(draft.ChoosesSpells);
+            Assert.AreEqual(10, draft.SpellsToChoose(true));
+            Assert.AreEqual(5, draft.SpellsToChoose(false));
+            Assert.AreEqual(2, draft.CurriculumToChoose);
+            Assert.AreEqual(2, draft.CurriculumSpells.Count);
+            Assert.IsFalse(draft.Problems(CreationStep.Spells).Any(), string.Join("; ", draft.Problems(CreationStep.Spells)));
+            CollectionAssert.AreEquivalent(vance.Spells, draft.ToBuild("build.test").Spells);
+
+            draft.CurriculumSpells.RemoveAt(0);
+            StringAssert.Contains("curriculum", string.Join("; ", draft.Problems(CreationStep.Spells)));
+        }
     }
 }

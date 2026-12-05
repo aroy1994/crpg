@@ -456,7 +456,10 @@ namespace Crpg.UI.Creation
                 return;
             }
 
-            _options.Add(UiKit.Label($"Your repertoire ({Draft.Tradition} tradition). Few spells exist yet (task 4-3e).", "muted"));
+            var spellbook = Draft.Class.Spellcasting.SpellbookStart != null;
+            _options.Add(UiKit.Label(spellbook
+                ? $"Your spellbook ({Draft.Tradition} tradition): you prepare your spells each day from these."
+                : $"Your repertoire ({Draft.Tradition} tradition): the spells you know and can cast.", "muted"));
             foreach (var cantrips in new[] { true, false })
             {
                 var count = Draft.SpellsToChoose(cantrips);
@@ -474,6 +477,27 @@ namespace Crpg.UI.Creation
                         }
                     }), _tip));
                 }
+            }
+
+            if (Draft.CurriculumToChoose == 0)
+            {
+                return;
+            }
+
+            // A school change leaves old picks behind; drop the ones that aren't on the new curriculum.
+            var curriculum = Draft.CurriculumOptions.ToList();
+            Draft.CurriculumSpells.RemoveAll(id => curriculum.All(s => s.Id != id));
+            _options.Add(UiKit.Section($"Curriculum spells ({Draft.CurriculumSpells.Count}/{Draft.CurriculumToChoose})"));
+            foreach (var spell in curriculum)
+            {
+                var s = spell;
+                _options.Add(UiKit.Option(s.Name, null, s.Description, Draft.CurriculumSpells.Contains(s.Id), () => Change(() =>
+                {
+                    if (!Draft.CurriculumSpells.Remove(s.Id) && Draft.CurriculumSpells.Count < Draft.CurriculumToChoose)
+                    {
+                        Draft.CurriculumSpells.Add(s.Id);
+                    }
+                }), _tip));
             }
         }
 

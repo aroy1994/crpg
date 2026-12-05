@@ -151,6 +151,9 @@ namespace Crpg.Data
         /// <summary>Prepared from a spellbook (wizard) instead of the whole tradition list (cleric).</summary>
         public bool Spellbook { get; set; }
 
+        /// <summary>Spellbook casters: what the spellbook holds at level 1 (the player picks these at creation).</summary>
+        public SpellbookStartData SpellbookStart { get; set; }
+
         /// <summary>Spontaneous casters: the level signature spells start (one per spell rank); null for none.</summary>
         public int? SignatureSpellsFrom { get; set; }
 
@@ -231,6 +234,16 @@ namespace Crpg.Data
         /// <summary>Count at rank 1, rank 2… (shorter lists mean no slots at higher ranks).</summary>
         [JsonProperty(Required = Required.Always)]
         public List<int> Ranks { get; set; }
+    }
+
+    /// <summary>A new spellbook: cantrips and rank 1 spells of the player's choice, plus rank 1 spells from the school's curriculum.</summary>
+    public sealed class SpellbookStartData
+    {
+        public int Cantrips { get; set; }
+
+        public int Spells { get; set; }
+
+        public int CurriculumSpells { get; set; }
     }
 
     public sealed class ExtraSlotData

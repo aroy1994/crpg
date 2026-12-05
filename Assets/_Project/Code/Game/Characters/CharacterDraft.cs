@@ -211,6 +211,7 @@ namespace Crpg.Game.Characters
             FeatPicks?.ClearAll();
             AutomaticPicks?.Clear();
             Spells.Clear();
+            CurriculumSpells.Clear();
         }
 
         // ---------- options ----------
@@ -467,7 +468,16 @@ namespace Crpg.Game.Characters
         public string Tradition => Class?.Spellcasting == null ? null : Class.Spellcasting.Tradition ?? SubclassData.Select(s => s.Tradition).FirstOrDefault(t => t != null);
 
         /// <summary>Spontaneous casters pick a repertoire at creation; prepared casters choose spells each day instead.</summary>
-        public bool ChoosesSpells => Class?.Spellcasting?.Type == CastingType.Spontaneous;
+        public bool ChoosesSpells => Class?.Spellcasting?.Type == CastingType.Spontaneous || Class?.Spellcasting?.SpellbookStart != null;
+
+        /// <summary>Wizards: the rank 1 curriculum spells picked for the spellbook (kept apart so they don't use up the free picks).</summary>
+        public List<string> CurriculumSpells { get; } = new List<string>();
+
+        /// <summary>Rank 1 spells from the chosen school's curriculum.</summary>
+        public IEnumerable<SpellData> CurriculumOptions => SubclassData.SelectMany(s => s.Curriculum).Where(c => c.Rank == 1).SelectMany(c => c.Spells)
+            .Distinct().Select(id => _registry.TryGet<SpellData>(id, out var s) ? s : null).Where(s => s != null).OrderBy(s => s.Name);
+
+        public int CurriculumToChoose => Math.Min(Class?.Spellcasting?.SpellbookStart?.CurriculumSpells ?? 0, CurriculumOptions.Count());
 
         public IEnumerable<SpellData> SpellOptions(bool cantrips) => Tradition == null
             ? Enumerable.Empty<SpellData>()
@@ -476,6 +486,12 @@ namespace Crpg.Game.Characters
         /// <summary>How many spells to pick (the repertoire), capped by what the spell data has so far.</summary>
         public int SpellsToChoose(bool cantrips)
         {
+            var start = Class?.Spellcasting?.SpellbookStart;
+            if (start != null)
+            {
+                return Math.Min(cantrips ? start.Cantrips : start.Spells, SpellOptions(cantrips).Count());
+            }
+
             var row = Class?.Spellcasting?.Repertoire.FirstOrDefault(r => r.Level == 1);
             if (!ChoosesSpells || row == null)
             {
@@ -715,7 +731,14 @@ namespace Crpg.Game.Characters
                 }
             }
 
-            if (Spells.Distinct().Count() != Spells.Count)
+            var curriculum = new HashSet<string>(CurriculumOptions.Select(s => s.Id));
+            var fromCurriculum = CurriculumSpells.Count(curriculum.Contains);
+            if (fromCurriculum != CurriculumToChoose)
+            {
+                yield return $"Choose {CurriculumToChoose} curriculum spell(s) ({fromCurriculum} chosen).";
+            }
+
+            if (Spells.Distinct().Count() != Spells.Count || CurriculumSpells.Distinct().Count() != CurriculumSpells.Count || CurriculumSpells.Any(Spells.Contains))
             {
                 yield return "Each spell can be chosen once.";
             }
@@ -771,7 +794,7 @@ namespace Crpg.Game.Characters
                 FeatChoices = includeFeats
                     ? FeatPicks.ToChoices(Feats).Concat(AutomaticFeats.Distinct().Where(id => AutomaticPicks.TryGetValue(id, out var p) && p.Count > 0).Select(id => new BuildFeatChoiceData { Feat = id, Values = AutomaticPicks[id].ToList() })).ToList()
                     : new List<BuildFeatChoiceData>(),
-                Spells = Spells.ToList(),
+                Spells = Spells.Concat(CurriculumSpells.Where(id => CurriculumOptions.Any(s => s.Id == id))).ToList(),
                 Appearance = Appearance,
                 Portrait = Portrait,
             };
@@ -835,7 +858,19 @@ namespace Crpg.Game.Characters
                 }
             }
 
-            draft.Spells.AddRange(build.Spells);
+            // The first curriculum spells in the spellbook count as the curriculum picks; the rest are free picks.
+            var curriculumIds = new HashSet<string>(draft.CurriculumOptions.Select(s => s.Id));
+            foreach (var id in build.Spells)
+            {
+                if (curriculumIds.Contains(id) && draft.CurriculumSpells.Count < draft.CurriculumToChoose)
+                {
+                    draft.CurriculumSpells.Add(id);
+                }
+                else
+                {
+                    draft.Spells.Add(id);
+                }
+            }
             if (build.Appearance != null)
             {
                 draft.Appearance.Body = build.Appearance.Body;
