@@ -22,3 +22,19 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 **Done when:** the folders exist, the placeholder test passes in Unity's Test Runner, you've told the owner how to run tests, and the work is committed.
 
 **Result:** Created `Assets/_Project` folders and six asmdefs (`Crpg.Rules` has No Engine References); 2 placeholder EditMode tests pass (run via Unity batch mode). No packages installed; Test Framework 1.4.6 was already present. **Decisions Log:** tests live in `Assets/_Project/Tests/` (not root `Tests/`, which Unity can't compile); Addressables and Yarn Spinner proposed, awaiting OK.
+
+---
+
+## [ ] 4-2a Rules engine: dice, checks and degrees of success
+
+**Spec:** `docs/systems/rules-engine.md`, section "4-2a". Read the whole spec's Goals first.
+
+1. In `Crpg.Rules` (no UnityEngine), add an `IDiceRoller` interface with a real random implementation and a scripted one for tests. Parse and roll expressions like `1d20`, `2d6+4`, `3d8`.
+2. Add a check: d20 + total modifier vs a DC.
+3. Add degrees of success: critical success (total ≥ DC+10), success (≥ DC), failure, critical failure (≤ DC−10). A natural 20 improves the result one step; a natural 1 worsens it one step.
+4. Return a result object with the d20 roll, each modifier (with its source), the total, the DC and the degree.
+5. EditMode tests: every degree boundary; nat 20 and nat 1 shifts, including a nat 20 on a total that would critically fail and a nat 1 on a total that would critically succeed; dice expression parsing.
+
+**Done when:** all tests pass in Unity's Test Runner, `Crpg.Rules` still has no UnityEngine references, and the work is committed and pushed.
+
+**Result:**

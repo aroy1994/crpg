@@ -5,7 +5,7 @@ Instructions for Claude Code in this repo. Read this at the start of every sessi
 ## What this project is
 An isometric, turn-based party RPG built on **Pathfinder 2e (Remaster)** rules, in an original setting. Unity (LTS), Universal Render Pipeline, C#, Windows PC only. Hobby project. Owner: Anthony Roy.
 
-The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. When a task needs design detail that isn't in this file, **ask the owner to paste the relevant doc section** rather than guessing.
+System specs for build tasks are copied into `docs/systems/` in this repo; read the one a task points to. The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. When a task needs design detail that isn't in this file, **ask the owner to paste the relevant doc section** rather than guessing.
 
 ## Key design facts (summary)
 - Party of up to 4: a custom main character plus companions.
@@ -26,7 +26,7 @@ The full design lives in the owner's claude.ai project docs (Core Design Doc, CR
 8. **Base game and DLC are separate content packs** (Unity Addressables) loaded into one game. Engine code never assumes which packs exist.
 9. Keep game logic out of MonoBehaviours where possible: MonoBehaviours connect Unity to the plain C# systems.
 
-## Proposed folder layout (to be confirmed in task 4-1)
+## Folder layout (set up in task 4-1)
 ```
 Assets/_Project/
   Code/
@@ -38,10 +38,13 @@ Assets/_Project/
   Dialogue/       Yarn Spinner scripts
   Scenes/
   Art/  Audio/
-Tests/
-  EditMode/       unit tests for Rules and Game (Unity Test Framework / NUnit)
-  PlayMode/
+  Tests/
+    EditMode/     unit tests for Rules and Game (Unity Test Framework / NUnit) -> Crpg.Tests.EditMode.asmdef
+    PlayMode/     -> Crpg.Tests.PlayMode.asmdef
+docs/
+  systems/        system specs from the project manager (read the one your task names)
 ```
+Tests live under `Assets/_Project/Tests/` because Unity only compiles code inside `Assets/`.
 Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 
 ## Coding conventions
@@ -54,7 +57,8 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 ## How to work in this repo
 - **Tasks come from `TASKS.md`.** At the start of a session, pull the latest changes and do the first unfinished task there, following the rules at the top of that file. The owner may also give tasks directly.
 - **One task per session**, with a clear "done" test. Before a large change, explain the plan in a few lines and wait for an OK.
-- **Ask before** adding packages, changing `ProjectSettings/`, renaming or moving existing assets, or deleting anything.
+- **Packages:** Addressables and Yarn Spinner are pre-approved: install each when a task first needs it and note it in that task's Result line. **Ask before** adding any other package.
+- **Ask before** changing `ProjectSettings/`, renaming or moving existing assets, or deleting anything.
 - Run tests before committing. Commit with a short, clear message. Push when a `TASKS.md` task is finished (so the project manager can see progress), or when the owner asks.
 - Never commit `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` or IDE files (the .gitignore covers these). Large binary assets go through Git LFS.
 - At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
