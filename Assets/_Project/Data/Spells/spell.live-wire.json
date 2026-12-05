@@ -1,0 +1,33 @@
+{
+  "id": "spell.live-wire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Live Wire",
+  "description": "You summon a sharp copper filament crackling with current and lash it at your foe. The wire carries 1d4 slashing damage and 1d4 electricity damage, and the result of your spell attack roll against the target's AC decides how much lands. Critical success: double damage, plus 1d4 persistent electricity damage. Success: full damage. Failure: only the electricity damage applies, with no slashing damage. Critical failure: no effect.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate",
+    "trait.metal"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Increase each of these by 1d4: the slashing damage, the initial electricity damage, and the persistent electricity damage from a critical hit."
+    }
+  ],
+  "needsEngineSupport": true
+}

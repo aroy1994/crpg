@@ -1,0 +1,32 @@
+{
+  "id": "spell.light",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light",
+  "description": "You conjure a glowing orb in any color you like, shedding bright illumination out to 20 feet and dim illumination for 20 feet beyond that. Created in a willing creature's space, it can be attached to that creature and will float alongside as it moves. Sustaining the spell lets you shift the orb up to 60 feet, and during that shift you may attach it to a creature or release it. You can Dismiss the spell. A fifth active light spell forces you to end one of the earlier ones.",
+  "traits": [
+    "trait.concentrate",
+    "trait.light",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The bright illumination reaches 60 feet, with dim illumination for 60 feet beyond that."
+    }
+  ],
+  "needsEngineSupport": true
+}

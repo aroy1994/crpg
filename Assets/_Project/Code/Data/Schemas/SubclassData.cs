@@ -32,10 +32,24 @@ namespace Crpg.Data
         /// <summary>The player becomes trained in one of these.</summary>
         public List<string> TrainedOneOf { get; set; } = new List<string>();
 
+        /// <summary>Spells granted at each rank (a bloodline's sorcerous gifts; rank 0 is the cantrip).</summary>
+        public List<RankedSpellData> GrantedSpells { get; set; } = new List<RankedSpellData>();
+
+        /// <summary>A wizard school's curriculum: the spells it teaches at each rank.</summary>
+        public List<RankSpellsData> Curriculum { get; set; } = new List<RankSpellsData>();
+
+        /// <summary>The initial focus spell (bloodline or school spell); advanced and greater come from feats.</summary>
+        public string InitialFocusSpell { get; set; }
+
+        public string AdvancedFocusSpell { get; set; }
+
+        public string GreaterFocusSpell { get; set; }
+
         /// <summary>
-        /// Spells this subclass grants, named in words for now. They become spell ID references once the spells exist (4-3e).
+        /// Versions picked when taking the subclass (a draconic bloodline's dragon, an elemental bloodline's element):
+        /// each can set the tradition and replace some granted spells.
         /// </summary>
-        public List<string> GrantedSpellsText { get; set; } = new List<string>();
+        public List<SubclassVariantData> Variants { get; set; } = new List<SubclassVariantData>();
 
         public List<ClassLevelData> Levels { get; set; } = new List<ClassLevelData>();
 
@@ -74,7 +88,35 @@ namespace Crpg.Data
             {
                 yield return r;
             }
+
+            var spells = GrantedSpells.Select(s => s.Spell)
+                .Concat(Curriculum.SelectMany(c => c.Spells))
+                .Concat(Variants.SelectMany(v => v.GrantedSpells.Select(s => s.Spell)))
+                .Concat(new[] { InitialFocusSpell, AdvancedFocusSpell, GreaterFocusSpell }.Where(s => s != null));
+            foreach (var id in spells)
+            {
+                yield return new ContentReference("spells", id, typeof(SpellData));
+            }
         }
+    }
+
+    /// <summary>One version of a subclass (a dragon for a draconic sorcerer).</summary>
+    public sealed class SubclassVariantData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Name { get; set; }
+
+        /// <summary>The tradition this version sets, if the subclass leaves it open.</summary>
+        public string Tradition { get; set; }
+
+        /// <summary>A skill this version trains, if any.</summary>
+        public string TrainedSkill { get; set; }
+
+        /// <summary>A damage type this version uses (blood magic, breath), if any.</summary>
+        public string DamageType { get; set; }
+
+        /// <summary>Granted spells this version adds or replaces, by rank.</summary>
+        public List<RankedSpellData> GrantedSpells { get; set; } = new List<RankedSpellData>();
     }
 
     public enum CastingType

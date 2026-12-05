@@ -1,0 +1,32 @@
+{
+  "id": "spell.know-the-way",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Know the Way",
+  "description": "You magically regain your bearings. You instantly know which way is north, if north exists where you are. You can also pick a place you visited within the past 24 hours and learn which direction it lies from you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The place you pick can be one you visited within the past week."
+    },
+    {
+      "step": "7",
+      "description": "The place you pick can be any place you have been, no matter how long ago."
+    }
+  ],
+  "needsEngineSupport": true
+}

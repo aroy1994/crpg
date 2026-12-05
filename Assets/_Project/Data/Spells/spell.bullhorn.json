@@ -1,0 +1,35 @@
+{
+  "id": "spell.bullhorn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bullhorn",
+  "description": "You magnify your voice so it carries across long distances. For the duration, every listener within 500 feet hears you loudly and clearly, even over background noise, yet your voice isn't harsh or distracting. Other auditory or linguistic effects don't gain range or area from it, and walls, doors, and similar barriers still block or muffle you as usual. The booming voice and favorable acoustics help you Coerce someone or Perform in a large venue: you get a +1 status bonus to Coerce checks and to auditory Performance checks at a large venue. Dismissing the spell is allowed.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "Listeners up to 1,200 feet away hear you clearly."
+    },
+    {
+      "step": "7",
+      "description": "Listeners up to 1 mile away hear you clearly."
+    }
+  ],
+  "needsEngineSupport": true
+}

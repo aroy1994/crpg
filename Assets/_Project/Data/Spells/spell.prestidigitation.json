@@ -1,0 +1,27 @@
+{
+  "id": "spell.prestidigitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prestidigitation",
+  "description": "Minor magic does small favors while you keep Sustaining it. Every time you Sustain, pick one of four effects. Cook: chill, warm, or season up to 1 pound of nonliving material. Lift: slowly raise 1 foot into the air an unattended object whose Bulk is light or less. Make: form a temporary object of negligible Bulk from hardened magical matter; it looks crude and artificial, is extremely fragile, and can't be used as a tool, a weapon, or a spell's focus or cost. Tidy: recolor, clean, or dirty an object whose Bulk is light or less; an object of 1 Bulk needs 10 rounds of concentration, and larger objects need 1 minute for each Bulk. The spell can't deal damage or inflict adverse conditions. Any real change to an object beyond those listed lasts only while you keep Sustaining the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "10 feet",
+  "rangeFeet": 10,
+  "targets": "1 object (cook, lift, or tidy only)",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

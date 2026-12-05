@@ -1,0 +1,33 @@
+{
+  "id": "spell.haunting-hymn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haunting Hymn",
+  "description": "You sing an unsettling hymn audible only to creatures in the cone. The hymn inflicts 1d8 sonic damage, with a basic Fortitude save. A target that critically fails is also deafened for 1 minute.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sonic"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

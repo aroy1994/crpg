@@ -1,0 +1,31 @@
+{
+  "id": "spell.telekinetic-projectile",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telekinetic Projectile",
+  "description": "Pick up an unattended loose object of 1 Bulk or less within range with your mind and send it at the target, rolling a spell attack against the target's AC. A hit deals 2d6 damage, bludgeoning, piercing, or slashing as suits the object thrown. The object's own traits and magical properties have no effect on the attack or damage. Critical success: You deal double damage. Success: You deal full damage.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

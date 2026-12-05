@@ -1,0 +1,32 @@
+{
+  "id": "spell.gouging-claw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gouging Claw",
+  "description": "One of your limbs briefly reshapes into a claw. You make a melee spell attack roll against the target's AC. If you hit, you deal 2d6 damage, slashing or piercing as you choose, plus 2 persistent bleed damage. On a critical hit, both the damage and the bleed damage are doubled.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6, and the persistent bleed damage rises by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

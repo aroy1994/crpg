@@ -1,0 +1,26 @@
+{
+  "id": "spell.figment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Figment",
+  "description": "You conjure a simple illusory sound or image. A sound gives the spell the auditory trait and can't contain understandable words or intricate music. An image gives it the visual trait, fits within a 5-foot cube, and looks rough and lacking in detail to anyone within 15 feet. Each time you cast or sustain it, you may try to Create a Diversion using the illusion, with a +2 circumstance bonus to your Deception check. A creature that you fail against sees through the figment.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

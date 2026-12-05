@@ -1,0 +1,37 @@
+{
+  "id": "spell.detect-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Detect Magic",
+  "description": "A ripple of power spreads out from you and tells you whether magic is present, with no further detail. You may choose to disregard magic you already know about, such as your allies' and your own magic items and active spells. Illusion magic is only picked up if its rank is lower than the rank of this spell. Items that carry an illusion aura but don't look deceptive, such as an invisibility potion, are detected as usual.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "heightened": [
+    {
+      "step": "3",
+      "description": "You also learn how strong the strongest magic found is, given as a rank or level by the GM."
+    },
+    {
+      "step": "4",
+      "description": "As at 3rd rank, and you also locate where the top-ranked magic comes from. The position is imprecise, like a vague sense: you narrow it to a cube 5 feet on a side, or to the whole object if that is bigger."
+    }
+  ],
+  "needsEngineSupport": true
+}

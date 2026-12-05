@@ -1,0 +1,29 @@
+{
+  "id": "spell.summon-instrument",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Instrument",
+  "description": "You conjure a handheld musical instrument into your hands. It is an ordinary example of its kind, but it only makes music for you. It disappears when the spell ends. Casting the spell again makes any instrument from an earlier casting vanish.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The instrument is a virtuoso handheld instrument."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "spell.frostbite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frostbite",
+  "description": "A sphere of biting cold forms around the target and numbs its body. The target takes 2d4 cold damage, with a basic Fortitude save. On a critical failure, it also gains weakness 1 to bludgeoning damage until the start of your next turn.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4, and the weakness on a critical failure rises by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

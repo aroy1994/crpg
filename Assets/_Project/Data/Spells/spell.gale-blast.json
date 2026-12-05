@@ -1,0 +1,32 @@
+{
+  "id": "spell.gale-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gale Blast",
+  "description": "Wind pours from your hands and swirls around you. Every creature in the 5-foot emanation makes a Fortitude save against 1d6 bludgeoning damage. Critical success: no effect. Success: half damage. Failure: full damage, and a shove of 5 feet away from you. Critical failure: double damage, and a shove of 10 feet away from you.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 5
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

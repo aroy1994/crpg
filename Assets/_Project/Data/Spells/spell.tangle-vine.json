@@ -1,0 +1,37 @@
+{
+  "id": "spell.tangle-vine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangle Vine",
+  "description": "A vine springs out of nowhere from your hand and wraps itself around the target. Roll a spell attack against the target. Critical success: The target is immobilized, and for 1 round its Speeds suffer a -10-foot circumstance penalty. It may attempt to Escape against your spell DC, which ends both the penalty and the immobilized condition. Success: for 1 round, the target's Speeds suffer a -10-foot circumstance penalty, and it may attempt to Escape against your spell DC, which ends the penalty. Failure: The target is unaffected.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The effects last 2 rounds."
+    },
+    {
+      "step": "4",
+      "description": "The effects last 1 minute."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.ignition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ignition",
+  "description": "With a snap of your fingers and a pointing hand, you set the target smoldering. Roll a spell attack against its AC; a hit deals 2d4 fire damage. Against a target you could reach in melee, you may choose a melee spell attack instead of a ranged one, which turns all the spell's damage dice into d6s. Critical success: double damage, plus 1d4 persistent fire damage. Success: full damage.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Both the starting damage and the persistent fire damage dealt on a critical hit go up by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

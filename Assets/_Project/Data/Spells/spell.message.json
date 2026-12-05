@@ -1,0 +1,35 @@
+{
+  "id": "spell.message",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Message",
+  "description": "You silently mouth words, and they reach the target's ears directly. Bystanders hear nothing more than they would from ordinary mouthing, but the target hears you as clearly as if you stood beside them. The target can give a short reply, spending a reaction, or a free action on their following turn, but only while they can see you and are within range. Their reply travels straight to your ear in the same way.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.linguistic",
+    "trait.mental",
+    "trait.subtle"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "duration": "see below",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The range becomes 500 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

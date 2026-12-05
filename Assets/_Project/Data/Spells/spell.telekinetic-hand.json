@@ -1,0 +1,39 @@
+{
+  "id": "spell.telekinetic-hand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telekinetic Hand",
+  "description": "You conjure a floating hand, invisible or ghostly as you prefer, that grips the target object and slowly carries it as far as 20 feet in any direction. Whenever you Sustain the spell, the object can travel a further 20 feet. If the object is still airborne when the spell ends, it drops.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 unattended object of Light bulk or less",
+  "duration": "sustained",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The target can be an unattended object of up to 1 Bulk."
+    },
+    {
+      "step": "5",
+      "description": "The range becomes 60 feet, and the target can be an unattended object of up to 1 Bulk."
+    },
+    {
+      "step": "7",
+      "description": "The range becomes 60 feet, and the target can be an unattended object of up to 2 Bulk."
+    }
+  ],
+  "needsEngineSupport": true
+}

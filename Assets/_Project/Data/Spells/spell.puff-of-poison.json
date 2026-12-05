@@ -1,0 +1,31 @@
+{
+  "id": "spell.puff-of-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Puff of Poison",
+  "description": "You exhale a glittering cloud of toxic fumes straight at an enemy's face. Its Fortitude save decides how it fares against 1d4 poison damage plus 1d4 persistent poison damage. Critical success: no effect. Success: half the initial damage, with no persistent damage. Failure: full initial and persistent damage. Critical failure: both the initial and the persistent damage are doubled.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.poison"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "10 feet",
+  "rangeFeet": 10,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The initial poison damage rises by 1d4, and the persistent poison damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

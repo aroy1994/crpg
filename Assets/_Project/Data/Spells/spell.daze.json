@@ -1,0 +1,35 @@
+{
+  "id": "spell.daze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Daze",
+  "description": "A jolt of mental force strikes the target's mind for 1d6 mental damage, with a basic Will save. A target that critically fails the save is also stunned 1.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.nonlethal"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

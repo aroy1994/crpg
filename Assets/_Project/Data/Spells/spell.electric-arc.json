@@ -1,0 +1,31 @@
+{
+  "id": "spell.electric-arc",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Electric Arc",
+  "description": "Lightning jumps from one target to the next. Each target takes 2d4 electricity damage, with a basic Reflex save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 or 2 creatures",
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.spout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spout",
+  "description": "A jet of water erupts upward from the ground, from a pool, or even out of empty air. The spout deals 2d4 bludgeoning damage to anyone in the area, who get a basic Reflex save. A creature that critically fails is thrown off balance by the surge and is off-guard until the end of your next turn. If you center the area in a body of water, you can change it to a 5-foot burst; a pond or creek is big enough, but a puddle or bathtub is not.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "a 5-foot cube"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spell.guidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guidance",
+  "description": "You call on unseen powers for help, the target gets a +1 status bonus on a single roll made before the spell ends: an attack roll, a skill check, a saving throw, or a Perception check. The target picks which roll gets the bonus ahead of rolling it. Using the bonus ends the spell. Whether or not it was used, the target is then immune to guidance for 1 hour.",
+  "traits": [
+    "trait.concentrate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true
+}

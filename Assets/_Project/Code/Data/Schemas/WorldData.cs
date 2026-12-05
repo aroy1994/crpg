@@ -15,8 +15,11 @@ namespace Crpg.Data
         /// <summary>Who or what the saint watches over.</summary>
         public List<string> PatronOf { get; set; } = new List<string>();
 
-        /// <summary>Domain names (domains become content with the cleric in 4-3b).</summary>
+        /// <summary>Domain IDs (domain.protection...).</summary>
         public List<string> Domains { get; set; } = new List<string>();
+
+        /// <summary>Cleric spells the saint adds to its clerics' spell list, each at a rank.</summary>
+        public List<RankedSpellData> GrantedSpells { get; set; } = new List<RankedSpellData>();
 
         /// <summary>"heal", "harm" or "either".</summary>
         [JsonProperty(Required = Required.Always)]
@@ -77,6 +80,10 @@ namespace Crpg.Data
             }
 
             yield return new ContentReference("favoredWeapon", FavoredWeapon, typeof(WeaponData));
+            foreach (var spell in GrantedSpells)
+            {
+                yield return new ContentReference("grantedSpells", spell.Spell, typeof(SpellData));
+            }
         }
     }
 

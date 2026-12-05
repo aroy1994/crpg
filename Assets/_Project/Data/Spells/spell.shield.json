@@ -1,0 +1,28 @@
+{
+  "id": "spell.shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield",
+  "description": "A shield of magical force appears in front of you. It works as the Raise a Shield action, so you gain a +1 circumstance bonus to AC until the start of your next turn, and no hand is needed to hold it. While the spell lasts you may Shield Block with it; the shield has Hardness 5, and it can soak damage from spells and magical effects even if that damage isn't physical. Using Shield Block ends the spell, and casting it again is off limits for the next 10 minutes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "duration": "until the start of your next turn",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The shield's Hardness rises by 5."
+    }
+  ],
+  "needsEngineSupport": true
+}

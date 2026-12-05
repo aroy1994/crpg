@@ -1,0 +1,36 @@
+{
+  "id": "spell.read-aura",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Aura",
+  "description": "You concentrate on the target object and open your mind to magical auras. When you finish casting, you know whether the item is magical. You and anyone you share your findings with get a +2 circumstance bonus to Identify Magic on that item. An illusory object is only recognized as such if the illusion's rank is below your read aura spell's rank.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 object",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "You can target as many as 10 objects."
+    },
+    {
+      "step": "6",
+      "description": "There is no limit to the number of objects you can target."
+    }
+  ],
+  "needsEngineSupport": true
+}

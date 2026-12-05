@@ -1,0 +1,40 @@
+{
+  "id": "spell.sigil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sigil",
+  "description": "You leave your personal magical mark, about a square inch across, on the target without harming it. You choose whether it can be seen, and you can switch it between seen and unseen by touching the target with an Interact action. Someone can scrub or scrape it off with 5 minutes of effort. On a creature, it fades by itself after a week. Heightening the spell lengthens how long it lasts.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature or object",
+  "duration": "unlimited (see below)",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The sigil fades after 1 month instead."
+    },
+    {
+      "step": "5",
+      "description": "The sigil fades after 1 year instead."
+    },
+    {
+      "step": "7",
+      "description": "The sigil never fades."
+    }
+  ],
+  "needsEngineSupport": true
+}

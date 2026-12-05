@@ -1,0 +1,34 @@
+{
+  "id": "spell.caustic-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caustic Blast",
+  "description": "You hurl a heavy glob of acid that bursts on impact and splashes everyone close by. Each creature in the burst takes 1d8 acid damage, with a basic Reflex save. A creature that critically fails its save also takes 1 persistent acid damage.",
+  "traits": [
+    "trait.acid",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 5
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The initial damage rises by 1d8, and the persistent acid damage on a critical failure rises by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

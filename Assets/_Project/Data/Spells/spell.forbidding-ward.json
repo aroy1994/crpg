@@ -1,0 +1,32 @@
+{
+  "id": "spell.forbidding-ward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forbidding Ward",
+  "description": "You shield an ally from one chosen enemy. Against that enemy's attacks, spells, and other effects, the ally gets a +1 status bonus to both Armor Class and saving throws.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 ally and 1 enemy",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The status bonus becomes +2."
+    }
+  ],
+  "needsEngineSupport": true
+}

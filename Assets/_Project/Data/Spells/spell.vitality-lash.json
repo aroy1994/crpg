@@ -1,0 +1,31 @@
+{
+  "id": "spell.vitality-lash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vitality Lash",
+  "description": "You tear at the target's corrupted essence with the energy of life itself. The target takes 2d6 vitality damage, with a basic Fortitude save. A creature that critically fails is also enfeebled 1 until the start of your next turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature that is undead or otherwise has void healing",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

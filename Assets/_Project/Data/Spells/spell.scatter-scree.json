@@ -1,0 +1,36 @@
+{
+  "id": "spell.scatter-scree",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scatter Scree",
+  "description": "A tumble of rocks pours into the area, dealing 2d4 bludgeoning damage, with a basic Reflex save. The ground there becomes difficult terrain while the spell lasts. Any creature can clear the scree from a square by using an Interact action. Casting the spell again ends any earlier scatter scree of yours.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 0,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "two contiguous 5-foot cubes"
+  },
+  "defense": "basic reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

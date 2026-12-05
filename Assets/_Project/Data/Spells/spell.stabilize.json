@@ -1,0 +1,25 @@
+{
+  "id": "spell.stabilize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stabilize",
+  "description": "Life energy holds off death. The dying condition ends for the target, but it stays unconscious with 0 Hit Points.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 0,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 dying creature",
+  "needsEngineSupport": true
+}
