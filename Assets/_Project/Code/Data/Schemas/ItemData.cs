@@ -557,6 +557,21 @@ namespace Crpg.Data
     /// A permanent magic item: worn and held items, staves, wands, specific magic weapons and armor, precious-material
     /// gear. Most of their rules are text for now (needsEngineSupport); basic magic weapons and armor list their runes.
     /// </summary>
+    public sealed class StaffSpellData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Spell { get; set; }
+
+        public int Rank { get; set; }
+    }
+
+    /// <summary>Spellshapes items and feats can add to a spell.</summary>
+    public static class SpellshapeIds
+    {
+        public const string Reach = "reach";
+        public const string Widen = "widen";
+    }
+
     public sealed class MagicItemData : ItemData
     {
         /// <summary>worn, held, staff, wand, weapon, armor, shield, cursed...</summary>
@@ -572,17 +587,38 @@ namespace Crpg.Data
         /// <summary>For wands: the spell rank it holds. The spell itself is chosen per copy.</summary>
         public int? SpellRank { get; set; }
 
+        /// <summary>For staves: the spells it holds and the rank each is cast at (0 for a cantrip).</summary>
+        public List<StaffSpellData> StaffSpells { get; set; } = new List<StaffSpellData>();
+
+        /// <summary>For special wands: the spellshape the wand adds when cast (e.g. "widen").</summary>
+        public string Spellshape { get; set; }
+
         protected override IEnumerable<string> CheckItemFields()
         {
             if (SpellRank.HasValue && (SpellRank < 1 || SpellRank > 10))
             {
                 yield return "spellRank must be 1 to 10";
             }
+
+            foreach (var staffSpell in StaffSpells)
+            {
+                if (string.IsNullOrEmpty(staffSpell.Spell) || staffSpell.Rank < 0 || staffSpell.Rank > 10)
+                {
+                    yield return "staffSpells need a spell and a rank 0 to 10";
+                }
+            }
+
+            if (Spellshape != null && Spellshape != SpellshapeIds.Widen && Spellshape != SpellshapeIds.Reach)
+            {
+                yield return $"unknown spellshape '{Spellshape}'";
+            }
         }
 
         public override IEnumerable<ContentReference> References()
         {
-            return base.References().Concat(Runes.Select(r => new ContentReference("runes", r, typeof(RuneData))));
+            return base.References()
+                .Concat(Runes.Select(r => new ContentReference("runes", r, typeof(RuneData))))
+                .Concat(StaffSpells.Select(s => new ContentReference("staffSpells", s.Spell, typeof(SpellData))));
         }
     }
 }

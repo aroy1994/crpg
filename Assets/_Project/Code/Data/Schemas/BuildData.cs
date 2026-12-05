@@ -194,9 +194,13 @@ namespace Crpg.Data
                 yield return new ContentReference("shield", Shield, typeof(ShieldData));
             }
 
-            foreach (var id in Gear)
+            foreach (var spec in Gear)
             {
-                yield return new ContentReference("gear", id, typeof(ItemData));
+                yield return new ContentReference("gear", ItemSpec.ItemId(spec), typeof(ItemData));
+                if (ItemSpec.SpellId(spec) != null)
+                {
+                    yield return new ContentReference("gear spell", ItemSpec.SpellId(spec), typeof(SpellData));
+                }
             }
 
             foreach (var id in Worn)

@@ -16,5 +16,9 @@
   ],
   "level": 2,
   "featType": "class",
-  "needsEngineSupport": true
+  "extraCantrips": 2,
+  "choice": {
+    "kind": "cantrip",
+    "count": 2
+  }
 }

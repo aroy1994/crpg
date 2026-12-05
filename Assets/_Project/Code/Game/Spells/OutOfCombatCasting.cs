@@ -87,7 +87,7 @@ namespace Crpg.Game.Spells
 
             var rank = caster.Spells.Spend(option);
             var actions = BestActions(option);
-            var numbers = SpellNumbers.For(option.Spell, rank, actions);
+            var numbers = SpellNumbers.For(option.WithRank(rank), actions);
             var effect = option.Spell.Effect;
             var parts = new List<string>();
             if (numbers.Healing != null || numbers.HealingBonus > 0)

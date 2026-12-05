@@ -17,6 +17,15 @@ namespace Crpg.Game.Spells
 
         /// <summary>Costs 1 Focus Point, auto-heightened.</summary>
         Focus,
+
+        /// <summary>A scroll's spell at the scroll's rank; the scroll is used up.</summary>
+        Scroll,
+
+        /// <summary>A wand's spell at the wand's rank, once a day.</summary>
+        Wand,
+
+        /// <summary>A staff the caster prepared today: charges equal to the spell's rank (cantrips are free).</summary>
+        Staff,
     }
 
     /// <summary>One way to cast a spell: which spell, at what rank, and what it spends.</summary>
@@ -46,6 +55,37 @@ namespace Crpg.Game.Spells
         public bool Usable { get; set; } = true;
 
         public bool IsHeightened => !Spell.IsCantrip && !Spell.IsFocus && Rank > Spell.Rank;
+
+        /// <summary>The scroll, wand or staff it comes from (null for the caster's own spells).</summary>
+        public Inventory.InventoryItem Item { get; set; }
+
+        /// <summary>Spellshapes applied to this casting (Reach Spell, Widen Spell, a wand of widening), by <see cref="SpellshapeIds"/>.</summary>
+        public List<string> Spellshapes { get; } = new List<string>();
+
+        /// <summary>The same casting at another rank (a prepared slot can hold a lower-rank spell, cast at the slot's rank).</summary>
+        public SpellCastOption WithRank(int rank)
+        {
+            if (rank == Rank)
+            {
+                return this;
+            }
+
+            var copy = new SpellCastOption(Kind, Spell, rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges };
+            copy.Spellshapes.AddRange(Spellshapes);
+            return copy;
+        }
+
+        /// <summary>The same casting with one more spellshape (each one costs an extra action).</summary>
+        public SpellCastOption WithSpellshape(string shape)
+        {
+            var copy = new SpellCastOption(Kind, Spell, Rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges };
+            copy.Spellshapes.AddRange(Spellshapes);
+            copy.Spellshapes.Add(shape);
+            return copy;
+        }
+
+        /// <summary>Staff charges this casting spends.</summary>
+        public int Charges { get; set; }
     }
 
     /// <summary>A Spell Blending trade: two slots of a rank for one up to 2 ranks higher, or one slot for two cantrips (ToRank 0).</summary>

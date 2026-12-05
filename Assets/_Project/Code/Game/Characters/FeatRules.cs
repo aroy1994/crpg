@@ -37,6 +37,12 @@ namespace Crpg.Game.Characters
         /// <summary>The cleric's saint, whose domains a domain feat picks from.</summary>
         public string SaintId { get; set; }
 
+        /// <summary>The character's spell tradition, or null for non-casters (cantrip choices).</summary>
+        public string SpellTradition { get; set; }
+
+        /// <summary>A spontaneous caster (picks Cantrip Expansion's cantrips; a prepared caster just prepares more).</summary>
+        public bool SpontaneousCaster { get; set; }
+
         public int Level => Character.Level;
     }
 
@@ -149,6 +155,20 @@ namespace Crpg.Game.Characters
             return p.ClassFeature ?? p.Heritage ?? p.Subclass ?? p.Text;
         }
 
+        /// <summary>A build's spell tradition: the class's, or its subclass's (a sorcerer's bloodline).</summary>
+        public static string TraditionOf(BuildData build, ContentRegistry registry)
+        {
+            var casting = registry.Get<ClassData>(build.ClassId).Spellcasting;
+            if (casting == null)
+            {
+                return null;
+            }
+
+            var subclasses = build.SubclassIds.Select(registry.Get<SubclassData>).ToList();
+            var variant = subclasses.SelectMany(s => s.Variants).FirstOrDefault(v => v.Name == build.SubclassVariant);
+            return casting.Tradition ?? variant?.Tradition ?? subclasses.Select(s => s.Tradition).FirstOrDefault(t => t != null);
+        }
+
         /// <summary>The feat context for a built character (its ancestry and heritage traits, class trait, subclasses).</summary>
         public static FeatContext ContextFor(BuiltCharacter built, ContentRegistry registry, IEnumerable<string> feats, IEnumerable<string> extraAncestryTraits = null)
         {
@@ -156,7 +176,7 @@ namespace Crpg.Game.Characters
             var ancestry = registry.Get<AncestryData>(build.AncestryId);
             var heritage = registry.Get<HeritageData>(build.HeritageId);
             var traits = ancestry.Traits.Concat(heritage.Traits).Concat(FeatChoiceRules.AdoptedAncestryTraits(built.FeatChoices, registry)).Concat(extraAncestryTraits ?? Enumerable.Empty<string>());
-            return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId)) { SaintId = build.SaintId };
+            return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId)) { SaintId = build.SaintId, SpellTradition = TraditionOf(build, registry), SpontaneousCaster = registry.Get<ClassData>(build.ClassId).Spellcasting?.Type == CastingType.Spontaneous };
         }
 
         /// <summary>Feats the character could take in a slot now: fits, qualifies, not already taken (unless repeatable).</summary>

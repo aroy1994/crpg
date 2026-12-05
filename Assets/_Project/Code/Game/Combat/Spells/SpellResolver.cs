@@ -76,7 +76,7 @@ namespace Crpg.Game.Combat.Spells
         {
             var spell = option.Spell;
             var rank = caster.Caster.Spend(option);
-            var numbers = SpellNumbers.For(spell, rank, actions);
+            var numbers = SpellNumbers.For(option.WithRank(rank), actions);
             var heading = $"{caster.Name} casts {spell.Name}{RankNote(spell, rank)}";
             caster.TakingCover = false;
 

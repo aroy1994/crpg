@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Spells;
 using Crpg.Game.Healing;
 using Crpg.Game.Inventory;
 using Crpg.Rules.Conditions;
@@ -144,6 +145,7 @@ namespace Crpg.Game.Party
                 }
             }
 
+            lines.AddRange(ItemCasting.DailyPreparations(party.Members.Where(m => !m.Character.IsDead).Select(m => (m.Name, m.Spells))));
             clock.Advance(RestMinutes);
             return lines;
         }

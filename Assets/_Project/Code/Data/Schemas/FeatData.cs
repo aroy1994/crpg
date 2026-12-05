@@ -53,6 +53,9 @@ namespace Crpg.Data
         /// <summary>The focus spell this feat grants (each one also adds a Focus Point, up to 3).</summary>
         public FocusSpellGrantData FocusSpell { get; set; }
 
+        /// <summary>Extra cantrips (Cantrip Expansion): a prepared caster prepares this many more; a spontaneous one picks them (choice kind cantrip).</summary>
+        public int ExtraCantrips { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Level < 1 || Level > 20)
@@ -259,6 +262,9 @@ namespace Crpg.Data
 
         /// <summary>One of the saint's domains, by content ID (Domain Initiate, Advanced Domain).</summary>
         Domain,
+
+        /// <summary>A cantrip from the character's tradition list (Cantrip Expansion for a spontaneous caster).</summary>
+        Cantrip,
     }
 
     /// <summary>What a feat asks the player to pick, and which options are allowed.</summary>

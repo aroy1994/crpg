@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Inventory;
 using Crpg.Rules.Spells;
 
 namespace Crpg.Game.Spells
@@ -20,6 +21,8 @@ namespace Crpg.Game.Spells
         private readonly SpellSlotRowData _row;
         private readonly List<string> _focusSpells;
         private readonly List<string> _extraCantripOnly = new List<string>();
+        private readonly int _extraCantrips;
+        private readonly List<string> _expansionCantrips = new List<string>();
 
         public Spellcaster(BuiltCharacter built, ContentRegistry registry)
         {
@@ -34,6 +37,9 @@ namespace Crpg.Game.Spells
             Tradition = Casting == null ? null : Casting.Tradition ?? _variant?.Tradition ?? _subclasses.Select(s => s.Tradition).FirstOrDefault(t => t != null);
 
             _focusSpells = FocusSpellsFor(built).Distinct().ToList();
+            var expansions = built.Feats.Select(id => registry.TryGet<FeatData>(id, out var f) ? f : null).Where(f => f != null && f.ExtraCantrips > 0).ToList();
+            _extraCantrips = expansions.Sum(f => f.ExtraCantrips);
+            _expansionCantrips = built.FeatChoices.Where(c => expansions.Any(f => f.Id == c.Feat)).SelectMany(c => c.Values).ToList();
             Focus = new FocusPool(Math.Min(FocusPool.Cap, _focusSpells.Count));
             if (Casting == null)
             {
@@ -134,7 +140,7 @@ namespace Crpg.Game.Spells
             return slots;
         }
 
-        public int CantripCount => (_row?.Cantrips ?? 0) + (IsPrepared ? _extraCantripOnly.Count : 0) + (LastPreparation?.Blends.Count(b => b.ToRank == 0) * 2 ?? 0);
+        public int CantripCount => (_row?.Cantrips ?? 0) + (IsPrepared ? _extraCantripOnly.Count + _extraCantrips : 0) + (LastPreparation?.Blends.Count(b => b.ToRank == 0) * 2 ?? 0);
 
         // ---------- spontaneous casters ----------
 
@@ -146,8 +152,43 @@ namespace Crpg.Game.Spells
 
         public SpellData Spell(string id) => _registry.Get<SpellData>(id);
 
-        /// <summary>Every way to cast something right now, cantrips first, then by rank.</summary>
-        public IEnumerable<SpellCastOption> CastOptions()
+        /// <summary>Everything the character carries (set by the party member), for scrolls, wands and staves.</summary>
+        public Func<IEnumerable<InventoryItem>> Items { get; set; }
+
+        /// <summary>Takes one used-up scroll out of the inventory (set by the party member).</summary>
+        public Action<InventoryItem> UseUp { get; set; }
+
+        /// <summary>
+        /// In a fight, used-up scrolls are only counted here and leave the inventory when it ends (changing the
+        /// inventory mid-fight would rebuild the character under its combatant).
+        /// </summary>
+        public bool InFight { get; set; }
+
+        private readonly Dictionary<InventoryItem, int> _scrollsSpentInFight = new Dictionary<InventoryItem, int>();
+
+        public IReadOnlyDictionary<InventoryItem, int> ScrollsSpentInFight => _scrollsSpentInFight;
+
+        public int ScrollsSpent(InventoryItem item) => _scrollsSpentInFight.TryGetValue(item, out var n) ? n : 0;
+
+        /// <summary>Ends the fight's bookkeeping and returns the scrolls it used up.</summary>
+        public IReadOnlyList<KeyValuePair<InventoryItem, int>> EndFight()
+        {
+            var spent = _scrollsSpentInFight.ToList();
+            _scrollsSpentInFight.Clear();
+            InFight = false;
+            return spent;
+        }
+
+        /// <summary>The staff this caster prepared at the last daily preparations (only they can use its charges).</summary>
+        public InventoryItem PreparedStaff { get; set; }
+
+        /// <summary>The spell is on this caster's tradition's list (what scrolls, wands and staves need).</summary>
+        public bool OnSpellList(SpellData spell) => Tradition != null && spell.Traditions.Contains(Tradition);
+
+        /// <summary>Every way to cast something right now, cantrips first, then by rank, then items.</summary>
+        public IEnumerable<SpellCastOption> CastOptions() => OwnOptions().Concat(ItemCasting.Options(this));
+
+        private IEnumerable<SpellCastOption> OwnOptions()
         {
             foreach (var id in Cantrips())
             {
@@ -214,6 +255,23 @@ namespace Crpg.Game.Spells
                 case SpellSourceKind.SpontaneousSlot:
                     Slots.Spend(option.Rank);
                     return option.Rank;
+                case SpellSourceKind.Scroll:
+                    if (InFight)
+                    {
+                        _scrollsSpentInFight[option.Item] = ScrollsSpent(option.Item) + 1;
+                    }
+                    else
+                    {
+                        UseUp?.Invoke(option.Item);
+                    }
+
+                    return option.Rank;
+                case SpellSourceKind.Wand:
+                    option.Item.UsedToday = true;
+                    return option.Rank;
+                case SpellSourceKind.Staff:
+                    option.Item.Charges -= option.Charges;
+                    return option.Rank;
                 default:
                     return option.Rank;
             }
@@ -232,6 +290,12 @@ namespace Crpg.Game.Spells
                     break;
                 case SpellSourceKind.SpontaneousSlot:
                     Slots.Restore(option.Rank);
+                    break;
+                case SpellSourceKind.Wand:
+                    option.Item.UsedToday = false;
+                    break;
+                case SpellSourceKind.Staff:
+                    option.Item.Charges += option.Charges;
                     break;
             }
         }
@@ -366,6 +430,7 @@ namespace Crpg.Game.Spells
             }
 
             Planned = old.Planned?.Clone();
+            PreparedStaff = old.PreparedStaff;
 
             Focus.Restore(Focus.Max - (old.Focus.Max - old.Focus.Current));
             if (IsPrepared && old.IsPrepared)
@@ -574,6 +639,12 @@ namespace Crpg.Game.Spells
             {
                 var spell = Spell(id);
                 repertoire.Learn(id, spell.Rank, spell.Rank);
+            }
+
+            // Cantrip Expansion's picks.
+            foreach (var id in _expansionCantrips)
+            {
+                repertoire.Learn(id, 0, 0);
             }
 
             // Sorcerous gifts: the bloodline's spells join the repertoire once the sorcerer can cast that rank.

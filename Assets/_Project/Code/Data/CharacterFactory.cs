@@ -220,7 +220,7 @@ namespace Crpg.Data
                 build.Weapons.Select(registry.Get<WeaponData>).ToList(),
                 armor,
                 build.Shield != null ? registry.Get<ShieldData>(build.Shield) : null,
-                build.Gear.Select(registry.Get<ItemData>).ToList(),
+                build.Gear.Select(spec => registry.Get<ItemData>(ItemSpec.ItemId(spec))).ToList(),
                 feats,
                 instances.Where(i => i.Values != null).Select(i => new BuildFeatChoiceData { Feat = i.Id, Values = i.Values }).ToList());
         }
@@ -232,7 +232,7 @@ namespace Crpg.Data
         private static void ApplyItemModifiers(Character character, BuildData build, ContentRegistry registry)
         {
             var worn = new HashSet<string>(build.Worn);
-            foreach (var id in build.Gear.Concat(build.Worn).Distinct())
+            foreach (var id in build.Gear.Select(ItemSpec.ItemId).Concat(build.Worn).Distinct())
             {
                 var item = registry.Get<ItemData>(id);
                 if (item.ModifiersWhen == ItemData.WhenCarried || worn.Contains(id))

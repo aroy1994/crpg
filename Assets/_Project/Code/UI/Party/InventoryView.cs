@@ -206,7 +206,7 @@ namespace Crpg.UI.Party
         {
             var box = UiKit.Box("item");
             box.AddToClassList("item--" + item.Item.ItemType.ToString().ToLowerInvariant());
-            var name = UiKit.Label(item.Item.Name, "item-name");
+            var name = UiKit.Label(item.DisplayName, "item-name");
             name.pickingMode = PickingMode.Ignore;
             box.Add(name);
             if (item.Quantity > 1)
@@ -236,7 +236,21 @@ namespace Crpg.UI.Party
             return row;
         }
 
-        public static string Describe(InventoryItem item) => Describe(item.Item, item.Quantity);
+        public static string Describe(InventoryItem item)
+        {
+            var text = Describe(item.Item, item.Quantity);
+            if (item.Spell != null)
+            {
+                text += $"\n<b>Holds:</b> {item.Spell.Name}" + (item.UsedToday ? " (used today)" : string.Empty);
+            }
+
+            if (item.Charges > 0)
+            {
+                text += $"\n<b>Charges:</b> {item.Charges}";
+            }
+
+            return text;
+        }
 
         public static string Describe(ItemData item, int quantity = 1)
         {

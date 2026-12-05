@@ -21,18 +21,20 @@ namespace Crpg.Game.Inventory
         /// <summary>Adds a defeated creature's gear and coins (its data's loot list).</summary>
         public void AddFrom(CreatureData creature, ContentRegistry registry)
         {
-            foreach (var group in creature.Loot.GroupBy(id => id))
+            foreach (var group in creature.Loot.GroupBy(spec => spec))
             {
-                var item = registry.Get<ItemData>(group.Key);
+                var item = registry.Get<ItemData>(ItemSpec.ItemId(group.Key));
+                var spellId = ItemSpec.SpellId(group.Key);
+                var spell = spellId == null ? null : registry.Get<SpellData>(spellId);
                 if (item.Stacks())
                 {
-                    Add(new InventoryItem(item, group.Count()));
+                    Add(new InventoryItem(item, group.Count()) { Spell = spell });
                 }
                 else
                 {
                     foreach (var _ in group)
                     {
-                        Add(new InventoryItem(item));
+                        Add(new InventoryItem(item) { Spell = spell });
                     }
                 }
             }
@@ -43,7 +45,7 @@ namespace Crpg.Game.Inventory
 
         public void Add(InventoryItem item)
         {
-            var stack = item.Item.Stacks() ? _items.FirstOrDefault(i => i.ItemId == item.ItemId) : null;
+            var stack = item.Item.Stacks() ? _items.FirstOrDefault(i => i.StacksWith(item)) : null;
             if (stack != null)
             {
                 stack.Quantity += item.Quantity;

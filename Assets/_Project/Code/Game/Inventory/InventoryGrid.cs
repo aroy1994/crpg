@@ -132,7 +132,7 @@ namespace Crpg.Game.Inventory
         {
             if (item.Item.Stacks())
             {
-                var stack = _positions.Keys.FirstOrDefault(i => i.ItemId == item.ItemId);
+                var stack = _positions.Keys.FirstOrDefault(i => i.StacksWith(item));
                 if (stack != null)
                 {
                     stack.Quantity += item.Quantity;
@@ -172,7 +172,7 @@ namespace Crpg.Game.Inventory
 
             item.Quantity -= count;
             Changed?.Invoke();
-            return new InventoryItem(item.Item, count);
+            return new InventoryItem(item.Item, count) { Spell = item.Spell };
         }
 
         private static bool Covers(InventoryItem item, GridPosition p, int x, int y)

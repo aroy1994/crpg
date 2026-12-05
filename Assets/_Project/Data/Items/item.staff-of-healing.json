@@ -14,7 +14,16 @@
   "bulk": "1",
   "gridWidth": 1,
   "gridHeight": 4,
-  "needsEngineSupport": true,
   "category": "staff",
-  "usage": "held in 1 hand"
+  "usage": "held in 1 hand",
+  "staffSpells": [
+    {
+      "spell": "spell.stabilize",
+      "rank": 0
+    },
+    {
+      "spell": "spell.heal",
+      "rank": 1
+    }
+  ]
 }

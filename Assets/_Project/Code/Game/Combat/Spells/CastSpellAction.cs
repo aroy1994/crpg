@@ -24,11 +24,12 @@ namespace Crpg.Game.Combat.Spells
 
         public int Actions { get; }
 
-        public string Id => $"action.cast:{Spell.Id}:{Option.Kind}:{Option.Rank}:{Option.SlotIndex}:{Actions}";
+        public string Id => $"action.cast:{Spell.Id}:{Option.Kind}:{Option.Rank}:{Option.SlotIndex}:{Option.Item?.GetHashCode()}:{Actions}:{string.Join("+", Option.Spellshapes)}";
 
-        public string Name => Spell.CastActions.Count > 1 ? $"{Spell.Name} ({Actions})" : Spell.Name;
+        public string Name => (Spell.CastActions.Count > 1 ? $"{Spell.Name} ({Actions})" : Spell.Name)
+            + string.Concat(Option.Spellshapes.Select(s => $" +{Spellshapes.Name(s)}"));
 
-        public SpellNumbers Numbers => SpellNumbers.For(Spell, Option.Rank, Actions);
+        public SpellNumbers Numbers => SpellNumbers.For(Option, Actions);
 
         /// <summary>The engine can run this spell's effect (others are listed but can't be cast in combat yet).</summary>
         public bool IsSupported => Spell.Effect != null && Spell.CastActions.Count > 0;
@@ -53,7 +54,8 @@ namespace Crpg.Game.Combat.Spells
             }
         }
 
-        public int Cost(Encounter encounter, Combatant actor, ActionTarget target) => Actions;
+        /// <summary>The spell's own actions plus one for each spellshape.</summary>
+        public int Cost(Encounter encounter, Combatant actor, ActionTarget target) => Actions + Option.Spellshapes.Count;
 
         public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
         {
@@ -115,8 +117,11 @@ namespace Crpg.Game.Combat.Spells
             return SpellResolver.Targets(encounter, actor, Spell, Numbers, target).ToList();
         }
 
-        /// <summary>Every cast this combatant can choose from, cheapest action count first (unsupported spells included, to show greyed out).</summary>
-        public static IReadOnlyList<CastSpellAction> For(Combatant combatant)
+        /// <summary>
+        /// Every cast this combatant can choose from, cheapest action count first (unsupported spells included, to show
+        /// greyed out). With spellshapes chosen, each casting they fit gets them (those they don't fit stay plain).
+        /// </summary>
+        public static IReadOnlyList<CastSpellAction> For(Combatant combatant, IReadOnlyCollection<string> spellshapes = null)
         {
             if (combatant.Caster == null)
             {
@@ -124,8 +129,21 @@ namespace Crpg.Game.Combat.Spells
             }
 
             return combatant.Caster.CastOptions()
-                .SelectMany(o => (o.Spell.CastActions.Count == 0 ? new List<int> { 0 } : o.Spell.CastActions).Select(a => new CastSpellAction(o, a)))
+                .SelectMany(o => (o.Spell.CastActions.Count == 0 ? new List<int> { 0 } : o.Spell.CastActions).Select(a => new CastSpellAction(Shape(o, a, spellshapes), a)))
                 .ToList();
+        }
+
+        private static SpellCastOption Shape(SpellCastOption option, int actions, IReadOnlyCollection<string> spellshapes)
+        {
+            foreach (var shape in spellshapes ?? (IReadOnlyCollection<string>)new string[0])
+            {
+                if (!option.Spellshapes.Contains(shape) && Spellshapes.Fits(option.Spell, SpellNumbers.For(option, actions), shape))
+                {
+                    option = option.WithSpellshape(shape);
+                }
+            }
+
+            return option;
         }
     }
 

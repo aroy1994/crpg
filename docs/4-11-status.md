@@ -6,11 +6,26 @@ level 0–4.
 
 | | Working | Still flagged (`needsEngineSupport`) | Total |
 |---|---|---|---|
-| Feats | 46 | 138 | 184 |
-| Items | 224 | 166 | 390 |
+| Feats | 50 | 134 | 184 |
+| Items | 232 | 158 | 390 |
 
 "Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
 they're listed under **Partly implemented** below. Everything else that's still flagged is listed with the reason.
+
+## Revisited in M4 (spellcasting)
+
+Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per copy (written `item.1st-rank-scroll@spell.heal` in build and loot data). The spell must be on the caster's tradition list, and the caster's own spell attack and DC are used.
+
+| ID | Notes |
+|---|---|
+| `feat.domain-initiate` | Grants the domain's initial focus spell; character creation asks for the domain. |
+| `feat.reach-spell` | A toggle in the combat spell list: +30 ft range (touch becomes 30 ft), +1 action. |
+| `feat.widen-spell` | A toggle in the combat spell list: bigger burst, cone or line (spells without a duration), +1 action. |
+| `feat.cantrip-expansion` | Prepared casters prepare 2 more cantrips; spontaneous casters pick 2 cantrips for the repertoire. |
+| `item.1st-rank-scroll`, `item.2nd-rank-scroll` | Cast at the scroll's rank, then used up (a scroll read in a fight leaves the pack when the fight ends). Merchants can't sell a scroll with a chosen spell yet. |
+| `item.magic-wand-1st-rank-spell` | Once a day, back after a rest. Overcharging isn't in. |
+| `item.wand-of-widening-1st-rank-spell` | As a magic wand, with Widen Spell applied (+1 action). |
+| `item.staff-of-fire`, `item.mentalists-staff`, `item.animal-staff`, `item.staff-of-healing` | Prepared during the rest by the first caster who carries one and has one of its spells on their list: charges equal their highest slot rank. Spells cost charges equal to their rank, and cantrips are free. A staff only has to be carried, not held. Not in yet: a spontaneous caster spending 1 charge plus a slot, the staff of healing's +1 to heal, and staff spells the engine can't cast (runic body, summon animal, know the way, mindlink); see docs/M4-status.md. |
 
 ## Partly implemented
 
@@ -83,19 +98,17 @@ they're listed under **Partly implemented** below. Everything else that's still 
 - Subtle Theft (`feat.subtle-theft`, skill 1)
 - Virtuosic Performer (`feat.virtuosic-performer`, skill 1)
 
-**Needs spellcasting (M4).** (26)
+**Spell-related, still not automated after M4 (reactions, counteracting, metamagic beyond Reach/Widen, blood magic, item tricks).** (22)
 
 - Adapted Cantrip (`feat.adapted-cantrip`, ancestry 1, human)
 - Anoint Ally (`feat.anoint-ally`, class 2, sorcerer)
 - Arcane Sense (`feat.arcane-sense`, skill 1)
 - Bleed Out (`feat.bleed-out`, class 2, sorcerer)
 - Blood Rising (`feat.blood-rising`, class 1, sorcerer)
-- Cantrip Expansion (`feat.cantrip-expansion`, class 2, cleric,sorcerer,wizard)
 - Communal Healing (`feat.communal-healing`, class 2, cleric)
 - Conceal Spell (`feat.conceal-spell`, class 2, wizard)
 - Counterspell (`feat.counterspell`, class 1, wizard)
 - Divine Castigation (`feat.divine-castigation`, class 1, cleric)
-- Domain Initiate (`feat.domain-initiate`, class 1, cleric)
 - Energy Ablation (`feat.energy-ablation`, class 2, wizard)
 - Harming Hands (`feat.harming-hands`, class 1, cleric)
 - Healing Hands (`feat.healing-hands`, class 1, cleric)
@@ -103,14 +116,12 @@ they're listed under **Partly implemented** below. Everything else that's still 
 - Otherworldly Magic (`feat.otherworldly-magic`, ancestry 1, elf)
 - Panic the Dead (`feat.panic-the-dead`, class 2, cleric)
 - Propelling Sorcery (`feat.propelling-sorcery`, class 2, sorcerer)
-- Reach Spell (`feat.reach-spell`, class 1, cleric,sorcerer,wizard)
 - Recognize Spell (`feat.recognize-spell`, skill 1)
 - Sap Life (`feat.sap-life`, class 2, cleric)
 - Spellbook Prodigy (`feat.spellbook-prodigy`, class 1, wizard)
 - Tap Into Blood (`feat.tap-into-blood`, class 1, sorcerer)
 - Trick Magic Item (`feat.trick-magic-item`, skill 1)
 - Versatile Font (`feat.versatile-font`, class 2, cleric)
-- Widen Spell (`feat.widen-spell`, class 1, sorcerer,wizard)
 
 **A downtime activity (crafting, earning income, identifying, repairing); downtime isn't built yet.** (10)
 
@@ -447,23 +458,11 @@ they're listed under **Partly implemented** below. Everything else that's still 
 - Bottled Catharsis (Lesser) (`item.bottled-catharsis-lesser`, level 4)
 - Surging Serum (Lesser) (`item.surging-serum-lesser`, level 4)
 
-**Staff: casts spells (M4).** (4)
-
-- Staff of Fire (`item.staff-of-fire`, level 3)
-- Animal Staff (`item.animal-staff`, level 4)
-- Mentalist's Staff (`item.mentalists-staff`, level 4)
-- Staff of Healing (`item.staff-of-healing`, level 4)
-
 **Needs this property rune's effect (returning thrown weapons, incorporeal targets or shield runes).** (3)
 
 - Returning (`item.returning`, level 3)
 - Ghost Touch (`item.ghost-touch`, level 4)
 - Reinforcing Rune (Minor) (`item.reinforcing-rune-minor`, level 4)
-
-**Scroll: casts a spell (M4).** (2)
-
-- 1st-rank Scroll (`item.1st-rank-scroll`, level 1)
-- 2nd-rank Scroll (`item.2nd-rank-scroll`, level 3)
 
 **Protects against afflictions, which aren't modeled yet.** (2)
 
@@ -484,11 +483,6 @@ they're listed under **Partly implemented** below. Everything else that's still 
 
 - Handwraps of Mighty Blows (+1) (`item.handwraps-of-mighty-blows-1`, level 2)
 - Handwraps of Mighty Blows (+1 striking) (`item.handwraps-of-mighty-blows-1-striking`, level 4)
-
-**Wand: casts a spell (M4).** (2)
-
-- Magic Wand (1st-rank Spell) (`item.magic-wand-1st-rank-spell`, level 3)
-- Wand of Widening (1st-rank Spell) (`item.wand-of-widening-1st-rank-spell`, level 4)
 
 **Extra-dimensional storage: needs inventory containers.** (2)
 

@@ -32,6 +32,7 @@ namespace Crpg.UI.Combat
         private int _spellListFrame = -1;
         private Combatant _spellListOwner;
         private IReadOnlyList<CastSpellAction> _spellList = new List<CastSpellAction>();
+        private readonly HashSet<string> _spellshapes = new HashSet<string>();
         private CombatLogEntry _autoExpanded;
         private bool _bannerDismissed;
         private Vector2 _logScroll;
@@ -230,7 +231,12 @@ namespace Crpg.UI.Combat
         {
             if (_spellListFrame != Time.frameCount || _spellListOwner != actor)
             {
-                _spellList = CastSpellAction.For(actor);
+                if (_spellListOwner != actor)
+                {
+                    _spellshapes.Clear();
+                }
+
+                _spellList = CastSpellAction.For(actor, _spellshapes);
                 _spellListFrame = Time.frameCount;
                 _spellListOwner = actor;
             }
@@ -256,6 +262,26 @@ namespace Crpg.UI.Combat
             DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.95f));
             GUI.Box(area, GUIContent.none);
             GUI.Label(new Rect(area.x + 10f, area.y + 6f, width - 20f, 22f), $"<b>Spells</b>    {SlotSummary(actor.Caster)}    <color=#c8d2e6>Spell DC {actor.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.SpellDc).Dc}</color>", _small);
+
+            // Spellshape feats: toggles that add their extra action to every spell in the list they fit.
+            var shapeX = area.xMax - 8f;
+            foreach (var shape in Spellshapes.Feats.Where(f => actor.Feats.Contains(f.Value)).Select(f => f.Key).Reverse())
+            {
+                var on = _spellshapes.Contains(shape);
+                var label = $"{Spellshapes.Name(shape)} Spell +◆";
+                var w = _small.CalcSize(new GUIContent(label)).x + 16f;
+                shapeX -= w + 4f;
+                if (GUI.Toggle(new Rect(shapeX, area.y + 4f, w, 22f), on, label, GUI.skin.button) != on)
+                {
+                    if (!_spellshapes.Remove(shape))
+                    {
+                        _spellshapes.Add(shape);
+                    }
+
+                    _spellListFrame = -1;
+                    controller.CancelPendingAction();
+                }
+            }
             _spellTip = null;
             var inner = new Rect(area.x + 4f, area.y + 32f, width - 8f, height - 36f);
             _spellScroll = GUI.BeginScrollView(inner, _spellScroll, new Rect(0f, 0f, inner.width - 20f, contentHeight));
@@ -270,10 +296,11 @@ namespace Crpg.UI.Combat
                     var row = new Rect(6f, y, inner.width - 32f, rowHeight);
                     var why = spell.WhyNot(encounter, actor, ActionTarget.None);
                     var blocked = !spell.IsSupported || !spell.Option.Usable;
-                    var usable = !blocked && spell.Actions <= turn.ActionsRemaining && (spell.TargetKind != ActionTargetKind.None || why == null);
+                    var cost = spell.Cost(encounter, actor, ActionTarget.None);
+                    var usable = !blocked && cost <= turn.ActionsRemaining && (spell.TargetKind != ActionTargetKind.None || why == null);
                     GUI.enabled = usable;
                     var selected = controller.PendingAction is CastSpellAction pending && pending.Id == spell.Id;
-                    var label = $"{CombatController.Pips(spell.Actions)}  {spell.Spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=11>{Describe(spell)}</size></color>";
+                    var label = $"{CombatController.Pips(cost)}  {spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=11>{Describe(spell)}</size></color>";
                     if (GUI.Toggle(row, selected, label, Left()) != selected)
                     {
                         if (selected)
@@ -327,6 +354,9 @@ namespace Crpg.UI.Combat
             {
                 case SpellSourceKind.Cantrip: return "Cantrips (at will)";
                 case SpellSourceKind.Focus: return "Focus spells (1 Focus Point)";
+                case SpellSourceKind.Scroll: return "Scrolls";
+                case SpellSourceKind.Wand: return "Wands (once a day)";
+                case SpellSourceKind.Staff: return spell.Option.Item != null ? $"{spell.Option.Item.Item.Name} ({spell.Option.Item.Charges} charges)" : "Staff";
                 default: return $"Rank {spell.Option.Rank}";
             }
         }

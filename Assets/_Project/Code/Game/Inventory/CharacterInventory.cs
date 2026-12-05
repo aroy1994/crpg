@@ -158,7 +158,7 @@ namespace Crpg.Game.Inventory
         }
 
         /// <summary>Sets up a build's starting kit: armor worn, first weapon in hand, shield or a second one-handed weapon in the off hand, the rest packed.</summary>
-        public void LoadStartingKit(BuiltCharacter built)
+        public void LoadStartingKit(BuiltCharacter built, ContentRegistry registry = null)
         {
             if (built.Armor != null)
             {
@@ -191,9 +191,11 @@ namespace Crpg.Game.Inventory
                 }
             }
 
-            foreach (var gear in built.Gear)
+            for (var i = 0; i < built.Gear.Count; i++)
             {
-                Grid.TryAdd(new InventoryItem(gear));
+                var spellId = i < built.Build.Gear.Count ? ItemSpec.SpellId(built.Build.Gear[i]) : null;
+                var spell = spellId != null && registry != null ? registry.Get<SpellData>(spellId) : null;
+                Grid.TryAdd(new InventoryItem(built.Gear[i]) { Spell = spell });
             }
 
             Changed?.Invoke();

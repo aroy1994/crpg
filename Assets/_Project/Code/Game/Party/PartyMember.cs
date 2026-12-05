@@ -29,7 +29,9 @@ namespace Crpg.Game.Party
             Spells.CarryOver(null);
             Buffs = new TimedBuffs(Character);
             Inventory = new CharacterInventory();
-            Inventory.LoadStartingKit(Built);
+            Inventory.LoadStartingKit(Built, registry);
+            AttachItems(Spells);
+            ItemCasting.DailyPreparations(new[] { (Name, Spells) });
             Inventory.Changed += () => Replace(Build);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
         }
@@ -46,6 +48,7 @@ namespace Crpg.Game.Party
             combatant.DisabledReactions = DisabledReactions;
             combatant.Buffs = Buffs;
             combatant.Caster = Spells;
+            Spells.InFight = true;
             combatant.TracksAmmunition = true;
             combatant.Pack = new CombatPack(PartyCare.Consumables(this).GroupBy(i => i.ItemId).Select(g =>
             {
@@ -69,6 +72,19 @@ namespace Crpg.Game.Party
         /// <summary>Keeps what the fight did: shield wear, consumables used, Battle Medicine received (immune for a day).</summary>
         public void LeaveFight(Combatant combatant, PartyClock clock = null)
         {
+            // Scrolls read during the fight are used up now. The combatant may hold an older spellcaster if the
+            // character was rebuilt, so take the record from it.
+            var caster = combatant.Caster ?? Spells;
+            var scrolls = caster.EndFight();
+            Spells.EndFight();
+            foreach (var (scroll, count) in scrolls.Select(p => (p.Key, p.Value)))
+            {
+                for (var i = 0; i < count; i++)
+                {
+                    PartyCare.TakeOne(this, scroll);
+                }
+            }
+
             foreach (var used in combatant.Pack.Used)
             {
                 SpendUses(used.Key, used.Value);
@@ -225,6 +241,7 @@ namespace Crpg.Game.Party
             Built = CharacterFactory.Create(Build, _registry);
             var oldSpells = Spells;
             Spells = new Spellcaster(Built, _registry);
+            AttachItems(Spells);
             Spells.CarryOver(oldSpells);
 
             // The rebuilt character keeps what happened to the old one: conditions (wounded, drained...), temporary
@@ -256,9 +273,17 @@ namespace Crpg.Game.Party
             copy.Shield = equipment.OffHand?.Item is ShieldData ? equipment.OffHand.ItemId : null;
             copy.Gear = Inventory.Grid.Items.Concat(equipment.Worn)
                 .Where(i => !(i.Item is WeaponData) && !(i.Item is ArmorData) && !(i.Item is ShieldData))
-                .Select(i => i.ItemId).ToList();
+                .SelectMany(i => Enumerable.Repeat(i.Spec, i.Quantity)).ToList();
             copy.Worn = equipment.Worn.Select(i => i.ItemId).ToList();
             return copy;
+        }
+
+        /// <summary>Lets the spellcaster see scrolls, wands and staves carried, worn or held, and use up scrolls.</summary>
+        private void AttachItems(Spellcaster spells)
+        {
+            spells.Items = () => Inventory.Grid.Items.Concat(Inventory.Equipment.Worn)
+                .Concat(new[] { Inventory.Equipment.MainHand, Inventory.Equipment.OffHand }).Where(i => i != null).Distinct();
+            spells.UseUp = item => PartyCare.TakeOne(this, item);
         }
 
         /// <summary>A fresh start (the combat scene's Restart): rebuilt at full HP with no conditions, elixirs or temporary HP.</summary>
@@ -268,7 +293,9 @@ namespace Crpg.Game.Party
             Built = CharacterFactory.Create(Build, _registry);
             var lastPreparation = Spells?.LastPreparation;
             Spells = new Spellcaster(Built, _registry);
+            AttachItems(Spells);
             Spells.PrepareDaily(lastPreparation ?? Spells.DefaultPreparation());
+            ItemCasting.DailyPreparations(new[] { (Name, Spells) });
             Buffs.Attach(Character);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
             Changed?.Invoke(this);

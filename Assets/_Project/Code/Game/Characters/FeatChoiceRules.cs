@@ -31,6 +31,12 @@ namespace Crpg.Game.Characters
                 return 0;
             }
 
+            // Prepared casters just prepare more cantrips; only spontaneous casters pick them.
+            if (choice.Kind == FeatChoiceKind.Cantrip && (!context.SpontaneousCaster || context.SpellTradition == null))
+            {
+                return 0;
+            }
+
             return choice.Count;
         }
 
@@ -64,6 +70,9 @@ namespace Crpg.Game.Characters
                     return context.SaintId != null && registry.TryGet<SaintData>(context.SaintId, out var saint)
                         ? saint.Domains.Where(d => registry.TryGet<DomainData>(d, out _)).OrderBy(d => registry.Get<DomainData>(d).Name)
                         : Enumerable.Empty<string>();
+                case FeatChoiceKind.Cantrip:
+                    return registry.OfType<SpellData>().Where(s => s.IsCantrip && !s.IsFocus && context.SpellTradition != null && s.Traditions.Contains(context.SpellTradition))
+                        .OrderBy(s => s.Name).Select(s => s.Id);
                 case FeatChoiceKind.Ancestry:
                     return registry.OfType<AncestryData>().Where(a => !a.Traits.Any(context.AncestryTraits.Contains)).OrderBy(a => a.Name).Select(a => a.Id);
                 default:

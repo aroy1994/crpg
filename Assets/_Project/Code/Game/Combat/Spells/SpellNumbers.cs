@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Spells;
 using Crpg.Rules.Damage;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Spells;
@@ -42,6 +43,24 @@ namespace Crpg.Game.Combat.Spells
         public SpellAreaData Area { get; private set; }
 
         public string Defense { get; private set; }
+
+        /// <summary>The numbers for a casting, with its spellshapes applied.</summary>
+        public static SpellNumbers For(SpellCastOption option, int actions)
+        {
+            var numbers = For(option.Spell, option.Rank, actions);
+            foreach (var shape in option.Spellshapes)
+            {
+                Spellshapes.Apply(option.Spell, numbers, shape);
+            }
+
+            return numbers;
+        }
+
+        internal void Reshape(int? rangeFeet, SpellAreaData area)
+        {
+            RangeFeet = rangeFeet;
+            Area = area;
+        }
 
         public static SpellNumbers For(SpellData spell, int castRank, int actions)
         {

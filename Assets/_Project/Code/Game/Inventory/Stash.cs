@@ -23,7 +23,7 @@ namespace Crpg.Game.Inventory
                 throw new ArgumentNullException(nameof(item));
             }
 
-            var stack = item.Item.Stacks() ? _items.FirstOrDefault(i => i.ItemId == item.ItemId) : null;
+            var stack = item.Item.Stacks() ? _items.FirstOrDefault(i => i.StacksWith(item)) : null;
             if (stack != null)
             {
                 stack.Quantity += item.Quantity;

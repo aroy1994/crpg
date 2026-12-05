@@ -369,6 +369,9 @@ namespace Crpg.UI.Party
             {
                 case SpellSourceKind.Cantrip: return "Cantrips";
                 case SpellSourceKind.Focus: return "Focus spells";
+                case SpellSourceKind.Scroll: return "Scrolls";
+                case SpellSourceKind.Wand: return "Wands (once a day)";
+                case SpellSourceKind.Staff: return option.Item != null ? $"{option.Item.Item.Name} ({option.Item.Charges} charges)" : "Staff";
                 default: return $"Rank {option.Rank}";
             }
         }

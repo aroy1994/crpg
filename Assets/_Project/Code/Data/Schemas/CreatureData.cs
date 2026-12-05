@@ -179,9 +179,13 @@ namespace Crpg.Data
                 yield return r;
             }
 
-            foreach (var item in Loot)
+            foreach (var spec in Loot)
             {
-                yield return new ContentReference("loot", item, typeof(ItemData));
+                yield return new ContentReference("loot", ItemSpec.ItemId(spec), typeof(ItemData));
+                if (ItemSpec.SpellId(spec) != null)
+                {
+                    yield return new ContentReference("loot spell", ItemSpec.SpellId(spec), typeof(SpellData));
+                }
             }
 
             foreach (var strike in Strikes)
