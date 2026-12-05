@@ -63,7 +63,7 @@ namespace Crpg.Tests.PlayMode
             var views = _combat.Views;
             CollectionAssert.AreEquivalent(new[] { "build.hero", "build.wren-ashby", "build.tobs", "build.vance" }, views.Where(v => v.Side == CombatSide.Party).Select(v => v.ContentId));
             Assert.AreEqual(4, views.Count(v => v.Side == CombatSide.Enemies));
-            Assert.AreEqual(20, views.First(v => v.ContentId == "build.hero").Combatant.Creature.MaxHitPoints);
+            Assert.AreEqual(21, views.First(v => v.ContentId == "build.hero").Combatant.Creature.MaxHitPoints); // 20 + Toughness
             Assert.IsFalse(_combat.InCombat, "no fight until someone is seen");
             Assert.IsTrue(Crpg.Rules.Conditions.ConditionCatalog.IsLoaded, "conditions (prone, dying...) are loaded from the data at startup");
         }
