@@ -1,0 +1,238 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Movement;
+
+namespace Crpg.Game.Combat.Ai
+{
+    /// <summary>One step of an AI turn: an action and its target, or "end the turn".</summary>
+    public sealed class AiDecision
+    {
+        private AiDecision(ICombatAction action, ActionTarget target, string reason)
+        {
+            Action = action;
+            Target = target;
+            Reason = reason;
+        }
+
+        public ICombatAction Action { get; }
+
+        public ActionTarget Target { get; }
+
+        /// <summary>Why it chose this (for debugging and the log).</summary>
+        public string Reason { get; }
+
+        public bool EndsTurn => Action == null;
+
+        public static AiDecision Use(ICombatAction action, ActionTarget target, string reason) => new AiDecision(action, target, reason);
+
+        public static AiDecision EndTurn(string reason) => new AiDecision(null, ActionTarget.None, reason);
+    }
+
+    /// <summary>Picks an AI creature's next action. Swappable, so smarter brains can come later.</summary>
+    public interface IEnemyBrain
+    {
+        AiDecision Decide(Encounter encounter, Combatant self);
+    }
+
+    /// <summary>
+    /// A plain, readable tactician. It runs when hurt badly; otherwise it picks a standing target (preferring the
+    /// off-guard and the wounded), moves in (to a flanking spot if an ally is already there), and Strikes while the
+    /// odds are decent. It won't swing at long odds (a third attack at −10) when a Step into flanking or taking cover
+    /// is available instead. Sneak attack happens on its own when the target is off-guard.
+    /// </summary>
+    public sealed class SimpleEnemyBrain : IEnemyBrain
+    {
+        /// <summary>Flee at or below this fraction of max HP.</summary>
+        public float FleeAtHitPointFraction { get; set; } = 0.25f;
+
+        /// <summary>Don't attack when the chance to hit is below this.</summary>
+        public float MinimumHitChance { get; set; } = 0.15f;
+
+        public AiDecision Decide(Encounter encounter, Combatant self)
+        {
+            if (!self.CanFight || self.Creature.Turn.ActionsRemaining <= 0)
+            {
+                return AiDecision.EndTurn("no actions left");
+            }
+
+            if (self.IsFleeing || self.HitPointFraction <= FleeAtHitPointFraction)
+            {
+                return Flee(encounter, self);
+            }
+
+            var target = PickTarget(encounter, self);
+            if (target == null)
+            {
+                return AiDecision.EndTurn("nobody left standing to fight");
+            }
+
+            var melee = self.MeleeWeapon;
+            if (melee != null && CombatGeometry.InReach(self, target, melee))
+            {
+                return FightInReach(encounter, self, target, melee);
+            }
+
+            return Approach(encounter, self, target);
+        }
+
+        /// <summary>Lower is better: distance, minus a lot for off-guard or flankable targets and for wounded ones.</summary>
+        public static float TargetScore(Encounter encounter, Combatant self, Combatant target)
+        {
+            var score = CombatGeometry.Distance(self, target);
+            if (IsOffGuardTo(encounter, self, target) || AllyThreatens(encounter, self, target))
+            {
+                score -= 15f;
+            }
+
+            score -= 20f * (1f - target.HitPointFraction);
+            return score;
+        }
+
+        private static Combatant PickTarget(Encounter encounter, Combatant self)
+        {
+            return encounter.FoesOf(self)
+                .Where(f => f.CanFight)
+                .Where(f => !float.IsInfinity(encounter.Terrain.PathLengthFeet(self.Position, f.Position)) || encounter.Terrain.HasLineOfSight(self.Position, f.Position))
+                .OrderBy(f => TargetScore(encounter, self, f))
+                .ThenBy(f => f.Order)
+                .FirstOrDefault();
+        }
+
+        private AiDecision FightInReach(Encounter encounter, Combatant self, Combatant target, CombatWeapon melee)
+        {
+            var flanking = CombatGeometry.IsFlanked(target, self, encounter.Combatants);
+            var turn = self.Creature.Turn;
+
+            // First action, ally already on the target, not yet flanking: walk around to the flanking spot.
+            if (!flanking && turn.AttacksThisTurn == 0 && turn.ActionsRemaining >= 2)
+            {
+                var spot = FlankingSpotFor(encounter, self, target, self.Creature.Speed);
+                if (spot.HasValue)
+                {
+                    return AiDecision.Use(CombatActions.Stride, ActionTarget.At(spot.Value), $"moves to flank {target.Name}");
+                }
+            }
+
+            var strike = new StrikeAction(melee);
+            if (strike.Preview(encounter, self, target).HitChance >= MinimumHitChance)
+            {
+                return AiDecision.Use(strike, ActionTarget.For(target), $"strikes {target.Name}");
+            }
+
+            if (!flanking)
+            {
+                var step = FlankingSpotFor(encounter, self, target, StepAction.StepFeet);
+                if (step.HasValue)
+                {
+                    return AiDecision.Use(CombatActions.Step, ActionTarget.At(step.Value), $"steps to flank {target.Name}");
+                }
+            }
+
+            if (CombatActions.TakeCover.WhyNot(encounter, self, ActionTarget.None) == null)
+            {
+                return AiDecision.Use(CombatActions.TakeCover, ActionTarget.None, "odds too long; takes cover");
+            }
+
+            return AiDecision.EndTurn("odds too long for another attack");
+        }
+
+        private AiDecision Approach(Encounter encounter, Combatant self, Combatant target)
+        {
+            var speed = self.Creature.Speed;
+            var destination = FlankingSpotFor(encounter, self, target, float.PositiveInfinity) ?? ApproachSpot(self, target);
+            var path = encounter.Terrain.PathLengthFeet(self.Position, destination);
+
+            // Can't get there this action: shoot instead if a bow is handy.
+            var ranged = self.RangedWeapon;
+            if (ranged != null && (self.MeleeWeapon == null || path > speed))
+            {
+                var shot = new StrikeAction(ranged);
+                if (shot.WhyNot(encounter, self, ActionTarget.For(target)) == null
+                    && shot.Cost(encounter, self, ActionTarget.For(target)) <= self.Creature.Turn.ActionsRemaining
+                    && shot.Preview(encounter, self, target).HitChance >= MinimumHitChance)
+                {
+                    return AiDecision.Use(shot, ActionTarget.For(target), $"shoots {target.Name}");
+                }
+            }
+
+            if (self.MeleeWeapon == null || float.IsInfinity(path))
+            {
+                return AiDecision.EndTurn($"can't reach {target.Name}");
+            }
+
+            var step = encounter.Terrain.PointAlongPath(self.Position, destination, speed);
+            if (GroundPoint.Distance(step, self.Position) < 1f)
+            {
+                return AiDecision.EndTurn("blocked");
+            }
+
+            return AiDecision.Use(CombatActions.Stride, ActionTarget.At(step), $"closes in on {target.Name}");
+        }
+
+        private static AiDecision Flee(Encounter encounter, Combatant self)
+        {
+            self.IsFleeing = true;
+            var threat = encounter.FoesOf(self).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(self, f)).FirstOrDefault();
+            if (threat == null)
+            {
+                return AiDecision.EndTurn("nothing to flee from");
+            }
+
+            var away = CombatGeometry.Away(self.Position, threat.Position, self.Creature.Speed);
+            var spot = encounter.Terrain.PointAlongPath(self.Position, away, self.Creature.Speed);
+            if (GroundPoint.Distance(spot, self.Position) < 1f)
+            {
+                return AiDecision.EndTurn("cornered");
+            }
+
+            return AiDecision.Use(CombatActions.Stride, ActionTarget.At(spot), "flees");
+        }
+
+        /// <summary>The flanking spot opposite an ally who already threatens the target, if this creature can get there within maxFeet.</summary>
+        private static GroundPoint? FlankingSpotFor(Encounter encounter, Combatant self, Combatant target, float maxFeet)
+        {
+            foreach (var ally in encounter.AlliesOf(self).Where(a => a.CanFight && CombatGeometry.InReach(a, target, a.MeleeWeapon)))
+            {
+                var spot = CombatGeometry.FlankingSpot(target, ally);
+                if (IsOccupied(encounter, self, spot))
+                {
+                    continue;
+                }
+
+                var path = encounter.Terrain.PathLengthFeet(self.Position, spot);
+                if (path <= maxFeet + CombatGeometry.ToleranceFeet && path <= self.Creature.Speed * self.Creature.Turn.ActionsRemaining)
+                {
+                    return spot;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>The spot 5 ft from the target on this creature's side: adjacent, ready to Strike.</summary>
+        private static GroundPoint ApproachSpot(Combatant self, Combatant target)
+        {
+            var dx = self.Position.X - target.Position.X;
+            var dz = self.Position.Z - target.Position.Z;
+            var length = (float)Math.Sqrt((dx * dx) + (dz * dz));
+            return length < 1e-4f ? self.Position : new GroundPoint(target.Position.X + (dx / length * CombatGeometry.SpaceFeet), target.Position.Z + (dz / length * CombatGeometry.SpaceFeet));
+        }
+
+        private static bool IsOccupied(Encounter encounter, Combatant self, GroundPoint spot)
+        {
+            return encounter.Combatants.Any(c => c != self && !c.IsRemoved && GroundPoint.Distance(c.Position, spot) < CombatGeometry.SpaceFeet - CombatGeometry.ToleranceFeet);
+        }
+
+        private static bool IsOffGuardTo(Encounter encounter, Combatant self, Combatant target)
+        {
+            return target.Creature.Conditions.IsAffectedBy(Rules.Conditions.ConditionCatalog.OffGuard) || CombatGeometry.IsFlanked(target, self, encounter.Combatants);
+        }
+
+        private static bool AllyThreatens(Encounter encounter, Combatant self, Combatant target)
+        {
+            return encounter.AlliesOf(self).Any(a => a.CanFight && CombatGeometry.InReach(a, target, a.MeleeWeapon));
+        }
+    }
+}
