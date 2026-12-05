@@ -1,0 +1,22 @@
+{
+  "id": "item.potion-of-truespeech",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Truespeech",
+  "description": "A sour draught that loosens the tongue in strange ways. For 4 hours after you drink it (1 action), you can speak and understand every language. It does not let you read their writing.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

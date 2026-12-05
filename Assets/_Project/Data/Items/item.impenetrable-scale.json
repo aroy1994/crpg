@@ -1,0 +1,21 @@
+{
+  "id": "item.impenetrable-scale",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impenetrable Scale",
+  "description": "Scale mail of standard-grade adamantine, with +2 greater resilient and fortification runes, built from lustrous black standard-grade adamantine scales that seem to thicken at the spot of a blow. Whenever its fortification rune downgrades a critical hit from a significant foe to a regular hit, one scale turns violet. You gain resistance against physical damage that matches the count of violet scales, capped at 8. At each dawn, every scale reverts.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1280000,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

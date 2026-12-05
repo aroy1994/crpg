@@ -1,0 +1,15 @@
+{
+  "id": "item.climbing-kit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Climbing Kit",
+  "description": "A satchel of climbing hardware: a 50-foot rope, pulleys, about a dozen pitons, a hammer, a grapnel and crampons. Secured to the wall you are Climbing, you move at half your usual rate (minimum 5 feet), and if you critically fail you get a DC 5 flat check to avoid falling. Each climber needs a separate kit. Worn, it can be accessed during a Climb action.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

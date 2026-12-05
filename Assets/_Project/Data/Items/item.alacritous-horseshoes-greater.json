@@ -1,0 +1,21 @@
+{
+  "id": "item.alacritous-horseshoes-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alacritous Horseshoes (Greater)",
+  "description": "Finer swift-footed horseshoes worn by a horse or four-legged animal companion that invests them. The wearer's land Speed rises by 10 feet (item bonus), and it gets a +3 circumstance bonus on Athletics checks for High Jump and Long Jump. When the wearer Leaps, it also goes 5 feet farther horizontally or 3 feet higher vertically.",
+  "traits": [
+    "trait.companion",
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 425000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn horseshoes"
+}

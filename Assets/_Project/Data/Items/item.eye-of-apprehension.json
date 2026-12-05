@@ -1,0 +1,22 @@
+{
+  "id": "item.eye-of-apprehension",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eye of Apprehension",
+  "description": "A round cymophane stone whose silky inner sheen looks like a cat's eye. While it is worn it leaves you jittery. Activate (free action): roll Perception twice and take the higher result.",
+  "traits": [
+    "trait.consumable",
+    "trait.fortune",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 40000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

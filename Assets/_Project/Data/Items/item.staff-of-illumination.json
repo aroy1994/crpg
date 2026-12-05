@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-illumination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Illumination",
+  "description": "A plain iron staff topped with a clear, faceted gem. Activate (1 action, Interact): the gem shines like a torch for 10 minutes, lighting a 20-foot radius brightly and the 20 feet beyond it dimly. Activate (Cast a Spell): spend charges to cast light (cantrip), everlight (2nd or 3rd) or holy light (3rd).",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 42500,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

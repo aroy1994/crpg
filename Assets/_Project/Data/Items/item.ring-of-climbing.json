@@ -1,0 +1,20 @@
+{
+  "id": "item.ring-of-climbing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Climbing",
+  "description": "A thick golden band with claw-like prongs that bite into sheer surfaces as you climb. You gain a climb Speed of half your land Speed, with any Speed penalties (including from armor) applied first.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 175000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

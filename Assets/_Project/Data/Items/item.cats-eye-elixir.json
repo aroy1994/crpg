@@ -1,0 +1,21 @@
+{
+  "id": "item.cats-eye-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cat's Eye Elixir",
+  "description": "A drink that sharpens your sight and makes you alert to the faintest motion. Activate (1 action, Interact): for 1 minute, the flat check to target a hidden creature drops to 5, and you need no flat check to target a concealed one. This only works against creatures within 30 feet of you.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

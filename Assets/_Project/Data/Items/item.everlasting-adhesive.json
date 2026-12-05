@@ -1,0 +1,19 @@
+{
+  "id": "item.everlasting-adhesive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Everlasting Adhesive",
+  "description": "An amber glue that bonds two surfaces almost for good. A flask spreads over up to 1 square foot and has to be used entirely at once to make a single bond; if interrupted, the flask is wasted. Separating bonded surfaces needs a successful DC 50 Athletics check, though non-durable objects tend to break first. You may snap off the glued pieces and Repair them afterward. It only binds willing creatures, and scraping away the top skin layer frees them.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 7,
+  "priceCopper": 5500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

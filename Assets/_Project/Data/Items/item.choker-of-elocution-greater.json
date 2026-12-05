@@ -1,0 +1,20 @@
+{
+  "id": "item.choker-of-elocution-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Choker of Elocution (Greater)",
+  "description": "A platinum choker engraved with letters of three languages, making you fluent in all three along with their cultures' customs. The item bonus to Society checks is +2. Your crisp speech also lowers the flat check for using auditory actions while deafened, from DC 5 to DC 3.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 85000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn collar"
+}

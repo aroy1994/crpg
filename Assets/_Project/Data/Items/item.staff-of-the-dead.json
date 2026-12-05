@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-the-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of the Dead",
+  "description": "A twisted, grim staff decorated with skull and bone motifs. Any creature you summon with it gains temporary Hit Points equal to the rank of the summoning spell. Spells: void warp (cantrip); grim tendrils, summon undead (1st); peaceful rest, summon undead (2nd). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 23000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

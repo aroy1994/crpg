@@ -1,0 +1,19 @@
+{
+  "id": "item.smoke-ball-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smoke Ball (Greater)",
+  "description": "Twist this ball sharply to make a thick, opaque cloud. Activate (1 action, Interact): a burst of smoke with a 20-foot radius appears centered on a corner of your space. Everyone in it is concealed, and everyone else is concealed to them. It lasts 1 minute unless strong wind scatters it.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 7,
+  "priceCopper": 5300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 2 hands"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.demon-mask-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demon Mask (Greater)",
+  "description": "A leering demon mask giving a +2 item bonus to Intimidation. Activate (2 actions, Manipulate; once per day): the mask casts fear at 3rd rank, DC 29.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn mask"
+}

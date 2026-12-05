@@ -1,0 +1,21 @@
+{
+  "id": "item.entertainers-cincture-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Entertainer's Cincture (Greater)",
+  "description": "A lush theatrical sash. When you invest it, pick Deception, Diplomacy, Intimidation or Performance and that skill gains +3 (item bonus). Activate (free action, Concentrate; once per day, Encore): gain 1 Focus Point usable only to cast a bard composition spell; it's lost if unspent by the end of the turn. Activate (1 action, Manipulate; once per day, Transcribe): tuck a paper roll into the sash so your performances are recorded on it for up to 1 hour, or until you Dismiss it. Crafting it requires being a bard.",
+  "traits": [
+    "trait.focused",
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1300000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn belt"
+}

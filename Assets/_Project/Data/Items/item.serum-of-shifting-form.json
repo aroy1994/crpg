@@ -1,0 +1,21 @@
+{
+  "id": "item.serum-of-shifting-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Serum of Shifting Form",
+  "description": "Drinking this serum (1 action) instantly reshapes your body into another physical build of your choice. You have some say over the details, but you keep a clear family resemblance to your old self. The change is immediate and cannot be counteracted. Drinking another serum lets you return to your original form or choose a different one. It does nothing if you are pregnant or belong to an ancestry without such physical variation.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 6000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-phantasms-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Phantasms (Major)",
+  "description": "An ornate metal staff inlaid with gold; each time you cast from it, a fleeting picture of something you crave shimmers on its surface. You get a +2 status bonus on checks to disbelieve illusions while holding it. Keeps the lesser spells and adds illusory creature, illusory scene (5th); hallucination, mislead (6th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

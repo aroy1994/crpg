@@ -1,0 +1,21 @@
+{
+  "id": "item.oil-of-weightlessness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Weightlessness",
+  "description": "A shimmering oil. Activate (1 action): rub it on an object up to 1 Bulk, and for 1 hour it has negligible Bulk.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item.duskwood-object-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwood Object (Standard-Grade)",
+  "description": "A finished item of standard-grade duskwood, a dark, featherlight timber. Bulk is reduced by 1 (to light if it was 1); price uses the normal Bulk. Thin items have Hardness 5 and 20 HP (BT 10); ordinary items, Hardness 7 and 28 HP (BT 14); structures, Hardness 14 and 56 HP (BT 28).",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 35000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

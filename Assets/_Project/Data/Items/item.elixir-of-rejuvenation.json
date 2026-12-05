@@ -1,0 +1,23 @@
+{
+  "id": "item.elixir-of-rejuvenation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Rejuvenation",
+  "description": "A legendary restorative. Drunk by a living creature, it heals them fully and clears every affliction of 20th level or below. Alternatively, pour it into someone dead for no more than a week and they live again with only 1 Hit Point and no spell slots, no Focus Points and nothing else left of their daily resources.",
+  "traits": [
+    "trait.uncommon",
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 20,
+  "priceCopper": 0,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

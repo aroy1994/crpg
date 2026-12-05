@@ -1,0 +1,23 @@
+{
+  "id": "item.ghost-charge-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Charge (Greater)",
+  "description": "A spring-loaded metal canister of salts and reagents that eat away at the undead, and it bursts even against spirit-stuff, so it works on incorporeal foes. Activate (1 action, Strike): throw it with a +2 item bonus to the attack roll for 3d8 vitality damage, with 3 vitality splash. Only undead and creatures with void healing are hurt. The primary target is enfeebled 2 until your next turn begins.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.splash",
+    "trait.vitality"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

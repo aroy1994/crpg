@@ -1,0 +1,20 @@
+{
+  "id": "item.crafters-eyepiece",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crafter's Eyepiece",
+  "description": "A rugged metal eyepiece etched with square patterns, worn over one eye. Twisting the lens shows a faint three-dimensional outline of whatever you intend to build or mend, with labeled parts. Your Crafting checks gain +1 (item bonus). Repairing an item restores more Hit Points: a success restores 10 plus 10 for each proficiency rank, and a critical success restores 15 plus 15 for each rank.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

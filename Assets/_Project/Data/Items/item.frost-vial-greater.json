@@ -1,0 +1,23 @@
+{
+  "id": "item.frost-vial-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frost Vial (Greater)",
+  "description": "A vial of bright blue liquid that soaks up warmth the instant it meets air. Activate (1 action, Strike): throw it with a +2 item bonus to the attack roll. Damage: 3d6 cold, plus a 3-point cold splash. If it lands, all the target's Speeds drop by 10 feet (status penalty) through the end of its next turn.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.cold",
+    "trait.consumable",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.philosophers-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Philosopher's Stone",
+  "description": "An uncommon alchemical marvel. An alchemist who has the Craft Philosopher's Stone feat can make one per month via advanced alchemy, and it stays potent for that month or until they make another. It looks like a sooty plain rock, but Force Open (DC 35) reveals a hollow lined with rare quicksilver. To use it you need legendary Crafting and the Alchemical Crafting feat. With an Interact action, dab the quicksilver onto an infused true elixir of life and it becomes an infused elixir of rejuvenation at once, needing no time or materials. Or spend up to a month of downtime making silver from iron or gold from lead, as a 20th-level Crafting Earn Income task yielding 500 gp of metal daily on a success, 750 gp on a critical success.",
+  "traits": [
+    "trait.uncommon",
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 20,
+  "priceCopper": 0,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "usage": "held in 2 hands"
+}

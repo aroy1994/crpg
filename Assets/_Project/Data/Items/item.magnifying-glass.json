@@ -1,0 +1,15 @@
+{
+  "id": "item.magnifying-glass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magnifying Glass",
+  "description": "A well-made handheld lens that grants a +1 item bonus on Perception checks to spot tiny details in documents, cloth and the like.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 4000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

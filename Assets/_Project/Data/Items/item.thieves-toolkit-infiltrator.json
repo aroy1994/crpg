@@ -1,0 +1,15 @@
+{
+  "id": "item.thieves-toolkit-infiltrator",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thieves' Toolkit (Infiltrator)",
+  "description": "A finer set of lockpicks and tools that otherwise works as a standard thieves' toolkit, but adds a +1 item bonus to Pick Locks and Disable Devices checks.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

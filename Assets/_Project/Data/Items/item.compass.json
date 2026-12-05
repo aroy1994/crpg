@@ -1,0 +1,15 @@
+{
+  "id": "item.compass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Compass",
+  "description": "Helps you Sense Direction or navigate, where magnetic fields are steady. Going without one imposes a -2 item penalty on those checks.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

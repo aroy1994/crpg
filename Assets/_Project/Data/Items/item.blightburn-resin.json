@@ -1,0 +1,22 @@
+{
+  "id": "item.blightburn-resin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blightburn Resin",
+  "description": "A sticky, hardened sap tapped from trees ravaged by fungal blight and then scorched in flame. Activate (1 action, Interact) to smear it on a surface. Fortitude DC 30. It takes 1 minute to start and runs at most 6 rounds. Stage 1 lasts 1 round with 6d6 poison damage. Stage 2 lasts 1 round with 7d6 poison damage. Stage 3 lasts 1 round with 9d6 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.contact",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 22500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.sneaky-key",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sneaky Key",
+  "description": "A small silver skeleton key pinned to armor or a sleeve. Activate (1 action): turn it, and for 1 minute your Thievery checks to Pick a Lock get +1 (status bonus). Your first successful or critical attempt during that time counts for one additional success on a complex lock.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2200,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

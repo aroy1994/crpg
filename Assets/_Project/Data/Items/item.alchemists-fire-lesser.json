@@ -1,0 +1,23 @@
+{
+  "id": "item.alchemists-fire-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemist's Fire (Lesser)",
+  "description": "A mix of volatile liquids that ignite on contact with air. Activate (1 action): throw it as a bomb. Hit: 1d8 fire, then 1 fire each round, and 1 fire splash.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.fire",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

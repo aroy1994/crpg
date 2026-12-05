@@ -1,0 +1,15 @@
+{
+  "id": "item.disguise-kit-elite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disguise Kit (Elite)",
+  "description": "A disguise kit stocked with superior materials and tools. It grants a +1 item bonus to checks made to create or maintain a disguise with it. Like the standard kit, you can draw and stow it as part of using it if you wear it.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 4000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

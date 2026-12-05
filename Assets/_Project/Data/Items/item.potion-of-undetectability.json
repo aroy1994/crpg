@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-undetectability",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Undetectability",
+  "description": "A dull black liquid that conceals you from magical detection. Drinking it (1 action) makes detection effects fail to find you for 10 minutes, as hidden mind does but without that spell's bonus against mental effects. It also grants 4th-rank invisibility, resisting see-the-unseen of 8th rank or lower; against truesight the DC is 36.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 18,
+  "priceCopper": 440000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

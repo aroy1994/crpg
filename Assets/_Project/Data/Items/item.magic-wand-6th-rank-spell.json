@@ -1,0 +1,21 @@
+{
+  "id": "item.magic-wand-6th-rank-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Wand (6th-rank Spell)",
+  "description": "A foot-long baton that holds a single 6th-rank spell, and its look usually hints at which one. Activate (Cast a Spell): cast the stored spell at 6th rank. You can do this once per day, and the wand can also be overcharged for an extra casting.",
+  "traits": [
+    "trait.magical",
+    "trait.wand"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "wand",
+  "usage": "held in 1 hand",
+  "spellRank": 6
+}

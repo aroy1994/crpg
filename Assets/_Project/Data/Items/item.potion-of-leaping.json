@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-leaping",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Leaping",
+  "description": "A sparkling potion. Over the next minute, each time you Leap, you get what a 1st-rank jump spell would give you.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

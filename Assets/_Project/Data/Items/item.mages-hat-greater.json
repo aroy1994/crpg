@@ -1,0 +1,20 @@
+{
+  "id": "item.mages-hat-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mage's Hat (Greater)",
+  "description": "A larger, fancier hat with a 4th-rank arcane summon spell woven into it, typically summon animal or summon elemental. It gives a +2 item bonus to Arcana and lets you cast prestidigitation as an innate arcane cantrip. A character who prepares arcane spells may, at the moment of investing, replace it with any other 4th-rank arcane summon spell they know. Activate (Cast a Spell; once per day, Hat Spell): doff the hat so magical energy pours out, and cast the stored spell.",
+  "traits": [
+    "trait.arcane",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn headwear"
+}

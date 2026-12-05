@@ -1,0 +1,21 @@
+{
+  "id": "item.channel-protection-amulet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channel Protection Amulet",
+  "description": "A polished nugget of tektite caged in braided wire on a silk cord. While worn, you gain resistance 5 to damage from harm spells if you are living, or from heal spells if you are undead.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5600,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

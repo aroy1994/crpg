@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-nourishing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Nourishing)",
+  "description": "A transparent stone. After a week of wearing it invested without interruption, you stop needing food and drink. Taking it off, or having someone else invest it, restarts that week. Resonant power: once per day, innate primal casting of air bubble.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 32500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

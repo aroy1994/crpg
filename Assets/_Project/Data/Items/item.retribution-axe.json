@@ -1,0 +1,19 @@
+{
+  "id": "item.retribution-axe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retribution Axe",
+  "description": "A +1 greataxe whose blade carries a carved skull. Each time an attack damages you, the skull reshapes itself into that creature's face. Your next damage roll against that creature, if made by the end of your next turn, gets a +2 circumstance bonus. Because the face changes with each new attacker, this only applies to the creature that hurt you most recently.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "2",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 2 hands"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-ingot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Ingot",
+  "description": "A bar of pure iron worked with almost no heat. Smiths forge it into cold iron arms and armor, which are especially dangerous to demons and fey.",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 10000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

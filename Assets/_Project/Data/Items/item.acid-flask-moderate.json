@@ -1,0 +1,23 @@
+{
+  "id": "item.acid-flask-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acid Flask (Moderate)",
+  "description": "A flask of corrosive acid. Activate (1 action): throw it as a bomb. Attack rolls with it get +1 (item bonus). Hit: 1 acid damage up front, then 2d6 acid damage each round, and 2 acid splash.",
+  "traits": [
+    "trait.acid",
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.countering-charm-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Countering Charm (Greater)",
+  "description": "A glittering gem with a leaden flaw inside. A spellcaster can cast a spell from a spell slot (not a cantrip or focus spell) into the charm while it is invested, either by its wearer or a willing creature. The spell has no effect and is stored instead, replacing any earlier one. The wearer knows what is stored and automatically identifies that spell when it is cast. Activate (reaction, Manipulate): requirement: a free hand; trigger: the stored spell targets you or catches you in its area. Hold up the charm to counteract that spell, at the stored spell's rank, with a counteract modifier of +25, using up the stored spell.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 15,
+  "priceCopper": 550000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

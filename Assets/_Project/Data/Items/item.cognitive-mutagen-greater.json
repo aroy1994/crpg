@@ -1,0 +1,23 @@
+{
+  "id": "item.cognitive-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cognitive Mutagen (Greater)",
+  "description": "Mutagen. For 1 hour your thoughts run clear while your body feels far away. Benefit: a +3 item bonus on every Recall Knowledge check and on Society, Occultism, Lore, Crafting and Arcana checks; a critical failure when recalling knowledge counts as a plain failure. You also gain training in a single skill based on Intelligence, fixed when the mutagen is brewed. Drawback: -2 on Acrobatics, Athletics and all attacks with weapons or unarmed strikes, you become encumbered at 2 less Bulk, and your carrying maximum falls by 4 Bulk.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

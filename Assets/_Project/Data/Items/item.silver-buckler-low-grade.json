@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-buckler-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Buckler (Low-Grade)",
+  "description": "A small buckler made from low-grade silver. It has HP 4, BT 2 and Hardness 1. A shield bash made with it counts as a silver weapon strike, which helps against creatures vulnerable to silver.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 3000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item.dawnsilver-ingot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Ingot",
+  "description": "A bar of pale, silvery metal. Weapons and armor made of it count as silver against creatures weak to silver, such as devils and werecreatures. A metal item made from it has its Bulk reduced by 1 (to light if it was 1; no change if already light). Smiths use ingots to forge dawnsilver gear.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

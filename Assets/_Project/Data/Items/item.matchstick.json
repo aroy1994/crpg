@@ -1,0 +1,19 @@
+{
+  "id": "item.matchstick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Matchstick",
+  "description": "A small wooden stick tipped with an alchemical compound that lights when struck on a rough surface, far faster than flint and steel. You can light it and touch it to something flammable in the same Interact action. It burns for 1 round before it is used up.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 20,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

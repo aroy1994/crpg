@@ -1,0 +1,21 @@
+{
+  "id": "item.10th-rank-scroll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "10th-rank Scroll",
+  "description": "A sheet of parchment inscribed with one 10th-rank spell. Activate it by casting the spell from the scroll; the writing is used up once cast.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.scroll"
+  ],
+  "itemType": "consumable",
+  "level": 19,
+  "priceCopper": 800000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "scroll",
+  "spellRank": 10
+}

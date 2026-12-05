@@ -1,0 +1,23 @@
+{
+  "id": "item.black-lotus-extract",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Lotus Extract",
+  "description": "A terrible extract that ruptures a victim's insides and saps their vitality, and which can pass from one victim to the next. Activate (1 action, Interact) to apply it to a surface. Fortitude DC 42. It takes 1 minute to start and runs at most 6 rounds. Stage 1 lasts 1 round with 13d6 poison damage and drained 1. Stage 2 lasts 1 round with 15d6 poison damage and drained 1. Stage 3 lasts 1 round with 17d6 poison damage and drained 2.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.contact",
+    "trait.poison",
+    "trait.virulent"
+  ],
+  "itemType": "consumable",
+  "level": 19,
+  "priceCopper": 650000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

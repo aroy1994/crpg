@@ -1,0 +1,23 @@
+{
+  "id": "item.blight-bomb-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blight Bomb (Greater)",
+  "description": "A bomb of volatile toxic chemicals that rot flesh. Activate (1 action): throw it as a bomb. Attack rolls with it get +2 (item bonus). Hit: 3d4 poison, then 3d4 poison each round, and 3 poison splash.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.poison",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

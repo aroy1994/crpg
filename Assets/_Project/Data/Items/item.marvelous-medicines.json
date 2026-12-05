@@ -1,0 +1,19 @@
+{
+  "id": "item.marvelous-medicines",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marvelous Medicines",
+  "description": "A healer's kit holding a seemingly endless supply of fine bandages, herbs and remedies, granting a +2 item bonus to Medicine checks. Used to Treat a Poison or Treat a Disease, it makes a counteract attempt on that affliction before your check is rolled (a healing effect, rank 5, modifier +21). They cannot be used on the same affliction for the same patient again.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 180000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

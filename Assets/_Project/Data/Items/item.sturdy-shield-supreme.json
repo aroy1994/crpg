@@ -1,0 +1,19 @@
+{
+  "id": "item.sturdy-shield-supreme",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sturdy Shield (Supreme)",
+  "description": "A well-made steel shield, tougher than a mundane one. This supreme grade has HP 160, BT 80 and Hardness 20.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 19,
+  "priceCopper": 4000000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

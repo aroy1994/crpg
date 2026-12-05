@@ -1,0 +1,22 @@
+{
+  "id": "item.holy-water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Holy Water",
+  "description": "A vial of water blessed by a benevolent saint. Activate (1 action): throw it as a Strike, as a simple thrown weapon with a 20-foot range increment. Damage is 1d6 spirit plus 1 spirit splash, and only creatures with the unholy trait can be hurt by it.",
+  "traits": [
+    "trait.consumable",
+    "trait.divine",
+    "trait.holy",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

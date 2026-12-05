@@ -1,0 +1,23 @@
+{
+  "id": "item.serene-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Serene Mutagen (Greater)",
+  "description": "Mutagen. For 1 hour you are at peace inside and uneasy with fighting. Benefit: a +3 item bonus to Will saves and to Survival, Religion, Nature, Medicine and Perception checks; against mental effects the Will save bonus is +4. Succeeding at a Will save versus a mental effect counts as a critical success instead. Drawback: your harmful spells suffer -1 to attack rolls and DCs, and all weapon, unarmed and spell damage drops by 1 for each damage die.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

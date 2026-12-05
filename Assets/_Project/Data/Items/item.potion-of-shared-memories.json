@@ -1,0 +1,22 @@
+{
+  "id": "item.potion-of-shared-memories",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Shared Memories",
+  "description": "A clear liquid that can carry a memory from one mind to another. To fill it, hold the vial and concentrate for 1 minute on a single event, place or person, about a minute's worth of recollection. The liquid then shimmers with a color suggesting that memory and tastes faintly sweet. Whoever drinks it (1 action) recalls the memory vividly and afterward remembers it as easily as something they lived. An unwilling drinker may choose not to take in the memory.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.mental",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

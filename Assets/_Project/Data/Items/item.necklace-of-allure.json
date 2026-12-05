@@ -1,0 +1,21 @@
+{
+  "id": "item.necklace-of-allure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Necklace of Allure",
+  "description": "A silver necklace set with sapphires and a carved wolf's-head pendant. You get a +2 item bonus on Diplomacy and Deception checks, and investing it raises your Charisma modifier by 1, or to +4 if that is higher. Activate (2 actions, concentrate; once per hour): cast a 4th-rank charm spell with a DC of 38.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-ingot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Ingot",
+  "description": "A bar of silver. Smiths use it to forge silver arms and armor, which harm devils, werewolves and similar creatures but are less durable than steel.",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 10000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.mending-lattice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mending Lattice",
+  "description": "A perfect octagon of reinforced iron latticework. Activate (free action): it negates the damage and fully repairs the affixed item at once.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 13,
+  "priceCopper": 52500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

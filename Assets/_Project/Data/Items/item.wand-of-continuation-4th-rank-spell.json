@@ -1,0 +1,21 @@
+{
+  "id": "item.wand-of-continuation-4th-rank-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wand of Continuation (4th-rank Spell)",
+  "description": "A wand holding a 4th-rank spell, trailed by yellow embers that circle it while the spell lasts. Activate (Cast a Spell; once per day, plus overcharge): you cast the stored spell with its duration lengthened by half. The activation costs 2 actions if the spell normally takes 1, or 3 actions if it normally takes 2. The spell must last between 10 minutes and 1 hour.",
+  "traits": [
+    "trait.magical",
+    "trait.wand"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 150000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "wand",
+  "usage": "held in 1 hand",
+  "spellRank": 4
+}

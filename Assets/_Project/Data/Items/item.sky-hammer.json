@@ -1,0 +1,20 @@
+{
+  "id": "item.sky-hammer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sky Hammer",
+  "description": "A +3 major striking flaming shock orichalcum warhammer whose head is shaped like a blazing comet. Activate (reaction, concentrate): trigger, your attack roll with it is a critical success. A 6th-rank arcane fireball explodes centered on the hammer, with spell DC 45. You are immune to it, but your allies are not.",
+  "traits": [
+    "trait.rare",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 7000000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

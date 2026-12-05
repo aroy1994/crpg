@@ -1,0 +1,20 @@
+{
+  "id": "item.doubling-rings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Doubling Rings",
+  "description": "Two linked rings: a gleaming gold band with a ruby and a thick, plain iron band. While you wear both and wield a melee weapon in each hand, the fundamental runes (potency and striking) of the weapon in the gold-ringed hand are copied onto the weapon in the iron-ringed hand, and that weapon's own fundamental runes are suppressed. The effect ends when you stop wielding a melee weapon in either hand, so it doesn't apply to thrown attacks or to a weapon you hold but don't wield, such as a two-handed weapon held in one hand.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

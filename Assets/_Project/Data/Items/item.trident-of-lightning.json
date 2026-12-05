@@ -1,0 +1,21 @@
+{
+  "id": "item.trident-of-lightning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trident of Lightning",
+  "description": "A trident carved with crackling storm motifs. Thrown without activation, it wobbles and misses. Activate (2 actions): hurl it, and it shatters as it leaves your hand, unleashing a 4th-rank lightning bolt from your space. Targets make a basic Reflex save (DC 25) against 5d12 electricity damage.",
+  "traits": [
+    "trait.consumable",
+    "trait.electricity",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 11000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "2"
+}

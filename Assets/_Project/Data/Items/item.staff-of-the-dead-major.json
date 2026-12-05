@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-the-dead-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of the Dead (Major)",
+  "description": "A twisted, grim staff decorated with skull and bone motifs. Any creature you summon with it gains temporary Hit Points equal to the rank of the summoning spell. Keeps the lesser spells and adds invoke spirits, peaceful rest, summon undead (5th); summon undead, vampiric exsanguination (6th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

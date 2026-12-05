@@ -1,0 +1,20 @@
+{
+  "id": "item.armbands-of-athleticism-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armbands of Athleticism (Greater)",
+  "description": "Tiered leather bands stamped with the image of a muscled weightlifter, worn on the upper arms. They give a +3 item bonus to Athletics checks. When you succeed at an Athletics check to Climb or Swim, you move an extra 10 feet.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn armbands"
+}

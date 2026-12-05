@@ -1,0 +1,15 @@
+{
+  "id": "item.wheelchair-chair-storage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wheelchair (Chair Storage)",
+  "description": "Storage pouches fitted to any wheelchair. They work as a backpack does for weight: your Bulk limit ignores the first 2 Bulk of gear stowed in the chair. Pairing with a backpack still ignores only 2 Bulk in total.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

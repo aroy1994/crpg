@@ -1,0 +1,21 @@
+{
+  "id": "item.vipers-fang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Viper's Fang",
+  "description": "A viper skull strengthened with resin, bound to a weapon. Activate (reaction): you Strike the triggering creature in melee. With Reactive Strike, this costs a free action instead. A critical hit against a manipulate action disrupts it. It neither adds to nor suffers from your multiple attack penalty. On a hit, the target is exposed to viper fang venom, a poison (Fortitude DC 32, up to 4 rounds): stage 1 deals 3d10 poison damage and enfeebled 1.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 85000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "reaction"
+}

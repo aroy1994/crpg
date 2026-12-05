@@ -1,0 +1,20 @@
+{
+  "id": "item.propulsive-boots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Propulsive Boots",
+  "description": "Sleek red boots that leave your legs thrumming with energy. Your land Speed, and any climb or swim Speed you have, increases by 5 feet (item bonus). Activate (Quickening Stomp, 1 action, manipulate; once per day): stomp three times to become quickened for 1 minute. The extra action can be used to Stride, Climb, or Swim, and you still make an Athletics check for Climb or Swim unless you have that movement type.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

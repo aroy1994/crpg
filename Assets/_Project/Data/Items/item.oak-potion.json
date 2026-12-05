@@ -1,0 +1,23 @@
+{
+  "id": "item.oak-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oak Potion",
+  "description": "A bitter draft that gives your skin a bark-like hardness. For 10 minutes you have the benefits of a 2nd-rank oaken resilience spell.",
+  "traits": [
+    "trait.consumable",
+    "trait.plant",
+    "trait.potion",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

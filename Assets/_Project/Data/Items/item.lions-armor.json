@@ -1,0 +1,20 @@
+{
+  "id": "item.lions-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lion's Armor",
+  "description": "This +2 resilient half plate bears golden lion heads that seem to growl at your foes, giving you a +2 item bonus to Intimidation. If you critically hit with a lion's shield using Lion Bite, the armor's lions roar along with it and the Strike's target becomes frightened 1. Activate (2 actions, concentrate; once per day): the lions roar, and you attempt a Demoralize check against every enemy within 30 feet. On a critical success, that target also flees for 1 round.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 200000,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

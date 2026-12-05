@@ -1,0 +1,19 @@
+{
+  "id": "item.thurible-of-revelation-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thurible of Revelation (Moderate)",
+  "description": "A brass incense burner on a chain. Activate (2 actions, manipulate): light incense worth at least 5 gp in it; it burns 1 hour. While you hold it, you gain a +2 item bonus to Religion checks, and deciphering religious writing can no longer end in a critical failure (it counts as a plain failure). Once per day when you activate it, you may boost its revelations: Interact to hold it up before your eyes, to gain see the unseen for 1 round through the smoke.",
+  "traits": [
+    "trait.divine"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

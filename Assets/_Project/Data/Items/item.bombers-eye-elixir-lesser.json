@@ -1,0 +1,21 @@
+{
+  "id": "item.bombers-eye-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bomber's Eye Elixir (Lesser)",
+  "description": "A tincture that helps you line up shots on hidden-away foes. Activate (1 action, Interact): drink it, and for 5 minutes the AC bonus (circumstance) your targets gain from cover is lowered by 1 against your alchemical bomb Strikes.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

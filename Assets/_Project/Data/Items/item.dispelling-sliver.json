@@ -1,0 +1,21 @@
+{
+  "id": "item.dispelling-sliver",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dispelling Sliver",
+  "description": "A treated sliver of cold iron that unravels magic. Activate (free action): it tries to counteract one spell active on the target, with a counteract modifier of +29 and the power of an 8th-rank dispel magic. If you activate it on a successful Dispelling Slice, it also tries to counteract every spell active on the target, in addition to the Dispelling Slice counteract attempt.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 240000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

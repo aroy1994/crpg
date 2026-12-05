@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-smoothing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Smoothing)",
+  "description": "A silvery sphere that smooths over minor hindrances. When your clumsy, enfeebled, frightened, sickened or stupefied value is exactly 1, you ignore that condition's status penalty on skill checks. Resonant power: cast guidance as an occult innate cantrip.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 31000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

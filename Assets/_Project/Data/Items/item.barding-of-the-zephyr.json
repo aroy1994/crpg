@@ -1,0 +1,21 @@
+{
+  "id": "item.barding-of-the-zephyr",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barding of the Zephyr",
+  "description": "Light barding decorated with swirling wind patterns. It resizes to fit your animal companion whatever its shape. A falling companion is caught by a gust, as if under gentle landing. Activate (2 actions, manipulate; once per day): trace the wind patterns to give the companion wearing it a 30-foot fly Speed for 10 minutes. During that time it can Fly while carrying a rider, even if it lacks the mount ability.",
+  "traits": [
+    "trait.companion",
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn barding"
+}

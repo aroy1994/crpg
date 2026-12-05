@@ -1,0 +1,21 @@
+{
+  "id": "item.truesight-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Truesight Potion",
+  "description": "A clear, refreshing potion that shows things as they really are. Drinking it (1 action) gives you a 7th-rank truesight effect with a +25 counteract modifier.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 16,
+  "priceCopper": 150000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

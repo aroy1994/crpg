@@ -1,0 +1,20 @@
+{
+  "id": "item.searing-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Searing Blade",
+  "description": "A +2 greater striking flaming longsword whose brass hilt is ornate and whose blade resembles stylized flames, which sheds dim light in a 10-foot radius while wielded. Activate (2 actions, concentrate, Interact): you cast ignition (a cantrip) through the sword at 7th rank as an arcane spell, with the sword's melee attack modifier serving as your spell attack modifier.",
+  "traits": [
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 280000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.cloak-of-immolation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Immolation",
+  "description": "A cursed cloak that appears to be a more benign magic cloak, such as a clandestine cloak, but is woven of highly volatile cloth. While you wear it, any fire damage you take also inflicts 1d10 persistent fire damage; further fire damage while that burns adds nothing. You can put the persistent fire out as normal. While it burns, an enemy who strikes you with a melee unarmed attack is burned for as much fire damage as the persistent fire you took last turn. After the curse first triggers, the cloak becomes stuck to you.",
+  "traits": [
+    "trait.rare",
+    "trait.cursed",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 0,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "cursed",
+  "usage": "worn cloak"
+}

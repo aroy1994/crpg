@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-shield-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Shield (Low-Grade)",
+  "description": "A cold iron shield has no special effect of its own, but when used for a shield bash it counts as a cold iron weapon. Hardness 5, HP 20, BT 10.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 3400,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

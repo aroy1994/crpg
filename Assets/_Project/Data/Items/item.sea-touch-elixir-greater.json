@@ -1,0 +1,22 @@
+{
+  "id": "item.sea-touch-elixir-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sea Touch Elixir (Greater)",
+  "description": "A briny draught that webs your fingers and toes, granting a 20-foot swim Speed that lasts 24 hours. Breathing underwater is possible as well while it lasts.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 92000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

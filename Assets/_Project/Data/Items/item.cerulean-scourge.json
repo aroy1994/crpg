@@ -1,0 +1,22 @@
+{
+  "id": "item.cerulean-scourge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cerulean Scourge",
+  "description": "A notorious poison that makes a victim's veins shine bright blue as it racks them with agony. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 37. It runs at most 6 rounds. Stage 1 lasts 1 round with 10d6 poison damage. Stage 2 lasts 1 round with 12d6 poison damage. Stage 3 lasts 1 round with 14d6 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 16,
+  "priceCopper": 145000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

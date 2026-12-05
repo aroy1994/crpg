@@ -1,0 +1,21 @@
+{
+  "id": "item.bloodseeker-beak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodseeker Beak",
+  "description": "A long hollow beak taken from a bloodseeker beast, still dripping. Activate (free action) when you deal damage with the affixed weapon: add 1d4 precision damage. If you also deal sneak attack damage to that creature, it takes 1d4 persistent bleed damage as well.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

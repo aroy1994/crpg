@@ -1,0 +1,22 @@
+{
+  "id": "item.living-mantle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Living Mantle",
+  "description": "A cloak with a base of thick moss that gradually grows plants from each region you visit. It gives a +2 item bonus to Nature and protects you from the effects of severe cold and severe heat. Activate (free action, Concentrate; once per day, Druidic Secrets): gain 1 Focus Point usable only to cast an order spell; it's lost if unspent by the end of the turn. Crafting it requires being a druid.",
+  "traits": [
+    "trait.focused",
+    "trait.invested",
+    "trait.plant",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

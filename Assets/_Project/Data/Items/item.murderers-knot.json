@@ -1,0 +1,21 @@
+{
+  "id": "item.murderers-knot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Murderer's Knot",
+  "description": "A black leather cord tied to resemble a peace knot, which still lets the weapon be drawn freely. Activate (free action): your victim bleeds for 1d6 persistent damage and stays off-guard until the bleeding stops. With Twist the Knife, the bleed equals your sneak attack damage instead.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 6600,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

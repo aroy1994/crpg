@@ -1,0 +1,22 @@
+{
+  "id": "item.antidote-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Antidote (Major)",
+  "description": "A protective tonic against toxins. Activate (1 action, Interact): drink it to gain a +4 item bonus to Fortitude saves against poisons for 6 hours. As you drink, you also get an immediate saving throw against a single poison of level 14 or less that afflicts you; if you succeed, that poison is neutralized.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 67500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.sleeves-of-storage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleeves of Storage",
+  "description": "A loose robe with wide sleeves, each holding an extradimensional space that takes up to 5 Bulk (10 Bulk total), with no single item over 1 Bulk. You add or remove an item by Interacting with a free hand. If a sleeve is totally empty, your Tiny-or-smaller familiar can curl up inside for up to 1 hour before it starts to suffocate. While inside it cannot be targeted or affected, and you lose your master abilities from it. It can leave by itself using one action with the manipulate and move traits. No other creature fits, and you can't store items in a sleeve while the familiar is there.",
+  "traits": [
+    "trait.extradimensional",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 10000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn garment"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.potency-crystal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potency Crystal",
+  "description": "A fluorite crystal that glows with a faint phosphorescence, affixed to a weapon. Activate (free action): for the Strike and the rest of the turn, the weapon acts as a +1 striking weapon, giving a +1 item bonus to attack rolls and two weapon damage dice.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

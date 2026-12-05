@@ -1,0 +1,20 @@
+{
+  "id": "item.messengers-ring",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Messenger's Ring",
+  "description": "A silver signet ring that reshapes its seal into the crest of whoever you serve; with no master, it shows your own visage. It gives a +2 item bonus to Diplomacy and lets you cast message as an innate arcane spell at will. Activate (1 minute, Concentrate; once per day, Dispatch Messenger): the ring casts animal messenger as you direct. A magical animal bounds out of the ring, dressed in the heraldry it stands for.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 70000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

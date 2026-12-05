@@ -1,0 +1,23 @@
+{
+  "id": "item.juggernaut-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Juggernaut Mutagen (Greater)",
+  "description": "Mutagen. For 1 hour you become rugged but slow. Benefit: Fortitude saves gain a +3 item bonus, and you get 30 temporary Hit Points that come back after you spend a full minute at your Hit Point maximum. Rolling a success on a Fortitude save upgrades it to a critical success. Drawback: initiative, Perception and Will saves take a -2 penalty.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

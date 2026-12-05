@@ -1,0 +1,16 @@
+{
+  "id": "item.survey-map-atlas",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Survey Map (Atlas)",
+  "description": "An uncommon bundle of survey maps of equal quality, usually on related places, held with both hands. Each map gives a +1 item bonus to Survival and Recall Knowledge checks about the place it shows.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

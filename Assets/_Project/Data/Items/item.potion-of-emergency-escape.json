@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-emergency-escape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Emergency Escape",
+  "description": "A potion with a stopper that pops off at a touch. Drink it and you are fleeing for 1 minute, with a +40-foot status bonus to every Speed you have while fleeing. You also Stride right away.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

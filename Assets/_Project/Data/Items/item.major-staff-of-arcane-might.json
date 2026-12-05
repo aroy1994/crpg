@@ -1,0 +1,21 @@
+{
+  "id": "item.major-staff-of-arcane-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Major Staff of Arcane Might",
+  "description": "A staff of hardened wood crowned with a silver sculpture of arcane runes. It works as a +3 greater striking staff. Sunder (2 actions; death, force, manipulate): you break the staff to release a 30-foot cone of raw force, dealing 2d10 force damage per remaining charge, with a DC 40 basic Reflex save. Activate (Cast a Spell): spend charges to cast the spells of the lesser staves, plus mystic armor, wall of force (8th) and dispel magic, falling stars, howling blizzard (9th).",
+  "traits": [
+    "trait.rare",
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 9000000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

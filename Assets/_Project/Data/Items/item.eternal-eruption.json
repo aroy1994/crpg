@@ -1,0 +1,20 @@
+{
+  "id": "item.eternal-eruption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Eruption",
+  "description": "A lump that looks like frozen lava, made with the same time magic but built to loop, so it rebuilds itself after use. A close look reveals the only difference: a faint, repeating red rune pattern. Activate (2 actions, concentrate, manipulate): hurl it with the effect of a frozen lava of the same item level. 2d4 hours later it re-forms in a container on your person, usually the one you last stored it in.",
+  "traits": [
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 16000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

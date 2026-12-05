@@ -1,0 +1,21 @@
+{
+  "id": "item.alacritous-horseshoes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alacritous Horseshoes",
+  "description": "Plain iron horseshoes fitted to an ordinary horse or a four-legged animal companion, which must invest them. Its land Speed rises by 5 feet (item bonus), and it gets a +2 circumstance bonus when it High Jumps or Long Jumps with Athletics. When it Leaps, it also goes 5 feet farther horizontally or 3 feet higher vertically.",
+  "traits": [
+    "trait.companion",
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 34000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn horseshoes"
+}

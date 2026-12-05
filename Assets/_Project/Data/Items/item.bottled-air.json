@@ -1,0 +1,20 @@
+{
+  "id": "item.bottled-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bottled Air",
+  "description": "An ordinary-looking corked glass bottle that holds an endless supply of fresh air. You must first uncork it with an Interact action. Activate (1 action, manipulate): take a breath from the bottle, which lets you breathe in airless or toxic surroundings. No air leaks from the open bottle, so leaving it open in a vacuum does not change the area around it.",
+  "traits": [
+    "trait.air",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 32000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

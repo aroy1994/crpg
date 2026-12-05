@@ -1,0 +1,22 @@
+{
+  "id": "item.living-mantle-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Living Mantle (Greater)",
+  "description": "A mossy cloak that sprouts plants from the places it travels. It gives a +3 item bonus to Nature and protects you from the effects of extreme cold and extreme heat. Activate (free action, Concentrate; once per day, Druidic Secrets): gain 1 Focus Point usable only to cast an order spell; it's lost if unspent by the end of the turn. Crafting it requires being a druid.",
+  "traits": [
+    "trait.focused",
+    "trait.invested",
+    "trait.plant",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.wolfsbane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wolfsbane",
+  "description": "A plant of folklore, tied to tales of werecreatures. If you carry a werecreature's curse and survive stage 3 of this poison, the curse is lifted at once. Activate (1 action, Interact) to dose a victim. Fortitude DC 30. It takes 10 minutes to start and runs at most 6 minutes. Stage 1 lasts 1 minute with 3d10 poison damage. Stage 2 lasts 1 minute with 4d10 poison damage. Stage 3 lasts 1 minute with 5d10 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 10,
+  "priceCopper": 15500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.savior-spike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Savior Spike",
+  "description": "A pyramid-shaped spike fixed to the chest of armor. Activate (free action): it fires a strand of force that helps you gain purchase, giving the triggering check a +1 item bonus. A success becomes a critical success, and a critical failure becomes a failure.",
+  "traits": [
+    "trait.consumable",
+    "trait.force",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

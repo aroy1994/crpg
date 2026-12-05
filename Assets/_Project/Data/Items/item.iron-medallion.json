@@ -1,0 +1,21 @@
+{
+  "id": "item.iron-medallion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Medallion",
+  "description": "A small shield-shaped medallion. Activate (free action) in response to a saving throw: for 1 minute you gain a +2 status bonus to that save and to other saves against fear. On the triggering save, a failure becomes a success and a critical failure becomes a failure.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 10,
+  "priceCopper": 17500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

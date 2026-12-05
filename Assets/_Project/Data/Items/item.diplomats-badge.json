@@ -1,0 +1,20 @@
+{
+  "id": "item.diplomats-badge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diplomat's Badge",
+  "description": "A brass badge that, worn where it can be seen, makes others warm to you. It gives a +1 item bonus to Diplomacy. Activate (1 action, Concentrate; once per day, Diplomat's Bearing): roll a DC 20 Recall Knowledge check about a group, such as a human culture, a non-human ancestry or another creature type (the GM sets the options). Succeed and the badge grants +2 instead on Diplomacy against that group until day's end.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 12500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

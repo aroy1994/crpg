@@ -1,0 +1,20 @@
+{
+  "id": "item.ring-of-sigils-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Sigils (Greater)",
+  "description": "A silver band of engraved sigils that makes sigil an arcane innate cantrip for you. Activate (Track Sigil, 1 action, manipulate; once per 10 minutes): sense the direction to the last sigil you made with the ring, out to 100 miles. If that sigil sits on a living creature, you also learn whether it is alive, how far away it is, and what conditions affect it.",
+  "traits": [
+    "trait.arcane",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 22500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

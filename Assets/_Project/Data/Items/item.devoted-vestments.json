@@ -1,0 +1,21 @@
+{
+  "id": "item.devoted-vestments",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devoted Vestments",
+  "description": "Vestments with panels depicting the legends of one particular saint, and they count as that saint's religious symbol. Religion checks gain +2 (item bonus). When you cast harm or heal, followers of that saint heal an extra amount equal to the spell's rank. Activate (free action, Concentrate; once per day, Domain Devotion): gain 1 Focus Point usable only to cast a cleric domain spell from one of that saint's domains; it's lost if unspent by the end of the turn. Crafting it requires being a cleric of that saint.",
+  "traits": [
+    "trait.divine",
+    "trait.focused",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 125000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn garment"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "item.acid-flask-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acid Flask (Major)",
+  "description": "A flask of corrosive acid. Activate (1 action): throw it as a bomb. Attack rolls with it get +3 (item bonus). Hit: 1 acid damage up front, then 4d6 acid damage each round, and 4 acid splash.",
+  "traits": [
+    "trait.acid",
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 250000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

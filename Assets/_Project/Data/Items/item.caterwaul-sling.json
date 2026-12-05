@@ -1,0 +1,19 @@
+{
+  "id": "item.caterwaul-sling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caterwaul Sling",
+  "description": "A +1 striking sling of glossy brown leather with a single white thread woven into the cord. Activate (2 actions, Interact; once per day): you tug out the thread and spin the sling fast, unleashing a piercing wail in a 30-foot cone. Creatures in it take 4d6 sonic damage (basic Fortitude, DC 21). Failing creatures lose their hearing for 1 round (1 hour on a critical failure).",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 15500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

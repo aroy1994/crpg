@@ -1,0 +1,20 @@
+{
+  "id": "item.electric-eelskin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Electric Eelskin",
+  "description": "Glossy eelskin covers this +1 resilient greater slick leather armor. You can breathe water, and while in water you get a +2 item bonus on Stealth checks and on Athletics checks to Swim. Activate (2 actions, manipulate; once per hour): cast thunderstrike as a 2nd-rank spell, DC 29.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 95000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

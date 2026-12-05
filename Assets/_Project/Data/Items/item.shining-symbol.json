@@ -1,0 +1,21 @@
+{
+  "id": "item.shining-symbol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shining Symbol",
+  "description": "A golden amulet that, once invested, takes the shape of your saint's holy symbol if you follow one. It grants a +1 item bonus to Religion and gives off dim light out to 20 feet. Activate (Spiritual Light, 2 actions, concentrate, light, revelation; once per day): for 10 minutes the light turns bright and passes through bodies, hinting at the spirits inside. Anyone in it suffers a -1 status penalty on Deception and Stealth checks. You may Dismiss the effect.",
+  "traits": [
+    "trait.divine",
+    "trait.invested",
+    "trait.light"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

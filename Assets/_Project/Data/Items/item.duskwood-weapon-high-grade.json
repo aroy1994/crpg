@@ -1,0 +1,19 @@
+{
+  "id": "item.duskwood-weapon-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwood Weapon (High-Grade)",
+  "description": "A high-grade duskwood weapon, ebony-dark with a faint violet tint. Its Bulk is 1 lower than normal, or light if it would normally be 1; a weapon that is already light is unchanged.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1350000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

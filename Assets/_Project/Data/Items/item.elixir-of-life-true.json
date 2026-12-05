@@ -1,0 +1,23 @@
+{
+  "id": "item.elixir-of-life-true",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Life (True)",
+  "description": "Drink to hurry along your body's own healing. You recover 10d6+27 Hit Points, and for 10 minutes you add a +4 item bonus when saving against disease or poison.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 19,
+  "priceCopper": 800000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1",
+  "healing": "10d6+27"
+}

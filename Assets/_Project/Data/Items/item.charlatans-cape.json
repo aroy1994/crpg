@@ -1,0 +1,21 @@
+{
+  "id": "item.charlatans-cape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charlatan's Cape",
+  "description": "A flashy red-and-gold cape threaded with glitter, meant to pull eyes away from you. Deception checks gain a +2 item bonus. Activate—Puff of Smoke (2 actions, manipulate; once per day): you cast translocate, and smoke fills both your departure point and your arrival point. Anyone in the smoke is concealed until they step out or your next turn ends, when it fades. Strong wind clears it immediately.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 98000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": " worn cloak"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.bands-of-force",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bands of Force",
+  "description": "Heavy metal bands set with clear gems that form a stiff shell of force around you. They grant a +1 item bonus to AC and saves and act as armor with a Dexterity modifier cap of +5; talismans can be attached as for light armor. Return Force, a reaction (force, manipulate) you activate when a melee Strike against you critically misses; you then Shove the attacker with an Athletics modifier of +14.",
+  "traits": [
+    "trait.force",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn armbands"
+}

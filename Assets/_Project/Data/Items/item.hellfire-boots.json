@@ -1,0 +1,21 @@
+{
+  "id": "item.hellfire-boots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hellfire Boots",
+  "description": "Heavy blackened-metal boots, always warm, with glowing embers streaming from the heels. You gain fire resistance 10. Activate (2 actions, Manipulate; once per minute, Devil's Dance): Stride. Every square you pass through is scorched into hazardous terrain for 1 minute, and a creature that moves through one takes 3d6 fire damage.",
+  "traits": [
+    "trait.fire",
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

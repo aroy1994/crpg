@@ -1,0 +1,23 @@
+{
+  "id": "item.juggernaut-mutagen-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Juggernaut Mutagen (Moderate)",
+  "description": "Mutagen. For 10 minutes you become rugged but slow. Benefit: Fortitude saves gain a +2 item bonus, and you get 10 temporary Hit Points that come back after you spend a full minute at your Hit Point maximum. Drawback: initiative, Perception and Will saves take a -2 penalty.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

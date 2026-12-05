@@ -1,0 +1,19 @@
+{
+  "id": "item.glow-rod",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glow Rod",
+  "description": "A foot-long rod with a gold tip. Activate (1 action, Interact): hit it against something hard and it shines for the next 6 hours, with bright light out to 20 feet and dim light for another 40 feet beyond.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

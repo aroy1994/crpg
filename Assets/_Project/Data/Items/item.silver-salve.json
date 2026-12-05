@@ -1,0 +1,19 @@
+{
+  "id": "item.silver-salve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Salve",
+  "description": "A silvery paste you spread on one melee or ranged weapon, or on 10 pieces of ammunition. A vial spoils fast and must be used all at once. Activate (1 action, Interact, two hands): for 1 hour, the coated items count as silver for any physical damage they deal, instead of their usual material such as cold iron.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 2 hands"
+}

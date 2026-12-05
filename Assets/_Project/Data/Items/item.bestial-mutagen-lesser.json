@@ -1,0 +1,23 @@
+{
+  "id": "item.bestial-mutagen-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bestial Mutagen (Lesser)",
+  "description": "Mutagen. For 1 minute your body turns hulking and beast-like. Benefit: unarmed attacks and Athletics checks gain a +1 item bonus, and you grow an agile claw attack (1d4 slashing) and a jaws attack (1d6 piercing) that striking runes can't boost. Drawback: a -2 penalty applies to Stealth, Acrobatics and Reflex saves.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

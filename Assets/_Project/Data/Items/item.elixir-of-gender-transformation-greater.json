@@ -1,0 +1,21 @@
+{
+  "id": "item.elixir-of-gender-transformation-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Gender Transformation (Greater)",
+  "description": "A bitter, clear tonic that gradually shifts the drinker's body and features toward the form they want. A single dose is enough, and the full change comes over about six months.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 3500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

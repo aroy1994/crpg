@@ -1,0 +1,15 @@
+{
+  "id": "item.torch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Torch",
+  "description": "A wooden brand that burns for 1 hour, lighting a 20-foot radius brightly and the next 20 feet dimly. As an improvised weapon it deals 1d4 bludgeoning plus 1 fire damage.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

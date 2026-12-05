@@ -1,0 +1,22 @@
+{
+  "id": "item.enervating-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enervating Powder",
+  "description": "A blend of fungal spores and powdered bone with a crippling effect on the body, which makes it a prized poison. Activate (1 action, Interact) to dose a victim. Fortitude DC 28. It takes 10 minutes to start and runs at most 6 minutes. Stage 1 lasts 1 minute with fatigued. Stage 2 lasts 1 minute with 5d6 poison damage and fatigued. Stage 3 lasts 1 minute with 6d6 poison damage, fatigued, and paralyzed.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 11000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

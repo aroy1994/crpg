@@ -1,0 +1,17 @@
+{
+  "id": "item.scholarly-journal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scholarly Journal",
+  "description": "An uncommon folio devoted to one narrow subject, such as a kind of monster or the past of a single town. Read it for 1 minute prior to a Recall Knowledge check on that subject, and the check gets a +1 item bonus.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

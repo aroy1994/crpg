@@ -1,0 +1,19 @@
+{
+  "id": "item.duskwood-shield-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwood Shield (Standard-Grade)",
+  "description": "A shield of light duskwood. It weighs 1 Bulk less than usual (light Bulk if it would be 1 Bulk; a light shield is unchanged). Hardness 5, HP 20, BT 10.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 44000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

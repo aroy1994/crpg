@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-object-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Object (High-Grade)",
+  "description": "A finished item of high-grade silver, fine enough to rival steel while still harming devils and werewolves. Thin items have Hardness 8 and 32 HP (BT 16); ordinary items, Hardness 10 and 40 HP (BT 20); structures, Hardness 20 and 80 HP (BT 40).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 15,
+  "priceCopper": 450000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

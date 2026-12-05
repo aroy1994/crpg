@@ -1,0 +1,20 @@
+{
+  "id": "item.daredevil-boots-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Daredevil Boots (Greater)",
+  "description": "Bright boots for risky stunts. They give a +3 item bonus to Acrobatics and a +2 circumstance bonus to Tumble Through an enemy's space, and let you use Grab an Edge with full hands. Treat falls as 10 feet shorter; with Cat Fall, treat your Acrobatics proficiency as one rank higher for that feat, and a character already legendary in Acrobatics may set a falling speed anywhere from 60 feet per round to normal. Activate (2 actions, Concentrate; once per day, Daredevil Impulse): the boots cast unfettered movement on you.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1400000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

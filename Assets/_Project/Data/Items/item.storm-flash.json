@@ -1,0 +1,20 @@
+{
+  "id": "item.storm-flash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Flash",
+  "description": "A golden-bladed rapier, a +2 greater striking shock weapon, with tiny arcs of lightning dancing over its guard. Drawn beneath an open sky, it slowly draws storm clouds overhead. Activate (2 actions, concentrate, manipulate; once per day): it fires off lightning bolt as a 6th-rank spell (DC 33). Activate (reaction, concentrate; once per 10 minutes): trigger: electricity targets, or catches in its area, you or anyone within 10 feet, you roll a melee attack roll against that effect's DC. On a success, the creature you choose to shield takes no electricity damage from it, as the blade soaks the power up.",
+  "traits": [
+    "trait.electricity",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

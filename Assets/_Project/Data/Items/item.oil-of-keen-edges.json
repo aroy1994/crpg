@@ -1,0 +1,22 @@
+{
+  "id": "item.oil-of-keen-edges",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Keen Edges",
+  "description": "A silvery salve. Activate (1 action): apply it to a melee weapon whose damage is piercing or slashing. For 1 minute the blade is sharper and deadlier, with the keen rune's benefits.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

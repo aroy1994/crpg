@@ -1,0 +1,21 @@
+{
+  "id": "item.iron-cube",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Cube",
+  "description": "A cube of blackened iron on a chain attached to a weapon. Activate (2 actions): Strike in melee. On a hit that deals damage, you may follow with an Athletics check to Trip that creature, and if it falls prone it takes 2d6 bludgeoning damage from the impact. If your melee weapon needs two hands, Trip does not require you to have a hand free. Both attacks add to your multiple attack penalty, which only rises once both are made. With Knockdown, size limits on the Trip are ignored, and the impact uses your weapon's damage die when that is larger than d6.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 5000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "2"
+}

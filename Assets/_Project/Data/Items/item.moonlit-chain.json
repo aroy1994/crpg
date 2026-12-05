@@ -1,0 +1,20 @@
+{
+  "id": "item.moonlit-chain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moonlit Chain",
+  "description": "The collar of this +1 silver chain shirt is stitched with the phases of the moon. While wearing it, you can see in moonlight as if you had low-light vision. Activate (1 action, manipulate; once per day): touch the new-moon stitching to suppress your dazzled condition for 1 minute.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 36000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

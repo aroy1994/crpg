@@ -1,0 +1,23 @@
+{
+  "id": "item.alchemists-fire-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemist's Fire (Major)",
+  "description": "A mix of volatile liquids that ignite on contact with air. Activate (1 action): throw it as a bomb. Attack rolls with it get +3 (item bonus). Hit: 4d8 fire, then 4 fire each round, and 4 fire splash.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.fire",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 250000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

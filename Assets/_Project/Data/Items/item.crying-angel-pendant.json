@@ -1,0 +1,21 @@
+{
+  "id": "item.crying-angel-pendant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crying Angel Pendant",
+  "description": "An alabaster pendant that guides your hands in treating wounds. Activate (2 actions): Administer First Aid with Medicine, adding a +1 item bonus. When you succeed at stabilizing, the patient gets 1 Hit Point back, loses dying and wakes as usual. When you succeed at stopping bleeding, it stops.",
+  "traits": [
+    "trait.consumable",
+    "trait.divine",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "2"
+}

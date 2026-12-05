@@ -1,0 +1,21 @@
+{
+  "id": "item.wand-of-widening-5th-rank-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wand of Widening (5th-rank Spell)",
+  "description": "A wand with a forked tip set with a peridot, holding a 5th-rank spell. Activate (Cast a Spell; once per day, plus overcharge): you cast the stored spell with a larger area. A burst of radius 10 feet or more gains 5 feet of radius. A cone or line of 15 feet or less gains 5 feet of length, and a longer one gains 10 feet. It costs 2 actions if the spell normally takes 1, or 3 actions if it normally takes 2. The spell must have no duration.",
+  "traits": [
+    "trait.magical",
+    "trait.wand"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 200000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "wand",
+  "usage": "held in 1 hand",
+  "spellRank": 5
+}

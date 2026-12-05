@@ -1,0 +1,23 @@
+{
+  "id": "item.kings-sleep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "King's Sleep",
+  "description": "A slow poison that wastes the body over days and can pass for sickness or natural death in someone elderly. Activate (1 action, Interact) to dose a victim. Fortitude DC 41. onset 1 day. Each failed save adds to the drained condition, and it can't be removed while the poison lasts. Stage 1 lasts 1 day with drained 1. Stage 2 lasts 1 day with drained 1. Stage 3 lasts 1 day with drained 2.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison",
+    "trait.virulent"
+  ],
+  "itemType": "consumable",
+  "level": 18,
+  "priceCopper": 400000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

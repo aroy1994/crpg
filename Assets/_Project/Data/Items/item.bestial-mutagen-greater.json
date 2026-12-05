@@ -1,0 +1,23 @@
+{
+  "id": "item.bestial-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bestial Mutagen (Greater)",
+  "description": "Mutagen. For 1 hour your body turns hulking and beast-like. Benefit: unarmed attacks and Athletics checks gain a +3 item bonus, and you grow an agile claw attack (3d8 slashing) and a jaws attack (3d10 piercing) that striking runes can't boost. Drawback: a -2 penalty applies to Stealth, Acrobatics and Reflex saves.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

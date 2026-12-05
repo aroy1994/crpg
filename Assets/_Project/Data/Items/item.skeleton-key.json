@@ -1,0 +1,19 @@
+{
+  "id": "item.skeleton-key",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skeleton Key",
+  "description": "A key whose bow is a grinning skull. It can stand in for a thieves' toolkit when you Pick a Lock, and adds a +1 item bonus to your Thievery roll. If a critical failure breaks it, it only works as a plain thieves' toolkit until repaired. Activate (free action, manipulate; once per day): it casts knock on the lock you are picking.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 12500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

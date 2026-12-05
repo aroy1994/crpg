@@ -1,0 +1,21 @@
+{
+  "id": "item.crystal-ball-moonstone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crystal Ball (Moonstone)",
+  "description": "A moonstone scrying sphere. Scrying sights show inside it and sounds come from its surface, and you can relay information from other scrying spells you cast while holding it. Activate (1 minute, concentrate, manipulate; once per hour): it casts clairvoyance. Activate (10 minutes, concentrate, manipulate; twice per day): it casts scrying at DC 37, and the target is also read as by mind reading, with the same save DC.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical",
+    "trait.scrying"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 750000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

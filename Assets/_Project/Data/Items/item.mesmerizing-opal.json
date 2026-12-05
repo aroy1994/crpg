@@ -1,0 +1,21 @@
+{
+  "id": "item.mesmerizing-opal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mesmerizing Opal",
+  "description": "A silver-bound opal pendant shimmering with colors. Activate (1 action): attempt a Deception check to Feint. A success becomes a critical success, and a critical failure becomes a failure.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

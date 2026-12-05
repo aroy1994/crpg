@@ -1,0 +1,21 @@
+{
+  "id": "item.darkvision-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Darkvision Elixir (Lesser)",
+  "description": "A draft that sharpens your eyes for the dark. Activate (1 action, Interact): drink it to gain darkvision for 10 minutes.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

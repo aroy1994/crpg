@@ -1,0 +1,19 @@
+{
+  "id": "item.dawnsilver-armor-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Armor (Standard-Grade)",
+  "description": "Armor of pale dawnsilver. It weighs 1 Bulk less than usual (light Bulk if it would be 1 Bulk; armor already light is unchanged), the Strength needed to ignore its check penalty drops by 1, and its Speed penalty shrinks by 5 feet. Standard grade.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 160000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

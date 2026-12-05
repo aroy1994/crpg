@@ -1,0 +1,21 @@
+{
+  "id": "item.tiger-menuki",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tiger Menuki",
+  "description": "A snarling pewter tiger set into a weapon's grip. Activate (free action): for 1 minute, the triggering Strike and every other Strike you make gain the weapon traits forceful and sweep.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 3000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

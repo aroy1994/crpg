@@ -1,0 +1,21 @@
+{
+  "id": "item.marvelous-miniature-horse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marvelous Miniature (Horse)",
+  "description": "A tiny replica made of wood, pewter or similar plain material, with a rune etched under its base. Activate (1 action): it transforms into the real thing, and each miniature works only once. It becomes a riding horse that follows your basic commands, can't attack or use reactions, and needs no food or water. After 8 hours it shrinks back and crumbles to dust.",
+  "traits": [
+    "trait.consumable",
+    "trait.expandable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1300,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

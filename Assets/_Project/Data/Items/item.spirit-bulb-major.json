@@ -1,0 +1,22 @@
+{
+  "id": "item.spirit-bulb-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Bulb (Major)",
+  "description": "A bulb gathered in an old grove saturated with primal plant magic. Activate (2 actions): either eat it to cast 7th-rank plant form on yourself, or plant it in the ground beside you to cast 7th-rank summon plant or fungus. If summoned, the creature rises at the planting spot, and Sustain keeps it under your command.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.plant"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "2"
+}

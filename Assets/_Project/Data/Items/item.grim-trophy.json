@@ -1,0 +1,21 @@
+{
+  "id": "item.grim-trophy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grim Trophy",
+  "description": "A macabre token worn on armor. Activate (1 action): make one Intimidation check to Demoralize, aimed at up to two targets and compared with each target's DC.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 5500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-object-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Object (Standard-Grade)",
+  "description": "A finished item of standard-grade silver, softer than steel but harmful to devils and werewolves. Thin items have Hardness 5 and 20 HP (BT 10); ordinary items, Hardness 7 and 28 HP (BT 14); structures, Hardness 14 and 56 HP (BT 28).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 7,
+  "priceCopper": 25000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.symbol-of-conflict",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Symbol of Conflict",
+  "description": "A tarnished necklace that only someone holy or unholy can attune. On attuning, it becomes your saint's holy symbol, or a personal emblem if you follow none. Religion checks get +1 (item), and your saves versus holy or unholy effects get +1 (circumstance). Activate (Presence, 2 actions, concentrate, manipulate; once per day): cast bane or bless, with counteract DC 18 and counteract modifier +8.",
+  "traits": [
+    "trait.uncommon",
+    "trait.divine",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 9000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

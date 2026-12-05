@@ -1,0 +1,23 @@
+{
+  "id": "item.quicksilver-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quicksilver Mutagen (Greater)",
+  "description": "Mutagen. For 1 hour you move faster and more nimbly, at a cost to your health. Benefit: a +3 item bonus to Reflex saves, Stealth, Thievery, Acrobatics and attacks that use Dexterity, plus a +15-foot status bonus to Speed. Drawback: you immediately lose Hit Points equal to double your level, which nothing can restore until the mutagen ends, and Fortitude saves take a -2 penalty.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

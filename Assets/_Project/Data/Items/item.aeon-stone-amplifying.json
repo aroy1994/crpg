@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-amplifying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Amplifying)",
+  "description": "A cut crystal that does nothing until activated. Activate—Amplify (1 action, concentrate, spellshape): if your next action is Cast a Spell, that spell counts as one rank higher (maximum 10th) for counteracting and being counteracted. Resonant power: a +2 item bonus to checks of whichever skill matches the tradition of the last spell you boosted (Arcana, Nature, Occultism or Religion). Like all aeon stones, it orbits your head once invested, can be stowed with Interact, and can be snatched from the air by a successful Disarm against you.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 975000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

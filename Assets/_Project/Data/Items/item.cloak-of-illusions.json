@@ -1,0 +1,20 @@
+{
+  "id": "item.cloak-of-illusions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Illusions",
+  "description": "A dull gray cloak that takes on the colors and patterns around you while invested, giving a +1 item bonus to Stealth. It also lets you cast the figment cantrip as an innate occult spell. Activate (2 actions, Manipulate; once per day): raise the hood to gain the effects of invisibility, lasting its normal duration or until you lower the hood.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 36000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

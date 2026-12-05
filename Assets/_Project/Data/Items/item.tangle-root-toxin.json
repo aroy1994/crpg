@@ -1,0 +1,22 @@
+{
+  "id": "item.tangle-root-toxin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangle Root Toxin",
+  "description": "A contact poison used to hobble rivals in athletic contests, and by spies and trackers too. Activate (1 action, Interact) to smear it on a surface. Fortitude DC 26. It takes 1 minute to start and runs at most 6 minutes. Stage 1 lasts 1 minute with clumsy 1 and a -10-foot status penalty to all Speeds. Stage 2 lasts 1 minute with clumsy 2 and a -20-foot status penalty to all Speeds. Stage 3 lasts 1 minute with clumsy 3, off-guard, and a -30-foot status penalty to all Speeds.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.contact",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 5500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.fade-band",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fade Band",
+  "description": "A thin silvery wire wound around your armor. Activate (free action): you are affected by a 2nd-rank invisibility spell.",
+  "traits": [
+    "trait.consumable",
+    "trait.illusion",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

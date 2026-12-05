@@ -1,0 +1,14 @@
+{
+  "id": "item.barding-heavy-large",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barding (Heavy; Large)",
+  "description": "Heavy armor for a Large animal; only animals trained for combat are proficient in it. Armor rules apply, except Strength is a modifier rather than a score, and magic runes cannot be etched onto it, though special magical barding might be found.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "8",
+  "gridWidth": 2,
+  "gridHeight": 4
+}

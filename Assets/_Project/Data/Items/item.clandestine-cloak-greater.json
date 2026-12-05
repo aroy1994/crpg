@@ -1,0 +1,21 @@
+{
+  "id": "item.clandestine-cloak-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clandestine Cloak (Greater)",
+  "description": "A plain gray cloak. Raising its hood (Interact) makes you dull and easy to forget: Stealth checks get +2 and so do Deception checks to Impersonate someone unremarkable like a servant, as an item bonus, but Diplomacy and Intimidation suffer an item penalty of 2. Activate—Cloak Identity (2 actions, concentrate, manipulate; once per day): put up the hood to gain veil of privacy, cast at 5th rank, for 8 hours, ending early if you lower it.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

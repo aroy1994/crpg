@@ -1,0 +1,15 @@
+{
+  "id": "item.parrying-scabbard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Parrying Scabbard",
+  "description": "A reinforced sheath drawn during the same Interact action that draws the one-handed sword inside, so you hold the blade in one hand and the scabbard in the other. Spend an action to brace the scabbard defensively, as with a parrying weapon, for +1 circumstance to AC until your next turn begins. Made for any sword wieldable in one hand.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

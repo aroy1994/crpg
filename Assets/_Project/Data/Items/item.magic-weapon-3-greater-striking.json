@@ -1,0 +1,22 @@
+{
+  "id": "item.magic-weapon-3-greater-striking",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Weapon (+3 Greater Striking)",
+  "description": "An ordinary weapon etched with a +3 weapon potency rune (+3 item bonus to attack rolls) and a greater striking rune, which adds two extra weapon damage dice. Any weapon type can be enchanted this way at the same price.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 1000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "weapon",
+  "usage": "held in 1 hand",
+  "runes": [
+    "item.weapon-potency-rune-3",
+    "item.striking-rune-greater"
+  ]
+}

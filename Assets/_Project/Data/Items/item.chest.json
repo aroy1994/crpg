@@ -1,0 +1,14 @@
+{
+  "id": "item.chest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chest",
+  "description": "A wooden chest that holds up to 8 Bulk of items.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 60,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3
+}

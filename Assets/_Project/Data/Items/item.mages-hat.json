@@ -1,0 +1,20 @@
+{
+  "id": "item.mages-hat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mage's Hat",
+  "description": "A hat of many styles, from colorful turban to brimmed point, decorated with symbols or runes. It gives a +1 item bonus to Arcana and lets you cast prestidigitation as an innate arcane cantrip.",
+  "traits": [
+    "trait.arcane",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn headwear"
+}

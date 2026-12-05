@@ -1,0 +1,22 @@
+{
+  "id": "item.arsenic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arsenic",
+  "description": "A bitter mineral compound slipped into food or drink. Activate (1 action, Interact) to dose a victim. Fortitude DC 18. It takes 10 minutes to start and runs at most 5 minutes. While poisoned, the victim can't lessen their sickened condition. Stage 1 lasts 1 minute with 1d4 poison damage and sickened 1. Stage 2 lasts 1 minute with 1d6 poison damage and sickened 2. Stage 3 lasts 1 minute with 1d8 poison damage and sickened 3.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

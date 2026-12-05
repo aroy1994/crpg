@@ -1,0 +1,14 @@
+{
+  "id": "item.lantern-hooded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lantern (Hooded)",
+  "description": "A lantern with shutters that can hide its glow. It lights a 30-foot radius brightly, with dim light for another 30 feet. Opening or closing the shutters is an Interact action. It burns 1 pint of oil for 6 hours.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 70,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

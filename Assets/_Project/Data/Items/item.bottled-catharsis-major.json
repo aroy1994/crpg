@@ -1,0 +1,22 @@
+{
+  "id": "item.bottled-catharsis-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bottled Catharsis (Major)",
+  "description": "A drink that lets a flood of feeling wash through you and settle your mind. Activate (1 action, Interact): drink it, and it tries to counteract each effect affecting you that carries the emotion tag or imposes stupefied on you. It counteracts at 9th rank with a +28 counteract modifier.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 18,
+  "priceCopper": 325000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

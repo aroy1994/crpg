@@ -1,0 +1,21 @@
+{
+  "id": "item.staff-of-control-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Control (Major)",
+  "description": "A golden staff with a twisted head set with dazzling gems. While you hold it, Diplomacy checks to Make a Request get a +1 status bonus. Keeps the lesser spells and adds command, subconscious suggestion (5th); dominate, never mind (6th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

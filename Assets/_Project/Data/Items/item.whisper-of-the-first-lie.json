@@ -1,0 +1,21 @@
+{
+  "id": "item.whisper-of-the-first-lie",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whisper of the First Lie",
+  "description": "A delicate necklace holding bottled whispers distilled from a distant spirit realm, said to be tied to the very first lie ever told. Deception checks gain +3 (item bonus), and you may attempt to counteract effects that force you to tell the truth or reveal whether you lie. Success lets you ignore the effect rather than ending it. The counteract rank is 9 and the modifier is +35. Activate (Release the Lie, 3 actions, concentrate, manipulate): unstopper the vial to create the effect of fabricated truth, DC 47. The vial is then empty and can never be activated again.",
+  "traits": [
+    "trait.rare",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 6000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

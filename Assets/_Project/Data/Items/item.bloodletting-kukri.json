@@ -1,0 +1,20 @@
+{
+  "id": "item.bloodletting-kukri",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodletting Kukri",
+  "description": "A +1 striking kukri with a crimson blade that gleams strangely in bright light. On a critical hit it adds 1d8 persistent bleed damage. If the target wasn't already suffering persistent bleed damage, you additionally gain a pool of 1d8 temporary Hit Points lasting 1 minute.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 24000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

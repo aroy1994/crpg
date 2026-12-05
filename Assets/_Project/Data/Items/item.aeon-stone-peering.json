@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-peering",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Peering)",
+  "description": "A faintly tinted prism that gathers and bends light. In bright light it throws dim purple light 30 feet around you, tinting magical items and effects inside, with deeper shades marking a higher counteract rank. The GM secretly rolls a +25 counteract check to oppose any illusion or darkness effect touched by that light; if it fails, the stone leaves that effect alone for 24 hours. Slotted into a waystone compass, it can't catch light, but its resonant power lets you turn the waystone compass's glow on or off using Interact.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 950000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

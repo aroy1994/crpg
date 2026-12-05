@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-resistance-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Resistance (Greater)",
+  "description": "A viscous, bracing draught brewed to ward against one kind of energy: acid, cold, electricity, fire or sonic. Drink it (1 action) and for the next hour you have resistance 15 against that damage type.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 85000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.grim-trophy-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grim Trophy (Greater)",
+  "description": "A macabre keepsake worn on armor. Activate (1 action): attempt one Intimidation check to Demoralize up to three targets, comparing your result against each of their DCs.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.oil-of-unlife-minor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Unlife (Minor)",
+  "description": "A thin, black liquid with a bone-deep chill that mends an undead body or spirit. Activate (1 action): dash it on an undead creature, or any creature with void healing, and it soaks in and restores 1d8 Hit Points. It can be poured on an incorporeal undead, which absorbs it.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil",
+    "trait.void"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-object-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Object (Low-Grade)",
+  "description": "A finished item of low-grade silver, usually little more than silver plating. Thin items have Hardness 3 and 12 HP (BT 6); ordinary items, Hardness 5 and 20 HP (BT 10); structures, Hardness 10 and 40 HP (BT 20).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

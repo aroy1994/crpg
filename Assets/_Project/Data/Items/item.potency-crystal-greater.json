@@ -1,0 +1,21 @@
+{
+  "id": "item.potency-crystal-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potency Crystal (Greater)",
+  "description": "A fluorite crystal that glows with a faint phosphorescence, affixed to a weapon. Activate (free action): for the rest of the turn the weapon acts as a +2 greater striking weapon, giving a +2 item bonus to attack rolls and three weapon damage dice.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

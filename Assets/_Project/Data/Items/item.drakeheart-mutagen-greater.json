@@ -1,0 +1,23 @@
+{
+  "id": "item.drakeheart-mutagen-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drakeheart Mutagen (Greater)",
+  "description": "Mutagen. Drake-like scales cover your skin and your pupils turn to slits, but your wits and reflexes dull. Benefit: AC gains a +6 item bonus with a Dexterity cap of +2 (the lowest cap applies if you have several), and Perception gains +3. Worn armor still determines your proficiency bonus to AC. It lasts 1 hour at most, ending early if you use Final Surge. Drawback: -1 to Reflex saves, Will saves and Recall Knowledge checks. Activate Final Surge (1 action): Stride twice, then the mutagen ends.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 30000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

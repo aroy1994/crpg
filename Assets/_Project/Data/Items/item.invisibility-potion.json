@@ -1,0 +1,23 @@
+{
+  "id": "item.invisibility-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invisibility Potion",
+  "description": "A colorless liquid that feels strangely light. Drink it to gain a 2nd-rank invisibility spell's effects.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.illusion",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 2000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

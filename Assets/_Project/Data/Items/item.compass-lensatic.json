@@ -1,0 +1,15 @@
+{
+  "id": "item.compass-lensatic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Compass (Lensatic)",
+  "description": "A precision compass with a sighting lens that gives a +1 item bonus to checks to Sense Direction or navigate, where magnetic fields are uniform.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

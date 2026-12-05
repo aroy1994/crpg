@@ -1,0 +1,21 @@
+{
+  "id": "item.crystal-ball-clear-quartz",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crystal Ball (Clear Quartz)",
+  "description": "A polished sphere of clear quartz that boosts scrying. Sights from a scrying spell it casts show inside the ball, and sounds come out of its surface. If you cast any scrying spell while holding it, you can share what you perceive the same way so others can watch and listen. Activate (1 minute, concentrate, manipulate; once per hour): it casts clairvoyance as you direct. Activate (10 minutes, concentrate, manipulate; twice per day): it casts scrying at DC 33 as you direct.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical",
+    "trait.scrying"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 380000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

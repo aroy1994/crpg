@@ -1,0 +1,21 @@
+{
+  "id": "item.staff-of-arcane-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Arcane Might",
+  "description": "A staff of hardened wood crowned with a silver sculpture of arcane runes. It works as a +1 striking staff in combat. Sunder (2 actions; death, force, manipulate): you break the staff to release a 30-foot cone of raw force, dealing 2d6 force damage for each charge it still held, (basic Reflex save, DC 30). To cast instead, use Activate (Cast a Spell) and spend charges on one of its spells: detect magic (cantrip); phantasmal minion (1st); everlight (2nd); force barrage, paralyze (3rd); dispelling globe, mystic armor, translocate (4th); fireball, force barrage, lightning bolt (5th).",
+  "traits": [
+    "trait.rare",
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 190000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.staff-of-the-unblinking-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of the Unblinking Eye",
+  "description": "A smooth wooden staff whose stone head is carved as a lidless eye. Holding it grants a +1 status bonus to Perception checks for initiative. Spells: detect magic (cantrip); sure strike (1st); darkvision, see the unseen, translate (2nd). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 23000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

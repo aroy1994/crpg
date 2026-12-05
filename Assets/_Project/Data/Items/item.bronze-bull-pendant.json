@@ -1,0 +1,21 @@
+{
+  "id": "item.bronze-bull-pendant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bronze Bull Pendant",
+  "description": "A pendant of grainy steel bearing a snorting bull's face, fixed to the chest or a shoulder guard. Activate (1 action): Shove a foe using Athletics, with a +1 item bonus on the check. The target is pushed 10 feet on a success and 20 feet on a critical success.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

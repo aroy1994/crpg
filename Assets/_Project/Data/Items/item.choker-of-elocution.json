@@ -1,0 +1,20 @@
+{
+  "id": "item.choker-of-elocution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Choker of Elocution",
+  "description": "A platinum choker engraved with letters of one language, teaching you that language and its culture's customs. You can understand, speak and write it, and Society checks get a +1 item bonus. Your crisp speech also lowers the flat check for using auditory actions while deafened, from DC 5 to DC 3.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 20000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn collar"
+}

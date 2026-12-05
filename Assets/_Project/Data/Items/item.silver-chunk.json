@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-chunk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Chunk",
+  "description": "A small lump of silver, raw material for crafting. Silver arms hurt creatures such as devils and werewolves, though the metal is softer than steel.",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

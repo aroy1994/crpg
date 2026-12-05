@@ -1,0 +1,19 @@
+{
+  "id": "item.lodestone-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lodestone Shield",
+  "description": "A moderate reinforcing cold iron shield (HP 92, BT 46, Hardness 10) set with lodestones that pull missiles toward it. Activate (reaction, Interact; once per minute): trigger, with your shield raised, a ranged Strike is aimed at a creature within 15 feet of you and the attack roll has not yet been made. The Strike targets you instead, and if it hits you, you gain the effects of Shield Block.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 135000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

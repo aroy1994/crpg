@@ -1,0 +1,21 @@
+{
+  "id": "item.effervescent-ampoule",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Effervescent Ampoule",
+  "description": "A small glass globe of bubbling spring water that spills over the armor when activated. Activate (1 action): until your turn ends, water and other liquids hold your weight like solid ground, and you will not set off weight-triggered pressure plates or similar devices. Once it ends, you sink, fall, break through thin ground or trigger plates as the location dictates.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

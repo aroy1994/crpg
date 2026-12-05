@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-envisioning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Envisioning)",
+  "description": "A clear cube that grants a limited telepathy out to 100 feet. Each round you can send one simple picture, drawn as roughly as a child's sketch, that any creature can loosely grasp regardless of its language. You get no means of hearing replies. Resonant power: once per day, innate occult casting of translate.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 42500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

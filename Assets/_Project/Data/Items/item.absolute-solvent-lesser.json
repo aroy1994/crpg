@@ -1,0 +1,19 @@
+{
+  "id": "item.absolute-solvent-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Absolute Solvent (Lesser)",
+  "description": "A strong solvent made to dissolve everlasting adhesive, and it does so automatically. Against other adhesives, such as glue bombs, it attempts to counteract them. Activate (1 action, Interact): this grade counteracts at 3rd rank with a counteract modifier of +9.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 5,
+  "priceCopper": 2100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

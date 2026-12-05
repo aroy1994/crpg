@@ -1,0 +1,22 @@
+{
+  "id": "item.deathcap-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deathcap Powder",
+  "description": "A flavorless powder made by drying and grinding poisonous mushrooms, then treating them so they act faster. Activate (1 action, Interact) to dose a victim. Fortitude DC 33. It takes 10 minutes to start and runs at most 6 minutes. Stage 1 lasts 1 minute with 7d8 poison damage. Stage 2 lasts 1 minute with 9d6 poison damage and sickened 2. Stage 3 lasts 1 minute with 8d10 poison damage and sickened 3.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 13,
+  "priceCopper": 45000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

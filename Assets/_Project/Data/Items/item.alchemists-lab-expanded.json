@@ -1,0 +1,15 @@
+{
+  "id": "item.alchemists-lab-expanded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemist's Lab (Expanded)",
+  "description": "A bigger, better-stocked alchemy workshop. It grants a +1 item bonus to Crafting checks when making alchemical items.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5500,
+  "bulk": "6",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "needsEngineSupport": true
+}

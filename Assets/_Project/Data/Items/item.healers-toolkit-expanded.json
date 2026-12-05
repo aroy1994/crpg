@@ -1,0 +1,15 @@
+{
+  "id": "item.healers-toolkit-expanded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healer's Toolkit (Expanded)",
+  "description": "A larger kit of bandages, herbs and suturing tools, required for Medicine checks of four kinds (Administer First Aid, Treat Disease, Treat Poison, Treat Wounds); it adds a +1 item bonus to each. One hand if worn, two if held; worn kits can be drawn and stowed as part of the action using them.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

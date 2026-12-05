@@ -1,0 +1,19 @@
+{
+  "id": "item.lions-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lion's Shield",
+  "description": "A steel shield (HP 36, BT 18, Hardness 6) forged with a roaring lion's head that acts as a permanent +1 striking shield boss. Activate (free action, Interact; once per day; requires the shield to be raised): the lion's head comes alive and you make a melee Strike with it. Its jaws are a martial melee weapon dealing 2d6 piercing with the deadly d6 trait, and runes can't enhance it. It stays animated for 1 minute, and in that time raising the shield lets you Strike with it, as does a normal Strike action.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 24500,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

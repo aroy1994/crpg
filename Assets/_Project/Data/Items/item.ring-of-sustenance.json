@@ -1,0 +1,21 @@
+{
+  "id": "item.ring-of-sustenance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Sustenance",
+  "description": "A polished wooden ring that keeps body and mind refreshed. While you wear it, you need no food or drink, and just 2 hours of sleep give you the benefit of 8. It does nothing until you have worn it, invested, for a full week without a break; taking it off restarts that week.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 32500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

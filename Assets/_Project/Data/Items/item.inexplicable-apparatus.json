@@ -1,0 +1,20 @@
+{
+  "id": "item.inexplicable-apparatus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inexplicable Apparatus",
+  "description": "A snug torso harness whose many artificial limbs, with tools, clamps and lenses, move at your mental command once invested. Crafting checks to Craft, Earn Income or Repair gain +3 (item bonus), and Crafting an item takes at least just 1 day. If you succeed and keep working past that minimum, each additional day lowers the materials still owed, scaled by your level + 1 and Crafting proficiency, or level + 2 on a critical success. At 20th level a critical success is worth 50, 100, 200 or 350 gp when you are trained, expert, master or legendary respectively. Activate (3 actions, Concentrate, Manipulate; once per day, Inexplicable Patch): jury-rig an item you hold or within 5 feet, repairing it as 3rd-rank mending for 10 minutes, after which it returns to disrepair unless you've Repaired it.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 1900000,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn garment"
+}

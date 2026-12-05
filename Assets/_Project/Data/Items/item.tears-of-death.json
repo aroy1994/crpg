@@ -1,0 +1,23 @@
+{
+  "id": "item.tears-of-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tears of Death",
+  "description": "One of the strongest alchemical poisons, blended from the extracts of five other deadly toxins in exact proportions. Activate (1 action, Interact) to apply it to a surface. Fortitude DC 44. It takes 1 minute to start and runs at most 10 minutes. Stage 1 lasts 1 round with 20d6 poison damage and paralyzed. Stage 2 lasts 1 minute with 22d6 poison damage and paralyzed. Stage 3 lasts 1 minute with 24d6 poison damage and paralyzed.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.contact",
+    "trait.poison",
+    "trait.virulent"
+  ],
+  "itemType": "consumable",
+  "level": 20,
+  "priceCopper": 1200000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

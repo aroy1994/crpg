@@ -1,0 +1,20 @@
+{
+  "id": "item.humbug-pocket-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humbug Pocket (Greater)",
+  "description": "A fashionable silk-lined pocket that holds one item of light Bulk plus negligible items. Society checks gain +3 (item bonus), as do Stealth checks to Conceal an Object inside it, and supplies ideal forgery materials that vanish once used. Activate (1 action, Concentrate, Manipulate; once per hour, Papers Please): pull a temporary forgery from the pocket by attempting to Create a Forgery, with the GM rolling the secret check. You can make up to five documents of similar purpose, such as invitations to the same party for different guests, with a single check. They crumble after 1 hour.",
+  "traits": [
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1250000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

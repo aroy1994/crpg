@@ -1,0 +1,21 @@
+{
+  "id": "item.marvelous-miniature-chest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marvelous Miniature (Chest)",
+  "description": "A tiny replica made of wood, pewter or similar plain material, with a rune etched under its base. Activate (1 action): it transforms into the real thing, and each miniature works only once. A small wooden chest appears, already open, and holds up to 10 Bulk of items. When you close it, it turns into a key, carrying its contents along. Turning the key in an imaginary lock (Interact) changes it back to the chest with everything inside. After that second change it stays a chest for good.",
+  "traits": [
+    "trait.consumable",
+    "trait.expandable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

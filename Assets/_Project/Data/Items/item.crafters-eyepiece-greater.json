@@ -1,0 +1,20 @@
+{
+  "id": "item.crafters-eyepiece-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crafter's Eyepiece (Greater)",
+  "description": "A metal eyepiece that overlays building plans on your view. Your Crafting checks gain +2 (item bonus). Repairs restore 10 plus 10 per proficiency rank Hit Points on a success, or 15 plus 15 per rank on a critical success. Activate (1 minute, Manipulate; once per day, Prototype): calibrate it to cast 5th-rank creation over that minute and build a temporary item.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 120000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

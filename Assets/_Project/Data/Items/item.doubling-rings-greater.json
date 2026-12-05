@@ -1,0 +1,20 @@
+{
+  "id": "item.doubling-rings-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Doubling Rings (Greater)",
+  "description": "A linked pair of rings, gold and iron, that copy the runes of the weapon in your gold-ringed hand onto the one in your iron-ringed hand. Besides fundamental runes, they copy property runes, provided the iron-ringed weapon meets each rune's prerequisites and isn't a specific weapon. The weapon's own runes are all suppressed. Upon investing, you may elect to copy fundamental runes alone, like the standard rings. The effect needs both rings worn and a wielded melee weapon in each hand.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 130000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

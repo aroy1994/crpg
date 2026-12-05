@@ -1,0 +1,21 @@
+{
+  "id": "item.winged-sandals",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winged Sandals",
+  "description": "Soft leather sandals with small white wings at the ankles, charged with air magic. When you fall while wearing them, they cast gentle landing on you automatically, which cannot happen again for 10 minutes. Activate (Awaken Wings, 2 actions, air, concentrate; once per day): the wings grow and carry you, granting a 30-foot fly Speed for 10 minutes.",
+  "traits": [
+    "trait.air",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 85000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

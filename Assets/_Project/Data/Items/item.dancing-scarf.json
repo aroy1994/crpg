@@ -1,0 +1,21 @@
+{
+  "id": "item.dancing-scarf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dancing Scarf",
+  "description": "A long, billowing scarf of silk or sheer cloth hung with bells or bits of bright metal. It gives a +1 item bonus to Performance checks made to dance. Activate (1 action, Manipulate): requirement: your last action was a successful Performance check to dance. You become concealed until the start of your next turn.",
+  "traits": [
+    "trait.invested",
+    "trait.magical",
+    "trait.visual"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn belt"
+}

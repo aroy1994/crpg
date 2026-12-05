@@ -1,0 +1,20 @@
+{
+  "id": "item.eternal-eruption-of-ember-crag",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Eruption of Ember Crag",
+  "description": "A self-renewing lump of frozen lava, a stronger tier than the base eruption. Faint repeating red runes mark it. Activate (2 actions, concentrate, manipulate): hurl it with the effect of a frozen lava of the same item level. 2d4 hours later it re-forms in a container on your person, usually the one you last stored it in.",
+  "traits": [
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

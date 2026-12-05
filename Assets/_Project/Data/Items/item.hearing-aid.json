@@ -1,0 +1,15 @@
+{
+  "id": "item.hearing-aid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hearing Aid",
+  "description": "A small device worn in the ear, made of carved wood, shaped metal or tiny clockwork, that helps those who are hard of hearing. You can wear one or two, and attaching or removing them is an Interact action.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

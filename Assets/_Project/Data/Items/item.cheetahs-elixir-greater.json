@@ -1,0 +1,21 @@
+{
+  "id": "item.cheetahs-elixir-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheetah's Elixir (Greater)",
+  "description": "A stimulant that sets your leg muscles humming. Activate (1 action, Interact): drink it to gain a +10-foot status bonus to your Speed for 1 hour.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 11000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

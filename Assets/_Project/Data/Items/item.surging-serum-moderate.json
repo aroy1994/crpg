@@ -1,0 +1,22 @@
+{
+  "id": "item.surging-serum-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surging Serum (Moderate)",
+  "description": "As this serum settles your muscles, it tries to counteract every effect giving you the clumsy or enfeebled condition. It counteracts at 4th-rank with a +14 counteract modifier.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 7500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

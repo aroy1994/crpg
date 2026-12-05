@@ -1,0 +1,21 @@
+{
+  "id": "item.eagle-eye-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eagle-Eye Elixir (Lesser)",
+  "description": "Drink to see fine details clearly for an hour. Perception checks get a +1 item bonus, or +2 when you hunt for secret doors and traps.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

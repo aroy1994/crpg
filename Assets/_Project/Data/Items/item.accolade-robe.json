@@ -1,0 +1,21 @@
+{
+  "id": "item.accolade-robe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Accolade Robe",
+  "description": "A scholar's robe, usually dyed and embroidered in the colors of one wizard school and hung with earned honors. Arcana checks gain a +2 item bonus. Its pockets open onto an extradimensional space with room for 1 Bulk of light study gear (spellbooks, scrolls, wands, journals), which doesn't count against your Bulk. Activate—Review (1 action, concentrate, manipulate): draw an item from the pockets and Recall Knowledge. Extra Credit activation, a free action (concentrate) usable once per day: gain 1 Focus Point that can only pay for a school spell; unspent, it vanishes at your turn's end.",
+  "traits": [
+    "trait.arcane",
+    "trait.focused",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn garment"
+}

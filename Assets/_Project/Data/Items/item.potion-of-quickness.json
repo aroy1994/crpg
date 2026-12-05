@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-quickness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Quickness",
+  "description": "A silver liquid. Drinking it hastes you, with the effects of the haste spell, for 1 minute.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 9000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

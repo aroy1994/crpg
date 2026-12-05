@@ -1,0 +1,26 @@
+{
+  "id": "item.dread-ampoule-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dread Ampoule (Lesser)",
+  "description": "A flask of murky violet vapor that scrambles the mind of whoever breathes it. Activate (1 action, Strike): throw it to deal 1d6 mental damage, with 1 mental splash damage around the target. A hit leaves the target frightened 1 (frightened 2 if you crit).",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.poison",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

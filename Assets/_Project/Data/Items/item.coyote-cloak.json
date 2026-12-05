@@ -1,0 +1,20 @@
+{
+  "id": "item.coyote-cloak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coyote Cloak",
+  "description": "A dusty cloak of mangy brown-gray coyote fur. Wearing it grants +1 (item bonus) on Survival. A critical success on a Subsist check lets you feed double the usual number of additional creatures.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

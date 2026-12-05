@@ -1,0 +1,20 @@
+{
+  "id": "item.life-saver-mail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life-Saver Mail",
+  "description": "This +2 resilient fortification splint mail. A large green gemstone set into this armor glows like a torch; one concentrate action suppresses or resumes the light. Second Chance (reaction, concentrate; once per day; trigger: you would die): the gem greys as it lends you life energy, and breath of life is cast on you. Shielding Light (2 actions, concentrate, manipulate): tap the gem to cast a 5th-rank shield. The usual drawback applies: after using that shield to Shield Block, you cannot cast shield again for 10 minutes.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

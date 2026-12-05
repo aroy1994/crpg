@@ -1,0 +1,18 @@
+{
+  "id": "item.orichalcum-chunk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orichalcum Chunk",
+  "description": "A small lump of dull, coppery skymetal. Orichalcum is the rarest and most valuable skymetal, a dull coppery metal whose time-bending magic makes it tougher than its looks suggest. If an orichalcum item is damaged but not destroyed, it mends itself fully 24 hours later. Raw material for crafting.",
+  "traits": [
+    "trait.rare",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 17,
+  "priceCopper": 100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

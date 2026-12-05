@@ -1,0 +1,15 @@
+{
+  "id": "item.artisans-toolkit-sterling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Artisan's Toolkit (Sterling)",
+  "description": "A finer artisan's toolkit giving a +1 item bonus to the check. Wearing it lets you draw and stow it as part of the action using it; it takes 1 hand if worn, 2 if held.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true
+}

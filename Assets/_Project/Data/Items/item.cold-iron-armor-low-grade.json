@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-armor-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Armor (Low-Grade)",
+  "description": "Cold iron armor. Demons, fey and other creatures with a cold iron weakness suffer sickened 1 if they roll a critical failure on an unarmed attack against you, and also whenever they themselves put on cold iron armor. Low-grade metal.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 14000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

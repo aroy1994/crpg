@@ -1,0 +1,14 @@
+{
+  "id": "item.saddlebags",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saddlebags",
+  "description": "A pair of bags for a mount, each holding up to 3 Bulk, with the first 1 Bulk in each not counting against the mount's Bulk limit. The listed Bulk is for bags worn by a mount; if you carry or stow them yourself, they count as 1 Bulk rather than light.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

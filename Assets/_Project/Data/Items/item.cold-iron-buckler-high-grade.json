@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-buckler-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Buckler (High-Grade)",
+  "description": "A cold iron shield has no special effect of its own, but when used for a shield bash it counts as a cold iron weapon. Hardness 8, HP 32, BT 16.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 15,
+  "priceCopper": 500000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

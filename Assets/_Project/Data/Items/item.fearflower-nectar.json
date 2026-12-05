@@ -1,0 +1,22 @@
+{
+  "id": "item.fearflower-nectar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fearflower Nectar",
+  "description": "Nectar from a desert flower that blooms at night. It attacks the nerves and floods the victim with panic. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 21. It runs at most 6 rounds. Stage 1 lasts 1 round with 1d6 poison damage and frightened 1. Stage 2 lasts 1 round with 1d6 poison damage and frightened 2. Stage 3 lasts 1 round with 1d6 poison damage and frightened 3.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

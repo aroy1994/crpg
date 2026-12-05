@@ -1,0 +1,19 @@
+{
+  "id": "item.adamantine-armor-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Armor (Standard-Grade)",
+  "description": "Armor made from black, gleaming adamantine, remarkably tough for its weight class. This is the standard grade of the metal.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 160000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.candle-of-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Candle of Truth",
+  "description": "A tapered candle with a golden wick and a white flame. Activate (1 action): light it. Creatures within 10 feet get a -4 status penalty to Lie. Each creature, you included, needs a DC 26 Will save on entering, and on a failure can't knowingly lie while inside that radius as long as the flame burns. It burns for 10 minutes and can't be put out.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.mental"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 7500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

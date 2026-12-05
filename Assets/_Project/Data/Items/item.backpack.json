@@ -1,0 +1,14 @@
+{
+  "id": "item.backpack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Backpack",
+  "description": "A pack that holds up to 4 Bulk of items, the first 2 of which do not count toward your Bulk limits. If you carry or stow it instead of wearing it, its own Bulk is light rather than negligible.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1
+}

@@ -1,0 +1,15 @@
+{
+  "id": "item.net",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Net",
+  "description": "A weighted net, used alone or tied to a rope. Roped, it lets you Grapple a creature of Medium size or less from up to 10 feet away, and you maintain the hold with more Grapples while the target stays within 10 feet. The grabbed creature gains +2 circumstance to Escape unless you are adjacent, and can Force Open the net (DC 16 Athletics). Then it is unwieldy until refolded by a two-handed Interact with the concentrate trait; Grapples with it unfolded take -2. Thrown unroped, make a ranged attack using your proficiency with simple weapons against a target of Medium size or less within 20 feet. A hit leaves it off-guard with a -10-foot circumstance penalty to Speeds until it Escapes (DC 16); a critical hit also immobilizes it until it Escapes. An adjacent creature can Interact to take the net off.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

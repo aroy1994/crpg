@@ -1,0 +1,18 @@
+{
+  "id": "item.duskwood-lumber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwood Lumber",
+  "description": "Planks of duskwood, a near-black, violet-tinged timber that weighs very little. Items built from it have Bulk reduced by 1 (to light if it was 1; no change if already light).",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

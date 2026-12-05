@@ -1,0 +1,21 @@
+{
+  "id": "item.crown-of-witchcraft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crown of Witchcraft",
+  "description": "A circlet, flowered garland or tall fine hat made for a witch of rising power. It gives a +1 item bonus to Intimidation, and a witch also gains a +2 item bonus to her patron skill. You can fasten a scrap of the crown's material to your familiar, which then has the tough pet ability while you have the crown invested (the familiar needn't invest it). Activate (free action, Concentrate; once per day): gain 1 Focus Point usable only to cast a witch hex; it's lost if unspent by the end of the turn. Crafting it requires being a witch.",
+  "traits": [
+    "trait.focused",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn headwear"
+}

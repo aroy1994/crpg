@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-control-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Control (Greater)",
+  "description": "A golden staff with a twisted head set with dazzling gems. While you hold it, Diplomacy checks to Make a Request get a +1 status bonus. Keeps the lesser spells and adds enthrall (3rd); charm, confusion, suggestion (4th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

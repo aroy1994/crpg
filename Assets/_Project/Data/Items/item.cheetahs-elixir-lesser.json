@@ -1,0 +1,21 @@
+{
+  "id": "item.cheetahs-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheetah's Elixir (Lesser)",
+  "description": "A stimulant that sets your leg muscles humming. Activate (1 action, Interact): drink it to gain a +5-foot status bonus to your Speed for 1 minute.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

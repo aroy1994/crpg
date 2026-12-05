@@ -1,0 +1,21 @@
+{
+  "id": "item.waystone-compass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Waystone Compass",
+  "description": "A compact compass built on ancient technology to draw power from aeon stones, and a badge of standing among adventurers. It works as a compass. A hollow in the center holds one aeon stone, granting all the benefits of the stone orbiting your head while keeping it harder to spot or steal. You invest the waystone compass and its stone together, and they together use up only one slot of your investiture limit. An invested stone in it also gives its resonant power. If you carry more than one waystone compass holding an invested aeon stone, interference cancels the benefits of all of them, though orbiting stones still work. Activate (Light, 1 action, concentrate): cast a 1st-rank light spell on the waystone compass itself.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 2800,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

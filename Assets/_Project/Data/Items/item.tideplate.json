@@ -1,0 +1,20 @@
+{
+  "id": "item.tideplate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tideplate",
+  "description": "Rippling water motifs decorate this +1 resilient full plate, which is adapted to the sea: its armor check penalty is ignored for Acrobatics and Athletics when you are in water or a similar liquid. Swimming Athletics checks get a +2 item bonus, and you can breathe underwater. Ride the Waves (2 actions, concentrate, manipulate; once per hour): the ripples move with nearby water and you gain water walk. Submerge (2 actions, concentrate, manipulate, polymorph; once per day): for 10 minutes you become one with the water around you. You are unable to move, yet you hear what happens outside and see out if the water is clear. Should that water take electricity damage or be destroyed or dried up, you are thrown out and take 10d6 damage; control water ejects you unharmed.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "4",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

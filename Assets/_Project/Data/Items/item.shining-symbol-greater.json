@@ -1,0 +1,21 @@
+{
+  "id": "item.shining-symbol-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shining Symbol (Greater)",
+  "description": "A golden amulet that becomes your saint's holy symbol when invested, giving off dim light out to 20 feet. The Religion bonus is +2. Activate (Spiritual Light, 2 actions, concentrate, light, revelation; once per day): for 10 minutes the light turns bright and shines through bodies. Anyone in it suffers a -2 status penalty on Deception and Stealth checks, and your enemies in it gain weakness 5 to spirit damage. You can Dismiss it.",
+  "traits": [
+    "trait.divine",
+    "trait.invested",
+    "trait.light"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

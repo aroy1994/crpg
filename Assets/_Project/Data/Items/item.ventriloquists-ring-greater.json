@@ -1,0 +1,20 @@
+{
+  "id": "item.ventriloquists-ring-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ventriloquist's Ring (Greater)",
+  "description": "A copper ring engraved with tiny songbirds. Deception checks gain +2 (item bonus). Activate (Throw Voice, 2 actions, manipulate): twist the ring and you get 2nd-rank ventriloquism at DC 27. You may do this as often as you like each day.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 67000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

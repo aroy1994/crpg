@@ -1,0 +1,21 @@
+{
+  "id": "item.predators-claw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predator's Claw",
+  "description": "A claw from a big predator, mounted on an iron clasp and chain and attached to a weapon. Activate (free action): the attack that triggered it gains the weapon's critical specialization effect.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

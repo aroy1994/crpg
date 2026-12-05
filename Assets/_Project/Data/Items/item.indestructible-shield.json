@@ -1,0 +1,20 @@
+{
+  "id": "item.indestructible-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Indestructible Shield",
+  "description": "A high-grade, greater reinforcing adamantine shield (HP 136, Hardness 17) that shrugs off nearly all harm. Only a disintegrate spell (with damage worked out as for a creature that botched its save) or an artifact tied to destruction can damage it.",
+  "traits": [
+    "trait.rare",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2400000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.magic-weapon-1",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Weapon (+1)",
+  "description": "An ordinary weapon etched with a weapon potency rune, giving it a +1 item bonus to attack rolls. Any weapon type can be enchanted this way at the same price.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 3500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "weapon",
+  "usage": "held in 1 hand",
+  "runes": [
+    "item.weapon-potency-rune-1"
+  ]
+}

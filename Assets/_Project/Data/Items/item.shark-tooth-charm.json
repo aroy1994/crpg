@@ -1,0 +1,21 @@
+{
+  "id": "item.shark-tooth-charm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shark Tooth Charm",
+  "description": "A bracelet of dried seaweed hung with tiny shark-tooth charms, affixed to armor. Activate (1 action): Escape using Acrobatics, with +1 (item bonus). A success becomes a critical success, and a critical failure becomes a failure. If the Acrobatics check fails against a grabber, teeth briefly erupt from your skin: the grabber lets go (free action) or suffers 2d8 piercing damage.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2300,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

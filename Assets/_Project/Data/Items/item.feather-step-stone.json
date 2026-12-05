@@ -1,0 +1,21 @@
+{
+  "id": "item.feather-step-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Feather Step Stone",
+  "description": "A small cabochon of amber with a feather or insect trapped inside. Activate (free action): until the end of your turn you ignore the effects of difficult terrain and greater difficult terrain while you move.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 800,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

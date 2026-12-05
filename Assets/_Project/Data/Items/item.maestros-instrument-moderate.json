@@ -1,0 +1,19 @@
+{
+  "id": "item.maestros-instrument-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maestro's Instrument (Moderate)",
+  "description": "A handheld musical instrument of any kind, which grants a +2 item bonus to Performance checks made by playing it. Activate (2 actions, manipulate; once per day): play it to cast a 4th-rank charm spell with DC 27.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

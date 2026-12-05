@@ -1,0 +1,21 @@
+{
+  "id": "item.wolf-fang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wolf Fang",
+  "description": "A wolf's canine tied with a leather strip to a buckle or strap of armor. Activate (free action): the target of your Trip takes bludgeoning damage equal to your Strength modifier.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

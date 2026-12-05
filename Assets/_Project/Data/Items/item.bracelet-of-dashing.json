@@ -1,0 +1,20 @@
+{
+  "id": "item.bracelet-of-dashing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bracelet of Dashing",
+  "description": "A jangling silver bracelet that lightens your steps, so Acrobatics checks get a +1 item bonus. Activate—Jangling Dash (1 action, concentrate; once per day): for 1 minute you have a +10-foot status bonus to Speed.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5800,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

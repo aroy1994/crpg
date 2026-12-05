@@ -1,0 +1,20 @@
+{
+  "id": "item.animal-staff-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Staff (Major)",
+  "description": "A staff topped with carved heads of beasts and monsters. Holding it gives you +2 (circumstance) when you use Nature to identify animals. Activate (cast a spell): spend charges to cast a spell from its list. Besides the lesser staves' spells, it adds summon animal at 4th rank, plus animal form, moon frenzy and summon animal at 5th rank.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 190000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

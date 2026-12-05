@@ -1,0 +1,23 @@
+{
+  "id": "item.blight-bomb-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blight Bomb (Moderate)",
+  "description": "A bomb of volatile toxic chemicals that rot flesh. Activate (1 action): throw it as a bomb. Attack rolls with it get +1 (item bonus). Hit: 2d4 poison, then 2d4 poison each round, and 2 poison splash.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.poison",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

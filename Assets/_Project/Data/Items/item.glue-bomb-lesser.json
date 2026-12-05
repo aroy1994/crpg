@@ -1,0 +1,21 @@
+{
+  "id": "item.glue-bomb-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glue Bomb (Lesser)",
+  "description": "A harmless-looking burst casing packed with sticky goo. Activate (1 action, Strike): on a hit, all the target's Speeds drop by 10 feet (status penalty) for a minute. On a critical hit, a creature touching a solid surface is stuck to it and immobilized for a round; a winged flier gets its wings fouled, lands unharmed, and cannot Fly for a round. It does nothing to a target in water. The target can end the effects by Escaping (DC 17) or by spending 3 manipulate actions in total, not necessarily in a row, to scrape the goo away; allies can supply those actions.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

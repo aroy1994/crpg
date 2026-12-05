@@ -1,0 +1,14 @@
+{
+  "id": "item.artisans-toolkit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Artisan's Toolkit",
+  "description": "Tools required to make goods from raw materials using the Craft skill. A smith and a carpenter need different sets, as your GM decides. Wear it and you can draw and put it away as part of the action using it. Using it takes 1 hand if worn, 2 if held.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3
+}

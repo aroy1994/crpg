@@ -1,0 +1,21 @@
+{
+  "id": "item.jade-cat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jade Cat",
+  "description": "A thumb-sized cat carved from rare green stone, usually worn on armor as a pendant. Activate (free action): for 1 minute, every fall counts as 20 feet shorter, Balancing does not leave you off-guard, and neither narrow surfaces nor uneven ground slow you as difficult terrain.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

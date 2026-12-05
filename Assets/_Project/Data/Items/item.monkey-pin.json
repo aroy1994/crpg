@@ -1,0 +1,21 @@
+{
+  "id": "item.monkey-pin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monkey Pin",
+  "description": "A small brass pin shaped like a monkey scaling a tree, worn on armor. Activate (1 action): perform a Climb at +1 (item bonus). For the rest of your turn, a successful Athletics check to Climb lets you cover your full Speed, and a critical failure counts as a plain failure.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

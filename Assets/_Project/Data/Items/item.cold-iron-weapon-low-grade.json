@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-weapon-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Weapon (Low-Grade)",
+  "description": "A weapon forged from low-grade cold iron. It does extra damage to creatures weak to cold iron, such as demons and fey.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 4000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item.adamantine-chunk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Chunk",
+  "description": "A small lump of jet-black skymetal, prized for its hardness and its ability to hold a keen edge. A chunk is raw material for crafting adamantine gear.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

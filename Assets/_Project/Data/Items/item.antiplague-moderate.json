@@ -1,0 +1,22 @@
+{
+  "id": "item.antiplague-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Antiplague (Moderate)",
+  "description": "A tonic that bolsters the body against sickness. Activate (1 action, Interact): drink it to gain a +3 item bonus to Fortitude saves against diseases for 24 hours, including your daily save against a disease's progression.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 3500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

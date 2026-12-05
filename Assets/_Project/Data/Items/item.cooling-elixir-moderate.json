@@ -1,0 +1,21 @@
+{
+  "id": "item.cooling-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cooling Elixir (Moderate)",
+  "description": "A drink that helps you endure punishing climates. Activate (1 action, Interact): drink it to be protected from severe and extreme heat for 24 hours.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

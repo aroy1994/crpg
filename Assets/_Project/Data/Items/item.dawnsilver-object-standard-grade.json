@@ -1,0 +1,18 @@
+{
+  "id": "item.dawnsilver-object-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Object (Standard-Grade)",
+  "description": "A finished item of standard-grade dawnsilver. Silver-like in effect against creatures weak to silver, and lighter than steel (Bulk reduced by 1, to light if it was 1). Thin items have Hardness 5 and 20 HP (BT 10); ordinary items, Hardness 9 and 36 HP (BT 18); structures, Hardness 18 and 72 HP (BT 36). Price is based on the normal Bulk.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 35000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

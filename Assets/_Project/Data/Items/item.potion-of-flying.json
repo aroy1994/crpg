@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-flying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Flying",
+  "description": "A bubbling, fizzy potion. Drink it and you can fly at 40 feet per move for 1 minute.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 10000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

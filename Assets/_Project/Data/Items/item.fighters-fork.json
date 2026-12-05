@@ -1,0 +1,19 @@
+{
+  "id": "item.fighters-fork",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fighter's Fork",
+  "description": "A +1 trident, usually engraved with a fish-scale pattern, favored by warriors of aquatic ancestries. Activate (1 action, Interact): you lengthen or shorten the haft. Extended, it needs two hands and gains the reach trait, but loses its thrown trait.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 or 2 hands"
+}

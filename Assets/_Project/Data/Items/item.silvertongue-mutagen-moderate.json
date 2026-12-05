@@ -1,0 +1,23 @@
+{
+  "id": "item.silvertongue-mutagen-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silvertongue Mutagen (Moderate)",
+  "description": "Activate (1 action, Interact): You drink this mutagen and your face sharpens while your voice turns rich and compelling, at the cost of clear thinking. For 10 minutes you get a +2 item bonus when you roll Performance, Deception, Diplomacy, or Intimidation, and any critical failure on those checks counts as a plain failure. You also take a -2 penalty on checks for Arcana, Crafting, Lore, Occultism, and Society, and you pick one skill you're trained in to be untrained in until it wears off.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

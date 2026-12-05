@@ -1,0 +1,21 @@
+{
+  "id": "item.elixir-of-gender-transformation-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Gender Transformation (Lesser)",
+  "description": "A bitter, clear tonic that gradually shifts the drinker's body and features toward the form they want. You take a dose every week, and the full change builds over a year or more.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

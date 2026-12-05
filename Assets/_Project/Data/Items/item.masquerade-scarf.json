@@ -1,0 +1,20 @@
+{
+  "id": "item.masquerade-scarf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Masquerade Scarf",
+  "description": "A delicately embroidered scarf that matches any outfit and can complete a costume or disguise. Activate (1 minute, Manipulate; once per day, Masquerade): arrange it over your lower face and it casts 1st-rank illusory disguise on you, ending at once if the scarf is removed. As part of the disguise you may alter how the scarf looks or hide it from sight, though touch still finds it.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 2,
+  "priceCopper": 3000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

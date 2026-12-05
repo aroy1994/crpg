@@ -1,0 +1,14 @@
+{
+  "id": "item.lock-simple",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock (Simple)",
+  "description": "A basic lock that takes three successful DC 20 Thievery checks to pick.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 200,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1
+}

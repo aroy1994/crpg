@@ -1,0 +1,20 @@
+{
+  "id": "item.clawed-bracers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clawed Bracers",
+  "description": "Leather bracers stitched with animal claws. Activate (1 action, Manipulate, Morph; once per hour): the claws slide out to your fingertips and the bracers merge with your forearms. Until you Dismiss it or 10 minutes pass, you have a 20-foot climb Speed and a claw unarmed attack (agile, finesse) that deals 1d6 slashing damage.",
+  "traits": [
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 32500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn bracers"
+}

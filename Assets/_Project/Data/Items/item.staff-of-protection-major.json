@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-protection-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Protection (Major)",
+  "description": "A remarkably sturdy, unbending wooden staff. Holding it grants a +1 circumstance bonus to the DC to resist being Shoved or Tripped. Keeps the lesser spells and adds environmental endurance, safe passage (5th); dispel magic, mystic armor, repulsion (6th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

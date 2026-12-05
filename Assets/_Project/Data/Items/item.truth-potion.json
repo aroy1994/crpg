@@ -1,0 +1,23 @@
+{
+  "id": "item.truth-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Truth Potion",
+  "description": "An astringent potion that makes lying difficult for 10 minutes. When you drink it (1 action), make a DC 19 Will save; you may choose to fail or critically fail. Success: the potion has no effect. Failure: you must speak only the truth while it lasts. Critical failure: as failure, and whenever someone asks you a question you must make another DC 19 Will save. If you fail, you must answer truthfully if able; if you succeed, you are immune to further attempts to ask that same question for the rest of the duration.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.mental",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 4600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

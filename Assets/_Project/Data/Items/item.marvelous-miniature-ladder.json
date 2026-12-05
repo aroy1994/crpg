@@ -1,0 +1,21 @@
+{
+  "id": "item.marvelous-miniature-ladder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marvelous Miniature (Ladder)",
+  "description": "A tiny replica made of wood, pewter or similar plain material, with a rune etched under its base. Activate (1 action): it transforms into the real thing, and each miniature works only once. It permanently becomes a 20-foot wooden ladder.",
+  "traits": [
+    "trait.consumable",
+    "trait.expandable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

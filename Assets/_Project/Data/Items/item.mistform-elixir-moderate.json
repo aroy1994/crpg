@@ -1,0 +1,23 @@
+{
+  "id": "item.mistform-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mistform Elixir (Moderate)",
+  "description": "Drink to exude a thin drifting mist that leaves you concealed for 1 minute. When everyone still knows where you are as the mist appears, it doesn't let you Hide or Sneak.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.illusion",
+    "trait.visual"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 5600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

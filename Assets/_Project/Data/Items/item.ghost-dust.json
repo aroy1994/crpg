@@ -1,0 +1,22 @@
+{
+  "id": "item.ghost-dust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Dust",
+  "description": "A small vial of grayish-green powder made from dried ectoplasm. Activate (1 action): a 4th-rank invisibility spell takes effect on you, and then you can Stride or Step. If you have a burrow, climb, fly or swim Speed, you may use that kind of movement instead.",
+  "traits": [
+    "trait.consumable",
+    "trait.illusion",
+    "trait.occult",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 16,
+  "priceCopper": 180000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

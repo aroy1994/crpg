@@ -1,0 +1,21 @@
+{
+  "id": "item.headwrap-of-wisdom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Headwrap of Wisdom",
+  "description": "A plain head scarf fastened with a gemmed pin. Investing it raises your Wisdom modifier by 1, or to +4 if that is higher. Activate (1 action, concentrate; once per day): considering a plan, you receive an instinctive sense of whether it is wise, gaining the effects of augury with the answer coming from your own instincts. Activate (reaction, concentrate, fortune; once per hour): if you fail a save against something that would leave you confused, fascinated or stupefied, reroll it and keep the higher result.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn circlet"
+}

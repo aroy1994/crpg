@@ -1,0 +1,20 @@
+{
+  "id": "item.handwraps-of-mighty-blows-2-striking",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Handwraps of Mighty Blows (+2 striking)",
+  "description": "Strips of cloth worn on the hands that make your unarmed strikes magical. They carry a +2 weapon potency rune and a striking rune, which add to your unarmed attacks (potency gives the item bonus to attack rolls, striking adds extra weapon damage dice). They can also be etched with property runes as though they were a weapon.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn gloves"
+}

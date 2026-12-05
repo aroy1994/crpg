@@ -31,7 +31,7 @@ namespace Crpg.Tests.EditMode.Data
                 Assert.IsTrue(registry.All.Any(i => type.ClrType.IsInstanceOfType(i)), $"No {type.Folder} content.");
             }
 
-            foreach (var itemType in new[] { typeof(WeaponData), typeof(ArmorData), typeof(ShieldData), typeof(GearData), typeof(ConsumableData), typeof(RuneData) })
+            foreach (var itemType in new[] { typeof(WeaponData), typeof(ArmorData), typeof(ShieldData), typeof(GearData), typeof(ConsumableData), typeof(RuneData), typeof(MagicItemData) })
             {
                 Assert.IsTrue(registry.All.Any(itemType.IsInstanceOfType), $"No {itemType.Name} sample.");
             }

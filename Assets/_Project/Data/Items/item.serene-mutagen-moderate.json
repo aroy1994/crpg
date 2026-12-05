@@ -1,0 +1,23 @@
+{
+  "id": "item.serene-mutagen-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Serene Mutagen (Moderate)",
+  "description": "Mutagen. For 10 minutes you are at peace inside and uneasy with fighting. Benefit: a +2 item bonus to Will saves and to Survival, Religion, Nature, Medicine and Perception checks; against mental effects the Will save bonus is +3. Drawback: your harmful spells suffer -1 to attack rolls and DCs, and all weapon, unarmed and spell damage drops by 1 for each damage die.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

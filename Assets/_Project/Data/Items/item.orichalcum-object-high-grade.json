@@ -1,0 +1,18 @@
+{
+  "id": "item.orichalcum-object-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orichalcum Object (High-Grade)",
+  "description": "A finished item of high-grade orichalcum. If damaged but not destroyed, it fully repairs itself 24 hours later. Thin items have Hardness 16 and 64 HP (BT 32); ordinary items, Hardness 18 and 72 HP (BT 36); structures, Hardness 35 and 140 HP (BT 70).",
+  "traits": [
+    "trait.rare",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 17,
+  "priceCopper": 1000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

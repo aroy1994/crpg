@@ -1,0 +1,16 @@
+{
+  "id": "item.scholarly-journal-compendium",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scholarly Journal (Compendium)",
+  "description": "An uncommon bound collection of scholarly journals, needing both hands to read. It works like a single journal, but covers a broader subject such as all undead or an entire city: study it for 1 minute before a Recall Knowledge check on that topic for a +1 item bonus.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 3000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

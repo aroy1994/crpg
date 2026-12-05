@@ -1,0 +1,22 @@
+{
+  "id": "item.comprehension-elixir-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Comprehension Elixir (Greater)",
+  "description": "A bitter draft that makes written language open up to you. Activate (1 action, Interact): drink it, and for 10 minutes you can understand any text written in a common language. It does not unlock codes or deeply esoteric passages; those still require a skill check to Decipher Writing.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mental"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 5400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

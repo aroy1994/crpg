@@ -1,0 +1,18 @@
+{
+  "id": "item.explorers-yurt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explorer's Yurt",
+  "description": "Looks like an ordinary rolled tent, always a bit grimy, and only roomy enough for four Medium creatures. Activate (10 minutes, manipulate; once per day): unrolling it turns it into a large yurt holding a fire pit, 10 bedrolls, cookware, and simple food and water. You plus up to nine other Medium creatures with a human-sized appetite are housed and fed, so nobody rolls Survival to Subsist. Firelight inside never leaks out, making the yurt hard to notice at a distance.",
+  "traits": [
+    "trait.magical",
+    "trait.structure"
+  ],
+  "itemType": "gear",
+  "level": 10,
+  "priceCopper": 88000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

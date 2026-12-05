@@ -1,0 +1,22 @@
+{
+  "id": "item.hemlock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hemlock",
+  "description": "A concentrated, lethal toxin that locks up the muscles, the heart included. Activate (1 action, Interact) to dose a victim. Fortitude DC 38. It takes 30 minutes to start and runs at most 60 minutes. Stage 1 lasts 10 minutes with 16d6 poison damage and enfeebled 2. Stage 2 lasts 10 minutes with 17d6 poison damage and enfeebled 3. Stage 3 lasts 10 minutes with 18d6 poison damage and enfeebled 4.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 225000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

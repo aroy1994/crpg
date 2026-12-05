@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-sprouting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Sprouting)",
+  "description": "A green ovoid that spurs growth; seedlings often crowd around it. Activate—Flow of Life (reaction, concentrate, vitality; once per hour): trigger when a vitality effect heals you or you suffer void damage, and you gain 8 temporary Hit Points for 1 minute. Resonant power: innate primal casting of the tangle vine cantrip.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 22000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

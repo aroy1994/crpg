@@ -1,0 +1,23 @@
+{
+  "id": "item.elixir-of-life-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Life (Major)",
+  "description": "Drink to hurry along your body's own healing. You recover 8d6+21 Hit Points, and for 10 minutes you add a +3 item bonus when saving against disease or poison.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 130000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1",
+  "healing": "8d6+21"
+}

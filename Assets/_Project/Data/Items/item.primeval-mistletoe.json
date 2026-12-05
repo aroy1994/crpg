@@ -1,0 +1,20 @@
+{
+  "id": "item.primeval-mistletoe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primeval Mistletoe",
+  "description": "An everlasting sprig of holly and mistletoe, heavy with berries, that never wilts. It works as a primal locus and adds +1 (item bonus) to Nature checks while worn. Activate (Anoint, 2 actions, manipulate; once per 10 minutes): squeeze a berry's juice over a weapon that is mainly wood to cast runic weapon, or over a creature to cast runic body. Activate (Bind, 2 actions, manipulate; once per day): touch the sprig, then a tree, and one with plants takes effect on you, turning you into a vine on that tree.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 23000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

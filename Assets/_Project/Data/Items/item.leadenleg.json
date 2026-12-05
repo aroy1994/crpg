@@ -1,0 +1,22 @@
+{
+  "id": "item.leadenleg",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leadenleg",
+  "description": "A synthetic toxin that settles into the limbs and numbs them almost to the point of paralysis. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 20. It runs at most 6 rounds. Stage 1 lasts 1 round with 1d10 poison damage and a -5-foot status penalty to all Speeds. Stage 2 lasts 1 round with 2d6 poison damage and a -10-foot status penalty to all Speeds. Stage 3 lasts 1 round with 2d6 poison damage and a -20-foot status penalty to all Speeds.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

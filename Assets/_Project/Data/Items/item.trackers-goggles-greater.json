@@ -1,0 +1,20 @@
+{
+  "id": "item.trackers-goggles-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tracker's Goggles (Greater)",
+  "description": "Green-lensed goggles in rough leather. Your Survival checks to Track or Sense Direction get +2. After failing to Track, you may try again after 15 minutes instead of an hour.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 66000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

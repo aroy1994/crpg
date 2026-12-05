@@ -1,0 +1,20 @@
+{
+  "id": "item.charlatans-gloves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charlatan's Gloves",
+  "description": "Fine silk gloves studded with tiny silver hooks. They give a +1 item bonus to Thievery checks and let you cast telekinetic hand as an occult innate spell.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn gloves"
+}

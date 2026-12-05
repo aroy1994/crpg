@@ -1,0 +1,20 @@
+{
+  "id": "item.charlatans-gloves-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charlatan's Gloves (Greater)",
+  "description": "Fine silk gloves studded with tiny silver hooks. They grant a +2 item bonus to Thievery and let you cast telekinetic hand as an occult innate spell. Worn with a charlatan's cape, you may, rather than moving an object with that spell, make it vanish in smoke and reappear floating in an adjacent space (a teleportation effect). It hovers until your turn ends or someone takes it with an Interact action.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 60000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn gloves"
+}

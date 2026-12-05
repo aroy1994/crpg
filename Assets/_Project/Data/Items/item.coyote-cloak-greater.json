@@ -1,0 +1,20 @@
+{
+  "id": "item.coyote-cloak-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coyote Cloak (Greater)",
+  "description": "A cloak of mangy coyote fur granting +2 (item bonus) on Survival. A critical success on a Subsist check lets you feed quadruple the usual number of additional creatures.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

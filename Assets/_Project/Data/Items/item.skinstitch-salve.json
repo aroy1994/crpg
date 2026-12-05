@@ -1,0 +1,20 @@
+{
+  "id": "item.skinstitch-salve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skinstitch Salve",
+  "description": "A tacky salve that keeps wounds closed and speeds natural recovery. Activate (1 action, Manipulate) to Administer First Aid without healer's tools, taking either a +2 item bonus on the Medicine check, or the salve's fixed +13 modifier instead of your own. Or, as a free action triggered when you Treat Wounds or use Battle Medicine, add a +2 item bonus to that check, and a success becomes a critical success.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.healing"
+  ],
+  "itemType": "gear",
+  "level": 7,
+  "priceCopper": 5500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

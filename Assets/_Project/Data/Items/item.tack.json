@@ -1,0 +1,14 @@
+{
+  "id": "item.tack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tack",
+  "description": "The full kit for a riding animal: saddle, bit and bridle, and stirrups where needed. Unusually big or oddly built beasts may need special saddles that cost more or are harder to find. The listed Bulk applies while an animal wears it; carrying it yourself makes it Bulk 2.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2
+}

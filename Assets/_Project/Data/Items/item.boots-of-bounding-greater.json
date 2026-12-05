@@ -1,0 +1,20 @@
+{
+  "id": "item.boots-of-bounding-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boots of Bounding (Greater)",
+  "description": "Sturdy leather boots with cushioned, springy soles. They add 10 feet to your Speed as an item bonus and +3 to Athletics checks for High Jump and Long Jump. Your Leap also carries you 5 feet farther across, or 3 feet higher straight up.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 425000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

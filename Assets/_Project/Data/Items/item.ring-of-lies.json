@@ -1,0 +1,21 @@
+{
+  "id": "item.ring-of-lies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Lies",
+  "description": "A plain silver ring with an oily shimmer. Your Deception checks gain a +2 item bonus. Activate (Sweeten Lies, 2 actions, manipulate; once per day): snap the fingers of the ringed hand to cast honeyed words on yourself, with no visible sign that a spell was cast.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 85000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

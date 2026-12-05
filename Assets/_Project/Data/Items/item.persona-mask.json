@@ -1,0 +1,21 @@
+{
+  "id": "item.persona-mask",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Persona Mask",
+  "description": "A pale mask that covers the whole face yet leaves your senses unhindered. Your Performance checks gain +1 (item bonus) when you act, orate, do comedy, or sing. Activate (Assume Role, 1 action, concentrate): the mask takes the form of an artful portrayal of any dramatic character you choose.",
+  "traits": [
+    "trait.fortune",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn mask"
+}

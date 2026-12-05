@@ -1,0 +1,21 @@
+{
+  "id": "item.obfuscation-oil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Obfuscation Oil",
+  "description": "A blue-gray gel. Activate (1 action): coat one item of 3 Bulk or less to shield it from magical searching. Divination of that kind (detection, revelation, scrying) cannot find it if the spell is 8th rank or weaker, locate being one example. The effect lasts until acid scrubs the gel off, which takes 1 minute for an item of 1 Bulk or less and otherwise as many minutes as the item has Bulk.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 120000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

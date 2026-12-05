@@ -1,0 +1,21 @@
+{
+  "id": "item.emerald-grasshopper-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emerald Grasshopper (Greater)",
+  "description": "A metal grasshopper studded with emeralds, normally clasped near the legs of armor. Activate (1 action): Leap up to 100 feet across and 30 feet up, and any other Leap you make before your turn ends gets the same range. Should you end a jump off solid ground, you hover until your turn ends and then sink gently to the ground at 60 feet per round.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.obsidian-goggles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Obsidian Goggles",
+  "description": "Goggles with sleek black lenses that make everything look better lit. Sight-based Perception checks gain +1 (item bonus). Activate (1 action, Manipulate; once per day, Darkvision): adjust the goggles to gain darkvision for 1 hour.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

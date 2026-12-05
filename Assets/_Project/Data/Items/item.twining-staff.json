@@ -1,0 +1,20 @@
+{
+  "id": "item.twining-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twining Staff",
+  "description": "A small flat disk of twigs that grows into an oak staff carved with spiraling patterns. Activate (1 action, manipulate): the wood swells or shrinks into a +1 striking staff, a bo staff of the same quality, or the disk again. The disk has negligible Bulk and must be in one hand to activate; the other forms weigh as much as ordinary weapons of their type, and you may change your grip as part of the activation. As it expands, you can use the burst to High Jump, or wedge the disk into a gap to Force Open a door, using a +15 Athletics modifier.",
+  "traits": [
+    "trait.magical",
+    "trait.wood"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 25000,
+  "bulk": "2",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 or 2 hands"
+}

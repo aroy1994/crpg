@@ -1,0 +1,23 @@
+{
+  "id": "item.nethershade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nethershade",
+  "description": "An oily distillate drawn from the realm of the dead that brings dark effects with it. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 29. It runs at most 6 rounds. The enfeebled condition it causes lasts 24 hours. Stage 1 lasts 1 round with 2d6 void damage and 2d6 poison damage. Stage 2 lasts 1 round with enfeebled 1 plus 3d6 void and 2d6 poison damage. Stage 3 lasts 1 round with enfeebled 2 plus 3d6 void and 3d6 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison",
+    "trait.void"
+  ],
+  "itemType": "consumable",
+  "level": 10,
+  "priceCopper": 16000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "item.ghost-charge-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Charge (Major)",
+  "description": "A spring-loaded metal canister of salts and reagents that eat away at the undead, and it bursts even against spirit-stuff, so it works on incorporeal foes. Activate (1 action, Strike): throw it with a +3 item bonus to the attack roll for 4d8 vitality damage, with 4 vitality splash. Only undead and creatures with void healing are hurt. The primary target is enfeebled 2 until your next turn begins.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.splash",
+    "trait.vitality"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 250000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

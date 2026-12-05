@@ -1,0 +1,20 @@
+{
+  "id": "item.primeval-mistletoe-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Primeval Mistletoe (Greater)",
+  "description": "An evergreen sprig of holly and mistletoe that serves as a primal locus. The Nature bonus rises to +2, and Anoint (2 actions, once per 10 minutes) now casts its runic weapon or runic body at 6th rank. Bind (2 actions, once per day) still turns you into a vine on a touched tree via one with plants. Activate (Cultivate, 2 actions, manipulate; once per day): plant the sprig in natural earth or stone and it erupts into holly bushes that do not slow movement and pulse with vitality energy, duplicating field of life. You can Sustain it for up to 1 minute, after which the bushes shrink back into the sprig.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 390000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

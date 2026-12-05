@@ -1,0 +1,22 @@
+{
+  "id": "item.magic-weapon-2-striking",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Weapon (+2 Striking)",
+  "description": "An ordinary weapon etched with a +2 weapon potency rune (+2 item bonus to attack rolls) and a striking rune, which adds one extra weapon damage die. Any weapon type can be enchanted this way at the same price.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "weapon",
+  "usage": "held in 1 hand",
+  "runes": [
+    "item.weapon-potency-rune-2",
+    "item.striking-rune"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.frozen-lava-of-cinder-ridge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frozen Lava of Cinder Ridge",
+  "description": "A blueberry-sized glass-like bead holding a flickering light, actually a bubble of frozen time with lava suspended just before an eruption. Activate (1 action): it flares as a tiny bright beacon and quickly heats up. You or anyone else can hurl it with an Interact action, and it explodes like a fireball where it lands, centered anywhere within 70 feet (the GM may call for an attack roll on a difficult throw). Left unthrown when your next turn begins, it just pops like a harmless firework. This one deals 7d6 fire damage (DC 25).",
+  "traits": [
+    "trait.consumable",
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 7000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.2nd-rank-scroll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "2nd-rank Scroll",
+  "description": "A sheet of parchment inscribed with one 2nd-rank spell. Activate it by casting the spell from the scroll; the writing is used up once cast.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.scroll"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "scroll",
+  "spellRank": 2
+}

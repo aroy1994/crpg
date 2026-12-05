@@ -1,0 +1,19 @@
+{
+  "id": "item.flying-broomstick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flying Broomstick",
+  "description": "A broom barely tied to gravity, which drifts even when stowed. You ride it by guiding it with one hand, and it carries you plus one passenger at a 20-foot fly Speed. Over 20 Bulk of load slows it by 10 feet, and over 30 Bulk it crashes. Activate (2 actions, concentrate, manipulate): name a destination on your plane and the broom flies there at 40 feet. A rider must grip it with two hands; to send it riderless, let go. If you do not know the destination's location, layout and direction, or it is on another plane, it wanders and returns after 30 minutes. With a rider it flies up to 4 hours (about 16 miles), until it arrives, or until you Dismiss it; without one, until it arrives. It then settles to the ground and cannot be activated for 1 hour.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 190000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

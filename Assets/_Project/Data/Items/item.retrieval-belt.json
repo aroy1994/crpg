@@ -1,0 +1,22 @@
+{
+  "id": "item.retrieval-belt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retrieval Belt",
+  "description": "A belt lined with tiny pouches closed by carved stone buttons, linked to an extradimensional space that holds a single item up to 1 Bulk. Anyone holding it can sense what is inside, but only the investing wearer can store or take items out. Activate (Store Item, 1 action, manipulate): an item in your hand of up to 1 Bulk vanishes into the belt, if there is room. Activate (Retrieve Item, free action, manipulate): with a free hand, the stored item appears in it. After either use, neither can be activated again for 1 minute.",
+  "traits": [
+    "trait.uncommon",
+    "trait.extradimensional",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 34000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn belt"
+}

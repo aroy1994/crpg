@@ -1,0 +1,21 @@
+{
+  "id": "item.alloy-orb-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alloy Orb (Standard-Grade)",
+  "description": "A solid metal orb whose surface flows with bright silver and dark iron. Activate (1 action): pick cold iron or silver, and the affixed weapon acts as that material for 1 minute in place of its usual one. Weapons above 15th level overpower it.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 8000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

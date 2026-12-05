@@ -1,0 +1,21 @@
+{
+  "id": "item.alloy-orb-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alloy Orb (Low-Grade)",
+  "description": "A solid metal sphere whose surface swirls like liquid silver and dark iron. Activate (1 action): choose cold iron or silver. For 1 minute the affixed weapon counts as that material, suppressing its normal one. It only works on weapons of 8th level or lower.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.spider-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spider Venom",
+  "description": "Venom that breaks down a victim's defenses. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 22. It runs at most 6 rounds. Stage 1 lasts 1 round with 1d10 poison damage and sickened 1. Stage 2 lasts 1 round with sickened 2, clumsy 1, and 1d12 poison damage. Stage 3 lasts 1 round with sickened 3, clumsy 2, and 2d6 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

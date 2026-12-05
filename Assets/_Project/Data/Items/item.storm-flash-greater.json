@@ -1,0 +1,20 @@
+{
+  "id": "item.storm-flash-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Flash (Greater)",
+  "description": "A stronger storm-forged rapier, a +3 greater striking greater shock weapon. It keeps the abilities of the lesser blade, but when you activate it for its lightning bolt, the spell comes out at 8th rank and DC 38.",
+  "traits": [
+    "trait.electricity",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2100000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

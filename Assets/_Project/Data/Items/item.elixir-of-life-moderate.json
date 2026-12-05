@@ -1,0 +1,23 @@
+{
+  "id": "item.elixir-of-life-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Life (Moderate)",
+  "description": "Drink to hurry along your body's own healing. You recover 5d6+12 Hit Points, and for 10 minutes you add a +2 item bonus when saving against disease or poison.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 15000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1",
+  "healing": "5d6+12"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.forge-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forge Warden",
+  "description": "An ornate steel shield (HP 72, BT 36, Hardness 8) built like a lesser reinforcing shield and bearing a dwarven-made hammer emblem of a forge saint. It works as a religious symbol of that saint. While you have it raised, you and adjacent allies gain fire resistance 5. A Shield Block with it rings like a smith's hammer and the emblem glows like a furnace. Activate (free action, concentrate): if you Shield Block an attack from an adjacent creature and the shield is damaged, that attacker takes 2d6 fire damage.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 97500,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

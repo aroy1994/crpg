@@ -1,0 +1,21 @@
+{
+  "id": "item.darkvision-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Darkvision Elixir (Moderate)",
+  "description": "A draft that sharpens your eyes for the dark. Activate (1 action, Interact): drink it to gain darkvision for 1 hour.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

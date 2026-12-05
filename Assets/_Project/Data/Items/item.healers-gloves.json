@@ -1,0 +1,20 @@
+{
+  "id": "item.healers-gloves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healer's Gloves",
+  "description": "Spotless white gloves that never show blood, however many wounds they stitch. They give a +1 item bonus to Medicine. Activate (1 action, Manipulate; once per day, Healer's Touch): soothe a willing, living, adjacent creature, which regains 2d6+7 Hit Points. It is vitality healing and cannot hurt undead.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 8000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn gloves"
+}

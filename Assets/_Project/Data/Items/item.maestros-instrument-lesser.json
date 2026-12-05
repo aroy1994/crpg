@@ -1,0 +1,19 @@
+{
+  "id": "item.maestros-instrument-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maestro's Instrument (Lesser)",
+  "description": "A handheld musical instrument of any kind, which grants a +1 item bonus to Performance checks made by playing it. Activate (2 actions, manipulate; once per day): play it to cast a charm spell with DC 17.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

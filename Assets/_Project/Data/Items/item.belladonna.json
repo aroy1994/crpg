@@ -1,0 +1,22 @@
+{
+  "id": "item.belladonna",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Belladonna",
+  "description": "A common toxin pressed from the berries of a tomato-like nightshade plant, usually slipped into food or drink. Activate (2 actions, Interact). Fortitude DC 19. It takes 10 minutes to start and runs at most 30 minutes. Stage 1 lasts 10 minutes with dazzled. Stage 2 lasts 10 minutes with 1d6 poison damage and sickened 1. Stage 3 lasts 1 minute with 1d6 poison damage, confused, and sickened 1.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item.adamantine-ingot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Ingot",
+  "description": "A bar of black skymetal, hard enough to stay razor sharp. Smiths use ingots to forge adamantine armor, shields and weapons.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 500000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

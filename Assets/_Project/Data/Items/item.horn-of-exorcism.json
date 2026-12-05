@@ -1,0 +1,19 @@
+{
+  "id": "item.horn-of-exorcism",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Horn of Exorcism",
+  "description": "A horn, or a carved wood or ivory copy of one, that frightens restless spirits. Activate (1 action, auditory, manipulate; once per hour): blow it to make an Intimidation check to Demoralize every undead or unholy creature in a 30-foot emanation that hears it. This works even on mindless ones, and you take no penalty for language barriers. Activate (2 actions, manipulate; once per day): scatter sacred seeds from the horn so that you and allies in a 30-foot emanation gain the ghost touch property rune on weapon and unarmed Strikes for 1 minute.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 125000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

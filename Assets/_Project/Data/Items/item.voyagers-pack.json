@@ -1,0 +1,21 @@
+{
+  "id": "item.voyagers-pack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Voyager's Pack",
+  "description": "A leather rucksack burned with icons, gaining a new one each time it is taken to a plane it has never visited. It gives a +3 bonus to Survival checks and lets you see the magical traces left by travelers, so you can Track a creature that teleported. The GM sets the DC, usually from the spell DC or the caster's level. Success reveals the destination, which you can then use for teleport or for the pack even without knowing the place. Inside is an extradimensional space like a type II spacious pouch holding a climber's kit; any missing parts return at dawn. Activate (Group Voyage, 10 minutes, concentrate, manipulate): rope up to four willing creatures to the pack, and it casts 7th-rank interplanar teleport or teleport for all of you. You then roll Survival against DC 45. Success: with interplanar teleport you end up 25 miles from the mark, and with teleport the error is halved. Critical success: you land precisely where intended.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1480000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn backpack"
+}

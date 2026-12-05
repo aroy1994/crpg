@@ -1,0 +1,21 @@
+{
+  "id": "item.persona-mask-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Persona Mask (Greater)",
+  "description": "A pale full-face mask that does not hinder your senses. For acting, orating, comedy, or singing the Performance bonus is +2, and you can still reshape its look as a 1-action Assume Role. Activate (Sacrifice Role, reaction, concentrate, fortune; once per day): when you fail a Performance check that the mask's bonus applies to, the mask changes character and you reroll, keeping the new result.",
+  "traits": [
+    "trait.fortune",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn mask"
+}

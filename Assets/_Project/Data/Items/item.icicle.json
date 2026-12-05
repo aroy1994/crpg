@@ -1,0 +1,20 @@
+{
+  "id": "item.icicle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Icicle",
+  "description": "A +2 greater striking greater frost longspear that looks like one unbroken icicle over 6 feet long. It automatically puts out mundane flames within a 20-foot emanation, and while you wield it you have fire resistance 5. Activate Quench Flames (2 actions, concentrate, Interact): swing it into an ongoing magical fire to try to counteract it with a +27 counteract modifier. If it fails, it can't try that same fire again. Activate Ice Spike (2 actions, concentrate, Interact; once per day): the spear lengthens and impales everything in a 30-foot line, dealing 11d6 cold damage (Reflex DC 35). Anyone who fails takes 3d6 persistent bleed damage, doubled on a critical failure.",
+  "traits": [
+    "trait.cold",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 1000000,
+  "bulk": "2",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 2 hands"
+}

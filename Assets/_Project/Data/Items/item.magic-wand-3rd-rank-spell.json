@@ -1,0 +1,21 @@
+{
+  "id": "item.magic-wand-3rd-rank-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Wand (3rd-rank Spell)",
+  "description": "A foot-long baton that holds a single 3rd-rank spell, and its look usually hints at which one. Activate (Cast a Spell): cast the stored spell at 3rd rank. You can do this once per day, and the wand can also be overcharged for an extra casting.",
+  "traits": [
+    "trait.magical",
+    "trait.wand"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 36000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "wand",
+  "usage": "held in 1 hand",
+  "spellRank": 3
+}

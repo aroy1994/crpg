@@ -1,0 +1,15 @@
+{
+  "id": "item.prosthesis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prosthesis",
+  "description": "An artificial replacement for a missing or damaged body part, such as a foot, eye, hand or limb. Even a basic one restores the part's full function. Belts or cuffs hold it on, and attaching or removing it is an Interact action.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

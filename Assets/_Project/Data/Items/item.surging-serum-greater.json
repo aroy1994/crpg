@@ -1,0 +1,22 @@
+{
+  "id": "item.surging-serum-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surging Serum (Greater)",
+  "description": "As this serum settles your muscles, it tries to counteract every effect giving you the clumsy or enfeebled condition. It counteracts at 6th-rank with a +19 counteract modifier.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.healing"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

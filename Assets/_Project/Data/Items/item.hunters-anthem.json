@@ -1,0 +1,19 @@
+{
+  "id": "item.hunters-anthem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunter's Anthem",
+  "description": "A +2 striking longbow of green-tinted wood, etched with runes and strung with dawnsilver, whose rapid shots hum a mournful dirge. Characters with the Hunt Prey class feature find the bow gaining the thundering rune against your prey. Activate (2 actions, concentrate; once per day): make a Strike that deals damage as usual. Unless it is a critical failure, the arrow bursts in a 20-foot emanation around the target, dealing 5d10 sonic damage to creatures there, target included (DC 28 basic Fortitude save). Creatures that critically fail are deafened for 1 minute. You also learn the position of any creature there that was undetected or unnoticed by you, making it merely hidden.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 130000,
+  "bulk": "2",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

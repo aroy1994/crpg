@@ -1,0 +1,22 @@
+{
+  "id": "item.brimstone-fumes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brimstone Fumes",
+  "description": "Sulfurous vapor from infernal furnaces that wears down both health and strength. Activate (1 action, Interact) to release it near a victim. Fortitude DC 36. It takes 1 round to start and runs at most 6 rounds. Stage 1 lasts 1 round with 7d8 poison damage and enfeebled 1. Stage 2 lasts 1 round with 8d8 poison damage and enfeebled 2. Stage 3 lasts 1 round with 10d8 poison damage and enfeebled 3.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.inhaled",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 16,
+  "priceCopper": 150000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

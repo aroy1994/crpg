@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-elemental-power-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Elemental Power (Major)",
+  "description": "A staff that tapers at the base and twists into a gem-studded head. Holding it grants +2 circumstance to checks to identify elemental creatures. Keeps the lesser spells and adds howling blizzard, wall of ice (5th); chain lightning, fireball (6th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 400000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

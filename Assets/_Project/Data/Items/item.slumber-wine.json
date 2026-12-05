@@ -1,0 +1,23 @@
+{
+  "id": "item.slumber-wine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slumber Wine",
+  "description": "A drink suited to intrigue, where removing a person from play does more harm than hurting them. Activate (1 action, Interact) to dose a victim. Fortitude DC 32. It takes 1 hour to start and runs at most 7 days. While the poison lasts, those it knocks out can't wake by any means and don't need food or water. They look recently dead unless the examiner beats DC 40 on a Medicine check. Stage 1 lasts 1 day with unconscious. Stage 2 lasts 2 days with unconscious. Stage 3 lasts 3 days with unconscious.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.ingested",
+    "trait.poison",
+    "trait.sleep"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

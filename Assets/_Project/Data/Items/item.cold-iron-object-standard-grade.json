@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-object-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Object (Standard-Grade)",
+  "description": "A finished item of standard-grade cold iron, pure iron worked cold. As a thin item it has Hardness 7 and 28 HP (BT 14); as an ordinary item, Hardness 11 and 44 HP (BT 22); as a structure, Hardness 22 and 88 HP (BT 44).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 7,
+  "priceCopper": 25000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

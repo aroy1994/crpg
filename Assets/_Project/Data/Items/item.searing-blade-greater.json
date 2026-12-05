@@ -1,0 +1,20 @@
+{
+  "id": "item.searing-blade-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Searing Blade (Greater)",
+  "description": "A +3 greater striking greater flaming longsword whose brass hilt is ornate and whose blade resembles stylized flames, which sheds dim light in a 10-foot radius while wielded. Activate (2 actions, concentrate, Interact): you cast ignition through the sword as a 9th-rank arcane spell, with the sword's melee attack modifier serving as your spell attack modifier. Activate Radiate Flames (1 action, concentrate; once per day): for 1 minute a 10-foot emanation of fire surrounds the sword, and every weapon or unarmed attack from you or an ally inside gains the effect of the flaming property rune.",
+  "traits": [
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1380000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

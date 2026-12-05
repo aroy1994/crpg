@@ -1,0 +1,18 @@
+{
+  "id": "item.walking-cauldron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Walking Cauldron",
+  "description": "An iron cauldron standing on sturdy bird-like feet, with a 25-foot land Speed. It serves as a proper tool for Crafting potions, oils and other liquids. One action (auditory, concentrate) tells it to trail you or stay put. While trailing, it tries to keep within 30 feet, but it is too clumsy to steer precisely in combat or anywhere timing and position matter. It can haul up to 2 Bulk of liquid ingredients; if overloaded, or if you drop anything else inside, it plants itself and will not budge until 10 minutes after you take the extra out.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 1200,
+  "bulk": "4",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "needsEngineSupport": true
+}

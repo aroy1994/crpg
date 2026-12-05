@@ -1,0 +1,24 @@
+{
+  "id": "item.fear-gem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fear Gem",
+  "description": "An obsidian gem with dark smoke twisting inside. Activate (2 actions): make a melee Strike. A hit that deals damage leaves the target frightened 1; a critical hit makes it frightened 2. If you know the Intimidating Strike feat, raise those to frightened 2 and frightened 3.",
+  "traits": [
+    "trait.consumable",
+    "trait.emotion",
+    "trait.fear",
+    "trait.magical",
+    "trait.mental",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "2"
+}

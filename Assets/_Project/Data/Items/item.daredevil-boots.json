@@ -1,0 +1,20 @@
+{
+  "id": "item.daredevil-boots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Daredevil Boots",
+  "description": "Bright, soft-soled boots that encourage reckless stunts and help you survive them. You gain a +2 item bonus to Acrobatics and a +1 circumstance bonus to Tumble Through an enemy's space. The soles grip surfaces, so you can use Grab an Edge even with your hands full. Treat falls as 10 feet shorter; with Cat Fall, instead treat your Acrobatics proficiency as one rank higher for that feat. With Cat Fall and legendary Acrobatics, you may choose your falling speed anywhere from 60 feet per round to normal.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 90000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

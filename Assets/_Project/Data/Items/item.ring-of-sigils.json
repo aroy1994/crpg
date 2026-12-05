@@ -1,0 +1,20 @@
+{
+  "id": "item.ring-of-sigils",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Sigils",
+  "description": "A silver band engraved with many personal sigils, to which one for you is added when you invest it. The sigil cantrip becomes castable by you as an arcane innate spell. Activate (Track Sigil, 1 action, manipulate; once per 10 minutes): sense the general direction of the last sigil you made with the ring. It fails if the sigil is over 5 miles away or if lead or running water lies between you and it.",
+  "traits": [
+    "trait.arcane",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 1,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

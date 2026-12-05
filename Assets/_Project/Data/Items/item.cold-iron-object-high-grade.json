@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-object-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Object (High-Grade)",
+  "description": "A finished item of high-grade cold iron, a very demanding material to work. As a thin item it has Hardness 10 and 40 HP (BT 20); as an ordinary item, Hardness 14 and 56 HP (BT 28); as a structure, Hardness 28 and 112 HP (BT 56).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 15,
+  "priceCopper": 450000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "item.lethargy-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lethargy Poison",
+  "description": "A favorite of ambushers who want captives alive: strike, withdraw, and wait for the victim to collapse. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 18. It runs at most 4 hours. Further exposure doesn't call for extra saves, and only a failed save against an ongoing exposure advances the stage. Stage 1 lasts 1 round with slowed 1. Stage 2 lasts 1 minute with slowed 1. Stage 3 lasts 1 round with unconscious, with no Perception check to wake. Stage 4 lasts 1d4 hours with unconscious, with no Perception check to wake.",
+  "traits": [
+    "trait.uncommon",
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.incapacitation",
+    "trait.injury",
+    "trait.poison",
+    "trait.sleep"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

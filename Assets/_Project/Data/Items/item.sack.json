@@ -1,0 +1,14 @@
+{
+  "id": "item.sack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sack",
+  "description": "A cloth sack holding up to 8 Bulk. If it holds 2 Bulk or less, you can wear it tucked into a belt. You can carry it in one hand, but moving items in or out takes two hands.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

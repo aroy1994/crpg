@@ -1,0 +1,22 @@
+{
+  "id": "item.antimagic-oil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Antimagic Oil",
+  "description": "This oil holds energy that repels nearly every kind of magic. Activate (1 action): smear it on armor, and for 1 minute its wearer is immune to spells, to the effects of any magic items (theirs or anyone else's), and to anything with the magical trait. The armor's own enchantment and the fundamental runes on weapons striking the wearer are unaffected. Effects from a source of level 20 or higher, a saint for instance, still work on the wearer.",
+  "traits": [
+    "trait.rare",
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 20,
+  "priceCopper": 1300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

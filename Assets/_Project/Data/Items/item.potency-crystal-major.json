@@ -1,0 +1,21 @@
+{
+  "id": "item.potency-crystal-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potency Crystal (Major)",
+  "description": "A fluorite crystal that glows with a faint phosphorescence, affixed to a weapon. Activate (free action): for the rest of the turn the weapon acts as a +3 major striking weapon, giving a +3 item bonus to attack rolls and four weapon damage dice.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 130000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.crown-of-intellect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crown of Intellect",
+  "description": "A golden crown set with three bright gems. It grants a +3 item bonus to Recall Knowledge checks with any skill. Investing it raises your Intelligence modifier by 1, or to +4 if that is higher, which grants extra trained skills and languages as usual. Pick them the first time you invest it; every later investing of that same crown repeats those picks. Activate (1 action, concentrate; once per hour): you gain the effects of hypercognition.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn circlet"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.mentalists-staff-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mentalist's Staff (Greater)",
+  "description": "A polished wooden staff carved with a swirl like the folds of a brain. Holding it grants +2 circumstance to checks to identify mental magic. Keeps the lesser spells and adds paranoia (2nd); hypercognition, phantom pain (3rd). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 46000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

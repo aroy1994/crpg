@@ -1,0 +1,23 @@
+{
+  "id": "item.bestial-mutagen-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bestial Mutagen (Moderate)",
+  "description": "Mutagen. For 10 minutes your body turns hulking and beast-like. Benefit: unarmed attacks and Athletics checks gain a +2 item bonus, and you grow an agile claw attack (2d6 slashing) and a jaws attack (2d8 piercing) that striking runes can't boost. Drawback: a -2 penalty applies to Stealth, Acrobatics and Reflex saves.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

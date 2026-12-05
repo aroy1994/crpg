@@ -1,0 +1,21 @@
+{
+  "id": "item.collar-of-empathy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collar of Empathy",
+  "description": "A braided collar of contrasting leather strips, paired with a matching bracelet. You wear and invest the bracelet while your companion is collared. You then always sense each other's feelings and basic physical needs. Activate (1 action, concentrate): perceive through your companion's senses instead of your own, and you can Sustain this. You are unaware of your own surroundings while doing so. It helps when you are apart, and lets you catch sounds and scents only the animal notices.",
+  "traits": [
+    "trait.companion",
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 60000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn collar (companion) and worn bracelet (you)"
+}

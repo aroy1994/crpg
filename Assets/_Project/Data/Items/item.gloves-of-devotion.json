@@ -1,0 +1,22 @@
+{
+  "id": "item.gloves-of-devotion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gloves of Devotion",
+  "description": "White silk gloves with red hearts that glow faintly when you stand beside someone you feel strongly about. They lift your spirits for a +1 item bonus to Diplomacy. Activate (1 action, Manipulate; once per day, Bond): clasp the hands of a willing creature toward whom you have strong positive feelings, whatever their nature. For 10 minutes it gets 10 temporary Hit Points and a +1 status bonus on saves. If it feels likewise about you, you receive the same, and during that time, when you both succeed at a save against a negative emotion effect, both results become critical successes.",
+  "traits": [
+    "trait.emotion",
+    "trait.invested",
+    "trait.magical",
+    "trait.mental"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn gloves"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.elixir-of-gender-transformation-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elixir of Gender Transformation (Moderate)",
+  "description": "A bitter, clear tonic that gradually shifts the drinker's body and features toward the form they want. You take a dose once a month, and the full change comes over about a year.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 800,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

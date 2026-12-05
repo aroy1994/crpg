@@ -1,0 +1,22 @@
+{
+  "id": "item.exquisite-alloy-orb-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exquisite Alloy Orb (Standard-Grade)",
+  "description": "A solid metal orb whose surface flows with many metals. Activate (1 action): pick adamantine, cold iron, silver or dawnsilver, and the affixed weapon acts as that material for 1 minute in place of its usual one. Weapons above 15th level overpower it.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 40000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.eagle-eye-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eagle-Eye Elixir (Moderate)",
+  "description": "Drink to see fine details clearly for an hour. Perception checks get a +2 item bonus, or +3 when you hunt for secret doors and traps.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2700,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

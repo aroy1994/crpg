@@ -1,0 +1,21 @@
+{
+  "id": "item.time-shield-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Time Shield Potion",
+  "description": "A bitter purple potion that seems to blur as it moves. Drinking it (1 action) removes you from the flow of time for 2d4 rounds: you vanish from your space, cannot act, cannot be targeted and are immune to everything. Effect durations already on you pause. Afterward you reappear in your old space, or the closest free one, and those durations pick up where they stopped. If an effect was created in your area while you were gone, it hits you on return. The GM may also apply other changes in the meantime, such as a floor giving way.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 13,
+  "priceCopper": 60000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

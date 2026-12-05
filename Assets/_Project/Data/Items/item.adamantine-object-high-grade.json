@@ -1,0 +1,18 @@
+{
+  "id": "item.adamantine-object-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Object (High-Grade)",
+  "description": "A finished item of high-grade adamantine, the finest form of this black skymetal. As a thin item it has Hardness 13 and 52 HP (BT 26); as an ordinary item, Hardness 17 and 68 HP (BT 34); as a structure, Hardness 34 and 136 HP (BT 68).",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 16,
+  "priceCopper": 600000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

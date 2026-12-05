@@ -1,0 +1,21 @@
+{
+  "id": "item.dragon-turtle-scale-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Turtle Scale (Greater)",
+  "description": "A shimmering green scale, often hung from a golden chain or clasp. Activate (1 action): you get a swim Speed equal to your full land Speed for 1 minute.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 7500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

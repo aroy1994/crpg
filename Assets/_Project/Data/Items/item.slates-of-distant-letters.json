@@ -1,0 +1,19 @@
+{
+  "id": "item.slates-of-distant-letters",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slates of Distant Letters",
+  "description": "A matched pair of ornate-framed slates, each about a handspan across, that work only with each other. If one breaks, the other shatters into ordinary shards. The listed price covers both. Activate (2 actions, manipulate; once per hour): chalk up to 25 words on one slate and they also appear on its twin at any distance on the same plane. Wiping either clears both. The hourly limit applies to each slate separately.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 245000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.cloak-of-illusions-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Illusions (Greater)",
+  "description": "A cloak that blends into its surroundings. It gives a +2 item bonus to Stealth and lets you cast figment as an innate occult cantrip. Activate (2 actions, Manipulate; once per day): raise the hood to gain 4th-rank invisibility, which lasts its normal duration or until you lower the hood.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 175000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "item.alchemists-fire-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemist's Fire (Moderate)",
+  "description": "A mix of volatile liquids that ignite on contact with air. Activate (1 action): throw it as a bomb. Attack rolls with it get +1 (item bonus). Hit: 2d8 fire, then 2 fire each round, and 2 fire splash.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.fire",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

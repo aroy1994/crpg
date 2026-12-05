@@ -1,0 +1,21 @@
+{
+  "id": "item.earthglide-cloak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earthglide Cloak",
+  "description": "A heavy brown-and-gold cloak that hangs motionless in the wind, as if carved from stone. Activate (1 action, Manipulate; once per hour): Burrow through soil and rock up to your land Speed, leaving no tunnel or trace. Stopping inside solid stone expels you into the closest open space, dealing 1d6 bludgeoning damage per 5 feet of distance you are thrown.",
+  "traits": [
+    "trait.earth",
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 15,
+  "priceCopper": 650000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

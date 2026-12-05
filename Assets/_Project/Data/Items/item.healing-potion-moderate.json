@@ -1,0 +1,24 @@
+{
+  "id": "item.healing-potion-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healing Potion (Moderate)",
+  "description": "A vial of ruby-red liquid that tingles as wounds close. Drink it (1 action) to regain 3d8+10 Hit Points.",
+  "traits": [
+    "trait.consumable",
+    "trait.healing",
+    "trait.magical",
+    "trait.potion",
+    "trait.vitality"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 5000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1",
+  "healing": "3d8+10"
+}

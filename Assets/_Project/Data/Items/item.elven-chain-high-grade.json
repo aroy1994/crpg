@@ -1,0 +1,19 @@
+{
+  "id": "item.elven-chain-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elven Chain (High-Grade)",
+  "description": "A chain shirt of dawnsilver rings so fine and supple that it carries no check penalty and glitters in even dim light. Unlike ordinary chain shirts, even dawnsilver ones, it lacks the noisy trait, and it can be etched with runes like any dawnsilver chain shirt. High-grade dawnsilver.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 5200000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

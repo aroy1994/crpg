@@ -1,0 +1,19 @@
+{
+  "id": "item.dawnsilver-shield-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Shield (High-Grade)",
+  "description": "A shield of dawnsilver. It weighs 1 Bulk less than usual (light Bulk if it would be 1 Bulk; a light shield is unchanged), and a shield bash with it counts as a silver weapon. Hardness 8, HP 32, BT 16.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 880000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

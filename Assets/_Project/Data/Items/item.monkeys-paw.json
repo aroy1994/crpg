@@ -1,0 +1,22 @@
+{
+  "id": "item.monkeys-paw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monkey's Paw",
+  "description": "A dried, gnarled hand clenched in a fist. When you pick it up, it opens to show three withered fingers, and it grants you three wishes (with the result of a successful wish ritual), curling a finger after each. Until all three are used you cannot get rid of it: any attempt, even by a wish ritual, fails as it reappears among your belongings within 1d4 hours, even if stolen, and it works for no one else meanwhile. After the third wish it uses interplanar teleport to vanish to a random spot in the multiverse. Whenever it hears you say something that sounds like a wish, with or without the words 'I wish', it grants a twisted, horrifying version, producing any effect within the wish ritual's scope and possibly more at the GM's discretion.",
+  "traits": [
+    "trait.rare",
+    "trait.cursed",
+    "trait.magical",
+    "trait.misfortune"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 0,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "cursed",
+  "usage": "held in 1 hand"
+}

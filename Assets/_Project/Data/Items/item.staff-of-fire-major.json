@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-fire-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Fire (Major)",
+  "description": "A staff that looks like a length of blackened, burnt ashwood. You can Interact to touch its tip to a torch, tinder or other flammable thing and start a flame. Keeps the lesser spells and adds fire shield, fireball, wall of fire (4th); fireball, wall of fire (5th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 180000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

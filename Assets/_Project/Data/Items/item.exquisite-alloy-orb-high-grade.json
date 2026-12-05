@@ -1,0 +1,22 @@
+{
+  "id": "item.exquisite-alloy-orb-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exquisite Alloy Orb (High-Grade)",
+  "description": "A solid metal sphere whose surface swirls with several metals. Activate (1 action): choose adamantine, cold iron, silver or dawnsilver. For 1 minute the affixed weapon counts as that material, suppressing its normal one. It works on weapons of any level.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 18,
+  "priceCopper": 450000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

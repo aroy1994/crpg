@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-preserving",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Preserving)",
+  "description": "A red crystalline star that wraps you in a faint aura against lingering injuries. You gain resistance 3 to persistent damage, and at the end of any turn when the persistent damage can't beat that resistance, the condition ends. Resonant power: cast stabilize as a primal innate cantrip.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

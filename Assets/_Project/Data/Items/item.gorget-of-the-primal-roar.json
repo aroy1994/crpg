@@ -1,0 +1,20 @@
+{
+  "id": "item.gorget-of-the-primal-roar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gorget of the Primal Roar",
+  "description": "An engraved duskwood gorget that hums with ferocity and gives a +2 item bonus to Intimidation. Activate (1 action, Auditory, Concentrate, Emotion, Fear, Mental; once during each polymorph effect): requirement: you are in a non-humanoid form from a polymorph effect. You bellow and make one Intimidation check against the Will DC of every enemy within 30 feet. Critical success: frightened 2. Success: frightened 1. Failure: no effect.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 125000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn collar"
+}

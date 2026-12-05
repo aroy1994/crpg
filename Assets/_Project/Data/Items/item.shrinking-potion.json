@@ -1,0 +1,21 @@
+{
+  "id": "item.shrinking-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrinking Potion",
+  "description": "A potion that tastes of mushrooms. Drink it (1 action) to gain the effects of the shrink spell, making you and your gear smaller. After the spell's onset, you stay small for 10 minutes.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

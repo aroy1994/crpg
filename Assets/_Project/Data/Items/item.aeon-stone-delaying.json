@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-delaying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Delaying)",
+  "description": "A smooth pink stone orbiting your head. If the dying condition would kill you (normally at dying 4), the stone triggers by itself and leaves you one step short of death (normally dying 3), then permanently becomes a consumed aeon stone. This works only once per day, even if you carry several. Resonant power: once per day, innate divine casting of 1st-rank heal.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 35000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

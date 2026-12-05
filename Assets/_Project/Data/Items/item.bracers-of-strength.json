@@ -1,0 +1,21 @@
+{
+  "id": "item.bracers-of-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bracers of Strength",
+  "description": "Brass bracers etched with bears. Your Athletics gets a +3 item bonus, and a further +2 circumstance bonus when the Athletics check is for lifting a heavy object, Escaping, or Forcing Open. Investing them raises your Strength modifier by 1, or to +4 if that is higher. Activate (1 action, manipulate): attempt to Grapple a creature. On a success you crush it for bludgeoning damage equal to your Strength modifier. On a critical success the damage is double your Strength modifier, and the creature also suffocates while you keep it grabbed or restrained.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn bracers"
+}

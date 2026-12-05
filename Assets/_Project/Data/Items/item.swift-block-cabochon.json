@@ -1,0 +1,22 @@
+{
+  "id": "item.swift-block-cabochon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Block Cabochon",
+  "description": "A clear quartz cabochon set in the center of a shield. Activate (reaction): use Shield Block even if the shield isn't raised or you lack the reaction. The shield's Hardness is 5 higher against the triggering attack, and the shield stays raised afterward.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 7,
+  "priceCopper": 7000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "reaction"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item.orichalcum-ingot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orichalcum Ingot",
+  "description": "A bar of dull, coppery skymetal. Orichalcum is the rarest and most valuable skymetal, a dull coppery metal whose time-bending magic makes it tougher than its looks suggest. If an orichalcum item is damaged but not destroyed, it mends itself fully 24 hours later. Smiths use ingots to forge orichalcum gear.",
+  "traits": [
+    "trait.rare",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 17,
+  "priceCopper": 1000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

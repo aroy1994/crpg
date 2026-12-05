@@ -1,0 +1,21 @@
+{
+  "id": "item.cheetahs-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheetah's Elixir (Moderate)",
+  "description": "A stimulant that sets your leg muscles humming. Activate (1 action, Interact): drink it to gain a +10-foot status bonus to your Speed for 10 minutes.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

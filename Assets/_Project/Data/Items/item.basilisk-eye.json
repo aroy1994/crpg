@@ -1,0 +1,22 @@
+{
+  "id": "item.basilisk-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Basilisk Eye",
+  "description": "A slimy green stone that lights up each time the shield bearing it blocks a melee attack. Activate (free action) at that moment: the attacker makes a DC 25 Fortitude save and, on a failure, is slowed 1 for 1 minute while its body partly stiffens into stone.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman",
+    "trait.visual"
+  ],
+  "itemType": "consumable",
+  "level": 9,
+  "priceCopper": 15000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

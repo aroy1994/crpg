@@ -1,0 +1,22 @@
+{
+  "id": "item.salve-of-antiparalysis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Salve of Antiparalysis",
+  "description": "A filmy salve. Activate (1 action): apply it to a creature to try to counteract magical paralysis on it (counteract rank 3rd, counteract modifier +22).",
+  "traits": [
+    "trait.consumable",
+    "trait.healing",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 4000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

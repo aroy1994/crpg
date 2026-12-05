@@ -1,0 +1,20 @@
+{
+  "id": "item.everlight-crystal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Everlight Crystal",
+  "description": "A stone or gem that gives off steady magical bright light in a 20-foot radius, with dim light for 20 feet beyond. The glow needs no air, makes no heat, and cannot be put out, though you can cover the crystal.",
+  "traits": [
+    "trait.light",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 1,
+  "priceCopper": 1500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

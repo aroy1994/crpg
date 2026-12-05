@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-swimming",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Swimming",
+  "description": "A gritty potion with a briny flavor. Drinking it (1 action) grants a swim Speed matching your land Speed, lasting 10 minutes.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 6,
+  "priceCopper": 5000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

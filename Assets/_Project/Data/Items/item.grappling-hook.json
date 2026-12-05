@@ -1,0 +1,15 @@
+{
+  "id": "item.grappling-hook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grappling Hook",
+  "description": "A hook thrown with a rope attached, to ease a climb. Anchoring it is a secret ranged attack roll using simple weapon proficiency against a DC based on the target, typically 20 or higher. Success means a firm hold; a critical failure looks secure but drops you when you are partway up.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

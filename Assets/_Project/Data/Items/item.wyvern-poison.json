@@ -1,0 +1,22 @@
+{
+  "id": "item.wyvern-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wyvern Poison",
+  "description": "Venom from a wyvern's sting, harvested, distilled, and preserved into a direct and effective poison. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 26. It runs at most 6 rounds. Stage 1 lasts 1 round with 3d6 poison damage. Stage 2 lasts 1 round with 3d8 poison damage. Stage 3 lasts 1 round with 3d10 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 8000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

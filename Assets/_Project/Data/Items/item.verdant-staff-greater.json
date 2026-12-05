@@ -1,0 +1,20 @@
+{
+  "id": "item.verdant-staff-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Verdant Staff (Greater)",
+  "description": "An oak branch that sprouts leaves in spring, turns them colors in autumn and drops them in winter. Holding it grants +2 circumstance to checks to identify plants and fungi. Keeps the lesser spells and adds wall of thorns, speak with plants (3rd); oaken resilience, speak with plants (4th); plant form, wall of thorns (5th). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 175000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

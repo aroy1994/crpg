@@ -1,0 +1,20 @@
+{
+  "id": "item.dragonslayers-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragonslayer's Shield",
+  "description": "A steel shield (HP 32, BT 16, Hardness 8) faced with hide taken from one particular dragon, so no two look alike. While raised, its circumstance bonus covers both AC and Reflex saves against area effects. While you hold it, a +2 circumstance bonus also applies to your Will saves versus a dragon's frightful presence. The shield has resistance 10 to the damage type of that dragon's breath, applied after Hardness. When you Shield Block such damage, the shield therefore takes 18 less, and you can Shield Block effects of that type.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 67000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

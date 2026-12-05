@@ -1,0 +1,20 @@
+{
+  "id": "item.shadow-signet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow Signet",
+  "description": "An obsidian ring that routes your spells partly through the Netherworld so they hit the target's body directly. Activate (free action, concentrate, spellshape): when you next Cast a Spell that calls for a spell attack roll against AC, choose Fortitude DC or Reflex DC and roll against that instead. With multiple targets, the one choice applies to all.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 100000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

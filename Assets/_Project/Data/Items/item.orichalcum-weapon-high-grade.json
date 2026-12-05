@@ -1,0 +1,19 @@
+{
+  "id": "item.orichalcum-weapon-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orichalcum Weapon (High-Grade)",
+  "description": "A high-grade orichalcum weapon that can carry four property runes instead of the usual three. Orichalcum's time-bending nature halves the cost of etching the quickstrike rune onto it. Moving that rune to a weapon of another material first requires paying the other half, then the normal transfer cost.",
+  "traits": [
+    "trait.rare"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2250000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

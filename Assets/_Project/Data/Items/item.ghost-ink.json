@@ -1,0 +1,19 @@
+{
+  "id": "item.ghost-ink",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Ink",
+  "description": "A pale-blue ink that dries to total transparency 1 minute after you apply it. Heat, like a torch flame, makes it glow red until the heat is gone. Its crafter can tune it to react to sunlight, starlight, magical light or alchemical heatless light such as a glow rod. While dark, someone closely studying the surface can detect it with a DC 25 Perception check; a critical success lets them read it using Society to Decipher Writing. A vial writes about one page.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

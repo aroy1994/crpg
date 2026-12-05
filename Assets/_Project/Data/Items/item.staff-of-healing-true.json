@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-healing-true",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Healing (True)",
+  "description": "A white wooden staff capped at both ends by golden crosses set with red cabochons. Whenever you cast heal, from your own spell slots or from this staff's charges, the Hit Points restored gain a +4 item bonus. Activate (Cast a Spell): spend charges to cast the lesser staves' spells, plus clear mind, field of life, heal (6th) and heal, regenerate (7th).",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 920000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

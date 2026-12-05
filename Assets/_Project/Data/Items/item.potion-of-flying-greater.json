@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-flying-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Flying (Greater)",
+  "description": "A bubbling, fizzy potion. Drink it and you can fly at 40 feet per move for a full hour.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.bracers-of-missile-deflection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bracers of Missile Deflection",
+  "description": "Bracers of hardy dawnsilver plate, bright as summer sun. Activate (reaction, manipulate; once per day): trigger when a ranged weapon attack hits you but isn't a critical hit, provided you know it's coming and aren't off-guard. The bracers turn the missile aside, giving you a +2 circumstance bonus to AC against it; if that turns the hit into a miss, it misses.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn bracers"
+}

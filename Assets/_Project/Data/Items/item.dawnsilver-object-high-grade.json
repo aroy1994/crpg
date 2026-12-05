@@ -1,0 +1,18 @@
+{
+  "id": "item.dawnsilver-object-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Object (High-Grade)",
+  "description": "A finished item of high-grade dawnsilver. Silver-like in effect against creatures weak to silver, and lighter than steel (Bulk reduced by 1, to light if it was 1). Thin items have Hardness 8 and 32 HP (BT 16); ordinary items, Hardness 12 and 48 HP (BT 24); structures, Hardness 24 and 96 HP (BT 48). Price is based on the normal Bulk.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 16,
+  "priceCopper": 600000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

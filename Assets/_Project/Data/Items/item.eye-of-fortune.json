@@ -1,0 +1,20 @@
+{
+  "id": "item.eye-of-fortune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eye of Fortune",
+  "description": "A magical eye patch bearing a jeweled eye on its front, which lets you see through it as if it were transparent. Activate (free action, Concentrate, Fortune): trigger: you are about to make the flat check for attacking a concealed or hidden target. Roll it twice and keep the higher result.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 13,
+  "priceCopper": 270000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

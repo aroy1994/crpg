@@ -1,0 +1,20 @@
+{
+  "id": "item.lifting-belt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lifting Belt",
+  "description": "A wide leather belt that gives a +1 item bonus to Athletics and lets you carry more. You become encumbered at Bulk 6 + your Strength modifier and can carry at most 11 + your Strength modifier. Activate (2 actions, Manipulate): with both hands, heft an object of 8 Bulk or less as if weightless until the end of your next turn. If it is locked or held in place, you may use Athletics to Force it Open as part of the activation. It keeps its full weight and Bulk for every other purpose.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 8000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn belt"
+}

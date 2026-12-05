@@ -1,0 +1,15 @@
+{
+  "id": "item.spyglass-fine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spyglass (Fine)",
+  "description": "A well-ground spyglass with clearer lenses. Like an ordinary one it magnifies distance eightfold, and it also grants a +1 item bonus to Perception checks made to pick out details far away.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 4,
+  "priceCopper": 8000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

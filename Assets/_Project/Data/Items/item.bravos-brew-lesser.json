@@ -1,0 +1,22 @@
+{
+  "id": "item.bravos-brew-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bravo's Brew (Lesser)",
+  "description": "A flask of frothy ale that stiffens your nerve. Activate (1 action, Interact): drink it to gain, for 1 hour, a +1 item bonus to Will saves, or +2 against fear.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mental"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 700,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

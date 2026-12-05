@@ -1,0 +1,18 @@
+{
+  "id": "item.duskwood-branch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwood Branch",
+  "description": "A branch of duskwood, a near-black, violet-tinged timber that weighs very little. Raw material for crafting; finished items have Bulk reduced by 1 (to light if it was 1).",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

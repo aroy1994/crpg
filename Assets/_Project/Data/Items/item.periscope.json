@@ -1,0 +1,14 @@
+{
+  "id": "item.periscope",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Periscope",
+  "description": "A 2-foot tube with a slanted mirror in each end, so you can peer around obstacles while staying behind cover. It cannot be used to target creatures around a corner, as it gives no true line of effect.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 2500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2
+}

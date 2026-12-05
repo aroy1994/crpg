@@ -1,0 +1,23 @@
+{
+  "id": "item.dread-blindfold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dread Blindfold",
+  "description": "A ragged strip of black linen that grants darkvision and +3 (item bonus) on Intimidation once tied over your eyes. You can see through it, but only by darkvision. Each creature that first sees you on a given day becomes frightened 1 unless it passes a DC 37 Will save (emotion, fear, mental); allies become immune after a week. Activate (free action, Concentrate; once per minute, Visions of Terror): trigger: your Strike damages a creature. The target suffers a DC 37 vision of death effect, then is immune for 24 hours.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.invested",
+    "trait.magical",
+    "trait.mental"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

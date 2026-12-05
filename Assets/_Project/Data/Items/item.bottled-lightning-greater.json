@@ -1,0 +1,23 @@
+{
+  "id": "item.bottled-lightning-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bottled Lightning (Greater)",
+  "description": "A glass flask of reagents that flash into a crackling electrical burst once air reaches them. Activate (1 action, Strike): throw it with a +2 item bonus to the attack roll. It deals 3d6 electricity damage plus 3 electricity splash damage, and a hit leaves the target off-guard, lasting to the beginning of your following turn.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.electricity",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

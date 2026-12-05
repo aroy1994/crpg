@@ -1,0 +1,21 @@
+{
+  "id": "item.cloak-of-swiftness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Swiftness",
+  "description": "A thin cloak so light it seems woven from wind. It grants a +3 item bonus to Acrobatics checks, and investing it raises your Dexterity modifier by 1, or to +4 if that is higher. Activate (1 action, manipulate; once per day): wrap yourself in the wind, gaining a 30-foot fly Speed for 1 hour. You also turn translucent, so you are concealed for that time.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn cloak"
+}

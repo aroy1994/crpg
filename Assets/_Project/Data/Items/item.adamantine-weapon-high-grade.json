@@ -1,0 +1,19 @@
+{
+  "id": "item.adamantine-weapon-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Weapon (High-Grade)",
+  "description": "A glossy black weapon of high-grade adamantine. When it strikes an object, it treats that object's Hardness as half its value, unless the object's Hardness is higher than the weapon's own.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1350000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

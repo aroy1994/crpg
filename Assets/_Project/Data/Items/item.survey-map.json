@@ -1,0 +1,17 @@
+{
+  "id": "item.survey-map",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Survey Map",
+  "description": "An uncommon, finely detailed map of one location. When your Survival checks, or Recall Knowledge skill checks, concern the mapped place, you gain a +1 item bonus.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

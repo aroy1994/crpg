@@ -1,0 +1,22 @@
+{
+  "id": "item.mindfog-mist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mindfog Mist",
+  "description": "A vapor that quickly and heavily clouds the mind, often turned against spellcasters. Activate (1 action, Interact) to release it near a victim. Fortitude DC 35. It takes 1 round to start and runs at most 6 rounds. Stage 1 lasts 1 round with stupefied 2. Stage 2 lasts 1 round with confused and stupefied 3. Stage 3 lasts 1 round with confused and stupefied 4.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.inhaled",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 100000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "1"
+}

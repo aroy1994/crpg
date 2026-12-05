@@ -1,0 +1,20 @@
+{
+  "id": "item.oil-of-mending",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Mending",
+  "description": "Countless translucent threads swirl in this vial. Applied to an item, it casts a 2nd-rank mending spell on it, repairing the damage.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 900,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "item.wheelchair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wheelchair",
+  "description": "A sturdy everyday chair on wheels, built in sizes to fit any body. It suits ordinary life rather than strenuous adventuring.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "usage": "see text"
+}

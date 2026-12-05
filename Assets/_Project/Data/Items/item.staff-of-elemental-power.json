@@ -1,0 +1,20 @@
+{
+  "id": "item.staff-of-elemental-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff of Elemental Power",
+  "description": "A staff that tapers at the base and twists into a gem-studded head. Holding it grants +2 circumstance to checks to identify elemental creatures. Spells: frostbite (cantrip); breathe fire, pummeling rubble, thunderstrike (1st); blazing bolt, resist energy (2nd). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 23000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

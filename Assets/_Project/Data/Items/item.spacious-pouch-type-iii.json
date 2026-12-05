@@ -1,0 +1,20 @@
+{
+  "id": "item.spacious-pouch-type-iii",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spacious Pouch (Type III)",
+  "description": "A cloth bag with silk panels or fancy embroidery that opens into a larger magical space. Its contents add no Bulk to the pouch, and you Interact with it like a normal sack, though items must fit through the opening. Type III holds 100 Bulk. If overloaded or broken, it ruptures and the contents are lost forever; turned inside out, it spills its contents unharmed but must be set right before reuse. A living creature inside has 10 minutes of air and can Escape at DC 13. Stored items give no benefit and cannot be detected by magic that only reaches the same plane.",
+  "traits": [
+    "trait.extradimensional",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 120000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

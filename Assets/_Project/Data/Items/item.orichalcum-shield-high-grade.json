@@ -1,0 +1,19 @@
+{
+  "id": "item.orichalcum-shield-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orichalcum Shield (High-Grade)",
+  "description": "A shield of orichalcum, whose time-bending nature helps it stay whole: once per day, when it would be destroyed, it survives with a single Hit Point and becomes broken. Hardness 16, HP 64, BT 32.",
+  "traits": [
+    "trait.rare"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1320000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "varies by shield"
+}

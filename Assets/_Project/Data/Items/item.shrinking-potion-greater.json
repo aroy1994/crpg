@@ -1,0 +1,21 @@
+{
+  "id": "item.shrinking-potion-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrinking Potion (Greater)",
+  "description": "A stronger shrinking brew. Drinking it (1 action) shrinks you and your gear at once, with no onset delay, as a 4th-rank shrink spell lasting 1 hour. While small, your Stealth checks also gain a +2 item bonus.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 8,
+  "priceCopper": 9000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

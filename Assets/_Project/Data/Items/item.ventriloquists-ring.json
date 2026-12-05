@@ -1,0 +1,20 @@
+{
+  "id": "item.ventriloquists-ring",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ventriloquist's Ring",
+  "description": "A copper ring engraved with tiny songbirds. Your Deception checks gain +1 (item bonus). Activate (Throw Voice, 2 actions, manipulate; once per day): twist the ring to throw your voice, as the ventriloquism spell with DC 19.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

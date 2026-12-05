@@ -1,0 +1,22 @@
+{
+  "id": "item.bravos-brew-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bravo's Brew (Moderate)",
+  "description": "A flask of frothy ale that stiffens your nerve. Activate (1 action, Interact): drink it to gain, for 1 hour, a +2 item bonus to Will saves, or +3 against fear.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mental"
+  ],
+  "itemType": "consumable",
+  "level": 10,
+  "priceCopper": 15000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

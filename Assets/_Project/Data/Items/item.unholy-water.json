@@ -1,0 +1,22 @@
+{
+  "id": "item.unholy-water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unholy Water",
+  "description": "A vial of water steeped in a malicious saint's spite. Activate (1 action): throw it as a Strike, as a simple thrown weapon with a 20-foot range increment. Damage is 1d6 spirit plus 1 spirit splash, and only creatures with the holy trait can be hurt by it.",
+  "traits": [
+    "trait.consumable",
+    "trait.divine",
+    "trait.splash",
+    "trait.unholy"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other",
+  "activation": "1"
+}

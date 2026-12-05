@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-object-low-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Object (Low-Grade)",
+  "description": "A finished item of low-grade cold iron, pure iron worked cold. As a thin item it has Hardness 5 and 20 HP (BT 10); as an ordinary item, Hardness 9 and 36 HP (BT 18); as a structure, Hardness 18 and 72 HP (BT 36).",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 2000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

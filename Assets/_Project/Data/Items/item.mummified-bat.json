@@ -1,0 +1,21 @@
+{
+  "id": "item.mummified-bat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mummified Bat",
+  "description": "A tiny bat, treated with magic and wrapped in papyrus, bound to a weapon. Activate (1 action): for 1 minute the weapon senses vibrations and sharpens your awareness. You need no flat check to target concealed creatures, and hidden creatures need only a DC 5 flat check. You aren't off-guard to creatures hidden from you, unless something else makes you so. Any undetected creature adjacent to you, of your level or below, counts merely as hidden. With Blind-Fight, you also gain 30-foot imprecise echolocation for the minute, turning creatures you can't see from undetected to hidden.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 10,
+  "priceCopper": 17500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "1"
+}

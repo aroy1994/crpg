@@ -1,0 +1,17 @@
+{
+  "id": "item.spined-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spined Shield",
+  "description": "A steel shield (HP 24, BT 12, Hardness 6) bristling with five jagged spines that act as +1 striking shield spikes. When you Shield Block, the spines take the damage first: after Hardness, a spine breaks off for every 6 points, each absorbing 6, and the shield takes any remainder. Once the spines are used up, damage goes straight to the shield. Once all are gone, you can't attack with them until they regrow the next day. Activate (1 action, Interact): fire one spine at a target. It uses the spikes' statistics but is a martial ranged weapon with a 120-foot range increment.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 36000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

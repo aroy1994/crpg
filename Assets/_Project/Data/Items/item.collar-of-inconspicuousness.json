@@ -1,0 +1,21 @@
+{
+  "id": "item.collar-of-inconspicuousness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collar of Inconspicuousness",
+  "description": "A worn, nearly threadbare leather collar that hides real magic. Your companion must wear and invest it. Activate (1 action, concentrate): touch the companion to turn it into a harmless Tiny version of its kind or a similar animal, such as a house cat for a tiger or a puppy for a wolf. The effect is pest form at 2nd rank, or 4th rank for a flying companion. It lasts until you Dismiss it.",
+  "traits": [
+    "trait.companion",
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 47500,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn collar"
+}

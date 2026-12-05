@@ -1,0 +1,22 @@
+{
+  "id": "item.black-adder-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Adder Venom",
+  "description": "Venom milked from a dark viper, a plain and dependable way to improve a blade. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 18. It runs at most 3 rounds. Stage 1 lasts 1 round with 1d4 poison damage. Stage 2 lasts 1 round with 1d6 poison damage. Stage 3 lasts 1 round with 1d8 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 2,
+  "priceCopper": 600,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

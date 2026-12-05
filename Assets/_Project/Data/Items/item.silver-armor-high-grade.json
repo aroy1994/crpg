@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-armor-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Armor (High-Grade)",
+  "description": "Silver armor. Creatures with a silver weakness suffer sickened 1 if they roll a critical failure on an unarmed attack against you, and also whenever they themselves put on silver armor. High-grade metal.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2000000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

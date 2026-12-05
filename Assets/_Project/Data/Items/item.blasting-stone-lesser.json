@@ -1,0 +1,23 @@
+{
+  "id": "item.blasting-stone-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blasting Stone (Lesser)",
+  "description": "A pebble that bursts with a deafening bang when it strikes a creature or hard surface. Activate (1 action): throw it as a bomb. Impact: 1d4 sonic, with 1 sonic splash. Anyone within 10 feet of the blast is deafened until the end of their next turn unless they pass a DC 17 Fortitude save.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.sonic",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

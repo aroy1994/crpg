@@ -1,0 +1,23 @@
+{
+  "id": "item.ghost-charge-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Charge (Lesser)",
+  "description": "A spring-loaded metal canister of salts and reagents that eat away at the undead, and it bursts even against spirit-stuff, so it works on incorporeal foes. Activate (1 action, Strike): throw it for 1d8 vitality damage, with 1 vitality splash; as with all vitality damage, only undead and creatures with void healing are hurt. The primary target is enfeebled 1 until your next turn begins.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.splash",
+    "trait.vitality"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.oil-of-animation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Animation",
+  "description": "A bronze-hued oil. Activate (1 action): rub it into a melee weapon and the weapon gains the animated rune's benefits. It ends the first time the weapon fails its flat check and drops.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 33000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

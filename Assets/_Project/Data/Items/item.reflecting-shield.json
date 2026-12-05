@@ -1,0 +1,20 @@
+{
+  "id": "item.reflecting-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflecting Shield",
+  "description": "A high-grade silver buckler (HP 24, BT 12, Hardness 6) polished to a mirror finish. It works as a spellguard shield and can also turn spells back. Activate (reaction, concentrate; once per day): trigger, a spell targets you while the shield is raised. The shield tries to counteract it with a 9th-rank counteract rank and a +30 counteract modifier. If it succeeds, the spell is sent back at its caster.",
+  "traits": [
+    "trait.uncommon",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 1800000,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

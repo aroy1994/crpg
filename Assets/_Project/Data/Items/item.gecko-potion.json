@@ -1,0 +1,21 @@
+{
+  "id": "item.gecko-potion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gecko Potion",
+  "description": "A tawny, tacky liquid speckled with sand. After you drink it, your fingertips grow countless tiny gripping bristles for 5 minutes. You get a +1 item bonus to Climb checks, to Palm an Object checks, and to your Reflex DC against attempts to Disarm you.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

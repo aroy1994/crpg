@@ -1,0 +1,21 @@
+{
+  "id": "item.dazing-coil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dazing Coil",
+  "description": "A knot of copper wire that twists into a fresh pattern whenever the weapon deals damage. Activate (free action) after dealing damage: the target makes a DC 31 Will save. On a failure it is stunned 1, and on a critical failure stunned 2.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.talisman"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 90000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "talisman",
+  "activation": "free"
+}

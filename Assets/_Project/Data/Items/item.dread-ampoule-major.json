@@ -1,0 +1,26 @@
+{
+  "id": "item.dread-ampoule-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dread Ampoule (Major)",
+  "description": "A flask of murky violet vapor that scrambles the mind of whoever breathes it. Activate (1 action, Strike): throw it with a +3 item bonus to the attack roll. It deals 4d6 mental damage plus 4 mental splash damage. A hit leaves the target frightened 1 (frightened 2 if you crit).",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.poison",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

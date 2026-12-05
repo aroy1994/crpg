@@ -1,0 +1,23 @@
+{
+  "id": "item.magic-armor-3-major-resilient",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Armor (+3 Major Resilient)",
+  "description": "Armor etched with fundamental runes; the listed price covers any armor type, from leather to full plate, made of ordinary materials. Two runes are etched in it: +3 armor potency (AC item bonus up by 3) and major resilient (+3 item bonus on saves).",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 20,
+  "priceCopper": 7000000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "armor",
+  "usage": "worn armor",
+  "runes": [
+    "item.armor-potency-rune-3",
+    "item.resilient-rune-major"
+  ]
+}

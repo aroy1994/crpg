@@ -1,0 +1,22 @@
+{
+  "id": "item.magic-armor-1",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Armor (+1)",
+  "description": "Armor etched with fundamental runes; the listed price covers any armor type, from leather to full plate, made of ordinary materials. It carries a +1 armor potency rune, raising its item bonus to AC by 1.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 16000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "armor",
+  "usage": "worn armor",
+  "runes": [
+    "item.armor-potency-rune-1"
+  ]
+}

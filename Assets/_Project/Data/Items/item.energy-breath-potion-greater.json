@@ -1,0 +1,21 @@
+{
+  "id": "item.energy-breath-potion-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Breath Potion (Greater)",
+  "description": "A potion distilled from the power of dangerous spells, carrying one energy type (acid, cold, electricity, fire, or sonic) and the matching trait. Drink it (1 action) to gain the Energy Breath action for 1 hour. Energy Breath (1 action): creatures in the area take 10d6 damage of the potion's type, with a basic save at DC 37. Acid and electricity fill a 30-foot line with a Reflex save, cold and fire a 15-foot cone with a Reflex save, and sonic a 15-foot cone with a Fortitude save. After using it, you cannot do so again for 1d4 rounds.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 300000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

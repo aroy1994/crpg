@@ -1,0 +1,20 @@
+{
+  "id": "item.serpent-dagger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Serpent Dagger",
+  "description": "A +1 striking dagger with a greenish serrated blade and a hilt carved as a striking snake's head. When you critically succeed on an attack roll with it, the target becomes sickened 1 (a poison effect) unless it passes a DC 19 Fortitude save. Activate (free action, Interact; once per day): trigger, the dagger damages a creature. You dose it with dagger venom, a poison with DC 21 Fortitude, a maximum duration of 4 rounds, and a first stage of 1d8 poison damage and enfeebled 1.",
+  "traits": [
+    "trait.magical",
+    "trait.poison"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 15000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.symbol-of-conflict-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Symbol of Conflict (Major)",
+  "description": "A tarnished necklace attunable only by someone holy or unholy, becoming your saint's symbol or a personal emblem. Religion checks get +3 (item), and your saves versus holy or unholy effects get +1 (circumstance). Activate (Presence, 2 actions, concentrate, manipulate; once per day): cast 6th-rank bane, bless, divine wrath, or cleanse affliction, plus 6th-rank summon celestial if you are holy or summon fiend if you are unholy. DC 38, counteract modifier +28.",
+  "traits": [
+    "trait.uncommon",
+    "trait.divine",
+    "trait.invested"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 1900000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

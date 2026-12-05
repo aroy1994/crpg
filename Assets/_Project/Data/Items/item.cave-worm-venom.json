@@ -1,0 +1,22 @@
+{
+  "id": "item.cave-worm-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cave Worm Venom",
+  "description": "Venom taken from enormous burrowing worms that leaves a victim sapped of strength. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 32. It runs at most 6 rounds. Stage 1 lasts 1 round with 5d6 poison damage and enfeebled 2. Stage 2 lasts 1 round with 6d6 poison damage and enfeebled 2. Stage 3 lasts 1 round with 8d6 poison damage and enfeebled 2.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 50000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

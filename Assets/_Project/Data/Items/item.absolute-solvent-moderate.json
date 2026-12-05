@@ -1,0 +1,19 @@
+{
+  "id": "item.absolute-solvent-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Absolute Solvent (Moderate)",
+  "description": "A strong solvent made to dissolve everlasting adhesive, and it does so automatically. Against other adhesives, such as glue bombs, it attempts to counteract them. Activate (1 action, Interact): this grade counteracts at 6th rank with a counteract modifier of +19.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 12,
+  "priceCopper": 32500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

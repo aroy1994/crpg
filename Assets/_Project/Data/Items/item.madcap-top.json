@@ -1,0 +1,20 @@
+{
+  "id": "item.madcap-top",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Madcap Top",
+  "description": "A twenty-sided top painted in clashing colors that lands on a random side and does something strange. Activate (2 actions, concentrate, manipulate): choose a creature within 60 feet and roll a d20 for the result. Spells it casts use your choices but must target or center on your chosen creature, with range extended to 60 feet if shorter, save DC 27 and spell attack +17. You get no defense against spells it casts on you. It cannot be activated again for 1d4 hours. Results range from harmful to you (stunned then confused, shrink, being flung into the air) through harmless pranks (candy statue, wine fountain, a copper piece thrown at you, dye, an item growing legs) to useful effects (slow, confusion, laughing fit, banishment, toxic cloud, invisibility, swapping places, a +1 status bonus song for allies) and another spin that sends the target spinning too.",
+  "traits": [
+    "trait.rare",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 8,
+  "priceCopper": 45900,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

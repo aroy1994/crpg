@@ -1,0 +1,20 @@
+{
+  "id": "item.trackers-goggles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tracker's Goggles",
+  "description": "Goggles with forest-green lenses held in rough leather and twine. Your Survival checks to Track or Sense Direction get +1. After failing to Track, you may try again after 30 minutes instead of an hour.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

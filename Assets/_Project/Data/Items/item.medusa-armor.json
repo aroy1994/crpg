@@ -1,0 +1,22 @@
+{
+  "id": "item.medusa-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medusa Armor",
+  "description": "A cursed +2 adamantine scale mail that seems to carry a fortification rune but gives none of its benefits. Whenever you are critically hit, you become petrified for 1 round after taking the damage. After the curse first triggers, the armor becomes stuck to you.",
+  "traits": [
+    "trait.rare",
+    "trait.cursed",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 14,
+  "priceCopper": 0,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "cursed",
+  "usage": "worn armor"
+}

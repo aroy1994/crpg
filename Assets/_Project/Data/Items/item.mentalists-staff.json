@@ -1,0 +1,20 @@
+{
+  "id": "item.mentalists-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mentalist's Staff",
+  "description": "A polished wooden staff carved with a swirl like the folds of a brain. Holding it grants +2 circumstance to checks to identify mental magic. Spells: daze (cantrip); mindlink, phantom pain (1st). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 9000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

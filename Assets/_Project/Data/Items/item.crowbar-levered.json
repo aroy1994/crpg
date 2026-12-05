@@ -1,0 +1,15 @@
+{
+  "id": "item.crowbar-levered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crowbar (Levered)",
+  "description": "A crowbar with a better head and fulcrum, granting a +1 item bonus on Athletics checks when you Force Open anything that can be pried.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 2000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

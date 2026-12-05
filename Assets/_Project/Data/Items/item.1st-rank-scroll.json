@@ -1,0 +1,21 @@
+{
+  "id": "item.1st-rank-scroll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "1st-rank Scroll",
+  "description": "A sheet of parchment inscribed with one 1st-rank spell. Activate it by casting the spell from the scroll; the writing is used up once cast.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.scroll"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "scroll",
+  "spellRank": 1
+}

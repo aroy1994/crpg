@@ -1,0 +1,20 @@
+{
+  "id": "item.eyes-of-the-cat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eyes of the Cat",
+  "description": "Amber crystal lenses that fit over your eyes. They grant low-light vision, plus +2 (item bonus) on sight-based Perception checks.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 70000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.3rd-rank-scroll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "3rd-rank Scroll",
+  "description": "A sheet of parchment inscribed with one 3rd-rank spell. Activate it by casting the spell from the scroll; the writing is used up once cast.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.scroll"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 3000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "scroll",
+  "spellRank": 3
+}

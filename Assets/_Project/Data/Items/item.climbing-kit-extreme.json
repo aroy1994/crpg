@@ -1,0 +1,15 @@
+{
+  "id": "item.climbing-kit-extreme",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Climbing Kit (Extreme)",
+  "description": "A premium climbing satchel of rope, pulleys, pitons, a hammer, a grapnel and crampons. Using it adds +1 as an item bonus on Athletics checks to Climb. Secured to the wall, you move at half speed (minimum 5 feet) but get a DC 5 flat check to catch yourself when you critically fail. One climber per kit; worn, it is accessible during a Climb action.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 3,
+  "priceCopper": 4000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "item.oil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil",
+  "description": "A pint of oil that fuels lanterns. You can also set it alight and hurl it: spend an Interact action to prepare it, then throw it as a ranged attack. On a hit it splashes the creature or a single 5-foot square. It must pass a DC 10 flat check to ignite, and if it does the target takes 1d6 fire damage.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true
+}

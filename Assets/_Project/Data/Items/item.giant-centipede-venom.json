@@ -1,0 +1,22 @@
+{
+  "id": "item.giant-centipede-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Centipede Venom",
+  "description": "Venom that stiffens the muscles and brings on bone-deep tiredness. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 17. It runs at most 6 rounds. Stage 1 lasts 1 round with 1d4 poison damage. Stage 2 lasts 1 round with 1d4 poison damage and fatigued. Stage 3 lasts 1 round with 1d4 poison damage, clumsy 1, and fatigued.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

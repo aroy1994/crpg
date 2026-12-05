@@ -1,0 +1,22 @@
+{
+  "id": "item.salve-of-antiparalysis-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Salve of Antiparalysis (Greater)",
+  "description": "A filmy salve. Activate (1 action): apply it to a creature to try to counteract paralysis on it (counteract rank 6th, counteract modifier +31). It also returns a petrified creature to normal.",
+  "traits": [
+    "trait.consumable",
+    "trait.healing",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

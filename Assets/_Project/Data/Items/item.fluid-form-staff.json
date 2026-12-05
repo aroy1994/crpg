@@ -1,0 +1,20 @@
+{
+  "id": "item.fluid-form-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fluid Form Staff",
+  "description": "A metal staff topped with a glass orb of fine sand. Holding it grants +2 circumstance to Perception checks made to identify morph and polymorph magic. Spells: pest form (1st); animal form, enlarge, shrink (2nd). Activate (Cast a Spell): spend charges from the staff to cast one of the spells it holds.",
+  "traits": [
+    "trait.magical",
+    "trait.staff"
+  ],
+  "itemType": "magicItem",
+  "level": 6,
+  "priceCopper": 23000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "category": "staff",
+  "usage": "held in 1 hand"
+}

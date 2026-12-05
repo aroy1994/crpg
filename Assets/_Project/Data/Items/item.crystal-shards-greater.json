@@ -1,0 +1,23 @@
+{
+  "id": "item.crystal-shards-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crystal Shards (Greater)",
+  "description": "A flask of pressurized reddish gas speckled with crystal dust that hardens into flying splinters when it bursts. Activate (1 action, Strike): throw it with a +2 item bonus to the attack roll. It deals 3d4 piercing damage, with 5 piercing splash. On a hit, the target also takes 1 persistent bleed damage and a 5-foot penalty to its Speed for as long as that bleeding lasts. The target can use an Interact action to pull the splinters out, which lowers the DC to stop the bleeding.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.earth",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 35000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

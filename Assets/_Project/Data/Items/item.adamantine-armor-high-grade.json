@@ -1,0 +1,19 @@
+{
+  "id": "item.adamantine-armor-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adamantine Armor (High-Grade)",
+  "description": "Armor forged from high-grade adamantine, a lustrous black metal of exceptional toughness. Only the purest ore goes into a suit of this quality.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "itemType": "magicItem",
+  "level": 19,
+  "priceCopper": 3200000,
+  "bulk": "-",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "armor",
+  "usage": "worn armor"
+}

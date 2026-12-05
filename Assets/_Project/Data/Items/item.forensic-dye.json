@@ -1,0 +1,19 @@
+{
+  "id": "item.forensic-dye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forensic Dye",
+  "description": "A vial of colorless liquid. Activate (1 action, Interact) by mixing in a sample of some substance, such as blood or mud. It flashes murky reddish-brown, then clears, and stays potent 10 minutes. During that time, spend 1 minute brushing it over one object of up to 1 Bulk or a single 5-foot square of ground. It glows bright blue where it meets an exact match for your sample and stays clear elsewhere.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 1 hand"
+}

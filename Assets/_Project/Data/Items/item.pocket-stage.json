@@ -1,0 +1,18 @@
+{
+  "id": "item.pocket-stage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pocket Stage",
+  "description": "A tiny theater model with a pocket of miniature scenery and costumed paper figures. Activate (1 minute, concentrate, manipulate): put it down, choose the scenery and up to six figures, and tap out a rhythm. It swells into a modest stage, 20 feet wide by 15 feet deep, framed by an arch and side curtains, decorated as you chose and populated by costumed mannequins. It has the structure trait. The scenery is illusion and fades if carried over 20 feet away. Costumes are real, but beyond that range their illusory trim disappears, leaving plain white smocks.",
+  "traits": [
+    "trait.magical",
+    "trait.structure"
+  ],
+  "itemType": "gear",
+  "level": 5,
+  "priceCopper": 13800,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

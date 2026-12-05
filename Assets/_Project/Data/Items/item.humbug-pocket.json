@@ -1,0 +1,20 @@
+{
+  "id": "item.humbug-pocket",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humbug Pocket",
+  "description": "A fashionable silk-lined pocket, cinched to a belt or tailored into formal wear. It holds one item of light Bulk plus negligible items. Society checks gain +2 (item bonus), as do Stealth checks to Conceal an Object inside the pocket. It can supply fine stationery and writing tools, and when you Create a Forgery it provides ideal materials (they must fit through the opening) that vanish once used and are worthless if sold. Activate (1 action, Concentrate, Manipulate; once per hour, Papers Please): imagine a document and pull it from the pocket, attempting to Create a Forgery of it, with the GM rolling the secret check. Its quality follows your result, and it crumbles after 1 hour.",
+  "traits": [
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

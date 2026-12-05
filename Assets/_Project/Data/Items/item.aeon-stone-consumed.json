@@ -1,0 +1,21 @@
+{
+  "id": "item.aeon-stone-consumed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aeon Stone (Consumed)",
+  "description": "A dull, spent lump that has lost its magic. It still circles your head like any aeon stone, which makes it a stylish hands-free focus for spells that target an object. It has no resonant power.",
+  "traits": [
+    "trait.uncommon",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 1,
+  "priceCopper": 900,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

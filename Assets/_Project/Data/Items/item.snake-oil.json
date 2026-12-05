@@ -1,0 +1,19 @@
+{
+  "id": "item.snake-oil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Snake Oil",
+  "description": "A dubious ointment. Activate (1 action, Interact): rub it on a wound or visible symptom of a condition or affliction, like sores from disease or discoloration from poison. For 1 hour the symptom vanishes from sight and the patient feels as though cured, though every actual effect remains. A creature can see through it with a Seek action aimed at the oil's effects and a successful DC 17 Perception check.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable"
+  ],
+  "itemType": "gear",
+  "level": 1,
+  "priceCopper": 200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "usage": "held in 2 hands"
+}

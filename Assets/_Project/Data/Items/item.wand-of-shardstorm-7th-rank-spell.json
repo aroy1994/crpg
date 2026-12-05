@@ -1,0 +1,22 @@
+{
+  "id": "item.wand-of-shardstorm-7th-rank-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wand of Shardstorm (7th-rank Spell)",
+  "description": "A wand topped by a carved dragon head, with a polished metal sphere set mid-shaft. Activate (Cast a Spell; once per day, plus overcharge): you cast force barrage at rank 7. Then, as each of your turns begins, the wand looses extra missiles as though you had cast the single-action form of the spell, and you choose new targets every time. The effect ends after 1 minute, when you let go of the wand, or when you activate it again.",
+  "traits": [
+    "trait.force",
+    "trait.magical",
+    "trait.wand"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "wand",
+  "usage": "held in 1 hand",
+  "spellRank": 7
+}

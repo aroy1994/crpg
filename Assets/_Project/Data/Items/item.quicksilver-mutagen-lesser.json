@@ -1,0 +1,23 @@
+{
+  "id": "item.quicksilver-mutagen-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quicksilver Mutagen (Lesser)",
+  "description": "Mutagen. For 1 minute you move faster and more nimbly, at a cost to your health. Benefit: a +1 item bonus to Reflex saves, Stealth, Thievery, Acrobatics and attacks that use Dexterity, plus a +5-foot status bonus to Speed. Drawback: you immediately lose Hit Points equal to double your level, which nothing can restore until the mutagen ends, and Fortitude saves take a -2 penalty.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.mutagen",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 400,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

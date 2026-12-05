@@ -1,0 +1,23 @@
+{
+  "id": "item.mistform-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mistform Elixir (Lesser)",
+  "description": "Drink to exude a thin drifting mist that leaves you concealed for 3 rounds. When everyone still knows where you are as the mist appears, it doesn't let you Hide or Sneak.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.illusion",
+    "trait.visual"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1800,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

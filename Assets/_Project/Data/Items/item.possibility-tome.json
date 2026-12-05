@@ -1,0 +1,19 @@
+{
+  "id": "item.possibility-tome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Possibility Tome",
+  "description": "A heavy book with a silver and hammered copper cover set with semiprecious stones. Its pages are blank until activated. Activate (10 minutes, concentrate, manipulate): while thinking of a broad subject, choose one of these skills: Society, Religion, Occultism, Nature, Medicine, Crafting or Arcana or one Lore specialty. The pages fill with information only you can see. Before a Recall Knowledge check with that skill, you can spend an Interact action consulting it for a +3 item bonus, and a critical failure becomes a failure. The writing fades after 24 hours or when you activate the tome again.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 2200000,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

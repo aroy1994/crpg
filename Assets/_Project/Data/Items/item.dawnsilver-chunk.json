@@ -1,0 +1,18 @@
+{
+  "id": "item.dawnsilver-chunk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dawnsilver Chunk",
+  "description": "A small lump of pale, silvery metal prized for being light and tough. Weapons and armor made of it count as silver against creatures weak to silver, such as devils and werecreatures. A metal item made from it has its Bulk reduced by 1 (to light if it was 1; no change if already light). Raw material for crafting.",
+  "traits": [
+    "trait.uncommon",
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 8,
+  "priceCopper": 50000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

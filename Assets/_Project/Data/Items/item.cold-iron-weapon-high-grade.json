@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-weapon-high-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Weapon (High-Grade)",
+  "description": "A weapon forged from high-grade cold iron. It does extra damage to creatures weak to cold iron, such as demons and fey.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 16,
+  "priceCopper": 900000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "item.frost-vial-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frost Vial (Lesser)",
+  "description": "A vial of bright blue liquid that soaks up warmth the instant it meets air. Activate (1 action, Strike): throw it to deal 1d6 cold damage, with 1 cold splash damage around the target. On a hit, all the target's Speeds drop by 5 feet (status penalty) through the end of its next turn.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.cold",
+    "trait.consumable",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

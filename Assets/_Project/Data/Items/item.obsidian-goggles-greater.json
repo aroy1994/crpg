@@ -1,0 +1,20 @@
+{
+  "id": "item.obsidian-goggles-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Obsidian Goggles (Greater)",
+  "description": "Goggles with sleek black lenses that brighten your view. Sight-based Perception checks gain +2 (item bonus). Activate (1 action, Manipulate; any number of times per day, Darkvision): gain darkvision until you deactivate it with an Interact action or stop having the goggles invested.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 11,
+  "priceCopper": 125000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn eyepiece"
+}

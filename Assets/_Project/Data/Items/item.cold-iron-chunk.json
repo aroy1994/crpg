@@ -1,0 +1,17 @@
+{
+  "id": "item.cold-iron-chunk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cold Iron Chunk",
+  "description": "A small lump of unusually pure iron, shaped with little heat. Raw material for crafting cold iron gear, whose weapons are feared by demons and fey.",
+  "traits": [
+    "trait.precious"
+  ],
+  "itemType": "gear",
+  "level": 2,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true
+}

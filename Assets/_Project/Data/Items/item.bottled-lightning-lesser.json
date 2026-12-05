@@ -1,0 +1,23 @@
+{
+  "id": "item.bottled-lightning-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bottled Lightning (Lesser)",
+  "description": "A glass flask of reagents that flash into a crackling electrical burst once air reaches them. Activate (1 action, Strike): hurl it for 1d6 electricity damage, with 1 electricity splash damage around the target. On a hit, the target is off-guard, lasting to the beginning of your following turn.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.electricity",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

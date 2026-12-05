@@ -1,0 +1,19 @@
+{
+  "id": "item.chaplains-cudgel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chaplain's Cudgel",
+  "description": "A plain wooden +1 striking mace that changes in the hands of a devout wielder. Activate (1 action, concentrate; requires you to worship a saint): the cudgel turns into your saint's favored weapon, like a shifting rune but working even if that weapon is ranged, two-handed, or both, and it becomes covered in your saint's symbols. It stays that way until you activate it again. While attuned, a holy or unholy trait you possess can be added to Strikes made with the weapon. After you cast a divine spell of 2 or more actions, your next Strike with it by the end of your next turn gains a status bonus to damage equal to its number of damage dice. A spell from your saint's divine font gets this benefit regardless of its action cost.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 65000,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 or 2 hands"
+}

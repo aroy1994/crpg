@@ -1,0 +1,21 @@
+{
+  "id": "item.oil-of-potency-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oil of Potency (Major)",
+  "description": "A thick, viscous oil. Activate (1 action): apply it to a weapon or armor for 1 minute. A weapon temporarily becomes a +3 major striking weapon, and armor temporarily becomes +3 major resilient armor.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 19,
+  "priceCopper": 800000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

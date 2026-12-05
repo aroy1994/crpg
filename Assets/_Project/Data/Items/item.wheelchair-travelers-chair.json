@@ -1,0 +1,16 @@
+{
+  "id": "item.wheelchair-travelers-chair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wheelchair (Traveler's Chair)",
+  "description": "A stylish, comfortable chair built for frequent travel. Small wood or clockwork mechanisms let it climb or descend stairs and cross ladders and uneven ground without extra difficulty, though going up stairs still counts as difficult terrain as it does for anyone.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "needsEngineSupport": true,
+  "usage": "see text"
+}

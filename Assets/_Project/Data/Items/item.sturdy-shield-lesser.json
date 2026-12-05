@@ -1,0 +1,19 @@
+{
+  "id": "item.sturdy-shield-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sturdy Shield (Lesser)",
+  "description": "A well-made steel shield, tougher than a mundane one. This lesser grade has HP 80, BT 40 and Hardness 10.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 36000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "shield",
+  "usage": "held in 1 hand"
+}

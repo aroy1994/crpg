@@ -1,0 +1,19 @@
+{
+  "id": "item.maestros-instrument-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maestro's Instrument (Greater)",
+  "description": "A handheld musical instrument of any kind, which grants a +3 item bonus to Performance checks made by playing it. Activate (2 actions, manipulate; once per day): play it to cast an 8th-rank charm spell with DC 38.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 18,
+  "priceCopper": 1900000,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 2 hand"
+}

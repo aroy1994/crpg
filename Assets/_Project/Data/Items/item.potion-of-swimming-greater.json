@@ -1,0 +1,21 @@
+{
+  "id": "item.potion-of-swimming-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Potion of Swimming (Greater)",
+  "description": "A gritty potion with a briny flavor. Drinking it (1 action) grants a swim Speed matching your land Speed, lasting a full hour.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 11,
+  "priceCopper": 25000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.nectar-of-purification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nectar of Purification",
+  "description": "A shimmering liquid usually kept in small bottles like those used for vinegar. Activate (1 action): pour it over food or drink to cast a 1st-rank cleanse cuisine spell on it. The nectar evaporates as it works and does not change the taste or texture.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical",
+    "trait.oil"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "oil",
+  "activation": "1"
+}

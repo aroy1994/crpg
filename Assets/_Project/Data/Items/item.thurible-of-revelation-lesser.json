@@ -1,0 +1,19 @@
+{
+  "id": "item.thurible-of-revelation-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thurible of Revelation (Lesser)",
+  "description": "A brass incense burner on a chain, usually engraved with flowing sacred script. Activate (2 actions, manipulate): light incense worth at least 5 gp in it; it burns for 1 hour. While you hold the thurible during that time, Religion checks get a +1 item bonus, and deciphering religious writing can no longer end in a critical failure (it counts as a plain failure).",
+  "traits": [
+    "trait.divine"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 5500,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "held",
+  "usage": "held in 1 hand"
+}

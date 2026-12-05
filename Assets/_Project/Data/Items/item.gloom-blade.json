@@ -1,0 +1,19 @@
+{
+  "id": "item.gloom-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gloom Blade",
+  "description": "A coal-black shortsword that grows stronger in the dark. In bright light it is a +1 shortsword and shows no magic aura to detection spells such as detect magic unless they are rank 4 or above. When the light is dim or gone it becomes a +2 striking shortsword. When you attack a creature you are undetected by, you deal 1d6 extra precision damage. To upgrade its fundamental runes, start from the +1 shortsword, but any improvement beyond +2 striking applies also in dim light and darkness.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 70000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "held in 1 hand"
+}

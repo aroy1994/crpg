@@ -1,0 +1,20 @@
+{
+  "id": "item.pendant-of-the-occult",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pendant of the Occult",
+  "description": "A hollow amulet shaped like a staring, lidless eye, usually holding a scrap of occult writing inside. Worn, it adds +1 (item bonus) to your Occultism checks, and guidance becomes an innate occult cantrip you can cast.",
+  "traits": [
+    "trait.invested",
+    "trait.occult"
+  ],
+  "itemType": "magicItem",
+  "level": 3,
+  "priceCopper": 6000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

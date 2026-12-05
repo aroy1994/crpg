@@ -1,0 +1,20 @@
+{
+  "id": "item.demon-mask",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demon Mask",
+  "description": "A grotesque mask carved as a leering demon's face. It gives a +1 item bonus to Intimidation. Activate (2 actions, Manipulate; once per day): the mask casts fear with a DC of 20.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 4,
+  "priceCopper": 8500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn mask"
+}

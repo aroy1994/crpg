@@ -1,0 +1,22 @@
+{
+  "id": "item.fungal-mind-oil",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fungal Mind Oil",
+  "description": "A thick oil distilled from a mind-dulling fungus, though it doesn't cause any memory loss. Activate (2 actions, Interact) to coat a weapon. Fortitude DC 19. It runs at most 4 rounds. Stage 1 lasts 1 round with 1d8 poison damage. Stage 2 lasts 1 round with 1d10 poison damage. Stage 3 lasts 1 round with 2d8 poison damage.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.injury",
+    "trait.poison"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "poison",
+  "activation": "2"
+}

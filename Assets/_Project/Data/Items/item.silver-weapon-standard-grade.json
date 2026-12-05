@@ -1,0 +1,17 @@
+{
+  "id": "item.silver-weapon-standard-grade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver Weapon (Standard-Grade)",
+  "description": "A weapon made of standard-grade silver. It does extra damage to creatures weak to silver, such as werewolves, and bypasses the resistances of certain others, such as devils.",
+  "traits": [],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 88000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "needsEngineSupport": true,
+  "category": "weapon",
+  "usage": "varies by weapon"
+}

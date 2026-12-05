@@ -1,0 +1,22 @@
+{
+  "id": "item.stone-fist-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone Fist Elixir",
+  "description": "Drink to harden your fists into stone for 1 hour. Your punches deal 1d6 bludgeoning damage and are no longer nonlethal.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.morph"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

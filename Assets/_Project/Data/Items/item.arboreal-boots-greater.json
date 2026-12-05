@@ -1,0 +1,20 @@
+{
+  "id": "item.arboreal-boots-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arboreal Boots (Greater)",
+  "description": "Soft leather boots embossed with woodland scenes. The item bonus to Acrobatics checks is +2, and you ignore difficult terrain from plants and fungi. When climbing plants or fungi you also have a 10-foot climb Speed and don't need your hands free.",
+  "traits": [
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 9,
+  "priceCopper": 70000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

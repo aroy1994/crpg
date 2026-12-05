@@ -1,0 +1,23 @@
+{
+  "id": "item.panacea",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Panacea",
+  "description": "A potion whose color shifts, so that no two onlookers describe it alike. Drinking it attempts to counteract every curse and disease afflicting you, along with blinded and deafened conditions that come from spells. It has counteract rank 7th and a +20 modifier.",
+  "traits": [
+    "trait.uncommon",
+    "trait.consumable",
+    "trait.healing",
+    "trait.magical",
+    "trait.potion"
+  ],
+  "itemType": "consumable",
+  "level": 13,
+  "priceCopper": 45000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "potion",
+  "activation": "1"
+}

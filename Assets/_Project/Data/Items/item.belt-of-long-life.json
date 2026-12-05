@@ -1,0 +1,21 @@
+{
+  "id": "item.belt-of-long-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Belt of Long Life",
+  "description": "A heavy leather belt engraved with an ancient tree. The first time you invest it each day you gain 15 temporary Hit Points. Investing it also raises your Constitution modifier by 1, or to +4 if that is higher. Activate (1 action, manipulate; once per day): draw on the tree's vitality so that for 2d4 rounds you recover 15 Hit Points at the start of each of your turns.",
+  "traits": [
+    "trait.apex",
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 17,
+  "priceCopper": 1500000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn belt"
+}

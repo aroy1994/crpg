@@ -1,0 +1,20 @@
+{
+  "id": "item.third-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Third Eye",
+  "description": "An ornate crown set with a glowing gem that, when you invest it, melds into your head as a tattoo. No one else can handle it while you have it invested. It grants a +3 item bonus to Perception checks and constantly shows you magic auras like a 9th-rank detect magic, but you see every aura within 30 feet rather than only the strongest. Using Seek to study a visible creature reveals its health: all conditions and afflictions on it, and roughly what percentage of its Hit Points remain. Activate (Truesight, 2 actions, concentrate; once per day): gain the effects of 8th-rank truesight.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 19,
+  "priceCopper": 4000000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.arboreal-boots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arboreal Boots",
+  "description": "Soft leather boots embossed with simple woodland scenes. They give a +1 item bonus to Acrobatics checks and let you ignore difficult terrain caused by plants and fungi.",
+  "traits": [
+    "trait.invested",
+    "trait.primal"
+  ],
+  "itemType": "magicItem",
+  "level": 5,
+  "priceCopper": 16000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn shoes"
+}

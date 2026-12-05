@@ -1,0 +1,21 @@
+{
+  "id": "item.frostwolf-elixir-moderate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Frostwolf Elixir (Moderate)",
+  "description": "Drink to warm your core and quicken your blood. For 24 hours you are protected from the effects of severe cold and extreme cold.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 32000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}

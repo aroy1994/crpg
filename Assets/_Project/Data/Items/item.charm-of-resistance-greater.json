@@ -1,0 +1,20 @@
+{
+  "id": "item.charm-of-resistance-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charm of Resistance (Greater)",
+  "description": "A charm hung from the belt or neck, shaped to evoke one energy type: acid, cold, electricity, fire or sonic. You gain resistance 10 against that type.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 10,
+  "priceCopper": 97500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "item.masquerade-scarf-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Masquerade Scarf (Greater)",
+  "description": "A delicately embroidered scarf that matches any outfit and completes disguises. Activate (2 actions, Manipulate; any number of times per day, Masquerade): arrange it over your lower face and it casts 2nd-rank illusory disguise on you, ending at once if the scarf is removed. As part of the disguise you may alter how the scarf looks or hide it from sight, though touch still finds it.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 7,
+  "priceCopper": 34000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

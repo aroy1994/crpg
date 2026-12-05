@@ -1,0 +1,23 @@
+{
+  "id": "item.blasting-stone-major",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blasting Stone (Major)",
+  "description": "A pebble that bursts with a deafening bang when it strikes a creature or hard surface. Activate (1 action): throw it as a bomb. Attack rolls with it get +3 (item bonus). Impact: 4d4 sonic, with 4 sonic splash. Anyone within 10 feet of the blast is deafened until the end of their next turn unless they pass a DC 36 Fortitude save.",
+  "traits": [
+    "trait.alchemical",
+    "trait.bomb",
+    "trait.consumable",
+    "trait.sonic",
+    "trait.splash"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 250000,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "bomb",
+  "activation": "1"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "item.runestone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runestone",
+  "description": "A flat piece of hard stone prepared for etching one magical fundamental rune or property rune. When the rune is transferred to another object, the stone cracks and is destroyed. The listed price is for an empty stone; add the rune's price if it holds one.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "other"
+}

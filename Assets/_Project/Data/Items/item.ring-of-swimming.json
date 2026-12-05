@@ -1,0 +1,20 @@
+{
+  "id": "item.ring-of-swimming",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Swimming",
+  "description": "A blue metal ring that grants a swim Speed that is half of your land Speed. Speed penalties, armor's included, are subtracted before halving.",
+  "traits": [
+    "trait.invested",
+    "trait.magical"
+  ],
+  "itemType": "magicItem",
+  "level": 12,
+  "priceCopper": 175000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "category": "worn",
+  "usage": "worn"
+}

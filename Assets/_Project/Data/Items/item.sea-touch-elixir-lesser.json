@@ -1,0 +1,22 @@
+{
+  "id": "item.sea-touch-elixir-lesser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sea Touch Elixir (Lesser)",
+  "description": "A briny draught that webs your fingers and toes, granting a 20-foot swim Speed that lasts 10 minutes.",
+  "traits": [
+    "trait.alchemical",
+    "trait.consumable",
+    "trait.elixir",
+    "trait.polymorph"
+  ],
+  "itemType": "consumable",
+  "level": 5,
+  "priceCopper": 2200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "elixir",
+  "activation": "1"
+}
