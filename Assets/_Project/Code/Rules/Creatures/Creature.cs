@@ -4,6 +4,7 @@ using System.Linq;
 using Crpg.Rules.Actions;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Conditions;
+using Crpg.Rules.Damage;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Modifiers;
 using Crpg.Rules.Statistics;
@@ -39,6 +40,144 @@ namespace Crpg.Rules.Creatures
         public ConditionSet Conditions { get; } = new ConditionSet();
 
         public TurnState Turn { get; } = new TurnState();
+
+        public DamageDefenses Defenses { get; } = new DamageDefenses();
+
+        /// <summary>Current Hit Points. Starts at max; never above the current max.</summary>
+        public int HitPoints
+        {
+            get => Math.Min(_hitPoints ?? MaxHitPoints, MaxHitPoints);
+            private set => _hitPoints = Math.Max(0, Math.Min(value, MaxHitPoints));
+        }
+
+        /// <summary>Temporary HP: lost first, and don't stack (a new amount replaces a lower one).</summary>
+        public int TemporaryHitPoints { get; private set; }
+
+        /// <summary>
+        /// Whether reaching 0 HP makes this creature dying (characters) or kills it outright (most stat-block
+        /// foes, as is usual in play).
+        /// </summary>
+        public virtual bool UsesDyingRules => true;
+
+        private int? _hitPoints;
+
+        /// <summary>Adds a condition. Drained also costs current HP equal to the max HP it removes.</summary>
+        public void AddCondition(string id, int value = 1)
+        {
+            var maxBefore = MaxHitPoints;
+            var hpBefore = HitPoints;
+            Conditions.Add(id, value);
+            var maxLost = maxBefore - MaxHitPoints;
+            if (maxLost > 0)
+            {
+                HitPoints = hpBefore - maxLost;
+            }
+        }
+
+        public void GainTemporaryHitPoints(int amount)
+        {
+            TemporaryHitPoints = Math.Max(TemporaryHitPoints, amount);
+        }
+
+        public void RemoveTemporaryHitPoints()
+        {
+            TemporaryHitPoints = 0;
+        }
+
+        /// <summary>Applies rolled damage: defenses per type, then <see cref="TakeDamage(int, bool)"/>.</summary>
+        public DamageTaken TakeDamage(DamageRollResult damage)
+        {
+            var outcomes = DamageCalculator.ApplyDefenses(damage, Defenses);
+            var result = TakeDamage(outcomes.Sum(o => o.Final), damage.Critical);
+            result.ByType = outcomes;
+            return result;
+        }
+
+        /// <summary>
+        /// Takes damage that has already been through defenses. Temporary HP absorb it first. Dropping to 0 HP
+        /// (or taking damage at 0 HP) means dying 1, or 2 from a critical hit; a hit dealing at least twice max HP
+        /// kills outright.
+        /// </summary>
+        public DamageTaken TakeDamage(int amount, bool critical = false)
+        {
+            var result = new DamageTaken(amount);
+            if (IsDead || amount <= 0)
+            {
+                return result;
+            }
+
+            if (amount >= DyingRules.MassiveDamageMultiplier * MaxHitPoints)
+            {
+                HitPoints = 0;
+                Die();
+                result.Killed = true;
+                return result;
+            }
+
+            var absorbed = Math.Min(TemporaryHitPoints, amount);
+            TemporaryHitPoints -= absorbed;
+            result.AbsorbedByTemporaryHitPoints = absorbed;
+
+            var toHitPoints = amount - absorbed;
+            if (toHitPoints <= 0)
+            {
+                return result;
+            }
+
+            var wasAtZero = HitPoints == 0;
+            var before = HitPoints;
+            HitPoints = before - toHitPoints;
+            result.HitPointsLost = before - HitPoints;
+
+            if (HitPoints == 0)
+            {
+                if (!UsesDyingRules)
+                {
+                    Die();
+                }
+                else
+                {
+                    if (!wasAtZero)
+                    {
+                        Conditions.Add(ConditionCatalog.Prone);
+                    }
+
+                    GainDying(critical ? 2 : 1);
+                }
+
+                result.Killed = IsDead;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Restores HP up to max. A creature healed above 0 HP stops dying (gaining wounded) and wakes up.
+        /// Returns HP actually restored.
+        /// </summary>
+        public int Heal(int amount)
+        {
+            if (IsDead || amount <= 0)
+            {
+                return 0;
+            }
+
+            var before = HitPoints;
+            HitPoints = before + amount;
+            if (before == 0 && HitPoints > 0)
+            {
+                LoseDying();
+                Conditions.Remove(ConditionCatalog.Unconscious);
+            }
+
+            return HitPoints - before;
+        }
+
+        /// <summary>Back to full HP (e.g. after rest). Doesn't clear conditions.</summary>
+        public void RestoreToFullHitPoints()
+        {
+            Heal(MaxHitPoints);
+        }
 
         public bool IsDead { get; private set; }
 
@@ -143,10 +282,41 @@ namespace Crpg.Rules.Creatures
             IsDead = true;
         }
 
-        /// <summary>Applies persistent damage taken at end of turn. Damage handling arrives in 4-2f; returns damage taken.</summary>
-        protected virtual int TakePersistentDamage(int amount, string damageType)
+        /// <summary>Applies persistent damage taken at end of turn through defenses; returns damage taken.</summary>
+        private int TakePersistentDamage(int amount, string damageType)
         {
-            return 0;
+            var taken = TakeDamage(DamageRollResult.Flat(amount, damageType));
+            return taken.Amount;
+        }
+
+        /// <summary>
+        /// The damage roll for a weapon. Melee weapons add Strength for characters (stat blocks give damage
+        /// with the modifier already included); conditions such as enfeebled reach it through its tags.
+        /// </summary>
+        public DamageRoll WeaponDamage(WeaponProfile weapon, IEnumerable<Modifier> extraModifiers = null)
+        {
+            if (weapon?.DamageDice == null)
+            {
+                throw new ArgumentException("The weapon has no damage dice.", nameof(weapon));
+            }
+
+            var baseModifiers = WeaponDamageBaseModifiers(weapon).ToList();
+            var tags = new List<string> { StatTags.Damage, weapon.IsRanged ? StatTags.RangedAttack : StatTags.MeleeAttack };
+            if (baseModifiers.Any(m => m.Source == AttributeSet.Name(CoreAttribute.Strength)))
+            {
+                tags.Add(StatTags.StrengthBased);
+            }
+
+            var modifiers = baseModifiers
+                .Concat(SituationalModifiers())
+                .Concat(extraModifiers ?? Enumerable.Empty<Modifier>())
+                .Where(m => m.AppliesTo(tags));
+            return new DamageRoll(weapon.DamageDice, weapon.DamageType, modifiers);
+        }
+
+        protected virtual IEnumerable<Modifier> WeaponDamageBaseModifiers(WeaponProfile weapon)
+        {
+            return Enumerable.Empty<Modifier>();
         }
 
         private void SetDying(int value)

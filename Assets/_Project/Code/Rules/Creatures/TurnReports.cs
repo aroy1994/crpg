@@ -11,6 +11,9 @@ namespace Crpg.Rules.Creatures
         public const int RecoveryCheckBaseDc = 10;
         public const int PersistentDamageFlatCheckDc = 15;
 
+        /// <summary>One hit dealing at least this many times max HP kills outright.</summary>
+        public const int MassiveDamageMultiplier = 2;
+
         /// <summary>How much a recovery check changes the dying value.</summary>
         public static int RecoveryChange(DegreeOfSuccess degree)
         {
@@ -72,5 +75,29 @@ namespace Crpg.Rules.Creatures
         }
 
         public IReadOnlyList<PersistentDamageTick> PersistentDamage { get; }
+    }
+}
+
+namespace Crpg.Rules.Creatures
+{
+    /// <summary>What happened when a creature took damage.</summary>
+    public sealed class DamageTaken
+    {
+        public DamageTaken(int amount)
+        {
+            Amount = amount;
+        }
+
+        /// <summary>Damage after defenses.</summary>
+        public int Amount { get; }
+
+        public int AbsorbedByTemporaryHitPoints { get; internal set; }
+
+        public int HitPointsLost { get; internal set; }
+
+        public bool Killed { get; internal set; }
+
+        /// <summary>Per-type breakdown of defenses, when the damage came from a roll.</summary>
+        public System.Collections.Generic.IReadOnlyList<Crpg.Rules.Damage.DamageTypeOutcome> ByType { get; internal set; }
     }
 }

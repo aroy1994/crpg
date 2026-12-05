@@ -104,7 +104,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2f Rules engine: damage
+## [x] 4-2f Rules engine: damage
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2f".
 
@@ -115,7 +115,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass and the work is committed.
 
-**Result:**
+**Result:** Added `Damage` (`DamageTypes` with physical/energy/all groups, `DamageRoll` with min 1 and crit doubling every part, `DamageDefenses` + `DamageCalculator`: immunity, then highest weakness, then highest resistance, per type) and Creature HP: temp HP first, 0 HP = dying 1/2 + wounded + prone, damage while dying, massive damage, healing wakes and adds wounded, drained costs HP, persistent damage through defenses, weapon damage with Strength. 21 new tests pass. **Decisions Log:** stat-block creatures die at 0 HP unless `KnockedOutAtZeroHitPoints`; immunity to critical hits supported; temp HP take the higher amount.
 
 ---
 

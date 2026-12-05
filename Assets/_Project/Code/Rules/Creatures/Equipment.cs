@@ -1,4 +1,5 @@
 using System;
+using Crpg.Rules.Dice;
 using Crpg.Rules.Statistics;
 
 namespace Crpg.Rules.Creatures
@@ -31,7 +32,15 @@ namespace Crpg.Rules.Creatures
     /// <summary>The weapon numbers an attack roll needs. Damage is added in 4-2f.</summary>
     public sealed class WeaponProfile
     {
-        public WeaponProfile(string name, string proficiencyKey, bool isRanged = false, bool isFinesse = false, bool isAgile = false, int itemBonus = 0)
+        public WeaponProfile(
+            string name,
+            string proficiencyKey,
+            bool isRanged = false,
+            bool isFinesse = false,
+            bool isAgile = false,
+            int itemBonus = 0,
+            DiceExpression damageDice = null,
+            string damageType = null)
         {
             Name = name ?? throw new ArgumentNullException(nameof(name));
             ProficiencyKey = proficiencyKey ?? throw new ArgumentNullException(nameof(proficiencyKey));
@@ -39,7 +48,14 @@ namespace Crpg.Rules.Creatures
             IsFinesse = isFinesse;
             IsAgile = isAgile;
             ItemBonus = itemBonus;
+            DamageDice = damageDice;
+            DamageType = damageType;
         }
+
+        /// <summary>Damage dice (for stat blocks, including the damage modifier, e.g. "1d8+4").</summary>
+        public DiceExpression DamageDice { get; }
+
+        public string DamageType { get; }
 
         public string Name { get; }
 

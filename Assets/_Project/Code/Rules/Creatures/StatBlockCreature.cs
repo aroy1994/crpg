@@ -26,6 +26,12 @@ namespace Crpg.Rules.Creatures
 
         public override int BaseMaxHitPoints { get; }
 
+        /// <summary>Stat-block foes die at 0 HP unless content says otherwise.</summary>
+        public override bool UsesDyingRules => KnockedOutAtZeroHitPoints;
+
+        /// <summary>Set for creatures that should be knocked out, not killed, at 0 HP (they then follow the dying rules).</summary>
+        public bool KnockedOutAtZeroHitPoints { get; set; }
+
         /// <summary>Sets a statistic's modifier (e.g. "perception" +12, or class/spell DC as its full DC value).</summary>
         public StatBlockCreature With(string statisticId, int value)
         {

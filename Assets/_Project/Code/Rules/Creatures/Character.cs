@@ -78,6 +78,15 @@ namespace Crpg.Rules.Creatures
             }
         }
 
+        /// <summary>Melee damage adds Strength (even with finesse, which only changes the attack roll).</summary>
+        protected override IEnumerable<Modifier> WeaponDamageBaseModifiers(WeaponProfile weapon)
+        {
+            if (!weapon.IsRanged)
+            {
+                yield return AttributeModifier(CoreAttribute.Strength, Attributes[CoreAttribute.Strength]);
+            }
+        }
+
         /// <summary>Finesse lets a melee weapon use Dexterity when it's higher than Strength.</summary>
         protected override CoreAttribute AttackAttribute(WeaponProfile weapon)
         {
