@@ -27,6 +27,14 @@ namespace Crpg.Tests.PlayMode
             yield return null;
             _party = Object.FindAnyObjectByType<PartyController>();
             Assert.IsNotNull(_party, "The scene has a PartyController.");
+
+            // Movement-only tests: keep the enemies from starting a fight when the party walks into their room.
+            var combat = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            if (combat != null)
+            {
+                combat.enabled = false;
+            }
+
             Time.timeScale = 4f;
         }
 

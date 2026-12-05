@@ -58,6 +58,9 @@ namespace Crpg.Unity.Movement
 
         public PartyMember Primary => Selection.Primary is int slot ? members[slot] : null;
 
+        /// <summary>Raised when the player clicks an enemy out of combat (an attack starts the fight).</summary>
+        public event System.Action<Combat.CombatantView> EnemyClicked;
+
         private void Start()
         {
             RefreshSelection();
@@ -202,6 +205,13 @@ namespace Crpg.Unity.Movement
                 return;
             }
 
+            var creature = hit.collider.GetComponentInParent<Combat.CombatantView>();
+            if (creature != null && creature.Side == Crpg.Game.Combat.CombatSide.Enemies)
+            {
+                EnemyClicked?.Invoke(creature);
+                return;
+            }
+
             var member = hit.collider.GetComponentInParent<PartyMember>();
             if (member != null)
             {
@@ -273,7 +283,8 @@ namespace Crpg.Unity.Movement
             }
         }
 
-        private void RefreshSelection()
+        /// <summary>Shows selection rings to match the selection (also used when combat hands control back).</summary>
+        public void RefreshSelection()
         {
             foreach (var member in members)
             {

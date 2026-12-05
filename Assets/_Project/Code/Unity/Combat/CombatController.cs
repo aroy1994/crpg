@@ -1,0 +1,697 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Combat;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Ai;
+using Crpg.Game.Movement;
+using Crpg.Rules.Dice;
+using Crpg.Unity.Content;
+using Crpg.Unity.Movement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Crpg.Unity.Combat
+{
+    /// <summary>
+    /// Connects the plain C# <see cref="Encounter"/> to the scene: starts fights, walks creatures where the rules
+    /// moved them, reads the player's clicks on their turn, and runs enemy turns through the AI. The HUD (Crpg.UI)
+    /// reads its state and calls its public methods.
+    /// </summary>
+    public sealed class CombatController : MonoBehaviour
+    {
+        [Header("Scene")]
+        [SerializeField] private PartyController partyController;
+        [SerializeField] private IsometricCameraRig cameraRig;
+        [SerializeField] private Camera viewCamera;
+        [SerializeField] private CombatantView[] combatants = new CombatantView[0];
+
+        [Header("Previews")]
+        [SerializeField] private LineRenderer pathLine;
+        [SerializeField] private LineRenderer rangeRing;
+
+        [Header("Tuning")]
+        [SerializeField, Tooltip("How far enemies notice the party, in feet.")]
+        private float sightRangeFeet = CombatTrigger.DefaultSightRangeFeet;
+
+        [SerializeField, Tooltip("Pause between enemy actions, in seconds, so the player can follow them.")]
+        private float aiStepDelay = 0.6f;
+
+        [SerializeField, Tooltip("Longest a move may take before the creature is just placed at its spot.")]
+        private float moveTimeout = 6f;
+
+        private UnityCombatTerrain _terrain;
+        private readonly Dictionary<Combatant, CombatantView> _views = new Dictionary<Combatant, CombatantView>();
+        private int _movesInFlight;
+        private float _nextAiStep;
+        private int _aiStepsThisTurn;
+        private float _nextTriggerCheck;
+
+        /// <summary>The current or last fight; null before the first.</summary>
+        public Encounter Encounter { get; private set; }
+
+        public bool InCombat => Encounter != null && Encounter.IsActive;
+
+        /// <summary>Something is still walking; turns wait for it.</summary>
+        public bool IsBusy => _movesInFlight > 0;
+
+        /// <summary>Dice for the next fight (tests use scripted or loaded dice); random if not set.</summary>
+        public IDiceRoller DiceRoller { get; set; }
+
+        public IEnemyBrain Brain { get; set; } = new SimpleEnemyBrain();
+
+        /// <summary>Pause between enemy actions, in seconds (tests shorten it).</summary>
+        public float AiStepDelay
+        {
+            get => aiStepDelay;
+            set => aiStepDelay = Mathf.Max(0f, value);
+        }
+
+        /// <summary>The action the player picked on the bar, waiting for a target. Null = smart click (move or attack).</summary>
+        public ICombatAction PendingAction { get; private set; }
+
+        /// <summary>Hover hint near the mouse ("Stride: 2 actions, 35 ft").</summary>
+        public string HoverText { get; private set; }
+
+        /// <summary>Set by the HUD: true when the mouse is over a panel, so clicks don't fall through to the map.</summary>
+        public Func<Vector2, bool> IsPointerOverUi { get; set; }
+
+        public FeetConversion Feet => partyController != null ? partyController.Feet : new FeetConversion();
+
+        public IReadOnlyList<CombatantView> Views => combatants;
+
+        public UnityCombatTerrain Terrain => _terrain ??= new UnityCombatTerrain(Feet);
+
+        public Camera ViewCamera => viewCamera;
+
+        public Combatant ActiveCombatant => Encounter?.Active;
+
+        public bool IsPlayerTurn => InCombat && ActiveCombatant?.Side == CombatSide.Party && !IsBusy;
+
+        public event Action<FloatingText, Vector3> FloatingTextShown;
+
+        public event Action CombatStarted;
+
+        public event Action<EncounterState> CombatEnded;
+
+        public CombatantView ViewOf(Combatant combatant) => combatant != null && _views.TryGetValue(combatant, out var view) ? view : null;
+
+        private void Awake()
+        {
+            BuildCombatants();
+        }
+
+        private void OnEnable()
+        {
+            if (partyController != null)
+            {
+                partyController.EnemyClicked += OnEnemyClickedOutOfCombat;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (partyController != null)
+            {
+                partyController.EnemyClicked -= OnEnemyClickedOutOfCombat;
+            }
+        }
+
+        private void Update()
+        {
+            if (!InCombat)
+            {
+                SyncPositions();
+                if (Time.time >= _nextTriggerCheck)
+                {
+                    _nextTriggerCheck = Time.time + 0.2f;
+                    CheckForSighting();
+                }
+
+                return;
+            }
+
+            if (IsBusy)
+            {
+                HidePreviews();
+                return;
+            }
+
+            var active = ActiveCombatant;
+            if (active == null)
+            {
+                return;
+            }
+
+            if (active.Side == CombatSide.Enemies)
+            {
+                HidePreviews();
+                RunEnemyStep(active);
+            }
+            else
+            {
+                HandlePlayerInput(active);
+            }
+        }
+
+        // ---- Starting and ending ----
+
+        /// <summary>Starts a fight where everyone stands.</summary>
+        public void StartCombat(string reason)
+        {
+            if (InCombat)
+            {
+                return;
+            }
+
+            if (Encounter != null)
+            {
+                // A second fight in the same session: same creatures (HP and conditions carry over), fresh per-fight state.
+                foreach (var view in combatants)
+                {
+                    view.Combatant.PrepareForNewFight();
+                }
+            }
+
+            foreach (var view in combatants)
+            {
+                view.Stop();
+            }
+
+            SyncPositions();
+            if (partyController != null)
+            {
+                partyController.enabled = false;
+            }
+
+            var fighters = combatants.Where(v => v.gameObject.activeInHierarchy && !v.Combatant.IsRemoved).Select(v => v.Combatant);
+            Encounter = new Encounter(fighters, Terrain, DiceRoller ?? new RandomDiceRoller());
+            Encounter.TurnStarted += OnTurnStarted;
+            Encounter.Ended += OnEnded;
+            PendingAction = null;
+            CombatStarted?.Invoke();
+            Encounter.Start(reason);
+            FlushFloatingText();
+            if (Encounter.Active != null)
+            {
+                OnTurnStarted(Encounter.Active);
+            }
+        }
+
+        /// <summary>Puts the whole test scene back the way it started: positions, HP, conditions.</summary>
+        public void Restart()
+        {
+            StopAllCoroutines();
+            _movesInFlight = 0;
+            Encounter = null;
+            PendingAction = null;
+            foreach (var view in combatants)
+            {
+                view.ResetToStart();
+            }
+
+            BuildCombatants();
+            HidePreviews();
+            if (partyController != null)
+            {
+                partyController.enabled = true;
+                partyController.RefreshSelection();
+                if (cameraRig != null && partyController.Leader != null)
+                {
+                    cameraRig.LookAt(partyController.Leader.transform.position);
+                }
+            }
+        }
+
+        // ---- Player turn ----
+
+        /// <summary>Picks an action from the bar. Actions without a target happen at once.</summary>
+        public void ChooseAction(ICombatAction action)
+        {
+            if (!IsPlayerTurn)
+            {
+                return;
+            }
+
+            if (action.TargetKind == ActionTargetKind.None)
+            {
+                TryPerform(action, ActionTarget.None, out _);
+                PendingAction = null;
+                return;
+            }
+
+            PendingAction = PendingAction == action ? null : action;
+        }
+
+        public void CancelPendingAction() => PendingAction = null;
+
+        public void EndPlayerTurn()
+        {
+            if (IsPlayerTurn)
+            {
+                PendingAction = null;
+                Encounter.EndTurn();
+                FlushFloatingText();
+            }
+        }
+
+        /// <summary>Uses an action for whoever's turn it is, then walks them if it moved them.</summary>
+        public bool TryPerform(ICombatAction action, ActionTarget target, out string whyNot)
+        {
+            if (Encounter == null)
+            {
+                whyNot = "No fight.";
+                return false;
+            }
+
+            var actor = ActiveCombatant;
+            var outcome = Encounter.Perform(action, target, out whyNot);
+            if (outcome == null)
+            {
+                return false;
+            }
+
+            if (outcome.MovedTo.HasValue)
+            {
+                StartCoroutine(WalkTo(ViewOf(actor), Terrain.ToWorld(outcome.MovedTo.Value)));
+            }
+
+            FlushFloatingText();
+            RefreshVisuals();
+            return true;
+        }
+
+        /// <summary>The Strike a plain click on an enemy uses: melee if it's in reach, otherwise a ranged weapon.</summary>
+        public StrikeAction DefaultStrike(Combatant actor, Combatant target)
+        {
+            var strikes = CombatActions.StrikesFor(actor);
+            return strikes.FirstOrDefault(s => !s.Weapon.IsRanged && s.WhyNot(Encounter, actor, ActionTarget.For(target)) == null)
+                ?? strikes.FirstOrDefault(s => s.Weapon.IsRanged && s.WhyNot(Encounter, actor, ActionTarget.For(target)) == null)
+                ?? strikes.FirstOrDefault();
+        }
+
+        private void HandlePlayerInput(Combatant actor)
+        {
+            var mouse = Mouse.current;
+            var keyboard = Keyboard.current;
+            if (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
+            {
+                EndPlayerTurn();
+                return;
+            }
+
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                PendingAction = null;
+            }
+
+            ShowRangeRing(actor);
+            HoverText = null;
+            if (mouse == null || viewCamera == null)
+            {
+                return;
+            }
+
+            var screen = mouse.position.ReadValue();
+            if (IsPointerOverUi != null && IsPointerOverUi(screen))
+            {
+                HidePath();
+                return;
+            }
+
+            if (mouse.rightButton.wasPressedThisFrame)
+            {
+                PendingAction = null;
+            }
+
+            if (!Physics.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, 500f))
+            {
+                HidePath();
+                return;
+            }
+
+            var clickedView = hit.collider.GetComponentInParent<CombatantView>();
+            var clicked = mouse.leftButton.wasPressedThisFrame;
+            if (clickedView != null && clickedView.Combatant != null && clickedView.Combatant != actor)
+            {
+                HidePath();
+                HoverCreature(actor, clickedView.Combatant, clicked);
+            }
+            else
+            {
+                HoverGround(actor, hit.point, clicked);
+            }
+        }
+
+        private void HoverCreature(Combatant actor, Combatant target, bool clicked)
+        {
+            ICombatAction action;
+            if (actor.IsFoeOf(target))
+            {
+                action = PendingAction is StrikeAction pending ? pending : DefaultStrike(actor, target);
+            }
+            else
+            {
+                action = PendingAction ?? (target.IsDying && actor.HasHealersToolkit ? CombatActions.FirstAid : null);
+            }
+
+            if (action == null || (action.TargetKind != ActionTargetKind.Enemy && action.TargetKind != ActionTargetKind.Ally))
+            {
+                HoverText = target.Name;
+                return;
+            }
+
+            var targetRef = ActionTarget.For(target);
+            var whyNot = action.WhyNot(Encounter, actor, targetRef);
+            var cost = action.Cost(Encounter, actor, targetRef);
+            if (whyNot == null && cost > actor.Creature.Turn.ActionsRemaining)
+            {
+                whyNot = "Not enough actions left.";
+            }
+
+            if (whyNot != null)
+            {
+                HoverText = $"{action.Name}: {whyNot}";
+                return;
+            }
+
+            HoverText = $"{action.Name} ({Pips(cost)})";
+            if (action is StrikeAction strike)
+            {
+                var preview = strike.Preview(Encounter, actor, target);
+                HoverText += $"\n{Mathf.RoundToInt(preview.HitChance * 100)}% to hit: +{preview.Attack.Modifier} vs AC {preview.ArmorClass.Dc}";
+                if (preview.Flanked)
+                {
+                    HoverText += " (flanked)";
+                }
+
+                if (preview.Cover != CoverLevel.None)
+                {
+                    HoverText += $" ({preview.Cover.ToString().ToLowerInvariant()} cover)";
+                }
+            }
+
+            if (clicked)
+            {
+                TryPerform(action, targetRef, out _);
+                PendingAction = null;
+            }
+        }
+
+        private void HoverGround(Combatant actor, Vector3 point, bool clicked)
+        {
+            var action = PendingAction ?? CombatActions.Stride;
+            if (action.TargetKind != ActionTargetKind.Ground)
+            {
+                HoverText = $"{action.Name}: pick a target";
+                HidePath();
+                return;
+            }
+
+            var from = ViewOf(actor).transform.position;
+            var corners = Terrain.Corners(from, point);
+            if (corners == null)
+            {
+                HoverText = "No path";
+                HidePath();
+                return;
+            }
+
+            var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners));
+            var target = ActionTarget.At(Terrain.ToFeet(corners[corners.Count - 1]));
+            var whyNot = action.WhyNot(Encounter, actor, target);
+            var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.Speed) : action.Cost(Encounter, actor, target);
+            ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));
+            HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)})";
+            if (clicked && whyNot == null)
+            {
+                TryPerform(action, target, out _);
+                PendingAction = null;
+            }
+        }
+
+        // ---- Enemy turn ----
+
+        private void RunEnemyStep(Combatant enemy)
+        {
+            if (Time.time < _nextAiStep)
+            {
+                return;
+            }
+
+            _nextAiStep = Time.time + aiStepDelay;
+            var decision = _aiStepsThisTurn++ > 8 ? AiDecision.EndTurn("step limit") : Brain.Decide(Encounter, enemy);
+            if (decision.EndsTurn || !TryPerform(decision.Action, decision.Target, out _))
+            {
+                Encounter.EndTurn();
+                FlushFloatingText();
+                RefreshVisuals();
+            }
+        }
+
+        // ---- Events ----
+
+        private void OnTurnStarted(Combatant active)
+        {
+            _aiStepsThisTurn = 0;
+            _nextAiStep = Time.time + aiStepDelay;
+            PendingAction = null;
+            foreach (var view in combatants)
+            {
+                view.SetTurnHighlight(view.Combatant == active);
+            }
+
+            var activeView = ViewOf(active);
+            if (cameraRig != null && activeView != null)
+            {
+                cameraRig.LookAt(activeView.transform.position);
+            }
+
+            FlushFloatingText();
+            RefreshVisuals();
+        }
+
+        private void OnEnded(EncounterState state)
+        {
+            HidePreviews();
+            FlushFloatingText();
+            RefreshVisuals();
+            foreach (var view in combatants)
+            {
+                view.SetTurnHighlight(false);
+            }
+
+            if (state == EncounterState.Victory && partyController != null)
+            {
+                partyController.enabled = true;
+                partyController.RefreshSelection();
+            }
+
+            CombatEnded?.Invoke(state);
+        }
+
+        private void OnEnemyClickedOutOfCombat(CombatantView enemy)
+        {
+            if (!InCombat && enemy.Combatant != null && enemy.Combatant.CanFight)
+            {
+                StartCombat($"The party attacks {enemy.Combatant.Name}.");
+            }
+        }
+
+        private void CheckForSighting()
+        {
+            var live = combatants.Where(v => v.gameObject.activeInHierarchy && v.Combatant != null).Select(v => v.Combatant).ToList();
+            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet);
+            if (sighting.HasValue)
+            {
+                StartCombat($"{sighting.Value.enemy.Name} spots {sighting.Value.spotted.Name}!");
+            }
+        }
+
+        // ---- Helpers ----
+
+        private void BuildCombatants()
+        {
+            var registry = ContentSource.Registry;
+            var partyOrder = 0;
+            var enemyOrder = 0;
+            foreach (var view in combatants)
+            {
+                if (view.Side == CombatSide.Party)
+                {
+                    var built = CharacterFactory.Create(registry.Get<BuildData>(view.ContentId), registry);
+                    view.Combatant = CombatantFactory.FromBuild(built, registry, partyOrder++);
+                }
+                else
+                {
+                    var data = registry.Get<CreatureData>(view.ContentId);
+                    view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++);
+                }
+
+                view.Combatant.Position = Terrain.ToFeet(view.transform.position);
+            }
+
+            NameEnemies();
+            IndexViews();
+        }
+
+        /// <summary>Several of the same creature get numbers so the log can tell them apart.</summary>
+        private void NameEnemies()
+        {
+            foreach (var group in combatants.Where(v => v.Side == CombatSide.Enemies).GroupBy(v => v.ContentId).Where(g => g.Count() > 1))
+            {
+                var number = 1;
+                foreach (var view in group)
+                {
+                    view.Combatant.DisplayName = $"{view.Combatant.Creature.Name} {number++}";
+                }
+            }
+        }
+
+        private void IndexViews()
+        {
+            _views.Clear();
+            foreach (var view in combatants)
+            {
+                _views[view.Combatant] = view;
+            }
+        }
+
+        private void SyncPositions()
+        {
+            foreach (var view in combatants)
+            {
+                if (view.Combatant != null && view.gameObject.activeInHierarchy)
+                {
+                    view.Combatant.Position = Terrain.ToFeet(view.transform.position);
+                }
+            }
+        }
+
+        private IEnumerator WalkTo(CombatantView view, Vector3 destination)
+        {
+            if (view == null)
+            {
+                yield break;
+            }
+
+            _movesInFlight++;
+            try
+            {
+                var started = Time.time;
+                view.Agent.SetDestination(destination);
+                yield return null;
+                while (view.IsMoving && Time.time - started < moveTimeout)
+                {
+                    yield return null;
+                }
+
+                if (view.IsMoving)
+                {
+                    view.Agent.Warp(destination);
+                }
+
+                view.Stop();
+                view.Combatant.Position = Terrain.ToFeet(view.transform.position);
+                view.ShowState();
+            }
+            finally
+            {
+                _movesInFlight--;
+            }
+        }
+
+        private void RefreshVisuals()
+        {
+            foreach (var view in combatants)
+            {
+                view.ShowState();
+            }
+        }
+
+        private void FlushFloatingText()
+        {
+            if (Encounter == null)
+            {
+                return;
+            }
+
+            foreach (var text in Encounter.Log.DrainFloating())
+            {
+                var view = ViewOf(text.Target);
+                var at = view != null ? view.transform.position + (Vector3.up * 2.2f) : Vector3.zero;
+                FloatingTextShown?.Invoke(text, at);
+            }
+        }
+
+        private void ShowRangeRing(Combatant actor)
+        {
+            if (rangeRing == null)
+            {
+                return;
+            }
+
+            var view = ViewOf(actor);
+            var radius = Feet.ToUnits(actor.Creature.Speed);
+            const int segments = 64;
+            rangeRing.enabled = actor.Creature.Turn.ActionsRemaining > 0;
+            rangeRing.positionCount = segments + 1;
+            for (var i = 0; i <= segments; i++)
+            {
+                var angle = i * Mathf.PI * 2f / segments;
+                rangeRing.SetPosition(i, view.transform.position + new Vector3(Mathf.Cos(angle) * radius, 0.06f, Mathf.Sin(angle) * radius));
+            }
+        }
+
+        private void ShowPath(IReadOnlyList<Vector3> corners, Color color)
+        {
+            if (pathLine == null)
+            {
+                return;
+            }
+
+            pathLine.enabled = true;
+            pathLine.positionCount = corners.Count;
+            for (var i = 0; i < corners.Count; i++)
+            {
+                pathLine.SetPosition(i, corners[i] + (Vector3.up * 0.08f));
+            }
+
+            pathLine.startColor = color;
+            pathLine.endColor = color;
+        }
+
+        private void HidePath()
+        {
+            if (pathLine != null)
+            {
+                pathLine.enabled = false;
+            }
+        }
+
+        private void HidePreviews()
+        {
+            HidePath();
+            HoverText = null;
+            if (rangeRing != null)
+            {
+                rangeRing.enabled = false;
+            }
+        }
+
+        private static Color CostColor(int actions)
+        {
+            switch (actions)
+            {
+                case 0:
+                case 1: return new Color(0.35f, 0.9f, 0.4f);
+                case 2: return new Color(0.95f, 0.85f, 0.25f);
+                default: return new Color(0.95f, 0.55f, 0.2f);
+            }
+        }
+
+        public static string Pips(int actions) => actions <= 0 ? "free" : new string('◆', Mathf.Min(actions, 3)) + (actions > 3 ? "+" : string.Empty);
+    }
+}

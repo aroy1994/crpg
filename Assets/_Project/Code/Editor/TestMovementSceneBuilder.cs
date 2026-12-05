@@ -1,5 +1,9 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using Crpg.Game.Combat;
+using Crpg.UI.Combat;
+using Crpg.Unity.Combat;
 using Crpg.Unity.Movement;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -33,7 +37,10 @@ namespace Crpg.Editor
             BakeNavMesh(environment);
             var marker = BuildMarker();
             var rig = BuildCameraRig(out var viewCamera);
-            BuildParty(viewCamera, rig, marker);
+            var views = new List<CombatantView>();
+            var partyController = BuildParty(viewCamera, rig, marker, views);
+            BuildEnemies(views);
+            BuildCombat(viewCamera, rig, partyController, views);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -147,23 +154,23 @@ namespace Crpg.Editor
             return rig;
         }
 
-        private static void BuildParty(Camera viewCamera, IsometricCameraRig rig, GameObject marker)
+        private static PartyController BuildParty(Camera viewCamera, IsometricCameraRig rig, GameObject marker, List<CombatantView> views)
         {
             var partyRoot = new GameObject("Party");
             var controller = partyRoot.AddComponent<PartyController>();
             var ringMat = Mat("Selection Ring", new Color(0.9f, 0.95f, 1f));
-            var party = new (string name, Color color, Vector3 position)[]
+            var party = new (string name, string buildId, Color color, Vector3 position)[]
             {
-                ("Hero", new Color(0.2f, 0.45f, 0.9f), new Vector3(-4f, 0f, -10f)),
-                ("Wren", new Color(0.85f, 0.25f, 0.2f), new Vector3(-5f, 0f, -11.5f)),
-                ("Tobs", new Color(0.25f, 0.7f, 0.3f), new Vector3(-3f, 0f, -11.5f)),
-                ("Vance", new Color(0.9f, 0.8f, 0.2f), new Vector3(-4f, 0f, -13f)),
+                ("Hero", "build.hero", new Color(0.2f, 0.45f, 0.9f), new Vector3(-4f, 0f, -10f)),
+                ("Wren", "build.wren-ashby", new Color(0.85f, 0.25f, 0.2f), new Vector3(-5f, 0f, -11.5f)),
+                ("Tobs", "build.tobs", new Color(0.25f, 0.7f, 0.3f), new Vector3(-3f, 0f, -11.5f)),
+                ("Vance", "build.vance", new Color(0.9f, 0.8f, 0.2f), new Vector3(-4f, 0f, -13f)),
             };
 
             var members = new PartyMember[party.Length];
             for (var slot = 0; slot < party.Length; slot++)
             {
-                var (name, color, position) = party[slot];
+                var (name, buildId, color, position) = party[slot];
                 var root = new GameObject(name);
                 root.transform.SetParent(partyRoot.transform, false);
                 root.transform.position = position;
@@ -179,7 +186,7 @@ namespace Crpg.Editor
                 ring.SetActive(false);
 
                 var agent = root.AddComponent<NavMeshAgent>();
-                agent.radius = 0.5f;
+                agent.radius = 0.4f; // a little under the 5-ft space so adjacent creatures can stand side by side
                 agent.height = 1.5f;
                 agent.baseOffset = 0f;
                 agent.speed = 3.5f;
@@ -196,6 +203,7 @@ namespace Crpg.Editor
                 serialized.FindProperty("selectionRing").objectReferenceValue = ring;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 members[slot] = member;
+                views.Add(AddView(root, buildId, CombatSide.Party, color, body, ring));
             }
 
             var controllerData = new SerializedObject(controller);
@@ -212,6 +220,121 @@ namespace Crpg.Editor
             controllerData.ApplyModifiedPropertiesWithoutUndo();
 
             rig.transform.position = new Vector3(-4f, 0f, -10f);
+            return controller;
+        }
+
+        /// <summary>Four Hollow Banner Cutthroats spread around the north room, beyond the doorway.</summary>
+        private static void BuildEnemies(List<CombatantView> views)
+        {
+            var root = new GameObject("Enemies");
+            var color = new Color(0.34f, 0.28f, 0.4f);
+            var bodyMat = Mat("Enemy", color);
+            var ringMat = Mat("Enemy Ring", new Color(0.95f, 0.3f, 0.25f));
+            var spots = new[] { new Vector3(-8f, 0f, 14f), new Vector3(-1f, 0f, 16f), new Vector3(4f, 0f, 8.5f), new Vector3(-14f, 0f, 13f) };
+            for (var i = 0; i < spots.Length; i++)
+            {
+                var enemy = new GameObject($"Cutthroat {i + 1}");
+                enemy.transform.SetParent(root.transform, false);
+                enemy.transform.position = spots[i];
+                enemy.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+                var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                Place(body, enemy, "Body", new Vector3(0f, 0.75f, 0f), new Vector3(1f, 0.75f, 1f), bodyMat);
+                body.transform.localPosition = new Vector3(0f, 0.75f, 0f);
+
+                var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                Place(ring, enemy, "Turn Ring", Vector3.zero, new Vector3(1.3f, 0.01f, 1.3f), ringMat);
+                ring.transform.localPosition = new Vector3(0f, 0.02f, 0f);
+                UnityEngine.Object.DestroyImmediate(ring.GetComponent<Collider>());
+                ring.SetActive(false);
+
+                var agent = enemy.AddComponent<NavMeshAgent>();
+                agent.radius = 0.4f;
+                agent.height = 1.5f;
+                agent.speed = 3.5f;
+                agent.angularSpeed = 720f;
+                agent.acceleration = 20f;
+                agent.stoppingDistance = 0.05f;
+                agent.avoidancePriority = 30 + i;
+
+                views.Add(AddView(enemy, "creature.hollow-banner-cutthroat", CombatSide.Enemies, color, body, ring));
+            }
+        }
+
+        private static CombatantView AddView(GameObject root, string contentId, CombatSide side, Color color, GameObject body, GameObject ring)
+        {
+            var view = root.AddComponent<CombatantView>();
+            var data = new SerializedObject(view);
+            data.FindProperty("contentId").stringValue = contentId;
+            data.FindProperty("side").enumValueIndex = (int)side;
+            data.FindProperty("color").colorValue = color;
+            data.FindProperty("body").objectReferenceValue = body.transform;
+            data.FindProperty("bodyRenderer").objectReferenceValue = body.GetComponent<Renderer>();
+            data.FindProperty("turnRing").objectReferenceValue = ring;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return view;
+        }
+
+        /// <summary>The combat controller with its path and range previews, and the combat HUD.</summary>
+        private static void BuildCombat(Camera viewCamera, IsometricCameraRig rig, PartyController party, List<CombatantView> views)
+        {
+            var root = new GameObject("Combat");
+            var controller = root.AddComponent<CombatController>();
+            var pathLine = Line(root, "Path Preview", 0.12f, new Color(0.4f, 0.9f, 0.45f));
+            var rangeRing = Line(root, "One-Action Range", 0.06f, new Color(0.55f, 0.8f, 1f, 0.8f));
+            rangeRing.loop = false;
+
+            var data = new SerializedObject(controller);
+            data.FindProperty("partyController").objectReferenceValue = party;
+            data.FindProperty("cameraRig").objectReferenceValue = rig;
+            data.FindProperty("viewCamera").objectReferenceValue = viewCamera;
+            data.FindProperty("pathLine").objectReferenceValue = pathLine;
+            data.FindProperty("rangeRing").objectReferenceValue = rangeRing;
+            var array = data.FindProperty("combatants");
+            array.arraySize = views.Count;
+            for (var i = 0; i < views.Count; i++)
+            {
+                array.GetArrayElementAtIndex(i).objectReferenceValue = views[i];
+            }
+
+            data.ApplyModifiedPropertiesWithoutUndo();
+
+            var hud = root.AddComponent<CombatHud>();
+            SetReference(hud, "controller", controller);
+        }
+
+        private static LineRenderer Line(GameObject parent, string name, float width, Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent.transform, false);
+            var line = go.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.widthMultiplier = width;
+            line.positionCount = 0;
+            line.startColor = color;
+            line.endColor = color;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            line.sharedMaterial = UnlitMat("Preview Line", Color.white);
+            line.enabled = false;
+            return line;
+        }
+
+        /// <summary>Unlit, vertex-coloured material for preview lines (falls back if the URP shader is missing).</summary>
+        private static Material UnlitMat(string name, Color color)
+        {
+            var path = $"{AssetFolder}/Materials/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                var shader = Shader.Find("Sprites/Default") ?? Shader.Find("Universal Render Pipeline/Unlit");
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.color = color;
+            EditorUtility.SetDirty(material);
+            return material;
         }
 
         private static GameObject Box(GameObject parent, string name, Vector3 position, Vector3 size, Material material)

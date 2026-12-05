@@ -1,0 +1,138 @@
+using Crpg.Game.Combat;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Crpg.Unity.Combat
+{
+    /// <summary>
+    /// The scene object for one combatant: which content it is (a build or a creature), its colour, and how it shows
+    /// its state (standing, down, dead, fled). The rules object itself is created by <see cref="CombatController"/>.
+    /// </summary>
+    [RequireComponent(typeof(NavMeshAgent))]
+    public sealed class CombatantView : MonoBehaviour
+    {
+        [SerializeField, Tooltip("build.* for party members, creature.* for enemies.")]
+        private string contentId;
+
+        [SerializeField] private CombatSide side;
+        [SerializeField] private Color color = Color.grey;
+        [SerializeField] private Transform body;
+        [SerializeField] private Renderer bodyRenderer;
+
+        [SerializeField, Tooltip("Ring shown under the creature whose turn it is.")]
+        private GameObject turnRing;
+
+        private NavMeshAgent _agent;
+        private MaterialPropertyBlock _block;
+        private Vector3 _startPosition;
+        private Quaternion _startRotation;
+        private bool _recordedStart;
+
+        public string ContentId => contentId;
+
+        public CombatSide Side => side;
+
+        public Color Color => color;
+
+        public Combatant Combatant { get; set; }
+
+        public NavMeshAgent Agent => _agent != null ? _agent : (_agent = GetComponent<NavMeshAgent>());
+
+        public bool IsMoving => Agent.enabled && (Agent.pathPending || (Agent.hasPath && Agent.remainingDistance > Agent.stoppingDistance + 0.05f));
+
+        private void Awake()
+        {
+            RecordStart();
+        }
+
+        public void RecordStart()
+        {
+            if (_recordedStart)
+            {
+                return;
+            }
+
+            _startPosition = transform.position;
+            _startRotation = transform.rotation;
+            _recordedStart = true;
+        }
+
+        public void SetTurnHighlight(bool on)
+        {
+            if (turnRing != null)
+            {
+                turnRing.SetActive(on);
+            }
+        }
+
+        public void Stop()
+        {
+            if (Agent.enabled && Agent.isOnNavMesh)
+            {
+                Agent.ResetPath();
+            }
+        }
+
+        /// <summary>Lays the capsule down when unconscious or dead, greys it out when dead, hides it once fled.</summary>
+        public void ShowState()
+        {
+            if (Combatant == null)
+            {
+                return;
+            }
+
+            var down = Combatant.Creature.IsDead || !Combatant.Creature.CanAct;
+            if (body != null)
+            {
+                body.localRotation = down ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity;
+                body.localPosition = new Vector3(0f, down ? 0.5f : 0.75f, 0f);
+            }
+
+            Tint(Combatant.Creature.IsDead ? color * 0.35f : down ? color * 0.6f : color);
+            foreach (var collider in GetComponentsInChildren<Collider>())
+            {
+                collider.enabled = !Combatant.Creature.IsDead;
+            }
+
+            if (Combatant.HasFled && !IsMoving)
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>Back to where the scene started: used by Restart.</summary>
+        public void ResetToStart()
+        {
+            gameObject.SetActive(true);
+            Agent.enabled = true;
+            Agent.Warp(_startPosition);
+            transform.rotation = _startRotation;
+            if (body != null)
+            {
+                body.localRotation = Quaternion.identity;
+                body.localPosition = new Vector3(0f, 0.75f, 0f);
+            }
+
+            Tint(color);
+            foreach (var collider in GetComponentsInChildren<Collider>(true))
+            {
+                collider.enabled = true;
+            }
+
+            SetTurnHighlight(false);
+        }
+
+        private void Tint(Color tint)
+        {
+            if (bodyRenderer == null)
+            {
+                return;
+            }
+
+            _block ??= new MaterialPropertyBlock();
+            bodyRenderer.GetPropertyBlock(_block);
+            _block.SetColor("_BaseColor", tint);
+            bodyRenderer.SetPropertyBlock(_block);
+        }
+    }
+}

@@ -31,7 +31,10 @@ namespace Crpg.Game.Combat
 
         public string Id { get; }
 
-        public string Name => Creature.Name;
+        /// <summary>Name shown in the log and panels; numbered when several of one creature fight ("Cutthroat 2").</summary>
+        public string DisplayName { get; set; }
+
+        public string Name => DisplayName ?? Creature.Name;
 
         public Creature Creature { get; }
 
@@ -83,6 +86,19 @@ namespace Crpg.Game.Combat
         public CombatWeapon RangedWeapon => Weapons.FirstOrDefault(w => w.IsRanged);
 
         public float HitPointFraction => Creature.MaxHitPoints == 0 ? 0f : (float)Creature.HitPoints / Creature.MaxHitPoints;
+
+        /// <summary>Clears per-fight state (raised shield, cover, flourish, initiative, loaded weapons) before a new fight.</summary>
+        public void PrepareForNewFight()
+        {
+            ShieldRaised = false;
+            TakingCover = false;
+            UsedFlourish = false;
+            InitiativeRoll = null;
+            foreach (var weapon in Weapons)
+            {
+                weapon.Loaded = true;
+            }
+        }
 
         public bool IsFoeOf(Combatant other) => other != null && other.Side != Side;
 
