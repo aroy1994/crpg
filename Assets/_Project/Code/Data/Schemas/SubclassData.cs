@@ -26,6 +26,9 @@ namespace Crpg.Data
 
         public List<string> TrainedSkills { get; set; } = new List<string>();
 
+        /// <summary>True when the subclass adds Dexterity instead of Strength to damage with finesse melee weapons (thief).</summary>
+        public bool DexterityToFinesseMeleeDamage { get; set; }
+
         /// <summary>The player becomes trained in one of these.</summary>
         public List<string> TrainedOneOf { get; set; } = new List<string>();
 

@@ -141,6 +141,11 @@ namespace Crpg.Data
 
     public sealed class HeritageData : ContentItem
     {
+        /// <summary>Legacy (pre-Remaster) heritage: kept so its ID stays valid, but not offered in character creation.</summary>
+        public bool Legacy { get; set; }
+
+        public bool IsPlayerSelectable => !Legacy;
+
         /// <summary>The ancestry this heritage belongs to; null for a versatile heritage any ancestry can take.</summary>
         [JsonProperty(Required = Required.AllowNull)]
         public string AncestryId { get; set; }

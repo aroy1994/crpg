@@ -1,0 +1,22 @@
+{
+  "id": "build.tobs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs",
+  "description": "Test-party rogue: a halfling street thief from Silverdell, quick with a shortsword and a bow.",
+  "ancestryId": "ancestry.halfling",
+  "heritageId": "heritage.gutsy-halfling",
+  "backgroundId": "background.street-urchin",
+  "classId": "class.rogue",
+  "subclassIds": [ "subclass.rogue.thief" ],
+  "boosts": {
+    "ancestry": [ "constitution" ],
+    "background": "dexterity",
+    "backgroundFree": "constitution",
+    "key": "dexterity",
+    "free": [ "dexterity", "intelligence", "wisdom", "charisma" ]
+  },
+  "trainedSkills": [ "skill.acrobatics", "skill.athletics", "skill.deception", "skill.diplomacy", "skill.medicine", "skill.nature", "skill.society", "skill.survival" ],
+  "weapons": [ "item.shortsword", "item.shortbow" ],
+  "armor": "item.leather-armor"
+}

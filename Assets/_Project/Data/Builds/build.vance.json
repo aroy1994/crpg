@@ -1,0 +1,22 @@
+{
+  "id": "build.vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vance",
+  "description": "Test-party wizard: an academy-trained battle mage. Until spells arrive (M4) he fights with a crossbow and a dagger.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.versatile-human",
+  "backgroundId": "background.scholar",
+  "classId": "class.wizard",
+  "subclassIds": [ "subclass.wizard.battle-magic", "subclass.wizard.spell-substitution" ],
+  "boosts": {
+    "ancestry": [ "intelligence", "dexterity" ],
+    "background": "intelligence",
+    "backgroundFree": "dexterity",
+    "key": "intelligence",
+    "free": [ "intelligence", "constitution", "wisdom", "charisma" ]
+  },
+  "trainedSkills": [ "skill.occultism", "skill.crafting", "skill.medicine", "skill.society", "skill.nature", "skill.religion", "skill.diplomacy" ],
+  "weapons": [ "item.crossbow", "item.dagger" ],
+  "gear": []
+}

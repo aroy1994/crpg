@@ -1,0 +1,25 @@
+{
+  "id": "build.wren-ashby",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren Ashby",
+  "description": "Wren at 1st level: a former town guard who fights with sword and shield and patches up the others.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "backgroundId": "background.guard",
+  "classId": "class.fighter",
+  "companionId": "companion.wren-ashby",
+  "boosts": {
+    "ancestry": [ "strength", "constitution" ],
+    "background": "strength",
+    "backgroundFree": "wisdom",
+    "key": "strength",
+    "free": [ "strength", "dexterity", "constitution", "wisdom" ]
+  },
+  "trainedSkills": [ "skill.athletics", "skill.medicine", "skill.diplomacy", "skill.acrobatics", "skill.society" ],
+  "feats": [ "feat.power-attack" ],
+  "weapons": [ "item.longsword" ],
+  "armor": "item.chain-mail",
+  "shield": "item.steel-shield",
+  "gear": [ "item.healers-toolkit" ]
+}

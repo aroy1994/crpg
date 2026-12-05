@@ -1,0 +1,23 @@
+{
+  "id": "build.hero",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hero",
+  "description": "Test-party main character: a two-handed front-line fighter who served in the Succession War.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.versatile-human",
+  "backgroundId": "background.succession-war-veteran",
+  "classId": "class.fighter",
+  "boosts": {
+    "ancestry": [ "strength", "dexterity" ],
+    "background": "strength",
+    "backgroundFree": "constitution",
+    "key": "strength",
+    "free": [ "strength", "dexterity", "constitution", "wisdom" ]
+  },
+  "trainedSkills": [ "skill.athletics", "skill.medicine", "skill.acrobatics", "skill.survival" ],
+  "feats": [ "feat.power-attack" ],
+  "weapons": [ "item.greatsword" ],
+  "armor": "item.scale-mail",
+  "gear": [ "item.healers-toolkit" ]
+}

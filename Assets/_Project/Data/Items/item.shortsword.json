@@ -1,0 +1,17 @@
+{
+  "id": "item.shortsword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shortsword",
+  "description": "A light stabbing sword about two feet long, favored by scouts and skirmishers.",
+  "traits": [ "trait.agile", "trait.finesse", "trait.versatile-s" ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 90,
+  "bulk": "L",
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

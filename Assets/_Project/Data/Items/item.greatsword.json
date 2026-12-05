@@ -1,0 +1,17 @@
+{
+  "id": "item.greatsword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greatsword",
+  "description": "A long two-handed blade that cuts with tremendous force.",
+  "traits": [ "trait.versatile-p" ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d12",
+  "damageType": "slashing",
+  "hands": 2
+}

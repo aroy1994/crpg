@@ -152,6 +152,11 @@ namespace Crpg.Data
                     yield return "every ability needs a name and description";
                 }
 
+                if (ability.PrecisionDiceVsOffGuard != null && !Known.IsDice(ability.PrecisionDiceVsOffGuard))
+                {
+                    yield return $"ability \"{ability.Name}\": precisionDiceVsOffGuard \"{ability.PrecisionDiceVsOffGuard}\" is not a dice expression";
+                }
+
                 if (ability.Actions != null && !Known.ActionCosts.Contains(ability.Actions))
                 {
                     yield return $"ability \"{ability.Name}\": actions \"{ability.Actions}\" must be 1, 2, 3, free or reaction";
@@ -248,5 +253,11 @@ namespace Crpg.Data
 
         [JsonProperty(Required = Required.Always)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// Extra precision damage dice (e.g. "1d6") the creature adds when it Strikes an off-guard target with an agile
+        /// or finesse melee weapon or a ranged weapon: sneak attack. Null for abilities without this effect.
+        /// </summary>
+        public string PrecisionDiceVsOffGuard { get; set; }
     }
 }

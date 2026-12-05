@@ -1,0 +1,17 @@
+{
+  "id": "item.dagger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dagger",
+  "description": "A short double-edged knife, quick in close quarters and easy to throw.",
+  "traits": [ "trait.agile", "trait.finesse", "trait.thrown-10", "trait.versatile-s" ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "category": "simple",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

@@ -1,0 +1,19 @@
+{
+  "id": "item.scale-mail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scale Mail",
+  "description": "Overlapping metal scales sewn onto a leather coat, common among veterans of the Succession War.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "2",
+  "category": "medium",
+  "acBonus": 3,
+  "dexCap": 2,
+  "checkPenalty": -2,
+  "speedPenalty": -5,
+  "strength": 2,
+  "group": "composite"
+}

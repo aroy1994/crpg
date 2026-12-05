@@ -51,7 +51,8 @@
   "abilities": [
     {
       "name": "Sneak Attack",
-      "description": "The cutthroat deals an extra 1d6 precision damage to creatures that are off-guard."
+      "description": "The cutthroat deals an extra 1d6 precision damage when it Strikes an off-guard creature with an agile or finesse melee weapon or a ranged weapon.",
+      "precisionDiceVsOffGuard": "1d6"
     }
   ],
   "factionId": "faction.hollow-banners"

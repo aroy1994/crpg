@@ -3,7 +3,8 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Observant Halfling",
-  "description": "You notice everything. You get a +1 circumstance bonus to Perception checks to Seek and to Sense Motive. (Legacy heritage: not in the Remaster; kept until the owner decides.)",
+  "description": "You notice everything. You get a +1 circumstance bonus to Perception checks to Seek and to Sense Motive. (Legacy heritage: not in the Remaster, so it is hidden from character creation.)",
   "traits": [],
-  "ancestryId": "ancestry.halfling"
+  "ancestryId": "ancestry.halfling",
+  "legacy": true
 }

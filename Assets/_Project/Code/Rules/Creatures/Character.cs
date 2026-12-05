@@ -237,9 +237,13 @@ namespace Crpg.Rules.Creatures
         {
             if (!weapon.IsRanged)
             {
-                yield return AttributeModifier(CoreAttribute.Strength, Attributes[CoreAttribute.Strength]);
+                var attribute = weapon.IsFinesse && DexterityToFinesseMeleeDamage ? CoreAttribute.Dexterity : CoreAttribute.Strength;
+                yield return AttributeModifier(attribute, Attributes[attribute]);
             }
         }
+
+        /// <summary>Some class features (the thief racket) add Dexterity instead of Strength to finesse melee damage.</summary>
+        public bool DexterityToFinesseMeleeDamage { get; set; }
 
         /// <summary>Finesse lets a melee weapon use Dexterity when it's higher than Strength.</summary>
         protected override CoreAttribute AttackAttribute(WeaponProfile weapon)

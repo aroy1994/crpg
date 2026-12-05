@@ -6,5 +6,6 @@
   "description": "You take what isn't nailed down, and some things that are. You're trained in Thievery, and when you Strike with a finesse melee weapon you add your Dexterity modifier to damage instead of Strength.",
   "classId": "class.rogue",
   "choice": "racket",
-  "trainedSkills": [ "skill.thievery" ]
+  "trainedSkills": [ "skill.thievery" ],
+  "dexterityToFinesseMeleeDamage": true
 }
