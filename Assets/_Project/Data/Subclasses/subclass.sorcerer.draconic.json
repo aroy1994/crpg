@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.draconic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic",
+  "description": "Dragon blood runs in your family, bringing scales in your temper if not on your skin, and magic of breath and might. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "arcane",
+  "trainedSkills": [ "skill.arcana", "skill.intimidation" ]
+}

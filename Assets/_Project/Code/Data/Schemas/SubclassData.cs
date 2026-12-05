@@ -1,0 +1,199 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Statistics;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// One option of a class's subclass choice: a rogue racket, cleric doctrine, sorcerer bloodline, wizard school
+    /// or arcane thesis. Its level gains merge into the class's (see <see cref="ClassData.ToProgression"/>).
+    /// </summary>
+    public sealed class SubclassData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string ClassId { get; set; }
+
+        /// <summary>Which of the class's <see cref="ClassData.SubclassChoices"/> this answers, e.g. "racket".</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Choice { get; set; }
+
+        /// <summary>An extra key attribute option this subclass allows (e.g. a ruffian may use Strength).</summary>
+        public CoreAttribute? KeyAttributeOption { get; set; }
+
+        /// <summary>Spell tradition the subclass sets (sorcerer bloodlines); null if it doesn't set one.</summary>
+        public string Tradition { get; set; }
+
+        public List<string> TrainedSkills { get; set; } = new List<string>();
+
+        /// <summary>The player becomes trained in one of these.</summary>
+        public List<string> TrainedOneOf { get; set; } = new List<string>();
+
+        /// <summary>
+        /// Spells this subclass grants, named in words for now. They become spell ID references once the spells exist (4-3e).
+        /// </summary>
+        public List<string> GrantedSpellsText { get; set; } = new List<string>();
+
+        public List<ClassLevelData> Levels { get; set; } = new List<ClassLevelData>();
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Tradition != null && !Known.Traditions.Contains(Tradition))
+            {
+                yield return $"unknown tradition \"{Tradition}\"";
+            }
+
+            foreach (var m in Checks.Each(TrainedSkills.Concat(TrainedOneOf), Known.IsSkill, s => $"\"{s}\" is not a skill"))
+            {
+                yield return m;
+            }
+
+            foreach (var m in Checks.Duplicates(Levels.Select(l => l.Level.ToString()), "level"))
+            {
+                yield return m;
+            }
+
+            foreach (var m in Levels.SelectMany(l => l.Check()))
+            {
+                yield return m;
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            yield return new ContentReference("classId", ClassId, typeof(ClassData));
+            foreach (var r in Levels.SelectMany(l => l.References()))
+            {
+                yield return r;
+            }
+        }
+    }
+
+    public enum CastingType
+    {
+        Prepared,
+        Spontaneous,
+    }
+
+    /// <summary>How a class casts spells, and its spell slots at every level.</summary>
+    public sealed class SpellcastingData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public CastingType Type { get; set; }
+
+        /// <summary>The class's tradition; null when a subclass sets it (sorcerer bloodlines).</summary>
+        [JsonProperty(Required = Required.AllowNull)]
+        public string Tradition { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public CoreAttribute Attribute { get; set; }
+
+        /// <summary>One row per level 1–20: cantrips and slots per spell rank.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public List<SpellSlotRowData> Slots { get; set; }
+
+        /// <summary>Spontaneous casters: spells known per rank, one row per level 1–20.</summary>
+        public List<SpellSlotRowData> Repertoire { get; set; } = new List<SpellSlotRowData>();
+
+        /// <summary>Slots on top of the table, e.g. a cleric's divine font or a wizard's curriculum slot.</summary>
+        public List<ExtraSlotData> ExtraSlots { get; set; } = new List<ExtraSlotData>();
+
+        public const int MaxRank = 10;
+
+        /// <summary>Slots at a spell rank (1–10) for a character of this level.</summary>
+        public int SlotsAt(int level, int rank)
+        {
+            var row = Slots.Single(r => r.Level == level);
+            return rank >= 1 && rank <= row.Ranks.Count ? row.Ranks[rank - 1] : 0;
+        }
+
+        internal IEnumerable<string> Check()
+        {
+            if (Tradition != null && !Known.Traditions.Contains(Tradition))
+            {
+                yield return $"spellcasting: unknown tradition \"{Tradition}\"";
+            }
+
+            foreach (var m in CheckTable(Slots, "slots"))
+            {
+                yield return m;
+            }
+
+            if (Type == CastingType.Spontaneous)
+            {
+                foreach (var m in CheckTable(Repertoire, "repertoire"))
+                {
+                    yield return m;
+                }
+            }
+            else if (Repertoire.Count > 0)
+            {
+                yield return "spellcasting: only spontaneous casters have a repertoire table";
+            }
+
+            foreach (var extra in ExtraSlots)
+            {
+                if (extra.Level < 1 || extra.Level > 20 || extra.Count <= 0 || Checks.IsBlank(extra.Name)
+                    || (extra.Rank != ExtraSlotData.Highest && extra.Rank != ExtraSlotData.Each))
+                {
+                    yield return $"spellcasting: extra slot \"{extra.Name}\" needs a level 1–20, a count above 0 and rank \"highest\" or \"each\"";
+                }
+            }
+        }
+
+        private static IEnumerable<string> CheckTable(List<SpellSlotRowData> rows, string name)
+        {
+            var levels = rows.Select(r => r.Level).ToList();
+            if (!levels.OrderBy(l => l).SequenceEqual(Enumerable.Range(1, 20)))
+            {
+                yield return $"spellcasting: {name} needs exactly one row for each level 1 to 20";
+            }
+
+            foreach (var row in rows)
+            {
+                if (row.Cantrips < 0 || row.Ranks.Count > MaxRank || row.Ranks.Any(n => n < 0))
+                {
+                    yield return $"spellcasting: {name} level {row.Level} has a negative count or more than {MaxRank} ranks";
+                }
+            }
+        }
+    }
+
+    public sealed class SpellSlotRowData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public int Level { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public int Cantrips { get; set; }
+
+        /// <summary>Count at rank 1, rank 2… (shorter lists mean no slots at higher ranks).</summary>
+        [JsonProperty(Required = Required.Always)]
+        public List<int> Ranks { get; set; }
+    }
+
+    public sealed class ExtraSlotData
+    {
+        public const string Highest = "highest";
+        public const string Each = "each";
+
+        /// <summary>Level this count starts at (a later entry with the same name replaces it).</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int Level { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public int Count { get; set; }
+
+        /// <summary>"highest" (only the highest rank the character can cast) or "each" (every rank they can cast).</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Rank { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Name { get; set; }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.angelic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Angelic",
+  "description": "A servant of the heavens once blessed your family, and your magic carries their light and mercy. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "divine",
+  "trainedSkills": [ "skill.diplomacy", "skill.religion" ]
+}

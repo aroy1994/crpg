@@ -1,0 +1,9 @@
+{
+  "id": "subclass.wizard.spell-blending",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Blending",
+  "description": "Your research is in combining spell slots. When you prepare, you can trade two slots of one rank for one slot up to two ranks higher, or a slot for two cantrips.",
+  "classId": "class.wizard",
+  "choice": "arcane-thesis"
+}

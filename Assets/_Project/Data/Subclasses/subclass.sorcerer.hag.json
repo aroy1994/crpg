@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.hag",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hag",
+  "description": "A witch of the old woods meddled with your ancestors, leaving you a gift of cruel curses you choose how to use. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "occult",
+  "trainedSkills": [ "skill.deception", "skill.occultism" ]
+}

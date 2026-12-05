@@ -1,0 +1,92 @@
+{
+  "id": "class.wizard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wizard",
+  "description": "A scholar of arcane magic who prepares spells from a spellbook after years of study. Wizards have the widest range of spells of any caster and the theory to bend them.",
+  "traits": [],
+  "playerSelectableFrom": null,
+  "hitPoints": 6,
+  "keyAttributeOptions": [ "intelligence" ],
+  "skillTraining": {
+    "trained": [ "skill.arcana" ],
+    "additionalSkills": 2,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    { "key": "arcane-school", "name": "Arcane School", "level": 1 },
+    { "key": "arcane-thesis", "name": "Arcane Thesis", "level": 1 }
+  ],
+  "spellcasting": {
+    "type": "prepared",
+    "tradition": "arcane",
+    "attribute": "intelligence",
+    "extraSlots": [ { "level": 1, "count": 1, "rank": "each", "name": "curriculum" } ],
+    "slots": [
+        { "level": 1, "cantrips": 5, "ranks": [ 2 ] },
+        { "level": 2, "cantrips": 5, "ranks": [ 3 ] },
+        { "level": 3, "cantrips": 5, "ranks": [ 3, 2 ] },
+        { "level": 4, "cantrips": 5, "ranks": [ 3, 3 ] },
+        { "level": 5, "cantrips": 5, "ranks": [ 3, 3, 2 ] },
+        { "level": 6, "cantrips": 5, "ranks": [ 3, 3, 3 ] },
+        { "level": 7, "cantrips": 5, "ranks": [ 3, 3, 3, 2 ] },
+        { "level": 8, "cantrips": 5, "ranks": [ 3, 3, 3, 3 ] },
+        { "level": 9, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 2 ] },
+        { "level": 10, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3 ] },
+        { "level": 11, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 2 ] },
+        { "level": 12, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3 ] },
+        { "level": 13, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 14, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 15, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 16, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 17, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 18, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 19, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] },
+        { "level": 20, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        { "key": "perception", "rank": "trained" },
+        { "key": "fortitude", "rank": "trained" },
+        { "key": "reflex", "rank": "trained" },
+        { "key": "will", "rank": "expert" },
+        { "key": "weapon.unarmed", "rank": "trained" },
+        { "key": "weapon.simple", "rank": "trained" },
+        { "key": "armor.unarmored", "rank": "trained" },
+        { "key": "spellcasting", "rank": "trained" }
+      ],
+      "features": [ "feature.wizard.arcane-bond", "feature.wizard.arcane-school", "feature.wizard.arcane-thesis", "feature.wizard.arcane-spellcasting", "feature.wizard.spellbook" ],
+      "featSlots": [ "ancestry" ]
+    },
+    { "level": 2, "features": [ "feature.wizard.wizard-feats" ], "featSlots": [ "class", "skill" ] },
+    { "level": 3, "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 4, "featSlots": [ "class", "skill" ] },
+    { "level": 5, "proficiencies": [ { "key": "reflex", "rank": "expert" } ], "features": [ "feature.wizard.reflex-expertise" ], "featSlots": [ "ancestry" ], "attributeBoosts": 4, "skillIncreases": 1 },
+    { "level": 6, "featSlots": [ "class", "skill" ] },
+    { "level": 7, "proficiencies": [ { "key": "spellcasting", "rank": "expert" } ], "features": [ "feature.wizard.expert-spellcaster" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 8, "featSlots": [ "class", "skill" ] },
+    { "level": 9, "proficiencies": [ { "key": "fortitude", "rank": "expert" } ], "features": [ "feature.wizard.magical-fortitude" ], "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 10, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 },
+    {
+      "level": 11,
+      "proficiencies": [ { "key": "perception", "rank": "expert" }, { "key": "weapon.unarmed", "rank": "expert" }, { "key": "weapon.simple", "rank": "expert" } ],
+      "features": [ "feature.wizard.perception-expertise", "feature.wizard.weapon-expertise" ], "featSlots": [ "general" ], "skillIncreases": 1
+    },
+    { "level": 12, "featSlots": [ "class", "skill" ] },
+    {
+      "level": 13,
+      "proficiencies": [ { "key": "armor.unarmored", "rank": "expert" } ],
+      "features": [ "feature.wizard.defensive-robes", "feature.wizard.weapon-specialization" ], "featSlots": [ "ancestry" ], "skillIncreases": 1
+    },
+    { "level": 14, "featSlots": [ "class", "skill" ] },
+    { "level": 15, "proficiencies": [ { "key": "spellcasting", "rank": "master" } ], "features": [ "feature.wizard.master-spellcaster" ], "featSlots": [ "general" ], "attributeBoosts": 4, "skillIncreases": 1 },
+    { "level": 16, "featSlots": [ "class", "skill" ] },
+    { "level": 17, "proficiencies": [ { "key": "will", "rank": "master" } ], "features": [ "feature.wizard.prodigious-will" ], "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 18, "featSlots": [ "class", "skill" ] },
+    { "level": 19, "proficiencies": [ { "key": "spellcasting", "rank": "legendary" } ], "features": [ "feature.wizard.legendary-spellcaster", "feature.wizard.archwizards-spellcraft" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 20, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 }
+  ]
+}

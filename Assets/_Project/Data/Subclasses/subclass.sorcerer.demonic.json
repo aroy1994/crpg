@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.demonic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demonic",
+  "description": "A creature of ruin left its mark on your bloodline. Your magic is destructive, and resisting its pull is your own choice to make. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "divine",
+  "trainedSkills": [ "skill.intimidation", "skill.religion" ]
+}

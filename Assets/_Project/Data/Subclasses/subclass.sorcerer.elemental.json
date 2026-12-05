@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.elemental",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental",
+  "description": "Raw elemental power, of air, earth, fire, metal, water or wood, flows through you. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "primal",
+  "trainedSkills": [ "skill.intimidation", "skill.nature" ]
+}

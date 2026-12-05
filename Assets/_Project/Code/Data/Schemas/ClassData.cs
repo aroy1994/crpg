@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace Crpg.Data
 {
-    /// <summary>A class: HP, key attribute, starting skills, its features and its level 1–20 progression.</summary>
+    /// <summary>A class: HP, key attribute, starting skills, its subclass choices, spellcasting and its level 1–20 progression.</summary>
     public sealed class ClassData : ContentItem
     {
         /// <summary>First release a player can pick it in; null for NPC-only.</summary>
@@ -17,25 +17,46 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int HitPoints { get; set; }
 
-        /// <summary>The player picks one as the key attribute.</summary>
+        /// <summary>The player picks one as the key attribute (a subclass can add another option).</summary>
         [JsonProperty(Required = Required.Always)]
         public List<CoreAttribute> KeyAttributeOptions { get; set; }
 
         public SkillTrainingData SkillTraining { get; set; } = new SkillTrainingData();
 
-        /// <summary>Class features, defined here and referenced by ID from <see cref="Levels"/>.</summary>
-        public List<ClassFeatureData> Features { get; set; } = new List<ClassFeatureData>();
+        /// <summary>Subclass choices the class makes, e.g. a rogue's racket at level 1.</summary>
+        public List<SubclassChoiceData> SubclassChoices { get; set; } = new List<SubclassChoiceData>();
+
+        /// <summary>Spell slots and how the class casts; null for classes that don't cast.</summary>
+        public SpellcastingData Spellcasting { get; set; }
 
         [JsonProperty(Required = Required.Always)]
         public List<ClassLevelData> Levels { get; set; }
 
-        public ClassProgression ToProgression()
+        /// <summary>The class's progression with the chosen subclasses' gains merged in, level by level.</summary>
+        public ClassProgression ToProgression(params SubclassData[] subclasses)
         {
-            return new ClassProgression(Id, Levels.Select(l => new LevelGains(
-                l.Level,
-                l.Proficiencies.ToDictionary(p => p.Key, p => p.Rank),
-                l.Features,
-                l.FeatSlots)));
+            var all = Levels.Concat(subclasses.SelectMany(s => s.Levels));
+            return new ClassProgression(Id, all.GroupBy(l => l.Level).Select(Merge));
+        }
+
+        private static LevelGains Merge(IGrouping<int, ClassLevelData> levels)
+        {
+            var proficiencies = new Dictionary<string, ProficiencyRank>();
+            foreach (var grant in levels.SelectMany(l => l.Proficiencies))
+            {
+                if (!proficiencies.TryGetValue(grant.Key, out var rank) || grant.Rank > rank)
+                {
+                    proficiencies[grant.Key] = grant.Rank;
+                }
+            }
+
+            return new LevelGains(
+                levels.Key,
+                proficiencies,
+                levels.SelectMany(l => l.Features),
+                levels.SelectMany(l => l.FeatSlots),
+                levels.Sum(l => l.AttributeBoosts),
+                levels.Sum(l => l.SkillIncreases));
         }
 
         public override IEnumerable<string> CheckFields()
@@ -50,27 +71,29 @@ namespace Crpg.Data
                 yield return "keyAttributeOptions needs at least one attribute";
             }
 
-            foreach (var m in Checks.Each(SkillTraining.TrainedOneOf, Known.IsSkill, s => $"skillTraining: \"{s}\" is not a skill"))
+            foreach (var m in Checks.Each(SkillTraining.TrainedOneOf.Concat(SkillTraining.Trained), Known.IsSkill, s => $"skillTraining: \"{s}\" is not a skill"))
             {
                 yield return m;
             }
 
-            var featureIds = new HashSet<string>(Features.Select(f => f.Id));
-            foreach (var m in Checks.Duplicates(Features.Select(f => f.Id), "feature"))
+            foreach (var m in Checks.Duplicates(SubclassChoices.Select(c => c.Key), "subclass choice"))
             {
                 yield return m;
             }
 
-            foreach (var feature in Features)
+            foreach (var choice in SubclassChoices)
             {
-                if (!Known.IsId(feature.Id) || !feature.Id.StartsWith("feature.", System.StringComparison.Ordinal))
+                if (!Known.IsId("x." + choice.Key) || Checks.IsBlank(choice.Name) || choice.Level < 1 || choice.Level > 20)
                 {
-                    yield return $"feature ID \"{feature.Id}\" must look like feature.<class>.<name>";
+                    yield return $"subclass choice \"{choice.Key}\" needs a lowercase-hyphenated key, a name and a level from 1 to 20";
                 }
+            }
 
-                if (Checks.IsBlank(feature.Name) || Checks.IsBlank(feature.Description))
+            if (Spellcasting != null)
+            {
+                foreach (var m in Spellcasting.Check())
                 {
-                    yield return $"feature \"{feature.Id}\" needs a name and description";
+                    yield return m;
                 }
             }
 
@@ -79,33 +102,9 @@ namespace Crpg.Data
                 yield return m;
             }
 
-            foreach (var level in Levels)
+            foreach (var m in Levels.SelectMany(l => l.Check()))
             {
-                var where = $"level {level.Level}";
-                if (level.Level < 1 || level.Level > 20)
-                {
-                    yield return $"{where}: levels run 1 to 20";
-                }
-
-                foreach (var m in Checks.Each(level.Proficiencies, p => Known.IsProficiencyKey(p.Key), p => $"{where}: unknown proficiency \"{p.Key}\""))
-                {
-                    yield return m;
-                }
-
-                foreach (var m in Checks.Duplicates(level.Proficiencies.Select(p => p.Key), $"{where}: proficiency"))
-                {
-                    yield return m;
-                }
-
-                foreach (var m in Checks.Each(level.Features, featureIds.Contains, f => $"{where}: feature \"{f}\" isn't defined in this class's features"))
-                {
-                    yield return m;
-                }
-
-                foreach (var m in Checks.Each(level.FeatSlots, Known.FeatSlotTypes.Contains, s => $"{where}: unknown feat slot type \"{s}\""))
-                {
-                    yield return m;
-                }
+                yield return m;
             }
         }
 
@@ -116,18 +115,18 @@ namespace Crpg.Data
                 yield return r;
             }
 
-            foreach (var level in Levels ?? new List<ClassLevelData>())
+            foreach (var r in Levels.SelectMany(l => l.References()))
             {
-                foreach (var feat in level.GrantedFeats)
-                {
-                    yield return new ContentReference($"levels[{level.Level}].grantedFeats", feat, typeof(FeatData));
-                }
+                yield return r;
             }
         }
     }
 
     public sealed class SkillTrainingData
     {
+        /// <summary>Skills the class always trains, e.g. Religion for a cleric.</summary>
+        public List<string> Trained { get; set; } = new List<string>();
+
         /// <summary>The player becomes trained in one of these.</summary>
         public List<string> TrainedOneOf { get; set; } = new List<string>();
 
@@ -137,18 +136,21 @@ namespace Crpg.Data
         public bool AddIntelligence { get; set; } = true;
     }
 
-    public sealed class ClassFeatureData
+    public sealed class SubclassChoiceData
     {
+        /// <summary>Matches <see cref="SubclassData.Choice"/>, e.g. "racket", "doctrine", "bloodline".</summary>
         [JsonProperty(Required = Required.Always)]
-        public string Id { get; set; }
+        public string Key { get; set; }
 
         [JsonProperty(Required = Required.Always)]
         public string Name { get; set; }
 
+        /// <summary>Level the choice is made at.</summary>
         [JsonProperty(Required = Required.Always)]
-        public string Description { get; set; }
+        public int Level { get; set; }
     }
 
+    /// <summary>What a class or subclass gains at one level.</summary>
     public sealed class ClassLevelData
     {
         [JsonProperty(Required = Required.Always)]
@@ -156,7 +158,7 @@ namespace Crpg.Data
 
         public List<ProficiencyGrantData> Proficiencies { get; set; } = new List<ProficiencyGrantData>();
 
-        /// <summary>IDs of this class's features gained at this level.</summary>
+        /// <summary>Class feature IDs (Data/ClassFeatures) gained at this level.</summary>
         public List<string> Features { get; set; } = new List<string>();
 
         /// <summary>Feat slots gained: "ancestry", "class", "general" or "skill".</summary>
@@ -164,6 +166,59 @@ namespace Crpg.Data
 
         /// <summary>Specific feats granted outright (e.g. a class that starts with a shield feat).</summary>
         public List<string> GrantedFeats { get; set; } = new List<string>();
+
+        /// <summary>Attribute boosts gained (4 at levels 5, 10, 15 and 20).</summary>
+        public int AttributeBoosts { get; set; }
+
+        /// <summary>Skill increases gained.</summary>
+        public int SkillIncreases { get; set; }
+
+        internal IEnumerable<string> Check()
+        {
+            var where = $"level {Level}";
+            if (Level < 1 || Level > 20)
+            {
+                yield return $"{where}: levels run 1 to 20";
+            }
+
+            if (AttributeBoosts < 0 || SkillIncreases < 0)
+            {
+                yield return $"{where}: attributeBoosts and skillIncreases can't be negative";
+            }
+
+            foreach (var m in Checks.Each(Proficiencies, p => Known.IsProficiencyKey(p.Key), p => $"{where}: unknown proficiency \"{p.Key}\""))
+            {
+                yield return m;
+            }
+
+            foreach (var m in Checks.Duplicates(Proficiencies.Select(p => p.Key), $"{where}: proficiency"))
+            {
+                yield return m;
+            }
+
+            foreach (var m in Checks.Duplicates(Features, $"{where}: feature"))
+            {
+                yield return m;
+            }
+
+            foreach (var m in Checks.Each(FeatSlots, Known.FeatSlotTypes.Contains, s => $"{where}: unknown feat slot type \"{s}\""))
+            {
+                yield return m;
+            }
+        }
+
+        internal IEnumerable<ContentReference> References()
+        {
+            foreach (var feature in Features)
+            {
+                yield return new ContentReference($"levels[{Level}].features", feature, typeof(ClassFeatureData));
+            }
+
+            foreach (var feat in GrantedFeats)
+            {
+                yield return new ContentReference($"levels[{Level}].grantedFeats", feat, typeof(FeatData));
+            }
+        }
     }
 
     public sealed class ProficiencyGrantData
@@ -174,5 +229,43 @@ namespace Crpg.Data
 
         [JsonProperty(Required = Required.Always)]
         public ProficiencyRank Rank { get; set; }
+    }
+
+    /// <summary>
+    /// A class feature (Reactive Strike, Sneak Attack, Divine Font…). Its own content item so feats, subclasses and
+    /// later systems can refer to it by ID. What it does is described in words until features get structured effects.
+    /// </summary>
+    public sealed class ClassFeatureData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string ClassId { get; set; }
+
+        /// <summary>"1", "2", "3", "free" or "reaction" if the feature is an action; null if it's passive.</summary>
+        public string Actions { get; set; }
+
+        public string Trigger { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Actions != null && !Known.ActionCosts.Contains(Actions))
+            {
+                yield return $"actions \"{Actions}\" must be 1, 2, 3, free or reaction";
+            }
+
+            if (Actions == "reaction" && Checks.IsBlank(Trigger))
+            {
+                yield return "a reaction needs a trigger";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            yield return new ContentReference("classId", ClassId, typeof(ClassData));
+        }
     }
 }

@@ -55,6 +55,73 @@ namespace Crpg.Rules.Creatures
         /// <summary>Feat slots gained so far, by type, in the order gained.</summary>
         public IReadOnlyList<string> FeatSlots => _featSlots;
 
+        /// <summary>Attribute boosts gained from levels but not yet assigned.</summary>
+        public int PendingAttributeBoosts { get; private set; }
+
+        /// <summary>Skill increases gained from levels but not yet spent.</summary>
+        public int PendingSkillIncreases { get; private set; }
+
+        /// <summary>Lowest level at which a skill increase may raise a skill to master.</summary>
+        public const int MasterSkillLevel = 7;
+
+        /// <summary>Lowest level at which a skill increase may raise a skill to legendary.</summary>
+        public const int LegendarySkillLevel = 15;
+
+        /// <summary>
+        /// Assigns a set of level-up boosts. Each set must go to different attributes, so the player
+        /// assigns all the boosts from one level together.
+        /// </summary>
+        public void ApplyAttributeBoosts(params CoreAttribute[] attributes)
+        {
+            if (attributes == null || attributes.Length == 0)
+            {
+                throw new ArgumentException("Choose at least one attribute to boost.", nameof(attributes));
+            }
+
+            if (attributes.Length > PendingAttributeBoosts)
+            {
+                throw new InvalidOperationException($"{Name} has {PendingAttributeBoosts} attribute boosts to assign, not {attributes.Length}.");
+            }
+
+            if (new HashSet<CoreAttribute>(attributes).Count != attributes.Length)
+            {
+                throw new ArgumentException("Boosts given together must go to different attributes.", nameof(attributes));
+            }
+
+            foreach (var attribute in attributes)
+            {
+                Attributes.Boost(attribute);
+            }
+
+            PendingAttributeBoosts -= attributes.Length;
+        }
+
+        /// <summary>Spends a skill increase: untrained → trained → expert, master from level 7, legendary from 15.</summary>
+        public ProficiencyRank IncreaseSkill(string skillId)
+        {
+            if (string.IsNullOrEmpty(skillId) || !skillId.StartsWith("skill.", StringComparison.Ordinal))
+            {
+                throw new ArgumentException($"\"{skillId}\" is not a skill.", nameof(skillId));
+            }
+
+            if (PendingSkillIncreases <= 0)
+            {
+                throw new InvalidOperationException($"{Name} has no skill increases to spend.");
+            }
+
+            var next = Proficiencies[skillId] + 1;
+            if (next > ProficiencyRank.Legendary
+                || (next == ProficiencyRank.Master && Level < MasterSkillLevel)
+                || (next == ProficiencyRank.Legendary && Level < LegendarySkillLevel))
+            {
+                throw new InvalidOperationException($"{Name} can't raise {skillId} to {Proficiency.Name(next)} at level {Level}.");
+            }
+
+            Proficiencies.RaiseTo(skillId, next);
+            PendingSkillIncreases--;
+            return next;
+        }
+
         private readonly List<string> _features = new List<string>();
         private readonly List<string> _featSlots = new List<string>();
 
@@ -126,6 +193,8 @@ namespace Crpg.Rules.Creatures
 
             _features.AddRange(gains.Features);
             _featSlots.AddRange(gains.FeatSlots);
+            PendingAttributeBoosts += gains.AttributeBoosts;
+            PendingSkillIncreases += gains.SkillIncreases;
         }
 
         protected override IEnumerable<Modifier> BaseModifiers(StatisticDefinition definition)

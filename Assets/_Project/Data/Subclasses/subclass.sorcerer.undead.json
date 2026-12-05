@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.undead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Undead",
+  "description": "Death brushed your family and didn't quite let go. Your magic draws on the void and on fading life. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "divine",
+  "trainedSkills": [ "skill.intimidation", "skill.religion" ]
+}

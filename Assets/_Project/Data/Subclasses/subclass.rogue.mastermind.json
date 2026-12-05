@@ -1,0 +1,12 @@
+{
+  "id": "subclass.rogue.mastermind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mastermind",
+  "description": "You study your marks before you strike. You can use Intelligence as your key attribute and you're trained in Society and one of Arcana, Nature, Occultism or Religion. When you succeed at Recall Knowledge to identify a creature, it's off-guard against your attacks until the start of your next turn (for a minute on a critical success).",
+  "classId": "class.rogue",
+  "choice": "racket",
+  "keyAttributeOption": "intelligence",
+  "trainedSkills": [ "skill.society" ],
+  "trainedOneOf": [ "skill.arcana", "skill.nature", "skill.occultism", "skill.religion" ]
+}

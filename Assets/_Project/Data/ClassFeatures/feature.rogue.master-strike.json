@@ -1,0 +1,8 @@
+{
+  "id": "feature.rogue.master-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Strike",
+  "description": "Your rogue class DC rises to master. Once per creature per day, after your sneak attack damages an off-guard target, you can force a Fortitude save against your class DC; the worse it rolls, the longer it's left helpless, up to being knocked out or paralyzed.",
+  "classId": "class.rogue"
+}

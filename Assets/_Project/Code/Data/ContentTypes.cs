@@ -34,6 +34,8 @@ namespace Crpg.Data
             new ContentType("Traits", "trait", typeof(TraitData)),
             new ContentType("Conditions", "condition", typeof(ConditionData)),
             new ContentType("Classes", "class", typeof(ClassData)),
+            new ContentType("ClassFeatures", "feature", typeof(ClassFeatureData)),
+            new ContentType("Subclasses", "subclass", typeof(SubclassData)),
             new ContentType("Ancestries", "ancestry", typeof(AncestryData)),
             new ContentType("Heritages", "heritage", typeof(HeritageData)),
             new ContentType("Backgrounds", "background", typeof(BackgroundData)),

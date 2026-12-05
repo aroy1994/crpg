@@ -1,0 +1,17 @@
+{
+  "id": "subclass.cleric.cloistered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloistered Cleric",
+  "description": "You serve through study, ritual and prayer, and your spells grow stronger faster than a warpriest's. You start with the Domain Initiate feat. Fortitude becomes expert at 3rd level; spellcasting becomes expert at 7th, master at 15th and legendary at 19th; at 11th you become an expert with simple weapons, unarmed attacks and your saint's favored weapon, and gain its critical specialization effect.",
+  "classId": "class.cleric",
+  "choice": "doctrine",
+  "levels": [
+    { "level": 1, "grantedFeats": [ "feat.domain-initiate" ] },
+    { "level": 3, "proficiencies": [ { "key": "fortitude", "rank": "expert" } ] },
+    { "level": 7, "proficiencies": [ { "key": "spellcasting", "rank": "expert" } ] },
+    { "level": 11, "proficiencies": [ { "key": "weapon.deity-favored", "rank": "expert" }, { "key": "weapon.simple", "rank": "expert" }, { "key": "weapon.unarmed", "rank": "expert" } ] },
+    { "level": 15, "proficiencies": [ { "key": "spellcasting", "rank": "master" } ] },
+    { "level": 19, "proficiencies": [ { "key": "spellcasting", "rank": "legendary" } ] }
+  ]
+}

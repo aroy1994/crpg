@@ -37,6 +37,39 @@ namespace Crpg.Rules.Statistics
             set => _modifiers[attribute] = value;
         }
 
+        /// <summary>A boost below +4 adds 1. At +4 or more it only counts half: two of these add 1.</summary>
+        public const int PartialBoostThreshold = 4;
+
+        private readonly HashSet<CoreAttribute> _partialBoosts = new HashSet<CoreAttribute>();
+
+        /// <summary>True if this attribute holds a half boost waiting for a second one.</summary>
+        public bool HasPartialBoost(CoreAttribute attribute) => _partialBoosts.Contains(attribute);
+
+        /// <summary>Applies one attribute boost (character creation, or the boosts at 5, 10, 15 and 20).</summary>
+        public void Boost(CoreAttribute attribute)
+        {
+            if (_modifiers[attribute] < PartialBoostThreshold)
+            {
+                _modifiers[attribute]++;
+            }
+            else if (_partialBoosts.Remove(attribute))
+            {
+                _modifiers[attribute]++;
+            }
+            else
+            {
+                _partialBoosts.Add(attribute);
+            }
+        }
+
+        /// <summary>Applies one attribute flaw (−1), as some ancestries have.</summary>
+        public void Flaw(CoreAttribute attribute)
+        {
+            _modifiers[attribute]--;
+        }
+
+        public static AttributeSet Zero() => new AttributeSet(0, 0, 0, 0, 0, 0);
+
         public static string Name(CoreAttribute attribute)
         {
             return attribute.ToString();

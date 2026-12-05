@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.fey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey",
+  "description": "Your family line brushed against the fair folk, and your magic is beguiling, playful and wild. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "primal",
+  "trainedSkills": [ "skill.deception", "skill.nature" ]
+}

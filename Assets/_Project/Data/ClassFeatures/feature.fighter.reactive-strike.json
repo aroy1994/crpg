@@ -1,0 +1,10 @@
+{
+  "id": "feature.fighter.reactive-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Strike",
+  "description": "You punish openings. When an enemy within your reach drops its guard, you can lash out with a melee Strike as a reaction. A critical hit against a manipulate action disrupts it.",
+  "classId": "class.fighter",
+  "actions": "reaction",
+  "trigger": "A creature within your reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action."
+}

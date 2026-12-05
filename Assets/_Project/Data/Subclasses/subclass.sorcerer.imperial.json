@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.imperial",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Imperial",
+  "description": "Your ancestors were great mages of a fallen tradition, and the pure arcane craft they mastered comes to you by instinct. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "arcane",
+  "trainedSkills": [ "skill.arcana", "skill.society" ]
+}

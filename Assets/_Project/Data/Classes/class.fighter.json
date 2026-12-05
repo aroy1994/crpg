@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Fighter",
-  "description": "A trained warrior who wins through skill at arms: better accuracy than anyone with weapons, and the toughness to stand at the front. (Sample: levels 1 and 2 only; the full progression comes in 4-3b.)",
+  "description": "A trained warrior who wins through skill at arms: more accurate with weapons than anyone else, and tough enough to hold the front line.",
   "traits": [],
   "playerSelectableFrom": 1,
   "hitPoints": 10,
@@ -13,23 +13,6 @@
     "additionalSkills": 3,
     "addIntelligence": true
   },
-  "features": [
-    {
-      "id": "feature.fighter.reactive-strike",
-      "name": "Reactive Strike",
-      "description": "You punish openings. When an enemy within your reach uses a manipulate action, a move action, or a ranged attack, or leaves a square while moving, you can use your reaction to make a melee Strike against it. A critical hit disrupts a manipulate action."
-    },
-    {
-      "id": "feature.fighter.fighter-feats",
-      "name": "Fighter Feats",
-      "description": "You gain a fighter class feat at 1st level and at every even level."
-    },
-    {
-      "id": "feature.fighter.shield-block",
-      "name": "Shield Block",
-      "description": "You start with the Shield Block general feat."
-    }
-  ],
   "levels": [
     {
       "level": 1,
@@ -52,9 +35,64 @@
       "featSlots": [ "ancestry", "class" ],
       "grantedFeats": [ "feat.shield-block" ]
     },
+    { "level": 2, "featSlots": [ "class", "skill" ] },
+    { "level": 3, "proficiencies": [ { "key": "will", "rank": "expert" } ], "features": [ "feature.fighter.bravery" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 4, "featSlots": [ "class", "skill" ] },
     {
-      "level": 2,
-      "featSlots": [ "class", "skill" ]
-    }
+      "level": 5,
+      "proficiencies": [ { "key": "weapon.chosen-group", "rank": "master" }, { "key": "weapon.chosen-group.advanced", "rank": "expert" } ],
+      "features": [ "feature.fighter.fighter-weapon-mastery" ], "featSlots": [ "ancestry" ], "attributeBoosts": 4, "skillIncreases": 1
+    },
+    { "level": 6, "featSlots": [ "class", "skill" ] },
+    { "level": 7, "proficiencies": [ { "key": "perception", "rank": "master" } ], "features": [ "feature.fighter.battlefield-surveyor", "feature.fighter.weapon-specialization" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 8, "featSlots": [ "class", "skill" ] },
+    { "level": 9, "proficiencies": [ { "key": "fortitude", "rank": "master" } ], "features": [ "feature.fighter.combat-flexibility", "feature.fighter.juggernaut" ], "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 10, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 },
+    {
+      "level": 11,
+      "proficiencies": [
+        { "key": "armor.unarmored", "rank": "expert" }, { "key": "armor.light", "rank": "expert" },
+        { "key": "armor.medium", "rank": "expert" }, { "key": "armor.heavy", "rank": "expert" },
+        { "key": "class-dc", "rank": "expert" }
+      ],
+      "features": [ "feature.fighter.armor-expertise", "feature.fighter.fighter-expertise" ], "featSlots": [ "general" ], "skillIncreases": 1
+    },
+    { "level": 12, "featSlots": [ "class", "skill" ] },
+    {
+      "level": 13,
+      "proficiencies": [
+        { "key": "weapon.unarmed", "rank": "master" }, { "key": "weapon.simple", "rank": "master" },
+        { "key": "weapon.martial", "rank": "master" }, { "key": "weapon.advanced", "rank": "expert" },
+        { "key": "weapon.chosen-group", "rank": "legendary" }, { "key": "weapon.chosen-group.advanced", "rank": "master" }
+      ],
+      "features": [ "feature.fighter.weapon-legend" ], "featSlots": [ "ancestry" ], "skillIncreases": 1
+    },
+    { "level": 14, "featSlots": [ "class", "skill" ] },
+    {
+      "level": 15,
+      "proficiencies": [ { "key": "reflex", "rank": "master" } ],
+      "features": [ "feature.fighter.tempered-reflexes", "feature.fighter.greater-weapon-specialization", "feature.fighter.improved-flexibility" ],
+      "featSlots": [ "general" ], "attributeBoosts": 4, "skillIncreases": 1
+    },
+    { "level": 16, "featSlots": [ "class", "skill" ] },
+    {
+      "level": 17,
+      "proficiencies": [
+        { "key": "armor.unarmored", "rank": "master" }, { "key": "armor.light", "rank": "master" },
+        { "key": "armor.medium", "rank": "master" }, { "key": "armor.heavy", "rank": "master" }
+      ],
+      "features": [ "feature.fighter.armor-mastery" ], "featSlots": [ "ancestry" ], "skillIncreases": 1
+    },
+    { "level": 18, "featSlots": [ "class", "skill" ] },
+    {
+      "level": 19,
+      "proficiencies": [
+        { "key": "weapon.unarmed", "rank": "legendary" }, { "key": "weapon.simple", "rank": "legendary" },
+        { "key": "weapon.martial", "rank": "legendary" }, { "key": "weapon.advanced", "rank": "master" },
+        { "key": "weapon.chosen-group.advanced", "rank": "legendary" }, { "key": "class-dc", "rank": "master" }
+      ],
+      "features": [ "feature.fighter.versatile-legend" ], "featSlots": [ "general" ], "skillIncreases": 1
+    },
+    { "level": 20, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 }
   ]
 }

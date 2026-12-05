@@ -18,7 +18,9 @@ namespace Crpg.Rules.Progression
             int level,
             IReadOnlyDictionary<string, ProficiencyRank> proficiencies = null,
             IEnumerable<string> features = null,
-            IEnumerable<string> featSlots = null)
+            IEnumerable<string> featSlots = null,
+            int attributeBoosts = 0,
+            int skillIncreases = 0)
         {
             if (level < Character.MinLevel || level > Character.MaxLevel)
             {
@@ -29,6 +31,8 @@ namespace Crpg.Rules.Progression
             Proficiencies = proficiencies ?? new Dictionary<string, ProficiencyRank>();
             Features = features?.ToArray() ?? Array.Empty<string>();
             FeatSlots = featSlots?.ToArray() ?? Array.Empty<string>();
+            AttributeBoosts = attributeBoosts >= 0 ? attributeBoosts : throw new ArgumentOutOfRangeException(nameof(attributeBoosts));
+            SkillIncreases = skillIncreases >= 0 ? skillIncreases : throw new ArgumentOutOfRangeException(nameof(skillIncreases));
         }
 
         public int Level { get; }
@@ -41,6 +45,12 @@ namespace Crpg.Rules.Progression
 
         /// <summary>Feat slots gained, by slot type (e.g. "class", "skill", "general", "ancestry").</summary>
         public IReadOnlyList<string> FeatSlots { get; }
+
+        /// <summary>Attribute boosts to assign (4 at levels 5, 10, 15 and 20), each to a different attribute.</summary>
+        public int AttributeBoosts { get; }
+
+        /// <summary>Skill increases to spend: each raises one skill by one rank.</summary>
+        public int SkillIncreases { get; }
     }
 
     /// <summary>A class's level 1–20 progression, as data.</summary>

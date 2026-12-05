@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.diabolic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diabolic",
+  "description": "A bargain struck generations ago still binds your blood to infernal powers that love contracts and fire. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "divine",
+  "trainedSkills": [ "skill.deception", "skill.religion" ]
+}

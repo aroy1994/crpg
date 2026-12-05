@@ -154,7 +154,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-3b Content data: the five classes
+## [x] 4-3b Content data: the five classes
 
 **Spec:** `docs/systems/content-data.md` (decisions 4-3-2 and 4-3-3; build order "4-3b").
 
@@ -168,7 +168,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** all five classes load with zero validator errors, tests pass, committed and pushed.
 
-**Result:**
+**Result:** Full 1-20 data for Fighter, Rogue, Cleric, Sorcerer, Wizard (Wizard `playerSelectableFrom: null`). New content types: 88 class features (`Data/ClassFeatures`, own IDs; the 3 Fighter features moved out of the class file, IDs unchanged) and 28 subclasses (`Data/Subclasses`: 4 rackets, 2 doctrines, 10 bloodlines with tradition and skills, 7 schools, 5 theses), merged into the progression per level. Classes now carry attribute boosts (5/10/15/20), skill increases, feat slots and a spellcasting block (slot and repertoire tables 1-20, divine font and curriculum extra slots). Engine: `AttributeSet.Boost/Flaw` (partial boosts at +4 and above), `Character.ApplyAttributeBoosts/IncreaseSkill` (master from 7, legendary from 15), keys `weapon.deity-favored`, `weapon.chosen-group(.advanced)`. Added `feat.domain-initiate`, `trait.cleric`. 209 tests pass. **Owner to check:** Warpriest levels (Fort expert at 1, martial 3, expert weapons 7, spellcasting 11, light/medium armor expert 13, master Fort 15, master spellcasting 19); Cloistered (Fort expert at 3, favored weapon expert at 11); divine font 4/5/6 at 1/5/15; cleric Perception expert at 5 and nothing at 17; Fighter class DC master at 19; Rogue class DC master at 19 and Mastermind racket (APG); sorcerer 3/4 slots per rank and repertoire table; wizard and sorcerer save/Perception levels (Reflex 5 vs 9, Fortitude 9 vs 5). **Decisions Log:** bloodline/curriculum spells and focus spells are named only in text until 4-3e; using a specific weapon with the favored-weapon or chosen-group rank needs engine work (backlog).
 
 ---
 

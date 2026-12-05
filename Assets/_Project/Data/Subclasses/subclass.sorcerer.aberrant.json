@@ -1,0 +1,11 @@
+{
+  "id": "subclass.sorcerer.aberrant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aberrant",
+  "description": "Something from beyond the edges of the world touched your family line, and your magic is strange and unsettling. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "classId": "class.sorcerer",
+  "choice": "bloodline",
+  "tradition": "occult",
+  "trainedSkills": [ "skill.intimidation", "skill.occultism" ]
+}

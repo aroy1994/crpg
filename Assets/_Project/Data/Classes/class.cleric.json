@@ -1,0 +1,86 @@
+{
+  "id": "class.cleric",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cleric",
+  "description": "A servant of one of the saints, granted divine spells through prayer. Some clerics keep to shrine and study; others put on armor and carry their saint's weapon into battle.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "keyAttributeOptions": [ "wisdom" ],
+  "skillTraining": {
+    "trained": [ "skill.religion" ],
+    "additionalSkills": 2,
+    "addIntelligence": true
+  },
+  "subclassChoices": [ { "key": "doctrine", "name": "Doctrine", "level": 1 } ],
+  "spellcasting": {
+    "type": "prepared",
+    "tradition": "divine",
+    "attribute": "wisdom",
+    "extraSlots": [
+      { "level": 1, "count": 4, "rank": "highest", "name": "divine font" },
+      { "level": 5, "count": 5, "rank": "highest", "name": "divine font" },
+      { "level": 15, "count": 6, "rank": "highest", "name": "divine font" }
+    ],
+    "slots": [
+        { "level": 1, "cantrips": 5, "ranks": [ 2 ] },
+        { "level": 2, "cantrips": 5, "ranks": [ 3 ] },
+        { "level": 3, "cantrips": 5, "ranks": [ 3, 2 ] },
+        { "level": 4, "cantrips": 5, "ranks": [ 3, 3 ] },
+        { "level": 5, "cantrips": 5, "ranks": [ 3, 3, 2 ] },
+        { "level": 6, "cantrips": 5, "ranks": [ 3, 3, 3 ] },
+        { "level": 7, "cantrips": 5, "ranks": [ 3, 3, 3, 2 ] },
+        { "level": 8, "cantrips": 5, "ranks": [ 3, 3, 3, 3 ] },
+        { "level": 9, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 2 ] },
+        { "level": 10, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3 ] },
+        { "level": 11, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 2 ] },
+        { "level": 12, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3 ] },
+        { "level": 13, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 14, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 15, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 16, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 17, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 2 ] },
+        { "level": 18, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3 ] },
+        { "level": 19, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] },
+        { "level": 20, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        { "key": "perception", "rank": "trained" },
+        { "key": "fortitude", "rank": "trained" },
+        { "key": "reflex", "rank": "trained" },
+        { "key": "will", "rank": "expert" },
+        { "key": "weapon.unarmed", "rank": "trained" },
+        { "key": "weapon.simple", "rank": "trained" },
+        { "key": "weapon.deity-favored", "rank": "trained" },
+        { "key": "armor.unarmored", "rank": "trained" },
+        { "key": "spellcasting", "rank": "trained" }
+      ],
+      "features": [ "feature.cleric.deity", "feature.cleric.divine-spellcasting", "feature.cleric.divine-font", "feature.cleric.doctrine" ],
+      "featSlots": [ "ancestry" ]
+    },
+    { "level": 2, "features": [ "feature.cleric.cleric-feats" ], "featSlots": [ "class", "skill" ] },
+    { "level": 3, "features": [ "feature.cleric.second-doctrine" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 4, "featSlots": [ "class", "skill" ] },
+    { "level": 5, "proficiencies": [ { "key": "perception", "rank": "expert" } ], "features": [ "feature.cleric.perception-expertise" ], "featSlots": [ "ancestry" ], "attributeBoosts": 4, "skillIncreases": 1 },
+    { "level": 6, "featSlots": [ "class", "skill" ] },
+    { "level": 7, "features": [ "feature.cleric.third-doctrine" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 8, "featSlots": [ "class", "skill" ] },
+    { "level": 9, "proficiencies": [ { "key": "will", "rank": "master" } ], "features": [ "feature.cleric.resolute-faith" ], "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 10, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 },
+    { "level": 11, "proficiencies": [ { "key": "reflex", "rank": "expert" } ], "features": [ "feature.cleric.fourth-doctrine", "feature.cleric.reflex-expertise" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 12, "featSlots": [ "class", "skill" ] },
+    { "level": 13, "proficiencies": [ { "key": "armor.unarmored", "rank": "expert" } ], "features": [ "feature.cleric.divine-defense", "feature.cleric.weapon-specialization" ], "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 14, "featSlots": [ "class", "skill" ] },
+    { "level": 15, "features": [ "feature.cleric.fifth-doctrine" ], "featSlots": [ "general" ], "attributeBoosts": 4, "skillIncreases": 1 },
+    { "level": 16, "featSlots": [ "class", "skill" ] },
+    { "level": 17, "featSlots": [ "ancestry" ], "skillIncreases": 1 },
+    { "level": 18, "featSlots": [ "class", "skill" ] },
+    { "level": 19, "features": [ "feature.cleric.final-doctrine", "feature.cleric.miraculous-spell" ], "featSlots": [ "general" ], "skillIncreases": 1 },
+    { "level": 20, "featSlots": [ "class", "skill" ], "attributeBoosts": 4 }
+  ]
+}

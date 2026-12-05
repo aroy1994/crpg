@@ -67,6 +67,15 @@ namespace Crpg.Rules.Statistics
         public const string MartialWeapons = "weapon.martial";
         public const string AdvancedWeapons = "weapon.advanced";
 
+        /// <summary>The favored weapon of the character's saint (clerics). Ranks only for now; see the backlog.</summary>
+        public const string DeityFavoredWeapon = "weapon.deity-favored";
+
+        /// <summary>Simple and martial weapons (and unarmed attacks) in a weapon group the character chose (fighters).</summary>
+        public const string ChosenGroupWeapons = "weapon.chosen-group";
+
+        /// <summary>Advanced weapons in that chosen group.</summary>
+        public const string ChosenGroupAdvancedWeapons = "weapon.chosen-group.advanced";
+
         /// <summary>Shared by spell attack and spell DC.</summary>
         public const string Spellcasting = "spellcasting";
     }

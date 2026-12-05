@@ -1,0 +1,11 @@
+{
+  "id": "subclass.rogue.scoundrel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scoundrel",
+  "description": "You get by on charm and misdirection. You can use Charisma as your key attribute and you're trained in Deception and Diplomacy. When you Feint successfully, the target is off-guard against your melee attacks until the end of your next turn, and a critical success leaves it off-guard against everyone's.",
+  "classId": "class.rogue",
+  "choice": "racket",
+  "keyAttributeOption": "charisma",
+  "trainedSkills": [ "skill.deception", "skill.diplomacy" ]
+}

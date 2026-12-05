@@ -1,0 +1,10 @@
+{
+  "id": "feat.domain-initiate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Domain Initiate",
+  "description": "Pick one of your saint's domains. You gain that domain's initiate focus spell and a focus pool of 1 Focus Point, which you refill by spending 10 minutes in prayer.",
+  "traits": [ "trait.cleric" ],
+  "level": 1,
+  "featType": "class"
+}
