@@ -24,9 +24,7 @@ namespace Crpg.Rules.Creatures
 
         public int ArmorClassValue { get; set; }
 
-        public int BaseMaxHitPoints { get; set; }
-
-        public override int MaxHitPoints => BaseMaxHitPoints;
+        public override int BaseMaxHitPoints { get; }
 
         /// <summary>Sets a statistic's modifier (e.g. "perception" +12, or class/spell DC as its full DC value).</summary>
         public StatBlockCreature With(string statisticId, int value)

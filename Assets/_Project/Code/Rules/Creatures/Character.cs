@@ -36,9 +36,7 @@ namespace Crpg.Rules.Creatures
         public ArmorProfile Armor { get; set; } = ArmorProfile.None;
 
         /// <summary>Ancestry HP + (class HP + Constitution) × level.</summary>
-        public int BaseMaxHitPoints => AncestryHitPoints + ((ClassHitPoints + Attributes[CoreAttribute.Constitution]) * Level);
-
-        public override int MaxHitPoints => BaseMaxHitPoints;
+        public override int BaseMaxHitPoints => AncestryHitPoints + ((ClassHitPoints + Attributes[CoreAttribute.Constitution]) * Level);
 
         public void SetLevel(int level)
         {

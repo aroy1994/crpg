@@ -88,7 +88,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2e Rules engine: conditions
+## [x] 4-2e Rules engine: conditions
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2e".
 
@@ -100,7 +100,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass and the work is committed.
 
-**Result:**
+**Result:** Added `Conditions` (`ConditionDefinition` as data: value, tagged modifiers, implied conditions, ending, action effect, immobilize, max-HP loss; `ConditionCatalog` with the 17 first-release conditions + doomed; `ConditionSet`) and wired them into `Creature` (turn start/end, recovery checks, dying/wounded/doomed, persistent damage DC 15). 29 new tests pass. **Decisions Log:** doomed added; implied conditions count once; same-type persistent damage keeps the higher average; unconscious also removes reactions; blinded (part of unconscious), stunned-with-duration and grabbed/restrained action limits (flat checks, no attacks) not yet modelled.
 
 ---
 
