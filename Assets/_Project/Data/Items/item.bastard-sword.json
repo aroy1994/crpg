@@ -1,0 +1,21 @@
+{
+  "id": "item.bastard-sword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bastard Sword",
+  "description": "A broad sword with an extended grip, so you can use it in one hand or take both hands for a harder-hitting swing.",
+  "traits": [
+    "trait.two-hand-d12"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 1
+}

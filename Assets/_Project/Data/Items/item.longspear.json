@@ -1,0 +1,21 @@
+{
+  "id": "item.longspear",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Longspear",
+  "description": "A very long thrusting spear, also called a pike, that needs both hands. Soldiers and watch patrols use it to hold back crowds and charging foes.",
+  "traits": [
+    "trait.reach"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "simple",
+  "group": "spear",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 2
+}

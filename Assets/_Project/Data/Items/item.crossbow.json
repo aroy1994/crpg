@@ -9,11 +9,14 @@
   "level": 0,
   "priceCopper": 300,
   "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
   "category": "simple",
   "group": "crossbow",
   "damage": "1d8",
   "damageType": "piercing",
   "hands": 2,
   "rangeFeet": 120,
-  "reload": 1
+  "reload": 1,
+  "ammunition": "item.bolts"
 }

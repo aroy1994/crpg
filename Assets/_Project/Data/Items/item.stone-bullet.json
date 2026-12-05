@@ -1,0 +1,20 @@
+{
+  "id": "item.stone-bullet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone Bullet",
+  "description": "A sling bullet shaped like the eye of a turned-to-stone snake. Activate (1 action): whoever it hits is subjected to a 6th-rank petrify spell with DC 34.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 15,
+  "priceCopper": 130000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.maul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maul",
+  "description": "A massive warhammer that has to be swung in both hands.",
+  "traits": [
+    "trait.shove"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "hammer",
+  "damage": "1d12",
+  "damageType": "bludgeoning",
+  "hands": 2
+}

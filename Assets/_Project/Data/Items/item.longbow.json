@@ -1,0 +1,25 @@
+{
+  "id": "item.longbow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Longbow",
+  "description": "A tall bow, usually carved from one piece of hardy wood, that sends arrows far and hard. It takes both hands to shoot and cannot be used from the saddle.",
+  "traits": [
+    "trait.deadly-d10",
+    "trait.volley-30"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 600,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "bow",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 100,
+  "reload": 0,
+  "ammunition": "item.arrows"
+}

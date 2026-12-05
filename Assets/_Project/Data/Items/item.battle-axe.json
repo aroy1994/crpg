@@ -1,0 +1,21 @@
+{
+  "id": "item.battle-axe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle Axe",
+  "description": "An axe made for war instead of woodcutting: lighter, with a banded or bolted shaft and a keener edge for hewing limbs rather than logs.",
+  "traits": [
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "axe",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 1
+}

@@ -1,0 +1,23 @@
+{
+  "id": "item.war-flail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "War Flail",
+  "description": "A big flail with a long shaft joined to a shorter piece of sturdy wood or metal, sometimes studded with spikes.",
+  "traits": [
+    "trait.disarm",
+    "trait.sweep",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "flail",
+  "damage": "1d10",
+  "damageType": "bludgeoning",
+  "hands": 2
+}

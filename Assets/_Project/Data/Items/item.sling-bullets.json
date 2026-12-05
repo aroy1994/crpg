@@ -1,0 +1,16 @@
+{
+  "id": "item.sling-bullets",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sling Bullets",
+  "description": "Small balls of iron or lead, shaped to be flung from a sling.",
+  "traits": [],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.scimitar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scimitar",
+  "description": "A one-handed curved sword with a single sharpened edge.",
+  "traits": [
+    "trait.forceful",
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

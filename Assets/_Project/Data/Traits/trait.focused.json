@@ -1,0 +1,7 @@
+{
+  "id": "trait.focused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "focused",
+  "description": "The item can grant one bonus Focus Point, separate from your focus pool and outside its cap. It works only if you already have a focus pool, may limit how the point is spent, and focused items never give more than a single point per day."
+}

@@ -4,16 +4,21 @@
   "pack": "base",
   "name": "Shortbow",
   "description": "A compact bow that's easy to carry and quick to draw.",
-  "traits": [ "trait.deadly-d10" ],
+  "traits": [
+    "trait.deadly-d10"
+  ],
   "itemType": "weapon",
   "level": 0,
   "priceCopper": 300,
   "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
   "category": "martial",
   "group": "bow",
   "damage": "1d6",
   "damageType": "piercing",
   "hands": 2,
   "rangeFeet": 60,
-  "reload": 0
+  "reload": 0,
+  "ammunition": "item.arrows"
 }

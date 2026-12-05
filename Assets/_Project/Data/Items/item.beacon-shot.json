@@ -1,0 +1,20 @@
+{
+  "id": "item.beacon-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beacon Shot",
+  "description": "A shaft flecked with tiny gems. Activate (1 action): when it hits a target, it lodges there and throws off sparks for 1 minute. An invisible target is only hidden, rather than unseen, to creatures that would otherwise be unable to see it, and the sparks also remove concealment. A creature can pull the missile free with an Interact action and a successful DC 20 Athletics check.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "1"
+}

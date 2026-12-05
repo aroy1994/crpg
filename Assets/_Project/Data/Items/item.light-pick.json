@@ -1,0 +1,22 @@
+{
+  "id": "item.light-pick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light Pick",
+  "description": "A mining tool reworked so its pick head punches through armor and flesh rather than rock.",
+  "traits": [
+    "trait.agile",
+    "trait.fatal-d8"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 40,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "pick",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

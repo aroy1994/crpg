@@ -1,0 +1,7 @@
+{
+  "id": "trait.expandable",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "expandable",
+  "description": "When activated, the item grows to a set size. It needs open, adjacent ground to grow into, or the activation does nothing. When the effect ends, a consumable version falls apart and a reusable one shrinks back down."
+}

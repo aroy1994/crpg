@@ -1,0 +1,10 @@
+{
+  "id": "condition.encumbered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "encumbered",
+  "description": "You're hauling more than you can comfortably manage. While this lasts you are clumsy 1 and all your Speeds drop by 10 feet, though never below 5 feet.",
+  "hasValue": false,
+  "modifiers": [ { "type": "status", "fixed": -1, "targets": [ "dex-based" ] } ],
+  "speedPenalty": 10
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.guisarme",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guisarme",
+  "description": "A tall polearm with a long, usually single-edged curved blade and a hook on the blunt side. The hook lets you trip foes from a distance. The shaft is typically about eight feet long.",
+  "traits": [
+    "trait.reach",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "polearm",
+  "damage": "1d10",
+  "damageType": "slashing",
+  "hands": 2
+}

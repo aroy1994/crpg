@@ -1,0 +1,23 @@
+{
+  "id": "item.hatchet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hatchet",
+  "description": "A small axe that works in close combat or as a throwing weapon.",
+  "traits": [
+    "trait.agile",
+    "trait.sweep",
+    "trait.thrown-10"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 40,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "axe",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

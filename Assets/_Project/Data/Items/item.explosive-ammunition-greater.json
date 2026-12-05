@@ -1,0 +1,21 @@
+{
+  "id": "item.explosive-ammunition-greater",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explosive Ammunition (Greater)",
+  "description": "Ammunition smeared with gritty black soot. Activate (1 action): if it strikes a target, it detonates in a 10-foot burst, hitting every creature there, the target included, for 10d6 fire damage. Everyone caught makes a DC 30 basic Reflex save.",
+  "traits": [
+    "trait.consumable",
+    "trait.fire",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 13,
+  "priceCopper": 52000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "1"
+}

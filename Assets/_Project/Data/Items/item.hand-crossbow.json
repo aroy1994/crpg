@@ -1,0 +1,22 @@
+{
+  "id": "item.hand-crossbow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hand Crossbow",
+  "description": "A small crossbow that fires little bolts, which are sometimes poisoned. You can fire it one-handed but need both hands to load it.",
+  "traits": [],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "crossbow",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 60,
+  "reload": 1,
+  "ammunition": "item.bolts"
+}

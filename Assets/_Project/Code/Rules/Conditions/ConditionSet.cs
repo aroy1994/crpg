@@ -256,6 +256,9 @@ namespace Crpg.Rules.Conditions
             }
         }
 
+        /// <summary>The largest Speed penalty among active conditions (same-kind penalties don't stack).</summary>
+        public int SpeedPenalty => EffectiveDefinitions().Select(d => d.SpeedPenalty).DefaultIfEmpty(0).Max();
+
         private ConditionInstance Find(string id)
         {
             return _instances.FirstOrDefault(i => i.Id == id && i.PersistentDamage == null);

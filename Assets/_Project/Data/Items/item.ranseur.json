@@ -1,0 +1,22 @@
+{
+  "id": "item.ranseur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ranseur",
+  "description": "A long polearm resembling a trident whose middle prong is longer than the outer two.",
+  "traits": [
+    "trait.disarm",
+    "trait.reach"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "polearm",
+  "damage": "1d10",
+  "damageType": "piercing",
+  "hands": 2
+}

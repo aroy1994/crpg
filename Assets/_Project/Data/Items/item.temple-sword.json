@@ -1,0 +1,23 @@
+{
+  "id": "item.temple-sword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Temple Sword",
+  "description": "A heavy, crescent-shaped blade between sickle and sword, carried by those who guard holy places. Holes in the blade or pommel let you hang bells or devotional charms from it. The curve can hook an opponent's legs.",
+  "traits": [
+    "trait.uncommon",
+    "trait.monk",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 1
+}

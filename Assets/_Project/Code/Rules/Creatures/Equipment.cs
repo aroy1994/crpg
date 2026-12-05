@@ -9,13 +9,21 @@ namespace Crpg.Rules.Creatures
     {
         public static readonly ArmorProfile None = new ArmorProfile("unarmored", ProficiencyKeys.Unarmored, null, 0);
 
-        public ArmorProfile(string name, string proficiencyKey, int? dexterityCap, int itemBonus)
+        public ArmorProfile(string name, string proficiencyKey, int? dexterityCap, int itemBonus, int checkPenalty = 0, int? strengthRequirement = null)
         {
             Name = name ?? throw new ArgumentNullException(nameof(name));
             ProficiencyKey = proficiencyKey ?? throw new ArgumentNullException(nameof(proficiencyKey));
             DexterityCap = dexterityCap;
             ItemBonus = itemBonus;
+            CheckPenalty = Math.Min(0, checkPenalty);
+            StrengthRequirement = strengthRequirement;
         }
+
+        /// <summary>Penalty (0 or negative) to Strength- and Dexterity-based skill checks unless the wearer is strong enough.</summary>
+        public int CheckPenalty { get; }
+
+        /// <summary>Strength modifier that removes the check penalty (and 5 ft of Speed penalty); null if none.</summary>
+        public int? StrengthRequirement { get; }
 
         public string Name { get; }
 

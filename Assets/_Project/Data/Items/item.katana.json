@@ -1,0 +1,24 @@
+{
+  "id": "item.katana",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Katana",
+  "description": "A single-edged, curved sword with a keen blade. It can be swung one-handed or two, and the two-handed grip hits harder.",
+  "traits": [
+    "trait.uncommon",
+    "trait.deadly-d8",
+    "trait.two-hand-d10",
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

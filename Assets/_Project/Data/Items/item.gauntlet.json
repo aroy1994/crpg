@@ -1,0 +1,22 @@
+{
+  "id": "item.gauntlet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gauntlet",
+  "description": "A metal glove that guards the hand and turns a punch into a dangerous strike. Heavy armors include a pair, or you can buy them on their own and wear them with other armor.",
+  "traits": [
+    "trait.agile",
+    "trait.free-hand"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "brawling",
+  "damage": "1d4",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

@@ -4,11 +4,16 @@
   "pack": "base",
   "name": "Chain Mail",
   "description": "A long coat of interlocking iron rings over padding. It turns blades well, though it's heavy and far from quiet.",
-  "traits": [ "trait.flexible", "trait.noisy" ],
+  "traits": [
+    "trait.flexible",
+    "trait.noisy"
+  ],
   "itemType": "armor",
   "level": 0,
   "priceCopper": 600,
   "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
   "category": "medium",
   "acBonus": 4,
   "dexCap": 1,

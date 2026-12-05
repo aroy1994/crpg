@@ -1,0 +1,25 @@
+{
+  "id": "item.blowgun",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blowgun",
+  "description": "A long, narrow tube that fires blowgun darts with nothing more than a hard breath.",
+  "traits": [
+    "trait.agile",
+    "trait.nonlethal"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "dart",
+  "damage": "1",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 20,
+  "reload": 1,
+  "ammunition": "item.blowgun-darts"
+}

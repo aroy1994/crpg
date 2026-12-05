@@ -16,5 +16,10 @@
       "rank": "trained"
     }
   ],
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "bulkLimit",
+      "value": 2
+    }
+  ]
 }

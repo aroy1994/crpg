@@ -1,0 +1,18 @@
+{
+  "id": "item.ghost-ammunition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghost Ammunition",
+  "description": "Ammunition that feels cold to the touch. It acts as if it had the ghost touch rune and passes through any barrier except one able to stop incorporeal creatures or effects, ignoring all cover. The target still gets the flat check for being concealed or hidden, and you still must guess at an undetected target. After firing, it fades into mist, then returns to the quiver or container it came from during the dead of night 1d4 days later.",
+  "traits": [
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 14,
+  "priceCopper": 90000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition"
+}

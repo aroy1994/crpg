@@ -1,0 +1,22 @@
+{
+  "id": "item.spear",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spear",
+  "description": "A long shaft tipped with a metal point. You can wield it in one hand to thrust, or hurl it at a target within range.",
+  "traits": [
+    "trait.monk",
+    "trait.thrown-20"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "spear",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

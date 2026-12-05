@@ -1,0 +1,22 @@
+{
+  "id": "item.halberd",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halberd",
+  "description": "A polearm on a shortish five-foot shaft, tipped with a long spike and an axe blade.",
+  "traits": [
+    "trait.reach",
+    "trait.versatile-s"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "polearm",
+  "damage": "1d10",
+  "damageType": "piercing",
+  "hands": 2
+}

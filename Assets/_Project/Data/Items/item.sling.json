@@ -1,0 +1,24 @@
+{
+  "id": "item.sling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sling",
+  "description": "A leather cup on two straps that hurls smooth stones or sling bullets over a distance.",
+  "traits": [
+    "trait.propulsive"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "sling",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1,
+  "rangeFeet": 50,
+  "reload": 1,
+  "ammunition": "item.sling-bullets"
+}

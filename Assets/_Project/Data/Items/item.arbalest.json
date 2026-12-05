@@ -1,0 +1,24 @@
+{
+  "id": "item.arbalest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arbalest",
+  "description": "A large, well-built crossbow with a modern firing mechanism that boosts its speed, power, and accuracy. It takes some training to use well.",
+  "traits": [
+    "trait.backstabber"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 800,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "crossbow",
+  "damage": "1d10",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 110,
+  "reload": 1,
+  "ammunition": "item.bolts"
+}

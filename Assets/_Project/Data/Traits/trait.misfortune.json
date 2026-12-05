@@ -1,0 +1,7 @@
+{
+  "id": "trait.misfortune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "misfortune",
+  "description": "An effect that makes your dice rolls worse. Only one misfortune effect can alter a roll, and the GM picks the worse one if several apply. A fortune effect and a misfortune effect on the same roll cancel out, so you roll normally."
+}

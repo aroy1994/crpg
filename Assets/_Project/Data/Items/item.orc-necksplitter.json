@@ -1,0 +1,24 @@
+{
+  "id": "item.orc-necksplitter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Necksplitter",
+  "description": "A single-bladed bearded axe whose jagged edge is well suited to cutting through bone, sinew, and gristle.",
+  "traits": [
+    "trait.uncommon",
+    "trait.forceful",
+    "trait.orc",
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "advanced",
+  "group": "axe",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 1
+}

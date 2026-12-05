@@ -96,7 +96,8 @@ namespace Crpg.Rules.Conditions
             ConditionEnding ending = ConditionEnding.Manual,
             ConditionActionEffect actionEffect = ConditionActionEffect.None,
             bool immobilizes = false,
-            int maxHitPointsLostPerLevelPerValue = 0)
+            int maxHitPointsLostPerLevelPerValue = 0,
+            int speedPenalty = 0)
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Name = name ?? throw new ArgumentNullException(nameof(name));
@@ -107,6 +108,7 @@ namespace Crpg.Rules.Conditions
             ActionEffect = actionEffect;
             Immobilizes = immobilizes;
             MaxHitPointsLostPerLevelPerValue = maxHitPointsLostPerLevelPerValue;
+            SpeedPenalty = speedPenalty;
         }
 
         /// <summary>Permanent content ID, e.g. "condition.frightened".</summary>
@@ -130,6 +132,9 @@ namespace Crpg.Rules.Conditions
 
         /// <summary>Max HP lost per level per point of value (drained).</summary>
         public int MaxHitPointsLostPerLevelPerValue { get; }
+
+        /// <summary>Feet taken off all Speeds while it lasts (encumbered: 10).</summary>
+        public int SpeedPenalty { get; }
 
         public string DisplayName(int value)
         {

@@ -1,0 +1,21 @@
+{
+  "id": "item.greataxe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greataxe",
+  "description": "A huge battle axe too heavy for one hand. Many have two blades and a hooked beard along the bottom to add chopping power.",
+  "traits": [
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "axe",
+  "damage": "1d12",
+  "damageType": "slashing",
+  "hands": 2
+}

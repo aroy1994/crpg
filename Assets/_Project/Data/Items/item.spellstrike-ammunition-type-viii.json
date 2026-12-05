@@ -1,0 +1,20 @@
+{
+  "id": "item.spellstrike-ammunition-type-viii",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellstrike Ammunition (Type VIII)",
+  "description": "This ammunition carries an arcane pattern that can hold a spell. Activate (2 actions): Cast a Spell into it, using a spell of rank 8 or lower that takes 1 or 2 actions and can target someone other than you. Whoever it strikes becomes that spell's target; if they are not a legal target, the spell is lost. Only the creature hit is affected, even if the spell normally covers more. For a spell needing an attack roll, your ranged attack result determines the degree of success. For a spell needing a save, the target rolls against your spell DC.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 17,
+  "priceCopper": 300000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "2"
+}

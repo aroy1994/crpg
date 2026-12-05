@@ -1,0 +1,23 @@
+{
+  "id": "item.light-mace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Light Mace",
+  "description": "A short-hafted mace with a dense metal head, often ridged or spiked. It hits like a club but with more force behind it.",
+  "traits": [
+    "trait.agile",
+    "trait.finesse",
+    "trait.shove"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 40,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d4",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

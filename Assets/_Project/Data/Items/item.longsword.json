@@ -4,11 +4,15 @@
   "pack": "base",
   "name": "Longsword",
   "description": "A straight, double-edged blade about three feet long, the standard sidearm of trained soldiers.",
-  "traits": [ "trait.versatile-p" ],
+  "traits": [
+    "trait.versatile-p"
+  ],
   "itemType": "weapon",
   "level": 0,
   "priceCopper": 100,
   "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
   "category": "martial",
   "group": "sword",
   "damage": "1d8",

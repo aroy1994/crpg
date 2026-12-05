@@ -1,0 +1,25 @@
+{
+  "id": "item.dogslicer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dogslicer",
+  "description": "A short, curved, crudely made blade, often drilled with holes to save weight. Goblins favor it.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.backstabber",
+    "trait.finesse",
+    "trait.goblin"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

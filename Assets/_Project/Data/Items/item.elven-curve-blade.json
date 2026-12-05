@@ -1,0 +1,24 @@
+{
+  "id": "item.elven-curve-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elven Curve Blade",
+  "description": "A traditional elven sword, like a longer and thinner scimitar.",
+  "traits": [
+    "trait.uncommon",
+    "trait.elf",
+    "trait.finesse",
+    "trait.forceful"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 2
+}

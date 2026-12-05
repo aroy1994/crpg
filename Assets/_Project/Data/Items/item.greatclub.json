@@ -1,0 +1,22 @@
+{
+  "id": "item.greatclub",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greatclub",
+  "description": "An enormous club, sometimes elaborately carved and sometimes barely more than a stout branch. It takes both hands to swing.",
+  "traits": [
+    "trait.backswing",
+    "trait.shove"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "club",
+  "damage": "1d10",
+  "damageType": "bludgeoning",
+  "hands": 2
+}

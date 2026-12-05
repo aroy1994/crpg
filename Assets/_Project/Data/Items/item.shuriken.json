@@ -1,0 +1,26 @@
+{
+  "id": "item.shuriken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shuriken",
+  "description": "A small, flat piece of sharp-edged metal, a throwing star meant to be flicked out with the wrist. Light enough to throw in quick succession.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.monk",
+    "trait.thrown"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "category": "martial",
+  "group": "dart",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 20,
+  "reload": 0
+}

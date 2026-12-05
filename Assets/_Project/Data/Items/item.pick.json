@@ -1,0 +1,21 @@
+{
+  "id": "item.pick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pick",
+  "description": "A war pick with a strong wooden shaft and a heavy pointed head, made purely for combat and capable of devastating hits.",
+  "traits": [
+    "trait.fatal-d10"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 70,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "pick",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

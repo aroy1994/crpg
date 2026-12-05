@@ -14,6 +14,7 @@ namespace Crpg.Rules.Conditions
         public const string Frightened = "condition.frightened";
         public const string Sickened = "condition.sickened";
         public const string Clumsy = "condition.clumsy";
+        public const string Encumbered = "condition.encumbered";
         public const string Enfeebled = "condition.enfeebled";
         public const string Drained = "condition.drained";
         public const string Stupefied = "condition.stupefied";

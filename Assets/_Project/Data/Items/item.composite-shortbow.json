@@ -1,0 +1,25 @@
+{
+  "id": "item.composite-shortbow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Composite Shortbow",
+  "description": "A compact bow built from laminated horn, wood and sinew, giving it a stronger pull than a plain shortbow. Its small size suits riders. Anything that applies specifically to shortbows also applies to this one.",
+  "traits": [
+    "trait.deadly-d10",
+    "trait.propulsive"
+  ],
+  "itemType": "weapon",
+  "level": 1,
+  "priceCopper": 1400,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "bow",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 60,
+  "reload": 0,
+  "ammunition": "item.arrows"
+}

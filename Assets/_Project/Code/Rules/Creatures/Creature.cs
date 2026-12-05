@@ -29,7 +29,15 @@ namespace Crpg.Rules.Creatures
         public int Level { get; protected set; }
 
         /// <summary>Land Speed in feet.</summary>
-        public int Speed { get; set; } = 25;
+        public int Speed
+        {
+            // Penalties (encumbered...) can't drop a Speed below 5 feet.
+            get => Conditions.SpeedPenalty == 0 ? BaseSpeed : Math.Max(Math.Min(5, BaseSpeed), BaseSpeed - Conditions.SpeedPenalty);
+            set => BaseSpeed = value;
+        }
+
+        /// <summary>Speed before condition penalties. Setting <see cref="Speed"/> sets this.</summary>
+        public int BaseSpeed { get; set; } = 25;
 
         /// <summary>Max HP before conditions (from ancestry/class/level, or the stat block).</summary>
         public abstract int BaseMaxHitPoints { get; }

@@ -1,0 +1,7 @@
+{
+  "id": "trait.thrown",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "thrown",
+  "description": "This weapon can be hurled as a ranged attack, and counts as ranged while in flight. Strength modifier applies to its damage as with a melee weapon. A melee weapon with this trait lists its range increment; a ranged weapon uses the range from its own Range entry."
+}

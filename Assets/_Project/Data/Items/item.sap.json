@@ -1,0 +1,22 @@
+{
+  "id": "item.sap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sap",
+  "description": "A leather-wrapped lead rod with a head wider than the grip, so the blow spreads out. It's meant to knock someone senseless rather than draw blood.",
+  "traits": [
+    "trait.agile",
+    "trait.nonlethal"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

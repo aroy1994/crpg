@@ -1,0 +1,25 @@
+{
+  "id": "item.wakizashi",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wakizashi",
+  "description": "A short, single-edged sword usually worn alongside a katana. Fast and light in hand, and sharp enough to finish a wounded foe.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.deadly-d8",
+    "trait.finesse",
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d4",
+  "damageType": "slashing",
+  "hands": 1
+}

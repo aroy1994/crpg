@@ -1,0 +1,23 @@
+{
+  "id": "item.sickle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sickle",
+  "description": "A curved blade on a short wooden handle, borrowed from the harvest field. It is light enough to wield in one hand, and its hook can pull a foe off balance.",
+  "traits": [
+    "trait.agile",
+    "trait.finesse",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "slashing",
+  "hands": 1
+}

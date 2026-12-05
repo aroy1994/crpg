@@ -1,0 +1,26 @@
+{
+  "id": "item.halfling-sling-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halfling Sling Staff",
+  "description": "A staff with a forked tip that holds a sling pouch. Swinging it with both hands adds leverage, so stones and bullets fly with extra force. Halfling craft.",
+  "traits": [
+    "trait.uncommon",
+    "trait.halfling",
+    "trait.propulsive"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "sling",
+  "damage": "1d10",
+  "damageType": "bludgeoning",
+  "hands": 2,
+  "rangeFeet": 80,
+  "reload": 1,
+  "ammunition": "item.sling-bullets"
+}

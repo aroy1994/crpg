@@ -1,0 +1,24 @@
+{
+  "id": "item.orc-knuckle-dagger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Knuckle Dagger",
+  "description": "A stout orc blade with a horizontal basket hilt, which has blades sticking out of both ends or sometimes just one, like a katar.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.disarm",
+    "trait.orc"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 70,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

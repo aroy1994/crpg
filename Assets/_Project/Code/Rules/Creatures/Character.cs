@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Conditions;
+using Crpg.Rules.Items;
 using Crpg.Rules.Modifiers;
 using Crpg.Rules.Progression;
 using Crpg.Rules.Statistics;
@@ -207,6 +210,52 @@ namespace Crpg.Rules.Creatures
         {
             yield return AttributeModifier(definition.Attribute, Attributes[definition.Attribute]);
             yield return ProficiencyModifier(definition.ProficiencyKey);
+            if (ArmorCheckPenaltyApplies(definition))
+            {
+                yield return new Modifier($"armor check penalty ({Armor.Name})", Armor.CheckPenalty, ModifierType.Untyped);
+            }
+        }
+
+        /// <summary>
+        /// Armor hampers Strength- and Dexterity-based skill checks unless the wearer meets its Strength value.
+        /// (Checks with the attack trait, like Shove, are exempt; the engine doesn't tag those yet.)
+        /// </summary>
+        private bool ArmorCheckPenaltyApplies(StatisticDefinition definition)
+        {
+            if (Armor.CheckPenalty == 0 || !definition.Tags.Contains(StatTags.Skill))
+            {
+                return false;
+            }
+
+            if (definition.Attribute != CoreAttribute.Strength && definition.Attribute != CoreAttribute.Dexterity)
+            {
+                return false;
+            }
+
+            return !Armor.StrengthRequirement.HasValue || Attributes[CoreAttribute.Strength] < Armor.StrengthRequirement.Value;
+        }
+
+        /// <summary>Extra encumbered and maximum Bulk limits (Hefty Hauler gives 2).</summary>
+        public int BulkLimitBonus { get; set; }
+
+        public int EncumberedBulkLimit => BulkRules.EncumberedLimit(Attributes[CoreAttribute.Strength], BulkLimitBonus);
+
+        public int MaximumBulkLimit => BulkRules.MaximumLimit(Attributes[CoreAttribute.Strength], BulkLimitBonus);
+
+        /// <summary>Applies or clears the encumbered condition for what the character carries now.</summary>
+        public EncumbranceLevel UpdateEncumbrance(Bulk carried)
+        {
+            var level = BulkRules.Level(carried, Attributes[CoreAttribute.Strength], BulkLimitBonus);
+            if (level == EncumbranceLevel.Unencumbered)
+            {
+                Conditions.Remove(ConditionCatalog.Encumbered);
+            }
+            else if (!Conditions.Has(ConditionCatalog.Encumbered))
+            {
+                AddCondition(ConditionCatalog.Encumbered);
+            }
+
+            return level;
         }
 
         protected override IEnumerable<Modifier> ArmorClassBaseModifiers()

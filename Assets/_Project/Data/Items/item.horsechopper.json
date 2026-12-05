@@ -1,0 +1,25 @@
+{
+  "id": "item.horsechopper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Horsechopper",
+  "description": "A goblin weapon made for fighting riders: a long shaft with a blade and a big hook at the end.",
+  "traits": [
+    "trait.uncommon",
+    "trait.goblin",
+    "trait.reach",
+    "trait.trip",
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 90,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "polearm",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 2
+}

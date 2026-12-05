@@ -1,0 +1,22 @@
+{
+  "id": "item.falchion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Falchion",
+  "description": "A heavy two-handed cousin of the scimitar, curved and weighted toward the tip so each slash lands with great force.",
+  "traits": [
+    "trait.forceful",
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d10",
+  "damageType": "slashing",
+  "hands": 2
+}

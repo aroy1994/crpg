@@ -1,0 +1,16 @@
+{
+  "id": "item.arrows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arrows",
+  "description": "Wooden shafts with a feathered tail and a metal point, fired from bows.",
+  "traits": [],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition"
+}

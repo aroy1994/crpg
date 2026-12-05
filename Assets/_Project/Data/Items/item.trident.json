@@ -1,0 +1,21 @@
+{
+  "id": "item.trident",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trident",
+  "description": "A three-pronged spear on a shaft about four feet long. Like a spear, you can use it in one hand or throw it.",
+  "traits": [
+    "trait.thrown-20"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "spear",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 1
+}

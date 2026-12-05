@@ -1,0 +1,24 @@
+{
+  "id": "item.kama",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kama",
+  "description": "A short, gently curved blade on a wooden handle, much like a farmer's reaping sickle. Its hook can drag an enemy off balance.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.monk",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

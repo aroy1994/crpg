@@ -1,0 +1,23 @@
+{
+  "id": "item.rapier",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapier",
+  "description": "A long, slender thrusting blade with a basket hilt, favored by many duelists.",
+  "traits": [
+    "trait.deadly-d8",
+    "trait.disarm",
+    "trait.finesse"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

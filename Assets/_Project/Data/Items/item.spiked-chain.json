@@ -1,0 +1,24 @@
+{
+  "id": "item.spiked-chain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiked Chain",
+  "description": "A four-foot chain covered in barbs, with spikes on one or both ends. Some versions have metal rings to grip.",
+  "traits": [
+    "trait.uncommon",
+    "trait.disarm",
+    "trait.finesse",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "flail",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 2
+}

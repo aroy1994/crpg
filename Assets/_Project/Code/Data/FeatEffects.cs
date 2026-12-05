@@ -36,7 +36,10 @@ namespace Crpg.Data
                     character.BonusHitPointsPerLevel += effect.PerLevel;
                     break;
                 case FeatEffectType.Speed:
-                    character.Speed += effect.Value;
+                    character.BaseSpeed += effect.Value;
+                    break;
+                case FeatEffectType.BulkLimit:
+                    character.BulkLimitBonus += effect.Value;
                     break;
             }
         }

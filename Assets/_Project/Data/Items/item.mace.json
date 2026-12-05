@@ -1,0 +1,21 @@
+{
+  "id": "item.mace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mace",
+  "description": "A sturdy haft topped with a heavy metal head, built to deliver crushing blows and dent armor.",
+  "traits": [
+    "trait.shove"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

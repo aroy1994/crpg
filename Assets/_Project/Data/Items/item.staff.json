@@ -1,0 +1,22 @@
+{
+  "id": "item.staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Staff",
+  "description": "A plain length of wood that helps on long walks and hits hard when swung. Gripping it with two hands makes the blow heavier.",
+  "traits": [
+    "trait.monk",
+    "trait.two-hand-d8"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d4",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

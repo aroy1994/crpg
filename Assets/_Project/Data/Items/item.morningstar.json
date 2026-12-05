@@ -1,0 +1,21 @@
+{
+  "id": "item.morningstar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Morningstar",
+  "description": "A short handle ending in a spiked metal ball. The spikes let it pierce as well as bludgeon.",
+  "traits": [
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

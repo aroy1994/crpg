@@ -17,6 +17,9 @@ namespace Crpg.Data
         Gear,
         Consumable,
         Rune,
+
+        /// <summary>Permanent magic items that aren't plain weapons or armor: worn, held, staves, wands, specific magic weapons...</summary>
+        MagicItem,
     }
 
     /// <summary>Fields every item has. "itemType" picks the concrete class when loading.</summary>
@@ -37,12 +40,26 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string Bulk { get; set; }
 
+        /// <summary>Width in the grid inventory, in cells.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int GridWidth { get; set; }
+
+        /// <summary>Height in the grid inventory, in cells.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int GridHeight { get; set; }
+
+        /// <summary>True when the description has rules the engine doesn't apply yet (activations, special abilities...).</summary>
+        public bool NeedsEngineSupport { get; set; }
+
+        /// <summary>The Bulk as an engine value.</summary>
+        public Crpg.Rules.Items.Bulk BulkValue => Crpg.Rules.Items.Bulk.Parse(Bulk);
+
         public static Type ClrTypeFor(JObject json)
         {
             var token = json["itemType"];
             if (token == null || token.Type != JTokenType.String)
             {
-                throw new JsonSerializationException("Item needs an \"itemType\" (weapon, armor, shield, gear, consumable or rune).");
+                throw new JsonSerializationException("Item needs an \"itemType\" (weapon, armor, shield, gear, consumable, rune or magicItem).");
             }
 
             switch ((string)token)
@@ -53,6 +70,7 @@ namespace Crpg.Data
                 case "gear": return typeof(GearData);
                 case "consumable": return typeof(ConsumableData);
                 case "rune": return typeof(RuneData);
+                case "magicItem": return typeof(MagicItemData);
                 default: throw new JsonSerializationException($"Unknown itemType \"{token}\".");
             }
         }
@@ -72,6 +90,11 @@ namespace Crpg.Data
             if (!Known.IsBulk(Bulk))
             {
                 yield return $"bulk \"{Bulk}\" must be \"-\", \"L\" or a whole number";
+            }
+
+            if (GridWidth < 1 || GridHeight < 1 || GridWidth > 4 || GridHeight > 6)
+            {
+                yield return "gridWidth must be 1 to 4 and gridHeight 1 to 6";
             }
 
             foreach (var m in CheckItemFields())
@@ -116,10 +139,19 @@ namespace Crpg.Data
 
         public int? Reload { get; set; }
 
+        /// <summary>The ammunition item it fires, if any.</summary>
+        public string Ammunition { get; set; }
+
         public bool IsRanged => RangeFeet.HasValue;
 
+        public override IEnumerable<ContentReference> References()
+        {
+            var all = base.References();
+            return Ammunition == null ? all : all.Append(new ContentReference("ammunition", Ammunition, typeof(ItemData)));
+        }
+
         /// <summary>The numbers the rules engine needs, with an optional item bonus from a potency rune.</summary>
-        public WeaponProfile ToWeaponProfile(int potency = 0)
+        public WeaponProfile ToWeaponProfile(int potency = 0, int strikingDice = 0)
         {
             return new WeaponProfile(
                 Name,
@@ -128,7 +160,7 @@ namespace Crpg.Data
                 isFinesse: Traits.Contains("trait.finesse"),
                 isAgile: Traits.Contains("trait.agile"),
                 itemBonus: potency,
-                damageDice: DiceExpression.Parse(Damage),
+                damageDice: Crpg.Rules.Items.FundamentalRunes.WeaponDamageDice(DiceExpression.Parse(Damage), strikingDice),
                 damageType: DamageType);
         }
 
@@ -200,7 +232,7 @@ namespace Crpg.Data
 
         public ArmorProfile ToArmorProfile(int potency = 0)
         {
-            return new ArmorProfile(Name, ProficiencyKeyFor(Category), DexCap, AcBonus + potency);
+            return new ArmorProfile(Name, ProficiencyKeyFor(Category), DexCap, AcBonus + potency, CheckPenalty, Strength);
         }
 
         public static string ProficiencyKeyFor(ArmorCategory category)
@@ -257,6 +289,9 @@ namespace Crpg.Data
     {
         /// <summary>How it's carried or used, e.g. "held in 1 hand".</summary>
         public string Usage { get; set; }
+
+        /// <summary>Hands needed to use it, if it says (0 when it's worn or set down).</summary>
+        public int? Hands { get; set; }
     }
 
     public sealed class ConsumableData : ItemData
@@ -265,18 +300,25 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string ConsumableType { get; set; }
 
-        /// <summary>Actions to use it: "1", "2", "3", "free" or "reaction".</summary>
-        [JsonProperty(Required = Required.Always)]
+        /// <summary>Actions to use it ("1", "2", "3", "free", "reaction" or a range); null when it's used another way (ammunition is fired).</summary>
         public string Activation { get; set; }
+
+        /// <summary>For scrolls: the spell rank it holds. The spell itself is chosen per copy.</summary>
+        public int? SpellRank { get; set; }
 
         /// <summary>HP restored, if it heals, e.g. "1d8".</summary>
         public string Healing { get; set; }
 
         protected override IEnumerable<string> CheckItemFields()
         {
-            if (!Known.ActionCosts.Contains(Activation))
+            if (Activation != null && !Known.ActionCosts.Contains(Activation))
             {
-                yield return $"activation \"{Activation}\" must be 1, 2, 3, free or reaction";
+                yield return $"activation \"{Activation}\" must be one of {string.Join(", ", Known.ActionCosts)}";
+            }
+
+            if (SpellRank.HasValue && (SpellRank < 1 || SpellRank > 10))
+            {
+                yield return "spellRank must be 1 to 10";
             }
 
             if (Healing != null && !Known.IsDice(Healing))
@@ -312,5 +354,47 @@ namespace Crpg.Data
 
         /// <summary>Property rune slots it opens up (potency runes).</summary>
         public int? PropertyRuneSlots { get; set; }
+
+        /// <summary>Extra weapon damage dice (striking 1, greater 2, major 3).</summary>
+        public int? StrikingDice { get; set; }
+
+        /// <summary>Item bonus to saving throws (resilient runes).</summary>
+        public int? SaveBonus { get; set; }
+
+        /// <summary>Which fundamental rune this is, if any: potency, striking or resilient (only one of each per item).</summary>
+        public string FundamentalSlot => RuneKind != RuneKind.Fundamental ? null : StrikingDice.HasValue ? "striking" : SaveBonus.HasValue ? "resilient" : ItemBonus.HasValue ? "potency" : "other";
+    }
+
+    /// <summary>
+    /// A permanent magic item: worn and held items, staves, wands, specific magic weapons and armor, precious-material
+    /// gear. Most of their rules are text for now (needsEngineSupport); basic magic weapons and armor list their runes.
+    /// </summary>
+    public sealed class MagicItemData : ItemData
+    {
+        /// <summary>worn, held, staff, wand, weapon, armor, shield, cursed...</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Category { get; set; }
+
+        /// <summary>How it's carried or used, e.g. "worn cloak" or "held in 1 hand".</summary>
+        public string Usage { get; set; }
+
+        /// <summary>Fundamental and property runes it comes with (rune item IDs).</summary>
+        public List<string> Runes { get; set; } = new List<string>();
+
+        /// <summary>For wands: the spell rank it holds. The spell itself is chosen per copy.</summary>
+        public int? SpellRank { get; set; }
+
+        protected override IEnumerable<string> CheckItemFields()
+        {
+            if (SpellRank.HasValue && (SpellRank < 1 || SpellRank > 10))
+            {
+                yield return "spellRank must be 1 to 10";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            return base.References().Concat(Runes.Select(r => new ContentReference("runes", r, typeof(RuneData))));
+        }
     }
 }

@@ -1,0 +1,19 @@
+{
+  "id": "item.climbing-bolt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Climbing Bolt",
+  "description": "Fine twine winds around this bolt's shaft. Once it sinks into something solid, the twine unravels and swells into a rope 50 feet long, anchored tight where it hit. Tugging it free requires an Interact action and a DC 20 Athletics success.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 4,
+  "priceCopper": 1500,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition"
+}

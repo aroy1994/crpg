@@ -1,0 +1,24 @@
+{
+  "id": "item.gnome-flickmace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnome Flickmace",
+  "description": "Closer to a flail than a mace: a short handle with a chain and ball. A flick of the wrist sends the ball out to its full reach, and its momentum carries it back afterward.",
+  "traits": [
+    "trait.uncommon",
+    "trait.gnome",
+    "trait.reach",
+    "trait.sweep"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "advanced",
+  "group": "flail",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

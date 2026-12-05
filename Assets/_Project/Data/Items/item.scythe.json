@@ -1,0 +1,22 @@
+{
+  "id": "item.scythe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scythe",
+  "description": "A long shaft with side handles, topped by a sickle-like blade turned perpendicular to the shaft, adapted from a tool used to mow grain.",
+  "traits": [
+    "trait.deadly-d10",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "polearm",
+  "damage": "1d10",
+  "damageType": "slashing",
+  "hands": 2
+}

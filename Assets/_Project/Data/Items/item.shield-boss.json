@@ -1,0 +1,21 @@
+{
+  "id": "item.shield-boss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Boss",
+  "description": "A thick round, convex, or conical piece of metal fixed to the center of a shield, making shield bashes hit harder with bludgeoning force.",
+  "traits": [
+    "trait.attached-to-shield"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "category": "martial",
+  "group": "shield",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

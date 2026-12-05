@@ -190,6 +190,9 @@ namespace Crpg.Data
 
         /// <summary>A change to Speed in feet.</summary>
         Speed,
+
+        /// <summary>Raises both Bulk limits (encumbered and maximum) by the value.</summary>
+        BulkLimit,
     }
 
     /// <summary>A rule change the engine applies by itself when a character has the feat.</summary>
@@ -241,9 +244,10 @@ namespace Crpg.Data
 
                     break;
                 case FeatEffectType.Speed:
+                case FeatEffectType.BulkLimit:
                     if (Value == 0)
                     {
-                        yield return "a speed effect needs a value";
+                        yield return $"a {Type} effect needs a value";
                     }
 
                     break;

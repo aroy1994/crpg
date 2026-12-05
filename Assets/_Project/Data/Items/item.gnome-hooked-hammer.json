@@ -1,0 +1,25 @@
+{
+  "id": "item.gnome-hooked-hammer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gnome Hooked Hammer",
+  "description": "A gnome tool and weapon with a hammer face at one end and a curved pick at the opposite end. Its strange, clumsy design makes onlookers think its gnome users are slightly eccentric.",
+  "traits": [
+    "trait.uncommon",
+    "trait.gnome",
+    "trait.trip",
+    "trait.two-hand-d10",
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "hammer",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

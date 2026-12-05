@@ -1,0 +1,20 @@
+{
+  "id": "item.shining-ammunition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shining Ammunition",
+  "description": "Ammunition with a soft glow. Once shot, it casts bright light 20 feet around it and dim light another 20 feet beyond that, for 10 minutes. If it hits something, it stays lodged and that creature glows the same way. Someone can take it out with an Interact action, yet the ammunition goes on shining until the time runs out or it is destroyed.",
+  "traits": [
+    "trait.consumable",
+    "trait.light",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 1,
+  "priceCopper": 300,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition"
+}

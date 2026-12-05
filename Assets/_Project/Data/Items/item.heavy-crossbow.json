@@ -1,0 +1,22 @@
+{
+  "id": "item.heavy-crossbow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heavy Crossbow",
+  "description": "A large, sturdy crossbow. It takes more effort to reload than a regular crossbow, but each bolt hits harder.",
+  "traits": [],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 400,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "crossbow",
+  "damage": "1d10",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 120,
+  "reload": 2,
+  "ammunition": "item.bolts"
+}

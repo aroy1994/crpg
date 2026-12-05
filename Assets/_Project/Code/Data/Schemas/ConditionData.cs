@@ -25,6 +25,9 @@ namespace Crpg.Data
 
         public int MaxHitPointsLostPerLevelPerValue { get; set; }
 
+        /// <summary>Feet taken off all Speeds while the condition lasts.</summary>
+        public int SpeedPenalty { get; set; }
+
         public ConditionDefinition ToDefinition()
         {
             return new ConditionDefinition(
@@ -36,7 +39,8 @@ namespace Crpg.Data
                 Ending,
                 ActionEffect,
                 Immobilizes,
-                MaxHitPointsLostPerLevelPerValue);
+                MaxHitPointsLostPerLevelPerValue,
+                SpeedPenalty);
         }
 
         public override IEnumerable<string> CheckFields()

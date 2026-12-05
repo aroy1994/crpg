@@ -1,0 +1,7 @@
+{
+  "id": "trait.injury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "injury",
+  "description": "A poison smeared on a weapon or ammunition, affecting whoever is hit by the first Strike made with it. The target saves only if that Strike succeeds and does piercing or slashing damage. A miss leaves the poison in place for another try, but a critical failure, or a hit dealing some other damage, wastes it. A weapon or ammunition holds only one injury poison."
+}

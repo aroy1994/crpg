@@ -1,0 +1,23 @@
+{
+  "id": "item.sword-cane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sword Cane",
+  "description": "A thin rapier-like blade hidden inside a walking cane that serves as its scabbard. Easy to carry past guards or into polite gatherings without notice.",
+  "traits": [
+    "trait.agile",
+    "trait.concealable",
+    "trait.finesse"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1
+}

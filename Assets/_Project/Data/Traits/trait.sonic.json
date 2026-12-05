@@ -1,0 +1,7 @@
+{
+  "id": "trait.sonic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "sonic",
+  "description": "The effect works only if it actually makes noise, so it does nothing in silence or a vacuum. That differs from an auditory effect, which needs the target to hear it. It may deal sonic damage."
+}

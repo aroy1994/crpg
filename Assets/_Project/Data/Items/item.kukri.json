@@ -1,0 +1,24 @@
+{
+  "id": "item.kukri",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kukri",
+  "description": "A foot-long knife with a blade that bends inward and no guard at the hilt. Light, quick, and useful for hooking a foe's legs.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.finesse",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 60,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

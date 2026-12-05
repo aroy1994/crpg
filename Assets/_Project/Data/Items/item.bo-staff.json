@@ -1,0 +1,24 @@
+{
+  "id": "item.bo-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bo Staff",
+  "description": "A slim, well-balanced staff, tapering toward each end, made for both attack and defense. Its length lets you strike from a distance, parry blows, and sweep an opponent's feet.",
+  "traits": [
+    "trait.monk",
+    "trait.parry",
+    "trait.reach",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "club",
+  "damage": "1d8",
+  "damageType": "bludgeoning",
+  "hands": 2
+}

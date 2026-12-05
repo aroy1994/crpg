@@ -1,0 +1,24 @@
+{
+  "id": "item.sawtooth-saber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sawtooth Saber",
+  "description": "A curved blade serrated like a saw, famously used by assassins. It's meant to be wielded in pairs.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.finesse",
+    "trait.twin"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "advanced",
+  "group": "sword",
+  "damage": "1d6",
+  "damageType": "slashing",
+  "hands": 1
+}

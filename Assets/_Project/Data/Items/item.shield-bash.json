@@ -1,0 +1,19 @@
+{
+  "id": "item.shield-bash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Bash",
+  "description": "Not a true weapon but a maneuver: you shove or swing your shield into a foe as an improvised attack.",
+  "traits": [],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "category": "martial",
+  "group": "shield",
+  "damage": "1d4",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

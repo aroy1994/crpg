@@ -1,0 +1,25 @@
+{
+  "id": "item.nunchaku",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nunchaku",
+  "description": "Two bars of wood or metal joined by a short cord or chain. The whipping swing is quick and can wrest weapons away, but a miss can leave you open.",
+  "traits": [
+    "trait.uncommon",
+    "trait.backswing",
+    "trait.disarm",
+    "trait.finesse",
+    "trait.monk"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

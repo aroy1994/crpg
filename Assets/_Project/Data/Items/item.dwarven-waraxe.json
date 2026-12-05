@@ -1,0 +1,24 @@
+{
+  "id": "item.dwarven-waraxe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarven Waraxe",
+  "description": "A dwarven favorite with a large ornate head on a thick handle. You can swing it with one hand or two.",
+  "traits": [
+    "trait.uncommon",
+    "trait.dwarf",
+    "trait.sweep",
+    "trait.two-hand-d12"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "2",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "advanced",
+  "group": "axe",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "hands": 1
+}

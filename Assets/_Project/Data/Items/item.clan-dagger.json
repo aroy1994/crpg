@@ -1,0 +1,25 @@
+{
+  "id": "item.clan-dagger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clan Dagger",
+  "description": "A broad dagger that dwarves carry as weapon, tool, and mark of their clan. Losing it or being forced to give it up is seen as a shameful thing.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.dwarf",
+    "trait.parry",
+    "trait.versatile-b"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

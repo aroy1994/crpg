@@ -1,0 +1,25 @@
+{
+  "id": "item.starknife",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Starknife",
+  "description": "A metal ring with four tapering blades pointing outward. Hold it by the center to stab and slash, or throw it a short way.",
+  "traits": [
+    "trait.agile",
+    "trait.deadly-d6",
+    "trait.finesse",
+    "trait.thrown-20",
+    "trait.versatile-s"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

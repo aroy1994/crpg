@@ -1,0 +1,24 @@
+{
+  "id": "item.dart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dart",
+  "description": "A thrown weapon that sits in size between an arrow and a javelin: typically a short wooden shaft with a metal tip and sometimes feather or fur stabilizers.",
+  "traits": [
+    "trait.agile",
+    "trait.thrown"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 1,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "dart",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 20,
+  "reload": 0
+}

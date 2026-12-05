@@ -1,0 +1,23 @@
+{
+  "id": "item.javelin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Javelin",
+  "description": "A slim spear balanced for throwing and poorly suited to melee.",
+  "traits": [
+    "trait.thrown"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "dart",
+  "damage": "1d6",
+  "damageType": "piercing",
+  "hands": 1,
+  "rangeFeet": 30,
+  "reload": 0
+}

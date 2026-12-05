@@ -1,0 +1,27 @@
+{
+  "id": "item.filchers-fork",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Filcher's Fork",
+  "description": "A long two-pronged halfling fork that doubles as a cooking tool and a weapon.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.backstabber",
+    "trait.deadly-d6",
+    "trait.finesse",
+    "trait.halfling",
+    "trait.thrown-20"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "spear",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

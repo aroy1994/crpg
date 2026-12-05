@@ -1,0 +1,20 @@
+{
+  "id": "item.penetrating-ammunition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penetrating Ammunition",
+  "description": "Slender ammunition tipped with a wicked point. Activate (1 action): your Strike with it becomes a line 60 feet long starting at you. You roll a single attack and check it against each target's AC in the line. The shot disregards up to 10 resistance and can pierce a wall up to 1 foot thick whose Hardness is 10 or lower. Any target it damages also suffers 1d6 persistent bleed damage. A natural 20 raises the degree of success only for the first target, though later targets can still be critically hit by beating their AC by 10 or more. Your bow's critical specialization applies only to a target in the final square of the line.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 12,
+  "priceCopper": 40000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "1"
+}

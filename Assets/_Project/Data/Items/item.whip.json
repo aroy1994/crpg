@@ -1,0 +1,25 @@
+{
+  "id": "item.whip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whip",
+  "description": "A long braided leather strand that lashes foes at a distance with a painful but non-lethal cut, usually with a sharp crack.",
+  "traits": [
+    "trait.disarm",
+    "trait.finesse",
+    "trait.nonlethal",
+    "trait.reach",
+    "trait.trip"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "flail",
+  "damage": "1d4",
+  "damageType": "slashing",
+  "hands": 1
+}

@@ -1,0 +1,22 @@
+{
+  "id": "item.spiked-gauntlet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiked Gauntlet",
+  "description": "A gauntlet protecting the hand like any other, but with spikes across the knuckles so a punch pierces.",
+  "traits": [
+    "trait.agile",
+    "trait.free-hand"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 30,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "brawling",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

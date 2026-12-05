@@ -1,0 +1,25 @@
+{
+  "id": "item.khakkhara",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Khakkhara",
+  "description": "A walking staff topped with a pointed metal loop hung with smaller rings that clink as you move, warning others of your approach and startling wild animals. Swing it two-handed for a heavier hit, or use it to shove.",
+  "traits": [
+    "trait.uncommon",
+    "trait.monk",
+    "trait.shove",
+    "trait.two-hand-d10",
+    "trait.versatile-p"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "martial",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

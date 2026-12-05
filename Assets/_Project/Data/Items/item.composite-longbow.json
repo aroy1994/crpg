@@ -1,0 +1,26 @@
+{
+  "id": "item.composite-longbow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Composite Longbow",
+  "description": "A large bow of laminated horn, wood and sinew, with extra pull for added power and range. It takes both hands and cannot be used while mounted. Any ability that specifically calls for a longbow also works with this one.",
+  "traits": [
+    "trait.deadly-d10",
+    "trait.propulsive",
+    "trait.volley-30"
+  ],
+  "itemType": "weapon",
+  "level": 1,
+  "priceCopper": 2000,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 4,
+  "category": "martial",
+  "group": "bow",
+  "damage": "1d8",
+  "damageType": "piercing",
+  "hands": 2,
+  "rangeFeet": 100,
+  "reload": 0,
+  "ammunition": "item.arrows"
+}

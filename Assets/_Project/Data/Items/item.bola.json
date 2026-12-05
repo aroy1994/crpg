@@ -1,0 +1,25 @@
+{
+  "id": "item.bola",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bola",
+  "description": "Weighted balls on the ends of cords, spun and hurled so they wrap around a target's legs. Good for tripping foes at range or for subduing them without killing.",
+  "traits": [
+    "trait.nonlethal",
+    "trait.ranged-trip",
+    "trait.thrown"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "sling",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1,
+  "rangeFeet": 20,
+  "reload": 0
+}

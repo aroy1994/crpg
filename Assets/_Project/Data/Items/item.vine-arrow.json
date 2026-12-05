@@ -1,0 +1,20 @@
+{
+  "id": "item.vine-arrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vine Arrow",
+  "description": "Green shoots curl out of this country arrow's shaft. Activate (1 action): on a hit, the shaft splits and vines grow over the target. For 2d4 rounds, or until it Escapes at DC 19, the target suffers a -10-foot circumstance penalty to Speeds. On a critical hit it is immobilized until it Escapes.",
+  "traits": [
+    "trait.consumable",
+    "trait.magical"
+  ],
+  "itemType": "consumable",
+  "level": 3,
+  "priceCopper": 1000,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": true,
+  "consumableType": "ammunition",
+  "activation": "1"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.club",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Club",
+  "description": "A plain length of hardwood, carved or simply cut from a branch, swung to bash an enemy. It can also be hurled a short distance.",
+  "traits": [
+    "trait.thrown-10"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

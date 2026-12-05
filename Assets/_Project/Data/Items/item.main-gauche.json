@@ -1,0 +1,25 @@
+{
+  "id": "item.main-gauche",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Main-gauche",
+  "description": "A parrying dagger with a sturdy guard that shields the wielder's hand.",
+  "traits": [
+    "trait.agile",
+    "trait.disarm",
+    "trait.finesse",
+    "trait.parry",
+    "trait.versatile-s"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 50,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

@@ -1,0 +1,24 @@
+{
+  "id": "item.katar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Katar",
+  "description": "A punching dagger held by an H-shaped crossbar, so the blade sticks out from your fist. Quick and good at finding a fatal opening.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.deadly-d6",
+    "trait.monk"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 30,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

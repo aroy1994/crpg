@@ -1,0 +1,24 @@
+{
+  "id": "item.fist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fist",
+  "description": "Your bare hand, used to punch. It can't kill by default, so it suits brawling and subduing foes.",
+  "traits": [
+    "trait.agile",
+    "trait.finesse",
+    "trait.nonlethal",
+    "trait.unarmed"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "category": "unarmed",
+  "group": "brawling",
+  "damage": "1d4",
+  "damageType": "bludgeoning",
+  "hands": 1
+}

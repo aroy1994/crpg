@@ -1,0 +1,26 @@
+{
+  "id": "item.sai",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sai",
+  "description": "A metal spike with a pair of prongs curving out beside it, built to catch and twist away an enemy's weapon. It can also be used to bludgeon.",
+  "traits": [
+    "trait.uncommon",
+    "trait.agile",
+    "trait.disarm",
+    "trait.finesse",
+    "trait.monk",
+    "trait.versatile-b"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 60,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "martial",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}
