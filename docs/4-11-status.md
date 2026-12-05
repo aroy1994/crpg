@@ -1,0 +1,504 @@
+# Task 4-11 status: level 1–3 feats and level 0–4 items
+
+Generated at the end of task 4-11. Scope: every level 1–3 feat a first-release character can take (general and skill
+feats, Fighter/Rogue/Cleric/Sorcerer/Wizard class feats, Human/Dwarf/Elf/Halfling ancestry feats) and every item of
+level 0–4.
+
+| | Working | Still flagged (`needsEngineSupport`) | Total |
+|---|---|---|---|
+| Feats | 46 | 138 | 184 |
+| Items | 224 | 166 | 390 |
+
+"Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
+they're listed under **Partly implemented** below. Everything else that's still flagged is listed with the reason.
+
+## Partly implemented
+
+| ID | What isn't modeled yet |
+|---|---|
+| `feat.battle-medicine` | Works. Player Core gives no range; it targets you or an adjacent ally, like First Aid. The best-average DC tier is chosen for you. |
+| `feat.distracting-feint` | Works. The Reflex part matters once Reflex saves are rolled in combat (spells, M4). |
+| `feat.double-slice` | Works. The two hits are applied one at a time, so a resistance applies to each instead of once. |
+| `feat.lunge` | Works for Strikes. The disarm/shove/trip alternative waits for those actions. |
+| `feat.natural-medicine` | Works (Nature for Treat Wounds when it is better). The GM-judged +2 in the wilderness is not in. |
+| `feat.sudden-charge` | Works. You pick the enemy; the move goes straight at it, stopping in reach. |
+| `feat.ward-medic` | Works. Each patient gets their own Medicine check. |
+| `feat.youre-next` | Works. The legendary-Intimidation free-action use (level 15+) is not in. |
+| `item.blasting-stone-lesser` | The deafening Fortitude save isn't rolled (deafened has no effect in combat yet). |
+| `item.blasting-stone-moderate` | The deafening Fortitude save isn't rolled (deafened has no effect in combat yet). |
+| `item.bracelet-of-dashing` | The +1 Acrobatics bonus works; the once-a-day +10 ft Speed activation isn't an action yet. |
+| `item.bravos-brew-lesser` | The higher bonus against fear isn't modeled (saves don't know their effect's traits yet). |
+| `item.charlatans-gloves` | The +1 Thievery bonus works; the telekinetic hand spell waits for spells (M4). |
+| `item.cognitive-mutagen-lesser` | Recall Knowledge bonus and crit-fail protection, and the Bulk limit drawback, aren't modeled. |
+| `item.cognitive-mutagen-moderate` | Recall Knowledge bonus and crit-fail protection, and the Bulk limit drawback, aren't modeled. |
+| `item.coyote-cloak` | The +1 Survival bonus works; feeding extra creatures when Subsisting isn't modeled (no Subsist). |
+| `item.crafters-eyepiece` | The +1 Crafting bonus works; the bigger Repair isn't modeled (no Repair). |
+| `item.demon-mask` | The +1 Intimidation bonus works; the fear spell activation waits for spells (M4). |
+| `item.eagle-eye-elixir-lesser` | The higher bonus to find secret doors and traps isn't modeled (no searching yet). |
+| `item.elixir-of-life-minor` | Healing works in and out of combat. The +1 item bonus to saves against disease and poison waits for diseases and poisons in play. |
+| `item.glue-bomb-lesser` | Immobilized on a critical hit and the Escape DC aren't modeled. |
+| `item.glue-bomb-moderate` | Immobilized on a critical hit and the Escape DC aren't modeled. |
+| `item.healers-gloves` | The +1 Medicine bonus works; the once-a-day healing touch activation isn't an action yet. |
+| `item.healers-toolkit-expanded` | The +1 applies to all Medicine checks while carried, not only the ones that use the toolkit. |
+| `item.juggernaut-mutagen-lesser` | Regaining the temporary HP after a minute at full HP isn't modeled. |
+| `item.juggernaut-mutagen-moderate` | Regaining the temporary HP after a minute at full HP isn't modeled. |
+| `item.lifting-belt` | The +1 Athletics bonus works; the higher Bulk limits and the lift activation aren't modeled. |
+| `item.mages-hat` | The +1 Arcana bonus works; the prestidigitation cantrip waits for spells (M4). |
+| `item.quicksilver-mutagen-lesser` | The rule that the HP it costs can't be healed while it lasts isn't modeled. |
+| `item.quicksilver-mutagen-moderate` | The rule that the HP it costs can't be healed while it lasts isn't modeled. |
+| `item.ventriloquists-ring` | The +1 Deception bonus works; the ventriloquism activation waits for spells (M4). |
+
+## Feats still flagged
+
+**A social skill use (dialogue checks, Coerce, Make an Impression, Lie, Perform); dialogue checks aren't built yet.** (30)
+
+- Charming Liar (`feat.charming-liar`, skill 1)
+- Confabulator (`feat.confabulator`, skill 2)
+- Courtly Graces (`feat.courtly-graces`, skill 1)
+- Dwarven Lore (`feat.dwarven-lore`, ancestry 1, dwarf)
+- Elven Lore (`feat.elven-lore`, ancestry 1, elf)
+- Experienced Smuggler (`feat.experienced-smuggler`, skill 1)
+- Fascinating Performance (`feat.fascinating-performance`, skill 1)
+- Folksy Patter (`feat.folksy-patter`, ancestry 1, halfling)
+- Glad-Hand (`feat.glad-hand`, skill 2)
+- Group Coercion (`feat.group-coercion`, skill 1)
+- Group Impression (`feat.group-impression`, skill 1)
+- Halfling Lore (`feat.halfling-lore`, ancestry 1, halfling)
+- Hobnobber (`feat.hobnobber`, skill 1)
+- Impressive Performance (`feat.impressive-performance`, skill 1)
+- Intimidating Glare (`feat.intimidating-glare`, skill 1)
+- Intimidating Prowess (`feat.intimidating-prowess`, skill 2)
+- Lasting Coercion (`feat.lasting-coercion`, skill 2)
+- Lengthy Diversion (`feat.lengthy-diversion`, skill 1)
+- Lie to Me (`feat.lie-to-me`, skill 1)
+- No Cause for Alarm (`feat.no-cause-for-alarm`, skill 1)
+- Pickpocket (`feat.pickpocket`, skill 1)
+- Plant Evidence (`feat.plant-evidence`, class 1, rogue)
+- Quick Coercion (`feat.quick-coercion`, skill 1)
+- Quick Disguise (`feat.quick-disguise`, skill 2)
+- Schooled in Secrets (`feat.schooled-in-secrets`, skill 1)
+- Seasoned (`feat.seasoned`, skill 1)
+- Streetwise (`feat.streetwise`, skill 1)
+- Student of the Canon (`feat.student-of-the-canon`, skill 1)
+- Subtle Theft (`feat.subtle-theft`, skill 1)
+- Virtuosic Performer (`feat.virtuosic-performer`, skill 1)
+
+**Needs spellcasting (M4).** (26)
+
+- Adapted Cantrip (`feat.adapted-cantrip`, ancestry 1, human)
+- Anoint Ally (`feat.anoint-ally`, class 2, sorcerer)
+- Arcane Sense (`feat.arcane-sense`, skill 1)
+- Bleed Out (`feat.bleed-out`, class 2, sorcerer)
+- Blood Rising (`feat.blood-rising`, class 1, sorcerer)
+- Cantrip Expansion (`feat.cantrip-expansion`, class 2, cleric,sorcerer,wizard)
+- Communal Healing (`feat.communal-healing`, class 2, cleric)
+- Conceal Spell (`feat.conceal-spell`, class 2, wizard)
+- Counterspell (`feat.counterspell`, class 1, wizard)
+- Divine Castigation (`feat.divine-castigation`, class 1, cleric)
+- Domain Initiate (`feat.domain-initiate`, class 1, cleric)
+- Energy Ablation (`feat.energy-ablation`, class 2, wizard)
+- Harming Hands (`feat.harming-hands`, class 1, cleric)
+- Healing Hands (`feat.healing-hands`, class 1, cleric)
+- Nonlethal Spell (`feat.nonlethal-spell`, class 2, wizard)
+- Otherworldly Magic (`feat.otherworldly-magic`, ancestry 1, elf)
+- Panic the Dead (`feat.panic-the-dead`, class 2, cleric)
+- Propelling Sorcery (`feat.propelling-sorcery`, class 2, sorcerer)
+- Reach Spell (`feat.reach-spell`, class 1, cleric,sorcerer,wizard)
+- Recognize Spell (`feat.recognize-spell`, skill 1)
+- Sap Life (`feat.sap-life`, class 2, cleric)
+- Spellbook Prodigy (`feat.spellbook-prodigy`, class 1, wizard)
+- Tap Into Blood (`feat.tap-into-blood`, class 1, sorcerer)
+- Trick Magic Item (`feat.trick-magic-item`, skill 1)
+- Versatile Font (`feat.versatile-font`, class 2, cleric)
+- Widen Spell (`feat.widen-spell`, class 1, sorcerer,wizard)
+
+**A downtime activity (crafting, earning income, identifying, repairing); downtime isn't built yet.** (10)
+
+- Alchemical Crafting (`feat.alchemical-crafting`, skill 1)
+- Bargain Hunter (`feat.bargain-hunter`, skill 1)
+- Communal Crafting (`feat.communal-crafting`, skill 2)
+- Experienced Professional (`feat.experienced-professional`, skill 1)
+- Inventor (`feat.inventor`, skill 2)
+- Magical Crafting (`feat.magical-crafting`, skill 2)
+- Magical Shorthand (`feat.magical-shorthand`, skill 2)
+- Quick Identification (`feat.quick-identification`, skill 1)
+- Quick Repair (`feat.quick-repair`, skill 1)
+- Specialty Crafting (`feat.specialty-crafting`, skill 1)
+
+**Needs climbing, jumping, balancing or falling, which movement doesn't have.** (9)
+
+- Cat Fall (`feat.cat-fall`, skill 1)
+- Combat Climber (`feat.combat-climber`, skill 1)
+- Nimble Crawl (`feat.nimble-crawl`, skill 2)
+- Powerful Leap (`feat.powerful-leap`, skill 2)
+- Quick Jump (`feat.quick-jump`, skill 1)
+- Quick Squeeze (`feat.quick-squeeze`, skill 1)
+- Rapid Mantel (`feat.rapid-mantel`, skill 2)
+- Steady Balance (`feat.steady-balance`, skill 1)
+- Sure Feet (`feat.sure-feet`, ancestry 1, halfling)
+
+**An exploration activity (searching, travel, tracking, foraging); exploration mode isn't built yet.** (6)
+
+- Experienced Tracker (`feat.experienced-tracker`, skill 1)
+- Forager (`feat.forager`, skill 1)
+- Prescient Planner (`feat.prescient-planner`, general 3)
+- Stonemason's Eye (`feat.stonemasons-eye`, ancestry 1, dwarf)
+- Survey Wildlife (`feat.survey-wildlife`, skill 1)
+- Terrain Stalker (`feat.terrain-stalker`, skill 1)
+
+**Needs Recall Knowledge, which isn't an action yet.** (6)
+
+- Automatic Knowledge (`feat.automatic-knowledge`, skill 2)
+- Clever Gambit (`feat.clever-gambit`, class 2, rogue)
+- Combat Assessment (`feat.combat-assessment`, class 1, fighter)
+- Dubious Knowledge (`feat.dubious-knowledge`, skill 1)
+- Oddity Identification (`feat.oddity-identification`, skill 1)
+- Unmistakable Lore (`feat.unmistakable-lore`, skill 2)
+
+**Needs terrain types (difficult, uneven, water), which the movement system doesn't have.** (5)
+
+- Breath Control (`feat.breath-control`, general 1)
+- Feather Step (`feat.feather-step`, general 1)
+- Rock Runner (`feat.rock-runner`, ancestry 1, dwarf)
+- Terrain Expertise (`feat.terrain-expertise`, skill 1)
+- Underwater Marauder (`feat.underwater-marauder`, skill 1)
+
+**Needs Hide, Sneak and stealth in combat.** (4)
+
+- Distracting Shadows (`feat.distracting-shadows`, ancestry 1, halfling)
+- Quiet Allies (`feat.quiet-allies`, skill 2)
+- Tumble Behind (`feat.tumble-behind-rogue`, class 1, rogue)
+- Underhanded Assault (`feat.underhanded-assault`, class 2, rogue)
+
+**Needs saves that know their effect's traits (mental, emotion, fear...).** (4)
+
+- Forlorn (`feat.forlorn`, ancestry 1, elf)
+- Haughty Obstinacy (`feat.haughty-obstinacy`, ancestry 1, human)
+- Unwavering Mien (`feat.unwavering-mien`, ancestry 1, elf)
+- Watchful Halfling (`feat.watchful-halfling`, ancestry 1, halfling)
+
+**Needs forced movement (Shove, Grapple, Reposition), which combat doesn't have yet.** (4)
+
+- Aggressive Block (`feat.aggressive-block`, class 2, fighter)
+- Blade Brake (`feat.blade-brake`, class 2, fighter)
+- Brutish Shove (`feat.brutish-shove`, class 2, fighter)
+- Sleek Reposition (`feat.sleek-reposition`, class 2, fighter)
+
+**Needs Grapple, grabbed and Escape, which combat doesn't have yet.** (3)
+
+- Combat Grab (`feat.combat-grab`, class 2, fighter)
+- Titan Wrestler (`feat.titan-wrestler`, skill 1)
+- Unfettered Halfling (`feat.unfettered-halfling`, ancestry 1, halfling)
+
+**Needs traps and hazards.** (3)
+
+- Premonition of Avoidance (`feat.premonition-of-avoidance`, class 1, cleric)
+- Trap Finder (`feat.trap-finder`, class 1, rogue)
+- Wary Disarmament (`feat.wary-disarmament`, skill 2)
+
+**Needs draw, stow and swap weapon actions (weapons are always at hand now).** (3)
+
+- Lightning Swap (`feat.lightning-swap`, class 2, fighter)
+- Quick Draw (`feat.quick-draw`, class 2, rogue)
+- Rebounding Toss (`feat.rebounding-toss`, class 2, fighter)
+
+**Needs afflictions (poisons and diseases).** (3)
+
+- Fast Recovery (`feat.fast-recovery`, general 1)
+- Robust Recovery (`feat.robust-recovery`, skill 2)
+- Unusual Treatment (`feat.unusual-treatment`, skill 2)
+
+**Needs animal companions or pets.** (3)
+
+- Bonded Animal (`feat.bonded-animal`, skill 2)
+- Pet (`feat.pet`, general 1)
+- Train Animal (`feat.train-animal`, skill 1)
+
+**Languages and communication aren't modeled.** (3)
+
+- Multilingual (`feat.multilingual`, skill 1)
+- Read Lips (`feat.read-lips`, skill 1)
+- Sign Language (`feat.sign-language`, skill 1)
+
+**Needs the Aid action.** (2)
+
+- Assisting Shot (`feat.assisting-shot`, class 2, fighter)
+- Cooperative Nature (`feat.cooperative-nature`, ancestry 1, human)
+
+**Needs a roll prompt (choose before rolling or reroll), which the UI doesn't have.** (2)
+
+- Assurance (`feat.assurance`, skill 1)
+- Halfling Luck (`feat.halfling-luck`, ancestry 1, halfling)
+
+**Needs damage that depends on the target's creature traits (giants, Large foes...).** (2)
+
+- Mountain Strategy (`feat.mountain-strategy`, ancestry 1, dwarf)
+- Titan Slinger (`feat.titan-slinger`, ancestry 1, halfling)
+
+**Needs mounts.** (2)
+
+- Prairie Rider (`feat.prairie-rider`, ancestry 1, halfling)
+- Ride (`feat.ride`, general 1)
+
+**Needs familiars (a companion creature system).** (2)
+
+- Enhanced Familiar (`feat.enhanced-familiar`, class 2, sorcerer,wizard)
+- Familiar (`feat.familiar`, class 1, sorcerer,wizard)
+
+**Needs daily preparations.** (1)
+
+- Ancestral Longevity (`feat.ancestral-longevity`, ancestry 1, elf)
+
+**No saint in the setting has a simple favored weapon yet, so it never applies.** (1)
+
+- Deadly Simplicity (`feat.deadly-simplicity`, class 1, cleric)
+
+**Needs a 10-minute item activity and per-item effects.** (1)
+
+- Emblazon Armament (`feat.emblazon-armament`, class 2, cleric)
+
+**Needs a reaction trigger for an ally falling unconscious.** (1)
+
+- Rapid Response (`feat.rapid-response`, class 2, cleric)
+
+**Depends on the cleric doctrine's armor training, which isn't modeled yet.** (1)
+
+- Warpriest’s Armor (`feat.warpriests-armor`, class 2, cleric)
+
+**Changes the untrained proficiency math; the engine has no hook for it yet.** (1)
+
+- Untrained Improvisation (`feat.untrained-improvisation`, general 3)
+
+## Items still flagged
+
+**Its effect is an activation (or a narrow situation) that the item-activation system doesn't support yet.** (43)
+
+- Caltrops (`item.caltrops`, level 0)
+- Dueling Cape (`item.dueling-cape`, level 0)
+- Net (`item.net`, level 0)
+- Parrying Scabbard (`item.parrying-scabbard`, level 0)
+- Aeon Stone (Consumed) (`item.aeon-stone-consumed`, level 1)
+- Marvelous Miniature (Campfire) (`item.marvelous-miniature-campfire`, level 1)
+- Marvelous Miniature (Ladder) (`item.marvelous-miniature-ladder`, level 1)
+- Nectar of Purification (`item.nectar-of-purification`, level 1)
+- Oil of Unlife (Minor) (`item.oil-of-unlife-minor`, level 1)
+- Ring of Sigils (`item.ring-of-sigils`, level 1)
+- Runestone (`item.runestone`, level 1)
+- Smoke Ball (Lesser) (`item.smoke-ball-lesser`, level 1)
+- Snake Oil (`item.snake-oil`, level 1)
+- Walking Cauldron (`item.walking-cauldron`, level 1)
+- Comprehension Elixir (Lesser) (`item.comprehension-elixir-lesser`, level 2)
+- Masquerade Scarf (`item.masquerade-scarf`, level 2)
+- Oil of Potency (`item.oil-of-potency`, level 2)
+- Oil of Weightlessness (`item.oil-of-weightlessness`, level 2)
+- Silver Salve (`item.silver-salve`, level 2)
+- Waystone Compass (`item.waystone-compass`, level 2)
+- Bracers of Missile Deflection (`item.bracers-of-missile-deflection`, level 3)
+- Channel Protection Amulet (`item.channel-protection-amulet`, level 3)
+- Concealed Sheath (`item.concealed-sheath`, level 3)
+- Dancing Scarf (`item.dancing-scarf`, level 3)
+- Doubling Rings (`item.doubling-rings`, level 3)
+- Fighter's Fork (`item.fighters-fork`, level 3)
+- Maestro's Instrument (Lesser) (`item.maestros-instrument-lesser`, level 3)
+- Marvelous Miniature (Chest) (`item.marvelous-miniature-chest`, level 3)
+- Oil of Mending (`item.oil-of-mending`, level 3)
+- Oil of Unlife (Lesser) (`item.oil-of-unlife-lesser`, level 3)
+- Pendant of the Occult (`item.pendant-of-the-occult`, level 3)
+- Persona Mask (`item.persona-mask`, level 3)
+- Retribution Axe (`item.retribution-axe`, level 3)
+- Shining Symbol (`item.shining-symbol`, level 3)
+- Thurible of Revelation (Lesser) (`item.thurible-of-revelation-lesser`, level 3)
+- Tracker's Goggles (`item.trackers-goggles`, level 3)
+- Bag of Weasels (`item.bag-of-weasels`, level 4)
+- Cooling Elixir (Lesser) (`item.cooling-elixir-lesser`, level 4)
+- Frostwolf Elixir (Lesser) (`item.frostwolf-elixir-lesser`, level 4)
+- Marvelous Miniature (Horse) (`item.marvelous-miniature-horse`, level 4)
+- Stone Fist Elixir (`item.stone-fist-elixir`, level 4)
+- Symbol of Conflict (`item.symbol-of-conflict`, level 4)
+- Timeless Salts (`item.timeless-salts`, level 4)
+
+**Exploration or utility gear with no combat effect yet (exploration mode isn't built).** (17)
+
+- Brass Ear (`item.brass-ear`, level 0)
+- Cane (`item.cane`, level 0)
+- Climbing Kit (`item.climbing-kit`, level 0)
+- Compass (`item.compass`, level 0)
+- Crowbar (`item.crowbar`, level 0)
+- Crutch (`item.crutch`, level 0)
+- Grappling Hook (`item.grappling-hook`, level 0)
+- Hearing Aid (`item.hearing-aid`, level 0)
+- Hearing Aid (Magical) (`item.hearing-aid-magical`, level 0)
+- Prosthesis (`item.prosthesis`, level 0)
+- Wheelchair (`item.wheelchair`, level 0)
+- Wheelchair (Chair Storage) (`item.wheelchair-chair-storage`, level 0)
+- Wheelchair (Traveler's Chair) (`item.wheelchair-travelers-chair`, level 0)
+- Forensic Dye (`item.forensic-dye`, level 1)
+- Ghost Ink (`item.ghost-ink`, level 1)
+- Scholarly Journal (`item.scholarly-journal`, level 3)
+- Survey Map (`item.survey-map`, level 3)
+
+**Talisman: needs affixing talismans to armor and weapons.** (16)
+
+- Potency Crystal (`item.potency-crystal`, level 1)
+- Predator's Claw (`item.predators-claw`, level 1)
+- Wolf Fang (`item.wolf-fang`, level 1)
+- Bronze Bull Pendant (`item.bronze-bull-pendant`, level 2)
+- Crying Angel Pendant (`item.crying-angel-pendant`, level 2)
+- Effervescent Ampoule (`item.effervescent-ampoule`, level 2)
+- Jade Cat (`item.jade-cat`, level 2)
+- Mesmerizing Opal (`item.mesmerizing-opal`, level 2)
+- Monkey Pin (`item.monkey-pin`, level 2)
+- Onyx Panther (`item.onyx-panther`, level 2)
+- Savior Spike (`item.savior-spike`, level 2)
+- Alloy Orb (Low-Grade) (`item.alloy-orb-low-grade`, level 3)
+- Feather Step Stone (`item.feather-step-stone`, level 3)
+- Bloodseeker Beak (`item.bloodseeker-beak`, level 4)
+- Dragon Turtle Scale (`item.dragon-turtle-scale`, level 4)
+- Fear Gem (`item.fear-gem`, level 4)
+
+**A precious material: needs creature weaknesses to silver and cold iron in combat and crafting with materials.** (12)
+
+- Cold Iron Buckler (Low-Grade) (`item.cold-iron-buckler-low-grade`, level 2)
+- Cold Iron Chunk (`item.cold-iron-chunk`, level 2)
+- Cold Iron Ingot (`item.cold-iron-ingot`, level 2)
+- Cold Iron Object (Low-Grade) (`item.cold-iron-object-low-grade`, level 2)
+- Cold Iron Shield (Low-Grade) (`item.cold-iron-shield-low-grade`, level 2)
+- Cold Iron Weapon (Low-Grade) (`item.cold-iron-weapon-low-grade`, level 2)
+- Silver Buckler (Low-Grade) (`item.silver-buckler-low-grade`, level 2)
+- Silver Chunk (`item.silver-chunk`, level 2)
+- Silver Ingot (`item.silver-ingot`, level 2)
+- Silver Object (Low-Grade) (`item.silver-object-low-grade`, level 2)
+- Silver Shield (Low-Grade) (`item.silver-shield-low-grade`, level 2)
+- Silver Weapon (Low-Grade) (`item.silver-weapon-low-grade`, level 2)
+
+**A tool whose bonus applies only to an exploration or downtime use that isn't built yet.** (12)
+
+- Alchemist's Lab (Expanded) (`item.alchemists-lab-expanded`, level 3)
+- Artisan's Toolkit (Sterling) (`item.artisans-toolkit-sterling`, level 3)
+- Climbing Kit (Extreme) (`item.climbing-kit-extreme`, level 3)
+- Compass (Lensatic) (`item.compass-lensatic`, level 3)
+- Crowbar (Levered) (`item.crowbar-levered`, level 3)
+- Detective's Kit (`item.detectives-kit`, level 3)
+- Disguise Kit (Elite) (`item.disguise-kit-elite`, level 3)
+- Fishing Tackle (Professional) (`item.fishing-tackle-professional`, level 3)
+- Magnifying Glass (`item.magnifying-glass`, level 3)
+- Repair Toolkit (Superb) (`item.repair-toolkit-superb`, level 3)
+- Thieves' Toolkit (Infiltrator) (`item.thieves-toolkit-infiltrator`, level 3)
+- Spyglass (Fine) (`item.spyglass-fine`, level 4)
+
+**Needs vision and light rules (darkness, darkvision, concealment).** (10)
+
+- Corrective Lenses (`item.corrective-lenses`, level 0)
+- Oil (`item.oil`, level 0)
+- Torch (`item.torch`, level 0)
+- Everlight Crystal (`item.everlight-crystal`, level 1)
+- Glow Rod (`item.glow-rod`, level 1)
+- Matchstick (`item.matchstick`, level 1)
+- Cat's Eye Elixir (`item.cats-eye-elixir`, level 2)
+- Darkvision Elixir (Lesser) (`item.darkvision-elixir-lesser`, level 2)
+- Darkvision Elixir (Moderate) (`item.darkvision-elixir-moderate`, level 4)
+- Mistform Elixir (Lesser) (`item.mistform-elixir-lesser`, level 4)
+
+**Poison: needs afflictions and applying poison to weapons.** (9)
+
+- Arsenic (`item.arsenic`, level 1)
+- Giant Centipede Venom (`item.giant-centipede-venom`, level 1)
+- Belladonna (`item.belladonna`, level 2)
+- Black Adder Venom (`item.black-adder-venom`, level 2)
+- Lethargy Poison (`item.lethargy-poison`, level 2)
+- Fungal Mind Oil (`item.fungal-mind-oil`, level 3)
+- Graveroot (`item.graveroot`, level 3)
+- Fearflower Nectar (`item.fearflower-nectar`, level 4)
+- Leadenleg (`item.leadenleg`, level 4)
+
+**Needs extra rules: new unarmed attacks, an AC override, a chosen untrained skill, or a per-die damage penalty.** (8)
+
+- Bestial Mutagen (Lesser) (`item.bestial-mutagen-lesser`, level 1)
+- Drakeheart Mutagen (Lesser) (`item.drakeheart-mutagen-lesser`, level 1)
+- Serene Mutagen (Lesser) (`item.serene-mutagen-lesser`, level 1)
+- Silvertongue Mutagen (Lesser) (`item.silvertongue-mutagen-lesser`, level 1)
+- Bestial Mutagen (Moderate) (`item.bestial-mutagen-moderate`, level 3)
+- Drakeheart Mutagen (Moderate) (`item.drakeheart-mutagen-moderate`, level 3)
+- Serene Mutagen (Moderate) (`item.serene-mutagen-moderate`, level 3)
+- Silvertongue Mutagen (Moderate) (`item.silvertongue-mutagen-moderate`, level 3)
+
+**Needs the potion's special effect (invisibility, size change, water breathing...).** (7)
+
+- Gecko Potion (`item.gecko-potion`, level 1)
+- Potion of Emergency Escape (`item.potion-of-emergency-escape`, level 1)
+- Potion of Shared Memories (`item.potion-of-shared-memories`, level 1)
+- Potion of Water Breathing (`item.potion-of-water-breathing`, level 3)
+- Invisibility Potion (`item.invisibility-potion`, level 4)
+- Oak Potion (`item.oak-potion`, level 4)
+- Shrinking Potion (`item.shrinking-potion`, level 4)
+
+**Special ammunition: needs its own effect on a hit (light, vines, climbing line, spellstrike).** (5)
+
+- Shining Ammunition (`item.shining-ammunition`, level 1)
+- Beacon Shot (`item.beacon-shot`, level 3)
+- Spellstrike Ammunition (Type I) (`item.spellstrike-ammunition-type-i`, level 3)
+- Vine Arrow (`item.vine-arrow`, level 3)
+- Climbing Bolt (`item.climbing-bolt`, level 4)
+
+**Needs counteract checks against conditions and effects.** (4)
+
+- Bottled Catharsis (Minor) (`item.bottled-catharsis-minor`, level 2)
+- Surging Serum (Minor) (`item.surging-serum-minor`, level 2)
+- Bottled Catharsis (Lesser) (`item.bottled-catharsis-lesser`, level 4)
+- Surging Serum (Lesser) (`item.surging-serum-lesser`, level 4)
+
+**Staff: casts spells (M4).** (4)
+
+- Staff of Fire (`item.staff-of-fire`, level 3)
+- Animal Staff (`item.animal-staff`, level 4)
+- Mentalist's Staff (`item.mentalists-staff`, level 4)
+- Staff of Healing (`item.staff-of-healing`, level 4)
+
+**Needs this property rune's effect (returning thrown weapons, incorporeal targets or shield runes).** (3)
+
+- Returning (`item.returning`, level 3)
+- Ghost Touch (`item.ghost-touch`, level 4)
+- Reinforcing Rune (Minor) (`item.reinforcing-rune-minor`, level 4)
+
+**Scroll: casts a spell (M4).** (2)
+
+- 1st-rank Scroll (`item.1st-rank-scroll`, level 1)
+- 2nd-rank Scroll (`item.2nd-rank-scroll`, level 3)
+
+**Protects against afflictions, which aren't modeled yet.** (2)
+
+- Antidote (Lesser) (`item.antidote-lesser`, level 1)
+- Antiplague (Lesser) (`item.antiplague-lesser`, level 1)
+
+**Changes appearance only; no character appearance editing yet.** (2)
+
+- Elixir of Gender Transformation (Lesser) (`item.elixir-of-gender-transformation-lesser`, level 1)
+- Elixir of Gender Transformation (Moderate) (`item.elixir-of-gender-transformation-moderate`, level 3)
+
+**Holy and unholy water: needs damage to creatures with holiness traits (none in the first release).** (2)
+
+- Holy Water (`item.holy-water`, level 1)
+- Unholy Water (`item.unholy-water`, level 1)
+
+**Needs runes on unarmed attacks.** (2)
+
+- Handwraps of Mighty Blows (+1) (`item.handwraps-of-mighty-blows-1`, level 2)
+- Handwraps of Mighty Blows (+1 striking) (`item.handwraps-of-mighty-blows-1-striking`, level 4)
+
+**Wand: casts a spell (M4).** (2)
+
+- Magic Wand (1st-rank Spell) (`item.magic-wand-1st-rank-spell`, level 3)
+- Wand of Widening (1st-rank Spell) (`item.wand-of-widening-1st-rank-spell`, level 4)
+
+**Extra-dimensional storage: needs inventory containers.** (2)
+
+- Sleeves of Storage (`item.sleeves-of-storage`, level 4)
+- Spacious Pouch (Type I) (`item.spacious-pouch-type-i`, level 4)
+
+**Needs cover rules for bombs (cover penalties aren't applied yet).** (1)
+
+- Bomber's Eye Elixir (Lesser) (`item.bombers-eye-elixir-lesser`, level 4)
+
+**Needs specific magic shields (stats that replace the base shield).** (1)
+
+- Sturdy Shield (Minor) (`item.sturdy-shield-minor`, level 4)
