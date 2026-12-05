@@ -44,6 +44,12 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int Speed { get; set; }
 
+        /// <summary>Item IDs the creature drops when defeated (its gear); repeat an ID for more than one.</summary>
+        public List<string> Loot { get; set; } = new List<string>();
+
+        /// <summary>Coins it carries, in copper.</summary>
+        public int LootCopper { get; set; }
+
         public List<string> Immunities { get; set; } = new List<string>();
 
         public Dictionary<string, int> Weaknesses { get; set; } = new Dictionary<string, int>();
@@ -169,6 +175,11 @@ namespace Crpg.Data
             foreach (var r in base.References())
             {
                 yield return r;
+            }
+
+            foreach (var item in Loot)
+            {
+                yield return new ContentReference("loot", item, typeof(ItemData));
             }
 
             foreach (var strike in Strikes)

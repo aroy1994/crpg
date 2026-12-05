@@ -21,3 +21,7 @@ against the Archives of Nethys. Descriptions are written in our own words.
   `spellRank` (scrolls: one item per rank, the spell is chosen on each copy).
 - Magic items: `category` (worn, held, staff, wand, weapon, armor, shield, cursed), `usage`, `runes` (rune IDs a
   basic magic weapon or armor comes with), `spellRank` (wands: one item per rank).
+
+## Selling
+- `sellsAtFullPrice` (optional): art objects, gems and raw materials sell for their full Price; everything else sells
+  for half (GM Core pg. 61). Set on the precious-material chunks, ingots, branches and lumber.

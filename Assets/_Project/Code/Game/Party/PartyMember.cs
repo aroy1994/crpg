@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Characters;
+using Crpg.Game.Inventory;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Progression;
 
@@ -19,7 +21,14 @@ namespace Crpg.Game.Party
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Build = build ?? throw new ArgumentNullException(nameof(build));
             Built = CharacterFactory.Create(build, registry);
+            Inventory = new CharacterInventory();
+            Inventory.LoadStartingKit(Built);
+            Inventory.Changed += () => Replace(Build);
+            Character.UpdateEncumbrance(Inventory.TotalBulk);
         }
+
+        /// <summary>Backpack grid and equipment. Equipping updates the character at once (armor, shield, Strikes, Bulk).</summary>
+        public CharacterInventory Inventory { get; }
 
         public BuildData Build { get; private set; }
 
@@ -101,11 +110,36 @@ namespace Crpg.Game.Party
         /// <summary>Swaps in a changed build (same character) and rebuilds, keeping damage taken.</summary>
         public void Replace(BuildData build)
         {
+            if (build == null)
+            {
+                throw new ArgumentNullException(nameof(build));
+            }
+
             var damage = Character.MaxHitPoints - Character.HitPoints;
-            Build = build ?? throw new ArgumentNullException(nameof(build));
-            Built = CharacterFactory.Create(build, _registry);
+            Build = WithEquipment(build);
+            Built = CharacterFactory.Create(Build, _registry);
             Character.SetHitPoints(Character.MaxHitPoints - damage);
+            Character.UpdateEncumbrance(Inventory.TotalBulk);
             Changed?.Invoke(this);
+        }
+
+        /// <summary>
+        /// The build with its equipment fields set from the inventory, so the engine character matches what is worn
+        /// and held. Held weapons come first; packed weapons stay usable as Strikes because there's no draw action yet.
+        /// </summary>
+        private BuildData WithEquipment(BuildData build)
+        {
+            var copy = build.Clone();
+            var equipment = Inventory.Equipment;
+            var held = new[] { equipment.MainHand, equipment.OffHand }.Where(i => i?.Item is WeaponData);
+            var packed = Inventory.Grid.Items.Where(i => i.Item is WeaponData);
+            copy.Weapons = held.Concat(packed).Select(i => i.ItemId).ToList();
+            copy.Armor = equipment.Armor?.ItemId;
+            copy.Shield = equipment.OffHand?.Item is ShieldData ? equipment.OffHand.ItemId : null;
+            copy.Gear = Inventory.Grid.Items.Concat(equipment.Worn)
+                .Where(i => !(i.Item is WeaponData) && !(i.Item is ArmorData) && !(i.Item is ShieldData))
+                .Select(i => i.ItemId).ToList();
+            return copy;
         }
 
         /// <summary>Starts over at level 1 with a new build; the lost levels come back as free level-ups (see <see cref="Respec"/>).</summary>

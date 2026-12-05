@@ -55,5 +55,7 @@
       "precisionDiceVsOffGuard": "1d6"
     }
   ],
+  "loot": [ "item.shortsword", "item.shortbow", "item.arrows", "item.leather-armor", "item.minor-healing-potion" ],
+  "lootCopper": 350,
   "factionId": "faction.hollow-banners"
 }

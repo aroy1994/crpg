@@ -48,6 +48,11 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int GridHeight { get; set; }
 
+        /// <summary>
+        /// Trade goods that sell for their full price instead of half: art objects, gems and raw materials (GM Core).
+        /// </summary>
+        public bool SellsAtFullPrice { get; set; }
+
         /// <summary>True when the description has rules the engine doesn't apply yet (activations, special abilities...).</summary>
         public bool NeedsEngineSupport { get; set; }
 
