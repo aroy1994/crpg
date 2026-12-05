@@ -19,10 +19,10 @@ namespace Crpg.Tests.EditMode.Data
             return built.Character.AttackRoll(weapon).Modifier;
         }
 
-        [TestCase("build.hero", 20, 18, 25, 6, 4, 2, 2)]
+        [TestCase("build.hero", 21, 18, 25, 6, 4, 2, 2)]   // 20 + Toughness
         [TestCase("build.wren-ashby", 20, 18, 25, 7, 4, 1, 2)]
         [TestCase("build.tobs", 16, 18, 25, 7, -1, 4, 2)]
-        [TestCase("build.vance", 15, 15, 25, 4, 0, 2, 1)]
+        [TestCase("build.vance", 16, 15, 25, 4, 0, 2, 1)]  // 15 + Toughness
         public void Build_HasExpectedLevelOneNumbers(string id, int hp, int ac, int speed, int perception, int str, int dex, int con)
         {
             var hero = Build(id).Character;

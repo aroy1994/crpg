@@ -16,6 +16,7 @@
     "key": "intelligence",
     "free": [ "intelligence", "constitution", "wisdom", "charisma" ]
   },
+  "feats": [ "feat.adapted-cantrip", "feat.toughness" ],
   "trainedSkills": [ "skill.occultism", "skill.crafting", "skill.medicine", "skill.society", "skill.nature", "skill.religion", "skill.diplomacy" ],
   "weapons": [ "item.crossbow", "item.dagger" ],
   "gear": []

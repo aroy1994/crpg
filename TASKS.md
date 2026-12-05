@@ -240,7 +240,7 @@ This is a big task: explain your plan first, then build it in steps, committing 
 
 ---
 
-## [ ] 4-3d Content data: feats (levels 1–20)
+## [x] 4-3d Content data: feats (levels 1–20)
 
 **Spec:** `docs/systems/content-data.md` (decision 4-3-2: everything for levels 1–20). Follow "Rules accuracy" in CLAUDE.md: fact-check every feat on the Archives of Nethys (Remaster versions), descriptions in your own words.
 
@@ -256,7 +256,7 @@ This is a big task: explain your plan first, then build it in steps, committing 
 
 **Done when:** all listed feats exist and pass the validator, the test builds' feat slots are filled, tests pass, pushed. Result line: counts per type, how many are `needsEngineSupport`, and anything you couldn't confirm.
 
-**Result:**
+**Result:** Done. 525 feats in Data/Feats: 320 class (Fighter 92, Rogue 81, Cleric 69, Wizard 44, Sorcerer 51, shared feats counted once per class), 79 ancestry (human, dwarf, elf, halfling, half-elf, half-orc; levels 1-17), 106 skill and 20 general. No dedication or archetype feats. 522 are needsEngineSupport; Fleet, Nimble Elf and Vicious Swing are fully handled. Toughness (HP per level) and the three ancestry Lore feats (skill training) apply partly through the new effects list. Prerequisites are structured (feat, proficiency rank, attribute, class feature, heritage, subclass, anyOf); 41 stay as text (saint/divine font/bloodline/age conditions the engine can't check yet). The 12 earlier stubs were replaced with real data and keep their IDs (feat.power-attack is Vicious Swing). 55 new traits, including class traits for classes not built yet. Builds: Hero gets Natural Ambition + Sudden Charge + Toughness; Wren gets Cooperative Nature; Tobs gets Halfling Luck, Twin Feint and Cat Fall (his rogue skill-feat slot); Vance gets Adapted Cantrip + Toughness. A wizard's first class feat comes at level 2, so Reach Spell wasn't taken. Checked: level, traits, action cost, trigger, frequency, requirements and prerequisites come straight from the Archives of Nethys search data (Remaster entries only, legacy excluded); descriptions are in our own words and pass an automated check for no 8-word overlap with the AoN text; 'deity' is written as 'saint'. Couldn't confirm: Sorcerer's Remaster feats are in Player Core 2, not Player Core, so I used that list. AoN's text for Martyr (cleric 18) looks cut off. Mountain Strategy's ancestral-foe list drops a Golarion creature type. Ancestry names Aiuvarin and Dromaar became the traits half-elf and half-orc.
 
 ---
 
