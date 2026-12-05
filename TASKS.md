@@ -131,3 +131,23 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 **Done when:** tests pass, the work is committed, and everything is pushed.
 
 **Result:** Added `Progression` (`ExperienceRules` 1,000 XP/level, `LevelGains` with proficiency increases, feature IDs and feat-slot types, `ClassProgression` as data) and Character XP/leveling (remainder carries over, XP stops at 20, current HP rises with max, ranks never drop). 10 new tests incl. a full 1-20 run (173 total pass). **Wrap-up:** all of 4-2 meets the spec: `Crpg.Rules` has no UnityEngine references (asmdef + test), no class/ancestry/creature names in engine code. **Decisions Log:** spell slots and attribute boosts at 5/10/15/20 left for the spell system and 4-3b; XP isn't tracked at level 20.
+
+---
+
+## [ ] 4-3a Content data: format, loader and validator
+
+**Spec:** `docs/systems/content-data.md` (read all of it; this task is "4-3a Format and loader").
+
+1. Create C# data classes (schemas) for every content type: class, ancestry, heritage, background, feat, spell, item (weapon, armor, shield, gear, consumable, rune), creature, condition, trait, saint (deity), faction, companion. Put them in a Unity-free assembly (`Crpg.Rules` or a new `Crpg.Data`; explain your choice).
+2. Every file has `id`, `schemaVersion` and `pack` (`base`). Classes and ancestries have `playerSelectableFrom`. IDs follow the spec's format (`class.fighter`, `spell.heal`, …).
+3. A Unity-free loader that reads JSON files from a folder (`Assets/_Project/Data/` by type, one file per item).
+4. An ID registry: refuses duplicate IDs, finds items by ID, reports broken references.
+5. A validator EditMode test that loads all content and fails on duplicate IDs, broken references, missing required fields or a wrong `schemaVersion`.
+6. Move the 4-2 condition catalog from code into JSON files, with no change to how the engine uses conditions. Existing condition tests must still pass.
+7. One sample file of each content type (e.g. `class.fighter` with levels 1–2 only, `spell.heal`, `item.longsword`), just to prove the format. Full content comes in 4-3b–4-3g.
+8. Draft `LICENSES/ORC-NOTICE.md` (attribution for Pathfinder mechanics used under the ORC license). Mark it "draft: owner to confirm".
+9. If you need a JSON library, prefer Unity's built-in Newtonsoft package (`com.unity.nuget.newtonsoft-json`); ask before adding anything else.
+
+**Done when:** all content (samples + conditions) loads with zero validator errors, all existing tests still pass, no UnityEngine reference in the loader or schemas, committed and pushed.
+
+**Result:**

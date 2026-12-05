@@ -13,6 +13,10 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Split into:** 4-3a format and loader (first) → 4-3b classes → 4-3c ancestries, heritages, backgrounds → 4-3d feats → 4-3e spells → 4-3f equipment → 4-3g saints, factions, companions, first creatures. 4-3b–g can run alongside the milestones.
 - **Depends on:** 4-2.
 
+### 4-2h Rules engine follow-ups
+- **Covers:** pieces 4-2 flagged as not yet modelled: the blinded condition (part of unconscious), stunned with a duration, grabbed/restrained action limits (flat checks, no attacks), armor check penalty and Strength requirement (needs item data), attribute boosts at levels 5/10/15/20.
+- **Depends on:** 4-3a (items and class data). Can be folded into 4-3b/4-3f where it fits.
+
 ### 4-6 Player standing framework
 - **Covers:** one system for Good/Evil and Law/Chaos scores, the hidden Mark score, faction reputation, individual reputation and companion approval. Words shown to the player ("Friendly", "Uneasy"), rival-faction reactions, and companion reactions to morality drift. Any dialogue line or quest can read or change any score the same way.
 - **Depends on:** 4-3 (factions and companions as data).
