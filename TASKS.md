@@ -187,3 +187,38 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 **Done when:** all content loads with zero validator errors, tests pass, committed and pushed.
 
 **Result:** Human, Dwarf, Elf, Halfling (all `playerSelectableFrom: 1`) with HP, size, speed, boosts/flaws, languages, vision and ancestry features (clan dagger, keen eyes); 22 heritages (2 human, half-elf and half-orc on Human with elf/orc trait and low-light vision, 5 dwarf, 6 elf, 7 halfling); 10 backgrounds with setting Lores (Mining, Warfare, Saints, Farming, Imperial Law, Academia, Silverdell, Mercantile, Heraldry, Thornvale); 8 background skill feats written in full (Assurance, Intimidating Glare, Student of the Canon, Quick Coercion, Pickpocket, Bargain Hunter, Courtly Graces, Survey Wildlife); traits dwarf/elf/halfling/orc. Schema: ancestry `additionalLanguages` + `features` + `ApplyBoosts` (with the two-free-boosts option), heritage `vision`, background `trainedOneOf` + `skillFeatSkill` + `ApplyBoosts`. 218 tests pass. **Owner to check:** the halfling heritage list (I included Jinxed and Observant), heritage effect numbers, Human getting 1 extra language, Succession War Veteran using Warfare Lore rather than a war-specific Lore, background boost pairs. **Decisions Log:** language names are generic (Common, Dwarven, Elven, Halfling); half-elf/half-orc attach only to Human for now.
+
+---
+
+## [ ] 4-3v Fact-check existing data against the Archives of Nethys
+
+**Rule:** see "Rules accuracy" in CLAUDE.md.
+
+1. Check every number in the data made so far (classes, class features, subclasses, ancestries, heritages, backgrounds, background skill feats, conditions, sample items, the sample creature) against the **Remaster** pages on https://2e.aonprd.com.
+2. Start with the items flagged in the 4-3b and 4-3c Result lines (Warpriest and Cloistered doctrine levels, divine font, class DC levels, sorcerer slots and repertoire, wizard/sorcerer save levels, the halfling heritage list, heritage effect numbers, Human extra language, background boost pairs).
+3. Fix anything wrong. Keep all IDs unchanged. Keep descriptions in your own words.
+4. Tests and the validator must still pass.
+
+**Done when:** everything is checked or listed as unconfirmed, fixes are committed and pushed, and the Result line lists what changed.
+
+**Result:**
+
+---
+
+## [ ] M1 Movement on a test map
+
+**Owner decisions:** full 3D world, isometric camera at a **fixed angle** (pans and zooms, no rotation), like Owlcat's Pathfinder games. Unity's **AI Navigation** package (NavMesh) is approved for this task. Placeholder art only (Unity primitives: capsules for characters, cubes and planes for the map); don't buy or import art.
+
+1. Install the **AI Navigation** package (`com.unity.ai.navigation`).
+2. A test scene `Assets/_Project/Scenes/Test_Movement.unity`: a ground plane, a few walls and obstacles, a ramp, and a narrow doorway, with a baked NavMesh.
+3. **Camera:** a camera rig in `Crpg.Unity` looking down at about 50° from horizontal, fixed yaw (no rotation). Pan with WASD/arrow keys, by moving the mouse to the screen edge, and by middle-mouse drag; zoom with the scroll wheel between a min and max distance. Angle, pan speed, edge-pan margin and zoom range are editable in the Inspector so the owner can tune them. Optional: the camera can follow the selected character (toggle with a key).
+4. **Party:** 4 capsule characters with different colors. Left-click a character (or press 1–4) to select it; shift-click to add to the selection; drag a box to select several.
+5. **Click to move:** right-click (or left-click on ground) moves the selection along the NavMesh. A small marker shows the destination. When several are selected, they move in a loose formation so they don't pile onto one spot.
+6. **Follow the leader:** when only the main character is ordered to move, the others follow at a short distance.
+7. **Distance in feet:** convert Unity units to feet with one setting (default: 1 unit = 5 ft), and show the selected character's path length in feet in a small on-screen readout. This is groundwork for combat movement in M2.
+8. Keep logic out of MonoBehaviours where you can (CLAUDE.md rule 9). Add EditMode tests for any plain C# helpers (unit-to-feet conversion, formation offsets).
+9. Tell the owner how to open the scene and press Play to try it.
+
+**Done when:** in Play mode the owner can pan and zoom, select one or several characters, click to move them around obstacles and through the doorway, see the path length in feet, and all tests pass; committed and pushed.
+
+**Result:**

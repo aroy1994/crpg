@@ -56,7 +56,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 
 ## Phase 5: Milestones (the playable game)
 
-### M1 Movement on a test map
+### M1 Movement on a test map (queued in TASKS.md)
 - **Covers:** a 3D isometric camera at a **fixed angle** (pan and zoom, no rotation; Owlcat Pathfinder style), click-to-move with pathfinding on a simple test map, party of up to 4 following the leader, selecting characters.
 - **Depends on:** 4-1. (Can start in parallel with 4-3 onward.)
 - **Decide first:** camera angle and zoom range; Unity NavMesh vs another pathfinding approach; placeholder art from the Asset Store.

@@ -64,6 +64,12 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 - Never commit `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` or IDE files (the .gitignore covers these). Large binary assets go through Git LFS.
 - At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
 
+## Rules accuracy (fact-check every number)
+- **Check every rules number against the Archives of Nethys** (https://2e.aonprd.com), using the **Remaster** versions: proficiency levels, HP, feature levels, heritages, feat prerequisites, spell ranks and stats, item stats, creature numbers.
+- If the Archives and your memory disagree, **follow the Archives**. If the Archives is unclear or unreachable, note it in the task's Result line for the owner.
+- **Never copy text from the Archives or the books.** Use them only to check facts; write every description in your own words (ORC license and copyright).
+- In each data task's Result line, say what you checked and anything you couldn't confirm.
+
 ## Content rules
 - Original setting only. Pathfinder **mechanics** are fine; **no Paizo setting content** (no Golarion places, gods or characters, no Paizo setting text).
 - Rated Teen: darkness by implication, no gore. **No nudity or sexual content of any kind. No romance.**
