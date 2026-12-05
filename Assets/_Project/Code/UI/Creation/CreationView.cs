@@ -82,7 +82,7 @@ namespace Crpg.UI.Creation
             var footer = UiKit.Box("creation-footer");
             _problems = UiKit.Label(string.Empty, "problems");
             _back = UiKit.Button("Back", () => Go(Step - 1));
-            _next = UiKit.Button("Next", OnNext, "crpg-button--primary");
+            _next = UiKit.Button("Next", Next, "crpg-button--primary");
             footer.Add(_problems);
             footer.Add(_back);
             footer.Add(_next);
@@ -116,7 +116,8 @@ namespace Crpg.UI.Creation
             Render();
         }
 
-        private void OnNext()
+        /// <summary>The Next button: the next step, or on Review, finish (if everything is chosen).</summary>
+        public void Next()
         {
             if (Step == CreationStep.Review)
             {

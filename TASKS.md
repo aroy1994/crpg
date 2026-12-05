@@ -280,7 +280,7 @@ This is a big task: explain your plan first, then build it in steps, committing 
 
 ---
 
-## [ ] M3 Character creation, character sheet, leveling and inventory
+## [x] M3 Character creation, character sheet, leveling and inventory
 
 **Spec:** `docs/systems/m3-characters.md` (owner decisions CG-1 to CG-6 and the inventory decisions). Follow "Rules accuracy" in CLAUDE.md (attribute boosts, skills, feat prerequisites, selling price).
 
@@ -290,7 +290,7 @@ Big task: explain your plan first, build in steps with a commit after each, and 
 
 **Done when:** see the spec's "Done when". Result line: what was built, any rule choices, anything for the Decisions Log.
 
-**Result:**
+**Result:** Done (commits 8df179d, b7a4277, 3892add, 24e059b, 1671187 and the final one). Built: main menu (New Game, 4 Quick Start characters), 12-step character creation with a live sheet, appearance presets, 8 placeholder portraits plus PNG/JPG files from Documents/CRPG/Portraits; character sheet (C) with Summary/Skills/Feats & Features/Spells/Conditions tabs and hover breakdowns; level-up screens (data-driven, any level 2-20); respec (creation screen again, 10 gp x level); grid inventory 10x6 with armor/main hand/off hand/worn slots, two-handers block the off hand, Bulk bar; shared stash chest, Hesketh's Wares merchant, loot window after a fight; money shown in cp/sp/gp (pp from 100 gp up). Tests: EditMode 397 pass; PlayMode 10 pass (scripted creation, sheet + level up once, grid move + equip) plus 4 screenshot captures. Checked on AoN (Remaster): attribute boost rules (four free, partial boosts above +4 at 5/10/15/20), skill increases at 2nd and odd levels with master from 7 and legendary from 15, rogue HP 8 + Con, starting wealth 15 gp, sell at half and full price for gems/art/raw materials (GM Core pg. 61), 10 invested items (GM Core pg. 219), packed armor +1 Bulk. Not confirmed / limits: spells are almost empty (task 4-3e), so the Spells tab and level-up spell step only show spell attack and DC; text-only feat prerequisites count as met; languages not handled; packed weapons still count as Strikes; coin Bulk not tracked. For the Decisions Log: UI layout is built in C# (no UXML) with styles in crpg.uss; respec fee 10 gp x level; combat no longer levels characters (XP goes to party members, Level Up button at 1000 XP); EditorBuildSettings now lists MainMenu, CharacterCreation, Test_Movement (SampleScene still listed).
 
 ---
 
