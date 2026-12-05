@@ -73,7 +73,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2d Rules engine: actions, turns and the multiple attack penalty
+## [x] 4-2d Rules engine: actions, turns and the multiple attack penalty
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2d".
 
@@ -84,7 +84,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass and the work is committed.
 
-**Result:**
+**Result:** Added `Actions` (`ActionCost` for free/1-3 actions/reaction, `TurnState` with 3 actions + 1 reaction refreshed at turn start, lost/extra actions, attack count, `Stride` and max movement in feet, `MultipleAttackPenalty` -5/-10 and agile -4/-8 using the current weapon). 17 new tests pass. **Decisions Log:** attack count is recorded separately from actions spent so activities that count as two attacks work.
 
 ---
 
