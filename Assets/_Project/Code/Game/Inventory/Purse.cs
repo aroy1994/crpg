@@ -13,6 +13,9 @@ namespace Crpg.Game.Inventory
         public const int CopperPerGold = 100;
         public const int CopperPerPlatinum = 1000;
 
+        /// <summary>Amounts below 100 gp are shown in gold rather than platinum.</summary>
+        public const int PlatinumShownFrom = 100 * CopperPerGold;
+
         public Purse(int copper = 0)
         {
             if (copper < 0)
@@ -59,7 +62,10 @@ namespace Crpg.Game.Inventory
 
         public override string ToString() => Format(Copper);
 
-        /// <summary>"12 gp 3 sp" style; platinum shown from 10 gp up (a pile of gold is easier to read as pp).</summary>
+        /// <summary>
+        /// "12 gp 3 sp" style. PF2e prices are mostly in gold, so platinum only appears from 100 gp up
+        /// (1,234 gp shows as "123 pp 4 gp").
+        /// </summary>
         public static string Format(int copper)
         {
             if (copper == 0)
@@ -68,8 +74,8 @@ namespace Crpg.Game.Inventory
             }
 
             var parts = new List<string>();
-            var pp = copper / CopperPerPlatinum;
-            var gp = copper % CopperPerPlatinum / CopperPerGold;
+            var pp = copper >= PlatinumShownFrom ? copper / CopperPerPlatinum : 0;
+            var gp = (copper - pp * CopperPerPlatinum) / CopperPerGold;
             var sp = copper % CopperPerGold / CopperPerSilver;
             var cp = copper % CopperPerSilver;
             if (pp > 0)

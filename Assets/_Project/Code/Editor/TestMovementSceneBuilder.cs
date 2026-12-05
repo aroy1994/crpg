@@ -3,6 +3,8 @@ using System.IO;
 using System.Collections.Generic;
 using Crpg.Game.Combat;
 using Crpg.UI.Combat;
+using Crpg.UI.Party;
+using Crpg.Unity.World;
 using Crpg.Unity.Combat;
 using Crpg.Unity.Movement;
 using Unity.AI.Navigation;
@@ -114,7 +116,42 @@ namespace Crpg.Editor
             Cylinder(root, "Pillar North 2", new Vector3(-5f, 1f, 15f), new Vector3(1.5f, 1f, 1.5f), wallMat);
             Box(root, "Statue Base", new Vector3(-12f, 0.5f, 8f), new Vector3(2f, 1f, 2f), propMat);
 
+            // M3: the party stash chest and a merchant's stall, west of where the party starts.
+            var chest = Box(root, "Stash Chest", new Vector3(-8.5f, 0.4f, -11f), new Vector3(1.4f, 0.8f, 0.9f), Mat("Chest", new Color(0.42f, 0.27f, 0.14f)));
+            Interactable(chest, InteractableKind.Stash, "Party Stash", new string[0]);
+            Box(root, "Merchant Counter", new Vector3(-13f, 0.5f, -12f), new Vector3(3f, 1f, 1f), propMat);
+            var merchant = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            Place(merchant, root, "Merchant", new Vector3(-13f, 0.75f, -13.3f), new Vector3(0.8f, 0.75f, 0.8f), Mat("Merchant", new Color(0.55f, 0.42f, 0.2f)));
+            Interactable(merchant, InteractableKind.Merchant, "Hesketh's Wares", MerchantStock);
+
             return root;
+        }
+
+        /// <summary>What the test merchant sells: basic level 0–1 arms, armor and supplies, plus a raw material to test full-price selling.</summary>
+        private static readonly string[] MerchantStock =
+        {
+            "item.dagger", "item.club", "item.staff", "item.mace", "item.spear", "item.shortsword", "item.rapier",
+            "item.longsword", "item.warhammer", "item.battle-axe", "item.greatsword", "item.sling", "item.shortbow",
+            "item.crossbow", "item.arrows", "item.bolts", "item.padded-armor", "item.leather-armor",
+            "item.studded-leather-armor", "item.hide-armor", "item.chain-mail", "item.scale-mail", "item.wooden-shield",
+            "item.steel-shield", "item.minor-healing-potion", "item.healers-toolkit", "item.rope", "item.torch",
+            "item.bedroll", "item.silver-chunk",
+        };
+
+        private static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock)
+        {
+            var interactable = go.AddComponent<Interactable>();
+            var data = new SerializedObject(interactable);
+            data.FindProperty("kind").enumValueIndex = (int)kind;
+            data.FindProperty("displayName").stringValue = displayName;
+            var array = data.FindProperty("stockItemIds");
+            array.arraySize = stock.Length;
+            for (var i = 0; i < stock.Length; i++)
+            {
+                array.GetArrayElementAtIndex(i).stringValue = stock[i];
+            }
+
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void BakeNavMesh(GameObject environment)
@@ -301,6 +338,14 @@ namespace Crpg.Editor
 
             var hud = root.AddComponent<CombatHud>();
             SetReference(hud, "controller", controller);
+
+            // M3: character sheet, inventory, stash, merchant and loot windows (UI Toolkit).
+            var screensObject = new GameObject("Party Screens");
+            MenuScenesBuilder.AddDocument(screensObject, MenuScenesBuilder.EnsurePanelSettings());
+            var screens = screensObject.AddComponent<PartyScreens>();
+            SetReference(screens, "combat", controller);
+            SetReference(screens, "partyController", party);
+            SetReference(screens, "viewCamera", viewCamera);
         }
 
         private static LineRenderer Line(GameObject parent, string name, float width, Color color)

@@ -205,6 +205,18 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void Casters_GetSpellAttackAndDc()
+        {
+            // Maren: Wis +4, trained in spellcasting at level 1 (+2 + level 1): attack +7, DC 17.
+            var cleric = CharacterFactory.Create(Build("build.quickstart-cleric"), Registry).Character;
+            Assert.AreEqual(7, cleric.GetStatistic(StandardStatistics.SpellAttack).Modifier);
+            Assert.AreEqual(17, cleric.GetStatistic(StandardStatistics.SpellDc).Dc);
+            var sorcerer = CharacterFactory.Create(Build("build.quickstart-sorcerer"), Registry).Character;
+            Assert.AreEqual(CoreAttribute.Charisma, sorcerer.SpellcastingAttribute);
+            Assert.IsNull(CharacterFactory.Create(Build("build.quickstart-fighter"), Registry).Character.SpellcastingAttribute);
+        }
+
+        [Test]
         public void ExportedBuild_RoundTrips()
         {
             var build = AutoFill(new LevelUpPlan(Build("build.quickstart-sorcerer"), Registry)).Apply();

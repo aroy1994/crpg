@@ -102,18 +102,42 @@ namespace Crpg.Game.Inventory
             return null;
         }
 
-        /// <summary>Takes an equipped item off into the grid. False if the grid has no room.</summary>
-        public bool TryUnequip(InventoryItem item)
+        /// <summary>Takes an equipped item off into the grid, at a cell if given. False if there's no room (there).</summary>
+        public bool TryUnequip(InventoryItem item, GridPosition? at = null)
         {
-            if (!Equipment.IsEquipped(item) || Grid.FindSpace(item) == null)
+            if (!Equipment.IsEquipped(item))
+            {
+                return false;
+            }
+
+            var spot = at ?? Grid.FindSpace(item);
+            if (spot == null || !Grid.CanPlace(item, spot.Value.X, spot.Value.Y))
             {
                 return false;
             }
 
             Equipment.Unequip(item);
-            Grid.TryAdd(item);
+            Grid.TryPlace(item, spot.Value.X, spot.Value.Y);
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>The slot an item goes to when double-clicked: armor, shield to the off hand, weapons to the main hand, worn items.</summary>
+        public static EquipSlot? DefaultSlotFor(InventoryItem item)
+        {
+            switch (item.Item)
+            {
+                case ArmorData _:
+                    return EquipSlot.Armor;
+                case ShieldData _:
+                    return EquipSlot.OffHand;
+                case WeaponData _:
+                    return EquipSlot.MainHand;
+                case MagicItemData magic when magic.Category == "worn":
+                    return EquipSlot.Worn;
+                default:
+                    return null;
+            }
         }
 
         /// <summary>Takes an item out of the character's possession entirely (grid or slot).</summary>

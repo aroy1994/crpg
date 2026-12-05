@@ -106,6 +106,20 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void Unequip_ToAChosenCell()
+        {
+            var inventory = new CharacterInventory(4, 4);
+            var dagger = Item("item.dagger"); // 1x2
+            Assert.IsNull(inventory.TryEquip(dagger, EquipSlot.MainHand));
+            Assert.IsTrue(inventory.Grid.TryPlace(Item("item.steel-shield"), 0, 0));
+            Assert.IsFalse(inventory.TryUnequip(dagger, new GridPosition(1, 1)), "the shield is there");
+            Assert.IsTrue(inventory.TryUnequip(dagger, new GridPosition(3, 2)));
+            Assert.AreEqual(new GridPosition(3, 2), inventory.Grid.PositionOf(dagger));
+            Assert.AreEqual(EquipSlot.OffHand, CharacterInventory.DefaultSlotFor(Item("item.steel-shield")));
+            Assert.IsNull(CharacterInventory.DefaultSlotFor(Item("item.rope")));
+        }
+
+        [Test]
         public void WornItems_NeedTheWornCategory()
         {
             var inventory = new CharacterInventory();
@@ -196,6 +210,7 @@ namespace Crpg.Tests.EditMode.Game
         [TestCase(0, "0 cp")]
         [TestCase(7, "7 cp")]
         [TestCase(150, "1 gp 5 sp")]
+        [TestCase(6000, "60 gp")]
         [TestCase(12345, "12 pp 3 gp 4 sp 5 cp")]
         public void Purse_ShowsCoins(int copper, string text)
         {
@@ -234,6 +249,42 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void ItemMover_MovesBetweenMembersStashLootAndShop()
+        {
+            var places = new ItemPlaces(new Stash(), new LootPile(), new Purse(500));
+            var a = new CharacterInventory(4, 4);
+            var b = new CharacterInventory(4, 4);
+            var sword = Item("item.longsword"); // 1x3
+            a.Grid.TryPlace(sword, 0, 0);
+
+            Assert.IsNull(ItemMover.ToGrid(ItemSource.InGrid(a, sword), b, new GridPosition(2, 1), places));
+            Assert.IsFalse(a.Grid.Contains(sword));
+            Assert.AreEqual(new GridPosition(2, 1), b.Grid.PositionOf(sword));
+
+            Assert.IsNull(ItemMover.ToSlot(ItemSource.InGrid(b, sword), a, EquipSlot.MainHand, places));
+            Assert.AreSame(sword, a.Equipment.MainHand);
+            Assert.IsFalse(b.Grid.Contains(sword));
+
+            StringAssert.Contains("isn't armor", ItemMover.ToSlot(ItemSource.InSlot(a, sword), b, EquipSlot.Armor, places));
+            Assert.AreSame(sword, a.Equipment.MainHand, "a failed move leaves it where it was");
+
+            Assert.IsNull(ItemMover.ToStash(ItemSource.InSlot(a, sword), places));
+            Assert.IsNull(a.Equipment.MainHand);
+            Assert.Contains(sword, places.Stash.Items.ToList());
+
+            var potion = Item("item.minor-healing-potion");
+            places.Loot.Add(potion);
+            Assert.IsNull(ItemMover.ToPack(ItemSource.InLoot(potion), b, places));
+            Assert.IsTrue(places.Loot.IsEmpty);
+
+            places.Merchant = new Merchant("Test", new[] { Registry.Get<ItemData>("item.dagger") });
+            Assert.IsNull(ItemMover.ToGrid(ItemSource.InShop(Registry.Get<ItemData>("item.dagger")), a, new GridPosition(0, 0), places));
+            Assert.AreEqual(480, places.Purse.Copper);
+            Assert.IsNull(ItemMover.Sell(ItemSource.InStash(sword), places));
+            Assert.AreEqual(530, places.Purse.Copper, "longsword sells for half of 1 gp");
+        }
+
+        [Test]
         public void StartingKit_IsWornAndPacked()
         {
             var member = new PartyMember(Registry.Get<BuildData>("build.quickstart-rogue").Clone(), Registry);
@@ -252,7 +303,7 @@ namespace Crpg.Tests.EditMode.Game
             party.Add(Registry.Get<BuildData>("build.wren-ashby").Clone());
             party.AwardExperience(80);
             Assert.IsTrue(party.Members.All(m => m.Experience == 80));
-            Assert.AreEqual("1 pp 5 gp", party.Purse.ToString());
+            Assert.AreEqual("15 gp", party.Purse.ToString());
             Assert.AreSame(party.Members[0], party.MainCharacter);
         }
     }

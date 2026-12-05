@@ -1,0 +1,445 @@
+using System;
+using System.Linq;
+using Crpg.Game.Inventory;
+using Crpg.Game.Party;
+using Crpg.UI.Common;
+using Crpg.Unity.Characters;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Content;
+using Crpg.Unity.Interface;
+using Crpg.Unity.Session;
+using Crpg.Unity.World;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Party
+{
+    /// <summary>
+    /// The party screens in the play scene: the character sheet (C), the inventory (I), the stash, merchant and loot
+    /// windows, and the level-up and respec screens. Read-only during combat. Rules live in Crpg.Game; this hosts the
+    /// views and routes drags between them through <see cref="ItemMover"/>.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class PartyScreens : MonoBehaviour
+    {
+        [SerializeField] private CombatController combat;
+        [SerializeField] private Crpg.Unity.Movement.PartyController partyController;
+        [SerializeField] private Camera viewCamera;
+
+        private VisualElement _root;
+        private HoverTip _tip;
+        private Button _sheetButton;
+        private Button _inventoryButton;
+        private Button _lootButton;
+        private Label _goldLabel;
+        private VisualElement _sheetWindow;
+        private VisualElement _inventoryWindow;
+        private VisualElement _sideWindow;
+        private VisualElement _modal;
+        private CharacterSheetView _sheet;
+        private InventoryView _inventory;
+        private SidePanelView _side;
+        private float _nextToolbarRefresh;
+
+        public PartyState Party => combat != null && combat.Party != null ? combat.Party : GameSession.PartyForScene();
+
+        public PartyMember SelectedMember => Party.Members[Mathf.Clamp(Selected, 0, Party.Members.Count - 1)];
+
+        public int Selected { get; private set; }
+
+        public bool InCombat => combat != null && combat.InCombat;
+
+        public ItemPlaces Places { get; private set; }
+
+        public HoverTip Tip => _tip;
+
+        public DragDrop Drag { get; private set; }
+
+        public bool SheetOpen => _sheetWindow != null && _sheetWindow.style.display == DisplayStyle.Flex;
+
+        public bool InventoryOpen => _inventoryWindow != null && _inventoryWindow.style.display == DisplayStyle.Flex;
+
+        public CharacterSheetView Sheet => _sheet;
+
+        public InventoryView Inventory => _inventory;
+
+        public SidePanelView Side => _side;
+
+        /// <summary>The level-up screen while it's open (tests drive it).</summary>
+        public LevelUpView LevelUp { get; private set; }
+
+        private void OnEnable()
+        {
+            _root = GetComponent<UIDocument>().rootVisualElement;
+            _root.Clear();
+            _root.AddToClassList("crpg-root");
+            _root.pickingMode = PickingMode.Ignore;
+            _tip = new HoverTip(_root);
+            Places = new ItemPlaces(Party.Stash, GameSession.Loot, Party.Purse);
+            Drag = new DragDrop(this, _root);
+
+            BuildToolbar();
+            _sheetWindow = Window("Character", out var sheetBody, "window--left");
+            _sheet = new CharacterSheetView(this, sheetBody);
+            _inventoryWindow = Window("Inventory", out var inventoryBody, "window--right");
+            _inventory = new InventoryView(this, inventoryBody);
+            _sideWindow = Window("Stash", out var sideBody, "window--left");
+            _side = new SidePanelView(this, sideBody, _sideWindow.Q<Label>(className: "window-title"));
+            _modal = UiKit.Box("modal");
+            _modal.style.display = DisplayStyle.None;
+            _root.Add(_modal);
+
+            foreach (var member in Party.Members)
+            {
+                member.Changed += OnMemberChanged;
+            }
+
+            if (combat != null)
+            {
+                combat.CombatStarted += OnCombatStarted;
+                combat.CombatEnded += OnCombatEnded;
+            }
+
+            UiPointer.Register(IsOverUi);
+            UiPointer.IsTyping = IsTyping;
+            Selected = 0;
+            RefreshAll();
+        }
+
+        private void OnDisable()
+        {
+            UiPointer.Unregister(IsOverUi);
+            UiPointer.IsTyping = () => false;
+            foreach (var member in Party.Members)
+            {
+                member.Changed -= OnMemberChanged;
+            }
+
+            if (combat != null)
+            {
+                combat.CombatStarted -= OnCombatStarted;
+                combat.CombatEnded -= OnCombatEnded;
+            }
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && !IsTyping())
+            {
+                if (keyboard.cKey.wasPressedThisFrame)
+                {
+                    ToggleSheet();
+                }
+
+                if (keyboard.iKey.wasPressedThisFrame)
+                {
+                    ToggleInventory();
+                }
+
+                if (keyboard.escapeKey.wasPressedThisFrame && !InCombat)
+                {
+                    CloseAll();
+                }
+            }
+
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
+            {
+                ClickWorld(mouse.position.ReadValue());
+            }
+
+            if (Time.unscaledTime >= _nextToolbarRefresh)
+            {
+                _nextToolbarRefresh = Time.unscaledTime + 0.25f;
+                RefreshToolbar();
+            }
+        }
+
+        // ---- Opening and closing ----
+
+        public void ToggleSheet() => Show(_sheetWindow, !SheetOpen);
+
+        public void ToggleInventory() => Show(_inventoryWindow, !InventoryOpen);
+
+        public void OpenSheet() => Show(_sheetWindow, true);
+
+        public void OpenInventory() => Show(_inventoryWindow, true);
+
+        public void OpenStash()
+        {
+            Places.Merchant = null;
+            _side.ShowStash();
+            OpenSide();
+        }
+
+        public void OpenMerchant(string merchantName, string[] stockIds)
+        {
+            var registry = ContentSource.Registry;
+            Places.Merchant = new Merchant(merchantName, stockIds.Where(registry.Contains).Select(registry.Get<Crpg.Data.ItemData>));
+            _side.ShowMerchant(Places.Merchant);
+            OpenSide();
+        }
+
+        public void OpenLoot()
+        {
+            Places.Merchant = null;
+            _side.ShowLoot();
+            OpenSide();
+        }
+
+        public void CloseAll()
+        {
+            Show(_sheetWindow, false);
+            Show(_inventoryWindow, false);
+            Show(_sideWindow, false);
+            CloseModal();
+            Places.Merchant = null;
+        }
+
+        public void Select(int index)
+        {
+            Selected = Mathf.Clamp(index, 0, Party.Members.Count - 1);
+            RefreshAll();
+        }
+
+        public void OpenLevelUp(PartyMember member)
+        {
+            if (InCombat || !member.CanLevelUp)
+            {
+                return;
+            }
+
+            _modal.Clear();
+            LevelUp = new LevelUpView(this, _modal, member);
+            _modal.style.display = DisplayStyle.Flex;
+        }
+
+        public void OpenRespec(PartyMember member)
+        {
+            if (InCombat)
+            {
+                return;
+            }
+
+            _modal.Clear();
+            var fee = Respec.Fee(member.Level);
+            var draft = new Crpg.Game.Characters.CharacterDraft(ContentSource.Registry);
+            var view = new Crpg.UI.Creation.CreationView(ContentSource.Registry, _modal, draft, $"Respec {member.Name} (keeps level and XP; fee {Purse.Format(fee)})", "Respec", _tip);
+            view.Cancelled += CloseModal;
+            view.Finished += d =>
+            {
+                if (!Respec.TryApply(member, d.ToBuild(member.Build.Id), Party.Purse))
+                {
+                    view.Root.Q<Label>(className: "problems").text = $"The party can't pay the {Purse.Format(fee)} fee.";
+                    return;
+                }
+
+                CloseModal();
+                RefreshAll();
+            };
+            _modal.style.display = DisplayStyle.Flex;
+        }
+
+        public void CloseModal()
+        {
+            _modal.Clear();
+            _modal.style.display = DisplayStyle.None;
+            LevelUp = null;
+            _tip.Hide();
+        }
+
+        // ---- Refreshing ----
+
+        public void RefreshAll()
+        {
+            _tip?.Hide();
+            Selected = Mathf.Clamp(Selected, 0, Party.Members.Count - 1);
+            foreach (var window in new[] { _sheetWindow, _inventoryWindow, _sideWindow })
+            {
+                FillMemberTabs(window);
+            }
+
+            _sheet?.Refresh();
+            _inventory?.Refresh();
+            _side?.Refresh();
+            RefreshToolbar();
+        }
+
+        /// <summary>Shows a short message in the inventory and side windows (why a move didn't work).</summary>
+        public void Say(string message)
+        {
+            _inventory?.Say(message);
+            _side?.Say(message);
+        }
+
+        private void OnMemberChanged(PartyMember member) => RefreshAll();
+
+        private void OnCombatStarted()
+        {
+            Show(_sideWindow, false);
+            CloseModal();
+            Places.Merchant = null;
+            RefreshAll();
+        }
+
+        private void OnCombatEnded(Crpg.Game.Combat.EncounterState state) => RefreshAll();
+
+        private void RefreshToolbar()
+        {
+            if (_lootButton == null)
+            {
+                return;
+            }
+
+            var loot = GameSession.Loot;
+            Places = Places.Loot == loot ? Places : new ItemPlaces(Party.Stash, loot, Party.Purse, Places.Merchant);
+            _lootButton.style.display = loot.IsEmpty || InCombat ? DisplayStyle.None : DisplayStyle.Flex;
+            _lootButton.text = $"Loot ({loot.Items.Count} items{(loot.Copper > 0 ? ", " + Purse.Format(loot.Copper) : string.Empty)})";
+            var levelUps = Party.Members.Count(m => m.CanLevelUp);
+            _sheetButton.text = levelUps > 0 && !InCombat ? $"Character (C) · Level up! ({levelUps})" : "Character (C)";
+            _sheetButton.EnableInClassList("crpg-button--primary", levelUps > 0 && !InCombat);
+            _goldLabel.text = Party.Purse.ToString();
+        }
+
+        // ---- Building ----
+
+        private void BuildToolbar()
+        {
+            var bar = UiKit.Box("toolbar");
+            _goldLabel = UiKit.Label(string.Empty, "gold");
+            _sheetButton = UiKit.Button("Character (C)", ToggleSheet);
+            _inventoryButton = UiKit.Button("Inventory (I)", ToggleInventory);
+            _lootButton = UiKit.Button("Loot", OpenLoot, "crpg-button--primary");
+            bar.Add(_goldLabel);
+            bar.Add(_lootButton);
+            bar.Add(_sheetButton);
+            bar.Add(_inventoryButton);
+            _root.Add(bar);
+        }
+
+        private VisualElement Window(string title, out VisualElement body, string placement)
+        {
+            var window = UiKit.Box("window");
+            window.AddToClassList(placement);
+            var header = UiKit.Box("window-header");
+            header.Add(UiKit.Label(title, "window-title"));
+            header.Add(UiKit.Box("member-tabs"));
+            var close = UiKit.Button("✕", () => Show(window, false), "crpg-button--quiet");
+            header.Add(close);
+            window.Add(header);
+            body = UiKit.Box("window-body");
+            window.Add(body);
+            window.style.display = DisplayStyle.None;
+            _root.Add(window);
+            return window;
+        }
+
+        /// <summary>Party portraits along a window's top: click to show that member, drop an item to give it to them.</summary>
+        private void FillMemberTabs(VisualElement window)
+        {
+            var tabs = window?.Q(className: "member-tabs");
+            if (tabs == null)
+            {
+                return;
+            }
+
+            tabs.Clear();
+            for (var i = 0; i < Party.Members.Count; i++)
+            {
+                var index = i;
+                var member = Party.Members[i];
+                var tab = new Button(() => Select(index));
+                tab.AddToClassList("member-tab");
+                tab.EnableInClassList("member-tab--selected", index == Selected);
+                var image = new Image { image = PortraitLibrary.Get(member.Build.Portrait), scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
+                image.AddToClassList("member-tab-image");
+                tab.Add(image);
+                var name = UiKit.Label(member.Name, "member-tab-name");
+                name.pickingMode = PickingMode.Ignore;
+                tab.Add(name);
+                if (member.CanLevelUp)
+                {
+                    tab.Add(UiKit.Label("▲", "member-tab-level"));
+                }
+
+                tab.userData = DropTarget.OnMember(member);
+                tabs.Add(tab);
+            }
+        }
+
+        private void OpenSide()
+        {
+            Show(_sheetWindow, false);
+            Show(_sideWindow, true);
+            Show(_inventoryWindow, true);
+            RefreshAll();
+        }
+
+        private void Show(VisualElement window, bool visible)
+        {
+            if (window == null)
+            {
+                return;
+            }
+
+            window.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (visible)
+            {
+                // The sheet and the side window share the left side of the screen.
+                if (window == _sheetWindow)
+                {
+                    _sideWindow.style.display = DisplayStyle.None;
+                    Places.Merchant = null;
+                }
+
+                RefreshAll();
+            }
+
+            _tip.Hide();
+        }
+
+        private void ClickWorld(Vector2 screen)
+        {
+            if (viewCamera == null || !Physics.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, 500f))
+            {
+                return;
+            }
+
+            var interactable = hit.collider.GetComponentInParent<Interactable>();
+            if (interactable == null)
+            {
+                return;
+            }
+
+            if (interactable.Kind == InteractableKind.Stash)
+            {
+                OpenStash();
+            }
+            else
+            {
+                OpenMerchant(interactable.DisplayName, interactable.StockItemIds);
+            }
+        }
+
+        private bool IsOverUi(Vector2 screen)
+        {
+            var panel = _root?.panel;
+            if (panel == null)
+            {
+                return false;
+            }
+
+            var position = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
+            var picked = panel.Pick(position);
+            return (picked != null && picked != _root) || (Drag != null && Drag.IsDragging);
+        }
+
+        private bool IsTyping()
+        {
+            var focused = _root?.panel?.focusController?.focusedElement as VisualElement;
+            return focused != null && (focused is TextField || focused.GetFirstAncestorOfType<TextField>() != null);
+        }
+    }
+}

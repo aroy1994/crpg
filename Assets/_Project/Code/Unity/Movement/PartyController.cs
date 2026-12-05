@@ -173,6 +173,11 @@ namespace Crpg.Unity.Movement
             }
 
             var position = mouse.position.ReadValue();
+            if (!_leftHeld && Crpg.Unity.Interface.UiPointer.IsOver(position))
+            {
+                // Clicks on UI panels (sheet, inventory) aren't orders.
+                return;
+            }
 
             if (mouse.leftButton.wasPressedThisFrame)
             {

@@ -3,6 +3,7 @@ using Crpg.Data;
 using Crpg.Game.Inventory;
 using Crpg.Game.Party;
 using Crpg.Unity.Content;
+using UnityEngine.SceneManagement;
 
 namespace Crpg.Unity.Session
 {
@@ -27,6 +28,8 @@ namespace Crpg.Unity.Session
         /// <summary>Starting money: Player Core gives each level-1 character 15 gp; the party pools it.</summary>
         public const int StartingCopperPerMember = 15 * Purse.CopperPerGold;
 
+        private static Scene _testPartyScene;
+
         public static PartyState Party { get; private set; }
 
         /// <summary>True when the party is the stand-in test party rather than one made from the menu.</summary>
@@ -49,11 +52,16 @@ namespace Crpg.Unity.Session
             return Party;
         }
 
-        /// <summary>The party for a scene that's starting: the menu's party, or a fresh test party.</summary>
+        /// <summary>
+        /// The party for the scene that's loading: the menu's party, or a fresh test party once per scene load (every
+        /// component in the scene asking gets the same one).
+        /// </summary>
         public static PartyState PartyForScene()
         {
-            if (Party == null || IsTestParty)
+            var scene = SceneManager.GetActiveScene();
+            if (Party == null || (IsTestParty && _testPartyScene != scene))
             {
+                _testPartyScene = scene;
                 var registry = ContentSource.Registry;
                 Party = Create(registry.Get<BuildData>(TestMainCharacterBuildId).Clone());
                 IsTestParty = true;

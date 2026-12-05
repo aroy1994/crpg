@@ -69,6 +69,18 @@ namespace Crpg.Game.Inventory
             return true;
         }
 
+        /// <summary>Takes an item out of the pile (to place it somewhere particular). False if it isn't here.</summary>
+        public bool Remove(InventoryItem item)
+        {
+            if (!_items.Remove(item))
+            {
+                return false;
+            }
+
+            Changed?.Invoke();
+            return true;
+        }
+
         public void TakeCoins(Purse purse)
         {
             purse.Add(Copper);

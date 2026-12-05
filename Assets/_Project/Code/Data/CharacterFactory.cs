@@ -122,6 +122,7 @@ namespace Crpg.Data
 
             var character = new Character(build.Name, 1, attributes, ancestry.HitPoints, classData.HitPoints, build.Boosts.Key);
             character.SetProgression(classData.ToProgression(subclasses));
+            character.SpellcastingAttribute = classData.Spellcasting?.Attribute;
 
             var saint = build.SaintId != null ? registry.Get<SaintData>(build.SaintId) : null;
             foreach (var skill in StartingSkills(build, classData, background, subclasses, saint))

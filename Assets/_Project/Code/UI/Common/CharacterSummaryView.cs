@@ -25,7 +25,7 @@ namespace Crpg.UI.Common
 
         public ScrollView Root { get; }
 
-        public void Show(BuiltCharacter built, string emptyText = "Choose an ancestry, heritage, background and class to see the character.")
+        public void Show(BuiltCharacter built, string emptyText = "Choose an ancestry, heritage, background and class to see the character.", bool withSkillsAndFeats = true)
         {
             Root.Clear();
             if (built == null)
@@ -43,8 +43,11 @@ namespace Crpg.UI.Common
 
             AddDefenses(built);
             AddAttributes(c);
-            AddSkills(c);
-            AddFeats(built);
+            if (withSkillsAndFeats)
+            {
+                AddSkills(c);
+                AddFeats(built);
+            }
         }
 
         /// <summary>Just the skills list (the character sheet's Skills tab).</summary>

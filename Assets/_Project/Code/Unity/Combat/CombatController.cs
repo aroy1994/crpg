@@ -378,7 +378,7 @@ namespace Crpg.Unity.Combat
             }
 
             var screen = mouse.position.ReadValue();
-            if (IsPointerOverUi != null && IsPointerOverUi(screen))
+            if ((IsPointerOverUi != null && IsPointerOverUi(screen)) || Crpg.Unity.Interface.UiPointer.IsOver(screen))
             {
                 HidePath();
                 return;

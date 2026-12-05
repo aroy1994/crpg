@@ -499,3 +499,308 @@
     color: rgb(232, 220, 196);
     border-color: rgb(110, 92, 64);
 }
+
+/* ---- Party screens (play scene) ---- */
+
+.toolbar {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.gold {
+    color: rgb(232, 196, 110);
+    -unity-font-style: bold;
+    margin: 0 10px;
+}
+
+.window {
+    position: absolute;
+    top: 84px;
+    bottom: 150px;
+    width: 900px;
+    background-color: rgba(20, 17, 14, 0.95);
+    border-color: rgb(110, 92, 64);
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.window--left {
+    left: 20px;
+}
+
+.window--right {
+    right: 20px;
+}
+
+.window-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.window-title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(232, 200, 140);
+    width: 190px;
+}
+
+.window-body {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.member-tabs {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.member-tab {
+    width: 112px;
+    height: 54px;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px;
+    margin: 0 3px;
+    background-color: rgb(36, 31, 26);
+    border-width: 1px;
+    border-color: rgb(70, 60, 46);
+}
+
+.member-tab--selected {
+    border-color: rgb(232, 196, 120);
+    background-color: rgb(70, 52, 30);
+}
+
+.member-tab-image {
+    width: 36px;
+    height: 48px;
+}
+
+.member-tab-name {
+    font-size: 12px;
+    margin-left: 4px;
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.member-tab-level {
+    color: rgb(150, 220, 120);
+    position: absolute;
+    right: 3px;
+    top: 1px;
+}
+
+.modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(8, 7, 6, 0.82);
+}
+
+.tab-bar {
+    flex-direction: row;
+    margin-bottom: 6px;
+}
+
+.tab {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.tab--selected {
+    background-color: rgb(92, 68, 36);
+    border-color: rgb(196, 160, 96);
+}
+
+.sheet-content {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.sheet-summary {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.sheet-left {
+    width: 210px;
+    margin-right: 12px;
+}
+
+.sheet-right {
+    flex-grow: 1;
+}
+
+.sheet-full {
+    flex-grow: 1;
+}
+
+/* ---- Inventory ---- */
+
+.inventory-row {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.slot-column {
+    width: 250px;
+    margin-right: 14px;
+}
+
+.slot {
+    height: 92px;
+    margin: 3px 0;
+    padding: 4px;
+    background-color: rgba(36, 31, 26, 0.95);
+    border-width: 1px;
+    border-color: rgb(80, 68, 52);
+    border-radius: 3px;
+}
+
+.slot--blocked {
+    opacity: 0.6;
+}
+
+.slot-title {
+    font-size: 12px;
+    color: rgb(170, 156, 132);
+}
+
+.worn-list {
+    min-height: 120px;
+    padding: 4px;
+    background-color: rgba(36, 31, 26, 0.95);
+    border-width: 1px;
+    border-color: rgb(80, 68, 52);
+}
+
+.inventory-right {
+    flex-grow: 1;
+}
+
+.grid {
+    position: relative;
+    background-color: rgb(26, 22, 19);
+    border-width: 1px;
+    border-color: rgb(90, 76, 56);
+}
+
+.grid-cell {
+    position: absolute;
+    border-width: 0 1px 1px 0;
+    border-color: rgba(90, 76, 56, 0.35);
+}
+
+.item {
+    position: absolute;
+    padding: 3px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: rgba(0, 0, 0, 0.6);
+    background-color: rgb(70, 66, 60);
+}
+
+.item:hover {
+    border-color: rgb(240, 210, 140);
+}
+
+.item-name {
+    font-size: 11px;
+    white-space: normal;
+    color: rgb(240, 230, 210);
+}
+
+.item-count {
+    position: absolute;
+    right: 3px;
+    bottom: 1px;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.item--weapon { background-color: rgb(96, 58, 44); }
+.item--armor { background-color: rgb(66, 74, 86); }
+.item--shield { background-color: rgb(90, 72, 46); }
+.item--consumable { background-color: rgb(52, 84, 58); }
+.item--gear { background-color: rgb(74, 70, 64); }
+.item--magicitem { background-color: rgb(76, 58, 96); }
+.item--rune { background-color: rgb(64, 80, 96); }
+
+.item-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 6px;
+    margin: 2px 0;
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+.item-row:hover {
+    border-color: rgb(240, 210, 140);
+}
+
+.item-row > .item-name {
+    flex-grow: 1;
+    font-size: 13px;
+}
+
+.item-extra {
+    color: rgb(232, 196, 110);
+    margin: 0 8px;
+}
+
+.drag-ghost {
+    position: absolute;
+    opacity: 0.8;
+    background-color: rgb(110, 84, 48);
+    border-width: 1px;
+    border-color: rgb(240, 210, 140);
+    border-radius: 3px;
+    padding: 3px;
+}
+
+.bulk {
+    margin-top: 10px;
+}
+
+.bulk-bar {
+    height: 14px;
+    margin-top: 4px;
+    background-color: rgb(30, 26, 22);
+    border-width: 1px;
+    border-color: rgb(90, 76, 56);
+}
+
+.bulk-fill {
+    height: 100%;
+    background-color: rgb(120, 140, 90);
+}
+
+.bulk-fill--encumbered {
+    background-color: rgb(170, 90, 50);
+}
+
+.bulk-marker {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    background-color: rgb(232, 196, 120);
+}
+
+.side-list {
+    flex-grow: 1;
+    min-height: 200px;
+    margin: 6px 0;
+    padding: 4px;
+    background-color: rgba(30, 26, 22, 0.9);
+    border-width: 1px;
+    border-color: rgb(80, 68, 52);
+}

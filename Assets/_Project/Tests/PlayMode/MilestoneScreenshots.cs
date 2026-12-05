@@ -134,6 +134,45 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("M3-1");
         }
 
+        /// <summary>M3-2: the character sheet of a quick-start character with a level-up waiting.</summary>
+        [UnityTest]
+        public IEnumerator M3_2_CharacterSheet()
+        {
+            yield return LoadPlaySceneWith("build.quickstart-cleric");
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            screens.Party.MainCharacter.AddExperience(1000);
+            screens.Select(0);
+            screens.OpenSheet();
+            yield return new WaitForSeconds(0.8f);
+            yield return CaptureWithUi("M3-2");
+        }
+
+        /// <summary>M3-3: the inventory grid and slots beside the test merchant's goods.</summary>
+        [UnityTest]
+        public IEnumerator M3_3_Inventory()
+        {
+            yield return LoadPlaySceneWith("build.quickstart-fighter");
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var merchant = Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None).First(i => i.Kind == Crpg.Unity.World.InteractableKind.Merchant);
+            screens.Select(0);
+            screens.OpenMerchant(merchant.DisplayName, merchant.StockItemIds);
+            yield return new WaitForSeconds(0.8f);
+            yield return CaptureWithUi("M3-3");
+        }
+
+        private static IEnumerator LoadPlaySceneWith(string buildId)
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            Crpg.Unity.Session.GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>(buildId).Clone());
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+        }
+
 #if UNITY_EDITOR
         /// <summary>Sets the Game view to a fixed resolution (adding it to the size list once) so captures are that size.</summary>
         private static void UseFixedGameViewSize(int width, int height)
