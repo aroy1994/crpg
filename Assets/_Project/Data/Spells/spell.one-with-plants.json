@@ -1,0 +1,24 @@
+{
+  "id": "spell.one-with-plants",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One with Plants",
+  "description": "You either turn into a plant or merge into plant matter. While changed, you are unable to move or act on anything beyond the plant, though you may still cast spells that don't need line of effect past it. You can Dismiss the spell. Merge with Plants: the duration is 10 minutes. You must touch a plant big enough to fit you and your belongings as you cast; otherwise the spell is disrupted. Inside, you can hear but not see what happens outside. If the plant takes damage with you inside, you are forced out and take 10d6 damage, though a magical passage ejects you without damage. Stepping outside the plant ends the spell. Turn into a Plant: this lasts 8 hours, and you become a Large plant, usually a tree. Perception checks don't expose what you are, yet someone who succeeds at a check with Nature or Survival versus your spell DC learns that you seem to be a plant oddly new to the area. In this form you can observe your surroundings with your normal senses. Your AC becomes 20, and it is modified only by status and circumstance bonuses and penalties. Any success or critical success you roll on a Reflex save counts as a failure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.polymorph",
+    "trait.wood"
+  ],
+  "rank": 2,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes or 8 hours",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

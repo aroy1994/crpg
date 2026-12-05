@@ -1,0 +1,31 @@
+{
+  "id": "spell.reapers-lantern",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reaper’s Lantern",
+  "description": "A spectral lantern appears, hanging from a skeletal hand and floating near you, to lead the living toward death and undead toward final destruction. It gives bright light in the area and dim light out to twice that distance. Any living creature or undead that is in the area at casting, or steps in afterward, attempts a Fortitude save. Living creatures that fail gain only half the usual benefit from healing effects while in the area. Undead that fail are enfeebled 1 while in the area. A creature that has attempted a save against the spell uses the same result if it leaves and re-enters. Once per turn, starting the round after you cast it, you can Sustain the spell to enlarge the emanation by 5 feet, and any creature in the area that has not yet saved against it must now make one.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.death",
+    "trait.light",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 5
+  },
+  "defense": "fortitude",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "spell.shatter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shatter",
+  "description": "A piercing burst of sound breaks an object nearby, dealing 2d10 sonic damage to it. The damage ignores the object's Hardness if that Hardness is 4 or lower.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sonic"
+  ],
+  "rank": 2,
+  "traditions": [
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 unattended object",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Damage rises by 1d10, and the Hardness that is ignored rises by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

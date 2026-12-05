@@ -1,0 +1,25 @@
+{
+  "id": "spell.gentle-landing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gentle Landing",
+  "description": "A cushion of rising air catches the target. It descends at only 60 feet per round, and any distance fallen while the spell is active is ignored when working out falling damage. If the target touches the ground before the spell runs out, it takes no falling damage. The spell ends the moment the target lands.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "Someone within range starts to fall.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 falling creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

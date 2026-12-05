@@ -1,0 +1,25 @@
+{
+  "id": "spell.dispel-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dispel Magic",
+  "description": "You unpick the magic of a spell or effect. Your counteract check is made against the target. When you counteract a magic item, it turns into an ordinary item of its type for 10 minutes, while its mundane traits stay as they were. Counteracting an artifact or something like it is impossible, so that attempt fails automatically.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 spell effect or unattended magic item",
+  "needsEngineSupport": true
+}

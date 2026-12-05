@@ -1,0 +1,29 @@
+{
+  "id": "spell.mist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mist",
+  "description": "You summon a bank of mist. Creatures inside it become concealed, and creatures outside it are concealed from those inside. You can Dismiss the cloud.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

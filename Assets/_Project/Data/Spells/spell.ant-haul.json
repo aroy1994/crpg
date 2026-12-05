@@ -1,0 +1,25 @@
+{
+  "id": "spell.ant-haul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ant Haul",
+  "description": "You strengthen the target's body so it can bear heavier loads. The target can carry 3 additional Bulk before becoming encumbered, and its maximum carrying capacity rises by 6 Bulk.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

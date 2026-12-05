@@ -1,0 +1,28 @@
+{
+  "id": "spell.bless",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bless",
+  "description": "Blessings from a higher power steady your allies' aim. You and your allies inside the emanation get a +1 status bonus to attack rolls. On later turns you can Sustain the spell, once per round, to expand the emanation by 10 feet in radius. Bless can counteract bane.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 15
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

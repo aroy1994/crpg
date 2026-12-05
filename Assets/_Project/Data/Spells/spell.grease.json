@@ -1,0 +1,29 @@
+{
+  "id": "spell.grease",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grease",
+  "description": "You coat either an area or a single object in slick grease; choose which when you cast. Area: all solid ground in the area becomes greasy. Every creature standing there when the spell is cast must either pass a Reflex save or pass an Acrobatics check against your spell DC, otherwise they fall prone. A creature that spends an action to move onto the greasy ground while the spell lasts must roll a Reflex save, or can instead use an Acrobatics check to Balance. Anyone who merely Steps or Crawls is exempt from both. Target: if you grease an unattended object, anyone who tries to pick it up must pass a Reflex save, or alternatively an Acrobatics check versus your spell DC. If you grease an object someone is holding, the holder chooses between an Acrobatics check and a Reflex save. Failing it, the holder takes a -2 circumstance penalty to all checks that use the object; on a critical failure, they drop it, and it lands in an adjacent square chosen by the GM. If you grease a worn object, the wearer gets a +2 circumstance bonus to Fortitude saves against attempts to grapple them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "4 contiguous 5-foot squares or"
+  },
+  "targets": "1 object of 1 Bulk or less",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

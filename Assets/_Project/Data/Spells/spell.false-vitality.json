@@ -1,0 +1,28 @@
+{
+  "id": "spell.false-vitality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "False Vitality",
+  "description": "You gain 10 temporary Hit Points, powered by the sort of energy that sustains the undead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the temporary Hit Points by 3."
+    }
+  ],
+  "needsEngineSupport": true
+}

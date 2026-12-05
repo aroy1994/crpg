@@ -1,0 +1,25 @@
+{
+  "id": "spell.goblin-pox",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Pox",
+  "description": "Your touch gives the target an itchy, allergic rash called goblin pox, and the target rolls a Fortitude save. Critical success: no effect on the target. Success: the target is sickened 1. Failure: the target contracts goblin pox at stage 1. Critical failure: the target contracts goblin pox at stage 2. Goblin pox is a level 1 disease. Immune: goblin-trait creatures and goblin dogs. Stage 1: sickened 1 for 1 round. Stage 2: sickened 1 and slowed 1 for 1 round. Stage 3: sickened 1, which can't be reduced below 1 while the stage lasts, for 1 day.",
+  "traits": [
+    "trait.concentrate",
+    "trait.disease",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,39 @@
+{
+  "id": "spell.summon-lesser-servitor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Lesser Servitor",
+  "description": "Saints guard their strongest servants closely against summoners outside the faith, but this spell lets you call a native of the outer realms, whether or not the saint approves. You call forth a common creature of level -1 that is a celestial, fiend, or monitor. Alternatively, you can summon a level -1 animal from the outer realms and grant it celestial and holy, or fiend and unholy, or the monitor trait. Summoning a servitor is anathema if its holy or unholy trait isn't permitted by your saint's sanctification. For example, a saint whose sanctification is 'can choose holy' bars you from an unholy creature, and one whose sanctification is 'none' bars both holy and unholy creatures. The GM may decide your saint forbids further specific kinds of creatures, which also makes summoning them anathema.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The summoned creature's level can be up to 1."
+    },
+    {
+      "step": "3",
+      "description": "The summoned creature's level can be up to 2."
+    },
+    {
+      "step": "4",
+      "description": "The summoned creature's level can be up to 3."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "spell.object-reading",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Object Reading",
+  "description": "You rest your hand on an object to learn a detail, chosen by the GM, about an emotional event involving the object during the past week. If you cast the spell on the same item more than once, you can either keep focusing on one event to get more details about it or learn something about a different emotional event within the time range.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 object",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "You can learn about an event from the past month."
+    },
+    {
+      "step": "4",
+      "description": "You can learn about an event from the past year."
+    },
+    {
+      "step": "6",
+      "description": "You can learn about an event from the past decade."
+    },
+    {
+      "step": "8",
+      "description": "You can learn about an event from the past century."
+    },
+    {
+      "step": "9",
+      "description": "You can learn about an event from any point in the object's entire history."
+    }
+  ],
+  "needsEngineSupport": true
+}

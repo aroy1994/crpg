@@ -1,0 +1,35 @@
+{
+  "id": "spell.environmental-endurance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Environmental Endurance",
+  "description": "You protect the target against harsh temperatures. Choose severe cold or severe heat, and the target is protected from the one you chose, though not from extreme cold or extreme heat.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The target resists both severe cold and severe heat."
+    },
+    {
+      "step": "5",
+      "description": "The target is shielded from every kind of temperature hazard: severe and extreme, hot and cold."
+    }
+  ],
+  "needsEngineSupport": true
+}

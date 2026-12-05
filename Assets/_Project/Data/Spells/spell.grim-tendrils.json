@@ -1,0 +1,32 @@
+{
+  "id": "spell.grim-tendrils",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grim Tendrils",
+  "description": "Ribbons of darkness stream from your fingers and rush along the line. Living creatures in the line take 2d4 void damage and 1 persistent bleed damage, and each makes a Fortitude save. Critical success: no effect on the creature. Success: it takes half the void damage and escapes the persistent bleed entirely. Failure: it takes the full damage. Critical failure: both the void damage and the persistent bleed are doubled.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 30
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 2d4 to the void damage and 1 to the persistent bleed damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

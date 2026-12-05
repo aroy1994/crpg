@@ -1,0 +1,31 @@
+{
+  "id": "spell.lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock",
+  "description": "The target's latch clicks shut, held tight by unseen wards. When you lock a target this way, the Athletics and Thievery DC to open it is the higher of your spell DC and the lock's usual DC with a +4 status bonus added. Any key or combination that used to open a lock under this spell no longer works while the spell lasts, though it does give a +4 circumstance bonus to checks to open the door. If the target does get opened, the spell ends. As long as the target isn't barred or locked some other way, you can touch the target and use an Interact action to unlock and open it, and doing so leaves the spell in place. You can Dismiss the spell at any time from any distance.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 lock, or a door or container with a latch",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The duration has no limit, but you must also spend 6 gp worth of precious metals."
+    }
+  ],
+  "needsEngineSupport": true
+}

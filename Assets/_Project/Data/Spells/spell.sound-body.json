@@ -1,0 +1,40 @@
+{
+  "id": "spell.sound-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sound Body",
+  "description": "A rush of healing power restores the target's body. Choose one effect on the target that causes blinded, dazzled, deafened, enfeebled or sickened, and attempt to counteract it. If you fail, but would have succeeded had the effect's counteract rank been 2 lower, you suppress the effect until the start of your next turn instead. While suppressed, the effect's duration stops counting down. Curses, diseases and conditions that are simply part of the target's ordinary state cannot be counteracted or suppressed by this spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The list also includes drained and slowed."
+    },
+    {
+      "step": "6",
+      "description": "As 4th rank, and the list also includes petrified."
+    },
+    {
+      "step": "8",
+      "description": "As 4th rank, and the list also includes petrified and stunned."
+    }
+  ],
+  "needsEngineSupport": true
+}

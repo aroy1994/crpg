@@ -1,0 +1,30 @@
+{
+  "id": "spell.entangling-flora",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Entangling Flora",
+  "description": "Plants and fungi erupt or rapidly sprout, snaring creatures. Every surface in the area becomes difficult terrain. Each round a creature begins its turn in the area, it makes a Reflex save. Failing means its Speeds drop by 10 feet (a circumstance penalty) until it leaves the area, and a critical failure also immobilizes it for 1 round. A creature can Escape to shake off these effects.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "other",
+    "text": "all squares in a 20-foot burst"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

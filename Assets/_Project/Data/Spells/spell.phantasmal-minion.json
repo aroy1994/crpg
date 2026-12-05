@@ -1,0 +1,25 @@
+{
+  "id": "spell.phantasmal-minion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phantasmal Minion",
+  "description": "You conjure a minion made of illusion, shaped roughly like a humanoid. You decide whether it is invisible or has a shimmering, ghostly look. Either way, it is plainly a magical effect and not a living creature.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

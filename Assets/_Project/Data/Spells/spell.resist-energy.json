@@ -1,0 +1,37 @@
+{
+  "id": "spell.resist-energy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resist Energy",
+  "description": "Elemental energy wraps around the target as a shield. Pick one damage type: acid, cold, electricity, fire or sonic. Both the target and what it carries have resistance 5 against that type.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "Resistance becomes 10, and you may affect up to two creatures."
+    },
+    {
+      "step": "7",
+      "description": "Resistance becomes 15, and you may affect up to five creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spell.share-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Life",
+  "description": "You bind the target's life force to yours for a time. The target takes only half of the damage from any effect that deals Hit Point damage, and you take the rest. Damage you take through the bond skips all your resistances, weaknesses and similar abilities; you simply take the full amount. The spell ends if the target gets more than 30 feet from you. If you or the target drops to 0 Hit Points, the damage from the link is applied first and then the spell ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

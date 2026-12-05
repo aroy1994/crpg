@@ -1,0 +1,45 @@
+{
+  "id": "spell.marvelous-mount",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Marvelous Mount",
+  "description": "You summon a Large magical creature to carry the target. The mount is a minion under the target's control. Its Speed is 40 feet, and it can bear the target along with its belongings, but no other rider. It shares the target's AC and saves, and it is destroyed, ending the spell, if it takes more than 10 damage at once.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The mount gains the ability to walk on water, but it needs to finish each turn on solid ground or it sinks."
+    },
+    {
+      "step": "4",
+      "description": "The mount's Speed becomes 60 feet, and it can walk on water."
+    },
+    {
+      "step": "5",
+      "description": "The mount's Speed is 60 feet, it can walk on water, and it has a fly Speed of 60 feet as well, but it has to finish each turn on a surface or it falls."
+    },
+    {
+      "step": "6",
+      "description": "The mount has a Speed of 80 feet and a fly Speed of 80 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

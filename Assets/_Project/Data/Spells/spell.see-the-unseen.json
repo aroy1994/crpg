@@ -1,0 +1,30 @@
+{
+  "id": "spell.see-the-unseen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "See the Unseen",
+  "description": "Your eyes cut through illusion and reveal hidden things. Invisible creatures become visible to you, though blurred, so they are concealed and hard to identify. You also perceive incorporeal creatures such as ghosts, even when they are inside an object, as long as you are within 10 feet of the object's surface; they appear as blurry shapes seen through it. You also pick up subtle hints that give you a +2 status bonus to checks to disbelieve illusions.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.revelation"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The duration is 8 hours."
+    }
+  ],
+  "needsEngineSupport": true
+}

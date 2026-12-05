@@ -1,0 +1,32 @@
+{
+  "id": "spell.pummeling-rubble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pummeling Rubble",
+  "description": "A burst of heavy stones shoots out in front of you, dealing 2d4 bludgeoning damage to every creature in the cone, who each make a Reflex save. Critical success: No effect on the creature. Success: Half damage. Failure: Full damage, and the creature is shoved 5 feet back from you. Critical failure: Double damage, and the creature is shoved 10 feet back from you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Damage rises by 2d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

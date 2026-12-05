@@ -1,0 +1,35 @@
+{
+  "id": "spell.noise-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Noise Blast",
+  "description": "A deafening racket bursts outward and deals 2d10 sonic damage. Each creature in the area makes a Fortitude save. Critical success: no effect on the creature. Success: it takes half damage. Failure: it takes full damage and also becomes deafened for 1 round. Critical failure: it takes double damage, is deafened for 1 minute, and is stunned 1.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sonic"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage goes up by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

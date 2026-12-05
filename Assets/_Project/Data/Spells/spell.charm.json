@@ -1,0 +1,41 @@
+{
+  "id": "spell.charm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charm",
+  "description": "To the target, your voice sounds sweet and you seem wreathed in a pleasant glow. The target makes a Will save. If you or your allies recently threatened the target or treated it with hostility, it gets +4 circumstance on the save. You can Dismiss the spell, and it ends if you take hostile actions against the target. When it ends, the target doesn't necessarily know it was charmed, unless its friendship toward you or the things you talked it into clash with what it expects, so you may be able to keep the friendship going by ordinary means. Critical success: Nothing happens to the target, and it is aware that you attempted a charm. Success: The target is unaffected and takes your spell for something harmless, though identifying the spell reveals the truth. Failure: The target's attitude toward you becomes friendly (or helpful, if it was already friendly), and hostile actions against you are barred to it. Critical failure: The target's attitude becomes helpful, and hostile actions against you are barred to it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.subtle"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The charm lasts until you next make your daily preparations."
+    },
+    {
+      "step": "8",
+      "description": "Up to 10 creatures can be targeted, and the charm lasts until you next make your daily preparations."
+    }
+  ],
+  "needsEngineSupport": true
+}

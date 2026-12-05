@@ -1,0 +1,41 @@
+{
+  "id": "spell.mystic-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mystic Armor",
+  "description": "You surround yourself with a shimmering ward of magic. You gain a +1 item bonus to AC, and your Dexterity modifier can add at most +5 to it. While under this spell, your AC is calculated using your unarmored proficiency.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You also gain a +1 item bonus to saving throws."
+    },
+    {
+      "step": "6",
+      "description": "The item bonus to AC becomes +2, and you gain a +1 item bonus to saving throws."
+    },
+    {
+      "step": "8",
+      "description": "The item bonus to AC becomes +2, and you gain a +2 item bonus to saving throws."
+    },
+    {
+      "step": "10",
+      "description": "The item bonus to AC becomes +3, and you gain a +3 item bonus to saving throws."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "spell.deja-vu",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Déjà Vu",
+  "description": "You trap the target's thoughts in a loop so it must replay a moment of its own actions. The target attempts a Will save. On a failure, whatever actions it takes on its next turn, it must perform them once more on the turn after, keeping the order and details as similar as it can. For instance, if it attacked, it must attack the same creature again if able, and if it moved, it must travel the same distance in the same direction if able. When repeating an action is impossible (the spell it would cast is used up, or the creature it would target has died), it may choose what to do instead but is stupefied 1 until the end of that turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "2 rounds",
+  "durationSeconds": 12,
+  "needsEngineSupport": true
+}

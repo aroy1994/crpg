@@ -1,0 +1,37 @@
+{
+  "id": "spell.runic-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runic Weapon",
+  "description": "Temporary runes etch themselves along the weapon, which shines with magic. It counts as a +1 striking weapon: it gets a +1 item bonus to attack rolls and rolls two weapon damage dice.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 weapon that is unattended or wielded by a willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The weapon becomes +2 greater striking."
+    },
+    {
+      "step": "9",
+      "description": "The weapon becomes +3 major striking."
+    }
+  ],
+  "needsEngineSupport": true
+}

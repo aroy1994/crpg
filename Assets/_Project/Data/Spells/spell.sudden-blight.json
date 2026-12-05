@@ -1,0 +1,34 @@
+{
+  "id": "spell.sudden-blight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sudden Blight",
+  "description": "You speed up decay across the area. Each living creature in it takes 2d10 void damage (basic Fortitude save), and a creature suffering from a disease takes a -2 circumstance penalty on the save. You can also have the blight rot every Small and Tiny plant that isn't a creature in the area, clearing away nonmagical undergrowth and the difficult terrain, cover, and concealment it causes. Sudden blight first tries to counteract any magic affecting the plants before withering them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

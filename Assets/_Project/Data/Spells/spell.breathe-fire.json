@@ -1,0 +1,32 @@
+{
+  "id": "spell.breathe-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breathe Fire",
+  "description": "A rush of flame pours from your mouth. Creatures in the area take 2d6 fire damage, with a basic Reflex save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "spell.invisible-item",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invisible Item",
+  "description": "You turn the object invisible, so that all creatures treat it as undetected, though a creature that succeeds at finding it can make it hidden to them instead. If the item is used in a hostile action, the spell ends once that action is done. An invisible weapon usually gives no attack advantage, though an invisible thrown weapon or ammunition can be used without necessarily revealing where the attacker is hiding, unless the weapon comes back to the attacker.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 object",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The effect holds until you next make daily preparations."
+    },
+    {
+      "step": "7",
+      "description": "The duration is unlimited."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spell.deafness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deafness",
+  "description": "You strip away the target's hearing. After its Fortitude save, the target can't be affected by the spell again for 1 minute. Critical success: Nothing happens. Success: Deafened for 1 round. Failure: Deafened for 10 minutes. Critical failure: Deafened permanently.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

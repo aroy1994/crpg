@@ -1,0 +1,36 @@
+{
+  "id": "spell.fear",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fear",
+  "description": "Dread floods into the target's mind, and the target rolls a Will save. Critical success: no effect on the target. Success: frightened 1. Failure: frightened 2. Critical failure: frightened 3, and it flees for 1 round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "You may choose as many as five creatures as targets."
+    }
+  ],
+  "needsEngineSupport": true
+}

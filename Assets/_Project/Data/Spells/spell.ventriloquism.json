@@ -1,0 +1,32 @@
+{
+  "id": "spell.ventriloquism",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ventriloquism",
+  "description": "Whenever you speak or make another sound with your voice, you can throw it so it seems to come from any spot within 60 feet, and you can shift that spot freely as you vocalize. Whoever hears the sound may try to disbelieve the illusion.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The duration becomes 1 hour, and you can also alter the pitch, timbre, and other qualities of your voice. A creature must actively make a Perception check or spend actions interacting with the sound before it can try to disbelieve."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "spell.infuse-vitality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infuse Vitality",
+  "description": "You charge attacks with vital energy. You can affect as many targets as the number of actions you spent casting. Each target's unarmed attacks and weapon Strikes deal an extra 1d4 vitality damage, which in practice matters mostly against undead. A caster with the holy trait may pass that trait to the spell and to the Strikes it empowers.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 to 3 willing creatures",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The extra damage becomes 2d4."
+    },
+    {
+      "step": "5",
+      "description": "The extra damage becomes 3d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

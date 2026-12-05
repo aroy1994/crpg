@@ -1,0 +1,21 @@
+{
+  "id": "spell.augury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Augury",
+  "description": "You catch a hazy glimpse of what lies ahead. While casting, you ask about the outcome of a specific plan of action. The spell looks up to 30 minutes ahead, and the GM gives a best guess from these: good, bad, mixed (a blend of good and bad), or nothing (no notably good or bad result). The GM secretly rolls a DC 6 flat check, and on a failure the answer is always \"nothing,\" so you can never tell whether a \"nothing\" is accurate. If someone casts augury again on the same topic as the first casting, the GM reuses the first secret roll. If circumstances have changed, a different result is still possible.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.prediction"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "needsEngineSupport": true
+}

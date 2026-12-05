@@ -1,0 +1,32 @@
+{
+  "id": "spell.invisibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invisibility",
+  "description": "Illusions bend light around the target so it can't be seen. Creatures can't see it at all (it is undetected to them), though they can try to find it, which makes it hidden to them instead. If the target takes a hostile action, the spell ends once that action is finished.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The spell lasts 1 minute, and it does not end when the target takes a hostile action."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.humanoid-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Humanoid Form",
+  "description": "You change into the likeness of a humanoid of Small or Medium size (such as an orc, human, halfling, goblin, elf or dwarf). While transformed you gain the humanoid trait on top of your own, plus any trait tied to that kind of creature (goblin or human, for instance). If you become smaller, your reach shrinks to match, usually to 5 feet. Your statistics stay exactly the same, and you gain none of the special abilities of the form you copy. Your gear resizes to fit if needed, and returns to normal size if it leaves your person. You get a +4 status bonus to Deception checks to pass as an ordinary member of the chosen ancestry, and your level counts toward them even when you're untrained. You can't look like a particular individual; to Impersonate one, you still need to make a disguise, though the GM ignores the ancestry difference when setting the Deception DC. You can Dismiss the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "If the form you choose has darkvision or low-light vision, you gain it."
+    },
+    {
+      "step": "5",
+      "description": "You can appear as a Large humanoid. If that makes you larger, you also gain the effects of the enlarge spell."
+    }
+  ],
+  "needsEngineSupport": true
+}

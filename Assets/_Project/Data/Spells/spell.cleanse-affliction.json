@@ -1,0 +1,35 @@
+{
+  "id": "spell.cleanse-affliction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cleanse Affliction",
+  "description": "Soft healing magic rolls back the grip of poisons and more complicated ailments. Select one affliction plaguing the target (a curse, disease, or poison, for example). If it has progressed beyond stage one, lower its stage by one. A given case of an affliction can be reduced this way only once, until that case is fully cured. Higher-rank versions of the spell also attempt to counteract the affliction on each casting, even though the stage reduction can't repeat.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "When the affliction is a disease or poison, you also try to counteract it."
+    },
+    {
+      "step": "4",
+      "description": "When the affliction is a curse, disease, or poison, you also try to counteract it."
+    }
+  ],
+  "needsEngineSupport": true
+}

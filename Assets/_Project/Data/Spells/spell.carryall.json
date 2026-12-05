@@ -1,0 +1,29 @@
+{
+  "id": "spell.carryall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Carryall",
+  "description": "A small disc of magical force, invisible or faintly ghostly, appears next to you to haul your cargo. It is 2 feet across, floats just above the ground, and trails 5 feet behind you. It can hold objects totaling up to 5 Bulk, as long as they fit on it, and anything on it drops when the spell ends. By Sustaining the spell, you can move the disc up to 30 feet along the ground, make it stay put, or call it back to follow you again. It ends early if something tries to ride it, if its load is too heavy, if anyone attempts to raise it higher above the ground, or if you wander over 60 feet away.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The disc can carry 10 Bulk, creatures can ride on it, and it can hover in midair rather than only near the ground."
+    }
+  ],
+  "needsEngineSupport": true
+}

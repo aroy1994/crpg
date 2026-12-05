@@ -1,0 +1,35 @@
+{
+  "id": "spell.embed-message",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embed Message",
+  "description": "You set a trigger and a message of up to 25 words. When the trigger happens within 30 feet of the target, illusory writing of your message swirls around the target while a voice without a body speaks it. You choose a language you know for both the writing and the voice, and what the voice sounds like. When the message finishes, the spell ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 object or willing creature",
+  "duration": "unlimited",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You can add a simple sensory element to stress the message, such as a smell, a visual effect, or a physical sensation. It is clearly illusory, part of the message, and lasts only while the message plays."
+    },
+    {
+      "step": "6",
+      "description": "As the 4th-rank version, and you also choose how many times the message repeats before the spell ends, with no upper limit."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.phantom-pain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phantom Pain",
+  "description": "The target is gripped by false pain and takes 2d4 mental damage plus 1d4 persistent mental damage, based on a Will save. Critical success: The target is unaffected. Success: The spell ends at once; the target suffers the initial damage only, with no persistent damage. Failure: The target takes the full initial and persistent damage and is sickened 1. Once the target gets over the sickened condition, the persistent damage stops and the spell is over. Critical failure: As failure, but the target is sickened 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.nonlethal"
+  ],
+  "rank": 1,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Initial damage rises by 2d4 and persistent damage by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

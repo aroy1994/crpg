@@ -1,0 +1,28 @@
+{
+  "id": "spell.laughing-fit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Laughing Fit",
+  "description": "Helpless laughter grips the target, which makes a Will save. Critical success: no effect on the target. Success: the target is unable to use reactions. Failure: slowed 1, and unable to use reactions. Critical failure: the target is knocked prone and loses all actions and reactions for 1 round, then takes the failure effects.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 living creature",
+  "defense": "will",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

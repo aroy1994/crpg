@@ -1,0 +1,36 @@
+{
+  "id": "spell.alarm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alarm",
+  "description": "You ward an area so that you are warned when uninvited creatures step in. Choose a password when you cast it. Any corporeal creature of Small size or larger that enters the area without saying the password sets off the ward. You choose the form of the warning: a mental alert (the spell gains the mental trait) or a ringing like a hand bell (the spell gains the auditory trait). Either form wakes you automatically. The bell also gives every creature in the area a chance to wake, by rolling Perception against DC 15. Creatures aware of the ward who move in must beat the spell's DC with a Stealth check, or they set it off.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "You can also name which kinds of creatures set off the ward (for example, only undead, or anyone who isn't wearing the Church's badge), and other creatures pass without triggering it."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spell.mindlink",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mindlink",
+  "description": "You join your mind to the target's and instantly pass it as much information as could otherwise be shared over 10 minutes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "needsEngineSupport": true
+}

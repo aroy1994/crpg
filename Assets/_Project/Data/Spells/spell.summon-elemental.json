@@ -1,0 +1,60 @@
+{
+  "id": "spell.summon-elemental",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Elemental",
+  "description": "You call a creature with the elemental trait, of level 1 or lower, to fight on your side.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The creature is level 2."
+    },
+    {
+      "step": "4",
+      "description": "The creature is level 3."
+    },
+    {
+      "step": "5",
+      "description": "The creature is level 5."
+    },
+    {
+      "step": "6",
+      "description": "The creature is level 7."
+    },
+    {
+      "step": "7",
+      "description": "The creature is level 9."
+    },
+    {
+      "step": "8",
+      "description": "The creature is level 11."
+    },
+    {
+      "step": "9",
+      "description": "The creature is level 13."
+    },
+    {
+      "step": "10",
+      "description": "The creature is level 15."
+    }
+  ],
+  "needsEngineSupport": true
+}

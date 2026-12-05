@@ -1,0 +1,35 @@
+{
+  "id": "spell.dismantle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dismantle",
+  "description": "You touch an object and it instantly comes apart into its separate pieces. The spell fails on an object with no separate parts (a statue carved from a single block of stone, say), and casting it on something hazardous, such as a snare or trap, will normally set that off. The object becomes broken, and its pieces fit beneath normal clothing and armor. Dismiss the spell whenever you like. When it ends, the object puts itself back together, appearing in your free hand or hands, or otherwise on the ground in front of you. It is no longer broken, and its Hit Points return to what they were when you cast the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 non-magical object in your possession of 1 Bulk or less",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The duration becomes 10 minutes."
+    },
+    {
+      "step": "6",
+      "description": "The duration lasts until your next daily preparations."
+    }
+  ],
+  "needsEngineSupport": true
+}

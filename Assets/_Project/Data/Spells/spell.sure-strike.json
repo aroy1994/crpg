@@ -1,0 +1,21 @@
+{
+  "id": "spell.sure-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sure Strike",
+  "description": "Your next attack roll made before your turn ends is rolled twice, and you keep the higher result. That attack also ignores circumstance penalties to the roll and any flat check required because the target is concealed or hidden. Afterward, you are immune to sure strike for 10 minutes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fortune"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "duration": "until the end of your turn",
+  "needsEngineSupport": true
+}

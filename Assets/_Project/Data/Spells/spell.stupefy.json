@@ -1,0 +1,26 @@
+{
+  "id": "spell.stupefy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stupefy",
+  "description": "You fog the target's mind, with the result set by its Will save. Critical success: No effect on the target. Success: Stupefied 1 until the start of your next turn. Failure: Stupefied 2 for 1 minute. Critical failure: Stupefied 3 for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

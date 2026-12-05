@@ -1,0 +1,27 @@
+{
+  "id": "spell.gust-of-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gust of Wind",
+  "description": "A fierce wind blasts from your palm, sweeping from where you stand to the far end of the line. It snuffs out small non-magical flames, scatters fog and mist, tosses around objects of light Bulk or less, and shoves heavier objects. Creatures of Large size or smaller in the area make a Fortitude save, and so does any such creature that moves into the gust later, upon entering. Critical success: no effect on the creature. Success: the creature cannot move against the wind. Failure: it is knocked prone; if it was flying, it suffers the critical failure result instead. Critical failure: the creature is blown 30 feet downwind, knocked prone and takes 2d6 bludgeoning damage.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 60
+  },
+  "defense": "fortitude",
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.force-barrage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Force Barrage",
+  "description": "You launch a hardened sliver of magic at a creature you can see. It never misses and deals 1d4+1 force damage. Each extra action you spend on casting adds one more sliver, up to three slivers when you use 3 actions. Pick the target of each sliver separately. When several slivers strike one target, add their damage together before you apply any bonuses, penalties, resistances, weaknesses and similar adjustments.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each action you spend launches one additional sliver."
+    }
+  ],
+  "needsEngineSupport": true
+}

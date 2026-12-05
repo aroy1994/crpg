@@ -1,0 +1,32 @@
+{
+  "id": "spell.detect-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Detect Poison",
+  "description": "You sense if a creature is poisonous or venomous, or whether an object is a poison or has been tainted by one. You can't tell if the target is poisonous in more than one way, and you don't learn which poison types are involved. Some substances, such as lead and alcohol, count as poisons and so hide other poisons.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 object or creature",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "You learn how many poisons are present and what types they are."
+    }
+  ],
+  "needsEngineSupport": true
+}

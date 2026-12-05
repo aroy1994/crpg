@@ -1,0 +1,27 @@
+{
+  "id": "spell.ill-omen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ill Omen",
+  "description": "Bad luck settles on the target and ruins its footing, and it makes a Will save. Success: no effect on the target. Failure: on its first attack roll or skill check during the duration, the target rolls twice and takes the lower result. Critical failure: that applies to every attack roll and skill check it makes during the duration.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.misfortune"
+  ],
+  "rank": 1,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true
+}

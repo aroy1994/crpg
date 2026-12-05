@@ -1,0 +1,29 @@
+{
+  "id": "spell.bane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bane",
+  "description": "You plant doubt in the minds of your foes. Enemies inside the emanation make a Will save, and those who fail take a -1 status penalty to attack rolls for as long as they stay inside. On later turns you can Sustain the spell, once per round, to widen the emanation by 10 feet; enemies newly inside it, who were not yet affected, must make a Will save. Bane can counteract bless.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

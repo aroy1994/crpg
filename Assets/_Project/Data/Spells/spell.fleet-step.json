@@ -1,0 +1,22 @@
+{
+  "id": "spell.fleet-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fleet Step",
+  "description": "Your Speed rises by a +30-foot status bonus for the whole duration.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

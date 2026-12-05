@@ -1,0 +1,33 @@
+{
+  "id": "spell.water-walk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Water Walk",
+  "description": "The target can walk across the top of water or any other liquid without sinking. It can choose to go under the surface, but then it must Swim as normal. The spell does not let it breathe underwater.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The range becomes 30 feet, the duration becomes 1 hour, and as many as 10 creatures can be affected."
+    }
+  ],
+  "needsEngineSupport": true
+}

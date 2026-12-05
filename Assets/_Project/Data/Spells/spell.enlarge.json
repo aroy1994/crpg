@@ -1,0 +1,36 @@
+{
+  "id": "spell.enlarge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enlarge",
+  "description": "Empowered by magic, the target grows to Large size. Its gear grows along with it, but shrinks back to normal if taken off it. The creature becomes clumsy 1, its reach grows by 5 feet (10 feet if it began Tiny), and it gets a +2 status bonus to damage rolls with melee Strikes. The spell does nothing to a creature that is already Large or bigger.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The creature grows to Huge instead. The melee damage status bonus is +4, and its reach grows by 10 feet (15 feet if it began Tiny). The spell does nothing to a creature that is already Huge or bigger."
+    },
+    {
+      "step": "6",
+      "description": "Pick the 2nd-rank or the 4th-rank version and apply it to up to 10 willing creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

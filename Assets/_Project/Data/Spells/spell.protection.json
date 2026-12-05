@@ -1,0 +1,31 @@
+{
+  "id": "spell.protection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Protection",
+  "description": "A protective ward settles over the target, who gets a +1 status bonus to Armor Class and to all saving throws.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "You can extend the bonuses to every ally within a 10-foot emanation around the target."
+    }
+  ],
+  "needsEngineSupport": true
+}

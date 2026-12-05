@@ -1,0 +1,22 @@
+{
+  "id": "spell.imprint-message",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Imprint Message",
+  "description": "You send psychic vibrations into an object, leaving a brief message or a feeling of your choosing on it. Anyone who uses object reading on the object senses this imprint, and it takes the place of any emotional events the item witnessed. If the object lies in an area affected by retrocognition, the imprints show up as major events on the timeline without disturbing any other visions. If someone targets the object with read aura of a spell rank higher than imprint message, the caster discovers the object has been magically altered. Whenever you cast this spell, imprints from your earlier castings on that object fade away.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 object",
+  "needsEngineSupport": true
+}

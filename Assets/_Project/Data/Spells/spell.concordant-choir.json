@@ -1,0 +1,32 @@
+{
+  "id": "spell.concordant-choir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Concordant Choir",
+  "description": "You release a harmful burst of resonating sound, either aimed at one foe or spread to hit many. How many actions you spend determines the targets, range, area, and other details. 1 action: deals 1d4 sonic damage to a single enemy (basic Fortitude save). 2 actions (manipulate): deals 2d4 sonic damage to every creature in a 10-foot burst (basic Fortitude save). 3 actions (manipulate): deals 2d4 sonic damage to every creature in a 30-foot emanation (basic Fortitude save).",
+  "traits": [
+    "trait.concentrate",
+    "trait.sonic"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "varies",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 1d4 for the 1-action version and by 2d4 for the 2-action and 3-action versions."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spell.paranoia",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paranoia",
+  "description": "You make the target see every other creature as a deadly danger. Gripped by intense paranoia toward everyone nearby, it makes a Will save. Critical success: no effect on the target. Success: the target believes everyone it sees could be a threat. It becomes unfriendly toward every creature it wasn't already hostile to, including former allies, It regards nobody as an ally. This effect ends after 1 round. Failure: the same effect, lasting 1 minute instead. Critical failure: as failure, except that the target takes everyone it sees to be a mortal enemy. It turns its reactions and free actions on everyone, even former allies, as the GM decides. Otherwise it acts as sensibly as usual and likely goes after those actively attacking or obstructing it before those who ignore it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can target up to 5 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

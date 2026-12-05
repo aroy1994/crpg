@@ -1,0 +1,25 @@
+{
+  "id": "spell.sanctuary",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sanctuary",
+  "description": "Protective energy surrounds the target and discourages attackers. Any creature that tries to attack the target must make a Will save each time it does so. The spell ends if the target takes a hostile action. Critical success: Sanctuary ends. Success: The creature may go ahead with the attack, and with further attacks on the target this turn. Failure: The creature cannot attack the target, loses that action, and is barred from attacking the target again until the turn is over. Critical failure: The creature loses the action and cannot attack the target for the rest of the spell's duration.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

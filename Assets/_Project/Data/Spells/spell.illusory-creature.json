@@ -1,0 +1,34 @@
+{
+  "id": "spell.illusory-creature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illusory Creature",
+  "description": "You create the illusion of a creature of Large size or smaller, complete with fitting sounds and smells, and it feels real when touched. The spell ends if the distance between you and the image exceeds 500 feet. The image is unable to talk by itself, but you can spend actions to voice it, with the spell masking your voice to suit. The GM may call for a Deception or Performance check to copy the creature, especially when you imitate a specific person in front of someone who knows them. In combat the illusion gets 2 actions each turn, spent whenever you Sustain the spell. Its attack rolls use your spell attack modifier, its AC is your spell DC, and its saving throw modifiers are your spell DC - 10. It is solid enough to flank creatures. Any hit on the image, or a failed save by it, ends the spell. The illusion hurts only by convincing targets that its attacks are real; it cannot otherwise affect the physical world. When its Strike hits, the target takes 3d4 mental damage, and its Strikes are nonlethal too. Should the damage not fit the image (an illusory Large dragon dealing just 5 damage, say), the GM may let the target make an immediate Perception check to see through it. Resistances and weaknesses apply when the target believes they do, as the GM judges; a creature resistant to bludgeoning damage, struck by an illusory warhammer, would take less mental damage. Illusory damage does not turn off regeneration or trigger effects that need a specific damage type. The GM tracks the illusory damage dealt. Touching the image, or using Seek to study it, lets a creature attempt to disbelieve. A creature that disbelieves recovers from half of the damage the illusion dealt to it and takes no more from it.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.olfactory",
+    "trait.visual"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "duration": "sustained",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The image's Strikes deal 1d4 more damage, and the largest creature size you can create goes up by one, to a maximum of Gargantuan."
+    }
+  ],
+  "needsEngineSupport": true
+}

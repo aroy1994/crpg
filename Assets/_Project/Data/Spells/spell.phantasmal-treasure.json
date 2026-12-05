@@ -1,0 +1,28 @@
+{
+  "id": "spell.phantasmal-treasure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phantasmal Treasure",
+  "description": "An illusory image of the thing the target treasures most appears at a spot you pick within range. Only the target sees it, though you perceive a vague outline, whether it is a heap of valuables, a holy figure, or a beloved friend or hero. The result of the target's Will save decides its reaction. Critical success: The illusion has no hold on the target. Success: The target becomes fascinated with the treasure, lasting only through the end of its turn. The target may also attempt to disbelieve the illusion by touching the treasure, Seeking to study it, or talking to it if the image seems to be a person or similar. If it disbelieves, the spell ends. Failure: As success, but the fascination lasts 1 minute. Critical failure: As success, but it lasts 1 minute and the target is so drawn to the treasure that until the spell ends, each of its actions must be spent on it, such as moving toward it if it isn't adjacent or Interacting with it if it is. If the illusion looks like a person or similar, the target can Interact to talk with it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 living creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

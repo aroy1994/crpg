@@ -1,0 +1,41 @@
+{
+  "id": "spell.illusory-disguise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illusory Disguise",
+  "description": "You wrap the target in an illusion so that it looks like a different creature with the same body shape, similar height (within 6 inches) and similar weight (within 50 pounds). This usually hides who the target is, but it can't pass for a particular individual. Appearance and voice change, but mannerisms do not. You can alter how its clothes and worn items look, such as turning armor into a dress. Held items are not affected, and a worn item taken off the creature returns to its real look. Casting it counts as setting up a disguise when you use Deception to Impersonate someone. It ignores circumstance penalties for posing as a dissimilar creature, grants a +4 status bonus to Deception checks meant to stop others seeing past the disguise, and the target adds its level to those checks even if untrained. You can Dismiss the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The target can look like any creature of the same size, including a specific individual. You must have seen that individual to copy their appearance and heard them to copy their voice."
+    },
+    {
+      "step": "4",
+      "description": "Up to 10 willing creatures can be targeted, each given its own disguise, though none can pose as a specific individual. Disguises can be Dismissed one at a time or all at once."
+    },
+    {
+      "step": "7",
+      "description": "As the 4th-rank version, but the disguises can imitate specific individuals. You must have seen each individual to copy their appearance and heard them to copy their voice."
+    }
+  ],
+  "needsEngineSupport": true
+}

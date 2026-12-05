@@ -1,0 +1,27 @@
+{
+  "id": "spell.everlight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Everlight",
+  "description": "The gemstone you touch begins to shine, shining bright light of a color you choose across a 20-foot radius, with dim light for the next 20 feet past that. If the gemstone is broken, the spell ends right away.",
+  "traits": [
+    "trait.concentrate",
+    "trait.light",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "a gemstone worth 6 gp or more",
+  "duration": "unlimited",
+  "needsEngineSupport": true
+}

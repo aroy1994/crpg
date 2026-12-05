@@ -1,0 +1,34 @@
+{
+  "id": "spell.noxious-vapors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Noxious Vapors",
+  "description": "You belch out a cloud of poisonous smoke that hides you from view. Each creature in the area except you takes 1d6 poison damage when you cast the spell (basic Fortitude save), and a creature that critically fails the save is also sickened 1. All creatures in the area are concealed, and creatures outside the smoke are concealed to creatures inside it. A strong wind can scatter the smoke.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.poison"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 10
+  },
+  "defense": "basic fortitude",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "spell.blur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blur",
+  "description": "The target's outline wobbles and smears, making it concealed. Since its position stays obvious, it can't rely on this concealment to Hide or Sneak.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "spell.floating-flame",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Floating Flame",
+  "description": "You conjure a flame that needs no fuel and obeys your will. When it appears, it deals 3d6 fire damage to every creature in its square, with a basic Reflex save. Each time you Sustain the spell, you may lift the flame up to 10 feet through the air. Every creature whose space the flame passed through during that move takes damage, using the same damage and save; roll the damage once per Sustain. No creature can be hurt by the flame more than once in a single round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "1 5-foot square"
+  },
+  "defense": "reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The fire damage goes up by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

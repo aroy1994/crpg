@@ -1,0 +1,26 @@
+{
+  "id": "spell.air-bubble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Air Bubble",
+  "description": "A pocket of fresh air forms around the target's head so it can breathe as normal. It lasts only until the target is back somewhere it could breathe without help.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A creature within range moves into a place where it is unable to breathe.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "the triggering creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "spell.animal-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Form",
+  "description": "You draw on primal power to turn yourself into a Medium animal built for battle. When you cast it, pick one of the forms below. You may choose a specific species fitting that form (a lion or snow leopard for cat, say), but that doesn't change Size or statistics. You gain the animal trait while transformed, and you can Dismiss the spell. In every form you get AC of 16 + your level and 5 temporary Hit Points, you ignore your armor's check penalty and any armor Speed reduction, and you have low-light vision and imprecise scent with a 30-foot range. You also get one or more unarmed melee attacks tied to the form and you can't Strike with anything else. You are trained in them, with an attack modifier of +9 and a damage bonus of +1. They use Strength (for enfeebled, for example), and you can use your own unarmed attack bonus if it is higher. You also have an Athletics modifier of +9 unless yours is better. Forms from Player Core: Ape has Speed 25 feet, climb 20 feet, and a fist for 2d6 bludgeoning. Bear has Speed 30 feet, jaws for 2d8 piercing, and an agile claw for 1d8 slashing. Bull has Speed 30 feet and a horn for 2d8 piercing. Canine has Speed 40 feet and jaws for 2d8 piercing. Cat has Speed 40 feet, jaws for 2d6 piercing, and an agile claw for 1d10 slashing. Deer has Speed 50 feet and antlers for 2d6 piercing. Frog has Speed 25 feet, swim 25 feet, jaws for 2d6 bludgeoning, and a tongue with 15-foot reach for 2d4 bludgeoning. Shark has swim 35 feet and jaws for 2d8 piercing, and breathes water but not air. Snake moves at 20 feet on land and can also climb and swim at 20 feet, with fangs for 2d4 piercing plus 1d6 poison. Forms from Howl of the Wild: Crab has Speed 25 feet, swim 15 feet, a big claw for 2d8 piercing, an agile little claw for 2d4 piercing, and breathes both water and air. Crocodile has Speed 25 feet, swim 30 feet, jaws for 2d8 piercing, an agile tail for 1d8 bludgeoning, and you can hold your breath for the whole transformation. Orca has swim 35 feet and jaws for 2d8 piercing, and you can hold your breath for the whole transformation. Seal has Speed 20 feet, swim 30 feet, jaws with the grapple trait for 2d6 piercing, and you can hold your breath for the whole transformation.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 2,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "Replace the base numbers: you get Athletics +14, an attack modifier of +14, a damage bonus of +5, 10 temporary HP, and AC 17 + your level."
+    },
+    {
+      "step": "4",
+      "description": "Your form is Large and its attacks have 10-foot reach. Replace the base numbers: you get Athletics +16, an attack modifier of +16, a damage bonus of +9, 15 temporary HP, and AC 18 + your level."
+    },
+    {
+      "step": "5",
+      "description": "Your form is Huge and its attacks have 15-foot reach. Replace the base numbers: you get Athletics +20, an attack modifier of +18, a damage bonus of +7 with your damage dice doubled in number, 20 temporary HP, and AC 18 + your level."
+    }
+  ],
+  "needsEngineSupport": true
+}

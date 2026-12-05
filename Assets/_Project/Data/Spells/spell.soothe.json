@@ -1,0 +1,33 @@
+{
+  "id": "spell.soothe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothe",
+  "description": "You calm the target's thoughts, shoring up its mental defenses and mending its wounds. When you cast the spell, the target regains 1d10+4 Hit Points, and for the duration it has a +2 status bonus to saves against mental effects.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Healing rises by 1d10+4."
+    }
+  ],
+  "needsEngineSupport": true
+}

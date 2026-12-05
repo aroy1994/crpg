@@ -1,0 +1,36 @@
+{
+  "id": "spell.sleep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleep",
+  "description": "Creatures in the burst grow drowsy and may drop off to sleep. One that falls unconscious from this spell does not fall prone or drop what it holds. Being unconscious from sleep does not stop a creature from waking when it succeeds at a Perception check, which limits the spell's use in a fight. Each creature makes a Will save. Critical success: No effect on the creature. Success: A -1 status penalty to Perception checks for 1 round. Failure: It falls unconscious, and wakes by itself if still unconscious after 1 minute. Critical failure: It falls unconscious, and wakes by itself if still unconscious after 1 hour.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.sleep"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 5
+  },
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "On a failure the creatures are unconscious for 1 round, and on a critical failure for 1 minute. They fall prone, drop what they are holding, and cannot attempt Perception checks to wake. When the time is up, they are asleep in the ordinary way instead of waking automatically."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.web",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Web",
+  "description": "You weave a sticky web across the area that hampers movement. Web-filled squares are difficult terrain. Whenever a creature in the web begins a move action, or moves into the web during one, it must attempt an Athletics check or a Reflex save against your spell DC, or else suffer a circumstance penalty to its Speeds or become immobilized. A creature that leaves the web stops taking the Speed penalty from it. Dealing at least 5 slashing damage or 1 fire damage with one attack or effect clears a square of web. A square has AC 5 and automatically fails saving throws. Critical success: The creature is unaffected and is excused from any further Athletics checks or saves against the web for the rest of the turn. If it used an Athletics check, each square it leaves during the move is cleared. Success: The creature is not hindered during that action. If it used an Athletics check, each square it moves out of is cleared of web. Failure: Its Speeds suffer a -10-foot circumstance penalty until the start of its next turn. Critical failure: It is immobilized until the start of its next turn, after which its Speeds suffer a -10-foot circumstance penalty for 1 round. To end the immobilized condition, it can try to Escape.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The area becomes a 20-foot burst and the range becomes 60 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

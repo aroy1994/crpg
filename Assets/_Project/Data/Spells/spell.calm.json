@@ -1,0 +1,33 @@
+{
+  "id": "spell.calm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Calm",
+  "description": "You press a soothing calm onto creatures in the area, pushing them toward peace. Each creature makes a Will save. Critical success: The creature is unaffected. Success: The creature takes a -1 status penalty to attack rolls. Failure: Emotion effects acting on the creature are suppressed, and it can't take hostile actions. If any other creature acts with hostility toward it, calm stops affecting it. Critical failure: As failure, but being treated with hostility doesn't end the effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

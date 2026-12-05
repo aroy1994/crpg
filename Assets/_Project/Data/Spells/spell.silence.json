@@ -1,0 +1,32 @@
+{
+  "id": "spell.silence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silence",
+  "description": "The target becomes completely quiet, so creatures cannot notice it by hearing alone. It cannot use sonic attacks or auditory actions. It also cannot cast spells, since casting needs spoken words, except for subtle spells.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "Instead, the spell fills a 10-foot emanation centered on the touched creature, within which all sound is silenced, including sound passing through. Creatures inside the aura are affected as the target would be. Depending on where the aura is, creatures outside might notice that sound is missing, such as when it cuts off the noise of a crowd."
+    }
+  ],
+  "needsEngineSupport": true
+}

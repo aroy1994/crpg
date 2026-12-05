@@ -1,0 +1,35 @@
+{
+  "id": "spell.leaden-steps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leaden Steps",
+  "description": "You turn a foe's feet partway into clumsy slabs of metal that slow it down. The target attempts a Fortitude save. Critical success: The target is spared. Success: The target is encumbered, with weakness 2 to electricity, until the end of your next turn, and you are unable to Sustain the spell. Failure: The target is encumbered, and its weakness to electricity is 2. Critical failure: The target is encumbered, and its weakness to electricity is 3.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.metal",
+    "trait.morph"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the weakness by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

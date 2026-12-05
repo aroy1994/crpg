@@ -1,0 +1,37 @@
+{
+  "id": "spell.water-breathing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Water Breathing",
+  "description": "The targets are able to breathe while underwater.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "up to 5 creatures",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The duration becomes 8 hours."
+    },
+    {
+      "step": "4",
+      "description": "The duration lasts until your next daily preparations."
+    }
+  ],
+  "needsEngineSupport": true
+}

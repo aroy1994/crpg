@@ -1,0 +1,25 @@
+{
+  "id": "spell.shape-wood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shape Wood",
+  "description": "You mold an unworked piece of wood into a simple form of your choice. The magic is too coarse for elaborate designs, so you cannot make intricate parts, fine detail or moving pieces. It also cannot be used to raise the value of the wooden item you make.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "an unworked piece of wood up to 20 cubic feet in volume",
+  "needsEngineSupport": true
+}

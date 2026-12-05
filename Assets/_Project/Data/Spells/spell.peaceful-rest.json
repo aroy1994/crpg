@@ -1,0 +1,32 @@
+{
+  "id": "spell.peaceful-rest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peaceful Rest",
+  "description": "The touched corpse is preserved: it cannot rot away and cannot rise as an undead creature. Ordinary vermin such as maggots will not feed on it either. If another spell only works on a body that died within a set time limit (raise dead, for example), the time this spell is active is not counted toward that limit.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 corpse",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The effect never expires, but casting takes three actions instead of two and costs embalming fluid worth 6 gp."
+    }
+  ],
+  "needsEngineSupport": true
+}

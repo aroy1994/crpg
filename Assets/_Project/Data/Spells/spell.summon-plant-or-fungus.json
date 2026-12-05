@@ -1,0 +1,63 @@
+{
+  "id": "spell.summon-plant-or-fungus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Plant or Fungus",
+  "description": "You call a creature with the plant or fungus trait, of level -1, to fight on your side.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 1,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The creature is level 1."
+    },
+    {
+      "step": "3",
+      "description": "The creature is level 2."
+    },
+    {
+      "step": "4",
+      "description": "The creature is level 3."
+    },
+    {
+      "step": "5",
+      "description": "The creature is level 5."
+    },
+    {
+      "step": "6",
+      "description": "The creature is level 7."
+    },
+    {
+      "step": "7",
+      "description": "The creature is level 9."
+    },
+    {
+      "step": "8",
+      "description": "The creature is level 11."
+    },
+    {
+      "step": "9",
+      "description": "The creature is level 13."
+    },
+    {
+      "step": "10",
+      "description": "The creature is level 15."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "spell.disguise-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disguise Magic",
+  "description": "You change the way the magical aura of an item or spell shows up to effects like detect magic. You can conceal the aura completely, make a spell look like a common spell of equal or lower rank, or make an item look like a common item of a lower level. You may Dismiss the spell. Anyone using detect magic or read aura at a higher rank than disguise magic can try to see through the illusion using the skill that fits the spell's tradition (Arcana if arcane, Religion if divine, Occultism if occult, Nature if primal). Later attempts by the same caster give the same result as the first check.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 item or spell effect",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "You can cast the spell on a creature, disguising all the items and spell effects on it."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.thoughtful-gift",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thoughtful Gift",
+  "description": "You teleport an object of light or negligible Bulk from your hand to the target, where it appears in the target's hand if one is free, or at its feet otherwise. The target knows what you are sending. The spell fails if the target is unconscious or declines the gift, and also if it would end up teleporting a creature, even one inside an extradimensional container.",
+  "traits": [
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 willing creature",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The range becomes 500 feet."
+    },
+    {
+      "step": "5",
+      "description": "Everything from the 3rd-rank effect applies, and the largest Bulk you can send is 1. You can also cast the spell using 3 actions instead of 1, which increases the range to 1 mile and means line of sight is not required, but you need to know the target extremely well."
+    }
+  ],
+  "needsEngineSupport": true
+}

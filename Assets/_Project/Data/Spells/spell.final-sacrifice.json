@@ -1,0 +1,33 @@
+{
+  "id": "spell.final-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Final Sacrifice",
+  "description": "You send disruptive energy through the link to your minion, making it burst violently. The target is slain at once, and the blast hits creatures within 20 feet of it for 6d6 fire damage (basic Reflex save). Should the target have the cold or water trait, the spell does cold damage instead and takes the cold trait in place of fire. If you try to target a creature you only took control of temporarily, such as an undead commanded with bind undead, the spell automatically fails and the control effect ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature with the minion trait that you summoned or permanently control",
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

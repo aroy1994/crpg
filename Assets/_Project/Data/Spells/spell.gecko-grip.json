@@ -1,0 +1,31 @@
+{
+  "id": "spell.gecko-grip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gecko Grip",
+  "description": "Fine, sticky hairs grow over the target's hands and feet so it can cling to almost any surface. It gets a climb Speed matching its normal Speed.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The spell lasts 1 hour."
+    }
+  ],
+  "needsEngineSupport": true
+}

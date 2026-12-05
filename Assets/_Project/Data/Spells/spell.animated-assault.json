@@ -1,0 +1,36 @@
+{
+  "id": "spell.animated-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animated Assault",
+  "description": "Using your mind, you animate loose objects in the area so they fly about and batter nearby creatures. Each creature in the area takes 2d10 bludgeoning damage (basic Reflex save). Afterward, once per round when you Sustain the spell, each creature in the area takes 1d10 bludgeoning damage (basic Reflex save).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "basic reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Increase the first-round damage by 2d10 and the damage on later rounds by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

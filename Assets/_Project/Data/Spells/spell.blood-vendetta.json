@@ -1,0 +1,32 @@
+{
+  "id": "spell.blood-vendetta",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Vendetta",
+  "description": "You lay a curse on the creature that dared to draw your blood. The target takes 2d6 persistent bleed damage and rolls a Will save. Critical success: Nothing happens to the target. Success: Only half of the persistent bleed damage applies. Failure: The full persistent bleed damage applies, and until the bleeding ends it gains weakness 1 against piercing and slashing. Critical failure: As failure, but the persistent bleed damage is doubled.",
+  "traits": [
+    "trait.curse"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A creature hurts you with piercing damage, slashing damage, or persistent bleed damage.",
+  "requirements": "You are able to bleed.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "the triggering creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Increase the persistent bleed damage by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

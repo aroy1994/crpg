@@ -1,0 +1,29 @@
+{
+  "id": "spell.pest-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pest Form",
+  "description": "You turn into a Tiny beast, for instance a cat, an insect, a lizard or a rat. You pick the exact kind of animal, but that choice does not change your Size or statistics. You gain the animal trait and cannot make Strikes, and you can Dismiss the spell. Your statistics become: AC 15 + your level; no armor check penalty or Speed reduction; a land Speed of 20 feet; physical weakness 5 (each time you take physical damage, add 5 to it); low-light vision and imprecise scent out to 30 feet; a +10 modifier to Acrobatics and Stealth (unless yours is already higher); and a -4 modifier to Athletics.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You may instead become a flying animal such as a bird, which gives you a fly Speed of 20 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

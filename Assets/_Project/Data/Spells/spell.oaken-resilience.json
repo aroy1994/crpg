@@ -1,0 +1,33 @@
+{
+  "id": "spell.oaken-resilience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oaken Resilience",
+  "description": "The target's skin hardens to something like bark or wood. It gains resistance 2 against bludgeoning and against piercing damage, and weakness 3 against fire. When the target is damaged by fire, it can end the spell with a free-action Dismiss, taken in response; this doesn't reduce the fire damage it took.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistances go up by 2 and the weakness goes up by 3."
+    }
+  ],
+  "needsEngineSupport": true
+}

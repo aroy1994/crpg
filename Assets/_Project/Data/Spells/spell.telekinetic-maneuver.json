@@ -1,0 +1,25 @@
+{
+  "id": "spell.telekinetic-maneuver",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telekinetic Maneuver",
+  "description": "Force of will shoves and tugs at a foe or at something it carries. Make a spell attack roll against the target, rather than an Athletics check, to Disarm, Reposition, Shove, or Trip it.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "needsEngineSupport": true
+}

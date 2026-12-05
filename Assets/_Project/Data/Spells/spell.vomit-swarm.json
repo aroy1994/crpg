@@ -1,0 +1,32 @@
+{
+  "id": "spell.vomit-swarm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vomit Swarm",
+  "description": "You spew out a swarm of magical vermin. You conjure and shape them from your own imagination, so you can change how they look, typically some blend of centipedes, roaches, wasps, and worms, though the spell's effect does not change. The swarm crawls over everyone in the area, dealing 2d8 piercing damage with bites and stings (basic Reflex save), and a creature that fails its save is also sickened 1. When the spell ends, the swarm vanishes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 30
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

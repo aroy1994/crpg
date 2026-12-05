@@ -1,0 +1,32 @@
+{
+  "id": "spell.shrink",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrink",
+  "description": "You fold space around the target and make it Tiny. Its equipment shrinks too, but returns to normal size once it is taken off. The target's reach becomes 0 feet. The spell does nothing to a creature that is already Tiny.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can affect up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "spell.speak-with-animals",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Speak with Animals",
+  "description": "You can talk with animals: you ask them questions, understand their replies, and can use the Diplomacy skill on them. The spell does not make them friendlier than they would normally be. Clever animals tend to be brief and evasive, while simpler ones often say silly things.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

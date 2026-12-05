@@ -1,0 +1,35 @@
+{
+  "id": "spell.spiritual-armament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Armament",
+  "description": "You conjure a ghostly copy of a weapon you are wielding or wearing and hurl it at the target. Make a spell attack roll against the target's AC; on a hit it deals 2d8 damage, doubled on a critical hit. The damage type matches the chosen weapon (any of its types, if it is versatile), but if spirit damage would hurt the creature more, as the GM decides, it deals spirit damage. The attack counts toward and is affected by your multiple attack penalty. Afterward the weapon returns to you. If you sanctify the spell, its attacks are sanctified too. Sustaining the spell lets you repeat the attack, and you may choose any creature within 120 feet.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 target",
+  "defense": "ac",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Damage rises by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

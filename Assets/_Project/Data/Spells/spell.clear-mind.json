@@ -1,0 +1,40 @@
+{
+  "id": "spell.clear-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clear Mind",
+  "description": "You flush harmful influence out of the target's thoughts. Attempt to counteract one effect of your choice that is giving the target the fleeing, frightened, or stupefied condition. If you fail but would have succeeded had the effect's counteract rank been 2 lower, you suppress the effect until the start of your next turn instead, and its duration doesn't tick down while suppressed. It has no power to counteract or suppress conditions that come from curses, diseases, or the target's natural state.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "Add confused, controlled, and slowed to the list of conditions."
+    },
+    {
+      "step": "6",
+      "description": "As the 4th-rank version, and also add doomed."
+    },
+    {
+      "step": "8",
+      "description": "As the 4th-rank version, and also add doomed and stunned."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "spell.illusory-object",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illusory Object",
+  "description": "You create a visual illusion of a stationary object, which must fit entirely within the area. It moves naturally, but it makes no sound and gives off no smell; an illusory waterfall would look like flowing water, but silently. A creature can try to disbelieve the image by touching it or by using Seek to examine it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The image also makes fitting sounds, smells as it should, and feels correct when touched, making the spell auditory and olfactory as well. The duration becomes 1 hour."
+    },
+    {
+      "step": "5",
+      "description": "Same as the 2nd-rank version, except that the duration has no limit."
+    }
+  ],
+  "needsEngineSupport": true
+}

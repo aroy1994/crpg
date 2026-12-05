@@ -1,0 +1,29 @@
+{
+  "id": "spell.tailwind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tailwind",
+  "description": "A steady wind at your back speeds you along, and your Speed rises by a +10-foot status bonus.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The duration becomes 8 hours."
+    }
+  ],
+  "needsEngineSupport": true
+}

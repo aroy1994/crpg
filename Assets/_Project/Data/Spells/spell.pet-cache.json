@@ -1,0 +1,27 @@
+{
+  "id": "spell.pet-cache",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pet Cache",
+  "description": "With a sweep of your cloak or a cupping of your hands, you tuck your willing companion into a small pocket dimension with enough room to be comfortable. No one else can get in. Items come along only if they are the sort a creature of that kind would wear. The space supplies enough air, food and water for the whole duration. You can Dismiss the spell, and it ends early if you die or step into some other extradimensional space. When it ends, the companion returns in the closest open space, outside any extradimensional space you may have entered.",
+  "traits": [
+    "trait.extradimensional",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature that is your companion",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

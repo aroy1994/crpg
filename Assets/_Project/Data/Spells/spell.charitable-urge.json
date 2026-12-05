@@ -1,0 +1,28 @@
+{
+  "id": "spell.charitable-urge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charitable Urge",
+  "description": "You preach the joy of giving and drive the target to hand over what it owns. The target attempts a Will save. If it has no items on it, the spell fails. Critical success: Nothing happens. Success: The target is stunned 1 as it fights the compulsion. Failure: As its next turn begins, ahead of any other activity, the target must offer an item it owns to the nearest creature, choosing which item. If the sole item it owns is one it is defending itself with (a weapon mid-fight, for example), it may take stunned 1 for 1 round in place of giving it up. The target may need to Interact to draw the item or move to reach that creature, and the handoff itself costs an Interact action, as normal. Critical failure: As failure, but the effect lasts 4 rounds and the target repeats the failure effect every turn. When each turn ends, it can attempt a new Will save to shorten the remaining duration by 1 round, or to end the effect entirely on a critical success.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

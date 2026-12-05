@@ -1,0 +1,34 @@
+{
+  "id": "spell.spirit-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Sense",
+  "description": "You open your mind to the unseen, letting you feel spirits nearby. Without needing to Search, you still get a check to notice haunts and spirits around you. Against haunts or spirits you get a +1 status bonus on these checks: Perception checks to Seek, Recall Knowledge attempts, skill checks to learn why one exists, and disabling a haunt with skill checks. Your AC and saving throws also get a +1 status bonus when facing haunts and spirits.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The spell stays active until you next prepare for the day."
+    }
+  ],
+  "needsEngineSupport": true
+}

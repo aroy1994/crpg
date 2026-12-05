@@ -1,0 +1,31 @@
+{
+  "id": "spell.vanishing-tracks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vanishing Tracks",
+  "description": "You blur the trail you leave. Checks to Track you must beat a DC equal to your spell DC or the normal DC plus a +4 status bonus, whichever is higher.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The duration becomes 8 hours."
+    },
+    {
+      "step": "4",
+      "description": "The duration becomes 8 hours, the spell gains a range of 20 feet, and it can affect up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

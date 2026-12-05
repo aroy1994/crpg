@@ -1,0 +1,26 @@
+{
+  "id": "spell.jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jump",
+  "description": "Power surges through your legs, ready for a long, high leap. You bound 30 feet in a direction of your choice, staying off the ground the whole way. You must come down on solid ground within 30 feet of where you started, or you fall after you use your next action.",
+  "traits": [
+    "trait.manipulate",
+    "trait.move"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    1
+  ],
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The range becomes touch, the target becomes one creature you touch, and the duration becomes 1 minute. The target can make this jump each time it uses the Leap action."
+    }
+  ],
+  "needsEngineSupport": true
+}

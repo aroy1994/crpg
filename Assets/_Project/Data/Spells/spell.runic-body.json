@@ -1,0 +1,37 @@
+{
+  "id": "spell.runic-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runic Body",
+  "description": "Glowing runes spread over the target's body. Its unarmed attacks count as +1 striking unarmed attacks: they get a +1 item bonus to attack rolls and roll two damage dice.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The unarmed attacks become +2 greater striking."
+    },
+    {
+      "step": "9",
+      "description": "The unarmed attacks become +3 major striking."
+    }
+  ],
+  "needsEngineSupport": true
+}

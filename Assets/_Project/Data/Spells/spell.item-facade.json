@@ -1,0 +1,37 @@
+{
+  "id": "spell.item-facade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Item Facade",
+  "description": "The target object is made to look and feel much better or much worse than its true state. Choose decrepit or perfect when you cast. A decrepit item looks broken and shoddy. An intact item made perfect looks brand new and polished or well kept, and a broken item looks whole and working. Destroyed items can't be affected. Interacting with the item lets a creature try to disbelieve the illusion.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 object no more than 10 feet by 10 feet by 10 feet",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The duration is 24 hours."
+    },
+    {
+      "step": "3",
+      "description": "The duration has no limit."
+    }
+  ],
+  "needsEngineSupport": true
+}

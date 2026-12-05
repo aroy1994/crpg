@@ -1,0 +1,33 @@
+{
+  "id": "spell.blistering-invective",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blistering Invective",
+  "description": "You pour out a torrent of cruel insults so scorching that the target feels them burn. You deal 2d6 persistent fire damage, and the target attempts a Will save. If the target can't understand the language you speak, or you aren't speaking one, it gets a +4 circumstance bonus to the save. Critical success: The target suffers no effect. Success: The target takes only half of the persistent fire damage. Failure: The target is frightened 1 and suffers all of the persistent fire damage. Critical failure: The target is frightened 2 and takes double the persistent fire damage.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Two additional creatures can be targeted, and the persistent damage rises by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

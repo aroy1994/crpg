@@ -1,0 +1,26 @@
+{
+  "id": "spell.enfeeble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enfeeble",
+  "description": "You drain the target's strength, with the effect set by its Fortitude save. Critical success: No effect on the target. Success: Enfeebled 1 until the start of your next turn. Failure: Enfeebled 2 for 1 minute. Critical failure: Enfeebled 3 for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

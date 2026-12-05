@@ -1,0 +1,33 @@
+{
+  "id": "spell.spirit-link",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Link",
+  "description": "You bind yourself to another creature and absorb its suffering. Upon casting, and again at the beginning of each turn you take, a target that is below its maximum Hit Points regains 2 Hit Points, or just enough to reach its maximum if that is less. You lose the same number of Hit Points the target regained. This is a transfer of spirit, so nothing that boosts the target's healing or lessens your loss applies, and it ignores temporary Hit Points on both of you. It uses neither vitality nor void energy, so it works even if either of you is undead. While the spell lasts, neither regeneration nor fast healing does anything for you. You can Dismiss it, and it ends automatically if you ever reach 0 Hit Points.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.spirit"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The Hit Points transferred each time rise by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

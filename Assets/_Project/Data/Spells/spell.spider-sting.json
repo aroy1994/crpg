@@ -1,0 +1,25 @@
+{
+  "id": "spell.spider-sting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spider Sting",
+  "description": "You imitate a spider's venomous bite. You deal 1d4 piercing damage to the touched creature and expose it to spider venom; the target makes a Fortitude save. Critical success: No effect on the target. Success: 1d4 poison damage to the target. Failure: Spider venom afflicts the target at stage 1. Critical failure: Spider venom afflicts the target at stage 2. Spider venom is a level 1 poison lasting at most 4 rounds. At stage 1 it deals 1d4 poison damage and enfeebled 1 for 1 round; at stage 2, 1d4 poison damage and enfeebled 2 for 1 round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.poison"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

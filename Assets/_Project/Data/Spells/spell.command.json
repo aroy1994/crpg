@@ -1,0 +1,35 @@
+{
+  "id": "spell.command",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Command",
+  "description": "You bark an order that is hard to disregard. Choose one: the target approaches you, runs away (as though fleeing), lets go of what it holds, falls prone, or stays where it stands. Until it has obeyed, it can't Delay or use reactions. The target makes a Will save. Success: Nothing happens. Failure: The creature must spend the first action of its next turn obeying. Critical failure: The creature must spend all its actions on its next turn obeying.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "until the end of the target's next turn",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

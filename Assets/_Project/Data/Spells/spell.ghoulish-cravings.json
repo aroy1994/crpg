@@ -1,0 +1,27 @@
+{
+  "id": "spell.ghoulish-cravings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghoulish Cravings",
+  "description": "Your touch fills the target with a powerful urge to eat raw meat. The target attempts a Will save. Critical success: No effect. Success: The target is sickened 1 from its sudden hunger. Failure: The target is sickened 2, and it cannot lower the condition past sickened 1 until it has eaten some raw meat. If it has none, it can use an Interact action to bite a corpse within reach. Critical failure: As failure, but the condition can't drop below sickened 2 until the target eats raw meat.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

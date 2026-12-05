@@ -1,0 +1,37 @@
+{
+  "id": "spell.darkness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Darkness",
+  "description": "You make a pall of darkness that blocks light from entering the area or shining out from within it. Ordinary light sources like torches and lanterns shed no light while inside, even when their glow would normally extend beyond the area. Magical light is suppressed as well, if its spell rank is no higher than that of this darkness. Because light can't pass through, creatures inside can't see out, and from outside the area looks like a sphere of pure darkness.",
+  "traits": [
+    "trait.concentrate",
+    "trait.darkness",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "Creatures with darkvision (though not greater darkvision) can see through the darkness only dimly, treating anything viewed through it as concealed."
+    }
+  ],
+  "needsEngineSupport": true
+}

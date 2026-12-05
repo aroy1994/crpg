@@ -1,0 +1,23 @@
+{
+  "id": "spell.animal-messenger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Messenger",
+  "description": "You hold out food, and a normal Tiny animal in range comes over to eat it. You plant in its mind a picture, heading, and distance for a recognizable place or landmark you know well. You may also fasten a small object or note, no more than light Bulk, to the animal. It tries to reach that destination, and on arrival it lingers nearby and lets non-hostile creatures come up and take what it carries. Delivery of the message ends the spell, as does 24 hours passing, whichever occurs first. If no Tiny wild animal is in range, the spell is wasted.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 2,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "see text",
+  "needsEngineSupport": true
+}

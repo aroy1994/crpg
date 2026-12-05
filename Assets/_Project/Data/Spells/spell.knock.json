@@ -1,0 +1,25 @@
+{
+  "id": "spell.knock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knock",
+  "description": "You loosen the target so it opens more easily. Creatures who attempt to open the target (a door, lock or container) with Athletics or Thievery get a +4 status bonus. While casting, you may also try a Thievery check to open the target, and you add your level to it even if untrained. Knock also counteracts lock.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 door, lock, or container",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

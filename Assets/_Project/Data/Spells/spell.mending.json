@@ -1,0 +1,35 @@
+{
+  "id": "spell.mending",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mending",
+  "description": "You repair the target item, restoring 5 Hit Points per spell rank. If this carries the item past its Broken Threshold, the broken condition can be removed. You can't restore missing pieces or fix an object that has been destroyed completely.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "non-magical object of light Bulk or less",
+  "heightened": [
+    {
+      "step": "2",
+      "description": "The spell works on a non-magical object up to 1 Bulk."
+    },
+    {
+      "step": "3",
+      "description": "The spell works on a non-magical object up to 2 Bulk, or a magical object up to 1 Bulk."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.status",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Status",
+  "description": "While you and the target are alive and on the same plane, you stay aware of how it is doing. You know which direction it is in, how far away it is, and what conditions are affecting it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing living creature",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The range grows to 30 feet and the spell can affect as many as 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

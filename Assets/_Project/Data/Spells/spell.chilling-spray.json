@@ -1,0 +1,32 @@
+{
+  "id": "spell.chilling-spray",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chilling Spray",
+  "description": "Icy shards burst from your outstretched hands in a cone and coat the targets in frost. Creatures in the area take 2d4 cold damage, and each attempts a Reflex save. Critical success: The creature suffers no effect. Success: Half damage is taken. Failure: Full damage is taken, and its Speeds drop by a -5-foot status penalty for 2 rounds. Critical failure: Double damage is taken, and its Speeds drop by a -10-foot status penalty for 2 rounds.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 2d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

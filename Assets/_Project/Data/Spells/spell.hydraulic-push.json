@@ -1,0 +1,32 @@
+{
+  "id": "spell.hydraulic-push",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hydraulic Push",
+  "description": "You hurl a forceful jet of pressurized water that batters the target and shoves it away. Roll a spell attack at range. Critical success: 6d6 bludgeoning damage, and the target is pushed back 10 feet. Success: 3d6 bludgeoning damage, and a 5-foot push back.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature or unattended object",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The bludgeoning damage goes up by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

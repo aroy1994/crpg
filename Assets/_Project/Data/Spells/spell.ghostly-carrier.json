@@ -1,0 +1,24 @@
+{
+  "id": "spell.ghostly-carrier",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghostly Carrier",
+  "description": "You conjure a Tiny, half-solid figure shaped however you like, which floats beside you for the duration. Whenever you Cast a Spell with a range of touch, you can send the figure to deliver it to a creature within this spell's range, after which it returns to you. Should the figure need to roll a spell attack, your usual bonuses apply to it. It has your AC and your saving throws, but any damage at all destroys it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

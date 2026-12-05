@@ -1,0 +1,32 @@
+{
+  "id": "spell.cleanse-cuisine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cleanse Cuisine",
+  "description": "You turn all the food and drink in the area into fine fare, for instance changing water into wine or another excellent drink, or improving flavor and ingredients until a meal is a gourmet treat. Alternatively, you can choose to strip out every toxin and contaminant from the food. The spell won't guard against later contamination, ordinary rot or spoilage, and it doesn't make the food more nourishing.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 1,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "10 feet",
+  "rangeFeet": 10,
+  "area": {
+    "shape": "other",
+    "text": "1 cubic foot"
+  },
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Add one more cubic foot to the area, connected to the rest of it."
+    }
+  ],
+  "needsEngineSupport": true
+}

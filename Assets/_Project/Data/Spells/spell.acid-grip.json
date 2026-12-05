@@ -1,0 +1,31 @@
+{
+  "id": "spell.acid-grip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acid Grip",
+  "description": "A spectral clawed hand seizes the target and eats at it with magical acid. The target makes a Reflex save and takes 2d8 acid damage plus 1d6 persistent acid damage, based on the result. While the persistent damage lasts, the target's Speeds are lowered by a -10-foot status penalty. Critical success: The creature is unaffected. Success: The creature takes half the initial damage and no persistent damage, and the claw hauls it no more than 5 feet, in whatever direction you choose. Failure: The creature takes full initial and persistent damage, and the claw hauls it no more than 10 feet, in whatever direction you choose. Critical failure: The creature takes double initial damage and full persistent damage, and the claw hauls it no more than 20 feet, in whatever direction you choose.",
+  "traits": [
+    "trait.acid",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Increase the initial damage by 2d8 and the persistent acid damage by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

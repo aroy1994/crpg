@@ -1,0 +1,37 @@
+{
+  "id": "spell.create-food",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Create Food",
+  "description": "You conjure a day's worth of food for six Medium creatures. It is dull and unappetizing but nourishing. If nobody eats it within 1 day, it rots and can't be eaten. Most Large creatures need 10 times a Medium creature's portion (100 times for Huge, and so on), while most Small creatures need a quarter of it and most Tiny creatures a sixteenth.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 2,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 hour",
+  "castMinutes": 60,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The food feeds 12 Medium creatures."
+    },
+    {
+      "step": "6",
+      "description": "The food feeds 50 Medium creatures."
+    },
+    {
+      "step": "8",
+      "description": "The food feeds 200 Medium creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

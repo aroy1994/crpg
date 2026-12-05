@@ -1,0 +1,24 @@
+{
+  "id": "spell.create-water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Create Water",
+  "description": "Water pours out from between your cupped hands. You make 2 gallons of water, which evaporates after 1 day if no one drinks it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "0 feet",
+  "rangeFeet": 0,
+  "needsEngineSupport": true
+}

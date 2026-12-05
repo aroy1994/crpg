@@ -1,0 +1,30 @@
+{
+  "id": "spell.mud-pit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mud Pit",
+  "description": "Deep, sticky mud, 1 foot thick, spreads over the ground in the area. The mud counts as difficult terrain.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "squares on the ground in a 15-foot burst"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

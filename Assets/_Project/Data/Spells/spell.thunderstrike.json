@@ -1,0 +1,32 @@
+{
+  "id": "spell.thunderstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thunderstrike",
+  "description": "A bolt of lightning crashes down with a thunderclap, dealing 1d12 electricity damage and 1d4 sonic damage to the target (basic Reflex save). If the target is made of metal or wears metal armor, it takes a -1 circumstance penalty on the save, and if it takes damage from the spell it is also clumsy 1 for 1 round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate",
+    "trait.sonic"
+  ],
+  "rank": 1,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Increase the damage by 1d12 electricity and 1d4 sonic."
+    }
+  ],
+  "needsEngineSupport": true
+}
