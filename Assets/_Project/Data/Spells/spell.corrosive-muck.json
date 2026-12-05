@@ -1,0 +1,35 @@
+{
+  "id": "spell.corrosive-muck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Corrosive Muck",
+  "description": "You create two pools of acidic sludge that make walking through them slow going. Each pool's area turns into greater difficult terrain. A creature takes 8d6 acid damage, with a basic Reflex save, each round it starts its turn in a pool or moves into a pool using a move action. A creature that critically fails the save also takes 1d6 persistent acid damage. As usual, a Large or larger creature that begins its turn in both pools takes the damage just once.",
+  "traits": [
+    "trait.acid",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "other",
+    "text": "all squares in two 10-foot bursts"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "You create one more 10-foot burst of muck."
+    }
+  ],
+  "needsEngineSupport": true
+}

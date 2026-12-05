@@ -1,0 +1,41 @@
+{
+  "id": "spell.field-of-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Field of Life",
+  "description": "A zone of life energy fills the area, warm and restorative. Each living creature that starts its turn inside the area recovers 1d8 Hit Points, and each undead creature that starts its turn inside it takes 1d8 vitality damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "The healing and damage increase to 1d10."
+    },
+    {
+      "step": "9",
+      "description": "The healing and damage increase to 1d12."
+    }
+  ],
+  "needsEngineSupport": true
+}

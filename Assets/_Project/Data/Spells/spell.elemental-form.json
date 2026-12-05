@@ -1,0 +1,33 @@
+{
+  "id": "spell.elemental-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Form",
+  "description": "You transform into a Medium elemental battle form, calling on the power of the planes. When you cast it, pick one of the elements below. You gain the matching trait and the elemental trait, keep your hands, so manipulate actions remain available. Dismissing the spell is allowed. Whatever you choose, you gain AC = 19 + your level, you ignore the check penalty and Speed reduction of your armor, and you have 10 temporary Hit Points and darkvision. You can Strike only with the unarmed melee attacks of your form, with which you are trained. The attack modifier is +18 and the damage bonus is +9. They are Dexterity-based for air, fire or metal and Strength-based for earth, water or wood, and you may use your own unarmed modifier if higher. You have an Acrobatics modifier (air, fire, metal) or Athletics modifier (earth, water, wood) of +20, unless yours is higher. Air: fly Speed 80 feet, and your movement does not trigger reactions; gust, single action, 1d4 bludgeoning. Earth: land Speed 20 feet, burrow 20 feet; boulder, single action, 2d10 bludgeoning. Fire: Speed 50 feet, resist fire 10, plus weakness 5 to both cold and water; tendril, single action, 1d8 fire and 1d4 persistent fire. Metal: fly 20 feet and Speed 40 feet; blade (versatile piercing), single action, 1d8 slashing plus 1d4 electricity. Water: swim 60 feet and Speed 20 feet, fire resistance 5; wave, single action, 1d12 bludgeoning, and right after a hit you can spend an action to push the target 5 feet as a successful Shove would. Wood: Speed 20 feet, climb 30 feet; branch, single action, 2d10 bludgeoning.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You become Large, and your attacks reach 10 feet. Your numbers change: AC = 22 + your level, 15 temporary HP, attack modifier +23, damage bonus +13, Acrobatics or Athletics +23."
+    },
+    {
+      "step": "7",
+      "description": "You become Huge, and your attacks reach 15 feet. Your numbers change: AC = 22 + your level, 20 temporary HP, attack modifier +25, damage bonus +11, Acrobatics or Athletics +25. You also double the number of damage dice, persistent damage included."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.scrying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scrying",
+  "description": "You magically spy on a chosen creature. It works like clairvoyance, but the image is rougher and not good enough to guide teleportation or similar spells. Instead of placing an eye at a fixed point within 500 feet, you make one appear just above the target. You pick the target by name, or by touching a belonging of it or part of its body. If you have never met the target face to face, the DC is 2 lower; if you do not even know who the target is (for example, you only found an unidentified creature's tooth at a crime scene), the DC is 10 lower. The target's Will save decides the outcome. Critical success: The spell fails, and the target is immune for 1 week. It also glimpses you and learns roughly how far away you are and in what direction. Success: The spell fails, and the target is immune for 1 day. Failure: The spell works. Critical failure: The spell works, and the eye follows the target as it moves, keeping pace at up to 60 feet per round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "planetary",
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "sustained up to 10 minutes",
+  "durationSeconds": 600,
+  "sustained": true,
+  "needsEngineSupport": true
+}

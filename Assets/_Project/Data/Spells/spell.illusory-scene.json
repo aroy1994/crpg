@@ -1,0 +1,42 @@
+{
+  "id": "spell.illusory-scene",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illusory Scene",
+  "description": "You build a made-up scene containing up to 10 distinct creatures or objects of assorted sizes, all inside the area. They produce fitting sounds and smells and feel right when touched. They cannot speak, and unlike the illusory creature spell, they have no combat abilities or statistics. The scene does not alter the surrounding environment, though it may be placed within a mirage spell's illusory environment. When you create it, choose whether it is static or follows a program. A static scene stays in place but still shows basic natural motion, such as a paper rustling in the wind. A program lasts up to 1 minute and then repeats. For example, two orcs fighting would fight the same way every repetition. If you loop it, the figures start and finish in the same positions, and you can smooth the program so the seam is hard to spot. An observer who watches several minutes nearly always spots the repetition. You cannot change the program after creating it. Any creature that touches part of the image, or examines it with the Seek action, may try to disbelieve. Interacting with one portion means disbelieving only that portion; the whole scene is disbelieved only on a critical success.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.olfactory",
+    "trait.visual"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 30
+  },
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Creatures and objects in the scene can speak. You must provide the exact lines for each actor when you set up the program, and the spell disguises your voice for each one."
+    },
+    {
+      "step": "8",
+      "description": "Everything from the 6th-rank version applies, and the duration has no limit."
+    }
+  ],
+  "needsEngineSupport": true
+}

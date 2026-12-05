@@ -1,0 +1,29 @@
+{
+  "id": "spell.umbral-journey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Umbral Journey",
+  "description": "You and your touched companions slip partway into a shadowed realm of twisted distance, which speeds up travel. For each hour that passes, you cover about the distance you would normally travel in 3 days. Landmarks there are blurry and symbolic, so when you Dismiss the spell or it expires, you end up within a mile of where you meant to go.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.shadow",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "you and up to 10 willing creatures touched",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

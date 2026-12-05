@@ -1,0 +1,28 @@
+{
+  "id": "spell.sacred-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sacred Form",
+  "description": "You gather your divine power and change into a battle form that resembles your normal shape and size, but carries mighty holy arms. You can use manipulate actions, since you have hands in this form, and you can Dismiss the spell. While transformed you gain these statistics and abilities. AC is 20 + your level, and the check penalty and Speed reduction of your armor do not apply. You get 10 temporary Hit Points and a 40-foot Speed, physical resistance 3, and darkvision. Your only attack is a Strike with a sacred armament, with an attack modifier of +21 and a damage bonus of +8 (+6 for ranged). Its damage dice are 3d6 bludgeoning plus 1d6 spirit. If you have a saint, the armament can take the form of that saint's favored weapon, copying its damage type, traits and die size. If that favored weapon is a simple weapon with a 1d4 or 1d6 damage die, its damage dice go up one size, and the spirit damage doesn't change. You may use your own attack modifier with that favored weapon if it beats the spell's. You also have an Athletics modifier of +23, unless yours is higher.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "Instead your AC is 21 + your level, you have 15 temporary Hit Points, physical resistance 4, an attack modifier of +28, a damage bonus of +15 (+12 for ranged), and Athletics +29. A Medium or smaller caster gets a Large battle form, and attacks reach 10 feet, or 15 feet with a favored weapon that has reach."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "spell.imaginary-lockbox",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Imaginary Lockbox",
+  "description": "You convert a container and everything in it into an imagined version held in your mind, visible and usable only by you. The container's material, locks and other features don't matter for casting, but it can't hold any creatures. The container counts as having no Bulk, and you can picture all of its contents. Taking an item out is an activity costing 3 actions, with the concentrate and manipulate traits. You can't put items back in. You can Dismiss the spell. When it ends, the container returns to normal, appearing in your hands if it fits, or otherwise on the ground next to you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 container and its contents, totaling 10 Bulk or less",
+  "duration": "until the next time you make your daily preparations",
+  "needsEngineSupport": true
+}

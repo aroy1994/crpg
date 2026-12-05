@@ -1,0 +1,32 @@
+{
+  "id": "spell.wall-of-ice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Ice",
+  "description": "You raise an opaque barrier of ice that blocks line of sight and, when broken, chills those who pass through the remains. Choose one shape: a straight wall 1 foot thick, no longer than 60 feet and no taller than 10 feet (it needn't stand upright, but both ends must be anchored to solid surfaces), or a hemisphere 1 foot thick with a 10-foot radius. You may make it smaller if you wish. Place it in open, unobstructed space; if its edges would pass through a creature or object, you lose the spell. Every 10-foot-by-10-foot section has 40 Hit Points, AC 10 and Hardness 10, and shrugs off critical hits, precision damage and cold damage, but has weakness to fire 15. A section destroyed by fire melts into water and steam. A section destroyed any other way leaves a frigid heap of ice that counts as difficult terrain and deals 2d6 cold damage to any creature moving through it.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each section's Hit Points increase by 10, and the cold damage from a destroyed section's ice increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

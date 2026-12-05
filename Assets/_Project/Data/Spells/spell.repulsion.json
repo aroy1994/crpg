@@ -1,0 +1,30 @@
+{
+  "id": "spell.repulsion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Repulsion",
+  "description": "You surround yourself with an aura that keeps others from drawing near. You choose the aura's radius when you cast, up to 40 feet. Any creature inside the area when you cast, or that enters it later during the duration, must make a Will save, and it keeps that same result for the rest of this casting. The restrictions apply only when a creature chooses to move toward you; if you walk up to a creature, it does not have to back away. Critical success: The creature's movement is unrestricted. Success: Each square of the area counts as difficult terrain for the creature when it moves closer to you. Failure: The creature cannot move closer to you while inside the area.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "other",
+    "text": "emanation up to 40 feet"
+  },
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

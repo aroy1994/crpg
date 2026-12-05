@@ -1,0 +1,34 @@
+{
+  "id": "spell.vampiric-exsanguination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vampiric Exsanguination",
+  "description": "Your outstretched arms pull blood and vitality from those nearby. Living creatures in the cone take 12d6 void damage (basic Fortitude save). Afterward you gain temporary Hit Points equal to half of what one creature took; use whichever creature took the most damage for the calculation. Any of these temporary Hit Points left after 1 minute are lost.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 30
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

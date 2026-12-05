@@ -1,0 +1,25 @@
+{
+  "id": "spell.scouting-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scouting Eye",
+  "description": "You create an invisible floating eye, 1 inch across, at a spot you can see within 500 feet. It perceives in every direction using your normal vision and constantly relays what it sees to you. Each round, the first time you Sustain the spell, you choose how the eye moves: up to 30 feet, seeing only what is in front of it, or up to 10 feet, seeing everything around it. The eye can roam any distance from you, but the spell ends at once if you and the eye are ever on different planes of existence. You can use Seek actions through the eye to make Perception checks with it. If the eye takes any damage, it is destroyed and the spell ends.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "see text",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

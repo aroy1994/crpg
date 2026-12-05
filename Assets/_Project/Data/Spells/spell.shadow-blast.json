@@ -1,0 +1,33 @@
+{
+  "id": "spell.shadow-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow Blast",
+  "description": "You shape the stuff of the shadow realm into a blast of energy. Pick a damage type (fire, cold, acid, electricity, sonic, force, spirit, bludgeoning, piercing, or slashing) and a shape: cone (30 feet long), line (50 feet long), or a burst with a 15-foot radius centered within 120 feet. The blast hits every creature in the area, which takes 6d8 damage of your chosen type. Each creature chooses whether to make a basic Reflex save or a basic Will save against it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.shadow"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "varies",
+  "area": {
+    "shape": "other",
+    "text": "varies"
+  },
+  "defense": "basic reflex or will (target's choice)",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

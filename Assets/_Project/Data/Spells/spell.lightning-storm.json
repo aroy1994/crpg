@@ -1,0 +1,36 @@
+{
+  "id": "spell.lightning-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Storm",
+  "description": "You conjure a dark, rumbling storm cloud and call a single lightning bolt down within the area. The bolt strikes straight down, running from the top of the cloud to the ground, dealing 4d12 electricity damage to creatures along it, with a basic Reflex save. In later rounds, the first time each round you Sustain the spell, you can call down another bolt within the area. If you cast the spell outdoors, you can make two clouds that don't overlap rather than one, though only one bolt can fall each turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "basic reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each bolt deals an extra 1d12 damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

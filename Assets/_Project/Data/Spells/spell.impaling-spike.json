@@ -1,0 +1,33 @@
+{
+  "id": "spell.impaling-spike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impaling Spike",
+  "description": "A cold iron spike erupts from the ground under the target, possibly impaling it, and deals 8d6 piercing damage. Reflex save decides the result. Critical success: The target dodges the spike and takes nothing. Success: The spike strikes the target, which takes half damage. Failure: The spike pierces a leg or other non-vital part. It takes full damage, and if standing on solid ground it is also immobilized. It can try to Escape against your spell DC. While impaled, when each of its turns ends it takes damage from any cold iron weakness it has. Critical failure: As failure, except the spike goes through a vital organ or the center of the body, so the creature takes double damage and is off-guard for as long as it stays impaled.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.metal"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "spell.tree-of-seasons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tree of Seasons",
+  "description": "A Small tree instantly sprouts in an unoccupied space on the ground. It bears four seedpods, each holding the magic of a different season. A creature can Interact to pick a pod, and then either throw it as far as 30 feet during that same action or hold it and throw it with another Interact action later. A thrown pod bursts in a 5-foot burst, dealing 6d6 damage (basic Reflex save, using your spell DC). Which damage type it deals comes from its season: spring gives electricity, summer fire, autumn poison, and winter cold. When the spell ends, the tree withers and any pods left on it rot away, leaving ordinary seeds.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 6,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The burst's damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

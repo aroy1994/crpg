@@ -1,0 +1,25 @@
+{
+  "id": "spell.truesight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Truesight",
+  "description": "You see everything within 60 feet as it truly is. Against each illusion, morph or polymorph effect in that area, the GM secretly rolls a counteract check, solely to decide if you see through it. As an example, if the check beats a polymorph spell, you perceive the creature's real form, but the polymorph spell does not end.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.revelation"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

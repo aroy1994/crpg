@@ -1,0 +1,26 @@
+{
+  "id": "spell.mariners-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mariner's Curse",
+  "description": "You lay the curse of the churning, merciless sea upon the target, with a Will save to resist. Critical success: No effect. Success: The target is sickened 1, and the curse ends if the sickened condition drops to 0. Failure: The target is sickened 1 and cannot reduce sickened below 1 while the curse lasts. Cleanse affliction at 4th rank or similar magic can lift the curse. Also, while the target is sickened and out on the water a mile or more from shore, it is slowed 1. Critical failure: As failure, but the target is sickened 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "will",
+  "needsEngineSupport": true
+}

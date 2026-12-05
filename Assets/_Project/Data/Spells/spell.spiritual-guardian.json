@@ -1,0 +1,32 @@
+{
+  "id": "spell.spiritual-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Guardian",
+  "description": "Within range, in a space nobody occupies, a translucent Medium guardian made of magical force appears. It wields a ghostly echo of a weapon you are holding or wearing. If you follow a saint, the guardian looks like one of that saint's attendants or servants. Sanctifying the spell makes the guardian's attacks sanctified as well. Other creatures may pass through the guardian's space but cannot stop in it, and you and your allies can flank with it. It has no other creature attributes except 50 Hit Points, which it cannot recover by any means and can lose only while protecting a creature. At casting and at each Sustain, you can relocate the guardian into any free space up to 120 feet away from you and give it one of two jobs, attacking or protecting. Attack: It makes a melee spell attack on a creature next to it, dealing 3d8 damage on a hit (double on a critical hit). The damage type matches the chosen weapon (for a versatile weapon, choose from its available types), but it is spirit damage instead if the GM judges that more harmful to the target. This attack uses and counts toward your multiple attack penalty. Protect: The guardian guards a creature you choose. If the guardian stands next to that creature when it would be damaged, the guardian absorbs the first 10 points of damage instead. This lasts until you order the guardian to attack or to protect someone else, or until it is destroyed.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Increase the guardian's damage by 1d8 and its Hit Points by 20."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.strange-geometry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strange Geometry",
+  "description": "You make the areas seem to swell, warp and fracture, folding into impossible space. The cubes can't be adjacent to each other. Any creature inside a cube when you cast the spell, or entering one afterward, must attempt a Will save. As usual, a creature that engages with the illusion may also save with Will to disbelieve it. Success: The creature disbelieves the illusion. Failure: Every bit of terrain in the cubes counts as difficult terrain to the creature, including the air if it flies and walls if it climbs. When the creature tries to leave a cube, it comes out of a cube picked at random by the GM, and it can leave through any edge of that cube. This is a teleportation effect. When picking randomly, the GM leaves out cubes that don't fit the creature's mode of travel; for instance, if it is leaving along the ground, a cube with no ground exit is excluded.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "4 cubes, each 10 feet on a side"
+  },
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

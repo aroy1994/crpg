@@ -1,0 +1,31 @@
+{
+  "id": "spell.mind-probe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mind Probe",
+  "description": "You send your thoughts through a creature's mind and search for information, reaching its memories and knowledge unless its Will save fends you off. Success: No effect. Failure: For each round of the duration, Sustaining the spell lets you pose a new question and try to uncover its answer. Per question, the target may roll Deception against your spell DC; should it succeed, you do not learn the answer, and on a critical success it hands you a false answer that you take for the truth. Once you have asked the target a given question, asking again, even with a different casting of mind probe, gives the same result. Critical failure: Same as failure, and additionally the target takes a –4 circumstance penalty to Deception checks against your questions.",
+  "traits": [
+    "trait.concentrate",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

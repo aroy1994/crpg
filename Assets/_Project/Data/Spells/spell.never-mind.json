@@ -1,0 +1,28 @@
+{
+  "id": "spell.never-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Never Mind",
+  "description": "You sharply diminish the target's mental faculties, and it makes a Will save. Only effects that target curses can remove this curse. Critical success: Nothing happens. Success: For 1 round, the target is stupefied 2. Failure: The target is stupefied 4 with no time limit. Critical failure: The target's mind is permanently reduced to less than an animal's, and its modifiers for Charisma, Intelligence and Wisdom all count as –5. It loses every class ability that needs mental faculties, spellcasting included. A PC target turns into an NPC run by the GM.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

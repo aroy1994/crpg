@@ -1,0 +1,30 @@
+{
+  "id": "spell.speak-with-stones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Speak with Stones",
+  "description": "You can put questions to natural or worked stone and hear its replies. Stone has no mind of its own, but you are really talking to the spirits native to it, whose temperament is shaped by the kind of stone and, for worked stone, by the sort of structure it belongs to. Stone sees the world so differently from a human, in perspective, senses and knowledge, that it often cares about entirely different details. Stones can usually tell you most about creatures that have touched them and about what lies hidden beneath or behind them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The duration is 8 hours."
+    }
+  ],
+  "needsEngineSupport": true
+}

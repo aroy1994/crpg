@@ -1,0 +1,29 @@
+{
+  "id": "spell.wall-of-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Stone",
+  "description": "You shape a barrier of solid rock 1 inch thick, no longer than 120 feet and no taller than 20 feet. You decide its course, placing each 5-foot length along the edge between squares. It needn't be vertical, so you could make a bridge or a stairway. Place it in open, unobstructed space; if its edges would pass through a creature or object, you lose the spell. Each 10-foot-by-10-foot section has 50 Hit Points, Hardness 14 and AC 10, and critical hits and precision damage do nothing to it. Creatures can pass through a destroyed section, but the rubble it leaves is difficult terrain.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each section's Hit Points increase by 15."
+    }
+  ],
+  "needsEngineSupport": true
+}

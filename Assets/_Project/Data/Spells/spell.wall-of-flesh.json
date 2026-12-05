@@ -1,0 +1,31 @@
+{
+  "id": "spell.wall-of-flesh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Flesh",
+  "description": "You raise a living wall of flesh, 20 feet tall and 3 feet thick, along a straight line no longer than 30 feet. Every section 5 feet long has 75 Hit Points and AC 10. You may make it shorter or lower. Place it in open, unobstructed space; if its edges would pass through a creature or object, you lose the spell. The wall can't be Repaired, but vitality effects and healing spells and abilities can heal it. When you cast the spell, choose one feature. Mouths: Toothy mouths cover the wall. They Strike each creature standing within 5 feet of the wall as its turn ends, using your spell attack modifier and dealing 2d6 piercing damage. The mouths can drink potions, and since the wall is alive, a healing potion restores its Hit Points, but it can't gain any effect that lets it move. The GM decides which other potions affect it. Eyes: Hundreds of unblinking eyes open on the wall. You can see through them, with a +2 circumstance bonus to visual Perception checks, but only for things the wall itself can see. You may also treat the eyes when working out sightlines for your ranged attacks and spells, but the wall gives you no line of effect past it. Arms: The wall is a tangle of grasping arms. Each creature that is within 5 feet of the wall when its turn ends makes a Reflex save. Success: No effect. Failure: The wall grabs the creature lasting 1 round or ending sooner if it Escapes against your spell DC. Critical failure: The wall restrains the creature lasting 1 round or ending sooner if it Escapes against your spell DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each section's Hit Points increase by 10, and the piercing damage from the mouths increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

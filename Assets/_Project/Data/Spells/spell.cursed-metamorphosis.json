@@ -1,0 +1,29 @@
+{
+  "id": "spell.cursed-metamorphosis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cursed Metamorphosis",
+  "description": "You turn the target into a harmless animal fitting the surroundings; its Fortitude save decides the outcome. Critical success: Nothing happens to the target. Success: The target takes on minor traits of the animal, and its body lurches as it half-changes, leaving it sickened 1. When the sickened condition ends, the traits fade. Failure: The target is changed for 1 minute yet retains its mind. If it uses every action of a turn concentrating on its true form, it can make a Will save to end the effect at once. Critical failure: The target becomes the chosen harmless animal in body and mind, with no time limit.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

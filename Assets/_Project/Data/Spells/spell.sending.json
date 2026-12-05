@@ -1,0 +1,24 @@
+{
+  "id": "spell.sending",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sending",
+  "description": "You deliver a mental message of up to 25 words to the target. It can answer right away with a message of its own, also up to 25 words.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "planetary",
+  "targets": "1 creature you know well",
+  "needsEngineSupport": true
+}

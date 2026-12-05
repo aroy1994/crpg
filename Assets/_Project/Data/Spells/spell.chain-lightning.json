@@ -1,0 +1,31 @@
+{
+  "id": "spell.chain-lightning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chain Lightning",
+  "description": "A strong bolt of lightning strikes the first target for 8d12 electricity damage, with a basic Reflex save. The charge then leaps to a second creature within 30 feet of the first, then to a third within 30 feet of the second, and so on. You may stop the chain whenever you like. No creature can be hit twice, and you need line of effect to every target. Roll the damage a single time and apply that result to each target, halved or doubled according to its save. The chain stops if any target critically succeeds on its save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "targets": "1 creature, plus any number of additional creatures",
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d12."
+    }
+  ],
+  "needsEngineSupport": true
+}

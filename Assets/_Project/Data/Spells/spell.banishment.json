@@ -1,0 +1,33 @@
+{
+  "id": "spell.banishment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Banishment",
+  "description": "Sends the target back to the plane it came from. The target makes a Will save. When you cast it, you may spend one extra action and add a cost, a specially collected item the creature holds anathema, which imposes a –2 circumstance penalty on its save. Casting it away from your own home plane makes it fail. Critical success: The target resists, and you are stunned 1. Success: The target resists. Failure: The target is sent away. Critical failure: The target is sent away and cannot return to that plane by any means for 1 week.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature that isn't on its home plane",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "9",
+      "description": "Up to 10 creatures can be targeted. The extra cost only affects those targets that find the object anathema."
+    }
+  ],
+  "needsEngineSupport": true
+}

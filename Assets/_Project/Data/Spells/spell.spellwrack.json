@@ -1,0 +1,27 @@
+{
+  "id": "spell.spellwrack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellwrack",
+  "description": "You curse the target so that spells working on it leak their energy as harmful surges. The target makes a Will save. Critical success: No effect. Success: Each time a spell with a duration begins affecting the target, it takes 2d12 persistent force damage. Each time this curse deals persistent force damage, the time left on the spells affecting the target drops by 1 round. Passing an Arcana check against your spell DC is the sole way the target can shake off that damage. After 1 minute both the curse and the persistent damage end. Failure: The same, except neither the curse nor the persistent damage ever ends on its own. Critical failure: Failure applies, and the persistent force damage becomes 4d12 rather than 2d12.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "needsEngineSupport": true
+}

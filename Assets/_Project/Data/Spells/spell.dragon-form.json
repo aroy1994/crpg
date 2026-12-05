@@ -1,0 +1,31 @@
+{
+  "id": "spell.dragon-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Form",
+  "description": "You take the shape of a Large dragon of a common type, or another type your GM permits, chosen when you cast the spell. You gain the dragon trait, and you keep your hands, so manipulate actions remain available. Dismissing the spell is allowed. Whatever dragon you pick, you gain these statistics: AC = 18 + your level; you ignore the check penalty and Speed reduction of your armor; 10 temporary Hit Points; Speed 40 feet and fly Speed 100 feet; any of burrow, climb or swim that your dragon has, at burrow 20 feet, climb 40 feet or swim 60 feet; you resist 10 of whatever damage type your Dragon Breath deals; and darkvision plus imprecise scent at 60 feet. You can Strike only with these unarmed melee attacks, with which you are trained: jaws (2d12 piercing plus 2d6 damage of the same type as your Dragon Breath), claw (agile, 3d10 slashing), and tail (reach 10 feet, 3d10 bludgeoning). Each takes a single action, with an attack modifier of +22 and a damage bonus of +6. They are Strength-based (for the enfeebled condition, for instance), and you can use your own unarmed attack modifier if it is higher. You also have an Athletics modifier of +23, unless yours is higher. Dragon Breath, a two-action ability, releases magical energy from you and inflicts 10d6 damage on every creature in its area; targets use your spell DC and a basic save. The shape, damage type and save type are those of your chosen dragon's breath; if it can deal more than one damage type, choose one when you cast. It takes the form of either a cone 30 feet long or a line 100 feet long. After using it, you cannot use it again for 1d4 rounds. It has the tradition trait of the dragon type and, where relevant, the trait of its damage type. Tradition resistance: if the dragon's tradition matches the tradition of your dragon form spell, you gain a further benefit. Arcane gives resistance 5 to damage from spells, divine gives resistance 10 against void, vitality and spirit, occult gives resistance 10 to mental, and primal gives resistance 5 to physical damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "You become Huge, and your fly Speed gets a +20-foot status bonus. Your attacks reach 10 feet, or 15 feet if they already reached 10. Your numbers change: AC = 21 + your level, 15 temporary HP, Athletics +28, attack modifier +28, damage bonus +12. Dragon Breath deals an extra 4d6 damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

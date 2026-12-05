@@ -1,0 +1,47 @@
+{
+  "id": "spell.summon-monitor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Monitor",
+  "description": "You call forth a monitor creature of level 5 or lower to fight on your side. The GM may decide that your saint limits which kinds of monitors you can summon; for example, some saints do not let followers summon psychopomps.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The summoned creature can be up to level 7."
+    },
+    {
+      "step": "7",
+      "description": "The summoned creature can be up to level 9."
+    },
+    {
+      "step": "8",
+      "description": "The summoned creature can be up to level 11."
+    },
+    {
+      "step": "9",
+      "description": "The summoned creature can be up to level 13."
+    },
+    {
+      "step": "10",
+      "description": "The summoned creature can be up to level 15."
+    }
+  ],
+  "needsEngineSupport": true
+}

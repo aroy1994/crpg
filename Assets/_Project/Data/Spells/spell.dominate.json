@@ -1,0 +1,36 @@
+{
+  "id": "spell.dominate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dominate",
+  "description": "You seize control of the target's will and make it follow your orders. If you give an order that would plainly harm the target itself, it does nothing until you give a different order. Its Will save decides the result. Critical success: No effect on the target. Success: The target is stunned 1 as it resists your commands. Failure: You control the target, which gains the controlled condition, but when each of its turns ends it may roll a Will save, ending the spell if it succeeds. Critical failure: As failure, except the target gets a new save only if you command something contrary to its nature (killing its own allies, for instance).",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "10",
+      "description": "The duration is unlimited."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spell.blanket-of-stars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blanket of Stars",
+  "description": "A drifting cloak of total darkness, dotted with tiny lights like faraway stars, settles over you. Its cosmic calm gives you a +2 status bonus to Stealth checks to Hide and Sneak. Under an open starry night sky you are invisible while you stay still, and concealed while you move. Staring into the stars is dizzying: any creature finishing its turn next to you must attempt a Will save, and the effect is both mental and visual. Success: No effect. Failure: The creature is dazzled until the end of its next turn. Critical failure: The creature is confused and dazzled until the end of its next turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "defense": "will",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

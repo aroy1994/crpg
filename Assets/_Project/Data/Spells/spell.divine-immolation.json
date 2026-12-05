@@ -1,0 +1,35 @@
+{
+  "id": "spell.divine-immolation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Immolation",
+  "description": "Holy fire scorches everything in the area. Each creature takes 6d6 fire damage and 2d6 persistent fire damage. The sacred power in the flames also burns the spirit, so if spirit damage would hurt a creature more than fire damage (the GM decides), it takes spirit damage instead of fire damage. Critical success: No effect. Success: Half damage, and no persistent damage. Failure: Full damage and the persistent damage. Critical failure: Double damage and double persistent damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d6, and the persistent damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

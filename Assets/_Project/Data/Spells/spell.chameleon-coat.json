@@ -1,0 +1,35 @@
+{
+  "id": "spell.chameleon-coat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chameleon Coat",
+  "description": "You tint the outermost clothing and gear of the targets so that, when they hold still, it takes on the hues of their surroundings. Affected creatures gain a +3 status bonus to Stealth checks to Hide. The colors keep matching the environment even through sudden, dramatic changes. If any affected garment or piece of gear is taken off a creature, that creature loses the spell's benefit.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "15 feet",
+  "rangeFeet": 15,
+  "targets": "up to 8 creatures",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "If an affected creature critically fails a Stealth check to Sneak while within 30 feet of a creature that could notice it, the result is a plain failure instead, since the spell slightly mesmerizes the observer."
+    },
+    {
+      "step": "8",
+      "description": "As the 6th-rank effect, and the status bonus is +4."
+    }
+  ],
+  "needsEngineSupport": true
+}

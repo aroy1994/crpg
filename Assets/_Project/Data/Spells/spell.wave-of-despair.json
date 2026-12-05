@@ -1,0 +1,34 @@
+{
+  "id": "spell.wave-of-despair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wave of Despair",
+  "description": "A surge of sorrow washes over creatures in the cone, with the result depending on each creature's Will save. Critical success: No effect. Success: For 1 round the creature loses the use of reactions, and at the start of its turn it must attempt another save. If it fails that save, it is slowed 1 for that turn as it weeps uncontrollably. Failure: As success, but the effect lasts 1 minute. Critical failure: As failure, and the creature is also automatically slowed 1 for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 30
+  },
+  "defense": "will",
+  "duration": "1 or more rounds",
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The cone becomes 60 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "spell.synesthesia",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Synesthesia",
+  "description": "The target's senses cross wires, so sounds appear as flashes of color, smells as noises, and so on. The target attempts a Will save, and the spell has three effects. First, the distraction forces the target to pass a DC 5 flat check whenever it uses a concentrate action; on a failure, the action is wasted. Second, trouble processing sight makes all creatures and objects concealed from it. Third, it becomes clumsy 3 and has all its Speeds reduced by a -10-foot status penalty. Critical success: The target is unaffected. Success: The effects last 1 round. Failure: The effects last 1 minute. Critical failure: As failure, and the target is stunned 2 while it struggles to make sense of the changes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "9",
+      "description": "You can target up to five creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

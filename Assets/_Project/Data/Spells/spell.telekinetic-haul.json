@@ -1,0 +1,26 @@
+{
+  "id": "spell.telekinetic-haul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telekinetic Haul",
+  "description": "The target travels as far as 20 feet, and it may be left suspended in midair. Sustaining the spell lets you move the same target again, or turn your telekinetic focus to a different valid target within range and move that one instead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 unattended object of up to 80 Bulk with no dimension longer than 20 feet",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

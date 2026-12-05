@@ -1,0 +1,26 @@
+{
+  "id": "spell.petrify",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Petrify",
+  "description": "The target's body gradually turns to stone, with a Fortitude save. Critical success: No effect. Success: The target is slowed 1 for 1 round while stone starts forming on its body. Failure: The target is slowed 1 and must roll a Fortitude save as each of its turns ends; this recurring save has the incapacitation trait. If it fails, slowed increases by 1 (by 2 on a critical failure) as stony growths spread over it; a successful save reduces slowed by 1. When the slowed condition from petrify leaves a creature entirely unable to act, a flash of gray light ends the spell and the target becomes a permanent statue. Removing the slowed condition also ends the spell, and the stone then falls away harmlessly. Critical failure: As failure, but the target starts out slowed 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature made of organic material",
+  "defense": "fortitude",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spell.cloak-of-colors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloak of Colors",
+  "description": "A mantle of swirling hues wraps around the target. Creatures adjacent to it are dazzled, and attacks against it set off a dazzling burst of light. Any creature that lands a melee attack on the target must attempt a Will save, and it is then briefly immune through the end of its turn; this immunity effect carries the incapacitation trait. Success: No effect on the attacker. Failure: The attacker goes blind for 1 round. Critical failure: A 1-round stun hits the attacker.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

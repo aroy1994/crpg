@@ -1,0 +1,33 @@
+{
+  "id": "spell.collective-transposition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collective Transposition",
+  "description": "You teleport the targets to other spots inside the area. Each creature must fit in its new space, and the destinations must be empty, fully within the area, and within your line of sight. An unwilling target can attempt a Will save. Critical success: The target may teleport if it chooses, and it picks the destination itself within range. Success: No effect on the target. Failure: You teleport the target and choose where it goes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "targets": "up to 2 creatures",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "You can target one additional creature."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.scintillating-safeguard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scintillating Safeguard",
+  "description": "A glittering magical barrier surrounds each target and shields them from that effect. Pick one physical or energy damage type that the effect deals. Each target gains resistance 10 to that damage type, but only against the triggering effect's initial damage, not persistent damage or other lingering consequences.",
+  "traits": [
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An effect is about to harm you or a creature within range with physical or energy damage.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "up to 5 willing creatures who would be harmed by the triggering effect",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The resistance increases by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

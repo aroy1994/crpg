@@ -1,0 +1,30 @@
+{
+  "id": "spell.disintegrate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disintegrate",
+  "description": "A dark streak shoots toward the target and swells into a destructive beam on contact. Make a spell attack roll against the target. Should it hit an object or a force construct (a wall of force, say), that target is destroyed with no save, unless it is an artifact or something comparably powerful. One casting can destroy at most a 10-foot cube of material. If it hits a creature, the creature takes 12d10 damage that has no type, and it gets a basic Fortitude save. On a critical hit, the creature's Fortitude save result is one degree of success worse. A creature reduced to 0 HP is turned to fine dust, though its gear is left behind.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature, unattended object, or force construct",
+  "defense": "ac and basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

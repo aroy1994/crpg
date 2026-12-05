@@ -1,0 +1,30 @@
+{
+  "id": "spell.tangling-creepers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangling Creepers",
+  "description": "Thick, writhing creepers erupt from every surface in the area and choke any water there. A creature moving across land, or Climbing or Swimming through the creepers, has its Speeds reduced by a 10-foot circumstance penalty for as long as it is in the area. On each round you may Sustain the spell once to make a vine whip out of any square holding creepers; the vine reaches 15 feet. Roll a melee spell attack against the target. On a success, the vine drags the target into the creepers and immobilizes it for 1 round or until it Escapes (against your spell DC), whichever is sooner.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 40
+  },
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

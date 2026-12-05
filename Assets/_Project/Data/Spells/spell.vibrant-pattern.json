@@ -1,0 +1,33 @@
+{
+  "id": "spell.vibrant-pattern",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vibrant Pattern",
+  "description": "You weave a pulsing pattern of bright light. Creatures are dazzled for as long as they are inside it. A creature must attempt a Will save if it is in the pattern when you cast the spell, moves into it, finishes its turn in it, or takes a Seek or Interact action targeting it. A creature already blinded by the pattern doesn't need to save again. Success: No effect on the creature. Failure: The pattern blinds the creature. Once it has left the pattern, it gets a fresh save when each of its turns finishes to recover from the blindness, which in any case can last no more than 1 minute. Critical failure: The blindness lasts a full minute.",
+  "traits": [
+    "trait.illusion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.subtle",
+    "trait.visual"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

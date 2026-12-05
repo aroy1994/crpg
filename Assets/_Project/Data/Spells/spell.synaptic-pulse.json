@@ -1,0 +1,28 @@
+{
+  "id": "spell.synaptic-pulse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Synaptic Pulse",
+  "description": "You release a pulsing blast of mental force that tears through the minds of every enemy in the area. Every enemy there must make a Will save. Critical success: Nothing happens to the creature. Success: It is stunned 1. Failure: It is stunned 2. Critical failure: It is stunned for 1 round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true
+}

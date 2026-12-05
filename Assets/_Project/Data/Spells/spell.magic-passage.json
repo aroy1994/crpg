@@ -1,0 +1,37 @@
+{
+  "id": "spell.magic-passage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Passage",
+  "description": "A visible tunnel opens in the wall within the area, and that space becomes empty air. A wall thicker than 10 feet gets a tunnel only 10 feet long. Even a thin layer of metal in the wall stops the spell from working. The structure's integrity is not weakened. When the spell ends, anyone still in the tunnel is moved to the closest exit.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "area": {
+    "shape": "other",
+    "text": "5-foot-wide, 10-foot-tall, 10-foot-deep section of wooden, plaster, or stone wall"
+  },
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The tunnel may reach a depth of 20 feet. The wall around the tunnel's entrance looks completely ordinary (unless seen with truesight or something similar) even though the tunnel exists. The entrance acts as a solid wall, but you can set a password or a trigger so that creatures may enter freely."
+    }
+  ],
+  "needsEngineSupport": true
+}

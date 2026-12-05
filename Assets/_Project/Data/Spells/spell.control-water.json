@@ -1,0 +1,30 @@
+{
+  "id": "spell.control-water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Control Water",
+  "description": "You bend water to your will, raising or lowering the water level in the area by 10 feet. Any creature with the water trait inside the area at casting makes a Fortitude save, and the result applies the effects of the slow spell to it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "other",
+    "text": "50 feet long by 50 feet wide"
+  },
+  "defense": "fortitude (see text)",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

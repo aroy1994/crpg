@@ -1,0 +1,33 @@
+{
+  "id": "spell.blister",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blister",
+  "description": "You point at a creature, and searing blisters of caustic fluid rise on its skin. It attempts a Fortitude save. Critical success: No effect. Success: The target grows one blister. Failure: The target grows two blisters. Critical failure: The target grows four blisters. You can spend a single action with the concentrate trait to pop one blister. The target and every creature in a 15-foot cone starting from the target take 7d6 acid damage, with a basic Fortitude save. You choose the cone's direction, but it can't include the target. The spell ends once no blisters remain.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage from each popped blister increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

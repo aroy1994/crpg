@@ -1,0 +1,35 @@
+{
+  "id": "spell.subconscious-suggestion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Subconscious Suggestion",
+  "description": "You plant a suggestion deep in the target's subconscious, to be carried out when a trigger you name occurs. You propose a course of action, worded so that it seems a sensible thing to do from the target's point of view; it cannot be self-destructive or plainly against the target's interests. The target makes a Will save. Critical success: No effect, and the target knows you tried to control it. Success: No effect, and the target believes you were just speaking normally, not casting a spell. Failure: The suggestion lies dormant in the target's mind until you next prepare your spells. If the trigger happens before then, the target immediately acts on your suggestion. The effect lasts 1 minute, or ends sooner if the target finishes a suggestion with a clear end point or if the suggestion turns self-destructive or has other obviously bad consequences. Critical failure: As failure, but the duration is 1 hour.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.subtle"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "9",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

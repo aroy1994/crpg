@@ -1,0 +1,37 @@
+{
+  "id": "spell.drop-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drop Dead",
+  "description": "The target seems to collapse lifeless, but in truth it becomes invisible. A convincing illusory corpse, with a realistic mortal wound, lies where the target fell, and it looks and feels like a real body. If the death seems ridiculous, such as a healthy barbarian apparently slain by 2 damage, the GM can let the attacker make a Perception check right away to see through the illusion. If the target takes any hostile action, the whole spell ends, and the illusory corpse vanishes with it.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An enemy's attack hits a creature within range.",
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The spell doesn't end when the target takes a hostile action."
+    }
+  ],
+  "needsEngineSupport": true
+}

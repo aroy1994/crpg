@@ -1,0 +1,30 @@
+{
+  "id": "spell.grisly-growths",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grisly Growths",
+  "description": "This horrid spell makes the target sprout extra body parts, such as fingers multiplying into thickets, eyes opening in odd places, or legs budding from its sides. The target takes 10d6 piercing damage, with a basic Fortitude save, as the new growths burst forth. A target with a mutable anatomy or without limbs, for example an ooze or protean, is not affected by it. The growths decay quickly and drop off after 1 round. Also, unless the initial target critically succeeds, every creature within 30 feet of the target, the target included, must attempt a Will save and for 1 hour afterward is immune to the secondary effect of further castings of this spell. This secondary effect is a mental, visual effect. Success: No effect. Failure: The creature is sickened 1. Critical failure: The creature is sickened 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 corporeal creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

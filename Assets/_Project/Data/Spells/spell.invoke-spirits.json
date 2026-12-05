@@ -1,0 +1,41 @@
+{
+  "id": "spell.invoke-spirits",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invoke Spirits",
+  "description": "Tattered ghostly forms of the dead rise and hunt the living. Each living creature in the area takes 2d4 mental damage and 2d4 void damage, with a basic Will save. Creatures that critically fail are also frightened 2 and fleeing for 1 round. On later rounds, you can shift the area up to 30 feet, staying within the spell's range. Living creatures in the new area make saves with the same results as above, except that a critical failure no longer makes them flee.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.void"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The mental damage and the void damage each increase by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

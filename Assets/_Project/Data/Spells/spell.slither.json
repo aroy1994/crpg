@@ -1,0 +1,36 @@
+{
+  "id": "spell.slither",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slither",
+  "description": "Snakes made of shadow burst up to seize the creatures in the area. Any creature standing in the area as you cast takes 3d6 piercing damage and 1d6 persistent poison damage from a snake's bite, and its Reflex save determines whether it ends up grabbed or restrained. Ending a turn in the area also forces a creature to make this save, even if the snakes already hold it. You may end the spell early with Dismiss. Success: No effect on the creature. Failure: It takes full damage and a snake grabs it. The Escape DC is your spell DC. Attacking a snake frees whoever it holds; to free the captive; a snake's AC equals your spell DC and one hit dealing 12 damage or more destroys it. New snakes keep growing for as long as the spell lasts, so killing snakes will not keep slither from catching further creatures. Critical failure: The creature takes double damage and a snake restrains it instead of grabbing it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.shadow"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Add 1d6 to the persistent poison damage, and add 6 to each snake's HP."
+    }
+  ],
+  "needsEngineSupport": true
+}

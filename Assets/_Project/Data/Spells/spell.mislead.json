@@ -1,0 +1,24 @@
+{
+  "id": "spell.mislead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mislead",
+  "description": "You become invisible and make an illusory double of yourself. Whenever you Sustain the spell, you can mentally direct what your double does that round. It acts as if it had your full set of actions, but it cannot truly affect anything in the environment. The double and your invisibility both last for the duration. Taking a hostile action does not end this invisibility, just as with invisibility cast at 4th rank. A creature that works out the double is an illusion does not automatically know you are invisible, and one that sees your invisible form does not automatically know the double is false. If you attack, Cast a Spell or otherwise interact with a creature, as part of that action you may attempt a Deception check against the Perception DCs of observers, to persuade them the double did it. This fails against anyone who knows the double is an illusion, and it cannot work if the action obviously could not have come from the double. For example, you could make a fired ray seem to come from the double if it is placed suitably, but a sword attack from a double standing across the room from the target automatically fails the Deception check.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

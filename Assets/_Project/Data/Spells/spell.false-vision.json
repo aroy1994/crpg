@@ -1,0 +1,30 @@
+{
+  "id": "spell.false-vision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "False Vision",
+  "description": "You lay a false picture over the area to deceive anyone scrying on it. Any scrying spell perceives, with sight, hearing, smell and every other sense, whatever you want it to, rather than what is really there. Each round you can Sustain the spell to change the illusion as you like, including acting out a complicated scene. When the scrying spell outranks false vision, its caster may make a Perception check to disbelieve the illusion, but even on a success they learn nothing about what is truly going on in the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 100
+  },
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

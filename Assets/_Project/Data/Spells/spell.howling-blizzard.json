@@ -1,0 +1,34 @@
+{
+  "id": "spell.howling-blizzard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Howling Blizzard",
+  "description": "Icy winds blast out from your hands with great force. If you cast it using 2 actions, it fills a 60-foot cone. Cast with 3 actions, it instead reaches 500 feet and fills a 30-foot burst. Every creature within takes 10d6 cold damage with a basic Reflex save. Drifting snow and freezing gales linger in the area until the start of your next turn, turning it into difficult terrain.",
+  "traits": [
+    "trait.air",
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2,
+    3
+  ],
+  "area": {
+    "shape": "other",
+    "text": "varies"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

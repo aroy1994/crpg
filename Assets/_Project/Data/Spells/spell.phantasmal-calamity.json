@@ -1,0 +1,35 @@
+{
+  "id": "spell.phantasmal-calamity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phantasmal Calamity",
+  "description": "A vision of apocalyptic ruin invades the mind of every creature in the area, dealing 11d6 mental damage (basic Will save). A creature that critically fails the Will save must also make a Reflex save. If it fails that second save, it becomes convinced it is trapped by its vision (wedged in a chasm, drifting at sea, or suffering some similar doom) and is stunned for 1 minute. Whenever one of its turns finishes, the stunned creature can try a new Will save; on a success it sees through the illusion and is no longer stunned.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 30
+  },
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

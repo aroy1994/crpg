@@ -1,0 +1,31 @@
+{
+  "id": "spell.wall-of-force",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Force",
+  "description": "You conjure a transparent wall of solid magical force that is 50 feet long at most and 20 feet high at most, with no meaningful thickness. Place it in open, unobstructed space; if its edges would pass through a creature or object, you lose the spell. The wall has 60 Hit Points, Hardness 30 and AC 10, and critical hits and precision damage do nothing to it. Physical effects can't cross it, and because it is made of force, incorporeal and ethereal creatures are stopped too. Teleportation effects can cross it, and so can visual effects, since the wall can't be seen. It is immune to counteract attempts from effects of its rank or lower, and a disintegrate spell of any rank destroys it automatically.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 6,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The wall's Hit Points increase by 20."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.truespeech",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Truespeech",
+  "description": "The target comprehends every spoken or written word no matter the tongue, and can also speak the languages of other creatures. In a mixed crowd, whenever the target talks it may pick one listener and be understood in that listener's language, even without knowing which language that is.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The duration becomes 8 hours."
+    }
+  ],
+  "needsEngineSupport": true
+}

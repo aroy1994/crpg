@@ -1,0 +1,36 @@
+{
+  "id": "spell.blessed-boundary",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blessed Boundary",
+  "description": "A huge hollow sphere of shards of divine force springs up, forming a shell 2 inches thick at its outer edge. You may choose a smaller burst, in 5-foot increments. The shell grants cover and can pass through solid terrain without harming it. Any creature touching the shell when it appears, or trying to move through it, takes 7d8 force damage with a Reflex save. If the shell has not already damaged a creature during a turn, it takes the damage at that turn's end. Critical success: No effect. Success: Half damage. Failure: Full damage, plus a shove of up to 10 feet in a direction you pick, which also stops its movement. Critical failure: Double damage, plus a shove of up to 20 feet in a direction you pick, which also stops its movement.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate",
+    "trait.sanctified"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "other",
+    "text": "up to a 60-foot burst"
+  },
+  "defense": "reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

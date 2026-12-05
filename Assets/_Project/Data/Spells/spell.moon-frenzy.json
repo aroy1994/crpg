@@ -1,0 +1,35 @@
+{
+  "id": "spell.moon-frenzy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moon Frenzy",
+  "description": "A wild aspect takes hold of the targets, granting strength and ferocity. Each gains a +10-foot status bonus to its Speeds, 5 temporary Hit Points, and weakness 5 to silver. They also sprout fangs and claws that count as unarmed attacks. Fangs: 2d8 piercing damage. Claws: 2d6 slashing damage, with the agile and finesse traits. Targets use their best weapon or unarmed proficiency for these attacks, and add weapon specialization or greater weapon specialization damage if they have it. A critical hit with any of these attacks makes the victim take 1d4 persistent bleed damage. Targets cannot use concentrate actions unless the action also has the rage trait, except Seek. A creature can use a single action with the rage trait to make a Will save against your spell DC, ending the spell's effect on itself on a success. A target standing in the light of a full moon also grows one size larger if it is Medium or smaller, which adds 5 feet of reach for a Medium or Tiny creature.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "up to 5 willing creatures",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Temporary Hit Points rise to 10, silver weakness rises to 10, and the attacks deal three dice of damage."
+    },
+    {
+      "step": "10",
+      "description": "Temporary Hit Points rise to 20, silver weakness rises to 20, and the attacks deal four dice of damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

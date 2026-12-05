@@ -1,0 +1,25 @@
+{
+  "id": "spell.dreaming-potential",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dreaming Potential",
+  "description": "You pull the sleeping target into a lucid dream in which it can explore everything it might become, against the shifting scenery of its own dreamscape. If it sleeps all 8 hours without interruption, then on waking it counts as having spent one day of downtime retraining. It cannot use this to retrain anything that needs an instructor or specialized knowledge it cannot reach inside the dream.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 5,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing sleeping creature",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

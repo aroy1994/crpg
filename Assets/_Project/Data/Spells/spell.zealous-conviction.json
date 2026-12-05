@@ -1,0 +1,33 @@
+{
+  "id": "spell.zealous-conviction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Zealous Conviction",
+  "description": "You sidestep your targets' reasoning and fill them with unwavering fervor. Each target gains a +2 status bonus to Will saves against mental effects, plus 12 temporary Hit Points, as their faith overrides what their own bodies and minds are telling them. A target must obey anything you tell it to do. If it would normally find the task abhorrent, it may attempt a Will save as each of its turns ends, as the clash within its mind takes hold. On a success, the spell ends for that target completely.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "up to 10 willing creatures",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "The temporary Hit Points become 18 and the Will save status bonus rises to +3."
+    }
+  ],
+  "needsEngineSupport": true
+}

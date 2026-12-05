@@ -1,0 +1,30 @@
+{
+  "id": "spell.plant-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant Form",
+  "description": "You take the shape of a Large plant creature. When you cast the spell, pick one of the battle forms below. You may swap in a similar plant (a pitcher plant for a flytrap, say), but that changes nothing about the form's size or statistics. While transformed you gain the plant trait, and you can Dismiss the spell. Whichever form you pick, you gain these statistics: AC equals 19 + your level; the check penalty and Speed reduction of your armor do not apply; resistance 10 to poison; low-light vision; 12 temporary Hit Points; and an Athletics modifier of +19 (or your own, if higher). You can Strike only with the unarmed melee attacks of your chosen form. You are trained with them, with an attack modifier of +17 and a damage bonus of +11. They are Strength-based (for effects such as enfeebled), and you may use your own unarmed attack modifier in place of +17 when it is better. Arboreal: Speed 30 feet. Branch attack (reach 15 feet) deals 2d10 bludgeoning; foot attack deals 2d8 bludgeoning. Speech remains possible in this form. Flytrap: Speed of 15 feet, plus resistance 10 to acid. Leaf attack (reach 10 feet) deals 2d8 piercing, and after a hit you can spend an action to Grab the target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.polymorph",
+    "trait.wood"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The form is Huge instead, and each attack reaches 5 feet further. Your statistics change to AC equals 22 + your level, 24 temporary Hit Points, an attack bonus of +21, a damage bonus of +16, and Athletics of +22."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.blinding-fury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blinding Fury",
+  "description": "You curse your attacker with the anger of being struck, and its Will save decides the result. Critical success: No effect. Success: For the rest of its turn the target cannot observe you, and you become hidden to it if it was observing you. Failure: As success, and for 1 minute, each time the target damages you it cannot observe you for the rest of its turn. Critical failure: As success, and with no time limit, on the first occasion each round that the target harms a creature, it cannot observe that creature for the rest of its turn. Should it hurt multiple creatures simultaneously, the one it loses sight of is picked at random from them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.mental"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A creature deals damage to you.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "the triggering creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

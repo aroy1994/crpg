@@ -1,0 +1,38 @@
+{
+  "id": "spell.hallucination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hallucination",
+  "description": "You make the target consistently perceive one thing as another, fail to notice something that is there, or sense something that is not. Pick which of these applies and decide the details; for example, the target sees every elf as a human, cannot notice their brother, sees a lucky charm they do not have, or sees a tower in the middle of town. It does not change what the target believes. The target makes an initial Will save, and afterward gets another Will save to disbelieve whenever it Seeks or directly interacts with the hallucination (for instance, each time it deals with an elf, bumps into its brother, checks for the charm, or examines the tower). The GM may grant a large circumstance bonus to disbelieve when the situation calls for it, such as trying to climb the tower that is not there. Critical success: No effect. Success: The creature perceives your chosen illusion until it disbelieves, but knows it for a hallucination. Failure: The creature perceives your chosen illusion until it disbelieves. Critical failure: The creature perceives your chosen illusion until it disbelieves, and trusts its false senses, taking a –4 circumstance penalty to saves to disbelieve.",
+  "traits": [
+    "trait.illusion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.subtle"
+  ],
+  "rank": 5,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Choose one: target up to 10 creatures, or make the duration last until your next daily preparations."
+    },
+    {
+      "step": "8",
+      "description": "Choose one: target any number of creatures, or make the duration unlimited."
+    }
+  ],
+  "needsEngineSupport": true
+}

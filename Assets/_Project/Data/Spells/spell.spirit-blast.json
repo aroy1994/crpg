@@ -1,0 +1,31 @@
+{
+  "id": "spell.spirit-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Blast",
+  "description": "You gather ethereal energy and strike at a creature's spirit, dealing 16d6 spirit damage (basic Fortitude save).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spirit"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

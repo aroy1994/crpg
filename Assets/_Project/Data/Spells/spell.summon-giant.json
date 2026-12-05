@@ -1,0 +1,47 @@
+{
+  "id": "spell.summon-giant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summon Giant",
+  "description": "You call forth a giant creature of level 5 or lower to fight on your side.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The summoned creature can be up to level 7."
+    },
+    {
+      "step": "7",
+      "description": "The summoned creature can be up to level 9."
+    },
+    {
+      "step": "8",
+      "description": "The summoned creature can be up to level 11."
+    },
+    {
+      "step": "9",
+      "description": "The summoned creature can be up to level 13."
+    },
+    {
+      "step": "10",
+      "description": "The summoned creature can be up to level 15."
+    }
+  ],
+  "needsEngineSupport": true
+}

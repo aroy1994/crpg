@@ -1,0 +1,38 @@
+{
+  "id": "spell.natures-pathway",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nature's Pathway",
+  "description": "You step into a living tree whose trunk is wide enough to hold you, and you teleport at once to another sufficiently wide tree up to 5 miles away. After entering the first tree, you immediately sense the approximate positions of other suitable trees in range, and you may choose to leave through the original tree instead. You cannot bring extradimensional spaces along; if you try, the spell fails.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.plant",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "traditions": [
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The destination tree can be up to 50 miles away."
+    },
+    {
+      "step": "8",
+      "description": "The destination tree can be up to 500 miles away."
+    },
+    {
+      "step": "9",
+      "description": "The destination tree can be anywhere on the same planet."
+    }
+  ],
+  "needsEngineSupport": true
+}

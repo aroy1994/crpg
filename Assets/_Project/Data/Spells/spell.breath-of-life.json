@@ -1,0 +1,29 @@
+{
+  "id": "spell.breath-of-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breath of Life",
+  "description": "Your blessing pulls a creature back at the instant of death. The target does not die, and it regains 5d8 Hit Points. This spell is unusable against death effects and against effects that leave no remains, disintegrate being an example.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "rank": 5,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A living creature within range is about to die.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "the triggering creature",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The healing increases by 1d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

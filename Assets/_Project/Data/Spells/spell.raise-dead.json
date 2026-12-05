@@ -1,0 +1,44 @@
+{
+  "id": "spell.raise-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise Dead",
+  "description": "You try to call a dead creature's soul back into its body, which must be present and reasonably intact. It must have been dead no longer than 3 days. If the realm of the dead's keeper has decided the creature's time is truly over (the GM decides), or if the creature is unwilling to return, the spell fails automatically, but the cost is not used up. On success, the creature comes back to life at 1 Hit Point, no prepared spells or available spell slots, no points in any pool or other daily resources, and any long-term debilitations its old body had. Its stay in the land of the dead leaves it clumsy 2, drained 2 and enfeebled 2 for 1 week, and nothing can remove or reduce those conditions until the week ends. The creature is also lastingly marked by what it experienced beyond death, such as a subtle shift in personality, a lock of white hair, or an odd new birthmark.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "traditions": [
+    "divine"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "cost": "Gemstones with a combined value of 200 gp per level of the target (minimum 1 level).",
+  "range": "10 feet",
+  "rangeFeet": 10,
+  "targets": "1 dead creature of 13th level or lower",
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The target can be up to level 15, and the cost is now 400 gp times the target's level (minimum 1)."
+    },
+    {
+      "step": "8",
+      "description": "The target can be up to level 17, and the cost is now 800 gp times the target's level (minimum 1)."
+    },
+    {
+      "step": "9",
+      "description": "The target can be up to level 19, and the cost is now 1,600 gp times the target's level (minimum 1)."
+    },
+    {
+      "step": "10",
+      "description": "The target can be up to level 21, and the cost is now 3,200 gp times the target's level (minimum 1)."
+    }
+  ],
+  "needsEngineSupport": true
+}
