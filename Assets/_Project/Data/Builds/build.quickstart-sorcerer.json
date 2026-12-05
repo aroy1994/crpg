@@ -1,0 +1,56 @@
+{
+  "id": "build.quickstart-sorcerer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Thornbury",
+  "description": "Quick-start sorcerer: a halfling merchant's child whose angelic blood woke with a healer's light.",
+  "ancestryId": "ancestry.halfling",
+  "heritageId": "heritage.twilight-halfling",
+  "backgroundId": "background.merchant",
+  "classId": "class.sorcerer",
+  "subclassIds": [
+    "subclass.sorcerer.angelic"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma"
+    ],
+    "background": "charisma",
+    "backgroundFree": "constitution",
+    "key": "charisma",
+    "free": [
+      "charisma",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.deception",
+    "skill.medicine",
+    "skill.occultism"
+  ],
+  "feats": [
+    "feat.halfling-luck"
+  ],
+  "spells": [
+    "spell.heal"
+  ],
+  "weapons": [
+    "item.dagger"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.6",
+    "hair": "hair.wild",
+    "skinColor": "#f1d1b5",
+    "hairColor": "#d8d4cc",
+    "eyeColor": "#a07a2a",
+    "clothingColor": "#5a4a6a"
+  },
+  "portrait": "portrait.placeholder-1"
+}

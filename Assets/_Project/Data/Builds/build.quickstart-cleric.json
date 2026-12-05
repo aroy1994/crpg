@@ -1,0 +1,56 @@
+{
+  "id": "build.quickstart-cleric",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maren Ashford",
+  "description": "Quick-start cleric: a human acolyte of St. Aldric who tends the wounded and keeps her oaths.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.medicine",
+  "backgroundId": "background.acolyte",
+  "classId": "class.cleric",
+  "subclassIds": [
+    "subclass.cleric.cloistered"
+  ],
+  "saintId": "saint.aldric",
+  "boosts": {
+    "ancestry": [
+      "wisdom",
+      "constitution"
+    ],
+    "background": "wisdom",
+    "backgroundFree": "charisma",
+    "key": "wisdom",
+    "free": [
+      "wisdom",
+      "constitution",
+      "charisma",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.diplomacy",
+    "skill.nature",
+    "skill.society"
+  ],
+  "feats": [
+    "feat.cooperative-nature"
+  ],
+  "weapons": [
+    "item.mace"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.healers-toolkit"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.2",
+    "hair": "hair.tied",
+    "skinColor": "#d9a77c",
+    "hairColor": "#4a3020",
+    "eyeColor": "#3a5a8a",
+    "clothingColor": "#8a7a5a"
+  },
+  "portrait": "portrait.placeholder-7"
+}

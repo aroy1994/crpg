@@ -686,6 +686,71 @@ namespace Crpg.Game.Characters
             };
         }
 
+        /// <summary>
+        /// A draft holding a level-1 build's choices, so ready-made builds (quick start) can be checked with the same
+        /// rules, or used as the starting point of a respec.
+        /// </summary>
+        public static CharacterDraft FromBuild(BuildData build, ContentRegistry registry)
+        {
+            var draft = new CharacterDraft(registry);
+            draft.SetAncestry(build.AncestryId);
+            draft.HeritageId = build.HeritageId;
+            draft.HeritageSkill = build.HeritageSkill;
+            draft.SetBackground(build.BackgroundId);
+            draft.SetClass(build.ClassId);
+            foreach (var id in build.SubclassIds)
+            {
+                draft.Subclasses[registry.Get<SubclassData>(id).Choice] = id;
+            }
+
+            draft.SaintId = build.SaintId;
+            draft.AncestryTwoFree = build.Boosts.AncestryTwoFree;
+            draft.AncestryFreeBoosts.AddRange(build.Boosts.Ancestry);
+            draft.BackgroundBoost = build.Boosts.Background;
+            draft.BackgroundFreeBoost = build.Boosts.BackgroundFree;
+            draft.KeyAttribute = build.Boosts.Key;
+            draft.FreeBoosts.AddRange(build.Boosts.Free);
+
+            var skills = build.TrainedSkills.ToList();
+            draft.ClassOneOfSkill = skills.FirstOrDefault(draft.Class.SkillTraining.TrainedOneOf.Contains);
+            skills.Remove(draft.ClassOneOfSkill);
+            draft.BackgroundOneOfSkill = skills.FirstOrDefault(draft.Background.TrainedOneOf.Contains);
+            skills.Remove(draft.BackgroundOneOfSkill);
+            draft.FreeSkills.AddRange(skills);
+
+            // Feats go to the first open slot they fit, in the build's order.
+            var slots = draft.FeatSlots;
+            var context = draft.Context(exceptSlot: -1);
+            foreach (var id in build.Feats)
+            {
+                var feat = registry.Get<FeatData>(id);
+                for (var i = 0; i < slots.Count; i++)
+                {
+                    if (draft.FeatAt(i) == null && context != null && FeatRules.FitsSlot(feat, slots[i].Type, context))
+                    {
+                        draft.SetFeat(i, id);
+                        break;
+                    }
+                }
+            }
+
+            draft.Spells.AddRange(build.Spells);
+            if (build.Appearance != null)
+            {
+                draft.Appearance.Body = build.Appearance.Body;
+                draft.Appearance.Head = build.Appearance.Head;
+                draft.Appearance.Hair = build.Appearance.Hair;
+                draft.Appearance.SkinColor = build.Appearance.SkinColor;
+                draft.Appearance.HairColor = build.Appearance.HairColor;
+                draft.Appearance.EyeColor = build.Appearance.EyeColor;
+                draft.Appearance.ClothingColor = build.Appearance.ClothingColor;
+            }
+
+            draft.Portrait = build.Portrait ?? draft.Portrait;
+            draft.Name = build.Name;
+            return draft;
+        }
+
         private static CoreAttribute ParseAttribute(string name)
         {
             Known.TryParseAttribute(name, out var attribute);

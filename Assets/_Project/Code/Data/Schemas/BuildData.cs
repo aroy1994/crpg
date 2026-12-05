@@ -65,6 +65,18 @@ namespace Crpg.Data
         /// <summary>A portrait ID ("portrait.…") or a custom image as "file:" plus its path.</summary>
         public string Portrait { get; set; }
 
+        /// <summary>A deep copy (through JSON, so it always matches what a save would hold).</summary>
+        public BuildData Clone()
+        {
+            return JsonConvert.DeserializeObject<BuildData>(ToJson(), ContentLoader.Settings);
+        }
+
+        /// <summary>The build as JSON, using content IDs only (the "export character" debug button; part of saves later).</summary>
+        public string ToJson()
+        {
+            return JsonConvert.SerializeObject(this, Formatting.Indented, ContentLoader.Settings);
+        }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Level < 1 || Level > 20)

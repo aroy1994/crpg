@@ -1,0 +1,53 @@
+{
+  "id": "build.quickstart-fighter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bram Stoneward",
+  "description": "Quick-start fighter: a dwarf town guard who holds the line with sword and shield.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.guard",
+  "classId": "class.fighter",
+  "boosts": {
+    "ancestry": [
+      "strength"
+    ],
+    "background": "strength",
+    "backgroundFree": "constitution",
+    "key": "strength",
+    "free": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.athletics",
+    "skill.medicine",
+    "skill.survival",
+    "skill.acrobatics"
+  ],
+  "feats": [
+    "feat.dwarven-lore",
+    "feat.power-attack"
+  ],
+  "weapons": [
+    "item.longsword"
+  ],
+  "armor": "item.chain-mail",
+  "shield": "item.steel-shield",
+  "gear": [
+    "item.rope"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.5",
+    "hair": "hair.braided",
+    "skinColor": "#b07850",
+    "hairColor": "#a83a1e",
+    "eyeColor": "#3b2a1a",
+    "clothingColor": "#4a5a6a"
+  },
+  "portrait": "portrait.placeholder-4"
+}

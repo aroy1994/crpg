@@ -58,6 +58,12 @@ namespace Crpg.Rules.Creatures
             private set => _hitPoints = Math.Max(0, Math.Min(value, MaxHitPoints));
         }
 
+        /// <summary>Sets current HP directly (kept within 0 and max), e.g. to carry damage over when a character is rebuilt.</summary>
+        public void SetHitPoints(int value)
+        {
+            HitPoints = value;
+        }
+
         /// <summary>Temporary HP: lost first, and don't stack (a new amount replaces a lower one).</summary>
         public int TemporaryHitPoints { get; private set; }
 

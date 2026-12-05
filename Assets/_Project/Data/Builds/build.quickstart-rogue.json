@@ -1,0 +1,60 @@
+{
+  "id": "build.quickstart-rogue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lirien Vale",
+  "description": "Quick-start rogue: an elf who grew up on Silverdell's streets and learned to strike from the shadows.",
+  "ancestryId": "ancestry.elf",
+  "heritageId": "heritage.woodland-elf",
+  "backgroundId": "background.street-urchin",
+  "classId": "class.rogue",
+  "subclassIds": [
+    "subclass.rogue.thief"
+  ],
+  "boosts": {
+    "ancestry": [
+      "wisdom"
+    ],
+    "background": "dexterity",
+    "backgroundFree": "charisma",
+    "key": "dexterity",
+    "free": [
+      "dexterity",
+      "constitution",
+      "wisdom",
+      "charisma"
+    ]
+  },
+  "trainedSkills": [
+    "skill.acrobatics",
+    "skill.athletics",
+    "skill.deception",
+    "skill.diplomacy",
+    "skill.intimidation",
+    "skill.nature",
+    "skill.society",
+    "skill.survival",
+    "skill.medicine"
+  ],
+  "feats": [
+    "feat.nimble-elf",
+    "feat.twin-feint",
+    "feat.cat-fall"
+  ],
+  "weapons": [
+    "item.rapier",
+    "item.shortbow"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.3",
+    "hair": "hair.long",
+    "skinColor": "#f1d1b5",
+    "hairColor": "#c9a15a",
+    "eyeColor": "#5a7a3a",
+    "clothingColor": "#3a5a3a"
+  },
+  "portrait": "portrait.placeholder-2"
+}

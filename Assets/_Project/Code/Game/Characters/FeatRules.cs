@@ -146,6 +146,16 @@ namespace Crpg.Game.Characters
             return p.ClassFeature ?? p.Heritage ?? p.Subclass ?? p.Text;
         }
 
+        /// <summary>The feat context for a built character (its ancestry and heritage traits, class trait, subclasses).</summary>
+        public static FeatContext ContextFor(BuiltCharacter built, ContentRegistry registry, IEnumerable<string> feats)
+        {
+            var build = built.Build;
+            var ancestry = registry.Get<AncestryData>(build.AncestryId);
+            var heritage = registry.Get<HeritageData>(build.HeritageId);
+            var traits = ancestry.Traits.Concat(heritage.Traits);
+            return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId));
+        }
+
         /// <summary>Feats the character could take in a slot now: fits, qualifies, not already taken (unless repeatable).</summary>
         public static IEnumerable<FeatData> Options(ContentRegistry registry, string slot, FeatContext context, IEnumerable<string> takenElsewhere = null)
         {
