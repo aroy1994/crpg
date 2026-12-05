@@ -1,0 +1,57 @@
+# Git LFS rules for a Unity project.
+# Patterns use [Xx] brackets so they match regardless of case (e.g. .PNG and .png).
+# Unity text assets (.unity, .prefab, .asset, .mat, .meta) stay as normal git text files.
+
+# --- Images / textures ---
+*.[Pp][Nn][Gg]       filter=lfs diff=lfs merge=lfs -text
+*.[Jj][Pp][Gg]       filter=lfs diff=lfs merge=lfs -text
+*.[Jj][Pp][Ee][Gg]   filter=lfs diff=lfs merge=lfs -text
+*.[Pp][Ss][Dd]       filter=lfs diff=lfs merge=lfs -text
+*.[Pp][Ss][Bb]       filter=lfs diff=lfs merge=lfs -text
+*.[Tt][Gg][Aa]       filter=lfs diff=lfs merge=lfs -text
+*.[Tt][Ii][Ff]       filter=lfs diff=lfs merge=lfs -text
+*.[Tt][Ii][Ff][Ff]   filter=lfs diff=lfs merge=lfs -text
+*.[Ee][Xx][Rr]       filter=lfs diff=lfs merge=lfs -text
+*.[Hh][Dd][Rr]       filter=lfs diff=lfs merge=lfs -text
+*.[Bb][Mm][Pp]       filter=lfs diff=lfs merge=lfs -text
+*.[Gg][Ii][Ff]       filter=lfs diff=lfs merge=lfs -text
+
+# --- 3D models / source scenes ---
+*.[Ff][Bb][Xx]       filter=lfs diff=lfs merge=lfs -text
+*.[Bb][Ll][Ee][Nn][Dd] filter=lfs diff=lfs merge=lfs -text
+*.[Oo][Bb][Jj]       filter=lfs diff=lfs merge=lfs -text
+*.[Mm][Aa]           filter=lfs diff=lfs merge=lfs -text
+*.[Mm][Bb]           filter=lfs diff=lfs merge=lfs -text
+*.[Mm][Aa][Xx]       filter=lfs diff=lfs merge=lfs -text
+*.3[Dd][Ss]          filter=lfs diff=lfs merge=lfs -text
+*.[Dd][Aa][Ee]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Audio ---
+*.[Ww][Aa][Vv]       filter=lfs diff=lfs merge=lfs -text
+*.[Mm][Pp]3          filter=lfs diff=lfs merge=lfs -text
+*.[Oo][Gg][Gg]       filter=lfs diff=lfs merge=lfs -text
+*.[Ff][Ll][Aa][Cc]   filter=lfs diff=lfs merge=lfs -text
+*.[Aa][Ii][Ff]       filter=lfs diff=lfs merge=lfs -text
+*.[Aa][Ii][Ff][Ff]   filter=lfs diff=lfs merge=lfs -text
+*.[Bb][Aa][Nn][Kk]   filter=lfs diff=lfs merge=lfs -text
+
+# --- Video ---
+*.[Mm][Pp]4          filter=lfs diff=lfs merge=lfs -text
+*.[Mm][Oo][Vv]       filter=lfs diff=lfs merge=lfs -text
+*.[Ww][Ee][Bb][Mm]   filter=lfs diff=lfs merge=lfs -text
+*.[Aa][Vv][Ii]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Fonts ---
+*.[Tt][Tt][Ff]       filter=lfs diff=lfs merge=lfs -text
+*.[Oo][Tt][Ff]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Unity binary assets ---
+**/LightingData.asset filter=lfs diff=lfs merge=lfs -text
+*.[Cc][Uu][Bb][Ee][Mm][Aa][Pp] filter=lfs diff=lfs merge=lfs -text
+*.[Uu][Nn][Ii][Tt][Yy][Pp][Aa][Cc][Kk][Aa][Gg][Ee] filter=lfs diff=lfs merge=lfs -text
+
+# --- Native plugins / compiled binaries ---
+*.[Dd][Ll][Ll]       filter=lfs diff=lfs merge=lfs -text
+*.[Ss][Oo]           filter=lfs diff=lfs merge=lfs -text
+*.[Aa]               filter=lfs diff=lfs merge=lfs -text
+*.[Bb][Uu][Nn][Dd][Ll][Ee] filter=lfs diff=lfs merge=lfs -text
