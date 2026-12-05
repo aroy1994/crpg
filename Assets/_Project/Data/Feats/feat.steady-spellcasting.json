@@ -1,0 +1,21 @@
+{
+  "id": "feat.steady-spellcasting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steady Spellcasting",
+  "description": "When a reaction would interrupt a spell you are casting, make a flat check against DC 15. On a success, the casting goes ahead undisturbed.",
+  "traits": [
+    "trait.bard",
+    "trait.cleric",
+    "trait.druid",
+    "trait.necromancer",
+    "trait.oracle",
+    "trait.psychic",
+    "trait.sorcerer",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

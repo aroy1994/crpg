@@ -1,0 +1,15 @@
+{
+  "id": "feat.channel-smite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channel Smite",
+  "description": "Make a melee Strike. If it hits, you also cast the 1-action version of your harm or heal spell on the target, which uses up the spell, and the target takes its damage on top of the Strike's damage. The target automatically fails its save, or critically fails it when the Strike was a critical hit. The spell does not have the manipulate trait this way. If the Strike misses, or hits a creature that the spell's energy does not damage (such as a living creature hit with heal), the spell is used up with no effect.",
+  "traits": [
+    "trait.cleric",
+    "trait.divine"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

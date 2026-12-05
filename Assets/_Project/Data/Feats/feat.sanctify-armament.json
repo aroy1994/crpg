@@ -1,0 +1,20 @@
+{
+  "id": "feat.sanctify-armament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sanctify Armament",
+  "description": "Touch a weapon to attune it to your saint. For 1 round it gains your holy or unholy trait and deals an extra 2d6 spirit damage to creatures of the opposing trait (a holy cleric's weapon hurts unholy creatures this way). Using this action again ends any earlier use.",
+  "traits": [
+    "trait.cleric",
+    "trait.divine"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "holy or unholy trait"
+    }
+  ],
+  "needsEngineSupport": true
+}

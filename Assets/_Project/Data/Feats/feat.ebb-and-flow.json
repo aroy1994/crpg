@@ -1,0 +1,21 @@
+{
+  "id": "feat.ebb-and-flow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ebb and Flow",
+  "description": "Your next action must be casting heal or harm costing 1 or 2 actions. Pick a creature in range that the spell would damage, plus a second creature in range that it would heal. The spell works on both.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.versatile-font"
+    }
+  ],
+  "needsEngineSupport": true
+}

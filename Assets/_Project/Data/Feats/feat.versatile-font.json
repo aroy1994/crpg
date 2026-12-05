@@ -1,0 +1,21 @@
+{
+  "id": "feat.versatile-font",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Versatile Font",
+  "description": "You are no longer limited to one kind of energy. In the spell slots granted by your harmful font or healing font, you can prepare either harm or heal.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "harmful font or healing font"
+    },
+    {
+      "text": "deity that allows clerics to have both fonts"
+    }
+  ],
+  "needsEngineSupport": true
+}

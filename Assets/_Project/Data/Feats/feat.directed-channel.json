@@ -1,0 +1,13 @@
+{
+  "id": "feat.directed-channel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Directed Channel",
+  "description": "Any harm or heal that normally affects an area can instead fill a 60-foot cone, rather than its standard 30-foot emanation.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.remediate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Remediate",
+  "description": "Your next action must be a 3-action heal or harm cast through your divine font. The leftover energy lets that spell also try to counteract a single divine effect inside its area, on top of its normal results.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

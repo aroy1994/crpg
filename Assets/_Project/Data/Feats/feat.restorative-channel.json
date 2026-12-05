@@ -1,0 +1,18 @@
+{
+  "id": "feat.restorative-channel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Restorative Channel",
+  "description": "You can give up one heal spell prepared in the extra slots from your healing font and cast one of four other spells instead: sure footing, sound body, clear mind, or cleanse affliction. The substituted spell is heightened to the rank of the heal spell you gave up.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "healing font"
+    }
+  ],
+  "needsEngineSupport": true
+}

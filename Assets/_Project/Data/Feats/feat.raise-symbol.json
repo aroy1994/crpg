@@ -1,0 +1,15 @@
+{
+  "id": "feat.raise-symbol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise Symbol",
+  "description": "You hold your religious symbol up high. Until the start of your next turn, saving throws get a +2 circumstance bonus for you, and any success on a save against a vitality or void effect becomes a critical success. If the symbol is a shield, such as one marked with Emblazon Armament, using this action also Raises a Shield for you, and Raising a Shield also gives you the benefits of this action.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a religious symbol.",
+  "needsEngineSupport": true
+}

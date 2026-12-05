@@ -1,0 +1,16 @@
+{
+  "id": "feat.swift-banishment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Banishment",
+  "description": "Your blow hurls the victim back to where it came from. You expend a prepared banishment spell and apply it to the creature you critically hit, with no need to cast it. The creature can resist as normal.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You critically hit a creature that is away from its home plane.",
+  "requirements": "You have banishment prepared.",
+  "needsEngineSupport": true
+}

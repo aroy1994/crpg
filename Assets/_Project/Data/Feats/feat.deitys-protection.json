@@ -1,0 +1,18 @@
+{
+  "id": "feat.deitys-protection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saint's Protection",
+  "description": "Casting a domain spell wraps you in divine protection. You resist all damage, by an amount equal to that spell's rank, till your next turn starts.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.advanced-domain"
+    }
+  ],
+  "needsEngineSupport": true
+}

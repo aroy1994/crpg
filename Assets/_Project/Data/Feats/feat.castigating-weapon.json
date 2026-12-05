@@ -1,0 +1,18 @@
+{
+  "id": "feat.castigating-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Castigating Weapon",
+  "description": "Once Divine Castigation has dealt spirit damage from you, your weapon attacks and unarmed attacks take on whichever of the holy or unholy traits you have, until your turn ends. Each such Strike also adds spirit damage matching the rank of the harm or heal spell that caused the castigation. Any spirit damage the weapon already inflicts, a holy rune for example, remains.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.divine-castigation"
+    }
+  ],
+  "needsEngineSupport": true
+}

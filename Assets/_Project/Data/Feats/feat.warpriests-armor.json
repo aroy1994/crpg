@@ -1,0 +1,18 @@
+{
+  "id": "feat.warpriests-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warpriest’s Armor",
+  "description": "You become trained in heavy armor. Whenever a class feature raises your medium armor proficiency to expert or better, your heavy armor proficiency rises to match. Armor you wear that has 2 Bulk or more counts as 1 Bulk lighter, though never below 1 Bulk.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.cleric.warpriest"
+    }
+  ],
+  "needsEngineSupport": true
+}

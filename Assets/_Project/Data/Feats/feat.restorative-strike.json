@@ -1,0 +1,15 @@
+{
+  "id": "feat.restorative-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Restorative Strike",
+  "description": "Cast a harm or heal spell in its 1-action form to restore your own Hit Points, using the spell up as normal. It loses the manipulate trait this way. Then make a melee Strike, with a status bonus of +1 on the attack roll if you use your saint's favored weapon. If the Strike hits, a second willing creature can heal the same amount from the spell. That creature may be outside the spell's range as long as it is adjacent to the enemy you hit.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You can cast a harm or heal spell.",
+  "needsEngineSupport": true
+}

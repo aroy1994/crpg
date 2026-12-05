@@ -1,0 +1,16 @@
+{
+  "id": "feat.panic-the-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Panic the Dead",
+  "description": "When your heal spell damages undead, each one that fails its save becomes frightened 1. On a critical failure, it also gains the fleeing condition, lasting until your next turn begins. Being mindless does not protect undead from this effect.",
+  "traits": [
+    "trait.cleric",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

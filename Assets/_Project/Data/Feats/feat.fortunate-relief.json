@@ -1,0 +1,14 @@
+{
+  "id": "feat.fortunate-relief",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortunate Relief",
+  "description": "Divine favor aids your cures. If a healing spell you cast makes a counteract attempt against an effect, roll the check two times and keep the better result.",
+  "traits": [
+    "trait.cleric",
+    "trait.fortune"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.divine-rebuttal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Rebuttal",
+  "description": "Make a Strike against the adjacent creature using your saint's favored weapon. A holy or unholy cleric's Strike takes on that same trait. On a hit, all your allies gain a circumstance bonus of +2 to the save in question, or +3 if your Strike was a critical hit.",
+  "traits": [
+    "trait.cleric",
+    "trait.divine"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature next to you uses a magical ability, and an ally must save against it.",
+  "requirements": "You are wielding your saint's favored weapon.",
+  "needsEngineSupport": true
+}

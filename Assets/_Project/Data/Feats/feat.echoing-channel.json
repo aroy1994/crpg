@@ -1,0 +1,22 @@
+{
+  "id": "feat.echoing-channel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Echoing Channel",
+  "description": "Your next action must be casting a 2-action harm or heal on one creature. Select another creature in range and hit it with a 1-action casting of the same spell, at the same rank, using no extra spell slot. Special: for an animist, this feat gains the apparition trait.",
+  "traits": [
+    "trait.animist",
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "[Animist] Embodiment Of The Balance"
+    }
+  ],
+  "needsEngineSupport": true
+}

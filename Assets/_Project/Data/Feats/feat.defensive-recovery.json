@@ -1,0 +1,16 @@
+{
+  "id": "feat.defensive-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Recovery",
+  "description": "Your next action must be casting harm or heal on a single target. If that spell restores Hit Points to the target, the target additionally enjoys a +2 status bonus, applying to both AC and all saves, for 1 round.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

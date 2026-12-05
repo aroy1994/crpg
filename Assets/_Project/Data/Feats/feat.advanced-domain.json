@@ -1,0 +1,19 @@
+{
+  "id": "feat.advanced-domain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Domain",
+  "description": "You gain the advanced domain spell for one of the domains in which you already have the initial domain spell. You can take this feat more than once, each time picking a different advanced domain spell.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.domain-initiate"
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
+}

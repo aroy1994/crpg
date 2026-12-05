@@ -1,0 +1,18 @@
+{
+  "id": "feat.replenishment-of-war",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Replenishment of War",
+  "description": "Damaging a creature with a Strike from your saint's favored weapon gives you temporary Hit Points. The amount is half your level, or your whole level when the Strike is a critical hit. They expire when your next turn begins.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "expert in your deity’s favored weapon"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.fast-channel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fast Channel",
+  "description": "When you spend 2 actions to cast harm or heal, you can get the effect of the 3-action version instead. This works for harm if you have harmful font, and for heal if you have healing font (or for both with Versatile Font).",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "harmful font or healing font"
+    }
+  ],
+  "needsEngineSupport": true
+}

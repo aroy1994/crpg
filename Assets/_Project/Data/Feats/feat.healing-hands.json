@@ -1,0 +1,18 @@
+{
+  "id": "feat.healing-hands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healing Hands",
+  "description": "Your vitality energy restores more. Whenever you cast heal, roll d10s for it in place of d8s.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "healing font"
+    }
+  ],
+  "needsEngineSupport": true
+}

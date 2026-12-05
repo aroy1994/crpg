@@ -1,0 +1,20 @@
+{
+  "id": "feat.cantrip-expansion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cantrip Expansion",
+  "description": "You know more minor spells. A prepared caster can ready two more cantrips each day. A spontaneous caster picks two additional cantrips off their spell list and adds them to the repertoire.",
+  "traits": [
+    "trait.bard",
+    "trait.cleric",
+    "trait.magus",
+    "trait.oracle",
+    "trait.psychic",
+    "trait.sorcerer",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

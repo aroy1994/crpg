@@ -1,0 +1,17 @@
+{
+  "id": "feat.premonition-of-avoidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Premonition of Avoidance",
+  "description": "Your saint gives you a flash of foresight, granting a +2 circumstance bonus to the saving throw that set off this reaction.",
+  "traits": [
+    "trait.cleric",
+    "trait.divine",
+    "trait.prediction"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A hazard is making you roll a save.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.shared-avoidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Avoidance",
+  "description": "Your Premonition of Avoidance can protect others. Any ally within 20 feet making the identical save against the identical hazard receives a +2 circumstance bonus to it.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.premonition-of-avoidance"
+    }
+  ],
+  "needsEngineSupport": true
+}

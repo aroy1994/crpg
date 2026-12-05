@@ -1,0 +1,20 @@
+{
+  "id": "feat.rebounding-smite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rebounding Smite",
+  "description": "Residual smite energy passes on to someone else. You cast the harm or heal spell you spent, in its 1-action form, at a creature different from your Strike's target.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your Strike misses during Channel Smite.",
+  "prerequisites": [
+    {
+      "feat": "feat.channel-smite"
+    }
+  ],
+  "needsEngineSupport": true
+}

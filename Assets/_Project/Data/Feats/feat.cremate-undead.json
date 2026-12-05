@@ -1,0 +1,13 @@
+{
+  "id": "feat.cremate-undead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cremate Undead",
+  "description": "When your heal spell damages undead, each undead that takes damage also suffers persistent fire damage. The amount equals the spell's rank.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

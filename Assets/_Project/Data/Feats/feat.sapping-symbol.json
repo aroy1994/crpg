@@ -1,0 +1,21 @@
+{
+  "id": "feat.sapping-symbol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sapping Symbol",
+  "description": "Your raised symbol glows and saps the attacker. Make a Religion check against the creature's Will DC; afterward it is temporarily immune for 1 minute no matter the outcome. Critical Success: enfeebled 2 hits the creature until at least 1 of its actions is spent moving away from you. Success: the same, but enfeebled 1.",
+  "traits": [
+    "trait.cleric",
+    "trait.divine"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your symbol is raised and a melee attack is about to damage you.",
+  "prerequisites": [
+    {
+      "feat": "feat.raise-symbol"
+    }
+  ],
+  "needsEngineSupport": true
+}

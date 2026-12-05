@@ -1,0 +1,17 @@
+{
+  "id": "feat.premonition-of-clarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Premonition of Clarity",
+  "description": "A vision of faith hardens your mind. Reroll the triggering save with a +2 circumstance bonus. You must keep the second result, even if it is worse.",
+  "traits": [
+    "trait.cleric",
+    "trait.fortune"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A saving throw against a mental effect fails for you.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

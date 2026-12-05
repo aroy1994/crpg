@@ -1,0 +1,16 @@
+{
+  "id": "feat.avatars-protection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Avatar's Protection",
+  "description": "Danger lets you assume your saint's form instantly. You cast avatar using your spell slots. The critical hit counts only as a regular hit, and you take its damage after receiving avatar's temporary Hit Points.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy critically hits you.",
+  "requirements": "You have avatar prepared.",
+  "needsEngineSupport": true
+}

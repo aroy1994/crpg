@@ -1,0 +1,21 @@
+{
+  "id": "feat.heroic-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heroic Recovery",
+  "description": "Your next action must be casting heal on one living creature. Should the target regain Hit Points, it gets three status bonuses lasting through the end of its following turn: 5 extra feet of Speed, +1 on attack rolls, and +1 on damage rolls. A prone target may also Stand immediately; this is a free action and provokes no reactions.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "healing font"
+    }
+  ],
+  "needsEngineSupport": true
+}

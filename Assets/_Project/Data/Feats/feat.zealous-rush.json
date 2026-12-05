@@ -1,0 +1,15 @@
+{
+  "id": "feat.zealous-rush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Zealous Rush",
+  "description": "The casting carries you forward. You Stride 10 feet at most; a spell that cost you two actions or three lets you cover your whole Speed with that Stride.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You cast a divine spell of 1 or more actions that targets only you or your own gear.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.magic-hands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Hands",
+  "description": "Your healing blends the magical with the mundane. When a Medicine check to Treat Wounds succeeds, the dice for the recovery are d10s rather than d8s, and you add your level as a status bonus to the amount healed.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.healing-hands"
+    }
+  ],
+  "needsEngineSupport": true
+}

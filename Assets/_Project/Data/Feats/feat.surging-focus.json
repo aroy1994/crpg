@@ -1,0 +1,16 @@
+{
+  "id": "feat.surging-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surging Focus",
+  "description": "Seeing an ally go down fills you with righteous anger and lets you tap hidden divine reserves. You immediately regain 1 Focus Point.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "An ally within your sight is brought down to zero HP.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

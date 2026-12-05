@@ -1,0 +1,16 @@
+{
+  "id": "feat.divine-infusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Infusion",
+  "description": "Use this spellshape action right before casting harm or heal on a lone creature to restore its Hit Points. Until its next turn ends, that creature adds 1d6 damage to its melee weapon and unarmed attacks. The damage type is void for harm and vitality for heal. It becomes 2d6 if the spell is 5th rank or higher, and 3d6 if it is 8th rank or higher.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

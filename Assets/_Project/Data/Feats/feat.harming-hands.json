@@ -1,0 +1,18 @@
+{
+  "id": "feat.harming-hands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harming Hands",
+  "description": "Your void energy hits harder. Whenever you cast harm, roll d10s for it in place of d8s.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "harmful font"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.miraculous-possibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miraculous Possibility",
+  "description": "Once per set of daily preparations, you may keep a spell slot empty as pure divine potential. Later, it can cast any divine spell you know whose rank is 2 or more below the slot's, functioning as a spell of that reduced rank. Nothing specific is prepared in it before you cast.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

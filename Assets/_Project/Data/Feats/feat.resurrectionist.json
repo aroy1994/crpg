@@ -1,0 +1,13 @@
+{
+  "id": "feat.resurrectionist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resurrectionist",
+  "description": "Reviving someone gives them lasting vigor. When you heal a dying creature, or resurrect a dead one and give it Hit Points, it gains fast healing 5 for 1 minute. Being knocked unconscious ends that fast healing.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

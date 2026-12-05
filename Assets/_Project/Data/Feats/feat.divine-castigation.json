@@ -1,0 +1,18 @@
+{
+  "id": "feat.divine-castigation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Castigation",
+  "description": "When you cast harm or heal, you may give the spell your own holy or unholy trait. If you do, it damages creatures that have the opposite trait, even when it normally would not hurt them, and that damage is spirit damage. For example, a holy cleric can add holy to heal and burn an unholy fiend with spirit damage.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "holy or unholy trait"
+    }
+  ],
+  "needsEngineSupport": true
+}

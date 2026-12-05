@@ -1,0 +1,15 @@
+{
+  "id": "feat.martyr",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Martyr",
+  "description": "Use this spellshape action right before casting harm or heal to restore an ally's Hit Points. Your own vitality flows into the spell. You lose 1d8 HP for each rank of the spell, and nothing can reduce or prevent that loss. Your ally regains that same number of Hit Points.",
+  "traits": [
+    "trait.cleric",
+    "trait.spellshape"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

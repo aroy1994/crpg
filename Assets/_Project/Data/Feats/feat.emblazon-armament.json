@@ -1,0 +1,14 @@
+{
+  "id": "feat.emblazon-armament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emblazon Armament",
+  "description": "Spend 10 minutes carving or painting your saint's symbol onto a weapon or shield. The mark lasts 1 year, but emblazoning a new item removes any symbol you made earlier, and a new symbol also erases one already on that item. The item becomes a religious symbol of your saint as well. It gives a bonus only to followers of that saint, though anyone can use it normally. A shield's Hardness rises by a +1 status bonus, so Shield Block absorbs more damage. A weapon gives its wielder a +1 status bonus to damage rolls.",
+  "traits": [
+    "trait.cleric",
+    "trait.exploration"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

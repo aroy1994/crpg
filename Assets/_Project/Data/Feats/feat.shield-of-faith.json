@@ -1,0 +1,18 @@
+{
+  "id": "feat.shield-of-faith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield of Faith",
+  "description": "Casting a domain spell by paying a Focus Point leaves protective residue: you get a +1 status bonus to AC lasting until your next turn begins.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.domain-initiate"
+    }
+  ],
+  "needsEngineSupport": true
+}

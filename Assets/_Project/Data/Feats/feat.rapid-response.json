@@ -1,0 +1,15 @@
+{
+  "id": "feat.rapid-response",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapid Response",
+  "description": "You Stride toward the fallen ally, and your Speed gets a circumstance bonus of +10 feet for that movement.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "One of your allies drops to 0 HP.",
+  "needsEngineSupport": true
+}

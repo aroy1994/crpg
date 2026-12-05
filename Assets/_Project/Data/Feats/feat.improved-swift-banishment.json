@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-swift-banishment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Swift Banishment",
+  "description": "Swift Banishment no longer requires banishment to be prepared; you only need an unused spell slot of 5th rank or higher. You give up a prepared spell of that level or above, and the banishment is heightened to its rank. The target suffers a -2 circumstance penalty to its save, just as if you had paid banishment's optional extra cost.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.swift-banishment"
+    }
+  ],
+  "needsEngineSupport": true
+}

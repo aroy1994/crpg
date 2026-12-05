@@ -1,0 +1,15 @@
+{
+  "id": "feat.spellshape-channel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellshape Channel",
+  "description": "Apply one spellshape action of yours, one that costs 1 action and is usable with harm or heal. In this case the action influences only harm or heal spells.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

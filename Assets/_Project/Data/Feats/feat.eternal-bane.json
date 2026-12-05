@@ -1,0 +1,18 @@
+{
+  "id": "feat.eternal-bane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Bane",
+  "description": "You are constantly surrounded by a bane spell whose rank is half your level, rounded up. Its radius is 15 feet and cannot be increased. You can Dismiss it, but it comes back on its own after 1 minute.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "unholy"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.divine-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Weapon",
+  "description": "Channel leftover spell energy into a weapon you hold. Until your turn ends, it deals an extra 1d4 spirit damage. For a holy or unholy cleric, Strikes with it also gain that trait, and the extra damage rises to 2d4 against creatures with the opposing trait.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "On your turn, you complete a spell that used one of your divine spell slots.",
+  "frequency": "once per turn",
+  "needsEngineSupport": true
+}

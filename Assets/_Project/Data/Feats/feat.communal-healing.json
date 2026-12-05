@@ -1,0 +1,15 @@
+{
+  "id": "feat.communal-healing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Communal Healing",
+  "description": "When you cast heal to restore Hit Points to just one creature, you can pick a second willing living creature within the spell's range. That creature regains Hit Points equal to the spell's rank.",
+  "traits": [
+    "trait.cleric",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

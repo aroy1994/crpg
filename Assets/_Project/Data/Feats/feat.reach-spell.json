@@ -1,0 +1,22 @@
+{
+  "id": "feat.reach-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reach Spell",
+  "description": "Use this as a spellshape action right before casting a spell that has a range. That spell reaches 30 feet farther. A spell with a range of touch instead gets a range of 30 feet.",
+  "traits": [
+    "trait.bard",
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.druid",
+    "trait.oracle",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.witch",
+    "trait.wizard"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

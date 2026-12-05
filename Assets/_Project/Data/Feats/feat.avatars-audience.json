@@ -1,0 +1,13 @@
+{
+  "id": "feat.avatars-audience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Avatar's Audience",
+  "description": "Long service earns three privileges. One: every creature you meet instinctively senses that you speak for your saint. Two: performing the commune ritual with your saint costs you nothing and always yields a critical success. Three: daily, you may use interplanar teleport as a divine innate spell, limited to traveling to your saint's realm. That casting takes 1 minute, your religious symbol is enough as the planar key, and you arrive precisely where you want. While there, one action with the concentrate and divine traits returns you to your departure point.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

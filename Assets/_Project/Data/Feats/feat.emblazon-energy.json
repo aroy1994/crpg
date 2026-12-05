@@ -1,0 +1,18 @@
+{
+  "id": "feat.emblazon-energy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emblazon Energy",
+  "description": "When you Emblazon an Armament, you may use one of these options in place of that feat's normal benefit, with the same restrictions. For either item, choose acid, cold, electricity, fire, or sonic. Shield: the wielder gets the shield's circumstance bonus to saves against that damage type and can Shield Block damage of that type. If one of your domain spells has a trait matching the type (such as fire ray), the shield also gains resistance to it equal to half your level. Weapon: it deals 1d4 extra damage of the chosen type, which becomes 1d6 when a domain spell of yours shares that trait.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.emblazon-armament"
+    }
+  ],
+  "needsEngineSupport": true
+}

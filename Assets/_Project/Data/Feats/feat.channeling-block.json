@@ -1,0 +1,18 @@
+{
+  "id": "feat.channeling-block",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channeling Block",
+  "description": "Whenever you Shield Block, you may spend a harm or heal spell to reinforce the shield. Roll 1d8 for every rank of that spell; the sum raises the shield's Hardness for this block.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-block"
+    }
+  ],
+  "needsEngineSupport": true
+}

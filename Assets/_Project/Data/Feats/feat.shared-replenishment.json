@@ -1,0 +1,18 @@
+{
+  "id": "feat.shared-replenishment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Replenishment",
+  "description": "You may hand the temporary Hit Points that Replenishment of War would give you to an ally within 10 feet. The recipient can differ each time, so one turn may see several allies benefit.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.replenishment-of-war"
+    }
+  ],
+  "needsEngineSupport": true
+}

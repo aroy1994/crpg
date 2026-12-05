@@ -1,0 +1,14 @@
+{
+  "id": "feat.sap-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sap Life",
+  "description": "If your harm spell damages one or more living creatures, you recover Hit Points equal to that spell's rank. You get nothing from this feat if you are not a living creature.",
+  "traits": [
+    "trait.cleric",
+    "trait.healing"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

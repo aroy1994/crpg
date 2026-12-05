@@ -1,0 +1,13 @@
+{
+  "id": "feat.void-siphon-cleric",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Void Siphon",
+  "description": "Living creatures that critically fail their save against a harm spell you cast become drained 1, as the void eats away at their vitality.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

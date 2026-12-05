@@ -1,0 +1,13 @@
+{
+  "id": "feat.inviolable",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inviolable",
+  "description": "Each time a creature hits you with an attack, it takes 3d6 spirit damage. When you have the holy or unholy trait, that damage carries it.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

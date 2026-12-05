@@ -1,0 +1,18 @@
+{
+  "id": "feat.emblazon-antimagic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emblazon Antimagic",
+  "description": "Emblazoning an Armament may instead produce one of these effects, subject to the same restrictions as the usual ones. Shield: the wielder, while holding the shield raised, adds its circumstance bonus to saves versus magic, and may Shield Block damage coming from enemy spells. Weapon: on a critical hit, the wielder may try to counteract one spell affecting the target. The counteract rank is half the wielder's level, rounded up. Afterward the symbol disappears at once.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.emblazon-armament"
+    }
+  ],
+  "needsEngineSupport": true
+}

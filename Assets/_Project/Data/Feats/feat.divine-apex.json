@@ -1,0 +1,13 @@
+{
+  "id": "feat.divine-apex",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Apex",
+  "description": "At your daily preparations, touch a magic item someone is wearing that has no apex trait. Until your next preparations it has the apex trait and you pick one of your saint's divine attributes for it. The item raises that attribute modifier by 1, or sets it to +4 if that is higher. A character gets benefit from just one apex item.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

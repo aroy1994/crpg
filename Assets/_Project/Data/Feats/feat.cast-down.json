@@ -1,0 +1,16 @@
+{
+  "id": "feat.cast-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cast Down",
+  "description": "Use this spellshape action right before casting harm or heal to damage a single creature. If the target takes any damage from the spell, it is knocked prone. If it critically fails its save, its Speed is also reduced by a status penalty of 10 feet for 1 minute.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.lasting-armament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lasting Armament",
+  "description": "Sanctify Armament now lasts 1 hour. It still ends early if you use Sanctify Armament on a different weapon.",
+  "traits": [
+    "trait.cleric"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.sanctify-armament"
+    }
+  ],
+  "needsEngineSupport": true
+}

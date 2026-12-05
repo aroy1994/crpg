@@ -1,0 +1,22 @@
+{
+  "id": "feat.sacred-ground",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sacred Ground",
+  "description": "Pray without pause for 1 minute to cast a faint echo of your saint's realm. It fills a burst of 30 feet in radius centered on you and lasts 10 minutes. Any creature that stays inside for the whole time regains Hit Points equal to your level. With a healing font, the activity carries the healing and vitality traits and restores living creatures. With a harmful font, it carries the healing and void traits and restores undead and other creatures that heal from void energy. If you have Versatile Font, you can choose either or both. It never deals damage.",
+  "traits": [
+    "trait.cleric",
+    "trait.consecration",
+    "trait.divine",
+    "trait.exploration"
+  ],
+  "level": 4,
+  "featType": "class",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "text": "harmful font or healing font"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -3,8 +3,12 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Domain Initiate",
-  "description": "Pick one of your saint's domains. You gain that domain's initiate focus spell and a focus pool of 1 Focus Point, which you refill by spending 10 minutes in prayer.",
-  "traits": [ "trait.cleric" ],
+  "description": "Choose one domain from your saint's list. You gain that domain's initial domain spell, which only clerics with this domain can learn. Domain spells are focus spells. Casting one costs 1 Focus Point, and you begin with a focus pool of 1 point. Daily preparations refill the pool, and you can regain 1 point by spending 10 minutes in prayer or service to your saint's causes (the Refocus activity). Focus spells never use spell slots. They are heightened automatically to the rank equal to half your level, rounded up, as cantrips are. Your pool holds 1 point per focus spell you know, up to 3. You can take this feat several times, choosing a different domain each time.",
+  "traits": [
+    "trait.cleric"
+  ],
   "level": 1,
-  "featType": "class"
+  "featType": "class",
+  "needsEngineSupport": true,
+  "repeatable": true
 }
