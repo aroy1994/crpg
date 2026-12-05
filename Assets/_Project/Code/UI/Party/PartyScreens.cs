@@ -216,6 +216,42 @@ namespace Crpg.UI.Party
             _modal.style.display = DisplayStyle.Flex;
         }
 
+        /// <summary>The prepared caster's Prepare Spells screen (out of combat only).</summary>
+        public void OpenPrepareSpells(PartyMember member)
+        {
+            if (InCombat || member.Spells == null || !member.Spells.IsPrepared)
+            {
+                return;
+            }
+
+            _modal.Clear();
+            PrepareSpells = new PrepareSpellsView(this, _modal, member);
+            _modal.style.display = DisplayStyle.Flex;
+        }
+
+        /// <summary>The spellbook (wizard), repertoire (sorcerer) or preparable list (cleric), read-only.</summary>
+        public void OpenSpellbook(PartyMember member)
+        {
+            if (member.Spells == null || !member.Spells.IsCaster)
+            {
+                return;
+            }
+
+            _modal.Clear();
+            var root = UiKit.Box("creation");
+            var header = UiKit.Box("creation-header");
+            header.Add(UiKit.Label($"{member.Name}: {SpellbookView.Title(member.Spells)}", "screen-title"));
+            header.Add(UiKit.Button("Close", CloseModal, "crpg-button--quiet"));
+            root.Add(header);
+            var book = SpellbookView.Build(ContentSource.Registry, member.Spells, _tip);
+            book.AddToClassList("options");
+            root.Add(book);
+            _modal.Add(root);
+            _modal.style.display = DisplayStyle.Flex;
+        }
+
+        public PrepareSpellsView PrepareSpells { get; private set; }
+
         public void OpenRespec(PartyMember member)
         {
             if (InCombat)
@@ -247,6 +283,7 @@ namespace Crpg.UI.Party
             _modal.Clear();
             _modal.style.display = DisplayStyle.None;
             LevelUp = null;
+            PrepareSpells = null;
             _tip.Hide();
         }
 

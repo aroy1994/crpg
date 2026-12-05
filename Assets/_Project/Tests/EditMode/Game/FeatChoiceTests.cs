@@ -173,5 +173,24 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(options.First(), after.LevelUps.Last().FeatChoices.Single().Values.Single());
             Assert.AreEqual(ProficiencyRank.Trained, CharacterFactory.Create(after, Registry).Character.Proficiencies[options.First()]);
         }
+
+        [Test]
+        public void ClericDraft_AsksForTheDomainOfTheirGrantedDomainInitiate()
+        {
+            var build = TestContent.Loaded.Registry.Get<BuildData>("build.quickstart-cleric").Clone();
+            build.FeatChoices.RemoveAll(c => c.Feat == "feat.domain-initiate");
+            var draft = CharacterDraft.FromBuild(build, TestContent.Loaded.Registry);
+
+            var (feat, options, required) = draft.AutomaticChoices().Single(c => c.feat.Id == "feat.domain-initiate");
+            Assert.AreEqual(1, required);
+            CollectionAssert.AreEquivalent(TestContent.Loaded.Registry.Get<SaintData>(build.SaintId).Domains, options);
+            Assert.IsTrue(draft.Problems(CreationStep.Feats).Any());
+
+            draft.PicksForAutomatic(feat.Id).Add(options[0]);
+            Assert.IsFalse(draft.Problems(CreationStep.Feats).Any(), string.Join("; ", draft.Problems(CreationStep.Feats)));
+            var rebuilt = draft.ToBuild("build.test");
+            Assert.AreEqual(options[0], rebuilt.FeatChoices.Single(c => c.Feat == "feat.domain-initiate").Values.Single());
+            Assert.AreEqual(options[0], CharacterDraft.FromBuild(rebuilt, TestContent.Loaded.Registry).PicksForAutomatic(feat.Id).Single());
+        }
     }
 }

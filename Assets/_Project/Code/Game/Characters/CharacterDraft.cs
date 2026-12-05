@@ -92,6 +92,44 @@ namespace Crpg.Game.Characters
         /// <summary>Picks for feats that ask for a choice (Skill Training's skill...), by slot.</summary>
         public FeatPicks FeatPicks { get; }
 
+        /// <summary>Picks for feats the character gets without choosing them (a cleric's Domain Initiate domain), by feat ID.</summary>
+        public Dictionary<string, List<string>> AutomaticPicks { get; } = new Dictionary<string, List<string>>();
+
+        /// <summary>Automatic feats that ask for a choice (and how many picks each needs).</summary>
+        public IEnumerable<(FeatData feat, IReadOnlyList<string> options, int required)> AutomaticChoices()
+        {
+            var context = Context(exceptSlot: -1);
+            if (context == null)
+            {
+                yield break;
+            }
+
+            foreach (var id in AutomaticFeats.Distinct())
+            {
+                if (!_registry.TryGet<FeatData>(id, out var feat) || feat.Choice == null)
+                {
+                    continue;
+                }
+
+                var required = FeatChoiceRules.Required(feat, context);
+                if (required > 0)
+                {
+                    yield return (feat, FeatChoiceRules.Options(feat, context, _registry).ToList(), required);
+                }
+            }
+        }
+
+        public List<string> PicksForAutomatic(string featId)
+        {
+            if (!AutomaticPicks.TryGetValue(featId, out var picks))
+            {
+                picks = new List<string>();
+                AutomaticPicks[featId] = picks;
+            }
+
+            return picks;
+        }
+
         /// <summary>The feat chosen for each slot in <see cref="FeatSlots"/>, by index (null = not chosen).</summary>
         public List<string> Feats { get; } = new List<string>();
 
@@ -141,6 +179,7 @@ namespace Crpg.Game.Characters
             AncestryFreeBoosts.Clear();
             Feats.Clear();
             FeatPicks?.ClearAll();
+            AutomaticPicks?.Clear();
         }
 
         public void SetBackground(string id)
@@ -170,6 +209,7 @@ namespace Crpg.Game.Characters
             ClassOneOfSkill = null;
             Feats.Clear();
             FeatPicks?.ClearAll();
+            AutomaticPicks?.Clear();
             Spells.Clear();
         }
 
@@ -651,6 +691,15 @@ namespace Crpg.Game.Characters
                     yield return problem;
                 }
             }
+
+            var all = Context(exceptSlot: -1);
+            foreach (var (feat, _, _) in all == null ? Enumerable.Empty<(FeatData, IReadOnlyList<string>, int)>() : AutomaticChoices())
+            {
+                foreach (var problem in FeatChoiceRules.Problems(feat, PicksForAutomatic(feat.Id), all, _registry))
+                {
+                    yield return problem;
+                }
+            }
         }
 
         private IEnumerable<string> SpellProblems()
@@ -719,7 +768,9 @@ namespace Crpg.Game.Characters
                 },
                 TrainedSkills = new[] { ClassOneOfSkill, BackgroundOneOfSkill }.Where(s => s != null).Concat(FreeSkills).Distinct().ToList(),
                 Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
-                FeatChoices = includeFeats ? FeatPicks.ToChoices(Feats) : new List<BuildFeatChoiceData>(),
+                FeatChoices = includeFeats
+                    ? FeatPicks.ToChoices(Feats).Concat(AutomaticFeats.Distinct().Where(id => AutomaticPicks.TryGetValue(id, out var p) && p.Count > 0).Select(id => new BuildFeatChoiceData { Feat = id, Values = AutomaticPicks[id].ToList() })).ToList()
+                    : new List<BuildFeatChoiceData>(),
                 Spells = Spells.ToList(),
                 Appearance = Appearance,
                 Portrait = Portrait,
@@ -775,6 +826,15 @@ namespace Crpg.Game.Characters
             }
 
             draft.FeatPicks.Load(draft.Feats, build.FeatChoices);
+            foreach (var id in draft.AutomaticFeats.Distinct())
+            {
+                var pick = build.FeatChoices.FirstOrDefault(c => c.Feat == id && !draft.Feats.Contains(id));
+                if (pick != null)
+                {
+                    draft.PicksForAutomatic(id).AddRange(pick.Values);
+                }
+            }
+
             draft.Spells.AddRange(build.Spells);
             if (build.Appearance != null)
             {

@@ -405,6 +405,13 @@ namespace Crpg.UI.Creation
                 _options.Add(UiKit.Label("Granted automatically: " + string.Join(", ", automatic), "muted"));
             }
 
+            // Granted feats can still ask for a choice: a cleric's Domain Initiate needs one of the saint's domains.
+            foreach (var (feat, options, required) in Draft.AutomaticChoices().ToList())
+            {
+                _options.Add(UiKit.Section($"{feat.Name} (granted)"));
+                _options.Add(FeatChoiceView.Render(feat, options, required, Draft.PicksForAutomatic(feat.Id), _registry, _tip, Change));
+            }
+
             for (var i = 0; i < slots.Count; i++)
             {
                 var slot = i;

@@ -95,6 +95,45 @@ namespace Crpg.Game.Spells
         /// <summary>The preparation last applied, kept as the next day's default.</summary>
         public SpellPreparation LastPreparation { get; private set; }
 
+        /// <summary>A preparation chosen for the next daily preparations (null: the same as today's).</summary>
+        public SpellPreparation Planned { get; private set; }
+
+        /// <summary>What the next rest prepares.</summary>
+        public SpellPreparation NextPreparation => Planned ?? LastPreparation ?? DefaultPreparation();
+
+        /// <summary>
+        /// Nothing prepared today has been spent yet. Changing preparations then just redoes this morning's
+        /// preparations; after that, a new choice waits for the next rest.
+        /// </summary>
+        public bool UntouchedToday => (Prepared == null || Prepared.Slots.All(s => !s.Expended)) && Focus.Current == Focus.Max;
+
+        /// <summary>
+        /// The Prepare Spells screen's choice: applied at once while nothing has been spent today, otherwise kept for
+        /// the next rest. Returns what couldn't be prepared, in words.
+        /// </summary>
+        public IReadOnlyList<string> ChoosePreparation(SpellPreparation preparation)
+        {
+            if (UntouchedToday)
+            {
+                return PrepareDaily(preparation);
+            }
+
+            Planned = preparation.Clone();
+            return Array.Empty<string>();
+        }
+
+        /// <summary>The slots a preparation with these Spell Blending trades would have (for the Prepare Spells screen).</summary>
+        public IReadOnlyList<PreparedSlot> SlotsWith(IEnumerable<SpellBlend> blends, out IReadOnlyList<string> problems)
+        {
+            // Building slots also records the curriculum cantrip slot, so put today's record back afterwards.
+            var extra = _extraCantripOnly.ToList();
+            var slots = BuildPreparedSlots(blends?.ToList() ?? new List<SpellBlend>(), out var found).ToList();
+            _extraCantripOnly.Clear();
+            _extraCantripOnly.AddRange(extra);
+            problems = found;
+            return slots;
+        }
+
         public int CantripCount => (_row?.Cantrips ?? 0) + (IsPrepared ? _extraCantripOnly.Count : 0) + (LastPreparation?.Blends.Count(b => b.ToRank == 0) * 2 ?? 0);
 
         // ---------- spontaneous casters ----------
@@ -220,6 +259,7 @@ namespace Crpg.Game.Spells
         /// </summary>
         public IReadOnlyList<string> PrepareDaily(SpellPreparation preparation)
         {
+            Planned = null;
             Focus.Refill();
             Slots?.Refresh();
             if (!IsPrepared)
@@ -324,6 +364,8 @@ namespace Crpg.Game.Spells
             {
                 return;
             }
+
+            Planned = old.Planned?.Clone();
 
             Focus.Restore(Focus.Max - (old.Focus.Max - old.Focus.Current));
             if (IsPrepared && old.IsPrepared)

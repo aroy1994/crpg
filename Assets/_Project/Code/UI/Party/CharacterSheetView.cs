@@ -4,6 +4,7 @@ using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Combat.Reactions;
 using Crpg.Game.Party;
+using Crpg.Game.Spells;
 using Crpg.Rules.Progression;
 using Crpg.Rules.Statistics;
 using Crpg.UI.Common;
@@ -273,15 +274,21 @@ namespace Crpg.UI.Party
         private void Spells(PartyMember member)
         {
             var c = member.Character;
-            if (c.SpellcastingAttribute == null)
+            var caster = member.Spells;
+            if (c.SpellcastingAttribute == null && (caster == null || !caster.Focus.HasPool))
             {
                 _content.Add(UiKit.Label($"{member.Name} doesn't cast spells.", "muted"));
                 return;
             }
 
-            var classData = _registry.Get<ClassData>(member.Build.ClassId);
-            var tradition = classData.Spellcasting.Tradition ?? member.Build.SubclassIds.Select(id => _registry.Get<SubclassData>(id).Tradition).FirstOrDefault(t => t != null);
-            _content.Add(UiKit.Label($"{Names.Title(tradition ?? "?")} {classData.Spellcasting.Type.ToString().ToLowerInvariant()} caster ({c.SpellcastingAttribute})", "sheet-line"));
+            var scroll = new ScrollView();
+            scroll.AddToClassList("sheet-full");
+            _content.Add(scroll);
+            if (caster.IsCaster)
+            {
+                scroll.Add(UiKit.Label($"{Names.Title(caster.Tradition ?? "?")} {caster.Casting.Type.ToString().ToLowerInvariant()} caster ({c.SpellcastingAttribute})", "sheet-line"));
+            }
+
             var grid = UiKit.Box("stat-grid");
             foreach (var (id, title, isDc) in new[] { (StandardStatistics.SpellAttack, "Spell attack", false), (StandardStatistics.SpellDc, "Spell DC", true) })
             {
@@ -293,21 +300,125 @@ namespace Crpg.UI.Party
                 grid.Add(cell);
             }
 
-            _content.Add(grid);
-            _content.Add(UiKit.Section("Known spells"));
-            if (member.Build.Spells.Count == 0)
+            scroll.Add(grid);
+            SpellResources(member, scroll);
+            if (!_screens.InCombat)
             {
-                _content.Add(UiKit.Label("None recorded yet. Preparing and casting spells come with the spell data (task 4-3e) and M4.", "muted"));
+                var buttons = new List<VisualElement>();
+                if (caster.IsPrepared)
+                {
+                    buttons.Add(UiKit.Button("Prepare Spells", () => _screens.OpenPrepareSpells(member), "crpg-button--primary"));
+                }
+
+                if (caster.IsCaster)
+                {
+                    buttons.Add(UiKit.Button(caster.Spellbook != null ? "Spellbook" : caster.IsSpontaneous ? "Repertoire" : "Spell list", () => _screens.OpenSpellbook(member)));
+                }
+
+                scroll.Add(UiKit.Row(buttons.ToArray()));
             }
 
-            foreach (var id in member.Build.Spells)
+            foreach (var group in caster.CastOptions().GroupBy(GroupName))
             {
-                var spell = _registry.Get<SpellData>(id);
-                var line = UiKit.Label($"{spell.Name} <color=#9a9080>({(spell.Rank == 0 ? "cantrip" : "rank " + spell.Rank)})</color>", "feat-line");
-                line.enableRichText = true;
-                _screens.Tip.Attach(line, () => $"<b>{spell.Name}</b>\n{spell.Description}");
-                _content.Add(line);
+                scroll.Add(UiKit.Section(group.Key));
+                foreach (var option in group)
+                {
+                    scroll.Add(SpellLine(member, option));
+                }
             }
+
+            if (!_screens.InCombat && caster.CastOptions().Any(OutOfCombatCasting.CanQuickCast))
+            {
+                scroll.Add(UiKit.Label("Healing spells can be cast here between fights: pick who to cast on.", "muted"));
+            }
+        }
+
+        private void SpellResources(PartyMember member, VisualElement parent)
+        {
+            var caster = member.Spells;
+            var parts = new List<string>();
+            if (caster.Slots != null)
+            {
+                parts.AddRange(Enumerable.Range(1, caster.HighestRank).Where(r => caster.Slots.Total(r) > 0).Select(r => $"Rank {r}: {caster.Slots.Remaining(r)}/{caster.Slots.Total(r)} slots"));
+            }
+
+            if (caster.Focus.HasPool)
+            {
+                parts.Add($"Focus Points {caster.Focus.Current}/{caster.Focus.Max}");
+            }
+
+            if (parts.Count > 0)
+            {
+                parent.Add(UiKit.Label(string.Join("    ", parts), "sheet-line"));
+            }
+
+            if (caster.Planned != null)
+            {
+                parent.Add(UiKit.Label("New preparations are waiting for the next rest.", "muted"));
+            }
+
+            if (!_screens.InCombat && caster.Focus.HasPool && caster.Focus.Current < caster.Focus.Max)
+            {
+                parent.Add(UiKit.Button($"Refocus ({Rules.Spells.FocusPool.RefocusMinutes} min)", () => Care(new[] { OutOfCombatCasting.Refocus(_screens.Party, member) })));
+            }
+        }
+
+        private static string GroupName(SpellCastOption option)
+        {
+            switch (option.Kind)
+            {
+                case SpellSourceKind.Cantrip: return "Cantrips";
+                case SpellSourceKind.Focus: return "Focus spells";
+                default: return $"Rank {option.Rank}";
+            }
+        }
+
+        private VisualElement SpellLine(PartyMember member, SpellCastOption option)
+        {
+            var notes = new List<string>();
+            if (option.Label != null)
+            {
+                notes.Add(option.Label);
+            }
+
+            if (option.IsHeightened)
+            {
+                notes.Add($"heightened to {option.Rank}");
+            }
+
+            if (!option.Usable)
+            {
+                notes.Add(option.Kind == SpellSourceKind.Focus ? "no Focus Points" : "spent");
+            }
+
+            if (option.Spell.Effect == null)
+            {
+                notes.Add("not in combat yet");
+            }
+
+            var text = notes.Count > 0 ? $"{option.Spell.Name} <color=#9a9080>({string.Join(", ", notes)})</color>" : option.Spell.Name;
+            var line = UiKit.Label(text, "feat-line");
+            line.enableRichText = true;
+            _screens.Tip.Attach(line, () => SpellbookView.Describe(option.Spell));
+            if (_screens.InCombat || !option.Usable || !OutOfCombatCasting.CanQuickCast(option))
+            {
+                return line;
+            }
+
+            // Quick-cast: one button per party member it could help.
+            var row = UiKit.Row(line);
+            foreach (var patient in _screens.Party.Members)
+            {
+                var p = patient;
+                var why = OutOfCombatCasting.WhyNot(member, option, p);
+                var button = UiKit.Button($"Cast on {p.Name}", () => Care(new[] { OutOfCombatCasting.Cast(member, option, p, Roller) }), "crpg-button--quiet");
+                button.SetEnabled(why == null);
+                var hp = $"{p.Name}: {p.Character.HitPoints}/{p.Character.MaxHitPoints} HP";
+                _screens.Tip.Attach(button, () => why == null ? hp : why);
+                row.Add(button);
+            }
+
+            return row;
         }
 
         private void Conditions(PartyMember member)
