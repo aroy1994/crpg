@@ -10,6 +10,7 @@ namespace Crpg.Game.Combat.Actions
         public static readonly StepAction Step = new StepAction();
         public static readonly RaiseShieldAction RaiseShield = new RaiseShieldAction();
         public static readonly DemoralizeAction Demoralize = new DemoralizeAction();
+        public static readonly BattleMedicineAction BattleMedicine = new BattleMedicineAction();
         public static readonly FeintAction Feint = new FeintAction();
         public static readonly FeintAction OverextendingFeint = new FeintAction(overextending: true);
         public static readonly SuddenChargeAction SuddenCharge = new SuddenChargeAction();
@@ -75,6 +76,15 @@ namespace Crpg.Game.Combat.Actions
             if (combatant.HasHealersToolkit)
             {
                 actions.Add(FirstAid);
+                if (combatant.Feats.Contains(Healing.Medicine.BattleMedicineFeatId))
+                {
+                    actions.Add(BattleMedicine);
+                }
+            }
+
+            foreach (var item in combatant.Pack.Items.Where(i => !string.IsNullOrEmpty(i.Healing)))
+            {
+                actions.Add(new UseHealingItemAction(item));
             }
 
             return actions;

@@ -86,6 +86,12 @@ namespace Crpg.Game.Combat
 
         public bool HasFreeHand => HandsInUse < 2;
 
+        /// <summary>Consumables at hand in this fight (potions, elixirs, bombs).</summary>
+        public CombatPack Pack { get; set; } = new CombatPack();
+
+        /// <summary>Healers whose Battle Medicine this one has had today (immune to it for a day).</summary>
+        public ISet<string> BattleMedicineFrom { get; } = new HashSet<string>();
+
         /// <summary>Combatants whose Demoralize this one has already faced (it's immune to them for the fight).</summary>
         public ISet<string> DemoralizedBy { get; } = new HashSet<string>();
 

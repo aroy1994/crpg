@@ -302,7 +302,8 @@ namespace Crpg.Game.Combat
 
         /// <summary>
         /// After a win the party has time to tend the fallen: anyone still dying is stabilized and anyone at 0 HP comes
-        /// round with 1 HP. A stand-in for out-of-combat healing until Treat Wounds and potions exist.
+        /// round with 1 HP (a stable creature at 0 HP wakes with 1 HP given time). Real healing is Treat Wounds, resting
+        /// and potions, from the character sheet and inventory.
         /// </summary>
         private void TendToTheFallen()
         {

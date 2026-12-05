@@ -30,6 +30,9 @@ namespace Crpg.Game.Party
 
         public Stash Stash { get; } = new Stash();
 
+        /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
+        public PartyClock Clock { get; } = new PartyClock();
+
         public event Action Changed;
 
         public PartyMember Add(BuildData build)

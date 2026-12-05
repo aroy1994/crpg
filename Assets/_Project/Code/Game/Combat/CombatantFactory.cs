@@ -20,6 +20,7 @@ namespace Crpg.Game.Combat
                 PrecisionDiceVsOffGuard = SneakAttackDice(built.Character, registry),
             };
             combatant.HeldWeaponIds = DefaultHeld(combatant);
+            combatant.Pack = new CombatPack(built.Gear.OfType<ConsumableData>().GroupBy(g => g.Id).Select(g => (g.First(), g.Count())));
 
             foreach (var feat in built.Feats)
             {

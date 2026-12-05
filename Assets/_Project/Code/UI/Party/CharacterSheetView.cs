@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Crpg.Data;
@@ -105,6 +106,7 @@ namespace Crpg.UI.Party
                     left.Add(UiKit.Button($"Level Up to {member.Level + 1}", () => _screens.OpenLevelUp(member), "crpg-button--primary"));
                 }
 
+                Camp(left);
                 left.Add(UiKit.Section("Debug"));
                 left.Add(UiKit.Button($"+{ExperienceRules.PerLevel} XP", () => member.AddExperience(ExperienceRules.PerLevel)));
                 left.Add(UiKit.Button($"Respec ({Game.Inventory.Purse.Format(Respec.Fee(member.Level))})", () => _screens.OpenRespec(member)));
@@ -183,6 +185,37 @@ namespace Crpg.UI.Party
                 var state = hp <= 0 ? " · destroyed" : hp <= data.BreakThreshold ? " · broken (no AC bonus)" : string.Empty;
                 parent.Add(UiKit.Label($"{data.Name}: Hardness {data.Hardness}, {hp}/{data.HitPoints} HP, breaks at {data.BreakThreshold}{state}", "muted"));
             }
+        }
+
+        /// <summary>
+        /// Party care between fights: Treat Wounds by the party's best healer (10 minutes, or an hour for double
+        /// healing) and an 8-hour rest. Results go to the message line; the party clock shows the time.
+        /// </summary>
+        private void Camp(VisualElement parent)
+        {
+            var party = _screens.Party;
+            parent.Add(UiKit.Section("Camp"));
+            parent.Add(UiKit.Label(party.Clock.ToString(), "muted"));
+            var healer = PartyCare.BestHealer(party);
+            if (healer != null)
+            {
+                parent.Add(UiKit.Button($"Treat Wounds, 10 min ({healer.Name})", () => Care(PartyCare.TreatWounds(party, healer, Roller))));
+                parent.Add(UiKit.Button("Treat Wounds, 1 hour (double)", () => Care(PartyCare.TreatWounds(party, healer, Roller, fullHour: true))));
+            }
+            else
+            {
+                parent.Add(UiKit.Label("Nobody can Treat Wounds (needs Medicine and a healer's toolkit).", "muted"));
+            }
+
+            parent.Add(UiKit.Button("Rest 8 hours", () => Care(PartyCare.Rest(party))));
+        }
+
+        private static readonly Rules.Dice.IDiceRoller Roller = new Rules.Dice.RandomDiceRoller();
+
+        private void Care(IReadOnlyList<string> lines)
+        {
+            _screens.RefreshAll();
+            _screens.Say(string.Join("\n", lines));
         }
 
         private void Feats(PartyMember member)

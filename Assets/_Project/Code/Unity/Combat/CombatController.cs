@@ -540,8 +540,11 @@ namespace Crpg.Unity.Combat
         {
             foreach (var view in combatants.Where(v => v.Side == CombatSide.Party && v.Combatant != null))
             {
-                MemberOf(view)?.LeaveFight(view.Combatant);
+                MemberOf(view)?.LeaveFight(view.Combatant, GameSession.Party?.Clock);
             }
+
+            // A round is 6 seconds; call a fight at least a minute of the party's time.
+            GameSession.Party?.Clock.Advance(System.Math.Max(1, (Encounter.Round + 9) / 10));
 
             HidePreviews();
             FlushFloatingText();
@@ -622,7 +625,7 @@ namespace Crpg.Unity.Combat
                     continue;
                 }
 
-                member.JoinFight(view.Combatant);
+                member.JoinFight(view.Combatant, GameSession.Party?.Clock);
                 var figure = view.GetComponent<Crpg.Unity.Movement.PartyMember>();
                 if (figure != null)
                 {

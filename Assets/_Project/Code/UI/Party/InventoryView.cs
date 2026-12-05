@@ -153,6 +153,14 @@ namespace Crpg.UI.Party
 
         private void QuickEquip(PartyMember member, InventoryItem item)
         {
+            if (item.Item is ConsumableData consumable && !string.IsNullOrEmpty(consumable.Healing))
+            {
+                // Double-click a potion or elixir of life to drink it (in combat it's on the action bar instead).
+                _screens.Say(PartyCare.UseHealingItem(member, item, member, HealRoller));
+                _screens.RefreshAll();
+                return;
+            }
+
             var slot = CharacterInventory.DefaultSlotFor(item);
             if (slot == null)
             {
@@ -162,6 +170,8 @@ namespace Crpg.UI.Party
 
             _screens.Say(member.Inventory.TryEquip(item, slot.Value) ?? string.Empty);
         }
+
+        private static readonly Rules.Dice.IDiceRoller HealRoller = new Rules.Dice.RandomDiceRoller();
 
         private VisualElement BulkBar(PartyMember member)
         {

@@ -33,9 +33,15 @@ namespace Crpg.Game.Party
         public ISet<string> DisabledReactions { get; } = new HashSet<string>();
 
         /// <summary>Hands this member's lasting state to its combatant: reaction toggles (shared, so changes apply at once) and shield wear.</summary>
-        public void JoinFight(Combatant combatant)
+        public void JoinFight(Combatant combatant, PartyClock clock = null)
         {
             combatant.DisabledReactions = DisabledReactions;
+            combatant.Pack = new CombatPack(PartyCare.Consumables(this).GroupBy(i => i.ItemId).Select(g => ((ConsumableData)g.First().Item, g.Sum(i => i.Quantity))));
+            foreach (var healer in clock?.ImmuneFrom(PartyCare.BattleMedicineImmunity, Build.Id) ?? Enumerable.Empty<string>())
+            {
+                combatant.BattleMedicineFrom.Add(healer);
+            }
+
             combatant.HeldWeaponIds = new[] { Inventory.Equipment.MainHand, Inventory.Equipment.OffHand }
                 .Where(i => i?.Item is WeaponData).Select(i => i.ItemId).ToList();
             var shield = EquippedShield(combatant);
@@ -45,9 +51,26 @@ namespace Crpg.Game.Party
             }
         }
 
-        /// <summary>Keeps what the fight did to the shield on the item.</summary>
-        public void LeaveFight(Combatant combatant)
+        /// <summary>Keeps what the fight did: shield wear, consumables used, Battle Medicine received (immune for a day).</summary>
+        public void LeaveFight(Combatant combatant, PartyClock clock = null)
         {
+            foreach (var used in combatant.Pack.Used)
+            {
+                for (var n = 0; n < used.Value; n++)
+                {
+                    var item = PartyCare.Consumables(this).FirstOrDefault(i => i.ItemId == used.Key);
+                    if (item != null)
+                    {
+                        PartyCare.TakeOne(this, item);
+                    }
+                }
+            }
+
+            foreach (var healer in combatant.BattleMedicineFrom.Where(h => clock != null && !clock.IsImmune(PartyCare.BattleMedicineImmunity, Build.Id, h)))
+            {
+                clock.SetImmune(PartyCare.BattleMedicineImmunity, Build.Id, clock.Minutes + Healing.Medicine.BattleMedicineImmunityMinutes, healer);
+            }
+
             var shield = EquippedShield(combatant);
             if (shield != null)
             {
