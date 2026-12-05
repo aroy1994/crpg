@@ -4,7 +4,9 @@
     "references": [
         "Crpg.Rules",
         "Crpg.Game",
-        "Crpg.Unity"
+        "Crpg.Unity",
+        "Crpg.Data",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

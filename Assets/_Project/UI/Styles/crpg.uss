@@ -1,0 +1,501 @@
+/* CRPG UI styles (UI Toolkit). Dark, warm panels with parchment text and brass accents: grounded, moody,
+   not cartoonish. Screens build their layout in code and use these classes. */
+
+.crpg-root {
+    flex-grow: 1;
+    font-size: 15px;
+    color: rgb(226, 214, 190);
+}
+
+/* ---- Shared ---- */
+
+.crpg-button {
+    background-color: rgb(58, 50, 42);
+    border-color: rgb(110, 92, 64);
+    border-width: 1px;
+    border-radius: 3px;
+    color: rgb(232, 220, 196);
+    padding: 6px 14px;
+    margin: 3px;
+    -unity-font-style: normal;
+}
+
+.crpg-button:hover {
+    background-color: rgb(78, 66, 52);
+    border-color: rgb(184, 150, 90);
+}
+
+.crpg-button:disabled {
+    opacity: 0.45;
+}
+
+.crpg-button--primary {
+    background-color: rgb(110, 78, 38);
+    border-color: rgb(196, 160, 96);
+    -unity-font-style: bold;
+}
+
+.crpg-button--primary:hover {
+    background-color: rgb(138, 98, 48);
+}
+
+.crpg-button--quiet {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.muted {
+    color: rgb(160, 148, 128);
+    white-space: normal;
+    margin: 2px 0;
+}
+
+.good {
+    color: rgb(150, 200, 130);
+    white-space: normal;
+    margin: 8px 0;
+}
+
+.problems {
+    color: rgb(230, 140, 110);
+    white-space: normal;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.section-title {
+    -unity-font-style: bold;
+    color: rgb(212, 176, 110);
+    font-size: 16px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    white-space: normal;
+}
+
+.screen-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(232, 200, 140);
+    flex-grow: 1;
+}
+
+.hover-tip {
+    position: absolute;
+    max-width: 420px;
+    padding: 8px 10px;
+    background-color: rgba(20, 17, 14, 0.96);
+    border-color: rgb(150, 122, 78);
+    border-width: 1px;
+    border-radius: 3px;
+    white-space: normal;
+    font-size: 14px;
+    color: rgb(232, 222, 200);
+}
+
+.wide-field {
+    min-width: 420px;
+    margin: 4px 0;
+}
+
+.wide-field > .unity-base-text-field__input,
+.wide-field > TextInput {
+    background-color: rgb(30, 26, 22);
+    color: rgb(232, 220, 196);
+    border-color: rgb(110, 92, 64);
+}
+
+/* ---- Option cards and choice buttons ---- */
+
+.option {
+    background-color: rgba(40, 34, 28, 0.9);
+    border-color: rgb(80, 68, 52);
+    border-width: 1px;
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin: 3px 0;
+    align-items: flex-start;
+    -unity-text-align: middle-left;
+}
+
+.option:hover {
+    border-color: rgb(184, 150, 90);
+    background-color: rgba(58, 48, 38, 0.95);
+}
+
+.option--selected {
+    border-color: rgb(222, 180, 100);
+    background-color: rgba(92, 68, 36, 0.95);
+}
+
+.option-title {
+    -unity-font-style: bold;
+    color: rgb(240, 226, 198);
+}
+
+.option-facts {
+    color: rgb(170, 156, 132);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.choice-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.choice {
+    min-width: 120px;
+}
+
+.choice--selected {
+    background-color: rgb(110, 78, 38);
+    border-color: rgb(222, 180, 100);
+}
+
+.swatch {
+    width: 38px;
+    height: 38px;
+    margin: 3px;
+    border-width: 2px;
+    border-color: rgb(40, 34, 28);
+    border-radius: 3px;
+}
+
+.swatch--selected {
+    border-color: rgb(240, 210, 140);
+}
+
+/* ---- Portraits ---- */
+
+.portrait-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.portrait {
+    width: 104px;
+    padding: 3px;
+    margin: 3px;
+    background-color: rgb(36, 31, 26);
+    border-width: 2px;
+    border-color: rgb(60, 52, 42);
+}
+
+.portrait--selected {
+    border-color: rgb(232, 196, 120);
+}
+
+.portrait-image {
+    width: 94px;
+    height: 125px;
+}
+
+.portrait-label {
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    color: rgb(190, 176, 150);
+}
+
+.portrait-large {
+    width: 192px;
+    height: 256px;
+    margin-top: 12px;
+}
+
+/* ---- Character creation ---- */
+
+.creation {
+    flex-grow: 1;
+    padding: 16px 20px;
+}
+
+.creation-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.creation-body {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.steps {
+    width: 210px;
+    background-color: rgba(22, 19, 16, 0.88);
+    padding: 6px;
+    border-radius: 3px;
+}
+
+.step {
+    -unity-text-align: middle-left;
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+    margin: 1px 0;
+}
+
+.step--done {
+    color: rgb(170, 200, 140);
+}
+
+.step--current {
+    background-color: rgb(92, 68, 36);
+    border-color: rgb(196, 160, 96);
+    color: rgb(250, 236, 206);
+}
+
+.step-title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(232, 200, 140);
+    margin-bottom: 6px;
+}
+
+.options {
+    width: 640px;
+    margin-left: 10px;
+    padding: 8px 12px;
+    background-color: rgba(22, 19, 16, 0.88);
+    border-radius: 3px;
+}
+
+.stage {
+    flex-grow: 1;
+}
+
+.live-sheet {
+    width: 430px;
+    padding: 8px 12px;
+    background-color: rgba(22, 19, 16, 0.88);
+    border-radius: 3px;
+}
+
+.creation-footer {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+    padding: 6px 10px;
+    background-color: rgba(22, 19, 16, 0.88);
+    border-radius: 3px;
+    min-height: 48px;
+}
+
+.problem-link {
+    -unity-text-align: middle-left;
+    white-space: normal;
+    color: rgb(236, 160, 120);
+}
+
+.review-name {
+    width: 120px;
+    color: rgb(170, 156, 132);
+}
+
+.review-value {
+    flex-shrink: 1;
+    white-space: normal;
+    color: rgb(236, 224, 200);
+}
+
+/* ---- Summary sheet ---- */
+
+.sheet-name {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(240, 214, 160);
+}
+
+.sheet-line {
+    color: rgb(226, 214, 190);
+}
+
+.stat-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.stat {
+    width: 96px;
+    margin: 3px;
+    padding: 4px;
+    background-color: rgba(48, 40, 32, 0.9);
+    border-radius: 3px;
+    align-items: center;
+}
+
+.stat:hover,
+.attribute:hover,
+.skill-row:hover {
+    background-color: rgba(84, 66, 44, 0.95);
+}
+
+.stat-name {
+    font-size: 12px;
+    color: rgb(170, 156, 132);
+}
+
+.stat-value {
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.attribute-row {
+    flex-direction: row;
+}
+
+.attribute {
+    width: 62px;
+    margin: 2px;
+    padding: 4px;
+    align-items: center;
+    background-color: rgba(48, 40, 32, 0.9);
+    border-radius: 3px;
+}
+
+.attribute--key {
+    border-width: 1px;
+    border-color: rgb(212, 176, 110);
+}
+
+.attribute--over {
+    background-color: rgb(110, 40, 30);
+}
+
+.attribute-name {
+    font-size: 12px;
+    color: rgb(170, 156, 132);
+}
+
+.attribute-value {
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.skill-row {
+    flex-direction: row;
+    padding: 1px 4px;
+    color: rgb(150, 140, 122);
+}
+
+.skill-row--trained {
+    color: rgb(232, 220, 196);
+}
+
+.skill-rank {
+    width: 22px;
+}
+
+.skill-name {
+    flex-grow: 1;
+}
+
+.skill-value {
+    width: 40px;
+    -unity-text-align: middle-right;
+}
+
+.feat-line {
+    margin: 1px 0;
+}
+
+.feat-line:hover {
+    color: rgb(250, 230, 180);
+}
+
+/* ---- Main menu ---- */
+
+.menu-screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(16, 14, 12);
+}
+
+.game-title {
+    font-size: 48px;
+    -unity-font-style: bold;
+    color: rgb(222, 186, 120);
+    margin-bottom: 6px;
+}
+
+.menu-buttons {
+    margin-top: 30px;
+    width: 340px;
+}
+
+.menu-button {
+    font-size: 18px;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.quick-start {
+    margin-top: 24px;
+    align-items: center;
+}
+
+.quick-start-row {
+    flex-direction: row;
+    margin: 10px 0;
+}
+
+.quick-card {
+    width: 190px;
+    margin: 6px;
+    padding: 8px;
+    align-items: center;
+    background-color: rgba(40, 34, 28, 0.95);
+    border-color: rgb(80, 68, 52);
+    border-width: 1px;
+}
+
+.quick-card:hover {
+    border-color: rgb(222, 180, 100);
+}
+
+/* ---- Built-in controls, darkened to match ---- */
+
+.unity-scroller {
+    background-color: rgba(30, 26, 22, 0.6);
+    border-width: 0;
+}
+
+.unity-scroller .unity-base-slider__tracker {
+    background-color: rgba(30, 26, 22, 0.6);
+    border-width: 0;
+}
+
+.unity-scroller .unity-base-slider__dragger {
+    background-color: rgb(96, 80, 58);
+    border-width: 0;
+}
+
+.unity-scroller .unity-repeat-button {
+    background-color: rgb(40, 34, 28);
+    border-width: 0;
+}
+
+.unity-toggle__checkmark {
+    background-color: rgb(30, 26, 22);
+    border-color: rgb(140, 116, 80);
+    -unity-background-image-tint-color: rgb(232, 196, 120);
+}
+
+.unity-toggle > .unity-label,
+.unity-base-field > .unity-label {
+    color: rgb(226, 214, 190);
+}
+
+.unity-base-text-field__input {
+    background-color: rgb(30, 26, 22);
+    color: rgb(232, 220, 196);
+    border-color: rgb(110, 92, 64);
+}

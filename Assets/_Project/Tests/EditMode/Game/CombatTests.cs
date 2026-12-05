@@ -338,7 +338,7 @@ namespace Crpg.Tests.EditMode.Game
 
             Assert.AreEqual(EncounterState.Victory, encounter.State);
             Assert.AreEqual(80, encounter.ExperienceAwarded, "two level-1 creatures against a level-1 party: 40 each");
-            Assert.AreEqual(80, ((Character)wren.Creature).Experience);
+            CollectionAssert.Contains(encounter.ExperienceEarners, wren);
         }
 
         [Test]

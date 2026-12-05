@@ -8,8 +8,11 @@ using Crpg.Game.Combat.Actions;
 using Crpg.Game.Combat.Ai;
 using Crpg.Game.Movement;
 using Crpg.Rules.Dice;
+using Crpg.Game.Party;
+using Crpg.Unity.Characters;
 using Crpg.Unity.Content;
 using Crpg.Unity.Movement;
+using Crpg.Unity.Session;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -82,6 +85,21 @@ namespace Crpg.Unity.Combat
 
         public IReadOnlyList<CombatantView> Views => combatants;
 
+        /// <summary>The session's party, whose members the party figures in this scene stand for (slot order).</summary>
+        public PartyState Party { get; private set; }
+
+        /// <summary>The party member a view shows, or null for enemies.</summary>
+        public Crpg.Game.Party.PartyMember MemberOf(CombatantView view)
+        {
+            if (Party == null || view == null || view.Side != CombatSide.Party)
+            {
+                return null;
+            }
+
+            var index = combatants.Where(v => v.Side == CombatSide.Party).ToList().IndexOf(view);
+            return index >= 0 && index < Party.Members.Count ? Party.Members[index] : null;
+        }
+
         public UnityCombatTerrain Terrain => _terrain ??= new UnityCombatTerrain(Feet);
 
         public Camera ViewCamera => viewCamera;
@@ -92,6 +110,8 @@ namespace Crpg.Unity.Combat
 
         public event Action<FloatingText, Vector3> FloatingTextShown;
 
+        private readonly HashSet<CombatantView> _looted = new HashSet<CombatantView>();
+
         public event Action CombatStarted;
 
         public event Action<EncounterState> CombatEnded;
@@ -100,7 +120,38 @@ namespace Crpg.Unity.Combat
 
         private void Awake()
         {
+            Party = GameSession.PartyForScene();
+            foreach (var member in Party.Members)
+            {
+                member.Changed += OnMemberChanged;
+            }
+
             BuildCombatants();
+        }
+
+        private void OnDestroy()
+        {
+            if (Party == null)
+            {
+                return;
+            }
+
+            foreach (var member in Party.Members)
+            {
+                member.Changed -= OnMemberChanged;
+            }
+        }
+
+        /// <summary>A level-up, respec or equipment change made a new engine character: swap it in (only out of combat).</summary>
+        private void OnMemberChanged(Crpg.Game.Party.PartyMember member)
+        {
+            if (InCombat)
+            {
+                return;
+            }
+
+            BuildPartyCombatants();
+            IndexViews();
         }
 
         private void OnEnable()
@@ -212,6 +263,14 @@ namespace Crpg.Unity.Combat
                 view.ResetToStart();
             }
 
+            // A fresh start for the party too: rebuilt characters at full HP, no conditions.
+            foreach (var member in Party.Members)
+            {
+                member.Replace(member.Build);
+                member.Character.SetHitPoints(member.Character.MaxHitPoints);
+            }
+
+            GameSession.ClearLoot();
             BuildCombatants();
             HidePreviews();
             if (partyController != null)
@@ -487,6 +546,12 @@ namespace Crpg.Unity.Combat
                 view.SetTurnHighlight(false);
             }
 
+            if (state == EncounterState.Victory)
+            {
+                AwardExperience();
+                DropLoot();
+            }
+
             if (state == EncounterState.Victory && partyController != null)
             {
                 partyController.enabled = true;
@@ -519,26 +584,90 @@ namespace Crpg.Unity.Combat
         private void BuildCombatants()
         {
             var registry = ContentSource.Registry;
-            var partyOrder = 0;
             var enemyOrder = 0;
-            foreach (var view in combatants)
+            _looted.Clear();
+            foreach (var view in combatants.Where(v => v.Side == CombatSide.Enemies))
             {
-                if (view.Side == CombatSide.Party)
-                {
-                    var built = CharacterFactory.Create(registry.Get<BuildData>(view.ContentId), registry);
-                    view.Combatant = CombatantFactory.FromBuild(built, registry, partyOrder++);
-                }
-                else
-                {
-                    var data = registry.Get<CreatureData>(view.ContentId);
-                    view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++);
-                }
-
+                var data = registry.Get<CreatureData>(view.ContentId);
+                view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++);
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
 
+            BuildPartyCombatants();
             NameEnemies();
             IndexViews();
+        }
+
+        /// <summary>
+        /// Party figures stand for the session's party members, in slot order: their engine characters (so damage
+        /// carries over), names and appearance. A figure with no member falls back to its own test build.
+        /// </summary>
+        private void BuildPartyCombatants()
+        {
+            var registry = ContentSource.Registry;
+            var partyOrder = 0;
+            foreach (var view in combatants.Where(v => v.Side == CombatSide.Party))
+            {
+                var member = MemberOf(view);
+                var built = member != null ? member.Built : CharacterFactory.Create(registry.Get<BuildData>(view.ContentId), registry);
+                view.Combatant = CombatantFactory.FromBuild(built, registry, partyOrder++);
+                view.Combatant.Position = Terrain.ToFeet(view.transform.position);
+                if (member == null)
+                {
+                    continue;
+                }
+
+                var figure = view.GetComponent<Crpg.Unity.Movement.PartyMember>();
+                if (figure != null)
+                {
+                    figure.SetDisplayName(member.IsCompanion ? member.Name : $"{member.Name} (main character)");
+                }
+
+                ShowAppearance(view, member.Build);
+            }
+        }
+
+        private static void ShowAppearance(CombatantView view, BuildData build)
+        {
+            var appearance = build.Appearance;
+            if (appearance == null || view.Body == null)
+            {
+                return;
+            }
+
+            var figure = view.GetComponent<AppearanceView>();
+            if (figure == null)
+            {
+                figure = view.gameObject.AddComponent<AppearanceView>();
+            }
+
+            figure.Body = view.Body;
+            figure.BodyRenderer = view.BodyRenderer;
+            figure.Apply(appearance, AppearanceView.HeightFor(ContentSource.Registry.Get<AncestryData>(build.AncestryId)));
+            view.SetColor(AppearanceView.Parse(appearance.ClothingColor, view.Color));
+        }
+
+        /// <summary>Everyone still standing at the end of a win earns the fight's XP (the level-up itself waits for the player).</summary>
+        private void AwardExperience()
+        {
+            foreach (var earner in Encounter.ExperienceEarners)
+            {
+                var view = ViewOf(earner);
+                MemberOf(view)?.AddExperience(Encounter.ExperienceAwarded);
+            }
+        }
+
+        /// <summary>Defeated enemies leave their gear for the loot window (once each).</summary>
+        private void DropLoot()
+        {
+            var registry = ContentSource.Registry;
+            foreach (var view in combatants.Where(v => v.Side == CombatSide.Enemies && v.Combatant != null && !v.Combatant.CanFight && !v.Combatant.HasFled))
+            {
+                if (_looted.Add(view))
+                {
+                    GameSession.Loot.AddFrom(registry.Get<CreatureData>(view.ContentId), registry);
+                }
+            }
         }
 
         /// <summary>Several of the same creature get numbers so the log can tell them apart.</summary>

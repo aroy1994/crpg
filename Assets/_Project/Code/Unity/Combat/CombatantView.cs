@@ -34,6 +34,17 @@ namespace Crpg.Unity.Combat
 
         public Color Color => color;
 
+        public Transform Body => body;
+
+        public Renderer BodyRenderer => bodyRenderer;
+
+        /// <summary>Changes the base tint (party members wear their clothing color).</summary>
+        public void SetColor(Color value)
+        {
+            color = value;
+            Tint(color);
+        }
+
         public Combatant Combatant { get; set; }
 
         public NavMeshAgent Agent => _agent != null ? _agent : (_agent = GetComponent<NavMeshAgent>());

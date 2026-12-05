@@ -21,6 +21,7 @@ namespace Crpg.Tests.PlayMode
     public class MilestoneScreenshots
     {
         private const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
+        private const string CreationScenePath = "Assets/_Project/Scenes/CharacterCreation.unity";
 
         private sealed class LoadedDice : IDiceRoller
         {
@@ -100,6 +101,39 @@ namespace Crpg.Tests.PlayMode
             Assert.AreEqual(EncounterState.Victory, combat.Encounter.State);
         }
 
+        /// <summary>M3-1: character creation part-way through, on the boosts step with the live sheet.</summary>
+        [UnityTest]
+        public IEnumerator M3_1_CharacterCreation()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(CreationScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.3f);
+            var screen = Object.FindAnyObjectByType<Crpg.UI.Creation.CharacterCreationScreen>();
+            var draft = screen.View.Draft;
+            draft.SetAncestry("ancestry.dwarf");
+            draft.HeritageId = "heritage.rock-dwarf";
+            draft.SetBackground("background.guard");
+            draft.SetClass("class.fighter");
+            draft.AncestryFreeBoosts.Add(Crpg.Rules.Statistics.CoreAttribute.Strength);
+            draft.BackgroundBoost = Crpg.Rules.Statistics.CoreAttribute.Strength;
+            draft.BackgroundFreeBoost = Crpg.Rules.Statistics.CoreAttribute.Constitution;
+            draft.KeyAttribute = Crpg.Rules.Statistics.CoreAttribute.Strength;
+            draft.FreeBoosts.AddRange(new[] { Crpg.Rules.Statistics.CoreAttribute.Strength, Crpg.Rules.Statistics.CoreAttribute.Dexterity });
+            draft.Appearance.Body = "body.broad";
+            draft.Appearance.Hair = "hair.braided";
+            draft.Appearance.HairColor = "#a83a1e";
+            draft.Appearance.SkinColor = "#b07850";
+            draft.Name = "Bram Stoneward";
+            screen.View.Go(Crpg.Game.Characters.CreationStep.Boosts);
+            yield return new WaitForSeconds(1.2f);
+            yield return CaptureWithUi("M3-1");
+        }
+
 #if UNITY_EDITOR
         /// <summary>Sets the Game view to a fixed resolution (adding it to the size list once) so captures are that size.</summary>
         private static void UseFixedGameViewSize(int width, int height)
@@ -174,6 +208,26 @@ namespace Crpg.Tests.PlayMode
             {
                 yield return null;
             }
+        }
+
+        /// <summary>
+        /// Captures the Game view as shown, UI Toolkit panels included (CaptureScreenshotAsTexture misses those in the
+        /// editor). The file is written a frame or two later.
+        /// </summary>
+        private static IEnumerator CaptureWithUi(string name)
+        {
+            Directory.CreateDirectory(Folder);
+            var path = Path.Combine(Folder, name + ".png");
+            var before = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : System.DateTime.MinValue;
+            ScreenCapture.CaptureScreenshot(path);
+            var start = Time.realtimeSinceStartup;
+            while ((!File.Exists(path) || File.GetLastWriteTimeUtc(path) == before) && Time.realtimeSinceStartup - start < 10f)
+            {
+                yield return null;
+            }
+
+            yield return new WaitForSecondsRealtime(0.3f);
+            Debug.Log($"Saved {name}.png (with UI)");
         }
 
         private static IEnumerator Capture(string name)

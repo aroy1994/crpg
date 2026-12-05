@@ -62,6 +62,9 @@ namespace Crpg.Game.Combat
         /// <summary>XP each party member earned, once the fight is won.</summary>
         public int ExperienceAwarded { get; private set; }
 
+        /// <summary>Party members who earn the XP after a win (everyone not dead).</summary>
+        public IReadOnlyList<Combatant> ExperienceEarners { get; private set; } = new List<Combatant>();
+
         public event Action<Combatant> TurnStarted;
 
         public event Action<EncounterState> Ended;
@@ -235,15 +238,15 @@ namespace Crpg.Game.Combat
             Ended?.Invoke(state);
         }
 
-        /// <summary>XP for every enemy beaten or driven off, by its level against the party's, to each party member.</summary>
+        /// <summary>
+        /// XP for every enemy beaten or driven off, by its level against the party's. The encounter only works the
+        /// amount out: the party state gives it to each surviving member, because levelling up waits for the player.
+        /// </summary>
         private void AwardExperience()
         {
             var partyLevel = Math.Max(1, (int)Math.Round(Party.Average(p => p.Creature.Level)));
             ExperienceAwarded = Enemies.Sum(e => ExperienceRules.CreatureXp(e.Creature.Level, partyLevel));
-            foreach (var member in Party.Where(p => !p.Creature.IsDead).Select(p => p.Creature).OfType<Character>())
-            {
-                member.AddExperience(ExperienceAwarded);
-            }
+            ExperienceEarners = Party.Where(p => !p.Creature.IsDead).ToList();
         }
 
         /// <summary>

@@ -24,6 +24,9 @@ namespace Crpg.Unity.Movement
 
         public string DisplayName => displayName;
 
+        /// <summary>Shows the party member's own name (the main character's is chosen in creation).</summary>
+        public void SetDisplayName(string value) => displayName = value;
+
         /// <summary>True while trailing the leader instead of following its own orders.</summary>
         public bool IsFollowingLeader { get; set; }
 

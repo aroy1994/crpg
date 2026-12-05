@@ -1,0 +1,79 @@
+using System.Collections.Generic;
+using Crpg.Data;
+using Crpg.Game.Inventory;
+using Crpg.Game.Party;
+using Crpg.Unity.Content;
+
+namespace Crpg.Unity.Session
+{
+    /// <summary>
+    /// The party for this play session, kept across scene loads (main menu → creation → test scene). Opening the test
+    /// scene directly (or from a test) gets a fresh stand-in party each time, so runs don't leak into each other.
+    /// Saving and loading replace this later (M3 section 5 / task 4-6).
+    /// </summary>
+    public static class GameSession
+    {
+        /// <summary>The M2 test party's companions, who join any new main character in the test scene.</summary>
+        public static readonly IReadOnlyList<string> TestCompanionBuildIds = new[] { "build.wren-ashby", "build.tobs", "build.vance" };
+
+        /// <summary>The stand-in main character when the test scene is opened without the menu.</summary>
+        public const string TestMainCharacterBuildId = "build.hero";
+
+        /// <summary>The ID the player's own character gets (one per save; builds in the "player" pack).</summary>
+        public const string PlayerBuildId = "build.player";
+
+        public const string PlayerPack = "player";
+
+        /// <summary>Starting money: Player Core gives each level-1 character 15 gp; the party pools it.</summary>
+        public const int StartingCopperPerMember = 15 * Purse.CopperPerGold;
+
+        public static PartyState Party { get; private set; }
+
+        /// <summary>True when the party is the stand-in test party rather than one made from the menu.</summary>
+        public static bool IsTestParty { get; private set; }
+
+        /// <summary>Loot waiting to be picked up after a fight.</summary>
+        public static LootPile Loot { get; private set; } = new LootPile();
+
+        /// <summary>Throws away loot nobody picked up (the test scene's Restart).</summary>
+        public static void ClearLoot() => Loot = new LootPile();
+
+        /// <summary>Starts a new game with this main character and the test companions.</summary>
+        public static PartyState NewGame(BuildData mainCharacter)
+        {
+            mainCharacter.Id = PlayerBuildId;
+            mainCharacter.Pack = PlayerPack;
+            Party = Create(mainCharacter);
+            IsTestParty = false;
+            Loot = new LootPile();
+            return Party;
+        }
+
+        /// <summary>The party for a scene that's starting: the menu's party, or a fresh test party.</summary>
+        public static PartyState PartyForScene()
+        {
+            if (Party == null || IsTestParty)
+            {
+                var registry = ContentSource.Registry;
+                Party = Create(registry.Get<BuildData>(TestMainCharacterBuildId).Clone());
+                IsTestParty = true;
+                Loot = new LootPile();
+            }
+
+            return Party;
+        }
+
+        private static PartyState Create(BuildData mainCharacter)
+        {
+            var registry = ContentSource.Registry;
+            var party = new PartyState(registry, StartingCopperPerMember * (1 + TestCompanionBuildIds.Count));
+            party.Add(mainCharacter);
+            foreach (var id in TestCompanionBuildIds)
+            {
+                party.Add(registry.Get<BuildData>(id).Clone());
+            }
+
+            return party;
+        }
+    }
+}

@@ -1,0 +1,680 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Characters;
+using Crpg.Rules.Statistics;
+using Crpg.UI.Common;
+using Crpg.Unity.Characters;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Creation
+{
+    /// <summary>
+    /// The character creation flow (M3 spec section 1): one step at a time, with the live sheet beside it and the
+    /// problems of the current step under it. All rules come from <see cref="CharacterDraft"/>; this class only shows
+    /// choices and records clicks. Used by the creation scene and, for respecs, as an overlay in the test scene.
+    /// </summary>
+    public sealed class CreationView
+    {
+        private static readonly CoreAttribute[] AttributeOrder =
+        {
+            CoreAttribute.Strength, CoreAttribute.Dexterity, CoreAttribute.Constitution,
+            CoreAttribute.Intelligence, CoreAttribute.Wisdom, CoreAttribute.Charisma,
+        };
+
+        private static readonly Dictionary<CreationStep, string> StepTitles = new Dictionary<CreationStep, string>
+        {
+            [CreationStep.Ancestry] = "Ancestry",
+            [CreationStep.Heritage] = "Heritage",
+            [CreationStep.Background] = "Background",
+            [CreationStep.Class] = "Class",
+            [CreationStep.Boosts] = "Attribute Boosts",
+            [CreationStep.Skills] = "Skills",
+            [CreationStep.Feats] = "Feats",
+            [CreationStep.Spells] = "Spells",
+            [CreationStep.Appearance] = "Appearance",
+            [CreationStep.Portrait] = "Portrait",
+            [CreationStep.Name] = "Name",
+            [CreationStep.Review] = "Review",
+        };
+
+        private readonly ContentRegistry _registry;
+        private readonly HoverTip _tip;
+        private readonly string _finishText;
+        private readonly VisualElement _steps;
+        private readonly ScrollView _options;
+        private readonly CharacterSummaryView _sheet;
+        private readonly Label _problems;
+        private readonly Button _back;
+        private readonly Button _next;
+        private string _portraitFolder = PortraitLibrary.DefaultFolder;
+
+        public CreationView(ContentRegistry registry, VisualElement root, CharacterDraft draft, string title, string finishText, HoverTip tip)
+        {
+            _registry = registry;
+            _tip = tip;
+            _finishText = finishText;
+            Draft = draft;
+
+            Root = UiKit.Box("creation");
+            var header = UiKit.Box("creation-header");
+            header.Add(UiKit.Label(title, "screen-title"));
+            Cancel = UiKit.Button("Cancel", () => Cancelled?.Invoke(), "crpg-button--quiet");
+            header.Add(Cancel);
+            Root.Add(header);
+
+            var body = UiKit.Box("creation-body");
+            _steps = UiKit.Box("steps");
+            _options = new ScrollView(ScrollViewMode.Vertical);
+            _options.AddToClassList("options");
+            var stage = UiKit.Box("stage");
+            stage.pickingMode = PickingMode.Ignore;
+            _sheet = new CharacterSummaryView(registry, tip);
+            _sheet.Root.AddToClassList("live-sheet");
+            body.Add(_steps);
+            body.Add(_options);
+            body.Add(stage);
+            body.Add(_sheet.Root);
+            Root.Add(body);
+
+            var footer = UiKit.Box("creation-footer");
+            _problems = UiKit.Label(string.Empty, "problems");
+            _back = UiKit.Button("Back", () => Go(Step - 1));
+            _next = UiKit.Button("Next", OnNext, "crpg-button--primary");
+            footer.Add(_problems);
+            footer.Add(_back);
+            footer.Add(_next);
+            Root.Add(footer);
+
+            root.Add(Root);
+            Render();
+        }
+
+        public VisualElement Root { get; }
+
+        public CharacterDraft Draft { get; }
+
+        public CreationStep Step { get; private set; } = CreationStep.Ancestry;
+
+        public Button Cancel { get; }
+
+        /// <summary>Raised with the finished draft when the player confirms on the Review step.</summary>
+        public event Action<CharacterDraft> Finished;
+
+        public event Action Cancelled;
+
+        /// <summary>Raised after every change, with the preview (null until the core choices are made), for the 3D figure.</summary>
+        public event Action<BuiltCharacter> Changed;
+
+        public void Go(CreationStep step)
+        {
+            var max = Enum.GetValues(typeof(CreationStep)).Cast<CreationStep>().Max();
+            Step = (CreationStep)Mathf.Clamp((int)step, 0, (int)max);
+            _options.scrollOffset = Vector2.zero;
+            Render();
+        }
+
+        private void OnNext()
+        {
+            if (Step == CreationStep.Review)
+            {
+                if (Draft.Steps.All(Draft.IsValid))
+                {
+                    Finished?.Invoke(Draft);
+                }
+
+                return;
+            }
+
+            Go(Step + 1);
+        }
+
+        /// <summary>Records a change and redraws everything, keeping the options list where it was scrolled.</summary>
+        private void Change(Action change)
+        {
+            change();
+            var scroll = _options.scrollOffset;
+            Render();
+            _options.schedule.Execute(() => _options.scrollOffset = scroll);
+        }
+
+        private void Render()
+        {
+            _tip?.Hide();
+            RenderSteps();
+            _options.Clear();
+            _options.Add(UiKit.Label(StepTitles[Step], "step-title"));
+            switch (Step)
+            {
+                case CreationStep.Ancestry: RenderAncestry(); break;
+                case CreationStep.Heritage: RenderHeritage(); break;
+                case CreationStep.Background: RenderBackground(); break;
+                case CreationStep.Class: RenderClass(); break;
+                case CreationStep.Boosts: RenderBoosts(); break;
+                case CreationStep.Skills: RenderSkills(); break;
+                case CreationStep.Feats: RenderFeats(); break;
+                case CreationStep.Spells: RenderSpells(); break;
+                case CreationStep.Appearance: RenderAppearance(); break;
+                case CreationStep.Portrait: RenderPortrait(); break;
+                case CreationStep.Name: RenderName(); break;
+                case CreationStep.Review: RenderReview(); break;
+            }
+
+            var preview = SafePreview();
+            var shown = preview?.Build;
+            if (shown != null)
+            {
+                shown.Name = string.IsNullOrWhiteSpace(Draft.Name) ? "Unnamed" : Draft.Name;
+            }
+
+            _sheet.Show(preview);
+            var problems = Draft.Problems(Step).ToList();
+            _problems.text = problems.Count == 0 ? string.Empty : string.Join("\n", problems.Take(3));
+            _back.SetEnabled(Step > CreationStep.Ancestry);
+            _next.text = Step == CreationStep.Review ? _finishText : "Next";
+            _next.SetEnabled(Step != CreationStep.Review || Draft.Steps.All(Draft.IsValid));
+            Changed?.Invoke(preview);
+        }
+
+        private BuiltCharacter SafePreview()
+        {
+            try
+            {
+                return Draft.Preview();
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is ArgumentException || e is KeyNotFoundException)
+            {
+                // A half-made build can still trip the factory (a feat from a class you just changed away from).
+                return Draft.Preview(includeFeats: false);
+            }
+        }
+
+        private void RenderSteps()
+        {
+            _steps.Clear();
+            foreach (var step in Draft.Steps)
+            {
+                var s = step;
+                var button = UiKit.Button((Draft.IsValid(step) ? "✓ " : "   ") + StepTitles[step], () => Go(s), "step");
+                button.EnableInClassList("step--current", step == Step);
+                button.EnableInClassList("step--done", Draft.IsValid(step));
+                _steps.Add(button);
+            }
+        }
+
+        // ---- Steps ----
+
+        private void RenderAncestry()
+        {
+            foreach (var ancestry in Draft.AncestryOptions)
+            {
+                var a = ancestry;
+                var boosts = string.Join(", ", a.AttributeBoosts.Select(b => b == AncestryData.FreeBoost ? "free" : Names.Title(b)));
+                var flaws = a.AttributeFlaws.Count > 0 ? $"; flaw {string.Join(", ", a.AttributeFlaws.Select(Names.Title))}" : string.Empty;
+                var facts = $"{a.HitPoints} HP · {Names.Title(a.Size)} · {a.Speed} ft · boosts {boosts}{flaws}";
+                _options.Add(UiKit.Option(a.Name, facts, Describe(a), Draft.AncestryId == a.Id, () => Change(() => Draft.SetAncestry(a.Id)), _tip));
+            }
+        }
+
+        private void RenderHeritage()
+        {
+            if (Draft.Ancestry == null)
+            {
+                _options.Add(UiKit.Label("Choose an ancestry first.", "muted"));
+                return;
+            }
+
+            foreach (var heritage in Draft.HeritageOptions)
+            {
+                var h = heritage;
+                _options.Add(UiKit.Option(h.Name, null, h.Description, Draft.HeritageId == h.Id, () => Change(() =>
+                {
+                    Draft.HeritageId = h.Id;
+                    Draft.HeritageSkill = null;
+                }), _tip));
+            }
+
+            if (Draft.Heritage != null && Draft.Heritage.TrainsChosenSkill)
+            {
+                _options.Add(UiKit.Section("Skill to train"));
+                AddChoiceButtons(StandardStatistics.Skills.Select(s => s.Id), id => Draft.HeritageSkill == id, id => Draft.HeritageSkill = id);
+            }
+        }
+
+        private void RenderBackground()
+        {
+            foreach (var background in Draft.BackgroundOptions)
+            {
+                var b = background;
+                var skills = b.TrainedSkills.Select(s => Names.Of(_registry, s)).ToList();
+                if (b.TrainedOneOf.Count > 0)
+                {
+                    skills.Add("one of " + string.Join("/", b.TrainedOneOf.Select(s => Names.Of(_registry, s))));
+                }
+
+                var facts = $"{string.Join(" or ", b.AttributeBoostOptions.Select(UiKit.AttributeShort))} · {string.Join(", ", skills)} · {Names.Title(b.LoreTopic ?? string.Empty)} Lore · {Names.Of(_registry, b.SkillFeat)}";
+                _options.Add(UiKit.Option(b.Name, facts, b.Description, Draft.BackgroundId == b.Id, () => Change(() => Draft.SetBackground(b.Id)), _tip));
+            }
+        }
+
+        private void RenderClass()
+        {
+            foreach (var classData in Draft.ClassOptions)
+            {
+                var c = classData;
+                var facts = $"{c.HitPoints} HP per level · key {string.Join(" or ", CharacterFactory.KeyAttributeOptions(c, Enumerable.Empty<SubclassData>()).Select(UiKit.AttributeShort))}";
+                _options.Add(UiKit.Option(c.Name, facts, c.Description, Draft.ClassId == c.Id, () => Change(() => Draft.SetClass(c.Id)), _tip));
+            }
+
+            foreach (var choice in Draft.SubclassChoices)
+            {
+                var key = choice.Key;
+                _options.Add(UiKit.Section(choice.Name));
+                foreach (var subclass in Draft.SubclassOptions(key))
+                {
+                    var s = subclass;
+                    var selected = Draft.Subclasses.TryGetValue(key, out var current) && current == s.Id;
+                    _options.Add(UiKit.Option(s.Name, null, s.Description, selected, () => Change(() => Draft.Subclasses[key] = s.Id), _tip));
+                }
+            }
+
+            if (Draft.IsCleric)
+            {
+                _options.Add(UiKit.Section("Saint"));
+                foreach (var saint in Draft.SaintOptions)
+                {
+                    var s = saint;
+                    var facts = $"divine skill {Names.Of(_registry, s.DivineSkill)}";
+                    _options.Add(UiKit.Option(s.Name, facts, s.Description, Draft.SaintId == s.Id, () => Change(() => Draft.SaintId = s.Id), _tip));
+                }
+            }
+        }
+
+        private void RenderBoosts()
+        {
+            if (Draft.Ancestry == null || Draft.Background == null || Draft.Class == null)
+            {
+                _options.Add(UiKit.Label("Choose an ancestry, background and class first.", "muted"));
+                return;
+            }
+
+            _options.Add(UiKit.Label("Each boost adds +1. Boosts from one source go to different attributes, and no attribute can start above +4.", "muted"));
+
+            _options.Add(UiKit.Section($"Ancestry: {Draft.Ancestry.Name}"));
+            var twoFree = new Toggle("Take two free boosts instead (no flaw)") { value = Draft.AncestryTwoFree };
+            twoFree.RegisterValueChangedCallback(e => Change(() =>
+            {
+                Draft.AncestryTwoFree = e.newValue;
+                Draft.AncestryFreeBoosts.Clear();
+            }));
+            _options.Add(twoFree);
+            var fixedBoosts = Draft.AncestryFixedBoosts.ToList();
+            var flaws = Draft.AncestryFlaws.ToList();
+            if (fixedBoosts.Count > 0 || flaws.Count > 0)
+            {
+                _options.Add(UiKit.Label($"Fixed: {string.Join(", ", fixedBoosts.Select(UiKit.AttributeName))}" + (flaws.Count > 0 ? $"; flaw: {string.Join(", ", flaws.Select(UiKit.AttributeName))}" : string.Empty), "muted"));
+            }
+
+            _options.Add(UiKit.Label($"Free boosts: {Draft.AncestryFreeBoosts.Count}/{Draft.AncestryFreeBoostCount}", "muted"));
+            AddAttributeToggles(Draft.AncestryFreeBoosts, Draft.AncestryFreeBoostCount, fixedBoosts);
+
+            _options.Add(UiKit.Section($"Background: {Draft.Background.Name}"));
+            AddAttributePicker(Draft.Background.AttributeBoostOptions, () => Draft.BackgroundBoost, a => Draft.BackgroundBoost = a);
+            _options.Add(UiKit.Label("Free boost (not the same attribute):", "muted"));
+            AddAttributePicker(AttributeOrder, () => Draft.BackgroundFreeBoost, a => Draft.BackgroundFreeBoost = a);
+
+            _options.Add(UiKit.Section($"Class: {Draft.Class.Name} key attribute"));
+            AddAttributePicker(Draft.KeyAttributeOptions, () => Draft.KeyAttribute, a => Draft.KeyAttribute = a);
+
+            _options.Add(UiKit.Section($"Four free boosts ({Draft.FreeBoosts.Count}/{CharacterDraft.FreeBoostCount})"));
+            AddAttributeToggles(Draft.FreeBoosts, CharacterDraft.FreeBoostCount, new List<CoreAttribute>());
+
+            var totals = Draft.Attributes();
+            var row = UiKit.Box("attribute-row");
+            foreach (var attribute in AttributeOrder)
+            {
+                var cell = UiKit.Box("attribute");
+                cell.Add(UiKit.Label(UiKit.AttributeShort(attribute), "attribute-name"));
+                cell.Add(UiKit.Label(UiKit.Signed(totals[attribute]), "attribute-value"));
+                cell.EnableInClassList("attribute--over", totals[attribute] > CharacterDraft.MaxStartingModifier);
+                row.Add(cell);
+            }
+
+            _options.Add(UiKit.Section("Result"));
+            _options.Add(row);
+        }
+
+        private void RenderSkills()
+        {
+            if (Draft.Class == null || Draft.Background == null)
+            {
+                _options.Add(UiKit.Label("Choose a background and class first.", "muted"));
+                return;
+            }
+
+            var automatic = Draft.TrainedSkills.Except(Draft.FreeSkills).Select(s => Names.Of(_registry, s));
+            _options.Add(UiKit.Label("Already trained: " + string.Join(", ", automatic), "muted"));
+            if (Draft.Class.SkillTraining.TrainedOneOf.Count > 0)
+            {
+                _options.Add(UiKit.Section($"{Draft.Class.Name}: trained in one of"));
+                AddChoiceButtons(Draft.Class.SkillTraining.TrainedOneOf, id => Draft.ClassOneOfSkill == id, id => Draft.ClassOneOfSkill = id);
+            }
+
+            if (Draft.Background.TrainedOneOf.Count > 0)
+            {
+                _options.Add(UiKit.Section($"{Draft.Background.Name}: trained in one of"));
+                AddChoiceButtons(Draft.Background.TrainedOneOf, id => Draft.BackgroundOneOfSkill == id, id => Draft.BackgroundOneOfSkill = id);
+            }
+
+            _options.Add(UiKit.Section($"Choose {Draft.FreeSkillCount} more ({Draft.FreeSkills.Count} chosen)"));
+            _options.Add(UiKit.Label("Class skills plus your Intelligence modifier; a skill trained twice gives another pick.", "muted"));
+            var grid = UiKit.Box("choice-grid");
+            foreach (var skill in Draft.FreeSkillOptions)
+            {
+                var id = skill;
+                var chosen = Draft.FreeSkills.Contains(id);
+                var button = UiKit.Button(Names.Of(_registry, id), () => Change(() =>
+                {
+                    if (!Draft.FreeSkills.Remove(id) && Draft.FreeSkills.Count < Draft.FreeSkillCount)
+                    {
+                        Draft.FreeSkills.Add(id);
+                    }
+                }), "choice");
+                button.EnableInClassList("choice--selected", chosen);
+                grid.Add(button);
+            }
+
+            _options.Add(grid);
+        }
+
+        private void RenderFeats()
+        {
+            var slots = Draft.FeatSlots;
+            if (slots.Count == 0)
+            {
+                _options.Add(UiKit.Label("Choose an ancestry, heritage and class first.", "muted"));
+                return;
+            }
+
+            var automatic = Draft.AutomaticFeats.Select(id => Names.Of(_registry, id)).ToList();
+            if (automatic.Count > 0)
+            {
+                _options.Add(UiKit.Label("Granted automatically: " + string.Join(", ", automatic), "muted"));
+            }
+
+            for (var i = 0; i < slots.Count; i++)
+            {
+                var slot = i;
+                _options.Add(UiKit.Section($"{Names.Title(slots[i].Type)} feat ({slots[i].Source})"));
+                var options = Draft.FeatOptions(slot).ToList();
+                if (options.Count == 0)
+                {
+                    _options.Add(UiKit.Label("Nothing qualifies yet: check your skills.", "muted"));
+                }
+
+                foreach (var feat in options)
+                {
+                    var f = feat;
+                    var facts = f.NeedsEngineSupport ? "rules not automated yet" : null;
+                    _options.Add(UiKit.Option(f.Name, facts, $"<b>{f.Name}</b> (level {f.Level})\n{f.Description}", Draft.FeatAt(slot) == f.Id, () => Change(() => Draft.SetFeat(slot, f.Id)), _tip));
+                }
+            }
+        }
+
+        private void RenderSpells()
+        {
+            if (!Draft.ChoosesSpells)
+            {
+                _options.Add(UiKit.Label(Draft.Class == null ? "Choose a class first." : $"{Draft.Class.Name}s don't choose spells at creation.", "muted"));
+                return;
+            }
+
+            _options.Add(UiKit.Label($"Your repertoire ({Draft.Tradition} tradition). Few spells exist yet (task 4-3e).", "muted"));
+            foreach (var cantrips in new[] { true, false })
+            {
+                var count = Draft.SpellsToChoose(cantrips);
+                var chosen = Draft.Spells.Count(id => _registry.Get<SpellData>(id).Rank == 0 == cantrips);
+                _options.Add(UiKit.Section(cantrips ? $"Cantrips ({chosen}/{count})" : $"1st-rank spells ({chosen}/{count})"));
+                foreach (var spell in Draft.SpellOptions(cantrips))
+                {
+                    var s = spell;
+                    var isCantrip = cantrips;
+                    _options.Add(UiKit.Option(s.Name, null, s.Description, Draft.Spells.Contains(s.Id), () => Change(() =>
+                    {
+                        if (!Draft.Spells.Remove(s.Id) && Draft.Spells.Count(id => _registry.Get<SpellData>(id).Rank == 0 == isCantrip) < Draft.SpellsToChoose(isCantrip))
+                        {
+                            Draft.Spells.Add(s.Id);
+                        }
+                    }), _tip));
+                }
+            }
+        }
+
+        private void RenderAppearance()
+        {
+            var a = Draft.Appearance;
+            AddPresetRow("Body", CreationCatalog.Bodies, () => a.Body, v => a.Body = v);
+            AddPresetRow("Head", CreationCatalog.Heads, () => a.Head, v => a.Head = v);
+            AddPresetRow("Hair", CreationCatalog.Hair, () => a.Hair, v => a.Hair = v);
+            AddSwatchRow("Skin", CreationCatalog.SkinColors, () => a.SkinColor, v => a.SkinColor = v);
+            AddSwatchRow("Hair color", CreationCatalog.HairColors, () => a.HairColor, v => a.HairColor = v);
+            AddSwatchRow("Eyes", CreationCatalog.EyeColors, () => a.EyeColor, v => a.EyeColor = v);
+            AddSwatchRow("Clothing", CreationCatalog.ClothingColors, () => a.ClothingColor, v => a.ClothingColor = v);
+        }
+
+        private void RenderPortrait()
+        {
+            _options.Add(UiKit.Section("Portraits"));
+            var grid = UiKit.Box("portrait-grid");
+            foreach (var option in CreationCatalog.Portraits)
+            {
+                grid.Add(PortraitButton(option.Id, option.Label));
+            }
+
+            _options.Add(grid);
+
+            _options.Add(UiKit.Section("Your own image (PNG or JPG)"));
+            var folder = new TextField("Folder") { value = _portraitFolder };
+            folder.AddToClassList("wide-field");
+            folder.RegisterCallback<FocusOutEvent>(_ => Change(() => _portraitFolder = folder.value));
+            _options.Add(folder);
+            _options.Add(UiKit.Row(
+                UiKit.Button("Refresh", () => Change(() => _portraitFolder = folder.value)),
+                UiKit.Button("Open folder", () =>
+                {
+                    System.IO.Directory.CreateDirectory(_portraitFolder);
+                    Application.OpenURL("file:///" + _portraitFolder.Replace('\\', '/'));
+                })));
+
+            var files = PortraitLibrary.ImageFiles(_portraitFolder);
+            if (files.Count == 0)
+            {
+                _options.Add(UiKit.Label("No images there yet. Put PNG or JPG files in the folder, then Refresh, or paste a file's full path below.", "muted"));
+            }
+
+            var custom = UiKit.Box("portrait-grid");
+            foreach (var file in files.Take(24))
+            {
+                custom.Add(PortraitButton(CreationCatalog.CustomPortraitPrefix + file, System.IO.Path.GetFileNameWithoutExtension(file)));
+            }
+
+            _options.Add(custom);
+            var path = new TextField("File") { value = CreationCatalog.IsCustomPortrait(Draft.Portrait) ? Draft.Portrait.Substring(CreationCatalog.CustomPortraitPrefix.Length) : string.Empty };
+            path.AddToClassList("wide-field");
+            _options.Add(path);
+            var status = UiKit.Label(string.Empty, "problems");
+            _options.Add(UiKit.Row(UiKit.Button("Use this file", () =>
+            {
+                var file = path.value.Trim().Trim('"');
+                if (PortraitLibrary.Load(file) == null)
+                {
+                    status.text = "That file couldn't be read as a PNG or JPG.";
+                    return;
+                }
+
+                Change(() => Draft.Portrait = CreationCatalog.CustomPortraitPrefix + file);
+            }), status));
+        }
+
+        private VisualElement PortraitButton(string id, string label)
+        {
+            var button = new Button(() => Change(() => Draft.Portrait = id));
+            button.AddToClassList("portrait");
+            button.EnableInClassList("portrait--selected", Draft.Portrait == id);
+            var image = new Image { image = PortraitLibrary.Get(id), scaleMode = ScaleMode.ScaleAndCrop };
+            image.AddToClassList("portrait-image");
+            button.Add(image);
+            button.Add(UiKit.Label(label, "portrait-label"));
+            return button;
+        }
+
+        private void RenderName()
+        {
+            var field = new TextField("Name") { value = Draft.Name, maxLength = 40 };
+            field.AddToClassList("wide-field");
+            field.RegisterValueChangedCallback(e =>
+            {
+                Draft.Name = e.newValue;
+                _problems.text = string.Join("\n", Draft.Problems(CreationStep.Name));
+                RenderSteps();
+            });
+            field.RegisterCallback<FocusOutEvent>(_ => Change(() => { }));
+            _options.Add(field);
+            var portrait = new Image { image = PortraitLibrary.Get(Draft.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
+            portrait.AddToClassList("portrait-large");
+            _options.Add(portrait);
+        }
+
+        private void RenderReview()
+        {
+            var lines = new List<(string, string)>
+            {
+                ("Name", string.IsNullOrWhiteSpace(Draft.Name) ? "—" : Draft.Name),
+                ("Ancestry", $"{Names.Of(_registry, Draft.AncestryId)} ({Names.Of(_registry, Draft.HeritageId)})"),
+                ("Background", Names.Of(_registry, Draft.BackgroundId)),
+                ("Class", Names.Of(_registry, Draft.ClassId) + string.Concat(Draft.Subclasses.Values.Select(v => ", " + Names.Of(_registry, v)))),
+                ("Skills", string.Join(", ", Draft.TrainedSkills.Select(s => Names.Of(_registry, s)))),
+                ("Feats", string.Join(", ", Draft.Feats.Where(f => f != null).Concat(Draft.AutomaticFeats).Distinct().Select(f => Names.Of(_registry, f)))),
+            };
+            if (Draft.Saint != null)
+            {
+                lines.Add(("Saint", Draft.Saint.Name));
+            }
+
+            foreach (var (name, value) in lines)
+            {
+                _options.Add(UiKit.Row(UiKit.Label(name, "review-name"), UiKit.Label(value, "review-value")));
+            }
+
+            var problems = Draft.Steps.SelectMany(s => Draft.Problems(s).Select(p => (s, p))).ToList();
+            if (problems.Count == 0)
+            {
+                _options.Add(UiKit.Label($"Everything is chosen. Press {_finishText} when you're ready.", "good"));
+                return;
+            }
+
+            _options.Add(UiKit.Section("Still to do"));
+            foreach (var (step, problem) in problems)
+            {
+                var s = step;
+                _options.Add(UiKit.Button($"{StepTitles[step]}: {problem}", () => Go(s), "problem-link"));
+            }
+        }
+
+        // ---- Pieces ----
+
+        private void AddChoiceButtons(IEnumerable<string> ids, Func<string, bool> isChosen, Action<string> choose)
+        {
+            var grid = UiKit.Box("choice-grid");
+            foreach (var id in ids)
+            {
+                var value = id;
+                var button = UiKit.Button(Names.Of(_registry, id), () => Change(() => choose(value)), "choice");
+                button.EnableInClassList("choice--selected", isChosen(id));
+                grid.Add(button);
+            }
+
+            _options.Add(grid);
+        }
+
+        private void AddAttributePicker(IEnumerable<CoreAttribute> options, Func<CoreAttribute?> current, Action<CoreAttribute> choose)
+        {
+            var grid = UiKit.Box("choice-grid");
+            foreach (var attribute in options)
+            {
+                var a = attribute;
+                var button = UiKit.Button(UiKit.AttributeName(a), () => Change(() => choose(a)), "choice");
+                button.EnableInClassList("choice--selected", current() == a);
+                grid.Add(button);
+            }
+
+            _options.Add(grid);
+        }
+
+        /// <summary>Toggles for a list of boosts to different attributes; when full, a new pick replaces the oldest.</summary>
+        private void AddAttributeToggles(List<CoreAttribute> chosen, int max, IList<CoreAttribute> unavailable)
+        {
+            var grid = UiKit.Box("choice-grid");
+            foreach (var attribute in AttributeOrder)
+            {
+                var a = attribute;
+                var button = UiKit.Button(UiKit.AttributeName(a), () => Change(() =>
+                {
+                    if (!chosen.Remove(a))
+                    {
+                        if (chosen.Count >= max && chosen.Count > 0)
+                        {
+                            chosen.RemoveAt(0);
+                        }
+
+                        if (max > 0)
+                        {
+                            chosen.Add(a);
+                        }
+                    }
+                }), "choice");
+                button.EnableInClassList("choice--selected", chosen.Contains(a));
+                button.SetEnabled(!unavailable.Contains(a));
+                grid.Add(button);
+            }
+
+            _options.Add(grid);
+        }
+
+        private void AddPresetRow(string title, IEnumerable<PresetOption> options, Func<string> current, Action<string> choose)
+        {
+            _options.Add(UiKit.Section(title));
+            var grid = UiKit.Box("choice-grid");
+            foreach (var option in options)
+            {
+                var id = option.Id;
+                var button = UiKit.Button(option.Label, () => Change(() => choose(id)), "choice");
+                button.EnableInClassList("choice--selected", current() == id);
+                grid.Add(button);
+            }
+
+            _options.Add(grid);
+        }
+
+        private void AddSwatchRow(string title, IEnumerable<string> colors, Func<string> current, Action<string> choose)
+        {
+            _options.Add(UiKit.Section(title));
+            var row = UiKit.Box("choice-grid");
+            foreach (var color in colors)
+            {
+                var hex = color;
+                row.Add(UiKit.Swatch(hex, string.Equals(current(), hex, StringComparison.OrdinalIgnoreCase), () => Change(() => choose(hex))));
+            }
+
+            _options.Add(row);
+        }
+
+        private static string Describe(AncestryData ancestry)
+        {
+            var features = ancestry.Features.Select(f => $"<b>{f.Name}</b>: {f.Description}");
+            return string.Join("\n", new[] { ancestry.Description }.Concat(features));
+        }
+    }
+}
