@@ -62,6 +62,7 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 - **Ask before** changing `ProjectSettings/`, renaming or moving existing assets, or deleting anything.
 - Run tests before committing. Commit with a short, clear message. Push when a `TASKS.md` task is finished (so the project manager can see progress), or when the owner asks.
 - Never commit `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` or IDE files (the .gitignore covers these). Large binary assets go through Git LFS.
+- **Screenshots:** at the end of every milestone task, save 1–3 Play-mode screenshots to `docs/screenshots/<task>-<n>.png` and commit them (see TASKS.md rule 5).
 - At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
 
 ## Rules accuracy (fact-check every number)

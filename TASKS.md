@@ -7,6 +7,7 @@ The build task queue. The project manager (Claude in the CRPG planning chat) add
 2. Explain the plan first and wait for the owner's OK before making large changes.
 3. When the task's "Done when" is met, change `[ ]` to `[x]`, add a one-line note under "Result" (what changed, anything the owner should record in the Decisions Log), and commit.
 4. If a task is blocked, mark it `[!]`, write why under "Result", and stop.
+5. **At the end of every milestone task (M1, M2, …)**, capture 1–3 screenshots of the game running in Play mode (Game view, 1920×1080 if possible) and save them as `docs/screenshots/<task>-<n>.png` (e.g. `M2-1.png`), showing what the milestone added. Commit them with the task (PNG files go through Git LFS) so the project manager can show them to the owner.
 
 ---
 
