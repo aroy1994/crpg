@@ -45,8 +45,29 @@ namespace Crpg.Game.Combat
         /// <summary>Stable order within a side (party slot, enemy number): the last initiative tie-breaker.</summary>
         public int Order { get; }
 
-        /// <summary>Circumstance bonus to AC from Raise a Shield; 0 without a shield.</summary>
-        public int ShieldBonus { get; set; }
+        private int _shieldBonus;
+
+        /// <summary>
+        /// Circumstance bonus to AC from Raise a Shield; 0 without a shield or with a broken one. Set directly only for
+        /// creatures without a <see cref="Shield"/>.
+        /// </summary>
+        public int ShieldBonus
+        {
+            get => Shield != null ? (Shield.IsBroken ? 0 : Shield.AcBonus) : _shieldBonus;
+            set => _shieldBonus = value;
+        }
+
+        /// <summary>The shield carried, with its Hardness and HP for Shield Block; null if none.</summary>
+        public CombatShield Shield { get; set; }
+
+        /// <summary>Class feature IDs (Reactive Strike is a fighter feature, not a feat).</summary>
+        public ISet<string> Features { get; } = new HashSet<string>();
+
+        /// <summary>Reactions the player has switched off for this character (by reaction ID).</summary>
+        public ISet<string> DisabledReactions { get; set; } = new HashSet<string>();
+
+        /// <summary>Combatants whose Demoralize this one has already faced (it's immune to them for the fight).</summary>
+        public ISet<string> DemoralizedBy { get; } = new HashSet<string>();
 
         /// <summary>Sneak attack dice against off-guard targets, or null.</summary>
         public DiceExpression PrecisionDiceVsOffGuard { get; set; }
@@ -61,7 +82,7 @@ namespace Crpg.Game.Combat
 
         public int Initiative => InitiativeRoll?.Total ?? 0;
 
-        public bool ShieldRaised { get; internal set; }
+        public bool ShieldRaised { get; set; }
 
         public bool TakingCover { get; internal set; }
 
@@ -94,6 +115,7 @@ namespace Crpg.Game.Combat
             TakingCover = false;
             UsedFlourish = false;
             InitiativeRoll = null;
+            DemoralizedBy.Clear();
             foreach (var weapon in Weapons)
             {
                 weapon.Loaded = true;

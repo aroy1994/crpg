@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Characters;
+using Crpg.Game.Combat;
 using Crpg.Game.Inventory;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Progression;
@@ -25,6 +27,36 @@ namespace Crpg.Game.Party
             Inventory.LoadStartingKit(Built);
             Inventory.Changed += () => Replace(Build);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
+        }
+
+        /// <summary>Reactions the player has switched off for this character (by reaction ID); all are on by default.</summary>
+        public ISet<string> DisabledReactions { get; } = new HashSet<string>();
+
+        /// <summary>Hands this member's lasting state to its combatant: reaction toggles (shared, so changes apply at once) and shield wear.</summary>
+        public void JoinFight(Combatant combatant)
+        {
+            combatant.DisabledReactions = DisabledReactions;
+            var shield = EquippedShield(combatant);
+            if (shield != null)
+            {
+                combatant.Shield.Damage = shield.Damage;
+            }
+        }
+
+        /// <summary>Keeps what the fight did to the shield on the item.</summary>
+        public void LeaveFight(Combatant combatant)
+        {
+            var shield = EquippedShield(combatant);
+            if (shield != null)
+            {
+                shield.Damage = combatant.Shield.Damage;
+            }
+        }
+
+        private InventoryItem EquippedShield(Combatant combatant)
+        {
+            var held = Inventory.Equipment.OffHand;
+            return combatant.Shield != null && held != null && held.ItemId == combatant.Shield.ItemId ? held : null;
         }
 
         /// <summary>Backpack grid and equipment. Equipping updates the character at once (armor, shield, Strikes, Bulk).</summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Crpg.Game.Combat.Reactions;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Conditions;
 using Crpg.Rules.Creatures;
@@ -105,6 +106,9 @@ namespace Crpg.Game.Combat.Actions
 
         protected virtual int ExtraWeaponDice(Combatant actor) => 0;
 
+        /// <summary>False for Strikes outside the turn's attack sequence (Reactive Strike).</summary>
+        protected virtual bool UsesMultipleAttackPenalty => true;
+
         /// <summary>Hook for variants that set state when used (a flourish).</summary>
         protected virtual void OnUse(Combatant actor)
         {
@@ -148,10 +152,10 @@ namespace Crpg.Game.Combat.Actions
             return null;
         }
 
-        public StrikePreview Preview(Encounter encounter, Combatant actor, Combatant target)
+        public StrikePreview Preview(Encounter encounter, Combatant actor, Combatant target, IEnumerable<Modifier> extraArmorClass = null)
         {
             var attackModifiers = new List<Modifier>();
-            var penalty = actor.Creature.Turn.NextAttackPenalty(Weapon.IsAgile);
+            var penalty = UsesMultipleAttackPenalty ? actor.Creature.Turn.NextAttackPenalty(Weapon.IsAgile) : null;
             if (penalty != null)
             {
                 attackModifiers.Add(penalty);
@@ -182,6 +186,8 @@ namespace Crpg.Game.Combat.Actions
                 acModifiers.Add(new Modifier("raised shield", target.ShieldBonus, ModifierType.Circumstance));
             }
 
+            acModifiers.AddRange(extraArmorClass ?? Enumerable.Empty<Modifier>());
+
             return new StrikePreview(actor.Creature.AttackRoll(Weapon.Profile, attackModifiers), target.Creature.ArmorClass(acModifiers), flanked, cover, increment);
         }
 
@@ -196,9 +202,32 @@ namespace Crpg.Game.Combat.Actions
                 Weapon.Loaded = true;
             }
 
-            var preview = Preview(encounter, actor, foe);
+            // A ranged attack (and the reload before it) can draw a Reactive Strike that drops the attacker first.
+            if (Weapon.IsRanged && encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.RangedAttack, actor, foe)).ActorStopped)
+            {
+                var stopped = $"{actor.Name} is cut down before the shot.";
+                encounter.Log.Add(stopped);
+                return new ActionOutcome(stopped);
+            }
+
+            var targeted = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Targeted, actor, foe));
+            var preview = Preview(encounter, actor, foe, targeted.ArmorClassModifiers);
             var check = preview.Attack.Roll(encounter.Roller, preview.ArmorClass.Dc);
-            actor.Creature.Turn.RecordAttack(CountsAsAttacks);
+            if (!Weapon.IsRanged && check.Degree.IsSuccess())
+            {
+                // Reactive Shield: the shield's bonus may still turn the hit aside.
+                var hit = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.HitByMelee, actor, foe) { Attack = check });
+                if (foe.ShieldRaised != preview.ArmorClass.Breakdown.Applied.Any(m => m.Source == "raised shield") || hit.ArmorClassModifiers.Count > 0)
+                {
+                    preview = Preview(encounter, actor, foe, targeted.ArmorClassModifiers.Concat(hit.ArmorClassModifiers));
+                    check = Check.Resolve(check.NaturalRoll, check.Modifiers, preview.ArmorClass.Dc);
+                }
+            }
+
+            if (UsesMultipleAttackPenalty)
+            {
+                actor.Creature.Turn.RecordAttack(CountsAsAttacks);
+            }
             actor.TakingCover = false;
             if (Weapon.Reload > 0)
             {
@@ -210,6 +239,7 @@ namespace Crpg.Game.Combat.Actions
             DamageRollResult damage = null;
             DamageTaken taken = null;
             var deadly = 0;
+            var downedFoe = false;
             if (check.Degree.IsSuccess())
             {
                 var critical = check.Degree == DegreeOfSuccess.CriticalSuccess;
@@ -234,7 +264,17 @@ namespace Crpg.Game.Combat.Actions
                     damage = AddDeadly(damage, deadly);
                 }
 
+                if (damage.Amounts.Any(a => ShieldBlockReaction.IsPhysical(a.Type) && a.Amount > 0))
+                {
+                    damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.PhysicalDamage, actor, foe) { Damage = damage }).Damage;
+                }
+
+                var hadHitPoints = foe.Creature.HitPoints > 0;
                 taken = foe.Creature.TakeDamage(damage);
+                if (hadHitPoints && foe.Creature.HitPoints == 0)
+                {
+                    downedFoe = true;
+                }
                 details.Add(CombatLog.DescribeDamage(damage, deadly, taken));
                 if (foe.Creature.IsDead)
                 {
@@ -250,6 +290,11 @@ namespace Crpg.Game.Combat.Actions
             var summary = Summarize(actor, foe, result);
             encounter.Log.Add(summary, details.ToArray());
             encounter.Log.Float(foe, FloatingFor(result), KindFor(result));
+            if (downedFoe)
+            {
+                encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.ReducedFoeToZero, actor, foe));
+            }
+
             return new ActionOutcome(summary, strike: result);
         }
 

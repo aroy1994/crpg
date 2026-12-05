@@ -36,6 +36,9 @@ namespace Crpg.Game.Inventory
 
         public int PriceCopper => Item.PriceCopper * Quantity;
 
+        /// <summary>Hit Points this item has lost (a shield worn down by Shield Block); it stays until repaired.</summary>
+        public int Damage { get; set; }
+
         public override string ToString() => Quantity > 1 ? $"{Item.Name} x{Quantity}" : Item.Name;
     }
 

@@ -16,7 +16,8 @@
     "free": [ "strength", "dexterity", "constitution", "wisdom" ]
   },
   "trainedSkills": [ "skill.athletics", "skill.medicine", "skill.acrobatics", "skill.survival" ],
-  "feats": [ "feat.power-attack", "feat.natural-ambition", "feat.sudden-charge", "feat.toughness" ],
+  "feats": [ "feat.power-attack", "feat.natural-ambition", "feat.toughness" ],
+  "featChoices": [ { "feat": "feat.natural-ambition", "values": [ "feat.sudden-charge" ] } ],
   "weapons": [ "item.greatsword" ],
   "armor": "item.scale-mail",
   "gear": [ "item.healers-toolkit" ]

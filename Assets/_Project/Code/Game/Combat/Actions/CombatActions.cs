@@ -9,6 +9,7 @@ namespace Crpg.Game.Combat.Actions
         public static readonly StrideAction Stride = new StrideAction();
         public static readonly StepAction Step = new StepAction();
         public static readonly RaiseShieldAction RaiseShield = new RaiseShieldAction();
+        public static readonly DemoralizeAction Demoralize = new DemoralizeAction();
         public static readonly TakeCoverAction TakeCover = new TakeCoverAction();
         public static readonly AdministerFirstAidAction FirstAid = new AdministerFirstAidAction();
 
@@ -33,6 +34,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             actions.Add(TakeCover);
+            actions.Add(Demoralize);
             if (combatant.HasHealersToolkit)
             {
                 actions.Add(FirstAid);

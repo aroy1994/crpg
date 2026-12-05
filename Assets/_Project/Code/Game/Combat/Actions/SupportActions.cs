@@ -1,4 +1,5 @@
 using System.Linq;
+using Crpg.Game.Combat.Reactions;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Conditions;
 using Crpg.Rules.Statistics;
@@ -120,6 +121,13 @@ namespace Crpg.Game.Combat.Actions
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
             var patient = target.Creature;
+            if (encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Manipulate, actor, patient)) is var trigger && (trigger.Disrupted || trigger.ActorStopped))
+            {
+                var stopped = $"{actor.Name}'s first aid is interrupted.";
+                encounter.Log.Add(stopped);
+                return new ActionOutcome(stopped);
+            }
+
             var dc = DcFor(patient);
             var check = actor.Creature.GetStatistic(MedicineSkill).Roll(encounter.Roller, dc);
             string result;

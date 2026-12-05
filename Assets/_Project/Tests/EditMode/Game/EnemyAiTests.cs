@@ -100,6 +100,7 @@ namespace Crpg.Tests.EditMode.Game
             var hero = Party("build.hero", 0, 5);
             var encounter = StartWithFirstActing(new ScriptedDiceRoller(), null, enemy, hero, Enemy(50, 50, 1));
             enemy.Creature.TakeDamage(15); // 4 of 19 HP
+            hero.DisabledReactions.Add(Crpg.Game.Combat.Reactions.CombatReactions.ReactiveStrike.Id); // this test is about fleeing
 
             var decision = _brain.Decide(encounter, enemy);
             Assert.AreSame(CombatActions.Stride, decision.Action);

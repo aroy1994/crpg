@@ -14,7 +14,7 @@ namespace Crpg.Game.Combat
         {
             var combatant = new Combatant(built.Build.Id, built.Character, CombatSide.Party, built.Weapons.Select(CombatWeapon.From), order)
             {
-                ShieldBonus = built.Shield?.AcBonus ?? 0,
+                Shield = built.Shield != null ? new CombatShield(built.Shield.Id, built.Shield.Name, built.Shield.AcBonus, built.Shield.Hardness, built.Shield.HitPoints, built.Shield.BreakThreshold) : null,
                 HasHealersToolkit = built.HasGear(HealersToolkitId),
                 PrecisionDiceVsOffGuard = SneakAttackDice(built.Character, registry),
             };
@@ -22,6 +22,11 @@ namespace Crpg.Game.Combat
             foreach (var feat in built.Feats)
             {
                 combatant.Feats.Add(feat);
+            }
+
+            foreach (var feature in built.Character.Features)
+            {
+                combatant.Features.Add(feature);
             }
 
             return combatant;

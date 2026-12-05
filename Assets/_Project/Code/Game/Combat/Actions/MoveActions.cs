@@ -1,4 +1,5 @@
 using System;
+using Crpg.Game.Combat.Reactions;
 using Crpg.Game.Movement;
 
 namespace Crpg.Game.Combat.Actions
@@ -9,6 +10,9 @@ namespace Crpg.Game.Combat.Actions
     /// </summary>
     public sealed class StrideAction : ICombatAction
     {
+        /// <summary>Rogue feat: a Stride of half your Speed or less doesn't trigger reactions.</summary>
+        public const string MobilityFeatId = "feat.mobility";
+
         public string Id => "action.stride";
 
         public string Name => "Stride";
@@ -63,6 +67,14 @@ namespace Crpg.Game.Combat.Actions
             var to = target.Point.Value;
             var feet = PathFeet(encounter, actor, to);
             var strides = Cost(encounter, actor, target);
+            var quiet = actor.Feats.Contains(MobilityFeatId) && feet <= actor.Creature.Speed / 2f + CombatGeometry.ToleranceFeet;
+            if (!quiet && encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Move, actor)).ActorStopped)
+            {
+                var stopped = $"{actor.Name} is cut down before getting away.";
+                encounter.Log.Add(stopped);
+                return new ActionOutcome(stopped);
+            }
+
             actor.Position = to;
             actor.TakingCover = false;
             var summary = $"{actor.Name} strides {Math.Round(feet)} ft ({strides} action{(strides == 1 ? string.Empty : "s")}).";

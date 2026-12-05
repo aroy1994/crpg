@@ -538,6 +538,11 @@ namespace Crpg.Unity.Combat
 
         private void OnEnded(EncounterState state)
         {
+            foreach (var view in combatants.Where(v => v.Side == CombatSide.Party && v.Combatant != null))
+            {
+                MemberOf(view)?.LeaveFight(view.Combatant);
+            }
+
             HidePreviews();
             FlushFloatingText();
             RefreshVisuals();
@@ -617,6 +622,7 @@ namespace Crpg.Unity.Combat
                     continue;
                 }
 
+                member.JoinFight(view.Combatant);
                 var figure = view.GetComponent<Crpg.Unity.Movement.PartyMember>();
                 if (figure != null)
                 {

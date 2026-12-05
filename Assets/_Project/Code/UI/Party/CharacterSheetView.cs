@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Combat.Reactions;
 using Crpg.Game.Party;
 using Crpg.Rules.Progression;
 using Crpg.Rules.Statistics;
@@ -144,11 +145,52 @@ namespace Crpg.UI.Party
             _content.Add(view.Root);
         }
 
+        /// <summary>
+        /// Reactions fire on their own when their trigger happens (no mid-action prompts); these switches let the player
+        /// keep one from firing, e.g. hold Reactive Strike so a fighter isn't baited. They work in combat too.
+        /// </summary>
+        private void Reactions(PartyMember member, VisualElement parent)
+        {
+            var reactions = CombatReactions.For(member.Built.Feats, member.Character.Features).ToList();
+            if (reactions.Count == 0)
+            {
+                return;
+            }
+
+            parent.Add(UiKit.Section("Reactions (used automatically when on)"));
+            foreach (var reaction in reactions)
+            {
+                var toggle = new Toggle(reaction.Name) { value = !member.DisabledReactions.Contains(reaction.Id) };
+                toggle.AddToClassList("feat-line");
+                toggle.RegisterValueChangedCallback(e =>
+                {
+                    if (e.newValue)
+                    {
+                        member.DisabledReactions.Remove(reaction.Id);
+                    }
+                    else
+                    {
+                        member.DisabledReactions.Add(reaction.Id);
+                    }
+                });
+                parent.Add(toggle);
+            }
+
+            var shield = member.Inventory.Equipment.OffHand;
+            if (shield?.Item is ShieldData data && reactions.Contains(CombatReactions.ShieldBlock))
+            {
+                var hp = data.HitPoints - shield.Damage;
+                var state = hp <= 0 ? " · destroyed" : hp <= data.BreakThreshold ? " · broken (no AC bonus)" : string.Empty;
+                parent.Add(UiKit.Label($"{data.Name}: Hardness {data.Hardness}, {hp}/{data.HitPoints} HP, breaks at {data.BreakThreshold}{state}", "muted"));
+            }
+        }
+
         private void Feats(PartyMember member)
         {
             var scroll = new ScrollView();
             scroll.AddToClassList("sheet-full");
             var feats = member.Built.Feats.Select(id => _registry.TryGet<FeatData>(id, out var f) ? f : null).Where(f => f != null).ToList();
+            Reactions(member, scroll);
             foreach (var group in feats.GroupBy(f => f.FeatType).OrderBy(g => g.Key))
             {
                 scroll.Add(UiKit.Section($"{group.Key} feats"));

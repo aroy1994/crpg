@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Reactions;
 using Crpg.Rules.Actions;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Dice;
@@ -72,6 +73,48 @@ namespace Crpg.Game.Combat
         public IEnumerable<Combatant> FoesOf(Combatant combatant) => Combatants.Where(combatant.IsFoeOf);
 
         public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.Side == combatant.Side);
+
+        /// <summary>
+        /// Lets every combatant with a matching reaction answer a trigger (one reaction each per round, skipping ones
+        /// the player switched off), in initiative order. Stops once the triggering creature is out of the fight.
+        /// </summary>
+        public ReactionTrigger RaiseReactions(ReactionTrigger trigger)
+        {
+            if (!IsActive)
+            {
+                return trigger;
+            }
+
+            var reactors = _order.Count > 0 ? _order : Combatants;
+            foreach (var reactor in reactors.Where(c => c.CanFight).ToList())
+            {
+                foreach (var reaction in CombatReactions.For(reactor).Where(r => r.Kinds.Contains(trigger.Kind)))
+                {
+                    if (reactor.Creature.Turn.ReactionsRemaining == 0 || !reactor.CanFight)
+                    {
+                        break;
+                    }
+
+                    if (reactor.DisabledReactions.Contains(reaction.Id) || !reaction.CanReact(this, reactor, trigger))
+                    {
+                        continue;
+                    }
+
+                    if (reactor.Creature.TryUse(ActionCost.Reaction))
+                    {
+                        reaction.React(this, reactor, trigger);
+                    }
+                }
+
+                if (trigger.ActorStopped)
+                {
+                    break;
+                }
+            }
+
+            CheckForEnd();
+            return trigger;
+        }
 
         /// <summary>Everyone rolls Perception for initiative; the first creature's turn begins.</summary>
         public void Start(string reason)
