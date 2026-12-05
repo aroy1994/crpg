@@ -1,0 +1,31 @@
+{
+  "id": "feat.break-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Break Curse",
+  "description": "Over 8 hours of prayer or occult rites, you work to loosen a curse on the target. Roll a counteract check against the curse with Occultism or Religion, using half your level (rounded up) as the rank. Legendary proficiency in the skill used cuts the time to 10 minutes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.exploration",
+    "trait.general",
+    "trait.healing",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.occultism",
+          "rank": "master"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "master"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

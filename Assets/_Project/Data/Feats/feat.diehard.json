@@ -1,0 +1,13 @@
+{
+  "id": "feat.diehard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diehard",
+  "description": "You're harder to finish off. The dying condition kills you at dying 5, not dying 4.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

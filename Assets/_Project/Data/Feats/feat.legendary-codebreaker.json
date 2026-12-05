@@ -1,0 +1,20 @@
+{
+  "id": "feat.legendary-codebreaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Codebreaker",
+  "description": "You can Decipher Writing with Society while reading at an ordinary pace. If you take the full time such a task normally requires, a success counts as a critical success. If you critically succeed at the ordinary pace, you understand the text almost exactly as written.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

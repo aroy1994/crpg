@@ -1,0 +1,20 @@
+{
+  "id": "feat.oddity-identification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oddity Identification",
+  "description": "When you notice a magical effect or watch a spell being cast, you instantly know whether it affects minds (mental trait), interferes with luck (fortune or misfortune trait), or uncovers secrets (detection, prediction, revelation, or scrying traits). The GM may place similar effects in these groups too. When you Identify Magic or Recall Knowledge about such effects, you can use Occultism with no penalty and gain a +2 circumstance bonus.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.occultism",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

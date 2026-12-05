@@ -1,0 +1,20 @@
+{
+  "id": "feat.communal-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Communal Crafting",
+  "description": "Other PCs can assist while you Craft an item, following your lead. Each helper rolls a check using a skill they're trained in that fits the item, either Crafting or another one the GM allows (Religion for a divine item, Warfare Lore for a weapon). Your roll alone decides if the item is made. Helper rolls reduce raw material costs using Earn Income values for their skill rank and their level minus 1. Helpers must stay with you for the whole activity, forgoing other downtime, or their contribution is lost, and the GM can cap the number of helpers. You may also help when someone else crafts and agrees.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

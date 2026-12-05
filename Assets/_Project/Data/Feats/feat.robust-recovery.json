@@ -1,0 +1,20 @@
+{
+  "id": "feat.robust-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Robust Recovery",
+  "description": "When you Treat a Disease or Treat a Poison, whether on someone else or having it done to you, the circumstance bonus granted on a success becomes +4. Also, if the patient's saving throw result is a success, it becomes a critical success.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

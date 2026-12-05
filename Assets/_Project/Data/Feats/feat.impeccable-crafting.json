@@ -1,0 +1,23 @@
+{
+  "id": "feat.impeccable-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impeccable Crafting",
+  "description": "For items of your Specialty Crafting type, any Crafting roll that would be a plain success turns into a critical success.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "master"
+    },
+    {
+      "feat": "feat.specialty-crafting"
+    }
+  ],
+  "needsEngineSupport": true
+}

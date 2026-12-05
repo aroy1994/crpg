@@ -1,0 +1,20 @@
+{
+  "id": "feat.titan-wrestler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Titan Wrestler",
+  "description": "Your Disarm, Grapple, Reposition, Shove and Trip attempts can target creatures up to two sizes bigger than you. At legendary Athletics the limit is three sizes bigger.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

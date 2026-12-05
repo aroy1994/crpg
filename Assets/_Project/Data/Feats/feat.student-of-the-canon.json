@@ -3,9 +3,18 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Student of the Canon",
-  "description": "You know the saints' teachings well. A critical failure to Recall Knowledge about religion becomes a failure, and for your own faith's tenets a failure becomes a success and a success a critical success.",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "Your Religion checks to Decipher Writing on religious matters, or to Recall Knowledge on the teachings of faiths, never end in a critical failure; such a result is a failure instead. For the teachings of your own faith, a failure improves to a success and a success improves to a critical success.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Religion" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.religion",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
 }

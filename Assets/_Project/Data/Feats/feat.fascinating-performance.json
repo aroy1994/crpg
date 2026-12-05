@@ -1,0 +1,20 @@
+{
+  "id": "feat.fascinating-performance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fascinating Performance",
+  "description": "When you Perform, pick one observer before rolling and compare your result to that creature's Will DC. On a success it is fascinated by you for 1 round, then immune for 1 hour. If it is in a situation needing immediate attention, like combat, you need a critical success and Perform gains the incapacitation trait. Experts can target up to four observers, masters up to 10, and legendary performers any number at once.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.performance",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

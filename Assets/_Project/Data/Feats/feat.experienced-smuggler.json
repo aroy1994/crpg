@@ -1,0 +1,20 @@
+{
+  "id": "feat.experienced-smuggler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Experienced Smuggler",
+  "description": "When the GM rolls your Stealth check against a passive observer for a small item you've hidden, the die result counts as 10 if you rolled lower. If you're a master in Stealth, the minimum is 15, and if you're legendary, you automatically succeed at hiding a small item from passive observers. None of this helps against a creature actively searching you with a Perception check.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

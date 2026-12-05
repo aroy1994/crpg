@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-squeeze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Squeeze",
+  "description": "When you Squeeze through a tight space, you move 5 feet per round, or 10 feet per round on a critical success. If you are legendary in Acrobatics, you Squeeze at your full Speed.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.forager",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forager",
+  "description": "When you Subsist with Survival, any result worse than a success becomes a success. A success supports you and four others at a subsistence level, and a critical success supports twice as many others. You may instead support half that number in comfort. The number of others you can feed on a success rises to eight as an expert, 16 as a master and 32 if legendary.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.prescient-consumable",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prescient Consumable",
+  "description": "When you use Prescient Planner, you can pull a consumable item from your pack instead of a piece of adventuring gear. It must still be common, of a level no higher than half yours, and light enough that carrying it wouldn't have encumbered you.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 7,
+  "featType": "general",
+  "prerequisites": [
+    {
+      "feat": "feat.prescient-planner"
+    }
+  ],
+  "needsEngineSupport": true
+}

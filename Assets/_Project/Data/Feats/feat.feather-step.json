@@ -1,0 +1,19 @@
+{
+  "id": "feat.feather-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Feather Step",
+  "description": "You can Step into difficult terrain.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "prerequisites": [
+    {
+      "attribute": "dexterity",
+      "minimum": 2
+    }
+  ],
+  "needsEngineSupport": true
+}

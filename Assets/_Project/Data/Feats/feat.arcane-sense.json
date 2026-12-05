@@ -1,0 +1,20 @@
+{
+  "id": "feat.arcane-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Sense",
+  "description": "You can cast detect magic as an arcane innate spell at will, at 1st rank. Once you are a master in Arcana it is heightened to 3rd rank, and once you are legendary it is heightened to 4th rank.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.arcana",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

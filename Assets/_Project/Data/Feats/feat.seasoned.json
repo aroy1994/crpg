@@ -1,0 +1,19 @@
+{
+  "id": "feat.seasoned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seasoned",
+  "description": "Your checks to Craft food and drink get a circumstance bonus of +1. Elixirs count if you have Alchemical Crafting, and potions count if you have Magical Crafting. The bonus becomes +2 once you are a master in any skill that qualified you for this feat.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "Trained in Alcohol Lore, Trained in Cooking Lore, or Trained in Crafting"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.skill-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skill Training",
+  "description": "You become trained in a skill of your choice. You can take this feat multiple times, picking a new skill each time.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "attribute": "intelligence",
+      "minimum": 1
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
+}

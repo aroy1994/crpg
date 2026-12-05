@@ -1,0 +1,20 @@
+{
+  "id": "feat.cat-fall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cat Fall",
+  "description": "Falls count as shorter for you. The reduction is 10 feet when you're trained in Acrobatics, 25 feet when expert, and 50 feet when master. At legendary, you always land upright and take no falling damage at any height.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

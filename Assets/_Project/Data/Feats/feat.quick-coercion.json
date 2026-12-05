@@ -3,9 +3,18 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Quick Coercion",
-  "description": "You lean on people fast. You can Coerce someone after only 1 round of talk instead of a minute, though you still can't coerce in the middle of combat.",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "One round of talking is enough for you to Coerce a creature, rather than a full minute. Combat still rules it out, and so does having no conversation with the target.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Intimidation" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
 }

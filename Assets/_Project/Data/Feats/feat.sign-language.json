@@ -1,0 +1,20 @@
+{
+  "id": "feat.sign-language",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sign Language",
+  "description": "You learn the sign languages that correspond to the languages you know, so you can sign and understand signing. Complex ideas usually need both hands, and signing is visual rather than spoken. It is hard to follow during combat because it demands attention, unlike simple gestures such as pointing at a target, and it is hard to use where visibility is poor, much as speech is in a noisy place.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

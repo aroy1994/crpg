@@ -1,0 +1,23 @@
+{
+  "id": "feat.legendary-linguist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Linguist",
+  "description": "You can always communicate with a creature that has a language, even one you don't know, by inventing a simple pidgin on the spot built from basic terms and ideas. You first need to know what medium it uses, such as speech or sign.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.multilingual"
+    }
+  ],
+  "needsEngineSupport": true
+}

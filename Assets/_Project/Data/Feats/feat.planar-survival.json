@@ -1,0 +1,20 @@
+{
+  "id": "feat.planar-survival",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Planar Survival",
+  "description": "You can Subsist with Survival on other planes, even ones lacking the resources or natural phenomena you would normally need. For example, you can forage without penalty where nothing there could normally feed you. A success on your Subsist check also stops damage from the plane's general conditions for you and anyone you support. It does not stop damage from smaller hazards.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

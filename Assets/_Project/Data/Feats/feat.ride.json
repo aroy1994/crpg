@@ -1,0 +1,13 @@
+{
+  "id": "feat.ride",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ride",
+  "description": "When you Command a mount to move (for example, to Stride), it simply obeys with no check. Your mount takes its turn when you take yours, like a minion. If you get onto an animal during an encounter, it loses its next turn, then acts on your turns from there.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

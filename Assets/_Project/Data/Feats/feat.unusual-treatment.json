@@ -1,0 +1,20 @@
+{
+  "id": "feat.unusual-treatment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unusual Treatment",
+  "description": "When you pass the DC 20 check for Treat Wounds, you may also take 1 off the value of a single condition on the patient, chosen from clumsy, enfeebled or stupefied. If you treat several creatures at once, only one gets this. Nobody can gain it more than once a day. A condition caused by an affliction is reduced only while the affliction stays at its current stage; the affliction is not cured. Masters in Medicine can also lower drained, if they pass a DC 30 check. Legendary Medicine lowers the chosen condition by 2 rather than 1.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

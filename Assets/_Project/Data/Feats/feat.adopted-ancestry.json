@@ -1,0 +1,13 @@
+{
+  "id": "feat.adopted-ancestry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adopted Ancestry",
+  "description": "You have been raised within, or fully accepted into, the culture of another ancestry. Choose a common ancestry or one you otherwise have access to. Besides your own ancestry's feats, you may take feats from the chosen ancestry, provided they don't depend on a physical trait you lack. The GM decides what counts.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

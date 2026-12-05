@@ -1,0 +1,19 @@
+{
+  "id": "feat.dubious-knowledge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dubious Knowledge",
+  "description": "On a plain failure (not a critical failure) of any Recall Knowledge check, you receive the right answer together with a wrong one, and nothing tells you which is which. It might show up as realizing a thing matters without knowing if it's good or bad.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "trained in a skill with the Recall Knowledge action"
+    }
+  ],
+  "needsEngineSupport": true
+}

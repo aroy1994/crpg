@@ -1,0 +1,20 @@
+{
+  "id": "feat.impressive-performance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impressive Performance",
+  "description": "You can use Performance in place of Diplomacy when you Make an Impression. After performing for an audience for at least 10 minutes, you can Make an Impression on up to 10 audience members who watched the whole show, with no penalty for targeting several people. A 1-hour performance raises the limit to 20 targets, and a 2-hour performance raises it to 50.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.performance",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

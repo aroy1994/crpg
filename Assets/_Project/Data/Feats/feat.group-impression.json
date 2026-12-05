@@ -1,0 +1,20 @@
+{
+  "id": "feat.group-impression",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Group Impression",
+  "description": "One Diplomacy result when you Make an Impression can be compared against the Will DCs of up to 10 creatures you spoke with, at no penalty. That cap is 20 for experts, 50 for masters and 100 for legendary characters.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.diplomacy",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

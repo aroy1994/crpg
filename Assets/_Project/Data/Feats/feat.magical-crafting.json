@@ -1,0 +1,20 @@
+{
+  "id": "feat.magical-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Crafting",
+  "description": "You are able to Craft magic items, although some have further requirements given in their rules. Taking this feat also grants you formulas for four common magic items, each 2nd level or lower.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

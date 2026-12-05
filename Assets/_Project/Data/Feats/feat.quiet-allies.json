@@ -1,0 +1,20 @@
+{
+  "id": "feat.quiet-allies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quiet Allies",
+  "description": "Whenever you travel stealthily with a group, you and any allies following your lead (Follow the Expert) while Avoiding Notice make just one Stealth roll between you, using whichever modifier is lowest. Initiative rolls are excluded.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

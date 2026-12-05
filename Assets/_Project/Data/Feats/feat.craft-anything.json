@@ -1,0 +1,20 @@
+{
+  "id": "feat.craft-anything",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Craft Anything",
+  "description": "You can get around nearly every restriction on what you may craft. You still need the matching Crafting skill feat (for instance Magical Crafting for magic items) and must meet the item's level and proficiency demands, but other prerequisites, such as a particular ancestry or providing spells, are waived. Requirements that raise the cost must still be paid, including spell castings that carry a price. Artifacts and similar items with exclusive crafting methods can't be bypassed. The GM rules on what you can ignore.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

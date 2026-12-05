@@ -1,0 +1,19 @@
+{
+  "id": "feat.legendary-professional",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Professional",
+  "description": "Your renown in your field has spread widely; with Warfare Lore, for example, you might be known as a great general. It works like Legendary Performer, except it boosts the level of jobs available when you Earn Income with Lore.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "Legendary in Lore"
+    }
+  ],
+  "needsEngineSupport": true
+}

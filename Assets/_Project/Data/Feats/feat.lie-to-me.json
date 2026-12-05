@@ -1,0 +1,20 @@
+{
+  "id": "feat.lie-to-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lie to Me",
+  "description": "Deception lets you lay verbal snares for people lying to you. While conversing with someone who tries to Lie to you, their success is judged against your Deception DC whenever that beats your Perception DC. Without a back-and-forth dialogue, such as a lie told during a lengthy speech, this does not apply.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

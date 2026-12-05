@@ -1,0 +1,22 @@
+{
+  "id": "feat.advanced-first-aid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced First Aid",
+  "description": "When you Administer First Aid with Medicine, you may choose to ease fear or nausea instead of stabilizing someone or stopping bleeding. A success lowers an ally's frightened or sickened value by 2, and a critical success removes the condition completely. You can affect only one of the two conditions per use. The DC is normally the DC of whatever caused the condition.",
+  "traits": [
+    "trait.general",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

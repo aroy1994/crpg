@@ -1,0 +1,21 @@
+{
+  "id": "feat.inventor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventor",
+  "description": "You can spend downtime inventing a common formula you don't yet know. It follows the Craft activity: pay half the formula's Price up front and attempt a Crafting check. On a success, you either pay the remaining cost to finish, or keep working longer to bring the Price down. The time goes into research and design instead of building an item. When you finish, the new formula is added to your formula book. Your GM may let you invent uncommon or rare formulas, usually at a higher DC. Inventing alchemical formulas requires the Alchemical Crafting feat, and magical ones require Magical Crafting.",
+  "traits": [
+    "trait.downtime",
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

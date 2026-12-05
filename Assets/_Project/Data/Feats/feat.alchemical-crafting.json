@@ -1,0 +1,20 @@
+{
+  "id": "feat.alchemical-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Crafting",
+  "description": "You can use the Craft activity to make alchemical items. Taking this feat adds four common 1st-level alchemical item formulas of your choice to your formula book.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

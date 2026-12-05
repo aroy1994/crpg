@@ -1,0 +1,20 @@
+{
+  "id": "feat.legendary-survivalist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Survivalist",
+  "description": "You can live indefinitely without food or water. You also suffer no damage from severe, extreme, or incredible cold or heat.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

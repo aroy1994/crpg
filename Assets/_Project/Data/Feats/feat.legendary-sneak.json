@@ -1,0 +1,23 @@
+{
+  "id": "feat.legendary-sneak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Sneak",
+  "description": "You count as sneaking at all times unless you choose otherwise, so Hide and Sneak work for you with no cover or concealment. Whenever you adopt any exploration tactic besides Avoiding Notice, you get Avoiding Notice's benefits as well, unless you opt out.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.swift-sneak"
+    }
+  ],
+  "needsEngineSupport": true
+}

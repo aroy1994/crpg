@@ -3,9 +3,18 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Survey Wildlife",
-  "description": "After 10 minutes studying an area, you can attempt a Survival check to learn what creatures live nearby. On a success you can Recall Knowledge about them with Survival at a -2 penalty (no penalty if you're a master in Survival).",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "Spend 10 minutes examining your surroundings, reading nests, droppings and marks on plants, to work out which creatures live nearby. Roll Survival against a DC the GM sets by how obvious the signs are. If you succeed, you may Recall Knowledge about those creatures from the signs alone, at a -2 penalty. Masters in Survival take no penalty.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Survival" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
 }

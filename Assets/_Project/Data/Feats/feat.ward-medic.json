@@ -1,0 +1,20 @@
+{
+  "id": "feat.ward-medic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ward Medic",
+  "description": "Treat Disease and Treat Wounds can each affect two targets at once. Masters in Medicine can affect four, and legendary ones eight.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

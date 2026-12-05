@@ -1,0 +1,39 @@
+{
+  "id": "feat.recognize-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recognize Spell",
+  "description": "If you are trained in the skill for the spell's tradition and the spell is common and of 2nd rank or lower, you identify it automatically. You still roll in case you critically succeed, but cannot get worse than a success. The top rank you identify automatically is 4 at expert, 6 at master and 10 at legendary. The GM rolls the secret check with Arcana, Nature, Occultism or Religion to match the tradition; without training in it, your best possible result is a failure. Critical success: you identify it, and gain a circumstance bonus of +1 on your save or AC against it. Success: you identify it. Failure: you do not. Critical failure: you wrongly take it for some other spell, chosen by the GM.",
+  "traits": [
+    "trait.general",
+    "trait.secret",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "actions": "reaction",
+  "trigger": "Something within your sight casts a spell you have neither prepared nor in your repertoire, whether a creature, a trap or a similar object. You must know it is happening.",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "trained"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

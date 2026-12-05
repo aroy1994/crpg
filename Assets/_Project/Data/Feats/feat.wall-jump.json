@@ -1,0 +1,20 @@
+{
+  "id": "feat.wall-jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall Jump",
+  "description": "When a jump (High Jump, Long Jump or Leap) ends beside a wall, you do not fall provided your following action is another jump. The carried momentum makes High Jump or Long Jump cost a single action, without the Stride that usually comes with it. This works once per turn, except at legendary Athletics, where you can repeat it for as many back-to-back jumps as you can fit in the turn.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

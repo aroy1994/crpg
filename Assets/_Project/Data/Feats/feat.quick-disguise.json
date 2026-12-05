@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-disguise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Disguise",
+  "description": "Your disguises come together in a tenth of the normal time, usually 1 minute. As a master in Deception, building a complete disguise and Impersonating takes a 3-action activity. As a legendary, it takes just 1 action.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

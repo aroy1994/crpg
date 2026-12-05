@@ -3,9 +3,18 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Pickpocket",
-  "description": "You can Steal or Palm an Object that's closely guarded, like something in a pocket, without the usual penalty. With master Thievery you can steal from a creature in combat with two actions.",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "Stealing or Palming an Object from a well-protected spot, like a pocket, no longer carries the -5 penalty. Items that are glaringly obvious or slow to remove, such as worn shoes or armor or anything actively wielded, remain off limits. As a master in Thievery, you may also try Stealing from a target that is fighting or alert, but then Steal takes 2 actions and you take a -5 penalty.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Thievery" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.thievery",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
 }

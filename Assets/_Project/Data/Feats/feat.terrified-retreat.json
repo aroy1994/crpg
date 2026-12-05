@@ -1,0 +1,20 @@
+{
+  "id": "feat.terrified-retreat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrified Retreat",
+  "description": "When you critically succeed at Demoralize against a target whose level is lower than yours, the target also flees for 1 round.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

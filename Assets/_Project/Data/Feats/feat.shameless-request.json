@@ -1,0 +1,20 @@
+{
+  "id": "feat.shameless-request",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shameless Request",
+  "description": "When you Make a Request, the DC increases for outrageous requests are reduced by 2, and a critical failure on the roll counts as a failure instead. This means a Request can never lower the target's attitude toward you, although they eventually grow tired of your requests while still remaining positively disposed.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.diplomacy",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.swift-sneak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Sneak",
+  "description": "You can Sneak up to your full Speed. If you have a burrow, climb, fly or swim Speed, you can use Swift Sneak while moving with that movement type instead of Striding.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

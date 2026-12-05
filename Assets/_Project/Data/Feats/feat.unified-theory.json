@@ -1,0 +1,20 @@
+{
+  "id": "feat.unified-theory",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unified Theory",
+  "description": "Any skill action or skill feat that asks for Nature, Occultism or Religion (depending on the tradition) can be done with Arcana instead. Penalties or raised DCs that normally apply when Arcana is used on other traditions, such as for Identify Magic, no longer affect you.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.arcana",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

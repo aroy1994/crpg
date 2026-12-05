@@ -1,0 +1,13 @@
+{
+  "id": "feat.ancestral-paragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Paragon",
+  "description": "You tap deeper into your heritage and gain one extra 1st-level ancestry feat.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 3,
+  "featType": "general",
+  "needsEngineSupport": true
+}

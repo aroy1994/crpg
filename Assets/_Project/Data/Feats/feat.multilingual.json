@@ -1,0 +1,21 @@
+{
+  "id": "feat.multilingual",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Multilingual",
+  "description": "Pick two new languages to learn from the common ones, the uncommon ones, or any other language available to you. Reaching master in Society earns one extra language, and reaching legendary earns another. This feat can be taken repeatedly, each time teaching you more languages.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
+}

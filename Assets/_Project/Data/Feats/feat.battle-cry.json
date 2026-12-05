@@ -1,0 +1,20 @@
+{
+  "id": "feat.battle-cry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle Cry",
+  "description": "Rolling initiative lets you bellow a war cry, which Demoralizes one foe you can see at no action cost. Legendary Intimidation adds a reaction: whenever one of your attack rolls is a critical success, you can Demoralize your foe.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

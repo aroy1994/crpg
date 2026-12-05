@@ -1,0 +1,20 @@
+{
+  "id": "feat.monster-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monster Crafting",
+  "description": "You can use monster remains to help Craft items, rolling Survival instead of Crafting for the activity. Valuable parts of the monster can count toward the item's raw material cost, and the GM decides what is valuable if the creature's entry doesn't say. If you spend extra days working to lower the Price, use the monster's level in place of your own. Some items require particular creatures as part of their Craft requirements.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

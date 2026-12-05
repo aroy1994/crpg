@@ -1,0 +1,13 @@
+{
+  "id": "feat.canny-acumen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Canny Acumen",
+  "description": "Select one of Fortitude, Reflex, Will or Perception. You become an expert in it, and a master once you hit 17th level.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

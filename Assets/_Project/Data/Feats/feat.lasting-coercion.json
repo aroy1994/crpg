@@ -1,0 +1,20 @@
+{
+  "id": "feat.lasting-coercion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lasting Coercion",
+  "description": "A creature you successfully Coerce can be made to comply for up to a week, with the GM setting the actual length. If you are legendary in Intimidation, the cap is a month.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

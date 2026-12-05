@@ -1,0 +1,19 @@
+{
+  "id": "feat.incredible-investiture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Investiture",
+  "description": "You can have more magic items invested at once. Your cap on invested items rises from 10 to 12.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 11,
+  "featType": "general",
+  "prerequisites": [
+    {
+      "attribute": "charisma",
+      "minimum": 3
+    }
+  ],
+  "needsEngineSupport": true
+}

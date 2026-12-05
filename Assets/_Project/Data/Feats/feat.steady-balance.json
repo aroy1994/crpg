@@ -1,0 +1,20 @@
+{
+  "id": "feat.steady-balance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steady Balance",
+  "description": "A success on the Balance action counts as a critical success for you. Narrow surfaces and uneven ground do not leave you off-guard while you Balance.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

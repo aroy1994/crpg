@@ -1,0 +1,13 @@
+{
+  "id": "feat.incredible-initiative",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Initiative",
+  "description": "You gain a +2 circumstance bonus to your initiative rolls.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

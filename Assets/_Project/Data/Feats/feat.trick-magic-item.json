@@ -1,0 +1,38 @@
+{
+  "id": "feat.trick-magic-item",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trick Magic Item",
+  "description": "You study a magic item you could not normally use and try to fool it into working briefly. You must know what activating it does. Roll the skill that matches the item's tradition (or any tradition listing the spell, if casting a spell from it): that means Arcana (arcane), Nature (primal), Occultism (occult) or Religion (divine), and a magical item with no tradition accepts whichever of those four you like. The GM sets the DC from the item's level, adjusted as fits. Should the item need a spell attack modifier or spell DC while you lack proficiency in that, use your level as the proficiency bonus along with your best of Intelligence, Wisdom or Charisma. A master in the matching skill uses the trained bonus instead; a legendary one uses the expert bonus. Success: for the remainder of this turn, you may pay the actions to activate the item just like someone able to use it. Failure: you cannot use or trick it again this turn, but may try on later turns. Critical failure: you cannot use it or retry until your next daily preparations.",
+  "traits": [
+    "trait.general",
+    "trait.manipulate",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "trained"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

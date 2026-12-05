@@ -1,0 +1,19 @@
+{
+  "id": "feat.fleet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fleet",
+  "description": "Your Speed goes up by 5 feet.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "effects": [
+    {
+      "type": "speed",
+      "value": 5
+    }
+  ],
+  "needsEngineSupport": false
+}

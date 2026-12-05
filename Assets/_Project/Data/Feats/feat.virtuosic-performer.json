@@ -1,0 +1,20 @@
+{
+  "id": "feat.virtuosic-performer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Virtuosic Performer",
+  "description": "Choose one performance specialty: acting, comedy, dance, keyboards, oratory, percussion, singing, strings or winds. You gain a +1 circumstance bonus to Performance checks of that type, or +2 if you are a master in Performance. The GM decides when it is unclear whether a specialty applies.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.performance",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-repair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Repair",
+  "description": "When you use the Repair activity, it is no longer an exploration activity and takes only 1 minute instead of 10. At master proficiency in Crafting it takes 3 actions, and at legendary it takes 1 action.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

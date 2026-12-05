@@ -1,0 +1,36 @@
+{
+  "id": "feat.quick-identification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Identification",
+  "description": "Identify Magic takes you 1 minute in place of 10 when you work out what an item, lingering effect, or place does. At master it is a 3-action activity, and at legendary it takes 1 action.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "trained"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "trained"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

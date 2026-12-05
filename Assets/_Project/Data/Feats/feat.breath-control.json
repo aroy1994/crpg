@@ -1,0 +1,13 @@
+{
+  "id": "feat.breath-control",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breath Control",
+  "description": "You can hold your breath 25 times longer than normal before suffocating, and thin or foul air bothers you less. Saving throws against inhaled threats, like inhaled poisons, get a +1 circumstance bonus, and a success on one becomes a critical success.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

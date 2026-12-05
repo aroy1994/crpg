@@ -1,0 +1,14 @@
+{
+  "id": "feat.prescient-planner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prescient Planner",
+  "description": "You plan for every contingency. Take 1 minute to unload your backpack and carefully produce an item you never said you bought, as though you had anticipated needing it and purchased it when last you could. It has to be adventuring gear, so no weapons, armor, alchemical items, magic items, or other treasure. It must be common, no higher in level than half yours, and light enough that carrying it wouldn't have left you encumbered.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 3,
+  "featType": "general",
+  "requirements": "You haven't used this ability since you last had the chance to buy goods.",
+  "needsEngineSupport": true
+}

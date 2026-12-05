@@ -1,0 +1,19 @@
+{
+  "id": "feat.expeditious-search",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expeditious Search",
+  "description": "Searching a given area takes you half the normal time. When exploring, this doubles the Speed you can travel while still having Searched ahead of you, up to half your Speed. Legendary Perception makes you four times as quick instead.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 7,
+  "featType": "general",
+  "prerequisites": [
+    {
+      "proficiency": "perception",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

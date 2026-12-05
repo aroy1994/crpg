@@ -3,10 +3,13 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Shield Block",
-  "description": "You bring your raised shield into the path of a blow. Reduce the damage by the shield's Hardness; you and the shield each take whatever damage is left.",
-  "traits": [ "trait.general" ],
+  "description": "Your shield absorbs damage equal to its Hardness, up to the amount of the incoming hit. You and the shield each take whatever damage is left over, which could break or destroy the shield.",
+  "traits": [
+    "trait.general"
+  ],
   "level": 1,
   "featType": "general",
   "actions": "reaction",
-  "trigger": "While your shield is raised, you would take physical damage from an attack."
+  "trigger": "You have a shield raised and an attack would deal physical damage (bludgeoning, piercing or slashing) to you.",
+  "needsEngineSupport": true
 }

@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Jump",
+  "description": "High Jump and Long Jump cost you 1 action instead of 2. When you do this, you skip the initial Stride, and you don't fail for not Striding 10 feet.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

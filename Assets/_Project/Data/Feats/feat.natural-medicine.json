@@ -1,0 +1,20 @@
+{
+  "id": "feat.natural-medicine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Natural Medicine",
+  "description": "You can use Nature in place of Medicine to Treat Wounds, and higher Nature proficiency lets you attempt harder checks. It doesn't stand in for Medicine in any other use or for feat prerequisites. In the wilderness, where fresh ingredients may be easier to find, the GM may give you a +2 circumstance bonus to a Nature check to Treat Wounds.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

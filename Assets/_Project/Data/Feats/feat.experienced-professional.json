@@ -1,0 +1,19 @@
+{
+  "id": "feat.experienced-professional",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Experienced Professional",
+  "description": "When you use Lore to Earn Income, a critical failure counts as a plain failure. If you're an expert in Lore, a failed check earns you double the usual income, unless it began as a critical failure.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "Trained in Lore"
+    }
+  ],
+  "needsEngineSupport": true
+}

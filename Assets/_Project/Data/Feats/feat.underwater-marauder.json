@@ -1,0 +1,20 @@
+{
+  "id": "feat.underwater-marauder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Underwater Marauder",
+  "description": "Fighting in water does not leave you off-guard, and bludgeoning or slashing melee weapons suffer none of the normal water penalties in your hands.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

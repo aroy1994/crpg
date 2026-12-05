@@ -1,0 +1,24 @@
+{
+  "id": "feat.intimidating-prowess",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Intimidating Prowess",
+  "description": "When you Coerce or Demoralize in a situation where you can threaten the target with your physical presence, you get a +1 circumstance bonus to the Intimidation check and ignore the penalty for lacking a shared language. If you are a master in Intimidation and have a Strength modifier of +5 or more, the bonus is +2 instead.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "attribute": "strength",
+      "minimum": 3
+    },
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.streetwise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Streetwise",
+  "description": "You can use your Society modifier in place of Diplomacy when you Gather Information. In any settlement you visit regularly, you can also Recall Knowledge with Society to learn the sort of things Gather Information would turn up, without spending the time. The DC is usually much higher. If you fail to recall it, you can still try Gather Information the normal way afterward.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

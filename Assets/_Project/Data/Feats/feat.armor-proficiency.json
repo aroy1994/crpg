@@ -1,0 +1,14 @@
+{
+  "id": "feat.armor-proficiency",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Proficiency",
+  "description": "You gain training in the next armor category you lack, going in order from light to medium to heavy. For example, if you're already trained in light armor, you become trained in medium. At 13th level or higher, you also become an expert in that category. You can take this feat again to move on to the next category.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true,
+  "repeatable": true
+}

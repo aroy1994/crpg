@@ -1,0 +1,22 @@
+{
+  "id": "feat.train-animal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Train Animal",
+  "description": "You spend time teaching an animal an action: either a basic action it already knows (typically those under Command an Animal) or a new basic one. The GM sets the DC and training time, usually a week or more. Tricks requiring critical thinking are usually impossible. At expert, master or legendary Nature, the GM may allow more unusual creatures. Success: the animal learns it. If it already knew the action, you can Command the Animal to do it without a Nature check; a new action is added to its Command options, though you still must roll. Failure: it does not learn the trick.",
+  "traits": [
+    "trait.downtime",
+    "trait.general",
+    "trait.manipulate",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

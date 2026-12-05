@@ -1,0 +1,20 @@
+{
+  "id": "feat.foil-senses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foil Senses",
+  "description": "Whenever you Avoid Notice, Hide or Sneak, you are treated as already taking precautions against creatures' special senses.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

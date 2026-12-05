@@ -1,0 +1,21 @@
+{
+  "id": "feat.bonded-animal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bonded Animal",
+  "description": "Over 7 days of downtime, spend time with a friendly or helpful ordinary animal (not a companion or other special creature), then roll Nature against its Will DC. If you succeed, it is bonded to you until you bond with another animal or seriously mistreat it. A level -1 bonded animal gains the minion trait. Your minion's maximum level is 3 with master Nature and 11 with legendary. A bonded animal can't coexist with an animal companion, but pets and familiars are allowed.",
+  "traits": [
+    "trait.downtime",
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.nature",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

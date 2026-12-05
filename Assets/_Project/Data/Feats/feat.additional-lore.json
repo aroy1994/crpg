@@ -1,0 +1,15 @@
+{
+  "id": "feat.additional-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Additional Lore",
+  "description": "Pick a Lore subcategory you haven't covered and become trained in it. When you reach levels 3, 7 and 15, you get an extra skill increase that can go only into that Lore. Each time you take this feat, you must pick a new subcategory, which gets its own bonus increases at those levels.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "needsEngineSupport": true,
+  "repeatable": true
+}

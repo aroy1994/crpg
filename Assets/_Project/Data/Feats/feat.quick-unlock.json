@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-unlock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Unlock",
+  "description": "Picking a lock costs you only 1 action instead of 2.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.thievery",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

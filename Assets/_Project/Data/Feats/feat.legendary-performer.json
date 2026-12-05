@@ -1,0 +1,23 @@
+{
+  "id": "feat.legendary-performer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Performer",
+  "description": "News of your talent has travelled far. Creatures with any Society skill have usually heard of you and start one attitude step better toward you than normal, though your reputation shapes this; a feared tyrant might inspire fear instead of warmth. When you Earn Income with Performance, you draw audiences of higher level than your location would offer, typically up to your own level or two levels above the usual, whichever is higher.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.performance",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.virtuosic-performer"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "feat.magical-shorthand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Shorthand",
+  "description": "Learning a spell is quick for you. A successful attempt to Learn a Spell takes 10 minutes whatever the spell's rank, and a success becomes a critical success. After a failure, you can retry once a week has passed or you have gained a level, whichever comes first. You can also spend downtime learning and inscribing spells. This works like Earn Income using the skill tied to the tradition, but instead of coin you pick a spell you could learn and get a discount on its cost. If your earnings equal or exceed the cost, you learn it for free.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "expert"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "expert"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "expert"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "expert"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

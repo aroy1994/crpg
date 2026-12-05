@@ -1,0 +1,20 @@
+{
+  "id": "feat.continual-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Continual Recovery",
+  "description": "After you Treat Wounds, the patient is immune to further Treat Wounds from you for only 10 minutes, not 1 hour. Treatment from other people is unchanged.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

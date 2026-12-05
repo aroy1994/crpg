@@ -1,0 +1,21 @@
+{
+  "id": "feat.legendary-negotiation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Negotiation",
+  "description": "You take a swift, bold run at talking down a hostile foe. Make an Impression on it, then Request that it stop what it's doing and negotiate. Your Diplomacy check takes a -5 penalty, and the DC is normally the creature's Will DC, though the GM can adjust it to fit the situation. Some creatures can't stop no matter what they want, and even those who agree to talk may be unconvinced and go back to fighting.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "proficiency": "skill.diplomacy",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

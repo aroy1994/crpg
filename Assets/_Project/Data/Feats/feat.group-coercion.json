@@ -1,0 +1,20 @@
+{
+  "id": "feat.group-coercion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Group Coercion",
+  "description": "Your Coerce attempts can target as many as five creatures, comparing one Intimidation result against each of their Will DCs. Each may end up with a different degree of success. Experts can target 10, masters 25 and legendary characters 50.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

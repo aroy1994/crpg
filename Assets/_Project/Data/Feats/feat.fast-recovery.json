@@ -1,0 +1,19 @@
+{
+  "id": "feat.fast-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fast Recovery",
+  "description": "You recover from ailments faster. Resting restores double the Hit Points. Succeeding on a Fortitude save versus an ongoing disease or poison lowers its stage by 2 (1 if virulent), and a critical success lowers it by 3 (2 if virulent). Resting for a night reduces your drained value by 2 instead of 1.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "prerequisites": [
+    {
+      "attribute": "constitution",
+      "minimum": 2
+    }
+  ],
+  "needsEngineSupport": true
+}

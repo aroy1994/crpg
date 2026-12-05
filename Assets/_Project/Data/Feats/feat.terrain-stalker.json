@@ -1,0 +1,21 @@
+{
+  "id": "feat.terrain-stalker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrain Stalker",
+  "description": "Pick one kind of difficult terrain: rubble, snow or underbrush. While no non-ally has detected you in that terrain, you can Sneak without rolling Stealth if your movement is at most 5 feet and never brings you within 10 feet of an enemy. In exploration, you also automatically get within 15 feet of other creatures when Avoiding Notice, unless they are actively Searching or on guard. Taking the feat again lets you pick another terrain.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
+}

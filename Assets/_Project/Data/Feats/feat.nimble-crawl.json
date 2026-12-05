@@ -1,0 +1,20 @@
+{
+  "id": "feat.nimble-crawl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Crawl",
+  "description": "When you Crawl, you can move up to half your Speed instead of 5 feet. If you are a master in Acrobatics you can Crawl your full Speed, and if you are legendary you are not off-guard while prone.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

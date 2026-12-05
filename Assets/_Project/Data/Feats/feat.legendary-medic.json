@@ -1,0 +1,20 @@
+{
+  "id": "feat.legendary-medic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Medic",
+  "description": "Each target can only benefit once daily. Treat a target for 1 hour and roll Medicine to cure a disease or lift blinded, deafened, doomed, or drained. Set the DC by the disease, or by whichever spell or effect caused the condition. When that source is an artifact, higher than 20th level, or comparably potent, add 10 to the DC.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

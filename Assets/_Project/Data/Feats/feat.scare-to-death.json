@@ -1,0 +1,24 @@
+{
+  "id": "feat.scare-to-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scare to Death",
+  "description": "Target a living creature within 30 feet that you sense or observe and that can sense or observe you, and roll Intimidation against its Will DC. If it cannot hear you or does not understand your language, you take a -4 circumstance penalty. Afterward the target is immune to this for 1 minute. On a critical success, the target rolls a Fortitude save versus your Intimidation DC: a critical failure kills it (a death effect); any other result makes it frightened 2 and fleeing for 1 round. On a success it is frightened 2. On a failure it is frightened 1. On a critical failure it is unaffected.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.general",
+    "trait.incapacitation",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

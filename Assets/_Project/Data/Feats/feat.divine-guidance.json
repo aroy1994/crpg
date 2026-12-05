@@ -1,0 +1,20 @@
+{
+  "id": "feat.divine-guidance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Guidance",
+  "description": "Spend 10 minutes Deciphering Writing in the sacred texts of your saint or philosophy while dwelling on a problem you face, then attempt a Religion check against a DC set by the GM. On a success, you find a passage, parable or saying that helps you make progress or see the problem differently.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.religion",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

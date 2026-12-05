@@ -1,0 +1,20 @@
+{
+  "id": "feat.specialty-crafting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Specialty Crafting",
+  "description": "Choose one crafting specialty: alchemy (requires Alchemical Crafting), artistry (fine art and jewelry), blacksmithing (durable metal goods, including metal armor), bookmaking (books and paper), glassmaking (glassware and windows), leatherworking (leather goods and armor), pottery (ceramics), shipbuilding (ships and boats), stonemasonry (stone goods and structures), tailoring (clothing), weaving (textiles, baskets and rugs), or woodworking (wooden goods and structures). When you Craft items of that type, you get a circumstance bonus of +1 on the check, or +2 if you are a master in Crafting. The GM rules on unclear cases and may grant only part of the bonus when an item needs several trades, such as half for woodworking on a morningstar.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.read-lips",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Lips",
+  "description": "You can read the lips of nearby people you can see clearly, as long as they speak a language you know. During leisure time this happens automatically. In an encounter, or for a harder feat of lipreading, you must concentrate on the lip movements: you are fascinated and off-guard each round you do so, and you need a successful Society check (DC set by the GM) to understand the speaker.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

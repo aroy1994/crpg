@@ -1,0 +1,19 @@
+{
+  "id": "feat.toughness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Toughness",
+  "description": "Your maximum Hit Points increase by your level. The DC of your recovery checks is also reduced by 1.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "effects": [
+    {
+      "type": "hitPoints",
+      "perLevel": 1
+    }
+  ],
+  "needsEngineSupport": true
+}

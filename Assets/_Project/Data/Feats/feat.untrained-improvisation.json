@@ -1,0 +1,13 @@
+{
+  "id": "feat.untrained-improvisation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Untrained Improvisation",
+  "description": "For untrained skill checks, your proficiency bonus equals your level minus 2, rising to level minus 1 at 5th level and full level at 7th. Skill actions that require training remain unavailable.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 3,
+  "featType": "general",
+  "needsEngineSupport": true
+}

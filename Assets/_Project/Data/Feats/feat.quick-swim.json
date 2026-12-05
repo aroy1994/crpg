@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-swim",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Swim",
+  "description": "Each Swim action carries you further: a success adds 5 feet and a critical success adds 10 feet, with your Speed as the ceiling. At legendary Athletics, you get a swim Speed matching your land Speed.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

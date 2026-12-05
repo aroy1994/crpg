@@ -1,0 +1,19 @@
+{
+  "id": "feat.unmistakable-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unmistakable Lore",
+  "description": "When you Recall Knowledge with any Lore skill you are trained in, a critical failure becomes a failure. For any Lore you are a master in, a critical success also gives you extra information or context beyond the usual.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "Expert in Lore"
+    }
+  ],
+  "needsEngineSupport": true
+}

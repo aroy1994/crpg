@@ -3,9 +3,19 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Terrain Expertise",
-  "description": "You know one kind of ground well (such as underground, forest or mountains). You gain a +1 circumstance bonus to Survival checks there.",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "Choose one terrain when you take this feat, among underground, swamp, sky, plains, mountain, forest, desert, arctic and aquatic. Your Survival checks there get a circumstance bonus of +1. Taking the feat again lets you pick another terrain.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Survival" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
 }

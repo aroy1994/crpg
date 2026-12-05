@@ -1,0 +1,20 @@
+{
+  "id": "feat.experienced-tracker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Experienced Tracker",
+  "description": "You can Track at your full Speed by taking a -5 penalty on the Survival check; masters of Survival skip the penalty. At legendary, you stop needing a fresh Survival roll every hour of tracking, though you must still roll when the trail changes significantly.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.survival",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

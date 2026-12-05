@@ -1,0 +1,20 @@
+{
+  "id": "feat.lengthy-diversion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lengthy Diversion",
+  "description": "When you get a critical success on Create a Diversion, you stay hidden after your turn ends. The GM decides how long based on the diversion and circumstances, but it lasts at least 1 more round.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

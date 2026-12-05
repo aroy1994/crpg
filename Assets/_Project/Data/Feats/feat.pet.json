@@ -1,0 +1,13 @@
+{
+  "id": "feat.pet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pet",
+  "description": "You gain a Tiny animal companion of your choosing, like a cat, a bird, or a rodent. It is a minion, so when you use Command an Animal on it, it gets 2 actions during your turn, in place of that action's normal effects, and no Nature check is needed. Its only attack actions are Escape and Force Open. Its level matches yours; its saves and AC equal yours before any circumstance or status modifiers. For Perception, Acrobatics, and Stealth it uses 3 + your level, and for other skills only your level. It has no attribute modifiers of its own and never gets item bonuses. It has 5 Hit Points per level, low-light vision, and a 25-foot Speed. You may make it aquatic instead: it breathes water, has the aquatic trait, lacks a land Speed, and swims at 25 feet. When you gain it, choose two pet abilities. If the animal naturally has one of them (an owl flies, for instance), you must choose that one, and it can't be an animal with more natural abilities than the allowed two. The GM might also allow some familiar abilities. Amphibious: breathes air and water, with land and swim Speeds both equal to its best Speed. Burrower: burrow Speed 5 feet, for digging Tiny holes. Climber: climb Speed 25 feet. Darkvision. Echolocation: hearing acts as a precise sense out to 20 feet. Fast Movement: raise one of its Speeds from 25 to 40 feet. Flier: fly Speed 25 feet. Manual Dexterity: up to two limbs can do manipulate actions like hands. Scent: imprecise sense out to 30 feet. Tough: max HP increases by 2 per level. Spend 1 week of downtime to swap pets or gain a new one, releasing the old. Should you afterward acquire a familiar or another companion relying on this feat, you may retrain this feat immediately.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true
+}

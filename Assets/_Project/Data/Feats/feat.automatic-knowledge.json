@@ -1,0 +1,23 @@
+{
+  "id": "feat.automatic-knowledge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Automatic Knowledge",
+  "description": "Choose a skill that you're an expert in, that offers Recall Knowledge, and for which you have Assurance. Once per round you can Recall Knowledge with that skill as a free action, but you must use Assurance for the check. If you take this again for other skills, you can use any of your chosen skills but still only once per round in total.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "text": "expert in a skill with the Recall Knowledge action"
+    },
+    {
+      "text": "Assurance in that skill"
+    }
+  ],
+  "needsEngineSupport": true,
+  "repeatable": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.bizarre-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bizarre Magic",
+  "description": "Your magic has an odd, unpredictable quality, even if you can't cast occult spells. Creatures need a DC 5 higher to Recognize Spells you cast, and the DC to Identify Magic you use rises by 5 as well.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.occultism",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -3,9 +3,18 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Courtly Graces",
-  "description": "You were raised among nobles, and people assume you're one of them unless you show otherwise. You can use Society to Make an Impression on nobles, and to Impersonate a noble with a +1 circumstance bonus.",
-  "traits": [ "trait.general", "trait.skill" ],
+  "description": "You have the bearing and etiquette of the nobility. Unless you act otherwise on purpose, people take you for a noble or someone close to one, such as a prominent servant. Society can be used to Make an Impression on a noble, and to Impersonate a type of noble or a specific one. If you use the standard skills for those tasks, you instead get a +1 circumstance bonus.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
   "level": 1,
   "featType": "skill",
-  "prerequisites": [ "trained in Society" ]
+  "prerequisites": [
+    {
+      "proficiency": "skill.society",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
 }

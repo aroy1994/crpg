@@ -1,0 +1,14 @@
+{
+  "id": "feat.weapon-proficiency",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Proficiency",
+  "description": "You gain training with every martial weapon. If you already had that, you instead gain training with one advanced weapon you choose. From 11th level on, you are also an expert with these weapons. You may take this feat again, each time gaining training with another advanced weapon.",
+  "traits": [
+    "trait.general"
+  ],
+  "level": 1,
+  "featType": "general",
+  "needsEngineSupport": true,
+  "repeatable": true
+}

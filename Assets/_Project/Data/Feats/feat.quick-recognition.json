@@ -1,0 +1,39 @@
+{
+  "id": "feat.quick-recognition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Recognition",
+  "description": "You may Recognize a Spell as a free action, once each round, using any skill in which you are a master.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "master"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "master"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "master"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "master"
+        }
+      ]
+    },
+    {
+      "feat": "feat.recognize-spell"
+    }
+  ],
+  "needsEngineSupport": true
+}

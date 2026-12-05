@@ -1,0 +1,20 @@
+{
+  "id": "feat.wary-disarmament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wary Disarmament",
+  "description": "If you set off a device or trap during your attempt to disarm it, you get a circumstance bonus of +2 to AC or saves against it. Only effects from your botched attempt count; later ones, such as follow-up attacks of a complex trap, do not.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.thievery",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "feat.battle-medicine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle Medicine",
+  "description": "Mid-fight, attempt a Medicine check at the Treat Wounds DCs and heal the matching amount of HP. The wounded condition stays. Like Treat Wounds, it allows higher DCs if your proficiency rank is high enough. Afterward the target can't receive your Battle Medicine for 1 day; Treat Wounds is unaffected by this.",
+  "traits": [
+    "trait.general",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "actions": "1",
+  "requirements": "You are holding or wearing a healer's toolkit.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

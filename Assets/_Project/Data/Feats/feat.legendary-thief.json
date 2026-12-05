@@ -1,0 +1,23 @@
+{
+  "id": "feat.legendary-thief",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Thief",
+  "description": "You can try to Steal an item that is being actively wielded, or one that is very obvious or slow to take off, such as worn shoes or armor. You must work slowly and carefully, for at least 1 minute, and much longer for items that take a long time to remove, like armor. You also need some way to stay hidden the whole time, such as darkness or a busy crowd. Even if you succeed, onlookers will quickly notice the loss of a very prominent item, like a suit of full plate.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.thievery",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.pickpocket"
+    }
+  ],
+  "needsEngineSupport": true
+}

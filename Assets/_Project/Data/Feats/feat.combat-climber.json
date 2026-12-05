@@ -1,0 +1,20 @@
+{
+  "id": "feat.combat-climber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combat Climber",
+  "description": "You stay balanced while climbing. You aren't off-guard when you Climb, and you can Climb with one hand occupied, though you still need one free hand and both legs to do it.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.kip-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kip Up",
+  "description": "You spring to your feet as a free action, and this movement does not provoke reactions.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "actions": "free",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

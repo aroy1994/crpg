@@ -1,0 +1,20 @@
+{
+  "id": "feat.charming-liar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charming Liar",
+  "description": "A critical success with Lie also moves the target one step up in attitude, as though you'd won them over with Diplomacy. It happens once per conversation, and if the same result critically succeeds on several creatures, you choose one to affect. The lie must be meant to convey seemingly important information, puff up your standing, or curry favor; petty or irrelevant lies don't count.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

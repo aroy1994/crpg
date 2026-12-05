@@ -1,0 +1,20 @@
+{
+  "id": "feat.quick-climb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Climb",
+  "description": "Climbing gets you further: 5 extra feet on a success and 10 extra on a critical success, never beyond your Speed. At legendary Athletics, you gain a climb Speed matching your Speed.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 7,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.glad-hand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glad-Hand",
+  "description": "Meeting a person in a relaxed or social setting lets you roll Diplomacy to Make an Impression immediately, skipping the usual minute of talking. If it fails, you may chat for 1 minute and roll again after, rather than keeping the failure or critical failure.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 2,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.diplomacy",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

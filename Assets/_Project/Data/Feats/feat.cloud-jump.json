@@ -1,0 +1,20 @@
+{
+  "id": "feat.cloud-jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloud Jump",
+  "description": "Your Long Jump distance is tripled when you succeed, so an Athletics result of 30 carries you 90 feet. A successful High Jump uses the Long Jump distance and limit, but without tripling. You can also jump farther than your Speed by spending extra actions on a Long Jump or High Jump, and each extra action adds your Speed to the distance limit.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 15,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

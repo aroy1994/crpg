@@ -1,0 +1,20 @@
+{
+  "id": "feat.hefty-hauler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hefty Hauler",
+  "description": "You can haul more than your build suggests. Both your maximum Bulk limit and your encumbered Bulk limit go up by 2.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}
