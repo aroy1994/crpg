@@ -160,6 +160,115 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("M3-3");
         }
 
+        /// <summary>M4-1: Vance aims Breathe Fire; the cone shows on the ground and the enemies in it are tinted.</summary>
+        [UnityTest]
+        public IEnumerator M4_1_AimingAnAreaSpell()
+        {
+            var combat = (CombatController)null;
+            yield return VanceTurnNearEnemies(c => combat = c);
+            var vance = combat.ActiveCombatant;
+            var cast = Crpg.Game.Combat.Spells.CastSpellAction.For(vance).First(a => a.Spell.Id == "spell.breathe-fire" && a.Option.Usable);
+            combat.ChooseAction(cast);
+            var foe = combat.Encounter.FoesOf(vance).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(vance, f)).First();
+            var aim = combat.ViewOf(foe).transform.position;
+            for (var i = 0; i < 40; i++)
+            {
+                PointMouseAt(combat.ViewCamera.WorldToScreenPoint(aim));
+                yield return null;
+            }
+
+            yield return CaptureWithUi("M4-1");
+        }
+
+        /// <summary>M4-2: the Spells panel in combat, Vance's prepared spells, cantrips and slots.</summary>
+        [UnityTest]
+        public IEnumerator M4_2_SpellListInCombat()
+        {
+            var combat = (CombatController)null;
+            yield return VanceTurnNearEnemies(c => combat = c);
+            var hud = Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>();
+            hud.SpellListOpen = true;
+            var vanceView = combat.ViewOf(combat.ActiveCombatant);
+            for (var i = 0; i < 30; i++)
+            {
+                // Rest the mouse on the first spell row so its details show beside the panel.
+                PointMouseAt(new Vector2((Screen.width - 760f) / 2f + 120f, 300f));
+                yield return null;
+            }
+
+            Assert.IsNotNull(vanceView);
+            yield return CaptureWithUi("M4-2");
+        }
+
+        /// <summary>M4-3: the Prepare Spells screen for Vance, with his spellbook alongside.</summary>
+        [UnityTest]
+        public IEnumerator M4_3_PrepareSpells()
+        {
+            yield return LoadPlaySceneWith("build.hero");
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var vance = screens.Party.Members.First(m => m.Build.Id == "build.vance");
+            screens.Select(screens.Party.Members.ToList().IndexOf(vance));
+            screens.OpenPrepareSpells(vance);
+            yield return new WaitForSeconds(0.8f);
+            yield return CaptureWithUi("M4-3");
+        }
+
+        /// <summary>Starts the test fight with passive enemies and plays party turns until it's Vance's, close to the enemies.</summary>
+        private static IEnumerator VanceTurnNearEnemies(System.Action<CombatController> found)
+        {
+            yield return LoadPlaySceneWith("build.hero");
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            found(combat);
+            combat.Brain = new PassiveBrain();
+            combat.AiStepDelay = 0.05f;
+            combat.StartCombat("screenshot");
+            var start = Time.realtimeSinceStartup;
+            while (combat.InCombat && Time.realtimeSinceStartup - start < 90f)
+            {
+                yield return WaitUntil(() => combat.IsPlayerTurn, 30f);
+                var actor = combat.ActiveCombatant;
+                if (combat.ViewOf(actor)?.ContentId != "build.vance")
+                {
+                    combat.EndPlayerTurn();
+                    yield return null;
+                    continue;
+                }
+
+                var foe = combat.Encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+                if (CombatGeometry.Distance(actor, foe) <= 13f && actor.Creature.Turn.ActionsRemaining == 3)
+                {
+                    yield return new WaitForSeconds(0.4f);
+                    yield break;
+                }
+
+                if (actor.Creature.Turn.ActionsRemaining < 3)
+                {
+                    combat.EndPlayerTurn();
+                    continue;
+                }
+
+                // Stride toward the enemy, then end the turn so the next Vance turn starts close with 3 actions.
+                var terrain = combat.Encounter.Terrain;
+                var path = terrain.PathLengthFeet(actor.Position, foe.Position);
+                combat.TryPerform(CombatActions.Stride, ActionTarget.At(terrain.PointAlongPath(actor.Position, foe.Position, Mathf.Min(actor.Creature.Speed, path - 10f))), out _);
+                yield return WaitUntil(() => !combat.IsBusy, 10f);
+                if (combat.IsPlayerTurn)
+                {
+                    combat.EndPlayerTurn();
+                }
+            }
+        }
+
+        /// <summary>Moves the Input System mouse (what the combat controller reads) to a screen point.</summary>
+        private static void PointMouseAt(Vector2 screen)
+        {
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (mouse != null)
+            {
+                UnityEngine.InputSystem.LowLevel.InputState.Change(mouse.position, screen);
+            }
+        }
+
         private static IEnumerator LoadPlaySceneWith(string buildId)
         {
 #if UNITY_EDITOR

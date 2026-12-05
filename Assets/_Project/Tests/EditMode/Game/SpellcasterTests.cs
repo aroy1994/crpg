@@ -218,5 +218,31 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsFalse(fighter.Focus.HasPool);
             CollectionAssert.IsEmpty(fighter.CastOptions());
         }
+
+        /// <summary>M4 test content: every caster the player can start with or meet can cast something useful in a fight.</summary>
+        [TestCase("build.quickstart-cleric", "spell.divine-lance", "spell.heal")]
+        [TestCase("build.quickstart-sorcerer", "spell.divine-lance", "spell.heal")]
+        [TestCase("build.vance", "spell.telekinetic-projectile", "spell.breathe-fire")]
+        public void QuickStartCasters_HaveWorkingCombatSpells(string buildId, string cantripId, string slotSpellId)
+        {
+            var caster = Caster(buildId);
+            var options = caster.CastOptions().ToList();
+            var cantrip = options.FirstOrDefault(o => o.Spell.Id == cantripId && o.Kind == SpellSourceKind.Cantrip);
+            Assert.IsNotNull(cantrip, cantripId);
+            Assert.IsNotNull(cantrip.Spell.Effect, "the cantrip runs in combat");
+            var slotted = options.FirstOrDefault(o => o.Spell.Id == slotSpellId && o.Kind != SpellSourceKind.Cantrip && o.Usable);
+            Assert.IsNotNull(slotted, slotSpellId);
+            Assert.IsNotNull(slotted.Spell.Effect);
+            Assert.IsTrue(options.Where(o => o.Kind != SpellSourceKind.Focus).All(o => o.Spell != null));
+        }
+
+        [Test]
+        public void QuickStartCleric_HasAWorkingDomainFocusSpell()
+        {
+            var caster = Caster("build.quickstart-cleric");
+            var focus = caster.CastOptions().Single(o => o.Kind == SpellSourceKind.Focus);
+            Assert.AreEqual("spell.protectors-sacrifice", focus.Spell.Id);
+            Assert.IsTrue(focus.Usable);
+        }
     }
 }

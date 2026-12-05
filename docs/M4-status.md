@@ -12,6 +12,22 @@ Scope (M4 spec): every cantrip and rank 1–2 spell on the arcane, divine, occul
 
 How the engine places things: a creature is inside an area when its centre is (there's no grid); cones are 90°; lines are 5 feet wide. Spells that take several targets hit the chosen creature plus the nearest others on the same side within range. Heightened effects follow the data but were only checked for ranks a level 1–3 party can reach.
 
+## Engine simplifications (M4)
+
+- **Areas:** a creature counts as inside an area when its centre is (there's no grid). Cones are 90° wide and lines are 5 feet wide. Walls and other "other" areas can't be placed yet. Scatter Scree's two cubes act on one target.
+- **Several targets:** the chosen creature, plus the nearest valid others within range. Force Barrage sends all its missiles at one target.
+- **Sleep:** the rank 4 heightened version isn't modelled.
+- **Fear:** fleeing on a critical failure isn't modelled.
+- **Spout:** off-guard on a critical failure ends at the start of the caster's next turn, not the end.
+- **Spider Sting:** the poison stages after the first aren't modelled.
+- **Divine font:** a cleric whose saint grants "either" font can prepare both heal and harm.
+- **Wizard:** curriculum cantrips don't need to be in the spellbook. Drain Bonded Item isn't an action yet. Learning spells from scrolls comes later.
+- **Sorcerer:** blood magic effects aren't in yet.
+- **Staves:** they only need to be carried, not held. A spontaneous caster can't spend 1 charge plus a slot. The Staff of Healing's +1 bonus to heal isn't in.
+- **Wands:** overcharging isn't in.
+- **Merchants:** they can't sell a scroll or wand that holds a chosen spell yet. Use build or loot data (`item.1st-rank-scroll@spell.heal`).
+- **Quick-start cleric:** their domain spell (Protector's Sacrifice) is a reaction and isn't modelled, so they can't cast their focus spell in combat yet.
+
 ## Fully modelled
 - Daze (`spell.daze`), cantrip
 - Divine Lance (`spell.divine-lance`), cantrip

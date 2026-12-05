@@ -65,6 +65,13 @@ namespace Crpg.UI.Combat
             controller.CombatStarted -= OnCombatStarted;
         }
 
+        /// <summary>The Spells panel above the action bar (the Spells button toggles it).</summary>
+        public bool SpellListOpen
+        {
+            get => _spellsOpen;
+            set => _spellsOpen = value;
+        }
+
         private void OnFloatingText(FloatingText text, Vector3 at) => _floating.Add((text, at, Time.time));
 
         private void OnCombatStarted()

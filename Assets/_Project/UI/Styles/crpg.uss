@@ -500,6 +500,27 @@
     border-color: rgb(110, 92, 64);
 }
 
+/* Dropdowns (Prepare Spells): dark box, light text, like the text fields. */
+.unity-base-popup-field__input,
+.unity-popup-field__input {
+    background-color: rgb(30, 26, 22);
+    color: rgb(232, 220, 196);
+    border-color: rgb(110, 92, 64);
+}
+
+.unity-base-popup-field__text,
+.unity-popup-field__text {
+    color: rgb(232, 220, 196);
+}
+
+.unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: rgb(232, 196, 120);
+}
+
+.spell-slot {
+    margin-bottom: 6px;
+}
+
 /* ---- Party screens (play scene) ---- */
 
 .toolbar {
