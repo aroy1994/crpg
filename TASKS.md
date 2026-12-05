@@ -190,7 +190,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-3v Fact-check existing data against the Archives of Nethys
+## [x] 4-3v Fact-check existing data against the Archives of Nethys
 
 **Rule:** see "Rules accuracy" in CLAUDE.md.
 
@@ -201,7 +201,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** everything is checked or listed as unconfirmed, fixes are committed and pushed, and the Result line lists what changed.
 
-**Result:**
+**Result:** Checked against AoN Remaster pages (class pages for Fighter, Rogue, Cleric, Sorcerer, Wizard; doctrines, rackets, bloodlines, schools, theses; the 4 ancestries and their heritages, aiuvarin, dromaar; conditions; backgrounds, skill feats, items, heal and GM Core creature tables via the AoN search API). **Fixed:** class DC trained for Cleric, Sorcerer, Wizard; Warpriest master favored weapon at 19 and Deadly Simplicity noted; sorcerer repertoire now equals slots (3/4 per rank, bloodline spell included); Draconic bloodline tradition and second skill set by the dragon (tradition null, 4 skill options); names Battle Hardened (fighter 9, ID `feature.fighter.juggernaut` kept) and Rogue Resilience (ID `feature.rogue.great-fortitude` kept); Power Attack is Vicious Swing in the Remaster (name changed, ID `feat.power-attack` kept); Sorcerous Potency is a status bonus; Fighter Weapon Mastery crit specialization; Ruffian sneak attack; Unified Magical Theory, Experimental Spellshaping, Staff Nexus, Improved Familiar Attunement text; heritage effects for ancient-blooded, death warden, rock, strong-blooded, whisper, woodland, hillock, jinxed (it is a Jinx action, uncommon), nomadic, wildwood; Assurance has the fortune trait (new `trait.fortune`); Bargain Hunter, Courtly Graces, Survey Wildlife text; stupefied, unconscious, sickened text; cutthroat HP 18 to 19 and Fort/Ref 6/9 to 7/10 (moderate HP, high Reflex per GM Core level-1 tables). **Confirmed unchanged:** all class progressions and feat/boost/skill-increase levels, divine font 4/5/6, prepared and spontaneous slot tables, class DC master at 19 for Fighter and Rogue, Mastermind is Player Core, ancestry HP/speed/boosts/flaws/vision, Human +1 language, background boost pairs, items, heal. **Not confirmed / owner to decide:** Observant Halfling is legacy only (kept, marked legacy in its text; delete?); sorcerer rank-10 repertoire count (set to 1); divine font rank at levels 19-20; GM Core level-1 saves table reads identical to Perception (+10 high, +7 moderate), worth a glance; no Monster Core level-1 human found to compare the cutthroat against. Setting Lores differ from AoN by design (Saints vs Scribing, Thornvale vs Tanning).
 
 ---
 

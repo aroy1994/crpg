@@ -39,27 +39,26 @@
         { "level": 19, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 4, 1 ] },
         { "level": 20, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 4, 1 ] }
     ],
-    "repertoire": [
-        { "level": 1, "cantrips": 5, "ranks": [ 2 ] },
-        { "level": 2, "cantrips": 5, "ranks": [ 3 ] },
-        { "level": 3, "cantrips": 5, "ranks": [ 3, 2 ] },
-        { "level": 4, "cantrips": 5, "ranks": [ 3, 3 ] },
-        { "level": 5, "cantrips": 5, "ranks": [ 3, 3, 2 ] },
-        { "level": 6, "cantrips": 5, "ranks": [ 3, 3, 3 ] },
-        { "level": 7, "cantrips": 5, "ranks": [ 3, 3, 3, 2 ] },
-        { "level": 8, "cantrips": 5, "ranks": [ 3, 3, 3, 3 ] },
-        { "level": 9, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 2 ] },
-        { "level": 10, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3 ] },
-        { "level": 11, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 2 ] },
-        { "level": 12, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3 ] },
-        { "level": 13, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 2 ] },
-        { "level": 14, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3 ] },
-        { "level": 15, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 2 ] },
-        { "level": 16, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3 ] },
-        { "level": 17, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 2 ] },
-        { "level": 18, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3 ] },
-        { "level": 19, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] },
-        { "level": 20, "cantrips": 5, "ranks": [ 3, 3, 3, 3, 3, 3, 3, 3, 3, 1 ] }
+    "repertoire": [        { "level": 1, "cantrips": 5, "ranks": [ 3 ] },
+        { "level": 2, "cantrips": 5, "ranks": [ 4 ] },
+        { "level": 3, "cantrips": 5, "ranks": [ 4, 3 ] },
+        { "level": 4, "cantrips": 5, "ranks": [ 4, 4 ] },
+        { "level": 5, "cantrips": 5, "ranks": [ 4, 4, 3 ] },
+        { "level": 6, "cantrips": 5, "ranks": [ 4, 4, 4 ] },
+        { "level": 7, "cantrips": 5, "ranks": [ 4, 4, 4, 3 ] },
+        { "level": 8, "cantrips": 5, "ranks": [ 4, 4, 4, 4 ] },
+        { "level": 9, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 3 ] },
+        { "level": 10, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4 ] },
+        { "level": 11, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 3 ] },
+        { "level": 12, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4 ] },
+        { "level": 13, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 3 ] },
+        { "level": 14, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4 ] },
+        { "level": 15, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 3 ] },
+        { "level": 16, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4 ] },
+        { "level": 17, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 3 ] },
+        { "level": 18, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 4 ] },
+        { "level": 19, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 4, 1 ] },
+        { "level": 20, "cantrips": 5, "ranks": [ 4, 4, 4, 4, 4, 4, 4, 4, 4, 1 ] }
     ]
   },
   "levels": [
@@ -73,7 +72,8 @@
         { "key": "weapon.unarmed", "rank": "trained" },
         { "key": "weapon.simple", "rank": "trained" },
         { "key": "armor.unarmored", "rank": "trained" },
-        { "key": "spellcasting", "rank": "trained" }
+        { "key": "spellcasting", "rank": "trained" },
+        { "key": "class-dc", "rank": "trained" }
       ],
       "features": [ "feature.sorcerer.bloodline", "feature.sorcerer.sorcerer-spellcasting", "feature.sorcerer.spell-repertoire", "feature.sorcerer.sorcerous-potency" ],
       "featSlots": [ "ancestry" ]

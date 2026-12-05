@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Strong-Blooded Dwarf",
-  "description": "Poison barely slows you. You gain poison resistance equal to half your level (at least 1), and each save against an ongoing poison reduces its stage by 2 on a success, or by 1 on a failure.",
+  "description": "Poison barely slows you. You gain poison resistance equal to half your level (at least 1). A successful save against a poison reduces its stage by 2 (by 1 if it's virulent), and a critical success by 3 (by 2 if virulent).",
   "traits": [],
   "ancestryId": "ancestry.dwarf"
 }

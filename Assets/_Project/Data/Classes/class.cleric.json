@@ -58,7 +58,8 @@
         { "key": "weapon.simple", "rank": "trained" },
         { "key": "weapon.deity-favored", "rank": "trained" },
         { "key": "armor.unarmored", "rank": "trained" },
-        { "key": "spellcasting", "rank": "trained" }
+        { "key": "spellcasting", "rank": "trained" },
+        { "key": "class-dc", "rank": "trained" }
       ],
       "features": [ "feature.cleric.deity", "feature.cleric.divine-spellcasting", "feature.cleric.divine-font", "feature.cleric.doctrine" ],
       "featSlots": [ "ancestry" ]

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Improved Familiar Attunement",
-  "description": "Your research is into the bond with a familiar. You gain a familiar with extra abilities that grow as you level, and it can help you prepare spells.",
+  "description": "Your research is into the bond with a familiar. You gain a familiar that gains extra abilities at 6th, 12th and 18th levels, and your arcane bond moves to it: you drain your familiar instead of a bonded item.",
   "classId": "class.wizard",
   "choice": "arcane-thesis"
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Ruffian",
-  "description": "You win fights by being harder and meaner than the other side. You can use Strength as your key attribute, you're trained in Intimidation and medium armor, and your sneak attack works with any simple weapon. Critical hits with simple weapons of d8 damage or less against off-guard foes apply their critical specialization effect.",
+  "description": "You win fights by being harder and meaner than the other side. You can use Strength as your key attribute, you're trained in Intimidation and medium armor, and your sneak attack works with a much wider range of weapons, within a limit on the weapon's damage die. Your medium armor rank rises with your light armor rank at 13th and 19th levels.",
   "classId": "class.rogue",
   "choice": "racket",
   "keyAttributeOption": "strength",

@@ -56,8 +56,8 @@ namespace Crpg.Tests.EditMode.Data
 
             Assert.AreEqual(1, cutthroat.Level);
             Assert.AreEqual(16, cutthroat.ArmorClass().Dc);
-            Assert.AreEqual(18, cutthroat.MaxHitPoints);
-            Assert.AreEqual(9, cutthroat.GetStatistic(StandardStatistics.Reflex).Modifier);
+            Assert.AreEqual(19, cutthroat.MaxHitPoints);
+            Assert.AreEqual(10, cutthroat.GetStatistic(StandardStatistics.Reflex).Modifier);
             Assert.AreEqual(7, cutthroat.GetStatistic(StandardStatistics.SkillId("stealth")).Modifier);
             Assert.AreEqual(9, cutthroat.AttackRoll(shortsword).Modifier);
             Assert.IsTrue(shortsword.IsAgile && shortsword.IsFinesse);

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Jinxed Halfling",
-  "description": "Ill luck slides off you, or lands on others. A success on a save against a curse or misfortune effect counts as a critical success.",
+  "description": "Bad luck follows you, and you can pass it on. Once a day, as two actions, you can jinx a creature you can see within 30 feet: it attempts a Will save against your class or spell DC and is clumsy 1 for a minute on a failure (clumsy 2 on a critical failure), or immune to your jinx for a day on a success. You can't take the Halfling Luck feat. (An uncommon heritage.)",
   "traits": [],
   "ancestryId": "ancestry.halfling"
 }

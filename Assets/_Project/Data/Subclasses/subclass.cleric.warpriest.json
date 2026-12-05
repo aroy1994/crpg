@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Warpriest",
-  "description": "You carry your saint's cause into battle. You're trained in light and medium armor, become an expert in Fortitude, and start with the Shield Block feat; if your saint's favored weapon is simple, its damage die is one step larger. Martial weapons come at 3rd level; expert weapons and their critical specialization effects at 7th; expert spellcasting at 11th; expert light and medium armor at 13th; master Fortitude at 15th; master spellcasting at 19th.",
+  "description": "You carry your saint's cause into battle. You're trained in light and medium armor, become an expert in Fortitude, and start with the Shield Block feat; if your saint's favored weapon is simple or unarmed, you also gain the Deadly Simplicity cleric feat (added with the cleric feats in 4-3d). Martial weapons come at 3rd level; expert weapons and your favored weapon's critical specialization effect at 7th; expert spellcasting at 11th; expert light and medium armor at 13th, alongside Divine Defense; master Fortitude (a success counts as a critical success) at 15th; master spellcasting and master favored weapon at 19th.",
   "classId": "class.cleric",
   "choice": "doctrine",
   "levels": [
@@ -13,6 +13,6 @@
     { "level": 11, "proficiencies": [ { "key": "spellcasting", "rank": "expert" } ] },
     { "level": 13, "proficiencies": [ { "key": "armor.light", "rank": "expert" }, { "key": "armor.medium", "rank": "expert" } ] },
     { "level": 15, "proficiencies": [ { "key": "fortitude", "rank": "master" } ] },
-    { "level": 19, "proficiencies": [ { "key": "spellcasting", "rank": "master" } ] }
+    { "level": 19, "proficiencies": [ { "key": "spellcasting", "rank": "master" }, { "key": "weapon.deity-favored", "rank": "master" } ] }
   ]
 }

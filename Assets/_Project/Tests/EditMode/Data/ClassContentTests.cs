@@ -107,7 +107,7 @@ namespace Crpg.Tests.EditMode.Data
 
             AssertRanks(hero,
                 ("fortitude", M), ("will", M), ("spellcasting", M),
-                ("weapon.martial", E), ("weapon.deity-favored", E), ("armor.light", E), ("armor.medium", E), ("armor.heavy", ProficiencyRank.Untrained));
+                ("weapon.martial", E), ("weapon.deity-favored", M), ("armor.light", E), ("armor.medium", E), ("armor.heavy", ProficiencyRank.Untrained));
         }
 
         [TestCase("class.sorcerer", "subclass.sorcerer.draconic")]
@@ -118,7 +118,7 @@ namespace Crpg.Tests.EditMode.Data
 
             AssertRanks(hero,
                 ("perception", E), ("fortitude", E), ("reflex", E), ("will", M),
-                ("spellcasting", L), ("weapon.simple", E), ("weapon.unarmed", E), ("armor.unarmored", E),
+                ("spellcasting", L), ("weapon.simple", E), ("weapon.unarmed", E), ("armor.unarmored", E), ("class-dc", T),
                 ("armor.light", ProficiencyRank.Untrained));
             AssertSlots(hero, 5, 10, 5, 10);
             Assert.AreEqual(16, hero.PendingAttributeBoosts);
@@ -138,7 +138,7 @@ namespace Crpg.Tests.EditMode.Data
             Assert.AreEqual(1, wizard.SlotsAt(19, 10));
             Assert.AreEqual(3, sorcerer.SlotsAt(1, 1));
             Assert.AreEqual(4, sorcerer.SlotsAt(20, 9));
-            Assert.AreEqual(2, sorcerer.Repertoire.Single(r => r.Level == 1).Ranks[0]);
+            Assert.AreEqual(3, sorcerer.Repertoire.Single(r => r.Level == 1).Ranks[0], "Repertoire grows with the slots: 2 chosen spells plus the bloodline spell.");
             Assert.IsNull(sorcerer.Tradition, "Bloodlines set the sorcerer's tradition.");
             Assert.AreEqual(4, cleric.ExtraSlots.First(e => e.Name == "divine font").Count);
         }
@@ -173,7 +173,10 @@ namespace Crpg.Tests.EditMode.Data
             }
 
             Assert.AreEqual(10, subclasses.Count(s => s.Choice == "bloodline"));
-            Assert.IsTrue(subclasses.Where(s => s.Choice == "bloodline").All(s => s.Tradition != null), "Every bloodline sets a tradition.");
+            var draconic = Registry.Get<SubclassData>("subclass.sorcerer.draconic");
+            Assert.IsNull(draconic.Tradition, "A draconic sorcerer's dragon sets the tradition.");
+            Assert.AreEqual(4, draconic.TrainedOneOf.Count);
+            Assert.IsTrue(subclasses.Where(s => s.Choice == "bloodline" && s != draconic).All(s => s.Tradition != null), "Every other bloodline sets a tradition.");
         }
 
         [Test]

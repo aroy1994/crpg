@@ -3,9 +3,9 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Draconic",
-  "description": "Dragon blood runs in your family, bringing scales in your temper if not on your skin, and magic of breath and might. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "Dragon blood runs in your family, bringing magic of breath and might. The kind of dragon you descend from sets your spell tradition (arcane, divine, occult or primal) and your second bloodline skill. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
   "classId": "class.sorcerer",
   "choice": "bloodline",
-  "tradition": "arcane",
-  "trainedSkills": [ "skill.arcana", "skill.intimidation" ]
+  "trainedSkills": [ "skill.intimidation" ],
+  "trainedOneOf": [ "skill.arcana", "skill.nature", "skill.occultism", "skill.religion" ]
 }

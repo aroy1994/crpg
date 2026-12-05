@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "sickened",
-  "description": "You feel queasy. You take a status penalty equal to the value to all your checks and DCs, and you can't willingly eat or drink anything (including potions). Spending an action trying to clear it lets you attempt a Fortitude save to reduce it.",
+  "description": "You feel queasy. You take a status penalty equal to the value to all your checks and DCs, and you can't willingly eat or drink anything (including potions). You can spend an action retching to attempt a Fortitude save: success reduces the value by 1, a critical success by 2.",
   "hasValue": true,
   "modifiers": [ { "type": "status", "perValue": -1 } ]
 }

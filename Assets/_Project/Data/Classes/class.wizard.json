@@ -56,7 +56,8 @@
         { "key": "weapon.unarmed", "rank": "trained" },
         { "key": "weapon.simple", "rank": "trained" },
         { "key": "armor.unarmored", "rank": "trained" },
-        { "key": "spellcasting", "rank": "trained" }
+        { "key": "spellcasting", "rank": "trained" },
+        { "key": "class-dc", "rank": "trained" }
       ],
       "features": [ "feature.wizard.arcane-bond", "feature.wizard.arcane-school", "feature.wizard.arcane-thesis", "feature.wizard.arcane-spellcasting", "feature.wizard.spellbook" ],
       "featSlots": [ "ancestry" ]
