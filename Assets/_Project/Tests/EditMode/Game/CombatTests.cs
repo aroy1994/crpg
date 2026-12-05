@@ -126,6 +126,10 @@ namespace Crpg.Tests.EditMode.Game
             var inTheWay = Party("build.hero", 0.5f, 15);
             Assert.AreEqual(CoverLevel.Lesser, CombatGeometry.CoverAgainst(archer, target, new[] { archer, target, inTheWay }, terrain), "a creature in the way");
 
+            var target2 = Party("build.hero", 0, 5);
+            var besideBoth = Party("build.wren-ashby", 2, 2.5f);
+            Assert.AreEqual(CoverLevel.None, CombatGeometry.CoverAgainst(archer, target2, new[] { archer, target2, besideBoth }, terrain), "nothing fits between adjacent creatures");
+
             terrain.LowObstacles.Add((new GroundPoint(-5, 25), new GroundPoint(5, 25)));
             Assert.AreEqual(CoverLevel.Standard, CombatGeometry.CoverAgainst(archer, target, everyone, terrain), "a low wall in the way");
 

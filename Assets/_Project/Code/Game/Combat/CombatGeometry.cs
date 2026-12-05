@@ -178,8 +178,11 @@ namespace Crpg.Game.Combat
                 return false;
             }
 
+            // A creature only stands "between" if it is about a full space from both ends of the line: on a grid it
+            // must occupy a square between them, and nothing fits between adjacent (even diagonal) creatures.
+            var length = (float)Math.Sqrt(lengthSquared);
             var t = (((point.X - a.X) * abx) + ((point.Z - a.Z) * abz)) / lengthSquared;
-            if (t <= 0f || t >= 1f)
+            if (t * length < SpaceFeet - ToleranceFeet || (1f - t) * length < SpaceFeet - ToleranceFeet)
             {
                 return false;
             }

@@ -1,0 +1,189 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Crpg.Game.Combat;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Ai;
+using Crpg.Rules.Dice;
+using Crpg.Unity.Combat;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Crpg.Tests.PlayMode
+{
+    /// <summary>
+    /// Captures the milestone screenshots (TASKS.md rule 5). Explicit: it only runs when named, and needs the editor
+    /// window (not -batchmode) so the Game view and HUD actually draw. Files go to docs/screenshots/.
+    /// </summary>
+    [Explicit("Run by name with the editor window open to refresh docs/screenshots.")]
+    public class MilestoneScreenshots
+    {
+        private const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
+
+        private sealed class LoadedDice : IDiceRoller
+        {
+            public int Roll(int sides) => sides;
+        }
+
+        private sealed class PassiveBrain : IEnemyBrain
+        {
+            public AiDecision Decide(Encounter encounter, Combatant self) => AiDecision.EndTurn("screenshot staging");
+        }
+
+        private static string Folder => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "docs", "screenshots"));
+
+        [UnityTest]
+        public IEnumerator M2_FirstTurnBasedFight()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            combat.AiStepDelay = 0.3f;
+            combat.DiceRoller = new RandomDiceRoller(4);
+
+            // Walk the party in through the doorway so the fight starts on sight.
+            var party = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+            party.OrderMove(new Vector3(-4f, 0f, 6.5f));
+            yield return WaitUntil(() => combat.InCombat, 30f);
+            yield return WaitUntil(() => combat.IsPlayerTurn, 60f);
+            yield return new WaitForSeconds(0.4f);
+            yield return Capture("M2-1");
+
+            // Play party turns until someone lands a Strike, then catch the floating text and the roll in the log.
+            var struck = false;
+            for (var turn = 0; turn < 16 && !struck && combat.InCombat; turn++)
+            {
+                yield return WaitUntil(() => combat.IsPlayerTurn || !combat.InCombat, 60f);
+                var before = combat.Encounter.Log.Entries.Count(e => e.Summary.Contains(" strikes at "));
+                yield return StrikeOnce(combat);
+                struck = combat.Encounter.Log.Entries.Count(e => e.Summary.Contains(" strikes at ")) > before;
+                if (!struck && combat.IsPlayerTurn)
+                {
+                    combat.EndPlayerTurn();
+                }
+            }
+
+            yield return new WaitForSeconds(0.35f);
+            yield return Capture("M2-2");
+
+            // Finish quickly for the Victory banner.
+            combat.Encounter.Roller = new LoadedDice();
+            combat.Brain = new PassiveBrain();
+            combat.AiStepDelay = 0.02f;
+            Time.timeScale = 4f;
+            var start = Time.realtimeSinceStartup;
+            while (combat.InCombat && Time.realtimeSinceStartup - start < 120f)
+            {
+                if (combat.IsPlayerTurn)
+                {
+                    yield return StrikeOnce(combat);
+                    if (combat.IsPlayerTurn)
+                    {
+                        combat.EndPlayerTurn();
+                    }
+                }
+
+                yield return null;
+            }
+
+            Time.timeScale = 1f;
+            yield return new WaitForSeconds(1.2f);
+            yield return Capture("M2-3");
+            Assert.AreEqual(EncounterState.Victory, combat.Encounter.State);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>Sets the Game view to a fixed resolution (adding it to the size list once) so captures are that size.</summary>
+        private static void UseFixedGameViewSize(int width, int height)
+        {
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static;
+            var sizesType = System.Type.GetType("UnityEditor.GameViewSizes,UnityEditor");
+            var sizeType = System.Type.GetType("UnityEditor.GameViewSize,UnityEditor");
+            var kindType = System.Type.GetType("UnityEditor.GameViewSizeType,UnityEditor");
+            var gameViewType = System.Type.GetType("UnityEditor.GameView,UnityEditor");
+            var instance = typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null);
+            var groupKind = sizesType.GetProperty("currentGroupType", any).GetValue(instance);
+            var group = sizesType.GetMethod("GetGroup", any).Invoke(instance, new[] { groupKind });
+            var groupType = group.GetType();
+            var count = (int)groupType.GetMethod("GetTotalCount", any).Invoke(group, null);
+            var index = -1;
+            for (var i = 0; i < count; i++)
+            {
+                var size = groupType.GetMethod("GetGameViewSize", any).Invoke(group, new object[] { i });
+                if ((int)sizeType.GetProperty("width", any).GetValue(size) == width && (int)sizeType.GetProperty("height", any).GetValue(size) == height)
+                {
+                    index = i;
+                    break;
+                }
+            }
+
+            if (index < 0)
+            {
+                var fixedKind = System.Enum.Parse(kindType, "FixedResolution");
+                var created = System.Activator.CreateInstance(sizeType, fixedKind, width, height, $"{width}x{height} (screenshots)");
+                groupType.GetMethod("AddCustomSize", any).Invoke(group, new[] { created });
+                index = count;
+            }
+
+            var gameView = UnityEditor.EditorWindow.GetWindow(gameViewType);
+            gameViewType.GetMethod("SizeSelectionCallback", any).Invoke(gameView, new object[] { index, null });
+        }
+#endif
+
+        private static IEnumerator StrikeOnce(CombatController combat)
+        {
+            for (var tries = 0; tries < 4 && combat.IsPlayerTurn; tries++)
+            {
+                var actor = combat.ActiveCombatant;
+                var encounter = combat.Encounter;
+                var foes = encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).ToList();
+                if (foes.Count == 0 || actor.Creature.Turn.ActionsRemaining == 0)
+                {
+                    yield break;
+                }
+
+                var strike = combat.DefaultStrike(actor, foes[0]);
+                if (strike != null && combat.TryPerform(strike, ActionTarget.For(foes[0]), out _))
+                {
+                    yield break;
+                }
+
+                var path = encounter.Terrain.PathLengthFeet(actor.Position, foes[0].Position);
+                var toward = encounter.Terrain.PointAlongPath(actor.Position, foes[0].Position, Mathf.Min(actor.Creature.Speed, path - 5f));
+                if (path - 5f < 1f || !combat.TryPerform(CombatActions.Stride, ActionTarget.At(toward), out _))
+                {
+                    yield break;
+                }
+
+                yield return WaitUntil(() => !combat.IsBusy, 10f);
+            }
+        }
+
+        private static IEnumerator WaitUntil(System.Func<bool> condition, float timeoutSeconds)
+        {
+            var start = Time.realtimeSinceStartup;
+            while (!condition() && Time.realtimeSinceStartup - start < timeoutSeconds)
+            {
+                yield return null;
+            }
+        }
+
+        private static IEnumerator Capture(string name)
+        {
+            yield return new WaitForEndOfFrame();
+            var texture = ScreenCapture.CaptureScreenshotAsTexture();
+            Directory.CreateDirectory(Folder);
+            File.WriteAllBytes(Path.Combine(Folder, name + ".png"), texture.EncodeToPNG());
+            Debug.Log($"Saved {name}.png at {texture.width}x{texture.height}");
+            Object.Destroy(texture);
+        }
+    }
+}

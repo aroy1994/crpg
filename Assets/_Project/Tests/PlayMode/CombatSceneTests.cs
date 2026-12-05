@@ -65,6 +65,7 @@ namespace Crpg.Tests.PlayMode
             Assert.AreEqual(4, views.Count(v => v.Side == CombatSide.Enemies));
             Assert.AreEqual(20, views.First(v => v.ContentId == "build.hero").Combatant.Creature.MaxHitPoints);
             Assert.IsFalse(_combat.InCombat, "no fight until someone is seen");
+            Assert.IsTrue(Crpg.Rules.Conditions.ConditionCatalog.IsLoaded, "conditions (prone, dying...) are loaded from the data at startup");
         }
 
         [UnityTest]

@@ -24,6 +24,7 @@ namespace Crpg.UI.Combat
         private readonly HashSet<CombatLogEntry> _expanded = new HashSet<CombatLogEntry>();
         private readonly Dictionary<Combatant, IReadOnlyList<ICombatAction>> _actions = new Dictionary<Combatant, IReadOnlyList<ICombatAction>>();
         private bool _logOpen = true;
+        private CombatLogEntry _autoExpanded;
         private bool _bannerDismissed;
         private Vector2 _logScroll;
         private int _logCount;
@@ -62,6 +63,7 @@ namespace Crpg.UI.Combat
             _bannerDismissed = false;
             _actions.Clear();
             _expanded.Clear();
+            _autoExpanded = null;
         }
 
         /// <summary>Mouse position from the Input System (origin bottom-left) against panels drawn last frame (origin top-left).</summary>
@@ -108,7 +110,7 @@ namespace Crpg.UI.Combat
         private void DrawTurnOrder(Encounter encounter)
         {
             var order = encounter.OrderForDisplay.ToList();
-            const float width = 104f;
+            var width = Mathf.Min(104f, ((Screen.width - 20f) / Mathf.Max(1, order.Count)) - 6f);
             const float height = 46f;
             var x = (Screen.width - (order.Count * (width + 6f))) / 2f;
             var area = Panel(new Rect(x - 6f, 6f, (order.Count * (width + 6f)) + 6f, height + 12f));
@@ -138,12 +140,12 @@ namespace Crpg.UI.Combat
             }
 
             var turn = actor.Creature.Turn;
-            var area = Panel(new Rect((Screen.width - 760f) / 2f, Screen.height - 96f, 760f, 90f));
+            var area = Panel(new Rect((Screen.width - 760f) / 2f, Screen.height - 100f, 760f, 94f));
             GUI.Box(area, GUIContent.none);
             var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
-            var reaction = turn.ReactionsRemaining > 0 ? "⟲ ready" : "⟲ used";
+            var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
             var who = actor.Side == CombatSide.Party ? "Your turn" : "Enemy turn";
-            GUI.Label(new Rect(area.x + 10f, area.y + 4f, area.width - 20f, 22f), $"<b>{who}: {actor.Name}</b>    Actions <size=18>{pips}</size>    Reaction {reaction}    MAP next: {MapText(turn)}", _small);
+            GUI.Label(new Rect(area.x + 10f, area.y + 2f, area.width - 20f, 28f), $"<b>{who}: {actor.Name}</b>    Actions <size=18>{pips}</size>    Reaction {reaction}    MAP next: {MapText(turn)}", _small);
 
             if (!controller.IsPlayerTurn)
             {
@@ -158,7 +160,7 @@ namespace Crpg.UI.Combat
             }
 
             var x = area.x + 8f;
-            var y = area.y + 30f;
+            var y = area.y + 34f;
             foreach (var action in actions)
             {
                 var cost = action.Cost(encounter, actor, ActionTarget.None);
@@ -255,8 +257,8 @@ namespace Crpg.UI.Combat
 
         private void DrawLog(Encounter encounter)
         {
-            const float width = 430f;
-            var height = _logOpen ? Mathf.Min(360f, Screen.height - 200f) : 30f;
+            var width = Mathf.Min(430f, Screen.width * 0.32f);
+            var height = _logOpen ? Mathf.Min(340f, Screen.height * 0.38f) : 30f;
             var area = Panel(new Rect(Screen.width - width - 8f, Screen.height - height - 104f, width, height));
             GUI.Box(area, GUIContent.none);
             if (GUI.Button(new Rect(area.x + 4f, area.y + 4f, 120f, 22f), _logOpen ? "Combat log ▾" : "Combat log ▸"))
@@ -269,17 +271,39 @@ namespace Crpg.UI.Combat
                 return;
             }
 
-            GUI.Label(new Rect(area.x + 130f, area.y + 6f, 290f, 20f), "Click an entry for the full roll.", _small);
+            GUI.Label(new Rect(area.x + 130f, area.y + 6f, area.width - 134f, 20f), "Click an entry for the full roll.", _small);
             var entries = encounter.Log.Entries;
             if (entries.Count != _logCount)
             {
                 _logCount = entries.Count;
                 _logScroll.y = float.MaxValue;
+
+                // The newest roll opens by itself so its numbers are visible; the one it replaces closes again.
+                var newest = entries.LastOrDefault(e => e.Details.Count > 0);
+                if (newest != null && newest != _autoExpanded)
+                {
+                    if (_autoExpanded != null)
+                    {
+                        _expanded.Remove(_autoExpanded);
+                    }
+
+                    _expanded.Add(newest);
+                    _autoExpanded = newest;
+                }
             }
 
             var inner = new Rect(area.x + 4f, area.y + 30f, area.width - 8f, area.height - 34f);
-            var lines = entries.Select(e => _expanded.Contains(e) ? e.Details.Count + 1 : 1).Sum();
-            _logScroll = GUI.BeginScrollView(inner, _logScroll, new Rect(0f, 0f, inner.width - 20f, Mathf.Max(inner.height, (lines * 34f) + 10f)));
+            var contentHeight = 10f;
+            foreach (var entry in entries)
+            {
+                contentHeight += _small.CalcHeight(new GUIContent(entry.Summary), inner.width - 24f) + 6f;
+                if (_expanded.Contains(entry))
+                {
+                    contentHeight += entry.Details.Sum(d => _small.CalcHeight(new GUIContent(d), inner.width - 40f) + 2f);
+                }
+            }
+
+            _logScroll = GUI.BeginScrollView(inner, _logScroll, new Rect(0f, 0f, inner.width - 20f, Mathf.Max(inner.height, contentHeight)));
             var y = 0f;
             foreach (var entry in entries)
             {
@@ -289,6 +313,11 @@ namespace Crpg.UI.Combat
                     if (!_expanded.Remove(entry))
                     {
                         _expanded.Add(entry);
+                    }
+
+                    if (entry == _autoExpanded)
+                    {
+                        _autoExpanded = null;
                     }
                 }
 
@@ -313,7 +342,8 @@ namespace Crpg.UI.Combat
         {
             if (encounter.State == EncounterState.Victory && !_bannerDismissed)
             {
-                var area = Panel(new Rect((Screen.width - 360f) / 2f, (Screen.height / 2f) - 90f, 360f, 150f));
+                var area = Panel(new Rect((Screen.width - 360f) / 2f, Screen.height * 0.22f, 360f, 150f));
+                DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.97f));
                 GUI.Box(area, GUIContent.none);
                 GUI.Label(new Rect(area.x, area.y + 12f, area.width, 50f), "Victory", _banner);
                 GUI.Label(new Rect(area.x, area.y + 62f, area.width, 24f), $"Each party member earns {encounter.ExperienceAwarded} XP.", _center);
@@ -329,7 +359,8 @@ namespace Crpg.UI.Combat
             }
             else if (encounter.State == EncounterState.Defeat)
             {
-                var area = Panel(new Rect((Screen.width - 360f) / 2f, (Screen.height / 2f) - 90f, 360f, 150f));
+                var area = Panel(new Rect((Screen.width - 360f) / 2f, Screen.height * 0.22f, 360f, 150f));
+                DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.97f));
                 GUI.Box(area, GUIContent.none);
                 GUI.Label(new Rect(area.x, area.y + 12f, area.width, 50f), "<color=#ff6655>Defeat</color>", _banner);
                 GUI.Label(new Rect(area.x, area.y + 62f, area.width, 24f), "The whole party is down.", _center);

@@ -277,6 +277,10 @@ namespace Crpg.Unity.Combat
             {
                 StartCoroutine(WalkTo(ViewOf(actor), Terrain.ToWorld(outcome.MovedTo.Value)));
             }
+            else if (target.Creature != null && ViewOf(target.Creature) != null)
+            {
+                KeepInView(ViewOf(target.Creature).transform.position);
+            }
 
             FlushFloatingText();
             RefreshVisuals();
@@ -596,10 +600,27 @@ namespace Crpg.Unity.Combat
                 view.Stop();
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
                 view.ShowState();
+                KeepInView(view.transform.position);
             }
             finally
             {
                 _movesInFlight--;
+            }
+        }
+
+        /// <summary>Re-centres the camera when a creature ends its move near the edge of the screen or off it.</summary>
+        private void KeepInView(Vector3 position)
+        {
+            if (cameraRig == null || viewCamera == null)
+            {
+                return;
+            }
+
+            var viewport = viewCamera.WorldToViewportPoint(position);
+            // Margins leave room for the turn order (top), action bar (bottom) and log (right).
+            if (viewport.z < 0f || viewport.x < 0.15f || viewport.x > 0.72f || viewport.y < 0.25f || viewport.y > 0.75f)
+            {
+                cameraRig.LookAt(position);
             }
         }
 

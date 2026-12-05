@@ -75,6 +75,15 @@ namespace Crpg.Unity.Movement
             }
         }
 
+        /// <summary>Combat turns this controller off; the move marker shouldn't linger over the fight.</summary>
+        private void OnDisable()
+        {
+            if (destinationMarker != null)
+            {
+                destinationMarker.SetActive(false);
+            }
+        }
+
         private void Update()
         {
             HandleNumberKeys();

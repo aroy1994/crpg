@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Crpg.Unity.Content
 {
     /// <summary>
-    /// Loads the content data once for play mode. For now it reads the JSON straight from the project folder,
+    /// Loads the content data once for play mode, and fills the engine's condition catalog from it. For now it reads the JSON straight from the project folder,
     /// which works in the editor; shipping builds will load content packs through Addressables (a later task).
     /// </summary>
     public static class ContentSource
@@ -25,6 +25,9 @@ namespace Crpg.Unity.Content
                     {
                         Debug.LogWarning($"Content problem: {problem}");
                     }
+
+                    // Conditions are content: the engine's catalog (prone, dying, off-guard…) is filled from the data.
+                    ConditionContent.LoadIntoCatalog(_loaded.Registry);
                 }
 
                 return _loaded.Registry;
