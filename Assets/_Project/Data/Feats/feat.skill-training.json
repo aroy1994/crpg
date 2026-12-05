@@ -16,6 +16,16 @@
       "minimum": 1
     }
   ],
-  "needsEngineSupport": true,
+  "choice": {
+    "kind": "skill",
+    "untrained": true
+  },
+  "effects": [
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "trained"
+    }
+  ],
   "repeatable": true
 }

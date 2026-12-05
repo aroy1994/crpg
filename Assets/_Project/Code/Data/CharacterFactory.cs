@@ -9,8 +9,9 @@ namespace Crpg.Data
     /// <summary>A character built from data, with the gear data the combat layer needs (traits, range, reload).</summary>
     public sealed class BuiltCharacter
     {
-        public BuiltCharacter(BuildData build, Character character, IReadOnlyList<WeaponData> weapons, ArmorData armor, ShieldData shield, IReadOnlyList<ItemData> gear, IReadOnlyList<string> feats)
+        public BuiltCharacter(BuildData build, Character character, IReadOnlyList<WeaponData> weapons, ArmorData armor, ShieldData shield, IReadOnlyList<ItemData> gear, IReadOnlyList<string> feats, IReadOnlyList<BuildFeatChoiceData> featChoices = null)
         {
+            FeatChoices = featChoices ?? new List<BuildFeatChoiceData>();
             Build = build;
             Character = character;
             Weapons = weapons;
@@ -34,6 +35,12 @@ namespace Crpg.Data
 
         /// <summary>Chosen feats plus feats granted by class and subclass levels so far.</summary>
         public IReadOnlyList<string> Feats { get; }
+
+        /// <summary>Every pick made for feats with a choice (including feats granted by other feats).</summary>
+        public IReadOnlyList<BuildFeatChoiceData> FeatChoices { get; }
+
+        /// <summary>All values picked for a feat (several entries if it was taken more than once).</summary>
+        public IEnumerable<string> ChosenFor(string featId) => FeatChoices.Where(c => c.Feat == featId).SelectMany(c => c.Values);
 
         public bool HasFeat(string featId) => Feats.Contains(featId);
 
@@ -176,20 +183,26 @@ namespace Crpg.Data
                 .Where(l => l.Level <= build.Level)
                 .SelectMany(l => l.GrantedFeats);
 
-            var taken = build.Feats.Concat(build.LevelUps.SelectMany(l => l.Feats)).Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).ToList();
-            var feats = taken.Distinct().ToList();
+            // Each feat taken, with what was picked for it. Feats picked through another feat (General Training)
+            // follow the feat that granted them.
+            var instances = new List<(string Id, List<string> Values)>();
+            AddTaken(instances, build.Feats, build.FeatChoices, registry);
+            foreach (var levelUp in build.LevelUps)
+            {
+                AddTaken(instances, levelUp.Feats, levelUp.FeatChoices, registry);
+            }
+
+            AddTaken(instances, granted.Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()), new List<BuildFeatChoiceData>(), registry);
+            var feats = instances.Select(i => i.Id).Distinct().ToList();
 
             // Granted feats can name class features that aren't feat content; only real feats carry effects. A
             // repeatable feat (Armor Proficiency) applies once per time it was taken; any other feat once.
-            foreach (var featId in feats)
+            var applied = new HashSet<string>();
+            foreach (var (id, values) in instances)
             {
-                if (registry.TryGet<FeatData>(featId, out var feat))
+                if (registry.TryGet<FeatData>(id, out var feat) && (feat.Repeatable || applied.Add(id)))
                 {
-                    var times = feat.Repeatable ? taken.Count(id => id == featId) : 1;
-                    for (var i = 0; i < times; i++)
-                    {
-                        FeatEffects.Apply(character, feat);
-                    }
+                    FeatEffects.Apply(character, feat, values);
                 }
             }
 
@@ -205,7 +218,45 @@ namespace Crpg.Data
                 armor,
                 build.Shield != null ? registry.Get<ShieldData>(build.Shield) : null,
                 build.Gear.Select(registry.Get<ItemData>).ToList(),
-                feats);
+                feats,
+                instances.Where(i => i.Values != null).Select(i => new BuildFeatChoiceData { Feat = i.Id, Values = i.Values }).ToList());
+        }
+
+        /// <summary>
+        /// Adds feats in order, matching each feat that asks for a choice to the next unused pick for it. A feat that
+        /// grants a feat (General Training) adds the granted feat right after itself.
+        /// </summary>
+        private static void AddTaken(List<(string Id, List<string> Values)> instances, IEnumerable<string> featIds, List<BuildFeatChoiceData> choices, ContentRegistry registry)
+        {
+            var unused = choices.ToList();
+            void Add(string id, int depth)
+            {
+                registry.TryGet<FeatData>(id, out var feat);
+                List<string> values = null;
+                if (feat?.Choice != null)
+                {
+                    var pick = unused.FirstOrDefault(c => c.Feat == id);
+                    if (pick != null)
+                    {
+                        unused.Remove(pick);
+                        values = pick.Values.ToList();
+                    }
+                }
+
+                instances.Add((id, values));
+                if (feat?.Choice?.Kind == FeatChoiceKind.Feat && values != null && depth < 3)
+                {
+                    foreach (var grantedId in values)
+                    {
+                        Add(grantedId, depth + 1);
+                    }
+                }
+            }
+
+            foreach (var id in featIds)
+            {
+                Add(id, 0);
+            }
         }
     }
 }

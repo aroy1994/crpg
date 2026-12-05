@@ -10,6 +10,34 @@
   ],
   "level": 1,
   "featType": "skill",
-  "needsEngineSupport": true,
+  "choice": {
+    "kind": "lore",
+    "untrained": true
+  },
+  "effects": [
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "legendary",
+      "minLevel": 15
+    }
+  ],
   "repeatable": true
 }

@@ -51,6 +51,7 @@ namespace Crpg.Game.Characters
         public CharacterDraft(ContentRegistry registry)
         {
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
+            FeatPicks = new FeatPicks(registry);
         }
 
         public string AncestryId { get; private set; }
@@ -87,6 +88,9 @@ namespace Crpg.Game.Characters
 
         /// <summary>Freely chosen skills (class extras, Intelligence, replacements for doubled training).</summary>
         public List<string> FreeSkills { get; } = new List<string>();
+
+        /// <summary>Picks for feats that ask for a choice (Skill Training's skill...), by slot.</summary>
+        public FeatPicks FeatPicks { get; }
 
         /// <summary>The feat chosen for each slot in <see cref="FeatSlots"/>, by index (null = not chosen).</summary>
         public List<string> Feats { get; } = new List<string>();
@@ -136,6 +140,7 @@ namespace Crpg.Game.Characters
             HeritageSkill = null;
             AncestryFreeBoosts.Clear();
             Feats.Clear();
+            FeatPicks?.ClearAll();
         }
 
         public void SetBackground(string id)
@@ -164,6 +169,7 @@ namespace Crpg.Game.Characters
             KeyAttribute = null;
             ClassOneOfSkill = null;
             Feats.Clear();
+            FeatPicks?.ClearAll();
             Spells.Clear();
         }
 
@@ -340,6 +346,11 @@ namespace Crpg.Game.Characters
                 Feats.Add(null);
             }
 
+            if (Feats[slot] != featId)
+            {
+                FeatPicks.Clear(slot);
+            }
+
             Feats[slot] = featId;
         }
 
@@ -354,6 +365,28 @@ namespace Crpg.Game.Characters
             }
 
             return FeatRules.Options(_registry, slots[slot].Type, context);
+        }
+
+
+        /// <summary>The feat whose choice is shown for a slot: the slot's feat, or the feat it grants.</summary>
+        public FeatData ChoiceFeat(int slot, bool forGranted)
+        {
+            var id = FeatAt(slot);
+            if (id == null)
+            {
+                return null;
+            }
+
+            return forGranted ? FeatPicks.GrantedFeat(slot, id) : _registry.Get<FeatData>(id);
+        }
+
+        /// <summary>What may be picked for a slot's feat (or the feat it grants), and how many picks it needs.</summary>
+        public IReadOnlyList<string> ChoiceOptions(int slot, bool forGranted, out int required)
+        {
+            var feat = ChoiceFeat(slot, forGranted);
+            var context = Context(exceptSlot: slot);
+            required = feat == null || context == null ? 0 : FeatChoiceRules.Required(feat, context);
+            return required == 0 ? new List<string>() : FeatChoiceRules.Options(feat, context, _registry).ToList();
         }
 
         /// <summary>Feats the character has without picking them (background skill feat, class-granted feats).</summary>
@@ -382,8 +415,9 @@ namespace Crpg.Game.Characters
                 return null;
             }
 
-            var chosen = Feats.Where((f, i) => f != null && i != exceptSlot);
-            var traits = (Ancestry?.Traits ?? new List<string>()).Concat(Heritage?.Traits ?? new List<string>());
+            var chosen = Feats.Where((f, i) => f != null && i != exceptSlot).Concat(FeatPicks.GrantedFeatIds(Feats, exceptSlot));
+            var traits = (Ancestry?.Traits ?? new List<string>()).Concat(Heritage?.Traits ?? new List<string>())
+                .Concat(FeatChoiceRules.AdoptedAncestryTraits(FeatPicks.ToChoices(Feats, exceptSlot), _registry));
             return new FeatContext(preview.Character, AutomaticFeats.Concat(chosen), HeritageId, Subclasses.Values, traits, FeatRules.ClassTraitFor(ClassId));
         }
 
@@ -611,6 +645,11 @@ namespace Crpg.Game.Characters
                 {
                     yield return $"{feat.Name} is already taken.";
                 }
+
+                foreach (var problem in FeatPicks.Problems(i, feat, context))
+                {
+                    yield return problem;
+                }
             }
         }
 
@@ -680,6 +719,7 @@ namespace Crpg.Game.Characters
                 },
                 TrainedSkills = new[] { ClassOneOfSkill, BackgroundOneOfSkill }.Where(s => s != null).Concat(FreeSkills).Distinct().ToList(),
                 Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
+                FeatChoices = includeFeats ? FeatPicks.ToChoices(Feats) : new List<BuildFeatChoiceData>(),
                 Spells = Spells.ToList(),
                 Appearance = Appearance,
                 Portrait = Portrait,
@@ -734,6 +774,7 @@ namespace Crpg.Game.Characters
                 }
             }
 
+            draft.FeatPicks.Load(draft.Feats, build.FeatChoices);
             draft.Spells.AddRange(build.Spells);
             if (build.Appearance != null)
             {

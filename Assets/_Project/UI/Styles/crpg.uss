@@ -804,3 +804,11 @@
     border-width: 1px;
     border-color: rgb(80, 68, 52);
 }
+
+.feat-choice {
+    margin: 4px 0 10px 18px;
+    padding: 6px 8px;
+    border-left-width: 2px;
+    border-color: rgb(196, 160, 96);
+    background-color: rgba(60, 48, 30, 0.5);
+}

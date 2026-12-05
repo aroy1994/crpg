@@ -147,6 +147,17 @@ namespace Crpg.UI.Party
                     var facts = $"level {f.Level}" + (f.NeedsEngineSupport ? " · rules not automated yet" : string.Empty);
                     _choices.Add(UiKit.Option(f.Name, facts, $"<b>{f.Name}</b>\n{f.Description}", Plan.FeatAt(slot) == f.Id, () => Change(() => Plan.SetFeat(slot, f.Id)), _screens.Tip));
                 }
+
+                foreach (var granted in new[] { false, true })
+                {
+                    var chosenFeat = Plan.ChoiceFeat(slot, granted);
+                    var choiceOptions = Plan.ChoiceOptions(slot, granted, out var required);
+                    if (chosenFeat?.Choice != null && required > 0)
+                    {
+                        var picks = granted ? Plan.FeatPicks.ForGranted(slot) : Plan.FeatPicks.For(slot);
+                        _choices.Add(FeatChoiceView.Render(chosenFeat, choiceOptions, required, picks, _registry, _screens.Tip, Change));
+                    }
+                }
             }
 
             if (_member.Character.SpellcastingAttribute != null)

@@ -28,7 +28,7 @@ namespace Crpg.Tests.EditMode.Game
             draft.FreeSkills.AddRange(new[] { "skill.medicine", "skill.survival", "skill.acrobatics" });
             for (var i = 0; i < draft.FeatSlots.Count; i++)
             {
-                draft.SetFeat(i, draft.FeatOptions(i).First(f => !draft.Feats.Contains(f.Id)).Id);
+                draft.SetFeat(i, draft.FeatOptions(i).First(f => !draft.Feats.Contains(f.Id) && f.Choice == null).Id);
             }
 
             draft.Name = "Test Hero";

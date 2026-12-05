@@ -42,7 +42,7 @@ namespace Crpg.Tests.PlayMode
             draft.FreeSkills.AddRange(new[] { "skill.medicine", "skill.survival", "skill.acrobatics" });
             for (var i = 0; i < draft.FeatSlots.Count; i++)
             {
-                draft.SetFeat(i, draft.FeatOptions(i).First(f => !draft.Feats.Contains(f.Id)).Id);
+                draft.SetFeat(i, draft.FeatOptions(i).First(f => !draft.Feats.Contains(f.Id) && f.Choice == null).Id);
             }
 
             draft.Appearance.Hair = "hair.long";
@@ -93,7 +93,7 @@ namespace Crpg.Tests.PlayMode
             plan.SkillIncreases.AddRange(plan.SkillIncreaseOptions.Take(plan.SkillIncreaseCount));
             for (var i = 0; i < plan.FeatSlots.Count; i++)
             {
-                plan.SetFeat(i, plan.FeatOptions(i).First().Id);
+                plan.SetFeat(i, plan.FeatOptions(i).First(f => f.Choice == null).Id);
             }
 
             screens.LevelUp.Render();

@@ -28,7 +28,7 @@ namespace Crpg.Tests.EditMode.Game
 
             for (var i = 0; i < plan.FeatSlots.Count; i++)
             {
-                plan.SetFeat(i, plan.FeatOptions(i).First().Id);
+                plan.SetFeat(i, plan.FeatOptions(i).First(f => f.Choice == null).Id);
             }
 
             return plan;

@@ -47,6 +47,9 @@ namespace Crpg.Data
         /// <summary>Can be taken more than once (usually choosing something different each time).</summary>
         public bool Repeatable { get; set; }
 
+        /// <summary>Something the player picks when taking the feat (a skill, a save, a feat...); null for none.</summary>
+        public FeatChoiceData Choice { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Level < 1 || Level > 20)
@@ -72,6 +75,16 @@ namespace Crpg.Data
             foreach (var problem in Effects.SelectMany(e => e.Problems()))
             {
                 yield return "effect: " + problem;
+            }
+
+            if (Effects.Any(e => e.FromChoice) && Choice == null)
+            {
+                yield return "an effect uses the choice, but the feat has no choice";
+            }
+
+            foreach (var problem in Choice?.Problems() ?? Enumerable.Empty<string>())
+            {
+                yield return "choice: " + problem;
             }
         }
 
@@ -216,9 +229,80 @@ namespace Crpg.Data
         MartialWeaponTraining,
     }
 
+    public enum FeatChoiceKind
+    {
+        /// <summary>A skill (Skill Training, Natural Skill).</summary>
+        Skill,
+
+        /// <summary>A Lore skill (Additional Lore).</summary>
+        Lore,
+
+        /// <summary>Fortitude, Reflex, Will or Perception (Canny Acumen).</summary>
+        Save,
+
+        /// <summary>A weapon, by content ID (Weapon Proficiency's advanced weapon, Unconventional Weaponry).</summary>
+        Weapon,
+
+        /// <summary>Another feat the character gains (General Training, Natural Ambition, Ancestral Paragon).</summary>
+        Feat,
+
+        /// <summary>An ancestry whose ancestry feats become available (Adopted Ancestry).</summary>
+        Ancestry,
+    }
+
+    /// <summary>What a feat asks the player to pick, and which options are allowed.</summary>
+    public sealed class FeatChoiceData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public FeatChoiceKind Kind { get; set; }
+
+        /// <summary>How many different picks (Natural Skill: 2).</summary>
+        public int Count { get; set; } = 1;
+
+        /// <summary>Skill and Lore: only skills the character isn't trained in yet.</summary>
+        public bool Untrained { get; set; }
+
+        /// <summary>Feat: the slot the granted feat must fit ("general", "class", "ancestry").</summary>
+        public string FeatSlot { get; set; }
+
+        /// <summary>Feat: highest level of feat allowed.</summary>
+        public int MaxFeatLevel { get; set; } = 1;
+
+        /// <summary>Weapon: allowed categories ("simple", "martial", "advanced"); empty for any.</summary>
+        public List<string> WeaponCategories { get; set; } = new List<string>();
+
+        /// <summary>Weapon: only weapons with an ancestry's trait (Unconventional Weaponry).</summary>
+        public bool AncestryWeapon { get; set; }
+
+        /// <summary>Optional only while this proficiency is below trained (Weapon Proficiency's advanced weapon).</summary>
+        public string RequiredWhenTrainedIn { get; set; }
+
+        public IEnumerable<string> Problems()
+        {
+            if (Count < 1)
+            {
+                yield return "count must be at least 1";
+            }
+
+            if (Kind == FeatChoiceKind.Feat && Checks.IsBlank(FeatSlot))
+            {
+                yield return "a feat choice needs a featSlot";
+            }
+        }
+    }
+
     /// <summary>A rule change the engine applies by itself when a character has the feat.</summary>
     public sealed class FeatEffect
     {
+        /// <summary>
+        /// Apply to each value the player picked (the feat's choice) instead of to Key or Targets: a skill, save,
+        /// Lore or weapon ID.
+        /// </summary>
+        public bool FromChoice { get; set; }
+
+        /// <summary>Only from this character level (Canny Acumen's master rank at 17th).</summary>
+        public int MinLevel { get; set; }
+
         [JsonProperty(Required = Required.Always)]
         public FeatEffectType Type { get; set; }
 
@@ -251,7 +335,7 @@ namespace Crpg.Data
 
                     break;
                 case FeatEffectType.Proficiency:
-                    if (Checks.IsBlank(Key))
+                    if (Checks.IsBlank(Key) && !FromChoice)
                     {
                         yield return "a proficiency effect needs a key";
                     }
@@ -265,7 +349,7 @@ namespace Crpg.Data
 
                     break;
                 case FeatEffectType.WeaponFamiliarity:
-                    if (Targets.Count == 0)
+                    if (Targets.Count == 0 && !FromChoice)
                     {
                         yield return "weapon familiarity needs weapon IDs or traits in targets";
                     }

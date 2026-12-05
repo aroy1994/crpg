@@ -147,12 +147,12 @@ namespace Crpg.Game.Characters
         }
 
         /// <summary>The feat context for a built character (its ancestry and heritage traits, class trait, subclasses).</summary>
-        public static FeatContext ContextFor(BuiltCharacter built, ContentRegistry registry, IEnumerable<string> feats)
+        public static FeatContext ContextFor(BuiltCharacter built, ContentRegistry registry, IEnumerable<string> feats, IEnumerable<string> extraAncestryTraits = null)
         {
             var build = built.Build;
             var ancestry = registry.Get<AncestryData>(build.AncestryId);
             var heritage = registry.Get<HeritageData>(build.HeritageId);
-            var traits = ancestry.Traits.Concat(heritage.Traits);
+            var traits = ancestry.Traits.Concat(heritage.Traits).Concat(FeatChoiceRules.AdoptedAncestryTraits(built.FeatChoices, registry)).Concat(extraAncestryTraits ?? Enumerable.Empty<string>());
             return new FeatContext(built.Character, feats, build.HeritageId, build.SubclassIds, traits, ClassTraitFor(build.ClassId));
         }
 

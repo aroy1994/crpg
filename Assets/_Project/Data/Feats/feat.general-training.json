@@ -9,6 +9,11 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true,
+  "choice": {
+    "kind": "feat",
+    "featSlot": "general",
+    "maxFeatLevel": 1
+  },
+  "effects": [],
   "repeatable": true
 }

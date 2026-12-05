@@ -9,5 +9,16 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "choice": {
+    "kind": "skill",
+    "count": 2,
+    "untrained": true
+  },
+  "effects": [
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "trained"
+    }
+  ]
 }

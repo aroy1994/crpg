@@ -57,6 +57,9 @@ namespace Crpg.Data
         /// <summary>Spells chosen at creation and level-up (a list only until spellcasting arrives).</summary>
         public List<string> Spells { get; set; } = new List<string>();
 
+        /// <summary>What was picked for level-1 feats that ask for a choice, in the order the feats are listed.</summary>
+        public List<BuildFeatChoiceData> FeatChoices { get; set; } = new List<BuildFeatChoiceData>();
+
         /// <summary>Choices made at each level after 1st, in level order.</summary>
         public List<BuildLevelUpData> LevelUps { get; set; } = new List<BuildLevelUpData>();
 
@@ -145,6 +148,11 @@ namespace Crpg.Data
                 yield return new ContentReference("feats", id, typeof(FeatData));
             }
 
+            foreach (var choice in FeatChoices.Concat(LevelUps.SelectMany(l => l.FeatChoices)))
+            {
+                yield return new ContentReference("featChoices", choice.Feat, typeof(FeatData));
+            }
+
             if (SaintId != null)
             {
                 yield return new ContentReference("saintId", SaintId, typeof(SaintData));
@@ -190,6 +198,21 @@ namespace Crpg.Data
 
         /// <summary>Attribute boosts (levels 5, 10, 15, 20: four different attributes).</summary>
         public List<CoreAttribute> AttributeBoosts { get; set; } = new List<CoreAttribute>();
+
+        /// <summary>Picks for this level's feats that ask for a choice.</summary>
+        public List<BuildFeatChoiceData> FeatChoices { get; set; } = new List<BuildFeatChoiceData>();
+    }
+
+    /// <summary>
+    /// What was picked for one feat: skill, save, Lore, weapon or ancestry IDs, or the ID of the feat it grants. A
+    /// granted feat that asks for its own choice gets its own entry after this one.
+    /// </summary>
+    public sealed class BuildFeatChoiceData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Feat { get; set; }
+
+        public List<string> Values { get; set; } = new List<string>();
     }
 
     /// <summary>Appearance preset IDs and colors (hex "#rrggbb"); real models replace the placeholder later.</summary>

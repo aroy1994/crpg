@@ -9,6 +9,28 @@
   ],
   "level": 1,
   "featType": "general",
-  "needsEngineSupport": true,
+  "choice": {
+    "kind": "weapon",
+    "weaponCategories": [
+      "advanced"
+    ],
+    "requiredWhenTrainedIn": "weapon.martial"
+  },
+  "effects": [
+    {
+      "type": "martialWeaponTraining"
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "expert",
+      "minLevel": 11
+    }
+  ],
   "repeatable": true
 }

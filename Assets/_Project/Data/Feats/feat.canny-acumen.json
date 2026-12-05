@@ -9,5 +9,20 @@
   ],
   "level": 1,
   "featType": "general",
-  "needsEngineSupport": true
+  "choice": {
+    "kind": "save"
+  },
+  "effects": [
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "expert"
+    },
+    {
+      "type": "proficiency",
+      "fromChoice": true,
+      "rank": "master",
+      "minLevel": 17
+    }
+  ]
 }

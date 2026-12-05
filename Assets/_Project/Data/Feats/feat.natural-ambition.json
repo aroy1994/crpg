@@ -9,5 +9,10 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "choice": {
+    "kind": "feat",
+    "featSlot": "class",
+    "maxFeatLevel": 1
+  },
+  "effects": []
 }

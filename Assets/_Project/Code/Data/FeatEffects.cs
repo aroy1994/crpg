@@ -10,7 +10,8 @@ namespace Crpg.Data
     /// <summary>Applies the engine-readable parts of a character's feats (bonuses, proficiencies, HP, Speed).</summary>
     public static class FeatEffects
     {
-        public static void Apply(Character character, FeatData feat)
+        /// <param name="chosen">What the player picked for the feat's choice; effects that use it are skipped without it.</param>
+        public static void Apply(Character character, FeatData feat, IReadOnlyList<string> chosen = null)
         {
             if (character == null)
             {
@@ -19,19 +20,33 @@ namespace Crpg.Data
 
             foreach (var effect in feat?.Effects ?? new List<FeatEffect>())
             {
-                Apply(character, feat.Name, effect);
+                if (character.Level < effect.MinLevel)
+                {
+                    continue;
+                }
+
+                if (!effect.FromChoice)
+                {
+                    Apply(character, feat.Name, effect, effect.Key, effect.Targets);
+                    continue;
+                }
+
+                foreach (var value in chosen ?? Array.Empty<string>())
+                {
+                    Apply(character, feat.Name, effect, value, new List<string> { value });
+                }
             }
         }
 
-        private static void Apply(Character character, string source, FeatEffect effect)
+        private static void Apply(Character character, string source, FeatEffect effect, string key, List<string> targets)
         {
             switch (effect.Type)
             {
                 case FeatEffectType.Modifier:
-                    character.ConstantModifiers.Add(new Modifier(source, effect.Value, ToEngine(effect.BonusType), effect.Targets));
+                    character.ConstantModifiers.Add(new Modifier(source, effect.Value, ToEngine(effect.BonusType), targets));
                     break;
                 case FeatEffectType.Proficiency:
-                    character.Proficiencies.RaiseTo(effect.Key, effect.Rank);
+                    character.Proficiencies.RaiseTo(key, effect.Rank);
                     break;
                 case FeatEffectType.HitPoints:
                     character.BonusHitPoints += effect.Value;
@@ -44,7 +59,7 @@ namespace Crpg.Data
                     character.BulkLimitBonus += effect.Value;
                     break;
                 case FeatEffectType.WeaponFamiliarity:
-                    character.WeaponFamiliarities.UnionWith(effect.Targets);
+                    character.WeaponFamiliarities.UnionWith(targets);
                     break;
                 case FeatEffectType.RecoveryCheckDc:
                     character.RecoveryCheckDcAdjustment += effect.Value;

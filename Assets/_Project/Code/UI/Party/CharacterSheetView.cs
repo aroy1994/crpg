@@ -154,7 +154,9 @@ namespace Crpg.UI.Party
                 scroll.Add(UiKit.Section($"{group.Key} feats"));
                 foreach (var feat in group.OrderBy(f => f.Level))
                 {
-                    var line = UiKit.Label($"{feat.Name} <color=#9a9080>(level {feat.Level}){(feat.NeedsEngineSupport ? " · rules not automated yet" : string.Empty)}</color>", "feat-line");
+                    var picked = member.Built.ChosenFor(feat.Id).Select(v => Names.Of(_registry, v)).ToList();
+                    var name = picked.Count > 0 ? $"{feat.Name}: {string.Join(", ", picked)}" : feat.Name;
+                    var line = UiKit.Label($"{name} <color=#9a9080>(level {feat.Level}){(feat.NeedsEngineSupport ? " · rules not automated yet" : string.Empty)}</color>", "feat-line");
                     line.enableRichText = true;
                     _screens.Tip.Attach(line, () => $"<b>{feat.Name}</b>\n{feat.Description}");
                     scroll.Add(line);

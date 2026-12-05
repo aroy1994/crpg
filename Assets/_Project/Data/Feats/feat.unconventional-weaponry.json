@@ -9,5 +9,19 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "choice": {
+    "kind": "weapon",
+    "weaponCategories": [
+      "simple",
+      "martial",
+      "advanced"
+    ],
+    "ancestryWeapon": true
+  },
+  "effects": [
+    {
+      "type": "weaponFamiliarity",
+      "fromChoice": true
+    }
+  ]
 }

@@ -421,6 +421,23 @@ namespace Crpg.UI.Creation
                     var facts = f.NeedsEngineSupport ? "rules not automated yet" : null;
                     _options.Add(UiKit.Option(f.Name, facts, $"<b>{f.Name}</b> (level {f.Level})\n{f.Description}", Draft.FeatAt(slot) == f.Id, () => Change(() => Draft.SetFeat(slot, f.Id)), _tip));
                 }
+
+                AddFeatChoices(slot);
+            }
+        }
+
+        /// <summary>The pick a chosen feat asks for, and the pick of the feat it grants (General Training).</summary>
+        private void AddFeatChoices(int slot)
+        {
+            foreach (var granted in new[] { false, true })
+            {
+                var feat = Draft.ChoiceFeat(slot, granted);
+                var options = Draft.ChoiceOptions(slot, granted, out var required);
+                if (feat?.Choice != null && required > 0)
+                {
+                    var picks = granted ? Draft.FeatPicks.ForGranted(slot) : Draft.FeatPicks.For(slot);
+                    _options.Add(FeatChoiceView.Render(feat, options, required, picks, _registry, _tip, Change));
+                }
             }
         }
 

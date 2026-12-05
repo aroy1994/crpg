@@ -33,6 +33,7 @@ namespace Crpg.Game.Characters
             Features = levels.SelectMany(l => l.Features).ToList();
             SkillIncreaseCount = levels.Sum(l => l.SkillIncreases);
             AttributeBoostCount = levels.Sum(l => l.AttributeBoosts);
+            FeatPicks = new FeatPicks(registry);
             Before = CharacterFactory.Create(build, registry);
         }
 
@@ -49,6 +50,9 @@ namespace Crpg.Game.Characters
 
         public int AttributeBoostCount { get; }
 
+        /// <summary>Picks for feats that ask for a choice, by slot.</summary>
+        public FeatPicks FeatPicks { get; private set; }
+
         /// <summary>The feat for each slot, by index.</summary>
         public List<string> Feats { get; } = new List<string>();
 
@@ -61,6 +65,11 @@ namespace Crpg.Game.Characters
             while (Feats.Count <= slot)
             {
                 Feats.Add(null);
+            }
+
+            if (Feats[slot] != featId)
+            {
+                FeatPicks.Clear(slot);
             }
 
             Feats[slot] = featId;
@@ -94,6 +103,27 @@ namespace Crpg.Game.Characters
 
             var context = Context(exceptSlot: slot);
             return context == null ? Enumerable.Empty<FeatData>() : FeatRules.Options(_registry, FeatSlots[slot], context);
+        }
+
+        /// <summary>The feat whose choice is shown for a slot: the slot's feat, or the feat it grants.</summary>
+        public FeatData ChoiceFeat(int slot, bool forGranted)
+        {
+            var id = FeatAt(slot);
+            if (id == null)
+            {
+                return null;
+            }
+
+            return forGranted ? FeatPicks.GrantedFeat(slot, id) : _registry.Get<FeatData>(id);
+        }
+
+        /// <summary>What may be picked for a slot's feat (or the feat it grants), and how many picks it needs.</summary>
+        public IReadOnlyList<string> ChoiceOptions(int slot, bool forGranted, out int required)
+        {
+            var feat = ChoiceFeat(slot, forGranted);
+            var context = Context(exceptSlot: slot);
+            required = feat == null || context == null ? 0 : FeatChoiceRules.Required(feat, context);
+            return required == 0 ? new List<string>() : FeatChoiceRules.Options(feat, context, _registry).ToList();
         }
 
         public IEnumerable<string> Problems()
@@ -142,6 +172,11 @@ namespace Crpg.Game.Characters
                 if (!feat.Repeatable && slotContext.Feats.Contains(id))
                 {
                     yield return $"{feat.Name} is already taken.";
+                }
+
+                foreach (var problem in FeatPicks.Problems(i, feat, slotContext))
+                {
+                    yield return problem;
                 }
             }
 
@@ -203,6 +238,7 @@ namespace Crpg.Game.Characters
             {
                 Level = NewLevel,
                 Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
+                FeatChoices = includeFeats ? FeatPicks.ToChoices(Feats) : new List<BuildFeatChoiceData>(),
                 SkillIncreases = SkillIncreases.ToList(),
                 AttributeBoosts = AttributeBoosts.ToList(),
             });
@@ -220,8 +256,9 @@ namespace Crpg.Game.Characters
         private FeatContext Context(int exceptSlot)
         {
             var preview = Preview(includeFeats: false) ?? Before;
-            var chosen = Feats.Where((f, i) => f != null && i != exceptSlot);
-            return FeatRules.ContextFor(preview, _registry, preview.Feats.Concat(chosen));
+            var chosen = Feats.Where((f, i) => f != null && i != exceptSlot).Concat(FeatPicks.GrantedFeatIds(Feats, exceptSlot));
+            var adopted = FeatChoiceRules.AdoptedAncestryTraits(FeatPicks.ToChoices(Feats, exceptSlot), _registry);
+            return FeatRules.ContextFor(preview, _registry, preview.Feats.Concat(chosen), adopted);
         }
     }
 }
