@@ -1,0 +1,18 @@
+{
+  "id": "feat.stonewall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stonewall",
+  "description": "You turn to stone until the end of the current turn, so you are petrified for that time. You take no damage from the triggering effect, nor any other harm that stone couldn't suffer.",
+  "traits": [
+    "trait.dwarf",
+    "trait.earth",
+    "trait.polymorph"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "Something an enemy does or a hazard connects with you, or a Fortitude save against one goes badly for you.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

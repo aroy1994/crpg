@@ -1,0 +1,14 @@
+{
+  "id": "feat.general-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "General Training",
+  "description": "Your adaptability gives you a range of useful talents. You gain a 1st-level general feat, and you must meet its prerequisites. If you take this feat during character creation, you can choose the general feat later in the process so you know which prerequisites you meet. You can take this feat multiple times, picking a different feat each time.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true,
+  "repeatable": true
+}

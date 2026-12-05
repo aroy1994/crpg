@@ -1,0 +1,18 @@
+{
+  "id": "feat.toppling-dance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Toppling Dance",
+  "description": "Sharing a creature's space through Dance Underfoot gives your unarmed strikes and melee weapons the trip trait, but only versus the creature you are sharing with. You may also stand in the space of a prone Large or larger creature, even if it isn't an ally.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.dance-underfoot"
+    }
+  ],
+  "needsEngineSupport": true
+}

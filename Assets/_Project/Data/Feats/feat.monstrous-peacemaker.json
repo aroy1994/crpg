@@ -1,0 +1,13 @@
+{
+  "id": "feat.monstrous-peacemaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monstrous Peacemaker",
+  "description": "Your human and orc parentage lets you link humans with the intelligent creatures they call monsters. Against intelligent non-humanoids, and humanoids that human society marginalizes, your Diplomacy checks get a +1 circumstance bonus. The GM decides who counts, typically including giants, goblins, kobolds, and orcs. Perception checks to Sense the Motive of those creatures get the same bonus.",
+  "traits": [
+    "trait.half-orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

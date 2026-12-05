@@ -1,0 +1,13 @@
+{
+  "id": "feat.elven-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elven Weapon Familiarity",
+  "description": "You can obtain uncommon weapons that have the elf trait. Weapons with the elf trait, plus longbows, shortbows, rapiers and their composite versions, count as one category simpler for your proficiency: martial ones are treated as simple, and advanced ones as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

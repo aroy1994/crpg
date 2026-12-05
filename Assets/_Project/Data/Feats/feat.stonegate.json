@@ -1,0 +1,19 @@
+{
+  "id": "feat.stonegate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stonegate",
+  "description": "You can cast magic passage once per day as a 7th-rank divine innate spell, but only to open passages through barriers made of earth or stone.",
+  "traits": [
+    "trait.uncommon",
+    "trait.dwarf"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.stonewalker"
+    }
+  ],
+  "needsEngineSupport": true
+}

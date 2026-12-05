@@ -1,0 +1,18 @@
+{
+  "id": "feat.adapted-cantrip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adapted Cantrip",
+  "description": "Having studied several magical traditions, you reshape a spell to fit your style. Choose one cantrip from a tradition other than yours. If you prepare spells, you can pick it when preparing cantrips, along with your usual options. If you have a spell repertoire, it replaces one of your known cantrips. You cast it as a spell of your class's tradition. When you later swap or retrain this cantrip, the replacement can come from the same other tradition or a different one.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "spellcasting class feature"
+    }
+  ],
+  "needsEngineSupport": true
+}

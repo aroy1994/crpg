@@ -1,0 +1,17 @@
+{
+  "id": "feat.avenge-ally",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Avenge Ally",
+  "description": "Make a Strike, rolling the attack roll twice and taking the higher result.",
+  "traits": [
+    "trait.elf",
+    "trait.fortune"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once every 10 minutes",
+  "requirements": "An ally with the dying condition is no more than 30 feet from you.",
+  "needsEngineSupport": true
+}

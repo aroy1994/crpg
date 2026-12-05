@@ -1,0 +1,13 @@
+{
+  "id": "feat.stonewalker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stonewalker",
+  "description": "You can cast one with stone once per day as a 3rd-rank divine innate spell. If you have Stonemason's Eye, you can also find unusual stonework and stone traps that require legendary Perception proficiency. If you have Stonemason's Eye and are legendary in Perception, you keep the Stonemason's Eye bonus on the secret checks the GM rolls for you to notice unusual stonework.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

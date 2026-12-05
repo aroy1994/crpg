@@ -1,0 +1,13 @@
+{
+  "id": "feat.earned-glory",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earned Glory",
+  "description": "Elves tend to underestimate half-elves, and you have practice recounting your achievements to earn their regard. You become trained in Performance, or in another skill of your choice if you'd already be trained in it. You also gain Impressive Performance. When you Make an Impression on an elf through a Performance check, a critical failure turns into a failure.",
+  "traits": [
+    "trait.half-elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.cooperative-soul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cooperative Soul",
+  "description": "Your bond with your companions goes to the core. When you Aid a skill check in which you have expert proficiency or better, a failure or critical failure on your Aid roll becomes a success.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

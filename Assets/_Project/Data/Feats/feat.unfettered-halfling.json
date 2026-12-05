@@ -1,0 +1,13 @@
+{
+  "id": "feat.unfettered-halfling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfettered Halfling",
+  "description": "You trained to make sure nobody restrains you again. A success on an Escape check upgrades to a critical success, as does a success on a save against anything that would make you grabbed, immobilized, or restrained. A creature that fails to Grapple you suffers a critical failure instead.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

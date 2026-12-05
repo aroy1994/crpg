@@ -1,0 +1,16 @@
+{
+  "id": "feat.bounce-back",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bounce Back",
+  "description": "You recover from brushes with death with remarkable toughness. Your wounded value doesn't increase as a result of losing the dying condition.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You lose the dying condition.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

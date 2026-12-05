@@ -1,0 +1,14 @@
+{
+  "id": "feat.advanced-general-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced General Training",
+  "description": "A long adventuring career has given you assorted useful abilities. Pick a general feat of up to 7th level, for which you must meet the prerequisites. Taking this feat again is allowed, each time with a different general feat.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true,
+  "repeatable": true
+}

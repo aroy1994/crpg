@@ -1,0 +1,19 @@
+{
+  "id": "feat.dwarven-reinforcement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarven Reinforcement",
+  "description": "Spending 1 hour on an item gives it a +1 circumstance bonus to Hardness for 24 hours. The bonus is +2 if you are a master in Crafting and +3 if you are legendary. You can also reinforce part of a structure, but an hour typically covers only something like a door, a few windows, or a section fitting in a 10-foot cube.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

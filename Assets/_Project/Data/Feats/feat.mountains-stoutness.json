@@ -1,0 +1,13 @@
+{
+  "id": "feat.mountains-stoutness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain's Stoutness",
+  "description": "Your maximum Hit Points go up by your level. While dying, your recovery check DC is 9 + your dying value rather than 10 + your dying value. With Toughness as well, the Hit Point bonuses add together and the recovery check DC becomes 6 + your dying value.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

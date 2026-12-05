@@ -1,0 +1,13 @@
+{
+  "id": "feat.ancestral-suspicion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Suspicion",
+  "description": "Effects that would leave you controlled, such as dominate, are easier to resist: you get +2 circumstance to the saves. The same +2 applies to Sense Motive Perception checks to tell whether a creature is under such an effect. A successful save against one becomes a critical success.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

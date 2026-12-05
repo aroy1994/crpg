@@ -1,0 +1,13 @@
+{
+  "id": "feat.unconventional-weaponry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unconventional Weaponry",
+  "description": "You have studied a weapon from another ancestry or culture. Pick an uncommon simple or martial weapon that bears an ancestry trait (such as dwarf, goblin, or orc) or is widespread in another culture. You can obtain it, and it counts as simple for your proficiency. Provided you are trained in every martial weapon, you may select an uncommon advanced weapon with an ancestry trait, or common elsewhere, instead; you can obtain it, you have familiarity with it, and it counts as martial for proficiency.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.expert-longevity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expert Longevity",
+  "description": "When you choose the skill Ancestral Longevity trains, you may also choose a skill you're already trained in and become an expert in it, until Ancestral Longevity expires. When both effects lapse, you can retrain one skill increase; the replacement increase must either train the skill from Ancestral Longevity or grant expertise in the skill from Expert Longevity.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.ancestral-longevity"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.adaptive-adept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adaptive Adept",
+  "description": "You further merge your class's tradition with your adapted one. Pick either a cantrip or a 1st-rank spell belonging to the same tradition as your Adapted Cantrip. It is added to your spell options exactly as that cantrip was, and you cast it using your class's tradition. A 1st-rank pick comes without heightened versions: prepared casters can't prepare it at higher ranks, and repertoire casters can't learn those versions or make it a signature spell.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.adapted-cantrip"
+    },
+    {
+      "text": "can cast 3rd-level spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

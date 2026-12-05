@@ -1,0 +1,16 @@
+{
+  "id": "feat.incredible-improvisation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Improvisation",
+  "description": "Inspiration lifts you in a skill you haven't trained. The triggering check gets a circumstance bonus of +4.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You attempt a check with a skill you are untrained in.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

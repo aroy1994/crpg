@@ -1,0 +1,13 @@
+{
+  "id": "feat.halfling-weapon-familiarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halfling Weapon Familiarity",
+  "description": "You can obtain any uncommon weapon that has the halfling trait. You are also familiar with halfling-trait weapons, slings, and shortswords: when working out proficiency, a martial weapon among them counts as simple, and an advanced one counts as martial. Starting at 5th level, a critical hit with any of these weapons also applies its critical specialization effect.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

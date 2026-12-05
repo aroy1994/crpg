@@ -1,0 +1,13 @@
+{
+  "id": "feat.unburdened-iron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unburdened Iron",
+  "description": "Armor you wear never lowers your Speed. Any other Speed penalty you suffer, such as from the encumbered condition or a spell, is lessened by 5 feet. For example, encumbered's -10 feet becomes -5 feet. If you have several Speed penalties, reduce only one of them.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

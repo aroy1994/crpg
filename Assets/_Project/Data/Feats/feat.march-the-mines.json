@@ -1,0 +1,14 @@
+{
+  "id": "feat.march-the-mines",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "March the Mines",
+  "description": "For this activity you have a 15-foot burrow Speed (unless yours is already higher), then either Stride twice or Burrow twice. One willing ally adjacent to you when you start moving can come along, ending its movement one square behind you.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "2",
+  "needsEngineSupport": true
+}

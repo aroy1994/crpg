@@ -1,0 +1,13 @@
+{
+  "id": "feat.unwavering-mien",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unwavering Mien",
+  "description": "When a mental effect with a duration of at least 2 rounds affects you, its duration is shortened by 1 round. You still need natural sleep, but your saves against effects that put you to sleep count as one degree of success better. This covers sleep effects only, not other ways of losing consciousness.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

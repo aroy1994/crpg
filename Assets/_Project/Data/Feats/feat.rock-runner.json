@@ -1,0 +1,13 @@
+{
+  "id": "feat.rock-runner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rock Runner",
+  "description": "Stone-based difficult terrain (rubble, gravel) no longer slows you, nor does uneven stone or earth. Balancing on narrow or uneven stone or earth with Acrobatics leaves you not off-guard, and any success on that check upgrades to a critical success.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

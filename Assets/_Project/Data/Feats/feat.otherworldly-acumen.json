@@ -1,0 +1,18 @@
+{
+  "id": "feat.otherworldly-acumen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Otherworldly Acumen",
+  "description": "Choose a common 2nd-rank spell on the tradition of an innate spell from a different elf ancestry feat (the arcane list, for instance, if you have Otherworldly Magic). You cast it once per day as an innate spell of that tradition. One day of downtime lets you swap it for another common 2nd-rank spell of that tradition.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "at least one innate spell gained from an elf ancestry feat"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.supernatural-charm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Supernatural Charm",
+  "description": "Elven magic in your blood makes you more alluring. Once per day you can innately cast charm at 1st rank, as an arcane spell.",
+  "traits": [
+    "trait.half-elf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

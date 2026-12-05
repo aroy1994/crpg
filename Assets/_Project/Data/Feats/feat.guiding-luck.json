@@ -1,0 +1,18 @@
+{
+  "id": "feat.guiding-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guiding Luck",
+  "description": "Luck points your gaze and your blows true. Halfling Luck can be used twice a day: once for its usual trigger, and once after you fail a Perception check or an attack roll.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.halfling-luck"
+    }
+  ],
+  "needsEngineSupport": true
+}

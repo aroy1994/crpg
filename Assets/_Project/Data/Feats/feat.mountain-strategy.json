@@ -1,0 +1,13 @@
+{
+  "id": "feat.mountain-strategy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain Strategy",
+  "description": "Against giants, goblins and orcs (or other traits typical of your people's old enemies), your weapon and unarmed strikes get +1 circumstance damage. Attacks with several damage dice get a bonus equal to that dice count. Whenever a creature scores a critical hit on you and hurts you, that same bonus applies against it for 1 minute, no matter its traits.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

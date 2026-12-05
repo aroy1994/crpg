@@ -1,0 +1,18 @@
+{
+  "id": "feat.dance-underfoot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dance Underfoot",
+  "description": "You duck between enemies' legs mid-fight. A successful Tumble Through may finish inside the space of a Large or larger enemy. Likewise, Step Lively lets you Step into the space of the enemy that set it off. The GM judges whether that enemy has legs or otherwise leaves enough room; sharing space with a dragon or giant works, but an ooze doesn't.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.step-lively"
+    }
+  ],
+  "needsEngineSupport": true
+}

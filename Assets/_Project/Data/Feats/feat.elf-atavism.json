@@ -1,0 +1,13 @@
+{
+  "id": "feat.elf-atavism",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elf Atavism",
+  "description": "Your elven ancestry is especially strong, or you grew up among elves. You gain the benefits of an elf heritage from that side of your family. Heritages that depend on or enhance an elven trait you lack are generally off-limits; for example, Ancient Elf requires that your other ancestry also lives many centuries. The GM may offer some other benefit then. This feat is available at 1st level alone, and retraining into or out of it is not allowed.",
+  "traits": [
+    "trait.half-elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.boulder-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boulder Roll",
+  "description": "Step into the space of a foe your size or smaller, shoving it into the open space directly behind it. It must move even into danger. The foe may attempt a Fortitude save against your Athletics DC to resist being moved. If it makes the save, it suffers bludgeoning damage of your level plus your Strength modifier, except on a critical success. With no open space to be pushed into, such as when hemmed in by solid objects or creatures, nothing happens.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "feat": "feat.rock-runner"
+    }
+  ],
+  "needsEngineSupport": true
+}

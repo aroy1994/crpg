@@ -1,0 +1,13 @@
+{
+  "id": "feat.magic-rider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magic Rider",
+  "description": "When a teleportation spell targets you and carries more than one creature, the caster can include one extra creature beyond the usual limit. Also, when a teleport spell targets you, you and the other targets land no more than 1 mile off target, regardless of how far you travel.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

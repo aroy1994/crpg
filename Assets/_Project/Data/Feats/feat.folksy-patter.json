@@ -1,0 +1,13 @@
+{
+  "id": "feat.folksy-patter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Folksy Patter",
+  "description": "You can hide a simple three-word message inside everyday chatter, using slang, jokes, and halfling loanwords. Your intended listener makes a DC 20 Perception check to decode it. Lower that DC by 5 when the listener is a halfling, by 5 when they know this feat, and by 10 when both apply. Eavesdroppers can roll Perception against your Deception DC to understand it. Bonuses or penalties to Sense Motive Perception checks apply to decoding it.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

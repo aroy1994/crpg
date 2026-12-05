@@ -1,0 +1,13 @@
+{
+  "id": "feat.stubborn-persistence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stubborn Persistence",
+  "description": "You keep going through ordeals that would drop others. Whenever you would become fatigued, make a flat check against DC 17; succeeding means you don't become fatigued. If an underlying cause of the fatigue goes unaddressed, such as missing rest, you have to repeat the check at intervals the GM sets, until you fail it or fix the cause.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

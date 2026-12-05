@@ -1,0 +1,13 @@
+{
+  "id": "feat.forlorn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forlorn",
+  "description": "Saving throws against emotion effects get a +1 circumstance bonus. A success on such a save becomes a critical success.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

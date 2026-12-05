@@ -1,0 +1,17 @@
+{
+  "id": "feat.halfling-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Halfling Luck",
+  "description": "You reroll the triggering check and must keep the new result, even if it's worse.",
+  "traits": [
+    "trait.fortune",
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "actions": "free",
+  "trigger": "You fail a skill check or a saving throw.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

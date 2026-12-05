@@ -1,0 +1,13 @@
+{
+  "id": "feat.multitalented",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Multitalented",
+  "description": "You juggle multiple classes easily. Take a multiclass dedication feat of 2nd level, even when you'd normally be barred from another dedication feat until you picked up more feats in your present archetype. With the half-elf versatile heritage, you needn't satisfy that feat's attribute modifier prerequisites.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

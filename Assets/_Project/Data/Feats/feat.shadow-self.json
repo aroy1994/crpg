@@ -1,0 +1,21 @@
+{
+  "id": "feat.shadow-self",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow Self",
+  "description": "You fade from your enemies' notice and seem to be somewhere else. For 1 minute you are invisible, ending early if you take a hostile action. Pick a point within 10 feet of you; until the invisibility ends, anyone looking for you thinks you are hidden there. Should they find clear proof you aren't there, they drop that belief but still can't tell where you actually are.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "trigger": "You succeed at Stealth to Hide and are hidden from every foe present, or succeed at Stealth to Sneak and are undetected by every foe present.",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

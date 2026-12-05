@@ -1,0 +1,13 @@
+{
+  "id": "feat.ageless-patience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ageless Patience",
+  "description": "When you take a Perception or skill check that needs 1 action or more, you can spend twice the normal time on it. Doing so gives a +2 circumstance bonus and means a natural 1 doesn't lower your degree of success; you get a critical failure only if you miss the DC by 10 or more. For example, you could spend 2 actions on Seek. In exploration or downtime, it means taking twice as long. The GM may deny the benefit when delay would undermine you, such as in a tense talk with an impatient creature.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

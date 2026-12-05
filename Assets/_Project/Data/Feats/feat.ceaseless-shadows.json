@@ -1,0 +1,18 @@
+{
+  "id": "feat.ceaseless-shadows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ceaseless Shadows",
+  "description": "You vanish easily, even in the open. You don't need cover or concealment to Hide or Sneak. Where you would have lesser cover against a creature, you get standard cover instead and can Take Cover. Where you would have standard cover against a creature, you get greater cover instead.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "feat": "feat.distracting-shadows"
+    }
+  ],
+  "needsEngineSupport": true
+}

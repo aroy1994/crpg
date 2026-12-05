@@ -1,0 +1,13 @@
+{
+  "id": "feat.distracting-shadows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distracting Shadows",
+  "description": "Creatures a size category or more above yours (usually Medium and larger) can serve as your cover when you Hide or Sneak. They still don't count as cover for other uses, such as Take Cover.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.cultural-adaptability",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cultural Adaptability",
+  "description": "Years on the road taught you to fit in with whichever people surround you. You receive the Adopted Ancestry general feat, along with a 1st-level ancestry feat drawn from the ancestry you named for Adopted Ancestry.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

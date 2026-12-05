@@ -1,0 +1,13 @@
+{
+  "id": "feat.natural-skill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Natural Skill",
+  "description": "Your ingenuity lets you pick up many skills. You become trained in two skills of your choice.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

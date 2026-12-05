@@ -1,0 +1,13 @@
+{
+  "id": "feat.stonemasons-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stonemason's Eye",
+  "description": "Crafting becomes a trained skill for you; if it already was, take the Specialty Crafting skill feat (stonemasonry) instead. Spotting unusual stonework with Perception gets a +2 circumstance bonus, covering mechanical traps built from or concealed within stone. Without actively searching, the GM still rolls a secret check for you, but without that bonus.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

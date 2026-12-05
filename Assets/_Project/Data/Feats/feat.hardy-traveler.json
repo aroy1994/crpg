@@ -1,0 +1,13 @@
+{
+  "id": "feat.hardy-traveler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hardy Traveler",
+  "description": "With friends beside you and hope inside you, no road is too long or load too heavy. Your maximum Bulk limit and your encumbered Bulk limit both go up by 1. During overland travel your Speed also gains a circumstance bonus of 10 feet.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

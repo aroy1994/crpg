@@ -1,0 +1,13 @@
+{
+  "id": "feat.telluric-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telluric Power",
+  "description": "On a melee Strike against a target sharing your earth or stone ground, add a circumstance bonus to damage equal to your number of weapon damage dice.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

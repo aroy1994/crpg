@@ -1,0 +1,13 @@
+{
+  "id": "feat.unhampered-passage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unhampered Passage",
+  "description": "You refuse to stay bound. Once each day you can innately cast unfettered movement, a primal spell, targeting yourself.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

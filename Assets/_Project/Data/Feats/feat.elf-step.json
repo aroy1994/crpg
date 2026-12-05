@@ -1,0 +1,14 @@
+{
+  "id": "feat.elf-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elf Step",
+  "description": "You Step 5 feet twice.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.dwarven-doughtiness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarven Doughtiness",
+  "description": "When your turn ends, your frightened value drops by 2 instead of by 1.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

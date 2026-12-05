@@ -1,0 +1,19 @@
+{
+  "id": "feat.nimble-elf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Elf",
+  "description": "Your Speed increases by 5 feet.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "speed",
+      "value": 5
+    }
+  ],
+  "needsEngineSupport": false
+}

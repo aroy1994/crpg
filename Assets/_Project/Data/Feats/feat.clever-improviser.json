@@ -1,0 +1,13 @@
+{
+  "id": "feat.clever-improviser",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clever Improviser",
+  "description": "You manage well when you're in over your head. Untrained Improvisation, a general feat, is yours. Skill actions that normally demand training are also open to you even if you are untrained.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

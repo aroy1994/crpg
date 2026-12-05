@@ -1,0 +1,13 @@
+{
+  "id": "feat.natural-ambition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Natural Ambition",
+  "description": "You were raised to aim high, and it speeds your progress in your profession. You gain a 1st-level class feat from your class. You must meet its prerequisites, but you can choose it later in character creation so you know which ones you meet.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

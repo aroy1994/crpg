@@ -1,0 +1,25 @@
+{
+  "id": "feat.dwarven-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dwarven Lore",
+  "description": "Trained rank in Crafting and Religion is yours. Where you'd already be trained in one from another source, choose a different skill to train. Dwarf Lore is also granted, via the Additional Lore general feat.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.crafting",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.religion",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

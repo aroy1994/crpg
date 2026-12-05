@@ -1,0 +1,15 @@
+{
+  "id": "feat.stone-bones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stone Bones",
+  "description": "Make a DC 17 flat check. On a success, the critical hit is treated as a normal hit instead.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A critical hit that deals physical damage hits you.",
+  "needsEngineSupport": true
+}

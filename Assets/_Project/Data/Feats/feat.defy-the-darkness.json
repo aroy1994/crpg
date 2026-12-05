@@ -1,0 +1,18 @@
+{
+  "id": "feat.defy-the-darkness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defy the Darkness",
+  "description": "You gain greater darkvision, letting you see through magical darkness even when it would normally block darkvision, such as the darkness of a 4th-rank darkness spell. In exchange, you can't cast spells, activate items, or use any other abilities that have the darkness trait.",
+  "traits": [
+    "trait.dwarf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "darkvision"
+    }
+  ],
+  "needsEngineSupport": true
+}

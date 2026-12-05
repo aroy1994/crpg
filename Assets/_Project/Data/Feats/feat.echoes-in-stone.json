@@ -1,0 +1,16 @@
+{
+  "id": "feat.echoes-in-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Echoes in Stone",
+  "description": "You focus your senses on the ground beneath you. Your tremorsense is imprecise and reaches 20 feet, lasting through to the beginning of your following turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.dwarf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "actions": "1",
+  "requirements": "You are standing on stone or earth.",
+  "needsEngineSupport": true
+}

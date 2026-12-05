@@ -1,0 +1,18 @@
+{
+  "id": "feat.orc-sight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orc Sight",
+  "description": "Orc blood gives you your ancestors' sharp eyes. You gain darkvision, so darkness and dim light are as clear to you as bright light, although darkness shows only black and white. Only at 1st level may you select this, and retraining into or out of it is not possible.",
+  "traits": [
+    "trait.half-orc"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "low-light vision"
+    }
+  ],
+  "needsEngineSupport": true
+}

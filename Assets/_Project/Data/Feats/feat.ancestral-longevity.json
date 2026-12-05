@@ -1,0 +1,18 @@
+{
+  "id": "feat.ancestral-longevity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Longevity",
+  "description": "When you make your daily preparations, you can draw on your long life to become trained in one skill of your choice until you next prepare. Because this training is temporary, it can't satisfy prerequisites for skill increases or permanent character options such as feats.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "prerequisites": [
+    {
+      "text": "at least 100 years old"
+    }
+  ],
+  "needsEngineSupport": true
+}

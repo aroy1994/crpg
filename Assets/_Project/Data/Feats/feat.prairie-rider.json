@@ -1,0 +1,13 @@
+{
+  "id": "feat.prairie-rider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prairie Rider",
+  "description": "Childhood among your clan's ponies and riding dogs left you at home with animals. Nature becomes a trained skill for you; if you would already be trained in it from another source, choose a different skill instead. Commanding a standard halfling mount (a pony or riding dog, for instance) with Command an Animal earns you a circumstance bonus of +1.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

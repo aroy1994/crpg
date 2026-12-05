@@ -1,0 +1,13 @@
+{
+  "id": "feat.martial-experience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Martial Experience",
+  "description": "Using a weapon you lack proficiency with, your proficiency bonus equals your level. Reaching 11th level makes you trained with every weapon.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

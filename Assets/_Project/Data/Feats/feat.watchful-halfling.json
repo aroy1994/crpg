@@ -1,0 +1,13 @@
+{
+  "id": "feat.watchful-halfling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Watchful Halfling",
+  "description": "You read people well enough to spot when someone is acting unlike themselves. You get a +2 circumstance bonus on Perception checks made with Sense Motive to detect a charmed or possessed character. If you aren't using Sense Motive on such a character, the GM secretly rolls a check for you to notice anyway, without that bonus. You can also use Aid to boost another creature's saving throw or other check against enchantment or possession, not just skill checks. As normal, you must first spend an action on your turn to urge the creature to resist.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.cooperative-nature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cooperative Nature",
+  "description": "Your short lifespan taught you to set differences aside and team up. Aid checks get a circumstance bonus of +4 for you.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

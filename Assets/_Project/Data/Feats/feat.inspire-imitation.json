@@ -1,0 +1,13 @@
+{
+  "id": "feat.inspire-imitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inspire Imitation",
+  "description": "You set an example that pushes your allies further. After a critical success on any skill check of yours, you can use the Aid reaction for an ally attempting the same skill without spending an action to prepare first.",
+  "traits": [
+    "trait.half-elf"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

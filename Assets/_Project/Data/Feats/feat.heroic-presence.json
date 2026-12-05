@@ -1,0 +1,17 @@
+{
+  "id": "feat.heroic-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heroic Presence",
+  "description": "Heroic blood in your veins drives your allies to a higher resolve. As many as 10 willing creatures in a 30-foot radius gain a 6th-rank zealous conviction. The effect stops immediately on any target to whom you issue a command it would ordinarily find repugnant. Depending on how you rally them, this action carries the auditory or visual trait.",
+  "traits": [
+    "trait.emotion",
+    "trait.human",
+    "trait.mental"
+  ],
+  "level": 17,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

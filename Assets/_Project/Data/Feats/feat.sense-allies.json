@@ -1,0 +1,13 @@
+{
+  "id": "feat.sense-allies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sense Allies",
+  "description": "Close-knit upbringing has tuned you to people nearby. Within 60 feet, willing allies you know about that you'd otherwise fail to detect altogether are merely hidden from you. When you target such an ally, the flat check is DC 5 rather than DC 11.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

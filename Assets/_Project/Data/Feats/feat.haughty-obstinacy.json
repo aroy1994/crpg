@@ -1,0 +1,13 @@
+{
+  "id": "feat.haughty-obstinacy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haughty Obstinacy",
+  "description": "Your ego makes you hard to order around. A success on a save against a mental effect that tries to directly control what you do becomes a critical success. When someone fails an Intimidation check to Coerce you, they get a critical failure, so they must wait 1 week before trying to Coerce you again.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

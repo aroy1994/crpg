@@ -1,0 +1,13 @@
+{
+  "id": "feat.tree-climber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tree Climber",
+  "description": "You have a 10-foot climb Speed.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

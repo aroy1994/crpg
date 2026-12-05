@@ -1,0 +1,13 @@
+{
+  "id": "feat.group-aid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Group Aid",
+  "description": "Helping allies is second nature to you. Once you Aid an ally's skill check that lacks the attack trait, you may Aid any other ally making that same check for the same purpose during that round, using a free action rather than a reaction. Your prior preparation has to apply to each of them, and each ally can be aided by you just once. Suppose you braced to hoist an ally up a wall for an Athletics check: holding the posture can help others climbing that wall in the same round.",
+  "traits": [
+    "trait.human"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

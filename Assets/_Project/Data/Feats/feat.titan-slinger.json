@@ -1,0 +1,13 @@
+{
+  "id": "feat.titan-slinger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Titan Slinger",
+  "description": "You know how to bring down huge targets with a sling. When your attack with a sling-group weapon hits a Large or larger creature, the weapon's damage die goes up by one size step.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.otherworldly-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Otherworldly Magic",
+  "description": "Pick an arcane-list cantrip; you cast it at will as an arcane innate spell. Its rank is half your level, rounded up.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

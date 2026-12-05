@@ -1,0 +1,20 @@
+{
+  "id": "feat.universal-longevity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Universal Longevity",
+  "description": "You reflect on your life and change the skill you chose with Ancestral Longevity. If you have Expert Longevity, you also change the skill chosen with it.",
+  "traits": [
+    "trait.elf"
+  ],
+  "level": 13,
+  "featType": "ancestry",
+  "actions": "1",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "feat": "feat.expert-longevity"
+    }
+  ],
+  "needsEngineSupport": true
+}

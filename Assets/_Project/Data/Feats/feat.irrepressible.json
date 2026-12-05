@@ -1,0 +1,13 @@
+{
+  "id": "feat.irrepressible",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Irrepressible",
+  "description": "You shrug off attempts to exploit your fears and feelings. Succeeding on a save versus an emotion effect upgrades to a critical success. With the gutsy halfling heritage, a critical failure on such a save is reduced to a failure.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 9,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.step-lively",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Step Lively",
+  "description": "You are practiced at dodging the heavy tread of bigger creatures. You Step to a different space that is still adjacent to that enemy.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 5,
+  "featType": "ancestry",
+  "actions": "reaction",
+  "trigger": "A Large or larger enemy finishes a move action next to you.",
+  "needsEngineSupport": true
+}

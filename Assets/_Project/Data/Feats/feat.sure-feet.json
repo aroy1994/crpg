@@ -1,0 +1,13 @@
+{
+  "id": "feat.sure-feet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sure Feet",
+  "description": "Balancing and climbing come easily to you. A success on Acrobatics to Balance, or on Athletics to Climb, is upgraded to a critical success. Attempting either action doesn't leave you off-guard.",
+  "traits": [
+    "trait.halfling"
+  ],
+  "level": 1,
+  "featType": "ancestry",
+  "needsEngineSupport": true
+}
