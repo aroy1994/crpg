@@ -1,0 +1,16 @@
+{
+  "id": "feat.defensive-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Roll",
+  "description": "You tumble to absorb a deadly hit and stay on your feet. You take only half damage from the triggering attack.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "A physical attack would drop you to 0 Hit Points",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.felling-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felling Shot",
+  "description": "Make a ranged Strike at an off-guard creature. If it hits and deals damage, the target must roll a Reflex save versus your class DC. Success: no effect. Failure: it plummets as far as 120 feet, but takes no damage when it lands. Critical failure: same as failure, plus it is unable to fly, leap, levitate or otherwise leave the ground through the end of your next turn.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

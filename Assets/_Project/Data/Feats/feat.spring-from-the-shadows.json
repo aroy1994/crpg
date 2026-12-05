@@ -1,0 +1,15 @@
+{
+  "id": "feat.spring-from-the-shadows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spring from the Shadows",
+  "description": "You burst out of concealment to attack. Stride up to your Speed, ending next to an enemy that you are hidden from or undetected by, then Strike it. Your hidden or undetected state against that enemy lasts until the Strike is done. If you have a burrow, climb, fly or swim Speed, you can use that kind of movement instead of Striding.",
+  "traits": [
+    "trait.flourish",
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

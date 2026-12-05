@@ -1,0 +1,21 @@
+{
+  "id": "feat.tactical-debilitations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tactical Debilitations",
+  "description": "You gain two more debilitations to choose from with Debilitating Strike. The first stops the target from using reactions. The second makes the target unable to flank or help allies flank.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.scoundrel"
+    },
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

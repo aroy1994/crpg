@@ -1,0 +1,16 @@
+{
+  "id": "feat.poison-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poison Weapon",
+  "description": "Smear a contact or injury poison onto the weapon you wield; with a hand free, you may also Interact to draw the poison as part of the same action. Use poisons you have found, or the simple injury poisons this feat grants. When you prepare each day, you can ready as many simple injury poisons as your level. They inflict 1d4 poison damage and allow no save. Only you can apply them effectively, and they spoil once you next prepare.",
+  "traits": [
+    "trait.manipulate",
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a weapon.",
+  "needsEngineSupport": true
+}

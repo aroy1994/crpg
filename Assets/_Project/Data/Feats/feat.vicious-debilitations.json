@@ -1,0 +1,21 @@
+{
+  "id": "feat.vicious-debilitations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vicious Debilitations",
+  "description": "You gain two more debilitations to choose from with Debilitating Strike. The first gives the target weakness 5 to bludgeoning, piercing or slashing damage, whichever you pick. The second makes the target clumsy 1.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.ruffian"
+    },
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.distracting-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distracting Feint",
+  "description": "A creature left off-guard by your Feint is rattled further: it gets a circumstance penalty of -2 on Perception checks and on Reflex saves.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.scoundrel"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.blank-slate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blank Slate",
+  "description": "Your trickery fools even powerful magical spying. Detection, revelation and scrying effects pass over you, your belongings and your auras without finding anything, unless the effect's counteract rank is at least 10. For instance, detect magic would still sense other magic nearby but none on you, truesight wouldn't reveal you, and locate or scrying wouldn't find you.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

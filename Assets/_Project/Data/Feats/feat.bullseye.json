@@ -1,0 +1,14 @@
+{
+  "id": "feat.bullseye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bullseye",
+  "description": "Take careful aim past concealment and cover. Your next thrown-weapon Strike this turn gets a +1 circumstance bonus to the attack roll and ignores the target's concealed condition and any lesser or standard cover. Against greater cover, the target counts as having only standard cover.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

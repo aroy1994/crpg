@@ -1,0 +1,13 @@
+{
+  "id": "feat.far-throw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Far Throw",
+  "description": "Your thrown-weapon Strikes take only a -1 penalty per additional range increment to the target, instead of -2.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

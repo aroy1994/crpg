@@ -1,0 +1,15 @@
+{
+  "id": "feat.instant-opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instant Opening",
+  "description": "You throw your foe off with a sharp word or insulting gesture. Choose a target within 30 feet. Until your next turn ends, it is off-guard against your attacks. How you describe the distraction decides whether the action has the auditory or the visual trait.",
+  "traits": [
+    "trait.concentrate",
+    "trait.rogue"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

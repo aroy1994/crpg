@@ -1,0 +1,14 @@
+{
+  "id": "feat.predictable",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predictable!",
+  "description": "Watch one opponent and roll Perception to Sense Motive against its Deception DC or a hard DC for its level, taking the higher. Critical success: you see through its plan, getting +2 circumstance to AC against it and +2 circumstance to your next save against it, both ending when your next turn begins. Success: the same with +1 bonuses. Failure: nothing gained. Critical failure: you guess wrong, taking -1 circumstance to AC against it and -1 circumstance to your next save against it, until your next turn begins.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

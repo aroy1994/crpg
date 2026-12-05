@@ -1,0 +1,21 @@
+{
+  "id": "feat.tactical-entry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tactical Entry",
+  "description": "You get a free Stride, and it doesn't provoke any reactions.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "free",
+  "requirements": "You rolled Stealth for initiative this encounter, and no one, you or enemies, has taken a turn yet",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

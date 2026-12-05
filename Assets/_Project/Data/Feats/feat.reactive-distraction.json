@@ -1,0 +1,27 @@
+{
+  "id": "feat.reactive-distraction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Distraction",
+  "description": "You swap places with your decoy to fool your foe. Even if you are being observed, you can use Perfect Distraction, provided your Sneak ends with you concealed or in a spot with cover or greater cover. The decoy takes the attack or effect in your place. With an area effect, if your Sneak doesn't carry you outside the area, you and the decoy are both affected.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.rogue"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An attack would hit you, an effect would target you, or you are in an effect's area",
+  "requirements": "Perfect Distraction is ready for you to use",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.perfect-distraction"
+    }
+  ],
+  "needsEngineSupport": true
+}

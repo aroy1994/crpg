@@ -1,0 +1,22 @@
+{
+  "id": "feat.hidden-paragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hidden Paragon",
+  "description": "When you vanish from sight, you truly disappear. You are invisible for 1 minute, and hostile actions don't end that. Revealing light, see the unseen and similar effects can't expose you, although creatures can still find you with the Seek action as normal.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You become hidden from all your foes through a Stealth check to Hide, or undetected by all of them through a Stealth check to Sneak",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

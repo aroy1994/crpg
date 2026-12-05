@@ -1,0 +1,15 @@
+{
+  "id": "feat.sidestep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sidestep",
+  "description": "You slip aside and nudge the blow elsewhere. Pick a creature next to you that the attack could also reach, by its reach or maximum range. The attack now goes against that creature, and the attacker rerolls the attack roll for the new target.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A Strike against you misses (fails or critically fails)",
+  "needsEngineSupport": true
+}

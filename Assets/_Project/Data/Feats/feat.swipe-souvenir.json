@@ -1,0 +1,15 @@
+{
+  "id": "feat.swipe-souvenir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swipe Souvenir",
+  "description": "You attempt to Escape from a creature that has you grabbed or restrained. On a success, you may additionally try to Steal from that creature, even though it is in combat.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "A creature has you grabbed or restrained",
+  "needsEngineSupport": true
+}

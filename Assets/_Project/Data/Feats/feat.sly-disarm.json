@@ -1,0 +1,13 @@
+{
+  "id": "feat.sly-disarm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sly Disarm",
+  "description": "You may use Thievery rather than Athletics to Disarm. Succeed at a Disarm this way, and the target is off-guard to the next attack you make, as long as it comes before your turn ends.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

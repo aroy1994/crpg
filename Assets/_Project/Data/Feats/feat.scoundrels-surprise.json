@@ -1,0 +1,15 @@
+{
+  "id": "feat.scoundrels-surprise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scoundrel's Surprise",
+  "description": "Once you have Impersonated someone with a disguise kit, you can dramatically cast the disguise aside. Creatures that had not seen through it are off-guard to your next attack, if you make it by the end of this turn.",
+  "traits": [
+    "trait.manipulate",
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

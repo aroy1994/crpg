@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-poison-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Poison Weapon",
+  "description": "Simple poisons you apply with Poison Weapon deal 2d4 poison damage instead of 1d4. A poison applied this way is not lost when your attack roll is a critical failure.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.poison-weapon"
+    }
+  ],
+  "needsEngineSupport": true
+}

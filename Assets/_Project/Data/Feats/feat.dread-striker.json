@@ -1,0 +1,13 @@
+{
+  "id": "feat.dread-striker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dread Striker",
+  "description": "Any frightened creature is off-guard to your attacks.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

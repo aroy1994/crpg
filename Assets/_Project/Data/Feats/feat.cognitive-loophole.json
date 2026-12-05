@@ -1,0 +1,16 @@
+{
+  "id": "feat.cognitive-loophole",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cognitive Loophole",
+  "description": "You find a gap in a mental effect and shake it off for a time. You ignore one mental effect on you through the end of your next turn. Any single effect can be suppressed this way only once, and you can't suppress an effect you chose to accept. The reaction works even when the mental effect prevents you from taking reactions.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your turn ends",
+  "requirements": "You are under a mental effect",
+  "needsEngineSupport": true
+}

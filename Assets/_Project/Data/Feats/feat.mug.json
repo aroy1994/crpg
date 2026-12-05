@@ -1,0 +1,14 @@
+{
+  "id": "feat.mug",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mug",
+  "description": "Strike an enemy next to you with a melee attack. If that hit deals sneak attack damage, you can also try to Steal from the target despite the fight.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

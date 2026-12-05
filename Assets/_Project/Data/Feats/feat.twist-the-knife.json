@@ -1,0 +1,15 @@
+{
+  "id": "feat.twist-the-knife",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twist The Knife",
+  "description": "Make the wound worse by twisting your blade. The target takes persistent bleed damage equal to the number of sneak attack damage dice you rolled.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You just hit an off-guard target with a melee Strike, and it took sneak attack damage.",
+  "needsEngineSupport": true
+}

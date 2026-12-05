@@ -1,0 +1,21 @@
+{
+  "id": "feat.shove-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shove Down",
+  "description": "Use the momentum of your push to knock the foe over. Attempt to Trip the target of your successful Shove, even if it is now out of your reach.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "requirements": "Your last action was a successful Shove.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

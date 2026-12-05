@@ -1,0 +1,13 @@
+{
+  "id": "feat.predictive-purchase-rogue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predictive Purchase",
+  "description": "You get two feats, Prescient Planner and Prescient Consumable. Whenever Prescient Planner is used, retrieving the item from your pack or a similar container costs a 2-action activity, not a full minute.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

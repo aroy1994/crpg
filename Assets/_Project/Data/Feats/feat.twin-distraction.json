@@ -1,0 +1,19 @@
+{
+  "id": "feat.twin-distraction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Distraction",
+  "description": "If both Strikes from Twin Feint deal damage to the target, it must make a Will save against your class DC. On a failure it becomes stupefied 1, lasting through your next turn.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "requirements": "You wield a melee weapon in each hand.",
+  "prerequisites": [
+    {
+      "feat": "feat.twin-feint"
+    }
+  ],
+  "needsEngineSupport": true
+}

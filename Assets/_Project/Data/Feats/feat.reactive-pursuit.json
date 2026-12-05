@@ -1,0 +1,15 @@
+{
+  "id": "feat.reactive-pursuit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Pursuit",
+  "description": "Follow a retreating enemy: Stride, ending adjacent to the triggering foe. This move does not provoke reactions from that foe. If you have a Burrow, Climb, Fly, or Swim speed, you can use it in place of Stride.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A foe next to you moves off, and you could Stride to end beside it.",
+  "needsEngineSupport": true
+}

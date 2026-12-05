@@ -1,0 +1,16 @@
+{
+  "id": "feat.sabotage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sabotage",
+  "description": "Pick an item a creature within reach is wielding or carrying that has moving parts to interfere with; a shortbow would do, a longsword would not. Roll Thievery against the creature's Reflex DC. Damage from this can never push the item under its Broken Threshold. Critical success: damage of 4 times your Thievery proficiency bonus. Success: damage of 2 times that bonus. Critical failure: the creature cannot be Sabotaged by you again for 1 day.",
+  "traits": [
+    "trait.incapacitation",
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a free hand.",
+  "needsEngineSupport": true
+}

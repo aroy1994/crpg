@@ -1,0 +1,15 @@
+{
+  "id": "feat.delay-trap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Delay Trap",
+  "description": "Try to jam a trap's mechanism so it goes off late. Make a Thievery check as though to Disable a Device on it, but use these results. Critical success: the trap does not go off, or its activation is pushed back to either the start or the end of your next turn. Success: as with a critical success, but the GM picks the result that is worse for you. Failure: nothing happens. Critical failure: you are off-guard through to the beginning of your next turn.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A trap within your reach is set off.",
+  "needsEngineSupport": true
+}

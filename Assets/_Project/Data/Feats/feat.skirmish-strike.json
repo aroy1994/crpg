@@ -1,0 +1,16 @@
+{
+  "id": "feat.skirmish-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skirmish Strike",
+  "description": "Combine movement and attack in one action: Step then Strike, or Strike then Step, in whichever order you prefer.",
+  "traits": [
+    "trait.flourish",
+    "trait.ranger",
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

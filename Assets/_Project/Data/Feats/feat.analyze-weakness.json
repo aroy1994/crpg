@@ -1,0 +1,20 @@
+{
+  "id": "feat.analyze-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Analyze Weakness",
+  "description": "Examine a creature you have identified to find weak points. The next time before your turn ends that you deal sneak attack damage to it with a Strike, add 2d6 precision damage. This becomes 3d6 at 11th level and 4d6 at 17th level.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You previously identified the creature using Recall Knowledge.",
+  "prerequisites": [
+    {
+      "text": "sneak attack 2d6"
+    }
+  ],
+  "needsEngineSupport": true
+}

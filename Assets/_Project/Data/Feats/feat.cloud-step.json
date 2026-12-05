@@ -1,0 +1,19 @@
+{
+  "id": "feat.cloud-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cloud Step",
+  "description": "Your acrobatic mastery lets you briefly walk on surfaces that can't really support you. When you Stride, you can cross water, open air and solid surfaces that bear only limited weight as though they were ordinary ground. You also don't set off weight-sensitive pressure plates on traps you pass over. When your turn ends, you sink, fall, break fragile surfaces or set off traps as usual for where you are.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

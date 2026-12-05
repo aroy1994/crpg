@@ -1,0 +1,15 @@
+{
+  "id": "feat.ricochet-stance-rogue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Stance",
+  "description": "You enter a stance in which your thrown weapons bounce back to you. While in it, any thrown weapon that deals bludgeoning or slashing damage on a ranged Strike returns to your hand right away, so you can use it for more Strikes. The target must be within the weapon's range increment, and you need a free hand to catch it. If you throw it at a target beyond its range increment, it flies back toward you for a distance equal to the range increment, then drops to the ground.",
+  "traits": [
+    "trait.rogue",
+    "trait.stance"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

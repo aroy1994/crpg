@@ -1,0 +1,23 @@
+{
+  "id": "feat.watch-your-back",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Watch Your Back",
+  "description": "Roll Intimidation against the Will DC of a target no more than 30 feet away. On a success, the target is wary of you for 1 minute: it gets a status bonus of +2 on Perception checks against you, but a status penalty of -2 on Will saves versus fear effects.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

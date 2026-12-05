@@ -1,0 +1,20 @@
+{
+  "id": "feat.perfect-distraction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Distraction",
+  "description": "You Sneak and leave a decoy behind. The decoy works like the spell mislead, except you are undetected rather than invisible. As with the spell, you can keep concentrating to move the decoy, whether or not you stay hidden for the duration. Afterward, 10 minutes of setup are required to prepare a new decoy before this can be used again.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

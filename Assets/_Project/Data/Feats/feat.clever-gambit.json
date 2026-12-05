@@ -1,0 +1,20 @@
+{
+  "id": "feat.clever-gambit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clever Gambit",
+  "description": "Using what you know of your foe, you reposition smartly. Step or Stride; this movement does not provoke reactions from the creature that triggered this.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your Strike critically hits and damages a creature you have identified with Recall Knowledge.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.mastermind"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.dispelling-slice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dispelling Slice",
+  "description": "Strike an off-guard creature. If the Strike deals sneak attack damage, you try to counteract one spell of your choice currently on the target. Counteract rank is your level halved and rounded up; counteract modifier is your class DC minus 10.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

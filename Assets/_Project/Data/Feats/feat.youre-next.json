@@ -1,0 +1,26 @@
+{
+  "id": "feat.youre-next",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "You're Next",
+  "description": "With one foe down, you rattle another. You Demoralize a creature up to 60 feet away, getting a circumstance bonus of +2 on the check. At legendary Intimidation, you can instead do this as a free action when the same thing happens.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.rogue",
+    "trait.swashbuckler",
+    "trait.visual"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You drop an enemy to 0 HP.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

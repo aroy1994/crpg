@@ -1,0 +1,21 @@
+{
+  "id": "feat.precise-debilitations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precise Debilitations",
+  "description": "You gain two more debilitations to choose from with Debilitating Strike. The first makes the target take an extra 2d6 precision damage from your attacks. The second makes the target off-guard.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.thief"
+    },
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

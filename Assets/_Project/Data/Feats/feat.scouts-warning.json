@@ -1,0 +1,16 @@
+{
+  "id": "feat.scouts-warning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scout's Warning",
+  "description": "You alert your allies with a shout or a hand signal. Each ally gets a +1 circumstance bonus to initiative rolls, or +2 if you are using the Scout exploration activity. The action has the auditory trait if you call out, or the visual trait if you gesture.",
+  "traits": [
+    "trait.ranger",
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You are about to roll Perception or Survival for initiative.",
+  "needsEngineSupport": true
+}

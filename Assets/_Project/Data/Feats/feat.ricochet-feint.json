@@ -1,0 +1,18 @@
+{
+  "id": "feat.ricochet-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ricochet Feint",
+  "description": "Your Ricochet Stance lets you bank a thrown weapon off an enemy to throw it off balance. Your Feint can target any creature that stands within one range increment of the thrown weapon in your grip, instead of only creatures in melee reach.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.ricochet-stance-rogue"
+    }
+  ],
+  "needsEngineSupport": true
+}

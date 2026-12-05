@@ -1,0 +1,19 @@
+{
+  "id": "feat.overextending-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overextending Feint",
+  "description": "When a Feint succeeds, you can apply these results rather than the usual ones. Critical success: until its next turn ends, every attack roll the target makes against you suffers a circumstance penalty of 2. Success: only the target's very next attack roll against you suffers that 2 penalty (circumstance), and it fades when its next turn ends if unused.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.the-harder-they-fall-rogue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Harder They Fall",
+  "description": "If your Trip succeeds against an off-guard foe, it takes 1d6 bludgeoning damage from the fall. On a critical success, add your sneak attack damage on top of that 1d6 bludgeoning.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

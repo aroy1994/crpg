@@ -1,0 +1,16 @@
+{
+  "id": "feat.quick-draw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Draw",
+  "description": "As a single action, you pull out a weapon and immediately make a Strike with it.",
+  "traits": [
+    "trait.gunslinger",
+    "trait.ranger",
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.leave-an-opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leave An Opening",
+  "description": "Your heavy blows create gaps for your friends. If you score a critical hit with a melee attack on an off-guard opponent and deal damage, one ally you pick, who has Reactive Strike available, can use it on the target as though it had used a manipulate action.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

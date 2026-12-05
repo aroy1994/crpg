@@ -1,0 +1,13 @@
+{
+  "id": "feat.strong-arm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strong Arm",
+  "description": "Thrown weapons you Strike with have their range increment increased by 10 feet.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

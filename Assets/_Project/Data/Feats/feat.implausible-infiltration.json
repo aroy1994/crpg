@@ -1,0 +1,26 @@
+{
+  "id": "feat.implausible-infiltration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implausible Infiltration",
+  "description": "You spot tiny flaws and squeeze through them, possibly passing straight through a wall or floor. The attempt fails if the barrier is made of anything except wood, plaster or stone, is over 10 feet thick, or has even a thin layer of metal in it. With a climb Speed, you can also try this on a ceiling.",
+  "traits": [
+    "trait.magical",
+    "trait.move",
+    "trait.rogue"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are next to a floor or vertical wall",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "legendary"
+    },
+    {
+      "feat": "feat.quick-squeeze"
+    }
+  ],
+  "needsEngineSupport": true
+}

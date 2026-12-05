@@ -1,0 +1,20 @@
+{
+  "id": "feat.underhanded-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Underhanded Assault",
+  "description": "Use an ally as a distraction. Sneak toward a foe standing next to one of your allies. You roll Stealth against that foe as if you were hidden from it, even while it is watching you, but with a -2 penalty to the check. If you succeed against that foe, you can make a melee Strike against it when the Sneak ends.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

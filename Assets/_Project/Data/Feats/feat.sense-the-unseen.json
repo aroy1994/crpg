@@ -1,0 +1,17 @@
+{
+  "id": "feat.sense-the-unseen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sense the Unseen",
+  "description": "Even though your Seek check failed, you pick up on faint signs of hidden foes. Every undetected creature in the area you were searching becomes merely hidden to you.",
+  "traits": [
+    "trait.investigator",
+    "trait.ranger",
+    "trait.rogue"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fail a check to Seek.",
+  "needsEngineSupport": true
+}

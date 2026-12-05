@@ -1,0 +1,22 @@
+{
+  "id": "feat.bloody-debilitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloody Debilitation",
+  "description": "You gain one more debilitation to choose from with Debilitating Strike: the target takes 3d6 persistent bleed damage.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "trained"
+    },
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

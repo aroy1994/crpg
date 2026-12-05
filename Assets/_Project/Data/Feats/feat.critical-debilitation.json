@@ -1,0 +1,19 @@
+{
+  "id": "feat.critical-debilitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Critical Debilitation",
+  "description": "When you critically hit an enemy and use Debilitating Strike, you get one more debilitation option. The target makes a Fortitude save against your class DC. Critical success: no effect. Success: slowed 1, lasting through the end of your next turn. Failure: slowed 2 for that same span. Critical failure: paralyzed for that same span.",
+  "traits": [
+    "trait.incapacitation",
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

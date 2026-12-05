@@ -1,0 +1,15 @@
+{
+  "id": "feat.opportune-backstab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opportune Backstab",
+  "description": "While an enemy is distracted by being hit by your ally's melee attack, you strike. Make a Strike against that enemy.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "One of your allies hits a creature within your melee reach with a melee attack",
+  "needsEngineSupport": true
+}

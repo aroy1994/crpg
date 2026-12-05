@@ -1,0 +1,18 @@
+{
+  "id": "feat.unbalancing-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unbalancing Blow",
+  "description": "When you critically hit with a Strike and deal damage, the target stays off-guard against your attacks through the end of your following turn.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.thief"
+    }
+  ],
+  "needsEngineSupport": true
+}

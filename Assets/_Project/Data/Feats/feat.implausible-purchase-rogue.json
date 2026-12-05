@@ -1,0 +1,18 @@
+{
+  "id": "feat.implausible-purchase-rogue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implausible Purchase",
+  "description": "Prescient Planner becomes usable even if you already used it after buying goods, and drawing the item takes a single Interact action instead of a 2-action activity. Additionally, you can use Prescient Planner five times a day to produce a common consumable whose level is up to 6 lower than yours.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.predictive-purchase-rogue"
+    }
+  ],
+  "needsEngineSupport": true
+}

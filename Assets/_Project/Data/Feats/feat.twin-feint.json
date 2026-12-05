@@ -1,0 +1,15 @@
+{
+  "id": "feat.twin-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Feint",
+  "description": "Your two melee weapons each get a Strike against one target, and your multiple attack penalty applies to both as normal. The first weapon draws the foe's guard so that the second Strike always finds it off-guard.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You wield a melee weapon in each hand.",
+  "needsEngineSupport": true
+}

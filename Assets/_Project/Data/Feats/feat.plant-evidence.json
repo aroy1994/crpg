@@ -1,0 +1,19 @@
+{
+  "id": "feat.plant-evidence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant Evidence",
+  "description": "Secretly leave an item you hold on another person, provided it has light or negligible Bulk. You must succeed at Thievery against the victim's Perception DC. Rogues of the ruffian racket may do so for free whenever a Shove of theirs succeeds.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.pickpocket"
+    }
+  ],
+  "needsEngineSupport": true
+}

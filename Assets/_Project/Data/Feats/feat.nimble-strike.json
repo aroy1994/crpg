@@ -1,0 +1,18 @@
+{
+  "id": "feat.nimble-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Strike",
+  "description": "When you use Nimble Dodge, you can also make a melee Strike against the creature that triggered it. This Strike isn't counted toward your multiple attack penalty and isn't affected by it. If you also use Nimble Roll, you can make the Strike at any moment during your roll.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.nimble-roll"
+    }
+  ],
+  "needsEngineSupport": true
+}

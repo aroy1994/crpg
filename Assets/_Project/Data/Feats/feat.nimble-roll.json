@@ -1,0 +1,18 @@
+{
+  "id": "feat.nimble-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Roll",
+  "description": "Nimble Dodge can now also be used right before you roll a Reflex save, and then its circumstance bonus boosts that save against the effect in question. If the attack misses (fails or critically fails), or you pass the save (succeed or critically succeed), you may add a Stride of no more than 10 feet to the reaction, which then has the move trait. With a fly or swim Speed, you can Fly or Swim that distance rather than Striding.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.nimble-dodge"
+    }
+  ],
+  "needsEngineSupport": true
+}

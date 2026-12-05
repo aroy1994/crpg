@@ -1,0 +1,14 @@
+{
+  "id": "feat.trap-finder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trap Finder",
+  "description": "Against traps, you gain a circumstance bonus of +1 on Perception checks to locate them, on AC versus their attacks, and on saves. You also roll to notice traps that ordinarily demand active Searching, though any other conditions for finding the trap still apply. Traps needing master Thievery to disable are within your ability. At master Thievery, you can disable traps needing legendary, and the bonuses against traps rise to +2.",
+  "traits": [
+    "trait.investigator",
+    "trait.rogue"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

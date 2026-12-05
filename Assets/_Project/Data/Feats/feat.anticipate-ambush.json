@@ -1,0 +1,20 @@
+{
+  "id": "feat.anticipate-ambush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anticipate Ambush",
+  "description": "You travel at half your travel Speed while watching for hidden creatures and hazardous spots. If an encounter begins while you are Anticipating an Ambush, you roll Perception for initiative, and each enemy that rolls Stealth for initiative takes a circumstance penalty of -2 to it.",
+  "traits": [
+    "trait.exploration",
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

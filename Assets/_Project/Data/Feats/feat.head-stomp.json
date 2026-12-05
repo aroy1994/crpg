@@ -1,0 +1,14 @@
+{
+  "id": "feat.head-stomp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Head Stomp",
+  "description": "Strike a prone target with an unarmed melee attack. A hit leaves it off-guard and stupefied 1 until your next turn ends; a critical hit makes it stupefied 2 instead.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

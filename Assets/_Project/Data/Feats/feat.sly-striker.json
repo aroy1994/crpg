@@ -1,0 +1,18 @@
+{
+  "id": "feat.sly-striker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sly Striker",
+  "description": "Your strikes hurt even targets that aren't off-guard. When you hit (succeed or critically succeed) a creature that isn't off-guard with a weapon or unarmed attack you could use for sneak attack, you deal an extra 1d6 precision damage. At 14th level, if your sneak attack against off-guard creatures would normally be 3d6 or more, the extra damage against creatures that aren't off-guard is 2d6 precision instead.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.rogue.sneak-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.impossible-striker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Striker",
+  "description": "No one can stop your sneak attacks, even when the enemy sees every blow coming. Rather than the bonus damage from Sly Striker, you may apply your complete sneak attack damage to a target that isn't off-guard.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.sly-striker"
+    }
+  ],
+  "needsEngineSupport": true
+}

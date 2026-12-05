@@ -1,0 +1,21 @@
+{
+  "id": "feat.stay-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stay Down!",
+  "description": "You know how to keep enemies on the ground. Attempt an Athletics check against the foe's Fortitude DC. On a success, the Stand action is disrupted and the creature stays prone. On a critical success, it also can't Stand again until its next turn.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A prone enemy within your reach tries to Stand",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

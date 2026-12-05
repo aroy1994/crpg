@@ -1,0 +1,15 @@
+{
+  "id": "feat.preparation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Preparation",
+  "description": "You size up the battlefield and plan ahead. You gain one extra reaction that you can spend, before the start of your next turn, only on a rogue reaction.",
+  "traits": [
+    "trait.flourish",
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

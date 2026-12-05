@@ -1,0 +1,14 @@
+{
+  "id": "feat.inspired-stratagem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inspired Stratagem",
+  "description": "Each day when you prepare, you can go over your plans with up to five allies. Afterward, as a reaction, you can call out advice to one of them. That ally rolls the check twice and keeps the higher result. The ally then can't benefit from Inspired Stratagem again until your next daily preparations.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 8,
+  "featType": "class",
+  "trigger": "An ally you briefed is about to make an attack roll or skill check",
+  "needsEngineSupport": true
+}

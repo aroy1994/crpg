@@ -1,0 +1,16 @@
+{
+  "id": "feat.reactive-interference",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Interference",
+  "description": "You tug a sleeve, swat with your weapon or otherwise get in the way, spoiling the enemy's reaction. When the enemy's level is no higher than yours, the reaction is disrupted. When its level exceeds yours, make an attack roll against its AC; if you succeed, the reaction is disrupted.",
+  "traits": [
+    "trait.commander",
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy adjacent to you starts to use a reaction",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.methodical-debilitations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Methodical Debilitations",
+  "description": "You gain two more debilitations to choose from with Debilitating Strike. One makes the target unable to flank or help allies flank. The other strips the target's AC circumstance bonus from Raising a Shield, lesser cover and standard cover; it can gain only a +2 circumstance bonus to AC, and only from greater cover or Taking Cover.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.mastermind"
+    },
+    {
+      "classFeature": "feature.rogue.debilitating-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.swift-elusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Elusion",
+  "description": "Roll Acrobatics against the Reflex DC of the foe. On a success, choose one: you Stride to another space next to that foe, or you shift the foe into a different space next to you.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy finishes moving next to you",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "legendary"
+    }
+  ],
+  "needsEngineSupport": true
+}

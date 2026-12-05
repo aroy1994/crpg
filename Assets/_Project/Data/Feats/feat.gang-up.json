@@ -1,0 +1,13 @@
+{
+  "id": "feat.gang-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gang Up",
+  "description": "You count as flanking an enemy when it is within reach of both you and an ally, even if you are not on opposite sides of it. Your allies gain this benefit too, but only when flanking together with you, not with each other. All other flanking requirements still apply.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

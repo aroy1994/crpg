@@ -1,0 +1,19 @@
+{
+  "id": "feat.sneak-adept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sneak Adept",
+  "description": "You are nearly impossible to notice. If you would fail a roll to Sneak, you succeed instead. A critical failure still counts as a critical failure.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.stealth",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

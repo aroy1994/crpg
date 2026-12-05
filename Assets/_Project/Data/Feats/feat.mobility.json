@@ -1,0 +1,13 @@
+{
+  "id": "feat.mobility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mobility",
+  "description": "When you Stride no more than half your Speed, that movement does not provoke reactions. If you have a Climb, Fly, or Swim speed, you can use this benefit with that movement instead of a Stride.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

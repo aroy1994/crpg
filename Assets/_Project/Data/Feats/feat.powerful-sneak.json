@@ -1,0 +1,13 @@
+{
+  "id": "feat.powerful-sneak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Powerful Sneak",
+  "description": "Precision damage immunity or resistance on the target doesn't reduce your sneak attack damage. Also, when you Sneak, you can name one creature you are undetected by when the action ends. Your next attack against it, if made by the end of your next turn, treats any sneak attack die showing less than 3 as a 3. This does nothing if that attack deals no sneak attack damage, and naming a new creature ends the benefit on the previous one.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

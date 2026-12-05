@@ -1,0 +1,15 @@
+{
+  "id": "feat.reconstruct-the-scene",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reconstruct The Scene",
+  "description": "Spend 1 minute walking around and examining a small area, such as one room, studying footprints, spills and similar traces. You get a hazy impression of the significant events there during the past day, including what happened and when, though it isn't a complete record. It doesn't tell you who was involved unless you already knew they were there. The GM may also have you notice small details that make good clues, such as a distinctive weapon used in a killing or the kind of cloak someone wore.",
+  "traits": [
+    "trait.concentrate",
+    "trait.investigator",
+    "trait.rogue"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

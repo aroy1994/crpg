@@ -1,0 +1,21 @@
+{
+  "id": "feat.brutal-beating",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brutal Beating",
+  "description": "Any Strike of yours that critically hits and damages its target leaves that target frightened 1.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.rogue"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.rogue.ruffian"
+    }
+  ],
+  "needsEngineSupport": true
+}

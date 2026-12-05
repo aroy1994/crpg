@@ -1,0 +1,14 @@
+{
+  "id": "feat.fantastic-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fantastic Leap",
+  "description": "Make a High Jump or a Long Jump; for a High Jump, figure out the height as if it were a Long Jump's distance. When the jump ends, you can make a melee Strike. Afterward, if you're still airborne you drop. If the drop isn't longer than how high you jumped, you land on your feet unharmed.",
+  "traits": [
+    "trait.rogue"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}
