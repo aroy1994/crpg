@@ -119,7 +119,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2g Rules engine: experience and leveling
+## [x] 4-2g Rules engine: experience and leveling
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2g".
 
@@ -130,4 +130,4 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** tests pass, the work is committed, and everything is pushed.
 
-**Result:**
+**Result:** Added `Progression` (`ExperienceRules` 1,000 XP/level, `LevelGains` with proficiency increases, feature IDs and feat-slot types, `ClassProgression` as data) and Character XP/leveling (remainder carries over, XP stops at 20, current HP rises with max, ranks never drop). 10 new tests incl. a full 1-20 run (173 total pass). **Wrap-up:** all of 4-2 meets the spec: `Crpg.Rules` has no UnityEngine references (asmdef + test), no class/ancestry/creature names in engine code. **Decisions Log:** spell slots and attribute boosts at 5/10/15/20 left for the spell system and 4-3b; XP isn't tracked at level 20.

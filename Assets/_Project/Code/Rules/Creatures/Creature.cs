@@ -173,6 +173,15 @@ namespace Crpg.Rules.Creatures
             return HitPoints - before;
         }
 
+        /// <summary>When max HP goes up (e.g. a level gained), current HP rises by the same amount.</summary>
+        protected void RaiseHitPointsWithMax(int amount)
+        {
+            if (_hitPoints.HasValue && amount > 0 && !IsDead && _hitPoints.Value > 0)
+            {
+                _hitPoints = _hitPoints.Value + amount;
+            }
+        }
+
         /// <summary>Back to full HP (e.g. after rest). Doesn't clear conditions.</summary>
         public void RestoreToFullHitPoints()
         {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Crpg.Rules.Modifiers;
+using Crpg.Rules.Progression;
 using Crpg.Rules.Statistics;
 
 namespace Crpg.Rules.Creatures
@@ -41,6 +42,90 @@ namespace Crpg.Rules.Creatures
         public void SetLevel(int level)
         {
             Level = ValidateLevel(level);
+        }
+
+        /// <summary>The class's level-by-level gains (from content data). Null until a class is assigned.</summary>
+        public ClassProgression Progression { get; private set; }
+
+        /// <summary>XP toward the next level (0–999). Stays 0 at max level.</summary>
+        public int Experience { get; private set; }
+
+        public IReadOnlyList<string> Features => _features;
+
+        /// <summary>Feat slots gained so far, by type, in the order gained.</summary>
+        public IReadOnlyList<string> FeatSlots => _featSlots;
+
+        private readonly List<string> _features = new List<string>();
+        private readonly List<string> _featSlots = new List<string>();
+
+        /// <summary>Assigns the class progression and applies its gains for every level up to the current one.</summary>
+        public void SetProgression(ClassProgression progression)
+        {
+            Progression = progression ?? throw new ArgumentNullException(nameof(progression));
+            for (var level = MinLevel; level <= Level; level++)
+            {
+                Apply(progression.At(level));
+            }
+        }
+
+        /// <summary>
+        /// Adds XP. Every 1,000 gains a level, with the rest carried over. At max level XP is no longer
+        /// tracked. Returns the levels gained (usually none or one).
+        /// </summary>
+        public IReadOnlyList<LevelUp> AddExperience(int amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount), amount, "XP can't be negative.");
+            }
+
+            var levelUps = new List<LevelUp>();
+            if (Level >= MaxLevel)
+            {
+                return levelUps;
+            }
+
+            Experience += amount;
+            while (Experience >= ExperienceRules.PerLevel && Level < MaxLevel)
+            {
+                Experience -= ExperienceRules.PerLevel;
+                levelUps.Add(GainLevel());
+            }
+
+            if (Level >= MaxLevel)
+            {
+                Experience = 0;
+            }
+
+            return levelUps;
+        }
+
+        /// <summary>Gains one level: raises level, applies the class's gains, and raises current HP with max HP.</summary>
+        public LevelUp GainLevel()
+        {
+            if (Level >= MaxLevel)
+            {
+                throw new InvalidOperationException($"{Name} is already level {MaxLevel}.");
+            }
+
+            var maxBefore = MaxHitPoints;
+            Level++;
+            var gains = Progression?.At(Level) ?? new LevelGains(Level);
+            Apply(gains);
+            var gained = MaxHitPoints - maxBefore;
+            RaiseHitPointsWithMax(gained);
+            return new LevelUp(Level, gained, gains);
+        }
+
+        private void Apply(LevelGains gains)
+        {
+            foreach (var proficiency in gains.Proficiencies)
+            {
+                Proficiencies.RaiseTo(proficiency.Key, proficiency.Value);
+            }
+
+            _features.AddRange(gains.Features);
+            _featSlots.AddRange(gains.FeatSlots);
         }
 
         protected override IEnumerable<Modifier> BaseModifiers(StatisticDefinition definition)
