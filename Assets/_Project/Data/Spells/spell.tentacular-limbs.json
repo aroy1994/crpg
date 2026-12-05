@@ -1,0 +1,28 @@
+{
+  "id": "spell.tentacular-limbs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tentacular Limbs",
+  "description": "Your arms become long, bendy tentacles. Your reach is 10 feet for touch spells and for unarmed Strikes you make using your arms (fists and claws, for example). Your melee weapon attacks keep their normal reach. While the spell lasts, you can add one extra action when you Cast a Spell to stretch your reach to 20 feet for delivering that spell.",
+  "traits": [
+    "trait.manipulate",
+    "trait.morph",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "When you add an extra action to a spell to stretch your reach, the reach grows by another 10 feet for that spell."
+    }
+  ],
+  "needsEngineSupport": true
+}

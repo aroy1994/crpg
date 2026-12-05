@@ -3,9 +3,53 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Undead",
-  "description": "Death brushed your family and didn't quite let go. Your magic draws on the void and on fading life. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "Death brushed your family and didn't quite let go. Your magic draws on the void and on fading life.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "divine",
-  "trainedSkills": [ "skill.intimidation", "skill.religion" ]
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.void-warp"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.harm"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.bind-undead"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.talking-corpse"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.invoke-spirits"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.vampiric-exsanguination"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.execute"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.canticle-of-everlasting-grief"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.wails-of-the-damned"
+    }
+  ],
+  "initialFocusSpell": "spell.undeaths-blessing",
+  "advancedFocusSpell": "spell.drain-life",
+  "greaterFocusSpell": "spell.grasping-grave"
 }

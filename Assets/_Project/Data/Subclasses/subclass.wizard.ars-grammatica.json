@@ -3,7 +3,82 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of Ars Grammatica",
-  "description": "You study the building blocks of magic itself: runes, words of power and how spells are put together and taken apart. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You study the building blocks of magic itself: runes, words of power and how spells are put together and taken apart.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.message",
+        "spell.sigil"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.command",
+        "spell.disguise-magic",
+        "spell.runic-body",
+        "spell.runic-weapon"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.dispel-magic",
+        "spell.translate"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.enthrall",
+        "spell.veil-of-privacy"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.dispelling-globe",
+        "spell.suggestion"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.sending",
+        "spell.truespeech"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.repulsion",
+        "spell.spellwrack"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.contingency",
+        "spell.planar-seal"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.quandary",
+        "spell.unrelenting-observation"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.detonate-magic"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.protective-wards",
+  "advancedFocusSpell": "spell.rune-of-observation"
 }

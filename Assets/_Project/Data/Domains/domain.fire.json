@@ -1,0 +1,10 @@
+{
+  "id": "domain.fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire",
+  "description": "Flame in all its uses, from hearth to pyre.",
+  "traits": [],
+  "domainSpell": "spell.fire-ray",
+  "advancedDomainSpell": "spell.flame-barrier"
+}

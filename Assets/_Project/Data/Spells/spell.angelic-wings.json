@@ -1,0 +1,29 @@
+{
+  "id": "spell.angelic-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Angelic Wings",
+  "description": "Wings of pure light unfold from your back, giving you a fly Speed that matches your Speed. They shed bright light in a 30-foot radius. If you are still airborne as the duration runs out, you drift gently down as if under a gentle landing effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.light",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "3 rounds",
+  "durationSeconds": 18,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The duration becomes 1 minute."
+    }
+  ],
+  "needsEngineSupport": true
+}

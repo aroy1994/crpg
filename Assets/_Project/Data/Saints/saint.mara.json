@@ -1,0 +1,45 @@
+{
+  "id": "saint.mara",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Mara of the Wells",
+  "description": "A healer who drew clean water for plague villages until her own strength gave out. Midwives, nurses and anyone tending the sick pray to her.",
+  "traits": [],
+  "patronOf": [
+    "healers",
+    "mothers",
+    "the sick"
+  ],
+  "domains": [
+    "domain.healing",
+    "domain.family"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy",
+  "divineSkill": "skill.medicine",
+  "favoredWeapon": "item.staff",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.soothe"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.cozy-cabin"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.tree-of-seasons"
+    }
+  ],
+  "edicts": [
+    "heal the sick and wounded",
+    "care for families and children",
+    "offer mercy"
+  ],
+  "anathema": [
+    "refuse healing to someone in need",
+    "poison a well or food"
+  ],
+  "draft": true
+}

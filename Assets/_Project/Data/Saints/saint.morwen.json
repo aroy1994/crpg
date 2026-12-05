@@ -1,0 +1,46 @@
+{
+  "id": "saint.morwen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Morwen the Crowned",
+  "description": "A heretic saint, struck from the Church's calendar. The secret Crowned Circle still worships her as the patron of those who seize what they are owed.",
+  "traits": [],
+  "patronOf": [
+    "the ambitious",
+    "the vengeful",
+    "secret rulers"
+  ],
+  "domains": [
+    "domain.ambition",
+    "domain.tyranny",
+    "domain.secrecy"
+  ],
+  "divineFont": "harm",
+  "sanctification": "unholy",
+  "divineSkill": "skill.deception",
+  "favoredWeapon": "item.dagger",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.charm"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.suggestion"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.mislead"
+    }
+  ],
+  "edicts": [
+    "seize power",
+    "repay every slight",
+    "keep your true faith hidden"
+  ],
+  "anathema": [
+    "kneel to a rival",
+    "reveal the cult's secrets"
+  ],
+  "draft": true
+}

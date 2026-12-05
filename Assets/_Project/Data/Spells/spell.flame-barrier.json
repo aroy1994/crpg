@@ -1,0 +1,28 @@
+{
+  "id": "spell.flame-barrier",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flame Barrier",
+  "description": "You swiftly turn aside incoming fire. Versus the triggering effect, the target has fire resistance 15.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An effect is about to deal fire damage to you or to an ally in range.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "one creature that would take fire damage from the triggering effect",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistance grows by 5."
+    }
+  ],
+  "needsEngineSupport": true
+}

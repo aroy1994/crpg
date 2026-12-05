@@ -3,9 +3,57 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Aberrant",
-  "description": "Something from beyond the edges of the world touched your family line, and your magic is strange and unsettling. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "Something from beyond the edges of the world touched your family line, and your magic is strange and unsettling.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "occult",
-  "trainedSkills": [ "skill.intimidation", "skill.occultism" ]
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.daze"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.phantom-pain"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.stupefy"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.vampiric-feast"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.confusion"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.slither"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.never-mind"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.warp-mind"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.uncontrollable-dance"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.unfathomable-song"
+    }
+  ],
+  "initialFocusSpell": "spell.tentacular-limbs",
+  "advancedFocusSpell": "spell.aberrant-whispers",
+  "greaterFocusSpell": "spell.unusual-anatomy"
 }

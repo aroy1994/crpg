@@ -1,0 +1,22 @@
+{
+  "id": "spell.fortify-summoning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortify Summoning",
+  "description": "Your magic strengthens a creature as you summon it, making it fiercer and sturdier. The target gains a +1 status bonus to all checks and DCs, including AC, for the length of its summoning, up to 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature you summoned",
+  "needsEngineSupport": true
+}

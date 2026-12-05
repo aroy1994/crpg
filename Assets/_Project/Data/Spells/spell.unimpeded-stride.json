@@ -1,0 +1,19 @@
+{
+  "id": "spell.unimpeded-stride",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unimpeded Stride",
+  "description": "Sacred grace lets nothing hold you in place. Every magical effect that immobilizes or grabs you ends for you at once, unless its rank is higher than this spell's. Then you Stride; while doing so, you disregard difficult terrain, as well as circumstance and status penalties to your Speed.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "needsEngineSupport": true
+}

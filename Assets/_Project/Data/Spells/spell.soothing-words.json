@@ -1,0 +1,32 @@
+{
+  "id": "spell.soothing-words",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothing Words",
+  "description": "Calm, steady words settle the target's mind. The target gets a +1 status bonus to Will saves, which rises to +2 against emotion effects. When you Cast this Spell, you may also try to counteract one emotion effect currently on the target.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 ally",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The save bonus becomes +2, or +3 against emotion effects."
+    }
+  ],
+  "needsEngineSupport": true
+}

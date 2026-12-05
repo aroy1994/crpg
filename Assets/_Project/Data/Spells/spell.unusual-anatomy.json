@@ -1,0 +1,28 @@
+{
+  "id": "spell.unusual-anatomy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unusual Anatomy",
+  "description": "Your body warps into a strange mix of slick skin, rough scales, tufts of hair and lumpy growths. Gain resistance 10 against precision damage and resistance 10 against the bonus damage of critical hits. If that resistance is larger than the bonus damage, the bonus drops to 0, but the attack's normal damage is not reduced. You also gain darkvision. Acid seeps from your skin, so creatures that hit you using unarmed attacks or non-reach melee weapons take 2d6 acid damage.",
+  "traits": [
+    "trait.manipulate",
+    "trait.polymorph",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Raise both resistances by 5 and the acid damage by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

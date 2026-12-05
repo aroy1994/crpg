@@ -1,0 +1,27 @@
+{
+  "id": "spell.protectors-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Protector's Sacrifice",
+  "description": "You take suffering onto yourself so your ally doesn't have to. Subtract 3 from the damage your ally would suffer and take that 3 yourself; your immunities, weaknesses and resistances don't apply to it. You are not subjected to other conditions or effects from the source of the damage, such as the poison of a venomous bite. Your ally keeps suffering them, even if you absorb every bit of the damage.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An ally within 30 feet takes damage.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage you redirect grows by 3."
+    }
+  ],
+  "needsEngineSupport": true
+}

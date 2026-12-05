@@ -1,0 +1,22 @@
+{
+  "id": "spell.arcane-countermeasure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Countermeasure",
+  "description": "You weaken the target spell so it is easier to resist. Lower the spell's rank by 1, though never below its minimum rank (a 5th-rank howling blizzard stays 5th rank, while a 5th-rank fireball drops to 4th). Its targets also gain a +2 status bonus to saving throws, skill checks, AC and DCs against it. They keep every other benefit even when the rank cannot be reduced.",
+  "traits": [
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A creature you can see within range Casts a Spell.",
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "the spell cast by the triggering creature",
+  "needsEngineSupport": true
+}

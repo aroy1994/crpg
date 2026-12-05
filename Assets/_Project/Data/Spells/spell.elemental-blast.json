@@ -1,0 +1,32 @@
+{
+  "id": "spell.elemental-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Blast",
+  "description": "You gather elemental power and unleash it in a shape you choose from the listed areas, dealing 8d6 damage with a basic Reflex save. The damage type follows your elemental bloodline (slashing for air, or fire for fire, as examples), and the spell gains your element's trait.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet (burst only)",
+  "area": {
+    "shape": "other",
+    "text": "10-foot-radius burst, 30-foot cone, or 60-foot line"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

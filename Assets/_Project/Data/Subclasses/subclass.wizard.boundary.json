@@ -3,7 +3,81 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of the Boundary",
-  "description": "You study the edges between life, death and other planes, and the spells that cross them. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You study the edges between life, death and other planes, and the spells that cross them.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.telekinetic-hand",
+        "spell.void-warp"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.grim-tendrils",
+        "spell.phantasmal-minion",
+        "spell.summon-undead"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.darkness",
+        "spell.see-the-unseen"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.bind-undead",
+        "spell.ghostly-weapon"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.flicker",
+        "spell.translocate"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.banishment",
+        "spell.invoke-spirits"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.teleport",
+        "spell.vampiric-exsanguination"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.eclipse-burst",
+        "spell.interplanar-teleport"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.quandary",
+        "spell.unrelenting-observation"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.massacre"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.fortify-summoning",
+  "advancedFocusSpell": "spell.spiral-of-horrors"
 }

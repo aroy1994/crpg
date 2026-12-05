@@ -1,0 +1,20 @@
+{
+  "id": "spell.lucky-break",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lucky Break",
+  "description": "Roll the saving throw again and take the better result. You are then immune to this spell for 10 minutes.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You fail a saving throw, but do not critically fail it.",
+  "needsEngineSupport": true
+}

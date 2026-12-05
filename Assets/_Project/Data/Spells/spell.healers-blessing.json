@@ -1,0 +1,30 @@
+{
+  "id": "spell.healers-blessing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healer's Blessing",
+  "description": "Your words open a creature to the flow of life energy. Whenever the target is healed by a healing vitality spell, it regains 2 extra Hit Points. The extra healing applies only the first time it recovers HP from any particular healing spell, so a spell that heals over time grants the extra amount just once, at the first healing.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing living creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The extra healing grows by 2 HP."
+    }
+  ],
+  "needsEngineSupport": true
+}

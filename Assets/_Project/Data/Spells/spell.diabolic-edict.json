@@ -1,0 +1,24 @@
+{
+  "id": "spell.diabolic-edict",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diabolic Edict",
+  "description": "You give the target a command to carry out a task and promise a reward for it. The target gets a +1 status bonus to attack rolls and skill checks made toward that task. If it refuses the task, it takes a -1 status penalty to all of its attack rolls and skill checks instead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing living creature",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true
+}

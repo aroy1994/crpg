@@ -1,0 +1,25 @@
+{
+  "id": "spell.touch-of-obedience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touch of Obedience",
+  "description": "Your commanding touch wears down the target's resolve and leaves it easy to steer. The target makes a Will save; no matter the result, it can't be affected by this spell again for an hour. Critical success: No effect. Success: Stupefied 1 until the end of your next turn. Failure: Stupefied 2 until the end of your next turn. Critical failure: Stupefied 2 for 1 minute, and the target is also driven to its knees, falling prone.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

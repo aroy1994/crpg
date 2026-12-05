@@ -1,0 +1,28 @@
+{
+  "id": "spell.commanding-lash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Commanding Lash",
+  "description": "Using the threat of further pain, you press a creature you just hurt to obey. Give the target an order, with the same effects as the command spell. If the target is frightened, stupefied or suffering persistent damage, it takes a -2 circumstance penalty to its save. Whatever the result, the target is then immune to this spell for 1 hour.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "Your last action dealt damage to the target.",
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "a creature you dealt damage to on your most recent action",
+  "defense": "will",
+  "duration": "until the end of the target's next turn",
+  "needsEngineSupport": true
+}

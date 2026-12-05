@@ -1,0 +1,31 @@
+{
+  "id": "spell.hurtling-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hurtling Stone",
+  "description": "You conjure a stone and hurl it, your aim guided by divine help. Make a spell attack roll against the target's AC; the stone deals 2d6 bludgeoning damage. Critical success: Double damage, and you can push the target up to 10 feet. Success: Normal damage, and you can push the target up to 5 feet.",
+  "traits": [
+    "trait.attack",
+    "trait.cleric",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage grows by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

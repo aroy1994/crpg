@@ -1,0 +1,25 @@
+{
+  "id": "spell.word-of-freedom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Word of Freedom",
+  "description": "A word of liberation frees the target. Choose one of these conditions to suppress: confused, frightened, grabbed, paralyzed or restrained. The target is not affected by that condition for the duration. If you suppress grabbed or restrained, the target breaks free automatically as you Cast the Spell. The source of the condition is not removed, so the condition comes back when the spell ends. For instance, a target confused for 1 minute could act normally for 1 round, and then become confused again for the remaining time.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "spell.rebuke-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rebuke Death",
+  "description": "You pull creatures back from the edge of death and mend them without the usual toll of a narrow escape. Casting takes 1 to 3 actions, and you can target one creature for each action spent. Each target regains 3d6 Hit Points. A target recovering from the dying condition through this healing does not have its wounded condition increase.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 20
+  },
+  "targets": "1 living creature per action spent to Cast this spell",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing grows by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

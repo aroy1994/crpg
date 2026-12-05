@@ -1,0 +1,26 @@
+{
+  "id": "spell.jealous-hex",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jealous Hex",
+  "description": "You call up the envy of a hag to rob the target of its finest trait. A curse falls on the target based on its highest attribute modifier: Strength gives enfeebled, Dexterity gives clumsy, Constitution gives drained, and Intelligence, Wisdom or Charisma gives stupefied. If several attributes are tied for highest, the target picks which condition it takes. The target rolls a Will save, and at the beginning of each of your turns it may save again, ending the effect if it succeeds. Success: The target is unaffected. Failure: The condition has value 1. Critical failure: The condition has value 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

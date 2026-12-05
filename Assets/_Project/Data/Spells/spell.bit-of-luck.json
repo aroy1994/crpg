@@ -1,0 +1,26 @@
+{
+  "id": "spell.bit-of-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bit of Luck",
+  "description": "You nudge fortune in a creature's favor to spare it from calamity. Whenever the target next has to save, it may roll two dice and keep the higher result, which ends the spell. Casting this spell again ends any earlier one of yours still active. Once a creature has been targeted by it, that creature is immune to it for 24 hours.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 willing creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "saint.wendel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Wendel the Delver",
+  "description": "A miner who dug his fellows out of a collapsed shaft with his bare hands. Farmers, miners and day laborers keep his small iron tokens.",
+  "traits": [],
+  "patronOf": [
+    "miners",
+    "farmers",
+    "laborers"
+  ],
+  "domains": [
+    "domain.toil",
+    "domain.earth"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy-or-none",
+  "divineSkill": "skill.crafting",
+  "favoredWeapon": "item.pick",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.ant-haul"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.shape-stone"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.wall-of-stone"
+    }
+  ],
+  "edicts": [
+    "work honestly",
+    "share the harvest and the ore fairly",
+    "keep tunnels and fields safe"
+  ],
+  "anathema": [
+    "cheat a laborer of wages",
+    "leave a trapped worker behind"
+  ],
+  "draft": true
+}

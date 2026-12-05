@@ -1,0 +1,29 @@
+{
+  "id": "spell.dragon-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Wings",
+  "description": "Leathery wings grow from your back, granting you flight at 60 feet per move, or at your own Speed if that is faster (this is a fly Speed). If you are still airborne when the duration ends, you float down gently with the effect of gentle landing.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "The duration becomes 10 minutes."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spell.share-burden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Burden",
+  "description": "You take on a portion of an ally's suffering. Your ally's saving throw result is treated as one degree of success better, and the same improved outcome applies to you as well. This holds even when the effect would normally single out only one creature.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An ally in range is about to roll a save against a harmful emotion effect, and you wouldn't otherwise be subject to a save against it.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "you and the triggering ally",
+  "needsEngineSupport": true
+}

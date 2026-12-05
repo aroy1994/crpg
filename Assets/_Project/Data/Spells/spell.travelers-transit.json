@@ -1,0 +1,28 @@
+{
+  "id": "spell.travelers-transit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Traveler's Transit",
+  "description": "Magic floods your limbs so you can scale walls or swim with ease. When you Cast this Spell, pick a climb Speed or a swim Speed; either one equals your land Speed.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "You may pick a fly Speed as well as the other options."
+    }
+  ],
+  "needsEngineSupport": true
+}

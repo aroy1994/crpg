@@ -3,9 +3,57 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Diabolic",
-  "description": "A bargain struck generations ago still binds your blood to infernal powers that love contracts and fire. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "A bargain struck generations ago still binds your blood to infernal powers that love contracts and fire.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "divine",
-  "trainedSkills": [ "skill.deception", "skill.religion" ]
+  "trainedSkills": [
+    "skill.deception",
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.ignition"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.charm"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.floating-flame"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.enthrall"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.suggestion"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.wave-of-despair"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.truesight"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.divine-decree"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.divine-inspiration"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.falling-stars"
+    }
+  ],
+  "initialFocusSpell": "spell.diabolic-edict",
+  "advancedFocusSpell": "spell.embrace-the-pit",
+  "greaterFocusSpell": "spell.hellfire-plume"
 }

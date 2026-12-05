@@ -1,0 +1,22 @@
+{
+  "id": "spell.practice-makes-perfect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Practice Makes Perfect",
+  "description": "Your encouragement lets a trained hand try again with extra skill. The target gets a +2 status bonus to the triggering check, or +3 if its proficiency in that skill is master or higher. The bonus can change the outcome of the check.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You or an ally in range fails a skill check with a skill where you or they are trained.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "the triggering creature",
+  "needsEngineSupport": true
+}

@@ -43,6 +43,7 @@ namespace Crpg.Data
             new ContentType("Spells", "spell", typeof(SpellData)),
             new ContentType("Items", "item", typeof(ItemData)),
             new ContentType("Creatures", "creature", typeof(CreatureData)),
+            new ContentType("Domains", "domain", typeof(DomainData)),
             new ContentType("Saints", "saint", typeof(SaintData)),
             new ContentType("Factions", "faction", typeof(FactionData)),
             new ContentType("Companions", "companion", typeof(CompanionData)),

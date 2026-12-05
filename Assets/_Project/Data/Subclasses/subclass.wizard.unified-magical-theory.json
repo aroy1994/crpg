@@ -5,5 +5,8 @@
   "name": "School of Unified Magical Theory",
   "description": "You refuse to specialize, studying magic as one whole. You have no curriculum, so no curriculum spells or extra slots. Instead you gain an extra 1st-level wizard feat and an extra 1st-rank spell in your spellbook, and you can use Drain Bonded Item once per day for each spell rank you can cast.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [],
+  "initialFocusSpell": "spell.hand-of-the-apprentice",
+  "advancedFocusSpell": "spell.interdisciplinary-incantation"
 }

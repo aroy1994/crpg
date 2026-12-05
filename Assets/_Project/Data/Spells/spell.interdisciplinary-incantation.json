@@ -1,0 +1,19 @@
+{
+  "id": "spell.interdisciplinary-incantation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interdisciplinary Incantation",
+  "description": "You catch the remnants of another caster's spell and use your grasp of unified magic to take apart its formulas well enough to copy it for a short while. Until the end of your next turn, you may Cast the triggering Spell by spending a wizard spell slot of matching rank. Your interdisciplinary incantation can't be triggered by that caster's spells again for 24 hours.",
+  "traits": [
+    "trait.concentrate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "Within 30 feet of you, a creature casts an arcane spell.",
+  "needsEngineSupport": true
+}

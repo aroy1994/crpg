@@ -1,0 +1,31 @@
+{
+  "id": "spell.celestial-brand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Celestial Brand",
+  "description": "A blazing mark appears on the target and condemns it to divine justice. You and your allies get a +1 status bonus to attack rolls and skill checks against it. Whenever a holy creature damages the target, that creature deals an extra 1d4 spirit damage. After the spell, the target is immune to it for 1 minute.",
+  "traits": [
+    "trait.curse",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 unholy creature",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The extra spirit damage rises by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "spell.fey-glamour",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey Glamour",
+  "description": "You wrap an area or a group of creatures in illusion. Choose either the illusory scene spell on the area or the illusory disguise spell on the creatures, cast as though heightened to one rank lower than fey glamour, but using fey glamour's range and duration.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "30-foot burst or"
+  },
+  "targets": "up to 10 willing creatures",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

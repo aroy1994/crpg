@@ -1,0 +1,20 @@
+{
+  "id": "spell.agile-feet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Agile Feet",
+  "description": "Your saint's favor quickens your steps and smooths your motion. Your Speed rises by 5 feet (status bonus) and difficult terrain doesn't slow you. While casting, you can Step, Stride or Tumble Through. If you have the matching Speed, you can Burrow, Climb, Fly or Swim in place of those.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "until the end of the current turn",
+  "needsEngineSupport": true
+}

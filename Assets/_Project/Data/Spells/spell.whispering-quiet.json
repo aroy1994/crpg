@@ -1,0 +1,28 @@
+{
+  "id": "spell.whispering-quiet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whispering Quiet",
+  "description": "You smother sound in the area so valuable secrets can't leak out. Creatures inside can still talk and Cast Spells, but a listener more than 5 feet from a speaker can only hear that voice by beating your spell DC with a Perception check. This can also disrupt auditory or language-based effects, not just conversation. Any other sound in the area is dulled to match, unless an effect with the sonic trait produces it.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.sonic",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 15
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

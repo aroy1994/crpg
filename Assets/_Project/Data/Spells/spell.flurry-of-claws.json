@@ -1,0 +1,31 @@
+{
+  "id": "spell.flurry-of-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flurry of Claws",
+  "description": "Fierce dragon claws appear and rake two foes close to each other. Roll a spell attack against each of them. For the multiple attack penalty these count as two attacks, and the penalty only increases once both have been made. Each creature you hit takes 1d8 slashing damage plus 1d4 additional damage. The additional type depends on the magical tradition of the dragon behind your bloodline: force for arcane, spirit for divine, mental for occult, fire for primal, or the type tied to your specific draconic exemplar.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "2 creatures no more than 10 feet from each other",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d8 to the initial damage and 1d4 to the additional damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

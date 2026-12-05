@@ -1,0 +1,29 @@
+{
+  "id": "spell.force-bolt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Force Bolt",
+  "description": "You loose a bolt of force shaped like an arrow, a dependable staple of combat magic. It hits automatically and deals 1d4+1 force damage to the target.",
+  "traits": [
+    "trait.force",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage increases by 1d4+1."
+    }
+  ],
+  "needsEngineSupport": true
+}

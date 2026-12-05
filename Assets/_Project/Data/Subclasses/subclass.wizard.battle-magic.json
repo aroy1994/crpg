@@ -3,7 +3,81 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of Battle Magic",
-  "description": "You learned magic for war: fast, forceful spells that break formations and protect allies. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You learned magic for war: fast, forceful spells that break formations and protect allies.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.shield",
+        "spell.telekinetic-projectile"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.breathe-fire",
+        "spell.force-barrage",
+        "spell.mystic-armor"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.mist",
+        "spell.resist-energy"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.earthbind",
+        "spell.fireball"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.wall-of-fire",
+        "spell.weapon-storm"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.howling-blizzard",
+        "spell.impaling-spike"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.chain-lightning",
+        "spell.disintegrate"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.energy-aegis",
+        "spell.true-target"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.arctic-rift",
+        "spell.desiccate"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.falling-stars"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.force-bolt",
+  "advancedFocusSpell": "spell.energy-absorption"
 }

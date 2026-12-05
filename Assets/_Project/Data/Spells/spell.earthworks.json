@@ -1,0 +1,37 @@
+{
+  "id": "spell.earthworks",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earthworks",
+  "description": "With a rippling motion, you push low barriers up out of the earth. Terrain in the area becomes difficult. Spend 1 action for a 5-foot burst, 2 actions for a 10-foot burst, or 3 actions for a 15-foot burst. One creature can use Interact to remove the barriers from a single adjacent 5-foot square.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "5-foot burst or more"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The barriers hang in the air, so the area is also difficult terrain for flying creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

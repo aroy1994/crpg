@@ -1,0 +1,28 @@
+{
+  "id": "spell.embrace-the-pit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embrace the Pit",
+  "description": "Horns sprout from your head and your skin takes on traits of the fiend behind your bloodline. You get resistance 5 to fire and to poison, plus resistance 1 to physical damage (except silver).",
+  "traits": [
+    "trait.concentrate",
+    "trait.morph",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The fire and poison resistance each rise by 5, and the physical resistance (except silver) rises by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

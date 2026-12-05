@@ -1,0 +1,26 @@
+{
+  "id": "spell.fey-disappearance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey Disappearance",
+  "description": "You turn invisible and cross natural difficult terrain, such as underbrush, without hindrance. Taking any hostile action ends the invisibility, though the terrain benefit stays.",
+  "traits": [
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "until the end of your next turn",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "A hostile action no longer ends your invisibility."
+    }
+  ],
+  "needsEngineSupport": true
+}

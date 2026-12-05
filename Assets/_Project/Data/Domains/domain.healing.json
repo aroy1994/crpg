@@ -1,0 +1,10 @@
+{
+  "id": "domain.healing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healing",
+  "description": "Mending wounds and easing sickness.",
+  "traits": [],
+  "domainSpell": "spell.healers-blessing",
+  "advancedDomainSpell": "spell.rebuke-death"
+}

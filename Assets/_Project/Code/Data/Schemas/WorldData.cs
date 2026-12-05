@@ -80,6 +80,11 @@ namespace Crpg.Data
             }
 
             yield return new ContentReference("favoredWeapon", FavoredWeapon, typeof(WeaponData));
+            foreach (var domain in Domains)
+            {
+                yield return new ContentReference("domains", domain, typeof(DomainData));
+            }
+
             foreach (var spell in GrantedSpells)
             {
                 yield return new ContentReference("grantedSpells", spell.Spell, typeof(SpellData));

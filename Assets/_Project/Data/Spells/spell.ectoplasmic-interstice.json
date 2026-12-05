@@ -1,0 +1,29 @@
+{
+  "id": "spell.ectoplasmic-interstice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ectoplasmic Interstice",
+  "description": "You partly fuse the mortal world with the realm of spirits, so that ghostly and spiritual beings become more solid inside the area. Incorporeal creatures there are blocked by solid objects and corporeal creatures, and they can manipulate physical creatures and objects and attempt Strength-based checks against them. A creature with an ordinary Strength modifier just uses it. One with a Strength modifier of -5, as most incorporeal monsters have, uses +4 instead, which raises its Athletics modifier by 9. Attacks against creatures in the area get past resistances as though made with ghost touch weapons.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "15-foot {{rules 2385 \"burst\"}}"
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

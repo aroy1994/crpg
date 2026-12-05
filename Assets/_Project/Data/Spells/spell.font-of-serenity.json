@@ -1,0 +1,36 @@
+{
+  "id": "spell.font-of-serenity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Font of Serenity",
+  "description": "A holy source of calm shines at the center of the area and settles the minds of your allies. Allies in the area get a +1 status bonus to saving throws against emotion effects. An ally can use an Interact action to touch the font at the burst's center. When they do, the spell tries to counteract one emotion effect of their choice that is affecting them, and afterward that effect cannot affect them again for 1 day. A successful counteract check ends the effect on that ally only; other creatures it affects keep it.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "15-foot {{rules 2385 \"burst\"}}"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+4",
+      "description": "The status bonus grows by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

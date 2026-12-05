@@ -1,0 +1,20 @@
+{
+  "id": "spell.know-the-enemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Know the Enemy",
+  "description": "You quickly call to mind helpful facts. Use a Recall Knowledge action on the triggering creature, rolling whichever skill fits, to learn what it can do. You can roll the check twice and take the better result.",
+  "traits": [
+    "trait.cleric",
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You see a creature as you roll initiative, you land an attack roll on a creature, or a creature fails a save against one of your spells.",
+  "needsEngineSupport": true
+}

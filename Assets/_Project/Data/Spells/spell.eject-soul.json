@@ -1,0 +1,31 @@
+{
+  "id": "spell.eject-soul",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eject Soul",
+  "description": "Your touch loosens the tie between a creature's body and spirit, and may shove the spirit clear of the body. The target attempts a Fortitude save, though your allies may choose their degree of success instead of rolling. Success: Nothing happens. Failure: The target is stunned 1 as its spirit's link to the body wavers briefly. Critical failure: The spirit leaves the body, and the body is stunned for 1 round. During that time the target stays fully aware as a spirit and just can't deliberately move the body, which still makes reflexive defensive motions. The spirit is incorporeal and invisible and flies at a Speed of 60 feet. It cannot attack or cast spells, nor attempt skill checks that need a physical body, and it must always keep line of effect to its own body. When the body is no longer stunned, the spirit returns at once and the target wakes.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature that has a soul",
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "A willing ally who chooses a critical failure can remain in spirit form for 1 additional round."
+    }
+  ],
+  "needsEngineSupport": true
+}

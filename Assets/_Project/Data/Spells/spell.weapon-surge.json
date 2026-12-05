@@ -1,0 +1,34 @@
+{
+  "id": "spell.weapon-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Surge",
+  "description": "You lift your weapon and fill it with sacred power. Your next Strike with it, made before your next turn begins, gets a +1 status bonus to the attack roll, deals an extra 1d6 spirit damage, and gains the sanctified trait. The spell ends once that Strike is finished or if the weapon leaves your possession.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 weapon you're wielding",
+  "duration": "until the start of your next turn",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The extra spirit damage is 2d6."
+    },
+    {
+      "step": "9",
+      "description": "The extra spirit damage is 3d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

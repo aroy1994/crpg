@@ -1,0 +1,21 @@
+{
+  "id": "spell.deaths-call",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Death's Call",
+  "description": "Witnessing a passing fills you with vigor. You gain temporary Hit Points. Add your spellcasting attribute modifier to the level of the creature that fell, and double the total if it was undead. They last for the spell's duration, and the spell ends early if they are all used up.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "A living creature dies within 20 feet of you, or an undead creature is destroyed within that distance.",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

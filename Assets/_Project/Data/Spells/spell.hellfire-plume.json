@@ -1,0 +1,35 @@
+{
+  "id": "spell.hellfire-plume",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hellfire Plume",
+  "description": "A column of infernal flame erupts from beneath the area, dealing 4d6 fire damage and 4d6 spirit damage, with a basic Reflex save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.spirit",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "10-foot radius, 60-foot-tall cylinder"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Both the fire damage and the spirit damage rise by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

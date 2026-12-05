@@ -1,0 +1,24 @@
+{
+  "id": "spell.scramble-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scramble Body",
+  "description": "Your magic throws the creature's body into chaos, causing nausea, fever and similar misery. Success: The target is unaffected. Failure: The target is sickened 1. Critical failure: The target is sickened 2, and it is slowed 1 for as long as it stays sickened.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 living creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

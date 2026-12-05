@@ -1,0 +1,33 @@
+{
+  "id": "spell.glimpse-the-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glimpse the Truth",
+  "description": "Divine insight strips away magical deception. For every illusion at least partly in the area, the GM makes a hidden counteract check. Rather than ending the illusion, success lets you see through it; for example, against an illusory disguise you see the creature's real form while the disguise stays in place. Any illusion that newly enters the aura during the duration also gets its own hidden counteract check.",
+  "traits": [
+    "trait.aura",
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.revelation",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "You can let everyone within the emanation see through any illusion you succeed against, not only you."
+    }
+  ],
+  "needsEngineSupport": true
+}

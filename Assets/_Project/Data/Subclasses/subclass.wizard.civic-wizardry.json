@@ -3,7 +3,81 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of Civic Wizardry",
-  "description": "You learned practical magic for building, mending and serving a community. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You learned practical magic for building, mending and serving a community.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.prestidigitation",
+        "spell.read-aura"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.hydraulic-push",
+        "spell.pummeling-rubble",
+        "spell.summon-construct"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.revealing-light",
+        "spell.water-walk"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.cozy-cabin",
+        "spell.safe-passage"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.creation",
+        "spell.unfettered-movement"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.control-water",
+        "spell.wall-of-stone"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.disintegrate",
+        "spell.wall-of-force"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.planar-palace",
+        "spell.retrocognition"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.earthquake",
+        "spell.pinpoint"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.foresight"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.earthworks",
+  "advancedFocusSpell": "spell.community-restoration"
 }

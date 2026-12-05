@@ -1,0 +1,32 @@
+{
+  "id": "spell.eradicate-undeath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eradicate Undeath",
+  "description": "A great surge of life force tears undead apart. Every undead creature caught in the cone takes 4d12 vitality damage.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 30
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage grows by 1d12."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "spell.aberrant-whispers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aberrant Whispers",
+  "description": "You murmur in an alien language that batters the minds of everyone close by. Each target makes a Will save and is then immune to this spell for 1 minute, whatever the result. Each extra action you spend Casting the Spell adds 5 feet to the emanation's radius. Success: No effect. Failure: The target is stupefied 2. Critical failure: The target is confused.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.mental",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "area": {
+    "shape": "other",
+    "text": "5-foot emanation or more"
+  },
+  "targets": "each foe in the area",
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "The base radius grows by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

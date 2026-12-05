@@ -1,0 +1,35 @@
+{
+  "id": "spell.youre-mine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "You're Mine",
+  "description": "You twist the target's feelings so you can briefly take hold of it. The target rolls a Will save. Critical success: No effect. Success: The target is stunned 1. Failure: The target is stunned 1 on its next turn, and during that turn you partly control it, forcing it to take one action you choose; any actions it has left, it uses freely. Critical failure: You control the target for 1 round.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "On a failure, you control the target for 1 round. On a critical failure, you control it for up to 1 minute; it saves against Will again whenever one of its turns ends, and a success ends the spell."
+    }
+  ],
+  "needsEngineSupport": true
+}

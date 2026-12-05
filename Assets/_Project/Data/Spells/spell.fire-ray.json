@@ -1,0 +1,33 @@
+{
+  "id": "spell.fire-ray",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire Ray",
+  "description": "A glowing ribbon of flame arcs out, setting your foe and the ground beneath them alight. Make a spell attack roll against the target's AC. A hit deals 2d6 fire damage, doubled on a critical hit. Unless you critically fail, the ground in the target's space burns, and any creature finishing its turn there takes 1d6 fire damage.",
+  "traits": [
+    "trait.attack",
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "defense": "ac",
+  "duration": "until the end of the target's next turn",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The ray's damage grows by 2d6, and the burning ground's damage grows by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

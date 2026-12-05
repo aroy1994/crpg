@@ -3,9 +3,57 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Angelic",
-  "description": "A servant of the heavens once blessed your family, and your magic carries their light and mercy. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "A servant of the heavens once blessed your family, and your magic carries their light and mercy.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "divine",
-  "trainedSkills": [ "skill.diplomacy", "skill.religion" ]
+  "trainedSkills": [
+    "skill.diplomacy",
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.light"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.heal"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.spiritual-armament"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.holy-light"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.divine-wrath"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.divine-immolation"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.blessed-boundary"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.divine-decree"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.moment-of-renewal"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.foresight"
+    }
+  ],
+  "initialFocusSpell": "spell.angelic-halo",
+  "advancedFocusSpell": "spell.angelic-wings",
+  "greaterFocusSpell": "spell.celestial-brand"
 }

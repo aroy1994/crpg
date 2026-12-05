@@ -1,0 +1,46 @@
+{
+  "id": "saint.isolde",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Isolde the Lantern",
+  "description": "A judge who would not lie even to save her own life. Scholars, magistrates and anyone seeking the truth carry a small lantern in her honor.",
+  "traits": [],
+  "patronOf": [
+    "scholars",
+    "judges",
+    "truth"
+  ],
+  "domains": [
+    "domain.truth",
+    "domain.knowledge",
+    "domain.sun"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy",
+  "divineSkill": "skill.society",
+  "favoredWeapon": "item.spear",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.object-reading"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.clairvoyance"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.retrocognition"
+    }
+  ],
+  "edicts": [
+    "seek and tell the truth",
+    "judge fairly",
+    "preserve knowledge"
+  ],
+  "anathema": [
+    "bear false witness",
+    "destroy books or records to hide the truth"
+  ],
+  "draft": true
+}

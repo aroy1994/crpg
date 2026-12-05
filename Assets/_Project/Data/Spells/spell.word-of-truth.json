@@ -1,0 +1,22 @@
+{
+  "id": "spell.word-of-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Word of Truth",
+  "description": "You state something you sincerely believe to be true, with no deception by clever wording or leaving things out. The statement can be at most 25 words. A glowing symbol of your saint hovers over your head for the duration, and anyone who sees and hears you knows by instinct that you believe your words. While the symbol remains, you gain a +2 status bonus to Diplomacy checks. You can Dismiss the spell. If you say anything you do not fully believe, the spell ends before you finish speaking.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

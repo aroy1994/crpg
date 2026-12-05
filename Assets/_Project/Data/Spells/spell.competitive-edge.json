@@ -1,0 +1,30 @@
+{
+  "id": "spell.competitive-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Competitive Edge",
+  "description": "Rivalry pushes you to show what you can do. You get a +1 status bonus to attack rolls and skill checks. Whenever an enemy within 20 feet critically succeeds on an attack roll or skill check, your bonus rises to +3 for 1 round, applying to attack rolls or to that particular skill, matching whatever the foe rolled.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The base bonus becomes +2, and the raised bonus after an enemy's critical success becomes +4."
+    }
+  ],
+  "needsEngineSupport": true
+}

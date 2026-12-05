@@ -3,7 +3,81 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of Mentalism",
-  "description": "You study the mind: illusions, charms and spells that read or reshape thought. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You study the mind: illusions, charms and spells that read or reshape thought.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.daze",
+        "spell.figment"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.dizzying-colors",
+        "spell.sleep",
+        "spell.sure-strike"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.illusory-creature",
+        "spell.stupefy"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.dream-message",
+        "spell.mind-reading"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.nightmare",
+        "spell.vision-of-death"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.hallucination",
+        "spell.illusory-scene"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.never-mind",
+        "spell.phantasmal-calamity"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.project-image",
+        "spell.warp-mind"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.disappearance",
+        "spell.uncontrollable-dance"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.phantasmagoria"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.charming-push",
+  "advancedFocusSpell": "spell.invisibility-cloak"
 }

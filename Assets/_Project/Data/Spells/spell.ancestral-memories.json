@@ -1,0 +1,29 @@
+{
+  "id": "spell.ancestral-memories",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Memories",
+  "description": "Recollections of long-dead casters lend you their expertise and strengthen your magic. Pick one benefit: a +1 status bonus to the next spell attack roll you make this turn, or a -1 status penalty on the next saving throw made by an enemy within 60 feet against a spell you Cast this turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The bonus or penalty becomes +2 or -2."
+    },
+    {
+      "step": "8",
+      "description": "The bonus or penalty becomes +3 or -3."
+    }
+  ],
+  "needsEngineSupport": true
+}

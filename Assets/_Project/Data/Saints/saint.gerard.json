@@ -1,0 +1,46 @@
+{
+  "id": "saint.gerard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Gerard the Pilgrim",
+  "description": "A wandering friar who walked every road in the empire and turned no one away. Travelers, merchants and the poor ask his blessing before a journey.",
+  "traits": [],
+  "patronOf": [
+    "travelers",
+    "merchants",
+    "the poor"
+  ],
+  "domains": [
+    "domain.travel",
+    "domain.luck",
+    "domain.freedom"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy-or-none",
+  "divineSkill": "skill.survival",
+  "favoredWeapon": "item.staff",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.fleet-step"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.haste"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.collective-transposition"
+    }
+  ],
+  "edicts": [
+    "help travelers",
+    "give to the poor",
+    "keep roads and inns safe"
+  ],
+  "anathema": [
+    "rob a pilgrim",
+    "turn a stranger from your door in a storm"
+  ],
+  "draft": true
+}

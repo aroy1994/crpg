@@ -1,0 +1,32 @@
+{
+  "id": "spell.undeaths-blessing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Undeath's Blessing",
+  "description": "You fill a creature with the chill of the tomb. While the spell lasts, harm and heal spells treat it as undead, and harm spells restore an extra 2 Hit Points to it through a status bonus. An unwilling target can make a Will save to lessen this. Critical success: The target is unaffected. Success: For 1 round, heal gives the target only half its usual Hit Points and harm does only half its usual damage. Failure: The full effects apply.",
+  "traits": [
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon",
+    "trait.void"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Raise the status bonus on restored Hit Points by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "saint.hilde",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Hilde the Burning",
+  "description": "A crusader who went to the pyre rather than recant. The Order of the Pyre, the Church's witch-hunters, fight in her name.",
+  "traits": [],
+  "patronOf": [
+    "crusaders",
+    "witch-hunters"
+  ],
+  "domains": [
+    "domain.zeal",
+    "domain.fire",
+    "domain.might"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy",
+  "divineSkill": "skill.intimidation",
+  "favoredWeapon": "item.warhammer",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.breathe-fire"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.fireball"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.fiery-body"
+    }
+  ],
+  "edicts": [
+    "root out heresy and forbidden magic",
+    "defend the faithful with force",
+    "never yield to evil"
+  ],
+  "anathema": [
+    "make a pact with an evil power",
+    "show mercy to a confessed servant of the forbidden"
+  ],
+  "draft": true
+}

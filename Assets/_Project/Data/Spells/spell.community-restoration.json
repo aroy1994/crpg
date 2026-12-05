@@ -1,0 +1,20 @@
+{
+  "id": "spell.community-restoration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Community Restoration",
+  "description": "Using your magic to aid your allies lets the shared strength bolster everyone. You gain temporary Hit Points equal to twice the triggering spell's rank, and you can hand out the same amount, split however you like, among the allies that spell affected. These temporary Hit Points last 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You use a wizard spell slot to cast a spell that affects one or more willing allies and does not damage them.",
+  "needsEngineSupport": true
+}

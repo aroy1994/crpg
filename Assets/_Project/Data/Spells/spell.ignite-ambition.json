@@ -1,0 +1,26 @@
+{
+  "id": "spell.ignite-ambition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ignite Ambition",
+  "description": "You feed the target's ambition, sharpen its grudges against its allies, and loosen its loyalties. It rolls a Will save. Critical success: No effect, and the target realizes you tried to sway it with magic. Success: The target's defenses against the triggering effect suffer a -1 status penalty, or -2 if it's being urged toward something that serves its own ambitions. It remains unaware that you targeted it with the spell. Failure: As success, but the penalty is -4 if it's being urged toward its own ambitions. Critical failure: Same as success, except the creature obeys without question any suggestion that serves its own ambitions.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental",
+    "trait.subtle",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You or an ally within range tries a mental effect to persuade a creature to act, such as Coerce, Request or a suggestion spell.",
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "one creature being influenced",
+  "defense": "will",
+  "needsEngineSupport": true
+}

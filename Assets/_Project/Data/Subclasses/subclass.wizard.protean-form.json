@@ -3,7 +3,81 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "School of Protean Form",
-  "description": "You study change: transformation, growth and spells that reshape bodies and matter. Curriculum spells and the school focus spell are added with the spells (task 4-3e).",
+  "description": "You study change: transformation, growth and spells that reshape bodies and matter.",
   "classId": "class.wizard",
-  "choice": "arcane-school"
+  "choice": "arcane-school",
+  "curriculum": [
+    {
+      "rank": 0,
+      "spells": [
+        "spell.gouging-claw",
+        "spell.tangle-vine"
+      ]
+    },
+    {
+      "rank": 1,
+      "spells": [
+        "spell.jump",
+        "spell.pest-form",
+        "spell.spider-sting"
+      ]
+    },
+    {
+      "rank": 2,
+      "spells": [
+        "spell.enlarge",
+        "spell.humanoid-form"
+      ]
+    },
+    {
+      "rank": 3,
+      "spells": [
+        "spell.feet-to-fins",
+        "spell.vampiric-feast"
+      ]
+    },
+    {
+      "rank": 4,
+      "spells": [
+        "spell.mountain-resilience",
+        "spell.vapor-form"
+      ]
+    },
+    {
+      "rank": 5,
+      "spells": [
+        "spell.elemental-form",
+        "spell.toxic-cloud"
+      ]
+    },
+    {
+      "rank": 6,
+      "spells": [
+        "spell.cursed-metamorphosis",
+        "spell.petrify"
+      ]
+    },
+    {
+      "rank": 7,
+      "spells": [
+        "spell.duplicate-foe",
+        "spell.fiery-body"
+      ]
+    },
+    {
+      "rank": 8,
+      "spells": [
+        "spell.desiccate",
+        "spell.monstrosity-form"
+      ]
+    },
+    {
+      "rank": 9,
+      "spells": [
+        "spell.metamorphosis"
+      ]
+    }
+  ],
+  "initialFocusSpell": "spell.scramble-body",
+  "advancedFocusSpell": "spell.shifting-form"
 }

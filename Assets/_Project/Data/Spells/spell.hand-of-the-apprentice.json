@@ -1,0 +1,24 @@
+{
+  "id": "spell.hand-of-the-apprentice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hand of the Apprentice",
+  "description": "Using a basic principle of magic, you lift your weapon into the air and throw it with force. Make a spell attack roll as you throw a melee weapon you're holding and are trained with at the target. On a hit, you deal the weapon's normal damage as though you had struck with it in melee, except you add your spellcasting attribute modifier to the damage instead of your Strength modifier. On a critical hit, you deal double damage and also apply the weapon's critical specialization effect. Whatever the result, the weapon flies back into your hand.",
+  "traits": [
+    "trait.attack",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "targets": "1 creature",
+  "defense": "ac",
+  "needsEngineSupport": true
+}

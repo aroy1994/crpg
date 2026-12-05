@@ -3,9 +3,127 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Draconic",
-  "description": "Dragon blood runs in your family, bringing magic of breath and might. The kind of dragon you descend from sets your spell tradition (arcane, divine, occult or primal) and your second bloodline skill. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "Dragon blood runs in your family, bringing magic of breath and might. The kind of dragon you descend from sets your spell tradition (arcane, divine, occult or primal) and your second bloodline skill.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
-  "trainedSkills": [ "skill.intimidation" ],
-  "trainedOneOf": [ "skill.arcana", "skill.nature", "skill.occultism", "skill.religion" ]
+  "trainedSkills": [
+    "skill.intimidation"
+  ],
+  "trainedOneOf": [
+    "skill.arcana",
+    "skill.nature",
+    "skill.occultism",
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.shield"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.fear"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.haste"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.fly"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.dragon-form"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.mask-of-terror"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.overwhelming-presence"
+    }
+  ],
+  "initialFocusSpell": "spell.flurry-of-claws",
+  "advancedFocusSpell": "spell.dragon-breath",
+  "greaterFocusSpell": "spell.dragon-wings",
+  "variants": [
+    {
+      "name": "Arcane",
+      "tradition": "arcane",
+      "trainedSkill": "skill.arcana",
+      "grantedSpells": [
+        {
+          "rank": 2,
+          "spell": "spell.blazing-bolt"
+        },
+        {
+          "rank": 5,
+          "spell": "spell.subconscious-suggestion"
+        },
+        {
+          "rank": 8,
+          "spell": "spell.quandary"
+        }
+      ]
+    },
+    {
+      "name": "Divine",
+      "tradition": "divine",
+      "trainedSkill": "skill.religion",
+      "grantedSpells": [
+        {
+          "rank": 2,
+          "spell": "spell.augury"
+        },
+        {
+          "rank": 5,
+          "spell": "spell.divine-immolation"
+        },
+        {
+          "rank": 8,
+          "spell": "spell.divine-inspiration"
+        }
+      ]
+    },
+    {
+      "name": "Occult",
+      "tradition": "occult",
+      "trainedSkill": "skill.occultism",
+      "grantedSpells": [
+        {
+          "rank": 2,
+          "spell": "spell.blood-vendetta"
+        },
+        {
+          "rank": 5,
+          "spell": "spell.slither"
+        },
+        {
+          "rank": 8,
+          "spell": "spell.unrelenting-observation"
+        }
+      ]
+    },
+    {
+      "name": "Primal",
+      "tradition": "primal",
+      "trainedSkill": "skill.nature",
+      "grantedSpells": [
+        {
+          "rank": 2,
+          "spell": "spell.shatter"
+        },
+        {
+          "rank": 5,
+          "spell": "spell.howling-blizzard"
+        },
+        {
+          "rank": 8,
+          "spell": "spell.earthquake"
+        }
+      ]
+    }
+  ]
 }

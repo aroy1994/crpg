@@ -1,0 +1,32 @@
+{
+  "id": "spell.elemental-motion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Motion",
+  "description": "Your element carries you along and grants a Speed that depends on it, and the spell gains your element's trait. Air: you get a fly Speed matching your Speed. Earth: burrowing at 10 feet. Fire: a fly Speed matching your Speed. Metal: burrowing at 10 feet. Water: you get a swim Speed matching your Speed, and you can breathe underwater. Wood: you get a climb Speed matching your Speed.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "All your Speeds get a status bonus of 10 feet."
+    },
+    {
+      "step": "9",
+      "description": "The status bonus becomes +20 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

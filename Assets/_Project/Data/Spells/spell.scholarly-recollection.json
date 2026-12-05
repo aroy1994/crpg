@@ -1,0 +1,19 @@
+{
+  "id": "spell.scholarly-recollection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scholarly Recollection",
+  "description": "A brief prayer steers your mind toward the answer. The GM makes the triggering check two times and you keep whichever result is higher.",
+  "traits": [
+    "trait.cleric",
+    "trait.fortune",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You make a Perception check to Seek, or a Recall Knowledge skill check using a skill in which you are trained.",
+  "needsEngineSupport": true
+}

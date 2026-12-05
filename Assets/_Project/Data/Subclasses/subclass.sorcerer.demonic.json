@@ -3,9 +3,57 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Demonic",
-  "description": "A creature of ruin left its mark on your bloodline. Your magic is destructive, and resisting its pull is your own choice to make. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "A creature of ruin left its mark on your bloodline. Your magic is destructive, and resisting its pull is your own choice to make.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "divine",
-  "trainedSkills": [ "skill.intimidation", "skill.religion" ]
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.religion"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.caustic-blast"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.fear"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.enlarge"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.slow"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.divine-wrath"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.blister"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.disintegrate"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.divine-decree"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.canticle-of-everlasting-grief"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.implosion"
+    }
+  ],
+  "initialFocusSpell": "spell.gluttons-jaws",
+  "advancedFocusSpell": "spell.swamp-of-sloth",
+  "greaterFocusSpell": "spell.chthonian-wrath"
 }

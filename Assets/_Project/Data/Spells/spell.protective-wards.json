@@ -1,0 +1,27 @@
+{
+  "id": "spell.protective-wards",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Protective Wards",
+  "description": "You spread a ring of glyphs that guards your allies. Within the area, you and each ally gain a +1 status bonus to AC. Sustaining the spell widens the emanation's radius by 5 feet each time, to a maximum of 30 feet.",
+  "traits": [
+    "trait.aura",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "other",
+    "text": "5-foot emanation centered on you"
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

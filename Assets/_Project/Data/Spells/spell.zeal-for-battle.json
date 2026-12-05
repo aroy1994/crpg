@@ -1,0 +1,25 @@
+{
+  "id": "spell.zeal-for-battle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Zeal for Battle",
+  "description": "You fan the righteous fury in yourself and a companion. Both you and the chosen ally roll a d20 and both of you use the higher number as your initiative result. Each of you still adds your own Perception modifier or other chosen statistic.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fortune",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You and at least one ally are about to roll initiative.",
+  "range": "10 feet",
+  "rangeFeet": 10,
+  "targets": "you and the triggering ally",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,47 @@
+{
+  "id": "saint.corvin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Corvin the Gatekeeper",
+  "description": "Keeper of the gate between life and what lies after. Gravediggers and mourners call on him, and his priests hunt the dead that will not rest.",
+  "traits": [],
+  "patronOf": [
+    "the dead",
+    "burial",
+    "foes of undead and spirits"
+  ],
+  "domains": [
+    "domain.death",
+    "domain.repose",
+    "domain.soul"
+  ],
+  "divineFont": "heal",
+  "sanctification": "holy",
+  "divineSkill": "skill.religion",
+  "favoredWeapon": "item.flail",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.sleep"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.ghostly-weapon"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.blanket-of-stars"
+    }
+  ],
+  "edicts": [
+    "give the dead proper rites",
+    "destroy undead",
+    "guide restless spirits onward"
+  ],
+  "anathema": [
+    "create undead",
+    "desecrate a grave",
+    "bargain with a spirit for power"
+  ],
+  "draft": true
+}

@@ -3,9 +3,57 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Hag",
-  "description": "A witch of the old woods meddled with your ancestors, leaving you a gift of cruel curses you choose how to use. Your bloodline spells, focus spells and blood magic effect are added with the spells (task 4-3e).",
+  "description": "A witch of the old woods meddled with your ancestors, leaving you a gift of cruel curses you choose how to use.",
   "classId": "class.sorcerer",
   "choice": "bloodline",
   "tradition": "occult",
-  "trainedSkills": [ "skill.deception", "skill.occultism" ]
+  "trainedSkills": [
+    "skill.deception",
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.daze"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.illusory-disguise"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.stupefy"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.blindness"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.outcasts-curse"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.mariners-curse"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.cursed-metamorphosis"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.warp-mind"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.quandary"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.phantasmagoria"
+    }
+  ],
+  "initialFocusSpell": "spell.jealous-hex",
+  "advancedFocusSpell": "spell.horrific-visage",
+  "greaterFocusSpell": "spell.youre-mine"
 }

@@ -1,0 +1,21 @@
+{
+  "id": "spell.athletic-rush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Athletic Rush",
+  "description": "Strength and agility surge through your body. You get a status bonus of 10 feet to Speed and +2 to Athletics checks. While casting, you can Stride, Leap, Climb or Swim, and the spell's bonuses apply to that action.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true
+}

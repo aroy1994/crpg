@@ -1,0 +1,32 @@
+{
+  "id": "spell.invisibility-cloak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invisibility Cloak",
+  "description": "You turn invisible, under the same limits as the 2nd-rank invisibility spell.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The duration increases to 10 minutes."
+    },
+    {
+      "step": "8",
+      "description": "The duration increases to 1 hour."
+    }
+  ],
+  "needsEngineSupport": true
+}

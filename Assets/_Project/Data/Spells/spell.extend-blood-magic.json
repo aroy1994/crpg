@@ -1,0 +1,20 @@
+{
+  "id": "spell.extend-blood-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extend Blood Magic",
+  "description": "You draw on the arcane power in your blood to stretch out the magic it gives you. When the very next thing you do is Cast a Spell that gives a blood magic effect lasting at least 1 round, you or the target keeps that blood magic effect for 1 additional round. Only one blood magic effect can be extended at a time.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sorcerer",
+    "trait.spellshape",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "spell.enduring-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enduring Might",
+  "description": "Your own strength joins with divine power to shield you. You resist all damage dealt by the attack or effect that set this off, at a value of your Strength modifier plus 8.",
+  "traits": [
+    "trait.cleric",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "An attack or effect is about to deal damage to you.",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The resistance grows by 2."
+    }
+  ],
+  "needsEngineSupport": true
+}

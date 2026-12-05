@@ -1,0 +1,31 @@
+{
+  "id": "spell.spiral-of-horrors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiral of Horrors",
+  "description": "Howling shades and spirits whirl around you, terrifying everyone who sees them. Enemies in the area are frightened 1, and for the spell's duration they can't reduce their frightened value below 1.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

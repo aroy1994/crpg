@@ -1,0 +1,21 @@
+{
+  "id": "spell.rune-of-observation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rune of Observation",
+  "description": "You draw an unseen, eye-shaped rune in the air that works as a sensor, like the clairvoyance spell. The eye must be placed within your line of sight. Whenever the duration runs out, you may pay 1 Focus Point to extend it for another hour (this takes no action), though it still ends right away at your next daily preparations.",
+  "traits": [
+    "trait.concentrate",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

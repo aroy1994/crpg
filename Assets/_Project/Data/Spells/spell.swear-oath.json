@@ -1,0 +1,31 @@
+{
+  "id": "spell.swear-oath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swear Oath",
+  "description": "You declare aloud a firm vow to carry out a particular action. While casting, pick one single action or free action you could take, and set it as your vow. If that action fits your personal code or your faith's tenets, casting costs only a single action. When the vow's trigger comes up and you take the chosen action as a reaction, any attack roll or skill check it needs gets a +1 status bonus. If the trigger never happens, spend an action on your next turn to Sustain the spell and get back the Focus Point it cost.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2
+  ],
+  "duration": "until the end of your next turn",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The status bonus is +2."
+    },
+    {
+      "step": "9",
+      "description": "The status bonus is +3."
+    }
+  ],
+  "needsEngineSupport": true
+}

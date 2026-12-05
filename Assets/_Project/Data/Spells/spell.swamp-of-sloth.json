@@ -1,0 +1,38 @@
+{
+  "id": "spell.swamp-of-sloth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swamp of Sloth",
+  "description": "The ground in the area turns into foul-smelling swampland, which counts as difficult terrain. Small beasts of sludge with a demonic look rise from the muck. They aren't real creatures, but they crawl over everyone in the swamp and give off a choking stench. Any creature that ends its turn in the area takes 1d6 poison damage (basic Fortitude save). Each extra action you spend when Casting the Spell makes the burst 5 feet larger in radius.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.olfactory",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "other",
+    "text": "5-foot burst or more"
+  },
+  "defense": "basic fortitude",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage increases by 1d6, and the starting radius increases by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "domain.duty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duty",
+  "description": "Obligations kept, oaths sworn and service given.",
+  "traits": [],
+  "domainSpell": "spell.swear-oath",
+  "advancedDomainSpell": "spell.dutiful-challenge"
+}

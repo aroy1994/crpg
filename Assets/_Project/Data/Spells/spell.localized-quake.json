@@ -1,0 +1,32 @@
+{
+  "id": "spell.localized-quake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Localized Quake",
+  "description": "You make the ground shudder and knock nearby creatures down. At casting, decide between a 15-foot emanation and a 15-foot cone for the area. Creatures in it who stand on solid ground take 4d6 bludgeoning damage with a basic Reflex save, and any that fail the save also fall prone.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "other",
+    "text": "15-foot emanation or 15-foot cone"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage grows by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

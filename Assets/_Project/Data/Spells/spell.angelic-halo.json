@@ -1,0 +1,27 @@
+{
+  "id": "spell.angelic-halo",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Angelic Halo",
+  "description": "A radiant halo surrounds you and boosts the healing allies receive from the heal spell. Allies within the halo's emanation who are restored by a heal spell regain extra Hit Points as a status bonus equal to twice the heal spell's rank. If this stacks with another status bonus to the same healing, such as sorcerous potency, only the higher bonus applies.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.holy",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 15
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

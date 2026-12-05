@@ -1,0 +1,33 @@
+{
+  "id": "spell.dazzling-flash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dazzling Flash",
+  "description": "You hold up your holy symbol and release a blinding burst of light. Everyone caught in it rolls a Fortitude save. Critical success: No effect. Success: Dazzled for 1 round. Failure: Blinded for 1 round and dazzled for 1 minute; it can use an Interact action to rub its eyes and end the blinded condition. Critical failure: Blinded for 1 round and dazzled for 1 hour.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.light",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "3",
+      "description": "The area becomes a 30-foot cone."
+    }
+  ],
+  "needsEngineSupport": true
+}

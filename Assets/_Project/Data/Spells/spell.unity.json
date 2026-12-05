@@ -1,0 +1,23 @@
+{
+  "id": "spell.unity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unity",
+  "description": "You raise a shared guard. Each targeted ally may use your saving throw modifier in place of their own against the triggering spell, and each ally chooses separately which modifier to use.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You and at least one ally within range are both targeted by a spell or ability that lets targets make a saving throw.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "each ally targeted by the triggering spell",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "spell.shifting-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shifting Form",
+  "description": "You reshape your body to fit the situation. Choose one of these abilities to gain: a status bonus of 20 feet to your Speed; a climb Speed or a swim Speed of half your Speed; darkvision; a pair of claws, which are agile, finesse unarmed attacks dealing 1d8 slashing damage; or scent with a range of 60 feet (imprecise). You can Dismiss the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.morph",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "spell.faerie-dust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Faerie Dust",
+  "description": "You scatter enchanted dust over the area so those inside are easier to deceive. Each creature in the area makes a Will save. Each extra action you spend Casting the Spell adds 5 feet to the burst's radius. Success: No effect. Failure: The creature loses the ability to use reactions, and both its Perception checks and its Will saves take a -2 status penalty. Critical failure: Same as failure, and the effect is followed by a -1 status penalty to Perception checks and Will saves that lasts 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.sorcerer",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "5-foot burst or more"
+  },
+  "defense": "will",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "The base radius grows by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

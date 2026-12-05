@@ -1,0 +1,30 @@
+{
+  "id": "spell.vital-luminance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vital Luminance",
+  "description": "You draw life force inward and shine like a beacon. You light up a 30-foot emanation brightly, with dim light for a further 30 feet. You also hold a store of radiance, the luminance reservoir, which starts at 4. Each of your turns begins with the reservoir rising by 4. If an undead creature standing in your bright light damages you with an attack or spell, it takes vitality damage equal to half your reservoir's value, but only the first time it damages you each round. You can Dismiss the spell to direct the stored energy at one creature in your light, who must be either undead or a living creature that is willing. A living target is healed, and an undead target takes vitality damage, equal to the reservoir's value. Casting this spell again ends any earlier casting.",
+  "traits": [
+    "trait.aura",
+    "trait.cleric",
+    "trait.light",
+    "trait.manipulate",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The reservoir's starting value and the amount it gains each turn both increase by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

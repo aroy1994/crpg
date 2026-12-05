@@ -1,0 +1,26 @@
+{
+  "id": "spell.charming-push",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charming Push",
+  "description": "You nudge the target's mind to turn aside its anger. It rolls a Will save. Critical success: No effect. Success: Attack rolls and damage rolls the target makes against you take a -1 circumstance penalty. Failure: The target cannot use hostile actions on you. Critical failure: The target is stunned 1, and it also cannot act hostilely toward you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true
+}

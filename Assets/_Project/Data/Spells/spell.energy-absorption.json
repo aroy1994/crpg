@@ -1,0 +1,24 @@
+{
+  "id": "spell.energy-absorption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Absorption",
+  "description": "You've trained to blunt the blasts of explosives, siege weapons and magical bombardment. You gain resistance 15 against the triggering effect's damage, picking acid, cold, electricity or fire as the type. The resistance covers only that effect's initial damage.",
+  "traits": [
+    "trait.uncommon",
+    "trait.wizard"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You are about to take acid, cold, electricity or fire damage from an effect.",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The resistance increases by 5."
+    }
+  ],
+  "needsEngineSupport": true
+}

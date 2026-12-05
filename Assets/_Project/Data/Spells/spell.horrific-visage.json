@@ -1,0 +1,36 @@
+{
+  "id": "spell.horrific-visage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Horrific Visage",
+  "description": "Your face twists into the dreadful countenance of a hag, and each foe in the area rolls a Will save against the effect. Success: No effect. Failure: The foe becomes frightened 1. Critical failure: The foe becomes frightened 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.sorcerer",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "other",
+    "text": "30-foot-radius emanation"
+  },
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "Foes who succeed are frightened 1, foes who fail are frightened 2, and foes who critically fail are frightened 3 and must flee for 1 round. A critical success still leaves the foe unaffected."
+    }
+  ],
+  "needsEngineSupport": true
+}

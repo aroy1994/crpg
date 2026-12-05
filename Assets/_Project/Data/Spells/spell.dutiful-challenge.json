@@ -1,0 +1,32 @@
+{
+  "id": "spell.dutiful-challenge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dutiful Challenge",
+  "description": "You single out an enemy and pull its focus toward you and away from your companions. The target takes a -1 status penalty to its skill checks, attack rolls and damage rolls whenever it acts against anyone but you. You take that same -1 status penalty on all of those whenever you act against anyone but the target. Each time anyone besides you takes a hostile action affecting the challenged enemy, that enemy can attempt a Will save, and on a success it loses the penalty toward that particular creature. The spell ends by itself if either you or the target is defeated, and you may Dismiss it at will.",
+  "traits": [
+    "trait.cleric",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "Both status penalties grow by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}
