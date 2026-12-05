@@ -52,9 +52,10 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 - Comments explain *why*, not *what*.
 
 ## How to work in this repo
+- **Tasks come from `TASKS.md`.** At the start of a session, pull the latest changes and do the first unfinished task there, following the rules at the top of that file. The owner may also give tasks directly.
 - **One task per session**, with a clear "done" test. Before a large change, explain the plan in a few lines and wait for an OK.
 - **Ask before** adding packages, changing `ProjectSettings/`, renaming or moving existing assets, or deleting anything.
-- Run tests before committing. Commit with a short, clear message. Push only when the owner asks.
+- Run tests before committing. Commit with a short, clear message. Push when a `TASKS.md` task is finished (so the project manager can see progress), or when the owner asks.
 - Never commit `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` or IDE files (the .gitignore covers these). Large binary assets go through Git LFS.
 - At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
 
