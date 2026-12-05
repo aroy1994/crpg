@@ -277,3 +277,34 @@ This is a big task: explain your plan first, then build it in steps, committing 
 **Done when:** all items load with zero validator errors, runes and Bulk work in the engine with tests, tests pass, pushed. Result line: counts per category and anything you couldn't confirm.
 
 **Result:** 989 items, all loading with zero validator errors: 83 weapons (Player Core), 12 armor, 4 shields, 72 runes (GM Core), 159 gear, 305 consumables (87 elixirs, 39 bombs, 29 poisons, 32 potions, 46 talismans, 19 oils, 22 ammunition, 10 generic scrolls by rank 1-10, 21 other) and 354 magic items (133 worn, 36 held, 43 staves, 30 wands incl. 9 generic magic wands by rank 1-9, 34 specific weapons, 29 armor, 45 shields, 4 cursed); plus 79 item traits and condition.encumbered. Every item has gridWidth/gridHeight (owner's anchors: dagger 1x2, longsword 1x3, greatsword 2x4, full plate 2x3, potion 1x1; others by a shape/hands/Bulk table). Engine: Bulk (10 L = 1, 1,000 coins = 1, carried armor +1), encumbered above 5 + Str (clumsy 1 penalty, -10 ft Speed, min 5 ft) and maximum 10 + Str, Hefty Hauler +2 now an engine effect; armor check penalty on Str/Dex skills unless Str meets the armor's; potency/striking/resilient applied to attack, damage dice, AC and saves with legality checks (ItemRunes). Kept IDs: the 14 earlier items incl. item.weapon-potency-rune-1. needsEngineSupport on 786 items (all consumables, most magic items and property runes, 79 gear). Tests: 331 EditMode and 7 PlayMode pass (level 1 and 20 cases). **Checked against AoN:** weapon/armor/shield stats, every price/level/Bulk, fundamental rune values and levels, healing potion and elixir of life grades, Bulk and encumbered rules (Player Core pg. 27/443), Hefty Hauler, lock and manacle DCs, winter clothing (via Core Rulebook + GM Core temperature rules). **Sources:** alchemical items use Player Core 2's Remaster list (GM Core only has stubs). **Left out:** Services (not items), Artifacts and Intelligent Items (setting-bound). 12 extra grade records from non-core books weren't included. **Renamed for setting/rating:** Frozen Lava and Eternal Eruption place names (Cinder Ridge, Pale Summit, Broad Massif, Ember Crag, Sunder Cone, Smoking Throne, Barrow Caldera), Cytillesh Oil -> Fungal Mind Oil, Wayfinder -> Waystone Compass, Witchwarg Elixir -> Frostwolf Elixir, Lover's Gloves -> Gloves of Devotion (no romance), Serum of Sex Shift -> Serum of Shifting Form; named saints/planes removed from texts. **Couldn't confirm:** Twining Staff Bulk (AoN shows 'to 2', stored as 2); Handwraps of Mighty Blows grades had price-only text (described from their runes); staff higher grades assumed to include lower-grade spells; Madcap Top's table summarized.
+
+---
+
+## [ ] M3 Character creation, character sheet, leveling and inventory
+
+**Spec:** `docs/systems/m3-characters.md` (owner decisions CG-1 to CG-6 and the inventory decisions). Follow "Rules accuracy" in CLAUDE.md (attribute boosts, skills, feat prerequisites, selling price).
+
+Summary: Unity UI Toolkit screens; a main menu with New Game and Quick Start; step-by-step character creation with a live character sheet; appearance presets and portraits (placeholder art, plus "use my own image"); 4 quick-start characters; respec service; a character sheet with hover breakdowns; level-up screens for levels 2–3; a Diablo-style grid inventory with equipment slots, Bulk, a shared stash, gold, a test shop and loot.
+
+Big task: explain your plan first, build in steps with a commit after each, and push when done. Take screenshots at the end (rule 5).
+
+**Done when:** see the spec's "Done when". Result line: what was built, any rule choices, anything for the Decisions Log.
+
+**Result:**
+
+---
+
+## [ ] 4-11 Feat and item effects for the first release
+
+The 4-3d/4-3f data flags most feats and items `needsEngineSupport`. Make the ones the **first release (levels 1–3)** actually uses work in the engine and in combat.
+
+1. List every feat available to player characters and companions at levels 1–3 (class, ancestry, general, skill) for the first-release classes and ancestries, plus the consumables and magic items of item level 0–4 that a level 1–3 party can find or buy.
+2. Implement their effects using the existing effects/modifier/action systems (new actions in the M2 action system where a feat grants one; reactions need the reaction system: build it here, including Reactive Strike and Shield Block).
+3. Healing potions, elixirs of life and similar must work in and out of combat; Treat Wounds and Battle Medicine should work too (fact-check them).
+4. Clear `needsEngineSupport` on everything you implement; leave higher-level items flagged.
+5. Tests for each implemented feat/item group.
+6. Result line: what's implemented, what's still flagged in the level 1–3 range and why.
+
+**Done when:** every level 1–3 feat and level 0–4 item a party can get works or is listed with a reason, tests pass, pushed.
+
+**Result:**

@@ -17,6 +17,10 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Covers:** pieces 4-2 flagged as not yet modelled: the blinded condition (part of unconscious), stunned with a duration, grabbed/restrained action limits (flat checks, no attacks), armor check penalty and Strength requirement (needs item data), attribute boosts at levels 5/10/15/20 (done in 4-3b); using a specific weapon with the favored-weapon or chosen-group proficiency rank (from 4-3b).
 - **Depends on:** 4-3a (items and class data). Can be folded into 4-3b/4-3f where it fits.
 
+### 4-11 Feat and item effects for levels 1–3 (queued after M3)
+- **Covers:** making the level 1–3 feats and item level 0–4 consumables/magic items work in the engine and combat (most are flagged `needsEngineSupport` after 4-3d/4-3f), including the reaction system (Reactive Strike, Shield Block), potions, Treat Wounds and Battle Medicine.
+- **Later:** the same pass for each new level band as DLC arrive.
+
 ### 4-6 Player standing framework
 - **Covers:** one system for Good/Evil and Law/Chaos scores, the hidden Mark score, faction reputation, individual reputation and companion approval. Words shown to the player ("Friendly", "Uneasy"), rival-faction reactions, and companion reactions to morality drift. Any dialogue line or quest can read or change any score the same way.
 - **Depends on:** 4-3 (factions and companions as data).
@@ -66,7 +70,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Depends on:** M1, 4-2, 4-3 (creatures and weapons).
 - **Decide first:** enemy AI depth for the first release; how much of the roll breakdown to show by default.
 
-### M3 Character creation, character sheet, leveling and inventory
+### M3 Character creation, character sheet, leveling and inventory (queued; spec `docs/systems/m3-characters.md`)
 - **Character creation (decided CG-1 to CG-6):** step-by-step flow (ancestry → heritage → background → class and subclass → attribute boosts → skills → starting feats → saint for Clerics / spells for casters → appearance → portrait → name) with a running character sheet beside each step; appearance from **presets** (head, hair, body, colors) that fit Asset Store character kits, no sliders; a set of **painted portraits** plus the option to use your own image; morality starts **True Neutral, hidden**; **4 quick-start pre-builts**, one per first-release class; **respec for a fee** at a trainer in Silverdell.
 - **Character sheet and leveling:** full sheet (stats, skills, feats, spells, conditions, morality label, the mark); level-up screen with feat, skill, boost and spell choices; levels 1–3 playable (engine supports 1–20).
 - **Inventory and equipment:** party inventory, equipping weapons, armor and shields, runes, consumables, shops and gold, loot.
