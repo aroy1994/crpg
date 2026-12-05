@@ -71,7 +71,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Character sheet and leveling:** full sheet (stats, skills, feats, spells, conditions, morality label, the mark); level-up screen with feat, skill, boost and spell choices; levels 1–3 playable (engine supports 1–20).
 - **Inventory and equipment:** party inventory, equipping weapons, armor and shields, runes, consumables, shops and gold, loot.
 - **Depends on:** M2, 4-3b, 4-3c, 4-3f (and 4-3d/4-3e for feat and spell picks).
-- **Decide first:** grid vs list inventory; Bulk (encumbrance) on or off; shared vs per-character inventory.
+- **Inventory decided (2026-12-05):** **Diablo-style grid**; **Bulk encumbrance on** (standard PF2e rules); **per-character inventories plus a shared party stash**.
 
 ### M4 Spellcasting
 - **Covers:** prepared casting (Cleric, Wizard) and spontaneous casting (Sorcerer), spell slots, cantrips, focus spells, spell targeting and areas, saves against spells.

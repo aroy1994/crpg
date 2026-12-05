@@ -237,3 +237,43 @@ This is a big task: explain your plan first, then build it in steps, committing 
 **Done when:** see the spec's "Done when"; all tests pass; Result line lists the character builds and any rule choices.
 
 **Result:** First turn-based fight in `Test_Movement.unity` (rebuild with CRPG > Build Test Movement Scene): 4 Hollow Banner Cutthroats in the north room; combat starts when one sees a party member (60 ft, line of sight) or when you click an enemy. Plain C# in `Crpg.Game.Combat` (Encounter, actions as command classes, `SimpleEnemyBrain`), Unity glue in `Crpg.Unity.Combat`, placeholder IMGUI HUD in `Crpg.UI.Combat`. New `build.*` content type + `CharacterFactory`. 280 EditMode + 7 PlayMode tests pass. **Builds (level 1):** Hero: human (versatile) Fighter, Succession War Veteran; Str +4, Dex +2, Con +2, Wis +1; HP 20, AC 18 (scale mail), Perception +6; greatsword +9 (1d12+4); Vicious Swing, Shield Block; Athletics, Acrobatics, Medicine, Survival, Intimidation, Warfare Lore; healer’s toolkit. Wren Ashby: human (skilled) Fighter, Guard; Str +4, Con +2, Wis +2, Dex +1; HP 20, AC 18 (chain mail; 20 with steel shield raised), Perception +7; longsword +9 (1d8+4); Vicious Swing, Shield Block, Quick Coercion; Medicine +5 and healer’s toolkit. Tobs: halfling (gutsy) Rogue (thief), Street Urchin; Dex +4, Con +2, Wis +2, Int +1, Cha +1, Str −1; HP 16, AC 18 (leather), Perception +7; shortsword +7 (1d6+4, thief Dex to damage), shortbow +7 (1d6, deadly d10); sneak attack 1d6; Pickpocket. Vance: human (versatile) Wizard (Battle Magic, Spell Substitution), Scholar; Int +4, Dex +2, Con +1, Wis +1, Cha +1; HP 15, AC 15, Perception +4; crossbow +5 (1d8, reload 1), dagger +5 (1d4); Assurance. Not filled yet (no data): ancestry feats, rogue/wizard class feats, the versatile-human general feat. **Rule choices:** reach = center distance up to reach + 2.5 ft (adjacent squares incl. diagonals); flanking = both able to act with a melee weapon in reach and more than 135° apart around the target (grid opposite sides/corners); cover from a low line between centers (walls/objects standard, creatures lesser); Take Cover: standard becomes greater, otherwise standard, ends on moving or attacking; range −2 circumstance per increment past the first, max 6; initiative ties: enemies first, then higher Perception (tie rule found only in the After You feat text, not the core initiative page); Stabilize = Administer First Aid (2 actions, healer’s toolkit, Medicine vs 5 + recovery DC; success removes dying, critical failure +1 dying); XP from the GM Core creature table (40 per same-level creature) given in full to each party member (split rule not confirmed on AoN); after a win, dying members are stabilized and 0-HP members get up with 1 HP (stand-in until Treat Wounds/potions). **Checked on AoN:** flanking, cover, Take Cover, Step, Stride, Raise a Shield, range increments, Administer First Aid, recovery checks, deadly, versatile, sneak attack, Vicious Swing, and the item stats (dagger, shortsword, shortbow, crossbow, greatsword, chain mail, scale mail, healer’s toolkit). **Not confirmed:** the Flourish trait page and the Reload rule text weren’t read; XP split. **Not in M2:** reactions (Reactive Strike, Shield Block, so Step and Stride play the same for now), moving a downed creature’s initiative, choosing versatile damage, throwing the dagger. Observant Halfling now `legacy: true` (hidden from creation, file and ID kept). Screenshots: `docs/screenshots/M2-1.png` (a party turn), `M2-2.png` (a Strike with its roll), `M2-3.png` (Victory); refresh them by running the Explicit PlayMode test `MilestoneScreenshots` with the editor open.
+
+---
+
+## [ ] 4-3d Content data: feats (levels 1–20)
+
+**Spec:** `docs/systems/content-data.md` (decision 4-3-2: everything for levels 1–20). Follow "Rules accuracy" in CLAUDE.md: fact-check every feat on the Archives of Nethys (Remaster versions), descriptions in your own words.
+
+1. **Class feats, levels 1–20,** for Fighter, Rogue, Cleric, Sorcerer and Wizard (Player Core Remaster lists).
+2. **Ancestry feats, levels 1–17,** for Human, Dwarf, Elf, Halfling, plus the half-elf and half-orc versatile heritage feats.
+3. **General and skill feats, levels 1–20** (Player Core).
+4. Each feat: ID, name, level, type (class/ancestry/general/skill), traits, prerequisites as references (other feat IDs, proficiency ranks, attributes, class features), action cost if any, frequency, and what it does. Where a feat changes the rules in a way the engine can already express (a modifier, a new action, a proficiency change), describe it in data the engine can use; otherwise store it as text plus a `needsEngineSupport: true` flag so we can find and implement them later.
+5. Replace any placeholder feat stubs from earlier tasks with real data (keep IDs).
+6. Fill the test builds' empty slots (ancestry feats, rogue/wizard class feats, the versatile-human general feat) now that the feats exist.
+7. Skip multiclass archetype/Dedication feats for now (later task).
+8. This is a lot of data: work in batches (e.g. general/skill feats, then ancestry, then one class at a time), committing after each batch. Push when all are done.
+9. Validator must pass (all prerequisites point at real IDs).
+
+**Done when:** all listed feats exist and pass the validator, the test builds' feat slots are filled, tests pass, pushed. Result line: counts per type, how many are `needsEngineSupport`, and anything you couldn't confirm.
+
+**Result:**
+
+---
+
+## [ ] 4-3f Content data: equipment and runes (all item levels)
+
+**Spec:** `docs/systems/content-data.md` (decision 4-3-6: the full standard list at every item level). Follow "Rules accuracy" in CLAUDE.md.
+
+1. **Weapons:** all Player Core simple, martial and advanced weapons (and common GM Core ones if listed there), with damage, type, hands, range, reload, bulk, group, traits, price.
+2. **Armor and shields:** all Player Core armor and shields (AC, Dex cap, check penalty, speed penalty, Strength, bulk, group, hardness/HP/BT for shields).
+3. **Runes:** weapon potency +1/+2/+3, striking/greater/major; armor potency +1/+2/+3, resilient/greater/major; the Player Core/GM Core property runes. Make the engine apply fundamental runes to attack, damage dice, AC and saves.
+4. **Adventuring gear and consumables:** Player Core gear, healing potions (all grades), elixirs, scrolls and wands as item types (spells inside them can reference spell IDs that come in 4-3e; add stubs only if the validator needs them), talismans and ammunition.
+5. **Owner decisions for inventory (M3), add the data now:**
+   - **Diablo-style grid inventory:** give every item a grid size (`gridWidth`, `gridHeight`), e.g. dagger 1×2, longsword 1×3, greatsword 2×4, plate armor 2×3, potion 1×1.
+   - **Bulk encumbrance is on (standard PF2e rules):** every item has its Bulk (L and negligible included); add the engine rule for encumbered and overloaded (Strength-based limits, fact-checked).
+6. Also handle the 4-2h follow-ups that need item data: **armor check penalty** (applies to Strength/Dex skill checks when Strength is below the armor's requirement) and the **Strength requirement**.
+7. Work in batches (weapons, armor/shields, runes, gear/consumables), committing after each. Push when done.
+
+**Done when:** all items load with zero validator errors, runes and Bulk work in the engine with tests, tests pass, pushed. Result line: counts per category and anything you couldn't confirm.
+
+**Result:**
