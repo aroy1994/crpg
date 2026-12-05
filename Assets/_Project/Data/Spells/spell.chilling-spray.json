@@ -28,5 +28,38 @@
       "description": "Increase the damage by 2d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "cold"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "speedPenalty": 5,
+        "rounds": 2
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "speedPenalty": 10,
+        "rounds": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d4"
+          }
+        ]
+      }
+    ]
+  }
 }

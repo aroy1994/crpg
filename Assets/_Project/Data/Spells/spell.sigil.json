@@ -36,5 +36,8 @@
       "description": "The sigil never fades."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "creature",
+    "narrative": true
+  }
 }

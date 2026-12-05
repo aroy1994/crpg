@@ -30,5 +30,23 @@
       "description": "The initial damage rises by 1d8, and the persistent acid damage on a critical failure rises by 1."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d8",
+        "type": "acid",
+        "addAttribute": false
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ]
+      }
+    ]
+  }
 }

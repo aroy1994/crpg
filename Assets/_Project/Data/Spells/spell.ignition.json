@@ -28,5 +28,22 @@
       "description": "Both the starting damage and the persistent fire damage dealt on a critical hit go up by 1d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
 }

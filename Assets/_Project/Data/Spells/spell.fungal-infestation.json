@@ -30,5 +30,16 @@
       "description": "Increase the persistent damage by 2d6, and increase the weaknesses by 1 (or by 2 on a critical failure)."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "persistent": {
+      "dice": "2d6",
+      "type": "poison"
+    },
+    "heighten": [
+      {
+        "step": "+2",
+        "persistent": "2d6"
+      }
+    ]
+  }
 }

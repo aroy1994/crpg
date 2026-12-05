@@ -21,5 +21,10 @@
   "range": "30 feet",
   "rangeFeet": 30,
   "targets": "1 dying creature",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "creature",
+    "removeConditions": [
+      "condition.dying"
+    ]
+  }
 }

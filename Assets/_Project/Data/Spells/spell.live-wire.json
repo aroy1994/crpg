@@ -29,5 +29,31 @@
       "description": "Increase each of these by 1d4: the slashing damage, the initial electricity damage, and the persistent electricity damage from a critical hit."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d4",
+        "type": "slashing"
+      },
+      {
+        "dice": "1d4",
+        "type": "electricity"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d4",
+            "type": "slashing"
+          },
+          {
+            "dice": "1d4",
+            "type": "electricity"
+          }
+        ]
+      }
+    ]
+  }
 }

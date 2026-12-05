@@ -31,5 +31,7 @@
       "description": "As the 4th-rank version, and you also choose how many times the message repeats before the spell ends, with no upper limit."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

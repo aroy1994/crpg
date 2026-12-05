@@ -28,5 +28,7 @@
       "description": "The duration becomes 1 hour, and you can also alter the pitch, timbre, and other qualities of your voice. A creature must actively make a Perception check or spend actions interacting with the sound before it can try to disbelieve."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

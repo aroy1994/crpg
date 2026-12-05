@@ -27,5 +27,39 @@
       "description": "Increase the initial damage by 2d8 and the persistent acid damage by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d8",
+        "type": "acid",
+        "addAttribute": false
+      }
+    ],
+    "persistent": {
+      "dice": "1d6",
+      "type": "acid"
+    },
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "speedPenalty": 10,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "2d8"
+          }
+        ],
+        "persistent": "1d6"
+      }
+    ]
+  }
 }

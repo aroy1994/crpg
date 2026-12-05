@@ -24,5 +24,25 @@
   "defense": "will",
   "duration": "sustained",
   "sustained": true,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "onlyCreatures": "living",
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.slowed",
+        "value": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.prone",
+        "lasting": true
+      }
+    ]
+  }
 }

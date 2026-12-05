@@ -27,5 +27,33 @@
       "description": "The damage rises by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "onlyCreatures": "undead",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "vitality"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 1,
+        "untilCasterNextTurn": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

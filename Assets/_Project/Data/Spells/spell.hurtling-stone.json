@@ -27,5 +27,23 @@
       "description": "The damage grows by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "bludgeoning"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -32,5 +32,28 @@
       "description": "Pick the 2nd-rank or the 4th-rank version and apply it to up to 10 willing creatures."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "on": [
+          "criticalSuccess",
+          "success",
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.clumsy",
+        "value": 1
+      }
+    ],
+    "bonuses": [
+      {
+        "targets": [
+          "damage"
+        ],
+        "type": "status",
+        "value": 2
+      }
+    ]
+  }
 }

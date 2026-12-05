@@ -29,5 +29,36 @@
       "description": "Two additional creatures can be targeted, and the persistent damage rises by 2d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "persistent": {
+      "dice": "2d6",
+      "type": "fire"
+    },
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.frightened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.frightened",
+        "value": 2,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "maxTargets": 2,
+        "persistent": "2d6"
+      }
+    ]
+  }
 }

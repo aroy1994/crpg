@@ -17,5 +17,16 @@
   ],
   "duration": "1 round",
   "durationSeconds": 6,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [],
+        "type": "status",
+        "value": 0,
+        "speed": 10,
+        "rounds": 1
+      }
+    ]
+  }
 }

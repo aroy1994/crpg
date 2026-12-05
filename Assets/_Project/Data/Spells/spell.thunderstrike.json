@@ -28,5 +28,31 @@
       "description": "Increase the damage by 1d12 electricity and 1d4 sonic."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d12",
+        "type": "electricity"
+      },
+      {
+        "dice": "1d4",
+        "type": "sonic"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d12",
+            "type": "electricity"
+          },
+          {
+            "dice": "1d4",
+            "type": "sonic"
+          }
+        ]
+      }
+    ]
+  }
 }

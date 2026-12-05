@@ -26,5 +26,23 @@
       "description": "The damage rises by 1d8."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d8",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ]
+      }
+    ]
+  }
 }

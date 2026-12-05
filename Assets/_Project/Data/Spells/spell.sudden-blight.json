@@ -30,5 +30,23 @@
       "description": "Increase the damage by 1d10."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "onlyCreatures": "living",
+    "damage": [
+      {
+        "dice": "2d10",
+        "type": "void"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d10"
+          }
+        ]
+      }
+    ]
+  }
 }

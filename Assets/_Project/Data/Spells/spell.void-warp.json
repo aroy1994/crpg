@@ -28,5 +28,33 @@
       "description": "The damage rises by 1d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "onlyCreatures": "living",
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "void"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 1,
+        "untilCasterNextTurn": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
 }

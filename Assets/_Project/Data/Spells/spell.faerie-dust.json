@@ -34,5 +34,57 @@
       "description": "The base radius grows by 5 feet."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "bonuses": [
+      {
+        "targets": [
+          "perception",
+          "will"
+        ],
+        "type": "status",
+        "value": -2,
+        "rounds": 1,
+        "on": [
+          "failure",
+          "criticalFailure"
+        ]
+      },
+      {
+        "targets": [
+          "perception",
+          "will"
+        ],
+        "type": "status",
+        "value": -1,
+        "rounds": 10,
+        "on": [
+          "criticalFailure"
+        ]
+      }
+    ],
+    "byActions": [
+      {
+        "actions": 1,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 5
+        }
+      },
+      {
+        "actions": 2,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 10
+        }
+      },
+      {
+        "actions": 3,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 15
+        }
+      }
+    ]
+  }
 }

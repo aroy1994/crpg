@@ -27,5 +27,23 @@
       "description": "The damage rises by 1d4, and the weakness on a critical failure rises by 1."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "cold"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
 }

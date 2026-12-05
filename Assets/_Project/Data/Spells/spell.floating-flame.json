@@ -33,5 +33,22 @@
       "description": "The fire damage goes up by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "3d6",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

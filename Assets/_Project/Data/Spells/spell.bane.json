@@ -25,5 +25,20 @@
   "defense": "will",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "effect": {
+    "areaAffects": "enemy",
+    "bonuses": [
+      {
+        "targets": [
+          "attack"
+        ],
+        "type": "status",
+        "value": -1,
+        "on": [
+          "failure",
+          "criticalFailure"
+        ]
+      }
+    ]
+  }
 }

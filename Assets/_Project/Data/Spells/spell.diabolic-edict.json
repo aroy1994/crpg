@@ -20,5 +20,19 @@
   "targets": "1 willing living creature",
   "duration": "1 round",
   "durationSeconds": 6,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "onlyCreatures": "living",
+    "bonuses": [
+      {
+        "targets": [
+          "attack",
+          "skill"
+        ],
+        "type": "status",
+        "value": 1,
+        "rounds": 1
+      }
+    ]
+  }
 }

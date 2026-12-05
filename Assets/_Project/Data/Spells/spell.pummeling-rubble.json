@@ -28,5 +28,22 @@
       "description": "Damage rises by 2d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "bludgeoning"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d4"
+          }
+        ]
+      }
+    ]
+  }
 }

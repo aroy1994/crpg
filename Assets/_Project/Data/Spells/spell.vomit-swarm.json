@@ -28,5 +28,33 @@
       "description": "Increase the damage by 1d8."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d8",
+        "type": "piercing"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ]
+      }
+    ]
+  }
 }

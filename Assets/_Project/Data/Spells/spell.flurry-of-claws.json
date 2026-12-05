@@ -27,5 +27,33 @@
       "description": "Add 1d8 to the initial damage and 1d4 to the additional damage."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "maxTargets": 2,
+    "damage": [
+      {
+        "dice": "1d8",
+        "type": "slashing"
+      },
+      {
+        "dice": "1d4",
+        "type": "force"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d8",
+            "type": "slashing"
+          },
+          {
+            "dice": "1d4",
+            "type": "force"
+          }
+        ]
+      }
+    ]
+  }
 }

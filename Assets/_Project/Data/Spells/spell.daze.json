@@ -31,5 +31,33 @@
       "description": "The damage rises by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d6",
+        "type": "mental"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stunned",
+        "value": 1,
+        "rounds": 1
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -17,5 +17,8 @@
   ],
   "duration": "1 hour",
   "durationSeconds": 3600,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

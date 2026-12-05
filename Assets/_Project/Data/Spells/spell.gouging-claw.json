@@ -28,5 +28,28 @@
       "description": "The damage rises by 1d6, and the persistent bleed damage rises by 1."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "slashing"
+      }
+    ],
+    "persistent": {
+      "dice": "2",
+      "type": "bleed"
+    },
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ],
+        "persistent": "1"
+      }
+    ]
+  }
 }

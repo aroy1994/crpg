@@ -21,5 +21,39 @@
   "targets": "1 living creature",
   "defense": "will",
   "duration": "varies",
-  "needsEngineSupport": true
+  "effect": {
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.stupefied",
+        "value": 1,
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 2,
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 2,
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.prone",
+        "lasting": true
+      }
+    ]
+  }
 }

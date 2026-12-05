@@ -20,5 +20,7 @@
   "range": "touch",
   "rangeFeet": 0,
   "targets": "1 willing creature",
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

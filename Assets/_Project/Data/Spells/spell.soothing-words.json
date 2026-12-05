@@ -28,5 +28,22 @@
       "description": "The save bonus becomes +2, or +3 against emotion effects."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "will"
+        ],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "heighten": [
+      {
+        "step": "5",
+        "bonusValue": 2
+      }
+    ]
+  }
 }

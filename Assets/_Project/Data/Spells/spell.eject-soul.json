@@ -27,5 +27,23 @@
       "description": "A willing ally who chooses a critical failure can remain in spirit form for 1 additional round."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.stunned",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stunned",
+        "rounds": 1
+      }
+    ]
+  }
 }

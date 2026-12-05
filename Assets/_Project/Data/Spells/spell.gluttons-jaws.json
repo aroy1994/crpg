@@ -27,5 +27,23 @@
       "description": "Add 2d6 to the damage and 1d4 to the temporary Hit Points."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "piercing"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d6"
+          }
+        ]
+      }
+    ]
+  }
 }

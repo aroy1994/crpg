@@ -20,5 +20,34 @@
   "rangeFeet": 30,
   "targets": "1 living creature",
   "defense": "fortitude",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "onlyCreatures": "living",
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 2,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.slowed",
+        "value": 1,
+        "lasting": true
+      }
+    ]
+  }
 }

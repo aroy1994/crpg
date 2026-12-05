@@ -30,5 +30,33 @@
       "description": "Increase the damage by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "excludeSelf": true,
+    "damage": [
+      {
+        "dice": "1d6",
+        "type": "poison"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

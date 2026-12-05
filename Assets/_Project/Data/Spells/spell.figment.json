@@ -22,5 +22,7 @@
   "rangeFeet": 30,
   "duration": "sustained",
   "sustained": true,
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

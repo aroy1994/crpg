@@ -21,5 +21,41 @@
   "rangeFeet": 0,
   "targets": "1 creature",
   "defense": "fortitude",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.slowed",
+        "value": 1,
+        "rounds": 1
+      }
+    ]
+  }
 }

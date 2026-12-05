@@ -16,5 +16,16 @@
     1
   ],
   "duration": "until the end of the current turn",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [],
+        "type": "status",
+        "value": 0,
+        "speed": 5,
+        "rounds": 1
+      }
+    ]
+  }
 }

@@ -28,5 +28,28 @@
       "description": "Add 2d4 to the void damage and 1 to the persistent bleed damage."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "onlyCreatures": "living",
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "void"
+      }
+    ],
+    "persistent": {
+      "dice": "1",
+      "type": "bleed"
+    },
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d4"
+          }
+        ],
+        "persistent": "1"
+      }
+    ]
+  }
 }

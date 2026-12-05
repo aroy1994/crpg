@@ -30,5 +30,41 @@
       "description": "Each target takes 1d6 more damage with the 1-action version, or 2d6 more with the 2-action and 3-action versions."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "fire",
+        "addAttribute": false
+      }
+    ],
+    "byActions": [
+      {
+        "actions": 1,
+        "maxTargets": 1,
+        "instances": 1
+      },
+      {
+        "actions": 2,
+        "maxTargets": 2,
+        "instances": 2
+      },
+      {
+        "actions": 3,
+        "maxTargets": 3,
+        "instances": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

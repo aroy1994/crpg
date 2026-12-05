@@ -27,5 +27,28 @@
       "description": "The initial poison damage rises by 1d4, and the persistent poison damage rises by 1d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d4",
+        "type": "poison"
+      }
+    ],
+    "persistent": {
+      "dice": "1d4",
+      "type": "poison"
+    },
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ],
+        "persistent": "1d4"
+      }
+    ]
+  }
 }

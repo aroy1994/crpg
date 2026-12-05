@@ -23,5 +23,26 @@
   "targets": "1 creature",
   "defense": "will",
   "duration": "varies",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 2,
+        "lasting": true
+      }
+    ]
+  }
 }

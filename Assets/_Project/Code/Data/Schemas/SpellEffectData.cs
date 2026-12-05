@@ -34,6 +34,17 @@ namespace Crpg.Data
 
         public List<SpellDamageData> Damage { get; set; } = new List<SpellDamageData>();
 
+        /// <summary>
+        /// Save spells whose damage isn't a basic save: the degrees that take full damage, and those that take double.
+        /// Empty for a basic save (the default for damage with a save).
+        /// </summary>
+        public List<string> DamageOn { get; set; } = new List<string>();
+
+        public List<string> DamageDoubleOn { get; set; } = new List<string>();
+
+        /// <summary>Conditions the spell ends on its targets (Stabilize: dying).</summary>
+        public List<string> RemoveConditions { get; set; } = new List<string>();
+
         /// <summary>How many times the damage is dealt (missiles); each instance is rolled separately.</summary>
         public int Instances { get; set; } = 1;
 
@@ -85,6 +96,11 @@ namespace Crpg.Data
                 yield return "effect.healingHarms must be living or undead";
             }
 
+            if (DamageOn.Concat(DamageDoubleOn).Any(d => !SpellOutcomeData.Degrees.Contains(d)))
+            {
+                yield return "effect.damageOn has an unknown degree";
+            }
+
             if (MaxTargets < 1 || Instances < 1)
             {
                 yield return "effect.maxTargets and effect.instances must be at least 1";
@@ -131,7 +147,7 @@ namespace Crpg.Data
             }
         }
 
-        public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition);
+        public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions);
     }
 
     public sealed class SpellDamageData
@@ -205,12 +221,15 @@ namespace Crpg.Data
         /// <summary>Rounds; 0 means the spell's duration.</summary>
         public int Rounds { get; set; }
 
+        /// <summary>Lasts until the start of the caster's next turn instead (Shield).</summary>
+        public bool UntilCasterNextTurn { get; set; }
+
         /// <summary>Only on these degrees of the target's save (for penalties); empty for always.</summary>
         public List<string> On { get; set; } = new List<string>();
 
         internal IEnumerable<string> Check()
         {
-            if (Targets.Count == 0)
+            if (Targets.Count == 0 && Speed == 0)
             {
                 yield return "effect.bonuses needs targets";
             }

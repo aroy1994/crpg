@@ -31,5 +31,23 @@
       "description": "Damage rises by 1d8."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d8",
+        "type": "spirit"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ]
+      }
+    ]
+  }
 }

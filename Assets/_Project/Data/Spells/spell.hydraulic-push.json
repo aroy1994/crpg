@@ -28,5 +28,23 @@
       "description": "The bludgeoning damage goes up by 2d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "creature",
+    "damage": [
+      {
+        "dice": "3d6",
+        "type": "bludgeoning"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d6"
+          }
+        ]
+      }
+    ]
+  }
 }

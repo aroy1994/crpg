@@ -23,5 +23,7 @@
   "targets": "1 object (cook, lift, or tidy only)",
   "duration": "sustained",
   "sustained": true,
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

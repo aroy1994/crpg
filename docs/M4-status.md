@@ -1,0 +1,231 @@
+# M4 status: which spells the engine runs
+
+Scope (M4 spec): every cantrip and rank 1–2 spell on the arcane, divine, occult and primal lists, plus the focus spells a level 1–3 character can have (initial domain, bloodline and school spells): 210 spells.
+
+| | Count |
+|---|---|
+| Fully modelled | 23 |
+| Narrative (casting is the whole effect in this game) | 8 |
+| Partly modelled (main effect works; see notes) | 54 |
+| Not modelled yet () | 125 |
+| Outside M4 scope (ranks 3–10, advanced/greater focus spells), still flagged | 285 |
+
+How the engine places things: areas count a creature as inside when its centre is (no grid); cones are 90°; lines are 5 feet wide. Spells that take several targets pick the chosen creature plus the nearest others on the same side within range. Heightening beyond rank 2 follows the data but was only checked for ranks a level 1–3 party can reach.
+
+## Fully modelled
+- Daze (), cantrip
+- Divine Lance (), cantrip
+- Electric Arc (), cantrip
+- Puff of Poison (), cantrip
+- Spout (), cantrip
+- Stabilize (), cantrip
+- Telekinetic Projectile (), cantrip
+- Void Warp (), cantrip
+- Bless (), rank 1
+- Breathe Fire (), rank 1
+- Chilling Spray (), rank 1
+- Enfeeble (), rank 1
+- Fear (), rank 1
+- Fleet Step (), rank 1
+- Force Barrage (), rank 1
+- Force Bolt (), focus
+- Grim Tendrils (), rank 1
+- Heal (), rank 1
+- Sleep (), rank 1
+- Blazing Bolt (), rank 2
+- False Vitality (), rank 2
+- Stupefy (), rank 2
+- Vomit Swarm (), rank 2
+
+## Narrative
+- Figment (), cantrip
+- Message (), cantrip
+- Prestidigitation (), cantrip
+- Sigil (), cantrip
+- Mindlink (), rank 1
+- Ventriloquism (), rank 1
+- Embed Message (), rank 2
+- Speak with Animals (), rank 2
+
+## Partly modelled
+- Caustic Blast (), cantrip: the 1 persistent acid damage on a critical failure (and its +1 per heightened step) is left out, since the engine would also apply persistent damage on a plain failure.
+- Forbidding Ward (), cantrip: bonus applies against all creatures instead of only the chosen enemy; the enemy target is not modelled
+- Frostbite (), cantrip: weakness 1 to bludgeoning on a critical failure (and its heightened increase) is left out
+- Gale Blast (), cantrip: the 5-foot push on failure and 10-foot push on critical failure are left out
+- Gouging Claw (), cantrip: damage type is fixed as slashing (caster may choose piercing)
+- Haunting Hymn (), cantrip: deafened for 1 minute on critical failure is left out (condition not available)
+- Ignition (), cantrip: persistent fire on a critical hit only (1d4, +1d4 per step) left out because engine persistence also applies on a normal hit; melee option (d6 dice) left out
+- Live Wire (), cantrip: on a miss the electricity damage should still apply (engine does nothing on a miss); persistent electricity 1d4 on a crit left out
+- Scatter Scree (), cantrip: area is 'other' (two contiguous 5-foot cubes), engine may not resolve it; difficult terrain and clearing it not modelled
+- Shield (), cantrip: Shield Block reaction, Hardness 5, ending on block, 10-minute lockout and heightened Hardness not modelled; only the +1 circumstance AC bonus
+- Tangle Vine (), cantrip: immobilized on critical success and the Escape option left out (immobilized not available); penalty is circumstance in source but modelled as speedPenalty; heightened duration (2 rounds, 1 minute) not modelled
+- Vitality Lash (), cantrip: non-undead creatures with void healing are not covered (onlyCreatures undead only)
+- Agile Feet (), focus: the +5 ft Speed bonus lasts 1 round instead of until end of the current turn; the free Step/Stride/Tumble Through and ignoring difficult terrain are left out.
+- Athletic Rush (), focus: the +10 ft Speed bonus is modelled; the +2 status bonus to Athletics checks (no Athletics-only tag exists) and the free Stride/Leap/Climb/Swim are left out.
+- Bane (), rank 1: the penalty is applied once on a failed save for the spell duration; it is not tied to staying in the emanation, and the Sustain widening of the emanation (+10 ft, new saves) and counteracting bless are left out.
+- Charming Push (), focus: only stunned 1 on a critical failure; the success effects (no hostile actions or a penalty against you) aren't modelled.
+- Diabolic Edict (), focus: +1 status bonus applies only to attacks and skill checks toward the commanded task (modelled as all attack/skill checks for 1 round); the -1 status penalty if the target refuses the task is left out
+- Dizzying Colors (), rank 1: dazzled and blinded left out (no such conditions); success result (dazzled only) has no effect; critical failure stunned for 1 round has no value given
+- Eject Soul (), focus: spirit-form (incorporeal, invisible, flying soul) left out; critical failure is 'stunned for 1 round' with no value; allies choosing their degree of success not modelled
+- Elemental Toss (), focus: damage type is fixed as fire (real type follows the sorcerer's elemental bloodline)
+- Faerie Dust (), focus: 'can't use reactions' left out; +3 heightened radius increase not modelled; area uses byActions bursts of 5/10/15 ft
+- Fire Ray (), focus: burning ground in the target's space (1d6 fire to creatures ending turn there, +1d6 per heightened step) left out
+- Flurry of Claws (), focus: additional 1d4 damage type is fixed as force (really set by bloodline tradition); the two attacks counting as one multiple attack penalty step not modelled
+- Glutton's Jaws (), focus: the caster's 1d4 temporary HP (heightened +1d4) is dice-based and tempHp is flat only, so it is left out
+- Goblin Pox (), rank 1: disease progression (stages 1-3, stage 3 can't reduce sickened, goblin immunity) is left out; only the stage 1 or 2 conditions for 1 round are applied
+- Gust of Wind (), rank 1: wind pushing 30 feet on critical failure, no moving against the wind on success, the lingering gust, size limits, and extinguishing fires are left out; areaAffects enemy assumed
+- Harm (), rank 1: healing of willing undead is modelled as vitality-style healing with healingHarms living; the 2-action +8 bonus heightening is applied via healingBonus only to that version if the engine scopes it; willing undead taking no save is not modelled
+- Hurtling Stone (), focus: optional 5-foot push on success and 10-foot push on critical success are left out
+- Hydraulic Push (), rank 1: knockback (5 ft, 10 ft on crit) left out
+- Mystic Armor (), rank 1: Dex cap and unarmored-proficiency AC rule left out; heightened item bonus to saves (4th+) not modelled; step 4 adds nothing to AC so has no entry
+- Noxious Vapors (), rank 1: concealment of creatures in and around the smoke left out
+- Phantom Pain (), rank 1: persistent damage ends when sickened ends (not modelled); engine may double persistent on critical failure although source does not
+- Protection (), rank 1: heightened (3rd) extension of bonuses to allies in a 10-foot emanation not modelled
+- Protective Wards (), focus: emanation growth by 5 feet each Sustain (to 30 feet) not modelled; fixed at 5 feet
+- Pummeling Rubble (), rank 1: push 5 ft (failure) / 10 ft (critical failure) not modelled
+- Scramble Body (), focus: slowed 1 should last only while sickened; modelled as lasting
+- Soothe (), rank 1: +2 status bonus applies to all Will saves, not only against mental effects
+- Soothing Words (), focus: the extra +1 against emotion effects and the counteract option are left out
+- Spider Sting (), rank 1: 1d4 piercing applies on every result; the spider venom stages (extra 1d4 poison damage, poison lasting up to 4 rounds, enfeebled renewed each round) are reduced to enfeebled 1 on failure and enfeebled 2 on critical failure for 1 round
+- Tailwind (), rank 1: heightened 2nd (duration 8 hours) not modelled, heighten has no duration field
+- Thunderstrike (), rank 1: -1 circumstance save penalty and clumsy 1 for 1 round against metal targets left out (engine can't tell metal creatures or armor)
+- Touch of Obedience (), focus: 1 hour temporary immunity after the save is left out; damage-less spell with no area
+- Weapon Surge (), focus: only the +1 status attack bonus is modelled (until caster's next turn); the extra 1d6 spirit damage (2d6 at 5th, 3d6 at 9th) on the next Strike and the sanctified trait are left out, and the bonus is not consumed after one Strike
+- Acid Grip (), rank 2: the claw's forced movement (5/10/20 ft) is left out; persistent damage is doubled on a critical failure by the engine but the source says full (not doubled); the -10 ft Speed penalty is applied as lasting rather than tied to the persistent damage ending.
+- Animated Assault (), rank 2: only the initial 2d10 is modelled; the 1d10 damage on later sustained rounds (and its +1d10 per heightened step) is left out.
+- Blistering Invective (), rank 2: persistent damage is applied only on a failure (doubled on critical failure); the half persistent damage on a success is left out; the +4 circumstance bonus to the save when the target can't understand the language is left out.
+- Enlarge (), rank 2: size, reach increase, melee-only limit on the damage bonus, and 4th/6th rank heightened versions left out (bonusValue would wrongly change clumsy too)
+- Floating Flame (), rank 2: sustain movement of the flame and repeated damage each Sustain left out; only the initial damage is modelled
+- Fungal Infestation (), rank 2: the weakness to fire and slashing while taking the persistent damage is left out; areaAffects enemy assumed
+- Ghoulish Cravings (), rank 2: the rule that sickened can't drop below 1 (or 2 on a critical failure) until the target eats raw meat is left out
+- Laughing Fit (), rank 2: no-reactions effect (success and failure) and critical failure's lost actions for 1 round left out
+- Noise Blast (), rank 2: deafened (1 round on failure, 1 minute on critical failure) not applicable; stunned 1 on critical failure is modelled
+- Spiritual Armament (), rank 2: damage type is fixed as spirit (real type follows the copied weapon); sanctified trait left out
+- Sudden Blight (), rank 2: the -2 circumstance penalty for diseased creatures and the plant-withering part are left out
+
+## Not modelled yet
+- Bullhorn (), cantrip: amplified voice and +1 status bonus to Coerce/Performance checks outside combat.
+- Detect Magic (), cantrip: detection
+- Guidance (), cantrip: choose one of several roll types for the bonus, spent on use, with immunity afterwards
+- Know the Way (), cantrip: detection
+- Light (), cantrip: light
+- Read Aura (), cantrip: cast time (1 minute); detection
+- Summon Instrument (), cantrip: creates an object
+- Telekinetic Hand (), cantrip: moves objects
+- Air Bubble (), rank 1: cast time (reaction); also an environmental breathing effect.
+- Alarm (), rank 1: cast time (10 minutes); ward/detection effect.
+- Ancestral Memories (), focus: choose one of two effects, each applying only to the next spell attack or save.
+- Angelic Halo (), focus: modifies healing from another spell (heal) for allies in an aura.
+- Ant Haul (), rank 1: changes carrying capacity (Bulk), no combat effect.
+- Bit of Luck (), focus: grants a reroll (fortune effect) on the next save.
+- Carryall (), rank 1: creates a force platform object that follows and carries cargo.
+- Charm (), rank 1: changes the target's attitude and bars hostile actions
+- Cleanse Cuisine (), rank 1: transforms food and drink (creates/changes objects)
+- Command (), rank 1: choose one of several commands (forced actions, fleeing)
+- Concordant Choir (), rank 1: damage dice, targets and area change with actions spent and heightening differs per action version; byActions can't carry per-action damage
+- Create Water (), rank 1: creates water (object creation)
+- Dazzling Flash (), focus: only effects are dazzled and blinded, which don't exist as conditions
+- Death's Call (), focus: cast time (reaction) and temp HP depends on triggering creature's level
+- Déjà Vu (), rank 1: forces target to repeat its previous turn's actions
+- Detect Poison (), rank 1: detection
+- Disguise Magic (), rank 1: cast time (1 minute), illusion of magic auras
+- Earthworks (), focus: creates difficult terrain
+- Fortify Summoning (), focus: needs summoned creatures and a choice of effects
+- Gentle Landing (), rank 1: cast time reaction
+- Grease (), rank 1: creates a terrain area and affects objects
+- Hand of the Apprentice (), focus: damage is the thrown weapon's damage plus critical specialization, which the engine can't read
+- Healer's Blessing (), focus: modifies healing from other spells instead of acting directly
+- Ignite Ambition (), focus: cast time (reaction)
+- Ill Omen (), rank 1: roll-twice misfortune on attacks and skill checks
+- Illusory Disguise (), rank 1: disguise illusion
+- Illusory Object (), rank 1: illusion object
+- Imprint Message (), rank 1: object imprint, no combat effect
+- Infuse Vitality (), rank 1: extra vitality dice on Strikes (damage bonuses are flat only), targets scale with actions
+- Invisible Item (), rank 1: object invisibility
+- Item Facade (), rank 1: illusion on object
+- Jealous Hex (), focus: condition chosen by target's highest attribute
+- Jump (), rank 1: movement
+- Leaden Steps (), rank 1: encumbered condition and weakness
+- Lock (), rank 1: locks
+- Mending (), rank 1: cast time (10 minutes), repairs objects
+- Mud Pit (), rank 1: difficult terrain
+- Object Reading (), rank 1: information gathering from an object
+- Pest Form (), rank 1: battle form
+- Pet Cache (), rank 1: extradimensional space
+- Phantasmal Minion (), rank 1: summon
+- Practice Makes Perfect (), focus: cast time (reaction)
+- Protector Tree (), rank 1: creates a tree object that intercepts damage
+- Protector's Sacrifice (), focus: cast time (reaction); redirects damage
+- Runic Body (), rank 1: striking runes (extra damage dice, item bonus only to unarmed attacks) cannot be modelled
+- Runic Weapon (), rank 1: weapon rune changes (striking, item bonus on one weapon) cannot be modelled
+- Sanctuary (), rank 1: attack-deterrence effect with a save each time a creature attacks
+- Schadenfreude (), rank 1: cast time (reaction)
+- Scholarly Recollection (), focus: cast time (reaction); rerolls a check
+- Share Burden (), focus: cast time (reaction); changes a save's degree of success
+- Spirit Link (), rank 1: ongoing HP transfer from caster to target each turn
+- Summon Animal (), rank 1: summons a creature
+- Summon Construct (), rank 1: summons a creature
+- Summon Fey (), rank 1: summons a creature
+- Summon Lesser Servitor (), rank 1: summons a creature
+- Summon Plant or Fungus (), rank 1: summons a creature
+- Summon Undead (), rank 1: summons a creature
+- Sure Strike (), rank 1: fortune reroll of next attack, no field for rerolls
+- Swear Oath (), focus: conditional status bonus on a readied reaction action; also sustain/focus refund
+- Tentacular Limbs (), focus: reach change and morph
+- Thoughtful Gift (), rank 1: teleports an object
+- Undeath's Blessing (), focus: makes harm/heal treat target as undead; no field for it
+- Unimpeded Stride (), focus: ends magical effects and grants a Stride with terrain/penalty ignoring
+- Vanishing Tracks (), rank 1: alters DC of Track checks outside combat
+- Whispering Quiet (), focus: suppresses sound and eavesdropping in an area, no combat effect
+- Word of Truth (), focus: statement of belief and Diplomacy bonus, a social effect outside combat
+- Animal Form (), rank 2: battle form polymorph with choice of forms.
+- Animal Messenger (), rank 2: cast time (1 minute); messenger creature.
+- Augury (), rank 2: cast time (10 minutes); prediction.
+- Blood Vendetta (), rank 2: cast time (reaction).
+- Blur (), rank 2: applies concealed, which the engine can't apply.
+- Calm (), rank 2: main effect is suppressing emotion effects and preventing hostile actions, which the engine can't model (only the minor -1 attack penalty on success could be).
+- Charitable Urge (), rank 2: compels the target to hand over an item (forced action / item transfer)
+- Cleanse Affliction (), rank 2: afflictions (stages) and counteracting
+- Clear Mind (), rank 2: counteract effects
+- Create Food (), rank 2: cast time (1 hour) and creates objects
+- Darkness (), rank 2: light/darkness area effect
+- Darkvision (), rank 2: grants a sense (darkvision), no condition/bonus equivalent
+- Deafness (), rank 2: only effect is deafened, which doesn't exist as a condition
+- Dismantle (), rank 2: breaks and restores a held object, no combat effect
+- Dispel Magic (), rank 2: counteract check against a spell effect or magic item
+- Entangling Flora (), rank 2: difficult-terrain zone with effects applied each turn creatures start in the area, plus immobilized
+- Environmental Endurance (), rank 2: cast time 10 minutes, and environmental hazard protection
+- Everlight (), rank 2: light effect on a gemstone
+- Final Sacrifice (), rank 2: needs a summoned or controlled minion target, which is slain, then explodes around it
+- Gecko Grip (), rank 2: grants a climb Speed and out-of-combat movement benefits, with a choice of target effects
+- Ghostly Carrier (), rank 2: creates a summoned/conjured carrier
+- Humanoid Form (), rank 2: battle form / polymorph
+- Illusory Creature (), rank 2: illusion that acts as a controlled creature
+- Invisibility (), rank 2: invisible condition
+- Knock (), rank 2: opening locks and counteracting
+- Marvelous Mount (), rank 2: cast time (10 minutes), summoned mount
+- Mist (), rank 2: only effect is concealed (no condition) and mist terrain
+- Oaken Resilience (), rank 2: resistances and weakness are not modelled
+- One with Plants (), rank 2: polymorph/merge with plants
+- Paranoia (), rank 2: attitude change (unfriendly/enemy) is mind control not covered by listed conditions
+- Peaceful Rest (), rank 2: preserves a corpse, outside combat effects
+- Phantasmal Treasure (), rank 2: fascinated condition and illusion control
+- Reaper’s Lantern (), rank 2: light aura, halved healing while in area, re-entry save memory and sustain enlarging
+- Resist Energy (), rank 2: damage resistance is not an available effect (also choice of energy type)
+- Revealing Light (), rank 2: dazzled and concealed conditions do not exist; light effect
+- See the Unseen (), rank 2: reveals invisible and incorporeal creatures; detection
+- Shape Wood (), rank 2: reshapes objects, no combat effect
+- Share Life (), rank 2: splits incoming damage between two creatures
+- Shatter (), rank 2: targets only unattended objects (damage to objects, hardness)
+- Shrink (), rank 2: polymorph, size change
+- Silence (), rank 2: silencing a creature and blocking spellcasting/sonic actions
+- Sound Body (), rank 2: counteracting conditions
+- Spirit Sense (), rank 2: detection and bonuses limited to haunts and spirits
+- Status (), rank 2: detection of a creature's state and location
+- Summon Elemental (), rank 2: summons a creature
+- Sure Footing (), rank 2: counteracts effects
+- Telekinetic Maneuver (), rank 2: Disarm/Reposition/Shove/Trip maneuvers
+- Translate (), rank 2: language comprehension utility
+- Water Breathing (), rank 2: cast time of 1 minute; breathing utility
+- Water Walk (), rank 2: movement over liquid utility
+- Web (), rank 2: main effect is difficult terrain plus a save/Athletics check triggered when creatures move, with immobilized and a lingering Speed penalty; heightened step also changes area and range

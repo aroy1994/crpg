@@ -30,5 +30,17 @@
       "description": "The extra spirit damage is 3d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [
+          "attack"
+        ],
+        "type": "status",
+        "value": 1,
+        "untilCasterNextTurn": true
+      }
+    ]
+  }
 }

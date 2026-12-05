@@ -22,5 +22,17 @@
   "targets": "1 creature",
   "defense": "will",
   "duration": "until the start of your next turn",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stunned",
+        "value": 1,
+        "untilCasterNextTurn": true
+      }
+    ]
+  }
 }

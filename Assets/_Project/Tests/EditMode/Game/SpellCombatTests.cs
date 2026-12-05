@@ -245,6 +245,35 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual("11d6", SpellNumbers.For(projectile, SpellRanksAt(20), 2).Damage.Single().Dice.ToString());
         }
 
+        [Test]
+        public void EverySpellWithAnEffect_CanBeCastWithoutErrors()
+        {
+            var registry = TestContent.Loaded.Registry;
+            var spells = registry.OfType<SpellData>().Where(s => s.Effect != null && s.CastActions.Count > 0).ToList();
+            Assert.Greater(spells.Count, 60);
+            foreach (var spell in spells)
+            {
+                foreach (var actions in spell.CastActions)
+                {
+                    foreach (var rank in new[] { System.Math.Max(1, spell.Rank), 3 })
+                    {
+                        var dice = new RandomDiceRoller(spell.Id.GetHashCode());
+                        var vance = Party("build.vance", 0, 0);
+                        var ally = Party("build.hero", 5, 0, 1);
+                        var foe = Enemy(0, 10);
+                        var encounter = new Encounter(new[] { vance, ally, foe }, new FakeTerrain(), dice);
+                        encounter.Start("smoke");
+                        var action = new CastSpellAction(new SpellCastOption(SpellSourceKind.Cantrip, spell, rank), actions);
+                        var target = action.TargetKind == ActionTargetKind.Ally ? ActionTarget.For(ally)
+                            : action.TargetKind == ActionTargetKind.None ? ActionTarget.None
+                            : action.TargetKind == ActionTargetKind.Ground ? ActionTarget.At(foe.Position)
+                            : ActionTarget.For(foe);
+                        Assert.DoesNotThrow(() => action.Execute(encounter, vance, target), $"{spell.Id} with {actions} action(s) at rank {rank}");
+                    }
+                }
+            }
+        }
+
         private static int SpellRanksAt(int level) => Crpg.Rules.Spells.SpellRanks.AutoHeightened(level);
     }
 }

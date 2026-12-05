@@ -23,5 +23,16 @@
   "duration": "sustained up to 1 minute",
   "durationSeconds": 60,
   "sustained": true,
-  "needsEngineSupport": true
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "status",
+        "value": 1
+      }
+    ]
+  }
 }

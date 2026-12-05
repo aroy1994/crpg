@@ -21,5 +21,37 @@
   "rangeFeet": 0,
   "targets": "1 creature",
   "defense": "fortitude",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d4",
+        "type": "piercing"
+      }
+    ],
+    "damageOn": [
+      "criticalSuccess",
+      "success",
+      "failure",
+      "criticalFailure"
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 1,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 2,
+        "rounds": 1
+      }
+    ]
+  }
 }

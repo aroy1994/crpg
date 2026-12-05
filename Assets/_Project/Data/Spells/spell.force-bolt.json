@@ -25,5 +25,23 @@
       "description": "The damage increases by 1d4+1."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d4+1",
+        "type": "force"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d4+1"
+          }
+        ]
+      }
+    ]
+  }
 }

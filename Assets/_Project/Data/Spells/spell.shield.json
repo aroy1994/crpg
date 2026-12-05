@@ -24,5 +24,17 @@
       "description": "The shield's Hardness rises by 5."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "circumstance",
+        "value": 1,
+        "untilCasterNextTurn": true
+      }
+    ]
+  }
 }

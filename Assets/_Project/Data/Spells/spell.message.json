@@ -31,5 +31,7 @@
       "description": "The range becomes 500 feet."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "narrative": true
+  }
 }

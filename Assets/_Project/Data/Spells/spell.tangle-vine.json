@@ -33,5 +33,16 @@
       "description": "The effects last 1 minute."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "outcomes": [
+      {
+        "on": [
+          "criticalSuccess",
+          "success"
+        ],
+        "speedPenalty": 10,
+        "rounds": 1
+      }
+    ]
+  }
 }

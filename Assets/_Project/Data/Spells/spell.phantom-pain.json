@@ -30,5 +30,51 @@
       "description": "Initial damage rises by 2d4 and persistent damage by 1d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "mental"
+      }
+    ],
+    "damageOn": [
+      "success",
+      "failure",
+      "criticalFailure"
+    ],
+    "damageDoubleOn": [],
+    "persistent": {
+      "dice": "1d4",
+      "type": "mental"
+    },
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.sickened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.sickened",
+        "value": 2,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d4"
+          }
+        ],
+        "persistent": "1d4"
+      }
+    ]
+  }
 }

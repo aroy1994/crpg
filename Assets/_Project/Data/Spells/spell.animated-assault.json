@@ -32,5 +32,23 @@
       "description": "Increase the first-round damage by 2d10 and the damage on later rounds by 1d10."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d10",
+        "type": "bludgeoning",
+        "addAttribute": false
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "2d10"
+          }
+        ]
+      }
+    ]
+  }
 }

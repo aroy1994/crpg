@@ -29,5 +29,22 @@
       "description": "The damage rises by 1d8."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d8",
+        "type": "sonic"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -31,5 +31,32 @@
       "description": "The damage goes up by 1d10."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d10",
+        "type": "sonic"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stunned",
+        "value": 1,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d10"
+          }
+        ]
+      }
+    ]
+  }
 }

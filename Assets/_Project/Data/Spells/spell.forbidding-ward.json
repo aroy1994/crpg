@@ -28,5 +28,23 @@
       "description": "The status bonus becomes +2."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "ac",
+          "save"
+        ],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "heighten": [
+      {
+        "step": "6",
+        "bonusValue": 2
+      }
+    ]
+  }
 }

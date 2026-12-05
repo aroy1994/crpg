@@ -27,5 +27,17 @@
       "description": "You can extend the bonuses to every ally within a 10-foot emanation around the target."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "ac",
+          "save"
+        ],
+        "type": "status",
+        "value": 1
+      }
+    ]
+  }
 }

@@ -25,5 +25,47 @@
       "description": "The damage or healing goes up by 1d8, and the bonus healing for the 2-action version goes up by 8."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d8",
+        "type": "void"
+      }
+    ],
+    "healing": "1d8",
+    "healingHarms": "living",
+    "byActions": [
+      {
+        "actions": 1,
+        "rangeFeet": 0,
+        "defense": "basic fortitude"
+      },
+      {
+        "actions": 2,
+        "rangeFeet": 30,
+        "healingBonus": 8,
+        "defense": "basic fortitude"
+      },
+      {
+        "actions": 3,
+        "area": {
+          "shape": "emanation",
+          "sizeFeet": 30
+        },
+        "defense": "basic fortitude"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d8"
+          }
+        ],
+        "healing": "1d8",
+        "healingBonus": 8
+      }
+    ]
+  }
 }

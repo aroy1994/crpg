@@ -25,5 +25,15 @@
       "description": "The duration becomes 8 hours."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [],
+        "type": "status",
+        "value": 0,
+        "speed": 10
+      }
+    ]
+  }
 }

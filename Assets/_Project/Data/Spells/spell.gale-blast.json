@@ -28,5 +28,23 @@
       "description": "The damage rises by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "excludeSelf": true,
+    "damage": [
+      {
+        "dice": "1d6",
+        "type": "bludgeoning"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  }
 }

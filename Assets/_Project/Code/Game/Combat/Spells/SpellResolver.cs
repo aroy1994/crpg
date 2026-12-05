@@ -245,7 +245,7 @@ namespace Crpg.Game.Combat.Spells
                     damage = context.SharedDamage ?? (context.SharedDamage = RollDamage(context, false));
                     if (degree.HasValue)
                     {
-                        damage = Scale(damage, degree.Value);
+                        damage = effect.DamageOn.Count + effect.DamageDoubleOn.Count == 0 ? Scale(damage, degree.Value) : ByDegree(effect, damage, degree.Value);
                     }
                 }
 
@@ -254,7 +254,8 @@ namespace Crpg.Game.Combat.Spells
                     var taken = target.Creature.TakeDamage(damage);
                     dealt = taken.Amount;
                     dealtType = damage.Amounts.First().Type;
-                    line.Add($"{taken.Amount} {string.Join("/", damage.Amounts.Select(a => a.Type).Distinct())} damage" + (degree.HasValue && !isAttack ? $" ({BasicSave.Describe(degree.Value)})" : string.Empty));
+                    var basic = effect.DamageOn.Count + effect.DamageDoubleOn.Count == 0;
+                    line.Add($"{taken.Amount} {string.Join("/", damage.Amounts.Select(a => a.Type).Distinct())} damage" + (degree.HasValue && !isAttack && basic ? $" ({BasicSave.Describe(degree.Value)})" : string.Empty));
                 }
             }
 
@@ -279,6 +280,12 @@ namespace Crpg.Game.Combat.Spells
                     line.Add($"heals {healed} HP");
                     floating.Add($"+{healed} HP");
                 }
+            }
+
+            foreach (var condition in effect.RemoveConditions.Where(c => target.Creature.Conditions.ValueOf(c) > 0 || target.Creature.Conditions.IsAffectedBy(c)))
+            {
+                target.Creature.Conditions.Remove(condition);
+                line.Add($"no longer {ConditionName(condition, 0).ToLowerInvariant()}");
             }
 
             if (numbers.TempHp > 0)
@@ -398,6 +405,15 @@ namespace Crpg.Game.Combat.Spells
                 : 0;
         }
 
+        /// <summary>A non-basic save's damage: full or double on the listed degrees, none otherwise.</summary>
+        private static DamageRollResult ByDegree(SpellEffectData effect, DamageRollResult damage, DegreeOfSuccess save)
+        {
+            var name = DegreeName(save);
+            var factor = effect.DamageDoubleOn.Contains(name) ? 2 : effect.DamageOn.Contains(name) ? 1 : 0;
+            var amounts = damage.Amounts.Select(a => new DamageAmount(a.Type, a.BeforeCritical, a.Amount * factor)).ToList();
+            return new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical);
+        }
+
         private static DamageRollResult Scale(DamageRollResult damage, DegreeOfSuccess save)
         {
             var amounts = damage.Amounts.Select(a => new DamageAmount(a.Type, a.BeforeCritical, BasicSave.Damage(a.Amount, save))).ToList();
@@ -429,7 +445,7 @@ namespace Crpg.Game.Combat.Spells
             var value = context.Numbers.BonusValue != 0 ? context.Numbers.BonusValue * Math.Sign(bonus.Value == 0 ? 1 : bonus.Value) : bonus.Value;
             if (bonus.Speed != 0)
             {
-                Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedBonus, context.Caster, bonus.Speed), bonus.Rounds, false);
+                Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedBonus, context.Caster, bonus.Speed), bonus.Rounds, bonus.UntilCasterNextTurn);
             }
 
             if (value == 0)
@@ -439,7 +455,7 @@ namespace Crpg.Game.Combat.Spells
 
             var type = bonus.Type == "item" ? ModifierType.Item : bonus.Type == "circumstance" ? ModifierType.Circumstance : ModifierType.Status;
             var modifier = new Modifier(context.Spell.Name, value, type, bonus.Targets);
-            Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.Modifier, context.Caster) { Bonus = modifier }, bonus.Rounds, false);
+            Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.Modifier, context.Caster) { Bonus = modifier }, bonus.Rounds, bonus.UntilCasterNextTurn);
             return $"{value:+0;-0} {bonus.Type} to {string.Join(", ", bonus.Targets)}";
         }
 

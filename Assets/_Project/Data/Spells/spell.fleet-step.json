@@ -18,5 +18,15 @@
   ],
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [],
+        "type": "status",
+        "value": 0,
+        "speed": 30
+      }
+    ]
+  }
 }

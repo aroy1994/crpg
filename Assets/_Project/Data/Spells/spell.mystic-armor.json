@@ -37,5 +37,30 @@
       "description": "The item bonus to AC becomes +3, and you gain a +3 item bonus to saving throws."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "self",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "item",
+        "value": 1
+      }
+    ],
+    "heighten": [
+      {
+        "step": "6",
+        "bonusValue": 2
+      },
+      {
+        "step": "8",
+        "bonusValue": 2
+      },
+      {
+        "step": "10",
+        "bonusValue": 3
+      }
+    ]
+  }
 }

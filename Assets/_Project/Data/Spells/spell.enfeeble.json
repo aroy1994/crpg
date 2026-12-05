@@ -22,5 +22,32 @@
   "targets": "1 creature",
   "defense": "fortitude",
   "duration": "varies",
-  "needsEngineSupport": true
+  "effect": {
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 1,
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 2,
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.enfeebled",
+        "value": 3,
+        "rounds": 10
+      }
+    ]
+  }
 }

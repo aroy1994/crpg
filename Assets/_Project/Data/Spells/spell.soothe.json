@@ -29,5 +29,25 @@
       "description": "Healing rises by 1d10+4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "healing": "1d10",
+    "healingBonus": 4,
+    "bonuses": [
+      {
+        "targets": [
+          "will"
+        ],
+        "type": "status",
+        "value": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "healing": "1d10",
+        "healingBonus": 4
+      }
+    ]
+  }
 }

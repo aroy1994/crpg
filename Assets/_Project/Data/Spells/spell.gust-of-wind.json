@@ -23,5 +23,25 @@
   },
   "defense": "fortitude",
   "duration": "until the start of your next turn",
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "bludgeoning"
+      }
+    ],
+    "damageOn": [
+      "criticalFailure"
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "condition": "condition.prone",
+        "lasting": true
+      }
+    ]
+  }
 }

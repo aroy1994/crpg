@@ -29,5 +29,23 @@
       "description": "The ray's damage grows by 2d6, and the burning ground's damage grows by 1d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d6"
+          }
+        ]
+      }
+    ]
+  }
 }

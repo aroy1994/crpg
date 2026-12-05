@@ -22,5 +22,33 @@
   "targets": "1 creature",
   "defense": "will",
   "duration": "varies",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.stupefied",
+        "value": 1,
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 2,
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 3,
+        "rounds": 10
+      }
+    ]
+  }
 }
