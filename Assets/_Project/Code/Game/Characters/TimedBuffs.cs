@@ -40,6 +40,9 @@ namespace Crpg.Game.Characters
 
         public IReadOnlyList<TimedBuff> Active => _active;
 
+        /// <summary>The best status bonus to Speed from the elixirs working now.</summary>
+        public int SpeedBonus => _active.Select(b => b.Item.Elixir.SpeedBonus).DefaultIfEmpty(0).Max();
+
         /// <summary>Starts an elixir: its bonuses now, temporary HP, and any damage it deals the drinker. Returns a line for the log.</summary>
         public string Drink(ConsumableData item, long nowSecond)
         {
@@ -106,7 +109,7 @@ namespace Crpg.Game.Characters
             }
 
             // Status bonuses to Speed don't stack: the best one counts.
-            _character.StatusSpeedBonus = _active.Select(b => b.Item.Elixir.SpeedBonus).DefaultIfEmpty(0).Max();
+            _character.StatusSpeedBonus = SpeedBonus;
         }
 
         // Marks the modifiers this class owns, so it can take them off again without touching feat or rune modifiers.

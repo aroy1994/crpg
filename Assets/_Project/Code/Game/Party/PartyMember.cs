@@ -45,6 +45,7 @@ namespace Crpg.Game.Party
         {
             combatant.DisabledReactions = DisabledReactions;
             combatant.Buffs = Buffs;
+            combatant.Caster = Spells;
             combatant.TracksAmmunition = true;
             combatant.Pack = new CombatPack(PartyCare.Consumables(this).GroupBy(i => i.ItemId).Select(g =>
             {

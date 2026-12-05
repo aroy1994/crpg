@@ -62,6 +62,9 @@ namespace Crpg.Data
         /// <summary>True until the engine can cast it with all its effects.</summary>
         public bool NeedsEngineSupport { get; set; }
 
+        /// <summary>What the engine does when the spell is cast; null while the spell still needs engine support.</summary>
+        public SpellEffectData Effect { get; set; }
+
         public bool IsCantrip => Rank == 0;
 
         public static readonly IReadOnlyCollection<string> Saves = new[] { "fortitude", "reflex", "will" };
@@ -75,6 +78,19 @@ namespace Crpg.Data
 
             var save = defense.StartsWith("basic ") ? defense.Substring(6) : defense;
             return Saves.Contains(save) || defense.Contains("see text") || defense.Contains(" and ") || defense.Contains(" or ");
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var id in Effect?.ConditionIds() ?? Enumerable.Empty<string>())
+            {
+                yield return new ContentReference("effect.outcomes", id, typeof(ConditionData));
+            }
         }
 
         public override IEnumerable<string> CheckFields()
@@ -122,6 +138,15 @@ namespace Crpg.Data
             foreach (var m in Checks.Each(Heightened, h => h.IsValidStep, h => $"heightened: step \"{h.Step}\" must be +1 to +4 or a rank 1–10"))
             {
                 yield return m;
+            }
+            foreach (var m in Effect?.Check(this) ?? Enumerable.Empty<string>())
+            {
+                yield return m;
+            }
+
+            if (Effect != null && NeedsEngineSupport)
+            {
+                yield return "a spell with an effect shouldn't also need engine support";
             }
         }
     }

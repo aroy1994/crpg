@@ -28,5 +28,22 @@
       "description": "Increase the damage by 2d6."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d6"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -24,5 +24,15 @@
   },
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "effect": {
+    "areaAffects": "ally",
+    "bonuses": [
+      {
+        "targets": [
+          "attack"
+        ],
+        "value": 1
+      }
+    ]
+  }
 }

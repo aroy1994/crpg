@@ -27,5 +27,24 @@
       "description": "The damage rises by 1d4."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "maxTargets": 2,
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "electricity"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -351,6 +351,11 @@ namespace Crpg.Game.Spells
         /// <summary>A sensible first preparation: the first spells that fit each slot, so a new caster isn't empty-handed.</summary>
         public SpellPreparation DefaultPreparation()
         {
+            if (_build.Prepared != null)
+            {
+                return new SpellPreparation { Cantrips = _build.Prepared.Cantrips.ToList(), Slots = _build.Prepared.Slots.ToList() };
+            }
+
             var prep = new SpellPreparation();
             for (var i = 0; i < CantripCount; i++)
             {

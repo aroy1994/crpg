@@ -109,6 +109,12 @@ namespace Crpg.Game.Combat
 
         public bool HasHealersToolkit { get; set; }
 
+        /// <summary>This combatant's spellcasting (a party member's own, shared, so slots spent stay spent); null if none.</summary>
+        public Crpg.Game.Spells.Spellcaster Caster { get; set; }
+
+        /// <summary>Sustained spells this combatant has going (each needs a Sustain action every turn).</summary>
+        public List<Spells.ActiveSpell> ActiveSpells { get; } = new List<Spells.ActiveSpell>();
+
         public ISet<string> Feats { get; } = new HashSet<string>();
 
         public GroundPoint Position { get; set; }
@@ -151,7 +157,12 @@ namespace Crpg.Game.Combat
             UsedFlourish = false;
             InitiativeRoll = null;
             DemoralizedBy.Clear();
-            Effects.Clear();
+            foreach (var effect in Effects.ToList())
+            {
+                CombatEffects.Remove(this, effect);
+            }
+
+            ActiveSpells.Clear();
             Creature.StatusSpeedPenalty = 0;
             Stance = null;
             foreach (var weapon in Weapons)

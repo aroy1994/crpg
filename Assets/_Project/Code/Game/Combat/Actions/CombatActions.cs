@@ -66,6 +66,7 @@ namespace Crpg.Game.Combat.Actions
                 actions.Add(RaiseShield);
             }
 
+            actions.AddRange(Spells.SustainSpellAction.For(combatant));
             actions.Add(TakeCover);
             actions.Add(Demoralize);
             actions.Add(Feint);

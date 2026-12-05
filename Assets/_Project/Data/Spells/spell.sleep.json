@@ -32,5 +32,34 @@
       "description": "On a failure the creatures are unconscious for 1 round, and on a critical failure for 1 minute. They fall prone, drop what they are holding, and cannot attempt Perception checks to wake. When the time is up, they are asleep in the ordinary way instead of waking automatically."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.unconscious",
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.unconscious",
+        "rounds": 600
+      }
+    ],
+    "bonuses": [
+      {
+        "targets": [
+          "perception"
+        ],
+        "value": -1,
+        "rounds": 1,
+        "on": [
+          "success"
+        ]
+      }
+    ]
+  }
 }

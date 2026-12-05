@@ -27,6 +27,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>Holds a condition on the owner; when the effect ends, so does the condition (ghost charge: enfeebled).</summary>
         Condition,
+
+        /// <summary>Holds a bonus or penalty (<see cref="CombatEffect.Bonus"/>) on the owner's statistics while it lasts (a spell).</summary>
+        Modifier,
+
+        /// <summary>A status bonus of Value feet to the owner's Speed (a spell); only the largest counts.</summary>
+        SpeedBonus,
     }
 
     /// <summary>
@@ -60,6 +66,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>For <see cref="CombatEffectKind.Condition"/>: the condition it holds.</summary>
         public string ConditionId { get; set; }
+
+        /// <summary>For <see cref="CombatEffectKind.Modifier"/>: the bonus or penalty.</summary>
+        public Modifier Bonus { get; set; }
+
+        /// <summary>The spell that made it (sustaining the spell keeps it going).</summary>
+        public string SpellId { get; set; }
 
         /// <summary>Extra condition that must still hold (Snagging Strike: still within reach of the free hand).</summary>
         public Func<Combatant, bool> StillApplies { get; set; }
@@ -104,6 +116,13 @@ namespace Crpg.Game.Combat
             EndsAtStart = true;
             TurnsLeft = 1;
             return this;
+        }
+
+        /// <summary>Sustaining a spell: the effect now lasts until the end of the clock's next turn (not stacking past that).</summary>
+        public void Sustain(Encounter encounter)
+        {
+            EndsAtStart = false;
+            TurnsLeft = Math.Max(TurnsLeft, encounter.Active == Clock ? 2 : 1);
         }
 
         /// <summary>Counts one turn boundary of the clock; true when the effect is over.</summary>
@@ -194,9 +213,14 @@ namespace Crpg.Game.Combat
         /// <summary>Starts an effect's side (a condition) and updates the owner's Speed.</summary>
         public static void Begin(Combatant owner, CombatEffect effect)
         {
-            if (effect.Kind == CombatEffectKind.Condition && effect.ConditionId != null && owner.Creature.Conditions.ValueOf(effect.ConditionId) < effect.Value)
+            if (effect.Kind == CombatEffectKind.Condition && effect.ConditionId != null && owner.Creature.Conditions.ValueOf(effect.ConditionId) < Math.Max(1, effect.Value))
             {
-                owner.Creature.Conditions.SetValue(effect.ConditionId, effect.Value);
+                owner.Creature.Conditions.SetValue(effect.ConditionId, Math.Max(1, effect.Value));
+            }
+
+            if (effect.Kind == CombatEffectKind.Modifier && effect.Bonus != null)
+            {
+                owner.Creature.ConstantModifiers.Add(effect.Bonus);
             }
 
             Refresh(owner);
@@ -206,10 +230,29 @@ namespace Crpg.Game.Combat
         public static void Refresh(Combatant owner)
         {
             owner.Creature.StatusSpeedPenalty = owner.Effects.Where(e => e.Kind == CombatEffectKind.SpeedPenalty && e.Holds(owner)).Select(e => e.Value).DefaultIfEmpty(0).Max();
+
+            // Status bonuses to Speed don't stack: a spell's counts only if it beats an elixir's.
+            var spellSpeed = owner.Effects.Where(e => e.Kind == CombatEffectKind.SpeedBonus && e.Holds(owner)).Select(e => e.Value).DefaultIfEmpty(0).Max();
+            owner.Creature.StatusSpeedBonus = Math.Max(owner.Buffs?.SpeedBonus ?? 0, spellSpeed);
+        }
+
+        /// <summary>Ends one effect early (a sustained spell lapses, a spell is dismissed).</summary>
+        public static void Remove(Combatant owner, CombatEffect effect)
+        {
+            if (owner.Effects.Remove(effect))
+            {
+                End(owner, effect);
+                Refresh(owner);
+            }
         }
 
         private static void End(Combatant owner, CombatEffect effect)
         {
+            if (effect.Kind == CombatEffectKind.Modifier && effect.Bonus != null)
+            {
+                owner.Creature.ConstantModifiers.Remove(effect.Bonus);
+            }
+
             // Only take the condition away if no other effect still holds it.
             if (effect.Kind == CombatEffectKind.Condition && effect.ConditionId != null && !owner.Effects.Any(e => e.ConditionId == effect.ConditionId))
             {

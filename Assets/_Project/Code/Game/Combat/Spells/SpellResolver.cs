@@ -1,0 +1,596 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Reactions;
+using Crpg.Game.Spells;
+using Crpg.Rules.Actions;
+using Crpg.Rules.Checks;
+using Crpg.Rules.Creatures;
+using Crpg.Rules.Damage;
+using Crpg.Rules.Dice;
+using Crpg.Rules.Modifiers;
+using Crpg.Rules.Spells;
+using Crpg.Rules.Statistics;
+
+namespace Crpg.Game.Combat.Spells
+{
+    /// <summary>A sustained spell a caster has going: its effects end unless the caster Sustains it each turn.</summary>
+    public sealed class ActiveSpell
+    {
+        public ActiveSpell(SpellData spell, int rank)
+        {
+            Spell = spell;
+            Rank = rank;
+        }
+
+        public SpellData Spell { get; }
+
+        public int Rank { get; }
+
+        public List<(Combatant Owner, CombatEffect Effect)> Effects { get; } = new List<(Combatant, CombatEffect)>();
+
+        /// <summary>Gone once none of its effects are left on anyone.</summary>
+        public bool IsOver => Effects.All(e => !e.Owner.Effects.Contains(e.Effect));
+    }
+
+    /// <summary>
+    /// Casting a spell in combat (Player Core): spend the slot or Focus Point, let manipulate draw reactions, then for
+    /// each target roll the spell attack (with the multiple attack penalty) or the target's save against the spell DC
+    /// and apply damage, healing and effects by degree of success. Everything rolled goes to the log.
+    /// </summary>
+    public static class SpellResolver
+    {
+        public const string ManipulateTrait = "trait.manipulate";
+        public const string AttackTrait = "trait.attack";
+        public const string IncapacitationTrait = "trait.incapacitation";
+        public const string SorcerousPotencyFeature = "feature.sorcerer.sorcerous-potency";
+        public const float TouchReachFeet = 5f;
+        public const int SecondsPerRound = 6;
+
+        /// <summary>How far the spell reaches: its range in feet, 5 feet for touch, or 0 for spells centred on the caster.</summary>
+        public static float RangeFeet(SpellData spell, SpellNumbers numbers)
+        {
+            if (numbers.RangeFeet.HasValue)
+            {
+                return numbers.RangeFeet.Value;
+            }
+
+            return string.Equals(spell.Range, "touch", StringComparison.OrdinalIgnoreCase) ? TouchReachFeet : 0f;
+        }
+
+        /// <summary>The spell's area as a shape the engine can place, or null for targeted spells (and walls, which it can't yet).</summary>
+        public static SpellArea AreaFor(Combatant caster, SpellNumbers numbers, Movement.GroundPoint aim)
+        {
+            var area = numbers.Area;
+            if (area == null || !SpellArea.TryParseShape(area.Shape, out var shape))
+            {
+                return null;
+            }
+
+            return new SpellArea(shape, area.SizeFeet, caster.Position, aim);
+        }
+
+        public static ActionOutcome Cast(Encounter encounter, Combatant caster, SpellCastOption option, int actions, ActionTarget target)
+        {
+            var spell = option.Spell;
+            var rank = caster.Caster.Spend(option);
+            var numbers = SpellNumbers.For(spell, rank, actions);
+            var heading = $"{caster.Name} casts {spell.Name}{RankNote(spell, rank)}";
+            caster.TakingCover = false;
+
+            if (spell.Traits.Contains(ManipulateTrait))
+            {
+                var trigger = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Manipulate, caster, target.Creature));
+                if (trigger.Disrupted || trigger.ActorStopped)
+                {
+                    var lost = $"{heading}, but the spell is disrupted and lost.";
+                    encounter.Log.Add(lost);
+                    return new ActionOutcome(lost);
+                }
+            }
+
+            var effect = spell.Effect ?? new SpellEffectData { Narrative = true };
+            var details = new List<string>();
+            var targets = Targets(encounter, caster, spell, numbers, target).ToList();
+            if (effect.Narrative)
+            {
+                encounter.Log.Add($"{heading}.", details.ToArray());
+                return new ActionOutcome(heading);
+            }
+
+            var context = new CastContext(encounter, caster, spell, option, rank, numbers, details);
+            if (spell.Traits.Contains(AttackTrait) || numbers.Defense == "ac")
+            {
+                context.AttacksBefore = caster.Creature.Turn.AttacksThisTurn;
+            }
+
+            foreach (var creature in targets)
+            {
+                Resolve(context, creature);
+            }
+
+            if (numbers.Defense == "ac" || spell.Traits.Contains(AttackTrait))
+            {
+                // A spell attack counts toward the multiple attack penalty once, however many targets it had.
+                caster.Creature.Turn.RecordAttack();
+            }
+
+            if (targets.Count == 0)
+            {
+                details.Add("No one is affected.");
+            }
+
+            if (context.Active.Effects.Count > 0 && spell.Sustained)
+            {
+                caster.ActiveSpells.Add(context.Active);
+            }
+
+            encounter.Log.Add($"{heading}.", details.ToArray());
+            return new ActionOutcome(heading);
+        }
+
+        /// <summary>Who the spell affects: everyone fitting in its area, or the chosen creature (plus the nearest others if it takes more).</summary>
+        public static IEnumerable<Combatant> Targets(Encounter encounter, Combatant caster, SpellData spell, SpellNumbers numbers, ActionTarget target)
+        {
+            var effect = spell.Effect ?? new SpellEffectData();
+            var area = AreaFor(caster, numbers, target.Point ?? target.Creature?.Position ?? caster.Position);
+            if (area != null)
+            {
+                return area.Affected(encounter.Combatants).Where(c => Fits(effect, caster, c, area: true));
+            }
+
+            if (effect.Target == SpellEffectData.Self)
+            {
+                return new[] { caster };
+            }
+
+            var first = target.Creature;
+            if (first == null)
+            {
+                return Enumerable.Empty<Combatant>();
+            }
+
+            var range = RangeFeet(spell, numbers);
+            var others = encounter.Combatants
+                .Where(c => c != first && !c.IsRemoved && Fits(effect, caster, c, area: false) && CombatGeometry.InReach(caster, c, range) && c.Side == first.Side)
+                .OrderBy(c => CombatGeometry.Distance(first, c))
+                .Take(numbers.MaxTargets - 1);
+            return new[] { first }.Concat(others);
+        }
+
+        /// <summary>Whether a creature is a valid target for the spell's effect (side and living/undead limits).</summary>
+        public static bool Fits(SpellEffectData effect, Combatant caster, Combatant creature, bool area)
+        {
+            if (area)
+            {
+                if (effect.ExcludeSelf && creature == caster)
+                {
+                    return false;
+                }
+
+                if ((effect.AreaAffects == SpellEffectData.Enemy && !caster.IsFoeOf(creature)) || (effect.AreaAffects == SpellEffectData.Ally && caster.IsFoeOf(creature)))
+                {
+                    return false;
+                }
+            }
+            else if ((effect.Target == SpellEffectData.Enemy && !caster.IsFoeOf(creature)) || (effect.Target == SpellEffectData.Ally && caster.IsFoeOf(creature)))
+            {
+                return false;
+            }
+
+            var undead = creature.Creature.HarmedByVitality;
+            return effect.OnlyCreatures == null || (effect.OnlyCreatures == "undead") == undead;
+        }
+
+        private static void Resolve(CastContext context, Combatant target)
+        {
+            var spell = context.Spell;
+            var effect = spell.Effect;
+            var numbers = context.Numbers;
+            var harmed = effect.HealingHarms != null && (effect.HealingHarms == "undead") == target.Creature.HarmedByVitality;
+            var defense = numbers.Defense;
+            if (effect.HealingHarms != null && !harmed)
+            {
+                defense = null; // the 3-action Heal: living allies just heal, only the undead save
+            }
+
+            DegreeOfSuccess? degree = null;
+            string rollText = null;
+            var isAttack = defense == "ac";
+            if (isAttack)
+            {
+                var check = SpellAttack(context, target);
+                degree = check.Degree;
+                if (spell.Traits.Contains(IncapacitationTrait))
+                {
+                    degree = Incapacitation.AdjustCasterCheck(degree.Value, target.Creature.Level, context.Rank);
+                }
+
+                rollText = "spell attack " + CombatLog.DescribeCheck(check, "AC");
+            }
+            else if (SaveFor(defense) is string save)
+            {
+                var dc = context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
+                var check = target.Creature.GetStatistic(save, CombatEffects.StatisticModifiers(target, save)).Roll(context.Encounter.Roller, dc);
+                degree = check.Degree;
+                if (spell.Traits.Contains(IncapacitationTrait))
+                {
+                    degree = Incapacitation.AdjustSave(degree.Value, target.Creature.Level, context.Rank);
+                }
+
+                rollText = $"{Capitalize(save)} save " + CombatLog.DescribeCheck(check, "spell DC");
+                if (degree != check.Degree)
+                {
+                    rollText += $" (incapacitation: {CombatLog.DescribeDegree(degree.Value)})";
+                }
+            }
+
+            var line = new List<string>();
+            var floating = new List<string>();
+            var dealt = 0;
+            string dealtType = null;
+
+            // Damage: rolled per target for attacks (a critical hit doubles), once for everyone on a save spell.
+            if (numbers.Damage.Count > 0 && !(effect.HealingHarms != null && !harmed))
+            {
+                DamageRollResult damage = null;
+                if (isAttack && degree.Value.IsSuccess())
+                {
+                    damage = RollDamage(context, degree == DegreeOfSuccess.CriticalSuccess);
+                }
+                else if (!isAttack)
+                {
+                    damage = context.SharedDamage ?? (context.SharedDamage = RollDamage(context, false));
+                    if (degree.HasValue)
+                    {
+                        damage = Scale(damage, degree.Value);
+                    }
+                }
+
+                if (damage != null && damage.Total > 0)
+                {
+                    var taken = target.Creature.TakeDamage(damage);
+                    dealt = taken.Amount;
+                    dealtType = damage.Amounts.First().Type;
+                    line.Add($"{taken.Amount} {string.Join("/", damage.Amounts.Select(a => a.Type).Distinct())} damage" + (degree.HasValue && !isAttack ? $" ({BasicSave.Describe(degree.Value)})" : string.Empty));
+                }
+            }
+
+            // Healing, or the same amount as damage for creatures it harms.
+            if (numbers.Healing != null || numbers.HealingBonus > 0)
+            {
+                var amount = context.SharedHealing ?? (context.SharedHealing = RollHealing(context)).Value;
+                if (harmed)
+                {
+                    var type = effect.HealingHarms == "undead" ? DamageTypes.Vitality : DamageTypes.Void;
+                    var hurt = degree.HasValue && !isAttack ? BasicSave.Damage(amount, degree.Value) : (degree == DegreeOfSuccess.CriticalSuccess ? amount * 2 : (degree == null || degree.Value.IsSuccess() ? amount : 0));
+                    if (hurt > 0)
+                    {
+                        dealt = target.Creature.TakeDamage(DamageRollResult.Flat(hurt, type)).Amount;
+                        dealtType = type;
+                        line.Add($"{dealt} {type} damage");
+                    }
+                }
+                else if (!target.Creature.IsDead)
+                {
+                    var healed = target.Creature.Heal(amount);
+                    line.Add($"heals {healed} HP");
+                    floating.Add($"+{healed} HP");
+                }
+            }
+
+            if (numbers.TempHp > 0)
+            {
+                target.Creature.GainTemporaryHitPoints(numbers.TempHp);
+                line.Add($"{numbers.TempHp} temporary HP");
+            }
+
+            var degreeName = degree.HasValue ? DegreeName(degree.Value) : null;
+            if (numbers.Persistent != null && degreeName != null && (isAttack ? degree.Value.IsSuccess() : !degree.Value.IsSuccess()) && !target.Creature.IsDead)
+            {
+                var doubled = degree == DegreeOfSuccess.CriticalSuccess || degree == DegreeOfSuccess.CriticalFailure;
+                var dice = doubled ? new DiceExpression(numbers.Persistent.Dice.Count * 2, numbers.Persistent.Dice.Sides, numbers.Persistent.Dice.Modifier * 2) : numbers.Persistent.Dice;
+                target.Creature.Conditions.AddPersistentDamage(dice, numbers.Persistent.Type);
+                line.Add($"{dice} persistent {numbers.Persistent.Type}");
+            }
+
+            foreach (var outcome in effect.Outcomes.Where(o => degreeName == null || o.On.Contains(degreeName)))
+            {
+                if (target.Creature.IsDead)
+                {
+                    break;
+                }
+
+                line.Add(ApplyOutcome(context, target, outcome));
+                floating.Add(outcome.Condition != null ? ConditionName(outcome.Condition, ValueFor(outcome, numbers)) : $"−{outcome.SpeedPenalty} ft Speed");
+            }
+
+            foreach (var bonus in effect.Bonuses.Where(b => b.On.Count == 0 || (degreeName != null && b.On.Contains(degreeName))))
+            {
+                line.Add(ApplyBonus(context, target, bonus));
+            }
+
+            if (target.Creature.IsDead)
+            {
+                line.Add("killed");
+            }
+            else if (target.IsDying)
+            {
+                line.Add("falls, dying");
+            }
+
+            context.Details.Add($"{target.Name}: " + string.Join("; ", new[] { rollText }.Concat(line).Where(s => !string.IsNullOrEmpty(s))));
+            context.Encounter.Log.Float(target, FloatText(degree, isAttack, dealt, dealtType, floating), FloatKind(degree, isAttack, dealt, floating));
+        }
+
+        private static CheckResult SpellAttack(CastContext context, Combatant target)
+        {
+            var caster = context.Caster;
+            var modifiers = new List<Modifier>();
+            var penalty = MultipleAttackPenalty.AsModifier(context.AttacksBefore, agile: false);
+            if (penalty != null)
+            {
+                modifiers.Add(penalty);
+            }
+
+            modifiers.AddRange(CombatEffects.AttackModifiers(caster, target));
+            var ac = new List<Modifier>();
+            var cover = CombatGeometry.CoverAgainst(caster, target, context.Encounter.Combatants, context.Encounter.Terrain);
+            if (cover != CoverLevel.None)
+            {
+                ac.Add(new Modifier($"{cover.ToString().ToLowerInvariant()} cover", CombatGeometry.CoverBonus(cover), ModifierType.Circumstance));
+            }
+
+            if (target.ShieldRaised && target.ShieldBonus > 0)
+            {
+                ac.Add(new Modifier("raised shield", target.ShieldBonus, ModifierType.Circumstance));
+            }
+
+            var melee = CombatGeometry.Distance(caster, target) <= TouchReachFeet + CombatGeometry.ToleranceFeet;
+            ac.AddRange(CombatEffects.ArmorClassModifiers(target, caster, melee));
+            var attack = caster.Creature.GetStatistic(StandardStatistics.SpellAttack, modifiers);
+            var result = attack.Roll(context.Encounter.Roller, target.Creature.ArmorClass(ac).Dc);
+            CombatEffects.UseUpAfterAttack(caster, target, melee);
+            return result;
+        }
+
+        private static DamageRollResult RollDamage(CastContext context, bool critical)
+        {
+            var numbers = context.Numbers;
+            var modifiers = new List<Modifier>();
+            if (numbers.DamageAddsAttribute && context.Caster.Creature is Character character && character.SpellcastingAttribute.HasValue)
+            {
+                var attribute = character.SpellcastingAttribute.Value;
+                modifiers.Add(new Modifier(attribute.ToString().ToLowerInvariant(), character.Attributes[attribute], ModifierType.Untyped));
+            }
+
+            var potency = Potency(context);
+            if (potency > 0)
+            {
+                modifiers.Add(new Modifier(SorcerousPotency.Source, potency, ModifierType.Status));
+            }
+
+            // Several instances (missiles) against one target are added together before resistances.
+            var results = Enumerable.Range(0, numbers.Instances).Select(i => new DamageRoll(numbers.Damage, i == 0 ? modifiers : null).Roll(context.Encounter.Roller, critical)).ToList();
+            if (results.Count == 1)
+            {
+                return results[0];
+            }
+
+            var amounts = results.SelectMany(r => r.Amounts).GroupBy(a => a.Type).Select(g => new DamageAmount(g.Key, g.Sum(a => a.BeforeCritical), g.Sum(a => a.Amount))).ToList();
+            return new DamageRollResult(amounts, results.SelectMany(r => r.Rolls).ToList(), results[0].Modifiers, critical);
+        }
+
+        private static int? RollHealing(CastContext context)
+        {
+            var numbers = context.Numbers;
+            var rolled = numbers.Healing?.Roll(context.Encounter.Roller).Total ?? 0;
+            return rolled + numbers.HealingBonus + Potency(context);
+        }
+
+        /// <summary>Sorcerous Potency: a sorcerer's slot spells add their rank to damage or healing.</summary>
+        private static int Potency(CastContext context)
+        {
+            return context.Caster.Features.Contains(SorcerousPotencyFeature)
+                ? SorcerousPotency.Bonus(context.Rank, context.Option.Kind == SpellSourceKind.SpontaneousSlot || context.Option.Kind == SpellSourceKind.PreparedSlot)
+                : 0;
+        }
+
+        private static DamageRollResult Scale(DamageRollResult damage, DegreeOfSuccess save)
+        {
+            var amounts = damage.Amounts.Select(a => new DamageAmount(a.Type, a.BeforeCritical, BasicSave.Damage(a.Amount, save))).ToList();
+            return new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical);
+        }
+
+        private static string ApplyOutcome(CastContext context, Combatant target, SpellOutcomeData outcome)
+        {
+            var value = ValueFor(outcome, context.Numbers);
+            if (outcome.Lasting && outcome.Condition != null)
+            {
+                if (target.Creature.Conditions.ValueOf(outcome.Condition) < Math.Max(1, value))
+                {
+                    target.Creature.Conditions.SetValue(outcome.Condition, Math.Max(1, value));
+                }
+
+                return ConditionName(outcome.Condition, value);
+            }
+
+            var effect = outcome.Condition != null
+                ? new CombatEffect(context.Spell.Name, CombatEffectKind.Condition, context.Caster, value) { ConditionId = outcome.Condition }
+                : new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedPenalty, context.Caster, outcome.SpeedPenalty);
+            Time(context, target, effect, outcome.Rounds, outcome.UntilCasterNextTurn);
+            return outcome.Condition != null ? ConditionName(outcome.Condition, value) : $"−{outcome.SpeedPenalty} ft Speed";
+        }
+
+        private static string ApplyBonus(CastContext context, Combatant target, SpellBonusData bonus)
+        {
+            var value = context.Numbers.BonusValue != 0 ? context.Numbers.BonusValue * Math.Sign(bonus.Value == 0 ? 1 : bonus.Value) : bonus.Value;
+            if (bonus.Speed != 0)
+            {
+                Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedBonus, context.Caster, bonus.Speed), bonus.Rounds, false);
+            }
+
+            if (value == 0)
+            {
+                return bonus.Speed != 0 ? $"+{bonus.Speed} ft Speed" : null;
+            }
+
+            var type = bonus.Type == "item" ? ModifierType.Item : bonus.Type == "circumstance" ? ModifierType.Circumstance : ModifierType.Status;
+            var modifier = new Modifier(context.Spell.Name, value, type, bonus.Targets);
+            Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.Modifier, context.Caster) { Bonus = modifier }, bonus.Rounds, false);
+            return $"{value:+0;-0} {bonus.Type} to {string.Join(", ", bonus.Targets)}";
+        }
+
+        /// <summary>Sets how long an effect lasts: sustained spells run on the caster's turns; others for rounds or the spell's duration.</summary>
+        private static void Time(CastContext context, Combatant target, CombatEffect effect, int rounds, bool untilCasterNextTurn)
+        {
+            effect.SpellId = context.Spell.Id;
+            if (untilCasterNextTurn)
+            {
+                effect.UntilStartOfNextTurn(context.Caster);
+            }
+            else if (context.Spell.Sustained && rounds == 0)
+            {
+                effect.UntilEndOfTurn(context.Encounter, context.Caster, next: true);
+                context.Active.Effects.Add((target, effect));
+            }
+            else
+            {
+                var spellRounds = (context.Spell.DurationSeconds ?? 0) / SecondsPerRound;
+                effect.ForRounds(target, rounds > 0 ? rounds : Math.Max(1, spellRounds));
+            }
+
+            context.Encounter.AddEffect(target, effect);
+        }
+
+        private static int ValueFor(SpellOutcomeData outcome, SpellNumbers numbers) => numbers.BonusValue != 0 && outcome.Value > 0 ? numbers.BonusValue : outcome.Value;
+
+        private static string SaveFor(string defense)
+        {
+            if (defense == null)
+            {
+                return null;
+            }
+
+            var save = defense.StartsWith("basic ", StringComparison.Ordinal) ? defense.Substring(6) : defense;
+            return save == StandardStatistics.Fortitude || save == StandardStatistics.Reflex || save == StandardStatistics.Will ? save : null;
+        }
+
+        public static string DegreeName(DegreeOfSuccess degree)
+        {
+            switch (degree)
+            {
+                case DegreeOfSuccess.CriticalSuccess:
+                    return "criticalSuccess";
+                case DegreeOfSuccess.Success:
+                    return "success";
+                case DegreeOfSuccess.Failure:
+                    return "failure";
+                default:
+                    return "criticalFailure";
+            }
+        }
+
+        private static string FloatText(DegreeOfSuccess? degree, bool isAttack, int dealt, string type, List<string> extra)
+        {
+            string head;
+            if (degree == null)
+            {
+                head = null;
+            }
+            else if (isAttack)
+            {
+                head = degree == DegreeOfSuccess.CriticalSuccess ? "Critical hit!" : degree.Value.IsSuccess() ? "Hit!" : "Miss";
+            }
+            else
+            {
+                head = degree == DegreeOfSuccess.CriticalSuccess ? "Crit saved" : degree == DegreeOfSuccess.Success ? "Saved" : degree == DegreeOfSuccess.Failure ? "Failed" : "Crit failed";
+            }
+
+            var parts = new List<string>();
+            if (dealt > 0)
+            {
+                parts.Add($"{dealt} {type}");
+            }
+
+            parts.AddRange(extra);
+            var tail = string.Join(", ", parts);
+            return head == null ? tail : tail.Length == 0 ? head : $"{head}: {tail}";
+        }
+
+        private static FloatingTextKind FloatKind(DegreeOfSuccess? degree, bool isAttack, int dealt, List<string> extra)
+        {
+            if (dealt == 0 && extra.Any(e => e.EndsWith(" HP")))
+            {
+                return FloatingTextKind.Heal;
+            }
+
+            if (degree == null)
+            {
+                return FloatingTextKind.Info;
+            }
+
+            var good = isAttack ? degree.Value.IsSuccess() : !degree.Value.IsSuccess();
+            var crit = degree == DegreeOfSuccess.CriticalSuccess ? isAttack : degree == DegreeOfSuccess.CriticalFailure;
+            return !good ? FloatingTextKind.Miss : crit ? FloatingTextKind.CriticalHit : FloatingTextKind.Hit;
+        }
+
+        private static string ConditionName(string id, int value)
+        {
+            var name = id.Substring(id.IndexOf('.') + 1).Replace('-', ' ');
+            name = char.ToUpperInvariant(name[0]) + name.Substring(1);
+            return value > 0 ? $"{name} {value}" : name;
+        }
+
+        private static string RankNote(SpellData spell, int rank)
+        {
+            if (spell.IsCantrip || spell.IsFocus)
+            {
+                return string.Empty;
+            }
+
+            return rank > spell.Rank ? $" (heightened to rank {rank})" : string.Empty;
+        }
+
+        private static string Capitalize(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
+
+        private sealed class CastContext
+        {
+            public CastContext(Encounter encounter, Combatant caster, SpellData spell, SpellCastOption option, int rank, SpellNumbers numbers, List<string> details)
+            {
+                Encounter = encounter;
+                Caster = caster;
+                Spell = spell;
+                Option = option;
+                Rank = rank;
+                Numbers = numbers;
+                Details = details;
+                Active = new ActiveSpell(spell, rank);
+            }
+
+            public Encounter Encounter { get; }
+
+            public Combatant Caster { get; }
+
+            public SpellData Spell { get; }
+
+            public SpellCastOption Option { get; }
+
+            public int Rank { get; }
+
+            public SpellNumbers Numbers { get; }
+
+            public List<string> Details { get; }
+
+            public ActiveSpell Active { get; }
+
+            public int AttacksBefore { get; set; }
+
+            public DamageRollResult SharedDamage { get; set; }
+
+            public int? SharedHealing { get; set; }
+        }
+    }
+}

@@ -28,5 +28,29 @@
       "description": "Each action you spend launches one additional sliver."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "1d4+1",
+        "type": "force"
+      }
+    ],
+    "byActions": [
+      {
+        "actions": 2,
+        "instances": 2
+      },
+      {
+        "actions": 3,
+        "instances": 3
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "instancesPerAction": 1
+      }
+    ]
+  }
 }

@@ -32,5 +32,39 @@
       "description": "You may choose as many as five creatures as targets."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.frightened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.frightened",
+        "value": 2,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.frightened",
+        "value": 3,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "3",
+        "maxTargets": 4
+      }
+    ]
+  }
 }

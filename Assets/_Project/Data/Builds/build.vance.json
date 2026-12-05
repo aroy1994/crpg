@@ -66,5 +66,20 @@
     "spell.runic-weapon",
     "spell.force-barrage",
     "spell.breathe-fire"
-  ]
+  ],
+  "prepared": {
+    "cantrips": [
+      "spell.telekinetic-projectile",
+      "spell.electric-arc",
+      "spell.frostbite",
+      "spell.ignition",
+      "spell.daze",
+      "spell.shield"
+    ],
+    "slots": [
+      "spell.fear",
+      "spell.sleep",
+      "spell.breathe-fire"
+    ]
+  }
 }

@@ -66,6 +66,9 @@ namespace Crpg.Data
         /// <summary>The subclass variant picked, by name (a draconic exemplar's tradition, an elemental influence).</summary>
         public string SubclassVariant { get; set; }
 
+        /// <summary>A prepared caster's first preparation (cantrips, then spells in slot order); later days reuse the last one.</summary>
+        public BuildPreparationData Prepared { get; set; }
+
         /// <summary>A spontaneous caster's signature spells (one per rank, from level 3).</summary>
         public List<string> SignatureSpells { get; set; } = new List<string>();
 
@@ -170,7 +173,8 @@ namespace Crpg.Data
                 yield return new ContentReference("saintId", SaintId, typeof(SaintData));
             }
 
-            foreach (var id in Spells.Concat(SignatureSpells).Concat(LevelUps.SelectMany(l => l.Spells)))
+            var prepared = Prepared == null ? Enumerable.Empty<string>() : Prepared.Cantrips.Concat(Prepared.Slots).Where(s => s != null);
+            foreach (var id in Spells.Concat(SignatureSpells).Concat(LevelUps.SelectMany(l => l.Spells)).Concat(prepared))
             {
                 yield return new ContentReference("spells", id, typeof(SpellData));
             }
@@ -200,6 +204,14 @@ namespace Crpg.Data
                 yield return new ContentReference("worn", id, typeof(ItemData));
             }
         }
+    }
+
+    /// <summary>Spells a prepared caster starts with: cantrips, then one spell per slot in slot order (null leaves a slot empty).</summary>
+    public sealed class BuildPreparationData
+    {
+        public List<string> Cantrips { get; set; } = new List<string>();
+
+        public List<string> Slots { get; set; } = new List<string>();
     }
 
     /// <summary>What the player chose when reaching one level.</summary>

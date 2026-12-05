@@ -1,0 +1,276 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Dice;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// What a spell does, in terms the engine can run: damage, healing, temporary HP, persistent damage, conditions by
+    /// degree of success, and bonuses or penalties for a duration. How the spell is aimed (range, area, defense) lives
+    /// on <see cref="SpellData"/>. Anything a spell does beyond this stays described in its text only.
+    /// </summary>
+    public sealed class SpellEffectData
+    {
+        public const string Enemy = "enemy";
+        public const string Ally = "ally";
+        public const string Creature = "creature";
+        public const string Self = "self";
+
+        /// <summary>Who a targeted spell may pick: enemy, ally (including the caster), creature (anyone) or self. Ignored for areas.</summary>
+        public string Target { get; set; } = Creature;
+
+        /// <summary>How many creatures a targeted spell can pick (all with one roll each).</summary>
+        public int MaxTargets { get; set; } = 1;
+
+        /// <summary>Area spells: the caster is never affected (most emanations from the caster still are unless this is set).</summary>
+        public bool ExcludeSelf { get; set; }
+
+        /// <summary>Area spells: only these sides are affected ("enemy" or "ally"); null for everyone in the area.</summary>
+        public string AreaAffects { get; set; }
+
+        /// <summary>Only creatures with/without these traits are affected (vitality spells: "living"; void: "undead").</summary>
+        public string OnlyCreatures { get; set; }
+
+        public List<SpellDamageData> Damage { get; set; } = new List<SpellDamageData>();
+
+        /// <summary>How many times the damage is dealt (missiles); each instance is rolled separately.</summary>
+        public int Instances { get; set; } = 1;
+
+        /// <summary>Healing dice (e.g. "1d8"), for allies; undead take it as damage only if <see cref="HealingHarmsUndead"/>.</summary>
+        public string Healing { get; set; }
+
+        public int HealingBonus { get; set; }
+
+        /// <summary>Heal and harm: the opposite creatures (undead / the living) take the healing amount as damage instead.</summary>
+        public string HealingHarms { get; set; }
+
+        public int TempHp { get; set; }
+
+        /// <summary>Persistent damage on a failed save (worse on a critical failure: doubled) or a hit (doubled on a critical).</summary>
+        public SpellDamageData Persistent { get; set; }
+
+        public List<SpellOutcomeData> Outcomes { get; set; } = new List<SpellOutcomeData>();
+
+        public List<SpellBonusData> Bonuses { get; set; } = new List<SpellBonusData>();
+
+        /// <summary>What heightening adds (matched against the spell's heightened steps).</summary>
+        public List<SpellHeightenEffectData> Heighten { get; set; } = new List<SpellHeightenEffectData>();
+
+        /// <summary>Spells cast with a variable number of actions: what changes with each count.</summary>
+        public List<SpellActionVariantData> ByActions { get; set; } = new List<SpellActionVariantData>();
+
+        /// <summary>Spells whose only effect is narrative or out of combat (a light, a message): casting them is enough.</summary>
+        public bool Narrative { get; set; }
+
+        internal IEnumerable<string> Check(SpellData spell)
+        {
+            if (!new[] { Enemy, Ally, Creature, Self }.Contains(Target))
+            {
+                yield return $"effect.target \"{Target}\" must be enemy, ally, creature or self";
+            }
+
+            if (AreaAffects != null && AreaAffects != Enemy && AreaAffects != Ally)
+            {
+                yield return "effect.areaAffects must be enemy or ally";
+            }
+
+            if (OnlyCreatures != null && OnlyCreatures != "living" && OnlyCreatures != "undead")
+            {
+                yield return "effect.onlyCreatures must be living or undead";
+            }
+
+            if (HealingHarms != null && HealingHarms != "living" && HealingHarms != "undead")
+            {
+                yield return "effect.healingHarms must be living or undead";
+            }
+
+            if (MaxTargets < 1 || Instances < 1)
+            {
+                yield return "effect.maxTargets and effect.instances must be at least 1";
+            }
+
+            foreach (var dice in Damage.Select(d => d.Dice).Append(Healing).Append(Persistent?.Dice).Concat(Heighten.SelectMany(h => h.Damage.Select(d => d.Dice).Append(h.Healing).Append(h.Persistent))))
+            {
+                if (dice != null && !DiceExpression.TryParse(dice, out _))
+                {
+                    yield return $"effect: \"{dice}\" isn't a dice expression";
+                }
+            }
+
+            if (Damage.Append(Persistent).Any(d => d != null && d.Type == null))
+            {
+                yield return "effect: damage needs a type";
+            }
+
+            foreach (var outcome in Outcomes)
+            {
+                foreach (var m in outcome.Check())
+                {
+                    yield return m;
+                }
+            }
+
+            foreach (var bonus in Bonuses)
+            {
+                foreach (var m in bonus.Check())
+                {
+                    yield return m;
+                }
+            }
+
+            var steps = new HashSet<string>(spell.Heightened.Select(h => h.Step));
+            foreach (var h in Heighten.Where(h => !steps.Contains(h.Step)))
+            {
+                yield return $"effect.heighten step \"{h.Step}\" isn't one of the spell's heightened steps";
+            }
+
+            foreach (var v in ByActions.Where(v => v.Actions < 1 || v.Actions > 3 || !spell.CastActions.Contains(v.Actions)))
+            {
+                yield return $"effect.byActions {v.Actions} isn't one of the spell's action counts";
+            }
+        }
+
+        public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition);
+    }
+
+    public sealed class SpellDamageData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Dice { get; set; }
+
+        /// <summary>Damage type (fire, force...). Heightening entries may leave it out to add to the first damage.</summary>
+        public string Type { get; set; }
+
+        /// <summary>Add the caster's spellcasting attribute modifier.</summary>
+        public bool AddAttribute { get; set; }
+    }
+
+    /// <summary>Something that happens to a target on certain degrees (the target's save, or the caster's attack).</summary>
+    public sealed class SpellOutcomeData
+    {
+        public static readonly string[] Degrees = { "criticalSuccess", "success", "failure", "criticalFailure" };
+
+        /// <summary>Which degrees trigger it: of the target's save, or of the caster's spell attack.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public List<string> On { get; set; } = new List<string>();
+
+        /// <summary>A condition ID (with Value for valued conditions).</summary>
+        public string Condition { get; set; }
+
+        public int Value { get; set; }
+
+        /// <summary>A status penalty to Speed in feet (instead of a condition).</summary>
+        public int SpeedPenalty { get; set; }
+
+        /// <summary>Rounds it lasts; 0 means the spell's duration (or 1 round if it has none).</summary>
+        public int Rounds { get; set; }
+
+        /// <summary>Lasts until the start of the caster's next turn instead.</summary>
+        public bool UntilCasterNextTurn { get; set; }
+
+        /// <summary>The condition stays until removed its own way (frightened counts down; prone until it stands).</summary>
+        public bool Lasting { get; set; }
+
+        internal IEnumerable<string> Check()
+        {
+            if (On.Count == 0 || On.Any(d => !Degrees.Contains(d)))
+            {
+                yield return "effect.outcomes.on must list criticalSuccess, success, failure or criticalFailure";
+            }
+
+            if ((Condition == null) == (SpeedPenalty == 0))
+            {
+                yield return "effect.outcomes: each outcome needs a condition or a speedPenalty";
+            }
+        }
+    }
+
+    /// <summary>A bonus or penalty a spell puts on its targets for a while (Bless, Mystic Armor, Enfeeble-like debuffs).</summary>
+    public sealed class SpellBonusData
+    {
+        /// <summary>Statistic tags it applies to: "attack", "ac", "save", "fortitude", "skill", "damage", "perception"...</summary>
+        [JsonProperty(Required = Required.Always)]
+        public List<string> Targets { get; set; } = new List<string>();
+
+        /// <summary>"status", "circumstance" or "item".</summary>
+        public string Type { get; set; } = "status";
+
+        [JsonProperty(Required = Required.Always)]
+        public int Value { get; set; }
+
+        /// <summary>A status bonus to Speed in feet.</summary>
+        public int Speed { get; set; }
+
+        /// <summary>Rounds; 0 means the spell's duration.</summary>
+        public int Rounds { get; set; }
+
+        /// <summary>Only on these degrees of the target's save (for penalties); empty for always.</summary>
+        public List<string> On { get; set; } = new List<string>();
+
+        internal IEnumerable<string> Check()
+        {
+            if (Targets.Count == 0)
+            {
+                yield return "effect.bonuses needs targets";
+            }
+
+            if (Type != "status" && Type != "circumstance" && Type != "item")
+            {
+                yield return $"effect.bonuses type \"{Type}\" must be status, circumstance or item";
+            }
+
+            if (On.Any(d => !SpellOutcomeData.Degrees.Contains(d)))
+            {
+                yield return "effect.bonuses.on has an unknown degree";
+            }
+        }
+    }
+
+    /// <summary>What one heightened step adds (for "+N" steps, once per repeat; for a fixed rank, once from that rank).</summary>
+    public sealed class SpellHeightenEffectData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Step { get; set; }
+
+        public List<SpellDamageData> Damage { get; set; } = new List<SpellDamageData>();
+
+        public string Healing { get; set; }
+
+        public int HealingBonus { get; set; }
+
+        public int TempHp { get; set; }
+
+        public string Persistent { get; set; }
+
+        public int MaxTargets { get; set; }
+
+        public int Instances { get; set; }
+
+        /// <summary>Extra instances for each action spent casting (Force Barrage: one more sliver per action).</summary>
+        public int InstancesPerAction { get; set; }
+
+        /// <summary>A replacement value for valued conditions and bonuses (e.g. a status bonus of +2 instead of +1).</summary>
+        public int BonusValue { get; set; }
+    }
+
+    /// <summary>One action count of a variable-action spell (Heal, Force Barrage).</summary>
+    public sealed class SpellActionVariantData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public int Actions { get; set; }
+
+        public int? RangeFeet { get; set; }
+
+        public SpellAreaData Area { get; set; }
+
+        public int? HealingBonus { get; set; }
+
+        public int? Instances { get; set; }
+
+        public int? MaxTargets { get; set; }
+
+        /// <summary>This version attacks or forces a save on the opposite creatures (Heal's 3 actions: basic Fortitude for undead).</summary>
+        public string Defense { get; set; }
+    }
+}
