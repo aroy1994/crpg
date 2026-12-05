@@ -25,7 +25,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 ---
 
-## [ ] 4-2a Rules engine: dice, checks and degrees of success
+## [x] 4-2a Rules engine: dice, checks and degrees of success
 
 **Spec:** `docs/systems/rules-engine.md`, section "4-2a". Read the whole spec's Goals first.
 
@@ -37,7 +37,7 @@ Follow the "Proposed folder layout" and "Architecture rules" in CLAUDE.md.
 
 **Done when:** all tests pass in Unity's Test Runner, `Crpg.Rules` still has no UnityEngine references, and the work is committed and pushed.
 
-**Result:**
+**Result:** Added `Dice` (`IDiceRoller`, random + scripted rollers, `DiceExpression` parser) and `Checks` (`Check`, `CheckResult` with per-source modifiers, degrees with nat 20/1 shift after comparing to DC); 48 new EditMode tests pass, `Crpg.Rules` still has no UnityEngine references.
 
 ---
 
