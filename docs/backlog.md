@@ -8,12 +8,10 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 
 ## Phase 4: Architecture foundations (after the rules engine)
 
-### 4-3 Content data formats
-- **Covers:** data assets for classes (full 1–20 progression tables), ancestries and heritages, backgrounds, feats, spells, items (weapons, armor, gear, runes), creatures (stat blocks), conditions (moved out of the 4-2 code catalog), saints (as PF2e deities), factions and companions. Every asset has a permanent ID. Classes and ancestries carry a "player-selectable from release X" setting.
-- **Includes:** an ID registry that refuses duplicate IDs; a loader the rules engine reads through (so `Crpg.Rules` stays Unity-free); the ORC license notice (`LICENSES/ORC-NOTICE.md`).
-- **First content:** the 5 first-release classes (Fighter, Rogue, Cleric, Sorcerer, Wizard) at levels 1–3 with full 1–20 tables stubbed; Human, Dwarf, Elf, Halfling; the 8 saints; enough spells, items and creatures to test with.
+### 4-3 Content data (spec ready: `docs/systems/content-data.md`)
+- **Decided:** JSON files; everything for levels 1–20 for the 5 first-release classes (all class feats, all reachable spells, all ancestry/general/skill feats for 4 ancestries); Claude Code writes descriptions in its own words; ~10 reskinned backgrounds; PF2e creatures renamed plus originals; full equipment and runes at every item level.
+- **Split into:** 4-3a format and loader (first) → 4-3b classes → 4-3c ancestries, heritages, backgrounds → 4-3d feats → 4-3e spells → 4-3f equipment → 4-3g saints, factions, companions, first creatures. 4-3b–g can run alongside the milestones.
 - **Depends on:** 4-2.
-- **Decide first:** ScriptableObjects vs JSON for authoring (proposal: ScriptableObjects in the editor, with IDs as the stable key).
 
 ### 4-6 Player standing framework
 - **Covers:** one system for Good/Evil and Law/Chaos scores, the hidden Mark score, faction reputation, individual reputation and companion approval. Words shown to the player ("Friendly", "Uneasy"), rival-faction reactions, and companion reactions to morality drift. Any dialogue line or quest can read or change any score the same way.
