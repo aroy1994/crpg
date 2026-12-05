@@ -1,0 +1,24 @@
+{
+  "id": "item.chain-shirt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chain Shirt",
+  "description": "A long shirt of interlinked metal rings, lighter than a full suit of chain mail. It covers only the torso, upper arms, and thighs.",
+  "traits": [
+    "trait.flexible",
+    "trait.noisy"
+  ],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 500,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "light",
+  "acBonus": 2,
+  "dexCap": 3,
+  "checkPenalty": -1,
+  "speedPenalty": 0,
+  "strength": 1,
+  "group": "chain"
+}

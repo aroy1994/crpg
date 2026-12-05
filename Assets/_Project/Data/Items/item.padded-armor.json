@@ -1,0 +1,22 @@
+{
+  "id": "item.padded-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Padded Armor",
+  "description": "A thick layer of quilted cloth, cheap but easily damaged. Heavy armor includes a padded undercoat that you can wear alone when resting or if the outer armor is ruined; the undercoat keeps the heavy armor's runes working, but it loses the comfort trait beneath heavy plate, and nobody else can wear that heavy armor without it.",
+  "traits": [
+    "trait.comfort"
+  ],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "light",
+  "acBonus": 1,
+  "dexCap": 3,
+  "checkPenalty": 0,
+  "speedPenalty": 0,
+  "group": "cloth"
+}

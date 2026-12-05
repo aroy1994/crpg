@@ -1,0 +1,21 @@
+{
+  "id": "item.hide-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hide Armor",
+  "description": "Layers of fur, tough hide, and sometimes molded boiled leather. It protects well, but its bulk slows the wearer and restricts movement.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 200,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "medium",
+  "acBonus": 3,
+  "dexCap": 2,
+  "checkPenalty": -2,
+  "speedPenalty": -5,
+  "strength": 2,
+  "group": "leather"
+}

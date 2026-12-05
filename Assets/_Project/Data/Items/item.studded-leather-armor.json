@@ -1,0 +1,21 @@
+{
+  "id": "item.studded-leather-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Studded Leather Armor",
+  "description": "Leather armor reinforced with metal studs and small plates. It stays nearly as flexible as plain leather while turning blows far better.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 300,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "light",
+  "acBonus": 2,
+  "dexCap": 3,
+  "checkPenalty": -1,
+  "speedPenalty": 0,
+  "strength": 1,
+  "group": "leather"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "item.breastplate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breastplate",
+  "description": "Several plates guarding the torso, chest, neck, and sometimes hips and shins. It gives part of the protection of plate while keeping you quicker and more flexible.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 800,
+  "bulk": "2",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "medium",
+  "acBonus": 4,
+  "dexCap": 1,
+  "checkPenalty": -2,
+  "speedPenalty": -5,
+  "strength": 3,
+  "group": "plate"
+}

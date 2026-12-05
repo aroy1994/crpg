@@ -1,0 +1,19 @@
+{
+  "id": "item.tower-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tower Shield",
+  "description": "A huge shield, usually wood reinforced with metal, able to cover nearly your whole body. To get its greater circumstance bonus you must Take Cover while the shield is raised.",
+  "traits": [],
+  "itemType": "shield",
+  "level": 0,
+  "priceCopper": 1000,
+  "bulk": "4",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "acBonus": 2,
+  "hardness": 5,
+  "hitPoints": 20,
+  "breakThreshold": 10,
+  "speedPenalty": -5
+}

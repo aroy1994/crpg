@@ -1,0 +1,23 @@
+{
+  "id": "item.full-plate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Full Plate",
+  "description": "Interlocking steel plates enclose almost the whole body. Costly and heavy, it usually needs help to put on, but gives some of the best protection armor can offer. It comes with a padded undercoat and gauntlets.",
+  "traits": [
+    "trait.bulwark"
+  ],
+  "itemType": "armor",
+  "level": 2,
+  "priceCopper": 3000,
+  "bulk": "4",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "heavy",
+  "acBonus": 6,
+  "dexCap": 0,
+  "checkPenalty": -3,
+  "speedPenalty": -10,
+  "strength": 4,
+  "group": "plate"
+}

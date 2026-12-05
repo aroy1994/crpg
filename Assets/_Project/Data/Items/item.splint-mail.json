@@ -1,0 +1,21 @@
+{
+  "id": "item.splint-mail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Splint Mail",
+  "description": "Chain mail backed by overlapping, flexible metal strips over the torso, arms, and legs. It comes with a padded undercoat and a pair of gauntlets.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 1,
+  "priceCopper": 1300,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "heavy",
+  "acBonus": 5,
+  "dexCap": 1,
+  "checkPenalty": -3,
+  "speedPenalty": -10,
+  "strength": 3,
+  "group": "composite"
+}

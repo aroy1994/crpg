@@ -1,0 +1,21 @@
+{
+  "id": "item.half-plate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Half Plate",
+  "description": "Steel plates cover most of the upper body, with lighter or sparser plating on the limbs. It offers much of full plate's protection with better mobility, and includes a padded undercoat and gauntlets.",
+  "traits": [],
+  "itemType": "armor",
+  "level": 1,
+  "priceCopper": 1800,
+  "bulk": "3",
+  "gridWidth": 2,
+  "gridHeight": 3,
+  "category": "heavy",
+  "acBonus": 5,
+  "dexCap": 1,
+  "checkPenalty": -3,
+  "speedPenalty": -10,
+  "strength": 3,
+  "group": "plate"
+}

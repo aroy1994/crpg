@@ -1,0 +1,18 @@
+{
+  "id": "item.wooden-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wooden Shield",
+  "description": "A shield whose strength comes from sturdy timber. Cheaper than a steel shield, but it breaks more readily.",
+  "traits": [],
+  "itemType": "shield",
+  "level": 0,
+  "priceCopper": 100,
+  "bulk": "1",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "acBonus": 2,
+  "hardness": 3,
+  "hitPoints": 12,
+  "breakThreshold": 6
+}

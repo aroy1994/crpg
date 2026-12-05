@@ -1,0 +1,22 @@
+{
+  "id": "item.explorers-clothing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explorer's Clothing",
+  "description": "Sturdy traveling clothes for those who go without armor. They count as unarmored for your defense proficiency, yet still limit how much Dexterity helps your AC, and they can carry armor potency runes for an item bonus to AC.",
+  "traits": [
+    "trait.comfort"
+  ],
+  "itemType": "armor",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 2,
+  "gridHeight": 2,
+  "category": "unarmored",
+  "acBonus": 0,
+  "dexCap": 5,
+  "checkPenalty": 0,
+  "speedPenalty": 0,
+  "group": "cloth"
+}
