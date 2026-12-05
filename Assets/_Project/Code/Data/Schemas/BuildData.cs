@@ -48,6 +48,23 @@ namespace Crpg.Data
 
         public List<string> Gear { get; set; } = new List<string>();
 
+        /// <summary>The cleric's saint (gives the divine skill and favored weapon).</summary>
+        public string SaintId { get; set; }
+
+        /// <summary>The skill picked for a heritage that trains one (Skilled Human).</summary>
+        public string HeritageSkill { get; set; }
+
+        /// <summary>Spells chosen at creation and level-up (a list only until spellcasting arrives).</summary>
+        public List<string> Spells { get; set; } = new List<string>();
+
+        /// <summary>Choices made at each level after 1st, in level order.</summary>
+        public List<BuildLevelUpData> LevelUps { get; set; } = new List<BuildLevelUpData>();
+
+        public BuildAppearanceData Appearance { get; set; }
+
+        /// <summary>A portrait ID ("portrait.…") or a custom image as "file:" plus its path.</summary>
+        public string Portrait { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Level < 1 || Level > 20)
@@ -66,6 +83,25 @@ namespace Crpg.Data
             }
 
             foreach (var m in Checks.Duplicates(TrainedSkills, "trainedSkills"))
+            {
+                yield return m;
+            }
+
+            if (HeritageSkill != null && !Known.IsSkill(HeritageSkill))
+            {
+                yield return $"heritageSkill: \"{HeritageSkill}\" is not a skill";
+            }
+
+            for (var i = 0; i < LevelUps.Count; i++)
+            {
+                if (LevelUps[i].Level != i + 2 || LevelUps[i].Level > Level)
+                {
+                    yield return $"levelUps must run 2, 3, 4… up to the build's level (entry {i + 1} is level {LevelUps[i].Level})";
+                    break;
+                }
+            }
+
+            foreach (var m in LevelUps.SelectMany(l => Checks.Each(l.SkillIncreases, Known.IsSkill, s => $"levelUps: \"{s}\" is not a skill")))
             {
                 yield return m;
             }
@@ -92,9 +128,19 @@ namespace Crpg.Data
                 yield return new ContentReference("companionId", CompanionId, typeof(CompanionData));
             }
 
-            foreach (var id in Feats)
+            foreach (var id in Feats.Concat(LevelUps.SelectMany(l => l.Feats)))
             {
                 yield return new ContentReference("feats", id, typeof(FeatData));
+            }
+
+            if (SaintId != null)
+            {
+                yield return new ContentReference("saintId", SaintId, typeof(SaintData));
+            }
+
+            foreach (var id in Spells)
+            {
+                yield return new ContentReference("spells", id, typeof(SpellData));
             }
 
             foreach (var id in Weapons)
@@ -117,6 +163,39 @@ namespace Crpg.Data
                 yield return new ContentReference("gear", id, typeof(ItemData));
             }
         }
+    }
+
+    /// <summary>What the player chose when reaching one level.</summary>
+    public sealed class BuildLevelUpData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public int Level { get; set; }
+
+        /// <summary>Feats for the level's feat slots, in the class data's slot order.</summary>
+        public List<string> Feats { get; set; } = new List<string>();
+
+        public List<string> SkillIncreases { get; set; } = new List<string>();
+
+        /// <summary>Attribute boosts (levels 5, 10, 15, 20: four different attributes).</summary>
+        public List<CoreAttribute> AttributeBoosts { get; set; } = new List<CoreAttribute>();
+    }
+
+    /// <summary>Appearance preset IDs and colors (hex "#rrggbb"); real models replace the placeholder later.</summary>
+    public sealed class BuildAppearanceData
+    {
+        public string Body { get; set; }
+
+        public string Head { get; set; }
+
+        public string Hair { get; set; }
+
+        public string SkinColor { get; set; }
+
+        public string HairColor { get; set; }
+
+        public string EyeColor { get; set; }
+
+        public string ClothingColor { get; set; }
     }
 
     /// <summary>The attribute boosts chosen at creation (all at once, as the rules do it).</summary>

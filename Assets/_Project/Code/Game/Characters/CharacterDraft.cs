@@ -1,0 +1,695 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Rules.Statistics;
+
+namespace Crpg.Game.Characters
+{
+    public enum CreationStep
+    {
+        Ancestry,
+        Heritage,
+        Background,
+        Class,
+        Boosts,
+        Skills,
+        Feats,
+        Spells,
+        Appearance,
+        Portrait,
+        Name,
+        Review,
+    }
+
+    /// <summary>One feat slot at creation: its type and where it comes from.</summary>
+    public sealed class FeatSlot
+    {
+        public FeatSlot(string type, string source)
+        {
+            Type = type;
+            Source = source;
+        }
+
+        public string Type { get; }
+
+        public string Source { get; }
+    }
+
+    /// <summary>
+    /// A level-1 character being built step by step (CG-1). Holds every choice, says what's wrong with each step
+    /// (Player Core rules: boosts, skills, feats), previews the character live, and turns into a <see cref="BuildData"/>
+    /// that <see cref="CharacterFactory"/> builds like any other.
+    /// </summary>
+    public sealed class CharacterDraft
+    {
+        /// <summary>No attribute modifier may start above this (Player Core, step 6).</summary>
+        public const int MaxStartingModifier = 4;
+
+        private readonly ContentRegistry _registry;
+
+        public CharacterDraft(ContentRegistry registry)
+        {
+            _registry = registry ?? throw new ArgumentNullException(nameof(registry));
+        }
+
+        public string AncestryId { get; private set; }
+
+        public string HeritageId { get; set; }
+
+        public string BackgroundId { get; private set; }
+
+        public string ClassId { get; private set; }
+
+        /// <summary>Subclass picked for each of the class's choices, by choice key (racket, doctrine, bloodline…).</summary>
+        public Dictionary<string, string> Subclasses { get; } = new Dictionary<string, string>();
+
+        public string SaintId { get; set; }
+
+        public List<CoreAttribute> AncestryFreeBoosts { get; } = new List<CoreAttribute>();
+
+        public bool AncestryTwoFree { get; set; }
+
+        public CoreAttribute? BackgroundBoost { get; set; }
+
+        public CoreAttribute? BackgroundFreeBoost { get; set; }
+
+        public CoreAttribute? KeyAttribute { get; set; }
+
+        public List<CoreAttribute> FreeBoosts { get; } = new List<CoreAttribute>();
+
+        /// <summary>The pick for a class "trained in one of" list (Fighter: Acrobatics or Athletics).</summary>
+        public string ClassOneOfSkill { get; set; }
+
+        public string BackgroundOneOfSkill { get; set; }
+
+        public string HeritageSkill { get; set; }
+
+        /// <summary>Freely chosen skills (class extras, Intelligence, replacements for doubled training).</summary>
+        public List<string> FreeSkills { get; } = new List<string>();
+
+        /// <summary>The feat chosen for each slot in <see cref="FeatSlots"/>, by index (null = not chosen).</summary>
+        public List<string> Feats { get; } = new List<string>();
+
+        public List<string> Spells { get; } = new List<string>();
+
+        public BuildAppearanceData Appearance { get; } = new BuildAppearanceData
+        {
+            Body = CreationCatalog.Bodies[1].Id,
+            Head = CreationCatalog.Heads[0].Id,
+            Hair = CreationCatalog.Hair[1].Id,
+            SkinColor = CreationCatalog.SkinColors[1],
+            HairColor = CreationCatalog.HairColors[1],
+            EyeColor = CreationCatalog.EyeColors[0],
+            ClothingColor = CreationCatalog.ClothingColors[0],
+        };
+
+        public string Portrait { get; set; } = CreationCatalog.Portraits[0].Id;
+
+        public string Name { get; set; } = "";
+
+        public AncestryData Ancestry => AncestryId != null ? _registry.Get<AncestryData>(AncestryId) : null;
+
+        public HeritageData Heritage => HeritageId != null ? _registry.Get<HeritageData>(HeritageId) : null;
+
+        public BackgroundData Background => BackgroundId != null ? _registry.Get<BackgroundData>(BackgroundId) : null;
+
+        public ClassData Class => ClassId != null ? _registry.Get<ClassData>(ClassId) : null;
+
+        public IEnumerable<SubclassData> SubclassData => Subclasses.Values.Where(v => v != null).Select(_registry.Get<SubclassData>);
+
+        public SaintData Saint => SaintId != null ? _registry.Get<SaintData>(SaintId) : null;
+
+        public bool IsCleric => Class?.Id == "class.cleric";
+
+        // ---------- choices that reset what depends on them ----------
+
+        public void SetAncestry(string id)
+        {
+            if (id == AncestryId)
+            {
+                return;
+            }
+
+            AncestryId = id;
+            HeritageId = null;
+            HeritageSkill = null;
+            AncestryFreeBoosts.Clear();
+            Feats.Clear();
+        }
+
+        public void SetBackground(string id)
+        {
+            if (id == BackgroundId)
+            {
+                return;
+            }
+
+            BackgroundId = id;
+            BackgroundBoost = null;
+            BackgroundFreeBoost = null;
+            BackgroundOneOfSkill = null;
+        }
+
+        public void SetClass(string id)
+        {
+            if (id == ClassId)
+            {
+                return;
+            }
+
+            ClassId = id;
+            Subclasses.Clear();
+            SaintId = null;
+            KeyAttribute = null;
+            ClassOneOfSkill = null;
+            Feats.Clear();
+            Spells.Clear();
+        }
+
+        // ---------- options ----------
+
+        public IEnumerable<AncestryData> AncestryOptions => _registry.OfType<AncestryData>().Where(a => GameRelease.IsSelectable(a.PlayerSelectableFrom)).OrderBy(a => a.Name);
+
+        public IEnumerable<HeritageData> HeritageOptions => _registry.OfType<HeritageData>()
+            .Where(h => h.IsPlayerSelectable && (h.AncestryId == null || h.AncestryId == AncestryId)).OrderBy(h => h.Name);
+
+        public IEnumerable<BackgroundData> BackgroundOptions => _registry.OfType<BackgroundData>().OrderBy(b => b.Name);
+
+        public IEnumerable<ClassData> ClassOptions => _registry.OfType<ClassData>().Where(c => GameRelease.IsSelectable(c.PlayerSelectableFrom)).OrderBy(c => c.Name);
+
+        public IEnumerable<SubclassChoiceData> SubclassChoices => Class?.SubclassChoices.Where(c => c.Level <= 1) ?? Enumerable.Empty<SubclassChoiceData>();
+
+        public IEnumerable<SubclassData> SubclassOptions(string choiceKey) => _registry.OfType<SubclassData>().Where(s => s.ClassId == ClassId && s.Choice == choiceKey).OrderBy(s => s.Name);
+
+        public IEnumerable<SaintData> SaintOptions => _registry.OfType<SaintData>().OrderBy(s => s.Name);
+
+        public IEnumerable<CoreAttribute> KeyAttributeOptions => Class != null ? CharacterFactory.KeyAttributeOptions(Class, SubclassData) : Enumerable.Empty<CoreAttribute>();
+
+        /// <summary>The ancestry's fixed boosts (none when taking two free boosts).</summary>
+        public IEnumerable<CoreAttribute> AncestryFixedBoosts => Ancestry == null || AncestryTwoFree
+            ? Enumerable.Empty<CoreAttribute>()
+            : Ancestry.AttributeBoosts.Where(b => b != AncestryData.FreeBoost).Select(ParseAttribute);
+
+        public IEnumerable<CoreAttribute> AncestryFlaws => Ancestry == null || AncestryTwoFree
+            ? Enumerable.Empty<CoreAttribute>()
+            : Ancestry.AttributeFlaws.Select(ParseAttribute);
+
+        public int AncestryFreeBoostCount => Ancestry == null ? 0 : AncestryTwoFree ? 2 : Ancestry.AttributeBoosts.Count(b => b == AncestryData.FreeBoost);
+
+        public const int FreeBoostCount = 4;
+
+        // ---------- attributes ----------
+
+        /// <summary>Attribute modifiers from the choices made so far (unfinished choices simply don't count yet).</summary>
+        public AttributeSet Attributes()
+        {
+            var attributes = AttributeSet.Zero();
+            foreach (var boost in AncestryFixedBoosts.Concat(AncestryFreeBoosts.Take(AncestryFreeBoostCount)))
+            {
+                attributes.Boost(boost);
+            }
+
+            foreach (var flaw in AncestryFlaws)
+            {
+                attributes.Flaw(flaw);
+            }
+
+            if (BackgroundBoost.HasValue)
+            {
+                attributes.Boost(BackgroundBoost.Value);
+            }
+
+            if (BackgroundFreeBoost.HasValue)
+            {
+                attributes.Boost(BackgroundFreeBoost.Value);
+            }
+
+            if (KeyAttribute.HasValue)
+            {
+                attributes.Boost(KeyAttribute.Value);
+            }
+
+            foreach (var boost in FreeBoosts.Take(FreeBoostCount))
+            {
+                attributes.Boost(boost);
+            }
+
+            return attributes;
+        }
+
+        // ---------- skills ----------
+
+        /// <summary>Skills the character gets without choosing (class, background, Lore, subclass, saint), with repeats.</summary>
+        private List<string> AutomaticSkills()
+        {
+            var list = new List<string>();
+            if (Class != null)
+            {
+                list.AddRange(Class.SkillTraining.Trained);
+            }
+
+            if (Background != null)
+            {
+                list.AddRange(Background.TrainedSkills);
+                if (Background.LoreTopic != null)
+                {
+                    list.Add(StandardStatistics.Lore(Background.LoreTopic).Id);
+                }
+            }
+
+            list.AddRange(SubclassData.SelectMany(s => s.TrainedSkills));
+            if (IsCleric && Saint?.DivineSkill != null)
+            {
+                list.Add(Saint.DivineSkill);
+            }
+
+            foreach (var pick in new[] { ClassOneOfSkill, BackgroundOneOfSkill, HeritageSkill })
+            {
+                if (pick != null)
+                {
+                    list.Add(pick);
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// Free skill picks: the class's extra skills plus the Intelligence modifier, plus one for each time two
+        /// sources would train the same skill (Player Core: you pick another skill instead).
+        /// </summary>
+        public int FreeSkillCount
+        {
+            get
+            {
+                if (Class == null)
+                {
+                    return 0;
+                }
+
+                var training = Class.SkillTraining;
+                var intelligence = training.AddIntelligence ? Math.Max(0, Attributes()[CoreAttribute.Intelligence]) : 0;
+                var automatic = AutomaticSkills();
+                return training.AdditionalSkills + intelligence + (automatic.Count - automatic.Distinct().Count());
+            }
+        }
+
+        public IEnumerable<string> TrainedSkills => AutomaticSkills().Concat(FreeSkills).Distinct();
+
+        /// <summary>Skills that can still be picked freely: every skill and known Lore not already trained another way.</summary>
+        public IEnumerable<string> FreeSkillOptions
+        {
+            get
+            {
+                var automatic = new HashSet<string>(AutomaticSkills());
+                var lores = _registry.OfType<BackgroundData>().Where(b => b.LoreTopic != null).Select(b => StandardStatistics.Lore(b.LoreTopic).Id);
+                return StandardStatistics.Skills.Select(s => s.Id).Concat(lores).Distinct().Where(s => !automatic.Contains(s)).OrderBy(s => s);
+            }
+        }
+
+        // ---------- feats ----------
+
+        /// <summary>Level-1 feat slots: the class's, plus any the heritage grants. The background's skill feat is automatic.</summary>
+        public IReadOnlyList<FeatSlot> FeatSlots
+        {
+            get
+            {
+                var slots = new List<FeatSlot>();
+                var first = Class?.Levels.FirstOrDefault(l => l.Level == 1);
+                if (first != null)
+                {
+                    slots.AddRange(first.FeatSlots.Select(s => new FeatSlot(s, Class.Name)));
+                }
+
+                if (Heritage != null)
+                {
+                    slots.AddRange(Heritage.GrantedFeatSlots.Select(s => new FeatSlot(s, Heritage.Name)));
+                }
+
+                return slots;
+            }
+        }
+
+        public string FeatAt(int slot) => slot < Feats.Count ? Feats[slot] : null;
+
+        public void SetFeat(int slot, string featId)
+        {
+            while (Feats.Count <= slot)
+            {
+                Feats.Add(null);
+            }
+
+            Feats[slot] = featId;
+        }
+
+        /// <summary>Feats that fit a slot and whose prerequisites the character meets with their other choices.</summary>
+        public IEnumerable<FeatData> FeatOptions(int slot)
+        {
+            var slots = FeatSlots;
+            var context = Context(exceptSlot: slot);
+            if (slot >= slots.Count || context == null)
+            {
+                return Enumerable.Empty<FeatData>();
+            }
+
+            return FeatRules.Options(_registry, slots[slot].Type, context);
+        }
+
+        /// <summary>Feats the character has without picking them (background skill feat, class-granted feats).</summary>
+        public IEnumerable<string> AutomaticFeats
+        {
+            get
+            {
+                if (Background?.SkillFeat != null)
+                {
+                    yield return Background.SkillFeat;
+                }
+
+                var granted = (Class?.Levels ?? new List<ClassLevelData>()).Concat(SubclassData.SelectMany(s => s.Levels)).Where(l => l.Level <= 1).SelectMany(l => l.GrantedFeats);
+                foreach (var id in granted)
+                {
+                    yield return id;
+                }
+            }
+        }
+
+        private FeatContext Context(int exceptSlot)
+        {
+            var preview = Preview(includeFeats: false);
+            if (preview == null)
+            {
+                return null;
+            }
+
+            var chosen = Feats.Where((f, i) => f != null && i != exceptSlot);
+            var traits = (Ancestry?.Traits ?? new List<string>()).Concat(Heritage?.Traits ?? new List<string>());
+            return new FeatContext(preview.Character, AutomaticFeats.Concat(chosen), HeritageId, Subclasses.Values, traits, FeatRules.ClassTraitFor(ClassId));
+        }
+
+        // ---------- spells ----------
+
+        /// <summary>The spell tradition (class's, or the subclass's for sorcerers), or null for non-casters.</summary>
+        public string Tradition => Class?.Spellcasting == null ? null : Class.Spellcasting.Tradition ?? SubclassData.Select(s => s.Tradition).FirstOrDefault(t => t != null);
+
+        /// <summary>Spontaneous casters pick a repertoire at creation; prepared casters choose spells each day instead.</summary>
+        public bool ChoosesSpells => Class?.Spellcasting?.Type == CastingType.Spontaneous;
+
+        public IEnumerable<SpellData> SpellOptions(bool cantrips) => Tradition == null
+            ? Enumerable.Empty<SpellData>()
+            : _registry.OfType<SpellData>().Where(s => !s.IsFocus && s.Traditions.Contains(Tradition) && (cantrips ? s.IsCantrip : s.Rank == 1)).OrderBy(s => s.Name);
+
+        /// <summary>How many spells to pick (the repertoire), capped by what the spell data has so far.</summary>
+        public int SpellsToChoose(bool cantrips)
+        {
+            var row = Class?.Spellcasting?.Repertoire.FirstOrDefault(r => r.Level == 1);
+            if (!ChoosesSpells || row == null)
+            {
+                return 0;
+            }
+
+            var wanted = cantrips ? row.Cantrips : row.Ranks.FirstOrDefault();
+            return Math.Min(wanted, SpellOptions(cantrips).Count());
+        }
+
+        // ---------- validation ----------
+
+        public IEnumerable<CreationStep> Steps => Enum.GetValues(typeof(CreationStep)).Cast<CreationStep>();
+
+        public bool IsValid(CreationStep step) => !Problems(step).Any();
+
+        /// <summary>Everything wrong with a step's choices, in words (empty when the step is done).</summary>
+        public IEnumerable<string> Problems(CreationStep step)
+        {
+            switch (step)
+            {
+                case CreationStep.Ancestry:
+                    return AncestryId == null ? new[] { "Choose an ancestry." } : Array.Empty<string>();
+                case CreationStep.Heritage:
+                    return HeritageProblems();
+                case CreationStep.Background:
+                    return BackgroundId == null ? new[] { "Choose a background." } : Array.Empty<string>();
+                case CreationStep.Class:
+                    return ClassProblems();
+                case CreationStep.Boosts:
+                    return BoostProblems();
+                case CreationStep.Skills:
+                    return SkillProblems();
+                case CreationStep.Feats:
+                    return FeatProblems();
+                case CreationStep.Spells:
+                    return SpellProblems();
+                case CreationStep.Appearance:
+                    return Appearance.Body == null || Appearance.Head == null ? new[] { "Choose a body and a head." } : Array.Empty<string>();
+                case CreationStep.Portrait:
+                    return string.IsNullOrEmpty(Portrait) ? new[] { "Choose a portrait." } : Array.Empty<string>();
+                case CreationStep.Name:
+                    return string.IsNullOrWhiteSpace(Name) ? new[] { "Enter a name." } : Array.Empty<string>();
+                case CreationStep.Review:
+                    return Steps.Where(s => s != CreationStep.Review).SelectMany(Problems).ToList();
+                default:
+                    return Array.Empty<string>();
+            }
+        }
+
+        private IEnumerable<string> HeritageProblems()
+        {
+            if (HeritageId == null || !HeritageOptions.Any(h => h.Id == HeritageId))
+            {
+                yield return "Choose a heritage.";
+                yield break;
+            }
+
+            if (Heritage.TrainsChosenSkill && HeritageSkill == null)
+            {
+                yield return $"{Heritage.Name}: choose the skill it trains.";
+            }
+        }
+
+        private IEnumerable<string> ClassProblems()
+        {
+            if (Class == null)
+            {
+                yield return "Choose a class.";
+                yield break;
+            }
+
+            foreach (var choice in SubclassChoices)
+            {
+                if (!Subclasses.TryGetValue(choice.Key, out var id) || id == null)
+                {
+                    yield return $"Choose a {choice.Name.ToLowerInvariant()}.";
+                }
+            }
+
+            if (IsCleric && SaintId == null)
+            {
+                yield return "Choose a saint.";
+            }
+        }
+
+        private IEnumerable<string> BoostProblems()
+        {
+            if (Ancestry == null || Background == null || Class == null)
+            {
+                yield return "Choose an ancestry, background and class first.";
+                yield break;
+            }
+
+            var ancestryBoosts = AncestryFixedBoosts.Concat(AncestryFreeBoosts).ToList();
+            if (AncestryFreeBoosts.Count != AncestryFreeBoostCount)
+            {
+                yield return $"Assign {AncestryFreeBoostCount} free ancestry boost(s).";
+            }
+            else if (ancestryBoosts.Distinct().Count() != ancestryBoosts.Count)
+            {
+                yield return "Ancestry boosts must go to different attributes.";
+            }
+
+            if (!BackgroundBoost.HasValue || !Background.AttributeBoostOptions.Contains(BackgroundBoost.Value))
+            {
+                yield return $"Choose the background boost ({string.Join(" or ", Background.AttributeBoostOptions)}).";
+            }
+
+            if (Background.FreeAttributeBoost && !BackgroundFreeBoost.HasValue)
+            {
+                yield return "Choose the background's free boost.";
+            }
+            else if (BackgroundFreeBoost.HasValue && BackgroundFreeBoost == BackgroundBoost)
+            {
+                yield return "The background's two boosts must go to different attributes.";
+            }
+
+            if (!KeyAttribute.HasValue || !KeyAttributeOptions.Contains(KeyAttribute.Value))
+            {
+                yield return "Choose the class's key attribute.";
+            }
+
+            if (FreeBoosts.Count != FreeBoostCount || FreeBoosts.Distinct().Count() != FreeBoostCount)
+            {
+                yield return "Assign four free boosts to four different attributes.";
+            }
+
+            var attributes = Attributes();
+            foreach (CoreAttribute attribute in Enum.GetValues(typeof(CoreAttribute)))
+            {
+                if (attributes[attribute] > MaxStartingModifier)
+                {
+                    yield return $"{AttributeSet.Name(attribute)} would be +{attributes[attribute]}; no attribute can start above +{MaxStartingModifier}.";
+                }
+            }
+        }
+
+        private IEnumerable<string> SkillProblems()
+        {
+            if (Class == null)
+            {
+                yield return "Choose a class first.";
+                yield break;
+            }
+
+            if (Class.SkillTraining.TrainedOneOf.Count > 0 && !Class.SkillTraining.TrainedOneOf.Contains(ClassOneOfSkill))
+            {
+                yield return $"Choose {string.Join(" or ", Class.SkillTraining.TrainedOneOf)} for your class.";
+            }
+
+            if (Background != null && Background.TrainedOneOf.Count > 0 && !Background.TrainedOneOf.Contains(BackgroundOneOfSkill))
+            {
+                yield return $"Choose {string.Join(" or ", Background.TrainedOneOf)} for your background.";
+            }
+
+            var options = new HashSet<string>(FreeSkillOptions);
+            if (FreeSkills.Any(s => !options.Contains(s)) || FreeSkills.Distinct().Count() != FreeSkills.Count)
+            {
+                yield return "Each free skill must be a different skill you aren't already trained in.";
+            }
+
+            var count = FreeSkillCount;
+            if (FreeSkills.Count != count)
+            {
+                yield return $"Choose {count} skill(s) ({FreeSkills.Count} chosen).";
+            }
+        }
+
+        private IEnumerable<string> FeatProblems()
+        {
+            var slots = FeatSlots;
+            if (Class == null || Ancestry == null)
+            {
+                yield return "Choose an ancestry and class first.";
+                yield break;
+            }
+
+            var automatic = new HashSet<string>(AutomaticFeats);
+            for (var i = 0; i < slots.Count; i++)
+            {
+                var id = FeatAt(i);
+                if (id == null)
+                {
+                    yield return $"Choose a {slots[i].Type} feat.";
+                    continue;
+                }
+
+                var feat = _registry.Get<FeatData>(id);
+                var context = Context(exceptSlot: i);
+                if (context == null)
+                {
+                    continue;
+                }
+
+                if (!FeatRules.FitsSlot(feat, slots[i].Type, context))
+                {
+                    yield return $"{feat.Name} doesn't fit a {slots[i].Type} feat slot.";
+                }
+
+                foreach (var unmet in FeatRules.UnmetPrerequisites(feat, context))
+                {
+                    yield return $"{feat.Name} needs {unmet}.";
+                }
+
+                if (!feat.Repeatable && (automatic.Contains(id) || Feats.Where((f, j) => j != i).Contains(id)))
+                {
+                    yield return $"{feat.Name} is already taken.";
+                }
+            }
+        }
+
+        private IEnumerable<string> SpellProblems()
+        {
+            foreach (var cantrips in new[] { true, false })
+            {
+                var options = new HashSet<string>(SpellOptions(cantrips).Select(s => s.Id));
+                var chosen = Spells.Count(options.Contains);
+                var wanted = SpellsToChoose(cantrips);
+                if (chosen != wanted)
+                {
+                    yield return $"Choose {wanted} {(cantrips ? "cantrip(s)" : "1st-rank spell(s)")} ({chosen} chosen).";
+                }
+            }
+
+            if (Spells.Distinct().Count() != Spells.Count)
+            {
+                yield return "Each spell can be chosen once.";
+            }
+        }
+
+        // ---------- results ----------
+
+        /// <summary>
+        /// The character as chosen so far, or null until ancestry, heritage, background, class and its subclass picks
+        /// are made. Unassigned boosts just don't count yet.
+        /// </summary>
+        public BuiltCharacter Preview(bool includeFeats = true)
+        {
+            if (Ancestry == null || HeritageId == null || Background == null || Class == null || SubclassChoices.Any(c => !Subclasses.ContainsKey(c.Key)))
+            {
+                return null;
+            }
+
+            var build = ToBuild("build.preview", includeFeats);
+            build.Boosts.Key = KeyAttribute ?? KeyAttributeOptions.First();
+            return CharacterFactory.Create(build, _registry, Attributes());
+        }
+
+        /// <summary>The finished choices as build data (give it a new ID; the player's character uses "build.player").</summary>
+        public BuildData ToBuild(string id, bool includeFeats = true)
+        {
+            var subclassIds = SubclassChoices.Select(c => Subclasses.TryGetValue(c.Key, out var s) ? s : null).Where(s => s != null).ToList();
+            return new BuildData
+            {
+                Id = id,
+                SchemaVersion = 1,
+                Pack = "player",
+                Name = string.IsNullOrWhiteSpace(Name) ? "Unnamed" : Name.Trim(),
+                Description = "",
+                AncestryId = AncestryId,
+                HeritageId = HeritageId,
+                BackgroundId = BackgroundId,
+                ClassId = ClassId,
+                SubclassIds = subclassIds,
+                SaintId = IsCleric ? SaintId : null,
+                HeritageSkill = Heritage != null && Heritage.TrainsChosenSkill ? HeritageSkill : null,
+                Boosts = new BuildBoostsData
+                {
+                    Ancestry = AncestryFreeBoosts.ToList(),
+                    AncestryTwoFree = AncestryTwoFree,
+                    Background = BackgroundBoost ?? CoreAttribute.Strength,
+                    BackgroundFree = BackgroundFreeBoost,
+                    Key = KeyAttribute ?? CoreAttribute.Strength,
+                    Free = FreeBoosts.ToList(),
+                },
+                TrainedSkills = new[] { ClassOneOfSkill, BackgroundOneOfSkill }.Where(s => s != null).Concat(FreeSkills).Distinct().ToList(),
+                Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
+                Spells = Spells.ToList(),
+                Appearance = Appearance,
+                Portrait = Portrait,
+            };
+        }
+
+        private static CoreAttribute ParseAttribute(string name)
+        {
+            Known.TryParseAttribute(name, out var attribute);
+            return attribute;
+        }
+    }
+}

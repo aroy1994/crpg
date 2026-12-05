@@ -46,10 +46,67 @@ namespace Crpg.Data
     /// </summary>
     public static class CharacterFactory
     {
+        /// <summary>Key attribute options: the class's, plus any a subclass adds.</summary>
+        public static IEnumerable<CoreAttribute> KeyAttributeOptions(ClassData classData, IEnumerable<SubclassData> subclasses)
+        {
+            return classData.KeyAttributeOptions.Concat(subclasses.Where(s => s.KeyAttributeOption.HasValue).Select(s => s.KeyAttributeOption.Value)).Distinct();
+        }
+
+        private static AttributeSet Boosted(BuildData build, AncestryData ancestry, BackgroundData background, ClassData classData, SubclassData[] subclasses)
+        {
+            var attributes = AttributeSet.Zero();
+            ancestry.ApplyBoosts(attributes, build.Boosts.Ancestry, build.Boosts.AncestryTwoFree);
+            background.ApplyBoosts(attributes, build.Boosts.Background, build.Boosts.BackgroundFree);
+            if (!KeyAttributeOptions(classData, subclasses).Contains(build.Boosts.Key))
+            {
+                throw new ArgumentException($"{build.Id}: {build.Boosts.Key} isn't a key attribute option for {classData.Name}.");
+            }
+
+            attributes.Boost(build.Boosts.Key);
+            foreach (var free in build.Boosts.Free)
+            {
+                attributes.Boost(free);
+            }
+
+            return attributes;
+        }
+
+        /// <summary>
+        /// Skills a new character is trained in from their choices and sources: class, background (and its Lore),
+        /// subclass, the cleric's saint, the heritage pick and the player's own picks.
+        /// </summary>
+        public static IEnumerable<string> StartingSkills(BuildData build, ClassData classData, BackgroundData background, IEnumerable<SubclassData> subclasses, SaintData saint)
+        {
+            var skills = classData.SkillTraining.Trained
+                .Concat(background.TrainedSkills)
+                .Concat(subclasses.SelectMany(s => s.TrainedSkills))
+                .Concat(build.TrainedSkills);
+            if (background.LoreTopic != null)
+            {
+                skills = skills.Append(StandardStatistics.Lore(background.LoreTopic).Id);
+            }
+
+            if (saint?.DivineSkill != null)
+            {
+                skills = skills.Append(saint.DivineSkill);
+            }
+
+            if (build.HeritageSkill != null)
+            {
+                skills = skills.Append(build.HeritageSkill);
+            }
+
+            return skills.Distinct();
+        }
+
         /// <summary>The Speed penalty from armor drops by this much when the wearer meets its Strength value.</summary>
         public const int StrengthSpeedPenaltyReduction = 5;
 
-        public static BuiltCharacter Create(BuildData build, ContentRegistry registry)
+        /// <param name="attributesOverride">
+        /// For previews during creation: attributes worked out from the choices made so far, used instead of applying
+        /// the build's (possibly unfinished) boosts.
+        /// </param>
+        public static BuiltCharacter Create(BuildData build, ContentRegistry registry, AttributeSet attributesOverride = null)
         {
             if (build == null)
             {
@@ -61,40 +118,39 @@ namespace Crpg.Data
             var classData = registry.Get<ClassData>(build.ClassId);
             var subclasses = build.SubclassIds.Select(registry.Get<SubclassData>).ToArray();
 
-            var attributes = AttributeSet.Zero();
-            ancestry.ApplyBoosts(attributes, build.Boosts.Ancestry, build.Boosts.AncestryTwoFree);
-            background.ApplyBoosts(attributes, build.Boosts.Background, build.Boosts.BackgroundFree);
-            var keyOptions = classData.KeyAttributeOptions.Concat(subclasses.Where(s => s.KeyAttributeOption.HasValue).Select(s => s.KeyAttributeOption.Value));
-            if (!keyOptions.Contains(build.Boosts.Key))
-            {
-                throw new ArgumentException($"{build.Id}: {build.Boosts.Key} isn't a key attribute option for {classData.Name}.");
-            }
-
-            attributes.Boost(build.Boosts.Key);
-            foreach (var free in build.Boosts.Free)
-            {
-                attributes.Boost(free);
-            }
+            var attributes = attributesOverride ?? Boosted(build, ancestry, background, classData, subclasses);
 
             var character = new Character(build.Name, 1, attributes, ancestry.HitPoints, classData.HitPoints, build.Boosts.Key);
             character.SetProgression(classData.ToProgression(subclasses));
+
+            var saint = build.SaintId != null ? registry.Get<SaintData>(build.SaintId) : null;
+            foreach (var skill in StartingSkills(build, classData, background, subclasses, saint))
+            {
+                character.Proficiencies.RaiseTo(skill, ProficiencyRank.Trained);
+            }
+
+            var heritage = registry.Get<HeritageData>(build.HeritageId);
+            var levelUps = build.LevelUps.ToDictionary(l => l.Level);
             while (character.Level < build.Level)
             {
                 character.GainLevel();
-            }
+                if (levelUps.TryGetValue(character.Level, out var choices))
+                {
+                    if (choices.AttributeBoosts.Count > 0)
+                    {
+                        character.ApplyAttributeBoosts(choices.AttributeBoosts.ToArray());
+                    }
 
-            var skills = classData.SkillTraining.Trained
-                .Concat(background.TrainedSkills)
-                .Concat(subclasses.SelectMany(s => s.TrainedSkills))
-                .Concat(build.TrainedSkills);
-            if (background.LoreTopic != null)
-            {
-                skills = skills.Append(StandardStatistics.Lore(background.LoreTopic).Id);
-            }
+                    foreach (var skill in choices.SkillIncreases)
+                    {
+                        character.IncreaseSkill(skill);
+                    }
+                }
 
-            foreach (var skill in skills.Distinct())
-            {
-                character.Proficiencies.RaiseTo(skill, ProficiencyRank.Trained);
+                if (build.HeritageSkill != null && heritage.ChosenSkillExpertLevel == character.Level)
+                {
+                    character.Proficiencies.RaiseTo(build.HeritageSkill, ProficiencyRank.Expert);
+                }
             }
 
             var armor = build.Armor != null ? registry.Get<ArmorData>(build.Armor) : null;
@@ -118,7 +174,7 @@ namespace Crpg.Data
                 .Where(l => l.Level <= build.Level)
                 .SelectMany(l => l.GrantedFeats);
 
-            var feats = build.Feats.Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).Distinct().ToList();
+            var feats = build.Feats.Concat(build.LevelUps.SelectMany(l => l.Feats)).Concat(granted).Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()).Distinct().ToList();
 
             // Granted feats can name class features that aren't feat content; only real feats carry effects.
             foreach (var featId in feats)

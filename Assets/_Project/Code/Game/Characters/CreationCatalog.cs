@@ -1,0 +1,78 @@
+using System.Collections.Generic;
+
+namespace Crpg.Game.Characters
+{
+    /// <summary>A labeled option with a permanent ID (saved in builds, so real art can replace it later).</summary>
+    public sealed class PresetOption
+    {
+        public PresetOption(string id, string label)
+        {
+            Id = id;
+            Label = label;
+        }
+
+        public string Id { get; }
+
+        public string Label { get; }
+    }
+
+    /// <summary>
+    /// Appearance presets and placeholder portraits for character creation (CG-2, CG-3). These are IDs and labels
+    /// only; the placeholder capsule and generated portraits stand in until the art pass.
+    /// </summary>
+    public static class CreationCatalog
+    {
+        public const string CustomPortraitPrefix = "file:";
+
+        public static readonly IReadOnlyList<PresetOption> Bodies = new[]
+        {
+            new PresetOption("body.slender", "Slender"),
+            new PresetOption("body.average", "Average"),
+            new PresetOption("body.broad", "Broad"),
+        };
+
+        public static readonly IReadOnlyList<PresetOption> Heads = new[]
+        {
+            new PresetOption("head.1", "Angular"),
+            new PresetOption("head.2", "Round"),
+            new PresetOption("head.3", "Long"),
+            new PresetOption("head.4", "Square"),
+            new PresetOption("head.5", "Weathered"),
+            new PresetOption("head.6", "Youthful"),
+        };
+
+        public static readonly IReadOnlyList<PresetOption> Hair = new[]
+        {
+            new PresetOption("hair.none", "None"),
+            new PresetOption("hair.short", "Short"),
+            new PresetOption("hair.long", "Long"),
+            new PresetOption("hair.braided", "Braided"),
+            new PresetOption("hair.tied", "Tied back"),
+            new PresetOption("hair.wild", "Wild"),
+        };
+
+        public static readonly IReadOnlyList<string> SkinColors = new[] { "#f1d1b5", "#d9a77c", "#b07850", "#8a5a3b", "#5e3b28", "#3d2618" };
+
+        public static readonly IReadOnlyList<string> HairColors = new[] { "#1c1a18", "#4a3020", "#8a5a2b", "#c9a15a", "#a83a1e", "#d8d4cc" };
+
+        public static readonly IReadOnlyList<string> EyeColors = new[] { "#3b2a1a", "#5a7a3a", "#3a5a8a", "#6a6a6a", "#a07a2a" };
+
+        public static readonly IReadOnlyList<string> ClothingColors = new[] { "#4a5a6a", "#6a3a2a", "#3a5a3a", "#5a4a6a", "#8a7a5a", "#2a2a2a" };
+
+        public static readonly IReadOnlyList<PresetOption> Portraits = BuildPortraits();
+
+        public static bool IsCustomPortrait(string portrait) => portrait != null && portrait.StartsWith(CustomPortraitPrefix, System.StringComparison.Ordinal);
+
+        private static IReadOnlyList<PresetOption> BuildPortraits()
+        {
+            var labels = new[] { "Ember", "Moss", "Slate", "Rust", "Dusk", "Frost", "Amber", "Ash" };
+            var list = new List<PresetOption>();
+            for (var i = 0; i < labels.Length; i++)
+            {
+                list.Add(new PresetOption($"portrait.placeholder-{i + 1}", labels[i]));
+            }
+
+            return list;
+        }
+    }
+}

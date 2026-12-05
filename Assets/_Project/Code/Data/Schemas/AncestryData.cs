@@ -156,6 +156,12 @@ namespace Crpg.Data
 
         public List<string> GrantedFeatSlots { get; set; } = new List<string>();
 
+        /// <summary>The heritage trains one skill the player picks (Skilled Human).</summary>
+        public bool TrainsChosenSkill { get; set; }
+
+        /// <summary>Level at which the chosen skill becomes expert, if it does (Skilled Human: 5).</summary>
+        public int? ChosenSkillExpertLevel { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Vision != null && !Known.Visions.Contains(Vision))
