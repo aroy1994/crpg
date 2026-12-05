@@ -77,10 +77,10 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Depends on:** M2, 4-3b, 4-3c, 4-3f (and 4-3d/4-3e for feat and spell picks).
 - **Inventory decided (2026-12-05):** **Diablo-style grid**; **Bulk encumbrance on** (standard PF2e rules); **per-character inventories plus a shared party stash**.
 
-### M4 Spellcasting
+### M4 Spellcasting (queued with 4-3e; spec `docs/systems/m4-spellcasting.md`)
 - **Covers:** prepared casting (Cleric, Wizard) and spontaneous casting (Sorcerer), spell slots, cantrips, focus spells, spell targeting and areas, saves against spells.
 - **Depends on:** M2, M3, 4-3.
-- **Decide first:** which spells are in the first release.
+- **Decided (M4-1 to M4-4):** area previews on the ground; Prepare Spells screen on rest; saves in the combat log; out-of-combat casting. All spells are in the data (4-3e); effects built for cantrips and ranks 1–2 first.
 
 ### M5 Dialogue, quests and story systems
 - **Covers:** dialogue UI, quest log, story flags, player standing in action (morality, Mark score, reputation, approval), companions joining and leaving, [The Mark] whispers and dream bargains on rest, the inquisitor's suspicion track.

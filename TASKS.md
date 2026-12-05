@@ -308,3 +308,29 @@ The 4-3d/4-3f data flags most feats and items `needsEngineSupport`. Make the one
 **Done when:** every level 1–3 feat and level 0–4 item a party can get works or is listed with a reason, tests pass, pushed.
 
 **Result:** Done (commits ffeb645, 77381df, 3f72531, ee72020, de8c40c, 7aff5c4 and the final one). Scope: 184 level 1-3 feats for the first-release classes and ancestries and 390 level 0-4 items. Working: 46 feats, 224 items; still flagged: 138 feats, 166 items, each listed with its reason in docs/4-11-status.md (with a Partly implemented table for the ones that work except for one part). Built: always-on feat effects and feat choices (picks shown on the sheet); a reaction system (on/off per character on the sheet, no prompts) with Reactive Strike, Shield Block (shield HP, Hardness, broken), Nimble Dodge, Reactive Shield and You're Next; combat feat actions (Feint and Distracting/Overextending Feint, Double Slice, Twin Feint, Exacting Strike, Snagging Strike, Intimidating Strike, Lunge, Sudden Charge, Dueling Parry, Point Blank Stance, Unbalancing Blow, Brutal Beating, Mobility); Demoralize; healing (Treat Wounds with tiers, Ward Medic, Continual Recovery, Natural Medicine, Battle Medicine, Rest, healing potions and elixirs of life in and out of combat at 2 actions in combat); a party clock (rests, Treat Wounds, 6 s per combat round); alchemical bombs (2 actions, splash, persistent damage, effects, Strong Arm); timed elixirs and mutagens; ammunition used per shot; constant bonuses from worn magic items and carried tools. Main reasons things stay flagged: spells (M4), exploration/downtime/dialogue skill uses, forced movement and grapple, Recall Knowledge, Hide/Sneak, draw/stow actions, terrain, afflictions (poisons), item activations, a roll prompt (Assurance, Halfling Luck), Deadly Simplicity (no saint with a simple favored weapon). Tests: EditMode 491 pass; PlayMode 10 pass, 4 skipped (screenshot captures). Checked on AoN (Remaster): Reactive Strike, Shield Block and shield stats, Nimble Dodge, Reactive Shield, You're Next (Demoralize's 30 ft), each combat feat's numbers, Feint, Demoralize, Treat Wounds DCs and healing (15/20/30/40 for 2d8, +10, +30, +50), Battle Medicine, Ward Medic, Continual Recovery, healing potions and elixirs of life, volley and splash rules, persistent damage doubling on a crit, every lesser/moderate bomb (Player Core 2), Strong Arm, the elixir and mutagen numbers, ammunition (10 per bundle, prices), the worn items' +1 bonuses. Not confirmed / simplified: Player Core gives Battle Medicine no range, so it's you or an adjacent ally; the expanded healer's toolkit's +1 applies to every Medicine check while carried; the Treat Wounds tier is picked automatically by best expected healing; Ward Medic rolls once per patient. For the Decisions Log: reaction toggles per character (on by default, no mid-action prompts); potions, elixirs and bombs cost 2 actions in combat (draw, then use); ammunition is used up per shot; a party clock; Battle Medicine adjacency; automatic Treat Wounds tier; Ward Medic one check per patient.
+
+---
+
+## [ ] 4-3e Content data: spells (cantrips, ranks 1–10, focus spells)
+
+**Spec:** `docs/systems/m4-spellcasting.md`, section "4-3e Spell data". Follow "Rules accuracy" in CLAUDE.md.
+
+Every spell on the arcane, divine, occult and primal lists (cantrips and ranks 1–10) plus the focus spells for Cleric domains, Sorcerer bloodlines and Wizard schools; link saints' granted spells; replace spell stubs (keep IDs); rename Paizo-setting names. Work in batches by rank, committing after each, push when done.
+
+**Done when:** all spells load with zero validator errors and no broken references, tests pass, pushed. Result line per the spec.
+
+**Result:**
+
+---
+
+## [ ] M4 Spellcasting
+
+**Spec:** `docs/systems/m4-spellcasting.md`, section "M4 Spellcasting" (owner decisions M4-1 to M4-4 approved). Follow "Rules accuracy" in CLAUDE.md.
+
+Summary: spell slots, cantrips, focus points and Refocus; prepared (Cleric, Wizard) and spontaneous (Sorcerer) casting; spell attacks and saves; heightening; key traits (manipulate provokes, incapacitation, sustain); area previews on the ground; a Prepare Spells screen on rest; saves in the combat log; out-of-combat casting; Spells UI in combat and on the sheet; make every cantrip, rank 1–2 spell and level 1–3 focus spell a level 1–3 party can use actually work, and revisit spell-dependent items/feats from `docs/4-11-status.md`.
+
+Big task: explain your plan first, build in steps with a commit after each, take screenshots (rule 5), push when done.
+
+**Done when:** see the spec's "Done when". Result line: what was built, rule choices, anything for the Decisions Log.
+
+**Result:**
