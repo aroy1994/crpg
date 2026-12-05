@@ -1,0 +1,91 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Movement;
+using Crpg.Rules.Checks;
+using Crpg.Rules.Creatures;
+using Crpg.Rules.Dice;
+
+namespace Crpg.Game.Combat
+{
+    public enum CombatSide
+    {
+        Party,
+        Enemies,
+    }
+
+    /// <summary>
+    /// One creature in a fight: its engine creature, side, gear and per-fight state. Positions are in feet on the
+    /// ground plane; the Unity side converts from world units.
+    /// </summary>
+    public sealed class Combatant
+    {
+        public Combatant(string id, Creature creature, CombatSide side, IEnumerable<CombatWeapon> weapons, int order = 0)
+        {
+            Id = id ?? throw new ArgumentNullException(nameof(id));
+            Creature = creature ?? throw new ArgumentNullException(nameof(creature));
+            Side = side;
+            Weapons = (weapons ?? Enumerable.Empty<CombatWeapon>()).ToList();
+            Order = order;
+        }
+
+        public string Id { get; }
+
+        public string Name => Creature.Name;
+
+        public Creature Creature { get; }
+
+        public CombatSide Side { get; }
+
+        public IReadOnlyList<CombatWeapon> Weapons { get; }
+
+        /// <summary>Stable order within a side (party slot, enemy number): the last initiative tie-breaker.</summary>
+        public int Order { get; }
+
+        /// <summary>Circumstance bonus to AC from Raise a Shield; 0 without a shield.</summary>
+        public int ShieldBonus { get; set; }
+
+        /// <summary>Sneak attack dice against off-guard targets, or null.</summary>
+        public DiceExpression PrecisionDiceVsOffGuard { get; set; }
+
+        public bool HasHealersToolkit { get; set; }
+
+        public ISet<string> Feats { get; } = new HashSet<string>();
+
+        public GroundPoint Position { get; set; }
+
+        public CheckResult InitiativeRoll { get; internal set; }
+
+        public int Initiative => InitiativeRoll?.Total ?? 0;
+
+        public bool ShieldRaised { get; internal set; }
+
+        public bool TakingCover { get; internal set; }
+
+        /// <summary>A flourish action was used this turn (only one per turn).</summary>
+        public bool UsedFlourish { get; internal set; }
+
+        /// <summary>Has decided to run (enemy morale); escapes at the end of its turn.</summary>
+        public bool IsFleeing { get; internal set; }
+
+        public bool HasFled { get; internal set; }
+
+        /// <summary>Gone from the fight for good: dead or fled.</summary>
+        public bool IsRemoved => Creature.IsDead || HasFled;
+
+        /// <summary>Able to take part: not removed, conscious and not stunned out of acting.</summary>
+        public bool CanFight => !HasFled && Creature.CanAct;
+
+        public bool IsDying => !Creature.IsDead && Creature.IsDying;
+
+        public CombatWeapon MeleeWeapon => Weapons.FirstOrDefault(w => !w.IsRanged);
+
+        public CombatWeapon RangedWeapon => Weapons.FirstOrDefault(w => w.IsRanged);
+
+        public float HitPointFraction => Creature.MaxHitPoints == 0 ? 0f : (float)Creature.HitPoints / Creature.MaxHitPoints;
+
+        public bool IsFoeOf(Combatant other) => other != null && other.Side != Side;
+
+        public override string ToString() => Name;
+    }
+}

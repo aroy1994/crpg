@@ -2,7 +2,8 @@
     "name": "Crpg.Game",
     "rootNamespace": "Crpg.Game",
     "references": [
-        "Crpg.Rules"
+        "Crpg.Rules",
+        "Crpg.Data"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,0 +1,37 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Rules.Dice;
+using Crpg.Rules.Statistics;
+
+namespace Crpg.Game.Combat
+{
+    /// <summary>
+    /// Initiative is a Perception check. Ties go to enemies before the party (the default PF2e tie rule), then to the
+    /// higher Perception modifier, then to the creature's fixed order on its side.
+    /// </summary>
+    public static class Initiative
+    {
+        public static IReadOnlyList<Combatant> Roll(IEnumerable<Combatant> combatants, IDiceRoller roller)
+        {
+            var list = combatants.ToList();
+            foreach (var combatant in list)
+            {
+                combatant.InitiativeRoll = Perception(combatant).Roll(roller, 0);
+            }
+
+            return Order(list);
+        }
+
+        public static IReadOnlyList<Combatant> Order(IEnumerable<Combatant> combatants)
+        {
+            return combatants
+                .OrderByDescending(c => c.Initiative)
+                .ThenBy(c => c.Side == CombatSide.Enemies ? 0 : 1)
+                .ThenByDescending(c => Perception(c).Modifier)
+                .ThenBy(c => c.Order)
+                .ToList();
+        }
+
+        private static StatisticValue Perception(Combatant combatant) => combatant.Creature.GetStatistic(StandardStatistics.Perception);
+    }
+}

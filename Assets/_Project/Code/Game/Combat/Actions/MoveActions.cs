@@ -1,0 +1,116 @@
+using System;
+using Crpg.Game.Movement;
+
+namespace Crpg.Game.Combat.Actions
+{
+    /// <summary>
+    /// Stride: move up to your Speed for 1 action. Clicking farther spends one Stride per Speed's worth of path
+    /// (up to 3), measured along the walking path, not in a straight line.
+    /// </summary>
+    public sealed class StrideAction : ICombatAction
+    {
+        public string Id => "action.stride";
+
+        public string Name => "Stride";
+
+        public ActionTargetKind TargetKind => ActionTargetKind.Ground;
+
+        /// <summary>Strides needed to walk a path of this length at this Speed (0 if not moving).</summary>
+        public static int StridesFor(float pathFeet, int speedFeet)
+        {
+            if (pathFeet <= CombatGeometry.ToleranceFeet)
+            {
+                return 0;
+            }
+
+            if (speedFeet <= 0 || float.IsInfinity(pathFeet))
+            {
+                return int.MaxValue;
+            }
+
+            return (int)Math.Ceiling((pathFeet - CombatGeometry.ToleranceFeet) / speedFeet);
+        }
+
+        public int Cost(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            return target.Point.HasValue ? Math.Max(1, StridesFor(PathFeet(encounter, actor, target.Point.Value), actor.Creature.Speed)) : 1;
+        }
+
+        public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            if (!target.Point.HasValue)
+            {
+                return "Pick a spot to move to.";
+            }
+
+            if (actor.Creature.MaxMovementFeet <= 0)
+            {
+                return $"{actor.Name} can't move.";
+            }
+
+            var path = PathFeet(encounter, actor, target.Point.Value);
+            if (float.IsInfinity(path))
+            {
+                return "No path there.";
+            }
+
+            return StridesFor(path, actor.Creature.Speed) > actor.Creature.Turn.ActionsRemaining ? "Too far for the actions left." : null;
+        }
+
+        public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            var from = actor.Position;
+            var to = target.Point.Value;
+            var feet = PathFeet(encounter, actor, to);
+            var strides = Cost(encounter, actor, target);
+            actor.Position = to;
+            actor.TakingCover = false;
+            var summary = $"{actor.Name} strides {Math.Round(feet)} ft ({strides} action{(strides == 1 ? string.Empty : "s")}).";
+            encounter.Log.Add(summary);
+            return new ActionOutcome(summary, from, to);
+        }
+
+        private static float PathFeet(Encounter encounter, Combatant actor, GroundPoint to) => encounter.Terrain.PathLengthFeet(actor.Position, to);
+    }
+
+    /// <summary>Step: move 5 feet for 1 action without triggering reactions. Needs a Speed of at least 10 feet.</summary>
+    public sealed class StepAction : ICombatAction
+    {
+        public const float StepFeet = 5f;
+        public const int MinimumSpeed = 10;
+
+        public string Id => "action.step";
+
+        public string Name => "Step";
+
+        public ActionTargetKind TargetKind => ActionTargetKind.Ground;
+
+        public int Cost(Encounter encounter, Combatant actor, ActionTarget target) => 1;
+
+        public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            if (!target.Point.HasValue)
+            {
+                return "Pick a spot within 5 feet.";
+            }
+
+            if (actor.Creature.Speed < MinimumSpeed || actor.Creature.MaxMovementFeet <= 0)
+            {
+                return $"{actor.Name} can't Step.";
+            }
+
+            var path = encounter.Terrain.PathLengthFeet(actor.Position, target.Point.Value);
+            return path <= StepFeet + CombatGeometry.ToleranceFeet ? null : "A Step only goes 5 feet.";
+        }
+
+        public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            var from = actor.Position;
+            actor.Position = target.Point.Value;
+            actor.TakingCover = false;
+            var summary = $"{actor.Name} steps 5 ft.";
+            encounter.Log.Add(summary);
+            return new ActionOutcome(summary, from, target.Point.Value);
+        }
+    }
+}

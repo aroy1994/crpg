@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Crpg.Rules.Dice;
 using Crpg.Rules.Progression;
 using Crpg.Rules.Statistics;
 using Newtonsoft.Json;
@@ -239,6 +240,24 @@ namespace Crpg.Data
     {
         [JsonProperty(Required = Required.Always)]
         public string ClassId { get; set; }
+
+        /// <summary>Precision damage dice added against off-guard targets (sneak attack), e.g. "1d6"; null if none.</summary>
+        public string PrecisionDiceVsOffGuard { get; set; }
+
+        /// <summary>Levels at which <see cref="PrecisionDiceVsOffGuard"/> gains one more die.</summary>
+        public List<int> PrecisionDiceIncreaseLevels { get; set; } = new List<int>();
+
+        /// <summary>The precision dice at a given level, or null if the feature gives none.</summary>
+        public DiceExpression PrecisionDiceAt(int level)
+        {
+            if (PrecisionDiceVsOffGuard == null)
+            {
+                return null;
+            }
+
+            var dice = DiceExpression.Parse(PrecisionDiceVsOffGuard);
+            return new DiceExpression(dice.Count + PrecisionDiceIncreaseLevels.Count(l => l <= level), dice.Sides);
+        }
 
         /// <summary>"1", "2", "3", "free" or "reaction" if the feature is an action; null if it's passive.</summary>
         public string Actions { get; set; }

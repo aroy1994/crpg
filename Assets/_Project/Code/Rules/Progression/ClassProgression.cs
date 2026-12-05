@@ -9,6 +9,24 @@ namespace Crpg.Rules.Progression
     public static class ExperienceRules
     {
         public const int PerLevel = 1000;
+
+        /// <summary>XP for defeating a creature, by its level minus the party level (GM Core creature XP table, -4 to +4).</summary>
+        private static readonly int[] CreatureXpByLevelDifference = { 10, 15, 20, 30, 40, 60, 80, 120, 160 };
+
+        /// <summary>
+        /// XP each party member earns for a defeated creature. Creatures more than 4 levels below the party are worth
+        /// nothing; ones more than 4 above are off the table, so they are capped at the +4 value.
+        /// </summary>
+        public static int CreatureXp(int creatureLevel, int partyLevel)
+        {
+            var difference = creatureLevel - partyLevel;
+            if (difference < -4)
+            {
+                return 0;
+            }
+
+            return CreatureXpByLevelDifference[Math.Min(difference, 4) + 4];
+        }
     }
 
     /// <summary>What a class gives at one level. Content data (4-3) fills these in; the engine just applies them.</summary>

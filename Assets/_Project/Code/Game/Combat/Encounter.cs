@@ -1,0 +1,264 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Combat.Actions;
+using Crpg.Rules.Actions;
+using Crpg.Rules.Creatures;
+using Crpg.Rules.Dice;
+using Crpg.Rules.Progression;
+
+namespace Crpg.Game.Combat
+{
+    public enum EncounterState
+    {
+        NotStarted,
+        Active,
+        Victory,
+        Defeat,
+    }
+
+    /// <summary>
+    /// One fight: initiative, whose turn it is, using actions, and when it ends. Plain C#: the Unity side asks it what
+    /// to show and tells it what the player chose.
+    /// </summary>
+    public sealed class Encounter
+    {
+        private readonly List<Combatant> _order = new List<Combatant>();
+        private int _turnIndex = -1;
+
+        public Encounter(IEnumerable<Combatant> combatants, ICombatTerrain terrain, IDiceRoller roller)
+        {
+            Combatants = combatants?.ToList() ?? throw new ArgumentNullException(nameof(combatants));
+            Terrain = terrain ?? throw new ArgumentNullException(nameof(terrain));
+            Roller = roller ?? throw new ArgumentNullException(nameof(roller));
+        }
+
+        public IReadOnlyList<Combatant> Combatants { get; }
+
+        public ICombatTerrain Terrain { get; }
+
+        public IDiceRoller Roller { get; set; }
+
+        public CombatLog Log { get; } = new CombatLog();
+
+        public EncounterState State { get; private set; } = EncounterState.NotStarted;
+
+        public bool IsActive => State == EncounterState.Active;
+
+        public int Round { get; private set; }
+
+        /// <summary>Initiative order, highest first. Dead and fled creatures stay in the list but are skipped.</summary>
+        public IReadOnlyList<Combatant> Order => _order;
+
+        /// <summary>Turn-order panel: the order without dead or fled creatures.</summary>
+        public IEnumerable<Combatant> OrderForDisplay => _order.Where(c => !c.IsRemoved);
+
+        public Combatant Active => IsActive && _turnIndex >= 0 ? _order[_turnIndex] : null;
+
+        public IEnumerable<Combatant> Party => Combatants.Where(c => c.Side == CombatSide.Party);
+
+        public IEnumerable<Combatant> Enemies => Combatants.Where(c => c.Side == CombatSide.Enemies);
+
+        /// <summary>XP each party member earned, once the fight is won.</summary>
+        public int ExperienceAwarded { get; private set; }
+
+        public event Action<Combatant> TurnStarted;
+
+        public event Action<EncounterState> Ended;
+
+        public IEnumerable<Combatant> FoesOf(Combatant combatant) => Combatants.Where(combatant.IsFoeOf);
+
+        public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.Side == combatant.Side);
+
+        /// <summary>Everyone rolls Perception for initiative; the first creature's turn begins.</summary>
+        public void Start(string reason)
+        {
+            if (State != EncounterState.NotStarted)
+            {
+                throw new InvalidOperationException("The encounter has already started.");
+            }
+
+            _order.AddRange(Initiative.Roll(Combatants, Roller));
+            State = EncounterState.Active;
+            Round = 1;
+            Log.Add($"Combat! {reason}", _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} Perception").ToArray());
+            _turnIndex = -1;
+            AdvanceToNextTurn();
+        }
+
+        /// <summary>Uses an action for the creature whose turn it is. Returns null and logs nothing if it can't.</summary>
+        public ActionOutcome Perform(ICombatAction action, ActionTarget target, out string whyNot)
+        {
+            var actor = Active;
+            whyNot = actor == null ? "It's nobody's turn." : action.WhyNot(this, actor, target);
+            if (whyNot != null)
+            {
+                return null;
+            }
+
+            var cost = action.Cost(this, actor, target);
+            if (cost > actor.Creature.Turn.ActionsRemaining)
+            {
+                whyNot = $"Needs {cost} action(s); {actor.Creature.Turn.ActionsRemaining} left.";
+                return null;
+            }
+
+            if (!actor.Creature.TryUse(ActionCost.OfActions(cost)))
+            {
+                whyNot = $"{actor.Name} can't act.";
+                return null;
+            }
+
+            var outcome = action.Execute(this, actor, target);
+            CheckForEnd();
+            return outcome;
+        }
+
+        public ActionOutcome Perform(ICombatAction action, ActionTarget target) => Perform(action, target, out _);
+
+        /// <summary>Ends the active creature's turn and starts the next one.</summary>
+        public void EndTurn()
+        {
+            var actor = Active;
+            if (actor == null)
+            {
+                return;
+            }
+
+            var report = actor.Creature.EndTurn(Roller);
+            foreach (var tick in report.PersistentDamage)
+            {
+                Log.Add($"{actor.Name} takes {tick.DamageTaken} persistent {tick.DamageType} damage.");
+            }
+
+            if (actor.IsFleeing && actor.CanFight)
+            {
+                actor.HasFled = true;
+                Log.Add($"{actor.Name} flees the fight!");
+                Log.Float(actor, "Fled!");
+            }
+
+            CheckForEnd();
+            if (IsActive)
+            {
+                AdvanceToNextTurn();
+            }
+        }
+
+        /// <summary>Re-checks whether one side is out (also called after every action).</summary>
+        public void CheckForEnd()
+        {
+            if (!IsActive)
+            {
+                return;
+            }
+
+            if (!Enemies.Any(e => e.CanFight))
+            {
+                Finish(EncounterState.Victory);
+            }
+            else if (!Party.Any(p => p.CanFight))
+            {
+                Finish(EncounterState.Defeat);
+            }
+        }
+
+        private void AdvanceToNextTurn()
+        {
+            for (var tries = 0; tries < _order.Count * 2 && IsActive; tries++)
+            {
+                _turnIndex++;
+                if (_turnIndex >= _order.Count)
+                {
+                    _turnIndex = 0;
+                    Round++;
+                    Log.Add($"Round {Round}");
+                }
+
+                var next = _order[_turnIndex];
+                if (next.IsRemoved)
+                {
+                    continue;
+                }
+
+                BeginTurn(next);
+                if (!IsActive)
+                {
+                    return;
+                }
+
+                if (next.CanFight)
+                {
+                    TurnStarted?.Invoke(next);
+                    return;
+                }
+
+                // Unconscious or dying creatures still get their turn (for the recovery check) but can't act.
+                next.Creature.EndTurn(Roller);
+            }
+        }
+
+        private void BeginTurn(Combatant actor)
+        {
+            actor.ShieldRaised = false;
+            actor.UsedFlourish = false;
+            var dyingBefore = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);
+            var report = actor.Creature.StartTurn(Roller);
+            if (report.RecoveryCheck != null)
+            {
+                var dyingAfter = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);
+                var result = actor.Creature.IsDead ? "dies." : dyingAfter == 0 ? "stabilizes (still unconscious)." : $"is now dying {dyingAfter}.";
+                Log.Add($"{actor.Name} makes a recovery check and {result}", $"Flat check: d20 ({report.RecoveryCheck.NaturalRoll}) vs DC {report.RecoveryCheck.Dc} (10 + dying {dyingBefore}): {CombatLog.DescribeDegree(report.RecoveryCheck.Degree)}");
+                Log.Float(actor, actor.Creature.IsDead ? "Dead" : dyingAfter == 0 ? "Stable" : $"Dying {dyingAfter}");
+                CheckForEnd();
+            }
+            else if (actor.CanFight)
+            {
+                Log.Add($"{actor.Name}'s turn.");
+            }
+        }
+
+        private void Finish(EncounterState state)
+        {
+            State = state;
+            if (state == EncounterState.Victory)
+            {
+                AwardExperience();
+                TendToTheFallen();
+                Log.Add($"Victory! Each party member earns {ExperienceAwarded} XP.");
+            }
+            else
+            {
+                Log.Add("Defeat. The whole party is down.");
+            }
+
+            Ended?.Invoke(state);
+        }
+
+        /// <summary>XP for every enemy beaten or driven off, by its level against the party's, to each party member.</summary>
+        private void AwardExperience()
+        {
+            var partyLevel = Math.Max(1, (int)Math.Round(Party.Average(p => p.Creature.Level)));
+            ExperienceAwarded = Enemies.Sum(e => ExperienceRules.CreatureXp(e.Creature.Level, partyLevel));
+            foreach (var member in Party.Where(p => !p.Creature.IsDead).Select(p => p.Creature).OfType<Character>())
+            {
+                member.AddExperience(ExperienceAwarded);
+            }
+        }
+
+        /// <summary>
+        /// After a win the party has time to tend the fallen: anyone still dying is stabilized and anyone at 0 HP comes
+        /// round with 1 HP. A stand-in for out-of-combat healing until Treat Wounds and potions exist.
+        /// </summary>
+        private void TendToTheFallen()
+        {
+            foreach (var member in Party.Where(p => !p.Creature.IsDead && p.Creature.HitPoints == 0))
+            {
+                member.Creature.LoseDying();
+                member.Creature.Heal(1);
+                member.Creature.Conditions.Remove(Rules.Conditions.ConditionCatalog.Prone);
+                Log.Add($"{member.Name} is patched up and back on their feet with 1 HP.");
+            }
+        }
+    }
+}

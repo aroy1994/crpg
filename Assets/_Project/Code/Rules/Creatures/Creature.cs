@@ -299,10 +299,10 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>
-        /// The damage roll for a weapon. Melee weapons add Strength for characters (stat blocks give damage
+        /// The damage roll for a weapon, plus any extra dice (precision, extra weapon dice). Melee weapons add Strength for characters (stat blocks give damage
         /// with the modifier already included); conditions such as enfeebled reach it through its tags.
         /// </summary>
-        public DamageRoll WeaponDamage(WeaponProfile weapon, IEnumerable<Modifier> extraModifiers = null)
+        public DamageRoll WeaponDamage(WeaponProfile weapon, IEnumerable<Modifier> extraModifiers = null, IEnumerable<DamagePart> extraParts = null)
         {
             if (weapon?.DamageDice == null)
             {
@@ -320,7 +320,8 @@ namespace Crpg.Rules.Creatures
                 .Concat(SituationalModifiers())
                 .Concat(extraModifiers ?? Enumerable.Empty<Modifier>())
                 .Where(m => m.AppliesTo(tags));
-            return new DamageRoll(weapon.DamageDice, weapon.DamageType, modifiers);
+            var parts = new[] { new DamagePart(weapon.DamageDice, weapon.DamageType) }.Concat(extraParts ?? Enumerable.Empty<DamagePart>());
+            return new DamageRoll(parts, modifiers);
         }
 
         protected virtual IEnumerable<Modifier> WeaponDamageBaseModifiers(WeaponProfile weapon)
