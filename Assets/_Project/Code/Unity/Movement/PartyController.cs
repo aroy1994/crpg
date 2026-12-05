@@ -1,0 +1,345 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Movement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Crpg.Unity.Movement
+{
+    /// <summary>
+    /// Turns mouse and keyboard input into party orders. The rules (who's selected, formation slots, feet) live
+    /// in plain C# in Crpg.Game.Movement; this class only reads input, asks those classes, and moves agents.
+    /// </summary>
+    public sealed class PartyController : MonoBehaviour
+    {
+        [Header("Party")]
+        [SerializeField, Tooltip("Party members in slot order: the main character first.")]
+        private PartyMember[] members = new PartyMember[0];
+
+        [SerializeField] private Camera viewCamera;
+        [SerializeField] private IsometricCameraRig cameraRig;
+
+        [SerializeField, Tooltip("Shown where the party was sent.")]
+        private GameObject destinationMarker;
+
+        [Header("Movement")]
+        [SerializeField, Tooltip("How many feet one Unity unit stands for. PF2e distances are in feet.")]
+        private float feetPerUnit = FeetConversion.DefaultFeetPerUnit;
+
+        [SerializeField, Tooltip("Distance between members in a formation, in Unity units.")]
+        private float formationSpacing = 1.5f;
+
+        [SerializeField, Tooltip("How far a follower may drift from its place behind the leader before it moves again.")]
+        private float followSlack = 0.75f;
+
+        [SerializeField, Tooltip("Seconds between follower updates.")]
+        private float followInterval = 0.2f;
+
+        [Header("Selection")]
+        [SerializeField, Tooltip("Mouse movement in pixels before a left-button press becomes a selection box.")]
+        private float dragThreshold = 8f;
+
+        private PartySelection _selection;
+        private FeetConversion _feet;
+        private readonly List<PartyMember> _lastOrdered = new List<PartyMember>();
+        private Vector2 _dragStart;
+        private bool _leftHeld;
+        private bool _boxSelecting;
+        private float _nextFollowUpdate;
+        private GUIStyle _readoutStyle;
+
+        public IReadOnlyList<PartyMember> Members => members;
+
+        public PartySelection Selection => _selection ??= new PartySelection(Mathf.Max(1, members.Length));
+
+        public FeetConversion Feet => _feet ??= new FeetConversion(feetPerUnit);
+
+        public PartyMember Leader => members.Length > 0 ? members[PartySelection.LeaderSlot] : null;
+
+        public PartyMember Primary => Selection.Primary is int slot ? members[slot] : null;
+
+        private void Start()
+        {
+            RefreshSelection();
+            if (cameraRig != null && Leader != null)
+            {
+                cameraRig.LookAt(Leader.transform.position);
+            }
+
+            if (destinationMarker != null)
+            {
+                destinationMarker.SetActive(false);
+            }
+        }
+
+        private void Update()
+        {
+            HandleNumberKeys();
+            HandleMouse();
+            UpdateFollowers();
+            UpdateMarker();
+        }
+
+        /// <summary>
+        /// Sends the selection to a point. The leader alone brings the rest along behind; a group spreads into a
+        /// formation facing the way it's travelling. Public so tests (and later, scripted scenes) can give orders.
+        /// </summary>
+        public void OrderMove(Vector3 point)
+        {
+            _lastOrdered.Clear();
+            var selected = Selection.Selected.Select(s => members[s]).ToList();
+
+            if (Selection.IsOnlyLeader)
+            {
+                if (Leader.MoveTo(point))
+                {
+                    _lastOrdered.Add(Leader);
+                }
+
+                foreach (var member in members.Where(m => m != Leader))
+                {
+                    member.IsFollowingLeader = true;
+                }
+
+                _nextFollowUpdate = 0f;
+            }
+            else
+            {
+                var centre = Average(selected.Select(m => m.transform.position));
+                var heading = new GroundPoint(point.x - centre.x, point.z - centre.z);
+                var places = Formation.Place(new GroundPoint(point.x, point.z), heading, selected.Count, formationSpacing);
+                for (var i = 0; i < selected.Count; i++)
+                {
+                    selected[i].IsFollowingLeader = false;
+                    if (selected[i].MoveTo(new Vector3(places[i].X, point.y, places[i].Z)))
+                    {
+                        _lastOrdered.Add(selected[i]);
+                    }
+                }
+            }
+
+            if (destinationMarker != null && _lastOrdered.Count > 0)
+            {
+                destinationMarker.transform.position = point + (Vector3.up * 0.03f);
+                destinationMarker.SetActive(true);
+            }
+        }
+
+        private void HandleNumberKeys()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null)
+            {
+                return;
+            }
+
+            var keys = new[] { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6 };
+            for (var slot = 0; slot < members.Length && slot < keys.Length; slot++)
+            {
+                if (keyboard[keys[slot]].wasPressedThisFrame)
+                {
+                    if (ShiftHeld())
+                    {
+                        Selection.Toggle(slot);
+                    }
+                    else
+                    {
+                        Selection.SelectOnly(slot);
+                    }
+
+                    RefreshSelection();
+                }
+            }
+        }
+
+        private void HandleMouse()
+        {
+            var mouse = Mouse.current;
+            if (mouse == null || viewCamera == null)
+            {
+                return;
+            }
+
+            var position = mouse.position.ReadValue();
+
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                _leftHeld = true;
+                _boxSelecting = false;
+                _dragStart = position;
+            }
+
+            if (_leftHeld && !_boxSelecting && Vector2.Distance(position, _dragStart) > dragThreshold)
+            {
+                _boxSelecting = true;
+            }
+
+            if (_leftHeld && mouse.leftButton.wasReleasedThisFrame)
+            {
+                _leftHeld = false;
+                if (_boxSelecting)
+                {
+                    _boxSelecting = false;
+                    SelectInBox(ScreenRect(_dragStart, position));
+                }
+                else
+                {
+                    Click(position, moveIfGround: true);
+                }
+            }
+
+            if (mouse.rightButton.wasPressedThisFrame)
+            {
+                Click(position, moveIfGround: true, selectIfMember: false);
+            }
+        }
+
+        private void Click(Vector2 screenPosition, bool moveIfGround, bool selectIfMember = true)
+        {
+            var ray = viewCamera.ScreenPointToRay(screenPosition);
+            if (!Physics.Raycast(ray, out var hit, 500f))
+            {
+                return;
+            }
+
+            var member = hit.collider.GetComponentInParent<PartyMember>();
+            if (member != null)
+            {
+                if (selectIfMember)
+                {
+                    if (ShiftHeld())
+                    {
+                        Selection.Toggle(member.Slot);
+                    }
+                    else
+                    {
+                        Selection.SelectOnly(member.Slot);
+                    }
+
+                    RefreshSelection();
+                }
+
+                return;
+            }
+
+            if (moveIfGround)
+            {
+                OrderMove(hit.point);
+            }
+        }
+
+        private void SelectInBox(Rect box)
+        {
+            var inside = members
+                .Where(m => viewCamera.WorldToScreenPoint(m.transform.position) is var p && p.z > 0f && box.Contains(new Vector2(p.x, p.y)))
+                .Select(m => m.Slot);
+            Selection.SelectBox(inside, ShiftHeld());
+            RefreshSelection();
+        }
+
+        private void UpdateFollowers()
+        {
+            if (Time.time < _nextFollowUpdate || Leader == null)
+            {
+                return;
+            }
+
+            _nextFollowUpdate = Time.time + followInterval;
+            var followers = members.Where(m => m.IsFollowingLeader).OrderBy(m => m.Slot).ToList();
+            if (followers.Count == 0)
+            {
+                return;
+            }
+
+            var velocity = Leader.Agent.velocity;
+            var facing = velocity.sqrMagnitude > 0.01f ? velocity : Leader.transform.forward;
+            var heading = new GroundPoint(facing.x, facing.z);
+            var places = Formation.Place(Leader.Ground, heading, followers.Count + 1, formationSpacing);
+            for (var i = 0; i < followers.Count; i++)
+            {
+                var place = places[i + 1];
+                if (GroundPoint.Distance(followers[i].Ground, place) > followSlack)
+                {
+                    followers[i].Trail(new Vector3(place.X, Leader.transform.position.y, place.Z));
+                }
+            }
+        }
+
+        private void UpdateMarker()
+        {
+            if (destinationMarker != null && destinationMarker.activeSelf && _lastOrdered.All(m => !m.IsMoving))
+            {
+                destinationMarker.SetActive(false);
+            }
+        }
+
+        private void RefreshSelection()
+        {
+            foreach (var member in members)
+            {
+                member.SetSelected(Selection.IsSelected(member.Slot));
+            }
+
+            if (cameraRig != null)
+            {
+                cameraRig.SetFollowTarget(Primary != null ? Primary.transform : null);
+            }
+        }
+
+        private void OnGUI()
+        {
+            _readoutStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 14, richText = true };
+
+            var primary = Primary;
+            if (primary != null)
+            {
+                var names = string.Join(", ", Selection.Selected.Select(s => members[s].DisplayName));
+                var planned = Feet.Describe(Feet.PathLengthFeet(primary.PlannedCorners));
+                var remaining = Feet.Describe(Feet.PathLengthFeet(primary.RemainingCorners()));
+                var text = $"<b>Selected:</b> {names}\n<b>{primary.DisplayName}</b>: last path {planned}, {remaining} to go\n" +
+                           $"<size=11>1 unit = {Feet.FeetPerUnit:0.#} ft · camera follow: {(cameraRig != null && cameraRig.IsFollowing ? "on" : "off")} (F)</size>";
+                GUI.Box(new Rect(10, 10, 360, 64), text, _readoutStyle);
+            }
+
+            GUI.Label(new Rect(10, Screen.height - 26, 900, 22),
+                "Left-click: select / move · Shift: add · Drag: box select · 1-4: pick · Right-click: move · WASD, edges, middle-drag: pan · Wheel: zoom");
+
+            if (_boxSelecting && Mouse.current != null)
+            {
+                var rect = ScreenRect(_dragStart, Mouse.current.position.ReadValue());
+                GUI.Box(new Rect(rect.x, Screen.height - rect.yMax, rect.width, rect.height), GUIContent.none);
+            }
+        }
+
+        private static Rect ScreenRect(Vector2 a, Vector2 b)
+        {
+            return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+        }
+
+        private static bool ShiftHeld()
+        {
+            var keyboard = Keyboard.current;
+            return keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
+        }
+
+        private static Vector3 Average(IEnumerable<Vector3> points)
+        {
+            var list = points.ToList();
+            if (list.Count == 0)
+            {
+                return Vector3.zero;
+            }
+
+            var sum = Vector3.zero;
+            list.ForEach(p => sum += p);
+            return sum / list.Count;
+        }
+
+        private void OnValidate()
+        {
+            feetPerUnit = Mathf.Max(0.1f, feetPerUnit);
+            formationSpacing = Mathf.Max(0.5f, formationSpacing);
+            _feet = null;
+        }
+    }
+}

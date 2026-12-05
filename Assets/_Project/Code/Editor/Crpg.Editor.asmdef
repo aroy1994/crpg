@@ -1,0 +1,21 @@
+{
+    "name": "Crpg.Editor",
+    "rootNamespace": "Crpg.Editor",
+    "references": [
+        "Crpg.Game",
+        "Crpg.Unity",
+        "Unity.AI.Navigation",
+        "Unity.AI.Navigation.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -3,7 +3,8 @@
     "rootNamespace": "Crpg.Unity",
     "references": [
         "Crpg.Rules",
-        "Crpg.Game"
+        "Crpg.Game",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

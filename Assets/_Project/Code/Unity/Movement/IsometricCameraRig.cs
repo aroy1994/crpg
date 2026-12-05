@@ -1,0 +1,197 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Crpg.Unity.Movement
+{
+    /// <summary>
+    /// Fixed-angle isometric camera: the rig sits on the ground and the camera looks down at it from
+    /// <see cref="pitch"/> degrees, always from the same <see cref="yaw"/> (no rotation, as decided for the game).
+    /// Pans with WASD/arrows, the screen edge and middle-mouse drag; zooms with the scroll wheel; F follows the
+    /// selected character.
+    /// </summary>
+    public sealed class IsometricCameraRig : MonoBehaviour
+    {
+        [Header("View")]
+        [SerializeField, Tooltip("The camera this rig moves (a child of the rig).")]
+        private Camera viewCamera;
+
+        [SerializeField, Range(20f, 89f), Tooltip("Degrees down from horizontal.")]
+        private float pitch = 50f;
+
+        [SerializeField, Tooltip("Fixed compass direction the camera looks along. Never changes in play.")]
+        private float yaw = 45f;
+
+        [Header("Zoom")]
+        [SerializeField, Tooltip("Distance from the camera to the point it looks at.")]
+        private float distance = 20f;
+
+        [SerializeField] private float minDistance = 8f;
+        [SerializeField] private float maxDistance = 40f;
+
+        [SerializeField, Tooltip("Distance change per scroll-wheel notch.")]
+        private float zoomStep = 2f;
+
+        [Header("Pan")]
+        [SerializeField, Tooltip("Pan speed in units per second at the default distance of 20; scales with zoom.")]
+        private float panSpeed = 14f;
+
+        [SerializeField] private bool edgePanEnabled = true;
+
+        [SerializeField, Tooltip("How close to the screen edge (in pixels) the mouse must be to pan.")]
+        private float edgePanMargin = 12f;
+
+        [SerializeField, Tooltip("How far the view moves per pixel of middle-mouse drag, at the default distance.")]
+        private float dragUnitsPerPixel = 0.04f;
+
+        [SerializeField, Tooltip("The rig stays inside this area (X and Z, world units).")]
+        private Rect panBounds = new Rect(-20f, -20f, 40f, 40f);
+
+        [Header("Follow")]
+        [SerializeField, Tooltip("Key that toggles following the selected character.")]
+        private Key followKey = Key.F;
+
+        [SerializeField] private bool following;
+
+        private Transform _followTarget;
+
+        public bool IsFollowing => following;
+
+        /// <summary>Set by the party controller: the character to follow when following is on.</summary>
+        public void SetFollowTarget(Transform target) => _followTarget = target;
+
+        /// <summary>Moves the view to look at a point, e.g. the leader at the start.</summary>
+        public void LookAt(Vector3 point)
+        {
+            transform.position = ClampToBounds(new Vector3(point.x, 0f, point.z));
+            ApplyView();
+        }
+
+        private void Reset()
+        {
+            viewCamera = GetComponentInChildren<Camera>();
+        }
+
+        private void LateUpdate()
+        {
+            var keyboard = Keyboard.current;
+            var mouse = Mouse.current;
+
+            if (keyboard != null && keyboard[followKey].wasPressedThisFrame)
+            {
+                following = !following;
+            }
+
+            Zoom(mouse);
+            var panned = Pan(keyboard, mouse);
+            if (panned)
+            {
+                following = false;
+            }
+            else if (following && _followTarget != null)
+            {
+                var target = _followTarget.position;
+                transform.position = Vector3.Lerp(transform.position, new Vector3(target.x, 0f, target.z), 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+            }
+
+            transform.position = ClampToBounds(transform.position);
+            ApplyView();
+        }
+
+        private void Zoom(Mouse mouse)
+        {
+            if (mouse == null)
+            {
+                return;
+            }
+
+            var scroll = mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(scroll) > 0.01f)
+            {
+                distance = Mathf.Clamp(distance - (Mathf.Sign(scroll) * zoomStep), minDistance, maxDistance);
+            }
+        }
+
+        /// <summary>Returns true if the player panned this frame (which stops following).</summary>
+        private bool Pan(Keyboard keyboard, Mouse mouse)
+        {
+            var input = Vector2.zero;
+            if (keyboard != null)
+            {
+                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) input.y += 1f;
+                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) input.y -= 1f;
+                if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) input.x += 1f;
+                if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) input.x -= 1f;
+            }
+
+            var dragging = false;
+            if (mouse != null)
+            {
+                var position = mouse.position.ReadValue();
+                if (mouse.middleButton.isPressed)
+                {
+                    dragging = true;
+                    var delta = mouse.delta.ReadValue();
+                    Move(-delta * dragUnitsPerPixel * ZoomScale);
+                }
+                else if (edgePanEnabled && Application.isFocused && IsInsideScreen(position))
+                {
+                    if (position.x <= edgePanMargin) input.x -= 1f;
+                    if (position.x >= Screen.width - edgePanMargin) input.x += 1f;
+                    if (position.y <= edgePanMargin) input.y -= 1f;
+                    if (position.y >= Screen.height - edgePanMargin) input.y += 1f;
+                }
+            }
+
+            if (input != Vector2.zero)
+            {
+                Move(Vector2.ClampMagnitude(input, 1f) * panSpeed * ZoomScale * Time.unscaledDeltaTime);
+                return true;
+            }
+
+            return dragging;
+        }
+
+        private float ZoomScale => distance / 20f;
+
+        /// <summary>Moves along the ground relative to the view: x is screen-right, y is screen-up.</summary>
+        private void Move(Vector2 screenAligned)
+        {
+            var flatRotation = Quaternion.Euler(0f, yaw, 0f);
+            var right = flatRotation * Vector3.right;
+            var forward = flatRotation * Vector3.forward;
+            transform.position += (right * screenAligned.x) + (forward * screenAligned.y);
+        }
+
+        private void ApplyView()
+        {
+            if (viewCamera == null)
+            {
+                return;
+            }
+
+            var rotation = Quaternion.Euler(pitch, yaw, 0f);
+            viewCamera.transform.SetPositionAndRotation(transform.position - (rotation * Vector3.forward * distance), rotation);
+        }
+
+        private Vector3 ClampToBounds(Vector3 position)
+        {
+            return new Vector3(
+                Mathf.Clamp(position.x, panBounds.xMin, panBounds.xMax),
+                0f,
+                Mathf.Clamp(position.z, panBounds.yMin, panBounds.yMax));
+        }
+
+        private static bool IsInsideScreen(Vector2 position)
+        {
+            return position.x >= 0f && position.y >= 0f && position.x <= Screen.width && position.y <= Screen.height;
+        }
+
+        private void OnValidate()
+        {
+            minDistance = Mathf.Max(1f, minDistance);
+            maxDistance = Mathf.Max(minDistance, maxDistance);
+            distance = Mathf.Clamp(distance, minDistance, maxDistance);
+            ApplyView();
+        }
+    }
+}
