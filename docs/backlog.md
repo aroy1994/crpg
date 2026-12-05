@@ -66,18 +66,11 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Depends on:** M1, 4-2, 4-3 (creatures and weapons).
 - **Decide first:** enemy AI depth for the first release; how much of the roll breakdown to show by default.
 
-### M3a Character creation
-- **Covers:** step-by-step creation (ancestry, heritage, background, class and subclass, attribute boosts, skills, starting feats, saint for Clerics, spells for casters), appearance, portrait, name; a running character sheet beside each step; pre-built quick-start characters.
-- **Depends on:** M2, 4-3b, 4-3c (and 4-3d/4-3e for feat and spell picks).
-- **Decide first (CG-1 to CG-6):** creation flow; appearance presets vs sliders; portraits; starting morality; quick-start characters; respec.
-
-### M3b Character sheet and leveling up
-- **Covers:** full character sheet (stats, skills, feats, spells, conditions, morality label, Mark), level-up screen with feat, skill, boost and spell choices, levels 1–3 playable (engine supports 1–20).
-- **Depends on:** M3a.
-
-### M3c Inventory and equipment
-- **Covers:** party inventory, equipping weapons/armor/shields, runes, consumables, shops and gold, loot.
-- **Depends on:** M2, 4-3f.
+### M3 Character creation, character sheet, leveling and inventory
+- **Character creation (decided CG-1 to CG-6):** step-by-step flow (ancestry → heritage → background → class and subclass → attribute boosts → skills → starting feats → saint for Clerics / spells for casters → appearance → portrait → name) with a running character sheet beside each step; appearance from **presets** (head, hair, body, colors) that fit Asset Store character kits, no sliders; a set of **painted portraits** plus the option to use your own image; morality starts **True Neutral, hidden**; **4 quick-start pre-builts**, one per first-release class; **respec for a fee** at a trainer in Silverdell.
+- **Character sheet and leveling:** full sheet (stats, skills, feats, spells, conditions, morality label, the mark); level-up screen with feat, skill, boost and spell choices; levels 1–3 playable (engine supports 1–20).
+- **Inventory and equipment:** party inventory, equipping weapons, armor and shields, runes, consumables, shops and gold, loot.
+- **Depends on:** M2, 4-3b, 4-3c, 4-3f (and 4-3d/4-3e for feat and spell picks).
 - **Decide first:** grid vs list inventory; Bulk (encumbrance) on or off; shared vs per-character inventory.
 
 ### M4 Spellcasting
