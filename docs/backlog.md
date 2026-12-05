@@ -14,7 +14,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Depends on:** 4-2.
 
 ### 4-2h Rules engine follow-ups
-- **Covers:** pieces 4-2 flagged as not yet modelled: the blinded condition (part of unconscious), stunned with a duration, grabbed/restrained action limits (flat checks, no attacks), armor check penalty and Strength requirement (needs item data), attribute boosts at levels 5/10/15/20.
+- **Covers:** pieces 4-2 flagged as not yet modelled: the blinded condition (part of unconscious), stunned with a duration, grabbed/restrained action limits (flat checks, no attacks), armor check penalty and Strength requirement (needs item data), attribute boosts at levels 5/10/15/20 (done in 4-3b); using a specific weapon with the favored-weapon or chosen-group proficiency rank (from 4-3b).
 - **Depends on:** 4-3a (items and class data). Can be folded into 4-3b/4-3f where it fits.
 
 ### 4-6 Player standing framework
