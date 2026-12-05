@@ -1,0 +1,37 @@
+{
+  "id": "spell.rouse-skeletons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rouse Skeletons",
+  "description": "Twisted skeletal shapes burst up out of hard ground, a stone floor for example, and fill the burst, turning it into difficult terrain. Their clutching claws deal 2d6 slashing damage, with a basic Reflex save, to ground-bound creatures within the area at the moment the skeletons appear. On later rounds, the first time each round that you Sustain the spell, you can shift the skeletons' area up to 20 feet, staying within the spell's range, and deal 2d6 slashing damage (basic Reflex save) to each creature in the new area. Hurting or smashing the skeletons accomplishes nothing, since fresh bones rise from the ground to mend or replace whatever is broken.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

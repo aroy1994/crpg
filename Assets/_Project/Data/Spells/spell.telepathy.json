@@ -1,0 +1,30 @@
+{
+  "id": "spell.telepathy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telepathy",
+  "description": "You can speak mind to mind with creatures within 30 feet. Once you open a link by communicating with a creature, the exchange goes both ways. You can only communicate with creatures that share a language with you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can communicate through shared mental imagery even with creatures that share no language with you, and telepathy loses the linguistic trait."
+    }
+  ],
+  "needsEngineSupport": true
+}

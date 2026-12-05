@@ -1,0 +1,24 @@
+{
+  "id": "spell.shape-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shape Stone",
+  "description": "You mold the stone into a rough form of your choice. The work is too rough for intricate parts, fine detail or moving pieces. Each creature standing on the stone when you reshape it attempts a Reflex save or an Acrobatics check. Success: Unaffected. Failure: The creature drops prone onto the stone. Critical failure: The creature tumbles off (if that applies) and lands prone.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "cube of stone 10 feet across or smaller",
+  "needsEngineSupport": true
+}

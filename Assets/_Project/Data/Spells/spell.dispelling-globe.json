@@ -1,0 +1,29 @@
+{
+  "id": "spell.dispelling-globe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dispelling Globe",
+  "description": "You raise a stationary sphere around yourself. Any spell from outside whose area or targets reach into the sphere is subject to a counteract attempt, as if the sphere were a dispel magic spell one rank lower than this spell's rank. A successful counteract blocks only the part of that spell that would have entered the sphere; targets or area outside the sphere are affected normally. The sphere must form in clear open space so its boundary slices through no creature or object; otherwise the spell is wasted (creatures can still walk into the sphere after it is cast).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "other",
+    "text": "10-foot burst centered on one corner of your space"
+  },
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

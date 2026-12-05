@@ -1,0 +1,27 @@
+{
+  "id": "spell.gravity-well",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gravity Well",
+  "description": "You make a sphere of warped gravity. Every creature and unsecured object in the area is pulled toward its center by an amount set by its Reflex save, following the rules for forced movement. If there is too little room near the center, the creatures and objects closest to it move first, and the others slide as far as obstacles let them, never beyond what their result allows. Critical success: No effect on the creature. Success: The creature is pulled 5 feet inward. Failure: It is pulled 15 feet inward. Critical failure: It is pulled 30 feet inward.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 30
+  },
+  "defense": "reflex",
+  "needsEngineSupport": true
+}

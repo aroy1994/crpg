@@ -1,0 +1,26 @@
+{
+  "id": "spell.earthbind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earthbind",
+  "description": "You use the weight of the earth to weigh down a flying target, with results set by its Fortitude save. A target that reaches the ground safely suffers no fall damage. Critical success: No effect on the target. Success: It drifts down harmlessly for up to 120 feet. Failure: It drifts down harmlessly for up to 120 feet; if it reaches the ground, it is held to the earth for 1 round, unable to Fly, levitate or lift off by any other means. Critical failure: It drifts down harmlessly for up to 120 feet; if it reaches the ground, it is held to the earth for 1 minute, unable to Fly, levitate or lift off by any other means.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 flying creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

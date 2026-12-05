@@ -1,0 +1,40 @@
+{
+  "id": "spell.safe-passage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Safe Passage",
+  "description": "You make the way through the area safe for a short time. Anyone moving through is shielded from the harmful effects of the terrain and surroundings, including damage from the environment, dangerous terrain and any hazards present: a +2 status bonus to AC and saves against them, and resistance 5 to all damage from them. The spell also keeps anything prone to collapse, like a rickety bridge or unstable ceiling, from falling, unless the strain is so extreme that an ordinary structure of that kind would fall too. It guards only against harm, not inconvenience: it won't reduce difficult terrain or take away the concealed condition that precipitation causes, or protect against creatures in the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "area": {
+    "shape": "other",
+    "text": "10-foot-wide, 10-foot-tall 60-foot-long section of terrain"
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The resistance is 10, and the section can run up to 120 feet."
+    },
+    {
+      "step": "8",
+      "description": "The resistance is 15, and the section can run up to 500 feet."
+    }
+  ],
+  "needsEngineSupport": true
+}

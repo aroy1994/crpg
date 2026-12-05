@@ -1,0 +1,28 @@
+{
+  "id": "spell.enthrall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enthrall",
+  "description": "Your voice captivates those who hear it. You must keep speaking or singing without a pause through the casting and for the whole duration. Each target who notices you might give you its full attention and must attempt a Will save. The GM can grant the target a circumstance bonus of up to +4 if it is unlikely to agree with you, for instance because of an opposing religion, ancestry or political view. A creature that newly enters the range makes its save at the moment you Sustain the spell. Speaking, as opposed to singing, adds the linguistic trait to the spell. Critical success: No effect, and the target realizes you tried magic on it. Success: The target needn't listen and doesn't realize you used magic, though it may notice that others are captivated. Failure: The target is fascinated with you. If it sees actions or hears speech it disagrees with, it can attempt another Will save; on a success, the fascination ends and the target can't be fascinated by this spell again for 1 hour. A hostile act against the target ends the fascination immediately, as does another creature's successful Diplomacy or Intimidation check against it. Critical failure: As a failure, but the target can't save to end the fascination when it disagrees with you.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "all creatures in range",
+  "defense": "will",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

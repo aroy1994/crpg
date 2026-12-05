@@ -1,0 +1,25 @@
+{
+  "id": "spell.cozy-cabin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cozy Cabin",
+  "description": "You build a wooden cabin measuring 20 feet on a side and 10 feet high. It has the structure trait and follows the same limits as magic items that make structures. The walls are plain timber with small square glass windows and a single wooden door; the door has no lock but has a fastening where you can attach one. The interior holds a small hearth burning magical flame, a chamber pot and three cots. A small magical light illuminates the interior, and you can turn it on or off at will with a Sustain action. The inside climate is comfortable and lets occupants endure most bad weather, but extreme heat or cold, violent storms and hurricane-force winds destroy the cabin. Other creatures can come and go freely without harming it, but the spell ends if you leave. You can Dismiss the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.wood"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "12 hours",
+  "durationSeconds": 43200,
+  "needsEngineSupport": true
+}

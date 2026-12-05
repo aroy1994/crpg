@@ -1,0 +1,23 @@
+{
+  "id": "spell.chroma-leach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chroma Leach",
+  "description": "Your hand glows with alien hues from outside the heavens, and touching a living creature leeches away its color and its vigor. The target attempts a Fortitude save, and a creature with the gnome trait takes a -2 circumstance penalty to it. Critical success: No effect on the target. Success: Enfeebled 2 for 1 round. Failure: Enfeebled 2 for 1 minute, plus drained 1, and the target is overcome by listless boredom: for 1 round, a move action it attempts is lost unless it passes a Will save versus your spell DC (the mental and emotion traits apply to this effect). Critical failure: As failure, but the target is enfeebled 2 and drained 2 permanently, though a spell like sound body can remove them.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

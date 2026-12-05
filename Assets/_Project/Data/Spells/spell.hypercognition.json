@@ -1,0 +1,18 @@
+{
+  "id": "spell.hypercognition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hypercognition",
+  "description": "Your mind swiftly sorts the facts that matter to your situation. As part of casting this spell, you can instantly make up to 6 Recall Knowledge actions. You can't use special abilities, reactions or free actions that would trigger on Recall Knowledge for these actions.",
+  "traits": [
+    "trait.concentrate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    1
+  ],
+  "needsEngineSupport": true
+}

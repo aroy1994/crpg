@@ -1,0 +1,33 @@
+{
+  "id": "spell.paralyze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paralyze",
+  "description": "You cut off the target's motor signals before they can leave its mind, locking it in place. It attempts a Will save. Critical success: Unaffected. Success: Stunned 1. Failure: Paralyzed for 1 round. Critical failure: Paralyzed for 4 rounds, but when each of its turns ends it can attempt a new Will save, cutting the remaining duration by 1 round on a success or ending it entirely on a critical success.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "7",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

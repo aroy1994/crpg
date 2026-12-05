@@ -1,0 +1,32 @@
+{
+  "id": "spell.haste",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haste",
+  "description": "Magic lets the target move more quickly. It becomes quickened, but it can spend the extra action each round only on Strike and Stride actions.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "You can target up to 6 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

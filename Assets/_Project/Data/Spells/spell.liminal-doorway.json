@@ -1,0 +1,27 @@
+{
+  "id": "spell.liminal-doorway",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Liminal Doorway",
+  "description": "You sketch a door in chalk on a solid, unbroken surface, and it opens onto a pocket of extradimensional space. Any creature that treats the drawing as a real door can Interact to touch the knob and step through. The twisted chalk-drawn room beyond measures 20 feet wide, 20 feet deep and 20 feet high; it is bare and empty, with chalk lines marking where the corners are. The space starts to collapse if the drawing is scrubbed away, if the surface it is drawn on is broken, or if a creature tries to enter when that would exceed its capacity. A collapsing space expels one random creature each round, placing it on the nearest open ground, until everyone is back outside.",
+  "traits": [
+    "trait.concentrate",
+    "trait.extradimensional",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

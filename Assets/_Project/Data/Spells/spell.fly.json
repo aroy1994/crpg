@@ -1,0 +1,33 @@
+{
+  "id": "spell.fly",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fly",
+  "description": "The target rises into the air, with a fly Speed matching its land Speed or 20 feet, whichever is greater.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The duration becomes 1 hour."
+    }
+  ],
+  "needsEngineSupport": true
+}

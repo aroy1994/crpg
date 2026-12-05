@@ -1,0 +1,35 @@
+{
+  "id": "spell.shared-invisibility",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Invisibility",
+  "description": "You and the other targets turn invisible to everyone except one another, for as long as the targets stay within the emanation. A creature made invisible this way that leaves the area becomes visible and stays visible even if it comes back in. If any creature made invisible by this spell takes a hostile action, the spell ends once that action is finished.",
+  "traits": [
+    "trait.aura",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "targets": "you and up to 5 willing creatures",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The targets become you and up to 10 willing creatures, and the duration increases to 1 hour."
+    }
+  ],
+  "needsEngineSupport": true
+}

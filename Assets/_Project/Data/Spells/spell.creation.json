@@ -1,0 +1,30 @@
+{
+  "id": "spell.creation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Creation",
+  "description": "You summon a temporary object out of magical energy. It must be made of earth-based or plant-based material (wood, paper, brick or stone, for example) and be no larger than 5 cubic feet. It can't depend on fine craftsmanship or intricate moving parts, can never satisfy a cost requirement or similar, and precious materials are off limits, as is anything of uncommon or higher rarity. Its magical origin is obvious, so nobody can sell it or pass it off as a real item. The spell takes on a trait matching the object, typically earth, plant or wood.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "0 feet",
+  "rangeFeet": 0,
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The object is made of metal and may include common minerals such as feldspar or quartz. If you make a metal object, the spell gains the metal trait."
+    }
+  ],
+  "needsEngineSupport": true
+}

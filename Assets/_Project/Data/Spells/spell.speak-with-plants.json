@@ -1,0 +1,31 @@
+{
+  "id": "spell.speak-with-plants",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Speak with Plants",
+  "description": "You can put questions to plants and fungi and understand their replies, though the spell doesn't make them any friendlier or smarter than usual. Ordinary plants and fungi see the world in their own peculiar way, so they can't describe creatures in detail or know anything beyond their immediate surroundings. Clever plant or fungus monsters tend to be curt and evasive, while duller ones often make pointless remarks.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The duration is 8 hours."
+    }
+  ],
+  "needsEngineSupport": true
+}

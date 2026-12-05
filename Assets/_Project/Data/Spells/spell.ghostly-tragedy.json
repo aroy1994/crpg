@@ -1,0 +1,29 @@
+{
+  "id": "spell.ghostly-tragedy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghostly Tragedy",
+  "description": "This spell calls on nearby spirits to replay a violent event from the recent past, one you know about and name when you cast it. You act as the main victim. The replay shows the last 9 minutes before the victim was killed or hurt, and the minute afterward. The spirits keep their own shapes, so their appearance won't reveal who the culprits were. Spirit forms stand in for absent creatures the event needs, and missing items show up as dark outlines. After the scene finishes, you suffer 2d6 void damage per ghostly figure that took part (typically every participant except the victim). Any creature that watched the replay, you included, can make checks to investigate the event and find new clues and information.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spirit",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 60
+  },
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

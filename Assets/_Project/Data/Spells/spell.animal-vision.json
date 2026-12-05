@@ -1,0 +1,25 @@
+{
+  "id": "spell.animal-vision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Vision",
+  "description": "You link into an animal's senses and perceive whatever it perceives for the duration. The target can try to refuse with a Will save, which negates the spell on a success, though most animals don't bother. While linked, your own body's senses are unavailable to you, but you can switch between your senses and the animal's whenever you Sustain the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 3,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 animal",
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.crashing-wave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crashing Wave",
+  "description": "A surging wave rolls out from you and crashes over the area, dealing 6d6 bludgeoning damage to creatures in it. The water also puts out any non-magical fires in the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 30
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

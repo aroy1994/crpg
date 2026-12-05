@@ -1,0 +1,33 @@
+{
+  "id": "spell.chilling-darkness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chilling Darkness",
+  "description": "You fire a bitterly cold beam of darkness charged with unholy power. Make a ranged spell attack; the beam deals 5d6 cold damage, plus another 5d6 spirit damage if the target has the holy trait. Critical success: Double damage. Success: Full damage. If the beam crosses an area of magical light, or hits a creature affected by magical light, it tries to counteract that light. To decide whether the beam crosses a light's area, trace a line from you to the target.",
+  "traits": [
+    "trait.attack",
+    "trait.cold",
+    "trait.concentrate",
+    "trait.darkness",
+    "trait.manipulate",
+    "trait.unholy"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 2d6 to the cold damage, and add 2d6 to the extra spirit damage dealt to holy creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

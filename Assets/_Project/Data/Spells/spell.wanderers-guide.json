@@ -1,0 +1,21 @@
+{
+  "id": "spell.wanderers-guide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wanderer’s Guide",
+  "description": "You ask the beyond to show you the way. When you cast the spell, name a destination, and you are given an inspired route to it. As long as you stay on that route, you and the allies traveling overland with you halve the movement penalty from difficult terrain for the duration. Encounter movement is unaffected. Using this ability again before the duration ends replaces the old route with the new one.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "spell.whispers-of-the-void",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whispers of the Void",
+  "description": "You murmur ominous secrets that go beyond any language and travel by magic to your enemies' ears. The words take solid form and sap the life force of each target, and each makes a Fortitude save. Critical success: No effect on the creature. Success: The creature takes 2d8 persistent void damage. Failure: The creature takes 4d8 persistent void damage and is drained 1. Critical failure: The creature takes 4d8 persistent void damage and is drained 2 and doomed 1.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "On a success, add 1d8 to the persistent void damage; on a failure or critical failure, add 2d8."
+    }
+  ],
+  "needsEngineSupport": true
+}

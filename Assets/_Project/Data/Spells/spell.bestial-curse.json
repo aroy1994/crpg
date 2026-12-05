@@ -1,0 +1,28 @@
+{
+  "id": "spell.bestial-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bestial Curse",
+  "description": "You reach into the target's inner nature and curse it to take on a beastlike form. Its Fortitude save determines the result. Critical success: No effect on the target. Success: The target sprouts minor animal features, and as its insides twist and partly change it is clumsy 1 for 1 round. Once the clumsy condition ends, the features fade and the spell ends. Failure: The target is transformed into a beast shape for 1 hour. It is clumsy 1 and has weakness 1 to silver. It also gains a Strike of your choice, either claw, hoof, horn or jaws, which uses its unarmed Strike statistics but deals bludgeoning, piercing or slashing damage as fits the choice. Each time the target attempts a manipulate action, it needs a DC 5 flat check to succeed, or the action is wasted. Critical failure: As failure, but the change lasts indefinitely.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living humanoid",
+  "defense": "fortitude",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "spell.aqueous-orb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aqueous Orb",
+  "description": "A ball of water 10 feet across appears in an empty space within range, resting on the ground or on a liquid's surface. When you cast the spell and every time you Sustain it, you may roll the orb 10 feet or less across the ground or a liquid's surface. It can pass through creatures and obstacles that wouldn't block flowing water. Any non-magical fire of its size or smaller that it passes through is put out, and it tries to counteract magical fires it passes through; if it fails against a particular fire, it can't try again on that fire while the spell lasts. Creatures of Large size or smaller can be engulfed, and the orb holds as many as fit in its space; still, it gets only one engulf attempt per creature each turn, however often it rolls over that creature. A Reflex save is allowed to every Large or smaller creature in the orb's path. Success: The creature chooses to let the orb pass (staying put or stepping to any space out of its path) or to be pushed ahead of the orb until its movement ends. Failure: The creature is engulfed and travels inside the orb, and it must hold its breath or start suffocating unless it can breathe water. The normal aquatic-combat rules apply to an engulfed Medium or smaller creature and to anyone trying to affect it; an engulfed Large creature mostly sticks out of the water and can reach out of it. An engulfed creature gets free by Swimming out (a DC 10 Athletics check) or by using Escape against your spell DC; once free it leaves the orb's space and can breathe again. Critical failure: As a failure, but the creature can't free itself by Swimming.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "defense": "reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

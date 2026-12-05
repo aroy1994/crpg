@@ -1,0 +1,32 @@
+{
+  "id": "spell.vampiric-maiden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vampiric Maiden",
+  "description": "A spectral iron maiden clamps shut around the target and drains its life force to feed you. It deals 4d4 piercing damage and 4d4 void damage, The target also makes a Fortitude save, and you are granted temporary Hit Points matching the void damage the target actually takes, after resistances, weaknesses and the like, and whatever remains of them disappears after 1 minute. Critical success: No effect on the target. Success: The target takes half damage. Failure: The target is held briefly inside the vampiric maiden. It takes full damage and is immobilized for 1 round, or less if it spends an Interact action to free itself. Critical failure: The target takes double damage and is immobilized for 1 round or less if it Escapes (DC equal to your spell DC).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The piercing damage and the void damage each increase by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

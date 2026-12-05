@@ -1,0 +1,22 @@
+{
+  "id": "spell.honeyed-words",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Honeyed Words",
+  "description": "Lies slip from your tongue as easily as truth. You gain a +4 status bonus to Deception checks to Lie and to your defenses against Perception checks to tell whether you are being honest, and you add your level to these checks even if you're untrained. If a lie is so far-fetched that it brings a circumstance penalty or a higher DC, halve that penalty or increase in DC.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 4,
+  "traditions": [
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

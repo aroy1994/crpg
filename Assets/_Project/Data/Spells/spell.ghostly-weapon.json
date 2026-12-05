@@ -1,0 +1,25 @@
+{
+  "id": "spell.ghostly-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghostly Weapon",
+  "description": "The target weapon turns pale and translucent, and it can strike material and incorporeal targets alike. It works as though it carried a ghost touch property rune: it becomes magical if it was mundane, it is especially effective against incorporeal creatures, and either a corporeal or an incorporeal creature can wield it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 weapon that is either unattended or wielded by you or a willing ally",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "needsEngineSupport": true
+}

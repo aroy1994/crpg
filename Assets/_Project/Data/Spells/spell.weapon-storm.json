@@ -1,0 +1,31 @@
+{
+  "id": "spell.weapon-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Storm",
+  "description": "You swing a weapon you are holding, and it magically splits into many copies that lash out at every creature in the area, whether you choose the cone or the emanation. The flurry deals four dice of damage, of the weapon's damage type and die size. Pick the die just as you would for a normal attack with that weapon; for example, a two-hand weapon held in both hands uses its two-hand damage die. Critical success: No effect on the creature. Success: The creature takes half damage. Failure: The creature takes full damage. Critical failure: The creature takes double damage and also suffers the weapon's critical specialization effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "other",
+    "text": "30-foot cone or 10-foot emanation"
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add one more damage die."
+    }
+  ],
+  "needsEngineSupport": true
+}

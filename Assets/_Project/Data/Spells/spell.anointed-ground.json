@@ -1,0 +1,26 @@
+{
+  "id": "spell.anointed-ground",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anointed Ground",
+  "description": "You consecrate the ground by sprinkling it with oils, warding it against your enemies. Pick one kind of creature: aberrations, celestials, dragons, fiends, monitors or undead. Each creature in the area gets a +1 status bonus to saving throws, AC, damage rolls and attack rolls against creatures of that kind.",
+  "traits": [
+    "trait.concentrate",
+    "trait.consecration",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "cost": "Oil worth 3 gp.",
+  "area": {
+    "shape": "other",
+    "text": "30-foot burst centered on you"
+  },
+  "duration": "until the next time you make daily preparations",
+  "needsEngineSupport": true
+}

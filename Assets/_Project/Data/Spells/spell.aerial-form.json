@@ -1,0 +1,33 @@
+{
+  "id": "spell.aerial-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aerial Form",
+  "description": "You reshape yourself into a Medium flying animal and take to the sky. Pick one of the battle forms below when you cast; you may name a specific animal that fits (an owl or an eagle for the bird form), but that changes neither Size nor statistics. You gain the animal trait and can Dismiss the spell. In any form you get: AC of 18 + your level; armor can't hamper you (its check penalty and Speed reduction don't apply); you also get low-light vision, 5 temporary Hit Points, and Acrobatics +16 (unless your own bonus is higher). You can Strike only with the unarmed melee attacks of your form, in which you are trained, with attack modifier +16 and damage bonus +5. They are Dexterity based (for clumsy and similar effects), and if your own Dexterity-based unarmed modifier is better, use that. Bat: ground Speed 20 feet and fly 30 feet, with precise echolocation out to 40 feet; fangs (single action) 2d8 piercing; wing (agile) 2d6 bludgeoning. Bird: Speed 10 feet, with a 50-foot fly Speed; beak 2d8 piercing; talon (agile) 1d10 slashing. Pterosaur: Speed 10 feet, with a 40-foot fly Speed and imprecise scent 30 feet; beak 3d6 piercing. Wasp: Speed 20 feet, with a 40-foot fly Speed; stinger 1d8 piercing plus 1d6 persistent poison.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The form is Large and the fly Speed gets a +10-foot status bonus. Swap the form numbers for: Acrobatics +20, 10 temporary HP, a +18 attack modifier and a +8 damage bonus."
+    },
+    {
+      "step": "6",
+      "description": "The form is Huge, your attacks have 10-foot reach, and you add a +15-foot status bonus to your fly Speed. Swap the form numbers for: Acrobatics +23, AC of 21 + your level, a +21 attack modifier, 15 temporary HP, and a +4 damage bonus with doubled damage dice (persistent damage included)."
+    }
+  ],
+  "needsEngineSupport": true
+}

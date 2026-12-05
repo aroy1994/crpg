@@ -1,0 +1,29 @@
+{
+  "id": "spell.dull-ambition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dull Ambition",
+  "description": "You curse the target so that everything in its life that depends on drive and ambition falters, as it keeps unknowingly sabotaging its own aims. Its Will save decides the effect. Critical success: No effect on the target. Success: For 1 hour, the target rolls twice on initiative rolls and takes the worse result. Failure: For 1 day, the target's initiative rolls and downtime activity success checks each use the worse of two rolls. Critical failure: As failure, but the curse has no end.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.misfortune"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spell.unfettered-movement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfettered Movement",
+  "description": "You push away hindrances from the target. While the spell lasts, the target ignores effects that would give it a circumstance penalty to Speed. When it attempts to Escape an effect that has it immobilized, grabbed or restrained, it succeeds automatically, except when the effect is magical and its rank is higher than that of unfettered movement.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature touched",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

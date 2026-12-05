@@ -1,0 +1,25 @@
+{
+  "id": "spell.clairvoyance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clairvoyance",
+  "description": "You place an unseen, floating eye at any spot within range, even if you can't see it or have no line of effect to it. The eye doesn't move, but you see in every direction from that point as though using your own sight.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

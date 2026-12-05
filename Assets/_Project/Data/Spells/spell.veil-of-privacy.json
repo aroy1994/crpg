@@ -1,0 +1,28 @@
+{
+  "id": "spell.veil-of-privacy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Veil of Privacy",
+  "description": "Protective wards shroud the target against magical snooping. For the whole duration, the spell tries to counteract every detection, revelation and scrying effect aimed at the target or at what it carries, treating cantrips as 1st-rank spells for that comparison. If it counteracts a spell that covers an area or several targets, that spell is shut out only for this spell's target and keeps working for everyone else.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature or object",
+  "duration": "8 hours",
+  "durationSeconds": 28800,
+  "needsEngineSupport": true
+}

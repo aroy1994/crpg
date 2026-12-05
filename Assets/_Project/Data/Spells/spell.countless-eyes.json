@@ -1,0 +1,26 @@
+{
+  "id": "spell.countless-eyes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Countless Eyes",
+  "description": "Eyes open all over the touched creature's body, so it can look in every direction at once. For the duration it can't be flanked. Also, whenever it succeeds at a check to Seek, it gets a critical success instead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

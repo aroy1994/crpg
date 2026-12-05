@@ -1,0 +1,32 @@
+{
+  "id": "spell.hypnotize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hypnotize",
+  "description": "You conjure a drifting cloud of swirling colors and patterns, and every creature inside it is dazzled. A creature must attempt a Will save when you cast the spell if it is in the cloud, when it moves into the cloud, when its turn ends while it is in the cloud, or when it takes a Seek action or an Interact action aimed at the cloud. A creature that is already fascinated by hypnotize doesn't roll again. Success: No effect. Failure: The creature becomes fascinated by the cloud. Critical failure: It becomes fascinated by the cloud and, while that lasts, can't use reactions.",
+  "traits": [
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.subtle",
+    "trait.visual"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

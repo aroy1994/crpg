@@ -1,0 +1,31 @@
+{
+  "id": "spell.dream-message",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dream Message",
+  "description": "You send a message into the dreams of one creature whose name you know and whom you have met face to face. The message goes one way only and can run up to 1 minute of speech (about 150 words). A sleeping target receives it at once; otherwise it arrives the next time the target sleeps. Once it is received, the spell ends and you know it was delivered.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "planetary",
+  "targets": "1 creature you know by name and have met in person",
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You can target up to 10 creatures that you know by name and have met face to face. All of them get the same message, and the spell ends separately for each one."
+    }
+  ],
+  "needsEngineSupport": true
+}

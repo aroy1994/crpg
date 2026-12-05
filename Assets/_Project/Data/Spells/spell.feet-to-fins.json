@@ -1,0 +1,32 @@
+{
+  "id": "spell.feet-to-fins",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Feet to Fins",
+  "description": "The target's feet become fins, making it better in water and worse on land. It gets a swim Speed matching its usual land Speed, while its land Speed drops to 5 feet.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The duration lasts until your next daily preparations."
+    }
+  ],
+  "needsEngineSupport": true
+}

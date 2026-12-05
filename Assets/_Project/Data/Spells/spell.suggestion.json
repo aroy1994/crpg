@@ -1,0 +1,35 @@
+{
+  "id": "spell.suggestion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Suggestion",
+  "description": "Your honeyed words are hard to resist. You propose an activity to the target, phrased so it seems sensible to the target, and it can't be self-destructive or plainly against the target's interests. The target attempts a Will save. Critical success: Unaffected, and it knows you tried to control it with a spell. Success: Unaffected. Failure: The target follows your suggestion at once. The spell lasts 1 minute, or until the target finishes a suggestion with a clear end, or the suggestion turns self-destructive or has other obviously bad results. Critical failure: Same, but the base duration is 1 hour.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.linguistic",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.subtle"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "8",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

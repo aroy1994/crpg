@@ -1,0 +1,29 @@
+{
+  "id": "spell.fire-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire Shield",
+  "description": "You conjure a floating shield of flame. While it lasts, its warmth gives you cold resistance 5, and mild and severe cold environments can't harm you. You can Raise a Shield with it like an ordinary shield for a +1 circumstance bonus to AC, and it can also serve for the Shield Block reaction. The shield has Hardness 10 and 40 HP (with no Broken Threshold) and is immune to fire, but against water-trait effects its Hardness is only half as high. Whenever your Shield Block stops a melee attack that is unarmed or made by an adjacent attacker, flames lash that attacker for 2d6 fire damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The cold resistance rises by 5, the shield's HP rise by 10, and the fire damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

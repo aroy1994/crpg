@@ -1,0 +1,29 @@
+{
+  "id": "spell.flicker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flicker",
+  "description": "You blink rapidly between where you are and another plane. You have resistance 5 against every damage type apart from force. Whenever one of your turns ends, you teleport 10 feet in a random direction picked by the GM, with no action needed. Sustaining the spell also makes you teleport in this way.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistance rises by 3."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "spell.familiars-face",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Familiar’s Face",
+  "description": "The target becomes your scrying sensor, so that you see with its eyes and share its sense of smell and its other senses. While this spell is active, any revelation spell you Cast that alters your senses (see the unseen, for instance) benefits you through the target's senses rather than your own. Additionally, the target can speak for you, in a voice close to your own, colored by the growls or squawks of the creature. As part of Sustaining this spell, you may also Command an Animal using the target. You need neither line of sight nor line of effect to the target when you cast this spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "1 mile",
+  "targets": "1 willing creature that’s your animal companion or familiar",
+  "duration": "sustained",
+  "sustained": true,
+  "needsEngineSupport": true
+}

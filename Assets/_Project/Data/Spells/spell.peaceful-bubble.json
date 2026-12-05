@@ -1,0 +1,30 @@
+{
+  "id": "spell.peaceful-bubble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peaceful Bubble",
+  "description": "A shell of drifting, iridescent runes fills the area and forms an opaque bubble. You can make the burst smaller, in 10-foot steps. Anyone can walk through the runes, but those inside can't perceive what lies outside and the reverse is also true. Magic that detects or scries is blocked too. Sleepers inside are immune to dreams sent by spells, and those who sleep 8 hours reduce their doomed value by 2 rather than 1.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 100
+  },
+  "duration": "24 hours",
+  "durationSeconds": 86400,
+  "needsEngineSupport": true
+}

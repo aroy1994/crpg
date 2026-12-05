@@ -1,0 +1,32 @@
+{
+  "id": "spell.wall-of-thorns",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Thorns",
+  "description": "You make a 5-foot-thick hedge of thorny brambles sprout from the ground, as a straight stretch no longer than 60 feet and 10 feet tall. It has to be placed in clear, unbroken space, so that no edge cuts through a creature or object; if it would, the spell is lost. The wall stands upright, and you can choose a shorter length or lower height. Creatures on opposite sides have cover against one another, and every space it fills is difficult terrain. A creature takes 3d4 piercing damage for each move action it spends to enter one or more of the wall's spaces. Treat each 10-foot-by-10-foot section as a separate object with 20 Hit Points, AC 10 and Hardness 10; critical hits and precision damage don't affect it. Creatures can pass freely through a destroyed section.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Each section gains 5 more Hit Points, and the piercing damage increases by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "spell.vital-beacon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vital Beacon",
+  "description": "Life energy pours off you, inviting others to come and be healed. Once per round, you or an ally may use an Interact action to kneel and lay hands on you, regaining Hit Points. The beacon fades a little with every use: the first creature to be healed regains 4d10 HP, the second 4d8, the third 4d6 and the fourth 4d4, and then the spell ends. You can only keep one vital beacon going at a time.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.vitality"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Every healing adds one extra die, of the same size as the dice used for that healing (d10, d8, d6 or d4)."
+    }
+  ],
+  "needsEngineSupport": true
+}

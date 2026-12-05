@@ -1,0 +1,31 @@
+{
+  "id": "spell.mind-reading",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mind Reading",
+  "description": "You make a brief mental contact and try to read the target's thoughts. It attempts a Will save, and afterward it can't be affected by your mind reading again for 1 hour. Critical success: The target catches faint surface thoughts of yours as you cast. Success: You learn if the target's Intelligence modifier beats yours, matches it, or falls short. Failure: As you cast, you catch faint surface thoughts of the target, and also learn whether its Intelligence beats yours, matches it, or falls short. Critical failure: As failure, and for the rest of the duration you can Sustain the spell to sense the target's surface thoughts again, with no further saves for the target.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 round or sustained up to 1 minute",
+  "durationSeconds": 6,
+  "sustained": true,
+  "needsEngineSupport": true
+}

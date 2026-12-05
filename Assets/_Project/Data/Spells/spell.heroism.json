@@ -1,0 +1,36 @@
+{
+  "id": "spell.heroism",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heroism",
+  "description": "You awaken the target's inner hero, giving it a +1 status bonus on skill checks, saves, Perception checks and attack rolls.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The status bonus becomes +2."
+    },
+    {
+      "step": "9",
+      "description": "The status bonus becomes +3."
+    }
+  ],
+  "needsEngineSupport": true
+}

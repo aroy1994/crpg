@@ -1,0 +1,35 @@
+{
+  "id": "spell.detect-scrying",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Detect Scrying",
+  "description": "You read the faint traces that scrying leaves behind and sense any such effect nearby. When this spell outranks a scrying effect, you also catch a glimpse of the creature doing the scrying and learn roughly how far away it is and in which direction.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "duration": "1 hour",
+  "durationSeconds": 3600,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The duration lasts until your next daily preparations."
+    }
+  ],
+  "needsEngineSupport": true
+}

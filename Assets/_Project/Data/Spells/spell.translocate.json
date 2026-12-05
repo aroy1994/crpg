@@ -1,0 +1,29 @@
+{
+  "id": "spell.translocate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Translocate",
+  "description": "You instantly move yourself, along with the items you wear and hold, from where you stand to an unoccupied space you can see within range. The spell is lost if it would carry another creature along, even one inside an extradimensional container you hold.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The range is 1 mile. Seeing the destination isn't required if you have been there before and know its direction and distance from you. After using it this way, you are temporarily immune to doing so again for 1 hour."
+    }
+  ],
+  "needsEngineSupport": true
+}

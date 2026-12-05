@@ -1,0 +1,25 @@
+{
+  "id": "spell.wall-of-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Wind",
+  "description": "You conjure a barrier of howling wind, 5 feet in thickness, 60 feet in length and 30 feet in height. It stands upright, and you decide the path it follows. It stirs the air but does not block sight. Its effects: Ammunition fired from physical ranged attacks (arrows, bolts, sling bullets and similar-sized objects) can't get through. Larger ranged weapons like javelins suffer a -2 circumstance penalty to attack rolls whose path crosses the wall. Massive ranged weapons pass through with no penalty, and so do spell effects that create no physical objects. The wall counts as difficult terrain for creatures moving overland through it. Gases can't cross it, and neither can creatures in vapor form. When a creature uses a move action to fly into the wall, it makes a Fortitude save. Critical success: The creature passes through as usual this turn. Success: The creature may pass this turn, treating the wall as difficult terrain. Failure: The wall halts the flying creature, and any movement left in that action is lost. Critical failure: As failure, and the creature is also pushed 10 feet back from the wall.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true
+}

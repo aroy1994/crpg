@@ -1,0 +1,31 @@
+{
+  "id": "spell.hydraulic-torrent",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hydraulic Torrent",
+  "description": "A churning stream of water surges down a straight line, pounding unattended objects and creatures along its course and possibly shoving them away from you. It deals 8d6 bludgeoning damage. Each creature in the area attempts a basic Fortitude save, and unattended objects automatically fail. Anything that fails is pushed back 5 feet, or 10 feet on a critical failure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 4,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 60
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

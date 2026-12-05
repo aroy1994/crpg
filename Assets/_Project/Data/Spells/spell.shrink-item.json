@@ -1,0 +1,24 @@
+{
+  "id": "spell.shrink-item",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrink Item",
+  "description": "You shrink the target down to roughly coin-sized, and its Bulk becomes negligible. You can Dismiss the spell, and it also ends if you throw the object onto a solid surface. While it grows back to normal size, it can't be used as a weapon or to inflict damage. If there is no room for it to return to full size when the spell ends, the spell lasts until the object is somewhere big enough to hold it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 non-magical object up to 20 cubic feet in volume and up to 80 Bulk",
+  "duration": "until your next daily preparations",
+  "needsEngineSupport": true
+}

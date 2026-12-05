@@ -1,0 +1,26 @@
+{
+  "id": "spell.bind-undead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bind Undead",
+  "description": "Speaking a word of power, you take command of one mindless undead creature whose level is no higher than the spell's rank. It gains the minion trait for the duration. The spell ends if you or any of your allies take a hostile action against it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 mindless undead creature with a level no greater than  bind undead ’s spell rank",
+  "duration": "1 day",
+  "durationSeconds": 86400,
+  "needsEngineSupport": true
+}

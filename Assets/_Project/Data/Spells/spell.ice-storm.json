@@ -1,0 +1,37 @@
+{
+  "id": "spell.ice-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ice Storm",
+  "description": "You summon a gray storm cloud that batters creatures with icy hail. On casting, a burst of magical hail hits each creature in the area beneath the cloud for 2d8 bludgeoning damage and 2d8 cold damage, with a basic Reflex save. For the rest of the duration, snow and sleet keep falling there, making the area difficult terrain, and 2 cold damage is dealt to each creature finishing its turn inside the storm. If you cast the spell outdoors, you may make two clouds that don't overlap instead of one. A Large or larger creature standing in both clouds still takes the opening damage only once, and the ongoing damage only once per turn.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "basic reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The initial bludgeoning damage and cold damage each increase by 1d8, and the cold damage for ending a turn in the storm increases by 1."
+    }
+  ],
+  "needsEngineSupport": true
+}

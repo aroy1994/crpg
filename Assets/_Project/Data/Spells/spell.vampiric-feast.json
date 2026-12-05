@@ -1,0 +1,33 @@
+{
+  "id": "spell.vampiric-feast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vampiric Feast",
+  "description": "Your touch drains the life from the target to strengthen you. You deal 6d6 void damage to it, with a basic Fortitude save. The void damage the target actually takes, after resistances and the like, is halved to give you that many temporary Hit Points. Any of these temporary Hit Points remaining are lost after 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

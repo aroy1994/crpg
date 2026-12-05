@@ -1,0 +1,34 @@
+{
+  "id": "spell.curse-of-lost-time",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Curse of Lost Time",
+  "description": "You curse the target with swift aging or decay; the result differs for objects, constructs and living creatures. Artifacts, and objects or constructs made of precious materials (as the GM decides), are immune. Object: A creature carrying the object may make a Fortitude save to resist. Should the bearer fail, or if nobody holds the object, it immediately takes 4d6 damage (Hardness applies as usual) and is cursed with no time limit. While cursed, it is shoddy and can't be Repaired; the curse also tries to counteract any spell that would restore its Hit Points. Cleanse affliction can target an object under this spell. Construct: The construct takes 4d6 damage with a basic Fortitude save. On a failure, for 1 hour it is clumsy 1 and enfeebled 1 and it can't be Repaired; the curse likewise tries to counteract any spell that would restore its Hit Points. On a critical failure these effects last indefinitely. Living creature: It attempts a Fortitude save, and ageless creatures are immune. Critical success: No effect on the creature. Success: The creature ages for a moment and is clumsy 1 and enfeebled 1 for 1 round. Failure: As success, but for 1 hour. Critical failure: As success, but the effect lasts indefinitely.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.void"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 Large or smaller object, construct, or living creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

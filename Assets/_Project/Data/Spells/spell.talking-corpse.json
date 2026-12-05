@@ -1,0 +1,28 @@
+{
+  "id": "spell.talking-corpse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Talking Corpse",
+  "description": "You give the corpse a hint of life so it can speak answers to three questions. The spell draws on the body's lingering memories rather than calling back the departed spirit, so the corpse has to be largely intact, and it needs a throat and mouth to talk. The more damage it has suffered, the less accurate or more fragmentary its answers are. If anyone cast this spell on the corpse within the past week, it fails automatically. The corpse attempts a Will save to resist answering, using the original creature's statistics at the time of death. Critical success: The corpse can lie or refuse to answer, and its spirit haunts you for 24 hours, pestering you so that you can't rest at all during that time. Success: The corpse can give false information or refuse to answer. Failure: The corpse must answer truthfully, though its answers may be short, cryptic and repetitive, and it can still try to mislead you or stall until the duration runs out before you finish. Critical failure: Same as failure, except the answers are blunter and repeat themselves less, while staying cryptic, and the corpse takes a -2 status penalty to Deception checks to deceive or mislead you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 corpse",
+  "defense": "will",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spell.read-omens",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Omens",
+  "description": "You glimpse the future. Pick a goal or activity you intend to pursue within the next week, or an event you think may occur within that time. You are given a cryptic clue or word of guidance relevant to it, usually as a rhyme or omen.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.prediction",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "needsEngineSupport": true
+}

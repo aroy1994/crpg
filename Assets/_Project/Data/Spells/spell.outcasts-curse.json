@@ -1,0 +1,28 @@
+{
+  "id": "spell.outcasts-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Outcast's Curse",
+  "description": "You lay a curse on the target that makes it grating and unwelcome to others. It attempts a Will save. Critical success: Unaffected. Success: For 10 minutes, the target rolls twice and takes the worse result on any Deception, Diplomacy, Intimidation or Performance roll, and each creature it meets starts with an attitude one step worse toward it (unfriendly rather than indifferent, for example). Failure: As success, but the effect is permanent. Critical failure: As failure, but creatures it meets start with an attitude two steps worse.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.misfortune"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "will",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "spell.blindness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blindness",
+  "description": "You strip the target's sight, with the result set by its Fortitude save. Whatever the result, the target gains temporary immunity to this spell lasting 1 minute. Critical success: No effect. Success: Blindness lasts until the target's next turn begins. Failure: Blindness lasts 1 minute. Critical failure: The blindness is permanent.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "needsEngineSupport": true
+}

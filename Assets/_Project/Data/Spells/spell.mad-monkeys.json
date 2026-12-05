@@ -1,0 +1,28 @@
+{
+  "id": "spell.mad-monkeys",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mad Monkeys",
+  "description": "Magical monkey spirits tumble and clamber over each other throughout the area. They can't be attacked or harmed, but calm or a similar effect makes them docile, so they stop their mischief for the rest of the spell. When you cast the spell, pick one kind of mischief below; its effect happens when you cast and again the first time each round that you Sustain. On that first Sustain each round you can also shift the area 5 feet. Flagrant Burglary: The monkeys attempt to Steal a single item from a creature of your pick in the area, using your spell DC - 10 as their Thievery modifier. It's more distraction than stealth, so the victim is aware of which item was targeted and if it got taken. Getting a stolen item back from the monkeys, even for you, takes Stealing it or Disarming them against your spell DC. When the spell ends, stolen items fall to the ground, landing in whichever square of the area you pick. Raucous Din: The monkeys screech, and each creature in the area attempts a Fortitude save. Critical success: Unaffected and temporarily immune for 10 minutes. Success: Unaffected. Failure: Deafened for 1 round. Critical failure: Deafened for 1 minute. Tumultuous Gymnastics: The monkeys leap and cling to creatures in the area, hampering delicate movements. Each creature there attempts a Reflex save. Critical success: Unaffected and temporarily immune for 10 minutes. Success: Unaffected. Failure: For 1 round, whenever the creature uses a manipulate action it faces a DC 5 flat check, and the action is disrupted on a failure. Critical failure: As failure, but the monkeys hold on stubbornly, so the effect continues to the spell's end, even when the creature leaves the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 5
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true
+}

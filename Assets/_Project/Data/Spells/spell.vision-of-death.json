@@ -1,0 +1,34 @@
+{
+  "id": "spell.vision-of-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vision of Death",
+  "description": "The target is made to witness its own death and takes 8d6 mental damage, with a Will save. If this damage brings it to 0 HP, the vision comes true and the target dies on the spot. Critical success: No effect on the target. Success: Half damage, and frightened 1. Failure: Full damage, and frightened 2. Critical failure: Double damage, frightened 4, and the target flees for as long as it stays frightened.",
+  "traits": [
+    "trait.concentrate",
+    "trait.death",
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 living creature",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

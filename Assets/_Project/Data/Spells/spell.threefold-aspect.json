@@ -1,0 +1,22 @@
+{
+  "id": "spell.threefold-aspect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Threefold Aspect",
+  "description": "You can shift between three versions of yourself at different ages: a matriarch (elderly), a mother (adult) or a maiden (young adult). Pick your starting age when casting. During the duration, you can Sustain the spell to switch to any of the three ages or back to your real age. You always look like yourself at every age, so acquaintances still know who you are, though they can tell the age is different. The spell changes your body and manner to give a convincing version of you at that age. Your Deception checks to pass as the chosen age get a +4 status bonus, and your level counts as a proficiency bonus on them even if you are untrained. Unless a creature uses a Seek action or otherwise studies you closely, it gets no chance to notice that you are not your true age. You may end this spell by Dismissing it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 3,
+  "traditions": [
+    "occult",
+    "primal"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "duration": "until the next time you make your daily preparations",
+  "needsEngineSupport": true
+}

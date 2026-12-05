@@ -1,0 +1,27 @@
+{
+  "id": "spell.nightmare",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nightmare",
+  "description": "You send disturbing nightmares to the target. The next time it falls asleep, it attempts a Will save, getting a +4 circumstance bonus if you only know it by name and have never met. Critical success: Unaffected, and immune to this spell for 1 week. Success: The nightmares come but is left with nothing but bad memories. Failure: The target has the nightmares and wakes up fatigued. Critical failure: The target has the nightmares, wakes up fatigued, and is drained 2 until it is no longer fatigued.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "planetary",
+  "targets": "1 creature you know by name",
+  "defense": "will",
+  "duration": "1 day",
+  "durationSeconds": 86400,
+  "needsEngineSupport": true
+}

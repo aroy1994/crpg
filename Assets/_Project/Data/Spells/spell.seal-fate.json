@@ -1,0 +1,34 @@
+{
+  "id": "spell.seal-fate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seal Fate",
+  "description": "You pronounce a curse that the target will meet a particular end, such as freezing or being stabbed, or any other manner you imagine. Choose one damage type from these: bludgeoning, piercing, slashing, void, sonic, fire, cold, electricity or acid. The target's Fortitude save decides the effect. Critical success: No effect on the target. Success: The target gains weakness 2 against the damage type you picked, lasting until the end of your next turn. Failure: As success, but it lasts 1 minute. In addition, a creature of level 7 or lower that drops to 0 Hit Points from damage of the chosen type dies. Critical failure: As failure, but the duration has no limit.",
+  "traits": [
+    "trait.concentrate",
+    "trait.curse",
+    "trait.death",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The weakness increases by 1, and the highest level of creature that can be killed automatically increases by 4."
+    }
+  ],
+  "needsEngineSupport": true
+}

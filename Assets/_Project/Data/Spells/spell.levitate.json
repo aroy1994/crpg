@@ -1,0 +1,25 @@
+{
+  "id": "spell.levitate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Levitate",
+  "description": "The target floats 5 feet above the ground, free of gravity's pull. You can Sustain the spell to raise or lower the target by 10 feet. A creature hovering this way takes a -2 circumstance penalty to attack rolls, but it can spend an Interact action to steady itself and ignore that penalty until the end of its turn. If the target is next to a fixed object or terrain steady enough to use, it can travel along that surface by climbing (for a vertical surface such as a wall) or crawling (for a horizontal one such as a ceiling). The GM decides which surfaces allow this.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 unattended object or willing creature",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "needsEngineSupport": true
+}

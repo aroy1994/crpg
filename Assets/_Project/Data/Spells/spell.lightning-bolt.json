@@ -1,0 +1,32 @@
+{
+  "id": "spell.lightning-bolt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Bolt",
+  "description": "A bolt of lightning leaps from your hand along the line, dealing 4d12 electricity damage to creatures in it, with a basic Reflex save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.electricity",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "line",
+    "sizeFeet": 120
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage increases by 1d12."
+    }
+  ],
+  "needsEngineSupport": true
+}

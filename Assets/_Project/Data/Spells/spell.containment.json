@@ -1,0 +1,33 @@
+{
+  "id": "spell.containment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Containment",
+  "description": "You enclose a creature in a motionless field of force, either to protect it or to protect those nearby. Anything trying to cross the field is stopped, whether attack, effect or creature, and the target is held in too. Its Hardness is 10 and it has 40 Hit Points; critical hits and precision damage can't affect it. If the target is unwilling, its Reflex save decides the outcome. Critical success: The target slips free as the field forms, and the field collapses. Success: The field forms only partly, with 10 Hit Points rather than 40. Failure: The field forms normally.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "reflex",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The field has 5 more Hit Points on a success, or 15 more on a failure."
+    }
+  ],
+  "needsEngineSupport": true
+}

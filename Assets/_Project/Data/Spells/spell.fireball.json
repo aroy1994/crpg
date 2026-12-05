@@ -1,0 +1,34 @@
+{
+  "id": "spell.fireball",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fireball",
+  "description": "A booming burst of flame explodes at a point you choose and deals 6d6 fire damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 2d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

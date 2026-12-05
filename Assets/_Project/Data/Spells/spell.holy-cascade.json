@@ -1,0 +1,35 @@
+{
+  "id": "spell.holy-cascade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Holy Cascade",
+  "description": "You channel sacred power into a vial of holy water and hurl it an enormous distance, where it bursts into a great torrent. The deluge deals 3d6 bludgeoning damage to creatures in the area, and the water also deals an extra 6d6 spirit damage to any creature that has the unholy trait and stands in the area.",
+  "traits": [
+    "trait.concentrate",
+    "trait.holy",
+    "trait.manipulate",
+    "trait.water"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "cost": "A vial of holy water.",
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 1d6 to the bludgeoning damage and 2d6 to the extra spirit damage."
+    }
+  ],
+  "needsEngineSupport": true
+}

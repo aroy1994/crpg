@@ -1,0 +1,33 @@
+{
+  "id": "spell.ring-of-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring of Truth",
+  "description": "You mark out an area where lies are exposed. Creatures there take a -2 status penalty to Deception checks. Whenever a creature in the area says something true, a soft bell chimes. Creatures know about the magic, so they can decline to answer questions they would otherwise lie to, or be evasive while staying truthful. A creature in the area when you cast, or entering later, attempts a Will save, and keeps that result if it leaves and returns. Critical success: The bell rings even if the target lies, because its lie is that convincing. Success: Success: The bell still rings when the target lies and its Deception check beats every observer's DC. Failure: The bell sees through the deception and never rings if it lies.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "will",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

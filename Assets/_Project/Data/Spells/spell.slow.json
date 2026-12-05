@@ -1,0 +1,32 @@
+{
+  "id": "spell.slow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slow",
+  "description": "You stretch time around the target so its actions come sluggishly. It attempts a Fortitude save. Critical success: Unaffected. Success: Slowed 1 for 1 round. Failure: Slowed 1 for 1 minute. Critical failure: Slowed 2 for 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "duration": "varies",
+  "heightened": [
+    {
+      "step": "6",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

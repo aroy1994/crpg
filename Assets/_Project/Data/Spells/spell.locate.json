@@ -1,0 +1,35 @@
+{
+  "id": "spell.locate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Locate",
+  "description": "You sense which way your target lies. Name either a specific object (such as a particular person's sword) to learn its direction, or a type of object (such as swords) to learn the direction of the nearest one. For a specific object you must have personally seen it with your own senses; for a type of object you must still hold an accurate mental picture of it. The spell can't find anything if lead or running water lies between you and the target, so with a type of object you may end up finding one farther away when the closest is blocked by lead or running water.",
+  "traits": [
+    "trait.concentrate",
+    "trait.detection",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "targets": "1 specific object or type of object",
+  "duration": "sustained",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "You can instead target a specific creature or an ancestry, but only if you have met the creature or ancestry, or seen it up close."
+    }
+  ],
+  "needsEngineSupport": true
+}

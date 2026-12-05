@@ -1,0 +1,26 @@
+{
+  "id": "spell.planar-tether",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Planar Tether",
+  "description": "You pin the target to the plane it is on. While the spell lasts, it tries to counteract any teleportation that would move the target, and any effect that would carry it to another plane. The target's Will save sets the duration. Critical success: Unaffected. Success: 1 minute. Failure: 10 minutes. Critical failure: 1 hour.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "divine",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "varies",
+  "needsEngineSupport": true
+}

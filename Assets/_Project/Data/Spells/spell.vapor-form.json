@@ -1,0 +1,28 @@
+{
+  "id": "spell.vapor-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vapor Form",
+  "description": "The target turns into vapor and becomes amorphous. It loses its item bonus to AC and every other armor effect and bonus, and its unarmored defense uses its proficiency modifier. Physical damage is resisted at 8, and precision damage can't hurt it. It is unable to cast spells or activate items, and can't use any action bearing the attack or manipulate trait. Its fly Speed is 10 feet, and it can squeeze through tiny cracks. The target is able to Dismiss the spell.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing creature",
+  "duration": "5 minutes",
+  "durationSeconds": 300,
+  "needsEngineSupport": true
+}

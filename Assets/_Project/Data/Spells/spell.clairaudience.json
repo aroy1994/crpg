@@ -1,0 +1,25 @@
+{
+  "id": "spell.clairaudience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clairaudience",
+  "description": "You place an unseen, floating ear at any spot within range, even if you can't see it or have no line of effect to it. The ear stays where it is, and you hear through it just as you would with your own ears.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.scrying"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [],
+  "castTime": "1 minute",
+  "castMinutes": 1,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

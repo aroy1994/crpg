@@ -1,0 +1,40 @@
+{
+  "id": "spell.mountain-resilience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain Resilience",
+  "description": "The target's skin turns hard as mountain rock, giving it resistance 5 to physical damage, except from adamantine. Each time a bludgeoning, piercing or slashing attack hits the target, the spell's remaining duration drops by 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "duration": "20 minutes",
+  "durationSeconds": 1200,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "The resistance is 10."
+    },
+    {
+      "step": "8",
+      "description": "The resistance is 15."
+    },
+    {
+      "step": "10",
+      "description": "The resistance is 20."
+    }
+  ],
+  "needsEngineSupport": true
+}

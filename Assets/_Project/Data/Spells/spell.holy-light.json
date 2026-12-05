@@ -1,0 +1,34 @@
+{
+  "id": "spell.holy-light",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Holy Light",
+  "description": "You send out a glowing beam of light charged with holy power. Make a ranged spell attack; the beam deals 5d6 fire damage, plus another 5d6 spirit damage if the target has the unholy trait. Critical success: Double damage. Success: Full damage. If the beam crosses an area of magical darkness, or hits a creature affected by magical darkness, it tries to counteract that darkness. To decide whether the beam crosses a darkness's area, trace a line from you to the target.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.holy",
+    "trait.light",
+    "trait.manipulate"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 2d6 to the fire damage, and add 2d6 to the extra spirit damage dealt to unholy creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

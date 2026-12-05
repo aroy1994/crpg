@@ -1,0 +1,24 @@
+{
+  "id": "spell.one-with-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One with Stone",
+  "description": "You can either turn into stone or merge into stone. It works just like one with plants, except that it applies to stone. If you turn into a stone, it has AC 23. You can Dismiss the spell.",
+  "traits": [
+    "trait.concentrate",
+    "trait.earth",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "10 minutes or 8 hours",
+  "durationSeconds": 600,
+  "needsEngineSupport": true
+}

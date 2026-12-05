@@ -1,0 +1,37 @@
+{
+  "id": "spell.mirage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirage",
+  "description": "You lay an illusion over natural terrain so that it looks, sounds, feels and smells like another kind of terrain. It does not disguise structures or creatures within the area. A creature that touches the illusion, or uses Seek to study it, can attempt to disbelieve it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult",
+    "primal"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "10 minutes",
+  "castMinutes": 10,
+  "range": "500 feet",
+  "rangeFeet": 500,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 50
+  },
+  "duration": "until your next daily preparations",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The illusion can also disguise existing structures or create illusory ones, though it still can't disguise creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}

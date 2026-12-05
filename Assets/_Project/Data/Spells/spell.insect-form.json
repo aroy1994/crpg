@@ -1,0 +1,33 @@
+{
+  "id": "spell.insect-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Insect Form",
+  "description": "You picture a simple bug and take on a Medium animal battle form, choosing one of the forms below when you cast the spell. You may pick the exact creature (a ladybug or scarab for the beetle, say), but that changes nothing about size or statistics. You gain the animal trait while transformed, and you can Dismiss the spell. Whatever form you choose, you gain: AC equal to 18 + your level; no armor check penalty and no armor Speed reduction; 10 temporary Hit Points; and low-light vision; and the form's attacks, and you can Strike with nothing else. You are trained with them, with an attack modifier of +13 and a damage bonus of +2. They are Strength-based for the enfeebled condition, and you may use your own unarmed attack modifier if it is higher. You also get an Athletics modifier of +13 unless yours is better. The forms: Beetle: Speed 25 feet; one-action melee mandibles, 2d10 bludgeoning. Mantis: imprecise scent 30 feet, Speed 40 feet; one-action melee foreleg, 2d8 piercing. Centipede: Speed 25 feet and climb 25 feet; darkvision; one-action melee mandibles dealing 1d8 piercing, plus 1d4 persistent poison. Scorpion: Speed 40 feet; darkvision and imprecise tremorsense 60 feet; one-action melee stinger, 1d8 piercing plus 1d4 persistent poison; one-action melee pincer (agile), 1d6 bludgeoning. Spider: climb 25 feet, Speed 25 feet; darkvision; one-action melee fangs, 1d6 piercing plus 1d4 persistent poison; one-action ranged web (range increment 20 feet), which deals no damage; instead the target is immobilized until it Escapes or 1 round passes. Ant: Speed 30 feet, climb 30 feet; one-action melee mandibles, 2d6 bludgeoning.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 3,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "You become Large, and your attacks reach 10 feet. Instead of the base numbers, you gain 15 temporary HP, an attack modifier of +16, a damage bonus of +6, and an Athletics modifier of +16."
+    },
+    {
+      "step": "5",
+      "description": "You become Huge, and your attacks reach 15 feet. Instead of the base numbers, you gain 20 temporary HP, an attack modifier of +18, a damage bonus of +2 with all your damage dice doubled (persistent damage included), and an Athletics modifier of +20."
+    }
+  ],
+  "needsEngineSupport": true
+}

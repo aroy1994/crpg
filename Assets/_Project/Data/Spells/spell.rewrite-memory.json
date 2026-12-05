@@ -1,0 +1,33 @@
+{
+  "id": "spell.rewrite-memory",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rewrite Memory",
+  "description": "You change the target's memories: you can erase one, make one clearer, alter one, or plant a false one. The target may attempt a Will save to resist. Critical success: Unaffected, and it realizes you tried to change its memory. Success: Unaffected, but it takes your spell for something harmless unless it manages to identify it. Failure: For the first 5 minutes, you can Sustain the spell once per round to modify a memory. Each time, you picture up to 6 seconds of memory to change, covering at most 5 minutes in a row. Altered memories stay changed while the spell remains active. If the target leaves range before the 5 minutes are up, you can't change any more memories.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "unlimited",
+  "heightened": [
+    {
+      "step": "6",
+      "description": "Cast on a willing target, the spell can instead suppress all memory of one topic, summed up in no more than 50 words. The effect never fades, and the gaps are covered over with an indistinct haze."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.dinosaur-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dinosaur Form",
+  "description": "You draw on primal power to become a Large dinosaur battle form. Pick one of the forms below when you cast; you may name a specific animal that fits, but that changes neither Size nor statistics. You gain the animal and dinosaur traits and can Dismiss the spell. In any form you get: AC of 18 + your level; armor can't hamper you (its check penalty and Speed reduction don't apply); you also get low-light vision, imprecise scent 30 feet, 15 temporary Hit Points, and Athletics +18 (unless your own bonus is higher). You can Strike only with the unarmed melee attacks of your form, in which you are trained, with attack modifier +16 and damage bonus +9. They are Strength based (for enfeebled and similar effects), and if your own unarmed modifier is better, use that. Ankylosaurus: Speed 25 feet; tail (backswing, reach 10 feet) 2d6 bludgeoning; foot 2d6 bludgeoning. Brontosaurus: Speed 25 feet; tail (reach 15 feet) 2d6 bludgeoning; foot 2d8 bludgeoning. Deinonychus: Speed 40 feet; talon (agile) 2d4 piercing plus 1 persistent bleed; jaws 1d10 piercing. Stegosaurus: Speed 30 feet; tail (reach 10 feet) 2d8 piercing. Triceratops: Speed 30 feet; horn 2d8 piercing, and a critical hit adds 1d6 persistent bleed; foot 2d6 bludgeoning. Tyrannosaurus: Speed 30 feet; jaws (deadly d12, reach 10 feet) 1d12 piercing; tail (reach 10 feet) 1d10 bludgeoning. All attacks are single-action melee attacks.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.polymorph"
+  ],
+  "rank": 4,
+  "traditions": [
+    "primal"
+  ],
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "5",
+      "description": "You become Huge, and your attacks reach 15 feet (20 feet for any that started at 15). Replace the in-form numbers with 20 temporary HP, attack modifier +18, damage bonus +6, doubled damage dice, and Athletics +21."
+    },
+    {
+      "step": "7",
+      "description": "You become Gargantuan, and your attacks reach 20 feet (25 feet for any that started at 15). Replace the in-form numbers with AC of 21 + your level, 25 temporary HP, attack modifier +25, damage bonus +15, doubled damage dice, and Athletics +25."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.divine-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Wrath",
+  "description": "You unleash the anger of the divine on your enemies, dealing 4d10 spirit damage to enemies in the area, based on their Fortitude saves. Critical success: No effect on the creature. Success: Half damage. Failure: Full damage and sickened 1. Critical failure: Full damage and sickened 2; while sickened this way, it is also slowed 1.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.sanctified",
+    "trait.spirit"
+  ],
+  "rank": 4,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d10."
+    }
+  ],
+  "needsEngineSupport": true
+}

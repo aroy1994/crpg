@@ -1,0 +1,30 @@
+{
+  "id": "spell.crisis-of-faith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crisis of Faith",
+  "description": "You attack the target's beliefs, filling it with doubt and mental anguish that deals 6d6 mental damage, or 6d8 mental damage if it can cast divine spells. Its Will save sets the outcome. Critical success: No effect. Success: Half damage. Failure: Full damage and, if it can cast divine spells, is stupefied 1 for 1 round. Critical failure: Double damage, and the target is stupefied 1 for 1 round and unable to cast divine spells during that time. Many saints consider using this spell against a follower of your own saint, without serious reason, to be anathema.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 3,
+  "traditions": [
+    "divine"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Add 2d6 to the damage (2d8 instead if the target casts divine spells)."
+    }
+  ],
+  "needsEngineSupport": true
+}

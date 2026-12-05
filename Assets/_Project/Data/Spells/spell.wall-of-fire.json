@@ -1,0 +1,31 @@
+{
+  "id": "spell.wall-of-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall of Fire",
+  "description": "You raise a burning barrier, 5 feet thick, in one of two shapes: a straight stretch no longer than 60 feet and 10 feet tall, or a ring with a 10-foot radius and the same height. The wall stands upright, and you may make it shorter or lower if you like. Creatures on either side of the wall are concealed from those on the other side. A creature that passes through the wall, or that begins its turn inside it, takes 4d6 fire damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "primal"
+  ],
+  "castActions": [
+    3
+  ],
+  "range": "120 feet",
+  "rangeFeet": 120,
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The fire damage increases by 1d6."
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.confusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Confusion",
+  "description": "Strange urges fog the target's mind so it behaves unpredictably; its Will save determines how badly. Critical success: The target is unaffected. Success: The target babbles nonsense and is stunned 1. Failure: Confusion lasts 1 minute, but the target can repeat the save when each of its turns ends to shake it off. Critical failure: Confusion lasts 1 minute with no save to end it sooner. You can Dismiss the spell at any time.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental"
+  ],
+  "rank": 4,
+  "traditions": [
+    "arcane",
+    "occult"
+  ],
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "will",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "You can target up to 10 creatures."
+    }
+  ],
+  "needsEngineSupport": true
+}
