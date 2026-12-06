@@ -68,6 +68,19 @@ namespace Crpg.Data
         /// <summary>Worn, it covers the Mark (gloves, a high collar) so townsfolk can't see it (M5).</summary>
         public bool HidesMark { get; set; }
 
+        public const string MarkOnHands = "hands";
+        public const string MarkOnNeck = "neck";
+        public static readonly IReadOnlyCollection<string> MarkAreas = new[] { MarkOnHands, MarkOnNeck };
+
+        /// <summary>
+        /// Where it covers the Mark (B-7): "hands" (gloves) or "neck" (a high collar, a hood). Leave empty on a
+        /// <see cref="HidesMark"/> item to mean "hands", as gloves did before stages mattered.
+        /// </summary>
+        public List<string> MarkCovers { get; set; } = new List<string>();
+
+        /// <summary>The areas this item covers when worn: its list, or "hands" for an older <see cref="HidesMark"/> item.</summary>
+        public IEnumerable<string> CoveredMarkAreas() => !HidesMark ? Enumerable.Empty<string>() : MarkCovers.Count > 0 ? MarkCovers : new[] { MarkOnHands };
+
         /// <summary>Held in a hand, it sheds bright light this far (feet), e.g. a torch: 20 (M7). 0 for no light.</summary>
         public int LightBrightFeet { get; set; }
 
@@ -118,6 +131,16 @@ namespace Crpg.Data
             if (GridWidth < 1 || GridHeight < 1 || GridWidth > 4 || GridHeight > 6)
             {
                 yield return "gridWidth must be 1 to 4 and gridHeight 1 to 6";
+            }
+
+            foreach (var area in MarkCovers.Where(a => !MarkAreas.Contains(a)))
+            {
+                yield return $"markCovers \"{area}\" must be hands or neck";
+            }
+
+            if (MarkCovers.Count > 0 && !HidesMark)
+            {
+                yield return "markCovers needs hidesMark";
             }
 
             foreach (var m in CheckItemFields())

@@ -121,6 +121,13 @@ highest-priority eligible dream plays once, in the dream presentation (dark viol
 - `suspicion_stage()`: 0 Unaware (0-24), 1 Curious (25-49), 2 Suspicious (50-74), 3 Hunting (75+).
 - `<<hide_mark true>>` / `<<hide_mark false>>`: content covers or uncovers the Mark (for example, after a Deception that worked).
   Worn items with `hidesMark` (gloves, a high collar) cover it too. `mark_visible()` tells you whether it shows.
+- What covers it depends on the stage (B-7, `mustCover` in settings.standing): at Spreading and Marked it's on the hand
+  and wrist, so gloves are enough; from Claimed it reaches the neck, so it takes gloves **and** a high collar or hood.
+- `mark_hidden()`: true when onlookers can't see it (it doesn't show yet, content hid it, or clothes cover it).
+- `mark_close_look(dc)`: someone looks closely. Clothes alone aren't enough: the main character rolls Deception against
+  the DC (use the onlooker's Perception DC). True means it stays hidden (no roll if it doesn't show or content hid it);
+  an uncovered Mark is seen without a roll. Call it once and keep the answer in a variable:
+  `<<set $seen to !mark_close_look(17)>>`.
 
 ## Saving
 - `<<autosave>>` makes an autosave (before big choices). It's skipped in combat and within 30 seconds of the last.

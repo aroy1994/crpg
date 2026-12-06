@@ -200,6 +200,12 @@ namespace Crpg.Data
         public string Id { get; set; }
 
         public int Min { get; set; }
+
+        /// <summary>
+        /// Where the Mark shows at this stage, so worn items must cover all of these to hide it (B-7): "hands" (hand
+        /// and wrist) and, once it has spread up the arm, "neck". Empty: nothing shows.
+        /// </summary>
+        public List<string> MustCover { get; set; } = new List<string>();
     }
 
     public sealed class CompanionStandingData

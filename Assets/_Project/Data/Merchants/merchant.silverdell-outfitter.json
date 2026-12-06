@@ -1,0 +1,20 @@
+{
+  "id": "merchant.silverdell-outfitter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Maren's Outfitters",
+  "description": "A market stall in Silverdell selling clothing, travel gear and the small tools miners go through quickly.",
+  "stock": [
+    "item.work-gloves",
+    "item.high-collared-coat",
+    "item.hooded-traveling-cloak",
+    "item.clothing-ordinary",
+    "item.clothing-cold-weather",
+    "item.thieves-toolkit-replacement-picks",
+    "item.thieves-toolkit",
+    "item.torch",
+    "item.rope",
+    "item.bedroll",
+    "item.minor-healing-potion"
+  ]
+}

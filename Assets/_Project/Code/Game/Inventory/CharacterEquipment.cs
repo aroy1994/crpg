@@ -79,7 +79,8 @@ namespace Crpg.Game.Inventory
                     // A light source (a torch, a lantern) is carried in the off hand (M7).
                     return data.LightBrightFeet > 0 ? null : $"{data.Name} can't be held in the off hand.";
                 case EquipSlot.Worn:
-                    if (!(data is MagicItemData magic) || magic.Category != "worn")
+                    // Mundane garments that hide the Mark (a high collar, a hood, gloves) can be worn too (B-7).
+                    if (!data.HidesMark && (!(data is MagicItemData magic) || magic.Category != "worn"))
                     {
                         return $"{data.Name} isn't a worn item.";
                     }

@@ -66,11 +66,14 @@ namespace Crpg.Game.Party
 
         /// <summary>
         /// True when the Mark shows (Spreading or worse) and nothing hides it: neither content (a Deception that
-        /// covered it) nor a worn item that hides it.
+        /// covered it) nor worn items covering everywhere it shows at this stage (B-7: gloves, then a collar or hood too).
         /// </summary>
         public bool MarkVisible =>
-            Standing.GetMarkStage() >= PlayerStanding.MarkVisibleFromStage && !Standing.IsMarkHidden
-            && !(MainCharacter?.Inventory.Equipment.Worn.Any(i => i.Item.HidesMark) ?? false);
+            Standing.GetMarkStage() >= PlayerStanding.MarkVisibleFromStage && !Standing.IsMarkHidden && !MarkCoveredByClothes;
+
+        /// <summary>Worn items cover every place the Mark shows at its current stage.</summary>
+        public bool MarkCoveredByClothes =>
+            MainCharacter != null && MarkCover.IsCovered(Standing.Settings.MarkStages[Standing.GetMarkStage()], MainCharacter.Inventory.Equipment.Worn.Select(i => i.Item));
 
         /// <summary>The global story flags (task 4-7).</summary>
         public StoryFlags Flags { get; }

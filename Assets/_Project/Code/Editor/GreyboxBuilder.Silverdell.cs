@@ -14,6 +14,8 @@ namespace Crpg.Editor
         public const string SilverdellRoadSpawn = "silverdell.road";
         public const string SilverdellMineGateSpawn = "silverdell.mine-gate";
 
+        public const string OutfitterId = "merchant.silverdell-outfitter";
+
         private static void BuildSilverdell()
         {
             var scene = StartScene(SceneNames.Silverdell);
@@ -110,6 +112,12 @@ namespace Crpg.Editor
             }
 
             Label(labels, "Market", new Vector3(1f, 5f, -10f));
+
+            // B-7: an outfitter at the first stall sells clothes that hide the Mark and replacement picks (merchant data).
+            var outfitter = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            TestMovementSceneBuilder.Place(outfitter, people, "Maren (outfitter)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
+            TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Maren's Outfitters", new string[0], merchantId: OutfitterId);
+            Label(outfitter, "Maren's Outfitters", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
             for (var i = 0; i < 6; i++)
             {
                 var x = 30f + ((i % 3) * 6f);

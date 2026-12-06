@@ -31,6 +31,9 @@ namespace Crpg.Unity.World
         [SerializeField, Tooltip("Merchants only: item IDs for sale (endless stock).")]
         private string[] stockItemIds = new string[0];
 
+        [SerializeField, Tooltip("Merchants only: a merchant data ID (merchant.*); its name and stock win over the fields here.")]
+        private string merchantId = "";
+
         [SerializeField, Tooltip("Talk only: the Yarn node the conversation starts at.")]
         private string yarnNode = "";
 
@@ -49,6 +52,8 @@ namespace Crpg.Unity.World
         public string DisplayName => displayName;
 
         public string[] StockItemIds => stockItemIds;
+
+        public string MerchantId => merchantId;
 
         public string YarnNode => yarnNode;
     }

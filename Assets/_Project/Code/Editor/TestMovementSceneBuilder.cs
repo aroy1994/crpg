@@ -242,13 +242,14 @@ namespace Crpg.Editor
             "item.bedroll", "item.silver-chunk",
         };
 
-        internal static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock, string yarnNode = "")
+        internal static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock, string yarnNode = "", string merchantId = "")
         {
             var interactable = go.AddComponent<Interactable>();
             var data = new SerializedObject(interactable);
             data.FindProperty("kind").enumValueIndex = (int)kind;
             data.FindProperty("displayName").stringValue = displayName;
             data.FindProperty("yarnNode").stringValue = yarnNode;
+            data.FindProperty("merchantId").stringValue = merchantId;
             var array = data.FindProperty("stockItemIds");
             array.arraySize = stock.Length;
             for (var i = 0; i < stock.Length; i++)

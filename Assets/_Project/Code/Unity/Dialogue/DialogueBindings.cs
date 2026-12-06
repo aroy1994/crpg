@@ -49,6 +49,8 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "quest_stage", (Func<string, string>)(id => api().QuestStageOf(id)));
             Function(runner, "suspicion_stage", (Func<float>)(() => api().SuspicionStage()));
             Function(runner, "mark_visible", (Func<bool>)(() => api().MarkVisible()));
+            Function(runner, "mark_hidden", (Func<bool>)(() => api().MarkHidden()));
+            Function(runner, "mark_close_look", (Func<float, bool>)(dc => api().MarkCloseLook((int)dc)));
             Function(runner, "standing_word", (Func<string, string>)(id => api().StandingWord(id)));
             Function(runner, "morality_label", (Func<string>)(() => api().MoralityLabel()));
             Function(runner, "mark_stage", (Func<float>)(() => api().MarkStage()));

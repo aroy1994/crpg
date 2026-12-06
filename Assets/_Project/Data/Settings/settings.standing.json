@@ -47,19 +47,30 @@
     "markStages": [
       {
         "id": "mark-stage.faint",
-        "min": 0
+        "min": 0,
+        "mustCover": []
       },
       {
         "id": "mark-stage.spreading",
-        "min": 20
+        "min": 20,
+        "mustCover": [
+          "hands"
+        ]
       },
       {
         "id": "mark-stage.marked",
-        "min": 45
+        "min": 45,
+        "mustCover": [
+          "hands"
+        ]
       },
       {
         "id": "mark-stage.claimed",
-        "min": 70
+        "min": 70,
+        "mustCover": [
+          "hands",
+          "neck"
+        ]
       }
     ],
     "markAmounts": {

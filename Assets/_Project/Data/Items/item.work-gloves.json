@@ -1,0 +1,18 @@
+{
+  "id": "item.work-gloves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Work Gloves",
+  "description": "Plain leather gloves, scuffed at the fingertips. Anyone who handles rope, stone or tools wears a pair, so nobody looks twice at them.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 5,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "hidesMark": true,
+  "markCovers": [
+    "hands"
+  ]
+}

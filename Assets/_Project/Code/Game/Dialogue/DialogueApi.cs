@@ -126,6 +126,37 @@ namespace Crpg.Game.Dialogue
 
         public bool MarkVisible() => Party.MarkVisible;
 
+        public const string DeceptionSkill = "skill.deception";
+
+        /// <summary>mark_hidden(): true when onlookers can't see the Mark (it doesn't show yet, content hid it, or clothes cover it).</summary>
+        public bool MarkHidden() => !Party.MarkVisible;
+
+        /// <summary>The last close-look Deception roll, for the conversation to describe (null if none was needed).</summary>
+        public Crpg.Rules.Checks.CheckResult LastMarkLook { get; private set; }
+
+        /// <summary>
+        /// mark_close_look(dc): someone looks closely at a covered Mark. Clothes alone won't do: the main character
+        /// rolls Deception against the DC (usually the onlooker's Perception DC) to keep it hidden. Returns true when
+        /// the Mark stays hidden: it doesn't show yet or content hid it (no roll), or the Deception succeeds. A Mark
+        /// that isn't covered at all is seen without a roll.
+        /// </summary>
+        public bool MarkCloseLook(int dc)
+        {
+            LastMarkLook = null;
+            if (Party.Standing.GetMarkStage() < Crpg.Game.Story.PlayerStanding.MarkVisibleFromStage || Party.Standing.IsMarkHidden)
+            {
+                return true;
+            }
+
+            if (!Party.MarkCoveredByClothes || Party.MainCharacter == null)
+            {
+                return false;
+            }
+
+            LastMarkLook = Party.MainCharacter.Character.GetStatistic(DeceptionSkill).Roll(Dice, dc);
+            return LastMarkLook.Degree == Crpg.Rules.Checks.DegreeOfSuccess.Success || LastMarkLook.Degree == Crpg.Rules.Checks.DegreeOfSuccess.CriticalSuccess;
+        }
+
         public void Meet(string id) => Party.Standing.Meet(id);
 
         public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");

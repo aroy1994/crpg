@@ -397,9 +397,15 @@ namespace Crpg.UI.Party
             OpenSide();
         }
 
-        public void OpenMerchant(string merchantName, string[] stockIds)
+        public void OpenMerchant(string merchantName, string[] stockIds, string merchantId = null)
         {
             var registry = ContentSource.Registry;
+            if (!string.IsNullOrEmpty(merchantId) && registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var data))
+            {
+                merchantName = data.Name;
+                stockIds = data.Stock.ToArray();
+            }
+
             Places.Merchant = new Merchant(merchantName, stockIds.Where(registry.Contains).Select(registry.Get<Crpg.Data.ItemData>));
             _side.ShowMerchant(Places.Merchant);
             OpenSide();
@@ -717,7 +723,7 @@ namespace Crpg.UI.Party
             }
             else
             {
-                OpenMerchant(interactable.DisplayName, interactable.StockItemIds);
+                OpenMerchant(interactable.DisplayName, interactable.StockItemIds, interactable.MerchantId);
             }
         }
 
