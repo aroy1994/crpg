@@ -87,7 +87,11 @@ namespace Crpg.Game.Combat.Actions
             return new ActionOutcome(summary, from, to);
         }
 
-        private static float PathFeet(Encounter encounter, Combatant actor, GroundPoint to) => encounter.Terrain.PathLengthFeet(actor.Position, to);
+        /// <summary>The walk's length in feet, with difficult terrain from spells counting double.</summary>
+        public static float PathFeet(Encounter encounter, Combatant actor, GroundPoint to)
+        {
+            return encounter.Terrain.PathLengthFeet(actor.Position, to) + Spells.SpellZones.DifficultExtraFeet(encounter, actor, actor.Position, to);
+        }
     }
 
     /// <summary>Step: move 5 feet for 1 action without triggering reactions. Needs a Speed of at least 10 feet.</summary>

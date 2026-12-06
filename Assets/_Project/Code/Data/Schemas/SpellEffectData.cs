@@ -80,6 +80,9 @@ namespace Crpg.Data
         /// <summary>Spells whose only effect is narrative or out of combat (a light, a message): casting them is enough.</summary>
         public bool Narrative { get; set; }
 
+        /// <summary>The area stays after casting (Grease, Mist, Darkness): see <see cref="SpellZoneData"/>.</summary>
+        public SpellZoneData Zone { get; set; }
+
         internal IEnumerable<string> Check(SpellData spell)
         {
             if (!new[] { Enemy, Ally, Creature, Self }.Contains(Target))
@@ -133,6 +136,14 @@ namespace Crpg.Data
                 }
             }
 
+            if (Zone != null)
+            {
+                foreach (var m in Zone.Check().Concat(Zone.Effect?.Check(spell) ?? Enumerable.Empty<string>()))
+                {
+                    yield return m;
+                }
+            }
+
             foreach (var bonus in Bonuses)
             {
                 foreach (var m in bonus.Check())
@@ -154,6 +165,50 @@ namespace Crpg.Data
         }
 
         public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions);
+    }
+
+    /// <summary>A spell area that lingers: difficult terrain, concealment, darkness, and a save for creatures caught in it.</summary>
+    public sealed class SpellZoneData
+    {
+        public const string OnCast = "cast";
+        public const string OnEnter = "enter";
+        public const string OnStartOfTurn = "start";
+
+        public static readonly string[] TriggerKinds = { OnCast, OnEnter, OnStartOfTurn };
+
+        /// <summary>Moving through it costs double (fliers ignore it).</summary>
+        public bool Difficult { get; set; }
+
+        /// <summary>Creatures inside are concealed, and those outside are concealed to those inside (Mist).</summary>
+        public bool Concealing { get; set; }
+
+        /// <summary>Magical darkness: no light inside, so only darkvision sees in or out of it.</summary>
+        public bool Darkness { get; set; }
+
+        /// <summary>When creatures roll against it: "cast" (in the area when cast), "enter" (moving in), "start" (starting a turn inside).</summary>
+        public List<string> Triggers { get; set; } = new List<string>();
+
+        /// <summary>The save they roll (reflex, fortitude, will).</summary>
+        public string Defense { get; set; }
+
+        /// <summary>What happens to them, by the degree of their save.</summary>
+        public SpellEffectData Effect { get; set; }
+
+        /// <summary>What it does to a creature ends when the creature leaves the area (Entangling Flora's Speed penalty).</summary>
+        public bool WhileInside { get; set; }
+
+        internal IEnumerable<string> Check()
+        {
+            if (Triggers.Any(t => !TriggerKinds.Contains(t)))
+            {
+                yield return "effect.zone.triggers must be cast, enter or start";
+            }
+
+            if (Triggers.Count > 0 && (Effect == null || Defense == null))
+            {
+                yield return "effect.zone: triggers need a defense and an effect";
+            }
+        }
     }
 
     public sealed class SpellDamageData

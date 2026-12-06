@@ -21,11 +21,16 @@
   "range": "60 feet",
   "rangeFeet": 60,
   "area": {
-    "shape": "other",
-    "text": "squares on the ground in a 15-foot burst"
+    "shape": "burst",
+    "sizeFeet": 15
   },
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "difficult terrain"
+  "engineNotes": "Difficult terrain is measured along the straight line of a move.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "difficult": true
+    }
+  }
 }

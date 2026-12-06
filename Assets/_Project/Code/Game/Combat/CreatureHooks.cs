@@ -19,6 +19,7 @@ namespace Crpg.Game.Combat
         public static void StartOfTurn(Encounter encounter, Combatant actor)
         {
             SpellWards.StartOfTurn(encounter, actor);
+            Spells.SpellZones.StartOfTurn(encounter, actor);
             var dice = actor.Abilities?.ActionsPerTurn;
             if (dice != null)
             {

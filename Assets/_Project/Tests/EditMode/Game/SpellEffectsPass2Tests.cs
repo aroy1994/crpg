@@ -168,5 +168,64 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(fighter.Creature.MaxHitPoints, fighter.Creature.HitPoints);
             Assert.IsFalse(foe.Effects.Any(e => e.Kind == CombatEffectKind.Misfortune));
         }
+
+        // ---- lingering areas ----
+
+        /// <summary>Casts a spell from Vance at a point (no slot needed: the option is treated as a cantrip).</summary>
+        private static void CastAt(Encounter encounter, Combatant caster, string spellId, float x, float z, int actions = 0)
+        {
+            var spell = Registry.Get<SpellData>(spellId);
+            var option = new SpellCastOption(SpellSourceKind.Cantrip, spell, System.Math.Max(1, spell.Rank)) { Dc = 17 };
+            SpellResolver.Cast(encounter, caster, option, actions > 0 ? actions : spell.CastActions.First(), ActionTarget.At(new Crpg.Game.Movement.GroundPoint(x, z)));
+        }
+
+        [Test]
+        public void MudPit_MakesWalkingThroughItCostDouble_ButNotForFliers()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 40);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+            CastAt(encounter, vance, "spell.mud-pit", 0, 20);
+
+            var to = new Crpg.Game.Movement.GroundPoint(0, 10);
+            var feet = StrideAction.PathFeet(encounter, foe, to);
+            Assert.AreEqual(30f + 25f, feet, 1.5f, "25 of the 30 feet are inside the 15-foot burst (z 35 down to 10)");
+            foe.Creature.FlySpeed = 30;
+            Assert.AreEqual(30f, StrideAction.PathFeet(encounter, foe, to), 0.5f);
+        }
+
+        [Test]
+        public void Grease_KnocksDownThoseInItWhenCast()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 20);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+
+            dice.Enqueue(2); // Reflex +10 + 2 = 12 vs 17: failure
+            CastAt(encounter, vance, "spell.grease", 0, 20);
+
+            Assert.IsTrue(foe.Creature.Conditions.Has(ConditionCatalog.Prone));
+            Assert.AreEqual(1, encounter.Zones.Count);
+        }
+
+        [Test]
+        public void Mist_ConcealsThoseInside_AndDarknessHidesThemFromNormalEyes()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 40);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+            CastAt(encounter, vance, "spell.mist", 0, 40);
+            Assert.AreEqual(5, Crpg.Game.Combat.Spells.SpellZones.TargetingDc(encounter, vance, foe));
+
+            encounter.Zones.Clear();
+            CastAt(encounter, vance, "spell.darkness", 0, 40);
+            vance.Vision = Crpg.Game.Exploration.Vision.Normal;
+            Assert.AreEqual(11, Crpg.Game.Combat.Spells.SpellZones.TargetingDc(encounter, vance, foe));
+            vance.Vision = Crpg.Game.Exploration.Vision.Darkvision;
+            Assert.AreEqual(0, Crpg.Game.Combat.Spells.SpellZones.TargetingDc(encounter, vance, foe));
+        }
     }
 }

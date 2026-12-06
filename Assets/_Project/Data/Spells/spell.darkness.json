@@ -33,6 +33,11 @@
       "description": "Creatures with darkvision (though not greater darkvision) can see through the darkness only dimly, treating anything viewed through it as concealed."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "light/darkness area effect"
+  "engineNotes": "Darkvision sees through it (as the rank 2 spell allows); creatures without it treat targets inside, or outside when they're inside, as their vision in darkness allows. Suppressing light sources in the scene isn't shown.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "darkness": true
+    }
+  }
 }

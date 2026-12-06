@@ -22,8 +22,8 @@
   "range": "60 feet",
   "rangeFeet": 60,
   "area": {
-    "shape": "other",
-    "text": "5-foot burst or more"
+    "shape": "burst",
+    "sizeFeet": 5
   },
   "duration": "1 minute",
   "durationSeconds": 60,
@@ -33,6 +33,34 @@
       "description": "The barriers hang in the air, so the area is also difficult terrain for flying creatures."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "creates difficult terrain"
+  "engineNotes": "Clearing a square with an Interact isn't offered. The rank 4 version isn't modelled.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "difficult": true
+    },
+    "byActions": [
+      {
+        "actions": 1,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 5
+        }
+      },
+      {
+        "actions": 2,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 10
+        }
+      },
+      {
+        "actions": 3,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 15
+        }
+      }
+    ]
+  }
 }

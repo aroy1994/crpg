@@ -30,6 +30,35 @@
       "description": "The area becomes a 20-foot burst and the range becomes 60 feet."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "main effect is difficult terrain plus a save/Athletics check triggered when creatures move, with immobilized and a lingering Speed penalty; heightened step also changes area and range"
+  "engineNotes": "Creatures roll Reflex (not the better of Reflex and Athletics) when they enter the web or start a turn in it (the rules say each time they begin a move inside). Clearing squares with slashing or fire damage isn't modelled.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "difficult": true,
+      "triggers": [
+        "enter",
+        "start"
+      ],
+      "defense": "reflex",
+      "effect": {
+        "target": "creature",
+        "outcomes": [
+          {
+            "on": [
+              "failure"
+            ],
+            "speedPenalty": 10,
+            "rounds": 1
+          },
+          {
+            "on": [
+              "criticalFailure"
+            ],
+            "condition": "condition.immobilized",
+            "rounds": 1
+          }
+        ]
+      }
+    }
+  }
 }

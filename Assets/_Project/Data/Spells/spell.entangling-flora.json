@@ -21,11 +21,40 @@
   "range": "120 feet",
   "rangeFeet": 120,
   "area": {
-    "shape": "other",
-    "text": "all squares in a 20-foot burst"
+    "shape": "burst",
+    "sizeFeet": 20
   },
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "difficult-terrain zone with effects applied each turn creatures start in the area, plus immobilized"
+  "engineNotes": "The Speed penalty counts as a status penalty (the rules say circumstance). Escaping the plants isn't offered; leaving the area ends the penalty.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "difficult": true,
+      "triggers": [
+        "start"
+      ],
+      "defense": "reflex",
+      "whileInside": true,
+      "effect": {
+        "target": "creature",
+        "outcomes": [
+          {
+            "on": [
+              "failure",
+              "criticalFailure"
+            ],
+            "speedPenalty": 10
+          },
+          {
+            "on": [
+              "criticalFailure"
+            ],
+            "condition": "condition.immobilized",
+            "rounds": 1
+          }
+        ]
+      }
+    }
+  }
 }

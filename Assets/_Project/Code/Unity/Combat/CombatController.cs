@@ -645,8 +645,10 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
-            var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners));
             var target = ActionTarget.At(Terrain.ToFeet(corners[corners.Count - 1]));
+
+            // Difficult terrain from spells counts double.
+            var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners)) + Crpg.Game.Combat.Spells.SpellZones.DifficultExtraFeet(Encounter, actor, actor.Position, target.Point.Value);
             var whyNot = action.WhyNot(Encounter, actor, target);
             var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.MoveSpeed) : action.Cost(Encounter, actor, target);
             ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));

@@ -242,6 +242,7 @@ namespace Crpg.Game.Combat
             }
 
             SpellWards.AfterHostile(this, action, actor, target);
+            Spells.SpellZones.AfterAction(this, actor, action);
             CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
             return outcome;
@@ -297,7 +298,10 @@ namespace Crpg.Game.Combat
                 return Fumbled(action, actor, $"{actor.Name}'s {action.Name} finds nothing there.", null);
             }
 
-            var ownDc = foe != null && foe != actor ? TargetConcealmentDc(actor, foe, action is Actions.IIgnoresConcealment) : 0;
+            var ignores = action is Actions.IIgnoresConcealment;
+            var ownDc = foe != null && foe != actor ? TargetConcealmentDc(actor, foe, ignores) : 0;
+            var zoneDc = foe != null && foe != actor ? Spells.SpellZones.TargetingDc(this, actor, foe) : 0;
+            ownDc = Math.Max(ownDc, ignores && zoneDc < Detection.HiddenFlatCheckDc ? 0 : zoneDc);
             var targetingDc = Math.Max(Math.Max(conditions.TargetingFlatCheckDc, ownDc), Math.Max(sightDc, detectionDc));
             if (foe != null && foe != actor && targetingDc > 0)
             {
@@ -316,6 +320,9 @@ namespace Crpg.Game.Combat
         /// invisible (See the Unseen) treats an invisible creature as concealed instead.
         /// </summary>
         public const int ConcealedFlatCheckDc = 5;
+
+        /// <summary>Lingering spell areas (Grease, Mist, Darkness) in this fight.</summary>
+        public List<Spells.SpellZone> Zones { get; } = new List<Spells.SpellZone>();
 
         public static int TargetConcealmentDc(Combatant observer, Combatant target, bool ignoresConcealment = false)
         {

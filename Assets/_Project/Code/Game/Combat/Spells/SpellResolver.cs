@@ -103,6 +103,15 @@ namespace Crpg.Game.Combat.Spells
                 return new ActionOutcome(heading);
             }
 
+            // A lingering area (Grease, Mist): it's laid down, and anyone it catches is handled by the zone.
+            if (effect.Zone != null && target.Point.HasValue && AreaFor(caster, numbers, target.Point.Value) is SpellArea zoneArea)
+            {
+                encounter.Log.Add($"{heading}.", details.ToArray());
+                var rounds = Math.Max(1, (spell.DurationSeconds ?? SecondsPerRound) / SecondsPerRound);
+                SpellZones.Place(encounter, caster, option.WithRank(rank), zoneArea, rounds);
+                return new ActionOutcome(heading);
+            }
+
             var context = new CastContext(encounter, caster, spell, option, rank, numbers, details);
             if (spell.Traits.Contains(AttackTrait) || numbers.Defense == "ac")
             {

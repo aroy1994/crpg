@@ -20,6 +20,7 @@ namespace Crpg.Game.Combat
                 PrecisionDiceVsOffGuard = SneakAttackDice(built.Character, registry),
             };
             combatant.HeldWeaponIds = DefaultHeld(combatant);
+            combatant.Vision = Exploration.Lighting.VisionOf(built.Build, registry);
             var caster = new Crpg.Game.Spells.Spellcaster(built, registry);
             if (caster.IsCaster || caster.Focus.HasPool)
             {
@@ -87,6 +88,8 @@ namespace Crpg.Game.Combat
                 Shield = data.Shield != null ? new CombatShield(null, data.Shield.Name, data.Shield.AcBonus, data.Shield.Hardness, data.Shield.HitPoints, data.Shield.BreakThreshold) : null,
             };
             combatant.HeldWeaponIds = DefaultHeld(combatant);
+            combatant.Vision = data.Senses.Any(s => s.Contains("darkvision")) ? Exploration.Vision.Darkvision
+                : data.Senses.Any(s => s.Contains("low-light")) ? Exploration.Vision.LowLight : Exploration.Vision.Normal;
             foreach (var granted in data.Abilities.SelectMany(a => a.Grants))
             {
                 (granted.StartsWith("feature.", System.StringComparison.Ordinal) ? combatant.Features : combatant.Feats).Add(granted);

@@ -19,12 +19,34 @@
   "range": "30 feet",
   "rangeFeet": 30,
   "area": {
-    "shape": "other",
-    "text": "4 contiguous 5-foot squares or"
+    "shape": "burst",
+    "sizeFeet": 5
   },
   "targets": "1 object of 1 Bulk or less",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "creates a terrain area and affects objects"
+  "engineNotes": "Only the area version (a 5-foot burst, which covers 4 squares); the object version isn't offered. Creatures always roll Reflex (not the better of Reflex and Acrobatics). Entering means ending a move inside it.",
+  "effect": {
+    "target": "creature",
+    "zone": {
+      "triggers": [
+        "cast",
+        "enter"
+      ],
+      "defense": "reflex",
+      "effect": {
+        "target": "creature",
+        "outcomes": [
+          {
+            "on": [
+              "failure",
+              "criticalFailure"
+            ],
+            "condition": "condition.prone",
+            "lasting": true
+          }
+        ]
+      }
+    }
+  }
 }

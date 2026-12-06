@@ -124,6 +124,9 @@ namespace Crpg.Game.Combat
 
         public ISet<string> Feats { get; } = new HashSet<string>();
 
+        /// <summary>How it sees in the dark (darkvision sees through magical darkness).</summary>
+        public Exploration.Vision Vision { get; set; }
+
         /// <summary>No physical form (ghosts): no Grapple, Shove or Trip against it, or by it against the corporeal.</summary>
         public bool IsIncorporeal => StatBlock != null && StatBlock.Traits.Contains(IncorporealTrait);
 
