@@ -1,0 +1,128 @@
+{
+  "id": "creature.kindle-wisp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "languages": [],
+  "loot": [],
+  "lootCopper": 0,
+  "name": "Kindle Wisp",
+  "description": "A small, grinning spirit of living flame that flits about on smoky wings and breathes gouts of fire.",
+  "traits": [
+    "trait.elemental",
+    "trait.fire"
+  ],
+  "level": 1,
+  "size": "small",
+  "perception": 3,
+  "senses": [
+    "darkvision",
+    "smoke vision"
+  ],
+  "attributes": {
+    "strength": 0,
+    "dexterity": 4,
+    "constitution": 0,
+    "intelligence": -2,
+    "wisdom": 0,
+    "charisma": 2
+  },
+  "skills": {
+    "skill.acrobatics": 7,
+    "skill.deception": 7
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 3,
+    "reflex": 9,
+    "will": 7
+  },
+  "hitPoints": 16,
+  "immunities": [
+    "bleed",
+    "fire",
+    "paralyzed",
+    "poison",
+    "sleep"
+  ],
+  "weaknesses": {
+    "cold": 3
+  },
+  "speed": 20,
+  "otherSpeeds": {
+    "fly": 25
+  },
+  "strikes": [
+    {
+      "name": "jaws",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ],
+      "extraDamage": [
+        {
+          "damage": "1d4",
+          "damageType": "fire"
+        }
+      ]
+    }
+  ],
+  "spellcasting": [
+    {
+      "tradition": "arcane",
+      "kind": "innate",
+      "dc": 15,
+      "spells": [
+        {
+          "spell": "spell.daze",
+          "rank": 1,
+          "uses": 0
+        }
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Flame Breath",
+      "description": "A 15-foot cone of fire: 2d4 fire damage (DC 17 basic Reflex), and 1d4 persistent fire on a failure. It must wait 1d4 rounds before breathing again.",
+      "activity": {
+        "kind": "effect",
+        "frequency": "minute",
+        "use": {
+          "defense": "basic reflex",
+          "dc": 17,
+          "area": {
+            "shape": "cone",
+            "sizeFeet": 15
+          },
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "damage": [
+              {
+                "dice": "2d4",
+                "type": "fire"
+              }
+            ],
+            "persistent": {
+              "dice": "1d4",
+              "type": "fire"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Innate Spells",
+      "description": "Daze at will (DC 15). It also knows ignition and light."
+    },
+    {
+      "name": "Fast Healing",
+      "description": "It heals 2 HP each turn while touching fire.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "fire on the ground is not modelled"
+    }
+  ]
+}

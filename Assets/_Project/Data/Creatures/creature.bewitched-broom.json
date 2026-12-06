@@ -1,0 +1,85 @@
+{
+  "id": "creature.bewitched-broom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "languages": [],
+  "loot": [],
+  "lootCopper": 0,
+  "name": "Bewitched Broom",
+  "description": "A household broom stirred into motion by a minor enchantment. It sweeps at anyone it is set against, raising choking clouds of dust.",
+  "traits": [
+    "trait.construct",
+    "trait.mindless"
+  ],
+  "level": -1,
+  "size": "small",
+  "perception": 3,
+  "senses": [
+    "darkvision"
+  ],
+  "attributes": {
+    "strength": 0,
+    "dexterity": 1,
+    "constitution": 0,
+    "intelligence": -5,
+    "wisdom": 0,
+    "charisma": -5
+  },
+  "skills": {
+    "skill.athletics": 5
+  },
+  "armorClass": 15,
+  "brokenArmorClass": 13,
+  "hardness": 2,
+  "saves": {
+    "fortitude": 3,
+    "reflex": 6,
+    "will": 3
+  },
+  "hitPoints": 6,
+  "immunities": [
+    "bleed",
+    "death-effects",
+    "disease",
+    "doomed",
+    "drained",
+    "fatigued",
+    "healing",
+    "mental",
+    "nonlethal-attacks",
+    "paralyzed",
+    "poison",
+    "sickened",
+    "spirit",
+    "unconscious",
+    "vitality",
+    "void"
+  ],
+  "speed": 15,
+  "strikes": [
+    {
+      "name": "bristles",
+      "ranged": false,
+      "attackBonus": 6,
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.magical",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Construct Armor",
+      "description": "Hardness 2 until it is critically hit or drops below half its Hit Points; then its AC falls to 13."
+    },
+    {
+      "name": "Dust",
+      "description": "A creature hit by its bristles must pass a DC 15 Fortitude save or spend its next action coughing.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "a Strike rider with a save that costs an action is not modelled yet"
+    }
+  ]
+}

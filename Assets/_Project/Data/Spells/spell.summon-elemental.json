@@ -56,6 +56,13 @@
       "description": "The creature is level 15."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "summons a creature"
+  "engineNotes": "The creature is picked automatically (the strongest that qualifies) and fights under the AI, using its 2 actions when the spell is cast and on each Sustain. (Minions get no reactions; that limit isn't applied yet.)",
+  "effect": {
+    "target": "creature",
+    "summon": {
+      "traits": [
+        "trait.elemental"
+      ]
+    }
+  }
 }

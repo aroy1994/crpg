@@ -1,0 +1,81 @@
+{
+  "id": "creature.thornling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "languages": [],
+  "loot": [],
+  "lootCopper": 0,
+  "name": "Thornling",
+  "description": "A tiny figure of twigs and bramble that guards a patch of wild growth and flings splinters at intruders.",
+  "traits": [
+    "trait.fey",
+    "trait.plant",
+    "trait.wood"
+  ],
+  "level": -1,
+  "size": "tiny",
+  "perception": 5,
+  "senses": [
+    "darkvision"
+  ],
+  "attributes": {
+    "strength": 1,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": -1,
+    "wisdom": 1,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.acrobatics": 5,
+    "skill.nature": 3,
+    "skill.stealth": 5
+  },
+  "armorClass": 15,
+  "saves": {
+    "fortitude": 5,
+    "reflex": 7,
+    "will": 3
+  },
+  "hitPoints": 10,
+  "weaknesses": {
+    "fire": 2
+  },
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "claw",
+      "ranged": false,
+      "attackBonus": 7,
+      "damage": "1d4+1",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    },
+    {
+      "name": "splinter",
+      "ranged": true,
+      "rangeFeet": 30,
+      "attackBonus": 7,
+      "damage": "1d4",
+      "damageType": "piercing",
+      "traits": []
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Weakness to Axes",
+      "description": "Axes deal 2 extra damage to it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "weakness to a weapon group is not modelled"
+    },
+    {
+      "name": "Bramble Jump",
+      "description": "In undergrowth, it slips into the growth and reappears in other undergrowth within 60 feet.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "scenes do not mark undergrowth"
+    }
+  ]
+}

@@ -80,6 +80,9 @@ namespace Crpg.Data
         /// <summary>Spells whose only effect is narrative or out of combat (a light, a message): casting them is enough.</summary>
         public bool Narrative { get; set; }
 
+        /// <summary>A summoning: the kinds of creature it can call (any of these traits), at the rank's level limit.</summary>
+        public SpellSummonData Summon { get; set; }
+
         /// <summary>The area stays after casting (Grease, Mist, Darkness): see <see cref="SpellZoneData"/>.</summary>
         public SpellZoneData Zone { get; set; }
 
@@ -165,6 +168,12 @@ namespace Crpg.Data
         }
 
         public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions);
+    }
+
+    /// <summary>What a summoning spell calls: a creature with any of these traits (e.g. trait.animal).</summary>
+    public sealed class SpellSummonData
+    {
+        public List<string> Traits { get; set; } = new List<string>();
     }
 
     /// <summary>A spell area that lingers: difficult terrain, concealment, darkness, and a save for creatures caught in it.</summary>

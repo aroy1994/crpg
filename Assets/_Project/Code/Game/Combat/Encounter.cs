@@ -37,6 +37,37 @@ namespace Crpg.Game.Combat
 
         public IReadOnlyList<Combatant> Combatants { get; }
 
+        /// <summary>The loaded content, for things that need it mid-fight (what a summoning spell calls). May be null in tests.</summary>
+        public Crpg.Data.ContentRegistry Registry { get; set; }
+
+        /// <summary>A creature joined the fight after it began (a summoned minion): the scene gives it a figure.</summary>
+        public event Action<Combatant> CombatantJoined;
+
+        /// <summary>A minion acting during its summoner's turn: it counts as the active creature while it does.</summary>
+        private Combatant _actingMinion;
+
+        /// <summary>Adds a creature mid-fight without a turn of its own (summoned minions act when their summoner says so).</summary>
+        public void Join(Combatant combatant)
+        {
+            ((List<Combatant>)Combatants).Add(combatant);
+            CombatantJoined?.Invoke(combatant);
+        }
+
+        /// <summary>Runs a minion's actions as if it were the active creature, then hands the turn back.</summary>
+        public void ActAs(Combatant minion, Action act)
+        {
+            var before = _actingMinion;
+            _actingMinion = minion;
+            try
+            {
+                act();
+            }
+            finally
+            {
+                _actingMinion = before;
+            }
+        }
+
         public ICombatTerrain Terrain { get; }
 
         public IDiceRoller Roller { get; set; }
@@ -55,7 +86,7 @@ namespace Crpg.Game.Combat
         /// <summary>Turn-order panel: the order without dead or fled creatures.</summary>
         public IEnumerable<Combatant> OrderForDisplay => _order.Where(c => !c.IsRemoved);
 
-        public Combatant Active => IsActive && _turnIndex >= 0 ? _order[_turnIndex] : null;
+        public Combatant Active => !IsActive ? null : _actingMinion ?? (_turnIndex >= 0 ? _order[_turnIndex] : null);
 
         public IEnumerable<Combatant> Party => Combatants.Where(c => c.Side == CombatSide.Party);
 
@@ -243,6 +274,7 @@ namespace Crpg.Game.Combat
 
             SpellWards.AfterHostile(this, action, actor, target);
             Spells.SpellZones.AfterAction(this, actor, action);
+            Ai.Minions.Banish(this);
             CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
             return outcome;

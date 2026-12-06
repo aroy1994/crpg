@@ -63,6 +63,9 @@ namespace Crpg.Game.Combat
         /// <summary>The owner loses Value actions at the start of its next turn (Command), then the effect ends.</summary>
         LoseActions,
 
+        /// <summary>Keeps a summoned creature here; it's banished when this ends.</summary>
+        Summoning,
+
         /// <summary>Times a lingering spell area the owner cast (<see cref="Spells.SpellZone"/>); the area ends with it.</summary>
         Zone,
     }

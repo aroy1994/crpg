@@ -175,7 +175,16 @@ namespace Crpg.Game.Combat
         public bool HasFled { get; internal set; }
 
         /// <summary>Gone from the fight for good: dead or fled.</summary>
-        public bool IsRemoved => Creature.IsDead || HasFled;
+        public bool IsRemoved => Creature.IsDead || HasFled || IsBanished;
+
+        /// <summary>The creature whose spell summoned this one (null for everyone else).</summary>
+        public Combatant SummonedBy { get; set; }
+
+        /// <summary>The effect on the summoner that keeps this creature here.</summary>
+        public CombatEffect SummonHolder { get; set; }
+
+        /// <summary>A summoned creature sent away (its spell ended, or it dropped).</summary>
+        public bool IsBanished { get; set; }
 
         /// <summary>Able to take part: not removed, conscious and not stunned out of acting.</summary>
         public bool CanFight => !HasFled && Creature.CanAct;

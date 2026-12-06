@@ -227,5 +227,52 @@ namespace Crpg.Tests.EditMode.Game
             vance.Vision = Crpg.Game.Exploration.Vision.Darkvision;
             Assert.AreEqual(0, Crpg.Game.Combat.Spells.SpellZones.TargetingDc(encounter, vance, foe));
         }
+
+        // ---- summoning ----
+
+        [Test]
+        public void SummonCandidates_FollowTheRankLevelTable()
+        {
+            var summon = Registry.Get<SpellData>("spell.summon-animal").Effect.Summon;
+            Assert.IsTrue(Crpg.Game.Combat.Ai.Minions.Candidates(Registry, summon, 1).All(c => c.Level <= -1 && c.Traits.Contains("trait.animal")));
+            Assert.IsTrue(Crpg.Game.Combat.Ai.Minions.Candidates(Registry, summon, 2).Any(c => c.Level == 1), "rank 2 reaches level 1");
+            Assert.AreEqual(15, Crpg.Game.Combat.Ai.Minions.MaxLevel(10));
+            var undead = Registry.Get<SpellData>("spell.summon-undead").Effect.Summon;
+            Assert.AreEqual("creature.bone-sentry", Crpg.Game.Combat.Ai.Minions.Candidates(Registry, undead, 1).First().Id);
+        }
+
+        [Test]
+        public void SummonAnimal_CallsAnAllyThatActsAtOnce_AndAgainOnSustain_ThenVanishesWhenTheSpellEnds()
+        {
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 30);
+            var encounter = new Encounter(new[] { vance, foe }, new FakeTerrain(), new RandomDiceRoller(7)) { Registry = Registry };
+            encounter.Start("test");
+            if (encounter.Active != vance)
+            {
+                encounter.EndTurn();
+            }
+
+            Assume.That(encounter.Active, Is.EqualTo(vance));
+            var joined = 0;
+            encounter.CombatantJoined += c => joined++;
+            CastAt(encounter, vance, "spell.summon-animal", 0, 10);
+
+            var minion = encounter.Combatants.Single(c => c.SummonedBy == vance);
+            Assert.AreEqual(1, joined);
+            Assert.AreEqual(CombatSide.Allies, minion.Side);
+            Assert.AreEqual(vance, encounter.Active, "still the caster's turn");
+            Assert.Less(Crpg.Game.Movement.GroundPoint.Distance(minion.Position, foe.Position), 25f, "it moved toward the foe");
+            Assert.IsFalse(encounter.Order.Contains(minion), "no turn of its own");
+
+            var sustain = SustainSpellAction.For(vance).Single();
+            var before = minion.Position;
+            Assert.IsNotNull(encounter.Perform(sustain, ActionTarget.None));
+            Assert.IsTrue(foe.Creature.HitPoints < foe.Creature.MaxHitPoints || minion.Position.Z != before.Z || minion.Creature.Turn.ActionsRemaining == 0, "it acted again");
+
+            CombatEffects.Remove(vance, minion.SummonHolder);
+            encounter.Perform(CombatActions.Stride, ActionTarget.At(new Crpg.Game.Movement.GroundPoint(-5, 0)));
+            Assert.IsTrue(minion.IsBanished);
+        }
     }
 }

@@ -40,6 +40,11 @@ namespace Crpg.Game.Combat.Spells
             {
                 var numbers = Numbers;
                 var effect = Spell.Effect ?? new SpellEffectData();
+                if (effect.Summon != null)
+                {
+                    return ActionTargetKind.Ground; // where the summoned creature appears
+                }
+
                 if (numbers.Area != null && SpellArea.TryParseShape(numbers.Area.Shape, out var shape))
                 {
                     return shape == AreaShape.Emanation ? ActionTargetKind.None : ActionTargetKind.Ground;
@@ -80,7 +85,7 @@ namespace Crpg.Game.Combat.Spells
                     }
 
                     var aim = target.Point ?? target.Creature.Position;
-                    var shape = SpellArea.TryParseShape(numbers.Area.Shape, out var s) ? s : AreaShape.Burst;
+                    var shape = numbers.Area != null && SpellArea.TryParseShape(numbers.Area.Shape, out var s) ? s : AreaShape.Burst;
                     if (shape == AreaShape.Burst && Movement.GroundPoint.Distance(actor.Position, aim) > range + CombatGeometry.ToleranceFeet)
                     {
                         return $"Out of range ({range} ft).";
@@ -180,6 +185,7 @@ namespace Crpg.Game.Combat.Spells
 
             var summary = $"{actor.Name} sustains {Spell.Spell.Name}.";
             encounter.Log.Add(summary);
+            Ai.Minions.Sustained(encounter, actor, Spell.Spell.Id);
             return new ActionOutcome(summary);
         }
 

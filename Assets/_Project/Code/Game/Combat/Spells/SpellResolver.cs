@@ -103,6 +103,16 @@ namespace Crpg.Game.Combat.Spells
                 return new ActionOutcome(heading);
             }
 
+            // A summoning: the creature appears at the chosen spot (or beside the caster) and acts at once.
+            if (effect.Summon != null)
+            {
+                encounter.Log.Add($"{heading}.", details.ToArray());
+                var spot = target.Point ?? target.Creature?.Position ?? caster.Position;
+                var rounds = Math.Max(1, (spell.DurationSeconds ?? SecondsPerRound) / SecondsPerRound);
+                Ai.Minions.Summon(encounter, caster, option.WithRank(rank), spot, rounds);
+                return new ActionOutcome(heading);
+            }
+
             // A lingering area (Grease, Mist): it's laid down, and anyone it catches is handled by the zone.
             if (effect.Zone != null && target.Point.HasValue && AreaFor(caster, numbers, target.Point.Value) is SpellArea zoneArea)
             {

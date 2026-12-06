@@ -352,6 +352,12 @@ namespace Crpg.Unity.Combat
             // A step running on the stepper's worker raises these off the main thread: hand them back.
             Encounter.TurnStarted += active => Stepper.OnMainThread(() => OnTurnStarted(active));
             Encounter.Ended += state => Stepper.OnMainThread(() => OnEnded(state));
+            Encounter.Registry = ContentSource.Registry;
+            Encounter.CombatantJoined += joined => Stepper.OnMainThreadNow(() =>
+            {
+                OnCombatantJoined(joined);
+                return true;
+            });
             Crpg.Game.Combat.HeroPointDice.Attach(Encounter, new PromptedHeroPointChoices(Stepper));
             var clock = GameSession.Party?.Clock;
             if (clock != null)
@@ -486,8 +492,46 @@ namespace Crpg.Unity.Combat
                 KeepInView(ViewOf(target.Creature).transform.position);
             }
 
+            FollowMinions();
             FlushFloatingText();
             RefreshVisuals();
+        }
+
+        /// <summary>B-5: a summoned creature gets a copy of its summoner's figure, set to the creature's content.</summary>
+        private void OnCombatantJoined(Combatant joined)
+        {
+            var template = joined.SummonedBy != null ? ViewOf(joined.SummonedBy) : null;
+            if (template == null)
+            {
+                return;
+            }
+
+            var copy = Instantiate(template, Terrain.ToWorld(joined.Position), template.transform.rotation, template.transform.parent);
+            copy.name = $"{joined.Name} (summoned)";
+            copy.SetContentId(joined.StatBlock?.Id ?? template.ContentId);
+            copy.SetSide(joined.Side);
+            copy.Combatant = joined;
+            copy.transform.localScale = template.transform.localScale * 0.8f;
+            combatants = combatants.Append(copy).ToArray();
+        }
+
+        /// <summary>Summoned creatures act inside their summoner's action: walk their figures to where they ended up, hide banished ones.</summary>
+        private void FollowMinions()
+        {
+            foreach (var view in combatants.Where(v => v != null && v.Combatant?.SummonedBy != null))
+            {
+                if (view.Combatant.IsBanished)
+                {
+                    view.gameObject.SetActive(false);
+                    continue;
+                }
+
+                var spot = Terrain.ToWorld(view.Combatant.Position);
+                if ((view.transform.position - spot).sqrMagnitude > 0.01f)
+                {
+                    StartCoroutine(WalkTo(view, spot));
+                }
+            }
         }
 
         /// <summary>The Strike a plain click on an enemy uses: melee if it's in reach, otherwise a ranged weapon.</summary>

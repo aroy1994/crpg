@@ -1,0 +1,98 @@
+{
+  "id": "creature.bone-sentry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "languages": [],
+  "loot": [],
+  "lootCopper": 0,
+  "name": "Bone Sentry",
+  "description": "A skeleton raised to stand watch. It has no thought beyond the last order it was given.",
+  "traits": [
+    "trait.mindless",
+    "trait.skeleton",
+    "trait.undead",
+    "trait.unholy"
+  ],
+  "level": -1,
+  "size": "medium",
+  "perception": 2,
+  "senses": [
+    "darkvision"
+  ],
+  "attributes": {
+    "strength": 2,
+    "dexterity": 4,
+    "constitution": 0,
+    "intelligence": -5,
+    "wisdom": 0,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.acrobatics": 6,
+    "skill.athletics": 3
+  },
+  "armorClass": 16,
+  "saves": {
+    "fortitude": 2,
+    "reflex": 8,
+    "will": 2
+  },
+  "hitPoints": 4,
+  "immunities": [
+    "bleed",
+    "death-effects",
+    "disease",
+    "mental",
+    "paralyzed",
+    "poison",
+    "unconscious"
+  ],
+  "resistances": {
+    "cold": 5,
+    "electricity": 5,
+    "fire": 5,
+    "piercing": 5,
+    "slashing": 5
+  },
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "scimitar",
+      "ranged": false,
+      "attackBonus": 6,
+      "damage": "1d6+2",
+      "damageType": "slashing",
+      "traits": [
+        "trait.forceful",
+        "trait.sweep"
+      ]
+    },
+    {
+      "name": "claw",
+      "ranged": false,
+      "attackBonus": 6,
+      "damage": "1d4+2",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile"
+      ]
+    },
+    {
+      "name": "shortbow",
+      "ranged": true,
+      "rangeFeet": 60,
+      "attackBonus": 6,
+      "damage": "1d6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.deadly-d10"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Void Healing",
+      "description": "Void energy heals it and vitality energy harms it."
+    }
+  ]
+}
