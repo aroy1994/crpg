@@ -38,6 +38,29 @@ namespace Crpg.Unity.Session
         /// <summary>Loot waiting to be picked up after a fight.</summary>
         public static LootPile Loot { get; private set; } = new LootPile();
 
+        /// <summary>Where the party and camera go when the scene a save was loaded into starts (taken once).</summary>
+        private static Crpg.Game.Saves.SceneState _pendingScene;
+
+        /// <summary>Takes over a loaded save's party and loot; the scene it names loads next.</summary>
+        public static void LoadGame(Crpg.Game.Saves.LoadedGame loaded)
+        {
+            Party = loaded.Party;
+            Loot = loaded.Loot ?? new LootPile();
+            IsTestParty = false;
+            _pendingScene = loaded.Scene;
+        }
+
+        /// <summary>The saved positions for the scene that's starting, once; null when the scene wasn't loaded from a save.</summary>
+        public static Crpg.Game.Saves.SceneState TakePendingScene()
+        {
+            var scene = _pendingScene;
+            _pendingScene = null;
+            return scene;
+        }
+
+        /// <summary>True while a loaded save's scene is starting (no autosave for arriving).</summary>
+        public static bool IsRestoringScene => _pendingScene != null;
+
         /// <summary>Throws away loot nobody picked up (the test scene's Restart).</summary>
         public static void ClearLoot() => Loot = new LootPile();
 

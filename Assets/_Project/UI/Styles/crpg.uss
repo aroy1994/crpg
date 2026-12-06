@@ -855,6 +855,10 @@
     margin-bottom: 6px;
 }
 
+.toast-line {
+    color: rgb(232, 220, 196);
+}
+
 .toast-line--up {
     color: rgb(170, 210, 140);
     -unity-font-style: bold;

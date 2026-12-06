@@ -95,6 +95,7 @@ namespace Crpg.UI.Party
             _root.Add(_modal);
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
+            Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
             Party.Standing.Changed += OnStandingChanged;
 
             foreach (var member in Party.Members)
@@ -119,6 +120,10 @@ namespace Crpg.UI.Party
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
             _notes?.Watch(null);
+            if (Crpg.Unity.Session.SaveService.Current != null)
+            {
+                Crpg.Unity.Session.SaveService.Current.Message -= OnSaveMessage;
+            }
             Party.Standing.Changed -= OnStandingChanged;
             foreach (var member in Party.Members)
             {
@@ -142,6 +147,8 @@ namespace Crpg.UI.Party
         }
 
         private bool _refreshStanding;
+
+        private void OnSaveMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
 
         private void Update()
         {

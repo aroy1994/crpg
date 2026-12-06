@@ -59,6 +59,17 @@ namespace Crpg.Unity.Movement
         /// <summary>Set by the party controller: the character to follow when following is on.</summary>
         public void SetFollowTarget(Transform target) => _followTarget = target;
 
+        /// <summary>Distance from the camera to the point it looks at (the zoom); saves keep it.</summary>
+        public float Distance
+        {
+            get => distance;
+            set
+            {
+                distance = Mathf.Clamp(value, minDistance, maxDistance);
+                ApplyView();
+            }
+        }
+
         /// <summary>Moves the view to look at a point, e.g. the leader at the start.</summary>
         public void LookAt(Vector3 point)
         {

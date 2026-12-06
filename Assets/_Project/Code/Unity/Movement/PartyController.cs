@@ -79,6 +79,13 @@ namespace Crpg.Unity.Movement
             {
                 destinationMarker.SetActive(false);
             }
+
+            // A loaded save puts everyone back where they stood.
+            var saved = Session.GameSession.TakePendingScene();
+            if (saved != null)
+            {
+                Session.SaveService.ApplyScene(saved, this, cameraRig);
+            }
         }
 
         /// <summary>Combat turns this controller off; the move marker shouldn't linger over the fight.</summary>

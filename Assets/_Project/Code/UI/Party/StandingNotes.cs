@@ -57,6 +57,15 @@ namespace Crpg.UI.Party
                 .Select(p => $"{standing.NoteName(p.id)} {(p.net > 0 ? "approves" : "disapproves")}");
         }
 
+        /// <summary>A plain message in the same stack ("Quicksave done.").</summary>
+        public void ShowText(string line, float now)
+        {
+            var toast = UiKit.Box("toast");
+            toast.Add(UiKit.Label(line, "toast-line"));
+            _stack.Add(toast);
+            _shown.Add((toast, now + ShowSeconds));
+        }
+
         /// <summary>Shows what arrived since the last frame and retires old toasts.</summary>
         public void Tick(float now)
         {

@@ -1,0 +1,378 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Party;
+using Crpg.Game.Saves;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Content;
+using Crpg.Unity.Interface;
+using Crpg.Unity.Movement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace Crpg.Unity.Session
+{
+    /// <summary>
+    /// Connects the save system to Unity: what's on screen (scene, positions, camera, a thumbnail), the F5/F9 keys,
+    /// play time, and the autosave moments (arriving in a scene, after a fight, after resting, and before story
+    /// choices through <see cref="RequestAutosave"/>). The rules for slots and files live in Crpg.Game.Saves.
+    /// </summary>
+    public sealed class SaveService : MonoBehaviour
+    {
+        /// <summary>Location names for the slot list, by scene.</summary>
+        public static readonly IReadOnlyDictionary<string, string> LocationNames = new Dictionary<string, string>
+        {
+            [SceneNames.TestMovement] = "Test grounds",
+        };
+
+        /// <summary>Scenes that hold the party and can be saved in.</summary>
+        public static readonly IReadOnlyCollection<string> PlayScenes = new[] { SceneNames.TestMovement };
+
+        private const int ThumbnailWidth = 320;
+        private const int ThumbnailHeight = 180;
+
+        private static SaveService _instance;
+        private SaveSlots _slots;
+        private CombatController _combat;
+        private PartyState _watchedParty;
+        private bool _saving;
+
+        /// <summary>Tests point saves at a temporary folder so they never touch the player's own.</summary>
+        public static string FolderOverride { get; set; }
+
+        /// <summary>The service if it exists (never creates one, for clean-up during shutdown).</summary>
+        public static SaveService Current => _instance;
+
+        public static SaveService Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    var host = new GameObject("Save Service");
+                    DontDestroyOnLoad(host);
+                    _instance = host.AddComponent<SaveService>();
+                }
+
+                return _instance;
+            }
+        }
+
+        public SaveSlots Slots
+        {
+            get
+            {
+                var folder = FolderOverride ?? SaveSlots.DefaultFolder;
+                if (_slots == null || _slots.Folder != folder)
+                {
+                    _slots = new SaveSlots(folder, ContentSource.Registry.Get<SettingsData>("settings.saves").Saves) { InCombat = () => InCombat };
+                }
+
+                return _slots;
+            }
+        }
+
+        /// <summary>Raised with a short line for the player ("Quicksave done.", "You can't save during combat.").</summary>
+        public event Action<string> Message;
+
+        public string LastMessage { get; private set; }
+
+        /// <summary>What the last load couldn't find (missing packs and IDs), for the warning.</summary>
+        public IReadOnlyList<string> LastMissing { get; private set; } = new List<string>();
+
+        public bool InCombat => _combat != null && _combat.InCombat;
+
+        public static bool InPlayScene => PlayScenes.Contains(SceneManager.GetActiveScene().name);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Boot() => _ = Instance;
+
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void Update()
+        {
+            if (!InPlayScene || GameSession.Party == null)
+            {
+                return;
+            }
+
+            GameSession.Party.PlaySeconds += Time.unscaledDeltaTime;
+            if (GameSession.Party != _watchedParty)
+            {
+                Watch(GameSession.Party);
+            }
+
+            var keyboard = Keyboard.current;
+            if (keyboard == null || UiPointer.IsTyping())
+            {
+                return;
+            }
+
+            if (keyboard.f5Key.wasPressedThisFrame)
+            {
+                QuickSave();
+            }
+            else if (keyboard.f9Key.wasPressedThisFrame)
+            {
+                var quick = Slots.Quicksave();
+                if (quick == null)
+                {
+                    Say("There's no quicksave yet.");
+                }
+                else
+                {
+                    Load(quick);
+                }
+            }
+        }
+
+        public void QuickSave() => StartSave(SaveKind.Quick, null, null, null);
+
+        public void SaveManual(string name, SaveSlotInfo overwrite = null, Action<SaveResult> done = null) => StartSave(SaveKind.Manual, name, overwrite, done);
+
+        /// <summary>An autosave now (skipped in combat, for the stand-in test party, or if one was made moments ago).</summary>
+        public void RequestAutosave(string reason)
+        {
+            if (GameSession.Party == null || GameSession.IsTestParty || !InPlayScene || InCombat)
+            {
+                return;
+            }
+
+            StartSave(SaveKind.Auto, reason, null, null);
+        }
+
+        /// <summary>Loads a save: the party and story state at once, then its scene. Returns a problem in words, or null.</summary>
+        public string Load(SaveSlotInfo slot)
+        {
+            if (slot.Problem != null)
+            {
+                Say(slot.Problem);
+                return slot.Problem;
+            }
+
+            LoadedGame loaded;
+            try
+            {
+                loaded = SaveReader.Read(Slots.Read(slot), ContentSource.Registry);
+            }
+            catch (Exception e)
+            {
+                var problem = e is SaveTooNewException ? e.Message : "This save can't be loaded: " + e.Message;
+                Say(problem);
+                return problem;
+            }
+
+            LastMissing = loaded.Missing;
+            GameSession.LoadGame(loaded);
+            SceneManager.LoadScene(string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene);
+            Say(loaded.Missing.Count == 0 ? $"Loaded \"{slot.Label}\"." : $"Loaded \"{slot.Label}\", but some content is missing: {string.Join(", ", loaded.Missing.Take(6))}{(loaded.Missing.Count > 6 ? "…" : string.Empty)}. Its data is kept.");
+            return null;
+        }
+
+        /// <summary>The saved scene state for the current scene: positions by party slot, and the camera.</summary>
+        public static SceneState CaptureScene()
+        {
+            var scene = SceneManager.GetActiveScene().name;
+            var state = new SceneState { Scene = scene, Location = LocationNames.TryGetValue(scene, out var name) ? name : scene };
+            var party = GameSession.Party;
+            var controller = FindAnyObjectByType<PartyController>();
+            if (controller != null && party != null)
+            {
+                foreach (var view in controller.Members.Where(v => v != null && v.Slot < party.Members.Count))
+                {
+                    var p = view.transform.position;
+                    state.Positions.Add(new PositionState { BuildId = party.Members[view.Slot].Build.Id, X = p.x, Y = p.y, Z = p.z, Yaw = view.transform.eulerAngles.y });
+                }
+            }
+
+            var rig = FindAnyObjectByType<IsometricCameraRig>();
+            if (rig != null)
+            {
+                var p = rig.transform.position;
+                state.Camera = new CameraState { X = p.x, Y = p.y, Z = p.z, Zoom = rig.Distance };
+            }
+
+            return state;
+        }
+
+        /// <summary>Puts the party and camera where a loaded save had them (called as the play scene starts).</summary>
+        public static void ApplyScene(SceneState state, PartyController controller, IsometricCameraRig rig)
+        {
+            var party = GameSession.Party;
+            if (state == null || controller == null || party == null)
+            {
+                return;
+            }
+
+            foreach (var view in controller.Members.Where(v => v != null && v.Slot < party.Members.Count))
+            {
+                var saved = state.Positions.FirstOrDefault(p => p.BuildId == party.Members[view.Slot].Build.Id);
+                if (saved != null)
+                {
+                    view.Agent.Warp(new Vector3(saved.X, saved.Y, saved.Z));
+                    view.transform.rotation = Quaternion.Euler(0f, saved.Yaw, 0f);
+                }
+            }
+
+            if (rig != null && state.Camera != null)
+            {
+                rig.LookAt(new Vector3(state.Camera.X, state.Camera.Y, state.Camera.Z));
+                rig.Distance = state.Camera.Zoom;
+            }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (_combat != null)
+            {
+                _combat.CombatEnded -= OnCombatEnded;
+            }
+
+            _combat = FindAnyObjectByType<CombatController>();
+            if (_combat != null)
+            {
+                _combat.CombatEnded += OnCombatEnded;
+            }
+
+            if (PlayScenes.Contains(scene.name) && !GameSession.IsRestoringScene)
+            {
+                StartCoroutine(AutosaveOnArrival());
+            }
+        }
+
+        /// <summary>Waits for the scene to settle (the party placed), then autosaves for arriving.</summary>
+        private IEnumerator AutosaveOnArrival()
+        {
+            yield return null;
+            yield return null;
+            RequestAutosave("arrived");
+        }
+
+        private void OnCombatEnded(Crpg.Game.Combat.EncounterState state) => StartCoroutine(AutosaveAfterFight());
+
+        private IEnumerator AutosaveAfterFight()
+        {
+            // The fight's own clean-up (loot, leaving the fight) finishes this frame.
+            yield return null;
+            RequestAutosave("after a fight");
+        }
+
+        private void Watch(PartyState party)
+        {
+            if (_watchedParty != null)
+            {
+                _watchedParty.Rested -= OnRested;
+            }
+
+            _watchedParty = party;
+            _watchedParty.Rested += OnRested;
+        }
+
+        private void OnRested() => RequestAutosave("after resting");
+
+        private void StartSave(SaveKind kind, string name, SaveSlotInfo overwrite, Action<SaveResult> done)
+        {
+            if (GameSession.Party == null || !InPlayScene)
+            {
+                var result = new SaveResult { Message = "There's no game to save here." };
+                Say(result.Message);
+                done?.Invoke(result);
+                return;
+            }
+
+            if (InCombat)
+            {
+                var result = new SaveResult { Message = SaveSlots.CombatMessage };
+                Say(result.Message);
+                done?.Invoke(result);
+                return;
+            }
+
+            if (!_saving)
+            {
+                StartCoroutine(SaveRoutine(kind, name, overwrite, done));
+            }
+        }
+
+        private IEnumerator SaveRoutine(SaveKind kind, string name, SaveSlotInfo overwrite, Action<SaveResult> done)
+        {
+            _saving = true;
+
+            // Let menus that closed for the save disappear before the thumbnail is taken.
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            byte[] thumbnail = null;
+            try
+            {
+                thumbnail = Thumbnail();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Save thumbnail failed: " + e.Message);
+            }
+
+            SaveResult result;
+            try
+            {
+                var save = SaveWriter.Write(GameSession.Party, GameSession.Loot, new SaveHeader(), CaptureScene(), Application.version);
+                result = kind == SaveKind.Quick ? Slots.SaveQuick(save, thumbnail)
+                    : kind == SaveKind.Auto ? Slots.SaveAuto(save, thumbnail)
+                    : Slots.SaveManual(save, name, thumbnail, overwrite);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                result = new SaveResult { Message = "Saving failed: " + e.Message };
+            }
+
+            _saving = false;
+            if (kind != SaveKind.Auto || result.Saved)
+            {
+                Say(result.Message);
+            }
+
+            done?.Invoke(result);
+        }
+
+        private static byte[] Thumbnail()
+        {
+            var screen = ScreenCapture.CaptureScreenshotAsTexture();
+            var target = RenderTexture.GetTemporary(ThumbnailWidth, ThumbnailHeight, 0);
+            Graphics.Blit(screen, target);
+            var previous = RenderTexture.active;
+            RenderTexture.active = target;
+            var small = new Texture2D(ThumbnailWidth, ThumbnailHeight, TextureFormat.RGB24, false);
+            small.ReadPixels(new Rect(0, 0, ThumbnailWidth, ThumbnailHeight), 0, 0);
+            small.Apply();
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(target);
+            var png = small.EncodeToPNG();
+            Destroy(screen);
+            Destroy(small);
+            return png;
+        }
+
+        private void Say(string line)
+        {
+            if (string.IsNullOrEmpty(line))
+            {
+                return;
+            }
+
+            LastMessage = line;
+            Message?.Invoke(line);
+        }
+    }
+}
