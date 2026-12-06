@@ -509,3 +509,21 @@ Spec section "B-8". Screenshots. **Result:** Done (commits below). **Options** (
 
 ## [x] B-9 Combat HUD in UI Toolkit
 Spec section "B-9". Screenshots. **Result:** Done (commits below). The M2 IMGUI combat HUD is replaced by a **UI Toolkit** one (`CombatHudView`). It sits in the party screens' document behind their windows and is styled in `crpg.uss`. The `CombatHud` component stays in the scenes as a thin host, so no scene changes were needed; its IMGUI code is **removed** now that the new HUD passes every PlayMode test. **What it has:** a turn-order bar with team colour, active outline, HP text and bar, conditions, hero point pips, and initiative (hovering a tile shows AC, conditions, hero points and any Recall Knowledge facts learned). An action bar with action pips, reaction and MAP. Action buttons (the first 8 on the bar, the rest on a More row), a Spells panel (grouped, slot summary, Spell DC, spellshape toggles), and End Turn. Hover tooltips with cost, **traits**, a short description and the shortcut key. The hero point prompt, the expandable combat log (newest roll opens by itself, per the B-8 option), floating text, the target-preview text by the pointer, the Victory/Defeat banner, and the scene hint line. The existing range ring and path lines (world objects) are unchanged. **Keys:** new rebindable actions in Options > Controls: **Action 1–10** (default 1–9, 0) press the bar's buttons in order, or the spell rows while the Spells panel is open, and **Spells** (default B). Keys show on buttons and in tooltips. Number keys are free in combat because party selection is off then. **Traits data:** new content type `action.*` (21 basic actions: name, own-words description, traits). Traits were checked on AoN against **Player Core (Remaster)**: Stride/Step/Stand/Crawl move; Strike/Grapple/Trip/Shove/Escape attack; Hide secret; Sneak move + secret; Seek and Recall Knowledge concentrate + secret; Demoralize auditory, concentrate, emotion, fear, mental; Feint mental; Administer First Aid manipulate; Raise a Shield and Take Cover none. Feat actions take traits from their feat, spells from their spell. **Tests:** `CombatHudSceneTests` (2 PlayMode): a whole fight to Victory played through the HUD's own buttons (Strike, Stride, End Turn, Continue), checking tiles, floating text, log entries and breakdowns, and the banner; plus tooltip traits and key labels. Writing it caught a bug (the Victory banner stayed hidden after a fight that started from exploration), now fixed. EditMode 1120/1121 passed (1 skipped), PlayMode 52/72 passed (20 skipped screenshot tests, 0 failed). Screenshots `B-9-1` (bar with the More row), `B-9-2` (Spells panel), `B-9-3` (a Strike's floating text and log breakdown). **Questions for the owner:** (1) Delay doesn't exist in the engine yet, so there's no Delay button (spec said "if it exists"). (2) Tooltips aren't in the screenshots; the test harness's simulated mouse doesn't trigger UI Toolkit hover. They're covered by a test. (3) The bar holds 8 actions, and the rest go on More. (4) Number keys 1–0 are combat action slots by default; out of combat they still select party members.
+
+---
+
+# Batch 3 (queued 2026-12-06)
+
+**Runs unattended like Batch 2.** Spec: `docs/systems/batch-3.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Finish with `docs/batch-3-summary.md`.
+
+## [ ] A-1 Art look test (free packs)
+Spec section "A-1". Six screenshots and `docs/art-look-test.md`. **Result:**
+
+## [ ] A-2 Small fixes
+Spec section "A-2". **Result:**
+
+## [ ] A-3 Rules gaps 2 (Delay, difficult terrain, fleeing, paralyzed, flagged spells)
+Spec section "A-3". **Result:**
+
+## [ ] A-4 Feats and items pass 3
+Spec section "A-4". **Result:**
