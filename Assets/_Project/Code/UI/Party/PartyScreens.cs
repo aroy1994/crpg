@@ -65,6 +65,9 @@ namespace Crpg.UI.Party
 
         public DragDrop Drag { get; private set; }
 
+        /// <summary>True while a window covers the left side (the exploration HUD's activity list steps aside).</summary>
+        public bool LeftWindowOpen => SheetOpen || JournalOpen || (_sideWindow != null && _sideWindow.style.display == DisplayStyle.Flex);
+
         public bool SheetOpen => _sheetWindow != null && _sheetWindow.style.display == DisplayStyle.Flex;
 
         public bool InventoryOpen => _inventoryWindow != null && _inventoryWindow.style.display == DisplayStyle.Flex;
@@ -111,6 +114,10 @@ namespace Crpg.UI.Party
             _inventory = new InventoryView(this, inventoryBody);
             _sideWindow = Window("Stash", out var sideBody, "window--left");
             _side = new SidePanelView(this, sideBody, _sideWindow.Q<Label>(className: "window-title"));
+            _journalWindow = Window("Journal", out var journalBody, "window--left");
+            Journal = new Crpg.UI.Story.JournalView(journalBody);
+            _campWindow = Window("Camp", out var campBody, "window--right");
+            Camp = new Crpg.UI.Story.CampView(campBody);
             _modal = UiKit.Box("modal");
             _modal.style.display = DisplayStyle.None;
             _safe.Add(_modal);
@@ -133,6 +140,9 @@ namespace Crpg.UI.Party
                 _notes.ShowText(loadMessage, Time.unscaledTime, loadMessage.Length > 60 ? 15f : StandingNotes.ShowSeconds);
             }
             Party.Standing.Changed += OnStandingChanged;
+            Party.Quests.Changed += OnQuestChanged;
+            Party.Changed += OnPartyChanged;
+            Crpg.Unity.Story.StoryMessages.Posted += OnStoryMessage;
 
             foreach (var member in Party.Members)
             {
@@ -163,6 +173,13 @@ namespace Crpg.UI.Party
 
         private void OnDestroy()
         {
+            Crpg.Unity.Story.StoryMessages.Posted -= OnStoryMessage;
+            if (Party != null)
+            {
+                Party.Quests.Changed -= OnQuestChanged;
+                Party.Changed -= OnPartyChanged;
+            }
+
             var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
             if (exploration != null)
             {
@@ -224,7 +241,7 @@ namespace Crpg.UI.Party
                 return;
             }
 
-            var anythingOpen = SheetOpen || InventoryOpen || _sideWindow.style.display == DisplayStyle.Flex || _modal.style.display == DisplayStyle.Flex;
+            var anythingOpen = SheetOpen || InventoryOpen || JournalOpen || CampOpen || _sideWindow.style.display == DisplayStyle.Flex || _modal.style.display == DisplayStyle.Flex;
             if (anythingOpen && !InCombat)
             {
                 CloseAll();
@@ -241,6 +258,68 @@ namespace Crpg.UI.Party
         }
 
         private void OnSaveMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
+
+        // ---- M5: journal, camp and story toasts ----
+
+        private VisualElement _journalWindow;
+        private VisualElement _campWindow;
+
+        public Crpg.UI.Story.JournalView Journal { get; private set; }
+
+        public Crpg.UI.Story.CampView Camp { get; private set; }
+
+        public bool JournalOpen => _journalWindow != null && _journalWindow.style.display == DisplayStyle.Flex;
+
+        public bool CampOpen => _campWindow != null && _campWindow.style.display == DisplayStyle.Flex;
+
+        public void ToggleJournal() => OpenJournal(!JournalOpen);
+
+        public void OpenJournal(bool open)
+        {
+            if (open)
+            {
+                Show(_sheetWindow, false);
+                Show(_sideWindow, false);
+                Show(_campWindow, false);
+                Journal.Refresh(Party);
+            }
+
+            Show(_journalWindow, open);
+        }
+
+        public void OpenCamp()
+        {
+            CloseAll();
+            Camp.Reset();
+            Camp.Refresh(Party);
+            Show(_campWindow, true);
+        }
+
+        private void OnQuestChanged(Crpg.Game.Story.QuestEvent change)
+        {
+            if (JournalOpen)
+            {
+                Journal.Refresh(Party);
+            }
+        }
+
+        private void OnPartyChanged()
+        {
+            foreach (var member in Party.Members)
+            {
+                member.Changed -= OnMemberChanged;
+                member.Changed += OnMemberChanged;
+            }
+
+            Selected = Mathf.Clamp(Selected, 0, Party.Members.Count - 1);
+            _refreshStanding = true;
+            if (CampOpen)
+            {
+                Camp.Refresh(Party);
+            }
+        }
+
+        private void OnStoryMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
 
         private void Update()
         {
@@ -268,6 +347,11 @@ namespace Crpg.UI.Party
                 if (keyboard.iKey.wasPressedThisFrame && !_gameMenu.IsOpen)
                 {
                     ToggleInventory();
+                }
+
+                if (keyboard.jKey.wasPressedThisFrame && !_gameMenu.IsOpen)
+                {
+                    ToggleJournal();
                 }
 
                 if (keyboard.escapeKey.wasPressedThisFrame)
@@ -323,6 +407,8 @@ namespace Crpg.UI.Party
 
         public void CloseAll()
         {
+            Show(_journalWindow, false);
+            Show(_campWindow, false);
             Show(_sheetWindow, false);
             Show(_inventoryWindow, false);
             Show(_sideWindow, false);
@@ -607,6 +693,10 @@ namespace Crpg.UI.Party
             if (interactable.Kind == InteractableKind.Stash)
             {
                 OpenStash();
+            }
+            else if (interactable.Kind == InteractableKind.Camp)
+            {
+                OpenCamp();
             }
             else if (interactable.Kind == InteractableKind.Talk)
             {

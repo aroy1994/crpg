@@ -39,6 +39,15 @@ namespace Crpg.Unity.Exploration
         [SerializeField, Tooltip("Caches: coins inside, in copper")]
         private int copper;
 
+        [SerializeField, Tooltip("A boolean story flag set when it's found (quests can watch it); optional")]
+        private string setFlagWhenFound = "";
+
+        public string SetFlagWhenFound
+        {
+            get => setFlagWhenFound;
+            set => setFlagWhenFound = value;
+        }
+
         public HiddenKind Kind
         {
             get => kind;

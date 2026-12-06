@@ -2,9 +2,9 @@
   "id": "flag.test-strongbox-opened",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Test",
+  "name": "Test: cellar strongbox opened",
   "description": "Test flag for the test scene. Not used by the real story.",
   "type": "bool",
   "default": false,
-  "setBy": " cellar strongbox opened:The test cellar's strongbox, when it's opened (M5 test quest)."
+  "setBy": "The test cellar strongbox, when it is opened (M5 test quest)."
 }

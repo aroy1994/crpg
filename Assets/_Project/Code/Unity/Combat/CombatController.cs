@@ -152,6 +152,30 @@ namespace Crpg.Unity.Combat
         /// <summary>The session's party, whose members the party figures in this scene stand for (slot order).</summary>
         public PartyState Party { get; private set; }
 
+        /// <summary>
+        /// M5: after companions join, leave or swap at camp, each party figure takes on the member in its slot; figures
+        /// without a member are put away. Out of combat only.
+        /// </summary>
+        public void RefreshPartyFigures()
+        {
+            if (InCombat || Party == null)
+            {
+                return;
+            }
+
+            foreach (var view in combatants.Where(v => v.Side == CombatSide.Party))
+            {
+                view.gameObject.SetActive(MemberOf(view) != null);
+            }
+
+            BuildPartyCombatants();
+            IndexViews();
+            if (partyController != null)
+            {
+                partyController.RefreshSelection();
+            }
+        }
+
         /// <summary>The party member a view shows, or null for enemies.</summary>
         public Crpg.Game.Party.PartyMember MemberOf(CombatantView view)
         {

@@ -178,6 +178,13 @@ namespace Crpg.Game.Story
                 ?? throw new ArgumentException($"{questId}'s stage \"{progress.Stage}\" has no objective \"{objectiveId}\".", nameof(objectiveId));
             progress.Done.Add(objectiveId);
             Changed?.Invoke(new QuestEvent(questId, QuestEventKind.Updated, $"Done: {objective.Text}"));
+
+            // A stage that moves on by itself once its required objectives are done.
+            var stage = Quest(questId).Stage(progress.Stage);
+            if (stage.NextStageWhenDone != null && stage.Objectives.Where(o => !o.Optional).All(o => progress.Done.Contains(o.Id)))
+            {
+                SetStage(questId, stage.NextStageWhenDone);
+            }
         }
 
         /// <summary>Completes the quest and pays its rewards. Returns what the party got, for the log.</summary>

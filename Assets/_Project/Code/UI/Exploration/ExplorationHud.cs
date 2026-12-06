@@ -40,6 +40,8 @@ namespace Crpg.UI.Exploration
             return _panels.Any(r => r.Contains(gui));
         }
 
+        private Crpg.UI.Party.PartyScreens _screens;
+
         private void OnGUI()
         {
             if (UiPointer.IsMenuOpen() || controller == null || controller.Combat == null || controller.Combat.InCombat)
@@ -56,7 +58,16 @@ namespace Crpg.UI.Exploration
 
             MakeStyles();
             DrawStatus();
-            DrawActivities();
+            if (_screens == null)
+            {
+                _screens = FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            }
+
+            if (_screens == null || !_screens.LeftWindowOpen)
+            {
+                DrawActivities();
+            }
+
             DrawSelected();
             DrawRecent();
         }

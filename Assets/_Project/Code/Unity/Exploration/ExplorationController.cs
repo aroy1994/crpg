@@ -239,6 +239,7 @@ namespace Crpg.Unity.Exploration
                     {
                         Log(found);
                         spot.Show();
+                        SetFlag(spot.SetFlagWhenFound);
                     }
                 }
             }
@@ -390,9 +391,14 @@ namespace Crpg.Unity.Exploration
             }
 
             Log(attempt());
-            if (box.Lock.IsOpen && box.Lid != null)
+            if (box.Lock.IsOpen)
             {
-                box.Lid.SetActive(true);
+                if (box.Lid != null)
+                {
+                    box.Lid.SetActive(true);
+                }
+
+                SetFlag(box.SetFlagWhenOpened);
             }
         }
 
@@ -581,6 +587,14 @@ namespace Crpg.Unity.Exploration
             RenderSettings.ambientSkyColor = _sky;
             RenderSettings.ambientEquatorColor = _equator;
             RenderSettings.ambientGroundColor = _ground;
+        }
+
+        private void SetFlag(string flagId)
+        {
+            if (!string.IsNullOrEmpty(flagId))
+            {
+                Party.Flags.Set(flagId, true);
+            }
         }
 
         private void Log(string line)

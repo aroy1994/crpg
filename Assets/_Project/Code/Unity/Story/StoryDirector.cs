@@ -1,0 +1,198 @@
+using System.Collections.Generic;
+using Crpg.Data;
+using Crpg.Game.Party;
+using Crpg.Game.Story;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Dialogue;
+using Crpg.Unity.Exploration;
+using Crpg.Unity.Session;
+using UnityEngine;
+
+namespace Crpg.Unity.Story
+{
+    /// <summary>
+    /// M5 scene glue for the story systems: posts quest updates as toasts, plays a companion's confrontation when
+    /// their approval falls far enough, plays a dream after a completed rest, raises suspicion for each day in town
+    /// with the Mark showing, and refreshes the party figures when companions join, leave or swap.
+    /// Conversations queue up: each starts once nothing else is being said.
+    /// </summary>
+    public sealed class StoryDirector : MonoBehaviour
+    {
+        /// <summary>The Yarn node a companion's confrontation plays from: "&lt;ShortName&gt;_Confrontation".</summary>
+        public const string ConfrontationSuffix = "_Confrontation";
+
+        private readonly Queue<(string node, bool dream)> _pending = new Queue<(string, bool)>();
+        private PartyState _party;
+        private int _lastDay;
+        private int _lastRoster = -1;
+
+        public static StoryDirector Instance { get; private set; }
+
+        /// <summary>The last dream started (tests and screenshots look at it).</summary>
+        public string LastDream { get; private set; }
+
+        public int PendingCount => _pending.Count;
+
+        private void Awake()
+        {
+            Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            Unbind();
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            var party = GameSession.PartyForScene();
+            if (party != _party)
+            {
+                Bind(party);
+            }
+
+            if (_party == null)
+            {
+                return;
+            }
+
+            // Companions joined, left or swapped: the figures follow (out of combat only).
+            var roster = Roster(_party);
+            if (roster != _lastRoster)
+            {
+                var combat = FindAnyObjectByType<CombatController>();
+                if (combat == null || !combat.InCombat)
+                {
+                    _lastRoster = roster;
+                    if (combat != null)
+                    {
+                        combat.RefreshPartyFigures();
+                    }
+                }
+            }
+
+            if (_pending.Count > 0 && !DialogueController.IsAnyOpen)
+            {
+                var combat = FindAnyObjectByType<CombatController>();
+                var controller = FindAnyObjectByType<DialogueController>();
+                if (controller != null && (combat == null || !combat.InCombat))
+                {
+                    var (node, dream) = _pending.Dequeue();
+                    if (dream)
+                    {
+                        LastDream = node;
+                        controller.StartDream(node);
+                    }
+                    else
+                    {
+                        controller.StartConversation(node, null);
+                    }
+                }
+            }
+        }
+
+        /// <summary>Queues a conversation (a dream when <paramref name="dream"/>) to start when the way is clear.</summary>
+        public void Queue(string node, bool dream = false) => _pending.Enqueue((node, dream));
+
+        private static int Roster(PartyState party)
+        {
+            unchecked
+            {
+                var hash = party.Members.Count * 31 + party.Camp.Count;
+                foreach (var member in party.Members)
+                {
+                    hash = hash * 17 + member.GetHashCode();
+                }
+
+                return hash;
+            }
+        }
+
+        private void Bind(PartyState party)
+        {
+            Unbind();
+            _party = party;
+            _pending.Clear();
+            _lastRoster = -1;
+            if (_party == null)
+            {
+                return;
+            }
+
+            _lastDay = _party.Clock.Day;
+            _party.Quests.Changed += OnQuest;
+            _party.Standing.CompanionConfrontation += OnConfrontation;
+            _party.Rested += OnRested;
+            _party.Clock.Advanced += OnClock;
+        }
+
+        private void Unbind()
+        {
+            if (_party == null)
+            {
+                return;
+            }
+
+            _party.Quests.Changed -= OnQuest;
+            _party.Standing.CompanionConfrontation -= OnConfrontation;
+            _party.Rested -= OnRested;
+            _party.Clock.Advanced -= OnClock;
+            _party = null;
+        }
+
+        private void OnQuest(QuestEvent change)
+        {
+            var name = _party.Registry.Get<QuestData>(change.QuestId).Name;
+            switch (change.Kind)
+            {
+                case QuestEventKind.Started:
+                    StoryMessages.Post($"New quest: {name}");
+                    break;
+                case QuestEventKind.Completed:
+                    StoryMessages.Post($"Quest completed: {name}");
+                    break;
+                case QuestEventKind.Failed:
+                    StoryMessages.Post($"Quest failed: {name}");
+                    break;
+                default:
+                    StoryMessages.Post($"Journal updated: {name}");
+                    break;
+            }
+        }
+
+        private void OnConfrontation(string companionId)
+        {
+            var companion = _party.Registry.Get<CompanionData>(companionId);
+            var shortName = string.IsNullOrEmpty(companion.ShortName) ? companion.Name : companion.ShortName;
+            Queue(shortName + ConfrontationSuffix);
+        }
+
+        private void OnRested()
+        {
+            var dream = Dreams.Pick(_party);
+            if (dream != null)
+            {
+                Dreams.Dreamt(dream, _party);
+                Queue(dream.YarnNode, true);
+            }
+        }
+
+        private void OnClock()
+        {
+            var day = _party.Clock.Day;
+            if (day <= _lastDay)
+            {
+                return;
+            }
+
+            var exploration = FindAnyObjectByType<ExplorationController>();
+            var inTown = exploration != null && exploration.CurrentArea != null && exploration.CurrentArea.Town;
+            _party.Standing.SuspicionDays(day - _lastDay, _party.MarkVisible, inTown);
+            _lastDay = day;
+        }
+    }
+}

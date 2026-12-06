@@ -11,15 +11,28 @@
       "id": "find",
       "journal": "Sergeant Marsh says a patrol stowed its pay chest in the old cellar east of the yard before the Hollow Banner drove them off. He wants it back, unopened if we can manage it.",
       "objectives": [
-        { "id": "open-box", "text": "Get into the strongbox in the old cellar", "completeOnFlag": "flag.test-strongbox-opened" },
-        { "id": "find-hiding-place", "text": "Find where the patrol hid the key", "completeOnFlag": "flag.test-cellar-secret-found" }
-      ]
+        {
+          "id": "open-box",
+          "text": "Get into the strongbox in the old cellar",
+          "completeOnFlag": "flag.test-strongbox-opened"
+        },
+        {
+          "id": "find-hiding-place",
+          "text": "Find where the patrol hid the key",
+          "completeOnFlag": "flag.test-cellar-cache-found",
+          "optional": true
+        }
+      ],
+      "nextStageWhenDone": "report"
     },
     {
       "id": "report",
       "journal": "The strongbox is open. Marsh will want to hear about it, and to see what was inside.",
       "objectives": [
-        { "id": "report-to-marsh", "text": "Report back to Sergeant Marsh at the gate" }
+        {
+          "id": "report-to-marsh",
+          "text": "Report back to Sergeant Marsh at the gate"
+        }
       ]
     }
   ],
@@ -29,7 +42,9 @@
     "experience": 60,
     "copper": 500,
     "items": [],
-    "standing": { "faction.grey-company": 5 },
+    "standing": {
+      "faction.grey-company": 5
+    },
     "heroPoints": 1
   }
 }

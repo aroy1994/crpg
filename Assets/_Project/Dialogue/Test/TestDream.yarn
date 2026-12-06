@@ -1,0 +1,11 @@
+title: TestDream_Whispers
+---
+// TEST DREAM (M5): plays once after a completed rest, in the dream presentation.
+You stand in a field of black wheat under a violet sky. Something vast breathes beneath the soil.
+You need not wake so tired. Let me carry some of the weight. #mark
+-> \[Let the Mark take the weight\] #line:test_dream_accept
+    <<mark favor>>
+    The ache drains out of your limbs and into the dark. Somewhere, something is pleased.
+-> Wake up. #line:test_dream_refuse
+    You tear yourself out of the dream and wake with a gasp.
+===

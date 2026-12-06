@@ -9,6 +9,9 @@ namespace Crpg.Unity.World
 
         /// <summary>Someone to talk to: starts a Yarn conversation at <see cref="Interactable.YarnNode"/>.</summary>
         Talk,
+
+        /// <summary>A camp (M5): companions can be swapped in and out of the party here.</summary>
+        Camp,
     }
 
     /// <summary>

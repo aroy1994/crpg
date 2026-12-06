@@ -1,0 +1,53 @@
+title: TestQuest_Offer
+---
+// TEST QUEST (M5): exercises the quest commands, a choice with standing changes, a reward and a companion joining.
+Sergeant Marsh: There is, as it happens. A patrol of ours stowed their pay chest in the old cellar east of here before the Hollow Banner ran them off.
+Sergeant Marsh: The cellar's dark as a pocket, and that patrol were the careful sort. Expect a trick or two.
+-> We'll fetch it.
+    <<quest_start quest.test-missing-patrol>>
+    Sergeant Marsh: Good. Take a light. The gap in the east wall leads down.
+-> Not now.
+    Sergeant Marsh: The offer stands.
+<<jump GateSergeant_Menu>>
+===
+title: TestQuest_Progress
+---
+<<if quest_stage("quest.test-missing-patrol") == "find">>
+    Sergeant Marsh: Still down there, is it? Through the gap in the east wall. Mind your feet.
+    <<jump GateSergeant_Menu>>
+<<endif>>
+Sergeant Marsh: You got it open? Let's hear it, and let's see it.
+<<quest_objective quest.test-missing-patrol report-to-marsh>>
+<<autosave>>
+-> Hand over everything we found.
+    <<standing faction.grey-company 5>>
+    <<standing standing.law-chaos 3>>
+    <<if in_party("companion.wren-ashby")>>
+        <<standing companion.wren-ashby 3>>
+        Wren: Every coin back where it belongs. Good.
+    <<endif>>
+    Sergeant Marsh: All of it? You're a rare sort.
+-> Keep a share for our trouble.
+    <<standing faction.grey-company -5>>
+    <<standing standing.law-chaos -3>>
+    <<if in_party("companion.tobias-underhill")>>
+        <<standing companion.tobias-underhill 2>>
+        Tobs: A finder's fee. Perfectly reasonable.
+    <<endif>>
+    Sergeant Marsh: Light, this is. I'll not ask. This time.
+<<quest_complete quest.test-missing-patrol>>
+Sergeant Marsh: The Company pays its debts. Here's yours.
+<<jump GateSergeant_Menu>>
+===
+title: TestQuest_Sellsword
+---
+<<declare $sellsword_offered = false>>
+<<set $sellsword_offered to true>>
+Sergeant Marsh: Brann Holt's been propping up my gatepost all week. Dwarf, good with an axe, owes me nothing. Take him if you like.
+Brann: Pay's pay. Where are we going?
+<<join_party companion.test-sellsword>>
+<<if not in_party("companion.test-sellsword")>>
+    Brann: Full up, are you? I'll wait by the campfire. Swap me in there when you want me.
+<<endif>>
+<<jump GateSergeant_Menu>>
+===

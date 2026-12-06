@@ -1,0 +1,114 @@
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Party;
+using Crpg.Game.Story;
+using Crpg.UI.Common;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Story
+{
+    /// <summary>
+    /// The journal (J, M5): Active, Completed and Failed tabs; a quest list on the left and the chosen quest's
+    /// objectives and journal entries (newest first) on the right.
+    /// </summary>
+    public sealed class JournalView
+    {
+        private readonly VisualElement _body;
+        private QuestStatus _tab = QuestStatus.Active;
+        private string _selected;
+
+        public JournalView(VisualElement body)
+        {
+            _body = body;
+        }
+
+        public QuestStatus Tab => _tab;
+
+        public string SelectedQuest => _selected;
+
+        public void ShowTab(QuestStatus tab)
+        {
+            _tab = tab;
+            _selected = null;
+        }
+
+        public void SelectQuest(string questId) => _selected = questId;
+
+        public void Refresh(PartyState party)
+        {
+            _body.Clear();
+            var tabs = UiKit.Box("journal-tabs");
+            foreach (var tab in new[] { QuestStatus.Active, QuestStatus.Completed, QuestStatus.Failed })
+            {
+                var count = party.Quests.WithStatus(tab).Count();
+                var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
+                button.EnableInClassList("journal-tab--selected", tab == _tab);
+                tabs.Add(button);
+            }
+
+            _body.Add(tabs);
+            var columns = UiKit.Box("journal-columns");
+            var list = UiKit.Box("journal-list");
+            var detail = UiKit.Box("journal-detail");
+            columns.Add(list);
+            columns.Add(detail);
+            _body.Add(columns);
+
+            // Newest activity first.
+            var quests = party.Quests.WithStatus(_tab)
+                .OrderByDescending(q => q.Entries.Count == 0 ? 0 : q.Entries.Max(e => e.GameSeconds))
+                .ThenBy(q => q.QuestId)
+                .ToList();
+            if (quests.Count == 0)
+            {
+                list.Add(UiKit.Label(_tab == QuestStatus.Active ? "No quests yet." : "Nothing here yet.", "journal-empty"));
+                return;
+            }
+
+            if (_selected == null || quests.All(q => q.QuestId != _selected))
+            {
+                _selected = quests[0].QuestId;
+            }
+
+            foreach (var progress in quests)
+            {
+                var data = party.Registry.Get<QuestData>(progress.QuestId);
+                var id = progress.QuestId;
+                var row = UiKit.Button(data.Name, () => { _selected = id; Refresh(party); }, "journal-quest");
+                row.EnableInClassList("journal-quest--selected", id == _selected);
+                list.Add(row);
+            }
+
+            ShowDetail(party, detail, _selected);
+        }
+
+        private static void ShowDetail(PartyState party, VisualElement detail, string questId)
+        {
+            var data = party.Registry.Get<QuestData>(questId);
+            var progress = party.Quests.Progress(questId);
+            detail.Add(UiKit.Label(data.Name, "journal-title"));
+            if (!string.IsNullOrEmpty(data.Giver))
+            {
+                detail.Add(UiKit.Label($"From {data.Giver}", "journal-giver"));
+            }
+
+            if (progress.Status == QuestStatus.Active)
+            {
+                detail.Add(UiKit.Section("Objectives"));
+                foreach (var (objective, done) in party.Quests.Objectives(questId))
+                {
+                    var text = (done ? "✓ " : "○ ") + objective.Text + (objective.Optional ? " (optional)" : string.Empty);
+                    var line = UiKit.Label(text, "journal-objective");
+                    line.EnableInClassList("journal-objective--done", done);
+                    detail.Add(line);
+                }
+            }
+
+            detail.Add(UiKit.Section("Journal"));
+            foreach (var entry in progress.Entries.AsEnumerable().Reverse())
+            {
+                detail.Add(UiKit.Label($"Day {entry.GameSeconds / 86400 + 1}: {entry.Text}", "journal-entry"));
+            }
+        }
+    }
+}

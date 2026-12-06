@@ -1,0 +1,42 @@
+// TEST CONFRONTATIONS (M5): each companion's <ShortName>_Confrontation node plays when their approval falls to the
+// confrontation threshold. Test versions only: talk it out, or part ways.
+title: Wren_Confrontation
+---
+Wren: We need to talk. I've watched what you do, and I can't keep pretending it sits right with me.
+-> You're right. I'll do better.
+    <<standing companion.wren-ashby 15>>
+    Wren: See that you do.
+-> Then go.
+    <<leave_party companion.wren-ashby>>
+    Wren: I will. Look after yourself.
+===
+title: Tobs_Confrontation
+---
+Tobs: I've followed worse people for less money, but not by much. Give me one reason to stay.
+-> I need you, Tobs.
+    <<standing companion.tobias-underhill 15>>
+    Tobs: Flattery. That'll do, for now.
+-> No reason. Go.
+    <<leave_party companion.tobias-underhill>>
+    Tobs: Suit yourself.
+===
+title: Vance_Confrontation
+---
+Vance: I cannot serve beside this any longer. Convince me otherwise, or I leave tonight.
+-> Stay. I'll listen to you.
+    <<standing companion.aurelian-vance 15>>
+    Vance: Then listen well.
+-> Leave, then.
+    <<leave_party companion.aurelian-vance>>
+    Vance: Farewell.
+===
+title: Brann_Confrontation
+---
+Brann: Contract's off. Unless you've got something better to say than you've been saying.
+-> I'll make it right.
+    <<standing companion.test-sellsword 15>>
+    Brann: Fine. Don't make me regret it.
+-> Off you go.
+    <<leave_party companion.test-sellsword>>
+    Brann: No hard feelings. Some, actually.
+===

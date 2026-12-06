@@ -62,6 +62,11 @@ namespace Crpg.Data
                     yield return "every stage needs an id and journal text";
                 }
 
+                if (stage.NextStageWhenDone != null && Stage(stage.NextStageWhenDone) == null)
+                {
+                    yield return $"stage \"{stage.Id}\" moves on to \"{stage.NextStageWhenDone}\", which isn't a stage";
+                }
+
                 foreach (var duplicate in stage.Objectives.GroupBy(o => o.Id).Where(g => g.Count() > 1))
                 {
                     yield return $"objective \"{duplicate.Key}\" is listed twice in stage \"{stage.Id}\"";
@@ -108,6 +113,9 @@ namespace Crpg.Data
         public string Journal { get; set; }
 
         public List<QuestObjectiveData> Objectives { get; set; } = new List<QuestObjectiveData>();
+
+        /// <summary>When every objective that isn't optional is done, the quest moves on to this stage (optional).</summary>
+        public string NextStageWhenDone { get; set; }
     }
 
     public sealed class QuestObjectiveData
@@ -117,6 +125,9 @@ namespace Crpg.Data
 
         [JsonProperty(Required = Required.Always)]
         public string Text { get; set; }
+
+        /// <summary>Nice to do, but the stage can move on without it.</summary>
+        public bool Optional { get; set; }
 
         /// <summary>The objective ticks itself off when this boolean story flag becomes true (optional).</summary>
         public string CompleteOnFlag { get; set; }

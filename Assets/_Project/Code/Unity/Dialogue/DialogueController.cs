@@ -62,6 +62,7 @@ namespace Crpg.Unity.Dialogue
         {
             Api = new DialogueApi(party)
             {
+                Report = line => Crpg.Unity.Story.StoryMessages.Post(line),
                 Autosave = reason =>
                 {
                     if (SaveService.Current != null)
@@ -75,6 +76,21 @@ namespace Crpg.Unity.Dialogue
             {
                 _storage.Program = _runner.YarnProject.Program;
             }
+        }
+
+        /// <summary>True while a dream plays (M5): the panel shows the dream presentation.</summary>
+        public bool IsDream { get; private set; }
+
+        /// <summary>Starts a dream (M5): a conversation in the dream presentation, with no partner.</summary>
+        public void StartDream(string node)
+        {
+            if (IsAnyOpen || string.IsNullOrEmpty(node))
+            {
+                return;
+            }
+
+            IsDream = true;
+            StartConversation(node, null);
         }
 
         /// <summary>Starts a conversation at a Yarn node.</summary>
@@ -100,6 +116,7 @@ namespace Crpg.Unity.Dialogue
 
         private void OnComplete()
         {
+            IsDream = false;
             if (Active == this)
             {
                 Active = null;

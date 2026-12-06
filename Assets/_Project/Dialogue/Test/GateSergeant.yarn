@@ -58,6 +58,12 @@ title: GateSergeant_Menu
     <<else>>
         Sergeant Marsh: And I'm the Duke of the Thornvale. Pull the other one.
     <<endif>>
+-> Any work for us? <<if quest_state("quest.test-missing-patrol") == "not_started">>
+    <<jump TestQuest_Offer>>
+-> About the cellar strongbox... <<if quest_state("quest.test-missing-patrol") == "active">>
+    <<jump TestQuest_Progress>>
+-> Know anyone who'd join us? <<if not $sellsword_offered>>
+    <<jump TestQuest_Sellsword>>
 -> Leave.
     Sergeant Marsh: Mind the road.
     <<stop>>

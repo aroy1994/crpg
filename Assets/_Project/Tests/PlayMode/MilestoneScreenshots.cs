@@ -310,6 +310,59 @@ namespace Crpg.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator M5_JournalAndDream()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.3f);
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            exploration.Roller = new ExplorationSceneTests.FixedDice(10);
+            var party = exploration.Party;
+
+            // A quest under way, with one objective done, and one finished.
+            party.Quests.Start("quest.test-missing-patrol");
+            party.Clock.Advance(90);
+            party.Flags.Set("flag.test-cellar-cache-found", true);
+            var views = exploration.PartyViews.ToArray();
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(new Vector3(-8f + i * 0.9f, 0f, -14f));
+            }
+
+            var rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(-6f, 0f, -14f));
+            exploration.Tick();
+            screens.ToggleJournal();
+            yield return new WaitForSeconds(1.5f);
+            yield return CaptureWithUi("M5-1");
+            screens.ToggleJournal();
+
+            // A completed rest by the campfire brings the test dream.
+            exploration.Rest();
+            var panel = screens.Dialogue;
+            var start = Time.realtimeSinceStartup;
+            while (!(panel.IsWaitingOnLine && panel.Speaker == Crpg.UI.Dialogue.DialoguePanel.MarkSpeaker) && Time.realtimeSinceStartup - start < 10f)
+            {
+                if (panel.IsWaitingOnLine)
+                {
+                    panel.Continue();
+                }
+
+                yield return new WaitForSeconds(0.3f);
+            }
+
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("M5-2");
+        }
+
+        [UnityTest]
         public IEnumerator M3_1_CharacterCreation()
         {
 #if UNITY_EDITOR

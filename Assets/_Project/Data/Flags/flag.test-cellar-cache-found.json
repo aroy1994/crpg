@@ -1,0 +1,10 @@
+{
+  "id": "flag.test-cellar-cache-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: cellar key cache found",
+  "description": "Test flag for the test scene. Not used by the real story.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The loose stone in the test cellar closet, when someone finds it (M5 test quest)."
+}

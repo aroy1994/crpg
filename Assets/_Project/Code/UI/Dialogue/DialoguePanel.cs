@@ -126,8 +126,28 @@ namespace Crpg.UI.Dialogue
             body.Add(_hint);
             _panel.Add(body);
             _panel.RegisterCallback<ClickEvent>(_ => { if (IsWaitingOnLine) Continue(); });
+            // The dream vignette covers the whole screen (behind the panel and the windows): nested rings, each a
+            // little darker, fake a soft violet fade towards the edges.
+            _vignette = UiKit.Box("dream-vignette");
+            _vignette.pickingMode = PickingMode.Ignore;
+            _vignette.style.display = DisplayStyle.None;
+            var ring = _vignette;
+            for (var i = 0; i < 6; i++)
+            {
+                var inner = UiKit.Box("dream-vignette-ring");
+                inner.pickingMode = PickingMode.Ignore;
+                ring.Add(inner);
+                ring = inner;
+            }
+
+            (root.parent ?? root).Insert(0, _vignette);
             root.Add(_panel);
         }
+
+        private VisualElement _vignette;
+
+        /// <summary>True while the dream presentation shows (tests and screenshots look at it).</summary>
+        public bool ShowingDream => _vignette != null && _vignette.style.display == DisplayStyle.Flex;
 
         private void Start()
         {
@@ -221,12 +241,17 @@ namespace Crpg.UI.Dialogue
             _text.text = string.Empty;
             _options.Clear();
             _panel.style.display = DisplayStyle.Flex;
+            var dream = _controller != null && _controller.IsDream;
+            _panel.EnableInClassList("dialogue-panel--dream", dream);
+            _vignette.style.display = dream ? DisplayStyle.Flex : DisplayStyle.None;
             return YarnTask.CompletedTask;
         }
 
         public override YarnTask OnDialogueCompleteAsync(CancellationToken token)
         {
             _panel.style.display = DisplayStyle.None;
+            _panel.RemoveFromClassList("dialogue-panel--dream");
+            _vignette.style.display = DisplayStyle.None;
             _shown = new List<ShownOption>();
             _rollers = null;
             IsWaitingOnLine = false;
@@ -410,7 +435,15 @@ namespace Crpg.UI.Dialogue
             _speaker.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
             _speaker.EnableInClassList("dialogue-speaker--mark", speaker == MarkSpeaker);
             _portrait.EnableInClassList("dialogue-portrait--mark", speaker == MarkSpeaker);
-            _portrait.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+            // M5: dreams show no portraits, only the words.
+            var dream = _controller != null && _controller.IsDream;
+            _panel.EnableInClassList("dialogue-panel--dream", dream);
+            if (_vignette != null)
+            {
+                _vignette.style.display = dream ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            _portrait.style.display = string.IsNullOrEmpty(speaker) || dream ? DisplayStyle.None : DisplayStyle.Flex;
             var member = PartyMemberNamed(speaker);
             if (member != null)
             {

@@ -1156,3 +1156,106 @@
     color: rgb(130, 120, 104);
     -unity-text-align: middle-right;
 }
+
+/* ---- M5: journal, camp and dreams ---- */
+
+.journal-tabs {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.journal-tab {
+    margin-right: 6px;
+}
+
+.journal-tab--selected,
+.journal-quest--selected,
+.camp-member--selected {
+    border-color: rgb(214, 178, 98);
+    background-color: rgba(120, 96, 52, 0.6);
+}
+
+.journal-columns {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.journal-list {
+    width: 280px;
+    margin-right: 14px;
+}
+
+.journal-detail {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.journal-quest,
+.camp-member {
+    -unity-text-align: middle-left;
+    margin-bottom: 4px;
+}
+
+.journal-title {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(232, 214, 170);
+}
+
+.journal-giver,
+.journal-empty,
+.camp-hint {
+    color: rgb(170, 158, 136);
+    -unity-font-style: italic;
+    margin-bottom: 6px;
+    white-space: normal;
+}
+
+.journal-objective {
+    white-space: normal;
+    margin-bottom: 2px;
+}
+
+.journal-objective--done {
+    color: rgb(140, 160, 120);
+}
+
+.journal-entry {
+    white-space: normal;
+    margin-bottom: 8px;
+    color: rgb(214, 204, 184);
+}
+
+.camp-column {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 14px;
+}
+
+.dream-vignette {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(40, 12, 62, 0.35);
+    border-width: 60px;
+    border-color: rgba(10, 2, 20, 0.3);
+}
+
+.dream-vignette-ring {
+    flex-grow: 1;
+    border-width: 50px;
+    border-color: rgba(10, 2, 20, 0.14);
+    border-radius: 120px;
+}
+
+.dialogue-panel--dream {
+    background-color: rgba(26, 12, 40, 0.92);
+    border-color: rgb(120, 80, 170);
+}
+
+.dialogue-panel--dream .dialogue-text {
+    color: rgb(214, 196, 240);
+    -unity-font-style: italic;
+}

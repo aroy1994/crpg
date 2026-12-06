@@ -25,6 +25,15 @@ namespace Crpg.Unity.Exploration
         [SerializeField, Tooltip("Shown when opened (a lifted lid); optional")]
         private GameObject lid;
 
+        [SerializeField, Tooltip("A boolean story flag set when it's opened (quests can watch it); optional")]
+        private string setFlagWhenOpened = "";
+
+        public string SetFlagWhenOpened
+        {
+            get => setFlagWhenOpened;
+            set => setFlagWhenOpened = value;
+        }
+
         public string Grade
         {
             get => grade;
