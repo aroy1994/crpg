@@ -21,22 +21,22 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Covers:** making the level 1–3 feats and item level 0–4 consumables/magic items work in the engine and combat (most are flagged `needsEngineSupport` after 4-3d/4-3f), including the reaction system (Reactive Strike, Shield Block), potions, Treat Wounds and Battle Medicine.
 - **Later:** the same pass for each new level band as DLC arrive.
 
-### 4-6 Player standing framework
+### 4-6 Player standing framework (queued in TASKS.md; spec: `docs/systems/story-systems.md`)
 - **Covers:** one system for Good/Evil and Law/Chaos scores, the hidden Mark score, faction reputation, individual reputation and companion approval. Words shown to the player ("Friendly", "Uneasy"), rival-faction reactions, and companion reactions to morality drift. Any dialogue line or quest can read or change any score the same way.
 - **Depends on:** 4-3 (factions and companions as data).
 - **Decide first:** score ranges and the thresholds behind each word; rival pairs; Mark score thresholds and effects; companion warning/leave thresholds. (Open items in the Decisions Log.)
 
-### 4-7 Story flags
+### 4-7 Story flags (queued in TASKS.md; spec: `docs/systems/story-systems.md`)
 - **Covers:** one global store of named choices (e.g. `flag.spared_harwick`) that any content pack can read and write; flags have permanent IDs; main-story DLC can check the previous chapter's ending flags.
 - **Depends on:** 4-3 (IDs).
 - **Decide first:** flag naming convention.
 
-### 4-4 Save system
+### 4-4 Save system (queued in TASKS.md; spec: `docs/systems/story-systems.md`)
 - **Covers:** versioned saves that carry forward across DLC: character, party, inventory, scores (4-6), story flags (4-7), quest states, current area. Old saves must load in newer versions (migrations). Multiple save slots, quicksave, autosave.
 - **Depends on:** 4-3, 4-6, 4-7.
 - **Decide first:** save format (proposal: JSON with a version number); number of slots; autosave points.
 
-### 4-5 Dialogue (Yarn Spinner)
+### 4-5 Dialogue (Yarn Spinner) (queued in TASKS.md; spec: `docs/systems/story-systems.md`)
 - **Covers:** install Yarn Spinner (pre-approved); connect it to skill checks (rolled by the rules engine), story flags, player standing, and **[The Mark]** whisper lines; companion interjections.
 - **Depends on:** 4-2, 4-6, 4-7.
 - **Decide first:** how checks show in dialogue (e.g. "[Diplomacy DC 15]"); whether failed checks can be retried.

@@ -334,3 +334,51 @@ Big task: explain your plan first, build in steps with a commit after each, take
 **Done when:** see the spec's "Done when". Result line: what was built, rule choices, anything for the Decisions Log.
 
 **Result:** Done (commits 1cbacdc, 0631f78, e9109b6, 8d80217, 522c277, 9f1cf85, f130b0c, 88dce0d and the final one). **Engine (plain C#):** spell ranks and auto-heightening, heightening steps (+N and fixed ranks), basic saves, incapacitation, focus pool (max 3, Refocus 10 min), prepared slots (including divine font and curriculum slots), spontaneous slots, repertoire and signature spells, Sorcerous Potency. **Casting in combat:** spell attacks with MAP, cover and shields; saves against the spell DC, shown in the log with the roll; burst, cone (90°), line (5 ft) and emanation areas, each measured to the creature's centre; manipulate provokes, and a disrupted spell is lost; Sustain; durations (rounds, until the caster's next turn, sustained); persistent damage; temporary HP; conditions and bonuses (Speed bonuses don't stack with elixirs: the higher one counts). **Spell data:** 210 spells in scope (every cantrip, rank 1–2 spells, and initial domain, bloodline and school spells): 23 fully modelled, 8 narrative, 54 partly modelled, 125 still flagged. docs/M4-status.md lists each spell with what's missing or why, plus the engine's simplifications. A smoke test casts every spell that has an effect, at every action count. **UI:** a Spells button and list in combat (slots and Focus Points left, greyed-out spells that can't run yet, Reach and Widen toggles); area previews on the ground with affected creatures tinted and counted; the sheet's Spells tab (Refocus, and quick-casting healing spells on a party member between fights); a Prepare Spells screen (Spell Blending trades; applies at once if nothing was cast since the last rest, otherwise at the next rest); a spellbook/repertoire view; creation now asks for a cleric's domain and fills a wizard's spellbook (10 cantrips, 5 rank 1 spells, 2 curriculum spells). **4-11 revisit:** scrolls, magic wands and the wand of widening (one spell per copy, written item@spell in data), staves (fire, healing, animal, mentalist's), and the feats Reach Spell, Widen Spell, Cantrip Expansion and Domain Initiate now work; docs/4-11-status.md updated (50 feats, 232 items working). **Tests:** EditMode 571 pass; PlayMode 13 pass, 7 skipped (screenshot captures): Vance casts Telekinetic Projectile and Breathe Fire in the scene, and preparing spells after casting waits for the rest. Screenshots M4-1 (aiming Breathe Fire), M4-2 (spell list in combat) and M4-3 (Prepare Spells). **Checked on AoN (Remaster):** each in-scope spell's numbers (damage, saves, conditions, durations, heightening) against its rules text; Player Core spellbook (10 cantrips, 5 rank 1, 2 curriculum); GM Core staves (charges = highest slot, cost = rank, cantrips free and heightened, one staff a day), wands (once a day, on your list) and scrolls (cast at the scroll's rank, used up); Reach Spell, Widen Spell and Cantrip Expansion. **Not confirmed / simplified:** listed in docs/M4-status.md. Main ones: centre-point areas; extra targets picked nearest first; Force Barrage hits one target; staves only need to be carried; no wand overcharge; merchants can't sell scrolls with a chosen spell yet; the quick-start cleric's Protector's Sacrifice (a reaction) can't be cast yet. **For the Decisions Log:** a prepared caster can re-prepare freely until they cast something, after which new choices wait for the next rest; scrolls read in a fight leave the pack when the fight ends; Spell Blending and Spell Substitution work; spellshapes are toggles in the spell list (+1 action each); out-of-combat casting covers only healing spells (range is ignored); one staff per caster, prepared automatically on rest (the first carried staff that holds a spell on their list); item@spell notation for scrolls and wands in content.
+
+---
+
+## [ ] 4-6 Player standing framework
+
+**Spec:** `docs/systems/story-systems.md`, section "4-6". Owner decisions S-1 to S-9 approved.
+
+Morality (two axes), the hidden Mark score with stages, faction and individual reputation with rival pairs, companion approval with warning/confrontation events, the loyalty bonus, morality-drift reactions, "Wren approves" notes and a Standing tab on the sheet. One API for everything; all numbers in data. Add the missing first-release factions, Tobs and Vance as companions, and the new `individual` content type with four key people.
+
+**Done when:** see the spec. Explain your plan first, commit in steps, screenshot (Standing tab and a note), push. Result line: what was built, rule choices, anything for the Decisions Log.
+
+**Result:**
+
+---
+
+## [ ] 4-7 Story flags
+
+**Spec:** `docs/systems/story-systems.md`, section "4-7". Owner decision F-1 approved.
+
+Declared flags (`flag.<name>`, bool or int) in data, one global store any pack can read and write, validator checks, values kept for packs that aren't loaded.
+
+**Done when:** see the spec. Push. Result line as usual.
+
+**Result:**
+
+---
+
+## [ ] 4-4 Save system
+
+**Spec:** `docs/systems/story-systems.md`, section "4-4". Owner decisions SV-1 to SV-4 approved.
+
+Versioned JSON saves in `Documents/CRPG/Saves/`, migrations with a v1 fixture kept forever, everything by ID, unlimited manual saves, one quicksave (F5/F9), 3 rotating autosaves, no saving in combat, Save/Load screens and an Esc menu.
+
+**Done when:** see the spec. Explain your plan first, commit in steps, screenshot (Load screen), push. Result line as usual.
+
+**Result:**
+
+---
+
+## [ ] 4-5 Dialogue (Yarn Spinner)
+
+**Spec:** `docs/systems/story-systems.md`, section "4-5". Owner decisions D-1 to D-4 approved. Install Yarn Spinner (pre-approved).
+
+Yarn commands/functions for standing, flags, party and skill checks rolled by the rules engine; "[Diplomacy DC 15]" labels; failed checks final unless tagged to retry; [The Mark] whispers and offers; companion interjections; autosave hook; Yarn variables in the save; a dialogue panel; a test conversation that uses everything.
+
+**Done when:** see the spec. Explain your plan first, commit in steps, 1–2 screenshots, push. Result line as usual.
+
+**Result:**
