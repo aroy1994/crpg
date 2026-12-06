@@ -11,7 +11,7 @@ namespace Crpg.Game.Saves
     /// <summary>Turns the game's state into a save file. The Unity side supplies what only it knows (scene, positions, thumbnail).</summary>
     public static class SaveWriter
     {
-        /// <summary>Pack version until packs carry their own (Addressables, later).</summary>
+        /// <summary>Version written for content that didn't come with a pack manifest (hand-built registries in tests).</summary>
         public const string DefaultPackVersion = "1";
 
         public static JObject Write(PartyState party, LootPile loot, SaveHeader header, SceneState scene, string gameVersion)
@@ -29,8 +29,7 @@ namespace Crpg.Game.Saves
             {
                 SaveVersion = SaveMigrations.CurrentVersion,
                 GameVersion = gameVersion,
-                Packs = party.Registry.All.Select(i => i.Pack).Distinct().OrderBy(p => p, StringComparer.Ordinal)
-                    .Select(p => new PackState { Id = p, Version = DefaultPackVersion }).ToList(),
+                Packs = PacksOf(party.Registry),
                 Header = header,
                 Scene = scene ?? new SceneState(),
                 Difficulty = party.Difficulty.ToString().ToLowerInvariant(),
@@ -132,6 +131,14 @@ namespace Crpg.Game.Saves
                 X = at?.X ?? 0,
                 Y = at?.Y ?? 0,
             });
+        }
+
+        /// <summary>4-10: the installed packs by short name and their manifest versions (plus any pack named only by content).</summary>
+        private static List<PackState> PacksOf(ContentRegistry registry)
+        {
+            var versions = registry.Packs.ToDictionary(p => p.ShortName, p => p.Version);
+            return versions.Keys.Concat(registry.All.Select(i => i.Pack)).Distinct().OrderBy(p => p, StringComparer.Ordinal)
+                .Select(p => new PackState { Id = p, Version = versions.TryGetValue(p, out var v) ? v : DefaultPackVersion }).ToList();
         }
     }
 }

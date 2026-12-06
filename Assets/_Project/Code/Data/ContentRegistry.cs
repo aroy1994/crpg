@@ -16,6 +16,16 @@ namespace Crpg.Data
 
         public int Count => _items.Count;
 
+        private readonly List<PackManifest> _packs = new List<PackManifest>();
+
+        /// <summary>The packs the content came from, in load order (4-10).</summary>
+        public IReadOnlyList<PackManifest> Packs => _packs;
+
+        internal void AddPack(PackManifest manifest) => _packs.Add(manifest);
+
+        /// <summary>A pack's deliberate override of an item from a pack it requires.</summary>
+        internal void Replace(ContentItem item) => _items[item.Id] = item;
+
         /// <summary>Adds an item. Returns a problem (and doesn't add it) if the ID is already taken.</summary>
         public ContentProblem TryAdd(ContentItem item)
         {

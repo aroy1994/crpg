@@ -1,0 +1,24 @@
+{
+  "id": "item.test-dlc-silver-knife",
+  "schemaVersion": 1,
+  "pack": "test-dlc",
+  "name": "Silver Knife (test DLC)",
+  "description": "A test item from the test DLC pack: a dagger with a silvered blade.",
+  "traits": [
+    "trait.agile",
+    "trait.finesse",
+    "trait.thrown-10",
+    "trait.versatile-s"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 20,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 2,
+  "category": "simple",
+  "group": "knife",
+  "damage": "1d4",
+  "damageType": "piercing",
+  "hands": 1
+}

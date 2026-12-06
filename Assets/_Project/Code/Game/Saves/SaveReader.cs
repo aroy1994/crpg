@@ -50,7 +50,7 @@ namespace Crpg.Game.Saves
             var file = SaveFormat.From<SaveFile>(raw);
             var result = new LoadedGame { Header = file.Header, Scene = file.Scene, GameVersion = file.GameVersion };
             var missing = new SortedSet<string>(StringComparer.Ordinal);
-            var loadedPacks = new HashSet<string>(registry.All.Select(i => i.Pack));
+            var loadedPacks = new HashSet<string>(registry.All.Select(i => i.Pack).Concat(registry.Packs.Select(p => p.ShortName)));
             foreach (var pack in file.Packs.Where(p => !loadedPacks.Contains(p.Id)))
             {
                 missing.Add($"pack {pack.Id}");

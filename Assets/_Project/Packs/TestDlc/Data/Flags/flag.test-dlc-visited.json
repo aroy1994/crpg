@@ -1,0 +1,10 @@
+{
+  "id": "flag.test-dlc-visited",
+  "schemaVersion": 1,
+  "pack": "test-dlc",
+  "name": "Visited the test DLC",
+  "description": "A test flag from the test DLC pack.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Tests only."
+}

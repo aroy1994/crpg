@@ -1,0 +1,21 @@
+{
+  "id": "item.test-dlc-ash-cudgel",
+  "schemaVersion": 1,
+  "pack": "test-dlc",
+  "name": "Ash Cudgel (test DLC)",
+  "description": "A test item from the test DLC pack: a club cut from mountain ash.",
+  "traits": [
+    "trait.thrown-10"
+  ],
+  "itemType": "weapon",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "1",
+  "gridWidth": 1,
+  "gridHeight": 3,
+  "category": "simple",
+  "group": "club",
+  "damage": "1d6",
+  "damageType": "bludgeoning",
+  "hands": 1
+}
