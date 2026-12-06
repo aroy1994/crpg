@@ -234,7 +234,7 @@ namespace Crpg.UI.Combat
                 tile.style.backgroundColor = c.CanFight ? color * 0.85f : color * 0.4f;
                 tile.EnableInClassList("combat-tile--active", c == encounter.Active);
                 var pips = HeroPointPips(c);
-                tile.Add(UiKit.Label($"<b>{c.Name}</b>{pips}", "combat-tile-name"));
+                tile.Add(UiKit.Label($"<b>{c.TileName}</b>{pips}", "combat-tile-name"));
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
                 tile.Add(UiKit.Label($"{status}  ({c.Initiative})", "combat-tile-status"));
                 var conditions = ConditionsText(c);

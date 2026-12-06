@@ -177,6 +177,12 @@ namespace Crpg.Game.Saves
         /// <summary>Picks broken by a Pick a Lock critical failure (M7).</summary>
         public bool BrokenPicks { get; set; }
 
+        /// <summary>
+        /// The light cantrip toggle (A-2). Missing in older saves, which always had the orb up for anyone who knew the
+        /// cantrip, so missing means on.
+        /// </summary>
+        public bool? LightOrb { get; set; }
+
         /// <summary>Poisons and diseases at work (B-3); missing in older saves means none.</summary>
         public List<AfflictionSave> Afflictions { get; set; } = new List<AfflictionSave>();
 

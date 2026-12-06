@@ -21,7 +21,7 @@
   "targets": "1 door, lock, or container",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "engineNotes": "Narrative for now: the lock screen has no way to cast a spell yet (it would give +4 status to Pick a Lock and Force Open). Question for the owner.",
+  "engineNotes": "A-2: the lock screen offers Cast Knock to a party member who has it prepared or known (or on a scroll, wand or staff): it spends the slot, gives the lock +4 status to Pick a Lock and Force Open while the party is there, and makes the Thievery check that comes with the casting (level added even if untrained). In combat it stays narrative; there is no lock spell for it to counteract yet.",
   "effect": {
     "target": "self",
     "narrative": true

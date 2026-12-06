@@ -151,20 +151,24 @@ namespace Crpg.Game.Exploration
 
         /// <summary>
         /// The orb from the light cantrip (Player Core: bright light 20 feet, dim light 20 feet more). It lasts until the
-        /// next daily preparations, so a member who knows the cantrip is treated as always having one floating nearby.
+        /// next daily preparations, so it's a standing on/off choice per caster (A-2: the sheet's toggle) rather than a
+        /// cast each time.
         /// </summary>
         public static readonly ItemData LightOrb = new GearData { Name = "light orb", ItemType = ItemType.Gear, LightBrightFeet = 20, LightDimFeet = 40 };
 
         /// <summary>
         /// The light a member carries: a light in a hand (a lit torch in the off hand), else the light cantrip's orb if
-        /// they know it, or null.
+        /// they know it and have it on, or null.
         /// </summary>
         public static ItemData HeldLight(PartyMember member)
         {
             var equipment = member.Inventory.Equipment;
             var held = new[] { equipment.OffHand?.Item, equipment.MainHand?.Item }.FirstOrDefault(i => i != null && i.LightBrightFeet > 0);
-            return held ?? (member.Spells != null && member.Spells.Cantrips().Contains(LightSpellId) ? LightOrb : null);
+            return held ?? (member.LightOrbOn && KnowsLightCantrip(member) ? LightOrb : null);
         }
+
+        /// <summary>Whether the member can cast the light cantrip today (and so gets the sheet's toggle).</summary>
+        public static bool KnowsLightCantrip(PartyMember member) => member.Spells != null && member.Spells.Cantrips().Contains(LightSpellId);
 
         private static Vision Parse(string vision, Vision fallback)
         {

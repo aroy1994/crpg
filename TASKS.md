@@ -539,8 +539,35 @@ Spec section "A-1". Six screenshots and `docs/art-look-test.md`. **Result:** Don
 3. The free motions have no casting clip, so Vance uses the talk gesture as a stand-in.
 4. The near walls are left out (the cutaway). Is that the treatment you want for interiors, or wall fading/cutouts?
 
-## [ ] A-2 Small fixes
-Spec section "A-2". **Result:**
+## [x] A-2 Small fixes
+Spec section "A-2". **Result:** Done. Each fix has a test or a screenshot.
+- **Company name "Roy Games":** set in Player Settings. This is the only ProjectSettings change: `companyName`.
+  - It moves Unity's data folder, `AppData/LocalLow/<company>/CRPG`, which holds `options.json` and logs.
+  - On first launch, `DataFolderMigration` copies the old `DefaultCompany/CRPG` files across. It copies rather than moves, never overwrites, and leaves a marker file so it runs once.
+  - Tests: `SmallFixesTests`.
+  - Correction to my Batch 2 note: **save games were never in that folder.** They live in `Documents/CRPG/Saves`, so they don't move.
+- **Light cantrip toggle:** "Keep an orb of light up" on the character sheet, shown only to members who know the light cantrip.
+  - Off by default for new characters. Saved per member.
+  - Saves from before this change load with it on, since those saves always had the orb up.
+  - Tests cover on/off, members without the cantrip, and the save round trip.
+- **Cast Knock** on the lock screen, for a member with knock prepared or in their repertoire (or on a scroll, wand or staff). Fact-checked against AoN, Remaster Player Core.
+  - Knock: rank 2, 30 feet, 1 minute. +4 status bonus to Athletics and Thievery checks to open the target. While casting, you may try a Thievery check to open it, adding your level even if untrained.
+  - It spends the slot and marks the lock "knock cast on it: +4 to open". The +4 then applies to Pick a Lock and Force Open while the party is there.
+  - The casting's own Thievery check counts like Pick a Lock: success +1, critical success +2. A failure doesn't break picks, because none are used. It needs no thieves' tools.
+  - Since it's cast from range, it doesn't set off a trap that triggers on touch.
+  - Tests at levels 3 and 20.
+- **Dream vignette:** one smooth radial gradient from a generated texture (`DreamVignette`). It replaces the stepped rings. Screenshot `A-2-2`.
+- **Turn-order names:** when several of one kind fight, each tile shows a short numbered name ("Cutthroat 1"). The log and tooltip keep the full name ("Hollow Banner Cutthroat 1"). The rule is in `TurnOrderNames`: names over 10 characters use their last word. Tests, and screenshot `A-2-1`.
+- **Combat HUD:** the More row's buttons are centered above the action bar (`A-2-1`).
+- **Greybox builder:** keeps each scene's GUID when it rebuilds. When a scene already exists, it overwrites the scene file and leaves its `.meta` alone.
+  - Checked by rebuilding all five greybox scenes: the GUIDs didn't change. I then restored the regenerated scene files, which were only noise.
+  - The A-1 look-test builder does the same.
+- **Tests:** EditMode 1133 passed (1 skipped); PlayMode 52 passed, 0 failed (22 skipped, screenshot runs).
+
+**Questions for the owner:**
+1. Knock's +4 lasts "while the party is at the lock" and isn't saved. The spell lasts 1 minute, and we don't track exploration time to the minute. Is that OK?
+2. Should Knock's own Thievery check be allowed with no thieves' tools? I chose yes, since the spell does the work.
+3. Should the light orb default to off for new characters? I chose off, following "not forced on".
 
 ## [ ] A-3 Rules gaps 2 (Delay, difficult terrain, fleeing, paralyzed, flagged spells)
 Spec section "A-3". **Result:**

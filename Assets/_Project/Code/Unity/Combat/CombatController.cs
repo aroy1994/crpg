@@ -1137,6 +1137,7 @@ namespace Crpg.Unity.Combat
                 var number = 1;
                 foreach (var view in group)
                 {
+                    view.Combatant.ShortName = TurnOrderNames.Numbered(view.Combatant.Creature.Name, number);
                     view.Combatant.DisplayName = $"{view.Combatant.Creature.Name} {number++}";
                 }
             }

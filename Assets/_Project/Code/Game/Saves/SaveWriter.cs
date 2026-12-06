@@ -112,6 +112,7 @@ namespace Crpg.Game.Saves
                 AskHeroPoints = member.HeroPoints.Ask,
                 Activity = member.Activity == Crpg.Game.Exploration.ExplorationActivity.None ? null : member.Activity.ToString(),
                 BrokenPicks = member.BrokenPicks,
+                LightOrb = member.LightOrbOn,
                 Afflictions = member.Character.Afflictions.Active.Select(a => new AfflictionSave
                 {
                     Id = a.Definition.Id,

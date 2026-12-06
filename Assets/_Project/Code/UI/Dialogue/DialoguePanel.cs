@@ -126,19 +126,12 @@ namespace Crpg.UI.Dialogue
             body.Add(_hint);
             _panel.Add(body);
             _panel.RegisterCallback<ClickEvent>(_ => { if (IsWaitingOnLine) Continue(); });
-            // The dream vignette covers the whole screen (behind the panel and the windows): nested rings, each a
-            // little darker, fake a soft violet fade towards the edges.
+            // The dream vignette covers the whole screen (behind the panel and the windows). A-2: one smooth radial
+            // gradient (a generated texture stretched to the screen) instead of the old stepped rings.
             _vignette = UiKit.Box("dream-vignette");
             _vignette.pickingMode = PickingMode.Ignore;
             _vignette.style.display = DisplayStyle.None;
-            var ring = _vignette;
-            for (var i = 0; i < 6; i++)
-            {
-                var inner = UiKit.Box("dream-vignette-ring");
-                inner.pickingMode = PickingMode.Ignore;
-                ring.Add(inner);
-                ring = inner;
-            }
+            _vignette.style.backgroundImage = new StyleBackground(DreamVignette.Texture);
 
             (root.parent ?? root).Insert(0, _vignette);
             root.Add(_panel);

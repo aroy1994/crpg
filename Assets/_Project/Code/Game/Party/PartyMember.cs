@@ -49,6 +49,12 @@ namespace Crpg.Game.Party
         /// <summary>A Pick a Lock critical failure broke this member's picks; fixed at the next rest (M7).</summary>
         public bool BrokenPicks { get; set; }
 
+        /// <summary>
+        /// A-2: whether this member keeps their light cantrip's orb up (the sheet's toggle). The spell lasts until the
+        /// next daily preparations, so it's a standing choice rather than something cast each time; off by default.
+        /// </summary>
+        public bool LightOrbOn { get; set; }
+
         /// <summary>Hero points (task 4-9), with the sheet's "Ask to use hero points" toggle.</summary>
         public HeroPoints HeroPoints { get; }
 

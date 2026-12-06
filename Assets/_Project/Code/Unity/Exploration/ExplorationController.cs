@@ -368,6 +368,14 @@ namespace Crpg.Unity.Exploration
                             () => Work(box, picker, () => Locks.PickALock(picker, lockState, settings, Roller))));
                     }
 
+                    // A-2: a party member with knock prepared or known (or on a scroll, wand or staff) can cast it here.
+                    var knocker = Locks.BestKnocker(party, lockState);
+                    if (knocker != null)
+                    {
+                        options.Add(($"Cast Knock ({knocker.Name}, +4 to open it and a Thievery check now)",
+                            () => Work(box, knocker, () => Locks.CastKnock(knocker, lockState, settings, Roller), touches: false)));
+                    }
+
                     // Broken picks: swap in spares, or spend 10 minutes Repairing them.
                     foreach (var member in party.Members.Where(m => m.BrokenPicks && !m.Character.IsDead))
                     {
@@ -434,7 +442,7 @@ namespace Crpg.Unity.Exploration
             {
                 var state = box.Lock;
                 return state.IsOpen ? (box.Emptied ? "Open and empty." : "Open.")
-                    : $"Locked ({state.Grade} lock{(state.Progress > 0 ? $", {state.Progress} of {Locks.GradeOf(state, Settings).Successes} picked" : string.Empty)}{(state.Jammed ? ", jammed" : string.Empty)}).";
+                    : $"Locked ({state.Grade} lock{(state.Progress > 0 ? $", {state.Progress} of {Locks.GradeOf(state, Settings).Successes} picked" : string.Empty)}{(state.Jammed ? ", jammed" : string.Empty)}{(state.Knocked ? ", knock cast on it: +4 to open" : string.Empty)}).";
             }
 
             if (target is HiddenSpot spot && spot.Thing != null)
@@ -476,11 +484,14 @@ namespace Crpg.Unity.Exploration
             }));
         }
 
-        /// <summary>Works a lock: an interact trap on it goes off on whoever touches it first (unless disabled).</summary>
-        private void Work(LockedContainer box, PartyMember member, Func<string> attempt)
+        /// <summary>
+        /// Works a lock: an interact trap on it goes off on whoever touches it first (unless disabled). Knock is cast
+        /// from up to 30 feet away, so it doesn't touch the lock (<paramref name="touches"/> false).
+        /// </summary>
+        private void Work(LockedContainer box, PartyMember member, Func<string> attempt, bool touches = true)
         {
             var trap = box.Trap?.Thing;
-            if (trap != null && !trap.Disabled)
+            if (touches && trap != null && !trap.Disabled)
             {
                 Spring(box.Trap, member);
             }

@@ -179,6 +179,24 @@ namespace Crpg.UI.Party
             toggle.AddToClassList("feat-line");
             toggle.RegisterValueChangedCallback(e => points.Ask = e.newValue);
             parent.Add(toggle);
+            LightCantripToggle(member, parent);
+        }
+
+        /// <summary>A-2: the light cantrip's orb is a standing choice (it lasts until the next daily preparations).</summary>
+        private static void LightCantripToggle(PartyMember member, VisualElement parent)
+        {
+            if (!Crpg.Game.Exploration.Lighting.KnowsLightCantrip(member))
+            {
+                return;
+            }
+
+            parent.Add(UiKit.Section("Light cantrip"));
+            var toggle = new Toggle("Keep an orb of light up") { value = member.LightOrbOn };
+            toggle.name = "light-orb-toggle";
+            toggle.AddToClassList("feat-line");
+            toggle.RegisterValueChangedCallback(e => member.LightOrbOn = e.newValue);
+            parent.Add(toggle);
+            parent.Add(UiKit.Label("Bright light in 20 feet and dim light 20 feet beyond, until your next daily preparations.", "muted"));
         }
 
         private void Reactions(PartyMember member, VisualElement parent)

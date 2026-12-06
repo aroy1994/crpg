@@ -30,6 +30,21 @@ namespace Crpg.Unity.Settings
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Startup()
         {
+            // A-2: the company name moved Unity's data folder; bring the old options file across before reading it.
+            try
+            {
+                var copied = Crpg.Game.Saves.DataFolderMigration.CopyAcross(
+                    Crpg.Game.Saves.DataFolderMigration.OldFolderFor(Application.persistentDataPath), Application.persistentDataPath);
+                if (copied > 0)
+                {
+                    Debug.Log($"Copied {copied} file(s) from the old DefaultCompany data folder to {Application.persistentDataPath}.");
+                }
+            }
+            catch (IOException e)
+            {
+                Debug.LogWarning($"Couldn't copy the old data folder: {e.Message}");
+            }
+
             Reload();
         }
 

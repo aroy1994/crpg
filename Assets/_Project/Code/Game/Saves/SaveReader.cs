@@ -165,6 +165,7 @@ namespace Crpg.Game.Saves
             member.HeroPoints.Ask = state.AskHeroPoints ?? true;
             member.Activity = System.Enum.TryParse<Crpg.Game.Exploration.ExplorationActivity>(state.Activity ?? string.Empty, out var activity) ? activity : Crpg.Game.Exploration.ExplorationActivity.None;
             member.BrokenPicks = state.BrokenPicks;
+            member.LightOrbOn = state.LightOrb ?? true;
             foreach (var saved in state.Afflictions ?? new List<AfflictionSave>())
             {
                 // An affliction from a content pack that's no longer installed is dropped, like a missing item.

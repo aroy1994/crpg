@@ -3,6 +3,7 @@ using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Inventory;
 using Crpg.Game.Party;
+using Crpg.Game.Spells;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Modifiers;
@@ -34,6 +35,12 @@ namespace Crpg.Game.Exploration
 
         /// <summary>Forced open: it works no more (the contents are fine).</summary>
         public bool Broken { get; set; }
+
+        /// <summary>
+        /// A-2: knock was cast on it. The spell lasts 1 minute, longer than the party spends at a lock, so the +4
+        /// status bonus holds while they stay; it isn't saved (a reload is a fresh visit).
+        /// </summary>
+        public bool Knocked { get; set; }
     }
 
     /// <summary>Opening locks (Player Core): a key, Pick a Lock (Thievery with thieves' tools) or Force Open (Athletics).</summary>
@@ -47,6 +54,11 @@ namespace Crpg.Game.Exploration
 
         /// <summary>Force Open after a jam: −2 circumstance penalty.</summary>
         public const int JammedPenalty = -2;
+
+        public const string KnockSpellId = "spell.knock";
+
+        /// <summary>Knock (Player Core): +4 status bonus to Athletics and Thievery checks to open the target.</summary>
+        public const int KnockBonus = 4;
 
         public static LockGradeData GradeOf(LockState lockState, ExplorationSettingsData settings)
         {
@@ -112,7 +124,7 @@ namespace Crpg.Game.Exploration
             }
 
             var grade = GradeOf(lockState, settings);
-            var check = member.Character.GetStatistic(ThieveryId).Roll(roller, grade.Dc);
+            var check = member.Character.GetStatistic(ThieveryId, KnockModifiers(lockState)).Roll(roller, grade.Dc);
             var roll = $"Thievery {check.Total} vs DC {grade.Dc}";
             switch (check.Degree)
             {
@@ -234,6 +246,102 @@ namespace Crpg.Game.Exploration
             }
         }
 
+        // ---------- Knock (A-2) ----------
+
+        private static List<Modifier> KnockModifiers(LockState lockState)
+        {
+            return lockState?.Knocked == true ? new List<Modifier> { new Modifier("knock", KnockBonus, ModifierType.Status) } : new List<Modifier>();
+        }
+
+        /// <summary>
+        /// The way this member would cast knock now: a prepared knock not yet used, or knock from a spontaneous
+        /// repertoire with a slot left, or a scroll, wand or staff; or null. Own slots come before items.
+        /// </summary>
+        public static SpellCastOption KnockOption(PartyMember member)
+        {
+            if (member.Spells == null || member.Character.IsDead)
+            {
+                return null;
+            }
+
+            return member.Spells.CastOptions().Where(o => o.Usable && o.Spell.Id == KnockSpellId)
+                .OrderBy(o => o.Kind == SpellSourceKind.PreparedSlot || o.Kind == SpellSourceKind.SpontaneousSlot ? 0 : 1)
+                .ThenBy(o => o.Rank)
+                .FirstOrDefault();
+        }
+
+        /// <summary>The member who'd cast knock: whoever can, with the best Thievery check for the attempt that comes with it.</summary>
+        public static PartyMember BestKnocker(PartyState party, LockState lockState)
+        {
+            if (lockState.IsOpen || lockState.Knocked)
+            {
+                return null;
+            }
+
+            return party.Members.Where(m => KnockOption(m) != null).OrderByDescending(m => KnockCheck(m, true).Modifier).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// The Thievery check made as part of casting knock: +4 status, and the caster adds their level even if
+        /// untrained (Player Core). That's the trained-or-better proficiency's level part, so an untrained caster
+        /// gets their level as a proficiency bonus here. No thieves' tools are needed: the spell does the work.
+        /// </summary>
+        private static StatisticValue KnockCheck(PartyMember member, bool knocked)
+        {
+            var modifiers = new List<Modifier>();
+            if (knocked)
+            {
+                modifiers.Add(new Modifier("knock", KnockBonus, ModifierType.Status));
+            }
+
+            if (member.Character.Proficiencies[ThieveryId] == ProficiencyRank.Untrained)
+            {
+                modifiers.Add(new Modifier("knock: level, even untrained", member.Character.Level, ModifierType.Untyped));
+            }
+
+            return member.Character.GetStatistic(ThieveryId, modifiers);
+        }
+
+        /// <summary>
+        /// Knock (Player Core, rank 2, 2 actions, 30 feet): spends the slot or item, gives the lock +4 status to
+        /// Athletics and Thievery checks to open it, and makes the Thievery check that comes with the casting. Its
+        /// successes count like Pick a Lock's; a failure just fails (there are no picks to break).
+        /// </summary>
+        public static string CastKnock(PartyMember caster, LockState lockState, ExplorationSettingsData settings, IDiceRoller roller)
+        {
+            if (lockState.IsOpen)
+            {
+                return "It's already open.";
+            }
+
+            var option = KnockOption(caster);
+            if (option == null)
+            {
+                return $"{caster.Name} can't cast knock right now.";
+            }
+
+            caster.Spells.Spend(option);
+            lockState.Knocked = true;
+            var grade = GradeOf(lockState, settings);
+            var check = KnockCheck(caster, true).Roll(roller, grade.Dc);
+            var roll = $"Thievery {check.Total} vs DC {grade.Dc}";
+            var spent = option.Kind == SpellSourceKind.PreparedSlot || option.Kind == SpellSourceKind.SpontaneousSlot ? $"a rank {option.Rank} slot" : option.Kind.ToString().ToLowerInvariant();
+            if (check.Degree.IsSuccess())
+            {
+                lockState.Progress += check.Degree == DegreeOfSuccess.CriticalSuccess ? 2 : 1;
+            }
+
+            if (lockState.Progress >= grade.Successes)
+            {
+                lockState.IsOpen = true;
+                return $"{caster.Name} casts knock ({spent}) and the lock springs open ({roll}).";
+            }
+
+            return check.Degree.IsSuccess()
+                ? $"{caster.Name} casts knock ({spent}): {lockState.Progress}/{grade.Successes} ({roll}). The lock stays easier to open (+4)."
+                : $"{caster.Name} casts knock ({spent}) but the lock holds ({roll}). It stays easier to open (+4).";
+        }
+
         public static string UseKey(PartyState party, LockState lockState, ContentRegistry registry)
         {
             var holder = KeyHolder(party, lockState);
@@ -259,6 +367,8 @@ namespace Crpg.Game.Exploration
             {
                 modifiers.Add(new Modifier("jammed", JammedPenalty, ModifierType.Circumstance));
             }
+
+            modifiers.AddRange(KnockModifiers(lockState));
 
             return member.Character.GetStatistic(AthleticsId, modifiers);
         }

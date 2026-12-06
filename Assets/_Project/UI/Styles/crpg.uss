@@ -1232,22 +1232,14 @@
     margin-right: 14px;
 }
 
+/* A-2: the gradient itself is a generated texture (DreamVignette.cs); this only stretches it over the screen. */
 .dream-vignette {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: rgba(22, 6, 38, 0.84);
-    border-width: 80px;
-    border-color: rgba(6, 1, 14, 0.6);
-}
-
-.dream-vignette-ring {
-    flex-grow: 1;
-    border-width: 60px;
-    border-color: rgba(8, 2, 18, 0.22);
-    border-radius: 120px;
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .dialogue-panel--dream {
@@ -1453,7 +1445,8 @@
 .combat-more {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: center;
+    align-self: center;
     margin-bottom: 4px;
 }
 

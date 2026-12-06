@@ -43,6 +43,11 @@ namespace Crpg.Game.Combat
 
         public string Name => DisplayName ?? Creature.Name;
 
+        /// <summary>A-2: the turn-order tile's name ("Cutthroat 2"); null means the tile shows <see cref="Name"/>.</summary>
+        public string ShortName { get; set; }
+
+        public string TileName => ShortName ?? Name;
+
         public Creature Creature { get; }
 
         public CombatSide Side { get; }

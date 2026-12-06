@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Crpg.Game.Combat;
 using Crpg.Unity.Combat;
@@ -67,17 +68,34 @@ namespace Crpg.Editor
 
         public static string ScenePath(string name) => $"{SceneFolder}/{name}.unity";
 
+        /// <summary>
+        /// A-2: puts a copy of <paramref name="source"/> at <paramref name="path"/>. When a scene is already there, only
+        /// its file content is replaced and its .meta is left alone, so the scene keeps its GUID and everything that
+        /// points at it (build settings, Addressables, scene references) still does. Deleting and re-copying, as the
+        /// builder used to, gave each rebuilt scene a new GUID.
+        /// </summary>
+        public static void CopySceneKeepingGuid(string source, string path)
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null)
+            {
+                File.Copy(source, path, overwrite: true);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                return;
+            }
+
+            if (!AssetDatabase.CopyAsset(source, path))
+            {
+                throw new InvalidOperationException($"Couldn't copy {source} to {path}.");
+            }
+        }
+
         // ---- Scene setup ----
 
         /// <summary>Copies the template scene, opens it and takes the test content out.</summary>
         private static Scene StartScene(string name)
         {
             var path = ScenePath(name);
-            AssetDatabase.DeleteAsset(path);
-            if (!AssetDatabase.CopyAsset(TemplateScene, path))
-            {
-                throw new InvalidOperationException($"Couldn't copy {TemplateScene} to {path}.");
-            }
+            CopySceneKeepingGuid(TemplateScene, path);
 
             var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             foreach (var root in scene.GetRootGameObjects().Where(r => TestContentRoots.Contains(r.name)).ToList())
