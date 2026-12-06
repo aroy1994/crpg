@@ -407,8 +407,69 @@ Spec section "4-8". **Result:** Done. New `encounter.*` content type (`Data/Enco
 ## [x] 4-10 Content packs (Addressables)
 Spec section "4-10". Install Addressables (pre-approved). **Result:** Done. Installed Addressables 2.10.3 (pre-approved; I chose the mature 2.x line over the two-week-old 5.0.0). Each pack has a `pack.json` manifest (id, version, displayName, requires, overrides). `Assets/_Project/Data` is `pack.base`, and DLCs live in `Assets/_Project/Packs/<Name>/Data`. ContentLoader.LoadPacks loads every pack into one registry, each after the packs it requires. The same ID in two packs is an error unless the later pack lists it under `overrides`. A pack whose requirements are missing is skipped, and content must name its own pack. The editor reads pack folders directly, so play mode needs no Addressables build. Player builds find packs through Addressables by label. CRPG > Content Packs menu: Update Addressables Groups (one group per pack), Build Addressables Content (also in batch mode), and switches to include the test DLC in play mode or builds (both off by default). Saves now list the real packs with manifest versions; missing-pack data is still kept. Test DLC `pack.test-dlc`: two items, a flag and a creature (giant rat numbers). Tests: ContentPackTests covers discovery, load order, conflicts, overrides, missing requirements and the save round trip with the DLC removed and restored; ContentPackSceneTests runs the scene with base only and with base plus DLC. EditMode 809 pass (1 skipped), PlayMode 26 pass. The Addressables content build succeeds. Instructions are in `docs/content-packs.md`. ProjectSettings: EditorBuildSettings now registers the Addressables settings object (added by the package). New assets in `Assets/AddressableAssetsData`. Questions for the owner: (1) Packs are named `pack.base` in manifests, but content `pack` fields and saves use the short name (`base`), as the existing saves already did. (2) I built the Addressables content but did not make and run a full Windows player, so the build-time loading path (AddressablePacks) is untested at runtime. (3) The test DLC is left out of play mode and builds by default. (4) Scenes, art and Yarn scripts aren't in pack groups yet; they join when they exist. (5) Consider the newer Addressables 4.x/5.x later.
 
-## [ ] M7 Exploration and resting
-Spec section "M7". Screenshots. **Result:**
+## [x] M7 Exploration and resting
+Spec section "M7". Screenshots. **Result:** Done.
+
+**Content.** New `area` and `trap` content types. A new `settings.exploration` holds the Player Core lock grades (poor 15/2, simple 20/3, average 25/4, good 30/5, superior 40/6), the thieves'-tools and crowbar items, the `useSupplies` switch (off; no rations, per the PM default) and the 30 ft search range. Items get `lightBrightFeet`/`lightDimFeet`: torch 20/40, hooded lantern 30/60, and a light source can be held in the off hand. Three GM Core hazards: Hidden Pit (L0), Poisoned Lock (L1) and Spear Launcher (L2).
+
+**Rules (plain C#, Game/Exploration).**
+- Activities:
+  - Search: a secret Perception check when a hidden thing comes within range.
+  - Avoid Notice: Stealth for initiative.
+  - Defend: shield raised before the first turn.
+  - Scout: +1 circumstance to the whole party's initiative.
+  - Detect Magic: needs the cantrip; senses magical hidden things.
+  - Follow the Expert: level added if untrained, +2/+3/+4 by the expert's rank.
+- Light and vision:
+  - Bright, dim and darkness; normal, low-light and darkvision from ancestry or heritage.
+  - Dim light conceals (DC 5 flat check) for normal vision. Darkness hides (DC 11) for anyone without darkvision.
+  - Wired into combat targeting through a new Encounter.SightFlatCheckDc hook.
+- Locks:
+  - A key opens its lock.
+  - Pick a Lock: a crit counts as 2 successes; a crit failure breaks the picks.
+  - Force Open: −2 without a crowbar; a crit failure jams it.
+- Traps:
+  - Notice rank and secret checks.
+  - Disable a Device: success disables it; a crit failure sets it off.
+  - Strike or save, then damage and a condition.
+- Resting:
+  - Not allowed in combat, with enemies within 60 ft, or where the area forbids it.
+  - One d100 roll against the area's interrupt chance. An interruption wakes a dormant encounter, and the rest doesn't complete.
+  - Otherwise the existing full rest runs: Con × level HP, drained/doomed −1, spells, focus, daily items and hero points. Broken picks are fixed.
+- Activities and broken picks are saved.
+
+**Unity.**
+- AreaZone and LightZone boxes; HiddenSpot (trap, secret door, cache) and LockedContainer.
+- ExplorationController: area and light where the party stands, a flickering point light on torch bearers, the scene dimming in darkness, searching, traps, the lock and door panel, loot into the loot window, rest, and the combat hooks.
+- ExplorationHud: area, light indicator and Rest button; each member's activity (click to cycle); the target panel.
+- EncounterMarker gained `dormant` and `Wake()`.
+
+**Test scene.** A dark Old Cellar east of the yard (new doorway in the east wall), with:
+- a dim doorway;
+- a spear-launcher trap;
+- a secret door to a closet with a hidden, magical cache holding the cellar key;
+- a simple-lock strongbox with a poisoned needle;
+- bedding to rest on, where dormant cellar rats wake on an interruption (30%).
+
+Built by `CRPG/Add Cellar To Test Movement Scene`, which is also part of the full rebuild. The camera pan bounds were widened.
+
+**Tests.** ExplorationTests (36: light, vision, activities, locks, traps, resting at levels 1 and 20, saves) and ExplorationSceneTests (7 in the scene). CombatSceneTests and EncounterSceneTests were updated for the second encounter marker. EditMode: 845 passed (1 skipped). PlayMode: 33 passed (15 skipped). Screenshots: M7-1 (dark cellar, torch, found trap) and M7-2 (strongbox lock panel).
+
+**Fact-checked on AoN (Remaster):** Player Core activities, light, concealed, hidden, undetected, the torch, lock grades, Pick a Lock, Force Open and resting; GM Core resting and the three hazards. The Force Open DC for locks and how resting affects wounded could not be confirmed.
+
+**Questions for the owner:**
+1. Force Open uses the lock's Pick a Lock DC; the rules give no DC for locks.
+2. A Pick a Lock crit failure leaves the picks unusable until the next rest. Repair and replacement picks aren't built.
+3. Darkness gives only the flat checks. The off-guard part of hidden/undetected and full "undetected" aren't applied.
+4. Found traps are stepped around automatically. Simple traps are spent once sprung (no reset).
+5. Avoid Notice changes initiative only; it doesn't yet stop enemies from spotting the party. Follow the Expert covers only that Stealth roll.
+6. "Enemies aware" means any living enemy within 60 ft, with no Perception check.
+7. Fatigued doesn't exist as a condition yet, so rest can't clear it.
+8. Detect Magic only reports "a magic aura nearby".
+9. The Poisoned Lock's poison (an affliction) isn't applied, and the Hidden Pit has no pit to climb out of (10 damage, then prone).
+10. An interrupted rest passes no time.
+11. Each character gets one secret check per hidden thing.
+12. M5 dreams can hook PartyState's Rested event.
 
 ## [ ] M5 Quests, companions and story in play
 Spec section "M5". Screenshots. **Result:**

@@ -23,7 +23,7 @@ namespace Crpg.Editor
     /// Scene) instead of being hand-edited. Placeholder primitives only. 1 unit = 5 ft, so the 1.5-unit doorway
     /// is 7.5 ft wide and a character's 1-unit footprint is a 5-ft space.
     /// </summary>
-    public static class TestMovementSceneBuilder
+    public static partial class TestMovementSceneBuilder
     {
         public const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
         private const string AssetFolder = "Assets/_Project/Scenes/Test_Movement";
@@ -39,6 +39,7 @@ namespace Crpg.Editor
 
             SetUpLighting();
             var environment = BuildEnvironment();
+            BuildCellarGeometry(environment);
             BakeNavMesh(environment);
             var marker = BuildMarker();
             var rig = BuildCameraRig(out var viewCamera);
@@ -48,6 +49,7 @@ namespace Crpg.Editor
             MarkEncounter();
             BuildCombat(viewCamera, rig, partyController, views);
             BuildDialogue();
+            BuildCellarContent();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();

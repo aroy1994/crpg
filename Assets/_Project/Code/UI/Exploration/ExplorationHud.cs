@@ -63,7 +63,7 @@ namespace Crpg.UI.Exploration
 
         private void DrawStatus()
         {
-            var rect = Panel(new Rect(HudLayout.Width - 300f, 10f, 290f, 108f));
+            var rect = Panel(new Rect(HudLayout.Width - 300f, 56f, 290f, 92f));
             GUI.Box(rect, GUIContent.none, _box);
             var area = controller.CurrentArea;
             GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 270f, 22f), area != null ? area.Name : "Unknown place", _title);
@@ -93,7 +93,7 @@ namespace Crpg.UI.Exploration
                 return;
             }
 
-            var rect = Panel(new Rect(10f, 10f, 260f, 30f + (party.Members.Count * 26f)));
+            var rect = Panel(new Rect(10f, 84f, 260f, 34f + (party.Members.Count * 26f)));
             GUI.Box(rect, GUIContent.none, _box);
             GUI.Label(new Rect(rect.x + 10f, rect.y + 4f, 240f, 22f), "Exploration (click to change)", _title);
             var y = rect.y + 28f;
@@ -121,7 +121,7 @@ namespace Crpg.UI.Exploration
 
             var options = controller.Options(target);
             var status = controller.Status(target);
-            var height = 64f + (options.Count * 30f) + (string.IsNullOrEmpty(status) ? 0f : 22f);
+            var height = 40f + (options.Count * 30f) + (string.IsNullOrEmpty(status) ? 0f : 22f);
             var rect = Panel(new Rect((HudLayout.Width - 380f) / 2f, HudLayout.Height - height - 150f, 380f, height));
             GUI.Box(rect, GUIContent.none, _box);
             GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 300f, 22f), target.DisplayName, _title);

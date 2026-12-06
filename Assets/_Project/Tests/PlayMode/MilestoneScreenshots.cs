@@ -263,6 +263,52 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>M7: the dark cellar lit by a torch, with the spear trap found; then the strongbox's lock panel.</summary>
+        [UnityTest]
+        public IEnumerator M7_DarkCellarTorchAndTrap()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.3f);
+            var exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            exploration.Roller = new ExplorationSceneTests.FixedDice(20);
+            var registry = Crpg.Unity.Content.ContentSource.Registry;
+            var views = exploration.PartyViews.ToArray();
+            var members = views.Select(exploration.MemberOf).ToArray();
+            members[1].Activity = Crpg.Game.Exploration.ExplorationActivity.Search;
+            members[0].Activity = Crpg.Game.Exploration.ExplorationActivity.Scout;
+            var torch = new Crpg.Game.Inventory.InventoryItem(registry.Get<Crpg.Data.ItemData>("item.torch"));
+            members[1].Inventory.Grid.TryAdd(torch);
+            members[1].Inventory.TryEquip(torch, Crpg.Game.Inventory.EquipSlot.OffHand);
+
+            var spots = new[] { new Vector3(22.5f, 0f, -12f), new Vector3(23.5f, 0f, -11f), new Vector3(23.2f, 0f, -12.8f), new Vector3(21.8f, 0f, -10.6f) };
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(spots[i % spots.Length]);
+            }
+
+            var rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(25f, 0f, -12.5f));
+            rig.Distance = 16f;
+            exploration.Tick();
+            yield return new WaitForSeconds(2.5f);
+            yield return CaptureWithUi("M7-1");
+
+            var box = Object.FindAnyObjectByType<Crpg.Unity.Exploration.LockedContainer>();
+            views[0].Agent.Warp(box.transform.position + new Vector3(-1f, 0f, 1.3f));
+            members[0].Inventory.Grid.TryAdd(new Crpg.Game.Inventory.InventoryItem(registry.Get<Crpg.Data.ItemData>("item.thieves-toolkit")));
+            rig.LookAt(box.transform.position + new Vector3(-2f, 0f, 2f));
+            exploration.Select(box);
+            yield return new WaitForSeconds(1f);
+            yield return CaptureWithUi("M7-2");
+        }
+
         [UnityTest]
         public IEnumerator M3_1_CharacterCreation()
         {

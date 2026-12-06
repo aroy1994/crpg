@@ -76,6 +76,9 @@ namespace Crpg.Unity.Exploration
         /// <summary>The light where the party leader stands.</summary>
         public LightLevel PartyLight { get; private set; } = LightLevel.Bright;
 
+        /// <summary>The place's own light where the leader stands, not counting carried lights (it sets how dark the scene looks).</summary>
+        public LightLevel PlaceLight { get; private set; } = LightLevel.Bright;
+
         public float FeetPerUnit => combat != null ? combat.Feet.FeetPerUnit : Crpg.Game.Movement.FeetConversion.DefaultFeetPerUnit;
 
         // ---- Where the party is ----
@@ -93,12 +96,15 @@ namespace Crpg.Unity.Exploration
         }
 
         /// <summary>The light at a point: the smallest light zone there, else the area's light, raised by held lights.</summary>
-        public LightLevel LightAt(Vector3 point)
+        public LightLevel LightAt(Vector3 point) => LightAt(point, true);
+
+        /// <summary>The light at a point, with or without the light the party carries.</summary>
+        public LightLevel LightAt(Vector3 point, bool withHeldLights)
         {
             var zone = FindObjectsByType<LightZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
             var ambient = Lighting.Parse(zone != null ? zone.Light : AreaAt(point)?.Light ?? Lights.Bright);
             var sources = new List<LightSource>();
-            foreach (var view in PartyViews)
+            foreach (var view in withHeldLights ? PartyViews : Enumerable.Empty<CombatantView>())
             {
                 var member = MemberOf(view);
                 var held = member == null ? null : Lighting.HeldLight(member);
@@ -185,6 +191,7 @@ namespace Crpg.Unity.Exploration
             var leader = views[0].transform.position;
             CurrentArea = AreaAt(leader);
             PartyLight = LightAt(leader);
+            PlaceLight = LightAt(leader, false);
             foreach (var spot in FindObjectsByType<HiddenSpot>(FindObjectsInactive.Exclude))
             {
                 Look(spot.Prepare(Registry), spot, views);
@@ -552,7 +559,7 @@ namespace Crpg.Unity.Exploration
                 }
             }
 
-            var target = PartyLight == LightLevel.Darkness ? 0.12f : PartyLight == LightLevel.Dim ? 0.45f : 1f;
+            var target = PlaceLight == LightLevel.Darkness ? 0.06f : PlaceLight == LightLevel.Dim ? 0.45f : 1f;
             _brightness = Mathf.MoveTowards(_brightness, target, Time.deltaTime * 1.5f);
             if (_sun != null)
             {

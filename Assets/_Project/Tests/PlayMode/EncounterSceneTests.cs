@@ -14,6 +14,8 @@ namespace Crpg.Tests.PlayMode
     /// <summary>4-8: the test scene's bandits are an encounter asset, planned for the party and the difficulty setting.</summary>
     public class EncounterSceneTests
     {
+        private static EncounterMarker Bandits() => Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Single(m => m.EncounterId == "encounter.test-bandits");
+
         private const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
 
         private CombatController _combat;
@@ -42,7 +44,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator TheBandits_AreTheTestBanditsEncounter_AtLevelOne()
         {
-            var marker = Object.FindAnyObjectByType<EncounterMarker>();
+            var marker = Bandits();
             Assert.IsNotNull(marker, "the Enemies object carries the encounter marker");
             Assert.AreEqual("encounter.test-bandits", marker.EncounterId);
             Assert.IsNotNull(marker.Plan);
@@ -66,7 +68,7 @@ namespace Crpg.Tests.PlayMode
             screens.GameMenu.SetDifficulty(Difficulty.Story);
             yield return null;
             Assert.IsTrue(EnemyFigures().All(v => v.Combatant.Creature.Name.StartsWith("Weak ")));
-            Assert.IsTrue(Object.FindAnyObjectByType<EncounterMarker>().Plan.Creatures.All(c => c.Final == Adjustment.Weak));
+            Assert.IsTrue(Bandits().Plan.Creatures.All(c => c.Final == Adjustment.Weak));
             screens.GameMenu.Close();
         }
 
@@ -85,7 +87,7 @@ namespace Crpg.Tests.PlayMode
 
                 _combat.OnDifficultyChanged();
                 yield return null;
-                var plan = Object.FindAnyObjectByType<EncounterMarker>().Plan;
+                var plan = Bandits().Plan;
                 Assert.AreEqual(2, plan.PartyLevel);
                 Assert.AreEqual(5, plan.Creatures.Count, "a fifth cutthroat joins");
                 Assert.AreEqual(5, EnemyFigures().Count(), "and has a figure");

@@ -63,7 +63,7 @@ namespace Crpg.Tests.PlayMode
         {
             var views = _combat.Views;
             CollectionAssert.AreEquivalent(new[] { "build.hero", "build.wren-ashby", "build.tobs", "build.vance" }, views.Where(v => v.Side == CombatSide.Party).Select(v => v.ContentId));
-            Assert.AreEqual(4, views.Count(v => v.Side == CombatSide.Enemies));
+            Assert.AreEqual(4, views.Count(v => v.Side == CombatSide.Enemies && v.ContentId == "creature.hollow-banner-cutthroat"));
             Assert.AreEqual(21, views.First(v => v.ContentId == "build.hero").Combatant.Creature.MaxHitPoints); // 20 + Toughness
             Assert.IsFalse(_combat.InCombat, "no fight until someone is seen");
             Assert.IsTrue(Crpg.Rules.Conditions.ConditionCatalog.IsLoaded, "conditions (prone, dying...) are loaded from the data at startup");
@@ -122,7 +122,8 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(_party.enabled);
             Assert.Less(Vector3.Distance(hero.transform.position, heroStart), 0.2f);
             Assert.AreEqual(hero.Combatant.Creature.MaxHitPoints, hero.Combatant.Creature.HitPoints);
-            Assert.IsTrue(_combat.Views.All(v => v.gameObject.activeSelf && v.Combatant.CanFight));
+            // Dormant figures (the cellar rats, M7) stay hidden until a rest wakes them.
+            Assert.IsTrue(_combat.Views.Where(v => v.GetComponentInParent<EncounterMarker>()?.Dormant != true).All(v => v.gameObject.activeSelf && v.Combatant.CanFight));
         }
 
         /// <summary>
