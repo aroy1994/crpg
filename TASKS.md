@@ -337,7 +337,7 @@ Big task: explain your plan first, build in steps with a commit after each, take
 
 ---
 
-## [ ] 4-6 Player standing framework
+## [x] 4-6 Player standing framework
 
 **Spec:** `docs/systems/story-systems.md`, section "4-6". Owner decisions S-1 to S-9 approved.
 
@@ -345,7 +345,7 @@ Morality (two axes), the hidden Mark score with stages, faction and individual r
 
 **Done when:** see the spec. Explain your plan first, commit in steps, screenshot (Standing tab and a note), push. Result line: what was built, rule choices, anything for the Decisions Log.
 
-**Result:**
+**Result:** Done (commits ad57abe, ace7490 and the final one). **Built:** PlayerStanding (Crpg.Game.Story, owned by PartyState as party.Standing) with Get/Change/Set, GetWord, GetMoralityLabel, GetMarkStage/MarkStageId, ChangeMark(favor|gift|rite), Meet/HasMet, IsMarkHidden, CompanionLeaves, a Changed event (ID, old, new, reason, visible) and CompanionWarning/CompanionConfrontation/CompanionLeft events, plus a hidden standing log (ID, amount, reason, party-clock time; warnings and confrontations are logged too). Unknown IDs throw. All numbers are in Data/Settings/settings.standing.json (new settings content type): ±30 morality threshold, the S-2 word bands, rival ratio 0.5, Mark stages 0/20/45/70 and amounts +3/+10/−5, drift 5, companion defaults (warning −30, confrontation −60, Loyal 30, Devoted 60, loyalty bonus 1). **Data:** new individual content type (Data/Individuals: Lady Elinor Thorne, Bishop Anselm, Inquisitor Matthias Rook, Baron Harwick); factions House Blackwood, the Free Lords (rivals), the Church, the Order of the Pyre, the Deepdelve Compact; companions Tobias "Tobs" Underhill and Magister Aurelian Vance (build.tobs and build.vance now link to them). New optional fields: shortName (factions, individuals, companions, for the notes), startingReputation, startingStanding, approvalStart, warningAt/confrontAt overrides and devotedAbilityId (empty) on companions. **UI:** S-9 notes (a toast per choice, net change per ID, no numbers, never morality or the Mark), placed just right of centre below the turn-order bar so they clear the sheet and the corner readouts; a Standing tab on the sheet (morality label, companions, met factions and people, each as a coloured word) with a debug section (change any value, meet, Mark buttons, raw values, the standing log); a violet placeholder glow on the main character from the Spreading stage (hidden when IsMarkHidden). **Tests:** EditMode 622 pass (clamping, every word boundary, labels at ±29/±30, rivals with rounding and no chaining, Mark stages at 19/20, 44/45, 69/70, warning/confrontation once and re-arm, loyalty status bonus at +30 through rebuilds, drift ±5 and no reaction from neutral or absent companions, unknown IDs, visibility); PlayMode 16 pass, 8 skipped (screenshot captures): grouped notes, the Standing tab, the Mark placeholder. Screenshot 4-6-1 (Standing tab and notes). **Rule choices:** the Loyal bonus goes to the loyal companion (owner confirmed); rival changes use the actual change after clamping; drift compares label positions (Evil/Neutral/Good), so Chaotic → Neutral counts as moving away from a chaotic companion and toward a lawful one; a faction's leaning may now be lawful or chaotic as well as good/neutral/evil (the Order and the Compact). **For the Decisions Log:** settings content type for tunable numbers (one section per system); individual content type; shortName for notes; companions in the party plus met ones show on the Standing tab; toasts placed right of centre.
 
 ---
 

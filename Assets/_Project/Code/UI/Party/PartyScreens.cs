@@ -41,6 +41,10 @@ namespace Crpg.UI.Party
         private InventoryView _inventory;
         private SidePanelView _side;
         private float _nextToolbarRefresh;
+        private StandingNotes _notes;
+
+        /// <summary>The approval and reputation notes (S-9).</summary>
+        public StandingNotes Notes => _notes;
 
         public PartyState Party => combat != null && combat.Party != null ? combat.Party : GameSession.PartyForScene();
 
@@ -89,6 +93,9 @@ namespace Crpg.UI.Party
             _modal = UiKit.Box("modal");
             _modal.style.display = DisplayStyle.None;
             _root.Add(_modal);
+            _notes = new StandingNotes(_root);
+            _notes.Watch(Party.Standing);
+            Party.Standing.Changed += OnStandingChanged;
 
             foreach (var member in Party.Members)
             {
@@ -111,6 +118,8 @@ namespace Crpg.UI.Party
         {
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
+            _notes?.Watch(null);
+            Party.Standing.Changed -= OnStandingChanged;
             foreach (var member in Party.Members)
             {
                 member.Changed -= OnMemberChanged;
@@ -123,8 +132,26 @@ namespace Crpg.UI.Party
             }
         }
 
+        /// <summary>Keeps an open Standing tab current when something changes it from outside (dialogue, quests).</summary>
+        private void OnStandingChanged(Crpg.Game.Story.StandingChange change)
+        {
+            if (SheetOpen && _sheet.Tab == SheetTab.Standing)
+            {
+                _refreshStanding = true;
+            }
+        }
+
+        private bool _refreshStanding;
+
         private void Update()
         {
+            _notes?.Tick(Time.unscaledTime);
+            if (_refreshStanding)
+            {
+                _refreshStanding = false;
+                _sheet.Refresh();
+            }
+
             var keyboard = Keyboard.current;
             if (keyboard != null && !IsTyping())
             {

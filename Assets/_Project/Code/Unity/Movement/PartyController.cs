@@ -63,6 +63,12 @@ namespace Crpg.Unity.Movement
 
         private void Start()
         {
+            if (members.Length > 0 && members[0] != null && members[0].GetComponent<Story.MarkIndicator>() == null)
+            {
+                // Slot 0 is the main character, the one who carries the Mark.
+                members[0].gameObject.AddComponent<Story.MarkIndicator>();
+            }
+
             RefreshSelection();
             if (cameraRig != null && Leader != null)
             {

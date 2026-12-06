@@ -213,6 +213,31 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("M4-3");
         }
 
+        /// <summary>4-6: the Standing tab after a few choices, with the notes they raised.</summary>
+        [UnityTest]
+        public IEnumerator Standing_1_TabAndNotes()
+        {
+            yield return LoadPlaySceneWith("build.hero");
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var standing = screens.Party.Standing;
+            foreach (var id in new[] { "faction.grey-company", "faction.hollow-banners", "faction.free-lords", "faction.church", "individual.elinor-thorne", "individual.matthias-rook" })
+            {
+                standing.Meet(id);
+            }
+
+            standing.Change("faction.church", 12, "screenshot");
+            standing.Change("individual.matthias-rook", -15, "screenshot");
+            standing.Change("companion.tobias-underhill", 32, "screenshot");
+            standing.Change(Crpg.Game.Story.StandingIds.GoodEvil, 35, "screenshot");
+            yield return null;
+            standing.Change("faction.grey-company", 20, "screenshot");
+            standing.Change("individual.elinor-thorne", -12, "screenshot");
+            screens.OpenSheet();
+            screens.Sheet.ShowTab(Crpg.UI.Party.SheetTab.Standing);
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("4-6-1");
+        }
+
         /// <summary>Starts the test fight with passive enemies and plays party turns until it's Vance's, close to the enemies.</summary>
         private static IEnumerator VanceTurnNearEnemies(System.Action<CombatController> found)
         {

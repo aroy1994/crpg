@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Story;
+using Crpg.UI.Common;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Party
+{
+    /// <summary>
+    /// The S-9 notes: "Wren approves", "The Grey Company disapproves". Changes that arrive together (one choice, its
+    /// rival change and any drift) show as one toast; the net change per ID decides approves or disapproves. Morality
+    /// and the Mark never show. No numbers.
+    /// </summary>
+    public sealed class StandingNotes
+    {
+        /// <summary>How long a toast stays, in seconds.</summary>
+        public const float ShowSeconds = 5f;
+
+        private const int MaxToasts = 4;
+
+        private readonly VisualElement _stack;
+        private readonly List<StandingChange> _pending = new List<StandingChange>();
+        private readonly List<(VisualElement toast, float until)> _shown = new List<(VisualElement, float)>();
+        private PlayerStanding _standing;
+
+        public StandingNotes(VisualElement root)
+        {
+            _stack = UiKit.Box("toast-stack");
+            _stack.pickingMode = PickingMode.Ignore;
+            root.Add(_stack);
+        }
+
+        /// <summary>Lines of the toasts on screen, newest last (tests read these).</summary>
+        public IReadOnlyList<string> Visible => _shown.SelectMany(s => s.toast.Query<Label>().ToList().Select(l => l.text)).ToList();
+
+        public void Watch(PlayerStanding standing)
+        {
+            if (_standing != null)
+            {
+                _standing.Changed -= OnChanged;
+            }
+
+            _standing = standing;
+            if (_standing != null)
+            {
+                _standing.Changed += OnChanged;
+            }
+        }
+
+        /// <summary>The words for a group of changes ("Wren approves").</summary>
+        public static IEnumerable<string> Lines(PlayerStanding standing, IEnumerable<StandingChange> changes)
+        {
+            return changes.Where(c => c.Visible)
+                .GroupBy(c => c.Id)
+                .Select(g => (id: g.Key, net: g.Sum(c => c.Amount)))
+                .Where(p => p.net != 0)
+                .Select(p => $"{standing.NoteName(p.id)} {(p.net > 0 ? "approves" : "disapproves")}");
+        }
+
+        /// <summary>Shows what arrived since the last frame and retires old toasts.</summary>
+        public void Tick(float now)
+        {
+            if (_pending.Count > 0)
+            {
+                var lines = Lines(_standing, _pending).ToList();
+                _pending.Clear();
+                if (lines.Count > 0)
+                {
+                    var toast = UiKit.Box("toast");
+                    foreach (var line in lines)
+                    {
+                        toast.Add(UiKit.Label(line, line.EndsWith("disapproves") ? "toast-line--down" : "toast-line--up"));
+                    }
+
+                    _stack.Add(toast);
+                    _shown.Add((toast, now + ShowSeconds));
+                }
+            }
+
+            for (var i = _shown.Count - 1; i >= 0; i--)
+            {
+                if (_shown[i].until <= now || _shown.Count > MaxToasts)
+                {
+                    _shown[i].toast.RemoveFromHierarchy();
+                    _shown.RemoveAt(i);
+                }
+            }
+        }
+
+        private void OnChanged(StandingChange change)
+        {
+            if (change.Visible)
+            {
+                _pending.Add(change);
+            }
+        }
+    }
+}

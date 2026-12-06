@@ -833,3 +833,77 @@
     border-color: rgb(196, 160, 96);
     background-color: rgba(60, 48, 30, 0.5);
 }
+
+/* ---- Player standing (4-6) ---- */
+
+/* Approval and reputation notes: just right of centre, below the turn-order bar, clear of the sheet and the readouts. */
+.toast-stack {
+    position: absolute;
+    top: 84px;
+    left: 50%;
+    width: 300px;
+    margin-left: 40px;
+    flex-direction: column;
+}
+
+.toast {
+    background-color: rgba(22, 19, 16, 0.92);
+    border-left-width: 3px;
+    border-color: rgb(200, 164, 96);
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+}
+
+.toast-line--up {
+    color: rgb(170, 210, 140);
+    -unity-font-style: bold;
+}
+
+.toast-line--down {
+    color: rgb(220, 130, 110);
+    -unity-font-style: bold;
+}
+
+.standing-row {
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.standing-name {
+    width: 260px;
+    color: rgb(226, 214, 190);
+}
+
+.standing-word {
+    -unity-font-style: bold;
+    color: rgb(232, 196, 120);
+}
+
+.standing-word--hated,
+.standing-word--hostile,
+.standing-word--disillusioned {
+    color: rgb(220, 120, 100);
+}
+
+.standing-word--wary,
+.standing-word--uneasy {
+    color: rgb(214, 170, 110);
+}
+
+.standing-word--neutral {
+    color: rgb(190, 182, 166);
+}
+
+.standing-word--friendly,
+.standing-word--trusted,
+.standing-word--loyal,
+.standing-word--revered,
+.standing-word--devoted {
+    color: rgb(160, 206, 130);
+}
+
+.log-line {
+    font-size: 11px;
+    color: rgb(170, 160, 140);
+}

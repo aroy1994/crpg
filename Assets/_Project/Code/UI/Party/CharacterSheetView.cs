@@ -22,6 +22,7 @@ namespace Crpg.UI.Party
         FeatsAndFeatures,
         Spells,
         Conditions,
+        Standing,
     }
 
     /// <summary>
@@ -34,10 +35,12 @@ namespace Crpg.UI.Party
         private readonly VisualElement _tabs;
         private readonly VisualElement _content;
         private readonly ContentRegistry _registry = ContentSource.Registry;
+        private readonly StandingView _standing;
 
         public CharacterSheetView(PartyScreens screens, VisualElement body)
         {
             _screens = screens;
+            _standing = new StandingView(screens);
             _tabs = UiKit.Box("tab-bar");
             _content = UiKit.Box("sheet-content");
             body.Add(_tabs);
@@ -61,7 +64,7 @@ namespace Crpg.UI.Party
             foreach (var (tab, title) in new[]
             {
                 (SheetTab.Summary, "Summary"), (SheetTab.Skills, "Skills"), (SheetTab.FeatsAndFeatures, "Feats & Features"),
-                (SheetTab.Spells, "Spells"), (SheetTab.Conditions, "Conditions"),
+                (SheetTab.Spells, "Spells"), (SheetTab.Conditions, "Conditions"), (SheetTab.Standing, "Standing"),
             })
             {
                 var t = tab;
@@ -79,6 +82,7 @@ namespace Crpg.UI.Party
                 case SheetTab.FeatsAndFeatures: Feats(member); break;
                 case SheetTab.Spells: Spells(member); break;
                 case SheetTab.Conditions: Conditions(member); break;
+                case SheetTab.Standing: _standing.Build(_content, _screens.Party); break;
             }
         }
 
