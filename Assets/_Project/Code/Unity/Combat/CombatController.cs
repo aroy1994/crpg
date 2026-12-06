@@ -369,6 +369,11 @@ namespace Crpg.Unity.Combat
 
         private void HandlePlayerInput(Combatant actor)
         {
+            if (Crpg.Unity.Interface.UiPointer.IsMenuOpen())
+            {
+                return;
+            }
+
             var mouse = Mouse.current;
             var keyboard = Keyboard.current;
             if (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))

@@ -61,6 +61,15 @@ namespace Crpg.Unity.Session
         /// <summary>True while a loaded save's scene is starting (no autosave for arriving).</summary>
         public static bool IsRestoringScene => _pendingScene != null;
 
+        /// <summary>Forgets the current game (tests start the next one from a fresh stand-in party).</summary>
+        public static void Clear()
+        {
+            Party = null;
+            IsTestParty = false;
+            _pendingScene = null;
+            Loot = new LootPile();
+        }
+
         /// <summary>Throws away loot nobody picked up (the test scene's Restart).</summary>
         public static void ClearLoot() => Loot = new LootPile();
 

@@ -911,3 +911,104 @@
     font-size: 11px;
     color: rgb(170, 160, 140);
 }
+
+/* ---- Saves (4-4) ---- */
+
+.game-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(8, 7, 6, 0.86);
+    align-items: center;
+    justify-content: center;
+}
+
+.game-menu-buttons {
+    width: 320px;
+    align-items: stretch;
+}
+
+.save-screen {
+    width: 980px;
+    max-height: 90%;
+    background-color: rgb(28, 24, 20);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    padding: 16px 20px;
+}
+
+.save-new-row {
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.save-new-row > .wide-field {
+    flex-grow: 1;
+}
+
+.save-list {
+    flex-grow: 1;
+    min-height: 300px;
+}
+
+.save-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 6px;
+    background-color: rgb(36, 31, 26);
+    border-radius: 3px;
+}
+
+.save-thumbnail {
+    width: 192px;
+    height: 108px;
+    background-color: rgb(18, 16, 14);
+    margin-right: 14px;
+}
+
+.save-text {
+    flex-grow: 1;
+}
+
+.save-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(232, 220, 196);
+    margin-right: 8px;
+}
+
+.save-badge {
+    font-size: 11px;
+    color: rgb(28, 24, 20);
+    background-color: rgb(200, 164, 96);
+    border-radius: 3px;
+    padding: 1px 6px;
+    -unity-font-style: bold;
+}
+
+.save-buttons {
+    flex-direction: column;
+    width: 120px;
+}
+
+.confirm-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    background-color: rgb(60, 36, 30);
+    border-radius: 3px;
+}
+
+.confirm-bar > .sheet-line {
+    flex-grow: 1;
+}
+
+.bad {
+    color: rgb(220, 120, 100);
+    white-space: normal;
+}

@@ -42,6 +42,11 @@ namespace Crpg.UI.Party
         private SidePanelView _side;
         private float _nextToolbarRefresh;
         private StandingNotes _notes;
+        private Crpg.UI.Menu.GameMenuView _gameMenu;
+        private bool _hadPendingAction;
+
+        /// <summary>The Esc menu (Resume, Save, Load, Main Menu, Quit).</summary>
+        public Crpg.UI.Menu.GameMenuView GameMenu => _gameMenu;
 
         /// <summary>The approval and reputation notes (S-9).</summary>
         public StandingNotes Notes => _notes;
@@ -96,6 +101,13 @@ namespace Crpg.UI.Party
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
+            _gameMenu = new Crpg.UI.Menu.GameMenuView(_root, () => InCombat);
+            UiPointer.IsMenuOpen = () => _gameMenu != null && _gameMenu.IsOpen;
+            var loadMessage = Crpg.Unity.Session.SaveService.Instance.TakeLoadMessage();
+            if (loadMessage != null)
+            {
+                _notes.ShowText(loadMessage, Time.unscaledTime, loadMessage.Length > 60 ? 15f : StandingNotes.ShowSeconds);
+            }
             Party.Standing.Changed += OnStandingChanged;
 
             foreach (var member in Party.Members)
@@ -119,6 +131,7 @@ namespace Crpg.UI.Party
         {
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
+            UiPointer.IsMenuOpen = () => false;
             _notes?.Watch(null);
             if (Crpg.Unity.Session.SaveService.Current != null)
             {
@@ -148,6 +161,42 @@ namespace Crpg.UI.Party
 
         private bool _refreshStanding;
 
+        /// <summary>
+        /// Esc backs out one step: the Save/Load screen, then the menu; otherwise it closes open windows; with nothing
+        /// open it opens the menu. In combat, the Esc that cancels a chosen action doesn't also open the menu.
+        /// </summary>
+        private void OnEscape()
+        {
+            if (_gameMenu.IsOpen)
+            {
+                if (_gameMenu.Screen != null)
+                {
+                    _gameMenu.Screen.Close();
+                }
+                else
+                {
+                    _gameMenu.Close();
+                }
+
+                return;
+            }
+
+            var anythingOpen = SheetOpen || InventoryOpen || _sideWindow.style.display == DisplayStyle.Flex || _modal.style.display == DisplayStyle.Flex;
+            if (anythingOpen && !InCombat)
+            {
+                CloseAll();
+            }
+            else if (!(InCombat && _hadPendingAction))
+            {
+                _gameMenu.Open();
+            }
+        }
+
+        private void LateUpdate()
+        {
+            _hadPendingAction = combat != null && combat.InCombat && combat.PendingAction != null;
+        }
+
         private void OnSaveMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
 
         private void Update()
@@ -162,19 +211,19 @@ namespace Crpg.UI.Party
             var keyboard = Keyboard.current;
             if (keyboard != null && !IsTyping())
             {
-                if (keyboard.cKey.wasPressedThisFrame)
+                if (keyboard.cKey.wasPressedThisFrame && !_gameMenu.IsOpen)
                 {
                     ToggleSheet();
                 }
 
-                if (keyboard.iKey.wasPressedThisFrame)
+                if (keyboard.iKey.wasPressedThisFrame && !_gameMenu.IsOpen)
                 {
                     ToggleInventory();
                 }
 
-                if (keyboard.escapeKey.wasPressedThisFrame && !InCombat)
+                if (keyboard.escapeKey.wasPressedThisFrame)
                 {
-                    CloseAll();
+                    OnEscape();
                 }
             }
 

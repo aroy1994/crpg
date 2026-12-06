@@ -80,6 +80,16 @@ namespace Crpg.Unity.Session
 
         public string LastMessage { get; private set; }
 
+        private string _loadMessage;
+
+        /// <summary>The message from the last load, once (the new scene's screens show it, with any missing content).</summary>
+        public string TakeLoadMessage()
+        {
+            var line = _loadMessage;
+            _loadMessage = null;
+            return line;
+        }
+
         /// <summary>What the last load couldn't find (missing packs and IDs), for the warning.</summary>
         public IReadOnlyList<string> LastMissing { get; private set; } = new List<string>();
 
@@ -177,7 +187,8 @@ namespace Crpg.Unity.Session
             LastMissing = loaded.Missing;
             GameSession.LoadGame(loaded);
             SceneManager.LoadScene(string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene);
-            Say(loaded.Missing.Count == 0 ? $"Loaded \"{slot.Label}\"." : $"Loaded \"{slot.Label}\", but some content is missing: {string.Join(", ", loaded.Missing.Take(6))}{(loaded.Missing.Count > 6 ? "…" : string.Empty)}. Its data is kept.");
+            _loadMessage = loaded.Missing.Count == 0 ? $"Loaded \"{slot.Label}\"." : $"Loaded \"{slot.Label}\", but some content is missing: {string.Join(", ", loaded.Missing.Take(6))}{(loaded.Missing.Count > 6 ? "…" : string.Empty)}. Its data is kept.";
+            Say(_loadMessage);
             return null;
         }
 
@@ -312,15 +323,20 @@ namespace Crpg.Unity.Session
 
             // Let menus that closed for the save disappear before the thumbnail is taken.
             yield return null;
-            yield return new WaitForEndOfFrame();
             byte[] thumbnail = null;
-            try
+
+            // Without graphics (batch-mode tests) frames never finish rendering, so there's no picture to take.
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
             {
-                thumbnail = Thumbnail();
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("Save thumbnail failed: " + e.Message);
+                yield return new WaitForEndOfFrame();
+                try
+                {
+                    thumbnail = Thumbnail();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("Save thumbnail failed: " + e.Message);
+                }
             }
 
             SaveResult result;
@@ -346,22 +362,53 @@ namespace Crpg.Unity.Session
             done?.Invoke(result);
         }
 
+        /// <summary>
+        /// A small PNG of the screen. Scaled down on the CPU (averaging blocks of pixels) so the colours stay exactly as
+        /// captured; a GPU blit between colour spaces washed them out.
+        /// </summary>
         private static byte[] Thumbnail()
         {
             var screen = ScreenCapture.CaptureScreenshotAsTexture();
-            var target = RenderTexture.GetTemporary(ThumbnailWidth, ThumbnailHeight, 0);
-            Graphics.Blit(screen, target);
-            var previous = RenderTexture.active;
-            RenderTexture.active = target;
-            var small = new Texture2D(ThumbnailWidth, ThumbnailHeight, TextureFormat.RGB24, false);
-            small.ReadPixels(new Rect(0, 0, ThumbnailWidth, ThumbnailHeight), 0, 0);
-            small.Apply();
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(target);
-            var png = small.EncodeToPNG();
-            Destroy(screen);
-            Destroy(small);
-            return png;
+            try
+            {
+                var source = screen.GetPixels32();
+                int sw = screen.width, sh = screen.height;
+                var pixels = new Color32[ThumbnailWidth * ThumbnailHeight];
+                for (var y = 0; y < ThumbnailHeight; y++)
+                {
+                    int y0 = y * sh / ThumbnailHeight, y1 = Math.Max(y0 + 1, (y + 1) * sh / ThumbnailHeight);
+                    for (var x = 0; x < ThumbnailWidth; x++)
+                    {
+                        int x0 = x * sw / ThumbnailWidth, x1 = Math.Max(x0 + 1, (x + 1) * sw / ThumbnailWidth);
+                        int r = 0, g = 0, b = 0, n = 0;
+                        for (var sy = y0; sy < y1; sy++)
+                        {
+                            var row = sy * sw;
+                            for (var sx = x0; sx < x1; sx++)
+                            {
+                                var c = source[row + sx];
+                                r += c.r;
+                                g += c.g;
+                                b += c.b;
+                                n++;
+                            }
+                        }
+
+                        pixels[(y * ThumbnailWidth) + x] = new Color32((byte)(r / n), (byte)(g / n), (byte)(b / n), 255);
+                    }
+                }
+
+                var small = new Texture2D(ThumbnailWidth, ThumbnailHeight, TextureFormat.RGB24, false);
+                small.SetPixels32(pixels);
+                small.Apply();
+                var png = small.EncodeToPNG();
+                Destroy(small);
+                return png;
+            }
+            finally
+            {
+                Destroy(screen);
+            }
         }
 
         private void Say(string line)

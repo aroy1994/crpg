@@ -92,6 +92,12 @@ namespace Crpg.UI.Combat
 
         private void OnGUI()
         {
+            // The Esc menu covers the game; IMGUI would draw over it.
+            if (Crpg.Unity.Interface.UiPointer.IsMenuOpen())
+            {
+                return;
+            }
+
             if (controller == null)
             {
                 return;

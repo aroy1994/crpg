@@ -58,12 +58,12 @@ namespace Crpg.UI.Party
         }
 
         /// <summary>A plain message in the same stack ("Quicksave done.").</summary>
-        public void ShowText(string line, float now)
+        public void ShowText(string line, float now, float seconds = ShowSeconds)
         {
             var toast = UiKit.Box("toast");
             toast.Add(UiKit.Label(line, "toast-line"));
             _stack.Add(toast);
-            _shown.Add((toast, now + ShowSeconds));
+            _shown.Add((toast, now + seconds));
         }
 
         /// <summary>Shows what arrived since the last frame and retires old toasts.</summary>

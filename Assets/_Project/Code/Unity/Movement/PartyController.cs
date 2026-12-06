@@ -99,6 +99,11 @@ namespace Crpg.Unity.Movement
 
         private void Update()
         {
+            if (Interface.UiPointer.IsMenuOpen())
+            {
+                return;
+            }
+
             HandleNumberKeys();
             HandleMouse();
             UpdateFollowers();

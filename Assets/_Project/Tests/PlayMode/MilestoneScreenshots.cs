@@ -238,6 +238,29 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("4-6-1");
         }
 
+        /// <summary>4-4: the Load screen from the Esc menu, with a manual save, the quicksave and an autosave.</summary>
+        [UnityTest]
+        public IEnumerator Saves_1_LoadScreen()
+        {
+            yield return LoadPlaySceneWith("build.hero");
+            var service = Crpg.Unity.Session.SaveService.Instance;
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var controller = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+            yield return new WaitForSeconds(0.5f);
+            service.SaveManual("Before the north room");
+            yield return new WaitForSeconds(0.5f);
+            controller.OrderMove(controller.Leader.transform.position + new Vector3(4f, 0f, 6f));
+            yield return new WaitForSeconds(2f);
+            service.QuickSave();
+            yield return new WaitForSeconds(0.5f);
+            screens.GameMenu.Open();
+            screens.GameMenu.OpenScreen(Crpg.UI.Menu.SaveLoadMode.Load);
+            yield return new WaitForSeconds(0.6f);
+            yield return CaptureWithUi("4-4-1");
+            screens.GameMenu.Close();
+            Crpg.Unity.Session.GameSession.Clear();
+        }
+
         /// <summary>Starts the test fight with passive enemies and plays party turns until it's Vance's, close to the enemies.</summary>
         private static IEnumerator VanceTurnNearEnemies(System.Action<CombatController> found)
         {
