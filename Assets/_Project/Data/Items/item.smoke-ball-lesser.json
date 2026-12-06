@@ -8,12 +8,17 @@
     "trait.alchemical",
     "trait.consumable"
   ],
-  "itemType": "gear",
+  "itemType": "consumable",
   "level": 1,
   "priceCopper": 300,
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 2,
-  "needsEngineSupport": true,
-  "usage": "held in 2 hands"
+  "consumableType": "other",
+  "activation": "1",
+  "zone": {
+    "concealing": true
+  },
+  "zoneBurstFeet": 5,
+  "zoneRounds": 10
 }

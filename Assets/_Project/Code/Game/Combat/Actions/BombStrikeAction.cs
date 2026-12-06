@@ -64,6 +64,11 @@ namespace Crpg.Game.Combat.Actions
 
         protected override DamageRollResult AdjustDamage(DamageRollResult damage, Combatant actor, Combatant foe)
         {
+            if (!Harms(foe))
+            {
+                return new DamageRollResult(damage.Amounts.Select(a => new DamageAmount(a.Type, 0, 0)).ToList(), damage.Rolls, damage.Modifiers, damage.Critical);
+            }
+
             var amounts = damage.Amounts.Select(a => Bomb.Damage == null ? new DamageAmount(a.Type, 0, 0) : a).ToList();
             if (Bomb.Splash > 0)
             {
@@ -108,9 +113,15 @@ namespace Crpg.Game.Combat.Actions
             ApplyEffect(encounter, actor, foe, critical, result.Taken?.Amount ?? 0);
         }
 
+        /// <summary>Holy water hurts only unholy creatures (and unholy water only holy ones).</summary>
+        private bool Harms(Combatant creature)
+        {
+            return Bomb.OnlyHarmsTrait == null || (creature.StatBlock?.Traits.Contains(Bomb.OnlyHarmsTrait) ?? false);
+        }
+
         private void Splash(Encounter encounter, Combatant creature)
         {
-            if (Bomb.Splash <= 0)
+            if (Bomb.Splash <= 0 || !Harms(creature))
             {
                 return;
             }

@@ -356,6 +356,9 @@ namespace Crpg.Data
         /// <summary>What a hit does besides damage.</summary>
         public BombEffectData Effect { get; set; }
 
+        /// <summary>The damage only hurts creatures with this trait (holy water: "trait.unholy").</summary>
+        public string OnlyHarmsTrait { get; set; }
+
         public IEnumerable<string> Check()
         {
             if (Damage != null && !Known.IsDice(Damage))
@@ -499,9 +502,29 @@ namespace Crpg.Data
         /// <summary>For poisons: the affliction a dose exposes its victim to (injury poisons coat a weapon first).</summary>
         public string Affliction { get; set; }
 
+        /// <summary>A potion or other item that gives its user a spell's effect (Invisibility Potion: invisibility).</summary>
+        public string CastsSpell { get; set; }
+
+        /// <summary>The rank of <see cref="CastsSpell"/>.</summary>
+        public int CastsSpellRank { get; set; } = 1;
+
+        /// <summary>An item that leaves a lingering area where it's used (Smoke Ball: a concealing burst around you).</summary>
+        public SpellZoneData Zone { get; set; }
+
+        /// <summary>The radius of <see cref="Zone"/>'s burst, centred on the user.</summary>
+        public int ZoneBurstFeet { get; set; }
+
+        /// <summary>How long <see cref="Zone"/> lasts, in rounds.</summary>
+        public int ZoneRounds { get; set; } = 10;
+
         public override IEnumerable<ContentReference> References()
         {
             var all = base.References();
+            if (CastsSpell != null)
+            {
+                all = all.Concat(new[] { new ContentReference("castsSpell", CastsSpell, typeof(SpellData)) });
+            }
+
             return Affliction == null ? all : all.Concat(new[] { new ContentReference("affliction", Affliction, typeof(AfflictionData)) });
         }
 
@@ -515,6 +538,11 @@ namespace Crpg.Data
             if (SpellRank.HasValue && (SpellRank < 1 || SpellRank > 10))
             {
                 yield return "spellRank must be 1 to 10";
+            }
+
+            if (Zone != null && ZoneBurstFeet <= 0)
+            {
+                yield return "zone needs a zoneBurstFeet";
             }
 
             if (Healing != null && !Known.IsDice(Healing))

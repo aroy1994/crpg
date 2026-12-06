@@ -17,7 +17,8 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "potion",
-  "activation": "1"
+  "activation": "1",
+  "castsSpell": "spell.invisibility",
+  "castsSpellRank": 2
 }

@@ -16,7 +16,12 @@
   "bulk": "L",
   "gridWidth": 1,
   "gridHeight": 1,
-  "needsEngineSupport": true,
   "consumableType": "other",
-  "activation": "1"
+  "activation": "1",
+  "bomb": {
+    "damage": "1d6",
+    "damageType": "spirit",
+    "splash": 1,
+    "onlyHarmsTrait": "trait.holy"
+  }
 }
