@@ -139,3 +139,7 @@ crashlytics-build.properties
 
 # JetBrains Rider project settings folder
 .idea/
+
+# B-2: pack archives, generated when the Addressables groups are updated
+/Assets/_Project/Generated/
+/Assets/_Project/Generated.meta

@@ -1,0 +1,63 @@
+# Building the Windows player (B-2)
+
+## Build
+
+In the editor: **CRPG → Build → Windows Player** (or **Windows Player With Test DLC**).
+
+From a terminal (Unity closed):
+
+```
+"C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe" -batchmode -projectPath C:\Users\antho\CRPG ^
+  -executeMethod Crpg.Editor.PlayerBuild.BuildWindowsFromCommandLine -logFile build.log
+```
+
+Add `-withTestDlc` to ship the test DLC, and `-buildOutput <folder>` to choose the folder.
+
+Each build does the following, in order:
+1. Updates the Addressables groups. This writes each pack's archive, which is all of the pack's content files in one text (`Assets/_Project/Generated/PackArchives/<pack id>.json`, ignored by git).
+2. Builds the Addressables content.
+3. Builds the 64-bit player from the scenes in the Build Settings.
+
+The "Include Test DLC in Builds" setting goes back to what it was afterwards.
+
+| Build | Folder |
+|---|---|
+| Base game only | `Builds/Windows/Crpg.exe` |
+| With the test DLC | `Builds/Windows-TestDlc/Crpg.exe` |
+
+`Builds/` is ignored by git; never commit a build.
+
+## Smoke test
+
+Run the built game with `-smoketest` and a log path:
+
+```
+Builds\Windows\Crpg.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -smoketest smoke.log -logFile player.log
+```
+
+It plays the route on its own and writes each step to `smoke.log`:
+1. Main menu, then Quick Start with the first ready-made character.
+2. Arrives in Silverdell on the Ravensmoor road.
+3. Walks the party to the mine gate and goes in.
+4. Walks up to the first encounter and fights it. The party is played by the enemy AI. After round 6 the fight is ended so the route can go on.
+5. Quicksaves.
+6. Goes back to the main menu and loads the save with Continue (same scene, same hit points).
+
+The last line is `SMOKE PASS` and the exit code is 0 when every step worked. On failure the last line is `SMOKE FAIL: <reason>` and the exit code is 1; any error or exception logged on the way also counts as a failure.
+
+Saves go to a temporary folder (`%TEMP%\DefaultCompany\CRPG\smoketest-saves`), never to the player's own saves. Without a log path the log goes to the game's persistent data folder (`smoketest.log`).
+
+Last run (2026-12-06), both pack setups:
+
+| Build | Packs | Content items | Result |
+|---|---|---|---|
+| Base game only | pack.base 0.1.0 | 2500 | Passed: fight won in round 2 |
+| With the test DLC | pack.base 0.1.0, pack.test-dlc 0.1.0 | 2504 | Passed: fight won in round 3 |
+
+## Known issues
+
+- **Fixed in B-2:** a build used to hang at startup. It read each of its 2,500 content files as a separate Addressables asset and released each one at once, which unloaded and reloaded the bundle every time; a synchronous wait on a bundle that is still unloading never finishes. Packs now ship as one archive each and stay loaded until reading ends. Content loads in about 0.2 s.
+- The build is about 133 MB, mostly the engine and URP shaders.
+- Building changes a few URP settings assets and adds a define to `ProjectSettings.asset`; these changes are reverted rather than committed.
+- The company name is still Unity's default ("DefaultCompany"), so saves and logs sit under `%USERPROFILE%\AppData\LocalLow\DefaultCompany\CRPG`.
+- Scenes, art and Yarn scripts aren't in pack groups yet: they are built into the player (see `docs/content-packs.md`).

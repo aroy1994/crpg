@@ -25,6 +25,18 @@ namespace Crpg.Tests.EditMode.Data
         // ---- Discovery and loading ----
 
         [Test]
+        public void APackArchive_RoundTrips_AndLoadsTheSameAsTheFolder()
+        {
+            var folder = PackSource.FromFolder(DlcRoot);
+            var files = PackArchive.Read(PackArchive.Write(folder.Files));
+            Assert.AreEqual(folder.Files.Select(f => f.RelativePath), files.Select(f => f.RelativePath));
+            Assert.AreEqual(folder.Files.Select(f => f.Text), files.Select(f => f.Text));
+            var fromArchive = ContentLoader.LoadPacks(new[] { PackSource.FromFolder(TestContent.DataRoot), new PackSource(folder.Manifest, files, "archive") });
+            Assert.AreEqual(WithDlc.Registry.All.Count, fromArchive.Registry.All.Count);
+            Assert.Catch<System.Exception>(() => PackArchive.Read("{\"format\": 99, \"files\": []}"));
+        }
+
+        [Test]
         public void Discovery_FindsTheBasePackAndTheTestDlc()
         {
             var folders = PackSource.FindPackFolders(TestContent.DataRoot, PacksRoot).Select(f => PackSource.FromFolder(f).Manifest.Id).ToList();

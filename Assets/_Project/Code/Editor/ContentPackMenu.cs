@@ -41,10 +41,10 @@ namespace Crpg.Editor
 
                 var wanted = new HashSet<string>();
                 Add(settings, group, AssetPath(projectRoot, Path.Combine(folder, PackManifest.FileName)), AddressablePacks.Address(id, PackManifest.FileName), AddressablePacks.ManifestLabel, wanted);
-                foreach (var file in source.Files)
-                {
-                    Add(settings, group, AssetPath(projectRoot, Path.Combine(folder, file.RelativePath)), AddressablePacks.Address(id, file.RelativePath), label, wanted);
-                }
+
+                // B-2: the content files travel as one archive per pack (see PackArchive).
+                var archive = WriteArchive(source);
+                Add(settings, group, archive, AddressablePacks.Address(id, PackArchive.FileName), label, wanted);
 
                 // Files deleted or moved out of the pack leave the group too.
                 foreach (var stale in group.entries.Where(e => !wanted.Contains(e.guid)).ToList())
@@ -141,6 +141,42 @@ namespace Crpg.Editor
         }
 
         private static string GroupName(string packId) => "Pack " + packId;
+
+        /// <summary>Generated pack archives live here (ignored by git; rebuilt whenever the groups are updated).</summary>
+        public const string ArchiveFolder = "Assets/_Project/Generated/PackArchives";
+
+        /// <summary>
+        /// Writes the pack's archive as a text asset. Its .meta is written first with a GUID made from the pack ID, so
+        /// the Addressables group keeps pointing at the same asset on every machine and every rebuild.
+        /// </summary>
+        private static string WriteArchive(PackSource source)
+        {
+            Directory.CreateDirectory(ArchiveFolder);
+            var path = $"{ArchiveFolder}/{source.Manifest.Id}.json";
+            var meta = path + ".meta";
+            if (!File.Exists(meta))
+            {
+                File.WriteAllText(meta, $"fileFormatVersion: 2\nguid: {StableGuid(source.Manifest.Id)}\nTextScriptImporter:\n  externalObjects: {{}}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n");
+            }
+
+            var text = PackArchive.Write(source.Files);
+            if (!File.Exists(path) || File.ReadAllText(path) != text)
+            {
+                File.WriteAllText(path, text);
+            }
+
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            return path;
+        }
+
+        private static string StableGuid(string packId)
+        {
+            using (var md5 = System.Security.Cryptography.MD5.Create())
+            {
+                var hash = md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes("crpg-pack-archive:" + packId));
+                return string.Concat(hash.Select(b => b.ToString("x2")));
+            }
+        }
 
         private static string AssetPath(string projectRoot, string fullPath)
         {

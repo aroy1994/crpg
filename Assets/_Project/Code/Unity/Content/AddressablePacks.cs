@@ -1,9 +1,12 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Crpg.Data;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
+using Debug = UnityEngine.Debug;
 
 namespace Crpg.Unity.Content
 {
@@ -23,33 +26,57 @@ namespace Crpg.Unity.Content
 
         public static IEnumerable<PackSource> Load()
         {
-            foreach (var manifestLocation in Locations(ManifestLabel))
+            var timer = Stopwatch.StartNew();
+            Addressables.InitializeAsync().WaitForCompletion();
+
+            // B-2: every handle stays open until the end. Releasing one unloads its bundle in the background, and
+            // waiting on a new load from a bundle that's still unloading never finishes.
+            var handles = new List<AsyncOperationHandle>();
+            var packs = new List<PackSource>();
+            try
             {
-                var manifest = PackManifest.Parse(Text(manifestLocation));
-                var prefix = manifest.Id + "/";
-                var files = Locations(ContentLabel(manifest.Id))
-                    .Where(l => l.PrimaryKey.StartsWith(prefix) && !l.PrimaryKey.EndsWith("/" + PackManifest.FileName))
-                    .Select(l => new PackFile(l.PrimaryKey.Substring(prefix.Length), Text(l)))
-                    .ToList();
-                yield return new PackSource(manifest, files, "addressables:" + manifest.Id);
+                foreach (var (_, manifestText) in Texts(Locations(ManifestLabel, handles), handles))
+                {
+                    var manifest = PackManifest.Parse(manifestText);
+                    var prefix = manifest.Id + "/";
+                    // A pack's content comes as one archive (PackArchive); thousands of separate assets were far too slow.
+                    var archive = Locations(ContentLabel(manifest.Id), handles).Where(l => l.PrimaryKey == prefix + PackArchive.FileName).ToList();
+                    var files = Texts(archive, handles).SelectMany(t => PackArchive.Read(t.text)).ToList();
+                    packs.Add(new PackSource(manifest, files, "addressables:" + manifest.Id));
+                }
             }
+            finally
+            {
+                foreach (var handle in handles)
+                {
+                    Addressables.Release(handle);
+                }
+            }
+
+            Debug.Log($"Content packs read from Addressables in {timer.ElapsedMilliseconds} ms: {string.Join(", ", packs.Select(p => $"{p.Manifest.Id} ({p.Files.Count} files)"))}");
+            return packs;
         }
 
-        private static IEnumerable<IResourceLocation> Locations(string label)
+        private static List<IResourceLocation> Locations(string label, List<AsyncOperationHandle> handles)
         {
             var handle = Addressables.LoadResourceLocationsAsync(label, typeof(TextAsset));
+            handles.Add(handle);
             var locations = handle.WaitForCompletion();
-            var result = locations == null ? new List<IResourceLocation>() : locations.GroupBy(l => l.PrimaryKey).Select(g => g.First()).OrderBy(l => l.PrimaryKey).ToList();
-            Addressables.Release(handle);
-            return result;
+            return locations == null ? new List<IResourceLocation>() : locations.GroupBy(l => l.PrimaryKey).Select(g => g.First()).OrderBy(l => l.PrimaryKey).ToList();
         }
 
-        private static string Text(IResourceLocation location)
+        /// <summary>The texts at these locations, in the order given.</summary>
+        private static List<(IResourceLocation location, string text)> Texts(IList<IResourceLocation> locations, List<AsyncOperationHandle> handles)
         {
-            var handle = Addressables.LoadAssetAsync<TextAsset>(location);
-            var text = handle.WaitForCompletion().text;
-            Addressables.Release(handle);
-            return text;
+            if (locations.Count == 0)
+            {
+                return new List<(IResourceLocation, string)>();
+            }
+
+            var handle = Addressables.LoadAssetsAsync<TextAsset>(locations, null);
+            handles.Add(handle);
+            var assets = handle.WaitForCompletion();
+            return locations.Select((l, i) => (l, assets[i].text)).ToList();
         }
     }
 }

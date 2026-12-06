@@ -51,12 +51,12 @@ The console logs the loaded packs at startup.
 
 1. Run **CRPG → Content Packs → Update Addressables Groups**. Do this after adding, removing or moving content files, or after adding a pack.
    - It keeps one Addressables group per pack (`Pack pack.base`, `Pack pack.test-dlc`).
-   - Addresses look like `pack.base/Items/item.dagger.json`.
-   - Manifests get the label `crpg-pack`; content files get `crpg-pack-content:<pack id>`.
+   - Each group holds two entries: the manifest (`pack.base/pack.json`, label `crpg-pack`) and the pack archive (`pack.base/content.archive.json`, label `crpg-pack-content:<pack id>`).
+   - The archive is every content file of the pack in one text, written to `Assets/_Project/Generated/PackArchives/` (ignored by git) whenever the groups are updated (B-2: thousands of separate assets were far too slow to load).
 2. Choose whether the test DLC ships: **CRPG → Content Packs → Include Test DLC in Builds** (off by default). This sets the group's *Include in Build*.
 3. Run **CRPG → Content Packs → Build Addressables Content**. This also updates the groups.
    - Batch mode: `Unity.exe -batchmode -projectPath <project> -executeMethod Crpg.Editor.ContentPackMenu.BuildContentFromCommandLine`
-4. Build the player as usual (File → Build Profiles). At startup the build finds the packs by the `crpg-pack` label and loads them the same way the editor does.
+4. Build the player: **CRPG → Build → Windows Player** (see `docs/building.md`), or as usual (File → Build Profiles) after step 3. At startup the build finds the packs by the `crpg-pack` label and loads them the same way the editor does.
 
 ## Adding a DLC pack
 

@@ -15,26 +15,8 @@ MonoBehaviour:
   m_GroupName: Pack pack.test-dlc
   m_GUID: fc56bcecb3554ed43bae4f8ad772cbea
   m_SerializeEntries:
-  - m_GUID: 306009ed72e209d48ad579478438637f
-    m_Address: pack.test-dlc/Flags/flag.test-dlc-visited.json
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - crpg-pack-content:pack.test-dlc
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 371b660c1fab0204ab83f2702e9b75f6
-    m_Address: pack.test-dlc/Creatures/creature.test-dlc-tunnel-rat.json
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - crpg-pack-content:pack.test-dlc
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3fd8ed61eb31ca745b5202ac57cabb20
-    m_Address: pack.test-dlc/Items/item.test-dlc-silver-knife.json
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - crpg-pack-content:pack.test-dlc
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 92190d38af9a99f42a604aac8dcc98b1
-    m_Address: pack.test-dlc/Items/item.test-dlc-ash-cudgel.json
+  - m_GUID: cf690c281fa59fb9bb05502f94939251
+    m_Address: pack.test-dlc/content.archive.json
     m_ReadOnly: 0
     m_SerializedLabels:
     - crpg-pack-content:pack.test-dlc
