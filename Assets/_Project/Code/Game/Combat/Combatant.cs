@@ -111,6 +111,21 @@ namespace Crpg.Game.Combat
         /// <summary>Combatants whose Demoralize this one has already faced (it's immune to them for the fight).</summary>
         public ISet<string> DemoralizedBy { get; } = new HashSet<string>();
 
+        /// <summary>Who has tried Recall Knowledge on this creature this fight.</summary>
+        public ISet<string> RecalledBy { get; } = new HashSet<string>();
+
+        /// <summary>Who has used Combat Assessment on this creature this fight.</summary>
+        public ISet<string> AssessedBy { get; } = new HashSet<string>();
+
+        /// <summary>What the party believes about this creature from Recall Knowledge (a critical failure adds a false fact).</summary>
+        public IList<string> KnownFacts { get; } = new List<string>();
+
+        /// <summary>Skills picked for feats with a choice, by feat ID (Assurance's skills).</summary>
+        public IDictionary<string, List<string>> FeatChoices { get; } = new Dictionary<string, List<string>>();
+
+        /// <summary>Once-a-day abilities already used today (shared with the party member, so it lasts past the fight).</summary>
+        public ISet<string> DailyUses { get; set; } = new HashSet<string>();
+
         /// <summary>Sneak attack dice against off-guard targets, or null.</summary>
         public DiceExpression PrecisionDiceVsOffGuard { get; set; }
 
@@ -207,6 +222,9 @@ namespace Crpg.Game.Combat
             PendingStride = null;
             InitiativeRoll = null;
             DemoralizedBy.Clear();
+            RecalledBy.Clear();
+            AssessedBy.Clear();
+            KnownFacts.Clear();
             foreach (var effect in Effects.ToList())
             {
                 CombatEffects.Remove(this, effect);

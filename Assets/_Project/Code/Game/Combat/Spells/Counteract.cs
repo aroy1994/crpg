@@ -14,10 +14,8 @@ namespace Crpg.Game.Combat.Spells
     /// </summary>
     public static class Counteract
     {
-        /// <summary>GM Core DCs by level (−1 to 25), for effects whose source we don't track.</summary>
-        private static readonly int[] DcByLevel = { 13, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 30, 31, 32, 34, 35, 36, 38, 39, 40, 42, 44, 46, 48, 50 };
-
-        public static int LevelDc(int level) => DcByLevel[Math.Max(0, Math.Min(DcByLevel.Length - 1, level + 1))];
+        /// <summary>The GM Core DC for a level, for effects whose source we don't track.</summary>
+        public static int LevelDc(int level) => LevelBasedDc.ForLevel(level);
 
         /// <summary>A creature's counteract rank: half its level, rounded up (at least 0).</summary>
         public static int RankOfLevel(int level) => Math.Max(0, (level + 1) / 2);

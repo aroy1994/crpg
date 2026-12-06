@@ -17,6 +17,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>The character's dying value would rise to this: spend every hero point on Heroic Recovery?</summary>
         bool HeroicRecovery(Combatant who, int dyingWouldBe);
+
+        /// <summary>Use a feat's reroll (Halfling Luck) on this failed check? The new result stands.</summary>
+        bool FeatReroll(Combatant who, string feat, StatisticValue statistic, CheckResult result) => true;
+
+        /// <summary>Take Assurance's fixed result (shown with its degree) instead of rolling?</summary>
+        bool UseAssurance(Combatant who, StatisticValue statistic, CheckResult assured) => true;
     }
 
     /// <summary>
@@ -76,6 +82,12 @@ namespace Crpg.Game.Combat
         }
 
         /// <summary>Whether a result is worth offering a reroll for: failures, and successes when the option is on.</summary>
+        /// <summary>Asks whether to take Assurance (the player through the prompt, if this fight has one).</summary>
+        public static bool AskAssurance(Encounter encounter, Combatant who, StatisticValue statistic, CheckResult assured)
+        {
+            return !(encounter.Roller is HeroPointDice dice) || !who.IsPlayerControlled || dice._choices.UseAssurance(who, statistic, assured);
+        }
+
         public static bool Offers(DegreeOfSuccess degree)
         {
             return !degree.IsSuccess() || (degree == DegreeOfSuccess.Success && GameplayOptions.HeroPointRerollOnSuccess);
@@ -99,6 +111,19 @@ namespace Crpg.Game.Combat
             }
 
             var who = _encounter.Combatants.FirstOrDefault(c => c.Creature == owner);
+
+            // Halfling Luck first: it's free once a day, and as a fortune effect it rules out a hero point on the same check.
+            if (FeatRolls.CanUseLuck(who, statistic, result) && _choices.FeatReroll(who, "Halfling Luck", statistic, result))
+            {
+                who.DailyUses.Add(FeatRolls.HalflingLuckFeatId);
+                var lucky = reroll();
+                _encounter.Log.Add($"{who.Name} uses Halfling Luck to reroll: {CombatLog.DescribeDegree(lucky.Degree)}.",
+                    $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs DC {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
+                    $"Reroll: d20 ({lucky.NaturalRoll}) = {lucky.Total} vs DC {lucky.Dc}: {CombatLog.DescribeDegree(lucky.Degree)}");
+                _encounter.Log.Float(who, "Halfling Luck!");
+                return lucky;
+            }
+
             var points = who?.HeroPoints;
             if (points == null || !points.CanOffer || !_choices.Reroll(who, statistic, result) || !points.SpendOne())
             {

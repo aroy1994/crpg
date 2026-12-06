@@ -155,6 +155,8 @@ namespace Crpg.Game.Saves
             member.RestoreProgress(state.Experience, state.PendingRespecLevels);
             member.DisabledReactions.Clear();
             member.DisabledReactions.UnionWith(state.DisabledReactions);
+            member.DailyUses.Clear();
+            member.DailyUses.UnionWith(state.DailyUses ?? new List<string>());
             if (state.HeroPoints.HasValue)
             {
                 member.HeroPoints.Current = state.HeroPoints.Value;

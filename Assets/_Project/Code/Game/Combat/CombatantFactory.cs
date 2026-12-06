@@ -40,6 +40,16 @@ namespace Crpg.Game.Combat
                 combatant.Features.Add(feature);
             }
 
+            foreach (var choice in built.Build.FeatChoices.Concat(built.Build.LevelUps.Where(l => l.Level <= built.Character.Level).SelectMany(l => l.FeatChoices)))
+            {
+                if (!combatant.FeatChoices.TryGetValue(choice.Feat, out var values))
+                {
+                    combatant.FeatChoices[choice.Feat] = values = new List<string>();
+                }
+
+                values.AddRange(choice.Values);
+            }
+
             ApplyFeatureRules(combatant);
 
             return combatant;

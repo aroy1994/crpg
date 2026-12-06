@@ -36,6 +36,20 @@ namespace Crpg.Unity.Combat
             return new HeroPointPrompt(who, false, text, "Reroll (1 Hero Point)", "Keep");
         }
 
+        public static HeroPointPrompt ForFeatReroll(Combatant who, string feat, StatisticValue statistic, CheckResult result)
+        {
+            var text = $"{who.Name} rolled {result.NaturalRoll} on {Describe(statistic?.Id)}: {result.Total} vs DC {result.Dc}, {CombatLog.DescribeDegree(result.Degree)}.\n"
+                + $"Use {feat} (once a day) to reroll? The second roll stands.";
+            return new HeroPointPrompt(who, false, text, $"Reroll ({feat})", "Keep");
+        }
+
+        public static HeroPointPrompt ForAssurance(Combatant who, StatisticValue statistic, CheckResult assured)
+        {
+            var text = $"{who.Name} can take Assurance on {Describe(statistic?.Id)}: a sure {assured.Total} vs DC {assured.Dc}, {CombatLog.DescribeDegree(assured.Degree)}.\n"
+                + "Take it, or roll instead?";
+            return new HeroPointPrompt(who, false, text, $"Assurance ({assured.Total})", "Roll");
+        }
+
         public static HeroPointPrompt ForHeroicRecovery(Combatant who, int dyingWouldBe)
         {
             var n = who.HeroPoints.Current;
@@ -77,5 +91,9 @@ namespace Crpg.Unity.Combat
         public bool Reroll(Combatant who, StatisticValue statistic, CheckResult result) => _stepper.Ask(HeroPointPrompt.ForReroll(who, statistic, result));
 
         public bool HeroicRecovery(Combatant who, int dyingWouldBe) => _stepper.Ask(HeroPointPrompt.ForHeroicRecovery(who, dyingWouldBe));
+
+        public bool FeatReroll(Combatant who, string feat, StatisticValue statistic, CheckResult result) => _stepper.Ask(HeroPointPrompt.ForFeatReroll(who, feat, statistic, result));
+
+        public bool UseAssurance(Combatant who, StatisticValue statistic, CheckResult assured) => _stepper.Ask(HeroPointPrompt.ForAssurance(who, statistic, assured));
     }
 }

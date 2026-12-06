@@ -16,6 +16,8 @@
       "text": "trained in at least one skill"
     }
   ],
-  "needsEngineSupport": true,
-  "repeatable": true
+  "repeatable": true,
+  "choice": {
+    "kind": "skill"
+  }
 }

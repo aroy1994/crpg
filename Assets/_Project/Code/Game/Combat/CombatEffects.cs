@@ -278,6 +278,17 @@ namespace Crpg.Game.Combat
         /// </summary>
         public static CheckResult Roll(Encounter encounter, Combatant owner, StatisticValue statistic, int dc, string kind)
         {
+            // Assurance: offered when its fixed result would succeed (otherwise rolling is always at least as good).
+            if (kind == SkillRoll && FeatRolls.AssuranceTotal(owner, statistic) is int assuredTotal)
+            {
+                var assured = FeatRolls.AssuranceResult(assuredTotal, dc);
+                if (assured.Degree.IsSuccess() && HeroPointDice.AskAssurance(encounter, owner, statistic, assured))
+                {
+                    encounter.Log.Add($"{owner.Name} takes Assurance: {assuredTotal} vs DC {dc}, {CombatLog.DescribeDegree(assured.Degree)}.");
+                    return assured;
+                }
+            }
+
             var first = statistic.Roll(encounter.Roller, dc);
             var fortune = owner.Effects.FirstOrDefault(e => e.Kind == CombatEffectKind.Fortune && e.RollKinds.Contains(kind));
             var misfortune = owner.Effects.FirstOrDefault(e => e.Kind == CombatEffectKind.Misfortune && e.RollKinds.Contains(kind));

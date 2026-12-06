@@ -31,6 +31,7 @@ namespace Crpg.Game.Combat.Actions
         public static readonly HideAction Hide = new HideAction();
         public static readonly SneakAction Sneak = new SneakAction();
         public static readonly SeekAction Seek = new SeekAction();
+        public static readonly RecallKnowledgeAction RecallKnowledge = new RecallKnowledgeAction();
 
         public static IReadOnlyList<StrikeAction> StrikesFor(Combatant combatant)
         {
@@ -49,6 +50,7 @@ namespace Crpg.Game.Combat.Actions
                 if (Has(IntimidatingStrikeAction.FeatId)) yield return new IntimidatingStrikeAction(melee);
                 if (Has(LungeAction.FeatId)) yield return new LungeAction(melee);
                 if (Has(SnaggingStrikeAction.FeatId)) yield return new SnaggingStrikeAction(melee);
+                if (Has(CombatAssessmentAction.FeatId)) yield return new CombatAssessmentAction(melee);
             }
 
             if (Has(ExactingStrikeAction.FeatId))
@@ -104,6 +106,7 @@ namespace Crpg.Game.Combat.Actions
             actions.AddRange(Spells.SustainSpellAction.For(combatant));
             actions.Add(TakeCover);
             actions.Add(Demoralize);
+            actions.Add(RecallKnowledge);
             actions.Add(Feint);
             actions.Add(Grapple);
             actions.Add(Trip);

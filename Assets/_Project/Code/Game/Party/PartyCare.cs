@@ -157,6 +157,11 @@ namespace Crpg.Game.Party
                 lines.Add($"{member.Name} wakes with {member.HeroPoints.Current} hero point{(member.HeroPoints.Current == 1 ? string.Empty : "s")}.");
             }
 
+            foreach (var member in party.Members)
+            {
+                member.DailyUses.Clear();
+            }
+
             lines.AddRange(ItemCasting.DailyPreparations(party.Members.Where(m => !m.Character.IsDead).Select(m => (m.Name, m.Spells))));
             clock.Advance(RestMinutes);
             party.RaiseRested();

@@ -159,6 +159,8 @@ namespace Crpg.Game.Saves
         public List<ElixirState> Elixirs { get; set; } = new List<ElixirState>();
 
         public List<string> DisabledReactions { get; set; } = new List<string>();
+        /// <summary>Once-a-day abilities used since the last rest (B-6); missing in older saves means none.</summary>
+        public List<string> DailyUses { get; set; } = new List<string>();
 
         /// <summary>Hero points (4-9). Missing in older saves: the member keeps the starting amount.</summary>
         public int? HeroPoints { get; set; }

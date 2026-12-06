@@ -130,10 +130,14 @@ namespace Crpg.Game.Party
         /// <summary>Reactions the player has switched off for this character (by reaction ID); all are on by default.</summary>
         public ISet<string> DisabledReactions { get; } = new HashSet<string>();
 
+        /// <summary>Once-a-day abilities used since the last rest, by feat ID (Halfling Luck).</summary>
+        public ISet<string> DailyUses { get; } = new HashSet<string>();
+
         /// <summary>Hands this member's lasting state to its combatant: reaction toggles (shared, so changes apply at once) and shield wear.</summary>
         public void JoinFight(Combatant combatant, PartyClock clock = null)
         {
             combatant.DisabledReactions = DisabledReactions;
+            combatant.DailyUses = DailyUses;
             combatant.HeroPoints = HeroPoints;
             combatant.Buffs = Buffs;
             combatant.Caster = Spells;
