@@ -49,6 +49,7 @@ namespace Crpg.Data
             new ContentType("Companions", "companion", typeof(CompanionData)),
             new ContentType("Individuals", "individual", typeof(IndividualData)),
             new ContentType("Settings", "settings", typeof(SettingsData)),
+            new ContentType("Flags", "flag", typeof(FlagData)),
             new ContentType("Builds", "build", typeof(BuildData)),
         };
 

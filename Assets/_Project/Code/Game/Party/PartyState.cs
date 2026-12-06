@@ -20,6 +20,7 @@ namespace Crpg.Game.Party
             Purse = new Purse(startingCopper);
             Clock.Advanced += ExpireBuffs;
             Standing = new PlayerStanding(registry, () => Clock.Seconds);
+            Flags = new StoryFlags(registry);
             Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
             Standing.Changed += change =>
             {
@@ -29,6 +30,9 @@ namespace Crpg.Game.Party
                 }
             };
         }
+
+        /// <summary>The global story flags (task 4-7).</summary>
+        public StoryFlags Flags { get; }
 
         /// <summary>Morality, the Mark, reputation and companion approval (task 4-6).</summary>
         public PlayerStanding Standing { get; }

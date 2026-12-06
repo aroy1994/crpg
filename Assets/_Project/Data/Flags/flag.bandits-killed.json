@@ -1,0 +1,10 @@
+{
+  "id": "flag.bandits-killed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bandits killed",
+  "description": "How many road bandits the party has killed.",
+  "type": "int",
+  "default": 0,
+  "setBy": "Bandit fights on the vale's roads (M5+), one per bandit killed."
+}

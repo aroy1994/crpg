@@ -1,0 +1,10 @@
+{
+  "id": "flag.test-gate-opened",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: gate opened",
+  "description": "Test flag for the test scene. Not used by the real story.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The test gate sergeant's conversation (4-5), when the player talks their way through."
+}

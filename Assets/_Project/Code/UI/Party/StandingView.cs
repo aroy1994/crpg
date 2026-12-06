@@ -119,6 +119,21 @@ namespace Crpg.UI.Party
                 parent.Add(UiKit.Label($"{standing.NoteName(pair.Key)}: {pair.Value}", "muted"));
             }
 
+            parent.Add(UiKit.Section("Story flags"));
+            var flags = party.Flags;
+            foreach (var flag in flags.Declared.OrderBy(f => f.Id, StringComparer.Ordinal))
+            {
+                var id = flag.Id;
+                var value = flag.Type == FlagType.Bool ? (flags.GetBool(id) ? "true" : "false") : flags.GetInt(id).ToString();
+                var button = flag.Type == FlagType.Bool
+                    ? UiKit.Button("Toggle", () => Act(() => flags.Set(id, !flags.GetBool(id))))
+                    : UiKit.Button("+1", () => Act(() => flags.Increment(id)));
+                var row = UiKit.Row(UiKit.Label($"{id} = {value}", flags.IsSet(id) ? "sheet-line" : "muted"), button);
+                row.AddToClassList("standing-row");
+                _screens.Tip.Attach(row, () => $"<b>{flag.Name}</b>\n{flag.Description}\nSet by: {flag.SetBy}");
+                parent.Add(row);
+            }
+
             parent.Add(UiKit.Section("Standing log"));
             if (standing.Log.Count == 0)
             {

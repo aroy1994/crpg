@@ -1,0 +1,10 @@
+{
+  "id": "flag.harwick-spared",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harwick spared",
+  "description": "Whether Baron Harwick was spared.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The Harwick quest (M5+), when the player lets Baron Harwick live."
+}

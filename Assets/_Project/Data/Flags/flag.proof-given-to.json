@@ -1,0 +1,10 @@
+{
+  "id": "flag.proof-given-to",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof given to",
+  "description": "Who received the proof, if anyone.",
+  "type": "int",
+  "default": 0,
+  "setBy": "The main quest (M5+), when the player hands over the proof. 0 none, 1 Lady Thorne, 2 Bishop Anselm, 3 House Fennimore, 4 House Blackwood."
+}

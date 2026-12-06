@@ -81,6 +81,27 @@ namespace Crpg.Tests.EditMode.Data
             return string.Join("\n", ContentLoader.LoadFolder(_root).Problems);
         }
 
+        [TestCase("bool", "0", "a bool flag's default must be true or false")]
+        [TestCase("int", "true", "an int flag's default must be a whole number")]
+        [TestCase("int", "1.5", "an int flag's default must be a whole number")]
+        public void Validator_CatchesFlagDefaultsOfTheWrongType(string type, string defaultValue, string problem)
+        {
+            Write("Flags", "flag.a.json", Trait("flag.a", ", \"type\": \"" + type + "\", \"default\": " + defaultValue + ", \"setBy\": \"a test\""));
+
+            StringAssert.Contains(problem, Problems());
+        }
+
+        [Test]
+        public void Validator_CatchesFlagsWithoutSetByOrAType()
+        {
+            Write("Flags", "flag.a.json", Trait("flag.a", ", \"type\": \"bool\", \"default\": false, \"setBy\": \" \""));
+            Write("Flags", "flag.b.json", Trait("flag.b", ", \"type\": \"text\", \"default\": false, \"setBy\": \"a test\""));
+
+            var problems = Problems();
+            StringAssert.Contains("setBy must say what sets the flag", problems);
+            StringAssert.Contains("flag.b", problems);
+        }
+
         [Test]
         public void Validator_CatchesDuplicateIds()
         {

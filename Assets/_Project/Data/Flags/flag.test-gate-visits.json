@@ -1,0 +1,10 @@
+{
+  "id": "flag.test-gate-visits",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: gate visits",
+  "description": "Test flag for the test scene. Not used by the real story.",
+  "type": "int",
+  "default": 0,
+  "setBy": "The test gate sergeant's conversation (4-5), once per visit."
+}

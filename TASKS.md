@@ -349,7 +349,7 @@ Morality (two axes), the hidden Mark score with stages, faction and individual r
 
 ---
 
-## [ ] 4-7 Story flags
+## [x] 4-7 Story flags
 
 **Spec:** `docs/systems/story-systems.md`, section "4-7". Owner decision F-1 approved.
 
@@ -357,7 +357,7 @@ Declared flags (`flag.<name>`, bool or int) in data, one global store any pack c
 
 **Done when:** see the spec. Push. Result line as usual.
 
-**Result:**
+**Result:** Done (one commit). **Built:** new flag content type (Data/Flags/, one file per flag: id flag.<kebab-name>, pack, type bool or int, default, setBy); the validator rejects a default of the wrong type, an unknown type and an empty setBy. StoryFlags (Crpg.Game.Story, owned by PartyState as party.Flags, next to Standing): GetBool, GetInt, Set (bool/int), Increment, IsSet (differs from the default), IsDeclared, a Changed event; unknown IDs throw ArgumentException, type mismatches throw InvalidOperationException. Export/Import for 4-4: only values that differ from the default are written (bools as true/false), and values for flags no loaded pack declares are kept aside untouched and written back out. Flags: flag.test-gate-opened and flag.test-gate-visits (test scene), plus stubs flag.tobs-secret-revealed, flag.proof-given-to (int: 0 none, 1 Thorne, 2 Anselm, 3 Fennimore, 4 Blackwood), flag.harwick-spared, flag.bandits-killed. The Standing tab's debug section lists every flag with Toggle/+1 and a tooltip naming what sets it. **Tests:** EditMode 633 pass (defaults, set/increment/events, IsSet, type mismatches, unknown IDs, export/import round trip keeping undeclared DLC flags, wrong-type import, validator cases). **Rule choices:** one file per flag, like all other content; a flag set back to its default counts as not set and isn't saved; the Yarn typo check comes with 4-5 (it scans the scripts' flag IDs against the declared flags). **For the Decisions Log:** flags live in Data/Flags one per file with a setBy note; values of undeclared flags survive load/save.
 
 ---
 
