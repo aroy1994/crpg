@@ -28,6 +28,7 @@ namespace Crpg.Game.Combat.Actions
         public static readonly CrawlAction Crawl = new CrawlAction();
         public static readonly FollowShoveAction FollowShove = new FollowShoveAction();
         public static readonly SlipAwayAction SlipAway = new SlipAwayAction();
+        public static readonly GrantedStrideAction GrantedStride = new GrantedStrideAction();
         public static readonly HideAction Hide = new HideAction();
         public static readonly SneakAction Sneak = new SneakAction();
         public static readonly SeekAction Seek = new SeekAction();
@@ -75,7 +76,8 @@ namespace Crpg.Game.Combat.Actions
             // A free Stride on offer comes first: it's lost as soon as anything else is done.
             if (combatant.PendingStride != null)
             {
-                actions.Add(combatant.PendingStride.Destination.HasValue ? (ICombatAction)FollowShove : SlipAway);
+                var stride = combatant.PendingStride;
+                actions.Add(stride.Destination.HasValue ? FollowShove : stride.MaxFeet > StepAction.StepFeet ? GrantedStride : (ICombatAction)SlipAway);
             }
 
             // Getting up or getting loose come next while they matter.

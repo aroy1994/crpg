@@ -356,6 +356,7 @@ namespace Crpg.Unity.Combat
             Encounter.TurnStarted += active => Stepper.OnMainThread(() => OnTurnStarted(active));
             Encounter.Ended += state => Stepper.OnMainThread(() => OnEnded(state));
             Encounter.Registry = ContentSource.Registry;
+            Encounter.TerrainAreas.AddRange(DifficultTerrainZone.AllIn(Feet));
             Encounter.CombatantJoined += joined => Stepper.OnMainThreadNow(() =>
             {
                 OnCombatantJoined(joined);
@@ -451,6 +452,28 @@ namespace Crpg.Unity.Combat
             {
                 PendingAction = null;
                 RunStep(Encounter.EndTurn, FlushFloatingText);
+            }
+        }
+
+        /// <summary>A-3: why the active party member can't Delay now, or null.</summary>
+        public string WhyCantDelay => !IsPlayerTurn ? "Only on your own turn." : Encounter.WhyCantDelay(Encounter.Active);
+
+        /// <summary>A-3: the Delay button: the active party member steps out of the order until the player brings them back.</summary>
+        public void DelayPlayerTurn()
+        {
+            if (WhyCantDelay == null)
+            {
+                PendingAction = null;
+                RunStep(() => Encounter.Delay(out _), FlushFloatingText);
+            }
+        }
+
+        /// <summary>A-3: a Delaying party member comes back after the current turn (clicking again cancels).</summary>
+        public void ToggleReturnFromDelay(Combatant combatant)
+        {
+            if (Encounter != null && combatant != null && combatant.IsDelaying && combatant.IsPlayerControlled)
+            {
+                Encounter.ReturnAfterThisTurn(combatant, !Encounter.ReturningAfterThisTurn.Contains(combatant));
             }
         }
 
@@ -695,12 +718,14 @@ namespace Crpg.Unity.Combat
 
             var target = ActionTarget.At(Terrain.ToFeet(corners[corners.Count - 1]));
 
-            // Difficult terrain from spells counts double.
-            var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners)) + Crpg.Game.Combat.Spells.SpellZones.DifficultExtraFeet(Encounter, actor, actor.Position, target.Point.Value);
-            var whyNot = action.WhyNot(Encounter, actor, target);
+            // A-3: difficult terrain costs 5 extra feet per 5 feet, greater difficult terrain 10 (the level's areas and spell zones).
+            var extra = DifficultTerrain.ExtraFeet(Encounter, actor, actor.Position, target.Point.Value);
+            var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners)) + extra;
+            var whyNot = action.WhyNot(Encounter, actor, target) ?? Encounter.ConditionBlock(action, actor);
             var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.MoveSpeed) : action.Cost(Encounter, actor, target);
             ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));
-            HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)})";
+            var terrain = extra > 0.5f ? $"  (difficult terrain +{Mathf.RoundToInt(extra)} ft)" : string.Empty;
+            HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}{terrain}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)}{terrain})";
             if (clicked && whyNot == null)
             {
                 TryPerform(action, target, out _);

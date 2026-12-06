@@ -569,8 +569,50 @@ Spec section "A-2". **Result:** Done. Each fix has a test or a screenshot.
 2. Should Knock's own Thievery check be allowed with no thieves' tools? I chose yes, since the spell does the work.
 3. Should the light orb default to off for new characters? I chose off, following "not forced on".
 
-## [ ] A-3 Rules gaps 2 (Delay, difficult terrain, fleeing, paralyzed, flagged spells)
-Spec section "A-3". **Result:**
+## [x] A-3 Rules gaps 2 (Delay, difficult terrain, fleeing, paralyzed, flagged spells)
+Spec section "A-3". **Result:** Done. Fact-checked on AoN (Remaster Player Core).
+
+- **Delay:** a free action, only before you've done anything else on your turn. It shows as a **Delay** button next to End Turn.
+  - The creature steps out of the order.
+  - Clicking its tile in the turn order brings it back after the current turn ends. Its place in the order moves there for good, and the actions it started with carry on.
+  - While delaying, it can't use reactions.
+  - Persistent damage happens when you Delay, not again at the end of the returned turn. Good effects that would have ended during the turn end at once.
+  - If a whole round passes, the delayed turn is lost and the next turn starts normally.
+  - A fleeing creature can't Delay.
+- **Difficult terrain:** one cost model (`DifficultTerrain`) covers spell zones and the level's own terrain areas.
+  - Each 5 feet costs 5 extra feet in difficult terrain and 10 in greater difficult terrain.
+  - Levels mark terrain with a new `DifficultTerrainZone` scene component (rectangle or circle, with tags such as "plants").
+  - Nobody can Step into difficult terrain. Crawl, Sneak, free Strides and Sudden Charge pay the cost too.
+  - Fliers and incorporeal creatures pass over terrain on the ground. Web hinders them as well.
+  - Things that ignore difficult terrain are data on feats, heritages, items, creatures and spell effects. By the "Ignore Difficult Terrain" rule, they still pay the difficult cost in greater difficult terrain unless they say otherwise. In data: Light Step (Stride and Step only), Wildwood Halfling and Arboreal Boots (plants and fungi).
+  - The Stride preview shows "difficult terrain +N ft".
+- **Fleeing and paralyzed:** new conditions.
+  - **Fleeing:** only move actions and Escape.
+  - **Paralyzed:** off-guard, can't move, and only Recall Knowledge or purely mental actions.
+  - The HUD greys out what's blocked.
+  - Enemy AI: a paralyzed enemy ends its turn. A fleeing enemy runs but doesn't leave the fight for good.
+- **Clear Mind, Sure Footing, Sound Body:**
+  - Clear Mind now covers fleeing; Sure Footing covers paralyzed.
+  - The heightened condition lists are in, except conditions the engine doesn't have (confused, controlled, petrified).
+  - The "would have worked 2 ranks lower" suppression is built: the condition is gone until the start of the caster's next turn, and its duration pauses.
+- **Flagged spells (35 → 34):**
+  - Built: Unimpeded Stride. It frees you from magical holds of its rank or lower, then gives a free "Stride (free)" ignoring terrain and Speed penalties.
+  - Also improved: Fear's critical failure adds fleeing (now fully modelled), Agile Feet ignores difficult terrain, and Earthworks, Entangling Flora, Mud Pit and Web carry terrain tags.
+  - The other 34 need features that aren't there yet:
+    - Spell reactions: 10 spells, including the quick-start cleric's Protector's Sacrifice.
+    - Battle forms: 5 spells.
+    - Mind control: 5 spells.
+    - Illusions, climbing and jumping, and terrain objects.
+  - `docs/M4-status.md` is regenerated: 27 fully modelled, 95 partly, 54 narrative, 34 flagged.
+- **Tests:** `RulesGaps2Tests` (29 tests, levels 1 and 20 where it matters). Screenshots: A-3-1 (Stride preview across rubble, Delay button) and A-3-2 (Vance delaying, "acts after this turn").
+- **Suites:** EditMode 1163 passed (1 skipped); PlayMode 52 passed, 0 failed (23 skipped).
+
+**Questions for the owner:**
+1. The level scenes have no difficult terrain areas yet; the component is ready. Should I add rubble or mud patches to the greybox mine scenes (a scene rebuild)?
+2. Difficult terrain is measured along the straight line of a move, not the bent walking path. Is that OK for now?
+3. After a Delay, frightened still drops at the end of the returned turn, not when you Delay. Delaying shouldn't shed fear early. Is that the right reading?
+4. Should the next batch build spell reactions? They'd unlock 10 flagged spells, including the cleric's Protector's Sacrifice.
+5. Unimpeded Stride also frees you from restrained, since restrained includes immobilized. Is that OK?
 
 ## [ ] A-4 Feats and items pass 3
 Spec section "A-4". **Result:**

@@ -141,6 +141,9 @@ namespace Crpg.Data
 
     public sealed class HeritageData : ContentItem
     {
+        /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
+        public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
+
         /// <summary>Legacy (pre-Remaster) heritage: kept so its ID stays valid, but not offered in character creation.</summary>
         public bool Legacy { get; set; }
 

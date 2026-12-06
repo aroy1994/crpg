@@ -51,6 +51,7 @@ namespace Crpg.Game.Combat
             }
 
             ApplyFeatureRules(combatant);
+            combatant.TerrainIgnores.AddRange(DifficultTerrain.IgnoresFrom(registry, built.Feats.Append(built.Build.HeritageId)));
 
             return combatant;
         }
@@ -106,6 +107,11 @@ namespace Crpg.Game.Combat
             }
 
             ApplyFeatureRules(combatant);
+            if (data.IgnoresDifficultTerrain != null)
+            {
+                combatant.TerrainIgnores.Add(data.IgnoresDifficultTerrain);
+            }
+
             combatant.Abilities = new CreatureAbilities(combatant, data, registry);
             return combatant;
         }

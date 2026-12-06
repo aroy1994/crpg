@@ -83,6 +83,34 @@ namespace Crpg.Game.Combat.Actions
         }
     }
 
+    /// <summary>A-3: a whole free Stride that a spell grants (Unimpeded Stride). No action cost; lost once anything else is done.</summary>
+    public sealed class GrantedStrideAction : ICombatAction
+    {
+        public string Id => "action.granted-stride";
+
+        public string Name => "Stride (free)";
+
+        public ActionTargetKind TargetKind => ActionTargetKind.Ground;
+
+        public int Cost(Encounter encounter, Combatant actor, ActionTarget target) => 0;
+
+        public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            var stride = actor.PendingStride;
+            if (stride == null || stride.Destination.HasValue)
+            {
+                return "Only right after the spell that grants it.";
+            }
+
+            return target.Point.HasValue ? FreeStrides.WhyNotMove(encounter, actor, target.Point.Value, stride.MaxFeet) : $"Pick a spot within {stride.MaxFeet} feet.";
+        }
+
+        public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
+        {
+            return FreeStrides.Move(encounter, actor, target.Point.Value, "strides");
+        }
+    }
+
     internal static class FreeStrides
     {
         public static string WhyNotMove(Encounter encounter, Combatant actor, GroundPoint to, float maxFeet)
@@ -97,7 +125,7 @@ namespace Crpg.Game.Combat.Actions
                 return $"{actor.Name} is prone.";
             }
 
-            var path = encounter.Terrain.PathLengthFeet(actor.Position, to);
+            var path = StrideAction.PathFeet(encounter, actor, to);
             if (float.IsInfinity(path) || path > maxFeet + CombatGeometry.ToleranceFeet)
             {
                 return $"Too far: up to {maxFeet} ft.";
@@ -166,7 +194,7 @@ namespace Crpg.Game.Combat.Actions
                 return "Pick a spot within 5 feet.";
             }
 
-            var path = encounter.Terrain.PathLengthFeet(actor.Position, target.Point.Value);
+            var path = StrideAction.PathFeet(encounter, actor, target.Point.Value);
             return path <= CrawlFeet + CombatGeometry.ToleranceFeet ? null : "Crawling only goes 5 feet.";
         }
 

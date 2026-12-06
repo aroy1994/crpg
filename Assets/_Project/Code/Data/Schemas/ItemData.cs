@@ -25,6 +25,9 @@ namespace Crpg.Data
     /// <summary>Fields every item has. "itemType" picks the concrete class when loading.</summary>
     public abstract class ItemData : ContentItem
     {
+        /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
+        public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
+
         [JsonProperty(Required = Required.Always)]
         public ItemType ItemType { get; set; }
 

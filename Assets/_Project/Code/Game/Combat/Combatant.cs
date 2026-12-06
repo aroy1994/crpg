@@ -144,6 +144,9 @@ namespace Crpg.Game.Combat
 
         public ISet<string> Feats { get; } = new HashSet<string>();
 
+        /// <summary>A-3: ways this creature ignores difficult terrain (feats, heritage, worn items, its stat block).</summary>
+        public List<Crpg.Data.TerrainIgnoreData> TerrainIgnores { get; } = new List<Crpg.Data.TerrainIgnoreData>();
+
         /// <summary>How it sees in the dark (darkvision sees through magical darkness).</summary>
         public Exploration.Vision Vision { get; set; }
 
@@ -191,6 +194,9 @@ namespace Crpg.Game.Combat
 
         /// <summary>Has decided to run (enemy morale); escapes at the end of its turn.</summary>
         public bool IsFleeing { get; internal set; }
+
+        /// <summary>A-3: Delaying: out of the initiative order (no reactions) until it returns or a round goes by.</summary>
+        public bool IsDelaying { get; internal set; }
 
         public bool HasFled { get; internal set; }
 

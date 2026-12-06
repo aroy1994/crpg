@@ -226,6 +226,12 @@ namespace Crpg.Rules.Conditions
         /// <summary>Restrained: the only attack or manipulate action allowed is the one to get free.</summary>
         public bool BlocksAttackAndManipulate => EffectiveDefinitions().Any(d => d.BlocksAttackAndManipulate);
 
+        /// <summary>Fleeing: actions only to get away.</summary>
+        public bool MustFlee => EffectiveDefinitions().Any(d => d.MustFlee);
+
+        /// <summary>Paralyzed: only Recall Knowledge and purely mental actions.</summary>
+        public bool OnlyMentalActions => EffectiveDefinitions().Any(d => d.OnlyMentalActions);
+
         /// <summary>Max HP lost to conditions such as drained (level counts as at least 1).</summary>
         public int MaxHitPointReduction(int level)
         {

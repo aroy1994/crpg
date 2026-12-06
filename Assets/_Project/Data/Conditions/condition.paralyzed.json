@@ -1,0 +1,13 @@
+{
+  "id": "condition.paralyzed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "paralyzed",
+  "description": "Your body is locked rigid. You're off-guard and can't act, except to Recall Knowledge or take other actions that use only your mind. You can still perceive what's around you without moving, but you can't Seek.",
+  "hasValue": false,
+  "implies": [
+    "condition.off-guard"
+  ],
+  "immobilizes": true,
+  "onlyMentalActions": true
+}

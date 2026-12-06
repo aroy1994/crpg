@@ -16,6 +16,9 @@ namespace Crpg.Data
 
     public sealed class FeatData : ContentItem
     {
+        /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
+        public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
+
         [JsonProperty(Required = Required.Always)]
         public int Level { get; set; }
 

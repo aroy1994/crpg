@@ -217,7 +217,7 @@ namespace Crpg.UI.Combat
         private void UpdateTurnOrder(Encounter encounter)
         {
             var order = encounter.OrderForDisplay.ToList();
-            var key = string.Join("|", order.Select(c => $"{c.Name}:{c.Creature.HitPoints}/{c.Creature.MaxHitPoints}:{c.CanFight}:{c.IsDying}:{c == encounter.Active}:{c.HeroPoints?.Current}:{c.Initiative}:{ConditionsText(c)}:{c.KnownFacts.Count}"));
+            var key = string.Join("|", order.Select(c => $"{c.Name}:{c.Creature.HitPoints}/{c.Creature.MaxHitPoints}:{c.CanFight}:{c.IsDying}:{c == encounter.Active}:{c.HeroPoints?.Current}:{c.Initiative}:{ConditionsText(c)}:{c.KnownFacts.Count}:{c.IsDelaying}:{encounter.ReturningAfterThisTurn.Contains(c)}"));
             if (key == _turnKey)
             {
                 return;
@@ -233,10 +233,19 @@ namespace Crpg.UI.Combat
                 var tile = Box("combat-tile");
                 tile.style.backgroundColor = c.CanFight ? color * 0.85f : color * 0.4f;
                 tile.EnableInClassList("combat-tile--active", c == encounter.Active);
+                tile.EnableInClassList("combat-tile--delaying", c.IsDelaying);
                 var pips = HeroPointPips(c);
                 tile.Add(UiKit.Label($"<b>{c.TileName}</b>{pips}", "combat-tile-name"));
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
                 tile.Add(UiKit.Label($"{status}  ({c.Initiative})", "combat-tile-status"));
+                if (c.IsDelaying)
+                {
+                    // A-3: a delaying party member's tile is the button to bring them back.
+                    var returning = encounter.ReturningAfterThisTurn.Contains(c);
+                    tile.Add(UiKit.Label(returning ? "acts after this turn" : c.IsPlayerControlled ? "delaying: click to act next" : "delaying", "combat-tile-conditions"));
+                    var delayer = c;
+                    tile.RegisterCallback<ClickEvent>(_ => _controller.ToggleReturnFromDelay(delayer));
+                }
                 var conditions = ConditionsText(c);
                 if (conditions.Length > 0)
                 {
@@ -393,6 +402,14 @@ namespace Crpg.UI.Combat
                 row.Add(spells);
             }
 
+            // A-3: Delay, only before doing anything else this turn.
+            var whyNoDelay = _controller.WhyCantDelay;
+            var delay = UiKit.Button("Delay\n<size=10>(free)</size>", _controller.DelayPlayerTurn, "combat-action", "combat-delay");
+            delay.SetEnabled(whyNoDelay == null);
+            _tip.Attach(delay, () => "<b>Delay</b> (free action, at the start of your turn)\nStep out of the turn order. Click this character's tile in the turn order to act again after the current turn ends; your place in the order moves there. You can't use reactions while delaying, persistent damage happens now, and if a whole round passes the delayed turn is lost."
+                + (whyNoDelay != null ? $"\n<color=#ff9a7a>{whyNoDelay}</color>" : string.Empty));
+            row.Add(delay);
+
             var end = UiKit.Button($"End Turn\n<size=10>({GameInput.Keys(GameInput.EndTurn)})</size>", _controller.EndPlayerTurn, "combat-action", "combat-end-turn");
             row.Add(end);
         }
@@ -400,7 +417,8 @@ namespace Crpg.UI.Combat
         private (int cost, bool usable) State(Encounter encounter, Combatant actor, ICombatAction action)
         {
             var cost = action.Cost(encounter, actor, ActionTarget.None);
-            var usable = cost <= actor.Creature.Turn.ActionsRemaining && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
+            var usable = cost <= actor.Creature.Turn.ActionsRemaining && Encounter.ConditionBlock(action, actor) == null
+                && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
             return (cost, usable);
         }
 
@@ -444,7 +462,7 @@ namespace Crpg.UI.Combat
             }
             else if (encounter != null && actor != null)
             {
-                var why = action.WhyNot(encounter, actor, ActionTarget.None);
+                var why = Encounter.ConditionBlock(action, actor) ?? action.WhyNot(encounter, actor, ActionTarget.None);
                 if (why != null)
                 {
                     lines.Add($"<color=#ff9a7a>{why}</color>");

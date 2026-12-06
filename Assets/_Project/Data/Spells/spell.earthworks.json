@@ -33,11 +33,14 @@
       "description": "The barriers hang in the air, so the area is also difficult terrain for flying creatures."
     }
   ],
-  "engineNotes": "Clearing a square with an Interact isn't offered. The rank 4 version isn't modelled.",
+  "engineNotes": "Clearing a square with an Interact isn't offered. A-3: fliers and incorporeal creatures pass over it; the 4th-rank version (difficult for fliers too) isn't modelled.",
   "effect": {
     "target": "creature",
     "zone": {
-      "difficult": true
+      "difficult": true,
+      "terrainTags": [
+        "earth"
+      ]
     },
     "byActions": [
       {

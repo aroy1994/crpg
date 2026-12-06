@@ -58,7 +58,11 @@
             "rounds": 1
           }
         ]
-      }
+      },
+      "hindersFliers": true,
+      "terrainTags": [
+        "web"
+      ]
     }
   }
 }

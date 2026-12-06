@@ -77,6 +77,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>Times a lingering spell area the owner cast (<see cref="Spells.SpellZone"/>); the area ends with it.</summary>
         Zone,
+
+        /// <summary>A-3: holds a condition suppressed by a near-miss counteract (Clear Mind); gives it back when it ends.</summary>
+        Suppression,
+
+        /// <summary>A-3: ignores difficult terrain while it lasts (Agile Feet, Unimpeded Stride); see <see cref="CombatEffect.TerrainIgnore"/>.</summary>
+        TerrainIgnore,
     }
 
     /// <summary>
@@ -155,6 +161,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>Extra condition that must still hold (Snagging Strike: still within reach of the free hand).</summary>
         public Func<Combatant, bool> StillApplies { get; set; }
+
+        /// <summary>A-3: runs when the effect ends or is removed (a suppression gives its condition back).</summary>
+        public Action<Combatant> OnEnd { get; set; }
+
+        /// <summary>A-3: what a <see cref="CombatEffectKind.TerrainIgnore"/> effect lets its owner ignore.</summary>
+        public Crpg.Data.TerrainIgnoreData TerrainIgnore { get; set; }
 
         /// <summary>Whose turns count down this effect.</summary>
         public Combatant Clock { get; private set; }
@@ -353,6 +365,21 @@ namespace Crpg.Game.Combat
             }
         }
 
+        /// <summary>
+        /// A-3 Delay: good effects that would end at the end of <paramref name="actor"/>'s turn end now (an effect is
+        /// good for its owner unless a foe of the owner put it there).
+        /// </summary>
+        public static void EndBeneficialEndingThisTurn(IEnumerable<Combatant> combatants, Combatant actor)
+        {
+            foreach (var owner in combatants)
+            {
+                foreach (var effect in owner.Effects.Where(e => e.Clock == actor && !e.EndsAtStart && e.TurnsLeft <= 1 && (e.Source == null || !e.Source.IsFoeOf(owner))).ToList())
+                {
+                    Remove(owner, effect);
+                }
+            }
+        }
+
         /// <summary>Starts an effect's side (a condition) and updates the owner's Speed.</summary>
         public static void Begin(Combatant owner, CombatEffect effect)
         {
@@ -396,6 +423,7 @@ namespace Crpg.Game.Combat
 
         private static void End(Combatant owner, CombatEffect effect)
         {
+            effect.OnEnd?.Invoke(owner);
             owner.Creature.Defenses.RemoveTemporary(effect);
             if (effect.Kind == CombatEffectKind.Modifier && effect.Bonus != null)
             {

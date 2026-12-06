@@ -10,6 +10,9 @@ namespace Crpg.Data
     /// <summary>A stat-block creature: finished numbers, as in a bestiary entry.</summary>
     public sealed class CreatureData : ContentItem
     {
+        /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
+        public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
+
         /// <summary>Any level (stat blocks run from −1 to 25 and beyond).</summary>
         [JsonProperty(Required = Required.Always)]
         public int Level { get; set; }

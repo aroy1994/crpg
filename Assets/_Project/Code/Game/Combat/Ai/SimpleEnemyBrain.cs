@@ -57,15 +57,26 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("no actions left");
             }
 
+            if (self.Creature.Conditions.OnlyMentalActions)
+            {
+                return AiDecision.EndTurn("paralyzed");
+            }
+
             var getFree = GetFree(encounter, self);
             if (getFree != null)
             {
                 return getFree;
             }
 
+            // The fleeing condition (a fear spell) drives it off for a while; it isn't leaving the fight for good.
+            if (self.Creature.Conditions.MustFlee)
+            {
+                return Flee(encounter, self, forGood: false);
+            }
+
             if (self.IsFleeing || self.HitPointFraction <= FleeAtHitPointFraction)
             {
-                return Flee(encounter, self);
+                return Flee(encounter, self, forGood: true);
             }
 
             var target = PickTarget(encounter, self);
@@ -174,7 +185,7 @@ namespace Crpg.Game.Combat.Ai
         {
             var speed = self.Creature.MoveSpeed;
             var destination = FlankingSpotFor(encounter, self, target, float.PositiveInfinity) ?? ApproachSpot(self, target);
-            var path = encounter.Terrain.PathLengthFeet(self.Position, destination);
+            var path = StrideAction.PathFeet(encounter, self, destination);
 
             // Can't get there this action: shoot instead if a bow is handy.
             var ranged = self.RangedWeapon;
@@ -224,9 +235,9 @@ namespace Crpg.Game.Combat.Ai
             return foeInReach ? null : AiDecision.Use(CombatActions.Escape, ActionTarget.None, "struggles to break free");
         }
 
-        private static AiDecision Flee(Encounter encounter, Combatant self)
+        private static AiDecision Flee(Encounter encounter, Combatant self, bool forGood)
         {
-            self.IsFleeing = true;
+            self.IsFleeing |= forGood;
             var threat = encounter.FoesOf(self).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(self, f)).FirstOrDefault();
             if (threat == null)
             {

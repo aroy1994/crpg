@@ -347,7 +347,29 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>Ends this creature's turn: persistent damage and its flat checks, then fading conditions.</summary>
-        public TurnEndReport EndTurn(IDiceRoller roller)
+        public TurnEndReport EndTurn(IDiceRoller roller) => EndTurn(roller, persistentDamage: true);
+
+        /// <summary>
+        /// The end of the creature's turn. A-3: <paramref name="persistentDamage"/> is false at the end of a turn
+        /// taken after Delaying, because the persistent damage already happened when the creature Delayed.
+        /// </summary>
+        public TurnEndReport EndTurn(IDiceRoller roller, bool persistentDamage)
+        {
+            var ticks = persistentDamage ? PersistentDamageNow(roller) : new List<PersistentDamageTick>();
+            Conditions.DecreaseAtEndOfTurn();
+            var frightened = Conditions.ValueOf(ConditionCatalog.Frightened);
+            if (FrightenedDecreasePerTurn > 1 && frightened > 0)
+            {
+                Conditions.SetValue(ConditionCatalog.Frightened, Math.Max(0, frightened - (FrightenedDecreasePerTurn - 1)));
+            }
+
+            return new TurnEndReport(ticks);
+        }
+
+        /// <summary>A-3: persistent damage and its flat checks, on their own (Delay makes them happen at once).</summary>
+        public TurnEndReport PersistentDamageOnly(IDiceRoller roller) => new TurnEndReport(PersistentDamageNow(roller));
+
+        private List<PersistentDamageTick> PersistentDamageNow(IDiceRoller roller)
         {
             var ticks = new List<PersistentDamageTick>();
             foreach (var persistent in Conditions.PersistentDamage.ToList())
@@ -364,14 +386,7 @@ namespace Crpg.Rules.Creatures
                 ticks.Add(new PersistentDamageTick(persistent.DamageType, damage, damageTaken, flatCheck, ended));
             }
 
-            Conditions.DecreaseAtEndOfTurn();
-            var frightened = Conditions.ValueOf(ConditionCatalog.Frightened);
-            if (FrightenedDecreasePerTurn > 1 && frightened > 0)
-            {
-                Conditions.SetValue(ConditionCatalog.Frightened, Math.Max(0, frightened - (FrightenedDecreasePerTurn - 1)));
-            }
-
-            return new TurnEndReport(ticks);
+            return ticks;
         }
 
         /// <summary>Spends actions or a reaction if the creature can act and has them left.</summary>

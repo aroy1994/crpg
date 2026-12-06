@@ -159,6 +159,9 @@ namespace Crpg.Game.Party
                 combatant.BattleMedicineFrom.Add(healer);
             }
 
+            // A-3: worn and held gear that lets its wearer ignore difficult terrain (Arboreal Boots).
+            combatant.TerrainIgnores.AddRange(Inventory.Equipment.All.Select(i => i.Item.IgnoresDifficultTerrain).Where(i => i != null));
+
             combatant.HeldWeaponIds = new[] { Inventory.Equipment.MainHand, Inventory.Equipment.OffHand }
                 .Where(i => i?.Item is WeaponData).Select(i => i.ItemId).ToList();
             var shield = EquippedShield(combatant);

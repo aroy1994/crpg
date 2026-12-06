@@ -164,7 +164,7 @@ namespace Crpg.Game.Combat.Actions
                 return $"{actor.Name} can't sneak right now.";
             }
 
-            var path = encounter.Terrain.PathLengthFeet(actor.Position, target.Point.Value);
+            var path = StrideAction.PathFeet(encounter, actor, target.Point.Value);
             return path <= MaxFeet(actor) + CombatGeometry.ToleranceFeet ? null : $"Sneaking only goes {MaxFeet(actor)} ft.";
         }
 

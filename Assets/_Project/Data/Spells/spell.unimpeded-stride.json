@@ -15,6 +15,9 @@
   "castActions": [
     1
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "Ends movement effects and grants a free Stride ignoring terrain; not modelled."
+  "engineNotes": "A-3: magical effects of this rank or lower that hold the caster immobilized, grabbed or restrained end with no check, then a free Stride (offered as \"Stride (free)\") at the caster's Speed without penalties, ignoring difficult terrain. Being restrained also counts, as it includes immobilized.",
+  "effect": {
+    "target": "self",
+    "counteract": "free-movement"
+  }
 }

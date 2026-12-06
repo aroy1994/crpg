@@ -36,13 +36,37 @@
       "description": "As the 4th-rank version, and also add doomed and stunned."
     }
   ],
-  "engineNotes": "Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. Fleeing isn't a condition in the engine yet; the rank 4+ additions aren't added.",
+  "engineNotes": "Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. A-3: fleeing is now a condition and is on the list; a miss that would have worked against an effect 2 ranks lower suppresses it until the start of the caster's next turn (its duration pauses). Heightened: slowed (4th), doomed (6th), stunned (8th) are added; confused and controlled aren't conditions in the engine yet.",
   "effect": {
     "target": "ally",
     "counteract": "conditions",
     "conditions": [
+      "condition.fleeing",
       "condition.frightened",
       "condition.stupefied"
+    ],
+    "heighten": [
+      {
+        "step": "4",
+        "conditions": [
+          "condition.slowed"
+        ]
+      },
+      {
+        "step": "6",
+        "conditions": [
+          "condition.slowed",
+          "condition.doomed"
+        ]
+      },
+      {
+        "step": "8",
+        "conditions": [
+          "condition.slowed",
+          "condition.doomed",
+          "condition.stunned"
+        ]
+      }
     ]
   }
 }

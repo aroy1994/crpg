@@ -101,7 +101,9 @@ namespace Crpg.Rules.Conditions
             int targetingFlatCheckDc = 0,
             int manipulateFlatCheckDc = 0,
             bool blocksAttackAndManipulate = false,
-            int targetedFlatCheckDc = 0)
+            int targetedFlatCheckDc = 0,
+            bool mustFlee = false,
+            bool onlyMentalActions = false)
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Name = name ?? throw new ArgumentNullException(nameof(name));
@@ -117,7 +119,15 @@ namespace Crpg.Rules.Conditions
             ManipulateFlatCheckDc = manipulateFlatCheckDc;
             BlocksAttackAndManipulate = blocksAttackAndManipulate;
             TargetedFlatCheckDc = targetedFlatCheckDc;
+            MustFlee = mustFlee;
+            OnlyMentalActions = onlyMentalActions;
         }
+
+        /// <summary>A-3, fleeing: every action goes to getting away (move actions, or breaking free); no Delay or Ready.</summary>
+        public bool MustFlee { get; }
+
+        /// <summary>A-3, paralyzed: no actions except Recall Knowledge and purely mental ones.</summary>
+        public bool OnlyMentalActions { get; }
 
         /// <summary>
         /// DC of the flat check others need to target this creature, or 0: concealed (5), invisible (11, and it counts as

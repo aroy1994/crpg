@@ -543,9 +543,11 @@ namespace Crpg.Game.Combat.Spells
             switch (effect.Counteract)
             {
                 case SpellEffectData.CounteractConditions:
-                    return Counteract.Conditions(context.Encounter, context.Caster, context.Rank, target, effect.Conditions);
+                    return Counteract.Conditions(context.Encounter, context.Caster, context.Rank, target, effect.Conditions.Concat(context.Numbers.ExtraConditions).ToList(), context.Spell.Name);
                 case SpellEffectData.CounteractDispel:
                     return Counteract.Dispel(context.Encounter, context.Caster, context.Rank, target);
+                case SpellEffectData.CounteractFreeMovement:
+                    return Counteract.FreeMovement(context.Encounter, context.Caster, context.Rank, target, context.Spell.Name);
                 default:
                     var worst = target.Creature.Afflictions.Active.OrderByDescending(a => a.Stage).FirstOrDefault();
                     if (worst == null)
@@ -726,9 +728,15 @@ namespace Crpg.Game.Combat.Spells
                 Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedBonus, context.Caster, bonus.Speed), bonus.Rounds, bonus.UntilCasterNextTurn);
             }
 
+            if (bonus.IgnoresDifficultTerrain != null)
+            {
+                Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.TerrainIgnore, context.Caster) { TerrainIgnore = bonus.IgnoresDifficultTerrain }, bonus.Rounds, bonus.UntilCasterNextTurn);
+            }
+
             if (value == 0)
             {
-                return bonus.Speed != 0 ? $"+{bonus.Speed} ft Speed" : null;
+                var parts = new[] { bonus.Speed != 0 ? $"+{bonus.Speed} ft Speed" : null, bonus.IgnoresDifficultTerrain != null ? "ignores difficult terrain" : null }.Where(p => p != null).ToList();
+                return parts.Count > 0 ? string.Join(", ", parts) : null;
             }
 
             var type = bonus.Type == "item" ? ModifierType.Item : bonus.Type == "circumstance" ? ModifierType.Circumstance : ModifierType.Status;

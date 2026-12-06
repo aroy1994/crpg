@@ -9,5 +9,8 @@
   ],
   "level": 6,
   "featType": "class",
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "ignoresDifficultTerrain": {
+    "strideAndStepOnly": true
+  }
 }

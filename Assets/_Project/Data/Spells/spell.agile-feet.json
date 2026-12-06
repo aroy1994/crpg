@@ -24,9 +24,10 @@
         "type": "status",
         "value": 0,
         "speed": 5,
-        "rounds": 1
+        "rounds": 1,
+        "ignoresDifficultTerrain": {}
       }
     ]
   },
-  "engineNotes": "the +5 ft Speed bonus lasts 1 round instead of until end of the current turn; the free Step/Stride/Tumble Through and ignoring difficult terrain are left out."
+  "engineNotes": "The +5 ft Speed bonus and ignoring difficult terrain (A-3) last 1 round instead of until the end of the current turn; the free Step/Stride/Tumble Through while casting is left out."
 }

@@ -40,6 +40,12 @@ namespace Crpg.Data
         /// <summary>No attack or manipulate actions except to break free (restrained).</summary>
         public bool BlocksAttackAndManipulate { get; set; }
 
+        /// <summary>Fleeing: every action must go to escaping the source (move actions or breaking free); no Delay or Ready.</summary>
+        public bool MustFlee { get; set; }
+
+        /// <summary>Paralyzed: only Recall Knowledge and purely mental actions.</summary>
+        public bool OnlyMentalActions { get; set; }
+
         public ConditionDefinition ToDefinition()
         {
             return new ConditionDefinition(
@@ -56,7 +62,9 @@ namespace Crpg.Data
                 TargetingFlatCheckDc,
                 ManipulateFlatCheckDc,
                 BlocksAttackAndManipulate,
-                TargetedFlatCheckDc);
+                TargetedFlatCheckDc,
+                MustFlee,
+                OnlyMentalActions);
         }
 
         public override IEnumerable<string> CheckFields()

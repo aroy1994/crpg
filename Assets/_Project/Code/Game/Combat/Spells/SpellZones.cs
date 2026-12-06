@@ -86,42 +86,11 @@ namespace Crpg.Game.Combat.Spells
         }
 
         /// <summary>
-        /// Extra feet a walk costs through difficult terrain: the length of the straight line from start to end inside
-        /// each difficult zone counts twice. Flying creatures ignore it.
+        /// Extra feet a walk costs through difficult terrain. A-3: all terrain (the level's areas and spell zones,
+        /// difficult and greater) is worked out by <see cref="DifficultTerrain"/>; kept here for older callers.
         /// </summary>
-        public static float DifficultExtraFeet(Encounter encounter, Combatant mover, GroundPoint from, GroundPoint to)
-        {
-            if (mover.Creature.FlySpeed > 0)
-            {
-                return 0f;
-            }
-
-            var extra = 0f;
-            foreach (var zone in Active(encounter).Where(z => z.Data.Difficult))
-            {
-                extra += LengthInside(zone.Area, from, to);
-            }
-
-            return extra;
-        }
-
-        /// <summary>Approximate length of a segment inside an area, by sampling every foot.</summary>
-        private static float LengthInside(SpellArea area, GroundPoint from, GroundPoint to)
-        {
-            var length = GroundPoint.Distance(from, to);
-            var steps = System.Math.Max(1, (int)System.Math.Ceiling(length));
-            var inside = 0;
-            for (var i = 0; i < steps; i++)
-            {
-                var t = (i + 0.5f) / steps;
-                if (area.Contains(new GroundPoint(from.X + (to.X - from.X) * t, from.Z + (to.Z - from.Z) * t)))
-                {
-                    inside++;
-                }
-            }
-
-            return length * inside / steps;
-        }
+        public static float DifficultExtraFeet(Encounter encounter, Combatant mover, GroundPoint from, GroundPoint to) =>
+            DifficultTerrain.ExtraFeet(encounter, mover, from, to);
 
         /// <summary>
         /// The flat check zones put on targeting: mist conceals those inside (and those outside from those inside);

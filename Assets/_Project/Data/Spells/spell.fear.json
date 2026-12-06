@@ -58,6 +58,13 @@
         "condition": "condition.frightened",
         "value": 3,
         "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.fleeing",
+        "rounds": 1
       }
     ],
     "heighten": [

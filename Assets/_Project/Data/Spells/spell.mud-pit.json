@@ -30,7 +30,10 @@
   "effect": {
     "target": "creature",
     "zone": {
-      "difficult": true
+      "difficult": true,
+      "terrainTags": [
+        "mud"
+      ]
     }
   }
 }

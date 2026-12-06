@@ -30,6 +30,42 @@ namespace Crpg.Game.Combat.Actions
             }
         }
 
+        public const string MoveTrait = "trait.move";
+        public const string MentalTrait = "trait.mental";
+
+        /// <summary>A-3: actions with the move trait (all a fleeing creature may do, besides breaking free).</summary>
+        public static bool IsMove(ICombatAction action)
+        {
+            switch (action)
+            {
+                case StrideAction _:
+                case StepAction _:
+                case CrawlAction _:
+                case StandAction _:
+                case SneakAction _:
+                case SlipAwayAction _:
+                case GrantedStrideAction _:
+                case FollowShoveAction _:
+                    return true;
+                case CastSpellAction cast: return cast.Spell.Traits.Contains(MoveTrait);
+                default: return false;
+            }
+        }
+
+        /// <summary>
+        /// A-3: purely mental actions, all a paralyzed creature may do: Recall Knowledge, or a mental action with no
+        /// attack, manipulate or move trait (casting nearly always has manipulate, so spells rarely qualify).
+        /// </summary>
+        public static bool IsPurelyMental(ICombatAction action)
+        {
+            if (action is RecallKnowledgeAction)
+            {
+                return true;
+            }
+
+            return action is CastSpellAction cast && cast.Spell.Traits.Contains(MentalTrait) && !IsAttack(action) && !IsManipulate(action) && !IsMove(action);
+        }
+
         public static bool IsManipulate(ICombatAction action)
         {
             switch (action)

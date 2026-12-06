@@ -1618,3 +1618,10 @@
     max-width: 420px;
     white-space: normal;
 }
+
+/* A-3: a creature that is Delaying, out of the turn order for now. */
+.combat-tile--delaying {
+    opacity: 0.6;
+    border-color: rgb(200, 180, 120);
+    border-width: 1px;
+}

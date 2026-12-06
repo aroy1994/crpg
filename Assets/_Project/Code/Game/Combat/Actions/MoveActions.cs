@@ -87,10 +87,10 @@ namespace Crpg.Game.Combat.Actions
             return new ActionOutcome(summary, from, to);
         }
 
-        /// <summary>The walk's length in feet, with difficult terrain from spells counting double.</summary>
+        /// <summary>The walk's length in feet, with difficult terrain counting double and greater difficult terrain triple.</summary>
         public static float PathFeet(Encounter encounter, Combatant actor, GroundPoint to)
         {
-            return encounter.Terrain.PathLengthFeet(actor.Position, to) + Spells.SpellZones.DifficultExtraFeet(encounter, actor, actor.Position, to);
+            return encounter.Terrain.PathLengthFeet(actor.Position, to) + DifficultTerrain.ExtraFeet(encounter, actor, actor.Position, to);
         }
     }
 
@@ -126,7 +126,12 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var path = encounter.Terrain.PathLengthFeet(actor.Position, target.Point.Value);
-            return path <= StepFeet + CombatGeometry.ToleranceFeet ? null : "A Step only goes 5 feet.";
+            if (path > StepFeet + CombatGeometry.ToleranceFeet)
+            {
+                return "A Step only goes 5 feet.";
+            }
+
+            return DifficultTerrain.WhyNoStep(encounter, actor, target.Point.Value);
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)

@@ -363,7 +363,7 @@ namespace Crpg.Game.Combat.Actions
                 return $"{actor.Name} can't move.";
             }
 
-            var path = encounter.Terrain.PathLengthFeet(actor.Position, Destination(actor, foe, weapon));
+            var path = StrideAction.PathFeet(encounter, actor, Destination(actor, foe, weapon));
             return path <= actor.Creature.MoveSpeed * 2 + CombatGeometry.ToleranceFeet ? null : "Too far to reach with two Strides.";
         }
 

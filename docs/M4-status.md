@@ -8,8 +8,8 @@ Scope (M4 spec): every cantrip and rank 1–2 spell on the arcane, divine, occul
 |---|---|
 | Fully modelled | 27 |
 | Narrative (casting is the whole effect in this game) | 54 |
-| Partly modelled (main effect works; see notes) | 94 |
-| Not modelled yet (`needsEngineSupport: true`) | 35 |
+| Partly modelled (main effect works; see notes) | 95 |
+| Not modelled yet (`needsEngineSupport: true`) | 34 |
 | Outside M4 scope (ranks 3–10), not reviewed | 285 (3 of them built) |
 
 How the engine places things: a creature is inside an area when its centre is (there's no grid); cones are 90°; lines are 5 feet wide. Spells that take several targets hit the chosen creature plus the nearest others on the same side within range. Heightened effects follow the data but were only checked for ranks a level 1–3 party can reach.
@@ -19,7 +19,6 @@ How the engine places things: a creature is inside an area when its centre is (t
 - **Areas:** a creature counts as inside an area when its centre is (there's no grid). Cones are 90° wide and lines are 5 feet wide. Walls and other "other" areas can't be placed yet. Scatter Scree's two cubes act on one target.
 - **Several targets:** the chosen creature, plus the nearest valid others within range. Force Barrage sends all its missiles at one target.
 - **Sleep:** the rank 4 heightened version isn't modelled.
-- **Fear:** fleeing on a critical failure isn't modelled.
 - **Spout:** off-guard on a critical failure ends at the start of the caster's next turn, not the end.
 - **Spider Sting:** since B-3 the spider venom affliction runs with all its stages (using the caster's spell DC).
 - **Divine font:** a cleric whose saint grants "either" font can prepare both heal and harm.
@@ -30,6 +29,12 @@ How the engine places things: a creature is inside an area when its centre is (t
 - **Wands:** overcharging isn't in.
 - **Merchants:** they can't sell a scroll or wand that holds a chosen spell yet. Use build or loot data (`item.1st-rank-scroll@spell.heal`).
 - **Quick-start cleric:** their domain spell (Protector's Sacrifice) is a reaction and isn't modelled, so they can't cast their focus spell in combat yet.
+- **Summoning (B-5):** the strongest creature with a matching trait within the rank's level limit is picked for you; it acts under the AI (2 actions on the casting and on each Sustain) and gets no turn of its own.
+- **Counteracting (B-5):** against a condition from an untracked source, the strongest foe's level sets the DC and rank.
+- **Counteracting conditions (A-3):** Clear Mind, Sound Body and Sure Footing suppress the condition until the start of the caster's next turn when the check would have worked against an effect 2 ranks lower; the effect's duration pauses meanwhile. Their heightened lists are in, except conditions the engine doesn't have (confused, controlled, petrified).
+- **Difficult terrain (A-3):** spell zones and the level's terrain areas, difficult or greater, are measured along the straight line of a move. Fliers and incorporeal creatures pass over ground terrain (Web hinders them too). Fear's critical failure now adds fleeing.
+- **Summoning (B-5):** the strongest creature with a matching trait within the rank's level limit is picked for you; it acts under the AI (2 actions on the casting and on each Sustain) and gets no turn of its own.
+- **Counteracting (B-5):** against a condition from an untracked source, the strongest foe's level sets the DC and rank.
 - **Summoning (B-5):** the strongest creature with a matching trait within the rank's level limit is picked for you; it acts under the AI (2 actions on the casting and on each Sustain) and gets no turn of its own.
 - **Counteracting (B-5):** against a condition from an untracked source, the strongest foe's level sets the DC and rank.
 
@@ -87,7 +92,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Imprint Message (`spell.imprint-message`), rank 1 — Out of combat, no system for it yet: casting it is narrative only.
 - Invisible Item (`spell.invisible-item`), rank 1 — Out of combat, no system for it yet: casting it is narrative only.
 - Item Facade (`spell.item-facade`), rank 1 — Out of combat, no system for it yet: casting it is narrative only.
-- Knock (`spell.knock`), rank 2 — Narrative for now: the lock screen has no way to cast a spell yet (it would give +4 status to Pick a Lock and Force Open). Question for the owner.
+- Knock (`spell.knock`), rank 2 — A-2: the lock screen offers Cast Knock to a party member who has it prepared or known (or on a scroll, wand or staff): it spends the slot, gives the lock +4 status to Pick a Lock and Force Open while the party is there, and makes the Thievery check that comes with the casting (level added even if untrained). In combat it stays narrative; there is no lock spell for it to counteract yet.
 - Know the Way (`spell.know-the-way`), rank 0 — Out of combat, no system for it yet: casting it is narrative only.
 - Light (`spell.light`), rank 0 — Works in exploration: a party member who knows the cantrip always counts as carrying a light orb (20 ft bright, 20 ft more dim), as if holding a torch. Moving the orb and attaching it to others aren't built.
 - Lock (`spell.lock`), rank 1 — Out of combat, no system for it yet: casting it is narrative only.
@@ -120,7 +125,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 
 ## Partly modelled
 - Acid Grip (`spell.acid-grip`), rank 2 — the claw's forced movement (5/10/20 ft) is left out; persistent damage is doubled on a critical failure by the engine but the source says full (not doubled); the -10 ft Speed penalty is applied as lasting rather than tied to the persistent damage ending.
-- Agile Feet (`spell.agile-feet`), rank 1 — the +5 ft Speed bonus lasts 1 round instead of until end of the current turn; the free Step/Stride/Tumble Through and ignoring difficult terrain are left out.
+- Agile Feet (`spell.agile-feet`), rank 1 — The +5 ft Speed bonus and ignoring difficult terrain (A-3) last 1 round instead of until the end of the current turn; the free Step/Stride/Tumble Through while casting is left out.
 - Angelic Halo (`spell.angelic-halo`), rank 1 — Allies within 15 feet of the caster when they're healed by heal gain double heal's rank in extra HP.
 - Animated Assault (`spell.animated-assault`), rank 2 — only the initial 2d10 is modelled; the 1d10 damage on later sustained rounds (and its +1d10 per heightened step) is left out.
 - Athletic Rush (`spell.athletic-rush`), rank 1 — the +10 ft Speed bonus is modelled; the +2 status bonus to Athletics checks (no Athletics-only tag exists) and the free Stride/Leap/Climb/Swim are left out.
@@ -131,7 +136,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Caustic Blast (`spell.caustic-blast`), rank 0 — the 1 persistent acid damage on a critical failure (and its +1 per heightened step) is left out, since the engine would also apply persistent damage on a plain failure.
 - Charming Push (`spell.charming-push`), rank 1 — only stunned 1 on a critical failure; the success effects (no hostile actions or a penalty against you) aren't modelled.
 - Cleanse Affliction (`spell.cleanse-affliction`), rank 2 — Lowers the target's worst affliction by one stage, once per case. The rank 3+ counteract attempt isn't built.
-- Clear Mind (`spell.clear-mind`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. Fleeing isn't a condition in the engine yet; the rank 4+ additions aren't added.
+- Clear Mind (`spell.clear-mind`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. A-3: fleeing is now a condition and is on the list; a miss that would have worked against an effect 2 ranks lower suppresses it until the start of the caster's next turn (its duration pauses). Heightened: slowed (4th), doomed (6th), stunned (8th) are added; confused and controlled aren't conditions in the engine yet.
 - Command (`spell.command`), rank 1 — The command is always "drop prone" (it falls prone now and spends the actions obeying at the start of its next turn). Approach, run away, release and stand in place aren't offered yet.
 - Darkness (`spell.darkness`), rank 2 — Darkvision sees through it (as the rank 2 spell allows); creatures without it treat targets inside, or outside when they're inside, as their vision in darkness allows. Suppressing light sources in the scene isn't shown.
 - Dazzling Flash (`spell.dazzling-flash`), rank 1 — dazzled and blinded by degree; rubbing your eyes (an Interact) to end blinded isn't offered; only enemies in the cone are affected
@@ -139,7 +144,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Diabolic Edict (`spell.diabolic-edict`), rank 1 — +1 status bonus applies only to attacks and skill checks toward the commanded task (modelled as all attack/skill checks for 1 round); the -1 status penalty if the target refuses the task is left out
 - Dispel Magic (`spell.dispel-magic`), rank 2 — In combat it targets a creature: it tries to end the strongest spell a foe placed on it (or banish a foe's summoned creature). Dispelling magic items and spells on the ground isn't built.
 - Dizzying Colors (`spell.dizzying-colors`), rank 1 — all four results modelled since 4-2h (dazzled, blinded, stunned 1, and stunned for 1 round as the timed stunned condition); only enemies in the cone are affected
-- Earthworks (`spell.earthworks`), rank 1 — Clearing a square with an Interact isn't offered. The rank 4 version isn't modelled.
+- Earthworks (`spell.earthworks`), rank 1 — Clearing a square with an Interact isn't offered. A-3: fliers and incorporeal creatures pass over it; the 4th-rank version (difficult for fliers too) isn't modelled.
 - Eject Soul (`spell.eject-soul`), rank 1 — spirit-form (incorporeal, invisible, flying soul) left out; the critical failure's stunned for 1 round uses the timed stunned condition (4-2h); allies choosing their degree of success not modelled
 - Elemental Toss (`spell.elemental-toss`), rank 1 — damage type is fixed as fire (real type follows the sorcerer's elemental bloodline)
 - Enlarge (`spell.enlarge`), rank 2 — size, reach increase, melee-only limit on the damage bonus, and 4th/6th rank heightened versions left out (bonusValue would wrongly change clumsy too)
@@ -192,7 +197,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Shield (`spell.shield`), rank 0 — Shield Block reaction, Hardness 5, ending on block, 10-minute lockout and heightened Hardness not modelled; only the +1 circumstance AC bonus
 - Soothe (`spell.soothe`), rank 1 — +2 status bonus applies to all Will saves, not only against mental effects
 - Soothing Words (`spell.soothing-words`), rank 1 — the extra +1 against emotion effects and the counteract option are left out
-- Sound Body (`spell.sound-body`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. The rank 4+ additions aren't added.
+- Sound Body (`spell.sound-body`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. A-3: a miss that would have worked against an effect 2 ranks lower suppresses it until the start of the caster's next turn (its duration pauses). Heightened: drained and slowed (4th) and stunned (8th) are added; petrified isn't a condition in the engine yet.
 - Spirit Link (`spell.spirit-link`), rank 1 — The caster won't drop below 1 HP from the transfer. Blocking the caster's own regeneration and fast healing isn't built.
 - Spiritual Armament (`spell.spiritual-armament`), rank 2 — damage type is fixed as spirit (real type follows the copied weapon); sanctified trait left out
 - Sudden Blight (`spell.sudden-blight`), rank 2 — the -2 circumstance penalty for diseased creatures and the plant-withering part are left out
@@ -203,13 +208,14 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Summon Lesser Servitor (`spell.summon-lesser-servitor`), rank 1 — The creature is picked automatically (the strongest that qualifies) and fights under the AI, using its 2 actions when the spell is cast and on each Sustain. (Minions get no reactions; that limit isn't applied yet.) At rank 1 there is nothing to call: Monster Core has no level −1 celestial, fiend or monitor.
 - Summon Plant or Fungus (`spell.summon-plant-or-fungus`), rank 1 — The creature is picked automatically (the strongest that qualifies) and fights under the AI, using its 2 actions when the spell is cast and on each Sustain. (Minions get no reactions; that limit isn't applied yet.)
 - Summon Undead (`spell.summon-undead`), rank 1 — The creature is picked automatically (the strongest that qualifies) and fights under the AI, using its 2 actions when the spell is cast and on each Sustain. (Minions get no reactions; that limit isn't applied yet.)
-- Sure Footing (`spell.sure-footing`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. Paralyzed isn't a condition in the engine yet; the rank 4+ additions aren't added.
+- Sure Footing (`spell.sure-footing`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. A-3: paralyzed is now a condition and is on the list; a miss that would have worked against an effect 2 ranks lower suppresses it until the start of the caster's next turn (its duration pauses). Heightened: immobilized, restrained and slowed (4th) and stunned (8th) are added; petrified isn't a condition in the engine yet.
 - Sure Strike (`spell.sure-strike`), rank 1 — Ignoring circumstance penalties to the attack isn't modelled, and the 10-minute immunity isn't tracked. Lasts until the start of the caster's next turn rather than the end of this one.
 - Tailwind (`spell.tailwind`), rank 1 — heightened 2nd (duration 8 hours) not modelled, heighten has no duration field
 - Tangle Vine (`spell.tangle-vine`), rank 0 — immobilized on critical success and the Escape option left out (immobilized not available); penalty is circumstance in source but modelled as speedPenalty; heightened duration (2 rounds, 1 minute) not modelled
 - Telekinetic Maneuver (`spell.telekinetic-maneuver`), rank 2 — Trips a standing target or shoves a prone one, with the spell attack in place of Athletics. Disarm and Reposition aren't offered.
 - Thunderstrike (`spell.thunderstrike`), rank 1 — -1 circumstance save penalty and clumsy 1 for 1 round against metal targets left out (engine can't tell metal creatures or armor)
 - Touch of Obedience (`spell.touch-of-obedience`), rank 1 — 1 hour temporary immunity after the save is left out; damage-less spell with no area
+- Unimpeded Stride (`spell.unimpeded-stride`), rank 1 — A-3: magical effects of this rank or lower that hold the caster immobilized, grabbed or restrained end with no check, then a free Stride (offered as "Stride (free)") at the caster's Speed without penalties, ignoring difficult terrain. Being restrained also counts, as it includes immobilized.
 - Vitality Lash (`spell.vitality-lash`), rank 0 — non-undead creatures with void healing are not covered (onlyCreatures undead only)
 - Weapon Surge (`spell.weapon-surge`), rank 1 — only the +1 status attack bonus is modelled (until caster's next turn); the extra 1d6 spirit damage (2d6 at 5th, 3d6 at 9th) on the next Strike and the sanctified trait are left out, and the bonus is not consumed after one Strike
 - Web (`spell.web`), rank 2 — Creatures roll Reflex (not the better of Reflex and Athletics) when they enter the web or start a turn in it (the rules say each time they begin a move inside). Clearing squares with slashing or fire damage isn't modelled.
@@ -249,4 +255,3 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Swear Oath (`spell.swear-oath`), rank 1 — A conditional bonus on a readied reaction, plus a Focus Point refund; not modelled.
 - Tentacular Limbs (`spell.tentacular-limbs`), rank 1 — Polymorph / battle form: the engine can't swap a creature's statistics for a form's yet.
 - Undeath's Blessing (`spell.undeaths-blessing`), rank 1 — Makes heal and harm treat the target as undead; no hook for that yet.
-- Unimpeded Stride (`spell.unimpeded-stride`), rank 1 — Ends movement effects and grants a free Stride ignoring terrain; not modelled.

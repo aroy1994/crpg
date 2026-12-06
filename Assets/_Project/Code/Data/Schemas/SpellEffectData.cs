@@ -47,6 +47,9 @@ namespace Crpg.Data
         public const string CounteractDispel = "dispel";
         public const string CounteractAffliction = "affliction";
 
+        /// <summary>A-3, Unimpeded Stride: magical holds of the spell's rank or lower end (no check), then a free Stride ignoring terrain and Speed penalties.</summary>
+        public const string CounteractFreeMovement = "free-movement";
+
         /// <summary>
         /// A counteracting spell: "conditions" (end one of <see cref="Conditions"/>: Clear Mind, Sound Body), "dispel"
         /// (end a hostile spell on the target: Dispel Magic) or "affliction" (lower an affliction's stage: Cleanse Affliction).
@@ -132,9 +135,9 @@ namespace Crpg.Data
                 yield return "effect.onlyCreatures must be living, undead or own-minion";
             }
 
-            if (Counteract != null && Counteract != CounteractConditions && Counteract != CounteractDispel && Counteract != CounteractAffliction)
+            if (Counteract != null && Counteract != CounteractConditions && Counteract != CounteractDispel && Counteract != CounteractAffliction && Counteract != CounteractFreeMovement)
             {
-                yield return "effect.counteract must be conditions, dispel or affliction";
+                yield return "effect.counteract must be conditions, dispel, affliction or free-movement";
             }
 
             if (Maneuver != null && Maneuver != ManeuverTripOrShove)
@@ -226,6 +229,15 @@ namespace Crpg.Data
 
         /// <summary>Moving through it costs double (fliers ignore it).</summary>
         public bool Difficult { get; set; }
+
+        /// <summary>A-3: greater difficult terrain instead (each 5 feet costs 10 more).</summary>
+        public bool GreaterDifficult { get; set; }
+
+        /// <summary>A-3: what the terrain is made of ("plants", "fungi", "mud"), for abilities that ignore some kinds.</summary>
+        public List<string> TerrainTags { get; set; } = new List<string>();
+
+        /// <summary>A-3: it hinders fliers too (webs strung through the air); otherwise it's on the ground and fliers pass over.</summary>
+        public bool HindersFliers { get; set; }
 
         /// <summary>Creatures inside are concealed, and those outside are concealed to those inside (Mist).</summary>
         public bool Concealing { get; set; }
@@ -410,6 +422,9 @@ namespace Crpg.Data
         /// <summary>Used up by the target's next roll the bonus applies to (Guidance).</summary>
         public bool NextRollOnly { get; set; }
 
+        /// <summary>A-3: the target also ignores this difficult terrain for as long (Agile Feet).</summary>
+        public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
+
         /// <summary>Only on these degrees of the target's save (for penalties); empty for always.</summary>
         public List<string> On { get; set; } = new List<string>();
 
@@ -460,6 +475,9 @@ namespace Crpg.Data
 
         /// <summary>Added to valued outcomes each time this step applies (Spirit Link: +2 HP per rank).</summary>
         public int ValueIncrease { get; set; }
+
+        /// <summary>A-3: more conditions a counteracting spell can end at this rank (Clear Mind 4th: slowed).</summary>
+        public List<string> Conditions { get; set; } = new List<string>();
     }
 
     /// <summary>One action count of a variable-action spell (Heal, Force Barrage).</summary>

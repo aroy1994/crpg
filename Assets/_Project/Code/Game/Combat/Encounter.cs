@@ -28,6 +28,12 @@ namespace Crpg.Game.Combat
         private readonly List<Combatant> _order = new List<Combatant>();
         private int _turnIndex = -1;
 
+        // A-3 Delay: whether the active creature has done anything yet this turn, who has asked to come back, and who
+        // already took their persistent damage when they Delayed.
+        private bool _actedThisTurn;
+        private readonly List<Combatant> _returning = new List<Combatant>();
+        private readonly HashSet<Combatant> _delayedTurn = new HashSet<Combatant>();
+
         public Encounter(IEnumerable<Combatant> combatants, ICombatTerrain terrain, IDiceRoller roller)
         {
             Combatants = combatants?.ToList() ?? throw new ArgumentNullException(nameof(combatants));
@@ -134,7 +140,7 @@ namespace Crpg.Game.Combat
             }
 
             var reactors = _order.Count > 0 ? _order : Combatants;
-            foreach (var reactor in reactors.Where(c => c.CanFight).ToList())
+            foreach (var reactor in reactors.Where(c => c.CanFight && !c.IsDelaying).ToList())
             {
                 foreach (var reaction in CombatReactions.For(reactor).Where(r => r.Kinds.Contains(trigger.Kind)))
                 {
@@ -225,7 +231,7 @@ namespace Crpg.Game.Combat
                 return null;
             }
 
-            whyNot = BlockedByConditions(action, actor);
+            whyNot = ConditionBlock(action, actor);
             if (whyNot != null)
             {
                 return null;
@@ -244,6 +250,7 @@ namespace Crpg.Game.Combat
                 return null;
             }
 
+            _actedThisTurn = true;
             var pending = actor.PendingStride;
 
             // Anything but Hide, Sneak or Step gives a hidden creature away: just before it acts, or after a Strike lands.
@@ -280,10 +287,25 @@ namespace Crpg.Game.Combat
             return outcome;
         }
 
-        /// <summary>Restrained allows no attack or manipulate actions except Escape.</summary>
-        private static string BlockedByConditions(ICombatAction action, Combatant actor)
+        /// <summary>
+        /// What the actor's conditions forbid, or null: paralyzed allows only Recall Knowledge and purely mental
+        /// actions; fleeing allows only move actions and Escape; restrained allows no attack or manipulate actions
+        /// except Escape. The HUD asks this too, to grey out buttons.
+        /// </summary>
+        public static string ConditionBlock(ICombatAction action, Combatant actor)
         {
-            if (action is Actions.EscapeAction || !actor.Creature.Conditions.BlocksAttackAndManipulate)
+            var conditions = actor.Creature.Conditions;
+            if (conditions.OnlyMentalActions && !Actions.ActionTraits.IsPurelyMental(action))
+            {
+                return $"{actor.Name} is paralyzed: only Recall Knowledge or a purely mental action.";
+            }
+
+            if (conditions.MustFlee && !(action is Actions.EscapeAction) && !Actions.ActionTraits.IsMove(action))
+            {
+                return $"{actor.Name} is fleeing: every action has to go to getting away.";
+            }
+
+            if (action is Actions.EscapeAction || !conditions.BlocksAttackAndManipulate)
             {
                 return null;
             }
@@ -356,6 +378,9 @@ namespace Crpg.Game.Combat
         /// <summary>Lingering spell areas (Grease, Mist, Darkness) in this fight.</summary>
         public List<Spells.SpellZone> Zones { get; } = new List<Spells.SpellZone>();
 
+        /// <summary>A-3: the level's difficult terrain (rubble, mud, undergrowth), set by the scene.</summary>
+        public List<TerrainArea> TerrainAreas { get; } = new List<TerrainArea>();
+
         public static int TargetConcealmentDc(Combatant observer, Combatant target, bool ignoresConcealment = false)
         {
             var dc = target.Creature.Conditions.TargetedFlatCheckDc;
@@ -408,12 +433,10 @@ namespace Crpg.Game.Combat
                 return;
             }
 
-            var report = actor.Creature.EndTurn(Roller);
+            // A turn taken after Delaying already had its persistent damage when the creature Delayed.
+            var report = actor.Creature.EndTurn(Roller, persistentDamage: !_delayedTurn.Remove(actor));
             CombatEffects.Tick(Combatants, actor, atStart: false);
-            foreach (var tick in report.PersistentDamage)
-            {
-                Log.Add($"{actor.Name} takes {tick.DamageTaken} persistent {tick.DamageType} damage.");
-            }
+            LogPersistent(actor, report);
 
             // A round passes for a creature's afflictions at the end of its turn. Party members' afflictions follow
             // the party clock instead (it moves 6 seconds a round in a fight), so they aren't counted twice.
@@ -434,10 +457,133 @@ namespace Crpg.Game.Combat
 
             CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
+            if (IsActive && !ReturnFromDelay())
+            {
+                AdvanceToNextTurn();
+            }
+        }
+
+        private void LogPersistent(Combatant actor, Rules.Creatures.TurnEndReport report)
+        {
+            foreach (var tick in report.PersistentDamage)
+            {
+                Log.Add($"{actor.Name} takes {tick.DamageTaken} persistent {tick.DamageType} damage.");
+            }
+        }
+
+        /// <summary>A-3: creatures out of the order for now, Delaying.</summary>
+        public IEnumerable<Combatant> Delaying => _order.Where(c => c.IsDelaying && !c.IsRemoved);
+
+        /// <summary>A-3: those Delaying who've asked to act after the current turn.</summary>
+        public IReadOnlyList<Combatant> ReturningAfterThisTurn => _returning;
+
+        /// <summary>
+        /// Why the active creature can't Delay, or null. Delay is a free action whose trigger is the start of your
+        /// turn, so it has to come before anything else; a fleeing creature can't Delay (Player Core).
+        /// </summary>
+        public string WhyCantDelay(Combatant actor)
+        {
+            if (actor == null || actor != Active || _actingMinion != null)
+            {
+                return "You can only Delay at the start of your own turn.";
+            }
+
+            if (_actedThisTurn || _delayedTurn.Contains(actor))
+            {
+                return "Delay has to be the first thing you do on your turn.";
+            }
+
+            if (actor.Creature.Conditions.MustFlee)
+            {
+                return $"{actor.Name} is fleeing and can't Delay.";
+            }
+
+            return actor.CanFight ? null : $"{actor.Name} can't act.";
+        }
+
+        /// <summary>
+        /// A-3: the active creature Delays (Player Core, Remaster): it steps out of the initiative order and can come
+        /// back after any later turn ends, taking the rest of this turn then; its place in the order moves there for good.
+        /// Persistent damage and other harm due at the start or end of its turn happen now, and good effects that would
+        /// have ended during this turn end now. Until it returns it can't use reactions. If a whole round goes by, the
+        /// delayed turn is lost and its next turn starts as normal in its old place.
+        /// </summary>
+        public bool Delay(out string whyNot)
+        {
+            var actor = Active;
+            whyNot = WhyCantDelay(actor);
+            if (whyNot != null)
+            {
+                return false;
+            }
+
+            LogPersistent(actor, actor.Creature.PersistentDamageOnly(Roller));
+            CombatEffects.EndBeneficialEndingThisTurn(Combatants, actor);
+            _delayedTurn.Add(actor);
+            actor.IsDelaying = true;
+            Log.Add($"{actor.Name} delays.");
+            CheckForEnd();
+            if (IsActive && actor.CanFight == false)
+            {
+                actor.IsDelaying = false;
+            }
+
             if (IsActive)
             {
                 AdvanceToNextTurn();
             }
+
+            return true;
+        }
+
+        /// <summary>A-3: asks for a Delaying creature to act once the current turn ends (or cancels the request).</summary>
+        public string ReturnAfterThisTurn(Combatant combatant, bool wanted = true)
+        {
+            if (combatant == null || !combatant.IsDelaying)
+            {
+                return "Only a creature that is Delaying can return.";
+            }
+
+            _returning.Remove(combatant);
+            if (wanted)
+            {
+                _returning.Add(combatant);
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// After a turn ends: the first Delaying creature that asked to come back takes its turn now (others wait for the
+        /// next turn to end). Its place in the order moves here for good, after the creature whose turn just ended.
+        /// </summary>
+        private bool ReturnFromDelay()
+        {
+            var back = _returning.FirstOrDefault(c => c.IsDelaying && c.CanFight);
+            _returning.RemoveAll(c => !c.IsDelaying || !c.CanFight);
+            if (back == null)
+            {
+                return false;
+            }
+
+            _returning.Remove(back);
+            var from = _order.IndexOf(back);
+            _order.RemoveAt(from);
+            if (from <= _turnIndex)
+            {
+                _turnIndex--;
+            }
+
+            var after = _turnIndex >= 0 && _turnIndex < _order.Count ? _order[_turnIndex] : null;
+            _turnIndex++;
+            _order.Insert(_turnIndex, back);
+            back.IsDelaying = false;
+            Log.Add(after != null ? $"{back.Name} stops delaying and acts after {after.Name}." : $"{back.Name} stops delaying and acts.");
+
+            // The delayed turn carries on: the actions it began with, its start-of-turn effects already done.
+            _actedThisTurn = false;
+            TurnStarted?.Invoke(back);
+            return true;
         }
 
         /// <summary>Re-checks whether one side is out (also called after every action).</summary>
@@ -477,6 +623,15 @@ namespace Crpg.Game.Combat
                     continue;
                 }
 
+                if (next.IsDelaying)
+                {
+                    // A whole round went by: the delayed turn is lost and this one starts as normal.
+                    next.IsDelaying = false;
+                    _returning.Remove(next);
+                    _delayedTurn.Remove(next);
+                    Log.Add($"{next.Name} waited a whole round; the delayed turn is lost.");
+                }
+
                 BeginTurn(next);
                 if (!IsActive)
                 {
@@ -496,6 +651,7 @@ namespace Crpg.Game.Combat
 
         private void BeginTurn(Combatant actor)
         {
+            _actedThisTurn = false;
             CombatEffects.Tick(Combatants, actor, atStart: true);
             actor.ShieldRaised = false;
             actor.UsedFlourish = false;

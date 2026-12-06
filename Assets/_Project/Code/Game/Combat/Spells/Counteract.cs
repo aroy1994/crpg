@@ -32,14 +32,22 @@ namespace Crpg.Game.Combat.Spells
         }
 
         /// <summary>Rolls the counteract check; returns whether it worked, with a line for the log.</summary>
-        public static bool Attempt(Encounter encounter, Combatant caster, int ownRank, int targetDc, int targetRank, string what, out string line)
+        public static bool Attempt(Encounter encounter, Combatant caster, int ownRank, int targetDc, int targetRank, string what, out string line) =>
+            Attempt(encounter, caster, ownRank, targetDc, targetRank, what, out line, out _);
+
+        /// <summary>As above, also giving the degree (for the "would have worked 2 ranks lower" suppression).</summary>
+        public static bool Attempt(Encounter encounter, Combatant caster, int ownRank, int targetDc, int targetRank, string what, out string line, out DegreeOfSuccess degree)
         {
             var attack = caster.Creature.GetStatistic(StandardStatistics.SpellAttack);
             var check = CombatEffects.Roll(encounter, caster, attack, targetDc, CombatEffects.SkillRoll);
+            degree = check.Degree;
             var worked = Succeeds(check.Degree, ownRank, targetRank);
             line = $"counteract {what} (rank {targetRank}): {CombatLog.DescribeCheck(check, "DC")} — " + (worked ? "ended" : "holds");
             return worked;
         }
+
+        /// <summary>How much lower the effect's rank needs to be for Clear Mind, Sound Body and Sure Footing to suppress it on a miss.</summary>
+        public const int SuppressRankMargin = 2;
 
         /// <summary>The DC and rank of what holds a condition on a creature: a tracked spell or effect, else the strongest foe's level.</summary>
         public static (int Dc, int Rank) SourceOf(Encounter encounter, Combatant target, CombatEffect holder)
@@ -71,7 +79,7 @@ namespace Crpg.Game.Combat.Spells
         /// Clear Mind, Sound Body, Sure Footing: tries to end the worst of the listed conditions on the target (the one
         /// with the highest value, then the first listed).
         /// </summary>
-        public static string Conditions(Encounter encounter, Combatant caster, int rank, Combatant target, IReadOnlyList<string> conditions)
+        public static string Conditions(Encounter encounter, Combatant caster, int rank, Combatant target, IReadOnlyList<string> conditions, string spellName = null)
         {
             var present = conditions.Where(c => target.Creature.Conditions.Has(c)).OrderByDescending(c => target.Creature.Conditions.ValueOf(c)).ToList();
             if (present.Count == 0)
@@ -83,9 +91,15 @@ namespace Crpg.Game.Combat.Spells
             var holder = target.Effects.FirstOrDefault(e => e.ConditionId == condition);
             var (dc, targetRank) = SourceOf(encounter, target, holder);
             var name = condition.Replace("condition.", string.Empty);
-            if (!Attempt(encounter, caster, rank, dc, targetRank, name, out var line))
+            if (!Attempt(encounter, caster, rank, dc, targetRank, name, out var line, out var degree))
             {
-                return line;
+                if (!Succeeds(degree, rank, targetRank - SuppressRankMargin))
+                {
+                    return line;
+                }
+
+                Suppress(encounter, caster, target, condition, spellName ?? "Counteract");
+                return line + $"; suppressed until {caster.Name}'s next turn";
             }
 
             foreach (var effect in target.Effects.Where(e => e.ConditionId == condition).ToList())
@@ -96,6 +110,66 @@ namespace Crpg.Game.Combat.Spells
             target.Creature.Conditions.Remove(condition);
 
             return line;
+        }
+
+        /// <summary>
+        /// A-3: a near miss suppresses the condition until the start of the caster's next turn. The effects holding it
+        /// are set aside (so their durations don't count down) and the condition's value is kept, and both come back
+        /// when the suppression ends.
+        /// </summary>
+        public static void Suppress(Encounter encounter, Combatant caster, Combatant target, string condition, string spellName)
+        {
+            var held = target.Effects.Where(e => e.ConditionId == condition).ToList();
+            var value = target.Creature.Conditions.ValueOf(condition);
+            foreach (var effect in held)
+            {
+                target.Effects.Remove(effect);
+            }
+
+            target.Creature.Conditions.Remove(condition);
+            var name = condition.Replace("condition.", string.Empty);
+            var suppression = new CombatEffect($"{spellName}: {name} suppressed", CombatEffectKind.Suppression, caster).UntilStartOfNextTurn(caster);
+            suppression.OnEnd = owner =>
+            {
+                foreach (var effect in held)
+                {
+                    encounter.AddEffect(owner, effect);
+                }
+
+                if (value > 0 && owner.Creature.Conditions.ValueOf(condition) < value)
+                {
+                    owner.Creature.Conditions.SetValue(condition, value);
+                }
+                else if (value == 0 && held.Count == 0)
+                {
+                    owner.Creature.Conditions.Add(condition);
+                }
+            };
+            encounter.AddEffect(target, suppression);
+        }
+
+        /// <summary>The conditions that hold a creature in place, which Unimpeded Stride frees it from.</summary>
+        private static readonly string[] Holds = { Rules.Conditions.ConditionCatalog.Immobilized, Rules.Conditions.ConditionCatalog.Grabbed, Rules.Conditions.ConditionCatalog.Restrained };
+
+        /// <summary>
+        /// A-3, Unimpeded Stride (Player Core): every magical effect of this rank or lower that has the creature
+        /// immobilized or grabbed ends (no check), then it gets a free Stride at its unpenalized Speed during which it
+        /// ignores difficult terrain. Holds that aren't magic (a creature's grab) stay.
+        /// </summary>
+        public static string FreeMovement(Encounter encounter, Combatant caster, int rank, Combatant target, string spellName)
+        {
+            var freed = new List<string>();
+            foreach (var effect in target.Effects.Where(e => e.ConditionId != null && Holds.Contains(e.ConditionId) && e.SpellId != null && e.SpellRank <= rank).ToList())
+            {
+                CombatEffects.Remove(target, effect);
+                freed.Add(effect.Name);
+            }
+
+            var speed = Math.Max(target.Creature.BaseSpeed, target.Creature.FlySpeed) + target.Creature.StatusSpeedBonus;
+            target.PendingStride = new Actions.FreeStride(spellName, speed);
+            var ignore = new CombatEffect(spellName, CombatEffectKind.TerrainIgnore, caster) { TerrainIgnore = new TerrainIgnoreData(), StillApplies = c => c.PendingStride?.Source == spellName };
+            encounter.AddEffect(target, ignore.UntilEndOfTurn(encounter, target, next: false));
+            return (freed.Count > 0 ? $"free of {string.Join(", ", freed.Distinct())}; " : string.Empty) + $"may Stride {speed} ft for free, ignoring difficult terrain";
         }
 
         /// <summary>

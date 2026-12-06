@@ -44,6 +44,12 @@ namespace Crpg.Rules.Conditions
         /// <summary>Stunned for a length of time rather than by a value: no actions until it ends (Player Core).</summary>
         public const string StunnedTimed = "condition.stunned-timed";
 
+        /// <summary>A-3: must spend every action getting away from the source; can't Delay or Ready.</summary>
+        public const string Fleeing = "condition.fleeing";
+
+        /// <summary>A-3: frozen in place; off-guard, and no actions but Recall Knowledge and purely mental ones.</summary>
+        public const string Paralyzed = "condition.paralyzed";
+
         private static Dictionary<string, ConditionDefinition> _definitions = new Dictionary<string, ConditionDefinition>();
 
         public static IEnumerable<ConditionDefinition> All => _definitions.Values;

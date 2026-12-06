@@ -5,5 +5,11 @@
   "name": "Wildwood Halfling",
   "description": "You grew up in thick woods along the rivers. You ignore difficult terrain made of plants and fungi.",
   "traits": [],
-  "ancestryId": "ancestry.halfling"
+  "ancestryId": "ancestry.halfling",
+  "ignoresDifficultTerrain": {
+    "tags": [
+      "plants",
+      "fungi"
+    ]
+  }
 }

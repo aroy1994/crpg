@@ -38,6 +38,9 @@ namespace Crpg.Game.Combat.Spells
         /// <summary>A heightened replacement for condition values and bonuses, or 0 to keep the data's own.</summary>
         public int BonusValue { get; private set; }
 
+        /// <summary>A-3: conditions the heightened spell can also counteract.</summary>
+        public List<string> ExtraConditions { get; } = new List<string>();
+
         /// <summary>Added to valued outcomes by repeating heightened steps.</summary>
         public int ValueIncrease { get; private set; }
 
@@ -115,6 +118,7 @@ namespace Crpg.Game.Combat.Spells
 
         private void Add(SpellHeightenEffectData step, int actions)
         {
+            ExtraConditions.AddRange(step.Conditions.Where(c => !ExtraConditions.Contains(c)));
             foreach (var extra in step.Damage)
             {
                 var dice = DiceExpression.Parse(extra.Dice);

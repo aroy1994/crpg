@@ -16,5 +16,11 @@
   "gridHeight": 2,
   "needsEngineSupport": true,
   "category": "worn",
-  "usage": "worn shoes"
+  "usage": "worn shoes",
+  "ignoresDifficultTerrain": {
+    "tags": [
+      "plants",
+      "fungi"
+    ]
+  }
 }

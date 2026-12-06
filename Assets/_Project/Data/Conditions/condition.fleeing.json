@@ -1,0 +1,9 @@
+{
+  "id": "condition.fleeing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "fleeing",
+  "description": "You're running from something that terrifies you or that you can't face. Every action you take has to go toward getting away from it, such as moving off or breaking out of a hold, and you can't Delay or Ready.",
+  "hasValue": false,
+  "mustFlee": true
+}
