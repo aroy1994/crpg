@@ -109,6 +109,7 @@
         ],
         "worn": [],
         "saintId": null,
+        "weaponGroup": null,
         "heritageSkill": null,
         "spells": [],
         "subclassVariant": null,
@@ -155,6 +156,8 @@
       "disabledReactions": [
         "reaction.test"
       ],
+      "heroPoints": 1,
+      "askHeroPoints": true,
       "looseUses": {
         "item.arrows": 6
       },
@@ -243,6 +246,7 @@
         ],
         "worn": [],
         "saintId": null,
+        "weaponGroup": null,
         "heritageSkill": null,
         "spells": [],
         "subclassVariant": null,
@@ -266,6 +270,8 @@
       "conditions": [],
       "elixirs": [],
       "disabledReactions": [],
+      "heroPoints": 1,
+      "askHeroPoints": true,
       "looseUses": {},
       "spells": {
         "expended": [],
@@ -373,6 +379,7 @@
         ],
         "worn": [],
         "saintId": null,
+        "weaponGroup": null,
         "heritageSkill": null,
         "spells": [
           "spell.shield",
@@ -428,6 +435,8 @@
       "conditions": [],
       "elixirs": [],
       "disabledReactions": [],
+      "heroPoints": 1,
+      "askHeroPoints": true,
       "looseUses": {},
       "spells": {
         "preparation": {
@@ -579,6 +588,7 @@
         ],
         "worn": [],
         "saintId": null,
+        "weaponGroup": null,
         "heritageSkill": null,
         "spells": [
           "spell.divine-lance",
@@ -619,6 +629,8 @@
       "conditions": [],
       "elixirs": [],
       "disabledReactions": [],
+      "heroPoints": 1,
+      "askHeroPoints": true,
       "looseUses": {},
       "spells": {
         "expended": [],
@@ -753,6 +765,8 @@
   "dialogue": {
     "variables": {
       "$asked_about_toll": true
-    }
+    },
+    "checks": {},
+    "log": []
   }
 }

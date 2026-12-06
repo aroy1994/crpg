@@ -49,11 +49,18 @@ namespace Crpg.Data
 
         public SaveSettingsData Saves { get; set; }
 
+        public HeroPointSettingsData HeroPoints { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
-            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) != 1)
+            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs exactly one section (standing or saves)";
+                yield return "a settings file needs exactly one section (standing, saves or heroPoints)";
+            }
+
+            if (HeroPoints != null && (HeroPoints.Max < 1 || HeroPoints.Starting < 0 || HeroPoints.Starting > HeroPoints.Max || HeroPoints.AfterRest < 0 || HeroPoints.AfterRest > HeroPoints.Max || HeroPoints.Milestone < 0))
+            {
+                yield return "heroPoints needs max of at least 1, and starting and afterRest between 0 and max";
             }
 
             if (Saves != null && (Saves.AutosaveSlots < 1 || Saves.AutosaveMinSeconds < 0))
@@ -66,6 +73,22 @@ namespace Crpg.Data
                 yield return problem;
             }
         }
+    }
+
+    /// <summary>Hero point numbers (task 4-9). Defaults are the Player Core rules and the PM's choices.</summary>
+    public sealed class HeroPointSettingsData
+    {
+        /// <summary>Most a character can hold (Player Core: 3).</summary>
+        public int Max { get; set; } = 3;
+
+        /// <summary>What each character starts a new game with (or joins the party with).</summary>
+        public int Starting { get; set; } = 1;
+
+        /// <summary>After a full rest, anyone below this goes up to it.</summary>
+        public int AfterRest { get; set; } = 1;
+
+        /// <summary>Given to every party member at a story milestone (the Yarn command and quest rewards).</summary>
+        public int Milestone { get; set; } = 1;
     }
 
     /// <summary>Save system numbers (system doc 4-4, SV-2 and SV-3).</summary>

@@ -145,6 +145,14 @@ namespace Crpg.Game.Party
                 }
             }
 
+            // Hero points: anyone below the rest minimum (1) goes up to it.
+            var heroPoints = HeroPoints.SettingsFrom(party.Registry);
+            foreach (var member in party.Members.Where(m => !m.Character.IsDead && m.HeroPoints.Current < heroPoints.AfterRest))
+            {
+                member.HeroPoints.TopUpTo(heroPoints.AfterRest);
+                lines.Add($"{member.Name} wakes with {member.HeroPoints.Current} hero point{(member.HeroPoints.Current == 1 ? string.Empty : "s")}.");
+            }
+
             lines.AddRange(ItemCasting.DailyPreparations(party.Members.Where(m => !m.Character.IsDead).Select(m => (m.Name, m.Spells))));
             clock.Advance(RestMinutes);
             party.RaiseRested();

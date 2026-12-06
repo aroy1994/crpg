@@ -152,6 +152,12 @@ namespace Crpg.Game.Saves
             member.RestoreProgress(state.Experience, state.PendingRespecLevels);
             member.DisabledReactions.Clear();
             member.DisabledReactions.UnionWith(state.DisabledReactions);
+            if (state.HeroPoints.HasValue)
+            {
+                member.HeroPoints.Current = state.HeroPoints.Value;
+            }
+
+            member.HeroPoints.Ask = state.AskHeroPoints ?? true;
             member.LooseUses.Clear();
             foreach (var pair in state.LooseUses.Where(p => registry.Contains(p.Key)))
             {

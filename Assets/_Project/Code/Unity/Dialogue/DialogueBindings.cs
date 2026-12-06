@@ -32,6 +32,7 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
+            Command(runner, "hero_point", (Action)(() => api().AwardHeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(api().Party.Registry).Milestone)));
 
             Function(runner, "standing", (Func<string, float>)(id => api().Standing(id)));
             Function(runner, "standing_word", (Func<string, string>)(id => api().StandingWord(id)));

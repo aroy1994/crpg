@@ -95,6 +95,7 @@ namespace Crpg.Game.Party
             }
 
             var member = new PartyMember(build, Registry);
+            member.HeroPoints.Current = HeroPoints.SettingsFrom(Registry).Starting;
             _members.Add(member);
             UpdateLoyalty();
             Changed?.Invoke();

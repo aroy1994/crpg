@@ -386,11 +386,25 @@ namespace Crpg.Rules.Creatures
             return Enumerable.Empty<Modifier>();
         }
 
+        /// <summary>
+        /// Asked whenever this creature's dying value would go up (including first falling to dying), with the value it
+        /// would reach. Returning true means it spent its hero points on Heroic Recovery: it loses dying entirely and
+        /// is stable at 0 HP, still unconscious, without gaining wounded (wounded it already had stays).
+        /// </summary>
+        public Func<Creature, int, bool> DyingWouldIncrease { get; set; }
+
         private void SetDying(int value)
         {
             if (value <= 0)
             {
                 LoseDying();
+                return;
+            }
+
+            if (value > Conditions.ValueOf(ConditionCatalog.Dying) && DyingWouldIncrease != null && DyingWouldIncrease(this, value))
+            {
+                Conditions.Remove(ConditionCatalog.Dying);
+                Conditions.Add(ConditionCatalog.Unconscious);
                 return;
             }
 
@@ -510,7 +524,7 @@ namespace Crpg.Rules.Creatures
                 .Concat(extraModifiers ?? Enumerable.Empty<Modifier>())
                 .Where(m => m.AppliesTo(tags.Append(id)));
 
-            return new StatisticValue(id, tags, ModifierBreakdown.Resolve(all));
+            return new StatisticValue(id, tags, ModifierBreakdown.Resolve(all)) { Owner = this };
         }
     }
 }

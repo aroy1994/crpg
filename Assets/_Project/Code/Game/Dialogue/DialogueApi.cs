@@ -181,6 +181,46 @@ namespace Crpg.Game.Dialogue
                 throw new ArgumentException($"{roller.Name} can't roll this check.", nameof(roller));
             }
 
+            return RollAndRecord(check, roller, heroPoint: false);
+        }
+
+        // ---- Hero points ----
+
+        /// <summary>
+        /// Who could spend a hero point to reroll this attempt: the member who rolled it, if it failed, it isn't already
+        /// a reroll, they have a point and their "Ask to use hero points" toggle is on. Null otherwise.
+        /// </summary>
+        public PartyMember HeroPointRerollFor(CheckAttempt attempt)
+        {
+            if (attempt == null || attempt.Succeeded || attempt.HeroPointReroll)
+            {
+                return null;
+            }
+
+            var member = Party.Members.FirstOrDefault(m => m.Build.Id == attempt.RolledBy);
+            return member != null && member.HeroPoints.CanOffer ? member : null;
+        }
+
+        /// <summary>Spends 1 hero point to reroll the last attempt at this check; the second result stands.</summary>
+        public CheckAttempt RerollWithHeroPoint(DialogueCheck check)
+        {
+            State.Checks.TryGetValue(check.LineId, out var attempt);
+            var member = HeroPointRerollFor(attempt) ?? throw new InvalidOperationException($"The check on {check.LineId} can't be rerolled with a hero point.");
+            member.HeroPoints.SpendOne();
+            return RollAndRecord(check, member, heroPoint: true);
+        }
+
+        /// <summary>The <c>&lt;&lt;hero_point&gt;&gt;</c> command: every party member gains hero points (a story milestone).</summary>
+        public void AwardHeroPoints(int amount)
+        {
+            foreach (var member in Party.Members)
+            {
+                member.HeroPoints.Gain(amount);
+            }
+        }
+
+        private CheckAttempt RollAndRecord(DialogueCheck check, PartyMember roller, bool heroPoint)
+        {
             var statistic = roller.Character.GetStatistic(check.Skill);
             var result = statistic.Roll(Dice, check.Dc);
             var attempt = new CheckAttempt
@@ -193,10 +233,11 @@ namespace Crpg.Game.Dialogue
                 NaturalRoll = result.NaturalRoll,
                 Total = result.Total,
                 Degree = result.Degree,
+                HeroPointReroll = heroPoint,
             };
             State.Checks[check.LineId] = attempt;
             LastCheck = attempt;
-            State.Log.Add($"{roller.Name}: {Describe(check, attempt)}");
+            State.Log.Add($"{roller.Name}: {Describe(check, attempt)}{(heroPoint ? " (hero point reroll)" : string.Empty)}");
             if (State.Log.Count > LogLength)
             {
                 State.Log.RemoveAt(0);

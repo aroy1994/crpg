@@ -40,7 +40,12 @@ namespace Crpg.Game.Party
                 }
             };
             Character.UpdateEncumbrance(Inventory.TotalBulk);
+            HeroPoints = new Crpg.Game.Party.HeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(registry).Max);
+            HeroPoints.Changed += () => Changed?.Invoke(this);
         }
+
+        /// <summary>Hero points (task 4-9), with the sheet's "Ask to use hero points" toggle.</summary>
+        public HeroPoints HeroPoints { get; }
 
         /// <summary>Source name of the loyalty modifier in breakdowns.</summary>
         public const string LoyaltySource = "Loyalty";
@@ -124,6 +129,7 @@ namespace Crpg.Game.Party
         public void JoinFight(Combatant combatant, PartyClock clock = null)
         {
             combatant.DisabledReactions = DisabledReactions;
+            combatant.HeroPoints = HeroPoints;
             combatant.Buffs = Buffs;
             combatant.Caster = Spells;
             Spells.InFight = true;

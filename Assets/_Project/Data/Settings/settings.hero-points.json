@@ -1,0 +1,13 @@
+{
+  "id": "settings.hero-points",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hero points",
+  "description": "How many hero points a character can hold, starts with, is topped up to after a full rest, and gains at story milestones (task 4-9).",
+  "heroPoints": {
+    "max": 3,
+    "starting": 1,
+    "afterRest": 1,
+    "milestone": 1
+  }
+}

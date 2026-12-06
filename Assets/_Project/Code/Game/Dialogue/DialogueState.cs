@@ -42,5 +42,8 @@ namespace Crpg.Game.Dialogue
         public DegreeOfSuccess Degree { get; set; }
 
         public bool Succeeded => Degree >= DegreeOfSuccess.Success;
+
+        /// <summary>This result is a hero point reroll (only one is allowed per check: it's a fortune effect).</summary>
+        public bool HeroPointReroll { get; set; }
     }
 }

@@ -133,6 +133,9 @@ namespace Crpg.Game.Combat
         /// <summary>Critically failed an Escape this turn: no more tries until the next turn.</summary>
         public bool EscapeFumbled { get; internal set; }
 
+        /// <summary>A player character's hero points (shared with its party member); null for creatures.</summary>
+        public Party.HeroPoints HeroPoints { get; set; }
+
         /// <summary>Has decided to run (enemy morale); escapes at the end of its turn.</summary>
         public bool IsFleeing { get; internal set; }
 

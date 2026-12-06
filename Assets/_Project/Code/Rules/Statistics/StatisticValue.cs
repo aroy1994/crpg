@@ -33,9 +33,15 @@ namespace Crpg.Rules.Statistics
         /// <summary>10 + modifier. For AC, class DC and spell DC this is the statistic's value.</summary>
         public int Dc => DcBase + Modifier;
 
+        /// <summary>The creature this statistic belongs to (null for ad-hoc statistics).</summary>
+        public Creatures.Creature Owner { get; internal set; }
+
+        /// <summary>Rolls the check. A roller that reviews checks (hero points) may swap in a reroll.</summary>
         public CheckResult Roll(IDiceRoller roller, int dc)
         {
-            return Check.Roll(roller, Breakdown.Entries.Select(e => e.Modifier), dc);
+            var modifiers = Breakdown.Entries.Select(e => e.Modifier).ToList();
+            var result = Check.Roll(roller, modifiers, dc);
+            return roller is ICheckReviewer reviewer ? reviewer.Review(this, result, () => Check.Roll(roller, modifiers, dc)) : result;
         }
     }
 }

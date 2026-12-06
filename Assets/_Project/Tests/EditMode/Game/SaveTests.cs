@@ -209,6 +209,24 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsTrue(loaded.Party.Flags.GetBool("flag.test-gate-opened"));
             Assert.AreEqual("item.staff-of-fire", loaded.Party.Members[2].Spells.PreparedStaff?.ItemId);
             Assert.AreEqual("Before the gate", loaded.Header.Name);
+            Assert.IsTrue(loaded.Party.Members.All(m => m.HeroPoints.Current == 1 && m.HeroPoints.Ask), "v1 saves have no hero points: everyone keeps the starting 1, asking on");
+        }
+
+        [Test]
+        public void HeroPoints_AndTheAskToggle_SurviveSaveAndLoad()
+        {
+            var party = new PartyState(Registry);
+            party.Add(Registry.Get<BuildData>("build.hero").Clone());
+            party.Add(Registry.Get<BuildData>("build.tobs").Clone());
+            party.Members[0].HeroPoints.Current = 3;
+            party.Members[1].HeroPoints.Current = 0;
+            party.Members[1].HeroPoints.Ask = false;
+
+            var (_, loaded, _) = RoundTrip(party, new LootPile());
+            Assert.AreEqual(3, loaded.Party.Members[0].HeroPoints.Current);
+            Assert.IsTrue(loaded.Party.Members[0].HeroPoints.Ask);
+            Assert.AreEqual(0, loaded.Party.Members[1].HeroPoints.Current);
+            Assert.IsFalse(loaded.Party.Members[1].HeroPoints.Ask);
         }
 
         /// <summary>Writes the v1 fixture. Run by hand only, once, when the format is first released; never again.</summary>

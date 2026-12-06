@@ -105,6 +105,8 @@ namespace Crpg.Game.Saves
                 Conditions = c.Conditions.Active.Where(i => i.PersistentDamage == null).Select(i => new ConditionState { Id = i.Id, Value = i.Value }).ToList(),
                 Elixirs = member.Buffs.Active.Select(b => new ElixirState { Item = b.Item.Id, EndsAtSecond = b.EndsAtSecond }).ToList(),
                 DisabledReactions = member.DisabledReactions.OrderBy(r => r, StringComparer.Ordinal).ToList(),
+                HeroPoints = member.HeroPoints.Current,
+                AskHeroPoints = member.HeroPoints.Ask,
                 LooseUses = new Dictionary<string, int>(member.LooseUses),
                 Spells = member.Spells.Capture(),
                 PreparedStaff = staff,

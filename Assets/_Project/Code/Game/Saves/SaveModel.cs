@@ -157,6 +157,12 @@ namespace Crpg.Game.Saves
 
         public List<string> DisabledReactions { get; set; } = new List<string>();
 
+        /// <summary>Hero points (4-9). Missing in older saves: the member keeps the starting amount.</summary>
+        public int? HeroPoints { get; set; }
+
+        /// <summary>The "Ask to use hero points" toggle (4-9); missing means on.</summary>
+        public bool? AskHeroPoints { get; set; }
+
         /// <summary>Loose ammunition left from opened bundles, by item ID.</summary>
         public Dictionary<string, int> LooseUses { get; set; } = new Dictionary<string, int>();
 

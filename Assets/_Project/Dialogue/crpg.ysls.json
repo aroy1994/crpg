@@ -81,6 +81,13 @@
       "language": "csharp",
       "documentation": "Autosave now (before a big choice).",
       "parameters": []
+    },
+    {
+      "yarnName": "hero_point",
+      "definitionName": "hero_point",
+      "language": "csharp",
+      "documentation": "A story milestone: every party member gains a hero point (up to the maximum).",
+      "parameters": []
     }
   ],
   "functions": [
