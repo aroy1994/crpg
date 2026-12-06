@@ -125,6 +125,13 @@ Each entry lists what the task covers, what it depends on, and what must be deci
   - Trapped miners, Tobs's hiding place and the evidence room are labels only (M8 content).
   - ~~Follow-ups listed in `docs/overnight-1-summary.md` "Questions for the owner" (fatigued condition, darkness off-guard, Avoid Notice detection, afflictions, Shove's follow-up Stride, sizes in combat, Fighter weapon-group pick at level 5).~~ Done in B-3.
 
+- **From Batch 2 review (2026-12-06):**
+  - The dream vignette shows stepped rounded-rectangle bands; use one smooth radial gradient (a shader or a single soft texture).
+  - Combat HUD: enemy names are cut to "Hollow Ban…" on the turn-order tiles (show a short name or number them "Cutthroat 1"); the "More" row sits off-center with an empty left half.
+  - The greybox builder should keep scene GUIDs when it rebuilds a scene.
+  - B-2: set a real company name in Player Settings (owner to choose).
+  - B-8: create `Assets/Resources/Audio/GameMixer.mixer` with the five exposed volume parameters (a 2-minute editor step).
+
 ## Not yet scheduled
 - Level bands for later DLC, and which classes and ancestries unlock in which release.
 - Companion banter writing.
