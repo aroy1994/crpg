@@ -12,7 +12,7 @@ namespace Crpg.Game.Characters
     /// attribute boosts, new class features. The player fills them in; <see cref="Apply"/> records them in the build.
     /// Works for any level 2–20.
     /// </summary>
-    public sealed class LevelUpPlan
+    public sealed partial class LevelUpPlan
     {
         private readonly ContentRegistry _registry;
         private readonly BuildData _build;
@@ -180,6 +180,11 @@ namespace Crpg.Game.Characters
                 }
             }
 
+            foreach (var problem in ChoiceProblems())
+            {
+                yield return problem;
+            }
+
         }
 
         public bool IsValid => !Problems().Any();
@@ -234,14 +239,22 @@ namespace Crpg.Game.Characters
                 build.LevelUps.Add(new BuildLevelUpData { Level = build.LevelUps.Count + 2 });
             }
 
-            build.LevelUps.Add(new BuildLevelUpData
+            var levelUp = new BuildLevelUpData
             {
                 Level = NewLevel,
                 Feats = includeFeats ? Feats.Where(f => f != null).ToList() : new List<string>(),
                 FeatChoices = includeFeats ? FeatPicks.ToChoices(Feats) : new List<BuildFeatChoiceData>(),
                 SkillIncreases = SkillIncreases.ToList(),
                 AttributeBoosts = AttributeBoosts.ToList(),
-            });
+            };
+            build.LevelUps.Add(levelUp);
+
+            // Feature picks can add feats (Combat Flexibility), so they stay out of the feat-free preview used for feat options.
+            if (includeFeats)
+            {
+                ApplyChoices(build, levelUp);
+            }
+
             return build;
         }
 

@@ -4,5 +4,6 @@
   "pack": "base",
   "name": "Fighter Weapon Mastery",
   "description": "Pick a weapon group. You become a master with the simple and martial weapons (and unarmed attacks, if the group includes them) of that group, and an expert with its advanced weapons. Critical hits with any weapon or unarmed attack you're a master with also apply their critical specialization effect.",
-  "classId": "class.fighter"
+  "classId": "class.fighter",
+  "choice": { "kind": "weapon-group" }
 }

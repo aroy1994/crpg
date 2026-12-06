@@ -264,8 +264,21 @@ namespace Crpg.Data
 
         public string Trigger { get; set; }
 
+        /// <summary>A pick the player makes when gaining the feature (a weapon group, a class feat); null for none.</summary>
+        public FeatureChoiceData Choice { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
+            if (Choice != null && Choice.Kind != FeatureChoiceData.WeaponGroup && Choice.Kind != FeatureChoiceData.ClassFeat)
+            {
+                yield return $"choice.kind \"{Choice.Kind}\" must be {FeatureChoiceData.WeaponGroup} or {FeatureChoiceData.ClassFeat}";
+            }
+
+            if (Choice?.Kind == FeatureChoiceData.ClassFeat && Choice.MaxFeatLevel < 1)
+            {
+                yield return "choice.maxFeatLevel must be 1 or more for a class-feat choice";
+            }
+
             if (Actions != null && !Known.ActionCosts.Contains(Actions))
             {
                 yield return $"actions \"{Actions}\" must be 1, 2, 3, free or reaction";
@@ -286,5 +299,21 @@ namespace Crpg.Data
 
             yield return new ContentReference("classId", ClassId, typeof(ClassData));
         }
+    }
+
+    /// <summary>
+    /// What a class feature asks the player to pick when it's gained: a weapon group (Fighter Weapon Mastery) or a class
+    /// feat up to a level (Combat Flexibility). Recorded in the build's level-up entry under the feature's ID.
+    /// </summary>
+    public sealed class FeatureChoiceData
+    {
+        public const string WeaponGroup = "weapon-group";
+        public const string ClassFeat = "class-feat";
+
+        [JsonProperty(Required = Required.Always)]
+        public string Kind { get; set; }
+
+        /// <summary>Class feats only: the highest feat level allowed.</summary>
+        public int MaxFeatLevel { get; set; }
     }
 }

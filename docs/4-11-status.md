@@ -199,7 +199,7 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Brutish Shove (`feat.brutish-shove`, class 2, fighter)
 - Sleek Reposition (`feat.sleek-reposition`, class 2, fighter)
 
-**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (and sizes aren't modelled, which Titan Wrestler needs).** (3)
+**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (sizes exist since B-3; Titan Wrestler's larger limit isn't applied yet).** (3)
 
 - Combat Grab (`feat.combat-grab`, class 2, fighter)
 - Titan Wrestler (`feat.titan-wrestler`, skill 1)
@@ -217,7 +217,7 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Quick Draw (`feat.quick-draw`, class 2, rogue)
 - Rebounding Toss (`feat.rebounding-toss`, class 2, fighter)
 
-**Needs afflictions (poisons and diseases).** (3)
+**Afflictions (poisons and diseases) exist since B-3; these feats' own effects aren't built yet.** (3)
 
 - Fast Recovery (`feat.fast-recovery`, general 1)
 - Robust Recovery (`feat.robust-recovery`, skill 2)

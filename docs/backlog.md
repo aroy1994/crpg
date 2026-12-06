@@ -123,7 +123,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
   - No full Windows player build has been made and run yet, so Addressables loading in a build is untested. Do one build-and-run check.
   - The Brood Horror (level 5) is built but unused; keep for later or a side encounter.
   - Trapped miners, Tobs's hiding place and the evidence room are labels only (M8 content).
-  - Follow-ups listed in `docs/overnight-1-summary.md` "Questions for the owner" (fatigued condition, darkness off-guard, Avoid Notice detection, afflictions, Shove's follow-up Stride, sizes in combat, Fighter weapon-group pick at level 5).
+  - ~~Follow-ups listed in `docs/overnight-1-summary.md` "Questions for the owner" (fatigued condition, darkness off-guard, Avoid Notice detection, afflictions, Shove's follow-up Stride, sizes in combat, Fighter weapon-group pick at level 5).~~ Done in B-3.
 
 ## Not yet scheduled
 - Level bands for later DLC, and which classes and ancestries unlock in which release.

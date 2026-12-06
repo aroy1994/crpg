@@ -133,7 +133,7 @@ namespace Crpg.Data
 
             var saint = build.SaintId != null ? registry.Get<SaintData>(build.SaintId) : null;
             character.FavoredWeaponId = saint?.FavoredWeapon;
-            character.ChosenWeaponGroup = build.WeaponGroup;
+            character.ChosenWeaponGroup = FeatureChoicesOfKind(build, registry, FeatureChoiceData.WeaponGroup).LastOrDefault() ?? build.WeaponGroup;
             foreach (var skill in StartingSkills(build, classData, background, subclasses, saint))
             {
                 character.Proficiencies.RaiseTo(skill, ProficiencyRank.Trained);
@@ -196,6 +196,9 @@ namespace Crpg.Data
                 AddTaken(instances, levelUp.Feats, levelUp.FeatChoices, registry);
             }
 
+            // Feats picked through a class feature (Combat Flexibility, Improved Flexibility).
+            AddTaken(instances, FeatureChoicesOfKind(build, registry, FeatureChoiceData.ClassFeat), new List<BuildFeatChoiceData>(), registry);
+
             AddTaken(instances, granted.Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()), leftover, registry);
             var feats = instances.Select(i => i.Id).Distinct().ToList();
 
@@ -250,6 +253,17 @@ namespace Crpg.Data
         /// grants a feat (General Training) adds the granted feat right after itself.
         /// </summary>
         /// <summary>Adds each feat with its pick; returns the picks no feat used.</summary>
+        /// <summary>The values picked for class features of one choice kind, in level order, up to the build's level.</summary>
+        private static IEnumerable<string> FeatureChoicesOfKind(BuildData build, ContentRegistry registry, string kind)
+        {
+            return build.LevelUps
+                .Where(l => l.Level <= build.Level)
+                .SelectMany(l => l.FeatureChoices)
+                .Where(c => registry.TryGet<ClassFeatureData>(c.Feat, out var feature) && feature.Choice?.Kind == kind)
+                .SelectMany(c => c.Values)
+                .ToList();
+        }
+
         private static List<BuildFeatChoiceData> AddTaken(List<(string Id, List<string> Values)> instances, IEnumerable<string> featIds, List<BuildFeatChoiceData> choices, ContentRegistry registry)
         {
             var unused = choices.ToList();

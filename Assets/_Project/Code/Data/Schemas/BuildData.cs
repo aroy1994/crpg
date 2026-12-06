@@ -166,6 +166,11 @@ namespace Crpg.Data
                 yield return new ContentReference("feats", id, typeof(FeatData));
             }
 
+            foreach (var choice in LevelUps.SelectMany(l => l.FeatureChoices))
+            {
+                yield return new ContentReference("levelUps.featureChoices", choice.Feat, typeof(ClassFeatureData));
+            }
+
             foreach (var choice in FeatChoices.Concat(LevelUps.SelectMany(l => l.FeatChoices)))
             {
                 yield return new ContentReference("featChoices", choice.Feat, typeof(FeatData));
@@ -240,6 +245,9 @@ namespace Crpg.Data
 
         /// <summary>Spells learned at this level: repertoire additions (sorcerer) or spellbook additions (wizard).</summary>
         public List<string> Spells { get; set; } = new List<string>();
+
+        /// <summary>Picks for class features gained at this level that ask for one (Feat holds the feature's ID).</summary>
+        public List<BuildFeatChoiceData> FeatureChoices { get; set; } = new List<BuildFeatChoiceData>();
     }
 
     /// <summary>

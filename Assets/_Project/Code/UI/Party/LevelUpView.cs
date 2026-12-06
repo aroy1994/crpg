@@ -160,10 +160,51 @@ namespace Crpg.UI.Party
                 }
             }
 
-            if (_member.Character.SpellcastingAttribute != null)
+            foreach (var feature in Plan.ChoiceFeatures)
             {
-                _choices.Add(UiKit.Section("Spells"));
-                _choices.Add(UiKit.Label("New spells are listed here once the spell data exists (task 4-3e).", "muted"));
+                var id = feature.Id;
+                _choices.Add(UiKit.Section(feature.Name));
+                _choices.Add(UiKit.Label(feature.Description, "muted"));
+                var options = Plan.FeatureChoiceOptions(feature);
+                if (options.Count == 0)
+                {
+                    _choices.Add(UiKit.Label("Nothing to pick from yet.", "muted"));
+                }
+
+                var grid = UiKit.Box("choice-grid");
+                foreach (var option in options)
+                {
+                    var value = option;
+                    var label = _registry.TryGet<FeatData>(value, out var feat) ? $"{feat.Name} ({feat.Level})" : Names.Title(value);
+                    var button = UiKit.Button(label, () => Change(() => Plan.FeatureChoices[id] = value), "choice");
+                    button.EnableInClassList("choice--selected", Plan.FeatureChoices.TryGetValue(id, out var picked) && picked == value);
+                    grid.Add(button);
+                }
+
+                _choices.Add(grid);
+            }
+
+            foreach (var group in Plan.SpellGroups)
+            {
+                var picks = Plan.PicksFor(group.Key);
+                _choices.Add(UiKit.Section($"{group.Label} ({picks.Count}/{group.Count})"));
+                if (group.Options.Count == 0)
+                {
+                    _choices.Add(UiKit.Label("No spells of this rank in the game yet.", "muted"));
+                }
+
+                foreach (var spell in group.Options)
+                {
+                    var s = spell;
+                    var facts = s.IsCantrip ? "cantrip" : $"rank {s.Rank}";
+                    _choices.Add(UiKit.Option(s.Name, facts, $"<b>{s.Name}</b>\n{s.Description}", picks.Contains(s.Id), () => Change(() =>
+                    {
+                        if (!picks.Remove(s.Id) && picks.Count < group.Count)
+                        {
+                            picks.Add(s.Id);
+                        }
+                    }), _screens.Tip));
+                }
             }
 
             _choices.schedule.Execute(() => _choices.scrollOffset = scroll);

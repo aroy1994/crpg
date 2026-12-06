@@ -22,7 +22,7 @@
     "tradition": "arcane",
     "attribute": "intelligence",
     "spellbook": true,
-    "spellbookStart": { "cantrips": 10, "spells": 5, "curriculumSpells": 2 },
+    "spellbookStart": { "cantrips": 10, "spells": 5, "curriculumSpells": 2, "spellsPerLevel": 2, "curriculumSpellsPerNewRank": 1 },
     "extraSlots": [
       { "level": 1, "count": 1, "rank": "each", "name": "curriculum", "only": "curriculum" },
       { "level": 1, "count": 1, "rank": "cantrip", "name": "curriculum", "only": "curriculum" }

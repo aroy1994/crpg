@@ -31,7 +31,87 @@ namespace Crpg.Tests.EditMode.Game
                 plan.SetFeat(i, plan.FeatOptions(i).First(f => f.Choice == null).Id);
             }
 
+            foreach (var feature in plan.ChoiceFeatures)
+            {
+                plan.FeatureChoices[feature.Id] = plan.FeatureChoiceOptions(feature).First();
+            }
+
+            // New spells first; signature options include the spells just learned, so read the groups again after.
+            var taken = new System.Collections.Generic.List<string>();
+            foreach (var group in plan.SpellGroups.Where(g => !g.Signature))
+            {
+                var picks = plan.PicksFor(group.Key);
+                picks.AddRange(group.Options.Select(s => s.Id).Where(id => !taken.Contains(id)).Take(group.Count));
+                taken.AddRange(picks);
+            }
+
+            foreach (var group in plan.SpellGroups.Where(g => g.Signature))
+            {
+                plan.PicksFor(group.Key).AddRange(group.Options.Select(s => s.Id).Take(group.Count));
+            }
+
             return plan;
+        }
+
+        [Test]
+        public void FighterWeaponMastery_PicksTheGroup_AtLevel5()
+        {
+            var build = Build("build.quickstart-fighter");
+            build.WeaponGroup = null;
+            while (build.Level < 4)
+            {
+                build = AutoFill(new LevelUpPlan(build, Registry)).Apply();
+            }
+
+            var plan = AutoFill(new LevelUpPlan(build, Registry));
+            var mastery = plan.ChoiceFeatures.Single();
+            Assert.AreEqual("feature.fighter.fighter-weapon-mastery", mastery.Id);
+            CollectionAssert.Contains(plan.FeatureChoiceOptions(mastery), "sword");
+            plan.FeatureChoices[mastery.Id] = "sword";
+            var built = CharacterFactory.Create(plan.Apply(), Registry);
+            Assert.AreEqual("sword", built.Character.ChosenWeaponGroup);
+        }
+
+        [Test]
+        public void CombatFlexibility_AddsAFighterFeatUpToLevel8_AtLevel9()
+        {
+            var build = Build("build.quickstart-fighter");
+            while (build.Level < 8)
+            {
+                build = AutoFill(new LevelUpPlan(build, Registry)).Apply();
+            }
+
+            var plan = AutoFill(new LevelUpPlan(build, Registry));
+            var flexibility = plan.ChoiceFeatures.Single(f => f.Id == "feature.fighter.combat-flexibility");
+            var options = plan.FeatureChoiceOptions(flexibility);
+            Assert.IsTrue(options.All(id => Registry.Get<FeatData>(id).Level <= 8));
+            var built = CharacterFactory.Create(plan.Apply(), Registry);
+            CollectionAssert.Contains(built.Feats, plan.FeatureChoices[flexibility.Id]);
+        }
+
+        [TestCase("build.quickstart-sorcerer")]
+        [TestCase("build.vance")]
+        public void Casters_LevelOneToTwenty_PickingSpellsEachLevel(string id)
+        {
+            var build = Build(id);
+            var learned = build.Spells.Count;
+            while (build.Level < 20)
+            {
+                var plan = AutoFill(new LevelUpPlan(build, Registry));
+                CollectionAssert.IsEmpty(plan.Problems().ToList(), $"level {plan.NewLevel}");
+                build = plan.Apply();
+            }
+
+            Assert.Greater(build.Spells.Count + build.LevelUps.Sum(l => l.Spells.Count), learned, "spells were learned while levelling");
+            Assert.IsNotNull(CharacterFactory.Create(build, Registry));
+        }
+
+        [Test]
+        public void Wizard_AddsTwoSpellbookSpells_EachLevel()
+        {
+            var plan = new LevelUpPlan(Build("build.vance"), Registry);
+            var book = plan.SpellGroups.Single(g => g.Key == "spellbook");
+            Assert.AreEqual(Math.Min(2, book.Options.Count), book.Count);
         }
 
         [TestCase("build.quickstart-fighter", 23)] // dwarf 10 + fighter 10 + Con 3

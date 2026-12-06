@@ -19,8 +19,9 @@ How the engine places things: a creature is inside an area when its centre is (t
 - **Sleep:** the rank 4 heightened version isn't modelled.
 - **Fear:** fleeing on a critical failure isn't modelled.
 - **Spout:** off-guard on a critical failure ends at the start of the caster's next turn, not the end.
-- **Spider Sting:** the poison stages after the first aren't modelled.
+- **Spider Sting:** since B-3 the spider venom affliction runs with all its stages (using the caster's spell DC).
 - **Divine font:** a cleric whose saint grants "either" font can prepare both heal and harm.
+- **Level-up spells (B-3):** sorcerers pick new repertoire spells and a signature spell per new rank; wizards add two spellbook spells each level and a curriculum spell per new rank. Spells are learned at their own rank (learning a higher-rank copy to heighten it isn't offered).
 - **Wizard:** curriculum cantrips don't need to be in the spellbook. Drain Bonded Item isn't an action yet. Learning spells from scrolls comes later.
 - **Sorcerer:** blood magic effects aren't in yet.
 - **Staves:** they only need to be carried, not held. A spontaneous caster can't spend 1 charge plus a slot. The Staff of Healing's +1 bonus to heal isn't in.
@@ -103,7 +104,6 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Scramble Body (`spell.scramble-body`), focus: slowed 1 should last only while sickened; modelled as lasting
 - Soothe (`spell.soothe`), rank 1: +2 status bonus applies to all Will saves, not only against mental effects
 - Soothing Words (`spell.soothing-words`), focus: the extra +1 against emotion effects and the counteract option are left out
-- Spider Sting (`spell.spider-sting`), rank 1: 1d4 piercing applies on every result; the spider venom stages (extra 1d4 poison damage, poison lasting up to 4 rounds, enfeebled renewed each round) are reduced to enfeebled 1 on failure and enfeebled 2 on critical failure for 1 round
 - Tailwind (`spell.tailwind`), rank 1: heightened 2nd (duration 8 hours) not modelled, heighten has no duration field
 - Thunderstrike (`spell.thunderstrike`), rank 1: -1 circumstance save penalty and clumsy 1 for 1 round against metal targets left out (engine can't tell metal creatures or armor)
 - Touch of Obedience (`spell.touch-of-obedience`), focus: 1 hour temporary immunity after the save is left out; damage-less spell with no area

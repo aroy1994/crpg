@@ -4,5 +4,6 @@
   "pack": "base",
   "name": "Combat Flexibility",
   "description": "Each day when you prepare, pick one fighter feat of 8th level or lower that you don't have. You have that feat until your next preparation.",
-  "classId": "class.fighter"
+  "classId": "class.fighter",
+  "choice": { "kind": "class-feat", "maxFeatLevel": 8 }
 }

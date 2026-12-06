@@ -166,6 +166,21 @@ namespace Crpg.Data
             return rank >= 1 && rank <= row.Ranks.Count ? row.Ranks[rank - 1] : 0;
         }
 
+        /// <summary>The highest spell rank with slots at this level (0 if only cantrips).</summary>
+        public int HighestRankAt(int level) => Slots.Single(r => r.Level == level).Ranks.Count;
+
+        /// <summary>Spontaneous casters: spells known at a rank (0 = cantrips) at this level.</summary>
+        public int RepertoireAt(int level, int rank)
+        {
+            var row = Repertoire.FirstOrDefault(r => r.Level == level);
+            if (row == null)
+            {
+                return 0;
+            }
+
+            return rank == 0 ? row.Cantrips : rank <= row.Ranks.Count ? row.Ranks[rank - 1] : 0;
+        }
+
         internal IEnumerable<string> Check()
         {
             if (Tradition != null && !Known.Traditions.Contains(Tradition))
@@ -244,6 +259,12 @@ namespace Crpg.Data
         public int Spells { get; set; }
 
         public int CurriculumSpells { get; set; }
+
+        /// <summary>Spells added to the spellbook at each new level, of any rank the caster has slots for.</summary>
+        public int SpellsPerLevel { get; set; }
+
+        /// <summary>Curriculum spells added when slots of a new rank arrive.</summary>
+        public int CurriculumSpellsPerNewRank { get; set; }
     }
 
     public sealed class ExtraSlotData
