@@ -1,0 +1,246 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Party;
+using Crpg.Game.Story;
+using Crpg.Rules.Checks;
+using Crpg.Rules.Dice;
+
+namespace Crpg.Game.Dialogue
+{
+    /// <summary>Where a dialogue check option stands.</summary>
+    public enum CheckStatus
+    {
+        /// <summary>Not tried yet.</summary>
+        Open,
+
+        /// <summary>Tried: final for the rest of the game (shown greyed with its result).</summary>
+        Used,
+
+        /// <summary>Failed before, tagged #retry_on_improve, and someone who can roll it is now better at the skill.</summary>
+        Reopened,
+    }
+
+    /// <summary>
+    /// Everything dialogue scripts can ask or do, as plain methods: standing, flags, party, skill checks and the
+    /// autosave hook. The Yarn commands and functions are thin wrappers over this, so it's all testable without Yarn.
+    /// </summary>
+    public sealed class DialogueApi
+    {
+        public const string CritSuccess = "crit_success";
+        public const string Success = "success";
+        public const string Failure = "failure";
+        public const string CritFailure = "crit_failure";
+
+        private const int LogLength = 50;
+
+        public DialogueApi(PartyState party, IDiceRoller dice = null)
+        {
+            Party = party ?? throw new ArgumentNullException(nameof(party));
+            Dice = dice ?? new RandomDiceRoller();
+        }
+
+        public PartyState Party { get; }
+
+        public IDiceRoller Dice { get; set; }
+
+        public DialogueState State => Party.Dialogue;
+
+        /// <summary>The <c>&lt;&lt;autosave&gt;&gt;</c> command; the Unity side points it at the save system.</summary>
+        public Action<string> Autosave { get; set; } = _ => { };
+
+        /// <summary>The check rolled most recently in this conversation (what check_result() reads).</summary>
+        public CheckAttempt LastCheck { get; private set; }
+
+        // ---- Standing ----
+
+        public int Standing(string id) => Party.Standing.Get(id);
+
+        public string StandingWord(string id) => Party.Standing.GetWord(id);
+
+        public string MoralityLabel() => Party.Standing.GetMoralityLabel();
+
+        public int MarkStage() => Party.Standing.GetMarkStage();
+
+        public void ChangeStanding(string id, int amount) => Party.Standing.Change(id, amount, "dialogue");
+
+        public void Meet(string id) => Party.Standing.Meet(id);
+
+        public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");
+
+        // ---- Flags ----
+
+        public bool Flag(string id) => Party.Flags.GetBool(id);
+
+        public int FlagInt(string id) => Party.Flags.GetInt(id);
+
+        /// <summary>Sets a bool flag from "true"/"false" or an int flag from a number, by the flag's declared type.</summary>
+        public void SetFlag(string id, string value)
+        {
+            if (!Party.Flags.IsDeclared(id))
+            {
+                throw new ArgumentException($"\"{id}\" isn't a declared flag.", nameof(id));
+            }
+
+            if (bool.TryParse(value, out var b))
+            {
+                Party.Flags.Set(id, b);
+            }
+            else if (int.TryParse(value, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var i))
+            {
+                Party.Flags.Set(id, i);
+            }
+            else if (float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) && f == Math.Floor(f))
+            {
+                Party.Flags.Set(id, (int)f);
+            }
+            else
+            {
+                throw new ArgumentException($"\"{value}\" isn't true, false or a whole number.", nameof(value));
+            }
+        }
+
+        public void IncrementFlag(string id) => Party.Flags.Increment(id);
+
+        // ---- Party ----
+
+        public PartyMember Companion(string companionId) => Party.Members.FirstOrDefault(m => m.Build.CompanionId == companionId);
+
+        public bool InParty(string companionId)
+        {
+            Party.Standing.KindOf(companionId);
+            return Companion(companionId) != null;
+        }
+
+        public string ApprovalWord(string companionId) => Party.Standing.GetWord(companionId);
+
+        /// <summary>True when the companion's approval word is <paramref name="word"/> or better (Neutral, Friendly, Loyal...).</summary>
+        public bool ApprovalAtLeast(string companionId, string word)
+        {
+            var words = Party.Standing.Settings.Words;
+            var band = words.FindIndex(w => string.Equals(w.Approval, word, StringComparison.OrdinalIgnoreCase));
+            if (band < 0)
+            {
+                throw new ArgumentException($"\"{word}\" isn't an approval word.", nameof(word));
+            }
+
+            return Party.Standing.Get(companionId) >= words[band].Min;
+        }
+
+        // ---- Checks (D-1, D-2) ----
+
+        /// <summary>Party members who may roll this check (the main character, a named companion, or anyone when the player chooses).</summary>
+        public IReadOnlyList<PartyMember> Rollers(DialogueCheck check)
+        {
+            switch (check.Roller)
+            {
+                case CheckRoller.Choose:
+                    return Party.Members.Where(m => !m.Character.IsDead).ToList();
+                case CheckRoller.Companion:
+                    var companion = Companion(check.CompanionId);
+                    return companion == null ? new List<PartyMember>() : new List<PartyMember> { companion };
+                default:
+                    return Party.MainCharacter == null ? new List<PartyMember>() : new List<PartyMember> { Party.MainCharacter };
+            }
+        }
+
+        public int ModifierOf(PartyMember member, string skill) => member.Character.GetStatistic(skill).Modifier;
+
+        public CheckAttempt AttemptOf(DialogueCheck check) => State.Checks.TryGetValue(check.LineId, out var attempt) ? attempt : null;
+
+        public CheckStatus StatusOf(DialogueCheck check)
+        {
+            var attempt = AttemptOf(check);
+            if (attempt == null)
+            {
+                return Rollers(check).Count > 0 ? CheckStatus.Open : CheckStatus.Used;
+            }
+
+            if (!attempt.Succeeded && check.RetryOnImprove && Rollers(check).Any(m => ModifierOf(m, check.Skill) > attempt.Modifier))
+            {
+                return CheckStatus.Reopened;
+            }
+
+            return CheckStatus.Used;
+        }
+
+        public bool CanTry(DialogueCheck check) => StatusOf(check) != CheckStatus.Used;
+
+        /// <summary>Rolls the check with the member's real modifier (the rules engine decides the degree) and remembers it.</summary>
+        public CheckAttempt Roll(DialogueCheck check, PartyMember roller = null)
+        {
+            if (!CanTry(check))
+            {
+                throw new InvalidOperationException($"The check on {check.LineId} has been tried and can't be tried again.");
+            }
+
+            var candidates = Rollers(check);
+            roller = roller ?? candidates.OrderByDescending(m => ModifierOf(m, check.Skill)).First();
+            if (!candidates.Contains(roller))
+            {
+                throw new ArgumentException($"{roller.Name} can't roll this check.", nameof(roller));
+            }
+
+            var statistic = roller.Character.GetStatistic(check.Skill);
+            var result = statistic.Roll(Dice, check.Dc);
+            var attempt = new CheckAttempt
+            {
+                LineId = check.LineId,
+                Skill = check.Skill,
+                Dc = check.Dc,
+                RolledBy = roller.Build.Id,
+                Modifier = statistic.Modifier,
+                NaturalRoll = result.NaturalRoll,
+                Total = result.Total,
+                Degree = result.Degree,
+            };
+            State.Checks[check.LineId] = attempt;
+            LastCheck = attempt;
+            State.Log.Add($"{roller.Name}: {Describe(check, attempt)}");
+            if (State.Log.Count > LogLength)
+            {
+                State.Log.RemoveAt(0);
+            }
+
+            return attempt;
+        }
+
+        /// <summary>"Diplomacy 12 + 7 = 19 vs DC 15: success".</summary>
+        public static string Describe(DialogueCheck check, CheckAttempt attempt)
+        {
+            return $"{check.SkillName} {attempt.NaturalRoll} {(attempt.Modifier < 0 ? "-" : "+")} {Math.Abs(attempt.Modifier)} = {attempt.Total} vs DC {attempt.Dc}: {Words(attempt.Degree)}";
+        }
+
+        public static string Words(DegreeOfSuccess degree)
+        {
+            switch (degree)
+            {
+                case DegreeOfSuccess.CriticalSuccess: return "critical success";
+                case DegreeOfSuccess.Success: return "success";
+                case DegreeOfSuccess.Failure: return "failure";
+                default: return "critical failure";
+            }
+        }
+
+        /// <summary>check_result(): the last check's degree as crit_success, success, failure or crit_failure ("" before any check).</summary>
+        public string CheckResult()
+        {
+            if (LastCheck == null)
+            {
+                return string.Empty;
+            }
+
+            switch (LastCheck.Degree)
+            {
+                case DegreeOfSuccess.CriticalSuccess: return CritSuccess;
+                case DegreeOfSuccess.Success: return Success;
+                case DegreeOfSuccess.Failure: return Failure;
+                default: return CritFailure;
+            }
+        }
+
+        public bool CheckPassed() => LastCheck != null && LastCheck.Succeeded;
+
+        public void RequestAutosave() => Autosave("before a choice");
+    }
+}

@@ -86,7 +86,7 @@ namespace Crpg.Tests.EditMode.Game
             standing.IsMarkHidden = true;
             party.Flags.Set("flag.test-gate-opened", true);
             party.Flags.Set("flag.test-gate-visits", 3);
-            party.SaveSections["dialogue"] = new JObject { ["variables"] = new JObject { ["$asked_about_toll"] = true } };
+            party.Dialogue.Variables["$asked_about_toll"] = true;
 
             var loot = new LootPile();
             loot.Add(new InventoryItem(Registry.Get<ItemData>("item.longsword")));
@@ -165,7 +165,7 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(party.Standing.Log.Count, p.Standing.Log.Count);
             Assert.IsTrue(p.Flags.GetBool("flag.test-gate-opened"));
             Assert.AreEqual(3, p.Flags.GetInt("flag.test-gate-visits"));
-            Assert.AreEqual(true, p.SaveSections["dialogue"]["variables"]["$asked_about_toll"].Value<bool>());
+            Assert.AreEqual(true, p.Dialogue.Variables["$asked_about_toll"]);
             Assert.AreEqual("Test grounds", loaded.Header.Location);
             Assert.AreEqual(4, loaded.Scene.Positions.Count);
             Assert.AreEqual(12f, loaded.Scene.Camera.Zoom);

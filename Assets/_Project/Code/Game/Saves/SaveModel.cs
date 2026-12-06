@@ -54,7 +54,7 @@ namespace Crpg.Game.Saves
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();
 
-        /// <summary>Dialogue state: Yarn variables, visited nodes, check attempts (filled by 4-5).</summary>
+        /// <summary>Dialogue state: Yarn variables (with Yarn's node visit counts) and check attempts.</summary>
         public JObject Dialogue { get; set; } = new JObject();
     }
 

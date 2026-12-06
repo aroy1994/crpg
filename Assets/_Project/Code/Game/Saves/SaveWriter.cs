@@ -50,7 +50,7 @@ namespace Crpg.Game.Saves
                 Standing = party.Standing.Export(),
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
                 Quests = Section(party, "quests"),
-                Dialogue = Section(party, "dialogue"),
+                Dialogue = SaveFormat.ToJson(party.Dialogue),
             };
             return SaveFormat.ToJson(file);
         }

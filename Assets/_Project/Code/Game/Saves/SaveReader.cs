@@ -98,7 +98,7 @@ namespace Crpg.Game.Saves
             party.Flags.Import(file.Flags);
             missing.UnionWith(party.Flags.Undeclared.Keys);
             party.SaveSections["quests"] = file.Quests ?? new JObject();
-            party.SaveSections["dialogue"] = file.Dialogue ?? new JObject();
+            party.Dialogue = file.Dialogue == null ? new Crpg.Game.Dialogue.DialogueState() : SaveFormat.From<Crpg.Game.Dialogue.DialogueState>(file.Dialogue) ?? new Crpg.Game.Dialogue.DialogueState();
 
             result.Party = party;
             result.Loot = loot;

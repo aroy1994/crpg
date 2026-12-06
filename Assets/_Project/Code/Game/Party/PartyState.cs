@@ -53,6 +53,9 @@ namespace Crpg.Game.Party
 
         public void RaiseRested() => Rested?.Invoke();
 
+        /// <summary>Yarn variables and dialogue check attempts (task 4-5).</summary>
+        public Crpg.Game.Dialogue.DialogueState Dialogue { get; set; } = new Crpg.Game.Dialogue.DialogueState();
+
         /// <summary>The global story flags (task 4-7).</summary>
         public StoryFlags Flags { get; }
 

@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Crpg.Data;
+
+namespace Crpg.Game.Dialogue
+{
+    /// <summary>Who rolls a dialogue check.</summary>
+    public enum CheckRoller
+    {
+        /// <summary>The main character (the default).</summary>
+        MainCharacter,
+
+        /// <summary>The player picks a party member.</summary>
+        Choose,
+
+        /// <summary>A named companion, if they're in the party.</summary>
+        Companion,
+    }
+
+    /// <summary>
+    /// A dialogue option's skill check, read from its Yarn tags:
+    /// <c>#check:diplomacy:15</c>, optionally <c>#retry_on_improve</c> and <c>#check_by:choose</c> or
+    /// <c>#check_by:companion.tobias-underhill</c>. The option's <c>#line:</c> ID identifies it for good.
+    /// </summary>
+    public sealed class DialogueCheck
+    {
+        public const string CheckTag = "check:";
+        public const string RetryTag = "retry_on_improve";
+        public const string ByTag = "check_by:";
+
+        public string LineId { get; set; }
+
+        /// <summary>Skill statistic ID ("skill.diplomacy").</summary>
+        public string Skill { get; set; }
+
+        public int Dc { get; set; }
+
+        public bool RetryOnImprove { get; set; }
+
+        public CheckRoller Roller { get; set; }
+
+        /// <summary>The companion who rolls when <see cref="Roller"/> is Companion.</summary>
+        public string CompanionId { get; set; }
+
+        /// <summary>"Diplomacy": the skill's name for the label.</summary>
+        public string SkillName => Names(Skill);
+
+        /// <summary>"[Diplomacy DC 15]" (D-1: skill and DC, no odds).</summary>
+        public string Label => $"[{SkillName} DC {Dc}]";
+
+        /// <summary>The check an option's tags describe, or null when it has none. Throws on a malformed tag.</summary>
+        public static DialogueCheck FromTags(IEnumerable<string> tags, string lineId)
+        {
+            var list = (tags ?? Enumerable.Empty<string>()).Select(t => t.Trim().TrimStart('#')).ToList();
+            var check = list.FirstOrDefault(t => t.StartsWith(CheckTag, StringComparison.Ordinal));
+            if (check == null)
+            {
+                return null;
+            }
+
+            var parts = check.Substring(CheckTag.Length).Split(':');
+            if (parts.Length != 2 || !int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var dc))
+            {
+                throw new FormatException($"Check tag \"#{check}\" should look like #check:diplomacy:15.");
+            }
+
+            var skill = parts[0].StartsWith("skill.", StringComparison.Ordinal) ? parts[0] : "skill." + parts[0];
+            if (!Known.IsSkill(skill))
+            {
+                throw new FormatException($"Check tag \"#{check}\": {parts[0]} isn't a skill.");
+            }
+
+            if (string.IsNullOrEmpty(lineId))
+            {
+                throw new FormatException($"The option with \"#{check}\" needs a #line: ID so its attempt can be remembered.");
+            }
+
+            var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, RetryOnImprove = list.Contains(RetryTag) };
+            var by = list.FirstOrDefault(t => t.StartsWith(ByTag, StringComparison.Ordinal))?.Substring(ByTag.Length);
+            if (by == "choose")
+            {
+                result.Roller = CheckRoller.Choose;
+            }
+            else if (by != null)
+            {
+                result.Roller = CheckRoller.Companion;
+                result.CompanionId = by;
+            }
+
+            return result;
+        }
+
+        private static string Names(string skill)
+        {
+            var name = skill.StartsWith("skill.", StringComparison.Ordinal) ? skill.Substring(6) : skill;
+            return string.Join(" ", name.Split('.', '-').Select(w => w.Length == 0 ? w : char.ToUpperInvariant(w[0]) + w.Substring(1)));
+        }
+    }
+}
