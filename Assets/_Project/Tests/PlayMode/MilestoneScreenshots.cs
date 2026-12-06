@@ -263,6 +263,50 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>B-8: the Options screen (Gameplay and Controls tabs) and the first-fight hint.</summary>
+        [UnityTest]
+        public IEnumerator B8_OptionsAndAHint()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            screens.GameMenu.Open();
+            screens.GameMenu.OpenOptions();
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("B-8-1");
+            screens.GameMenu.OptionsScreen.ShowTab(Crpg.UI.Menu.OptionsView.Tab.Controls);
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("B-8-2");
+            screens.GameMenu.Close();
+
+            try
+            {
+                Crpg.Unity.Settings.OptionsService.Current.Gameplay.Hints = true;
+                Crpg.Game.Settings.GameplayOptions.Hints = true;
+                var combat = Object.FindAnyObjectByType<CombatController>();
+                combat.AiStepDelay = 0.3f;
+                combat.Brain = new PassiveBrain();
+                var party = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+                party.OrderMove(new Vector3(-4f, 0f, 6.5f));
+                yield return WaitUntil(() => combat.InCombat, 30f);
+                yield return WaitUntil(() => combat.IsPlayerTurn, 60f);
+                yield return new WaitForSeconds(0.5f);
+                Assert.IsNotNull(screens.Hints.Showing, "the first-fight hint is up");
+                yield return CaptureWithUi("B-8-3");
+            }
+            finally
+            {
+                SaveFolderSetup.UseTestOptions();
+            }
+        }
+
         /// <summary>M7: the dark cellar lit by a torch, with the spear trap found; then the strongbox's lock panel.</summary>
         [UnityTest]
         public IEnumerator M7_DarkCellarTorchAndTrap()
