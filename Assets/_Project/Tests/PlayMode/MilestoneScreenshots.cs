@@ -263,6 +263,46 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>B-9: the UI Toolkit combat HUD: an action tooltip, the Spells panel, and a Strike's log breakdown.</summary>
+        [UnityTest]
+        public IEnumerator B9_CombatHud()
+        {
+            var combat = (CombatController)null;
+            yield return VanceTurnNearEnemies(c => combat = c);
+            var hud = Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>();
+            var root = hud.View.Container;
+            var button = root.Query<UnityEngine.UIElements.Button>(className: "combat-action").ToList().First(b => b.text.StartsWith("Strike"));
+            var bounds = button.worldBound;
+            var scale = Screen.width / root.panel.visualTree.worldBound.width;
+            for (var i = 0; i < 20; i++)
+            {
+                PointMouseAt(new Vector2(bounds.center.x * scale, Screen.height - (bounds.center.y * scale)));
+                yield return null;
+            }
+
+            hud.MoreOpen = true;
+            yield return new WaitForSeconds(0.3f);
+            yield return CaptureWithUi("B-9-1");
+            hud.MoreOpen = false;
+
+            PointMouseAt(new Vector2(10f, 10f));
+            hud.SpellListOpen = true;
+            yield return new WaitForSeconds(0.4f);
+            yield return CaptureWithUi("B-9-2");
+
+            hud.SpellListOpen = false;
+            combat.DiceRoller = new LoadedDice();
+            var actor = combat.ActiveCombatant;
+            var foe = combat.Encounter.FoesOf(actor).Where(f => f.CanFight).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+            var spell = CastSpellActionFor(actor, "spell.force-barrage") ?? (ICombatAction)combat.DefaultStrike(actor, foe);
+            combat.TryPerform(spell, ActionTarget.For(foe), out _);
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("B-9-3");
+        }
+
+        private static ICombatAction CastSpellActionFor(Combatant actor, string spellId) =>
+            Crpg.Game.Combat.Spells.CastSpellAction.For(actor, new System.Collections.Generic.HashSet<string>()).FirstOrDefault(s => s.Spell.Id == spellId && s.Option.Usable);
+
         /// <summary>B-8: the Options screen (Gameplay and Controls tabs) and the first-fight hint.</summary>
         [UnityTest]
         public IEnumerator B8_OptionsAndAHint()

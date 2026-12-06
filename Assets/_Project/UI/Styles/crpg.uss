@@ -1441,7 +1441,8 @@
 .combat-more,
 .combat-spells,
 .combat-prompt {
-    width: 760px;
+    min-width: 760px;
+    max-width: 96%;
     background-color: rgba(20, 17, 14, 0.92);
     border-width: 1px;
     border-color: rgb(110, 92, 64);

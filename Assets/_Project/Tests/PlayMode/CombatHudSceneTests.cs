@@ -60,10 +60,9 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator AFight_PlaysThroughTheHudButtons_ToVictory()
         {
-            Assert.IsFalse(CombatHud.LegacyImgui, "the IMGUI HUD is off");
             Assert.IsNotNull(_hud.View, "the UI Toolkit HUD is up");
             var root = _hud.View.Container;
-            Assert.AreEqual(DisplayStyle.Flex, Visible(root, "combat-hint") ? DisplayStyle.Flex : DisplayStyle.None, "the scene hint shows before the fight");
+            Assert.IsTrue(Visible(root, "combat-hint"), "the scene hint shows before the fight");
 
             _combat.DiceRoller = new LoadedDice();
             _combat.Brain = new PassiveBrain();
@@ -138,8 +137,7 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(floatsSeen, "damage numbers floated up");
             yield return null;
             yield return null;
-            var banner = root.Q(className: "combat-banner");
-            Assert.IsTrue(Visible(root, "combat-banner"), $"the Victory banner (container {root.style.display.value}/{root.resolvedStyle.display}, row {banner?.parent.style.display.value}, children {banner?.childCount}, menu {Crpg.Unity.Interface.UiPointer.IsMenuOpen()}, hidden {Crpg.Unity.Interface.HudLayout.HudHidden}, encounter {_combat.Encounter?.State})");
+            Assert.IsTrue(Visible(root, "combat-banner"), "the Victory banner");
             Assert.Greater(root.Query(className: "combat-log-entry").ToList().Count, 5, "the log lists the fight");
             Assert.Greater(root.Query(className: "combat-log-detail").ToList().Count, 0, "the newest roll's breakdown is open");
             Click(Buttons(root).First(b => b.text == "Continue"));

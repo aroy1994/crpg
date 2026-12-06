@@ -337,7 +337,7 @@ namespace Crpg.UI.Combat
             var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
             var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
             var who = actor.Side == CombatSide.Party ? "Your turn" : actor.Side == CombatSide.Allies ? "Ally turn" : "Enemy turn";
-            var header = UiKit.Label($"<b>{who}: {actor.Name}</b>    Actions <size=18>{pips}</size>    Reaction {reaction}    MAP next: {MapText(turn)}", "combat-bar-header");
+            var header = UiKit.Label($"<b>{who}: {actor.Name}</b>  ·  Actions <size=18>{pips}</size>  ·  Reaction {reaction}  ·  MAP next: {MapText(turn)}", "combat-bar-header");
             _bar.Add(header);
             var row = Box("combat-bar-row");
             _bar.Add(row);
