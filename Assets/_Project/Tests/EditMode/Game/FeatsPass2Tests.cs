@@ -90,6 +90,17 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void TitanWrestler_ReachesTwoSizesLarger()
+        {
+            var fighter = Party(Fighter, 0, 0);
+            Assert.AreEqual(1, AthleticsManeuver.SizeLimit(fighter));
+            fighter.Feats.Add(TitanWrestler.FeatId);
+            Assert.AreEqual(2, AthleticsManeuver.SizeLimit(fighter));
+            Assert.IsTrue(Crpg.Rules.Creatures.CreatureSizes.CanManeuver(Crpg.Rules.Creatures.CreatureSize.Medium, Crpg.Rules.Creatures.CreatureSize.Huge, 2));
+            Assert.IsFalse(Crpg.Rules.Creatures.CreatureSizes.CanManeuver(Crpg.Rules.Creatures.CreatureSize.Medium, Crpg.Rules.Creatures.CreatureSize.Huge));
+        }
+
+        [Test]
         public void HalflingLuck_RerollsAFailedSave_OnceADay()
         {
             var dice = new ScriptedDiceRoller();

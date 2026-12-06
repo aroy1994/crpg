@@ -6,8 +6,8 @@ level 0–4.
 
 | | Working | Still flagged (`needsEngineSupport`) | Total |
 |---|---|---|---|
-| Feats | 50 | 134 | 184 |
-| Items | 232 | 158 | 390 |
+| Feats | 56 | 132 | 188 |
+| Items | 244 | 147 | 391 |
 
 "Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
 they're listed under **Partly implemented** below. Everything else that's still flagged is listed with the reason.
@@ -30,6 +30,23 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 | `item.magic-wand-1st-rank-spell` | Once a day, back after a rest. Overcharging isn't in. |
 | `item.wand-of-widening-1st-rank-spell` | As a magic wand, with Widen Spell applied (+1 action). |
 | `item.staff-of-fire`, `item.mentalists-staff`, `item.animal-staff`, `item.staff-of-healing` | Prepared during the rest by the first caster who carries one and has one of its spells on their list: charges equal their highest slot rank. Spells cost charges equal to their rank, and cantrips are free. A staff only has to be carried, not held. Not in yet: a spontaneous caster spending 1 charge plus a slot, the staff of healing's +1 to heal, and staff spells the engine can't cast (runic body, summon animal, know the way, mindlink); see docs/M4-status.md. |
+
+## Revisited in B-6 (feats and items pass 2)
+
+| ID | Notes |
+|---|---|
+| `feat.assurance` | Pick a skill. When its fixed result (10 + proficiency bonus) would succeed, a prompt offers it instead of rolling; the AI and allies without a prompt take it. Only checks with a known DC in a fight are covered. |
+| `feat.halfling-luck` | Once a day (reset by resting), after a failed or critically failed skill check or save in a fight, a prompt offers the reroll. As a fortune effect, it rules out a hero point reroll on the same check. |
+| `feat.combat-assessment` | A melee Strike; on a hit, Recall Knowledge about the target (+2 on a critical hit). Once per target per fight (the rules say 1 day). |
+| `feat.dubious-knowledge` | A failed Recall Knowledge gives one true and one false fact, in no telling order. |
+| `feat.intimidating-glare` | Works: languages aren't modelled, so Demoralize never takes the language penalty anyway. |
+| `feat.titan-wrestler` | Athletics maneuvers reach two sizes larger (three when legendary in Athletics). |
+| `item.torch`, `item.everlight-crystal`, `item.glow-rod` | Held lights in exploration (M7 lighting). The glow rod counts as lit whenever it's held. |
+| `item.holy-water`, `item.unholy-water` | Thrown like a bomb: 1d6 spirit and 1 spirit splash, only to unholy (holy) creatures. |
+| `item.invisibility-potion` | Drinking it gives rank 2 invisibility. |
+| `item.smoke-ball-lesser` | A 5-foot concealing burst around the user for 1 minute. (It is now a consumable, so it shows up in the combat pack.) |
+
+**Recall Knowledge** (new action, Player Core): 1 action against an enemy. The skill comes from the creature's traits (the best of them for the character), the DC is the GM Core level-based DC (+2 uncommon, +5 rare, +10 unique), and the roll is secret (no hero point prompt). Success: one fact (weakest save, then weaknesses, resistances, immunities, strongest save); critical success: two; critical failure: a false fact that looks like a true one. One try per character per creature per fight.
 
 ## Partly implemented
 
@@ -69,7 +86,7 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 ## Feats still flagged
 
-**A social skill use (dialogue checks, Coerce, Make an Impression, Lie, Perform); dialogue checks aren't built yet.** (30)
+**A social skill use (dialogue checks, Coerce, Make an Impression, Lie, Perform); dialogue checks aren't built yet.** (29)
 
 - Charming Liar (`feat.charming-liar`, skill 1)
 - Confabulator (`feat.confabulator`, skill 2)
@@ -85,7 +102,6 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Halfling Lore (`feat.halfling-lore`, ancestry 1, halfling)
 - Hobnobber (`feat.hobnobber`, skill 1)
 - Impressive Performance (`feat.impressive-performance`, skill 1)
-- Intimidating Glare (`feat.intimidating-glare`, skill 1)
 - Intimidating Prowess (`feat.intimidating-prowess`, skill 2)
 - Lasting Coercion (`feat.lasting-coercion`, skill 2)
 - Lengthy Diversion (`feat.lengthy-diversion`, skill 1)
@@ -161,12 +177,10 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Survey Wildlife (`feat.survey-wildlife`, skill 1)
 - Terrain Stalker (`feat.terrain-stalker`, skill 1)
 
-**Needs Recall Knowledge, which isn't an action yet.** (6)
+**Needs Recall Knowledge, which isn't an action yet.** (4)
 
 - Automatic Knowledge (`feat.automatic-knowledge`, skill 2)
 - Clever Gambit (`feat.clever-gambit`, class 2, rogue)
-- Combat Assessment (`feat.combat-assessment`, class 1, fighter)
-- Dubious Knowledge (`feat.dubious-knowledge`, skill 1)
 - Oddity Identification (`feat.oddity-identification`, skill 1)
 - Unmistakable Lore (`feat.unmistakable-lore`, skill 2)
 
@@ -199,10 +213,9 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Brutish Shove (`feat.brutish-shove`, class 2, fighter)
 - Sleek Reposition (`feat.sleek-reposition`, class 2, fighter)
 
-**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (sizes exist since B-3; Titan Wrestler's larger limit isn't applied yet).** (3)
+**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (sizes exist since B-3; Titan Wrestler's larger limit isn't applied yet).** (2)
 
 - Combat Grab (`feat.combat-grab`, class 2, fighter)
-- Titan Wrestler (`feat.titan-wrestler`, skill 1)
 - Unfettered Halfling (`feat.unfettered-halfling`, ancestry 1, halfling)
 
 **Needs traps and hazards.** (3)
@@ -240,10 +253,8 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Assisting Shot (`feat.assisting-shot`, class 2, fighter)
 - Cooperative Nature (`feat.cooperative-nature`, ancestry 1, human)
 
-**Needs a roll prompt (choose before rolling or reroll), which the UI doesn't have.** (2)
+**Needs a roll prompt (choose before rolling or reroll), which the UI doesn't have.** (0)
 
-- Assurance (`feat.assurance`, skill 1)
-- Halfling Luck (`feat.halfling-luck`, ancestry 1, halfling)
 
 **Needs damage that depends on the target's creature traits (giants, Large foes...).** (2)
 
@@ -286,7 +297,7 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 ## Items still flagged
 
-**Its effect is an activation (or a narrow situation) that the item-activation system doesn't support yet.** (43)
+**Its effect is an activation (or a narrow situation) that the item-activation system doesn't support yet.** (42)
 
 - Caltrops (`item.caltrops`, level 0)
 - Dueling Cape (`item.dueling-cape`, level 0)
@@ -299,7 +310,6 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Oil of Unlife (Minor) (`item.oil-of-unlife-minor`, level 1)
 - Ring of Sigils (`item.ring-of-sigils`, level 1)
 - Runestone (`item.runestone`, level 1)
-- Smoke Ball (Lesser) (`item.smoke-ball-lesser`, level 1)
 - Snake Oil (`item.snake-oil`, level 1)
 - Walking Cauldron (`item.walking-cauldron`, level 1)
 - Comprehension Elixir (Lesser) (`item.comprehension-elixir-lesser`, level 2)
@@ -401,28 +411,21 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Thieves' Toolkit (Infiltrator) (`item.thieves-toolkit-infiltrator`, level 3)
 - Spyglass (Fine) (`item.spyglass-fine`, level 4)
 
-**Needs vision and light rules (darkness, darkvision, concealment).** (10)
+**Needs vision and light rules (darkness, darkvision, concealment).** (7)
 
 - Corrective Lenses (`item.corrective-lenses`, level 0)
 - Oil (`item.oil`, level 0)
-- Torch (`item.torch`, level 0)
-- Everlight Crystal (`item.everlight-crystal`, level 1)
-- Glow Rod (`item.glow-rod`, level 1)
 - Matchstick (`item.matchstick`, level 1)
 - Cat's Eye Elixir (`item.cats-eye-elixir`, level 2)
 - Darkvision Elixir (Lesser) (`item.darkvision-elixir-lesser`, level 2)
 - Darkvision Elixir (Moderate) (`item.darkvision-elixir-moderate`, level 4)
 - Mistform Elixir (Lesser) (`item.mistform-elixir-lesser`, level 4)
 
-**Poison: needs afflictions and applying poison to weapons.** (9)
+**Poison: needs afflictions and applying poison to weapons.** (5)
 
 - Arsenic (`item.arsenic`, level 1)
-- Giant Centipede Venom (`item.giant-centipede-venom`, level 1)
 - Belladonna (`item.belladonna`, level 2)
-- Black Adder Venom (`item.black-adder-venom`, level 2)
-- Lethargy Poison (`item.lethargy-poison`, level 2)
 - Fungal Mind Oil (`item.fungal-mind-oil`, level 3)
-- Graveroot (`item.graveroot`, level 3)
 - Fearflower Nectar (`item.fearflower-nectar`, level 4)
 - Leadenleg (`item.leadenleg`, level 4)
 
@@ -437,13 +440,12 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Serene Mutagen (Moderate) (`item.serene-mutagen-moderate`, level 3)
 - Silvertongue Mutagen (Moderate) (`item.silvertongue-mutagen-moderate`, level 3)
 
-**Needs the potion's special effect (invisibility, size change, water breathing...).** (7)
+**Needs the potion's special effect (invisibility, size change, water breathing...).** (6)
 
 - Gecko Potion (`item.gecko-potion`, level 1)
 - Potion of Emergency Escape (`item.potion-of-emergency-escape`, level 1)
 - Potion of Shared Memories (`item.potion-of-shared-memories`, level 1)
 - Potion of Water Breathing (`item.potion-of-water-breathing`, level 3)
-- Invisibility Potion (`item.invisibility-potion`, level 4)
 - Oak Potion (`item.oak-potion`, level 4)
 - Shrinking Potion (`item.shrinking-potion`, level 4)
 
@@ -478,10 +480,8 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Elixir of Gender Transformation (Lesser) (`item.elixir-of-gender-transformation-lesser`, level 1)
 - Elixir of Gender Transformation (Moderate) (`item.elixir-of-gender-transformation-moderate`, level 3)
 
-**Holy and unholy water: needs damage to creatures with holiness traits (none in the first release).** (2)
+**Holy and unholy water: needs damage to creatures with holiness traits (none in the first release).** (0)
 
-- Holy Water (`item.holy-water`, level 1)
-- Unholy Water (`item.unholy-water`, level 1)
 
 **Needs runes on unarmed attacks.** (2)
 

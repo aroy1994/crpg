@@ -41,6 +41,6 @@ namespace Crpg.Rules.Creatures
         public static int StepsLarger(CreatureSize self, CreatureSize other) => (int)other - (int)self;
 
         /// <summary>Grapple, Shove and Trip need a target no more than one size larger than you.</summary>
-        public static bool CanManeuver(CreatureSize actor, CreatureSize target) => StepsLarger(actor, target) <= 1;
+        public static bool CanManeuver(CreatureSize actor, CreatureSize target, int maxStepsLarger = 1) => StepsLarger(actor, target) <= maxStepsLarger;
     }
 }

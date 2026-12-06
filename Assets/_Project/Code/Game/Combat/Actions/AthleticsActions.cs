@@ -55,9 +55,10 @@ namespace Crpg.Game.Combat.Actions
                 return "Needs a free hand.";
             }
 
-            if (!CreatureSizes.CanManeuver(actor.Creature.Size, foe.Creature.Size))
+            var limit = SizeLimit(actor);
+            if (!CreatureSizes.CanManeuver(actor.Creature.Size, foe.Creature.Size, limit))
             {
-                return $"{foe.Name} is too big (more than one size larger).";
+                return $"{foe.Name} is too big (more than {(limit == 1 ? "one size" : limit + " sizes")} larger).";
             }
 
             // Incorporeal (GM Core): Strength-based checks only work between two incorporeal creatures, or two corporeal ones.
@@ -99,6 +100,18 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>Grapple can keep hold of a creature it already has without a free hand.</summary>
         protected virtual bool NeedsNoHand(Combatant actor, Combatant foe) => false;
 
+        /// <summary>How many sizes larger a target can be: 1, or with Titan Wrestler 2 (3 when legendary in Athletics).</summary>
+        public static int SizeLimit(Combatant actor)
+        {
+            if (!actor.Feats.Contains(TitanWrestler.FeatId))
+            {
+                return 1;
+            }
+
+            var legendary = actor.Creature is Character character && character.Proficiencies[AthleticsSkill] == ProficiencyRank.Legendary;
+            return legendary ? 3 : 2;
+        }
+
         private CombatWeapon TraitWeapon(Combatant actor)
         {
             return actor.HeldWeapons.FirstOrDefault(w => !w.IsRanged && w.Profile.Traits.Contains(WeaponTrait));
@@ -138,6 +151,11 @@ namespace Crpg.Game.Combat.Actions
     /// failure also lets go, and the target chooses: grab you back (as if its own Grapple succeeded) or knock you prone.
     /// The target picks the grab whenever it could Grapple you itself (a free hand, you no more than one size larger).
     /// </summary>
+    public static class TitanWrestler
+    {
+        public const string FeatId = "feat.titan-wrestler";
+    }
+
     public sealed class GrappleAction : AthleticsManeuver
     {
         public override string Id => "action.grapple";
