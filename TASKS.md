@@ -476,3 +476,36 @@ Spec section "M5". Screenshots. **Result:** Done (commits 962cdff and the final 
 
 ## [x] M8a Greybox of Silverdell and the Deepdelve mine
 Spec section "M8a". Screenshots. **Result:** Done (one commit). **Scenes:** `Silverdell` as one scene (120 x 80 units, primitives only, which performs fine), plus `Mine_UpperWorkings`, `Mine_DeepWorks` and `Mine_Breach`, all built by the new menu "CRPG/Build Greybox (Silverdell and the Mine)" (batch: `Crpg.Editor.GreyboxBuilder.BuildAllFromCommandLine`). Each starts as a copy of the test scene's working core (camera rig, party, combat, dialogue, exploration, story director, UI) with the test content removed. Each has a baked NavMesh, floating world-space labels on every building and room, and area zones. **Silverdell:** Old Dell (Thorne Manor, Chapel of St. Wendel, the mill, the village green), the Diggings (an open-fronted Lucky Strike, assay house, Fennimore counting-house, Compact guildhall, market, shacks and the mine gate in the hill) and the outskirts (road to Ravensmoor with signpost, edge of the deep woods, the Grey Company camp with a campfire for swapping companions). **Mine:** rooms and tunnels with rock walls grown around them. Upper Workings: entrance, collapsed tunnels, trapped miners, Tobs's hiding place, the saboteurs' working, shaft down. Deep Works: flooded tunnel and gallery, Hollow Banner hideout, evidence room (orders, letter, silver chest as props), crack down. Breach: Elder stone halls with pillars, broken wards glowing violet, the final chamber with a dais and the broken seal. **Areas:** area.silverdell-old-dell, area.silverdell-diggings, area.silverdell-outskirts (town areas, no resting), area.lucky-strike (rest here), area.mine-upper-workings / deep-works / breach (dark, rest allowed, interrupt chance 15% / 30% / 45%, each with a dormant encounter that comes for a resting party). **Exits and travel:** a new Exit kind of Interactable (click it) and SpawnPoint; the party (the test stand-in party too) travels with you and arrives at the named spawn point; arriving autosaves (the existing 4-4 arrival autosave, for real games). The route: mine gate, then Upper Workings, Deep Works and the Breach, and back. **People:** placeholder figures with Talk and a one-line Yarn node each (Dialogue/Silverdell/Placeholders.yarn) for Lady Thorne, Brunna Ironvein, Osric Penn, Sir Garrick Vane, Father Tobin, Captain Hale, Inquisitor Rook and Magister Vance. Rook and Vance are placed behind a new FlagGate and appear only when `flag.rook-arrived` / `flag.vance-arrived` turn true. New individual.* data for Brunna, Penn, Vane, Tobin and Hale (starting standing 0). **Encounters (fixed level):** Upper Workings (level 1): vermin nest (2 giant rats + giant centipede, low), saboteurs (2 cutthroats, moderate). Deep Works (level 2): flooded gallery (sump ooze + 2 centipedes, low), Banner hideout (sergeant + cutthroat, moderate). Breach (level 3): the Touched (wretch + hollowling, low), the last wardens (Vigil warden + 2 Vigil armors, severe, the final fight). Plus 3 dormant rest-interrupt encounters (trivial or low). XP is checked by EditMode tests against the 4-8 budget code (GM Core creature XP by level difference, budgets for 4); creature levels come from the 4-3g data. I didn't re-open AoN for this task, because nothing new was looked up. **Combat change:** a scene can now hold several encounters, so a fight starts with only the encounter that spotted (or was clicked by, or ambushed) the party, plus any enemy that belongs to no encounter; `StartCombat(reason)` with no encounter still takes everyone. **Lighting:** a low warm sun with cool ambient light in town and lanterns at the tavern, gate and camp; the mine is dark apart from warm lamps (dim light zones) and violet ward glows; held torches light the way (M7). **Tests:** EditMode GreyboxDataTests (12: each mine encounter's threat matches its XP, only the final one is severe, area rest and light rules, the key people's standing data). PlayMode GreyboxSceneTests (10): the route from Silverdell to the final chamber is walkable, the exits carry the same party to each spawn point, the arrival autosave happens, and the way back works; every key person can be talked to and the late arrivals wait for their flag; each of the 6 encounters starts on sight with only its own creatures; resting is allowed only at the Lucky Strike in town and is allowed in the dark mine; a quicksave in the mine, then travel to town, then a load puts the party back in the mine. EditMode 877 pass (1 skipped); PlayMode 47 pass (17 skipped are editor-only screenshot captures). Screenshots M8a-1 (town overview), M8a-2 (Upper Workings by torchlight), M8a-3 (the Breach's broken wards and final chamber). **ProjectSettings:** EditorBuildSettings now lists the 4 new scenes (nothing else). Also `SaveSlots.ResetAutosaveGap()` so tests aren't skipped by the 30-second autosave gap. **Questions for the owner:** (1) New games still start in Test_Movement; should they start in Silverdell (on the Ravensmoor road) now? (2) Silverdell is one scene, so moving between districts is walking the streets; scene exits are only at the mine gate and between mine levels. (3) The outskirts, including the Grey Company camp, don't allow resting (town rule: the Lucky Strike only); the camp may deserve a rest spot. (4) The interrupt chances (15/30/45%) and the dormant interrupt encounters are my picks. (5) The Banner hideout is 90 XP for level 2: moderate by the budget, a little above it. (6) The test party includes Vance, so with his arrival flag set his Silverdell figure and his party figure both show; the figure is for real games, where he joins later. (7) Trapped miners, Tobs's hiding place and the evidence room are props and labels only, with no interaction yet. (8) I left town fog off. Cyan placeholder shaders while screenshots were taken looked like a fog problem, but they weren't; light fog can come back in the art pass. (9) Enemies of other encounters stay put during a fight even if it happens next to them.
+
+---
+
+# Batch 2 (queued 2026-12-06)
+
+**Runs unattended like Overnight batch 1.** Spec for every task below: `docs/systems/batch-2.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`: don't wait for an OK, don't stop to ask, list choices under "Questions for the owner", push after every task, mark a blocked task `[!]` and move on. Finish with `docs/batch-2-summary.md`.
+
+## [ ] B-1 Review fixes
+Spec section "B-1". **Result:**
+
+## [ ] B-2 Windows build check
+Spec section "B-2". **Result:**
+
+## [ ] B-3 Rules gaps (fatigue, sizes, detection, afflictions, grapple details, level-up 4–20)
+Spec section "B-3". **Result:**
+
+## [ ] B-4 Creature abilities
+Spec section "B-4". **Result:**
+
+## [ ] B-5 Spells pass 2
+Spec section "B-5". **Result:**
+
+## [ ] B-6 Feats and items pass 2
+Spec section "B-6". **Result:**
+
+## [ ] B-7 Hiding the Mark: collars and cloaks
+Spec section "B-7". **Result:**
+
+## [ ] B-8 Options menu and tutorial hints
+Spec section "B-8". Screenshots. **Result:**
+
+## [ ] B-9 Combat HUD in UI Toolkit
+Spec section "B-9". Screenshots. **Result:**
