@@ -181,10 +181,10 @@ namespace Crpg.Game.Exploration
             var multiplier = 1.0;
             if (trap.AttackBonus.HasValue)
             {
-                var attack = Check.Roll(roller, new[] { new Rules.Modifiers.Modifier(trap.Name, trap.AttackBonus.Value) }, victim.GetStatistic(StandardStatistics.ArmorClass).Dc);
+                var attack = Check.Roll(roller, new[] { new Rules.Modifiers.Modifier(trap.Name, trap.AttackBonus.Value) }, victim.ArmorClass().Dc);
                 if (!attack.Degree.IsSuccess())
                 {
-                    lines.Add($"The {trap.Name} misses {victimName} (attack {attack.Total} vs AC {victim.GetStatistic(StandardStatistics.ArmorClass).Dc}).");
+                    lines.Add($"The {trap.Name} misses {victimName} (attack {attack.Total} vs AC {victim.ArmorClass().Dc}).");
                     return lines;
                 }
 
