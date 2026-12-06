@@ -38,7 +38,7 @@ namespace Crpg.Tests.EditMode.Game
             };
             for (var i = 0; i < 2; i++)
             {
-                var creature = CombatantFactory.FromCreature(data, $"{id}#{i}", 2 + i);
+                var creature = CombatantFactory.FromCreature(data, $"{id}#{i}", 2 + i, CombatSide.Enemies, Registry);
                 creature.Position = new GroundPoint(5 * i, 30);
                 fighters.Add(creature);
             }

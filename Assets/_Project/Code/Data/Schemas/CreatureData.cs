@@ -112,6 +112,11 @@ namespace Crpg.Data
             {
                 creature.With(StandardStatistics.SpellDc, casting.Dc);
                 creature.With(StandardStatistics.SpellAttack, casting.Attack);
+
+                // The block gives the DC and attack outright; the attribute only marks the creature as a caster.
+                creature.SpellcastingAttribute = casting.Tradition == "arcane" ? CoreAttribute.Intelligence
+                    : casting.Tradition == "divine" && casting.Kind != CreatureSpellcastingData.Innate ? CoreAttribute.Wisdom
+                    : CoreAttribute.Charisma;
             }
 
             creature.With(StandardStatistics.Perception, Perception)
