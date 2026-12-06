@@ -104,6 +104,48 @@ namespace Crpg.Tests.PlayMode
 
         /// <summary>M3-1: character creation part-way through, on the boosts step with the live sheet.</summary>
         [UnityTest]
+        public IEnumerator Maneuvers_4_2h_TripAndShove()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            combat.AiStepDelay = 0.3f;
+            combat.Brain = new PassiveBrain();
+            var party = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+            party.OrderMove(new Vector3(-4f, 0f, 6.5f));
+            yield return WaitUntil(() => combat.InCombat, 30f);
+            yield return WaitUntil(() => combat.IsPlayerTurn, 60f);
+
+            // Stage it: the active hero (hand freed) steps up beside the nearest bandit, and the dice roll high.
+            var actor = combat.ActiveCombatant;
+            actor.Shield = null;
+            actor.HeldWeaponIds = actor.Weapons.Where(w => w.Hands == 1).Take(1).Select(w => w.Id).ToList();
+            var foe = combat.Encounter.FoesOf(actor).Where(f => !f.IsRemoved).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+            var dx = actor.Position.X - foe.Position.X;
+            var dz = actor.Position.Z - foe.Position.Z;
+            var length = Mathf.Max(0.01f, Mathf.Sqrt((dx * dx) + (dz * dz)));
+            actor.Position = new Crpg.Game.Movement.GroundPoint(foe.Position.X + (dx / length * 5f), foe.Position.Z + (dz / length * 5f));
+            combat.ViewOf(actor).Agent.Warp(combat.Terrain.ToWorld(actor.Position));
+            combat.Encounter.Roller = new LoadedDice();
+            yield return new WaitForSeconds(0.4f);
+
+            Assert.IsTrue(combat.TryPerform(CombatActions.Trip, ActionTarget.For(foe), out var whyNot), whyNot);
+            Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>().MoreOpen = true;
+            yield return new WaitForSeconds(0.5f);
+            yield return Capture("4-2h-1");
+
+            Assert.IsTrue(combat.TryPerform(CombatActions.Shove, ActionTarget.For(foe), out whyNot), whyNot);
+            yield return new WaitForSeconds(1.2f);
+            yield return Capture("4-2h-2");
+        }
+
+        [UnityTest]
         public IEnumerator M3_1_CharacterCreation()
         {
 #if UNITY_EDITOR

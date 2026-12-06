@@ -12,6 +12,10 @@ level 0–4.
 "Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
 they're listed under **Partly implemented** below. Everything else that's still flagged is listed with the reason.
 
+## Revisited in 4-2h (conditions and Athletics attacks)
+
+4-2h added blinded, dazzled, timed stunned, the grabbed and restrained limits, and the Grapple, Escape, Trip, Shove and Stand actions. No feat on this list needed *only* those, so none moved to Working. The forced-movement and Grapple feats below still need their own effects built. Their Remaster text couldn't be confirmed on the Archives of Nethys during the overnight batch (the feat pages didn't load), so they were left alone.
+
 ## Revisited in M4 (spellcasting)
 
 Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per copy (written `item.1st-rank-scroll@spell.heal` in build and loot data). The spell must be on the caster's tradition list, and the caster's own spell attack and DC are used.
@@ -34,7 +38,7 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 | `feat.battle-medicine` | Works. Player Core gives no range; it targets you or an adjacent ally, like First Aid. The best-average DC tier is chosen for you. |
 | `feat.distracting-feint` | Works. The Reflex part matters once Reflex saves are rolled in combat (spells, M4). |
 | `feat.double-slice` | Works. The two hits are applied one at a time, so a resistance applies to each instead of once. |
-| `feat.lunge` | Works for Strikes. The disarm/shove/trip alternative waits for those actions. |
+| `feat.lunge` | Works for Strikes. Shove and Trip exist since 4-2h, but the Lunge versions of them aren't built yet. |
 | `feat.natural-medicine` | Works (Nature for Treat Wounds when it is better). The GM-judged +2 in the wilderness is not in. |
 | `feat.sudden-charge` | Works. You pick the enemy; the move goes straight at it, stopping in reach. |
 | `feat.ward-medic` | Works. Each patient gets their own Medicine check. |
@@ -188,14 +192,14 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Unwavering Mien (`feat.unwavering-mien`, ancestry 1, elf)
 - Watchful Halfling (`feat.watchful-halfling`, ancestry 1, halfling)
 
-**Needs forced movement (Shove, Grapple, Reposition), which combat doesn't have yet.** (4)
+**Needs forced movement. Shove and Grapple exist since 4-2h; Reposition and these feats' own effects aren't built yet.** (4)
 
 - Aggressive Block (`feat.aggressive-block`, class 2, fighter)
 - Blade Brake (`feat.blade-brake`, class 2, fighter)
 - Brutish Shove (`feat.brutish-shove`, class 2, fighter)
 - Sleek Reposition (`feat.sleek-reposition`, class 2, fighter)
 
-**Needs Grapple, grabbed and Escape, which combat doesn't have yet.** (3)
+**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (and sizes aren't modelled, which Titan Wrestler needs).** (3)
 
 - Combat Grab (`feat.combat-grab`, class 2, fighter)
 - Titan Wrestler (`feat.titan-wrestler`, skill 1)

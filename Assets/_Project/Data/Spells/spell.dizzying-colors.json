@@ -30,6 +30,13 @@
     "outcomes": [
       {
         "on": [
+          "success"
+        ],
+        "condition": "condition.dazzled",
+        "rounds": 1
+      },
+      {
+        "on": [
           "failure"
         ],
         "condition": "condition.stunned",
@@ -38,10 +45,31 @@
       },
       {
         "on": [
+          "failure"
+        ],
+        "condition": "condition.blinded",
+        "rounds": 1
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.dazzled",
+        "rounds": 10
+      },
+      {
+        "on": [
           "criticalFailure"
         ],
-        "condition": "condition.stunned",
+        "condition": "condition.stunned-timed",
         "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.blinded",
+        "rounds": 10
       }
     ]
   }

@@ -24,7 +24,11 @@ namespace Crpg.UI.Combat
         private readonly List<(FloatingText text, Vector3 at, float start)> _floating = new List<(FloatingText, Vector3, float)>();
         private readonly List<Rect> _panels = new List<Rect>();
         private readonly HashSet<CombatLogEntry> _expanded = new HashSet<CombatLogEntry>();
-        private readonly Dictionary<Combatant, IReadOnlyList<ICombatAction>> _actions = new Dictionary<Combatant, IReadOnlyList<ICombatAction>>();
+        /// <summary>Each combatant's action list, rebuilt when its key changes (it fell prone, got grabbed...).</summary>
+        private readonly Dictionary<Combatant, (string key, IReadOnlyList<ICombatAction> actions)> _actions = new Dictionary<Combatant, (string, IReadOnlyList<ICombatAction>)>();
+
+        /// <summary>The "More" row above the action bar, for actions that don't fit on it.</summary>
+        private bool _moreOpen;
         private bool _logOpen = true;
         private bool _spellsOpen;
         private Vector2 _spellScroll;
@@ -72,12 +76,20 @@ namespace Crpg.UI.Combat
             set => _spellsOpen = value;
         }
 
+        /// <summary>The More row above the action bar (actions that don't fit on the bar).</summary>
+        public bool MoreOpen
+        {
+            get => _moreOpen;
+            set => _moreOpen = value;
+        }
+
         private void OnFloatingText(FloatingText text, Vector3 at) => _floating.Add((text, at, Time.time));
 
         private void OnCombatStarted()
         {
             _bannerDismissed = false;
             _spellsOpen = false;
+            _moreOpen = false;
             _actions.Clear();
             _expanded.Clear();
             _autoExpanded = null;
@@ -178,12 +190,7 @@ namespace Crpg.UI.Combat
                 return;
             }
 
-            if (!_actions.TryGetValue(actor, out var actions))
-            {
-                actions = CombatActions.For(actor);
-                _actions[actor] = actions;
-            }
-
+            var actions = ActionsFor(actor);
             var x = area.x + 8f;
             var y = area.y + 34f;
             var hasSpells = actor.Caster != null && SpellsFor(actor).Count > 0;
@@ -191,26 +198,43 @@ namespace Crpg.UI.Combat
             {
                 _spellsOpen = false;
             }
-            foreach (var action in actions)
+
+            // Fill the bar; whatever doesn't fit goes on the More row, so no action is ever unreachable.
+            const float moreWidth = 70f;
+            var right = area.xMax - (hasSpells ? 180f : 96f);
+            var widths = actions.Select(ButtonWidth).ToList();
+            var fits = widths.Sum(w => w + 4f) <= right - x;
+            var onBar = new List<ICombatAction>();
+            for (var i = 0; i < actions.Count; i++)
             {
-                var cost = action.Cost(encounter, actor, ActionTarget.None);
-                var label = $"{action.Name}\n{CombatController.Pips(cost)}";
-                var usable = cost <= turn.ActionsRemaining && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
-                var width = Mathf.Max(78f, _small.CalcSize(new GUIContent(action.Name)).x + 16f);
-                if (x + width > area.xMax - (hasSpells ? 180f : 96f))
+                if (!fits && x + widths[i] > right - moreWidth - 4f)
                 {
                     break;
                 }
 
-                GUI.enabled = usable;
-                var selected = controller.PendingAction == action;
-                if (GUI.Toggle(new Rect(x, y, width, 52f), selected, label, GUI.skin.button) != selected)
+                DrawActionButton(encounter, actor, actions[i], new Rect(x, y, widths[i], 52f));
+                onBar.Add(actions[i]);
+                x += widths[i] + 4f;
+            }
+
+            var overflow = actions.Except(onBar).ToList();
+            if (overflow.Count == 0)
+            {
+                _moreOpen = false;
+            }
+            else
+            {
+                var pendingThere = overflow.Contains(controller.PendingAction);
+                if (GUI.Toggle(new Rect(right - moreWidth, y, moreWidth, 52f), _moreOpen || pendingThere, $"More\n<size=10>{overflow.Count} ▸</size>", GUI.skin.button) != (_moreOpen || pendingThere))
                 {
-                    controller.ChooseAction(action);
+                    _moreOpen = !_moreOpen;
+                    _spellsOpen &= !_moreOpen;
                 }
 
-                GUI.enabled = true;
-                x += width + 4f;
+                if (_moreOpen)
+                {
+                    DrawMoreRow(encounter, actor, overflow, area);
+                }
             }
 
             if (hasSpells)
@@ -219,6 +243,7 @@ namespace Crpg.UI.Combat
                 if (GUI.Toggle(new Rect(area.xMax - 176f, y, 80f, 52f), _spellsOpen || castingNow, $"Spells\n{FocusText(actor)}", GUI.skin.button) != (_spellsOpen || castingNow))
                 {
                     _spellsOpen = !(_spellsOpen || castingNow);
+                    _moreOpen &= !_spellsOpen;
                     if (castingNow)
                     {
                         controller.CancelPendingAction();
@@ -229,6 +254,50 @@ namespace Crpg.UI.Combat
             if (GUI.Button(new Rect(area.xMax - 92f, y, 84f, 52f), "End Turn\n(Space)"))
             {
                 controller.EndPlayerTurn();
+            }
+        }
+
+        /// <summary>The actor's actions, rebuilt when standing or being held changes what's offered (Stand, Escape).</summary>
+        private IReadOnlyList<ICombatAction> ActionsFor(Combatant actor)
+        {
+            var key = $"{actor.Creature.Conditions.Has(ConditionCatalog.Prone)}|{Grapples.Holds(actor).Any()}";
+            if (!_actions.TryGetValue(actor, out var cached) || cached.key != key)
+            {
+                cached = (key, CombatActions.For(actor));
+                _actions[actor] = cached;
+            }
+
+            return cached.actions;
+        }
+
+        private static float ButtonWidth(ICombatAction action) => Mathf.Max(78f, GUI.skin.button.CalcSize(new GUIContent(action.Name)).x + 12f);
+
+        private void DrawActionButton(Encounter encounter, Combatant actor, ICombatAction action, Rect rect)
+        {
+            var cost = action.Cost(encounter, actor, ActionTarget.None);
+            var usable = cost <= actor.Creature.Turn.ActionsRemaining && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
+            GUI.enabled = usable;
+            var selected = controller.PendingAction == action;
+            if (GUI.Toggle(rect, selected, $"{action.Name}\n{CombatController.Pips(cost)}", GUI.skin.button) != selected)
+            {
+                controller.ChooseAction(action);
+            }
+
+            GUI.enabled = true;
+        }
+
+        /// <summary>The overflow actions, in a row just above the action bar.</summary>
+        private void DrawMoreRow(Encounter encounter, Combatant actor, IReadOnlyList<ICombatAction> overflow, Rect bar)
+        {
+            var width = overflow.Sum(a => ButtonWidth(a) + 4f) + 12f;
+            var row = Panel(new Rect(bar.xMax - width, bar.y - 66f, width, 62f));
+            GUI.Box(row, GUIContent.none);
+            var x = row.x + 6f;
+            foreach (var action in overflow)
+            {
+                var w = ButtonWidth(action);
+                DrawActionButton(encounter, actor, action, new Rect(x, row.y + 5f, w, 52f));
+                x += w + 4f;
             }
         }
 

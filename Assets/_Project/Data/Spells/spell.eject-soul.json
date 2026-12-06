@@ -41,7 +41,7 @@
         "on": [
           "criticalFailure"
         ],
-        "condition": "condition.stunned",
+        "condition": "condition.stunned-timed",
         "rounds": 1
       }
     ]

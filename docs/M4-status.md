@@ -6,8 +6,8 @@ Scope (M4 spec): every cantrip and rank 1–2 spell on the arcane, divine, occul
 |---|---|
 | Fully modelled | 23 |
 | Narrative (casting is the whole effect in this game) | 8 |
-| Partly modelled (main effect works; see notes) | 54 |
-| Not modelled yet (`needsEngineSupport: true`) | 125 |
+| Partly modelled (main effect works; see notes) | 56 |
+| Not modelled yet (`needsEngineSupport: true`) | 123 |
 | Outside M4 scope (ranks 3–10, advanced/greater focus spells), still flagged | 285 |
 
 How the engine places things: a creature is inside an area when its centre is (there's no grid); cones are 90°; lines are 5 feet wide. Spells that take several targets hit the chosen creature plus the nearest others on the same side within range. Heightened effects follow the data but were only checked for ranks a level 1–3 party can reach.
@@ -81,8 +81,9 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Bane (`spell.bane`), rank 1: the penalty is applied once on a failed save for the spell duration; it is not tied to staying in the emanation, and the Sustain widening of the emanation (+10 ft, new saves) and counteracting bless are left out.
 - Charming Push (`spell.charming-push`), focus: only stunned 1 on a critical failure; the success effects (no hostile actions or a penalty against you) aren't modelled.
 - Diabolic Edict (`spell.diabolic-edict`), focus: +1 status bonus applies only to attacks and skill checks toward the commanded task (modelled as all attack/skill checks for 1 round); the -1 status penalty if the target refuses the task is left out
-- Dizzying Colors (`spell.dizzying-colors`), rank 1: dazzled and blinded left out (no such conditions); success result (dazzled only) has no effect; critical failure stunned for 1 round has no value given
-- Eject Soul (`spell.eject-soul`), focus: spirit-form (incorporeal, invisible, flying soul) left out; critical failure is 'stunned for 1 round' with no value; allies choosing their degree of success not modelled
+- Dizzying Colors (`spell.dizzying-colors`), rank 1: all four results modelled since 4-2h (dazzled, blinded, stunned 1, and stunned for 1 round as the timed stunned condition); only enemies in the cone are affected
+- Dazzling Flash (`spell.dazzling-flash`), focus (4-2h): dazzled and blinded by degree; rubbing your eyes (an Interact) to end blinded isn't offered; only enemies in the cone are affected
+- Eject Soul (`spell.eject-soul`), focus: spirit-form (incorporeal, invisible, flying soul) left out; the critical failure's stunned for 1 round uses the timed stunned condition (4-2h); allies choosing their degree of success not modelled
 - Elemental Toss (`spell.elemental-toss`), focus: damage type is fixed as fire (real type follows the sorcerer's elemental bloodline)
 - Faerie Dust (`spell.faerie-dust`), focus: 'can't use reactions' left out; +3 heightened radius increase not modelled; area uses byActions bursts of 5/10/15 ft
 - Fire Ray (`spell.fire-ray`), focus: burning ground in the target's space (1d6 fire to creatures ending turn there, +1d6 per heightened step) left out
@@ -115,6 +116,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Fungal Infestation (`spell.fungal-infestation`), rank 2: the weakness to fire and slashing while taking the persistent damage is left out; areaAffects enemy assumed
 - Ghoulish Cravings (`spell.ghoulish-cravings`), rank 2: the rule that sickened can't drop below 1 (or 2 on a critical failure) until the target eats raw meat is left out
 - Laughing Fit (`spell.laughing-fit`), rank 2: no-reactions effect (success and failure) and critical failure's lost actions for 1 round left out
+- Revealing Light (`spell.revealing-light`), rank 2 (4-2h): dazzled for 2 rounds / 1 minute / 10 minutes by degree; the light itself and its effect on invisible or concealed creatures aren't modelled; only enemies are affected
 - Noise Blast (`spell.noise-blast`), rank 2: deafened (1 round on failure, 1 minute on critical failure) not applicable; stunned 1 on critical failure is modelled
 - Spiritual Armament (`spell.spiritual-armament`), rank 2: damage type is fixed as spirit (real type follows the copied weapon); sanctified trait left out
 - Sudden Blight (`spell.sudden-blight`), rank 2: the -2 circumstance penalty for diseased creatures and the plant-withering part are left out
@@ -140,7 +142,6 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Command (`spell.command`), rank 1: choose one of several commands (forced actions, fleeing)
 - Concordant Choir (`spell.concordant-choir`), rank 1: damage dice, targets and area change with actions spent and heightening differs per action version; byActions can't carry per-action damage
 - Create Water (`spell.create-water`), rank 1: creates water (object creation)
-- Dazzling Flash (`spell.dazzling-flash`), focus: only effects are dazzled and blinded, which don't exist as conditions
 - Death's Call (`spell.deaths-call`), focus: cast time (reaction) and temp HP depends on triggering creature's level
 - Déjà Vu (`spell.deja-vu`), rank 1: forces target to repeat its previous turn's actions
 - Detect Poison (`spell.detect-poison`), rank 1: detection
@@ -228,7 +229,6 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Phantasmal Treasure (`spell.phantasmal-treasure`), rank 2: fascinated condition and illusion control
 - Reaper’s Lantern (`spell.reapers-lantern`), rank 2: light aura, halved healing while in area, re-entry save memory and sustain enlarging
 - Resist Energy (`spell.resist-energy`), rank 2: damage resistance is not an available effect (also choice of energy type)
-- Revealing Light (`spell.revealing-light`), rank 2: dazzled and concealed conditions do not exist; light effect
 - See the Unseen (`spell.see-the-unseen`), rank 2: reveals invisible and incorporeal creatures; detection
 - Shape Wood (`spell.shape-wood`), rank 2: reshapes objects, no combat effect
 - Share Life (`spell.share-life`), rank 2: splits incoming damage between two creatures
