@@ -537,10 +537,21 @@
     margin: 0 10px;
 }
 
-.window {
+/* O-1: the one layout rule. The HUD owns the top 84px (selection readout, turn order, toolbar) and the bottom 40px
+   (controls line and the combat hint above it) in 1920x1080 reference units; every window and screen sits in this area between them. The numbers
+   match HudLayout.TopBand and HudLayout.BottomBand in code. */
+.safe-area {
     position: absolute;
     top: 84px;
-    bottom: 150px;
+    bottom: 56px;
+    left: 0;
+    right: 0;
+}
+
+.window {
+    position: absolute;
+    top: 0;
+    bottom: 94px;
     width: 900px;
     background-color: rgba(20, 17, 14, 0.95);
     border-color: rgb(110, 92, 64);
@@ -1019,7 +1030,7 @@
 .dialogue-panel {
     position: absolute;
     left: 50%;
-    bottom: 40px;
+    bottom: 0;
     width: 980px;
     margin-left: -490px;
     flex-direction: row;

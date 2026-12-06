@@ -86,7 +86,7 @@ namespace Crpg.UI.Combat
         /// <summary>Mouse position from the Input System (origin bottom-left) against panels drawn last frame (origin top-left).</summary>
         private bool IsOverPanel(Vector2 screen)
         {
-            var gui = new Vector2(screen.x, Screen.height - screen.y);
+            var gui = Crpg.Unity.Interface.HudLayout.ToGui(screen);
             return _panels.Any(r => r.Contains(gui));
         }
 
@@ -103,6 +103,7 @@ namespace Crpg.UI.Combat
                 return;
             }
 
+            Crpg.Unity.Interface.HudLayout.BeginGui();
             if (Event.current.type == EventType.Layout)
             {
                 _panels.Clear();
@@ -134,9 +135,9 @@ namespace Crpg.UI.Combat
         private void DrawTurnOrder(Encounter encounter)
         {
             var order = encounter.OrderForDisplay.ToList();
-            var width = Mathf.Min(104f, ((Screen.width - 20f) / Mathf.Max(1, order.Count)) - 6f);
+            var width = Mathf.Min(104f, ((Crpg.Unity.Interface.HudLayout.Width - 20f) / Mathf.Max(1, order.Count)) - 6f);
             const float height = 46f;
-            var x = (Screen.width - (order.Count * (width + 6f))) / 2f;
+            var x = (Crpg.Unity.Interface.HudLayout.Width - (order.Count * (width + 6f))) / 2f;
             var area = Panel(new Rect(x - 6f, 6f, (order.Count * (width + 6f)) + 6f, height + 12f));
             GUI.Box(area, GUIContent.none);
             for (var i = 0; i < order.Count; i++)
@@ -164,7 +165,7 @@ namespace Crpg.UI.Combat
             }
 
             var turn = actor.Creature.Turn;
-            var area = Panel(new Rect((Screen.width - 760f) / 2f, Screen.height - 100f, 760f, 94f));
+            var area = Panel(new Rect((Crpg.Unity.Interface.HudLayout.Width - 760f) / 2f, Crpg.Unity.Interface.HudLayout.Height - 100f, 760f, 94f));
             GUI.Box(area, GUIContent.none);
             var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
             var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
@@ -270,8 +271,8 @@ namespace Crpg.UI.Combat
             const float rowHeight = 24f;
             var contentHeight = groups.Sum(g => 22f + (g.Count() * (rowHeight + 2f))) + 6f;
             var width = 520f;
-            var height = Mathf.Min(contentHeight + 40f, Screen.height * 0.5f);
-            var area = Panel(new Rect((Screen.width - 760f) / 2f, Screen.height - 104f - height, width, height));
+            var height = Mathf.Min(contentHeight + 40f, Crpg.Unity.Interface.HudLayout.Height * 0.5f);
+            var area = Panel(new Rect((Crpg.Unity.Interface.HudLayout.Width - 760f) / 2f, Crpg.Unity.Interface.HudLayout.Height - 104f - height, width, height));
             DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.95f));
             GUI.Box(area, GUIContent.none);
             GUI.Label(new Rect(area.x + 10f, area.y + 6f, width - 20f, 22f), $"<b>Spells</b>    {SlotSummary(actor.Caster)}    <color=#c8d2e6>Spell DC {actor.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.SpellDc).Dc}</color>", _small);
@@ -502,11 +503,12 @@ namespace Crpg.UI.Combat
                     continue;
                 }
 
-                var y = Screen.height - screen.y - (age * 40f) - (index * 22f);
+                var at2 = Crpg.Unity.Interface.HudLayout.ToGui(screen);
+                var y = at2.y - (age * 40f) - (index * 22f);
                 var color = ColorFor(text.Kind);
                 color.a = 1f - (age * age);
                 _floatStyle.normal.textColor = color;
-                GUI.Label(new Rect(screen.x - 120f, y - 12f, 240f, 26f), text.Text, _floatStyle);
+                GUI.Label(new Rect(at2.x - 120f, y - 12f, 240f, 26f), text.Text, _floatStyle);
             }
         }
 
@@ -526,9 +528,9 @@ namespace Crpg.UI.Combat
 
         private void DrawLog(Encounter encounter)
         {
-            var width = Mathf.Min(430f, Screen.width * 0.32f);
-            var height = _logOpen ? Mathf.Min(340f, Screen.height * 0.38f) : 30f;
-            var area = Panel(new Rect(Screen.width - width - 8f, Screen.height - height - 104f, width, height));
+            var width = Mathf.Min(430f, Crpg.Unity.Interface.HudLayout.Width * 0.32f);
+            var height = _logOpen ? Mathf.Min(340f, Crpg.Unity.Interface.HudLayout.Height * 0.38f) : 30f;
+            var area = Panel(new Rect(Crpg.Unity.Interface.HudLayout.Width - width - 8f, Crpg.Unity.Interface.HudLayout.Height - height - 104f, width, height));
             GUI.Box(area, GUIContent.none);
             if (GUI.Button(new Rect(area.x + 4f, area.y + 4f, 120f, 22f), _logOpen ? "Combat log ▾" : "Combat log ▸"))
             {
@@ -611,7 +613,7 @@ namespace Crpg.UI.Combat
         {
             if (encounter.State == EncounterState.Victory && !_bannerDismissed)
             {
-                var area = Panel(new Rect((Screen.width - 360f) / 2f, Screen.height * 0.22f, 360f, 150f));
+                var area = Panel(new Rect((Crpg.Unity.Interface.HudLayout.Width - 360f) / 2f, Crpg.Unity.Interface.HudLayout.Height * 0.22f, 360f, 150f));
                 DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.97f));
                 GUI.Box(area, GUIContent.none);
                 GUI.Label(new Rect(area.x, area.y + 12f, area.width, 50f), "Victory", _banner);
@@ -628,7 +630,7 @@ namespace Crpg.UI.Combat
             }
             else if (encounter.State == EncounterState.Defeat)
             {
-                var area = Panel(new Rect((Screen.width - 360f) / 2f, Screen.height * 0.22f, 360f, 150f));
+                var area = Panel(new Rect((Crpg.Unity.Interface.HudLayout.Width - 360f) / 2f, Crpg.Unity.Interface.HudLayout.Height * 0.22f, 360f, 150f));
                 DrawRect(area, new Color(0.08f, 0.09f, 0.12f, 0.97f));
                 GUI.Box(area, GUIContent.none);
                 GUI.Label(new Rect(area.x, area.y + 12f, area.width, 50f), "<color=#ff6655>Defeat</color>", _banner);
@@ -644,7 +646,7 @@ namespace Crpg.UI.Combat
 
         private void DrawHint(string text)
         {
-            GUI.Label(new Rect(10f, Screen.height - 52f, 700f, 24f), text, _small);
+            GUI.Label(new Rect(10f, Crpg.Unity.Interface.HudLayout.Height - 52f, 700f, 24f), text, _small);
         }
 
         private Rect Panel(Rect rect)

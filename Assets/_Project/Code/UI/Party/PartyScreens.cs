@@ -81,6 +81,14 @@ namespace Crpg.UI.Party
         /// <summary>The level-up screen while it's open (tests drive it).</summary>
         public LevelUpView LevelUp { get; private set; }
 
+        private VisualElement _safe;
+
+        /// <summary>The area every window and screen lives in (O-1), below the HUD's top band and above its bottom band.</summary>
+        public VisualElement SafeArea => _safe;
+
+        /// <summary>The top-right toolbar (part of the HUD band).</summary>
+        public VisualElement Toolbar { get; private set; }
+
         private void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
@@ -92,6 +100,11 @@ namespace Crpg.UI.Party
             Drag = new DragDrop(this, _root);
 
             BuildToolbar();
+
+            // O-1: every window and screen lives in the safe area between the HUD's top and bottom bands.
+            _safe = UiKit.Box("safe-area");
+            _safe.pickingMode = PickingMode.Ignore;
+            _root.Add(_safe);
             _sheetWindow = Window("Character", out var sheetBody, "window--left");
             _sheet = new CharacterSheetView(this, sheetBody);
             _inventoryWindow = Window("Inventory", out var inventoryBody, "window--right");
@@ -100,18 +113,18 @@ namespace Crpg.UI.Party
             _side = new SidePanelView(this, sideBody, _sideWindow.Q<Label>(className: "window-title"));
             _modal = UiKit.Box("modal");
             _modal.style.display = DisplayStyle.None;
-            _root.Add(_modal);
+            _safe.Add(_modal);
             Dialogue = GetComponent<Crpg.UI.Dialogue.DialoguePanel>();
             if (Dialogue == null)
             {
                 Dialogue = gameObject.AddComponent<Crpg.UI.Dialogue.DialoguePanel>();
             }
 
-            Dialogue.Attach(_root);
+            Dialogue.Attach(_safe);
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
-            _gameMenu = new Crpg.UI.Menu.GameMenuView(_root, () => InCombat);
+            _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
             // The Esc menu and conversations both stop the game taking clicks and keys.
             UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
             var loadMessage = Crpg.Unity.Session.SaveService.Instance.TakeLoadMessage();
@@ -454,6 +467,7 @@ namespace Crpg.UI.Party
             bar.Add(_sheetButton);
             bar.Add(_inventoryButton);
             _root.Add(bar);
+            Toolbar = bar;
         }
 
         private VisualElement Window(string title, out VisualElement body, string placement)
@@ -469,7 +483,7 @@ namespace Crpg.UI.Party
             body = UiKit.Box("window-body");
             window.Add(body);
             window.style.display = DisplayStyle.None;
-            _root.Add(window);
+            _safe.Add(window);
             return window;
         }
 

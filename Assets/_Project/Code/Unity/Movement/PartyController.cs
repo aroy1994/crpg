@@ -332,6 +332,7 @@ namespace Crpg.Unity.Movement
         private void OnGUI()
         {
             _readoutStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 14, richText = true };
+            Interface.HudLayout.BeginGui();
 
             var primary = Primary;
             if (primary != null)
@@ -344,13 +345,13 @@ namespace Crpg.Unity.Movement
                 GUI.Box(new Rect(10, 10, 360, 64), text, _readoutStyle);
             }
 
-            GUI.Label(new Rect(10, Screen.height - 26, 900, 22),
+            GUI.Label(new Rect(10, Interface.HudLayout.Height - 26, 900, 22),
                 "Left-click: select / move · Shift: add · Drag: box select · 1-4: pick · Right-click: move · WASD, edges, middle-drag: pan · Wheel: zoom");
 
             if (_boxSelecting && Mouse.current != null)
             {
                 var rect = ScreenRect(_dragStart, Mouse.current.position.ReadValue());
-                GUI.Box(new Rect(rect.x, Screen.height - rect.yMax, rect.width, rect.height), GUIContent.none);
+                GUI.Box(Interface.HudLayout.ToGui(rect), GUIContent.none);
             }
         }
 

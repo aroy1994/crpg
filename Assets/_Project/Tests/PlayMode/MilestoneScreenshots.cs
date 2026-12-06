@@ -10,6 +10,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Crpg.Tests.PlayMode
 {
@@ -211,6 +212,108 @@ namespace Crpg.Tests.PlayMode
             screens.OpenPrepareSpells(vance);
             yield return new WaitForSeconds(0.8f);
             yield return CaptureWithUi("M4-3");
+        }
+
+        /// <summary>
+        /// O-1: at 1920x1080 and 1280x720, no element of any open window or screen overlaps the HUD (selection readout,
+        /// toolbar, controls line). Captures Prepare Spells at both sizes (O-1-1, O-1-2).
+        /// </summary>
+        [UnityTest]
+        public IEnumerator O1_ScreensClearTheHud()
+        {
+            foreach (var (width, height, shot) in new[] { (1920, 1080, "O-1-1"), (1280, 720, "O-1-2") })
+            {
+                yield return LoadPlaySceneWith("build.hero");
+                UseFixedGameViewSize(width, height);
+                yield return new WaitForSeconds(0.5f);
+                var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                var vance = screens.Party.Members.First(m => m.Build.Id == "build.vance");
+
+                screens.ToggleSheet();
+                screens.ToggleInventory();
+                yield return new WaitForSeconds(0.3f);
+                AssertClearOfHud(screens, $"sheet and inventory at {width}x{height}");
+                screens.CloseAll();
+
+                screens.Select(screens.Party.Members.ToList().IndexOf(vance));
+                screens.OpenPrepareSpells(vance);
+                yield return new WaitForSeconds(0.5f);
+                AssertClearOfHud(screens, $"Prepare Spells at {width}x{height}");
+                yield return CaptureWithUi(shot);
+                screens.CloseModal();
+
+                screens.OpenSpellbook(vance);
+                yield return new WaitForSeconds(0.3f);
+                AssertClearOfHud(screens, $"spellbook at {width}x{height}");
+                screens.CloseModal();
+
+                screens.GameMenu.Open();
+                yield return new WaitForSeconds(0.2f);
+                AssertClearOfHud(screens, $"Esc menu at {width}x{height}");
+                screens.GameMenu.OpenScreen(Crpg.UI.Menu.SaveLoadMode.Load);
+                yield return new WaitForSeconds(0.3f);
+                AssertClearOfHud(screens, $"Load screen at {width}x{height}");
+                screens.GameMenu.Close();
+
+                DialogueDriver.Reset(screens.Dialogue);
+                Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>().StartConversation("GateSergeant", "Sergeant Marsh");
+                yield return new WaitForSeconds(0.5f);
+                AssertClearOfHud(screens, $"dialogue at {width}x{height}");
+                yield return DialogueDriver.Line(screens.Dialogue, "Sergeant Marsh");
+                yield return DialogueDriver.Choose(screens.Dialogue, "Leave.");
+                yield return DialogueDriver.Line(screens.Dialogue, "Sergeant Marsh");
+            }
+
+            UseFixedGameViewSize(1920, 1080);
+        }
+
+        /// <summary>Every visible element in the safe area stays out of the HUD's readout, toolbar and controls line.</summary>
+        private static void AssertClearOfHud(Crpg.UI.Party.PartyScreens screens, string what)
+        {
+            var panelHeight = screens.SafeArea.panel.visualTree.worldBound.height;
+            var hud = new[]
+            {
+                new Rect(10f, 10f, 360f, 64f), // selection readout (PartyController)
+                screens.Toolbar.worldBound,
+                new Rect(10f, panelHeight - 26f, 900f, 22f), // controls line
+                new Rect(10f, panelHeight - 52f, 700f, 24f), // combat hint (CombatHud)
+            };
+            var problems = new System.Collections.Generic.List<string>();
+            var checkedCount = 0;
+            foreach (var element in screens.SafeArea.Query<VisualElement>().ToList())
+            {
+                var bounds = element.worldBound;
+                if (element == screens.SafeArea || element.resolvedStyle.display == DisplayStyle.None || element.resolvedStyle.visibility == Visibility.Hidden || bounds.width < 1f || bounds.height < 1f || !IsShown(element))
+                {
+                    continue;
+                }
+
+                checkedCount++;
+                foreach (var band in hud)
+                {
+                    if (bounds.Overlaps(band))
+                    {
+                        problems.Add($"{element.GetType().Name}.{string.Join(".", element.GetClasses())} {bounds} overlaps {band}");
+                        break;
+                    }
+                }
+            }
+
+            Assert.Greater(checkedCount, 0, what + ": nothing open?");
+            Assert.IsEmpty(problems, what + ": " + string.Join(" | ", problems.Take(10)));
+        }
+
+        private static bool IsShown(VisualElement element)
+        {
+            for (var e = element; e != null; e = e.parent)
+            {
+                if (e.resolvedStyle.display == DisplayStyle.None)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>4-6: the Standing tab after a few choices, with the notes they raised.</summary>
