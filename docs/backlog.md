@@ -110,8 +110,19 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 ---
 
 ## Polish and fixes found in review
-- **UI overlap (M4 screenshot):** the Prepare Spells title overlaps the selection readout (top left) and its Cancel button overlaps the Inventory button (top right). Screens should hide or sit below the HUD.
+- **(Fixed in O-1)** **UI overlap (M4 screenshot):** the Prepare Spells title overlaps the selection readout (top left) and its Cancel button overlaps the Inventory button (top right). Screens should hide or sit below the HUD.
 - **Saint avatars:** the Avatar spell's forms are tied to Paizo gods; each saint needs its own avatar form before Avatar is castable.
+
+- **From overnight batch 1 review (2026-12-06):**
+  - Dream presentation is too faint: the scene stays fully visible and quest toasts show over the dream. Make the dream screen darker and hide toasts/HUD during it.
+  - Silverdell still shows the test scene's hint line ("Combat: walk through the doorway into the north room…").
+  - The area readout says "Bright light" in the dark mine when a party member carries a torch; show the area's own light level and the carried light separately.
+  - Long "Elite …" names wrap to three lines on the turn-order tiles.
+  - Allied stat blocks (Grey Company veteran) always spawn as enemies; add an ally/neutral side to encounters.
+  - No full Windows player build has been made and run yet, so Addressables loading in a build is untested. Do one build-and-run check.
+  - The Brood Horror (level 5) is built but unused; keep for later or a side encounter.
+  - Trapped miners, Tobs's hiding place and the evidence room are labels only (M8 content).
+  - Follow-ups listed in `docs/overnight-1-summary.md` "Questions for the owner" (fatigued condition, darkness off-guard, Avoid Notice detection, afflictions, Shove's follow-up Stride, sizes in combat, Fighter weapon-group pick at level 5).
 
 ## Not yet scheduled
 - Level bands for later DLC, and which classes and ancestries unlock in which release.
