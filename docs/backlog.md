@@ -107,6 +107,10 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 
 ---
 
+## Polish and fixes found in review
+- **UI overlap (M4 screenshot):** the Prepare Spells title overlaps the selection readout (top left) and its Cancel button overlaps the Inventory button (top right). Screens should hide or sit below the HUD.
+- **Saint avatars:** the Avatar spell's forms are tied to Paizo gods; each saint needs its own avatar form before Avatar is castable.
+
 ## Not yet scheduled
 - Level bands for later DLC, and which classes and ancestries unlock in which release.
 - Companion banter writing.
