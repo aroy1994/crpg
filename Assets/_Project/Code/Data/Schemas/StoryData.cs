@@ -1,0 +1,195 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// A quest (M5): who gives it, its stages in order (each with journal text and objectives), and the rewards for
+    /// completing it. Yarn moves it along with the quest commands; objectives can also complete themselves when a story
+    /// flag is set (a chest opened, a door found).
+    /// </summary>
+    public sealed class QuestData : ContentItem
+    {
+        public const string Main = "main";
+        public const string Side = "side";
+        public const string CompanionQuest = "companion";
+
+        public static readonly IReadOnlyCollection<string> Categories = new[] { Main, Side, CompanionQuest };
+
+        /// <summary>Who gives it, as the journal shows it ("Sergeant Marsh").</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Giver { get; set; }
+
+        /// <summary>The individual or companion giving it (optional), for standing rewards and the journal.</summary>
+        public string GiverId { get; set; }
+
+        public string Category { get; set; } = Side;
+
+        public List<QuestStageData> Stages { get; set; } = new List<QuestStageData>();
+
+        public QuestRewardData Rewards { get; set; } = new QuestRewardData();
+
+        /// <summary>Journal text when the quest is completed (optional).</summary>
+        public string CompletedText { get; set; }
+
+        /// <summary>Journal text when the quest fails (optional).</summary>
+        public string FailedText { get; set; }
+
+        public QuestStageData Stage(string id) => Stages.FirstOrDefault(s => s.Id == id);
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (!Categories.Contains(Category))
+            {
+                yield return $"category \"{Category}\" must be main, side or companion";
+            }
+
+            if (Stages.Count == 0)
+            {
+                yield return "a quest needs at least one stage";
+            }
+
+            foreach (var duplicate in Stages.GroupBy(s => s.Id).Where(g => g.Count() > 1))
+            {
+                yield return $"stage \"{duplicate.Key}\" is listed twice";
+            }
+
+            foreach (var stage in Stages)
+            {
+                if (Checks.IsBlank(stage.Id) || Checks.IsBlank(stage.Journal))
+                {
+                    yield return "every stage needs an id and journal text";
+                }
+
+                foreach (var duplicate in stage.Objectives.GroupBy(o => o.Id).Where(g => g.Count() > 1))
+                {
+                    yield return $"objective \"{duplicate.Key}\" is listed twice in stage \"{stage.Id}\"";
+                }
+            }
+
+            if (Rewards.Experience < 0 || Rewards.Copper < 0 || Rewards.HeroPoints < 0)
+            {
+                yield return "rewards can't be negative";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            if (GiverId != null)
+            {
+                yield return new ContentReference("giverId", GiverId, typeof(ContentItem));
+            }
+
+            foreach (var item in Rewards.Items)
+            {
+                yield return new ContentReference("rewards.items", item, typeof(ItemData));
+            }
+
+            foreach (var objective in Stages.SelectMany(s => s.Objectives).Where(o => o.CompleteOnFlag != null))
+            {
+                yield return new ContentReference("completeOnFlag", objective.CompleteOnFlag, typeof(FlagData));
+            }
+        }
+    }
+
+    public sealed class QuestStageData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Id { get; set; }
+
+        /// <summary>The journal entry added when the quest reaches this stage.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Journal { get; set; }
+
+        public List<QuestObjectiveData> Objectives { get; set; } = new List<QuestObjectiveData>();
+    }
+
+    public sealed class QuestObjectiveData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Id { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Text { get; set; }
+
+        /// <summary>The objective ticks itself off when this boolean story flag becomes true (optional).</summary>
+        public string CompleteOnFlag { get; set; }
+    }
+
+    public sealed class QuestRewardData
+    {
+        public int Experience { get; set; }
+
+        public int Copper { get; set; }
+
+        public List<string> Items { get; set; } = new List<string>();
+
+        /// <summary>Standing changes: a standing ID and an amount.</summary>
+        public Dictionary<string, int> Standing { get; set; } = new Dictionary<string, int>();
+
+        public int HeroPoints { get; set; }
+    }
+
+    /// <summary>
+    /// A dream (M5): a Yarn node that plays, once, after a completed rest when its conditions hold. The highest priority
+    /// eligible dream plays; offers inside it use the Mark commands.
+    /// </summary>
+    public sealed class DreamData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string YarnNode { get; set; }
+
+        public int Priority { get; set; }
+
+        /// <summary>Mark stage range (0 Faint … 3 Claimed), inclusive.</summary>
+        public int MinMarkStage { get; set; }
+
+        public int MaxMarkStage { get; set; } = 99;
+
+        public List<string> RequiresFlags { get; set; } = new List<string>();
+
+        public List<string> RequiresNotFlags { get; set; } = new List<string>();
+
+        /// <summary>Quests that must be completed first.</summary>
+        public List<string> RequiresQuests { get; set; } = new List<string>();
+
+        public bool OnceOnly { get; set; } = true;
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Checks.IsBlank(YarnNode))
+            {
+                yield return "a dream needs a yarnNode";
+            }
+
+            if (MinMarkStage < 0 || MaxMarkStage < MinMarkStage)
+            {
+                yield return "minMarkStage must be 0 or more and no more than maxMarkStage";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var id in RequiresFlags.Concat(RequiresNotFlags))
+            {
+                yield return new ContentReference("requiresFlags", id, typeof(FlagData));
+            }
+
+            foreach (var id in RequiresQuests)
+            {
+                yield return new ContentReference("requiresQuests", id, typeof(QuestData));
+            }
+        }
+    }
+}

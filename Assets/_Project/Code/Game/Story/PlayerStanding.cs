@@ -208,6 +208,39 @@ namespace Crpg.Game.Story
 
         public string MarkStageId => Settings.MarkStages[GetMarkStage()].Id;
 
+        /// <summary>The Mark shows once it's Spreading (stage 1) or worse, unless hidden.</summary>
+        public const int MarkVisibleFromStage = 1;
+
+        /// <summary>
+        /// M5: suspicion stage, 0 Unaware, 1 Curious, 2 Suspicious, 3 Hunting (the thresholds are data).
+        /// </summary>
+        public int GetSuspicionStage()
+        {
+            var value = Get(StandingIds.Suspicion);
+            var stages = Settings.SuspicionStages;
+            var stage = 0;
+            for (var i = 0; i < stages.Count; i++)
+            {
+                if (value >= stages[i].Min)
+                {
+                    stage = i;
+                }
+            }
+
+            return stage;
+        }
+
+        public string SuspicionStageId => Settings.SuspicionStages.Count == 0 ? null : Settings.SuspicionStages[GetSuspicionStage()].Id;
+
+        /// <summary>Days passed in town with the Mark showing: suspicion rises by the daily amount for each.</summary>
+        public void SuspicionDays(int days, bool markVisible, bool inTown)
+        {
+            if (days > 0 && markVisible && inTown)
+            {
+                Change(StandingIds.Suspicion, days * Settings.SuspicionPerDay, "the Mark was seen in town");
+            }
+        }
+
         /// <summary>The display word: reputation words for factions and individuals, approval words for companions.</summary>
         public string GetWord(string id)
         {
@@ -290,6 +323,8 @@ namespace Crpg.Game.Story
                     return StandingKind.Morality;
                 case StandingIds.Mark:
                     return StandingKind.Mark;
+                case StandingIds.Suspicion:
+                    return StandingKind.Suspicion;
             }
 
             _registry.TryGet<ContentItem>(id, out var item);
@@ -316,7 +351,7 @@ namespace Crpg.Game.Story
         private int Apply(string id, StandingKind kind, int value, string reason)
         {
             var old = Get(id);
-            var clamped = Math.Max(kind == StandingKind.Mark ? 0 : Min, Math.Min(Max, value));
+            var clamped = Math.Max(kind == StandingKind.Mark || kind == StandingKind.Suspicion ? 0 : Min, Math.Min(Max, value));
             _values[id] = clamped;
             if (clamped == old)
             {

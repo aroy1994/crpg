@@ -52,6 +52,8 @@ namespace Crpg.Data
             new ContentType("Settings", "settings", typeof(SettingsData)),
             new ContentType("Areas", "area", typeof(AreaData)),
             new ContentType("Traps", "trap", typeof(TrapData)),
+            new ContentType("Quests", "quest", typeof(QuestData)),
+            new ContentType("Dreams", "dream", typeof(DreamData)),
             new ContentType("Flags", "flag", typeof(FlagData)),
             new ContentType("Builds", "build", typeof(BuildData)),
         };

@@ -12,6 +12,9 @@ namespace Crpg.Game.Story
         /// <summary>How far the Mark has taken hold (0 to 100). Never shown to the player.</summary>
         public const string Mark = "standing.mark";
 
+        /// <summary>The inquisitor's suspicion of the main character (0 to 100, hidden; M5).</summary>
+        public const string Suspicion = "standing.suspicion";
+
         /// <summary>The settings file the standing numbers come from.</summary>
         public const string Settings = "settings.standing";
     }
@@ -20,6 +23,7 @@ namespace Crpg.Game.Story
     {
         Morality,
         Mark,
+        Suspicion,
         Faction,
         Individual,
         Companion,

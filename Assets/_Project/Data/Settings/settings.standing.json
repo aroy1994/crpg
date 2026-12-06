@@ -74,6 +74,25 @@
       "loyalAt": 30,
       "devotedAt": 60,
       "loyaltyBonus": 1
-    }
+    },
+    "suspicionStages": [
+      {
+        "id": "suspicion-stage.unaware",
+        "min": 0
+      },
+      {
+        "id": "suspicion-stage.curious",
+        "min": 25
+      },
+      {
+        "id": "suspicion-stage.suspicious",
+        "min": 50
+      },
+      {
+        "id": "suspicion-stage.hunting",
+        "min": 75
+      }
+    ],
+    "suspicionPerDay": 2
   }
 }

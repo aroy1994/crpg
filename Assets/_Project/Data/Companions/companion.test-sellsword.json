@@ -1,0 +1,23 @@
+{
+  "id": "companion.test-sellsword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brann Holt",
+  "description": "Test companion (M5): a dwarf sellsword between contracts. Joins at the gate and waits at camp when the party is full.",
+  "traits": [],
+  "ancestryId": "ancestry.dwarf",
+  "classId": "class.fighter",
+  "lawChaos": "lawful",
+  "goodEvil": "good",
+  "personality": "Blunt, cheerful, always counting.",
+  "backstory": "Test content only.",
+  "approves": [
+    "fair pay"
+  ],
+  "disapproves": [
+    "broken contracts"
+  ],
+  "joinsAt": "the test scene gate",
+  "startingLevel": 1,
+  "shortName": "Brann"
+}

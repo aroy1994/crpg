@@ -13,6 +13,7 @@ namespace Crpg.Game.Party
         public const int MaxMembers = 4;
 
         private readonly List<PartyMember> _members = new List<PartyMember>();
+        private readonly List<PartyMember> _camp = new List<PartyMember>();
 
         public PartyState(ContentRegistry registry, int startingCopper = 0)
         {
@@ -21,6 +22,7 @@ namespace Crpg.Game.Party
             Clock.Advanced += ExpireBuffs;
             Standing = new PlayerStanding(registry, () => Clock.Seconds);
             Flags = new StoryFlags(registry);
+            Quests = new QuestLog(this);
             Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
             Standing.Changed += change =>
             {
@@ -55,6 +57,20 @@ namespace Crpg.Game.Party
 
         /// <summary>Yarn variables and dialogue check attempts (task 4-5).</summary>
         public Crpg.Game.Dialogue.DialogueState Dialogue { get; set; } = new Crpg.Game.Dialogue.DialogueState();
+
+        /// <summary>Quests and their journal, and the dreams already dreamt (M5).</summary>
+        public QuestLog Quests { get; }
+
+        /// <summary>Companions waiting at camp (M5): they don't fight or witness choices, but they still get XP.</summary>
+        public IReadOnlyList<PartyMember> Camp => _camp;
+
+        /// <summary>
+        /// True when the Mark shows (Spreading or worse) and nothing hides it: neither content (a Deception that
+        /// covered it) nor a worn item that hides it.
+        /// </summary>
+        public bool MarkVisible =>
+            Standing.GetMarkStage() >= PlayerStanding.MarkVisibleFromStage && !Standing.IsMarkHidden
+            && !(MainCharacter?.Inventory.Equipment.Worn.Any(i => i.Item.HidesMark) ?? false);
 
         /// <summary>The global story flags (task 4-7).</summary>
         public StoryFlags Flags { get; }
@@ -114,13 +130,131 @@ namespace Crpg.Game.Party
             }
         }
 
-        /// <summary>Gives each member the same XP (PF2e party XP: everyone earns the full amount).</summary>
+        /// <summary>Gives each member the same XP (PF2e party XP: everyone earns the full amount), and the camp too.</summary>
         public void AwardExperience(int amount)
         {
-            foreach (var member in _members)
+            foreach (var member in _members.Concat(_camp))
             {
                 member.AddExperience(amount);
             }
+        }
+
+        /// <summary>A member waiting at camp (loading a save, or joining a full party).</summary>
+        public PartyMember AddToCamp(BuildData build)
+        {
+            var member = new PartyMember(build, Registry);
+            member.HeroPoints.Current = HeroPoints.SettingsFrom(Registry).Starting;
+            _camp.Add(member);
+            Changed?.Invoke();
+            return member;
+        }
+
+        public PartyMember FindCompanion(string companionId) => _members.Concat(_camp).FirstOrDefault(m => m.Build.CompanionId == companionId);
+
+        /// <summary>
+        /// &lt;&lt;join_party&gt;&gt;: a companion joins, into the party if there's room, else to wait at camp. Returns a
+        /// line for the log, or why they can't.
+        /// </summary>
+        public string JoinParty(string companionId)
+        {
+            var companion = Registry.Get<CompanionData>(companionId);
+            if (FindCompanion(companionId) != null)
+            {
+                return $"{companion.Name} is already with you.";
+            }
+
+            if (Standing.HasLeft(companionId))
+            {
+                return $"{companion.Name} has left for good.";
+            }
+
+            var build = Registry.OfType<BuildData>().FirstOrDefault(b => b.CompanionId == companionId)
+                ?? throw new InvalidOperationException($"No build for {companionId}.");
+            Standing.Meet(companionId);
+            if (_members.Count < MaxMembers)
+            {
+                Add(build.Clone());
+                return $"{companion.Name} joins the party.";
+            }
+
+            AddToCamp(build.Clone());
+            return $"{companion.Name} joins you and waits at camp.";
+        }
+
+        /// <summary>&lt;&lt;leave_party&gt;&gt;: a companion leaves the story (from the party or the camp) for good.</summary>
+        public string LeaveParty(string companionId)
+        {
+            var member = FindCompanion(companionId);
+            if (member == null)
+            {
+                return null;
+            }
+
+            _members.Remove(member);
+            _camp.Remove(member);
+            Standing.CompanionLeaves(companionId);
+            UpdateLoyalty();
+            Changed?.Invoke();
+            return $"{member.Name} leaves the party.";
+        }
+
+        /// <summary>Why the two can't swap places (only at a camp; the main character always stays), or null.</summary>
+        public string WhyCantSwap(PartyMember active, PartyMember waiting, bool atCamp)
+        {
+            if (!atCamp)
+            {
+                return "Companions can only be swapped at a camp.";
+            }
+
+            if (active != null && !_members.Contains(active))
+            {
+                return $"{active.Name} isn't in the party.";
+            }
+
+            if (active != null && !active.IsCompanion)
+            {
+                return "Your own character always stays in the party.";
+            }
+
+            if (waiting != null && !_camp.Contains(waiting))
+            {
+                return $"{waiting.Name} isn't at camp.";
+            }
+
+            if (active == null && waiting != null && _members.Count >= MaxMembers)
+            {
+                return "The party is full.";
+            }
+
+            return null;
+        }
+
+        /// <summary>At a camp: sends an active companion to camp, brings a waiting one in, or both (in the same slot).</summary>
+        public string Swap(PartyMember active, PartyMember waiting, bool atCamp)
+        {
+            var why = WhyCantSwap(active, waiting, atCamp);
+            if (why != null)
+            {
+                return why;
+            }
+
+            var slot = active != null ? _members.IndexOf(active) : _members.Count;
+            if (active != null)
+            {
+                _members.Remove(active);
+                _camp.Add(active);
+            }
+
+            if (waiting != null)
+            {
+                _camp.Remove(waiting);
+                _members.Insert(System.Math.Min(slot, _members.Count), waiting);
+            }
+
+            UpdateLoyalty();
+            Changed?.Invoke();
+            return waiting != null && active != null ? $"{waiting.Name} takes {active.Name}'s place."
+                : waiting != null ? $"{waiting.Name} joins the party." : $"{active.Name} waits at camp.";
         }
     }
 }

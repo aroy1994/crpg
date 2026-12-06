@@ -114,7 +114,7 @@ namespace Crpg.UI.Party
             parent.Add(UiKit.Label(
                 $"Good/Evil {standing.Get(StandingIds.GoodEvil)} · Law/Chaos {standing.Get(StandingIds.LawChaos)} · Mark {standing.Get(StandingIds.Mark)} ({standing.MarkStageId})" +
                 (standing.IsMarkHidden ? " · hidden" : string.Empty), "muted"));
-            foreach (var pair in standing.Values.Where(p => standing.KindOf(p.Key) != StandingKind.Morality && standing.KindOf(p.Key) != StandingKind.Mark))
+            foreach (var pair in standing.Values.Where(p => standing.KindOf(p.Key) != StandingKind.Morality && standing.KindOf(p.Key) != StandingKind.Mark && standing.KindOf(p.Key) != StandingKind.Suspicion))
             {
                 parent.Add(UiKit.Label($"{standing.NoteName(pair.Key)}: {pair.Value}", "muted"));
             }

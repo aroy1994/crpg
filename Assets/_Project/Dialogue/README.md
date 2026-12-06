@@ -88,6 +88,40 @@ A line tagged `#mark` is spoken by **[The Mark]**, in violet italics. Offers are
   with the next word up.
 - Write the line as `Wren:` (the companion's short name) so their name and portrait show.
 
+## Quests (M5)
+Quests are `quest.*` data: stages with journal text and objectives, plus rewards. The journal (J) shows them.
+
+| Command | What it does |
+|---|---|
+| `<<quest_start quest.test-missing-patrol>>` | Starts the quest at its first stage, with a journal entry and a toast. |
+| `<<quest_stage quest.test-missing-patrol report>>` | Moves to a stage, starting the quest if needed. The stage's objectives start fresh. |
+| `<<quest_objective quest.test-missing-patrol find-box>>` | Ticks off an objective of the current stage. An objective with `completeOnFlag` also ticks itself off when that flag turns true. |
+| `<<quest_complete quest.test-missing-patrol>>` | Completes it and pays the rewards: XP for everyone (camp included), coins, items, standing and hero points. |
+| `<<quest_fail quest.test-missing-patrol>>` | Fails it. |
+
+- `quest_state(id)`: `"not_started"`, `"active"`, `"completed"` or `"failed"`.
+- `quest_stage(id)`: the current stage id (empty before the quest starts).
+
+## Companions joining and leaving (M5)
+- `<<join_party companion.x>>`: the companion joins the party, or waits at camp when the party is full (4). Swap companions at a camp
+  (a Camp interactable).
+- `<<leave_party companion.x>>`: the companion leaves the story for good (the confrontation outcome).
+- A companion waiting at camp didn't see the choice, so `<<standing companion.x n>>` does nothing for them. They still
+  get XP.
+- When approval falls to the confrontation threshold, the companion's `<ShortName>_Confrontation` node plays.
+
+## Dreams (M5)
+`dream.*` data names a Yarn node, a Mark stage range, the flags and quests needed, and a priority. After a completed rest, the
+highest-priority eligible dream plays once, in the dream presentation (dark violet, no portraits). Lines tagged
+`#mark` show as [The Mark]; offers use `<<mark ...>>`.
+
+## The inquisitor's suspicion (M5)
+- `<<suspicion 10>>`: changes the hidden suspicion (0 to 100). It also rises each day the party spends in a town
+  area with the Mark visible.
+- `suspicion_stage()`: 0 Unaware (0-24), 1 Curious (25-49), 2 Suspicious (50-74), 3 Hunting (75+).
+- `<<hide_mark true>>` / `<<hide_mark false>>`: content covers or uncovers the Mark (for example, after a Deception that worked).
+  Worn items with `hidesMark` (gloves, a high collar) cover it too. `mark_visible()` tells you whether it shows.
+
 ## Saving
 - `<<autosave>>` makes an autosave (before big choices). It's skipped in combat and within 30 seconds of the last.
 - The player can't save during a conversation. Loading an autosave made mid-conversation puts the party back where

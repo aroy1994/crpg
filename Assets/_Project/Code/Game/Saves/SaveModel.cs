@@ -166,6 +166,9 @@ namespace Crpg.Game.Saves
         /// <summary>The "Ask to use hero points" toggle (4-9); missing means on.</summary>
         public bool? AskHeroPoints { get; set; }
 
+        /// <summary>Waiting at camp rather than in the active party (M5).</summary>
+        public bool AtCamp { get; set; }
+
         /// <summary>Exploration activity (M7), by name; missing means none.</summary>
         public string Activity { get; set; }
 

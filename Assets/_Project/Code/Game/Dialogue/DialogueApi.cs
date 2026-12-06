@@ -62,7 +62,69 @@ namespace Crpg.Game.Dialogue
 
         public int MarkStage() => Party.Standing.GetMarkStage();
 
-        public void ChangeStanding(string id, int amount) => Party.Standing.Change(id, amount, "dialogue");
+        /// <summary>
+        /// &lt;&lt;standing id amount&gt;&gt;. A companion who isn't in the active party (waiting at camp, or not yet met)
+        /// didn't witness the choice, so their approval doesn't move (M5).
+        /// </summary>
+        public void ChangeStanding(string id, int amount)
+        {
+            if (Party.Standing.KindOf(id) == Crpg.Game.Story.StandingKind.Companion && Companion(id) == null)
+            {
+                return;
+            }
+
+            Party.Standing.Change(id, amount, "dialogue");
+        }
+
+        // ---- Quests (M5) ----
+
+        /// <summary>Lines for the game log when a quest pays out (the Unity side shows them).</summary>
+        public Action<string> Report { get; set; } = _ => { };
+
+        public void QuestStart(string questId) => Party.Quests.Start(questId);
+
+        public void QuestStage(string questId, string stageId) => Party.Quests.SetStage(questId, stageId);
+
+        public void QuestObjective(string questId, string objectiveId) => Party.Quests.CompleteObjective(questId, objectiveId);
+
+        public void QuestComplete(string questId)
+        {
+            foreach (var line in Party.Quests.Complete(questId))
+            {
+                Report("Reward: " + line);
+            }
+        }
+
+        public void QuestFail(string questId) => Party.Quests.Fail(questId);
+
+        public string QuestState(string questId) => Party.Quests.StateOf(questId);
+
+        public string QuestStageOf(string questId) => Party.Quests.StageOf(questId);
+
+        // ---- Companions joining and leaving (M5) ----
+
+        public void JoinParty(string companionId) => Report(Party.JoinParty(companionId));
+
+        public void LeaveParty(string companionId)
+        {
+            var line = Party.LeaveParty(companionId);
+            if (line != null)
+            {
+                Report(line);
+            }
+        }
+
+        // ---- The inquisitor's suspicion (M5) ----
+
+        public void ChangeSuspicion(int amount) => Party.Standing.Change(Crpg.Game.Story.StandingIds.Suspicion, amount, "dialogue");
+
+        /// <summary>0 Unaware, 1 Curious, 2 Suspicious, 3 Hunting.</summary>
+        public int SuspicionStage() => Party.Standing.GetSuspicionStage();
+
+        /// <summary>&lt;&lt;hide_mark true|false&gt;&gt;: content (a Deception that worked, a bandage) covers or uncovers the Mark.</summary>
+        public void HideMark(bool hidden) => Party.Standing.IsMarkHidden = hidden;
+
+        public bool MarkVisible() => Party.MarkVisible;
 
         public void Meet(string id) => Party.Standing.Meet(id);
 

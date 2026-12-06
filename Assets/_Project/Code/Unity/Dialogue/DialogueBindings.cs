@@ -34,7 +34,21 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
             Command(runner, "hero_point", (Action)(() => api().AwardHeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(api().Party.Registry).Milestone)));
 
+            Command(runner, "quest_start", (Action<string>)(id => api().QuestStart(id)));
+            Command(runner, "quest_stage", (Action<string, string>)((id, stage) => api().QuestStage(id, stage)));
+            Command(runner, "quest_objective", (Action<string, string>)((id, objective) => api().QuestObjective(id, objective)));
+            Command(runner, "quest_complete", (Action<string>)(id => api().QuestComplete(id)));
+            Command(runner, "quest_fail", (Action<string>)(id => api().QuestFail(id)));
+            Command(runner, "join_party", (Action<string>)(id => api().JoinParty(id)));
+            Command(runner, "leave_party", (Action<string>)(id => api().LeaveParty(id)));
+            Command(runner, "suspicion", (Action<int>)(amount => api().ChangeSuspicion(amount)));
+            Command(runner, "hide_mark", (Action<bool>)(hidden => api().HideMark(hidden)));
+
             Function(runner, "standing", (Func<string, float>)(id => api().Standing(id)));
+            Function(runner, "quest_state", (Func<string, string>)(id => api().QuestState(id)));
+            Function(runner, "quest_stage", (Func<string, string>)(id => api().QuestStageOf(id)));
+            Function(runner, "suspicion_stage", (Func<float>)(() => api().SuspicionStage()));
+            Function(runner, "mark_visible", (Func<bool>)(() => api().MarkVisible()));
             Function(runner, "standing_word", (Func<string, string>)(id => api().StandingWord(id)));
             Function(runner, "morality_label", (Func<string>)(() => api().MoralityLabel()));
             Function(runner, "mark_stage", (Func<float>)(() => api().MarkStage()));

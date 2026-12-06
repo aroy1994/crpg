@@ -129,6 +129,12 @@ namespace Crpg.Data
         /// <summary>Approval change when the player's morality label moves toward or away from a companion's values (S-8).</summary>
         public int DriftAmount { get; set; } = 5;
 
+        /// <summary>M5: the inquisitor's suspicion stages (Unaware, Curious, Suspicious, Hunting) by minimum value.</summary>
+        public List<MarkStageData> SuspicionStages { get; set; } = new List<MarkStageData>();
+
+        /// <summary>M5: how much suspicion rises for each day in town with the Mark visible.</summary>
+        public int SuspicionPerDay { get; set; } = 2;
+
         /// <summary>Defaults each companion can override (S-6, S-7).</summary>
         public CompanionStandingData Companion { get; set; } = new CompanionStandingData();
 

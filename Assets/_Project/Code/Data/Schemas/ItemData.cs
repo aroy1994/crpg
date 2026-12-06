@@ -65,6 +65,9 @@ namespace Crpg.Data
         public const string WhenWorn = "worn";
         public const string WhenCarried = "carried";
 
+        /// <summary>Worn, it covers the Mark (gloves, a high collar) so townsfolk can't see it (M5).</summary>
+        public bool HidesMark { get; set; }
+
         /// <summary>Held in a hand, it sheds bright light this far (feet), e.g. a torch: 20 (M7). 0 for no light.</summary>
         public int LightBrightFeet { get; set; }
 

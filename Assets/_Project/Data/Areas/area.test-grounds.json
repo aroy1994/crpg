@@ -7,5 +7,7 @@
   "scene": "Test_Movement",
   "light": "bright",
   "restAllowed": true,
-  "restInterruptChance": 0
+  "restInterruptChance": 0,
+  "town": true,
+  "camp": false
 }

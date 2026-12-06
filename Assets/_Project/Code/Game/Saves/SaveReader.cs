@@ -98,7 +98,9 @@ namespace Crpg.Game.Saves
             missing.UnionWith(missingStanding);
             party.Flags.Import(file.Flags);
             missing.UnionWith(party.Flags.Undeclared.Keys);
-            party.SaveSections["quests"] = file.Quests ?? new JObject();
+            var missingQuests = new List<string>();
+            party.Quests.Import(file.Quests, missingQuests);
+            missing.UnionWith(missingQuests);
             party.Dialogue = file.Dialogue == null ? new Crpg.Game.Dialogue.DialogueState() : SaveFormat.From<Crpg.Game.Dialogue.DialogueState>(file.Dialogue) ?? new Crpg.Game.Dialogue.DialogueState();
 
             result.Party = party;
@@ -124,14 +126,14 @@ namespace Crpg.Game.Saves
             }
 
             var unknown = build.References().Select(r => r.TargetId).Where(id => id != null && !registry.Contains(id)).ToList();
-            if (unknown.Count > 0 || party.Members.Count >= PartyState.MaxMembers)
+            if (unknown.Count > 0 || (!state.AtCamp && party.Members.Count >= PartyState.MaxMembers))
             {
                 missing.UnionWith(unknown);
                 party.KeptMembers.Add(raw.DeepClone());
                 return;
             }
 
-            var member = party.Add(build);
+            var member = state.AtCamp ? party.AddToCamp(build) : party.Add(build);
             var placed = new Dictionary<int, InventoryItem>();
             member.RestoreInventory(() =>
             {

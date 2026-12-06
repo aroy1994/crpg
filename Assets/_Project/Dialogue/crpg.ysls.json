@@ -88,6 +88,133 @@
       "language": "csharp",
       "documentation": "A story milestone: every party member gains a hero point (up to the maximum).",
       "parameters": []
+    },
+    {
+      "yarnName": "quest_start",
+      "definitionName": "quest_start",
+      "language": "csharp",
+      "documentation": "Start a quest (its first stage's journal entry is written).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "quest_stage",
+      "definitionName": "quest_stage",
+      "language": "csharp",
+      "documentation": "Move a quest to a stage (starts it if needed).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "documentation": "the stage id"
+        }
+      ]
+    },
+    {
+      "yarnName": "quest_objective",
+      "definitionName": "quest_objective",
+      "language": "csharp",
+      "documentation": "Tick off an objective of the quest's current stage.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        },
+        {
+          "name": "objective",
+          "type": "string",
+          "documentation": "the objective id"
+        }
+      ]
+    },
+    {
+      "yarnName": "quest_complete",
+      "definitionName": "quest_complete",
+      "language": "csharp",
+      "documentation": "Complete a quest and pay its rewards.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "quest_fail",
+      "definitionName": "quest_fail",
+      "language": "csharp",
+      "documentation": "Fail a quest.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "join_party",
+      "definitionName": "join_party",
+      "language": "csharp",
+      "documentation": "A companion joins: into the party if there's room, else to wait at camp.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "leave_party",
+      "definitionName": "leave_party",
+      "language": "csharp",
+      "documentation": "A companion leaves the story for good (from the party or the camp).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "suspicion",
+      "definitionName": "suspicion",
+      "language": "csharp",
+      "documentation": "Change the inquisitor's suspicion (hidden, 0 to 100).",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "number",
+          "documentation": "Positive or negative."
+        }
+      ]
+    },
+    {
+      "yarnName": "hide_mark",
+      "definitionName": "hide_mark",
+      "language": "csharp",
+      "documentation": "Cover (true) or uncover (false) the Mark, e.g. after a Deception that worked.",
+      "parameters": [
+        {
+          "name": "hidden",
+          "type": "bool",
+          "documentation": ""
+        }
+      ]
     }
   ],
   "functions": [
@@ -243,6 +370,58 @@
       "definitionName": "check_passed",
       "language": "csharp",
       "documentation": "Did the last check succeed (success or critical success)?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "quest_state",
+      "definitionName": "quest_state",
+      "language": "csharp",
+      "documentation": "A quest's state: not_started, active, completed or failed.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "quest_stage",
+      "definitionName": "quest_stage",
+      "language": "csharp",
+      "documentation": "A quest's current stage id, or an empty string before it starts.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "quest.*"
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "suspicion_stage",
+      "definitionName": "suspicion_stage",
+      "language": "csharp",
+      "documentation": "The inquisitor's suspicion: 0 Unaware, 1 Curious, 2 Suspicious, 3 Hunting.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "mark_visible",
+      "definitionName": "mark_visible",
+      "language": "csharp",
+      "documentation": "True when the Mark shows (Spreading or worse, and nothing hides it).",
       "parameters": [],
       "return": {
         "type": "bool"

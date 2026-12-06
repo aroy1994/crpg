@@ -1,0 +1,11 @@
+{
+  "id": "dream.test-whispers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: whispers in the dark",
+  "description": "Test dream (M5): plays once after the first completed rest. The Mark speaks and makes an offer.",
+  "yarnNode": "TestDream_Whispers",
+  "priority": 1,
+  "minMarkStage": 0,
+  "onceOnly": true
+}

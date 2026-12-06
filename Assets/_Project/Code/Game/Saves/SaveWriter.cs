@@ -39,7 +39,9 @@ namespace Crpg.Game.Saves
                     LastRestStarted = party.Clock.LastRestStarted,
                     Immunities = party.Clock.Immunities.ToDictionary(p => p.Key, p => p.Value),
                 },
-                Party = party.Members.Select(Member).Concat(party.KeptMembers.Select(k => (JObject)k.DeepClone())).ToList(),
+                Party = party.Members.Select(Member)
+                    .Concat(party.Camp.Select(m => { var o = Member(m); o["atCamp"] = true; return o; }))
+                    .Concat(party.KeptMembers.Select(k => (JObject)k.DeepClone())).ToList(),
                 Stash = party.Stash.Items.Select(i => (JToken)Item(i, null, null)).Concat(party.KeptStash.Select(k => k.DeepClone())).ToList(),
                 Copper = party.Purse.Copper,
                 Loot = new LootState
@@ -49,7 +51,7 @@ namespace Crpg.Game.Saves
                 },
                 Standing = party.Standing.Export(),
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
-                Quests = Section(party, "quests"),
+                Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };
             return SaveFormat.ToJson(file);

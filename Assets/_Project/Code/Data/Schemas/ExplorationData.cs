@@ -17,6 +17,12 @@ namespace Crpg.Data
 
         public bool RestAllowed { get; set; } = true;
 
+        /// <summary>A town: the inquisitor's people notice a visible Mark here (M5 suspicion).</summary>
+        public bool Town { get; set; }
+
+        /// <summary>A camp: companions can be swapped in and out here (M5).</summary>
+        public bool Camp { get; set; }
+
         /// <summary>Chance (0–1) that a rest here is interrupted by one of <see cref="InterruptEncounters"/>.</summary>
         public double RestInterruptChance { get; set; }
 
