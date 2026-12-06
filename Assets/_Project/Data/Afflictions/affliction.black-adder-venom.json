@@ -1,0 +1,30 @@
+{
+  "id": "affliction.black-adder-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Black Adder Venom",
+  "description": "A plain snake venom that burns through the blood.",
+  "traits": [
+    "trait.poison",
+    "trait.injury"
+  ],
+  "kind": "poison",
+  "level": 2,
+  "save": "fortitude",
+  "dc": 18,
+  "maximumDuration": "3 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d4"
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d6"
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d8"
+    }
+  ]
+}

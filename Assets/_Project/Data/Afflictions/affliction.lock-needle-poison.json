@@ -1,0 +1,47 @@
+{
+  "id": "affliction.lock-needle-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock-Needle Poison",
+  "description": "The weakening poison on a trapped lock's spring needle. It saps vitality hour by hour.",
+  "traits": [
+    "trait.poison"
+  ],
+  "kind": "poison",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 19,
+  "maximumDuration": "4 hours",
+  "stages": [
+    {
+      "interval": "1 hour",
+      "damage": "1d6",
+      "conditions": [
+        {
+          "id": "condition.drained",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 hour",
+      "damage": "2d6",
+      "conditions": [
+        {
+          "id": "condition.drained",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "interval": "1 hour",
+      "damage": "3d6",
+      "conditions": [
+        {
+          "id": "condition.drained",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

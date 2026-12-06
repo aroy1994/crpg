@@ -357,6 +357,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var result = new StrikeResult(check, damage, deadly, taken);
+            StrikeAfflictions.AfterStrike(encounter, Weapon, foe, check.Degree, damage);
             var summary = Summarize(actor, foe, result);
             encounter.Log.Add(summary, details.ToArray());
             encounter.Log.Float(foe, FloatingFor(result), KindFor(result));

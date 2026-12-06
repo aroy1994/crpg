@@ -1,0 +1,52 @@
+{
+  "id": "affliction.putrid-plague",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Putrid Plague",
+  "description": "A rot carried in a giant rat's bite: nothing at first, then sickness, sluggishness, a deep sleep and death over days.",
+  "traits": [
+    "trait.disease"
+  ],
+  "kind": "disease",
+  "level": -1,
+  "save": "fortitude",
+  "dc": 14,
+  "stages": [
+    {
+      "interval": "1d4 hours"
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.sickened",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.sickened",
+          "value": 1
+        },
+        {
+          "id": "condition.slowed",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.unconscious"
+        }
+      ]
+    },
+    {
+      "dead": true
+    }
+  ]
+}

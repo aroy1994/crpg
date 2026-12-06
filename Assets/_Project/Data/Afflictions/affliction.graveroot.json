@@ -1,0 +1,42 @@
+{
+  "id": "affliction.graveroot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Graveroot",
+  "description": "Milky sap from a pale shrub that fogs the mind as it burns.",
+  "traits": [
+    "trait.poison",
+    "trait.injury"
+  ],
+  "kind": "poison",
+  "level": 3,
+  "save": "fortitude",
+  "dc": 19,
+  "maximumDuration": "4 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d8"
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d10",
+      "conditions": [
+        {
+          "id": "condition.stupefied",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "2d6",
+      "conditions": [
+        {
+          "id": "condition.stupefied",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

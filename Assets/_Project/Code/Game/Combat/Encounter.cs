@@ -288,6 +288,16 @@ namespace Crpg.Game.Combat
                 Log.Add($"{actor.Name} takes {tick.DamageTaken} persistent {tick.DamageType} damage.");
             }
 
+            // A round passes for a creature's afflictions at the end of its turn. Party members' afflictions follow
+            // the party clock instead (it moves 6 seconds a round in a fight), so they aren't counted twice.
+            if (actor.HeroPoints == null && !actor.IsPlayerControlled)
+            {
+                foreach (var line in actor.Creature.Afflictions.Advance(Rules.Afflictions.GameTime.SecondsPerRound, Roller))
+                {
+                    Log.Add(line);
+                }
+            }
+
             if (actor.IsFleeing && actor.CanFight)
             {
                 actor.HasFled = true;

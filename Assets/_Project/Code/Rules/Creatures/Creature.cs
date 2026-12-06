@@ -22,6 +22,7 @@ namespace Crpg.Rules.Creatures
         {
             Name = string.IsNullOrWhiteSpace(name) ? throw new ArgumentException("A creature needs a name.", nameof(name)) : name;
             Level = level;
+            Afflictions = new Crpg.Rules.Afflictions.AfflictionSet(this);
         }
 
         public string Name { get; }
@@ -72,6 +73,9 @@ namespace Crpg.Rules.Creatures
         public int MaxHitPoints => Math.Max(0, BaseMaxHitPoints - Conditions.MaxHitPointReduction(Level));
 
         public ConditionSet Conditions { get; } = new ConditionSet();
+
+        /// <summary>Poisons, diseases and curses at work on this creature.</summary>
+        public Crpg.Rules.Afflictions.AfflictionSet Afflictions { get; }
 
         public TurnState Turn { get; } = new TurnState();
 

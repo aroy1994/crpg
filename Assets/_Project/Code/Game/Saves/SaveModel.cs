@@ -175,6 +175,9 @@ namespace Crpg.Game.Saves
         /// <summary>Picks broken by a Pick a Lock critical failure (M7).</summary>
         public bool BrokenPicks { get; set; }
 
+        /// <summary>Poisons and diseases at work (B-3); missing in older saves means none.</summary>
+        public List<AfflictionSave> Afflictions { get; set; } = new List<AfflictionSave>();
+
         /// <summary>Loose ammunition left from opened bundles, by item ID.</summary>
         public Dictionary<string, int> LooseUses { get; set; } = new Dictionary<string, int>();
 
@@ -227,5 +230,29 @@ namespace Crpg.Game.Saves
         public int X { get; set; }
 
         public int Y { get; set; }
+    }
+
+    /// <summary>One case of an affliction, by the affliction's content ID.</summary>
+    public sealed class AfflictionSave
+    {
+        public string Id { get; set; }
+
+        public int Dc { get; set; }
+
+        public int Stage { get; set; }
+
+        public int StageAfterOnset { get; set; }
+
+        public long OnsetRemaining { get; set; }
+
+        public long Elapsed { get; set; }
+
+        public long InStage { get; set; }
+
+        public long StageLength { get; set; }
+
+        public int SuccessesInARow { get; set; }
+
+        public bool Cleansed { get; set; }
     }
 }

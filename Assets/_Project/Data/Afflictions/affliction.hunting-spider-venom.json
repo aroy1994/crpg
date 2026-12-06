@@ -1,0 +1,52 @@
+{
+  "id": "affliction.hunting-spider-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hunting Spider Venom",
+  "description": "A hunting spider's bite leaves its prey shaky and slow to guard itself.",
+  "traits": [
+    "trait.poison"
+  ],
+  "kind": "poison",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 16,
+  "maximumDuration": "6 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.off-guard"
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d6",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 1
+        },
+        {
+          "id": "condition.off-guard"
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d6",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 2
+        },
+        {
+          "id": "condition.off-guard"
+        }
+      ]
+    }
+  ]
+}

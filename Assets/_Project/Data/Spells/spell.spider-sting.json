@@ -35,23 +35,6 @@
       "failure",
       "criticalFailure"
     ],
-    "outcomes": [
-      {
-        "on": [
-          "failure"
-        ],
-        "condition": "condition.enfeebled",
-        "value": 1,
-        "rounds": 1
-      },
-      {
-        "on": [
-          "criticalFailure"
-        ],
-        "condition": "condition.enfeebled",
-        "value": 2,
-        "rounds": 1
-      }
-    ]
+    "affliction": "affliction.spider-venom"
   }
 }

@@ -1,0 +1,43 @@
+{
+  "id": "affliction.giant-centipede-bite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Centipede Bite",
+  "description": "The weaker venom of a live giant centipede's mandibles.",
+  "traits": [
+    "trait.poison"
+  ],
+  "kind": "poison",
+  "level": -1,
+  "save": "fortitude",
+  "dc": 14,
+  "maximumDuration": "6 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d4"
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.off-guard"
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 1
+        },
+        {
+          "id": "condition.fatigued"
+        }
+      ]
+    }
+  ]
+}

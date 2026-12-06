@@ -1,0 +1,47 @@
+{
+  "id": "affliction.goblin-pox",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goblin Pox",
+  "description": "An itching, allergic rash from the goblin pox spell. Its DC is the caster's spell DC.",
+  "traits": [
+    "trait.disease"
+  ],
+  "kind": "disease",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 0,
+  "stages": [
+    {
+      "interval": "1 round",
+      "conditions": [
+        {
+          "id": "condition.sickened",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "conditions": [
+        {
+          "id": "condition.sickened",
+          "value": 1
+        },
+        {
+          "id": "condition.slowed",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.sickened",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

@@ -48,7 +48,8 @@
       "damageType": "piercing",
       "traits": [
         "trait.finesse"
-      ]
+      ],
+      "affliction": "affliction.hunting-spider-venom"
     }
   ],
   "abilities": [
@@ -57,9 +58,7 @@
       "traits": [
         "trait.poison"
       ],
-      "description": "A bite injects venom (Fortitude DC 16, up to 6 rounds): poison damage each round with off-guard, growing to clumsy 1 and then clumsy 2.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no poisons yet: needs afflictions with stages"
+      "description": "A bite injects venom (Fortitude DC 16, up to 6 rounds): poison damage each round with off-guard, growing to clumsy 1 and then clumsy 2."
     },
     {
       "name": "Web",

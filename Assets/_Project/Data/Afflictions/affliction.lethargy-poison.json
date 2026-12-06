@@ -1,0 +1,52 @@
+{
+  "id": "affliction.lethargy-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lethargy Poison",
+  "description": "A sleeping draught for blades: the victim slows, then drops into a sleep nothing short of time will break.",
+  "traits": [
+    "trait.poison",
+    "trait.injury"
+  ],
+  "kind": "poison",
+  "level": 2,
+  "save": "fortitude",
+  "dc": 18,
+  "maximumDuration": "4 hours",
+  "stages": [
+    {
+      "interval": "1 round",
+      "conditions": [
+        {
+          "id": "condition.slowed",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 minute",
+      "conditions": [
+        {
+          "id": "condition.slowed",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "conditions": [
+        {
+          "id": "condition.unconscious"
+        }
+      ]
+    },
+    {
+      "interval": "1d4 hours",
+      "conditions": [
+        {
+          "id": "condition.unconscious"
+        }
+      ]
+    }
+  ]
+}

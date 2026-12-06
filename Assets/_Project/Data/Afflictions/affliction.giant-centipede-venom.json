@@ -1,0 +1,44 @@
+{
+  "id": "affliction.giant-centipede-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Centipede Venom",
+  "description": "Centipede venom that locks up the muscles and drains the body's energy.",
+  "traits": [
+    "trait.poison",
+    "trait.injury"
+  ],
+  "kind": "poison",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 17,
+  "maximumDuration": "6 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d4"
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.fatigued"
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 1
+        },
+        {
+          "id": "condition.fatigued"
+        }
+      ]
+    }
+  ]
+}

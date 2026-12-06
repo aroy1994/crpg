@@ -167,12 +167,48 @@ namespace Crpg.Unity.Exploration
                 combat.CombatStarted -= OnCombatStarted;
             }
 
+            _afflictions?.Dispose();
             RestoreLighting();
+        }
+
+        private PartyAfflictions _afflictions;
+        private bool _wasInCombat;
+
+        /// <summary>Keeps the party's poisons and diseases moving with the party clock, and lets round-long ones finish after a fight.</summary>
+        private void UpdateAfflictions()
+        {
+            var party = Party;
+            if (_afflictions?.Party != party)
+            {
+                _afflictions?.Dispose();
+                _afflictions = party != null ? new PartyAfflictions(party, Roller, AfflictionLog) : null;
+            }
+
+            var inCombat = combat != null && combat.InCombat;
+            if (_wasInCombat && !inCombat && party != null)
+            {
+                PartyAfflictions.SettleShortOnes(party);
+            }
+
+            _wasInCombat = inCombat;
+        }
+
+        private void AfflictionLog(string line)
+        {
+            if (combat != null && combat.InCombat)
+            {
+                combat.Encounter.Log.Add(line);
+            }
+            else
+            {
+                Log(line);
+            }
         }
 
         private void Update()
         {
             UpdateLighting();
+            UpdateAfflictions();
             if (combat == null || combat.InCombat || Time.time < _nextTick)
             {
                 return;

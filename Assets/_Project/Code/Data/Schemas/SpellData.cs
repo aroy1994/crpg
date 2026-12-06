@@ -91,6 +91,11 @@ namespace Crpg.Data
             {
                 yield return new ContentReference("effect.outcomes", id, typeof(ConditionData));
             }
+
+            if (Effect?.Affliction != null)
+            {
+                yield return new ContentReference("effect.affliction", Effect.Affliction, typeof(AfflictionData));
+            }
         }
 
         public override IEnumerable<string> CheckFields()

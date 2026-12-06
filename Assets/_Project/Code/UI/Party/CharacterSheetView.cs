@@ -447,6 +447,15 @@ namespace Crpg.UI.Party
         {
             var c = member.Character;
             _content.Add(UiKit.Label($"HP {c.HitPoints}/{c.MaxHitPoints}" + (c.TemporaryHitPoints > 0 ? $" (+{c.TemporaryHitPoints} temporary)" : string.Empty), "sheet-line"));
+            foreach (var affliction in c.Afflictions.Active)
+            {
+                var state = affliction.InOnset ? "not yet taken hold" : $"stage {affliction.Stage} of {affliction.Definition.HighestStage}";
+                var line = UiKit.Label($"{affliction.Definition.Name} ({state})", "feat-line");
+                var description = _registry.TryGet<AfflictionData>(affliction.Definition.Id, out var data) ? data.Description : string.Empty;
+                _screens.Tip.Attach(line, () => $"<b>{affliction.Definition.Name}</b>\n{description}\n{Names.Title(affliction.Definition.SaveId)} DC {affliction.Dc} at the end of each stage.");
+                _content.Add(line);
+            }
+
             if (c.Conditions.Active.Count == 0)
             {
                 _content.Add(UiKit.Label("No conditions.", "muted"));

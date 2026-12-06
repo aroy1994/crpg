@@ -209,6 +209,12 @@ namespace Crpg.Game.Exploration
                     victim.Conditions.Add(trap.ConditionId, trap.ConditionValue);
                     lines.Add($"{victimName} is {trap.ConditionId.Replace("condition.", string.Empty)}.");
                 }
+
+                var affliction = Rules.Afflictions.AfflictionCatalog.Find(trap.Affliction);
+                if (affliction != null && !victim.IsDead)
+                {
+                    lines.Add(victim.Afflictions.Expose(affliction, roller));
+                }
             }
             else
             {

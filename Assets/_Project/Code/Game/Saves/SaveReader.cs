@@ -163,6 +163,17 @@ namespace Crpg.Game.Saves
             member.HeroPoints.Ask = state.AskHeroPoints ?? true;
             member.Activity = System.Enum.TryParse<Crpg.Game.Exploration.ExplorationActivity>(state.Activity ?? string.Empty, out var activity) ? activity : Crpg.Game.Exploration.ExplorationActivity.None;
             member.BrokenPicks = state.BrokenPicks;
+            foreach (var saved in state.Afflictions ?? new List<AfflictionSave>())
+            {
+                // An affliction from a content pack that's no longer installed is dropped, like a missing item.
+                var definition = Crpg.Rules.Afflictions.AfflictionCatalog.Find(saved.Id);
+                if (definition != null)
+                {
+                    member.Character.Afflictions.Restore(Crpg.Rules.Afflictions.AfflictionState.Restore(definition, saved.Dc, saved.Stage, saved.StageAfterOnset,
+                        saved.OnsetRemaining, saved.Elapsed, saved.InStage, saved.StageLength, saved.SuccessesInARow, saved.Cleansed));
+                }
+            }
+
             member.LooseUses.Clear();
             foreach (var pair in state.LooseUses.Where(p => registry.Contains(p.Key)))
             {

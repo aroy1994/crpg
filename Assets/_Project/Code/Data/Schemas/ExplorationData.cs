@@ -124,6 +124,9 @@ namespace Crpg.Data
 
         public int ConditionValue { get; set; } = 1;
 
+        /// <summary>An affliction a hit (or failed save) exposes the victim to, like a poisoned needle's poison (optional).</summary>
+        public string Affliction { get; set; }
+
         /// <summary>Parts of the effect the engine doesn't apply yet (poisons...).</summary>
         public bool NeedsEngineSupport { get; set; }
 
@@ -185,6 +188,11 @@ namespace Crpg.Data
             if (ConditionId != null)
             {
                 yield return new ContentReference("conditionId", ConditionId, typeof(ConditionData));
+            }
+
+            if (Affliction != null)
+            {
+                yield return new ContentReference("affliction", Affliction, typeof(AfflictionData));
             }
         }
     }

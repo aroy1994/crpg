@@ -14,6 +14,12 @@ namespace Crpg.Data
     {
         public const string Enemy = "enemy";
         public const string Ally = "ally";
+
+        /// <summary>
+        /// An affliction the spell inflicts (spider sting's venom). The spell's save is the initial save: failure gives
+        /// stage 1, critical failure stage 2.
+        /// </summary>
+        public string Affliction { get; set; }
         public const string Creature = "creature";
         public const string Self = "self";
 

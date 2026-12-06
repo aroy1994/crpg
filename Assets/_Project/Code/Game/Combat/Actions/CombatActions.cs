@@ -120,6 +120,11 @@ namespace Crpg.Game.Combat.Actions
                 actions.Add(new UseHealingItemAction(item));
             }
 
+            foreach (var item in combatant.Pack.Items.Where(ApplyPoisonAction.IsInjuryPoison))
+            {
+                actions.Add(new ApplyPoisonAction(item));
+            }
+
             foreach (var item in combatant.Pack.Items.Where(i => i.Bomb != null))
             {
                 actions.Add(new BombStrikeAction(item, combatant));

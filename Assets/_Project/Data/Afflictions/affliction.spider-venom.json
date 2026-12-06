@@ -1,0 +1,37 @@
+{
+  "id": "affliction.spider-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spider Venom",
+  "description": "The venom of the spider sting spell, which saps strength. Its DC is the caster's spell DC.",
+  "traits": [
+    "trait.poison"
+  ],
+  "kind": "poison",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 0,
+  "maximumDuration": "4 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d4",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

@@ -59,7 +59,8 @@
         "trait.finesse",
         "trait.magical",
         "trait.unholy"
-      ]
+      ],
+      "affliction": "affliction.hollowling-venom"
     }
   ],
   "abilities": [
@@ -75,9 +76,7 @@
       "traits": [
         "trait.poison"
       ],
-      "description": "A sting injects venom (Fortitude DC 16, up to 6 rounds): 1d6 poison and clumsy 1, then slowed 1 as well.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no poisons yet: needs afflictions with stages"
+      "description": "A sting injects venom (Fortitude DC 16, up to 6 rounds): 1d6 poison and clumsy 1, then slowed 1 as well."
     },
     {
       "name": "Dark Mending",

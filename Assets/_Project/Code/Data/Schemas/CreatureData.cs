@@ -208,6 +208,11 @@ namespace Crpg.Data
                 }
             }
 
+            foreach (var strike in Strikes.Where(s => s.Affliction != null))
+            {
+                yield return new ContentReference($"strikes[{strike.Name}].affliction", strike.Affliction, typeof(AfflictionData));
+            }
+
             foreach (var strike in Strikes)
             {
                 foreach (var trait in strike.Traits)
@@ -263,6 +268,9 @@ namespace Crpg.Data
         public List<string> Traits { get; set; } = new List<string>();
 
         public int? RangeFeet { get; set; }
+
+        /// <summary>An affliction a hit exposes the target to ("plus giant centipede venom"), optional.</summary>
+        public string Affliction { get; set; }
 
         /// <summary>Melee reach in feet when it isn't 5 (stat blocks list "reach 10 feet" on the Strike).</summary>
         public int? ReachFeet { get; set; }

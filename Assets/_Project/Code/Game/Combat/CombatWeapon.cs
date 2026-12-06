@@ -44,6 +44,12 @@ namespace Crpg.Game.Combat
         /// <summary>Die size added on a critical hit (deadly d10 = 10); 0 if the weapon isn't deadly.</summary>
         public int DeadlyDieSides { get; }
 
+        /// <summary>An affliction every hit carries (a creature's venomous bite), or null.</summary>
+        public Rules.Afflictions.AfflictionDefinition Affliction { get; set; }
+
+        /// <summary>An injury poison coating the weapon until its next Strike that isn't a plain miss, or null.</summary>
+        public Rules.Afflictions.AfflictionDefinition Coating { get; set; }
+
         public bool IsAgile => Profile.IsAgile;
 
         public bool IsFinesse => Profile.IsFinesse;
@@ -70,7 +76,10 @@ namespace Crpg.Game.Combat
         public static CombatWeapon From(StrikeData strike)
         {
             var range = strike.Ranged ? strike.RangeFeet ?? DefaultReachFeet : (int?)null;
-            return new CombatWeapon("strike." + strike.Name, strike.ToWeaponProfile(), range, 0, DeadlySides(strike.Traits), reachFeet: strike.ReachFeet ?? DefaultReachFeet);
+            return new CombatWeapon("strike." + strike.Name, strike.ToWeaponProfile(), range, 0, DeadlySides(strike.Traits), reachFeet: strike.ReachFeet ?? DefaultReachFeet)
+            {
+                Affliction = Rules.Afflictions.AfflictionCatalog.Find(strike.Affliction),
+            };
         }
 
         private static int DeadlySides(IEnumerable<string> traits)

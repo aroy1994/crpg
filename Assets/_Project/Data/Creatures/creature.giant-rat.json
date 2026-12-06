@@ -49,7 +49,8 @@
       "traits": [
         "trait.agile",
         "trait.finesse"
-      ]
+      ],
+      "affliction": "affliction.putrid-plague"
     }
   ],
   "abilities": [
@@ -58,9 +59,7 @@
       "traits": [
         "trait.disease"
       ],
-      "description": "A bite can pass on a wasting sickness (Fortitude DC 14): first no symptoms, then sickened, then sickened and slowed, then unconsciousness and death over days. The sickness can't be shaken off until it's cured.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no diseases yet: needs afflictions with stages"
+      "description": "A bite can pass on a wasting sickness (Fortitude DC 14): first no symptoms, then sickened, then sickened and slowed, then unconsciousness and death over days. The sickness can't be shaken off until it's cured."
     }
   ],
   "loot": [],

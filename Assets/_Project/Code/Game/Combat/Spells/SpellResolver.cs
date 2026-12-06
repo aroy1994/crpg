@@ -303,6 +303,21 @@ namespace Crpg.Game.Combat.Spells
                 line.Add($"{dice} persistent {numbers.Persistent.Type}");
             }
 
+            var affliction = Rules.Afflictions.AfflictionCatalog.Find(effect.Affliction);
+            if (affliction != null && degree.HasValue && !degree.Value.IsSuccess() && !target.Creature.IsDead)
+            {
+                // The spell's save is the initial save; the affliction's later saves use the caster's spell DC.
+                if (Actions.StrikeAfflictions.IsImmune(target, affliction))
+                {
+                    line.Add($"immune to {affliction.Name}");
+                }
+                else
+                {
+                    var spellDc = affliction.Dc > 0 ? affliction.Dc : context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
+                    line.Add(target.Creature.Afflictions.Afflict(affliction, degree.Value, context.Encounter.Roller, dc: spellDc).TrimEnd('.'));
+                }
+            }
+
             foreach (var outcome in effect.Outcomes.Where(o => degreeName == null || o.On.Contains(degreeName)))
             {
                 if (target.Creature.IsDead)

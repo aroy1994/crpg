@@ -1,0 +1,41 @@
+{
+  "id": "affliction.hollowling-venom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollowling Venom",
+  "description": "A hollowling's numbing sting: the limbs go clumsy, then heavy.",
+  "traits": [
+    "trait.poison"
+  ],
+  "kind": "poison",
+  "level": 1,
+  "save": "fortitude",
+  "dc": 16,
+  "maximumDuration": "6 rounds",
+  "stages": [
+    {
+      "interval": "1 round",
+      "damage": "1d6",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 round",
+      "damage": "1d6",
+      "conditions": [
+        {
+          "id": "condition.clumsy",
+          "value": 1
+        },
+        {
+          "id": "condition.slowed",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

@@ -110,10 +110,13 @@ namespace Crpg.Data
 
     public static class ConditionContent
     {
-        /// <summary>Puts every loaded condition into the rules engine's catalog, replacing what was there.</summary>
+        /// <summary>Puts every loaded condition (and affliction) into the rules engine's catalogs, replacing what was there.</summary>
         public static void LoadIntoCatalog(ContentRegistry registry)
         {
             ConditionCatalog.Load(registry.OfType<ConditionData>().Select(c => c.ToDefinition()));
+
+            // Afflictions hand out conditions, so they load with them.
+            Crpg.Rules.Afflictions.AfflictionCatalog.Load(registry.OfType<AfflictionData>().Select(d => d.ToDefinition()));
         }
     }
 }

@@ -496,6 +496,15 @@ namespace Crpg.Data
         /// <summary>For elixirs and mutagens that grant timed bonuses (and drawbacks).</summary>
         public ElixirData Elixir { get; set; }
 
+        /// <summary>For poisons: the affliction a dose exposes its victim to (injury poisons coat a weapon first).</summary>
+        public string Affliction { get; set; }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            var all = base.References();
+            return Affliction == null ? all : all.Concat(new[] { new ContentReference("affliction", Affliction, typeof(AfflictionData)) });
+        }
+
         protected override IEnumerable<string> CheckItemFields()
         {
             if (Activation != null && !Known.ActionCosts.Contains(Activation))
