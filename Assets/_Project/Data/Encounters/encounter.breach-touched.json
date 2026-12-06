@@ -1,0 +1,25 @@
+{
+  "id": "encounter.breach-touched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Touched",
+  "description": "A wretch and a hollowling, twisted by what passed through the Breach.",
+  "creatures": [
+    {
+      "creatureId": "creature.touched-wretch",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.touched-hollowling",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "low",
+  "kind": "filler"
+}

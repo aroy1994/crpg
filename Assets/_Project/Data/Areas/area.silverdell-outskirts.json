@@ -1,0 +1,15 @@
+{
+  "id": "area.silverdell-outskirts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell Outskirts",
+  "description": "The road to Ravensmoor, the edge of the deep woods and the Grey Company camp outside town.",
+  "scene": "Silverdell",
+  "light": "bright",
+  "restAllowed": false,
+  "town": false,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

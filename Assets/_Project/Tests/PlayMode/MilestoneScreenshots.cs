@@ -363,6 +363,74 @@ namespace Crpg.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator M8a_SilverdellAndTheMine()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            // Shaders compiled in the background show as cyan placeholders: compile them before drawing instead.
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
+            Crpg.Unity.Session.GameSession.Clear();
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Silverdell.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            // An overview needs more height than the rig allows in play: pause it and lift the camera.
+            yield return new WaitForSeconds(0.5f);
+            rig.enabled = false;
+            var view = rig.GetComponentInChildren<Camera>();
+            view.farClipPlane = 400f;
+            view.transform.position = new Vector3(-4f, 0f, 2f) - (view.transform.forward * 105f);
+            yield return new WaitForSeconds(1f);
+            yield return CaptureWithUi("M8a-1");
+
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Mine_UpperWorkings.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            yield return new WaitForSeconds(0.5f);
+            var exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            var registry = Crpg.Unity.Content.ContentSource.Registry;
+            var views = exploration.PartyViews.ToArray();
+            var spots = new[] { new Vector3(27f, 0f, 0f), new Vector3(25.5f, 0f, 0.8f), new Vector3(25f, 0f, -0.8f), new Vector3(23.5f, 0f, 0f) };
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(spots[i]);
+            }
+
+            var bearer = exploration.MemberOf(views[1]);
+            var torch = new Crpg.Game.Inventory.InventoryItem(registry.Get<Crpg.Data.ItemData>("item.torch"));
+            bearer.Inventory.Grid.TryAdd(torch);
+            bearer.Inventory.TryEquip(torch, Crpg.Game.Inventory.EquipSlot.OffHand);
+            rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(34f, 0f, 0f));
+            rig.Distance = 24f;
+            exploration.Tick();
+            yield return new WaitForSeconds(2.5f);
+            yield return CaptureWithUi("M8a-2");
+
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Mine_Breach.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            yield return new WaitForSeconds(0.5f);
+            exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            views = exploration.PartyViews.ToArray();
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(new Vector3(50f + (i * 0.9f), 0f, (i % 2) - 0.5f));
+            }
+
+            bearer = exploration.MemberOf(views[0]);
+            torch = new Crpg.Game.Inventory.InventoryItem(registry.Get<Crpg.Data.ItemData>("item.torch"));
+            bearer.Inventory.Grid.TryAdd(torch);
+            bearer.Inventory.TryEquip(torch, Crpg.Game.Inventory.EquipSlot.OffHand);
+            rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(58f, 0f, 0f));
+            rig.Distance = 30f;
+            exploration.Tick();
+            yield return new WaitForSeconds(2.5f);
+            yield return CaptureWithUi("M8a-3");
+        }
+
+        [UnityTest]
         public IEnumerator M3_1_CharacterCreation()
         {
 #if UNITY_EDITOR

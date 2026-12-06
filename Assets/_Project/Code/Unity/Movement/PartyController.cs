@@ -86,6 +86,48 @@ namespace Crpg.Unity.Movement
             {
                 Session.SaveService.ApplyScene(saved, this, cameraRig);
             }
+            else
+            {
+                PlaceAtSpawn(Session.GameSession.TakePendingSpawn());
+            }
+        }
+
+        /// <summary>
+        /// M8a: arriving through an exit, the party stands around the spawn point with that id, facing its way.
+        /// </summary>
+        public void PlaceAtSpawn(string spawnId)
+        {
+            if (string.IsNullOrEmpty(spawnId))
+            {
+                return;
+            }
+
+            var spawn = FindObjectsByType<World.SpawnPoint>(FindObjectsInactive.Exclude).FirstOrDefault(s => s.Id == spawnId);
+            if (spawn == null)
+            {
+                Debug.LogWarning($"No spawn point \"{spawnId}\" in this scene.");
+                return;
+            }
+
+            var right = spawn.transform.right;
+            var back = -spawn.transform.forward;
+            for (var i = 0; i < members.Length; i++)
+            {
+                var offset = (right * ((i % 2 == 0 ? -0.6f : 0.6f))) + (back * (0.9f * (i / 2)));
+                var spot = spawn.transform.position + offset;
+                if (UnityEngine.AI.NavMesh.SamplePosition(spot, out var hit, 3f, UnityEngine.AI.NavMesh.AllAreas))
+                {
+                    spot = hit.position;
+                }
+
+                members[i].Agent.Warp(spot);
+                members[i].transform.rotation = spawn.transform.rotation;
+            }
+
+            if (cameraRig != null)
+            {
+                cameraRig.LookAt(spawn.transform.position);
+            }
         }
 
         /// <summary>Combat turns this controller off; the move marker shouldn't linger over the fight.</summary>

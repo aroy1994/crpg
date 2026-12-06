@@ -50,6 +50,28 @@ namespace Crpg.Unity.Session
             _pendingScene = loaded.Scene;
         }
 
+        private static string _pendingSpawn;
+        private static string _travelTarget;
+
+        /// <summary>
+        /// M8a: goes to another scene through an exit. The party (even the test stand-in party) comes along, and
+        /// arrives at the SpawnPoint with that id; arriving autosaves (SaveService).
+        /// </summary>
+        public static void Travel(string scene, string spawnId)
+        {
+            _pendingSpawn = spawnId;
+            _travelTarget = Party != null ? scene : null;
+            SceneManager.LoadScene(scene);
+        }
+
+        /// <summary>The spawn point the starting scene should put the party at, once; null when not travelling.</summary>
+        public static string TakePendingSpawn()
+        {
+            var spawn = _pendingSpawn;
+            _pendingSpawn = null;
+            return spawn;
+        }
+
         /// <summary>The saved positions for the scene that's starting, once; null when the scene wasn't loaded from a save.</summary>
         public static Crpg.Game.Saves.SceneState TakePendingScene()
         {
@@ -67,6 +89,8 @@ namespace Crpg.Unity.Session
             Party = null;
             IsTestParty = false;
             _pendingScene = null;
+            _pendingSpawn = null;
+            _travelTarget = null;
             Loot = new LootPile();
         }
 
@@ -91,6 +115,14 @@ namespace Crpg.Unity.Session
         public static PartyState PartyForScene()
         {
             var scene = SceneManager.GetActiveScene();
+            if (_travelTarget != null && scene.name == _travelTarget)
+            {
+                // The test party travels with the player rather than being made afresh for the new scene. (The old
+                // scene can still ask for the party in the frame the travel starts, so this waits for the target.)
+                _travelTarget = null;
+                _testPartyScene = scene;
+            }
+
             if (Party == null || (IsTestParty && _testPartyScene != scene))
             {
                 _testPartyScene = scene;

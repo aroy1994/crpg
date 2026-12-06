@@ -1,0 +1,15 @@
+{
+  "id": "area.lucky-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Lucky Strike",
+  "description": "The Diggings' tavern, with rooms upstairs: the one place in town to rest.",
+  "scene": "Silverdell",
+  "light": "bright",
+  "restAllowed": true,
+  "town": true,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

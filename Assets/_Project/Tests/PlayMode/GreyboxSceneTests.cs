@@ -1,0 +1,257 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Dialogue;
+using Crpg.Unity.Exploration;
+using Crpg.Unity.Movement;
+using Crpg.Unity.Session;
+using Crpg.Unity.World;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using static Crpg.Tests.PlayMode.DialogueDriver;
+
+namespace Crpg.Tests.PlayMode
+{
+    /// <summary>
+    /// M8a: the Silverdell and mine greybox. The route from town to the Breach's final chamber is walkable and the
+    /// exits travel with the party, every key person can be talked to, every encounter can start, resting follows
+    /// the area rules, and saves work across scenes.
+    /// </summary>
+    public class GreyboxSceneTests
+    {
+        private static string PathOf(string scene) => $"Assets/_Project/Scenes/{scene}.unity";
+
+        [UnitySetUp]
+        public IEnumerator Fresh()
+        {
+            GameSession.Clear();
+            foreach (var slot in SaveService.Instance.Slots.List())
+            {
+                SaveService.Instance.Slots.Delete(slot);
+            }
+
+            SaveService.Instance.Slots.ResetAutosaveGap();
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator Forget()
+        {
+            GameSession.Clear();
+            yield return null;
+        }
+
+        private static IEnumerator Open(string scene)
+        {
+#if UNITY_EDITOR
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(PathOf(scene), new LoadSceneParameters(LoadSceneMode.Single));
+            yield return null;
+            HeroPointQuiet.ForSceneParty();
+            yield return null;
+#else
+            Assert.Ignore("Runs in the editor only.");
+            yield break;
+#endif
+        }
+
+        private static Interactable ExitTo(string scene) =>
+            Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Single(i => i.Kind == InteractableKind.Exit && i.TargetScene == scene);
+
+        private static PartyMember Leader => Object.FindAnyObjectByType<PartyController>().Members.First(m => m.Slot == 0);
+
+        /// <summary>The leader can walk there: a complete NavMesh path from where they stand.</summary>
+        private static void AssertWalkable(Vector3 to, string what)
+        {
+            Assert.IsTrue(NavMesh.SamplePosition(to, out var target, 3f, NavMesh.AllAreas), $"{what} is off the NavMesh");
+            var path = new NavMeshPath();
+            Assert.IsTrue(NavMesh.CalculatePath(Leader.transform.position, target.position, NavMesh.AllAreas, path), $"no path to {what}");
+            Assert.AreEqual(NavMeshPathStatus.PathComplete, path.status, $"the path to {what} is cut off");
+        }
+
+        private static IEnumerator TravelThrough(Interactable exit)
+        {
+            var target = exit.TargetScene;
+            var oldController = Object.FindAnyObjectByType<PartyController>();
+            GameSession.Travel(exit.TargetScene, exit.TargetSpawn);
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == target && Object.FindAnyObjectByType<PartyController>() != null
+                && Object.FindAnyObjectByType<PartyController>() != oldController, $"arriving in {target}");
+            yield return null;
+            yield return null;
+            var spawn = Object.FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude).Single(s => s.Id == exit.TargetSpawn);
+            Assert.Less(Vector3.Distance(Leader.transform.position, spawn.transform.position), 2.5f, $"the party arrives at {spawn.Id}");
+        }
+
+        [UnityTest]
+        public IEnumerator TheRoute_FromSilverdell_DownToTheFinalChamber_AndBack()
+        {
+            // A real game (the stand-in test party never autosaves).
+            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone());
+            yield return Open(SceneNames.Silverdell);
+            var party = GameSession.PartyForScene();
+
+            var hops = new[] { SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks, SceneNames.MineBreach };
+            foreach (var next in hops)
+            {
+                var exit = ExitTo(next);
+                AssertWalkable(exit.transform.position, $"the exit to {next} in {SceneManager.GetActiveScene().name}");
+                yield return TravelThrough(exit);
+                Assert.AreSame(party, GameSession.PartyForScene(), "the same party travels on");
+                Assert.AreEqual(4, Object.FindAnyObjectByType<PartyController>().Members.Count(m => m.gameObject.activeSelf));
+            }
+
+            var final = Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Single(m => m.EncounterId == "encounter.breach-vigil-final");
+            AssertWalkable(final.transform.position + new Vector3(-6f, 0f, 0f), "the final chamber");
+
+            // Arriving autosaves.
+            yield return WaitFor(() => SaveService.Instance.Slots.List().Any(s => s.Kind == Crpg.Game.Saves.SaveKind.Auto), "an arrival autosave");
+
+            // And the way back up works.
+            yield return TravelThrough(ExitTo(SceneNames.MineDeepWorks));
+            yield return TravelThrough(ExitTo(SceneNames.MineUpperWorkings));
+            yield return TravelThrough(ExitTo(SceneNames.Silverdell));
+            Assert.AreSame(party, GameSession.PartyForScene());
+        }
+
+        [UnityTest]
+        public IEnumerator EveryKeyPerson_CanBeTalkedTo_AndLateArrivalsWaitForTheirFlag()
+        {
+            yield return Open(SceneNames.Silverdell);
+            var party = GameSession.PartyForScene();
+            var gates = Object.FindObjectsByType<FlagGate>(FindObjectsInactive.Exclude);
+            Assert.AreEqual(2, gates.Length);
+            Assert.IsTrue(gates.All(g => !g.Showing), "Rook and Vance haven't arrived yet");
+
+            party.Flags.Set("flag.rook-arrived", true);
+            party.Flags.Set("flag.vance-arrived", true);
+            yield return null;
+            Assert.IsTrue(gates.All(g => g.Showing));
+
+            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk).ToList();
+            var expected = new[]
+            {
+                "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",
+                "Inquisitor Rook", "Magister Aurelian Vance",
+            };
+            CollectionAssert.AreEquivalent(expected, people.Select(p => p.DisplayName));
+
+            var panel = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().Dialogue;
+            var dialogue = Object.FindAnyObjectByType<DialogueController>();
+            foreach (var person in people)
+            {
+                AssertWalkable(person.transform.position + (person.transform.forward * -1.5f), person.DisplayName);
+                Reset(panel);
+                dialogue.StartConversation(person.YarnNode, person.DisplayName);
+                yield return WaitFor(() => panel.IsWaitingOnLine && panel.LineCount > 0, $"{person.DisplayName}'s line");
+                StringAssert.Contains("Placeholder", panel.Text, person.DisplayName);
+                panel.Continue();
+                yield return WaitFor(() => !DialogueController.IsAnyOpen, $"{person.DisplayName}'s conversation to end");
+            }
+
+            Assert.IsNotNull(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).SingleOrDefault(i => i.Kind == InteractableKind.Camp), "the Grey Company campfire");
+        }
+
+        private static IEnumerable<object[]> Encounters()
+        {
+            yield return new object[] { SceneNames.MineUpperWorkings, "encounter.mine-vermin-nest" };
+            yield return new object[] { SceneNames.MineUpperWorkings, "encounter.mine-saboteurs" };
+            yield return new object[] { SceneNames.MineDeepWorks, "encounter.mine-flooded-gallery" };
+            yield return new object[] { SceneNames.MineDeepWorks, "encounter.mine-banner-hideout" };
+            yield return new object[] { SceneNames.MineBreach, "encounter.breach-touched" };
+            yield return new object[] { SceneNames.MineBreach, "encounter.breach-vigil-final" };
+        }
+
+        [UnityTest]
+        public IEnumerator EveryEncounter_CanStart([ValueSource(nameof(Encounters))] object[] encounter)
+        {
+            var scene = (string)encounter[0];
+            var encounterId = (string)encounter[1];
+            yield return Open(scene);
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            var marker = Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Single(m => m.EncounterId == encounterId);
+            Assert.IsFalse(marker.Dormant);
+
+            // Walk in until they see the party.
+            var approach = marker.transform.position + new Vector3(-4f, 0f, 0f);
+            AssertWalkable(approach, encounterId);
+            NavMesh.SamplePosition(approach, out var hit, 3f, NavMesh.AllAreas);
+            foreach (var member in Object.FindAnyObjectByType<PartyController>().Members)
+            {
+                member.Agent.Warp(hit.position + new Vector3(-0.8f * member.Slot, 0f, 0f));
+            }
+
+            yield return WaitFor(() => combat.InCombat, $"{encounterId} to start", 5f);
+            var figures = marker.GetComponentsInChildren<CombatantView>().Where(v => v.gameObject.activeInHierarchy).ToList();
+            Assert.IsNotEmpty(figures);
+            Assert.IsTrue(figures.All(f => combat.Encounter.Combatants.Contains(f.Combatant)), "the encounter's creatures are in the fight");
+            var others = combat.Views.Where(v => v.Side == Crpg.Game.Combat.CombatSide.Enemies && v.GetComponentInParent<EncounterMarker>() != marker).ToList();
+            Assert.IsTrue(others.All(v => !combat.Encounter.Combatants.Contains(v.Combatant)), "other encounters in the scene wait their turn");
+        }
+
+        [UnityTest]
+        public IEnumerator Resting_InTownOnlyAtTheLuckyStrike_AndInTheMine()
+        {
+            yield return Open(SceneNames.Silverdell);
+            var exploration = Object.FindAnyObjectByType<ExplorationController>();
+            var views = exploration.PartyViews.ToArray();
+            void PutAt(Vector3 at)
+            {
+                for (var i = 0; i < views.Length; i++)
+                {
+                    NavMesh.SamplePosition(at + new Vector3(i * 0.8f, 0f, 0f), out var hit, 3f, NavMesh.AllAreas);
+                    views[i].Agent.Warp(hit.position);
+                }
+
+                exploration.Tick();
+            }
+
+            PutAt(new Vector3(-32f, 0f, -6f));
+            Assert.AreEqual("area.silverdell-old-dell", exploration.CurrentArea.Id);
+            Assert.IsNotNull(exploration.WhyCantRest, "no resting on the village green");
+            PutAt(new Vector3(15.5f, 0f, 9.5f));
+            Assert.AreEqual("area.lucky-strike", exploration.CurrentArea.Id);
+            Assert.IsNull(exploration.WhyCantRest);
+            PutAt(new Vector3(0f, 0f, -30f));
+            Assert.AreEqual("area.silverdell-outskirts", exploration.CurrentArea.Id);
+
+            yield return Open(SceneNames.MineUpperWorkings);
+            exploration = Object.FindAnyObjectByType<ExplorationController>();
+            exploration.Tick();
+            Assert.AreEqual("area.mine-upper-workings", exploration.CurrentArea.Id);
+            Assert.AreEqual(Crpg.Game.Exploration.LightLevel.Darkness, exploration.LightAt(new Vector3(26f, 0f, 0f), false), "the mine is dark away from its lamps");
+            Assert.IsNull(exploration.WhyCantRest);
+        }
+
+        [UnityTest]
+        public IEnumerator Saves_WorkAcrossScenes()
+        {
+            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone());
+            yield return Open(SceneNames.Silverdell);
+            var service = SaveService.Instance;
+            yield return TravelThrough(ExitTo(SceneNames.MineUpperWorkings));
+            var party = GameSession.PartyForScene();
+            party.Flags.Set("flag.test-gate-opened", true);
+            var spot = Leader.transform.position + new Vector3(3f, 0f, 1f);
+            Leader.Agent.Warp(spot);
+            yield return null;
+
+            service.QuickSave();
+            yield return WaitFor(() => service.Slots.Quicksave() != null, "the quicksave");
+            yield return TravelThrough(ExitTo(SceneNames.Silverdell));
+            party.Flags.Set("flag.test-gate-opened", false);
+
+            var oldController = Object.FindAnyObjectByType<PartyController>();
+            Assert.IsNull(service.Load(service.Slots.Quicksave()));
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.MineUpperWorkings && Object.FindAnyObjectByType<PartyController>() != null
+                && Object.FindAnyObjectByType<PartyController>() != oldController, "loading back into the Upper Workings");
+            yield return null;
+            yield return null;
+
+            Assert.IsTrue(GameSession.PartyForScene().Flags.GetBool("flag.test-gate-opened"));
+            Assert.Less(Vector3.Distance(spot, Leader.transform.position), 0.6f, "the leader is back where they stood");
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "encounter.mine-banner-patrol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Banner patrol",
+  "description": "Two cutthroats on their rounds who stumble on a party resting in the Deep Works.",
+  "creatures": [
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 2,
+  "maxLevel": 2,
+  "threat": "low",
+  "kind": "filler"
+}

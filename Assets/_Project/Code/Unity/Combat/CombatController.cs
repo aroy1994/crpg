@@ -305,8 +305,14 @@ namespace Crpg.Unity.Combat
 
         // ---- Starting and ending ----
 
-        /// <summary>Starts a fight where everyone stands.</summary>
-        public void StartCombat(string reason)
+        /// <summary>Starts a fight where everyone stands (every enemy in the scene joins).</summary>
+        public void StartCombat(string reason) => StartCombat(reason, null);
+
+        /// <summary>
+        /// M8a: starts a fight with one encounter's creatures (plus any enemy that belongs to no encounter). Scenes
+        /// with several encounters fight them one at a time; null means every enemy in the scene.
+        /// </summary>
+        public void StartCombat(string reason, EncounterMarker encounter)
         {
             if (InCombat)
             {
@@ -333,7 +339,9 @@ namespace Crpg.Unity.Combat
                 partyController.enabled = false;
             }
 
-            var fighters = combatants.Where(v => v.gameObject.activeInHierarchy && !v.Combatant.IsRemoved).Select(v => v.Combatant);
+            var fighters = combatants
+                .Where(v => v.gameObject.activeInHierarchy && !v.Combatant.IsRemoved && Joins(v, encounter))
+                .Select(v => v.Combatant);
             Encounter = new Encounter(fighters, new MainThreadTerrain(Terrain, Stepper), DiceRoller ?? new RandomDiceRoller());
             // A step running on the stepper's worker raises these off the main thread: hand them back.
             Encounter.TurnStarted += active => Stepper.OnMainThread(() => OnTurnStarted(active));
@@ -842,11 +850,22 @@ namespace Crpg.Unity.Combat
             CombatEnded?.Invoke(state);
         }
 
+        private static bool Joins(CombatantView view, EncounterMarker encounter)
+        {
+            if (encounter == null || view.Side == CombatSide.Party)
+            {
+                return true;
+            }
+
+            var own = view.GetComponentInParent<EncounterMarker>();
+            return own == null || own == encounter;
+        }
+
         private void OnEnemyClickedOutOfCombat(CombatantView enemy)
         {
             if (!InCombat && enemy.Combatant != null && enemy.Combatant.CanFight)
             {
-                StartCombat($"The party attacks {enemy.Combatant.Name}.");
+                StartCombat($"The party attacks {enemy.Combatant.Name}.", enemy.GetComponentInParent<EncounterMarker>());
             }
         }
 
@@ -856,7 +875,8 @@ namespace Crpg.Unity.Combat
             var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet);
             if (sighting.HasValue)
             {
-                StartCombat($"{sighting.Value.enemy.Name} spots {sighting.Value.spotted.Name}!");
+                var marker = _views.TryGetValue(sighting.Value.enemy, out var seen) ? seen.GetComponentInParent<EncounterMarker>() : null;
+                StartCombat($"{sighting.Value.enemy.Name} spots {sighting.Value.spotted.Name}!", marker);
             }
         }
 

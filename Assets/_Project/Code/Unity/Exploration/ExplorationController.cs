@@ -466,7 +466,7 @@ namespace Crpg.Unity.Exploration
                 if (marker != null)
                 {
                     marker.Wake();
-                    combat.StartCombat("Ambush! Something found the party while they rested.");
+                    combat.StartCombat("Ambush! Something found the party while they rested.", marker);
                 }
             }
 

@@ -1,0 +1,15 @@
+{
+  "id": "area.silverdell-old-dell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Dell",
+  "description": "The original farming village of Silverdell: Thorne Manor, the Chapel of St. Wendel, the mill and the green. A town: no resting in the street.",
+  "scene": "Silverdell",
+  "light": "bright",
+  "restAllowed": false,
+  "town": true,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

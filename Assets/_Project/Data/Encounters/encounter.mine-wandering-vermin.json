@@ -1,0 +1,20 @@
+{
+  "id": "encounter.mine-wandering-vermin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wandering vermin",
+  "description": "Giant rats drawn to a party resting in the Upper Workings.",
+  "creatures": [
+    {
+      "creatureId": "creature.giant-rat",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 1,
+  "maxLevel": 1,
+  "threat": "trivial",
+  "kind": "filler"
+}

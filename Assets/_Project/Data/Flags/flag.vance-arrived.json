@@ -1,0 +1,10 @@
+{
+  "id": "flag.vance-arrived",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magister Vance has arrived",
+  "description": "Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Story content once the Collegium wizard reaches Silverdell days after the blast (not written yet)."
+}

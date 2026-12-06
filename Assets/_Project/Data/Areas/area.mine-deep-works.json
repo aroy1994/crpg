@@ -1,0 +1,17 @@
+{
+  "id": "area.mine-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deep Works",
+  "description": "The flooded lower galleries where the Hollow Banners have holed up.",
+  "scene": "Mine_DeepWorks",
+  "light": "darkness",
+  "restAllowed": true,
+  "town": false,
+  "restInterruptChance": 0.3,
+  "interruptEncounters": [
+    "encounter.mine-banner-patrol"
+  ],
+  "minLevel": 2,
+  "maxLevel": 2
+}

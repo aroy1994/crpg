@@ -1,0 +1,20 @@
+{
+  "id": "encounter.mine-saboteurs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saboteurs covering their tracks",
+  "description": "Two Hollow Banner cutthroats clearing away the evidence of the blast in the Upper Workings.",
+  "creatures": [
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 1,
+  "maxLevel": 1,
+  "threat": "moderate",
+  "kind": "story"
+}

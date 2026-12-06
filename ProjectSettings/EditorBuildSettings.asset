@@ -17,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Project/Scenes/Silverdell.unity
+    guid: 89453d8140586eb46b15ed29a0963be5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Mine_UpperWorkings.unity
+    guid: 10145539579d9fc4e809c69eaa8f1ed8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Mine_DeepWorks.unity
+    guid: 38d68bcf4f1dfb641b45c2042b1260a5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Mine_Breach.unity
+    guid: a3fcc44744c14cb4896592e31d275d94
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4b92a34f1f169af479543034ecf52fa2, type: 2}
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

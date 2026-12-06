@@ -6,5 +6,11 @@ namespace Crpg.Unity.Session
         public const string MainMenu = "MainMenu";
         public const string CharacterCreation = "CharacterCreation";
         public const string TestMovement = "Test_Movement";
+
+        // M8a: the first slice's greybox.
+        public const string Silverdell = "Silverdell";
+        public const string MineUpperWorkings = "Mine_UpperWorkings";
+        public const string MineDeepWorks = "Mine_DeepWorks";
+        public const string MineBreach = "Mine_Breach";
     }
 }

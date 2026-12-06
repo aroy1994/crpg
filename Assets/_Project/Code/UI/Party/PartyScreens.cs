@@ -698,6 +698,11 @@ namespace Crpg.UI.Party
             {
                 OpenCamp();
             }
+            else if (interactable.Kind == InteractableKind.Exit)
+            {
+                CloseAll();
+                Crpg.Unity.Session.GameSession.Travel(interactable.TargetScene, interactable.TargetSpawn);
+            }
             else if (interactable.Kind == InteractableKind.Talk)
             {
                 CloseAll();

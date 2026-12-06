@@ -1,0 +1,17 @@
+{
+  "id": "area.mine-upper-workings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Upper Workings",
+  "description": "The Deepdelve mine's upper tunnels after the blast: collapsed, unlit and crawling with vermin and saboteurs.",
+  "scene": "Mine_UpperWorkings",
+  "light": "darkness",
+  "restAllowed": true,
+  "town": false,
+  "restInterruptChance": 0.15,
+  "interruptEncounters": [
+    "encounter.mine-wandering-vermin"
+  ],
+  "minLevel": 1,
+  "maxLevel": 1
+}

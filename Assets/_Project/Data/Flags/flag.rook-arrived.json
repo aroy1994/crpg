@@ -1,0 +1,10 @@
+{
+  "id": "flag.rook-arrived",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inquisitor Rook has arrived",
+  "description": "Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Story content once the inquisitor reaches Silverdell after the escape (not written yet)."
+}

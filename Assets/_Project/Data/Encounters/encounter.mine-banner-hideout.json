@@ -1,0 +1,25 @@
+{
+  "id": "encounter.mine-banner-hideout",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hollow Banner hideout",
+  "description": "The saboteurs' sergeant and his guard, holed up beside the room where they keep their orders.",
+  "creatures": [
+    {
+      "creatureId": "creature.hollow-banner-sergeant",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 2,
+  "maxLevel": 2,
+  "threat": "moderate",
+  "kind": "story"
+}

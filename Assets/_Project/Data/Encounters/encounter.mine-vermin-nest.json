@@ -1,0 +1,25 @@
+{
+  "id": "encounter.mine-vermin-nest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vermin nest",
+  "description": "Giant rats and a centipede feeding in a collapsed side tunnel of the Upper Workings.",
+  "creatures": [
+    {
+      "creatureId": "creature.giant-rat",
+      "count": 2,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.giant-centipede",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 1,
+  "maxLevel": 1,
+  "threat": "low",
+  "kind": "filler"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "encounter.breach-vigil-final",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The last wardens",
+  "description": "A ghostly warden of the Vigil and its animated armor, guarding the final chamber. They take the marked for the Prisoner's servant.",
+  "creatures": [
+    {
+      "creatureId": "creature.vigil-warden",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.vigil-armor",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "severe",
+  "kind": "story"
+}

@@ -12,6 +12,9 @@ namespace Crpg.Unity.World
 
         /// <summary>A camp (M5): companions can be swapped in and out of the party here.</summary>
         Camp,
+
+        /// <summary>A way to another scene (M8a): travels to <see cref="Interactable.TargetScene"/> at its spawn point.</summary>
+        Exit,
     }
 
     /// <summary>
@@ -31,7 +34,17 @@ namespace Crpg.Unity.World
         [SerializeField, Tooltip("Talk only: the Yarn node the conversation starts at.")]
         private string yarnNode = "";
 
+        [SerializeField, Tooltip("Exit only: the scene to travel to.")]
+        private string targetScene = "";
+
+        [SerializeField, Tooltip("Exit only: the SpawnPoint id the party arrives at in that scene.")]
+        private string targetSpawn = "";
+
         public InteractableKind Kind => kind;
+
+        public string TargetScene => targetScene;
+
+        public string TargetSpawn => targetSpawn;
 
         public string DisplayName => displayName;
 

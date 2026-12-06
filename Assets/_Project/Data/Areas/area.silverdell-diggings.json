@@ -1,0 +1,15 @@
+{
+  "id": "area.silverdell-diggings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Diggings",
+  "description": "Silverdell's boomtown of tents and timber shacks around the mine gate. A town: rest at the Lucky Strike.",
+  "scene": "Silverdell",
+  "light": "bright",
+  "restAllowed": false,
+  "town": true,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

@@ -1,0 +1,25 @@
+{
+  "id": "encounter.mine-flooded-gallery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The flooded gallery",
+  "description": "An ooze in the sump water and centipedes on the dripping walls of the Deep Works.",
+  "creatures": [
+    {
+      "creatureId": "creature.sump-ooze",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.giant-centipede",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 2,
+  "maxLevel": 2,
+  "threat": "low",
+  "kind": "filler"
+}

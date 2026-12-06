@@ -1,0 +1,17 @@
+{
+  "id": "area.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Breach",
+  "description": "Where the blast broke into the outer halls of the Elder Age prison: alien stonework, broken wards and things twisted by what passed through.",
+  "scene": "Mine_Breach",
+  "light": "darkness",
+  "restAllowed": true,
+  "town": false,
+  "restInterruptChance": 0.45,
+  "interruptEncounters": [
+    "encounter.breach-wandering-touched"
+  ],
+  "minLevel": 3,
+  "maxLevel": 3
+}

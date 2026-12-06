@@ -1,0 +1,20 @@
+{
+  "id": "encounter.breach-wandering-touched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wandering Touched",
+  "description": "Two sluggards that find a party resting in the Breach.",
+  "creatures": [
+    {
+      "creatureId": "creature.touched-sluggard",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "low",
+  "kind": "filler"
+}

@@ -242,7 +242,7 @@ namespace Crpg.Editor
             "item.bedroll", "item.silver-chunk",
         };
 
-        private static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock, string yarnNode = "")
+        internal static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock, string yarnNode = "")
         {
             var interactable = go.AddComponent<Interactable>();
             var data = new SerializedObject(interactable);
@@ -403,7 +403,7 @@ namespace Crpg.Editor
             }
         }
 
-        private static CombatantView AddView(GameObject root, string contentId, CombatSide side, Color color, GameObject body, GameObject ring)
+        internal static CombatantView AddView(GameObject root, string contentId, CombatSide side, Color color, GameObject body, GameObject ring)
         {
             var view = root.AddComponent<CombatantView>();
             var data = new SerializedObject(view);
@@ -487,19 +487,19 @@ namespace Crpg.Editor
             return material;
         }
 
-        private static GameObject Box(GameObject parent, string name, Vector3 position, Vector3 size, Material material)
+        internal static GameObject Box(GameObject parent, string name, Vector3 position, Vector3 size, Material material)
         {
             var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Place(box, parent, name, position, size, material);
             return box;
         }
 
-        private static void Cylinder(GameObject parent, string name, Vector3 position, Vector3 scale, Material material)
+        internal static void Cylinder(GameObject parent, string name, Vector3 position, Vector3 scale, Material material)
         {
             Place(GameObject.CreatePrimitive(PrimitiveType.Cylinder), parent, name, position, scale, material);
         }
 
-        private static void Place(GameObject go, GameObject parent, string name, Vector3 position, Vector3 scale, Material material)
+        internal static void Place(GameObject go, GameObject parent, string name, Vector3 position, Vector3 scale, Material material)
         {
             go.name = name;
             if (parent != null)
@@ -529,7 +529,7 @@ namespace Crpg.Editor
             return material;
         }
 
-        private static void SetReference(UnityEngine.Object target, string property, UnityEngine.Object value)
+        internal static void SetReference(UnityEngine.Object target, string property, UnityEngine.Object value)
         {
             var serialized = new SerializedObject(target);
             serialized.FindProperty(property).objectReferenceValue = value;

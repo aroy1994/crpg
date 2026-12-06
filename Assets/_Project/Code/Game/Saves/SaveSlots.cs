@@ -96,6 +96,9 @@ namespace Crpg.Game.Saves
         public SaveResult SaveQuick(JObject save, byte[] thumbnail = null) => Write(save, QuicksaveFile, SaveKind.Quick, "Quicksave", thumbnail);
 
         /// <summary>Writes over the oldest autosave (or an unused one). Skipped if the last autosave was too recent.</summary>
+        /// <summary>Forgets when the last autosave was made, so the next one isn't skipped (tests start fresh).</summary>
+        public void ResetAutosaveGap() => _lastAutosave = null;
+
         public SaveResult SaveAuto(JObject save, byte[] thumbnail = null)
         {
             var now = _now();

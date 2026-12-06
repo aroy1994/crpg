@@ -29,7 +29,10 @@ namespace Crpg.Unity.Session
         };
 
         /// <summary>Scenes that hold the party and can be saved in.</summary>
-        public static readonly IReadOnlyCollection<string> PlayScenes = new[] { SceneNames.TestMovement };
+        public static readonly IReadOnlyCollection<string> PlayScenes = new[]
+        {
+            SceneNames.TestMovement, SceneNames.Silverdell, SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks, SceneNames.MineBreach,
+        };
 
         private const int ThumbnailWidth = 320;
         private const int ThumbnailHeight = 180;
