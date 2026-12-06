@@ -143,3 +143,15 @@ crashlytics-build.properties
 # B-2: pack archives, generated when the Addressables groups are updated
 /Assets/_Project/Generated/
 /Assets/_Project/Generated.meta
+
+# A-1: third-party Asset Store packs. The GitHub repo is public and the Asset Store EULA doesn't allow
+# redistributing pack files, so each machine imports them from the Asset Store (see docs/third-party-assets.md).
+# Our URP copies of their materials live in Assets/_Project/Art/ThirdParty/ and are committed.
+/Assets/Hovl Studio/
+/Assets/Hovl Studio.meta
+/Assets/Kevin Iglesias/
+/Assets/Kevin Iglesias.meta
+/Assets/Polytope Studio/
+/Assets/Polytope Studio.meta
+/Assets/StylizedHandPaintedDungeon(Free)/
+/Assets/StylizedHandPaintedDungeon(Free).meta

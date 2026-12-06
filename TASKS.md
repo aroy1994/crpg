@@ -516,8 +516,28 @@ Spec section "B-9". Screenshots. **Result:** Done (commits below). The M2 IMGUI 
 
 **Runs unattended like Batch 2.** Spec: `docs/systems/batch-3.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Finish with `docs/batch-3-summary.md`.
 
-## [ ] A-1 Art look test (free packs)
-Spec section "A-1". Six screenshots and `docs/art-look-test.md`. **Result:**
+## [x] A-1 Art look test (free packs)
+Spec section "A-1". Six screenshots and `docs/art-look-test.md`. **Result:** Done.
+- **What it is:** a test scene, `Art_LookTest` (Scenes folder, **not** in the build list), with:
+  - a mine corner built from the dungeon pack, with torch light and darkness beyond;
+  - a greybox Silverdell street at dusk, using generated painted-look materials;
+  - the party of four built from Polytope parts (Hero, Wren, Tobs at 0.6 scale, Vance), with the Kevin Iglesias idle, walk and talk clips through humanoid Animator controllers. Walking follows NavMesh movement: click to move.
+  - Vance's spell: the Hovl magic circle, our own bolt carrying Hovl sparks, and a Hovl hit on a target dummy.
+- **Lighting presets:** two reusable Volume profiles, `Art/Lighting/Preset_Dungeon.asset` and `Preset_TownDusk.asset`.
+- **Painted-look trial:** our own URP shader `Crpg/Art/MaskTint`, with plain and painted modes. The painted mode gives soft light bands, cool shadows, no specular and an ink outline.
+- **Building it:** CRPG > Art > Build Art Look Test Scene. The builder reuses the scene, material, controller and profile files in place, so their GUIDs stay the same.
+- **Screenshots:** `A-1-1` to `A-1-6`. Shots 1–4 use the game's camera angle (zooms 16, 20, 8 and 16).
+- **Write-up:** `docs/art-look-test.md` covers what fits, what clashes, the criteria for the paid packs, and my recommendation: the painted-look shader for characters.
+- **Pack folders are git-ignored, not committed.** The GitHub repo is public, and the Standard Asset Store EULA doesn't allow redistribution. `docs/third-party-assets.md` lists each pack (publisher, version, Asset Store ID, where it's used) and how to re-import it. What is committed is only our own work: URP copies of the pack materials (made with URP's material upgrader, never touching the packs), the shader, the controllers and the scene. These reference pack files by GUID. `.gitattributes` already covers .fbx, .png and .tga through LFS, and .mat stays text.
+- **The dungeon pack wasn't actually imported:** the owner had downloaded it, but it wasn't in `Assets/`. I imported it from the Asset Store cache in batch mode.
+- **Tests:** EditMode 1120 passed (1 skipped); PlayMode 52 passed, 0 failed (21 skipped, screenshot runs).
+- **ProjectSettings:** no changes. The import added a `SENTIS_ANALYTICS_ENABLED` define; I reverted it.
+
+**Questions for the owner:**
+1. The paid-pack "shortlist" is in your design docs, which I can't read. The write-up gives criteria instead: please paste the list if you want each pack assessed.
+2. I modelled Vance with the male body. The companion file doesn't say; tell me if it should be the female body.
+3. The free motions have no casting clip, so Vance uses the talk gesture as a stand-in.
+4. The near walls are left out (the cutaway). Is that the treatment you want for interiors, or wall fading/cutouts?
 
 ## [ ] A-2 Small fixes
 Spec section "A-2". **Result:**

@@ -19,7 +19,7 @@ namespace Crpg.Tests.PlayMode
     /// window (not -batchmode) so the Game view and HUD actually draw. Files go to docs/screenshots/.
     /// </summary>
     [Explicit("Run by name with the editor window open to refresh docs/screenshots.")]
-    public class MilestoneScreenshots
+    public partial class MilestoneScreenshots
     {
         private const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
         private const string CreationScenePath = "Assets/_Project/Scenes/CharacterCreation.unity";
