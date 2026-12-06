@@ -154,7 +154,7 @@ namespace Crpg.Game.Combat.Spells
 
             var range = RangeFeet(spell, numbers);
             var others = encounter.Combatants
-                .Where(c => c != first && !c.IsRemoved && Fits(effect, caster, c, area: false) && CombatGeometry.InReach(caster, c, range) && c.Side == first.Side)
+                .Where(c => c != first && !c.IsRemoved && Fits(effect, caster, c, area: false) && CombatGeometry.InReach(caster, c, range) && c.IsOnTeamOf(first))
                 .OrderBy(c => CombatGeometry.Distance(first, c))
                 .Take(numbers.MaxTargets - 1);
             return new[] { first }.Concat(others);

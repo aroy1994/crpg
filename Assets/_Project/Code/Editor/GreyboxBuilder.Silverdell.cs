@@ -155,13 +155,14 @@ namespace Crpg.Editor
             var fire = Cylinder(env, "Campfire", new Vector3(28f, 0.15f, -30f), new Vector3(1.4f, 0.15f, 1.4f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
             TestMovementSceneBuilder.Interactable(fire, InteractableKind.Camp, "Campfire", new string[0]);
             Lamp(lights, "Camp Fire Glow", new Vector3(28f, -1f, -30f), new Color(1f, 0.55f, 0.25f), 10f, "bright");
-            Label(labels, "Grey Company camp (campfire: swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
+            Label(labels, "Grey Company camp (campfire: rest, swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
             Person(people, "Captain Hale", new Vector3(23f, 0f, -20.5f), "Silverdell_CaptainHale", new Color(0.4f, 0.4f, 0.42f));
             Label(labels, "OUTSKIRTS", new Vector3(10f, 12f, -28f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // Districts: the outskirts are everything not inside Old Dell or the Diggings (smaller zones win).
             Area(areas, "area.silverdell-old-dell", new Vector3(-36f, 1f, 11f), new Vector3(48f, 10f, 58f));
             Area(areas, "area.silverdell-diggings", new Vector3(24f, 1f, 11f), new Vector3(72f, 10f, 58f));
+            Area(areas, "area.grey-company-camp", new Vector3(28f, 1f, -30f), new Vector3(18f, 6f, 18f));
             Area(areas, "area.silverdell-outskirts", Vector3.zero, Vector3.zero);
 
             FinishScene(scene, SceneNames.Silverdell, env, new Rect(-60f, -40f, 120f, 80f), start);

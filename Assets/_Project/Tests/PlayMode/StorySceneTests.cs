@@ -137,12 +137,19 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(_dialogue.IsDream);
             Assert.IsTrue(Panel.ShowingDream);
             Assert.AreEqual("TestDream_Whispers", StoryDirector.Instance.LastDream);
+            Assert.IsTrue(Crpg.Unity.Interface.HudLayout.HudHidden, "B-1: the HUD hides while a dream plays");
+            _screens.Notes.ShowText("A quest note", Time.unscaledTime);
+            yield return null;
+            Assert.AreEqual(1, _screens.Notes.Held, "toasts wait for the dream to end");
+            Assert.AreEqual(UnityEngine.UIElements.DisplayStyle.None, _screens.Toolbar.style.display.value);
             yield return Line(Panel, string.Empty, "black wheat");
             yield return Line(Panel, DialoguePanel.MarkSpeaker, "carry some of the weight");
             yield return Choose(Panel, "Wake up");
             yield return Line(Panel, string.Empty, "gasp");
             yield return WaitFor(() => !DialogueController.IsAnyOpen, "the dream to end");
             Assert.IsFalse(Panel.ShowingDream);
+            yield return null;
+            CollectionAssert.Contains(_screens.Notes.Visible, "A quest note", "the held toast shows once the dream ends");
             Assert.IsTrue(party.Quests.DreamsSeen.Contains("dream.test-whispers"));
         }
 

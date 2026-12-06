@@ -12,6 +12,12 @@ namespace Crpg.Game.Combat
     {
         Party,
         Enemies,
+
+        /// <summary>B-1: creatures fighting beside the party on their own AI turns (not party members, no XP).</summary>
+        Allies,
+
+        /// <summary>B-1: creatures that stay out of fights (an encounter's onlookers).</summary>
+        Neutral,
     }
 
     /// <summary>
@@ -187,7 +193,17 @@ namespace Crpg.Game.Combat
             }
         }
 
-        public bool IsFoeOf(Combatant other) => other != null && other.Side != Side;
+        /// <summary>Which team the combatant fights for: allies fight for the party's.</summary>
+        public CombatSide Team => TeamOf(Side);
+
+        public static CombatSide TeamOf(CombatSide side) => side == CombatSide.Allies ? CombatSide.Party : side;
+
+        /// <summary>True for player-controlled characters (party members, not allies or enemies).</summary>
+        public bool IsPlayerControlled => Side == CombatSide.Party;
+
+        public bool IsFoeOf(Combatant other) => other != null && other.Team != Team;
+
+        public bool IsOnTeamOf(Combatant other) => other != null && other.Team == Team;
 
         public override string ToString() => Name;
     }

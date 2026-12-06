@@ -373,6 +373,11 @@ namespace Crpg.Unity.Movement
 
         private void OnGUI()
         {
+            if (Interface.HudLayout.HudHidden)
+            {
+                return;
+            }
+
             _readoutStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 14, richText = true };
             Interface.HudLayout.BeginGui();
 

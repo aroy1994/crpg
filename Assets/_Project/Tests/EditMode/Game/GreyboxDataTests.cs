@@ -44,6 +44,9 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsTrue(town.All(id => !Registry.Get<AreaData>(id).RestAllowed));
             Assert.IsTrue(Registry.Get<AreaData>("area.lucky-strike").RestAllowed);
             Assert.IsTrue(Registry.Get<AreaData>("area.lucky-strike").Town);
+            var camp = Registry.Get<AreaData>("area.grey-company-camp");
+            Assert.IsTrue(camp.RestAllowed, "B-1: the camp is a rest spot");
+            Assert.AreEqual(0f, camp.RestInterruptChance, "the Company keeps watch");
 
             var mine = new[] { "area.mine-upper-workings", "area.mine-deep-works", "area.mine-breach" }.Select(id => Registry.Get<AreaData>(id)).ToList();
             Assert.IsTrue(mine.All(a => a.Light == "darkness" && a.RestAllowed && a.InterruptEncounters.Count == 1));

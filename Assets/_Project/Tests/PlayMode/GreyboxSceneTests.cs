@@ -195,6 +195,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Resting_InTownOnlyAtTheLuckyStrike_AndInTheMine()
         {
             yield return Open(SceneNames.Silverdell);
+            Assert.IsEmpty(Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>().SceneHint, "B-1: no test-scene hint line in Silverdell");
             var exploration = Object.FindAnyObjectByType<ExplorationController>();
             var views = exploration.PartyViews.ToArray();
             void PutAt(Vector3 at)
@@ -216,6 +217,10 @@ namespace Crpg.Tests.PlayMode
             Assert.IsNull(exploration.WhyCantRest);
             PutAt(new Vector3(0f, 0f, -30f));
             Assert.AreEqual("area.silverdell-outskirts", exploration.CurrentArea.Id);
+            Assert.IsNotNull(exploration.WhyCantRest, "no resting on the open road");
+            PutAt(new Vector3(26f, 0f, -27f));
+            Assert.AreEqual("area.grey-company-camp", exploration.CurrentArea.Id);
+            Assert.IsNull(exploration.WhyCantRest, "B-1: the Grey Company camp is a rest spot");
 
             yield return Open(SceneNames.MineUpperWorkings);
             exploration = Object.FindAnyObjectByType<ExplorationController>();

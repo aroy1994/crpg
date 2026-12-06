@@ -56,7 +56,7 @@ namespace Crpg.UI.Creation
         private static void Finish(CharacterDraft draft)
         {
             GameSession.NewGame(draft.ToBuild(GameSession.PlayerBuildId));
-            SceneManager.LoadScene(SceneNames.TestMovement);
+            GameSession.BeginNewGame();
         }
     }
 }

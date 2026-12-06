@@ -323,7 +323,14 @@ namespace Crpg.UI.Party
 
         private void Update()
         {
-            _notes?.Tick(Time.unscaledTime);
+            // B-1: a dream hides the toolbar and holds toasts back until it ends.
+            var hidden = Crpg.Unity.Interface.HudLayout.HudHidden;
+            if (Toolbar != null)
+            {
+                Toolbar.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+
+            _notes?.Tick(Time.unscaledTime, hidden);
             if (_refreshStanding)
             {
                 _refreshStanding = false;

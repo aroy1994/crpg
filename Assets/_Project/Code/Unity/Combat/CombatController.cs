@@ -292,8 +292,9 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
-            if (active.Side == CombatSide.Enemies)
+            if (!active.IsPlayerControlled)
             {
+                // Enemies and B-1 allies both take AI turns.
                 HidePreviews();
                 RunEnemyStep(active);
             }
@@ -852,6 +853,11 @@ namespace Crpg.Unity.Combat
 
         private static bool Joins(CombatantView view, EncounterMarker encounter)
         {
+            if (view.Side == CombatSide.Neutral)
+            {
+                return false;
+            }
+
             if (encounter == null || view.Side == CombatSide.Party)
             {
                 return true;
@@ -888,11 +894,11 @@ namespace Crpg.Unity.Combat
             var enemyOrder = 0;
             _looted.Clear();
             var planned = PlanEncounters(registry);
-            foreach (var view in combatants.Where(v => v.Side == CombatSide.Enemies))
+            foreach (var view in combatants.Where(v => v.Side != CombatSide.Party))
             {
                 var hasPlan = planned.TryGetValue(view, out var plan);
                 var data = hasPlan ? plan.data : registry.Get<CreatureData>(view.ContentId);
-                view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++);
+                view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++, view.Side);
                 view.Combatant.ExperienceLevel = hasPlan ? plan.experienceLevel : (int?)null;
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
@@ -985,7 +991,7 @@ namespace Crpg.Unity.Combat
             var party = Party;
             foreach (var marker in FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude))
             {
-                var figures = combatants.Where(v => v.Side == CombatSide.Enemies && v.transform.IsChildOf(marker.transform)).ToList();
+                var figures = combatants.Where(v => v.Side != CombatSide.Party && v.transform.IsChildOf(marker.transform)).ToList();
                 if (figures.Count == 0 || !registry.TryGet<EncounterData>(marker.EncounterId, out var encounter) || party == null || party.Members.Count == 0)
                 {
                     continue;
@@ -1007,6 +1013,7 @@ namespace Crpg.Unity.Combat
                     var figure = figures.FirstOrDefault(f => !used.Contains(f) && f.ContentId == creature.CreatureId) ?? CopyFigure(figures[0], creature.CreatureId, used.Count);
                     used.Add(figure);
                     figure.gameObject.SetActive(true);
+                    figure.SetSide(SideOf(creature));
                     var data = CreatureAdjuster.Adjusted(registry.Get<CreatureData>(creature.CreatureId), creature.Final);
                     result[figure] = (data, plan.ExperienceLevel(creature, registry));
                 }
@@ -1024,6 +1031,17 @@ namespace Crpg.Unity.Combat
             }
 
             return result;
+        }
+
+        /// <summary>B-1: the fight side for an encounter creature's side.</summary>
+        private static CombatSide SideOf(PlannedCreature creature)
+        {
+            switch (creature.Side)
+            {
+                case EncounterSides.Ally: return CombatSide.Allies;
+                case EncounterSides.Neutral: return CombatSide.Neutral;
+                default: return CombatSide.Enemies;
+            }
         }
 
         /// <summary>A copy of an encounter figure for an extra creature, set down on the NavMesh near the original.</summary>

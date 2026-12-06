@@ -1238,15 +1238,15 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: rgba(40, 12, 62, 0.35);
-    border-width: 60px;
-    border-color: rgba(10, 2, 20, 0.3);
+    background-color: rgba(22, 6, 38, 0.84);
+    border-width: 80px;
+    border-color: rgba(6, 1, 14, 0.6);
 }
 
 .dream-vignette-ring {
     flex-grow: 1;
-    border-width: 50px;
-    border-color: rgba(10, 2, 20, 0.14);
+    border-width: 60px;
+    border-color: rgba(8, 2, 18, 0.22);
     border-radius: 120px;
 }
 

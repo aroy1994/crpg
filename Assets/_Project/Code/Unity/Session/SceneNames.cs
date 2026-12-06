@@ -12,5 +12,9 @@ namespace Crpg.Unity.Session
         public const string MineUpperWorkings = "Mine_UpperWorkings";
         public const string MineDeepWorks = "Mine_DeepWorks";
         public const string MineBreach = "Mine_Breach";
+
+        // B-1: where a new game starts (the Ravensmoor road into Silverdell).
+        public const string NewGameScene = Silverdell;
+        public const string NewGameSpawn = "silverdell.road";
     }
 }

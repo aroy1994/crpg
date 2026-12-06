@@ -121,6 +121,9 @@ namespace Crpg.Unity.Exploration
         /// <summary>Who carries a light, for the HUD's light indicator.</summary>
         public IEnumerable<string> LightBearers => PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => m.Name);
 
+        /// <summary>B-1: the readout line, the place's own light and the carried lights separately ("Darkness · Wren carries a torch").</summary>
+        public string LightReadout => Lighting.Describe(PlaceLight, PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => (m.Name, Lighting.HeldLight(m).Name)));
+
         public bool HostilesAware()
         {
             var party = PartyViews.Select(v => v.transform.position).ToList();

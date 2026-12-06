@@ -442,6 +442,7 @@ namespace Crpg.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
 
             var hud = root.AddComponent<CombatHud>();
+            hud.SceneHint = CombatHud.TestSceneHint;
             SetReference(hud, "controller", controller);
 
             // M3: character sheet, inventory, stash, merchant and loot windows (UI Toolkit).

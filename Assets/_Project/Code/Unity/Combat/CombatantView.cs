@@ -35,6 +35,9 @@ namespace Crpg.Unity.Combat
 
         public CombatSide Side => side;
 
+        /// <summary>B-1: an encounter puts its figures on their sides (enemy, ally or neutral) when it's planned.</summary>
+        public void SetSide(CombatSide value) => side = value;
+
         public Color Color => color;
 
         public Transform Body => body;

@@ -363,6 +363,90 @@ namespace Crpg.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator B1_DreamLightReadoutAndAlly()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
+            Crpg.Unity.Session.GameSession.Clear();
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.3f);
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            exploration.Roller = new ExplorationSceneTests.FixedDice(10);
+            var views = exploration.PartyViews.ToArray();
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(new Vector3(-8f + i * 0.9f, 0f, -14f));
+            }
+
+            var rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(-6f, 0f, -14f));
+            exploration.Tick();
+
+            // The dream: darker, with the HUD and toasts hidden (a toast that arrives now waits for the end).
+            exploration.Rest();
+            var panel = screens.Dialogue;
+            var start = Time.realtimeSinceStartup;
+            while (!(panel.IsWaitingOnLine && panel.Speaker == Crpg.UI.Dialogue.DialoguePanel.MarkSpeaker) && Time.realtimeSinceStartup - start < 10f)
+            {
+                if (panel.IsWaitingOnLine)
+                {
+                    panel.Continue();
+                }
+
+                yield return new WaitForSeconds(0.3f);
+            }
+
+            screens.Notes.ShowText("Quest updated: The Missing Patrol", Time.unscaledTime);
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("B-1-1");
+
+            // The mine by torchlight: the readout says the place is dark and who carries the torch; no test hint line.
+            Crpg.Unity.Session.GameSession.Clear();
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Mine_UpperWorkings.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            yield return new WaitForSeconds(0.5f);
+            exploration = Object.FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            var registry = Crpg.Unity.Content.ContentSource.Registry;
+            views = exploration.PartyViews.ToArray();
+            var spots = new[] { new Vector3(27f, 0f, 0f), new Vector3(25.5f, 0f, 0.8f), new Vector3(25f, 0f, -0.8f), new Vector3(23.5f, 0f, 0f) };
+            for (var i = 0; i < views.Length; i++)
+            {
+                views[i].Agent.Warp(spots[i]);
+            }
+
+            var bearer = exploration.MemberOf(views[1]);
+            var torch = new Crpg.Game.Inventory.InventoryItem(registry.Get<Crpg.Data.ItemData>("item.torch"));
+            bearer.Inventory.Grid.TryAdd(torch);
+            bearer.Inventory.TryEquip(torch, Crpg.Game.Inventory.EquipSlot.OffHand);
+            rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            rig.LookAt(new Vector3(30f, 0f, 0f));
+            rig.Distance = 20f;
+            exploration.Tick();
+            yield return new WaitForSeconds(2f);
+            yield return CaptureWithUi("B-1-2");
+
+            // The ally test fight: the Grey Company veteran fights beside the party; Hard makes the bandits elite (long names).
+            Crpg.Unity.Session.GameSession.Clear();
+            Crpg.Unity.Session.GameSession.NewGame(registry.Get<Crpg.Data.BuildData>("build.hero").Clone()).Difficulty = Crpg.Game.Combat.Difficulty.Hard;
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Test_Allies.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            yield return new WaitForSeconds(0.5f);
+            var combat = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            combat.StartCombat("Test: the bandits attack.", Object.FindAnyObjectByType<Crpg.Unity.Combat.EncounterMarker>());
+            rig = Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            yield return new WaitForSeconds(0.5f);
+            rig.LookAt(new Vector3(0f, 0f, -1f));
+            rig.Distance = 22f;
+            yield return new WaitForSeconds(1.5f);
+            yield return CaptureWithUi("B-1-3");
+        }
+
+        [UnityTest]
         public IEnumerator M8a_SilverdellAndTheMine()
         {
 #if UNITY_EDITOR

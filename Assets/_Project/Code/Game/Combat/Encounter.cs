@@ -73,7 +73,10 @@ namespace Crpg.Game.Combat
 
         public IEnumerable<Combatant> FoesOf(Combatant combatant) => Combatants.Where(combatant.IsFoeOf);
 
-        public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.Side == combatant.Side);
+        public IEnumerable<Combatant> AlliesOf(Combatant combatant) => Combatants.Where(c => c != combatant && c.IsOnTeamOf(combatant));
+
+        /// <summary>B-1: creatures fighting beside the party (AI-controlled, no XP).</summary>
+        public IEnumerable<Combatant> Allies => Combatants.Where(c => c.Side == CombatSide.Allies);
 
         /// <summary>Raised when a new round begins (after the first); a round is 6 seconds of game time.</summary>
         public event Action<int> RoundStarted;

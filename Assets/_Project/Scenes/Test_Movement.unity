@@ -7813,6 +7813,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Crpg.UI::Crpg.UI.Combat.CombatHud
   controller: {fileID: 1849386227}
   floatingSeconds: 1.8
+  sceneHint: 'Combat: walk through the doorway into the north room, or click an enemy,
+    to start a fight.'
 --- !u!114 &1849386230
 MonoBehaviour:
   m_ObjectHideFlags: 0

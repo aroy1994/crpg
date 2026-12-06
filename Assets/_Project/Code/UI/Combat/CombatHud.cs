@@ -21,6 +21,15 @@ namespace Crpg.UI.Combat
         [SerializeField, Tooltip("Seconds floating text stays up.")]
         private float floatingSeconds = 1.8f;
 
+        [SerializeField, TextArea, Tooltip("B-1: this scene's own hint line above the controls (empty: none).")]
+        private string sceneHint;
+
+        /// <summary>The test scene's hint line.</summary>
+        public const string TestSceneHint = "Combat: walk through the doorway into the north room, or click an enemy, to start a fight.";
+
+        /// <summary>This scene's hint line above the controls; empty for none.</summary>
+        public string SceneHint { get => sceneHint; set => sceneHint = value; }
+
         private readonly List<(FloatingText text, Vector3 at, float start)> _floating = new List<(FloatingText, Vector3, float)>();
         private readonly List<Rect> _panels = new List<Rect>();
         private readonly HashSet<CombatLogEntry> _expanded = new HashSet<CombatLogEntry>();
@@ -105,7 +114,7 @@ namespace Crpg.UI.Combat
         private void OnGUI()
         {
             // The Esc menu covers the game; IMGUI would draw over it.
-            if (Crpg.Unity.Interface.UiPointer.IsMenuOpen())
+            if (Crpg.Unity.Interface.UiPointer.IsMenuOpen() || Crpg.Unity.Interface.HudLayout.HudHidden)
             {
                 return;
             }
@@ -127,7 +136,22 @@ namespace Crpg.UI.Combat
             if (encounter == null)
             {
                 var warning = controller.EncounterWarning;
-                DrawHint("Combat: walk through the doorway into the north room, or click an enemy, to start a fight." + (warning != null ? $"\n<color=#ff7a5c><b>{warning}</b></color>" : string.Empty));
+                var lines = new List<string>();
+                if (!string.IsNullOrEmpty(sceneHint))
+                {
+                    lines.Add(sceneHint);
+                }
+
+                if (warning != null)
+                {
+                    lines.Add($"<color=#ff7a5c><b>{warning}</b></color>");
+                }
+
+                if (lines.Count > 0)
+                {
+                    DrawHint(string.Join("\n", lines));
+                }
+
                 return;
             }
 
@@ -165,9 +189,21 @@ namespace Crpg.UI.Combat
                 DrawRect(active ? new Rect(rect.x - 3f, rect.y - 3f, rect.width + 6f, rect.height + 6f) : Rect.zero, Color.white);
                 DrawRect(rect, c.CanFight ? color * 0.85f : color * 0.4f);
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
-                GUI.Label(rect, $"<b>{c.Name}</b>{HeroPointPips(c)}\n{status}  ({c.Initiative})", _center);
+                // B-1: the name keeps to one line (the tile is name + status, two lines at most).
+                var pips = HeroPointPips(c);
+                var room = width - 8f - (pips.Length > 0 ? MeasureTile(pips) : 0f);
+                var name = Crpg.Game.Text.ShortNames.Fit(c.Name, n => MeasureTile($"<b>{n}</b>"), room);
+                GUI.Label(rect, $"<b>{name}</b>{pips}\n{status}  ({c.Initiative})", _center);
             }
         }
+
+        private float MeasureTile(string text)
+        {
+            _tileMeasure ??= new GUIStyle(_center) { wordWrap = false };
+            return _tileMeasure.CalcSize(new GUIContent(text)).x;
+        }
+
+        private GUIStyle _tileMeasure;
 
         /// <summary>A party member's hero points as gold pips after the name (nothing for creatures).</summary>
         public static string HeroPointPips(Combatant c)
@@ -233,12 +269,12 @@ namespace Crpg.UI.Combat
             GUI.Box(area, GUIContent.none);
             var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
             var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
-            var who = actor.Side == CombatSide.Party ? "Your turn" : "Enemy turn";
+            var who = actor.Side == CombatSide.Party ? "Your turn" : actor.Side == CombatSide.Allies ? "Ally turn" : "Enemy turn";
             GUI.Label(new Rect(area.x + 10f, area.y + 2f, area.width - 20f, 28f), $"<b>{who}: {actor.Name}</b>    Actions <size=18>{pips}</size>    Reaction {reaction}    MAP next: {MapText(turn)}", _small);
 
             if (!controller.IsPlayerTurn)
             {
-                GUI.Label(new Rect(area.x + 10f, area.y + 34f, area.width - 20f, 40f), controller.IsBusy ? "Moving…" : "Watching the enemy act…", _small);
+                GUI.Label(new Rect(area.x + 10f, area.y + 34f, area.width - 20f, 40f), controller.IsBusy ? "Moving…" : (actor.Side == CombatSide.Allies ? "Watching your ally act…" : "Watching the enemy act…"), _small);
                 return;
             }
 

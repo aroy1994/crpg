@@ -65,11 +65,14 @@ namespace Crpg.Game.Combat
             return held;
         }
 
-        public static Combatant FromCreature(CreatureData data, string id, int order)
+        public static Combatant FromCreature(CreatureData data, string id, int order) => FromCreature(data, id, order, CombatSide.Enemies);
+
+        /// <summary>A creature from its stat block, on the given side (B-1: allies use stat blocks too).</summary>
+        public static Combatant FromCreature(CreatureData data, string id, int order, CombatSide side)
         {
             var creature = data.ToStatBlockCreature();
             var precision = data.Abilities.FirstOrDefault(a => a.PrecisionDiceVsOffGuard != null)?.PrecisionDiceVsOffGuard;
-            return new Combatant(id, creature, CombatSide.Enemies, data.Strikes.Select(CombatWeapon.From), order)
+            return new Combatant(id, creature, side, data.Strikes.Select(CombatWeapon.From), order)
             {
                 PrecisionDiceVsOffGuard = precision != null ? DiceExpression.Parse(precision) : null,
             };

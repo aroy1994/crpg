@@ -1,0 +1,29 @@
+{
+  "id": "encounter.test-grey-company-ally",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: a veteran lends a hand",
+  "description": "Test fight for allies in encounters: a Grey Company veteran fights beside the party against a Hollow Banner thug and cutthroat. Only the bandits count toward the XP budget and give XP.",
+  "creatures": [
+    {
+      "creatureId": "creature.hollow-banner-thug",
+      "count": 1,
+      "placement": "front"
+    },
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 1,
+      "placement": "flank"
+    },
+    {
+      "creatureId": "creature.grey-company-veteran",
+      "count": 1,
+      "side": "ally"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 1,
+  "maxLevel": 1,
+  "threat": "moderate"
+}

@@ -58,8 +58,8 @@ namespace Crpg.Editor
             foreach (var creature in plan.Creatures)
             {
                 var data = CreatureAdjuster.Adjusted(_registry.Get<CreatureData>(creature.CreatureId), creature.Final);
-                var cost = EncounterBudget.CreatureCost(plan.ExperienceLevel(creature, _registry), plan.BalancedForLevel);
-                EditorGUILayout.LabelField($"{data.Name} (level {data.Level})", $"{cost} XP · AC {data.ArmorClass} · HP {data.HitPoints}{(creature.Removable ? " · removable" : string.Empty)}");
+                var cost = creature.IsEnemy ? EncounterBudget.CreatureCost(plan.ExperienceLevel(creature, _registry), plan.BalancedForLevel) : 0;
+                EditorGUILayout.LabelField($"{data.Name} (level {data.Level})", $"{(creature.IsEnemy ? $"{cost} XP" : creature.Side)} · AC {data.ArmorClass} · HP {data.HitPoints}{(creature.Removable ? " · removable" : string.Empty)}");
             }
 
             EditorGUILayout.EndScrollView();

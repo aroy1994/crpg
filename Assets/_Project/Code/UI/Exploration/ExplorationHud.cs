@@ -44,7 +44,7 @@ namespace Crpg.UI.Exploration
 
         private void OnGUI()
         {
-            if (UiPointer.IsMenuOpen() || controller == null || controller.Combat == null || controller.Combat.InCombat)
+            if (UiPointer.IsMenuOpen() || HudLayout.HudHidden || controller == null || controller.Combat == null || controller.Combat.InCombat)
             {
                 _panels.Clear();
                 return;
@@ -78,11 +78,11 @@ namespace Crpg.UI.Exploration
             GUI.Box(rect, GUIContent.none, _box);
             var area = controller.CurrentArea;
             GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 270f, 22f), area != null ? area.Name : "Unknown place", _title);
-            var light = controller.PartyLight;
+            var light = controller.PlaceLight;
             var color = light == LightLevel.Bright ? "#ffe9a8" : light == LightLevel.Dim ? "#b9a77a" : "#7f8aa6";
-            var bearers = controller.LightBearers.ToList();
-            var carried = bearers.Count > 0 ? $"  ·  light: {string.Join(", ", bearers)}" : "  ·  no light carried";
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 30f, 270f, 22f), $"<color={color}>● {LightName(light)}</color>{carried}", _label);
+            var readout = controller.LightReadout;
+            var cut = readout.IndexOf(" · ", System.StringComparison.Ordinal);
+            GUI.Label(new Rect(rect.x + 10f, rect.y + 30f, 270f, 22f), $"<color={color}>● {readout.Substring(0, cut)}</color>{readout.Substring(cut)}", _label);
 
             var why = controller.WhyCantRest;
             GUI.enabled = why == null;
@@ -187,8 +187,6 @@ namespace Crpg.UI.Exploration
 
             return rect;
         }
-
-        private static string LightName(LightLevel light) => light == LightLevel.Bright ? "Bright light" : light == LightLevel.Dim ? "Dim light" : "Darkness";
 
         private void MakeStyles()
         {

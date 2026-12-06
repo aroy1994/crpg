@@ -9,13 +9,19 @@ namespace Crpg.Game.Combat
     /// <summary>One creature in a planned fight.</summary>
     public sealed class PlannedCreature
     {
-        public PlannedCreature(string creatureId, Adjustment adjustment, string placement, bool removable)
+        public PlannedCreature(string creatureId, Adjustment adjustment, string placement, bool removable, string side = EncounterSides.Enemy)
         {
             CreatureId = creatureId;
             Adjustment = adjustment;
             Placement = placement;
             Removable = removable;
+            Side = side ?? EncounterSides.Enemy;
         }
+
+        /// <summary>B-1: enemy, ally or neutral (see <see cref="EncounterSides"/>).</summary>
+        public string Side { get; }
+
+        public bool IsEnemy => Side == EncounterSides.Enemy;
 
         public string CreatureId { get; }
 
@@ -30,7 +36,7 @@ namespace Crpg.Game.Combat
         /// <summary>Scaling may take it away (it's on the encounter's allowed list).</summary>
         public bool Removable { get; }
 
-        public PlannedCreature With(Adjustment adjustment) => new PlannedCreature(CreatureId, adjustment, Placement, Removable) { Final = adjustment };
+        public PlannedCreature With(Adjustment adjustment) => new PlannedCreature(CreatureId, adjustment, Placement, Removable, Side) { Final = adjustment };
     }
 
     /// <summary>The fight an encounter turns into for one party: who, how adjusted, and what it costs.</summary>
@@ -76,9 +82,17 @@ namespace Crpg.Game.Combat
 
         public static EncounterPlan Plan(EncounterData encounter, ContentRegistry registry, int partyLevel, int partySize, Difficulty difficulty)
         {
+            // B-1: allies and neutrals come along as written: they aren't scaled, aren't made harder or easier by the
+            // difficulty setting and don't count toward the budget.
             var roster = encounter.Creatures
+                .Where(c => c.IsEnemy)
                 .SelectMany(c => Enumerable.Repeat(c, c.Count))
                 .Select(c => new PlannedCreature(c.CreatureId, Adjustment.Normal, c.Placement, encounter.AllowedExtras.Contains(c.CreatureId)))
+                .ToList();
+            var others = encounter.Creatures
+                .Where(c => !c.IsEnemy)
+                .SelectMany(c => Enumerable.Repeat(c, c.Count))
+                .Select(c => new PlannedCreature(c.CreatureId, Adjustment.Normal, c.Placement, false, c.Side) { Final = Adjustment.Normal })
                 .ToList();
             var balancedFor = encounter.IsScaled ? Math.Max(encounter.MinLevel, Math.Min(encounter.MaxLevel, partyLevel)) : encounter.MinLevel;
             var budget = EncounterBudget.For(encounter.ThreatLevel, partySize);
@@ -96,7 +110,7 @@ namespace Crpg.Game.Combat
 
             return new EncounterPlan
             {
-                Creatures = roster,
+                Creatures = roster.Concat(others).ToList(),
                 PartyLevel = partyLevel,
                 BalancedForLevel = balancedFor,
                 Budget = budget,
@@ -115,7 +129,7 @@ namespace Crpg.Game.Combat
 
         public static int Cost(IEnumerable<PlannedCreature> roster, ContentRegistry registry, int partyLevel)
         {
-            return roster.Sum(c => EncounterBudget.CreatureCost(CreatureAdjustment.Level(registry.Get<CreatureData>(c.CreatureId).Level, c.Adjustment), partyLevel));
+            return roster.Where(c => c.IsEnemy).Sum(c => EncounterBudget.CreatureCost(CreatureAdjustment.Level(registry.Get<CreatureData>(c.CreatureId).Level, c.Adjustment), partyLevel));
         }
 
         private static List<PlannedCreature> Balance(List<PlannedCreature> roster, EncounterData encounter, ContentRegistry registry, int level, int budget)

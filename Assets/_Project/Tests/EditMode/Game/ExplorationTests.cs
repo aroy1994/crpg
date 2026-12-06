@@ -79,6 +79,15 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void LightReadout_ShowsThePlacesOwnLight_ThenWhoCarriesWhat()
+        {
+            Assert.AreEqual("Darkness · Wren carries a torch", Lighting.Describe(LightLevel.Darkness, new[] { ("Wren", "Torch") }));
+            Assert.AreEqual("Dim light · Tobs carries an everburning torch, Wren carries a torch",
+                Lighting.Describe(LightLevel.Dim, new[] { ("Tobs", "Everburning Torch"), ("Wren", "Torch") }));
+            Assert.AreEqual("Bright light · no light carried", Lighting.Describe(LightLevel.Bright, new (string, string)[0]));
+        }
+
+        [Test]
         public void Vision_ComesFromAncestry_OrABetterHeritage()
         {
             var party = PartyOf(Fighter, Rogue, Sorcerer, Cleric);

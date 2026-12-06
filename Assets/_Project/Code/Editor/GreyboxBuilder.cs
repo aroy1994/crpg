@@ -46,6 +46,7 @@ namespace Crpg.Editor
             BuildUpperWorkings();
             BuildDeepWorks();
             BuildBreach();
+            BuildAllyTest();
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
         }
@@ -83,6 +84,11 @@ namespace Crpg.Editor
             {
                 UnityEngine.Object.DestroyImmediate(root);
             }
+
+            // B-1: the test scene's hint line ("walk through the doorway...") doesn't belong here.
+            var hud = UnityEngine.Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>();
+            hud.SceneHint = string.Empty;
+            EditorUtility.SetDirty(hud);
 
             // The combat controller keeps only the party's figures; enemy figures are added per scene.
             var combat = UnityEngine.Object.FindAnyObjectByType<CombatController>();

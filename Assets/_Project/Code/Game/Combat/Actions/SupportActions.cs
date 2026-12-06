@@ -105,7 +105,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var patient = target.Creature;
-            if (patient == null || patient.Side != actor.Side || patient == actor)
+            if (patient == null || !patient.IsOnTeamOf(actor) || patient == actor)
             {
                 return "Pick a dying ally.";
             }

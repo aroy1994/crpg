@@ -22,6 +22,12 @@ namespace Crpg.UI.Party
         private readonly List<StandingChange> _pending = new List<StandingChange>();
         private readonly List<(VisualElement toast, float until)> _shown = new List<(VisualElement, float)>();
         private PlayerStanding _standing;
+        private readonly List<(string line, float seconds)> _heldText = new List<(string, float)>();
+        private bool _holding;
+        private float _heldFrom;
+
+        /// <summary>Toasts waiting for a dream to end (tests read these).</summary>
+        public int Held => _heldText.Count + (_holding ? _pending.Count : 0);
 
         public StandingNotes(VisualElement root)
         {
@@ -60,6 +66,12 @@ namespace Crpg.UI.Party
         /// <summary>A plain message in the same stack ("Quicksave done.").</summary>
         public void ShowText(string line, float now, float seconds = ShowSeconds)
         {
+            if (_holding || Crpg.Unity.Interface.HudLayout.HudHidden)
+            {
+                _heldText.Add((line, seconds));
+                return;
+            }
+
             var toast = UiKit.Box("toast");
             toast.Add(UiKit.Label(line, "toast-line"));
             _stack.Add(toast);
@@ -67,8 +79,43 @@ namespace Crpg.UI.Party
         }
 
         /// <summary>Shows what arrived since the last frame and retires old toasts.</summary>
-        public void Tick(float now)
+        public void Tick(float now) => Tick(now, false);
+
+        /// <summary>
+        /// As Tick; while <paramref name="hold"/> (a dream plays) nothing shows and new toasts wait, then they show
+        /// in order, each for its full time, once it ends.
+        /// </summary>
+        public void Tick(float now, bool hold)
         {
+            _stack.style.display = hold ? DisplayStyle.None : DisplayStyle.Flex;
+            if (hold)
+            {
+                if (!_holding)
+                {
+                    _holding = true;
+                    _heldFrom = now;
+                }
+
+                return;
+            }
+
+            if (_holding)
+            {
+                _holding = false;
+                var paused = now - _heldFrom;
+                for (var i = 0; i < _shown.Count; i++)
+                {
+                    _shown[i] = (_shown[i].toast, _shown[i].until + paused);
+                }
+
+                foreach (var (line, seconds) in _heldText)
+                {
+                    ShowText(line, now, seconds);
+                }
+
+                _heldText.Clear();
+            }
+
             if (_pending.Count > 0)
             {
                 var lines = Lines(_standing, _pending).ToList();

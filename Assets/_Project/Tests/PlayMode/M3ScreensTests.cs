@@ -57,7 +57,7 @@ namespace Crpg.Tests.PlayMode
 
             CollectionAssert.IsEmpty(draft.Steps.SelectMany(draft.Problems));
             view.Next();
-            yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.TestMovement, 20f);
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.NewGameScene, 20f);
             yield return null;
 
             var main = GameSession.Party.MainCharacter;

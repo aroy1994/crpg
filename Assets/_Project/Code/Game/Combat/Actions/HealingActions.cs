@@ -11,7 +11,7 @@ namespace Crpg.Game.Combat.Actions
     {
         public static string WhyNot(Combatant actor, Combatant patient)
         {
-            if (patient == null || patient.Side != actor.Side || patient.IsRemoved)
+            if (patient == null || !patient.IsOnTeamOf(actor) || patient.IsRemoved)
             {
                 return "Pick yourself or an ally.";
             }

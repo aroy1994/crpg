@@ -1,0 +1,15 @@
+{
+  "id": "area.grey-company-camp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company Camp",
+  "description": "The mercenaries' tents around a campfire outside town. Their sentries keep watch, so a night here passes quietly.",
+  "scene": "Silverdell",
+  "light": "bright",
+  "restAllowed": true,
+  "town": false,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

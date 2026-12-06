@@ -64,6 +64,9 @@ namespace Crpg.Unity.Session
             SceneManager.LoadScene(scene);
         }
 
+        /// <summary>B-1: after NewGame, puts the new party on the road into Silverdell.</summary>
+        public static void BeginNewGame() => Travel(SceneNames.NewGameScene, SceneNames.NewGameSpawn);
+
         /// <summary>The spawn point the starting scene should put the party at, once; null when not travelling.</summary>
         public static string TakePendingSpawn()
         {

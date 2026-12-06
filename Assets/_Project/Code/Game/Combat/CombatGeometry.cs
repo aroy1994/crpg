@@ -56,7 +56,7 @@ namespace Crpg.Game.Combat
         /// </summary>
         public static bool IsFlanking(Combatant attacker, Combatant ally, Combatant target)
         {
-            if (attacker == null || ally == null || target == null || attacker == ally || ally == target || attacker.Side != ally.Side || !attacker.IsFoeOf(target))
+            if (attacker == null || ally == null || target == null || attacker == ally || ally == target || !attacker.IsOnTeamOf(ally) || !attacker.IsFoeOf(target))
             {
                 return false;
             }

@@ -129,6 +129,24 @@ namespace Crpg.Game.Exploration
 
         public static Vision VisionOf(PartyMember member, ContentRegistry registry) => VisionOf(member.Build, registry);
 
+        public static string Name(LightLevel light) => light == LightLevel.Bright ? "Bright light" : light == LightLevel.Dim ? "Dim light" : "Darkness";
+
+        /// <summary>
+        /// B-1: the area readout. The place's own light comes first, then who carries what ("Darkness · Wren carries a
+        /// torch"), so a torch in the dark mine doesn't read as if the mine were bright.
+        /// </summary>
+        public static string Describe(LightLevel place, IEnumerable<(string who, string what)> carried)
+        {
+            var bearers = carried.Select(c => $"{c.who} carries {Article(c.what)}").ToList();
+            return bearers.Count == 0 ? $"{Name(place)} · no light carried" : $"{Name(place)} · {string.Join(", ", bearers)}";
+        }
+
+        private static string Article(string item)
+        {
+            var lower = item.ToLowerInvariant();
+            return ("aeiou".IndexOf(lower[0]) >= 0 ? "an " : "a ") + lower;
+        }
+
         /// <summary>The light a member holds in a hand (a lit torch in the off hand), or null.</summary>
         public static ItemData HeldLight(PartyMember member)
         {

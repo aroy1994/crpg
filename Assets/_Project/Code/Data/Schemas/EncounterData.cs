@@ -110,6 +110,16 @@ namespace Crpg.Data
                 {
                     yield return $"creature \"{c.CreatureId}\": placement \"{c.Placement}\" must be front, back, flank or any";
                 }
+
+                if (c.Side != null && !EncounterSides.All.Contains(c.Side))
+                {
+                    yield return $"creature \"{c.CreatureId}\": side \"{c.Side}\" must be enemy, ally or neutral";
+                }
+            }
+
+            if (Creatures.Count > 0 && !Creatures.Any(c => c.IsEnemy))
+            {
+                yield return "an encounter needs at least one enemy";
             }
         }
 
@@ -146,5 +156,24 @@ namespace Crpg.Data
 
         /// <summary>A hint for scene placement: front, back, flank or any.</summary>
         public string Placement { get; set; }
+
+        /// <summary>
+        /// B-1: enemy (the default), ally (fights beside the party on its own AI turns) or neutral (stays out of the
+        /// fight). Only enemies count toward the XP budget and give XP.
+        /// </summary>
+        public string Side { get; set; } = EncounterSides.Enemy;
+
+        [JsonIgnore]
+        public bool IsEnemy => Side == null || Side == EncounterSides.Enemy;
+    }
+
+    /// <summary>The sides a creature in an encounter can be on (B-1).</summary>
+    public static class EncounterSides
+    {
+        public const string Enemy = "enemy";
+        public const string Ally = "ally";
+        public const string Neutral = "neutral";
+
+        public static readonly IReadOnlyCollection<string> All = new[] { Enemy, Ally, Neutral };
     }
 }

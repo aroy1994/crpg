@@ -104,7 +104,7 @@ namespace Crpg.UI.Menu
         public static void StartWith(BuildData build)
         {
             GameSession.NewGame(build.Clone());
-            SceneManager.LoadScene(SceneNames.TestMovement);
+            GameSession.BeginNewGame();
         }
 
         private void Show(VisualElement panel)
