@@ -23,5 +23,32 @@
   "defense": "will",
   "duration": "1 round",
   "durationSeconds": 6,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "effect": "misfortune",
+        "rolls": [
+          "attack",
+          "skill"
+        ],
+        "nextRollOnly": true,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "effect": "misfortune",
+        "rolls": [
+          "attack",
+          "skill"
+        ],
+        "rounds": 1
+      }
+    ]
+  }
 }

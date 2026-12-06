@@ -29,5 +29,25 @@
       "description": "The resistances go up by 2 and the weakness goes up by 3."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "Dismissing it after taking fire damage and the heightened increases aren't modelled.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "resistance",
+        "damageType": "bludgeoning",
+        "value": 2
+      },
+      {
+        "effect": "resistance",
+        "damageType": "piercing",
+        "value": 2
+      },
+      {
+        "effect": "weakness",
+        "damageType": "fire",
+        "value": 3
+      }
+    ]
+  }
 }

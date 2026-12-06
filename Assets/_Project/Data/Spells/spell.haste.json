@@ -28,5 +28,13 @@
       "description": "You can target up to 6 creatures."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "condition": "condition.quickened"
+      }
+    ]
+  },
+  "engineNotes": "The extra action isn't limited to Strike and Stride. The rank 7 version isn't modelled."
 }

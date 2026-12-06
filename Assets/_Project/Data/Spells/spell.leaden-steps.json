@@ -31,5 +31,54 @@
       "description": "Increase the weakness by 1."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "On a success it lasts until the start of the caster's next turn (the rules say the end). The heightened +1 weakness per rank isn't added.",
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.encumbered",
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "success"
+        ],
+        "effect": "weakness",
+        "damageType": "electricity",
+        "value": 2,
+        "untilCasterNextTurn": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.encumbered"
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "effect": "weakness",
+        "damageType": "electricity",
+        "value": 2
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.encumbered"
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "effect": "weakness",
+        "damageType": "electricity",
+        "value": 3
+      }
+    ]
+  }
 }

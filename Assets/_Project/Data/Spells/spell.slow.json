@@ -28,5 +28,34 @@
       "description": "You can target up to 10 creatures."
     }
   ],
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.slowed",
+        "value": 1,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.slowed",
+        "value": 1,
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.slowed",
+        "value": 2,
+        "rounds": 10
+      }
+    ]
+  },
+  "engineNotes": "The rank 6 version isn't modelled."
 }

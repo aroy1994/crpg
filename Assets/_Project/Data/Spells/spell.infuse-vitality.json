@@ -33,5 +33,30 @@
       "description": "The extra damage becomes 3d4."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "The holy trait option and the heightened 2d4/3d4 aren't modelled.",
+  "effect": {
+    "target": "ally",
+    "maxTargets": 1,
+    "outcomes": [
+      {
+        "effect": "strike-damage",
+        "dice": "1d4",
+        "damageType": "vitality"
+      }
+    ],
+    "byActions": [
+      {
+        "actions": 1,
+        "maxTargets": 1
+      },
+      {
+        "actions": 2,
+        "maxTargets": 2
+      },
+      {
+        "actions": 3,
+        "maxTargets": 3
+      }
+    ]
+  }
 }

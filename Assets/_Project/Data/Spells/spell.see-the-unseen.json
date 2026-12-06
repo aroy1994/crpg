@@ -26,5 +26,13 @@
       "description": "The duration is 8 hours."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "Seeing incorporeal creatures through objects and the +2 to disbelieve illusions aren't modelled.",
+  "effect": {
+    "target": "self",
+    "outcomes": [
+      {
+        "effect": "see-invisible"
+      }
+    ]
+  }
 }

@@ -22,5 +22,6 @@
   "defense": "will",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "condition chosen by target's highest attribute"
 }

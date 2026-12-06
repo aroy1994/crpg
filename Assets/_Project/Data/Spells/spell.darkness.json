@@ -33,5 +33,6 @@
       "description": "Creatures with darkvision (though not greater darkvision) can see through the darkness only dimly, treating anything viewed through it as concealed."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "light/darkness area effect"
 }

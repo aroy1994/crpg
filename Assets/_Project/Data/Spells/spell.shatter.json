@@ -26,5 +26,6 @@
       "description": "Damage rises by 1d10, and the Hardness that is ignored rises by 2."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "targets only unattended objects (damage to objects, hardness)"
 }

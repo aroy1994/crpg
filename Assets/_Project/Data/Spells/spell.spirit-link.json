@@ -29,5 +29,6 @@
       "description": "The Hit Points transferred each time rise by 2."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "ongoing HP transfer from caster to target each turn"
 }

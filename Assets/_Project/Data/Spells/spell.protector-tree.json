@@ -27,5 +27,6 @@
       "description": "The tree has 10 more Hit Points."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "creates a tree object that intercepts damage"
 }

@@ -28,5 +28,6 @@
       "description": "Increase the damage by 1d4 for the 1-action version and by 2d4 for the 2-action and 3-action versions."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "damage dice, targets and area change with actions spent and heightening differs per action version; byActions can't carry per-action damage"
 }

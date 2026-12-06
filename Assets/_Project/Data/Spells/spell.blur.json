@@ -23,5 +23,13 @@
   "targets": "1 creature",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "engineNotes": "The target can't use the concealment to Hide or Sneak isn't enforced (Hide only checks cover in combat).",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "condition": "condition.concealed"
+      }
+    ]
+  }
 }

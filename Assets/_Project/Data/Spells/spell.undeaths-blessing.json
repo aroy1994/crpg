@@ -28,5 +28,6 @@
       "description": "Raise the status bonus on restored Hit Points by 2."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "makes harm/heal treat target as undead; no field for it"
 }

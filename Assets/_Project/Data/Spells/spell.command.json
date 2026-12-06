@@ -31,5 +31,36 @@
       "description": "You can target up to 10 creatures."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "The command is always \"drop prone\" (it falls prone now and spends the actions obeying at the start of its next turn). Approach, run away, release and stand in place aren't offered yet.",
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.prone",
+        "lasting": true
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "loseActions": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.prone",
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "loseActions": 3
+      }
+    ]
+  }
 }

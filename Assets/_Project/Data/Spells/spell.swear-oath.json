@@ -27,5 +27,6 @@
       "description": "The status bonus is +3."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "conditional status bonus on a readied reaction action; also sustain/focus refund"
 }

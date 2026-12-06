@@ -173,8 +173,7 @@ namespace Crpg.Data
     {
         public static readonly string[] Degrees = { "criticalSuccess", "success", "failure", "criticalFailure" };
 
-        /// <summary>Which degrees trigger it: of the target's save, or of the caster's spell attack.</summary>
-        [JsonProperty(Required = Required.Always)]
+        /// <summary>Which degrees trigger it: of the target's save, or of the caster's spell attack. Left out: always.</summary>
         public List<string> On { get; set; } = new List<string>();
 
         /// <summary>A condition ID (with Value for valued conditions).</summary>
@@ -237,7 +236,8 @@ namespace Crpg.Data
 
         internal IEnumerable<string> Check()
         {
-            if (On.Count == 0 || On.Any(d => !Degrees.Contains(d)))
+            // An empty list means always (a spell with no save or attack, like Blur).
+            if (On.Any(d => !Degrees.Contains(d)))
             {
                 yield return "effect.outcomes.on must list criticalSuccess, success, failure or criticalFailure";
             }

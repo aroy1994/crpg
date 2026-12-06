@@ -20,5 +20,22 @@
   "rangeFeet": 30,
   "targets": "1 creature",
   "duration": "until the start of your next turn",
-  "needsEngineSupport": true
+  "engineNotes": "The bonus goes on the target's next attack, Perception, save or skill roll (the target doesn't choose which). The 1-hour immunity isn't tracked.",
+  "effect": {
+    "target": "creature",
+    "bonuses": [
+      {
+        "targets": [
+          "attack",
+          "perception",
+          "save",
+          "skill"
+        ],
+        "type": "status",
+        "value": 1,
+        "nextRollOnly": true,
+        "untilCasterNextTurn": true
+      }
+    ]
+  }
 }

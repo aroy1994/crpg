@@ -17,5 +17,19 @@
     1
   ],
   "duration": "until the end of your turn",
-  "needsEngineSupport": true
+  "engineNotes": "Ignoring circumstance penalties to the attack isn't modelled, and the 10-minute immunity isn't tracked. Lasts until the start of the caster's next turn rather than the end of this one.",
+  "effect": {
+    "target": "self",
+    "outcomes": [
+      {
+        "effect": "fortune",
+        "rolls": [
+          "attack"
+        ],
+        "nextRollOnly": true,
+        "ignoresConcealment": true,
+        "untilCasterNextTurn": true
+      }
+    ]
+  }
 }

@@ -62,6 +62,12 @@ namespace Crpg.Data
         /// <summary>True until the engine can cast it with all its effects.</summary>
         public bool NeedsEngineSupport { get; set; }
 
+        /// <summary>
+        /// For the status doc: what the engine leaves out of a working spell, why a flagged one isn't built, or what a
+        /// narrative one does outside combat. Plain words for the owner; not shown in game.
+        /// </summary>
+        public string EngineNotes { get; set; }
+
         /// <summary>What the engine does when the spell is cast; null while the spell still needs engine support.</summary>
         public SpellEffectData Effect { get; set; }
 

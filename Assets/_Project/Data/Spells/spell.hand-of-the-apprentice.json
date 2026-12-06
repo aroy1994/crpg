@@ -20,5 +20,6 @@
   "rangeFeet": 500,
   "targets": "1 creature",
   "defense": "ac",
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "damage is the thrown weapon's damage plus critical specialization, which the engine can't read"
 }

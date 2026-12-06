@@ -29,5 +29,6 @@
       "description": "Increase the damage by 2d6."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "needs a summoned or controlled minion target, which is slain, then explodes around it"
 }

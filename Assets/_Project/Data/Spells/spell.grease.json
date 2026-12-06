@@ -25,5 +25,6 @@
   "targets": "1 object of 1 Bulk or less",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "creates a terrain area and affects objects"
 }

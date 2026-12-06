@@ -359,7 +359,7 @@ namespace Crpg.Game.Combat.Spells
                 }
             }
 
-            foreach (var outcome in effect.Outcomes.Where(o => degreeName == null || o.On.Contains(degreeName)))
+            foreach (var outcome in effect.Outcomes.Where(o => degreeName == null || o.On.Count == 0 || o.On.Contains(degreeName)))
             {
                 if (target.Creature.IsDead)
                 {

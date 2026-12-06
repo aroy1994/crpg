@@ -22,5 +22,17 @@
   "targets": "1 willing creature",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "engineNotes": "The 24-hour immunity isn't tracked.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "fortune",
+        "rolls": [
+          "save"
+        ],
+        "nextRollOnly": true
+      }
+    ]
+  }
 }

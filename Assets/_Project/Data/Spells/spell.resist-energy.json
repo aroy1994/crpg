@@ -33,5 +33,15 @@
       "description": "Resistance becomes 15, and you may affect up to five creatures."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "The energy type is chosen automatically: the one the target's foes deal most (fire if none). The rank 4 and 7 versions aren't modelled.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "resistance",
+        "damageType": "choose-energy",
+        "value": 5
+      }
+    ]
+  }
 }

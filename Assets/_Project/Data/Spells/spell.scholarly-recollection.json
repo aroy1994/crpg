@@ -15,5 +15,6 @@
   "castActions": [],
   "castTime": "reaction",
   "trigger": "You make a Perception check to Seek, or a Recall Knowledge skill check using a skill in which you are trained.",
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "cast time (reaction); rerolls a check"
 }

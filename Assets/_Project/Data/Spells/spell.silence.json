@@ -28,5 +28,6 @@
       "description": "Instead, the spell fills a 10-foot emanation centered on the touched creature, within which all sound is silenced, including sound passing through. Creatures inside the aura are affected as the target would be. Depending on where the aura is, creatures outside might notice that sound is missing, such as when it cuts off the noise of a crowd."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "silencing a creature and blocking spellcasting/sonic actions"
 }

@@ -23,5 +23,31 @@
   "rangeFeet": 30,
   "targets": "1 creature",
   "defense": "fortitude",
-  "needsEngineSupport": true
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.blinded",
+        "rounds": 1
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.blinded",
+        "rounds": 10
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.blinded",
+        "lasting": true
+      }
+    ]
+  },
+  "engineNotes": "The 1-minute immunity isn't tracked; on a success it lasts 1 round rather than until the target's next turn begins."
 }

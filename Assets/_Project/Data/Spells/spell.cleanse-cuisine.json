@@ -28,5 +28,6 @@
       "description": "Add one more cubic foot to the area, connected to the rest of it."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "transforms food and drink (creates/changes objects)"
 }

@@ -21,5 +21,13 @@
   "targets": "1 creature",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "sanctuary",
+        "endsOnHostileAction": true
+      }
+    ]
+  }
 }

@@ -76,5 +76,6 @@
         "persistent": "1d4"
       }
     ]
-  }
+  },
+  "engineNotes": "persistent damage ends when sickened ends (not modelled); engine may double persistent on critical failure although source does not"
 }

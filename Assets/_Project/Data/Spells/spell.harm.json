@@ -67,5 +67,6 @@
         "healingBonus": 8
       }
     ]
-  }
+  },
+  "engineNotes": "healing of willing undead is modelled as vitality-style healing with healingHarms living; the 2-action +8 bonus heightening is applied via healingBonus only to that version if the engine scopes it; willing undead taking no save is not modelled"
 }

@@ -26,5 +26,6 @@
       "description": "The extra healing grows by 2 HP."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "modifies healing from other spells instead of acting directly"
 }

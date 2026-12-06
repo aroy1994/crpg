@@ -30,5 +30,6 @@
       "description": "The area becomes a 20-foot burst and the range becomes 60 feet."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "main effect is difficult terrain plus a save/Athletics check triggered when creatures move, with immobilized and a lingering Speed penalty; heightened step also changes area and range"
 }

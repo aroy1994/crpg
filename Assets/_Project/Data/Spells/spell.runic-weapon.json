@@ -33,5 +33,14 @@
       "description": "The weapon becomes +3 major striking."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "It affects all of the target's weapons (not one chosen weapon), and the rank 6 and 9 versions aren't modelled.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "striking",
+        "value": 1
+      }
+    ]
+  }
 }

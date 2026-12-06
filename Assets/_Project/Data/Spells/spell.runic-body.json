@@ -33,5 +33,15 @@
       "description": "The unarmed attacks become +3 major striking."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "The rank 6 and 9 versions aren't modelled.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "striking",
+        "value": 1,
+        "unarmedOnly": true
+      }
+    ]
+  }
 }

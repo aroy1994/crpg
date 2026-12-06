@@ -28,5 +28,14 @@
       "description": "The spell lasts 1 minute, and it does not end when the target takes a hostile action."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "Invisible counts as hidden to everyone (DC 11 flat check, off-guard to its attacks); finding it with Seek isn't separate. The rank 4 version (1 minute, survives hostile actions) isn't modelled.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "condition": "condition.invisible",
+        "endsOnHostileAction": true
+      }
+    ]
+  }
 }

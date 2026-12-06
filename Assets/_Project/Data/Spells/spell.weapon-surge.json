@@ -42,5 +42,6 @@
         "untilCasterNextTurn": true
       }
     ]
-  }
+  },
+  "engineNotes": "only the +1 status attack bonus is modelled (until caster's next turn); the extra 1d6 spirit damage (2d6 at 5th, 3d6 at 9th) on the next Strike and the sanctified trait are left out, and the bonus is not consumed after one Strike"
 }

@@ -34,5 +34,6 @@
         "untilCasterNextTurn": true
       }
     ]
-  }
+  },
+  "engineNotes": "only stunned 1 on a critical failure; the success effects (no hostile actions or a penalty against you) aren't modelled."
 }

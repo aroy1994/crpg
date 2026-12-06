@@ -17,5 +17,6 @@
   "trigger": "A living creature dies within 20 feet of you, or an undead creature is destroyed within that distance.",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "cast time (reaction) and temp HP depends on triggering creature's level"
 }

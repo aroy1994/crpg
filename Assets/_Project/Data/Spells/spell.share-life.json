@@ -20,5 +20,6 @@
   "targets": "1 creature",
   "duration": "10 minutes",
   "durationSeconds": 600,
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "splits incoming damage between two creatures"
 }

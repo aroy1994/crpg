@@ -27,5 +27,6 @@
       "description": "The duration becomes 8 hours, the spell gains a range of 20 feet, and it can affect up to 10 creatures."
     }
   ],
-  "needsEngineSupport": true
+  "needsEngineSupport": true,
+  "engineNotes": "alters DC of Track checks outside combat"
 }

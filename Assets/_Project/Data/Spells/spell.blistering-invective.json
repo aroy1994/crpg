@@ -60,5 +60,6 @@
         "persistent": "2d6"
       }
     ]
-  }
+  },
+  "engineNotes": "persistent damage is applied only on a failure (doubled on critical failure); the half persistent damage on a success is left out; the +4 circumstance bonus to the save when the target can't understand the language is left out."
 }
