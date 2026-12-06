@@ -1,0 +1,202 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Crpg.Data;
+using Newtonsoft.Json.Linq;
+
+namespace Crpg.Game.Saves
+{
+    /// <summary>One save on disk, for the slot lists.</summary>
+    public sealed class SaveSlotInfo
+    {
+        public string Path { get; set; }
+
+        /// <summary>The thumbnail next to the save (same name, .png), or null when there isn't one.</summary>
+        public string ThumbnailPath { get; set; }
+
+        public SaveHeader Header { get; set; }
+
+        /// <summary>Why the save can't be read (newer game version, broken file), or null.</summary>
+        public string Problem { get; set; }
+
+        public SaveKind Kind => Header?.Kind ?? SaveKind.Manual;
+
+        /// <summary>"Autosave", "Quicksave" or the player's name.</summary>
+        public string Label => Kind == SaveKind.Auto ? "Autosave" : Kind == SaveKind.Quick ? "Quicksave" : Header?.Name ?? System.IO.Path.GetFileNameWithoutExtension(Path);
+    }
+
+    /// <summary>What happened when saving.</summary>
+    public sealed class SaveResult
+    {
+        public bool Saved { get; set; }
+
+        public string Path { get; set; }
+
+        public string Message { get; set; }
+    }
+
+    /// <summary>
+    /// The save folder (SV-2): unlimited named manual saves, one quicksave, and rotating autosaves that are skipped
+    /// when the last one was very recent (SV-3). Nothing can be saved during combat (SV-4). Plain C#: the Unity side
+    /// supplies the folder, the clock and the combat check.
+    /// </summary>
+    public sealed class SaveSlots
+    {
+        public const string QuicksaveFile = "quicksave";
+        public const string AutosavePrefix = "autosave-";
+        public const string ManualPrefix = "save-";
+        public const string CombatMessage = "You can't save during combat.";
+
+        private readonly SaveSettingsData _settings;
+        private readonly Func<DateTime> _now;
+        private DateTime? _lastAutosave;
+
+        public SaveSlots(string folder, SaveSettingsData settings, Func<DateTime> utcNow = null)
+        {
+            Folder = folder ?? throw new ArgumentNullException(nameof(folder));
+            _settings = settings ?? new SaveSettingsData();
+            _now = utcNow ?? (() => DateTime.UtcNow);
+        }
+
+        /// <summary>The standard folder: Documents/CRPG/Saves (next to Portraits and Exports).</summary>
+        public static string DefaultFolder => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "CRPG", "Saves");
+
+        public string Folder { get; }
+
+        /// <summary>True while a fight is on (saving is refused then).</summary>
+        public Func<bool> InCombat { get; set; } = () => false;
+
+        /// <summary>Every save in the folder, newest first. Unreadable ones are listed with their problem.</summary>
+        public IReadOnlyList<SaveSlotInfo> List()
+        {
+            if (!Directory.Exists(Folder))
+            {
+                return new List<SaveSlotInfo>();
+            }
+
+            return Directory.GetFiles(Folder, "*.json").Select(Info)
+                .OrderByDescending(s => s.Header?.SavedAtUtc ?? File.GetLastWriteTimeUtc(s.Path))
+                .ToList();
+        }
+
+        /// <summary>The newest save the game can read (the main menu's Continue), or null.</summary>
+        public SaveSlotInfo Latest() => List().FirstOrDefault(s => s.Problem == null);
+
+        public SaveSlotInfo Quicksave() => List().FirstOrDefault(s => s.Problem == null && s.Kind == SaveKind.Quick);
+
+        /// <summary>A new named save, or an overwrite of <paramref name="overwrite"/> (its file keeps its name).</summary>
+        public SaveResult SaveManual(JObject save, string name, byte[] thumbnail = null, SaveSlotInfo overwrite = null)
+        {
+            var file = overwrite != null ? System.IO.Path.GetFileNameWithoutExtension(overwrite.Path) : ManualPrefix + _now().ToString("yyyyMMdd-HHmmss-fff");
+            var label = string.IsNullOrWhiteSpace(name) ? $"Save {_now().ToLocalTime():yyyy-MM-dd HH:mm}" : name.Trim();
+            return Write(save, file, SaveKind.Manual, label, thumbnail);
+        }
+
+        public SaveResult SaveQuick(JObject save, byte[] thumbnail = null) => Write(save, QuicksaveFile, SaveKind.Quick, "Quicksave", thumbnail);
+
+        /// <summary>Writes over the oldest autosave (or an unused one). Skipped if the last autosave was too recent.</summary>
+        public SaveResult SaveAuto(JObject save, byte[] thumbnail = null)
+        {
+            var now = _now();
+            if (_lastAutosave.HasValue && (now - _lastAutosave.Value).TotalSeconds < _settings.AutosaveMinSeconds)
+            {
+                return new SaveResult { Message = "Autosave skipped: one was made moments ago." };
+            }
+
+            var existing = List().Where(s => System.IO.Path.GetFileName(s.Path).StartsWith(AutosavePrefix)).ToList();
+            string file = null;
+            for (var i = 1; i <= _settings.AutosaveSlots && file == null; i++)
+            {
+                if (existing.All(s => System.IO.Path.GetFileNameWithoutExtension(s.Path) != AutosavePrefix + i))
+                {
+                    file = AutosavePrefix + i;
+                }
+            }
+
+            file = file ?? System.IO.Path.GetFileNameWithoutExtension(existing.Where(s => IsAutosaveSlot(s.Path)).OrderBy(s => s.Header?.SavedAtUtc ?? DateTime.MinValue).First().Path);
+            var result = Write(save, file, SaveKind.Auto, "Autosave", thumbnail);
+            if (result.Saved)
+            {
+                _lastAutosave = now;
+            }
+
+            return result;
+        }
+
+        /// <summary>Deletes a save and its thumbnail (the screens ask for confirmation first).</summary>
+        public void Delete(SaveSlotInfo slot)
+        {
+            File.Delete(slot.Path);
+            if (slot.ThumbnailPath != null)
+            {
+                File.Delete(slot.ThumbnailPath);
+            }
+        }
+
+        public JObject Read(SaveSlotInfo slot) => SaveFormat.Parse(File.ReadAllText(slot.Path));
+
+        private bool IsAutosaveSlot(string path)
+        {
+            var name = System.IO.Path.GetFileNameWithoutExtension(path);
+            return name.StartsWith(AutosavePrefix) && int.TryParse(name.Substring(AutosavePrefix.Length), out var n) && n >= 1 && n <= _settings.AutosaveSlots;
+        }
+
+        private SaveResult Write(JObject save, string file, SaveKind kind, string name, byte[] thumbnail)
+        {
+            if (InCombat())
+            {
+                return new SaveResult { Message = CombatMessage };
+            }
+
+            var header = (JObject)(save["header"] ?? (save["header"] = new JObject()));
+            header["kind"] = kind.ToString().ToLowerInvariant();
+            header["name"] = name;
+            header["savedAtUtc"] = _now().ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
+            Directory.CreateDirectory(Folder);
+            var path = System.IO.Path.Combine(Folder, file + ".json");
+
+            // Write beside the old file, then swap, so a crash mid-write never leaves a broken save.
+            var temp = path + ".tmp";
+            File.WriteAllText(temp, SaveFormat.Text(save));
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+
+            File.Move(temp, path);
+            var thumbnailPath = System.IO.Path.ChangeExtension(path, ".png");
+            if (thumbnail != null)
+            {
+                File.WriteAllBytes(thumbnailPath, thumbnail);
+            }
+            else if (File.Exists(thumbnailPath))
+            {
+                File.Delete(thumbnailPath);
+            }
+
+            return new SaveResult { Saved = true, Path = path, Message = kind == SaveKind.Manual ? $"Saved \"{name}\"." : $"{name} done." };
+        }
+
+        private static SaveSlotInfo Info(string path)
+        {
+            var info = new SaveSlotInfo { Path = path };
+            var thumbnail = System.IO.Path.ChangeExtension(path, ".png");
+            info.ThumbnailPath = File.Exists(thumbnail) ? thumbnail : null;
+            try
+            {
+                info.Header = SaveReader.ReadHeader(SaveFormat.Parse(File.ReadAllText(path)));
+            }
+            catch (SaveTooNewException e)
+            {
+                info.Problem = e.Message;
+            }
+            catch (Exception e) when (e is Newtonsoft.Json.JsonException || e is InvalidOperationException || e is IOException)
+            {
+                info.Problem = "This save can't be read: " + e.Message;
+            }
+
+            return info;
+        }
+    }
+}

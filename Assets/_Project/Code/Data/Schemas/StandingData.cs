@@ -47,11 +47,18 @@ namespace Crpg.Data
     {
         public StandingSettingsData Standing { get; set; }
 
+        public SaveSettingsData Saves { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
-            if (Standing == null)
+            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs a section (standing)";
+                yield return "a settings file needs exactly one section (standing or saves)";
+            }
+
+            if (Saves != null && (Saves.AutosaveSlots < 1 || Saves.AutosaveMinSeconds < 0))
+            {
+                yield return "saves needs at least one autosave slot and a minimum gap of 0 seconds or more";
             }
 
             foreach (var problem in Standing?.Check() ?? Enumerable.Empty<string>())
@@ -59,6 +66,16 @@ namespace Crpg.Data
                 yield return problem;
             }
         }
+    }
+
+    /// <summary>Save system numbers (system doc 4-4, SV-2 and SV-3).</summary>
+    public sealed class SaveSettingsData
+    {
+        /// <summary>Rotating autosave files.</summary>
+        public int AutosaveSlots { get; set; } = 3;
+
+        /// <summary>An autosave is skipped if the last one was this recent (seconds).</summary>
+        public double AutosaveMinSeconds { get; set; } = 30;
     }
 
     /// <summary>Player standing numbers (system doc 4-6, S-1 to S-8).</summary>

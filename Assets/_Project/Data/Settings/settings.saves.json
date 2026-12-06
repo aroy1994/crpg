@@ -1,0 +1,11 @@
+{
+  "id": "settings.saves",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saves",
+  "description": "Autosave rotation and spacing (system doc 4-4).",
+  "saves": {
+    "autosaveSlots": 3,
+    "autosaveMinSeconds": 30
+  }
+}
