@@ -47,6 +47,8 @@ namespace Crpg.Data
             new ContentType("Saints", "saint", typeof(SaintData)),
             new ContentType("Factions", "faction", typeof(FactionData)),
             new ContentType("Companions", "companion", typeof(CompanionData)),
+            new ContentType("Individuals", "individual", typeof(IndividualData)),
+            new ContentType("Settings", "settings", typeof(SettingsData)),
             new ContentType("Builds", "build", typeof(BuildData)),
         };
 

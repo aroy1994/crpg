@@ -1,0 +1,17 @@
+{
+  "id": "faction.free-lords",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Free Lords",
+  "description": "The minor lords of the Thornvale, such as Lady Thorne and Baron Harwick. They agree on keeping Blackwood out of their lands and on very little else.",
+  "traits": [],
+  "wants": [
+    "independence",
+    "their old rights"
+  ],
+  "leaning": "neutral",
+  "rivals": [
+    "faction.house-blackwood"
+  ],
+  "allies": []
+}

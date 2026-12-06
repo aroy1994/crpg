@@ -1,0 +1,169 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// A person the player can win or lose standing with (Lady Thorne, Bishop Anselm...). Their standing is separate
+    /// from their faction's: content changes both when a choice should touch both.
+    /// </summary>
+    public sealed class IndividualData : ContentItem
+    {
+        /// <summary>Name used in notes ("Lady Thorne disapproves"); the full name when empty.</summary>
+        public string ShortName { get; set; }
+
+        public string FactionId { get; set; }
+
+        /// <summary>Standing before the player has done anything (−100 to +100).</summary>
+        public int StartingStanding { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (StartingStanding < -100 || StartingStanding > 100)
+            {
+                yield return "startingStanding must be −100 to +100";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            if (FactionId != null)
+            {
+                yield return new ContentReference("factionId", FactionId, typeof(FactionData));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Tunable numbers for one game system, one section per file (settings.standing...), so the owner can change them
+    /// without engine changes.
+    /// </summary>
+    public sealed class SettingsData : ContentItem
+    {
+        public StandingSettingsData Standing { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Standing == null)
+            {
+                yield return "a settings file needs a section (standing)";
+            }
+
+            foreach (var problem in Standing?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+        }
+    }
+
+    /// <summary>Player standing numbers (system doc 4-6, S-1 to S-8).</summary>
+    public sealed class StandingSettingsData
+    {
+        /// <summary>A morality axis reads Good / Lawful at this or above, and Evil / Chaotic at minus this or below (S-1).</summary>
+        public int MoralityThreshold { get; set; } = 30;
+
+        /// <summary>Score bands for the words, highest first; a score gets the first band whose minimum it reaches (S-2).</summary>
+        public List<StandingWordData> Words { get; set; } = new List<StandingWordData>();
+
+        /// <summary>A rival's change is the faction's change times this, rounded toward zero, and negated (S-3).</summary>
+        public double RivalRatio { get; set; } = 0.5;
+
+        /// <summary>Mark stages, lowest first; a score is in the last stage whose minimum it reaches (S-5).</summary>
+        public List<MarkStageData> MarkStages { get; set; } = new List<MarkStageData>();
+
+        /// <summary>Named Mark changes (favor, gift, rite), so scripts don't repeat numbers.</summary>
+        public Dictionary<string, int> MarkAmounts { get; set; } = new Dictionary<string, int>();
+
+        /// <summary>Approval change when the player's morality label moves toward or away from a companion's values (S-8).</summary>
+        public int DriftAmount { get; set; } = 5;
+
+        /// <summary>Defaults each companion can override (S-6, S-7).</summary>
+        public CompanionStandingData Companion { get; set; } = new CompanionStandingData();
+
+        public IEnumerable<string> Check()
+        {
+            if (Words.Count == 0)
+            {
+                yield return "standing needs words";
+            }
+
+            for (var i = 1; i < Words.Count; i++)
+            {
+                if (Words[i].Min >= Words[i - 1].Min)
+                {
+                    yield return "standing words must be listed highest first";
+                }
+            }
+
+            if (Words.Count > 0 && Words[Words.Count - 1].Min > -100)
+            {
+                yield return "the last standing word must start at −100";
+            }
+
+            if (MarkStages.Count == 0 || MarkStages[0].Min != 0)
+            {
+                yield return "the first Mark stage must start at 0";
+            }
+
+            for (var i = 1; i < MarkStages.Count; i++)
+            {
+                if (MarkStages[i].Min <= MarkStages[i - 1].Min)
+                {
+                    yield return "Mark stages must be listed lowest first";
+                }
+            }
+
+            if (MoralityThreshold <= 0 || MoralityThreshold > 100)
+            {
+                yield return "moralityThreshold must be 1 to 100";
+            }
+
+            if (RivalRatio < 0 || RivalRatio > 1)
+            {
+                yield return "rivalRatio must be 0 to 1";
+            }
+        }
+    }
+
+    public sealed class StandingWordData
+    {
+        public int Min { get; set; }
+
+        /// <summary>Word for factions and individuals.</summary>
+        public string Reputation { get; set; }
+
+        /// <summary>Word for companion approval.</summary>
+        public string Approval { get; set; }
+    }
+
+    public sealed class MarkStageData
+    {
+        /// <summary>Stage ID content checks (mark-stage.spreading...).</summary>
+        public string Id { get; set; }
+
+        public int Min { get; set; }
+    }
+
+    public sealed class CompanionStandingData
+    {
+        /// <summary>Approval at or below this raises a warning (once per drop).</summary>
+        public int WarningAt { get; set; } = -30;
+
+        /// <summary>Approval at or below this raises a confrontation (once per drop).</summary>
+        public int ConfrontAt { get; set; } = -60;
+
+        /// <summary>Approval at or above this gives the loyalty bonus while in the party.</summary>
+        public int LoyalAt { get; set; } = 30;
+
+        /// <summary>Approval at or above this unlocks the companion's devoted ability.</summary>
+        public int DevotedAt { get; set; } = 60;
+
+        /// <summary>Status bonus to initiative and Will saves while Loyal.</summary>
+        public int LoyaltyBonus { get; set; } = 1;
+    }
+}

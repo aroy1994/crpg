@@ -1,0 +1,15 @@
+{
+  "id": "faction.order-of-the-pyre",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Order of the Pyre",
+  "description": "The witch-hunters sworn to St. Hilde. Their zeal finds real dangers often enough to keep them feared, and innocent victims often enough to keep them hated.",
+  "traits": [],
+  "wants": [
+    "witches found",
+    "corruption burned out"
+  ],
+  "leaning": "lawful",
+  "rivals": [],
+  "allies": []
+}

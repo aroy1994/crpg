@@ -94,9 +94,15 @@ namespace Crpg.Data
 
     public sealed class FactionData : ContentItem
     {
+        /// <summary>Name used in notes; the full name when empty.</summary>
+        public string ShortName { get; set; }
+
+        /// <summary>Reputation before the player has done anything (−100 to +100).</summary>
+        public int StartingReputation { get; set; }
+
         public List<string> Wants { get; set; } = new List<string>();
 
-        /// <summary>Moral leaning: "good", "neutral" or "evil".</summary>
+        /// <summary>Main leaning: "good", "neutral" or "evil", or "lawful" / "chaotic" when that's what defines them.</summary>
         [JsonProperty(Required = Required.Always)]
         public string Leaning { get; set; }
 
@@ -106,9 +112,14 @@ namespace Crpg.Data
 
         public override IEnumerable<string> CheckFields()
         {
-            if (!Known.GoodEvil.Contains(Leaning))
+            if (!Known.GoodEvil.Contains(Leaning) && !Known.LawChaos.Contains(Leaning))
             {
-                yield return $"leaning \"{Leaning}\" must be good, neutral or evil";
+                yield return $"leaning \"{Leaning}\" must be good, neutral, evil, lawful or chaotic";
+            }
+
+            if (StartingReputation < -100 || StartingReputation > 100)
+            {
+                yield return "startingReputation must be −100 to +100";
             }
 
             if (Rivals.Contains(Id) || Allies.Contains(Id))
@@ -168,6 +179,21 @@ namespace Crpg.Data
 
         public int StartingLevel { get; set; } = 1;
 
+        /// <summary>Name used in notes ("Wren approves"); the full name when empty.</summary>
+        public string ShortName { get; set; }
+
+        /// <summary>Approval when they join (−100 to +100).</summary>
+        public int ApprovalStart { get; set; }
+
+        /// <summary>Overrides the standing settings' warning threshold for this companion.</summary>
+        public int? WarningAt { get; set; }
+
+        /// <summary>Overrides the standing settings' confrontation threshold for this companion.</summary>
+        public int? ConfrontAt { get; set; }
+
+        /// <summary>The once-per-combat action unlocked at Devoted (designed later; empty for now).</summary>
+        public string DevotedAbilityId { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (!Known.LawChaos.Contains(LawChaos))
@@ -178,6 +204,11 @@ namespace Crpg.Data
             if (!Known.GoodEvil.Contains(GoodEvil))
             {
                 yield return $"goodEvil \"{GoodEvil}\" must be good, neutral or evil";
+            }
+
+            if (ApprovalStart < -100 || ApprovalStart > 100)
+            {
+                yield return "approvalStart must be −100 to +100";
             }
 
             if (StartingLevel < 1 || StartingLevel > 20)

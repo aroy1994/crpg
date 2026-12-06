@@ -1,0 +1,16 @@
+{
+  "id": "faction.church",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Church",
+  "description": "The Church of the Most High in the vale, led by Bishop Anselm from Saint's Ford. It keeps the chapels, the records and the peace, and expects to be paid for all three.",
+  "traits": [],
+  "wants": [
+    "tithes",
+    "order",
+    "faithful flocks"
+  ],
+  "leaning": "neutral",
+  "rivals": [],
+  "allies": []
+}

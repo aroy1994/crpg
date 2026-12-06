@@ -1,0 +1,17 @@
+{
+  "id": "faction.house-blackwood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "House Blackwood",
+  "description": "The ducal house of Ravensmoor under Duke Roderick Blackwood. It means to take the Thornvale's silver mines first and the throne after, and it rewards loyalty as generously as it punishes refusal.",
+  "traits": [],
+  "wants": [
+    "the vale's silver",
+    "the crown"
+  ],
+  "leaning": "evil",
+  "rivals": [
+    "faction.free-lords"
+  ],
+  "allies": []
+}

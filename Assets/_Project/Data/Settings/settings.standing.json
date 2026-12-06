@@ -1,0 +1,79 @@
+{
+  "id": "settings.standing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Player standing",
+  "description": "Thresholds, words and amounts for morality, the Mark, reputation and companion approval (system doc 4-6).",
+  "standing": {
+    "moralityThreshold": 30,
+    "words": [
+      {
+        "min": 60,
+        "reputation": "Revered",
+        "approval": "Devoted"
+      },
+      {
+        "min": 30,
+        "reputation": "Trusted",
+        "approval": "Loyal"
+      },
+      {
+        "min": 10,
+        "reputation": "Friendly",
+        "approval": "Friendly"
+      },
+      {
+        "min": -9,
+        "reputation": "Neutral",
+        "approval": "Neutral"
+      },
+      {
+        "min": -29,
+        "reputation": "Wary",
+        "approval": "Uneasy"
+      },
+      {
+        "min": -59,
+        "reputation": "Hostile",
+        "approval": "Disillusioned"
+      },
+      {
+        "min": -100,
+        "reputation": "Hated",
+        "approval": "Hostile"
+      }
+    ],
+    "rivalRatio": 0.5,
+    "markStages": [
+      {
+        "id": "mark-stage.faint",
+        "min": 0
+      },
+      {
+        "id": "mark-stage.spreading",
+        "min": 20
+      },
+      {
+        "id": "mark-stage.marked",
+        "min": 45
+      },
+      {
+        "id": "mark-stage.claimed",
+        "min": 70
+      }
+    ],
+    "markAmounts": {
+      "favor": 3,
+      "gift": 10,
+      "rite": -5
+    },
+    "driftAmount": 5,
+    "companion": {
+      "warningAt": -30,
+      "confrontAt": -60,
+      "loyalAt": 30,
+      "devotedAt": 60,
+      "loyaltyBonus": 1
+    }
+  }
+}

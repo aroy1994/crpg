@@ -1,0 +1,27 @@
+{
+  "id": "companion.tobias-underhill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobias \"Tobs\" Underhill",
+  "description": "A halfling thief with fast hands and a faster mouth. He rode with the Hollow Banners once and doesn't like to talk about why he stopped.",
+  "traits": [],
+  "shortName": "Tobs",
+  "ancestryId": "ancestry.halfling",
+  "classId": "class.rogue",
+  "lawChaos": "chaotic",
+  "goodEvil": "neutral",
+  "personality": "Quick, funny and hard to pin down. Jokes first, asks questions later.",
+  "backstory": "Grew up on the streets of Silverdell and learned early that rules mostly protect the people who write them. Spent a few years with the Hollow Banners before leaving them behind.",
+  "approves": [
+    "clever solutions",
+    "mercy toward the desperate",
+    "getting paid"
+  ],
+  "disapproves": [
+    "zealots",
+    "rules for their own sake",
+    "abandoning a friend"
+  ],
+  "joinsAt": "Silverdell",
+  "startingLevel": 1
+}

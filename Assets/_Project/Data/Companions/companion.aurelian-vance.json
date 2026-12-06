@@ -1,0 +1,28 @@
+{
+  "id": "companion.aurelian-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magister Aurelian Vance",
+  "description": "A Collegium wizard sent to study the breach. Brilliant, charming and always a step closer to the edge of what's safe to know.",
+  "traits": [],
+  "shortName": "Vance",
+  "ancestryId": "ancestry.human",
+  "classId": "class.wizard",
+  "lawChaos": "lawful",
+  "goodEvil": "neutral",
+  "personality": "Polished, curious and persuasive. Treats every mystery as a personal invitation.",
+  "backstory": "Rose quickly through the Collegium on talent and ambition. The breach is the greatest puzzle of his life, and he has no intention of letting anyone else solve it first.",
+  "approves": [
+    "curiosity",
+    "ambition",
+    "using every tool available",
+    "bending rules for knowledge"
+  ],
+  "disapproves": [
+    "destroying Elder Age lore",
+    "superstition",
+    "the Order of the Pyre"
+  ],
+  "joinsAt": "Silverdell",
+  "startingLevel": 1
+}
