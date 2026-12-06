@@ -33,6 +33,7 @@ namespace Crpg.Game.Saves
                     .Select(p => new PackState { Id = p, Version = DefaultPackVersion }).ToList(),
                 Header = header,
                 Scene = scene ?? new SceneState(),
+                Difficulty = party.Difficulty.ToString().ToLowerInvariant(),
                 Clock = new ClockState
                 {
                     Seconds = party.Clock.Seconds,

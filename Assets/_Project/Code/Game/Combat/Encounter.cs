@@ -371,7 +371,7 @@ namespace Crpg.Game.Combat
         private void AwardExperience()
         {
             var partyLevel = Math.Max(1, (int)Math.Round(Party.Average(p => p.Creature.Level)));
-            ExperienceAwarded = Enemies.Sum(e => ExperienceRules.CreatureXp(e.Creature.Level, partyLevel));
+            ExperienceAwarded = Enemies.Sum(e => ExperienceRules.CreatureXp(e.ExperienceLevel ?? e.Creature.Level, partyLevel));
             ExperienceEarners = Party.Where(p => !p.Creature.IsDead).ToList();
         }
 

@@ -1,0 +1,16 @@
+{
+  "id": "encounter.test-bandits",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bandits in the north room",
+  "description": "The test scene's fight: Hollow Banner cutthroats waiting beyond the doorway. Built as an extreme fight for a level 1 party, and grows with the party up to level 3.",
+  "creatures": [
+    { "creatureId": "creature.hollow-banner-cutthroat", "count": 4, "placement": "any" }
+  ],
+  "allowedExtras": [ "creature.hollow-banner-cutthroat" ],
+  "levelType": "scaled",
+  "minLevel": 1,
+  "maxLevel": 3,
+  "threat": "extreme",
+  "kind": "story"
+}

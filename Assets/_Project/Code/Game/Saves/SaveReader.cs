@@ -58,6 +58,7 @@ namespace Crpg.Game.Saves
 
             var party = new PartyState(registry, Math.Max(0, file.Copper));
             party.PlaySeconds = file.Header?.PlaySeconds ?? 0;
+            party.Difficulty = System.Enum.TryParse<Combat.Difficulty>(file.Difficulty ?? "normal", true, out var difficulty) ? difficulty : Combat.Difficulty.Normal;
             party.Clock.Restore(file.Clock.Seconds, file.Clock.LastRestStarted, file.Clock.Immunities);
             foreach (var raw0 in file.Party)
             {

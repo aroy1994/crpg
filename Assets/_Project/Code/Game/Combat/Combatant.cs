@@ -136,6 +136,9 @@ namespace Crpg.Game.Combat
         /// <summary>A player character's hero points (shared with its party member); null for creatures.</summary>
         public Party.HeroPoints HeroPoints { get; set; }
 
+        /// <summary>The level an enemy counts as for XP when it differs from its stat block (the difficulty setting changes the one, not the other).</summary>
+        public int? ExperienceLevel { get; set; }
+
         /// <summary>Has decided to run (enemy morale); escapes at the end of its turn.</summary>
         public bool IsFleeing { get; internal set; }
 

@@ -32,6 +32,9 @@ namespace Crpg.Game.Saves
 
         public ClockState Clock { get; set; } = new ClockState();
 
+        /// <summary>The difficulty setting: "story", "normal" or "hard" (4-8; missing in older saves means normal).</summary>
+        public string Difficulty { get; set; }
+
         /// <summary>Party members in order (the main character first); each is a <see cref="MemberState"/>.</summary>
         public List<JObject> Party { get; set; } = new List<JObject>();
 

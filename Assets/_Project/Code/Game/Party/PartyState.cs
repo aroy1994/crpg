@@ -76,6 +76,9 @@ namespace Crpg.Game.Party
         /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
         public PartyClock Clock { get; } = new PartyClock();
 
+        /// <summary>The player difficulty setting (4-8), changeable any time from Options; saved.</summary>
+        public Combat.Difficulty Difficulty { get; set; } = Combat.Difficulty.Normal;
+
         /// <summary>Elixirs run out as the clock moves.</summary>
         private void ExpireBuffs()
         {
