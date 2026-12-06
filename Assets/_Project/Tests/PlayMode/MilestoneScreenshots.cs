@@ -224,6 +224,45 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("4-9-3");
         }
 
+        /// <summary>4-8: Options with the difficulty setting, then the bandit encounter fought on Hard.</summary>
+        [UnityTest]
+        public IEnumerator Encounters_4_8_OptionsAndHard()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            screens.GameMenu.Open();
+            screens.GameMenu.OpenOptions();
+            screens.GameMenu.SetDifficulty(Difficulty.Hard);
+            yield return new WaitForSeconds(0.5f);
+            yield return CaptureWithUi("4-8-1");
+            screens.GameMenu.Close();
+
+            try
+            {
+                var combat = Object.FindAnyObjectByType<CombatController>();
+                combat.AiStepDelay = 0.3f;
+                combat.Brain = new PassiveBrain();
+                var party = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+                party.OrderMove(new Vector3(-4f, 0f, 6.5f));
+                yield return WaitUntil(() => combat.InCombat, 30f);
+                yield return WaitUntil(() => combat.IsPlayerTurn, 60f);
+                yield return new WaitForSeconds(0.5f);
+                yield return Capture("4-8-2");
+            }
+            finally
+            {
+                Crpg.Unity.Session.GameSession.PartyForScene().Difficulty = Difficulty.Normal;
+            }
+        }
+
         [UnityTest]
         public IEnumerator M3_1_CharacterCreation()
         {

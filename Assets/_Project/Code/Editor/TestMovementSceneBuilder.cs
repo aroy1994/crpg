@@ -45,6 +45,7 @@ namespace Crpg.Editor
             var views = new List<CombatantView>();
             var partyController = BuildParty(viewCamera, rig, marker, views);
             BuildEnemies(views);
+            MarkEncounter();
             BuildCombat(viewCamera, rig, partyController, views);
             BuildDialogue();
 
@@ -96,6 +97,45 @@ namespace Crpg.Editor
                 Debug.LogException(e);
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// 4-8: makes the north-room cutthroats the encounter.test-bandits encounter (if they aren't one yet), without
+        /// rebuilding the rest. Batch mode: -executeMethod Crpg.Editor.TestMovementSceneBuilder.AddEncounterFromCommandLine
+        /// </summary>
+        [MenuItem("CRPG/Add Encounter To Test Movement Scene")]
+        public static void AddEncounter()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            if (UnityEngine.Object.FindAnyObjectByType<EncounterMarker>() == null)
+            {
+                MarkEncounter();
+                EditorSceneManager.SaveScene(scene);
+                Debug.Log($"Added the encounter marker to {ScenePath}");
+            }
+        }
+
+        public static void AddEncounterFromCommandLine()
+        {
+            try
+            {
+                AddEncounter();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        private static void MarkEncounter()
+        {
+            var enemies = GameObject.Find("Enemies") ?? throw new InvalidOperationException("No Enemies object in the scene.");
+            var marker = enemies.AddComponent<EncounterMarker>();
+            var data = new SerializedObject(marker);
+            data.FindProperty("encounterId").stringValue = "encounter.test-bandits";
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>The Yarn dialogue runner (its variables kept in the party's save state) and a test NPC to talk to.</summary>

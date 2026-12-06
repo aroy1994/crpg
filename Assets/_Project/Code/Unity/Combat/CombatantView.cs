@@ -30,6 +30,9 @@ namespace Crpg.Unity.Combat
 
         public string ContentId => contentId;
 
+        /// <summary>For figures an encounter copies (4-8): which creature this copy is.</summary>
+        public void SetContentId(string id) => contentId = id;
+
         public CombatSide Side => side;
 
         public Color Color => color;

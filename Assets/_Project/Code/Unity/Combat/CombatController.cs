@@ -215,6 +215,13 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
+            if (Encounter == null)
+            {
+                // A level-up before the first fight: the encounters are planned again for the new level.
+                BuildCombatants();
+                return;
+            }
+
             BuildPartyCombatants();
             IndexViews();
         }
@@ -322,6 +329,10 @@ namespace Crpg.Unity.Combat
             PendingAction = null;
             CombatStarted?.Invoke();
             Encounter.Start(reason);
+            if (EncounterWarning != null)
+            {
+                Encounter.Log.Add(EncounterWarning);
+            }
             FlushFloatingText();
             if (Encounter.Active != null)
             {
@@ -832,10 +843,13 @@ namespace Crpg.Unity.Combat
             var registry = ContentSource.Registry;
             var enemyOrder = 0;
             _looted.Clear();
+            var planned = PlanEncounters(registry);
             foreach (var view in combatants.Where(v => v.Side == CombatSide.Enemies))
             {
-                var data = registry.Get<CreatureData>(view.ContentId);
+                var hasPlan = planned.TryGetValue(view, out var plan);
+                var data = hasPlan ? plan.data : registry.Get<CreatureData>(view.ContentId);
                 view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++);
+                view.Combatant.ExperienceLevel = hasPlan ? plan.experienceLevel : (int?)null;
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
 
@@ -917,10 +931,85 @@ namespace Crpg.Unity.Combat
             }
         }
 
+        /// <summary>
+        /// 4-8: plans each encounter in the scene for the party and fits the figures to it: reuses figures of the same
+        /// creature, copies one for each extra, hides the rest. Returns the stat block (elite/weak applied) for each figure.
+        /// </summary>
+        private Dictionary<CombatantView, (CreatureData data, int experienceLevel)> PlanEncounters(ContentRegistry registry)
+        {
+            var result = new Dictionary<CombatantView, (CreatureData, int)>();
+            var party = Party;
+            foreach (var marker in FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude))
+            {
+                var figures = combatants.Where(v => v.Side == CombatSide.Enemies && v.transform.IsChildOf(marker.transform)).ToList();
+                if (figures.Count == 0 || !registry.TryGet<EncounterData>(marker.EncounterId, out var encounter) || party == null || party.Members.Count == 0)
+                {
+                    continue;
+                }
+
+                if (!EncounterPlanner.IsAvailable(encounter, party.Flags))
+                {
+                    marker.Plan = null;
+                    figures.ForEach(f => f.gameObject.SetActive(false));
+                    continue;
+                }
+
+                var level = Mathf.Max(1, Mathf.RoundToInt((float)party.Members.Average(m => m.Level)));
+                var plan = EncounterPlanner.Plan(encounter, registry, level, party.Members.Count, party.Difficulty);
+                marker.Plan = plan;
+                var used = new List<CombatantView>();
+                foreach (var creature in plan.Creatures)
+                {
+                    var figure = figures.FirstOrDefault(f => !used.Contains(f) && f.ContentId == creature.CreatureId) ?? CopyFigure(figures[0], creature.CreatureId, used.Count);
+                    used.Add(figure);
+                    figure.gameObject.SetActive(true);
+                    var data = CreatureAdjuster.Adjusted(registry.Get<CreatureData>(creature.CreatureId), creature.Final);
+                    result[figure] = (data, plan.ExperienceLevel(creature, registry));
+                }
+
+                foreach (var spare in figures.Except(used))
+                {
+                    spare.gameObject.SetActive(false);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>A copy of an encounter figure for an extra creature, set down on the NavMesh near the original.</summary>
+        private CombatantView CopyFigure(CombatantView template, string creatureId, int index)
+        {
+            var angle = index * 2.4f;
+            var spot = template.transform.position + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (1.5f + (0.4f * index));
+            if (UnityEngine.AI.NavMesh.SamplePosition(spot, out var hit, 4f, UnityEngine.AI.NavMesh.AllAreas))
+            {
+                spot = hit.position;
+            }
+
+            var copy = Instantiate(template, spot, template.transform.rotation, template.transform.parent);
+            copy.name = $"{template.name} (extra {index})";
+            copy.SetContentId(creatureId);
+            copy.gameObject.SetActive(true);
+            combatants = combatants.Append(copy).ToArray();
+            return copy;
+        }
+
+        /// <summary>The danger warning of an encounter in the scene the party is below the level of, if any.</summary>
+        public string EncounterWarning => FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Select(m => m.Plan?.Warning).FirstOrDefault(w => w != null);
+
+        /// <summary>The Options screen changed the difficulty: refit untouched encounters (before the first fight only).</summary>
+        public void OnDifficultyChanged()
+        {
+            if (Encounter == null && !InCombat)
+            {
+                BuildCombatants();
+            }
+        }
+
         /// <summary>Several of the same creature get numbers so the log can tell them apart.</summary>
         private void NameEnemies()
         {
-            foreach (var group in combatants.Where(v => v.Side == CombatSide.Enemies).GroupBy(v => v.ContentId).Where(g => g.Count() > 1))
+            foreach (var group in combatants.Where(v => v.Side == CombatSide.Enemies && v.gameObject.activeSelf).GroupBy(v => v.ContentId).Where(g => g.Count() > 1))
             {
                 var number = 1;
                 foreach (var view in group)

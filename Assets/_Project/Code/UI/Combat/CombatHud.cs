@@ -126,13 +126,15 @@ namespace Crpg.UI.Combat
             var encounter = controller.Encounter;
             if (encounter == null)
             {
-                DrawHint("Combat: walk through the doorway into the north room, or click an enemy, to start a fight.");
+                var warning = controller.EncounterWarning;
+                DrawHint("Combat: walk through the doorway into the north room, or click an enemy, to start a fight." + (warning != null ? $"\n<color=#ff7a5c><b>{warning}</b></color>" : string.Empty));
                 return;
             }
 
             if (encounter.IsActive)
             {
                 DrawTurnOrder(encounter);
+                DrawDangerWarning(encounter);
                 DrawActionBar(encounter);
                 DrawSpellList(encounter);
                 DrawHoverText();
@@ -171,6 +173,18 @@ namespace Crpg.UI.Combat
         public static string HeroPointPips(Combatant c)
         {
             return c.HeroPoints == null || c.HeroPoints.Current == 0 ? string.Empty : $" <color=#f2c84b><size=10>{new string('◆', c.HeroPoints.Current)}</size></color>";
+        }
+
+        /// <summary>4-8: the "dangerous for your level" warning, under the turn order for the fight's first round.</summary>
+        private void DrawDangerWarning(Encounter encounter)
+        {
+            var warning = controller.EncounterWarning;
+            if (warning == null || encounter.Round > 1)
+            {
+                return;
+            }
+
+            GUI.Label(new Rect((Crpg.Unity.Interface.HudLayout.Width - 600f) / 2f, 70f, 600f, 24f), $"<color=#ff7a5c><b>{warning}</b></color>", _center);
         }
 
         // ---- Hero point prompt ----
@@ -753,7 +767,7 @@ namespace Crpg.UI.Combat
 
         private void DrawHint(string text)
         {
-            GUI.Label(new Rect(10f, Crpg.Unity.Interface.HudLayout.Height - 52f, 700f, 24f), text, _small);
+            GUI.Label(new Rect(10f, Crpg.Unity.Interface.HudLayout.Height - 70f, 700f, 44f), text, _small);
         }
 
         private Rect Panel(Rect rect)
