@@ -151,6 +151,25 @@ namespace Crpg.UI.Party
             RefreshAll();
         }
 
+        private void Start()
+        {
+            // M7: a chest or cache opened in exploration shows its contents in the loot window.
+            var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
+            if (exploration != null)
+            {
+                exploration.LootReady += OpenLoot;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
+            if (exploration != null)
+            {
+                exploration.LootReady -= OpenLoot;
+            }
+        }
+
         private void OnDisable()
         {
             UiPointer.Unregister(IsOverUi);
@@ -564,6 +583,19 @@ namespace Crpg.UI.Party
             if (viewCamera == null || !Physics.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, 500f))
             {
                 return;
+            }
+
+            // M7: locks, found traps and secret doors open the exploration panel.
+            var target = hit.collider.GetComponentInParent<Crpg.Unity.Exploration.ExplorationTarget>();
+            var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
+            if (target != null && exploration != null)
+            {
+                var hidden = target as Crpg.Unity.Exploration.HiddenSpot;
+                if (hidden == null || (hidden.Thing != null && hidden.Thing.Found))
+                {
+                    exploration.Select(target);
+                    return;
+                }
             }
 
             var interactable = hit.collider.GetComponentInParent<Interactable>();

@@ -1,0 +1,600 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Combat;
+using Crpg.Game.Exploration;
+using Crpg.Game.Inventory;
+using Crpg.Game.Party;
+using Crpg.Rules.Dice;
+using Crpg.Rules.Statistics;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Content;
+using Crpg.Unity.Session;
+using UnityEngine;
+
+namespace Crpg.Unity.Exploration
+{
+    /// <summary>
+    /// Connects the scene to the exploration rules (M7): which area and light the party is in, held torches, secret
+    /// checks for hidden things, traps going off, locks, resting (with interruptions), and the exploration activities'
+    /// effects when a fight starts (initiative, Defend, and how light conceals targets).
+    /// </summary>
+    public sealed class ExplorationController : MonoBehaviour
+    {
+        public const string SettingsId = "settings.exploration";
+
+        /// <summary>Enemies this close (feet) are about: no resting.</summary>
+        public const float HostileAwareFeet = 60f;
+
+        /// <summary>How close (feet) someone must be to work a lock or a door.</summary>
+        public const float ReachFeet = 10f;
+
+        private const float TickSeconds = 0.2f;
+        private const int RecentLines = 6;
+
+        [SerializeField]
+        private CombatController combat;
+
+        private readonly List<string> _recent = new List<string>();
+        private readonly Dictionary<CombatantView, Light> _heldLights = new Dictionary<CombatantView, Light>();
+        private float _nextTick;
+        private Light _sun;
+        private float _sunIntensity;
+        private Color _sky;
+        private Color _equator;
+        private Color _ground;
+        private float _brightness = 1f;
+
+        public static ExplorationController Instance => _instance != null ? _instance : _instance = FindAnyObjectByType<ExplorationController>();
+
+        private static ExplorationController _instance;
+
+        public CombatController Combat => combat;
+
+        public ContentRegistry Registry => ContentSource.Registry;
+
+        public PartyState Party => combat != null && combat.Party != null ? combat.Party : GameSession.PartyForScene();
+
+        public ExplorationSettingsData Settings =>
+            Registry.TryGet<SettingsData>(SettingsId, out var settings) && settings.Exploration != null ? settings.Exploration : new ExplorationSettingsData();
+
+        /// <summary>Dice for checks out of combat; tests swap in scripted dice.</summary>
+        public IDiceRoller Roller { get; set; } = new RandomDiceRoller();
+
+        public IReadOnlyList<string> Recent => _recent;
+
+        public event Action<string> Logged;
+
+        /// <summary>Something was opened and its contents put in the loot pile: the UI opens the loot window.</summary>
+        public event Action LootReady;
+
+        public ExplorationTarget Selected { get; private set; }
+
+        public AreaData CurrentArea { get; private set; }
+
+        /// <summary>The light where the party leader stands.</summary>
+        public LightLevel PartyLight { get; private set; } = LightLevel.Bright;
+
+        public float FeetPerUnit => combat != null ? combat.Feet.FeetPerUnit : Crpg.Game.Movement.FeetConversion.DefaultFeetPerUnit;
+
+        // ---- Where the party is ----
+
+        public IEnumerable<CombatantView> PartyViews => combat == null
+            ? Enumerable.Empty<CombatantView>()
+            : combat.Views.Where(v => v.Side == CombatSide.Party && v.gameObject.activeInHierarchy && v.Combatant != null && !v.Combatant.Creature.IsDead);
+
+        public PartyMember MemberOf(CombatantView view) => combat.MemberOf(view);
+
+        public AreaData AreaAt(Vector3 point)
+        {
+            var zone = FindObjectsByType<AreaZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
+            return zone != null && Registry.TryGet<AreaData>(zone.AreaId, out var area) ? area : null;
+        }
+
+        /// <summary>The light at a point: the smallest light zone there, else the area's light, raised by held lights.</summary>
+        public LightLevel LightAt(Vector3 point)
+        {
+            var zone = FindObjectsByType<LightZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
+            var ambient = Lighting.Parse(zone != null ? zone.Light : AreaAt(point)?.Light ?? Lights.Bright);
+            var sources = new List<LightSource>();
+            foreach (var view in PartyViews)
+            {
+                var member = MemberOf(view);
+                var held = member == null ? null : Lighting.HeldLight(member);
+                if (held != null)
+                {
+                    var feet = Vector3.Distance(Flat(view.transform.position), Flat(point)) * FeetPerUnit;
+                    sources.Add(new LightSource(feet, held.LightBrightFeet, held.LightDimFeet));
+                }
+            }
+
+            return Lighting.At(ambient, sources);
+        }
+
+        /// <summary>Who carries a light, for the HUD's light indicator.</summary>
+        public IEnumerable<string> LightBearers => PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => m.Name);
+
+        public bool HostilesAware()
+        {
+            var party = PartyViews.Select(v => v.transform.position).ToList();
+            return combat.Views.Any(v => v.Side == CombatSide.Enemies && v.gameObject.activeInHierarchy && v.Combatant != null && !v.Combatant.Creature.IsDead
+                && party.Any(p => Vector3.Distance(p, v.transform.position) * FeetPerUnit <= HostileAwareFeet));
+        }
+
+        // ---- Unity ----
+
+        private void Awake()
+        {
+            _instance = this;
+            if (combat == null)
+            {
+                combat = FindAnyObjectByType<CombatController>();
+            }
+        }
+
+        private void Start()
+        {
+            _sun = FindObjectsByType<Light>(FindObjectsInactive.Exclude).FirstOrDefault(l => l.type == LightType.Directional);
+            _sunIntensity = _sun != null ? _sun.intensity : 1f;
+            _sky = RenderSettings.ambientSkyColor;
+            _equator = RenderSettings.ambientEquatorColor;
+            _ground = RenderSettings.ambientGroundColor;
+            if (combat != null)
+            {
+                combat.CombatStarted += OnCombatStarted;
+            }
+
+            foreach (var spot in FindObjectsByType<HiddenSpot>(FindObjectsInactive.Exclude))
+            {
+                spot.Prepare(Registry);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (combat != null)
+            {
+                combat.CombatStarted -= OnCombatStarted;
+            }
+
+            RestoreLighting();
+        }
+
+        private void Update()
+        {
+            UpdateLighting();
+            if (combat == null || combat.InCombat || Time.time < _nextTick)
+            {
+                return;
+            }
+
+            _nextTick = Time.time + TickSeconds;
+            Tick();
+        }
+
+        /// <summary>One look around: area, light, secret checks and traps. Public so tests can run it on demand.</summary>
+        public void Tick()
+        {
+            var views = PartyViews.ToList();
+            if (views.Count == 0)
+            {
+                return;
+            }
+
+            var leader = views[0].transform.position;
+            CurrentArea = AreaAt(leader);
+            PartyLight = LightAt(leader);
+            foreach (var spot in FindObjectsByType<HiddenSpot>(FindObjectsInactive.Exclude))
+            {
+                Look(spot.Prepare(Registry), spot, views);
+            }
+        }
+
+        // ---- Hidden things and traps ----
+
+        private void Look(HiddenThing thing, HiddenSpot spot, List<CombatantView> views)
+        {
+            var rangeFeet = Settings.SearchRangeFeet;
+            var spotLight = LightAt(spot.transform.position);
+            foreach (var view in views)
+            {
+                var member = MemberOf(view);
+                if (member == null)
+                {
+                    continue;
+                }
+
+                var feet = Vector3.Distance(Flat(view.transform.position), Flat(spot.transform.position)) * FeetPerUnit;
+                if (thing.Kind == HiddenKind.Trap && spot.GetComponentInParent<LockedContainer>() == null && thing.Trap?.TriggerKind == TrapData.TriggerEnter
+                    && !thing.Disabled && !thing.Found && feet <= spot.TriggerRadiusFeet)
+                {
+                    // An unnoticed trap goes off; a found one the party steps around.
+                    Spring(spot, member);
+                    continue;
+                }
+
+                if (feet > rangeFeet)
+                {
+                    continue;
+                }
+
+                var sensed = HiddenThings.SenseMagic(member, thing);
+                if (sensed != null)
+                {
+                    Log(sensed);
+                }
+
+                if (HiddenThings.GetsCheck(member, thing, Lighting.VisionOf(member, Registry), spotLight))
+                {
+                    var found = HiddenThings.SecretCheck(member, thing, Roller);
+                    if (found != null)
+                    {
+                        Log(found);
+                        spot.Show();
+                    }
+                }
+            }
+        }
+
+        private void Spring(HiddenSpot spot, PartyMember victim)
+        {
+            foreach (var line in HiddenThings.Spring(spot.Thing, victim.Name, victim.Character, Roller))
+            {
+                Log(line);
+            }
+
+            // These simple traps don't reset by themselves (GM Core): once sprung, they're spent.
+            spot.Thing.Disabled = true;
+            spot.Show();
+        }
+
+        // ---- Clicking things ----
+
+        public void Select(ExplorationTarget target) => Selected = target;
+
+        public void ClearSelection() => Selected = null;
+
+        /// <summary>What the party can do with a target right now: a label and the action, for the HUD's buttons.</summary>
+        public IReadOnlyList<(string label, Action act)> Options(ExplorationTarget target)
+        {
+            var options = new List<(string, Action)>();
+            var party = Party;
+            if (!InReach(target))
+            {
+                return options;
+            }
+
+            if (target is LockedContainer box)
+            {
+                var lockState = box.Lock;
+                if (!lockState.IsOpen)
+                {
+                    var holder = Locks.KeyHolder(party, lockState);
+                    if (holder != null)
+                    {
+                        options.Add(($"Use the key ({holder.Name})", () => Work(box, holder, () => Locks.UseKey(party, lockState, Registry))));
+                    }
+
+                    var settings = Settings;
+                    var picker = Locks.BestPicker(party, lockState, settings);
+                    if (picker != null)
+                    {
+                        options.Add(($"Pick the Lock ({picker.Name}, Thievery {Signed(picker.Character.GetStatistic(Locks.ThieveryId).Modifier)})",
+                            () => Work(box, picker, () => Locks.PickALock(picker, lockState, settings, Roller))));
+                    }
+
+                    var forcer = Locks.BestForcer(party, settings);
+                    if (forcer != null)
+                    {
+                        options.Add(($"Force Open ({forcer.Name}, Athletics)", () => Work(box, forcer, () => Locks.ForceOpen(forcer, lockState, settings, Roller))));
+                    }
+                }
+                else if (!box.Emptied)
+                {
+                    options.Add(("Take the contents", () => TakeContents(box)));
+                }
+
+                if (box.Trap != null)
+                {
+                    AddDisable(options, box.Trap);
+                }
+            }
+            else if (target is HiddenSpot spot && spot.Thing != null && spot.Thing.Found)
+            {
+                switch (spot.Kind)
+                {
+                    case HiddenKind.Trap:
+                        AddDisable(options, spot);
+                        break;
+                    case HiddenKind.SecretDoor when !spot.Opened:
+                        options.Add(("Open the secret door", () => OpenDoor(spot)));
+                        break;
+                    case HiddenKind.Cache when !spot.Emptied:
+                        options.Add(("Take what's hidden here", () => TakeCache(spot)));
+                        break;
+                }
+            }
+
+            return options;
+        }
+
+        /// <summary>Why nothing can be done with the target (too far, nothing left), for the HUD.</summary>
+        public string Status(ExplorationTarget target)
+        {
+            if (!InReach(target))
+            {
+                return "Move closer.";
+            }
+
+            if (target is LockedContainer box)
+            {
+                var state = box.Lock;
+                return state.IsOpen ? (box.Emptied ? "Open and empty." : "Open.")
+                    : $"Locked ({state.Grade} lock{(state.Progress > 0 ? $", {state.Progress} of {Locks.GradeOf(state, Settings).Successes} picked" : string.Empty)}{(state.Jammed ? ", jammed" : string.Empty)}).";
+            }
+
+            if (target is HiddenSpot spot && spot.Thing != null)
+            {
+                return spot.Kind == HiddenKind.Trap && spot.Thing.Disabled ? "Disabled." : spot.Opened || spot.Emptied ? "Nothing more to do." : string.Empty;
+            }
+
+            return string.Empty;
+        }
+
+        public bool InReach(ExplorationTarget target)
+        {
+            return target != null && PartyViews.Any(v => Vector3.Distance(Flat(v.transform.position), Flat(target.transform.position)) * FeetPerUnit <= ReachFeet);
+        }
+
+        private void AddDisable(List<(string, Action)> options, HiddenSpot trap)
+        {
+            var thing = trap.Thing;
+            if (thing?.Trap == null || !thing.Found || thing.Disabled)
+            {
+                return;
+            }
+
+            var disabler = HiddenThings.BestDisabler(Party, thing);
+            if (disabler == null)
+            {
+                options.Add(($"Disable the {thing.Trap.Name} (nobody is skilled enough)", null));
+                return;
+            }
+
+            options.Add(($"Disable the {thing.Trap.Name} ({disabler.Name})", () =>
+            {
+                foreach (var line in HiddenThings.Disable(disabler, thing, Roller))
+                {
+                    Log(line);
+                }
+
+                trap.Show();
+            }));
+        }
+
+        /// <summary>Works a lock: an interact trap on it goes off on whoever touches it first (unless disabled).</summary>
+        private void Work(LockedContainer box, PartyMember member, Func<string> attempt)
+        {
+            var trap = box.Trap?.Thing;
+            if (trap != null && !trap.Disabled)
+            {
+                Spring(box.Trap, member);
+            }
+
+            Log(attempt());
+            if (box.Lock.IsOpen && box.Lid != null)
+            {
+                box.Lid.SetActive(true);
+            }
+        }
+
+        private void TakeContents(LockedContainer box)
+        {
+            Give(box.ItemIds, box.Copper, box.DisplayName);
+            box.Emptied = true;
+        }
+
+        private void TakeCache(HiddenSpot spot)
+        {
+            Give(spot.ItemIds, spot.Copper, spot.DisplayName);
+            spot.Emptied = true;
+            spot.Show();
+        }
+
+        private void OpenDoor(HiddenSpot spot)
+        {
+            spot.Opened = true;
+            spot.Show();
+            Log($"The {spot.DisplayName} swings open.");
+        }
+
+        private void Give(IEnumerable<string> itemIds, int copper, string from)
+        {
+            var loot = GameSession.Loot;
+            foreach (var id in itemIds)
+            {
+                if (Registry.TryGet<ItemData>(id, out var item))
+                {
+                    loot.Add(new InventoryItem(item));
+                }
+            }
+
+            if (copper > 0)
+            {
+                loot.AddCopper(copper);
+            }
+
+            Log($"The party finds something in the {from}.");
+            LootReady?.Invoke();
+        }
+
+        // ---- Resting ----
+
+        public string WhyCantRest => Resting.WhyCantRest(CurrentArea, HostilesAware(), combat != null && combat.InCombat);
+
+        public RestOutcome Rest()
+        {
+            var outcome = Resting.Rest(Party, CurrentArea, HostilesAware(), combat.InCombat, Roller);
+            if (outcome.WhyNot != null)
+            {
+                Log(outcome.WhyNot);
+                return outcome;
+            }
+
+            foreach (var line in outcome.Lines)
+            {
+                Log(line);
+            }
+
+            if (outcome.InterruptedBy != null)
+            {
+                var marker = FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).FirstOrDefault(m => m.Dormant && m.EncounterId == outcome.InterruptedBy);
+                if (marker != null)
+                {
+                    marker.Wake();
+                    combat.StartCombat("Ambush! Something found the party while they rested.");
+                }
+            }
+
+            return outcome;
+        }
+
+        // ---- Combat ----
+
+        private void OnCombatStarted()
+        {
+            var encounter = combat.Encounter;
+            var party = Party;
+            if (encounter == null || party == null)
+            {
+                return;
+            }
+
+            ExplorationActivities.PrepareInitiative(party, encounter.Combatants);
+            encounter.BeforeFirstTurn = e => ExplorationActivities.RaiseDefendingShields(party, e.Combatants).ToList();
+            encounter.SightFlatCheckDc = (actor, target) => combat.Stepper.OnMainThreadNow(() => SightDc(actor, target));
+        }
+
+        /// <summary>The flat check to target a creature because of the light it stands in and the actor's vision.</summary>
+        public int SightDc(Combatant actor, Combatant target)
+        {
+            var targetView = combat.Views.FirstOrDefault(v => v.Combatant == target);
+            var actorView = combat.Views.FirstOrDefault(v => v.Combatant == actor);
+            if (targetView == null || actorView == null)
+            {
+                return 0;
+            }
+
+            return Lighting.FlatCheckDc(Lighting.Perceive(VisionOf(actorView), LightAt(targetView.transform.position)));
+        }
+
+        public Vision VisionOf(CombatantView view)
+        {
+            var member = view.Side == CombatSide.Party ? MemberOf(view) : null;
+            if (member != null)
+            {
+                return Lighting.VisionOf(member, Registry);
+            }
+
+            if (Registry.TryGet<CreatureData>(view.ContentId, out var creature))
+            {
+                if (creature.Senses.Any(s => s.Contains("darkvision")))
+                {
+                    return Vision.Darkvision;
+                }
+
+                if (creature.Senses.Any(s => s.Contains("low-light")))
+                {
+                    return Vision.LowLight;
+                }
+            }
+
+            return Vision.Normal;
+        }
+
+        // ---- Light in the scene ----
+
+        /// <summary>Puts a point light on each figure holding a light source, and darkens the scene in the dark.</summary>
+        private void UpdateLighting()
+        {
+            foreach (var view in combat != null ? combat.Views : (IReadOnlyList<CombatantView>)new CombatantView[0])
+            {
+                if (view.Side != CombatSide.Party)
+                {
+                    continue;
+                }
+
+                var member = view.Combatant != null ? MemberOf(view) : null;
+                var held = member == null || view.Combatant.Creature.IsDead ? null : Lighting.HeldLight(member);
+                if (!_heldLights.TryGetValue(view, out var light))
+                {
+                    if (held == null)
+                    {
+                        continue;
+                    }
+
+                    light = new GameObject("Held Light").AddComponent<Light>();
+                    light.transform.SetParent(view.transform, false);
+                    light.transform.localPosition = new Vector3(0.35f, 1.6f, 0.2f);
+                    light.type = LightType.Point;
+                    light.color = new Color(1f, 0.72f, 0.4f);
+                    light.shadows = LightShadows.Soft;
+                    _heldLights[view] = light;
+                }
+
+                light.enabled = held != null && view.gameObject.activeInHierarchy;
+                if (held != null)
+                {
+                    // The point light reaches the end of the dim light; flicker a little, like a flame.
+                    light.range = held.LightDimFeet / FeetPerUnit;
+                    light.intensity = 2.2f + (0.25f * Mathf.PerlinNoise(Time.time * 3f, (view.name.GetHashCode() % 100) * 0.1f));
+                }
+            }
+
+            var target = PartyLight == LightLevel.Darkness ? 0.12f : PartyLight == LightLevel.Dim ? 0.45f : 1f;
+            _brightness = Mathf.MoveTowards(_brightness, target, Time.deltaTime * 1.5f);
+            if (_sun != null)
+            {
+                _sun.intensity = _sunIntensity * _brightness;
+            }
+
+            RenderSettings.ambientSkyColor = _sky * _brightness;
+            RenderSettings.ambientEquatorColor = _equator * _brightness;
+            RenderSettings.ambientGroundColor = _ground * _brightness;
+        }
+
+        private void RestoreLighting()
+        {
+            if (_sun != null)
+            {
+                _sun.intensity = _sunIntensity;
+            }
+
+            RenderSettings.ambientSkyColor = _sky;
+            RenderSettings.ambientEquatorColor = _equator;
+            RenderSettings.ambientGroundColor = _ground;
+        }
+
+        private void Log(string line)
+        {
+            if (string.IsNullOrEmpty(line))
+            {
+                return;
+            }
+
+            _recent.Add(line);
+            if (_recent.Count > RecentLines)
+            {
+                _recent.RemoveAt(0);
+            }
+
+            Debug.Log($"[Exploration] {line}");
+            Logged?.Invoke(line);
+        }
+
+        private static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
+        private static string Signed(int value) => value >= 0 ? $"+{value}" : value.ToString();
+    }
+}

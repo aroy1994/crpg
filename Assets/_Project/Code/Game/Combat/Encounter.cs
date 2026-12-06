@@ -141,9 +141,28 @@ namespace Crpg.Game.Combat
             _order.AddRange(Initiative.Roll(Combatants, Roller));
             State = EncounterState.Active;
             Round = 1;
-            Log.Add($"Combat! {reason}", _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} Perception").ToArray());
+            Log.Add($"Combat! {reason}", _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} {InitiativeName(c)}").ToArray());
+            foreach (var line in BeforeFirstTurn?.Invoke(this) ?? Enumerable.Empty<string>())
+            {
+                Log.Add(line);
+            }
+
             _turnIndex = -1;
             AdvanceToNextTurn();
+        }
+
+        /// <summary>Runs after initiative and before the first turn (exploration: Defend raises shields). Returns log lines.</summary>
+        public Func<Encounter, IEnumerable<string>> BeforeFirstTurn { get; set; }
+
+        /// <summary>
+        /// The flat check DC to target a creature because of how the actor perceives it (dim light: concealed, DC 5;
+        /// darkness: hidden, DC 11), or 0. Set by the scene, which knows the light; null means everyone is seen clearly.
+        /// </summary>
+        public Func<Combatant, Combatant, int> SightFlatCheckDc { get; set; }
+
+        private static string InitiativeName(Combatant c)
+        {
+            return c.InitiativeStatistic == null ? "Perception" : Rules.Statistics.StandardStatistics.Get(c.InitiativeStatistic).DisplayName;
         }
 
         /// <summary>Uses an action for the creature whose turn it is. Returns null and logs nothing if it can't.</summary>
@@ -215,9 +234,11 @@ namespace Crpg.Game.Combat
             }
 
             var foe = target.Creature;
-            if (foe != null && foe != actor && conditions.TargetingFlatCheckDc > 0)
+            var sightDc = foe != null && foe != actor && SightFlatCheckDc != null ? SightFlatCheckDc(actor, foe) : 0;
+            var targetingDc = Math.Max(conditions.TargetingFlatCheckDc, sightDc);
+            if (foe != null && foe != actor && targetingDc > 0)
             {
-                var flat = Rules.Checks.Check.Flat(Roller, conditions.TargetingFlatCheckDc);
+                var flat = Rules.Checks.Check.Flat(Roller, targetingDc);
                 if (!flat.Degree.IsSuccess())
                 {
                     return Fumbled(action, actor, $"{actor.Name} can't make out {foe.Name}: the {action.Name} goes astray.", flat);

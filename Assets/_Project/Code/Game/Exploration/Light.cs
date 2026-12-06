@@ -1,0 +1,150 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Party;
+
+namespace Crpg.Game.Exploration
+{
+    public enum LightLevel
+    {
+        Darkness = 0,
+        Dim = 1,
+        Bright = 2,
+    }
+
+    public enum Vision
+    {
+        Normal,
+        LowLight,
+        Darkvision,
+    }
+
+    /// <summary>How well an observer perceives a creature (Player Core): observed, concealed (DC 5) or hidden (DC 11).</summary>
+    public enum Visibility
+    {
+        Observed,
+        Concealed,
+        Hidden,
+    }
+
+    /// <summary>A light source somewhere: bright light out to one radius, dim light out to another (feet).</summary>
+    public readonly struct LightSource
+    {
+        public LightSource(double distanceFeet, int brightFeet, int dimFeet)
+        {
+            DistanceFeet = distanceFeet;
+            BrightFeet = brightFeet;
+            DimFeet = dimFeet;
+        }
+
+        public double DistanceFeet { get; }
+
+        public int BrightFeet { get; }
+
+        /// <summary>The outer edge of the dim light, measured from the source (a torch: 40 = 20 bright + 20 dim).</summary>
+        public int DimFeet { get; }
+    }
+
+    /// <summary>Light, vision and what they do to seeing things (Player Core, M7).</summary>
+    public static class Lighting
+    {
+        public const int ConcealedFlatCheckDc = 5;
+        public const int HiddenFlatCheckDc = 11;
+
+        public static LightLevel Parse(string light)
+        {
+            switch (light)
+            {
+                case Lights.Darkness: return LightLevel.Darkness;
+                case Lights.Dim: return LightLevel.Dim;
+                default: return LightLevel.Bright;
+            }
+        }
+
+        /// <summary>The light at a point: the place's own light, raised by any light source that reaches it.</summary>
+        public static LightLevel At(LightLevel ambient, IEnumerable<LightSource> sources)
+        {
+            var level = ambient;
+            foreach (var source in sources)
+            {
+                var lit = source.DistanceFeet <= source.BrightFeet ? LightLevel.Bright
+                    : source.DistanceFeet <= source.DimFeet ? LightLevel.Dim
+                    : LightLevel.Darkness;
+                if (lit > level)
+                {
+                    level = lit;
+                }
+            }
+
+            return level;
+        }
+
+        /// <summary>
+        /// How an observer with this vision perceives a creature standing in this light. Dim light conceals unless the
+        /// observer has low-light vision or darkvision; darkness hides the creature from anyone without darkvision.
+        /// </summary>
+        public static Visibility Perceive(Vision observer, LightLevel targetLight)
+        {
+            switch (targetLight)
+            {
+                case LightLevel.Dim:
+                    return observer == Vision.Normal ? Visibility.Concealed : Visibility.Observed;
+                case LightLevel.Darkness:
+                    return observer == Vision.Darkvision ? Visibility.Observed : Visibility.Hidden;
+                default:
+                    return Visibility.Observed;
+            }
+        }
+
+        /// <summary>The flat check to target a creature perceived this way, or 0.</summary>
+        public static int FlatCheckDc(Visibility visibility)
+        {
+            switch (visibility)
+            {
+                case Visibility.Concealed: return ConcealedFlatCheckDc;
+                case Visibility.Hidden: return HiddenFlatCheckDc;
+                default: return 0;
+            }
+        }
+
+        /// <summary>True when someone with this vision can see well enough at this light to find hidden things there.</summary>
+        public static bool CanSearch(Vision observer, LightLevel light) => Perceive(observer, light) != Visibility.Hidden;
+
+        /// <summary>Vision from ancestry data, improved by the heritage's (e.g. a heritage that grants darkvision).</summary>
+        public static Vision VisionOf(BuildData build, ContentRegistry registry)
+        {
+            var vision = Vision.Normal;
+            if (build.AncestryId != null && registry.TryGet<AncestryData>(build.AncestryId, out var ancestry))
+            {
+                vision = Parse(ancestry.Vision, vision);
+                if (build.HeritageId != null && registry.TryGet<HeritageData>(build.HeritageId, out var heritage) && heritage.Vision != null)
+                {
+                    var better = Parse(heritage.Vision, vision);
+                    vision = better > vision ? better : vision;
+                }
+            }
+
+            return vision;
+        }
+
+        public static Vision VisionOf(PartyMember member, ContentRegistry registry) => VisionOf(member.Build, registry);
+
+        /// <summary>The light a member holds in a hand (a lit torch in the off hand), or null.</summary>
+        public static ItemData HeldLight(PartyMember member)
+        {
+            var equipment = member.Inventory.Equipment;
+            return new[] { equipment.OffHand?.Item, equipment.MainHand?.Item }.FirstOrDefault(i => i != null && i.LightBrightFeet > 0);
+        }
+
+        private static Vision Parse(string vision, Vision fallback)
+        {
+            switch (vision)
+            {
+                case "low-light": return Vision.LowLight;
+                case "darkvision": return Vision.Darkvision;
+                case "normal": return Vision.Normal;
+                default: return fallback;
+            }
+        }
+    }
+}

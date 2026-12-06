@@ -107,6 +107,8 @@ namespace Crpg.Game.Saves
                 DisabledReactions = member.DisabledReactions.OrderBy(r => r, StringComparer.Ordinal).ToList(),
                 HeroPoints = member.HeroPoints.Current,
                 AskHeroPoints = member.HeroPoints.Ask,
+                Activity = member.Activity == Crpg.Game.Exploration.ExplorationActivity.None ? null : member.Activity.ToString(),
+                BrokenPicks = member.BrokenPicks,
                 LooseUses = new Dictionary<string, int>(member.LooseUses),
                 Spells = member.Spells.Capture(),
                 PreparedStaff = staff,

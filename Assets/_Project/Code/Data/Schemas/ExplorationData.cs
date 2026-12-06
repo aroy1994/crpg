@@ -1,0 +1,218 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// A place the party explores (M7): its scene, default light, and whether and how safely the party can rest there.
+    /// </summary>
+    public sealed class AreaData : ContentItem
+    {
+        /// <summary>The Unity scene name the area is in.</summary>
+        public string Scene { get; set; }
+
+        /// <summary>Light where no light zone or light source says otherwise: "bright", "dim" or "darkness".</summary>
+        public string Light { get; set; } = Lights.Bright;
+
+        public bool RestAllowed { get; set; } = true;
+
+        /// <summary>Chance (0–1) that a rest here is interrupted by one of <see cref="InterruptEncounters"/>.</summary>
+        public double RestInterruptChance { get; set; }
+
+        /// <summary>Encounters that can interrupt a rest (one is picked at random).</summary>
+        public List<string> InterruptEncounters { get; set; } = new List<string>();
+
+        /// <summary>Side content level range, for the 4-8 "dangerous for your level" warning when entering.</summary>
+        public int? MinLevel { get; set; }
+
+        public int? MaxLevel { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (!Lights.All.Contains(Light))
+            {
+                yield return $"light \"{Light}\" must be bright, dim or darkness";
+            }
+
+            if (RestInterruptChance < 0 || RestInterruptChance > 1)
+            {
+                yield return "restInterruptChance must be between 0 and 1";
+            }
+
+            if (RestInterruptChance > 0 && InterruptEncounters.Count == 0)
+            {
+                yield return "a rest interrupt chance needs at least one interruptEncounters entry";
+            }
+
+            if (MinLevel.HasValue && MaxLevel.HasValue && MaxLevel < MinLevel)
+            {
+                yield return "maxLevel must be at least minLevel";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var id in InterruptEncounters)
+            {
+                yield return new ContentReference("interruptEncounters", id, typeof(EncounterData));
+            }
+        }
+    }
+
+    public static class Lights
+    {
+        public const string Bright = "bright";
+        public const string Dim = "dim";
+        public const string Darkness = "darkness";
+
+        public static readonly IReadOnlyCollection<string> All = new[] { Bright, Dim, Darkness };
+    }
+
+    /// <summary>
+    /// A simple hazard (GM Core): how hard it is to notice and to disable, what sets it off and what it does. Complex
+    /// hazards (with their own turns) aren't supported yet.
+    /// </summary>
+    public sealed class TrapData : ContentItem
+    {
+        public int Level { get; set; }
+
+        /// <summary>The Perception DC to notice it (its Stealth DC).</summary>
+        public int StealthDc { get; set; }
+
+        /// <summary>Proficiency needed to notice it at all: "untrained" (anyone) or "trained" and up.</summary>
+        public string NoticeProficiency { get; set; } = "untrained";
+
+        public string DisableSkill { get; set; } = "skill.thievery";
+
+        public int DisableDc { get; set; }
+
+        public string DisableProficiency { get; set; } = "untrained";
+
+        /// <summary>What sets it off, in words ("a creature steps on the trapdoor").</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Trigger { get; set; }
+
+        /// <summary>"enter" (stepping on it) or "interact" (touching the thing it guards).</summary>
+        public string TriggerKind { get; set; } = TriggerEnter;
+
+        /// <summary>A Strike against the triggering creature's AC; null for effects without an attack roll.</summary>
+        public int? AttackBonus { get; set; }
+
+        /// <summary>A save the triggering creature makes instead ("fortitude", "reflex", "will"); null for none.</summary>
+        public string Save { get; set; }
+
+        public int SaveDc { get; set; }
+
+        /// <summary>Damage dice ("2d6+6") or a fixed amount ("10").</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Damage { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string DamageType { get; set; }
+
+        /// <summary>A condition the victim gets when the trap hits (optional), with its value.</summary>
+        public string ConditionId { get; set; }
+
+        public int ConditionValue { get; set; } = 1;
+
+        /// <summary>Parts of the effect the engine doesn't apply yet (poisons...).</summary>
+        public bool NeedsEngineSupport { get; set; }
+
+        public const string TriggerEnter = "enter";
+        public const string TriggerInteract = "interact";
+
+        public static readonly IReadOnlyCollection<string> Proficiencies = new[] { "untrained", "trained", "expert", "master", "legendary" };
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (StealthDc <= 0 || DisableDc <= 0)
+            {
+                yield return "stealthDc and disableDc must be above 0";
+            }
+
+            if (!Proficiencies.Contains(NoticeProficiency) || !Proficiencies.Contains(DisableProficiency))
+            {
+                yield return "noticeProficiency and disableProficiency must be untrained, trained, expert, master or legendary";
+            }
+
+            if (!Known.IsSkill(DisableSkill))
+            {
+                yield return $"disableSkill \"{DisableSkill}\" is not a skill";
+            }
+
+            if (TriggerKind != TriggerEnter && TriggerKind != TriggerInteract)
+            {
+                yield return "triggerKind must be enter or interact";
+            }
+
+            if (AttackBonus.HasValue && Save != null)
+            {
+                yield return "a trap has an attack or a save, not both";
+            }
+
+            if (Save != null && (!new[] { "fortitude", "reflex", "will" }.Contains(Save) || SaveDc <= 0))
+            {
+                yield return "save must be fortitude, reflex or will, with a saveDc";
+            }
+
+            if (!Known.IsDice(Damage) && !int.TryParse(Damage, out _))
+            {
+                yield return $"damage \"{Damage}\" is not dice or a number";
+            }
+
+            if (!Known.IsDamageType(DamageType))
+            {
+                yield return $"unknown damageType \"{DamageType}\"";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            if (ConditionId != null)
+            {
+                yield return new ContentReference("conditionId", ConditionId, typeof(ConditionData));
+            }
+        }
+    }
+
+    /// <summary>Exploration numbers (M7): lock grades (Player Core) and the supplies switch.</summary>
+    public sealed class ExplorationSettingsData
+    {
+        public List<LockGradeData> Locks { get; set; } = new List<LockGradeData>();
+
+        /// <summary>Resting uses up rations and supplies. Off: the PM default is no supplies.</summary>
+        public bool UseSupplies { get; set; }
+
+        /// <summary>Items that count as thieves' tools for Pick a Lock.</summary>
+        public List<string> LockpickItems { get; set; } = new List<string>();
+
+        /// <summary>Items that count as a crowbar for Force Open (no −2 penalty).</summary>
+        public List<string> CrowbarItems { get; set; } = new List<string>();
+
+        /// <summary>How close (feet) a searching character must come to a hidden thing for the secret check.</summary>
+        public int SearchRangeFeet { get; set; } = 30;
+    }
+
+    public sealed class LockGradeData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Grade { get; set; }
+
+        /// <summary>Thievery DC to Pick it (also used for Force Open, which has no DC of its own in the rules).</summary>
+        public int Dc { get; set; }
+
+        /// <summary>Pick a Lock successes needed to open it.</summary>
+        public int Successes { get; set; }
+    }
+}

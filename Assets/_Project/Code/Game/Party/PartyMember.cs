@@ -43,6 +43,12 @@ namespace Crpg.Game.Party
             HeroPoints = new Crpg.Game.Party.HeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(registry).Max);
         }
 
+        /// <summary>What this member does while exploring (M7): Search, Avoid Notice, Scout...</summary>
+        public Crpg.Game.Exploration.ExplorationActivity Activity { get; set; }
+
+        /// <summary>A Pick a Lock critical failure broke this member's picks; fixed at the next rest (M7).</summary>
+        public bool BrokenPicks { get; set; }
+
         /// <summary>Hero points (task 4-9), with the sheet's "Ask to use hero points" toggle.</summary>
         public HeroPoints HeroPoints { get; }
 

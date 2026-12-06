@@ -16,7 +16,11 @@ namespace Crpg.Game.Combat
             var list = combatants.ToList();
             foreach (var combatant in list)
             {
-                combatant.InitiativeRoll = combatant.Creature.Initiative().Roll(roller, 0);
+                // Exploration activities can swap the skill (Avoid Notice: Stealth) and add bonuses (Scout: +1).
+                var statistic = combatant.InitiativeStatistic == null
+                    ? combatant.Creature.Initiative(combatant.InitiativeModifiers)
+                    : combatant.Creature.GetStatistic(combatant.InitiativeStatistic, combatant.InitiativeModifiers);
+                combatant.InitiativeRoll = statistic.Roll(roller, 0);
             }
 
             return Order(list);

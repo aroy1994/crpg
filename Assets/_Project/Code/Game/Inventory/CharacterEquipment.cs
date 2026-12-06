@@ -76,7 +76,8 @@ namespace Crpg.Game.Inventory
                         return weapon.Hands >= 2 ? $"{data.Name} needs both hands; put it in the main hand." : null;
                     }
 
-                    return $"{data.Name} can't be held in the off hand.";
+                    // A light source (a torch, a lantern) is carried in the off hand (M7).
+                    return data.LightBrightFeet > 0 ? null : $"{data.Name} can't be held in the off hand.";
                 case EquipSlot.Worn:
                     if (!(data is MagicItemData magic) || magic.Category != "worn")
                     {

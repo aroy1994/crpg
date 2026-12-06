@@ -166,6 +166,12 @@ namespace Crpg.Game.Saves
         /// <summary>The "Ask to use hero points" toggle (4-9); missing means on.</summary>
         public bool? AskHeroPoints { get; set; }
 
+        /// <summary>Exploration activity (M7), by name; missing means none.</summary>
+        public string Activity { get; set; }
+
+        /// <summary>Picks broken by a Pick a Lock critical failure (M7).</summary>
+        public bool BrokenPicks { get; set; }
+
         /// <summary>Loose ammunition left from opened bundles, by item ID.</summary>
         public Dictionary<string, int> LooseUses { get; set; } = new Dictionary<string, int>();
 

@@ -1,0 +1,14 @@
+{
+  "id": "encounter.test-cellar-rats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cellar rats",
+  "description": "Giant rats that come for a party resting in the test cellar.",
+  "creatures": [
+    { "creatureId": "creature.giant-rat", "count": 3, "placement": "any" }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "threat": "low",
+  "kind": "filler"
+}

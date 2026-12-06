@@ -1,0 +1,18 @@
+{
+  "id": "trap.spear-launcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spear Launcher",
+  "description": "A loose floor tile wired to a spring-loaded spear hidden in the wall. Pressure on the tile looses the spear at whoever stands there.",
+  "level": 2,
+  "stealthDc": 20,
+  "noticeProficiency": "trained",
+  "disableSkill": "skill.thievery",
+  "disableDc": 18,
+  "disableProficiency": "trained",
+  "trigger": "Pressure on the floor tile.",
+  "triggerKind": "enter",
+  "attackBonus": 14,
+  "damage": "2d6+6",
+  "damageType": "piercing"
+}

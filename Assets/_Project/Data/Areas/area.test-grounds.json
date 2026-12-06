@@ -1,0 +1,11 @@
+{
+  "id": "area.test-grounds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test Grounds",
+  "description": "The walled yard of the movement test scene, open to the sky.",
+  "scene": "Test_Movement",
+  "light": "bright",
+  "restAllowed": true,
+  "restInterruptChance": 0
+}

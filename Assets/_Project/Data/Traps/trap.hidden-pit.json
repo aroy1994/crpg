@@ -1,0 +1,18 @@
+{
+  "id": "trap.hidden-pit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hidden Pit",
+  "description": "A trapdoor over a deep pit, painted to match the floor. Whoever steps on it drops through and hits the bottom hard.",
+  "level": 0,
+  "stealthDc": 18,
+  "noticeProficiency": "untrained",
+  "disableSkill": "skill.thievery",
+  "disableDc": 12,
+  "disableProficiency": "untrained",
+  "trigger": "A creature walks onto the trapdoor.",
+  "triggerKind": "enter",
+  "damage": "10",
+  "damageType": "bludgeoning",
+  "conditionId": "condition.prone"
+}

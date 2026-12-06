@@ -51,11 +51,18 @@ namespace Crpg.Data
 
         public HeroPointSettingsData HeroPoints { get; set; }
 
+        public ExplorationSettingsData Exploration { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
-            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) != 1)
+            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves or heroPoints)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints or exploration)";
+            }
+
+            if (Exploration != null && Exploration.Locks.Any(l => l.Dc <= 0 || l.Successes < 1))
+            {
+                yield return "every exploration lock grade needs a dc above 0 and at least 1 success";
             }
 
             if (HeroPoints != null && (HeroPoints.Max < 1 || HeroPoints.Starting < 0 || HeroPoints.Starting > HeroPoints.Max || HeroPoints.AfterRest < 0 || HeroPoints.AfterRest > HeroPoints.Max || HeroPoints.Milestone < 0))

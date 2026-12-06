@@ -1,0 +1,19 @@
+{
+  "id": "trap.poisoned-lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Poisoned Lock",
+  "description": "A hidden spring needle in the keyhole jabs whoever works the lock. The needle is coated with a weakening poison. Disabling the needle leaves the lock itself locked.",
+  "level": 1,
+  "stealthDc": 17,
+  "noticeProficiency": "trained",
+  "disableSkill": "skill.thievery",
+  "disableDc": 17,
+  "disableProficiency": "trained",
+  "trigger": "A creature tries to unlock the lock or Pick it.",
+  "triggerKind": "interact",
+  "attackBonus": 13,
+  "damage": "1",
+  "damageType": "piercing",
+  "needsEngineSupport": true
+}

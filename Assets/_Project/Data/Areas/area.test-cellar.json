@@ -1,0 +1,14 @@
+{
+  "id": "area.test-cellar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Cellar",
+  "description": "A roofed cellar east of the test yard: unlit, with a trapped floor, a hidden door and a locked chest. Resting here is possible but rats come sniffing.",
+  "scene": "Test_Movement",
+  "light": "darkness",
+  "restAllowed": true,
+  "restInterruptChance": 0.3,
+  "interruptEncounters": [ "encounter.test-cellar-rats" ],
+  "minLevel": 1,
+  "maxLevel": 2
+}

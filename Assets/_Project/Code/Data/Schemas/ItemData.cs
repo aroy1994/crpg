@@ -65,6 +65,12 @@ namespace Crpg.Data
         public const string WhenWorn = "worn";
         public const string WhenCarried = "carried";
 
+        /// <summary>Held in a hand, it sheds bright light this far (feet), e.g. a torch: 20 (M7). 0 for no light.</summary>
+        public int LightBrightFeet { get; set; }
+
+        /// <summary>The outer edge of its dim light (feet), measured from the item: a torch's 20 + 20 = 40.</summary>
+        public int LightDimFeet { get; set; }
+
         /// <summary>The Bulk as an engine value.</summary>
         public Crpg.Rules.Items.Bulk BulkValue => Crpg.Rules.Items.Bulk.Parse(Bulk);
 

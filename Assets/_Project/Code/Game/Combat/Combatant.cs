@@ -123,6 +123,12 @@ namespace Crpg.Game.Combat
 
         public int Initiative => InitiativeRoll?.Total ?? 0;
 
+        /// <summary>The statistic rolled for initiative instead of Perception (Avoid Notice: Stealth), or null.</summary>
+        public string InitiativeStatistic { get; set; }
+
+        /// <summary>Extra modifiers to the initiative roll (Scout's +1, Follow the Expert).</summary>
+        public System.Collections.Generic.List<Crpg.Rules.Modifiers.Modifier> InitiativeModifiers { get; } = new System.Collections.Generic.List<Crpg.Rules.Modifiers.Modifier>();
+
         public bool ShieldRaised { get; set; }
 
         public bool TakingCover { get; internal set; }

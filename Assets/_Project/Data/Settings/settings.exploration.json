@@ -1,0 +1,20 @@
+{
+  "id": "settings.exploration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exploration",
+  "description": "Lock grades (Player Core: the Thievery DC to pick each grade and how many successes it takes), the items that count as thieves' tools and crowbars, the switch for rations and supplies (off, the PM default), and how close a searching character must come to a hidden thing (M7).",
+  "exploration": {
+    "locks": [
+      { "grade": "poor", "dc": 15, "successes": 2 },
+      { "grade": "simple", "dc": 20, "successes": 3 },
+      { "grade": "average", "dc": 25, "successes": 4 },
+      { "grade": "good", "dc": 30, "successes": 5 },
+      { "grade": "superior", "dc": 40, "successes": 6 }
+    ],
+    "lockpickItems": [ "item.thieves-toolkit", "item.thieves-toolkit-infiltrator" ],
+    "crowbarItems": [ "item.crowbar", "item.crowbar-levered" ],
+    "useSupplies": false,
+    "searchRangeFeet": 30
+  }
+}

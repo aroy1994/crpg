@@ -66,7 +66,7 @@ namespace Crpg.Unity.Combat
         public bool IsBusy => _movesInFlight > 0 || HeroPointQuestion != null;
 
         /// <summary>Runs engine steps so they can pause for hero point questions (see <see cref="EngineStepper"/>).</summary>
-        private EngineStepper Stepper => _stepper ??= new EngineStepper();
+        public EngineStepper Stepper => _stepper ??= new EngineStepper();
 
         private EngineStepper _stepper;
 
@@ -970,6 +970,12 @@ namespace Crpg.Unity.Combat
                 foreach (var spare in figures.Except(used))
                 {
                     spare.gameObject.SetActive(false);
+                }
+
+                marker.PlannedFigures = used;
+                if (marker.Dormant)
+                {
+                    used.ForEach(f => f.gameObject.SetActive(false));
                 }
             }
 
