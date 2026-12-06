@@ -41,7 +41,6 @@ namespace Crpg.Game.Party
             };
             Character.UpdateEncumbrance(Inventory.TotalBulk);
             HeroPoints = new Crpg.Game.Party.HeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(registry).Max);
-            HeroPoints.Changed += () => Changed?.Invoke(this);
         }
 
         /// <summary>Hero points (task 4-9), with the sheet's "Ask to use hero points" toggle.</summary>

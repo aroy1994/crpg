@@ -31,6 +31,7 @@ namespace Crpg.Tests.PlayMode
             }
 
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
 #else
             Assert.Ignore("Runs in the editor only.");
             yield break;

@@ -136,6 +136,7 @@ namespace Crpg.UI.Combat
                 DrawActionBar(encounter);
                 DrawSpellList(encounter);
                 DrawHoverText();
+                DrawHeroPointPrompt();
             }
 
             DrawLog(encounter);
@@ -162,8 +163,45 @@ namespace Crpg.UI.Combat
                 DrawRect(active ? new Rect(rect.x - 3f, rect.y - 3f, rect.width + 6f, rect.height + 6f) : Rect.zero, Color.white);
                 DrawRect(rect, c.CanFight ? color * 0.85f : color * 0.4f);
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
-                GUI.Label(rect, $"<b>{c.Name}</b>\n{status}  ({c.Initiative})", _center);
+                GUI.Label(rect, $"<b>{c.Name}</b>{HeroPointPips(c)}\n{status}  ({c.Initiative})", _center);
             }
+        }
+
+        /// <summary>A party member's hero points as gold pips after the name (nothing for creatures).</summary>
+        public static string HeroPointPips(Combatant c)
+        {
+            return c.HeroPoints == null || c.HeroPoints.Current == 0 ? string.Empty : $" <color=#f2c84b><size=10>{new string('◆', c.HeroPoints.Current)}</size></color>";
+        }
+
+        // ---- Hero point prompt ----
+
+        /// <summary>The question a paused action is waiting on: reroll a failed check, or Heroic Recovery.</summary>
+        private void DrawHeroPointPrompt()
+        {
+            var prompt = controller.HeroPointQuestion;
+            if (prompt == null)
+            {
+                return;
+            }
+
+            const float width = 620f;
+            const float height = 128f;
+            var area = Panel(new Rect((Crpg.Unity.Interface.HudLayout.Width - width) / 2f, Crpg.Unity.Interface.HudLayout.Height - 100f - height - 78f, width, height));
+            GUI.Box(area, GUIContent.none);
+            GUI.Box(area, GUIContent.none);
+            GUI.Label(new Rect(area.x + 14f, area.y + 8f, width - 28f, 20f), $"<b><color=#f2c84b>Hero point</color></b>  {prompt.Who.Name}: {HeroPointPips(prompt.Who)}", _small);
+            GUI.Label(new Rect(area.x + 14f, area.y + 30f, width - 28f, 50f), prompt.Text, _small);
+            if (GUI.Button(new Rect(area.x + 14f, area.yMax - 42f, 220f, 32f), prompt.Yes))
+            {
+                controller.AnswerHeroPoint(true);
+            }
+
+            if (GUI.Button(new Rect(area.x + 244f, area.yMax - 42f, 120f, 32f), prompt.No))
+            {
+                controller.AnswerHeroPoint(false);
+            }
+
+            GUI.Label(new Rect(area.x + 376f, area.yMax - 38f, width - 390f, 30f), "<size=10>Turn off asking on the character sheet.</size>", _small);
         }
 
         // ---- Action bar ----

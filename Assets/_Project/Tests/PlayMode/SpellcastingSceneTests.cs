@@ -51,6 +51,7 @@ namespace Crpg.Tests.PlayMode
 #endif
             yield return null;
             _combat = Object.FindAnyObjectByType<CombatController>();
+            HeroPointQuiet.ForSceneParty();
             _combat.AiStepDelay = 0.02f;
             Time.timeScale = 4f;
         }

@@ -44,6 +44,7 @@ namespace Crpg.Tests.PlayMode
 #endif
             yield return null;
             _combat = Object.FindAnyObjectByType<CombatController>();
+            HeroPointQuiet.ForSceneParty();
             _party = Object.FindAnyObjectByType<PartyController>();
             Assert.IsNotNull(_combat, "The scene has a CombatController.");
             _combat.AiStepDelay = 0.02f;

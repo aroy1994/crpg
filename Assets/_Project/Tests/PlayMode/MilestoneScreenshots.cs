@@ -29,6 +29,23 @@ namespace Crpg.Tests.PlayMode
             public int Roll(int sides) => sides;
         }
 
+        /// <summary>A natural 1 first, then every die comes up high.</summary>
+        private sealed class OneThenLoaded : IDiceRoller
+        {
+            private bool _first = true;
+
+            public int Roll(int sides)
+            {
+                if (_first && sides == 20)
+                {
+                    _first = false;
+                    return 1;
+                }
+
+                return sides;
+            }
+        }
+
         private sealed class PassiveBrain : IEnemyBrain
         {
             public AiDecision Decide(Encounter encounter, Combatant self) => AiDecision.EndTurn("screenshot staging");
@@ -42,6 +59,7 @@ namespace Crpg.Tests.PlayMode
 #if UNITY_EDITOR
             UseFixedGameViewSize(1920, 1080);
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
 #else
             Assert.Ignore("Editor only.");
             yield break;
@@ -109,6 +127,7 @@ namespace Crpg.Tests.PlayMode
 #if UNITY_EDITOR
             UseFixedGameViewSize(1920, 1080);
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
 #else
             Assert.Ignore("Editor only.");
             yield break;
@@ -143,6 +162,66 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(combat.TryPerform(CombatActions.Shove, ActionTarget.For(foe), out whyNot), whyNot);
             yield return new WaitForSeconds(1.2f);
             yield return Capture("4-2h-2");
+        }
+
+        /// <summary>4-9: a missed Strike stops for "Reroll (1 Hero Point) / Keep"; the reroll hits; the sheet's toggle.</summary>
+        [UnityTest]
+        public IEnumerator HeroPoints_4_9_RerollPrompt()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            combat.AiStepDelay = 0.3f;
+            combat.Brain = new PassiveBrain();
+            foreach (var member in Crpg.Unity.Session.GameSession.PartyForScene().Members)
+            {
+                member.HeroPoints.Current = 2;
+            }
+
+            var party = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>();
+            party.OrderMove(new Vector3(-4f, 0f, 6.5f));
+            yield return WaitUntil(() => combat.InCombat, 30f);
+            yield return WaitUntil(() => combat.IsPlayerTurn, 60f);
+
+            var actor = combat.ActiveCombatant;
+            var foe = combat.Encounter.FoesOf(actor).Where(f => !f.IsRemoved).OrderBy(f => CombatGeometry.Distance(actor, f)).First();
+            var dx = actor.Position.X - foe.Position.X;
+            var dz = actor.Position.Z - foe.Position.Z;
+            var length = Mathf.Max(0.01f, Mathf.Sqrt((dx * dx) + (dz * dz)));
+            actor.Position = new Crpg.Game.Movement.GroundPoint(foe.Position.X + (dx / length * 5f), foe.Position.Z + (dz / length * 5f));
+            combat.ViewOf(actor).Agent.Warp(combat.Terrain.ToWorld(actor.Position));
+
+            // Swap the dice under the hero point wrapper: a natural 1 first, then high rolls.
+            combat.UseDiceInThisFight(new OneThenLoaded());
+            yield return new WaitForSeconds(0.4f);
+
+            var weapon = actor.MeleeWeapon;
+            Assert.IsNotNull(weapon, "the active hero has a melee weapon");
+            var foeHp = foe.Creature.HitPoints;
+            Assert.IsTrue(combat.TryPerform(new StrikeAction(weapon), ActionTarget.For(foe), out var whyNot), whyNot);
+            Assert.IsNotNull(combat.HeroPointQuestion, "the missed Strike waits on the hero point question");
+            Assert.IsTrue(combat.IsBusy);
+            yield return new WaitForSeconds(0.5f);
+            yield return Capture("4-9-1");
+
+            combat.AnswerHeroPoint(true);
+            Assert.IsNull(combat.HeroPointQuestion);
+            Assert.AreEqual(1, actor.HeroPoints.Current);
+            Assert.Less(foe.Creature.HitPoints, foeHp, "the reroll hit");
+            yield return new WaitForSeconds(1.0f);
+            yield return Capture("4-9-2");
+
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            screens.Select(0);
+            screens.OpenSheet();
+            yield return new WaitForSeconds(0.8f);
+            yield return CaptureWithUi("4-9-3");
         }
 
         [UnityTest]
@@ -391,6 +470,7 @@ namespace Crpg.Tests.PlayMode
             UseFixedGameViewSize(1920, 1080);
             Crpg.Unity.Session.GameSession.Clear();
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
 #else
             Assert.Ignore("Editor only.");
             yield break;
@@ -510,6 +590,7 @@ namespace Crpg.Tests.PlayMode
             UseFixedGameViewSize(1920, 1080);
             Crpg.Unity.Session.GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>(buildId).Clone());
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            HeroPointQuiet.ForSceneParty();
 #else
             Assert.Ignore("Editor only.");
             yield break;

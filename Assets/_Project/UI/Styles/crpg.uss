@@ -620,6 +620,14 @@
     flex-shrink: 1;
 }
 
+.member-tab-hero {
+    color: rgb(242, 200, 75);
+    font-size: 10px;
+    position: absolute;
+    left: 3px;
+    top: 1px;
+}
+
 .member-tab-level {
     color: rgb(150, 220, 120);
     position: absolute;

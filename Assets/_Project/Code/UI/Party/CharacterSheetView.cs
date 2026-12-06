@@ -149,6 +149,7 @@ namespace Crpg.UI.Party
                 summary.Root.Add(line);
             }
 
+            HeroPointsSection(member, summary.Root);
             row.Add(left);
             row.Add(summary.Root);
             _content.Add(row);
@@ -166,6 +167,20 @@ namespace Crpg.UI.Party
         /// Reactions fire on their own when their trigger happens (no mid-action prompts); these switches let the player
         /// keep one from firing, e.g. hold Reactive Strike so a fighter isn't baited. They work in combat too.
         /// </summary>
+        /// <summary>Hero points (4-9): how many, what they do, and whether to be asked about spending them.</summary>
+        private static void HeroPointsSection(PartyMember member, VisualElement parent)
+        {
+            var points = member.HeroPoints;
+            parent.Add(UiKit.Section("Hero points"));
+            var pips = new string('◆', points.Current) + new string('◇', points.Max - points.Current);
+            parent.Add(UiKit.Label($"{pips}  {points.Current} of {points.Max}", "sheet-line"));
+            parent.Add(UiKit.Label("Spend 1 to reroll a failed check (the second roll stands), or all of them to pull back from dying. A full rest tops you up to 1.", "muted"));
+            var toggle = new Toggle("Ask to use hero points") { value = points.Ask };
+            toggle.AddToClassList("feat-line");
+            toggle.RegisterValueChangedCallback(e => points.Ask = e.newValue);
+            parent.Add(toggle);
+        }
+
         private void Reactions(PartyMember member, VisualElement parent)
         {
             var reactions = CombatReactions.For(member.Built.Feats, member.Character.Features).ToList();

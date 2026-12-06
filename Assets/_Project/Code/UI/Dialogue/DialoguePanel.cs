@@ -56,6 +56,8 @@ namespace Crpg.UI.Dialogue
         private ShownOption _picked;
         private PartyMember _pickedRoller;
         private List<PartyMember> _rollers;
+        private PartyMember _heroPointOffer;
+        private bool? _heroPointAnswer;
         private bool _clearRollAfterLine;
 
         public bool IsOpen => _panel != null && _panel.style.display == DisplayStyle.Flex;
@@ -64,7 +66,19 @@ namespace Crpg.UI.Dialogue
         public bool IsWaitingOnLine { get; private set; }
 
         /// <summary>True while options are on screen waiting for a pick.</summary>
-        public bool IsWaitingOnOptions => _shown.Count > 0 && _rollers == null;
+        public bool IsWaitingOnOptions => _shown.Count > 0 && _rollers == null && _heroPointOffer == null;
+
+        /// <summary>True while offering a hero point reroll after a failed check (4-9).</summary>
+        public bool IsOfferingHeroPoint => _heroPointOffer != null;
+
+        /// <summary>Answers the hero point offer: true rerolls (spending 1), false keeps the result.</summary>
+        public void AnswerHeroPoint(bool reroll)
+        {
+            if (_heroPointOffer != null)
+            {
+                _heroPointAnswer = reroll;
+            }
+        }
 
         /// <summary>True while asking which party member rolls a check.</summary>
         public bool IsChoosingRoller => _rollers != null;
@@ -145,6 +159,12 @@ namespace Crpg.UI.Dialogue
         /// <summary>Picks the option with this number on screen (1-based, as the keys).</summary>
         public void Choose(int number)
         {
+            if (_heroPointOffer != null)
+            {
+                AnswerHeroPoint(number == 1);
+                return;
+            }
+
             var index = number - 1;
             if (_rollers == null && index >= 0 && index < _shown.Count && _shown[index].Enabled)
             {
@@ -256,10 +276,14 @@ namespace Crpg.UI.Dialogue
             {
                 var roller = await PickRoller(picked.Check, token);
                 var attempt = Api.Roll(picked.Check, roller);
-                var who = Api.Party.Members.First(m => m.Build.Id == attempt.RolledBy);
-                SetRoll($"{who.Name}: {DialogueApi.Describe(picked.Check, attempt)}");
-                _roll.EnableInClassList("dialogue-roll--success", attempt.Succeeded);
-                _roll.EnableInClassList("dialogue-roll--failure", !attempt.Succeeded);
+                ShowAttempt(picked.Check, attempt);
+                var offer = Api.HeroPointRerollFor(attempt);
+                if (offer != null && await OfferHeroPoint(offer, token))
+                {
+                    attempt = Api.RerollWithHeroPoint(picked.Check);
+                    ShowAttempt(picked.Check, attempt);
+                }
+
                 _clearRollAfterLine = true;
             }
 
@@ -324,6 +348,31 @@ namespace Crpg.UI.Dialogue
                 button.EnableInClassList("dialogue-option--used", shown.Status == CheckStatus.Used && shown.Check != null);
                 _options.Add(button);
             }
+        }
+
+        private void ShowAttempt(DialogueCheck check, CheckAttempt attempt)
+        {
+            var who = Api.Party.Members.First(m => m.Build.Id == attempt.RolledBy);
+            SetRoll($"{who.Name}: {DialogueApi.Describe(check, attempt)}{(attempt.HeroPointReroll ? " (hero point reroll)" : string.Empty)}");
+            _roll.EnableInClassList("dialogue-roll--success", attempt.Succeeded);
+            _roll.EnableInClassList("dialogue-roll--failure", !attempt.Succeeded);
+        }
+
+        /// <summary>After a failed check: "Reroll (1 Hero Point)" or "Keep". True to reroll.</summary>
+        private async YarnTask<bool> OfferHeroPoint(PartyMember member, LineCancellationToken token)
+        {
+            _heroPointOffer = member;
+            _heroPointAnswer = null;
+            _options.Clear();
+            var n = member.HeroPoints.Current;
+            _options.Add(UiKit.Label($"{member.Name} has {n} hero point{(n == 1 ? string.Empty : "s")} ({new string('◆', n)}). Spend 1 to reroll? The second roll stands.", "dialogue-who"));
+            _options.Add(UiKit.Button("1. Reroll (1 Hero Point)", () => AnswerHeroPoint(true), "dialogue-option"));
+            _options.Add(UiKit.Button("2. Keep the result", () => AnswerHeroPoint(false), "dialogue-option"));
+            await YarnTask.WaitUntil(() => _heroPointAnswer != null, token.NextContentToken).SuppressCancellationThrow();
+            var reroll = _heroPointAnswer == true;
+            _heroPointOffer = null;
+            _heroPointAnswer = null;
+            return reroll;
         }
 
         private async YarnTask<PartyMember> PickRoller(DialogueCheck check, LineCancellationToken token)

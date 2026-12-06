@@ -515,6 +515,14 @@ namespace Crpg.UI.Party
                     tab.Add(UiKit.Label("▲", "member-tab-level"));
                 }
 
+                if (member.HeroPoints.Current > 0)
+                {
+                    var pips = UiKit.Label(new string('◆', member.HeroPoints.Current), "member-tab-hero");
+                    pips.pickingMode = PickingMode.Ignore;
+                    pips.tooltip = $"{member.HeroPoints.Current} hero point{(member.HeroPoints.Current == 1 ? string.Empty : "s")}";
+                    tab.Add(pips);
+                }
+
                 tab.userData = DropTarget.OnMember(member);
                 tabs.Add(tab);
             }

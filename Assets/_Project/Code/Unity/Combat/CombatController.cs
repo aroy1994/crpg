@@ -62,8 +62,67 @@ namespace Crpg.Unity.Combat
 
         public bool InCombat => Encounter != null && Encounter.IsActive;
 
-        /// <summary>Something is still walking; turns wait for it.</summary>
-        public bool IsBusy => _movesInFlight > 0;
+        /// <summary>Something is still walking, or a hero point question is waiting; turns wait for it.</summary>
+        public bool IsBusy => _movesInFlight > 0 || HeroPointQuestion != null;
+
+        /// <summary>Runs engine steps so they can pause for hero point questions (see <see cref="EngineStepper"/>).</summary>
+        private EngineStepper Stepper => _stepper ??= new EngineStepper();
+
+        private EngineStepper _stepper;
+
+        /// <summary>What to do once the paused step finishes (walk the mover, show floating text...).</summary>
+        private System.Action _afterStep;
+
+        /// <summary>The hero point question waiting for the player, or null (the HUD shows it).</summary>
+        public HeroPointPrompt HeroPointQuestion => _stepper?.Pending as HeroPointPrompt;
+
+        /// <summary>The player's answer to <see cref="HeroPointQuestion"/>; the paused action carries on.</summary>
+        public void AnswerHeroPoint(bool spend)
+        {
+            if (_stepper == null || _stepper.Pending == null)
+            {
+                return;
+            }
+
+            var finished = _stepper.Answer(spend);
+            _stepper.DrainMainThreadWork();
+            if (finished)
+            {
+                var then = _afterStep;
+                _afterStep = null;
+                then?.Invoke();
+            }
+
+            FlushFloatingText();
+            RefreshVisuals();
+        }
+
+        /// <summary>Swaps the running fight's dice (tests and screenshots), keeping hero points in play.</summary>
+        public void UseDiceInThisFight(IDiceRoller dice)
+        {
+            Crpg.Game.Combat.HeroPointDice.Detach(Encounter);
+            Encounter.Roller = dice;
+            Crpg.Game.Combat.HeroPointDice.Attach(Encounter, new PromptedHeroPointChoices(Stepper));
+        }
+
+        /// <summary>Runs an engine step; <paramref name="then"/> runs when it's done (now, or after a hero point question).</summary>
+        private bool RunStep(System.Action step, System.Action then)
+        {
+            var finished = Stepper.Run(step);
+            Stepper.DrainMainThreadWork();
+            if (finished)
+            {
+                then?.Invoke();
+            }
+            else
+            {
+                _afterStep = then;
+                FlushFloatingText();
+                RefreshVisuals();
+            }
+
+            return finished;
+        }
 
         /// <summary>Dice for the next fight (tests use scripted or loaded dice); random if not set.</summary>
         public IDiceRoller DiceRoller { get; set; }
@@ -136,6 +195,7 @@ namespace Crpg.Unity.Combat
 
         private void OnDestroy()
         {
+            _stepper?.Dispose();
             if (Party == null)
             {
                 return;
@@ -243,15 +303,21 @@ namespace Crpg.Unity.Combat
             }
 
             var fighters = combatants.Where(v => v.gameObject.activeInHierarchy && !v.Combatant.IsRemoved).Select(v => v.Combatant);
-            Encounter = new Encounter(fighters, Terrain, DiceRoller ?? new RandomDiceRoller());
-            Encounter.TurnStarted += OnTurnStarted;
-            Encounter.Ended += OnEnded;
+            Encounter = new Encounter(fighters, new MainThreadTerrain(Terrain, Stepper), DiceRoller ?? new RandomDiceRoller());
+            // A step running on the stepper's worker raises these off the main thread: hand them back.
+            Encounter.TurnStarted += active => Stepper.OnMainThread(() => OnTurnStarted(active));
+            Encounter.Ended += state => Stepper.OnMainThread(() => OnEnded(state));
+            Crpg.Game.Combat.HeroPointDice.Attach(Encounter, new PromptedHeroPointChoices(Stepper));
             var clock = GameSession.Party?.Clock;
             if (clock != null)
             {
                 // Each round is 6 seconds on the party clock, so elixirs drunk in the fight run out on time.
                 Encounter.Now = () => clock.Seconds;
-                Encounter.RoundStarted += _ => clock.AdvanceSeconds(Rules.Actions.TurnState.SecondsPerRound);
+                Encounter.RoundStarted += _ => Stepper.OnMainThreadNow(() =>
+                {
+                    clock.AdvanceSeconds(Rules.Actions.TurnState.SecondsPerRound);
+                    return true;
+                });
             }
             PendingAction = null;
             CombatStarted?.Invoke();
@@ -266,6 +332,8 @@ namespace Crpg.Unity.Combat
         /// <summary>Puts the whole test scene back the way it started: positions, HP, conditions.</summary>
         public void Restart()
         {
+            _stepper?.Abandon();
+            _afterStep = null;
             StopAllCoroutines();
             _movesInFlight = 0;
             Encounter = null;
@@ -323,8 +391,7 @@ namespace Crpg.Unity.Combat
             if (IsPlayerTurn)
             {
                 PendingAction = null;
-                Encounter.EndTurn();
-                FlushFloatingText();
+                RunStep(Encounter.EndTurn, FlushFloatingText);
             }
         }
 
@@ -338,10 +405,22 @@ namespace Crpg.Unity.Combat
             }
 
             var actor = ActiveCombatant;
-            var outcome = Encounter.Perform(action, target, out whyNot);
+            ActionOutcome outcome = null;
+            string why = null;
+            var encounter = Encounter;
+            var finished = RunStep(() => outcome = encounter.Perform(action, target, out why), () => AfterPerform(actor, target, outcome));
+            whyNot = why;
+
+            // Paused on a hero point question: the action is under way (its actions are spent).
+            return !finished || outcome != null;
+        }
+
+        /// <summary>Walks whoever the action moved, keeps the target in view, shows the floating text.</summary>
+        private void AfterPerform(Combatant actor, ActionTarget target, ActionOutcome outcome)
+        {
             if (outcome == null)
             {
-                return false;
+                return;
             }
 
             if (outcome.MovedTo.HasValue)
@@ -360,7 +439,6 @@ namespace Crpg.Unity.Combat
 
             FlushFloatingText();
             RefreshVisuals();
-            return true;
         }
 
         /// <summary>The Strike a plain click on an enemy uses: melee if it's in reach, otherwise a ranged weapon.</summary>
@@ -668,9 +746,11 @@ namespace Crpg.Unity.Combat
             var decision = _aiStepsThisTurn++ > 8 ? AiDecision.EndTurn("step limit") : Brain.Decide(Encounter, enemy);
             if (decision.EndsTurn || !TryPerform(decision.Action, decision.Target, out _))
             {
-                Encounter.EndTurn();
-                FlushFloatingText();
-                RefreshVisuals();
+                RunStep(Encounter.EndTurn, () =>
+                {
+                    FlushFloatingText();
+                    RefreshVisuals();
+                });
             }
         }
 
@@ -698,6 +778,7 @@ namespace Crpg.Unity.Combat
 
         private void OnEnded(EncounterState state)
         {
+            Crpg.Game.Combat.HeroPointDice.Detach(Encounter);
             foreach (var view in combatants.Where(v => v.Side == CombatSide.Party && v.Combatant != null))
             {
                 MemberOf(view)?.LeaveFight(view.Combatant, GameSession.Party?.Clock);
