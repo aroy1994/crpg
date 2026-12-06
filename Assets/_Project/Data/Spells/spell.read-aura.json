@@ -32,6 +32,9 @@
       "description": "There is no limit to the number of objects you can target."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (1 minute); detection"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

@@ -33,6 +33,9 @@
       "description": "As at 3rd rank, and you also locate where the top-ranked magic comes from. The position is imprecise, like a vague sense: you narrow it to a cube 5 feet on a side, or to the whole object if that is bigger."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "detection"
+  "engineNotes": "Works in exploration as the Detect Magic activity: the member senses magical hidden things nearby (traps, caches). Reading the school of an aura isn't built.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

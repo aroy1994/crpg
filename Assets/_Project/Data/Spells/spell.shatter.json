@@ -26,6 +26,9 @@
       "description": "Damage rises by 1d10, and the Hardness that is ignored rises by 2."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "targets only unattended objects (damage to objects, hardness)"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

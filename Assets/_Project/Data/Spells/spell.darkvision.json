@@ -30,6 +30,9 @@
       "description": "The spell has touch range and targets 1 willing creature, and the duration lasts until your next daily preparations."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "grants a sense (darkvision), no condition/bonus equivalent"
+  "engineNotes": "Narrative for now: exploration vision comes from ancestry; a timed darkvision from a spell isn't tracked.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

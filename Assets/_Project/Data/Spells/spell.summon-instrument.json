@@ -25,6 +25,9 @@
       "description": "The instrument is a virtuoso handheld instrument."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "creates an object"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

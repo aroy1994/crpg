@@ -29,6 +29,9 @@
       "description": "The range becomes 30 feet, the duration becomes 1 hour, and as many as 10 creatures can be affected."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "movement over liquid utility"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

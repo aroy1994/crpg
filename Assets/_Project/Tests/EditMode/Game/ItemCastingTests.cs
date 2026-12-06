@@ -127,7 +127,7 @@ namespace Crpg.Tests.EditMode.Game
             var plain = new SpellCastOption(SpellSourceKind.Cantrip, arc, 1);
             Assert.AreEqual(60, SpellNumbers.For(plain.WithSpellshape(SpellshapeIds.Reach), 2).RangeFeet);
 
-            var touch = Registry.OfType<SpellData>().First(s => s.Effect != null && string.Equals(s.Range, "touch", StringComparison.OrdinalIgnoreCase) && !s.Effect.ByActions.Any());
+            var touch = Registry.OfType<SpellData>().First(s => s.Effect != null && !s.Effect.Narrative && s.CastActions.Count > 0 && string.Equals(s.Range, "touch", StringComparison.OrdinalIgnoreCase) && !s.Effect.ByActions.Any());
             var reached = SpellNumbers.For(new SpellCastOption(SpellSourceKind.Cantrip, touch, 1).WithSpellshape(SpellshapeIds.Reach), touch.CastActions.Max());
             Assert.AreEqual(30, SpellResolver.RangeFeet(touch, reached));
         }

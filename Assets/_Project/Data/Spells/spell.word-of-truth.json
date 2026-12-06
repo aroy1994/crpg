@@ -18,6 +18,9 @@
   "duration": "sustained up to 1 minute",
   "durationSeconds": 60,
   "sustained": true,
-  "needsEngineSupport": true,
-  "engineNotes": "statement of belief and Diplomacy bonus, a social effect outside combat"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

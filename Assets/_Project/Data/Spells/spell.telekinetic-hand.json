@@ -35,6 +35,9 @@
       "description": "The range becomes 60 feet, and the target can be an unattended object of up to 2 Bulk."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "moves objects"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

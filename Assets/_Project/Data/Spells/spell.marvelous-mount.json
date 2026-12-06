@@ -41,6 +41,9 @@
       "description": "The mount has a Speed of 80 feet and a fly Speed of 80 feet."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (10 minutes), summoned mount"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

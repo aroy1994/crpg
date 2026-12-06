@@ -28,6 +28,9 @@
       "description": "The bright illumination reaches 60 feet, with dim illumination for 60 feet beyond that."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "light"
+  "engineNotes": "Works in exploration: a party member who knows the cantrip always counts as carrying a light orb (20 ft bright, 20 ft more dim), as if holding a torch. Moving the orb and attaching it to others aren't built.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

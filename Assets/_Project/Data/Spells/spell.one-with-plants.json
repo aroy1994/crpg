@@ -20,6 +20,9 @@
   ],
   "duration": "10 minutes or 8 hours",
   "durationSeconds": 600,
-  "needsEngineSupport": true,
-  "engineNotes": "polymorph/merge with plants"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

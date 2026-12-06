@@ -30,6 +30,9 @@
       "description": "Everything from the 3rd-rank effect applies, and the largest Bulk you can send is 1. You can also cast the spell using 3 actions instead of 1, which increases the range to 1 mile and means line of sight is not required, but you need to know the target extremely well."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "teleports an object"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

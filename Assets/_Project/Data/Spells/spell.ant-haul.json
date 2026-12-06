@@ -21,6 +21,9 @@
   "targets": "1 creature",
   "duration": "8 hours",
   "durationSeconds": 28800,
-  "needsEngineSupport": true,
-  "engineNotes": "changes carrying capacity (Bulk), no combat effect."
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

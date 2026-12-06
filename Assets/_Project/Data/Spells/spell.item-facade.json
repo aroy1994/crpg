@@ -33,6 +33,9 @@
       "description": "The duration has no limit."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "illusion on object"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

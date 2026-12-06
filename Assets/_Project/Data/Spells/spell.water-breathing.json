@@ -33,6 +33,9 @@
       "description": "The duration lasts until your next daily preparations."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time of 1 minute; breathing utility"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

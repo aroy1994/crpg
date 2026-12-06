@@ -28,6 +28,9 @@
       "description": "The range grows to 30 feet and the spell can affect as many as 10 creatures."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "detection of a creature's state and location"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

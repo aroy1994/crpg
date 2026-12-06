@@ -28,5 +28,5 @@
     }
   ],
   "needsEngineSupport": true,
-  "engineNotes": "creates a tree object that intercepts damage"
+  "engineNotes": "Creates a tree that takes hits for adjacent allies; terrain objects with HP aren't modelled."
 }

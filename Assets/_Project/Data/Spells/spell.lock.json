@@ -27,6 +27,9 @@
       "description": "The duration has no limit, but you must also spend 6 gp worth of precious metals."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "locks"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

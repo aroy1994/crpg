@@ -28,6 +28,9 @@
       "description": "Add one more cubic foot to the area, connected to the rest of it."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "transforms food and drink (creates/changes objects)"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

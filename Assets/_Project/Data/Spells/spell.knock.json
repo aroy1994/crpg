@@ -21,6 +21,9 @@
   "targets": "1 door, lock, or container",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "opening locks and counteracting"
+  "engineNotes": "Narrative for now: the lock screen has no way to cast a spell yet (it would give +4 status to Pick a Lock and Force Open). Question for the owner.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

@@ -24,6 +24,9 @@
   },
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "suppresses sound and eavesdropping in an area, no combat effect"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

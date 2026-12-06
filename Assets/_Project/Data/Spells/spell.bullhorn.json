@@ -31,6 +31,9 @@
       "description": "Listeners up to 1 mile away hear you clearly."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "amplified voice and +1 status bonus to Coerce/Performance checks outside combat."
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

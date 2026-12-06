@@ -20,6 +20,9 @@
   ],
   "range": "0 feet",
   "rangeFeet": 0,
-  "needsEngineSupport": true,
-  "engineNotes": "creates water (object creation)"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

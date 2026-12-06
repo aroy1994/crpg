@@ -31,6 +31,9 @@
       "description": "The spell works on a non-magical object up to 2 Bulk, or a magical object up to 1 Bulk."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (10 minutes), repairs objects"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

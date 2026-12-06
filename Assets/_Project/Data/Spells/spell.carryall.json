@@ -25,6 +25,9 @@
       "description": "The disc can carry 10 Bulk, creatures can ride on it, and it can hover in midair rather than only near the ground."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "creates a force platform object that follows and carries cargo."
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

@@ -21,6 +21,9 @@
   "range": "touch",
   "rangeFeet": 0,
   "targets": "an unworked piece of wood up to 20 cubic feet in volume",
-  "needsEngineSupport": true,
-  "engineNotes": "reshapes objects, no combat effect"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

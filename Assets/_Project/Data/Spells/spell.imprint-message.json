@@ -18,6 +18,9 @@
   "range": "touch",
   "rangeFeet": 0,
   "targets": "1 object",
-  "needsEngineSupport": true,
-  "engineNotes": "object imprint, no combat effect"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

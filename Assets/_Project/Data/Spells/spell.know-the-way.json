@@ -28,6 +28,9 @@
       "description": "The place you pick can be any place you have been, no matter how long ago."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "detection"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

@@ -40,6 +40,9 @@
       "description": "You can learn about an event from any point in the object's entire history."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "information gathering from an object"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

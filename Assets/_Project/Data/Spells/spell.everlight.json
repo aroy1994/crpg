@@ -23,6 +23,9 @@
   "rangeFeet": 0,
   "targets": "a gemstone worth 6 gp or more",
   "duration": "unlimited",
-  "needsEngineSupport": true,
-  "engineNotes": "light effect on a gemstone"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

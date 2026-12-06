@@ -37,6 +37,9 @@
       "description": "As the 4th-rank version, but the disguises can imitate specific individuals. You must have seen each individual to copy their appearance and heard them to copy their voice."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "disguise illusion"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

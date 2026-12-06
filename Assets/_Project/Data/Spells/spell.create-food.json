@@ -33,6 +33,9 @@
       "description": "The food feeds 200 Medium creatures."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (1 hour) and creates objects"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

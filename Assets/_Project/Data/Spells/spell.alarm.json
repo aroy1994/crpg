@@ -32,6 +32,9 @@
       "description": "You can also name which kinds of creatures set off the ward (for example, only undead, or anyone who isn't wearing the Church's badge), and other creatures pass without triggering it."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (10 minutes); ward/detection effect."
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

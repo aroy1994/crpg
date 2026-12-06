@@ -36,6 +36,9 @@
       "description": "Same as the 2nd-rank version, except that the duration has no limit."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "illusion object"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

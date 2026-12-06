@@ -31,6 +31,9 @@
       "description": "The target is shielded from every kind of temperature hazard: severe and extreme, hot and cold."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "cast time 10 minutes, and environmental hazard protection"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

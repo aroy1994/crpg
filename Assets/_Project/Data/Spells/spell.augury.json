@@ -17,6 +17,9 @@
   "castActions": [],
   "castTime": "10 minutes",
   "castMinutes": 10,
-  "needsEngineSupport": true,
-  "engineNotes": "cast time (10 minutes); prediction."
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }

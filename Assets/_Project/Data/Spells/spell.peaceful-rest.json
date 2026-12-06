@@ -28,6 +28,9 @@
       "description": "The effect never expires, but casting takes three actions instead of two and costs embalming fluid worth 6 gp."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "preserves a corpse, outside combat effects"
+  "engineNotes": "Out of combat, no system for it yet: casting it is narrative only.",
+  "effect": {
+    "target": "self",
+    "narrative": true
+  }
 }
