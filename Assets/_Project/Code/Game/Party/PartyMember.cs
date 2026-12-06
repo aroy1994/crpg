@@ -36,6 +36,35 @@ namespace Crpg.Game.Party
             Character.UpdateEncumbrance(Inventory.TotalBulk);
         }
 
+        /// <summary>Source name of the loyalty modifier in breakdowns.</summary>
+        public const string LoyaltySource = "Loyalty";
+
+        private int _loyaltyBonus;
+
+        /// <summary>
+        /// Status bonus to initiative and Will saves from a Loyal companion's approval (S-7), kept through rebuilds. The
+        /// party sets it from player standing.
+        /// </summary>
+        public int LoyaltyBonus
+        {
+            get => _loyaltyBonus;
+            set
+            {
+                _loyaltyBonus = value;
+                ApplyLoyalty();
+            }
+        }
+
+        private void ApplyLoyalty()
+        {
+            Character.ConstantModifiers.RemoveAll(m => m.Source == LoyaltySource);
+            if (_loyaltyBonus > 0)
+            {
+                Character.ConstantModifiers.Add(new Crpg.Rules.Modifiers.Modifier(LoyaltySource, _loyaltyBonus, Crpg.Rules.Modifiers.ModifierType.Status,
+                    new[] { Crpg.Rules.Statistics.StatTags.Initiative, Crpg.Rules.Statistics.StatTags.Will }));
+            }
+        }
+
         /// <summary>Elixirs working on this member.</summary>
         public TimedBuffs Buffs { get; }
 
@@ -253,6 +282,7 @@ namespace Crpg.Game.Party
 
             Character.GainTemporaryHitPoints(old.TemporaryHitPoints);
             Buffs?.Attach(Character);
+            ApplyLoyalty();
             Character.SetHitPoints(Character.MaxHitPoints - damage);
             Character.UpdateEncumbrance(Inventory.TotalBulk);
             Changed?.Invoke(this);

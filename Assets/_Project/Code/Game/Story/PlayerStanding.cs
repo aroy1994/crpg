@@ -295,6 +295,7 @@ namespace Crpg.Game.Story
             }
             else if (_warned.Add(id))
             {
+                _log.Add(new StandingLogEntry(id, 0, "warning: approval fell to the warning threshold", _clock()));
                 CompanionWarning?.Invoke(id);
             }
 
@@ -304,6 +305,7 @@ namespace Crpg.Game.Story
             }
             else if (_confronted.Add(id))
             {
+                _log.Add(new StandingLogEntry(id, 0, "confrontation: approval fell to the confrontation threshold", _clock()));
                 CompanionConfrontation?.Invoke(id);
             }
         }

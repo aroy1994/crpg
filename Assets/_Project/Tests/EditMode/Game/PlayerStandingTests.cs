@@ -272,3 +272,66 @@ namespace Crpg.Tests.EditMode.Game
         }
     }
 }
+
+namespace Crpg.Tests.EditMode.Game
+{
+    using Crpg.Data;
+    using Crpg.Game.Party;
+    using Crpg.Rules.Statistics;
+
+    /// <summary>Standing working through the party: loyalty bonus and drift from party membership.</summary>
+    public class PartyStandingTests
+    {
+        private static ContentRegistry Registry => TestContent.Loaded.Registry;
+
+        private static PartyState NewParty()
+        {
+            var party = new PartyState(Registry);
+            party.Add(Registry.Get<BuildData>("build.hero").Clone());
+            party.Add(Registry.Get<BuildData>("build.wren-ashby").Clone());
+            party.Add(Registry.Get<BuildData>("build.tobs").Clone());
+            return party;
+        }
+
+        [Test]
+        public void LoyalCompanion_GetsAStatusBonusToInitiativeAndWill()
+        {
+            var party = NewParty();
+            var wren = party.Members.First(m => m.Build.CompanionId == "companion.wren-ashby");
+            var initiative = wren.Character.Initiative().Modifier;
+            var will = wren.Character.GetStatistic(StandardStatistics.Will).Modifier;
+            var reflex = wren.Character.GetStatistic(StandardStatistics.Reflex).Modifier;
+
+            party.Standing.Set("companion.wren-ashby", 29, "test");
+            Assert.AreEqual(initiative, wren.Character.Initiative().Modifier, "Friendly isn't enough");
+
+            party.Standing.Set("companion.wren-ashby", 30, "test");
+            Assert.AreEqual(initiative + 1, wren.Character.Initiative().Modifier);
+            Assert.AreEqual(will + 1, wren.Character.GetStatistic(StandardStatistics.Will).Modifier);
+            Assert.AreEqual(reflex, wren.Character.GetStatistic(StandardStatistics.Reflex).Modifier);
+            var loyalty = wren.Character.GetStatistic(StandardStatistics.Will).Breakdown.Applied.Single(m => m.Source == PartyMember.LoyaltySource);
+            Assert.AreEqual(Crpg.Rules.Modifiers.ModifierType.Status, loyalty.Type);
+
+            var tobs = party.Members.First(m => m.Build.CompanionId == "companion.tobias-underhill");
+            Assert.AreEqual(0, tobs.LoyaltyBonus, "only the loyal companion");
+            Assert.AreEqual(0, party.MainCharacter.LoyaltyBonus);
+
+            wren.Replace(wren.Build);
+            Assert.AreEqual(will + 1, wren.Character.GetStatistic(StandardStatistics.Will).Modifier, "kept through a rebuild");
+
+            party.Standing.Set("companion.wren-ashby", 10, "test");
+            Assert.AreEqual(will, wren.Character.GetStatistic(StandardStatistics.Will).Modifier);
+        }
+
+        [Test]
+        public void Drift_ReachesCompanionsInTheParty()
+        {
+            var party = NewParty();
+            party.Standing.Set(Crpg.Game.Story.StandingIds.LawChaos, -40, "test");
+
+            Assert.AreEqual(-5, party.Standing.Get("companion.wren-ashby"));
+            Assert.AreEqual(5, party.Standing.Get("companion.tobias-underhill"));
+            Assert.AreEqual(0, party.Standing.Get("companion.aurelian-vance"), "Vance isn't in this party");
+        }
+    }
+}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
 using Crpg.Game.Inventory;
+using Crpg.Game.Story;
 
 namespace Crpg.Game.Party
 {
@@ -18,7 +19,19 @@ namespace Crpg.Game.Party
             Registry = registry ?? throw new ArgumentNullException(nameof(registry));
             Purse = new Purse(startingCopper);
             Clock.Advanced += ExpireBuffs;
+            Standing = new PlayerStanding(registry, () => Clock.Seconds);
+            Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
+            Standing.Changed += change =>
+            {
+                if (change.Kind == StandingKind.Companion)
+                {
+                    UpdateLoyalty();
+                }
+            };
         }
+
+        /// <summary>Morality, the Mark, reputation and companion approval (task 4-6).</summary>
+        public PlayerStanding Standing { get; }
 
         public ContentRegistry Registry { get; }
 
@@ -54,8 +67,18 @@ namespace Crpg.Game.Party
 
             var member = new PartyMember(build, Registry);
             _members.Add(member);
+            UpdateLoyalty();
             Changed?.Invoke();
             return member;
+        }
+
+        /// <summary>S-7: a Loyal companion in the party gets the loyalty bonus; anyone else loses it.</summary>
+        private void UpdateLoyalty()
+        {
+            foreach (var member in _members)
+            {
+                member.LoyaltyBonus = member.IsCompanion && Standing.IsLoyal(member.Build.CompanionId) ? Standing.Settings.Companion.LoyaltyBonus : 0;
+            }
         }
 
         /// <summary>Gives each member the same XP (PF2e party XP: everyone earns the full amount).</summary>
