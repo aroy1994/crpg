@@ -17,6 +17,19 @@ namespace Crpg.Rules.Damage
 
         public IReadOnlyDictionary<string, int> Resistances => _resistances;
 
+        /// <summary>Resistances and weaknesses that come and go (spells): each tagged with what gave it, so it can be taken away.</summary>
+        private readonly List<(object Source, string Type, int Value, bool Weak)> _temporary = new List<(object, string, int, bool)>();
+
+        public void AddTemporary(object source, string type, int value, bool weakness)
+        {
+            _temporary.Add((source, type, value, weakness));
+        }
+
+        public void RemoveTemporary(object source)
+        {
+            _temporary.RemoveAll(t => ReferenceEquals(t.Source, source));
+        }
+
         /// <summary>Damage types a resistance to all damage doesn't cover (an incorporeal creature's force, spirit, vitality).</summary>
         public ISet<string> ResistanceExceptions { get; } = new HashSet<string>();
 
@@ -69,7 +82,10 @@ namespace Crpg.Rules.Damage
         public bool IsImmuneToCriticalHits => _immunities.Contains(DamageTypes.CriticalHits);
 
         /// <summary>Highest weakness covering this type (only one weakness applies), or 0.</summary>
-        public int WeaknessTo(string damageType) => Highest(_weaknesses, damageType);
+        public int WeaknessTo(string damageType)
+        {
+            return Math.Max(Highest(_weaknesses, damageType), _temporary.Where(t => t.Weak && DamageTypes.Covers(t.Type, damageType)).Select(t => t.Value).DefaultIfEmpty(0).Max());
+        }
 
         /// <summary>Highest resistance covering this type (only one resistance applies), or 0.</summary>
         public int ResistanceTo(string damageType) => ResistanceTo(damageType, nonMagical: false);
@@ -80,6 +96,7 @@ namespace Crpg.Rules.Damage
             var value = _resistances
                 .Where(kv => DamageTypes.Covers(kv.Key, damageType) && !(kv.Key == DamageTypes.All && ResistanceExceptions.Contains(damageType)))
                 .Select(kv => kv.Value).DefaultIfEmpty(0).Max();
+            value = Math.Max(value, _temporary.Where(t => !t.Weak && DamageTypes.Covers(t.Type, damageType)).Select(t => t.Value).DefaultIfEmpty(0).Max());
             return nonMagical && DoubleResistanceAgainstNonMagical ? value * 2 : value;
         }
 

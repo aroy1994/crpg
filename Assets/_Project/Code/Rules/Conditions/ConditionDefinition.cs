@@ -100,7 +100,8 @@ namespace Crpg.Rules.Conditions
             int speedPenalty = 0,
             int targetingFlatCheckDc = 0,
             int manipulateFlatCheckDc = 0,
-            bool blocksAttackAndManipulate = false)
+            bool blocksAttackAndManipulate = false,
+            int targetedFlatCheckDc = 0)
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Name = name ?? throw new ArgumentNullException(nameof(name));
@@ -115,7 +116,14 @@ namespace Crpg.Rules.Conditions
             TargetingFlatCheckDc = targetingFlatCheckDc;
             ManipulateFlatCheckDc = manipulateFlatCheckDc;
             BlocksAttackAndManipulate = blocksAttackAndManipulate;
+            TargetedFlatCheckDc = targetedFlatCheckDc;
         }
+
+        /// <summary>
+        /// DC of the flat check others need to target this creature, or 0: concealed (5), invisible (11, and it counts as
+        /// hidden to everyone, so they're off-guard to it).
+        /// </summary>
+        public int TargetedFlatCheckDc { get; }
 
         /// <summary>Permanent content ID, e.g. "condition.frightened".</summary>
         public string Id { get; }

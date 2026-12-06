@@ -1,0 +1,9 @@
+{
+  "id": "condition.concealed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "concealed",
+  "description": "Mist, a blur or murk hides your exact outline. Anyone trying to target you must first pass a DC 5 flat check.",
+  "hasValue": false,
+  "targetedFlatCheckDc": 5
+}

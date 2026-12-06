@@ -1,0 +1,9 @@
+{
+  "id": "condition.deafened",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "deafened",
+  "description": "You can't hear. You take a -2 status penalty to Perception checks and initiative, and you can't be affected by things you'd need to hear.",
+  "hasValue": false,
+  "modifiers": [ { "type": "status", "fixed": -2, "targets": [ "perception", "initiative" ] } ]
+}

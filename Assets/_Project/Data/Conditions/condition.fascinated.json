@@ -1,0 +1,9 @@
+{
+  "id": "condition.fascinated",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "fascinated",
+  "description": "Something holds your attention. You take a -2 status penalty to Perception and skill checks. It ends if anyone acts with hostility toward you or your allies.",
+  "hasValue": false,
+  "modifiers": [ { "type": "status", "fixed": -2, "targets": [ "perception", "skill" ] } ]
+}

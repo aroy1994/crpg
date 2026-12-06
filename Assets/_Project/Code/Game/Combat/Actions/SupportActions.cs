@@ -129,7 +129,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var dc = DcFor(patient);
-            var check = actor.Creature.GetStatistic(MedicineSkill).Roll(encounter.Roller, dc);
+            var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(MedicineSkill), dc, CombatEffects.SkillRoll);
             string result;
             if (check.Degree.IsSuccess())
             {

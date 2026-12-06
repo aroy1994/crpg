@@ -1,0 +1,9 @@
+{
+  "id": "condition.invisible",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "invisible",
+  "description": "No one can see you. You count as hidden to everyone: targeting you takes a DC 11 flat check, and creatures you attack are off-guard to you.",
+  "hasValue": false,
+  "targetedFlatCheckDc": 11
+}

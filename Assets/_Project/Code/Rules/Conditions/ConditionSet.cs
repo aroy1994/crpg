@@ -218,6 +218,9 @@ namespace Crpg.Rules.Conditions
         public int TargetingFlatCheckDc => EffectiveDefinitions().Select(d => d.TargetingFlatCheckDc).DefaultIfEmpty(0).Max();
 
         /// <summary>The flat check a manipulate action needs (grabbed: DC 5), or 0.</summary>
+        /// <summary>The flat check others need to target this creature (concealed, invisible), or 0.</summary>
+        public int TargetedFlatCheckDc => EffectiveDefinitions().Select(d => d.TargetedFlatCheckDc).DefaultIfEmpty(0).Max();
+
         public int ManipulateFlatCheckDc => EffectiveDefinitions().Select(d => d.ManipulateFlatCheckDc).DefaultIfEmpty(0).Max();
 
         /// <summary>Restrained: the only attack or manipulate action allowed is the one to get free.</summary>

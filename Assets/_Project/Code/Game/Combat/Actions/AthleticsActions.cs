@@ -82,7 +82,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var dc = foe.Creature.GetStatistic(Defense);
-            var check = actor.Creature.GetStatistic(AthleticsSkill, extra).Roll(encounter.Roller, dc.Dc);
+            var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(AthleticsSkill, extra), dc.Dc, CombatEffects.SkillRoll);
             actor.Creature.Turn.RecordAttack();
             var details = new List<string> { "Athletics: " + CombatLog.DescribeCheck(check, DefenseLabel) };
             var result = Resolve(encounter, actor, foe, check.Degree, details);
@@ -344,7 +344,7 @@ namespace Crpg.Game.Combat.Actions
             var penalty = actor.Creature.Turn.NextAttackPenalty(agile: false);
             var extra = penalty != null ? new[] { penalty } : Array.Empty<Modifier>();
             var best = Options(actor, extra).OrderByDescending(o => o.Value.Modifier).First();
-            var check = best.Value.Roll(encounter.Roller, dc);
+            var check = CombatEffects.Roll(encounter, actor, best.Value, dc, CombatEffects.SkillRoll);
             actor.Creature.Turn.RecordAttack();
             string result;
             if (check.Degree.IsSuccess())

@@ -31,6 +31,9 @@ namespace Crpg.Data
         /// <summary>Flat check DC to target another creature (dazzled 5, blinded 11).</summary>
         public int TargetingFlatCheckDc { get; set; }
 
+        /// <summary>Flat check DC for others to target this creature (concealed 5, invisible 11).</summary>
+        public int TargetedFlatCheckDc { get; set; }
+
         /// <summary>Flat check DC for manipulate actions (grabbed 5).</summary>
         public int ManipulateFlatCheckDc { get; set; }
 
@@ -52,7 +55,8 @@ namespace Crpg.Data
                 SpeedPenalty,
                 TargetingFlatCheckDc,
                 ManipulateFlatCheckDc,
-                BlocksAttackAndManipulate);
+                BlocksAttackAndManipulate,
+                TargetedFlatCheckDc);
         }
 
         public override IEnumerable<string> CheckFields()

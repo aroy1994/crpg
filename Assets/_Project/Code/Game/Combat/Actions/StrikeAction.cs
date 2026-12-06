@@ -207,6 +207,7 @@ namespace Crpg.Game.Combat.Actions
 
             attackModifiers.AddRange(ExtraAttackModifiers(actor, target));
             attackModifiers.AddRange(CombatEffects.AttackModifiers(actor, target));
+            attackModifiers.AddRange(CombatEffects.WeaponAttackModifiers(actor, Weapon));
             var volley = VolleyFeet(Weapon);
             if (volley > 0 && actor.Stance != PointBlankStanceFeatId && CombatGeometry.Distance(actor, target) <= volley + CombatGeometry.ToleranceFeet)
             {
@@ -241,7 +242,7 @@ namespace Crpg.Game.Combat.Actions
             acModifiers.AddRange(extraArmorClass ?? Enumerable.Empty<Modifier>());
             acModifiers.AddRange(ExtraArmorClassModifiers(actor, target));
             acModifiers.AddRange(CombatEffects.ArmorClassModifiers(target, actor, !Weapon.IsRanged));
-            if (encounter.Detection.IsUnseenBy(actor, target))
+            if (encounter.IsUnseenBy(actor, target))
             {
                 // A creature you're hidden from or undetected by is off-guard to you.
                 acModifiers.Add(new Modifier(UnseenSource, -2, ModifierType.Circumstance));
@@ -294,7 +295,7 @@ namespace Crpg.Game.Combat.Actions
 
             var targeted = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Targeted, actor, foe));
             var preview = Preview(encounter, actor, foe, targeted.ArmorClassModifiers);
-            var check = preview.Attack.Roll(encounter.Roller, preview.ArmorClass.Dc);
+            var check = CombatEffects.Roll(encounter, actor, preview.Attack, preview.ArmorClass.Dc, CombatEffects.AttackRoll);
             if (!Weapon.IsRanged && check.Degree.IsSuccess())
             {
                 // Reactive Shield: the shield's bonus may still turn the hit aside.
@@ -329,13 +330,16 @@ namespace Crpg.Game.Combat.Actions
                 var critical = check.Degree == DegreeOfSuccess.CriticalSuccess;
                 var offGuard = preview.OffGuard || foe.Creature.Conditions.IsAffectedBy(ConditionCatalog.OffGuard);
                 var parts = new List<DamagePart>();
-                var extraDice = ExtraWeaponDice(actor);
+                // Runic Weapon / Runic Body: striking means at least two weapon damage dice.
+                var striking = CombatEffects.Striking(actor, Weapon) != null ? Math.Max(0, 2 - Weapon.Profile.DamageDice.Count) : 0;
+                var extraDice = ExtraWeaponDice(actor) + striking;
                 if (extraDice > 0)
                 {
                     parts.Add(new DamagePart(new DiceExpression(extraDice, Weapon.WeaponDieSides), Weapon.Profile.DamageType));
                 }
 
                 parts.AddRange(StrikeRiders.ExtraParts(Weapon));
+                parts.AddRange(actor.Effects.Where(e => e.Kind == CombatEffectKind.StrikeDamage && e.Dice != null).Select(e => new DamagePart(e.Dice, e.DamageType)));
 
                 // Precision Edge: extra precision damage the first time each round it hits its hunted prey.
                 var hunter = actor.Abilities;

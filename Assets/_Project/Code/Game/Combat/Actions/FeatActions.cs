@@ -53,7 +53,7 @@ namespace Crpg.Game.Combat.Actions
         {
             var foe = target.Creature;
             var dc = foe.Creature.GetStatistic(StandardStatistics.Perception, CombatEffects.StatisticModifiers(foe, StandardStatistics.Perception)).Dc;
-            var check = actor.Creature.GetStatistic(DeceptionSkill).Roll(encounter.Roller, dc);
+            var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(DeceptionSkill), dc, CombatEffects.SkillRoll);
             string effect;
             switch (check.Degree)
             {

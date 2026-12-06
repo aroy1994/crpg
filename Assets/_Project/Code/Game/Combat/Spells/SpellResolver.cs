@@ -248,7 +248,7 @@ namespace Crpg.Game.Combat.Spells
             else if (SaveFor(defense) is string save)
             {
                 var dc = context.Option.Dc ?? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
-                var check = target.Creature.GetStatistic(save, CombatEffects.StatisticModifiers(target, save)).Roll(context.Encounter.Roller, dc);
+                var check = CombatEffects.Roll(context.Encounter, target, target.Creature.GetStatistic(save, CombatEffects.StatisticModifiers(target, save)), dc, CombatEffects.SaveRoll);
                 degree = context.Option.ForcedDegree ?? check.Degree;
                 if (spell.Traits.Contains(IncapacitationTrait))
                 {
@@ -367,7 +367,8 @@ namespace Crpg.Game.Combat.Spells
                 }
 
                 line.Add(ApplyOutcome(context, target, outcome));
-                floating.Add(outcome.Condition != null ? ConditionName(outcome.Condition, ValueFor(outcome, numbers)) : $"−{outcome.SpeedPenalty} ft Speed");
+                floating.Add(outcome.Condition != null ? ConditionName(outcome.Condition, ValueFor(outcome, numbers))
+                    : outcome.SpeedPenalty != 0 ? $"−{outcome.SpeedPenalty} ft Speed" : spell.Name);
             }
 
             foreach (var bonus in effect.Bonuses.Where(b => b.On.Count == 0 || (degreeName != null && b.On.Contains(degreeName))))
@@ -414,7 +415,7 @@ namespace Crpg.Game.Combat.Spells
             var melee = CombatGeometry.Distance(caster, target) <= TouchReachFeet + CombatGeometry.ToleranceFeet;
             ac.AddRange(CombatEffects.ArmorClassModifiers(target, caster, melee));
             var attack = caster.Creature.GetStatistic(StandardStatistics.SpellAttack, modifiers);
-            var result = attack.Roll(context.Encounter.Roller, target.Creature.ArmorClass(ac).Dc);
+            var result = CombatEffects.Roll(context.Encounter, caster, attack, target.Creature.ArmorClass(ac).Dc, CombatEffects.AttackRoll);
             CombatEffects.UseUpAfterAttack(caster, target, melee);
             return result;
         }
@@ -479,6 +480,11 @@ namespace Crpg.Game.Combat.Spells
         private static string ApplyOutcome(CastContext context, Combatant target, SpellOutcomeData outcome)
         {
             var value = ValueFor(outcome, context.Numbers);
+            if (outcome.Effect != null || outcome.LoseActions > 0)
+            {
+                return ApplySpecial(context, target, outcome, value);
+            }
+
             if (outcome.Lasting && outcome.Condition != null)
             {
                 if (target.Creature.Conditions.ValueOf(outcome.Condition) < Math.Max(1, value))
@@ -492,8 +498,80 @@ namespace Crpg.Game.Combat.Spells
             var effect = outcome.Condition != null
                 ? new CombatEffect(context.Spell.Name, CombatEffectKind.Condition, context.Caster, value) { ConditionId = outcome.Condition }
                 : new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedPenalty, context.Caster, outcome.SpeedPenalty);
+            effect.EndsOnHostileAction = outcome.EndsOnHostileAction;
             Time(context, target, effect, outcome.Rounds, outcome.UntilCasterNextTurn);
             return outcome.Condition != null ? ConditionName(outcome.Condition, value) : $"−{outcome.SpeedPenalty} ft Speed";
+        }
+
+        /// <summary>The effects that aren't conditions: fortune, wards, resistances, extra Strike damage, lost actions.</summary>
+        private static string ApplySpecial(CastContext context, Combatant target, SpellOutcomeData outcome, int value)
+        {
+            var name = context.Spell.Name;
+            if (outcome.Effect == null)
+            {
+                var lose = new CombatEffect(name, CombatEffectKind.LoseActions, context.Caster, outcome.LoseActions);
+                Time(context, target, lose, 2, false);
+                return $"loses {outcome.LoseActions} action(s) next turn";
+            }
+
+            var kind = SpecialKinds[outcome.Effect];
+            var type = outcome.DamageType == SpellOutcomeData.ChooseEnergy ? EnergyFoesDeal(context.Encounter, target) : outcome.DamageType;
+            var effect = new CombatEffect(name, kind, context.Caster, value)
+            {
+                RollKinds = outcome.Rolls.ToArray(),
+                NextRollOnly = outcome.NextRollOnly,
+                IgnoresConcealment = outcome.IgnoresConcealment,
+                DamageType = type,
+                Dice = outcome.Dice != null ? DiceExpression.Parse(outcome.Dice) : null,
+                UnarmedOnly = outcome.UnarmedOnly,
+                EndsOnHostileAction = outcome.EndsOnHostileAction,
+                Dc = context.Option.Dc ?? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc,
+            };
+
+            // A new casting of the same spell replaces the old one on this target.
+            foreach (var old in target.Effects.Where(e => e.SpellId == context.Spell.Id && e.Kind == kind).ToList())
+            {
+                CombatEffects.Remove(target, old);
+            }
+
+            Time(context, target, effect, outcome.Rounds, outcome.UntilCasterNextTurn);
+            switch (kind)
+            {
+                case CombatEffectKind.Resistance: return $"resistance {value} to {type}";
+                case CombatEffectKind.Weakness: return $"weakness {value} to {type}";
+                case CombatEffectKind.StrikeDamage: return $"Strikes deal +{outcome.Dice} {type}";
+                case CombatEffectKind.Striking: return outcome.UnarmedOnly ? $"+{value} striking unarmed attacks" : $"+{value} striking weapons";
+                case CombatEffectKind.Fortune: return $"rolls twice on {string.Join("/", outcome.Rolls)}";
+                case CombatEffectKind.Misfortune: return $"must roll twice (worse) on {string.Join("/", outcome.Rolls)}";
+                case CombatEffectKind.Sanctuary: return "warded by sanctuary";
+                default: return "sees the invisible";
+            }
+        }
+
+        private static readonly Dictionary<string, CombatEffectKind> SpecialKinds = new Dictionary<string, CombatEffectKind>
+        {
+            [SpellOutcomeData.SeeInvisible] = CombatEffectKind.SeeInvisible,
+            [SpellOutcomeData.Fortune] = CombatEffectKind.Fortune,
+            [SpellOutcomeData.Misfortune] = CombatEffectKind.Misfortune,
+            [SpellOutcomeData.Sanctuary] = CombatEffectKind.Sanctuary,
+            [SpellOutcomeData.Resistance] = CombatEffectKind.Resistance,
+            [SpellOutcomeData.Weakness] = CombatEffectKind.Weakness,
+            [SpellOutcomeData.StrikeDamage] = CombatEffectKind.StrikeDamage,
+            [SpellOutcomeData.Striking] = CombatEffectKind.Striking,
+        };
+
+        public static readonly string[] EnergyTypes = { "fire", "cold", "electricity", "acid", "sonic" };
+
+        /// <summary>Resist Energy's choice: the energy type the target's foes deal most (by their Strikes and spells), else fire.</summary>
+        public static string EnergyFoesDeal(Encounter encounter, Combatant target)
+        {
+            var types = encounter.Combatants.Where(c => !c.IsRemoved && target.IsFoeOf(c))
+                .SelectMany(c => c.Weapons.Select(w => w.Profile.DamageType)
+                    .Concat(c.Weapons.Where(w => w.Strike != null).SelectMany(w => w.Strike.ExtraDamage.Select(x => x.DamageType)))
+                    .Concat(CastSpellAction.For(c).SelectMany(s => s.Spell.Effect?.Damage.Select(d => d.Type) ?? Enumerable.Empty<string>())))
+                .Where(t => EnergyTypes.Contains(t))
+                .GroupBy(t => t).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
+            return types ?? "fire";
         }
 
         private static string ApplyBonus(CastContext context, Combatant target, SpellBonusData bonus)
@@ -511,7 +589,8 @@ namespace Crpg.Game.Combat.Spells
 
             var type = bonus.Type == "item" ? ModifierType.Item : bonus.Type == "circumstance" ? ModifierType.Circumstance : ModifierType.Status;
             var modifier = new Modifier(context.Spell.Name, value, type, bonus.Targets);
-            Time(context, target, new CombatEffect(context.Spell.Name, CombatEffectKind.Modifier, context.Caster) { Bonus = modifier }, bonus.Rounds, bonus.UntilCasterNextTurn);
+            var held = new CombatEffect(context.Spell.Name, CombatEffectKind.Modifier, context.Caster) { Bonus = modifier, NextRollOnly = bonus.NextRollOnly, RollKinds = bonus.Targets.ToArray() };
+            Time(context, target, held, bonus.Rounds, bonus.UntilCasterNextTurn);
             return $"{value:+0;-0} {bonus.Type} to {string.Join(", ", bonus.Targets)}";
         }
 

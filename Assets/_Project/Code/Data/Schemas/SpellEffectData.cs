@@ -194,6 +194,47 @@ namespace Crpg.Data
         /// <summary>The condition stays until removed its own way (frightened counts down; prone until it stands).</summary>
         public bool Lasting { get; set; }
 
+        public const string SeeInvisible = "see-invisible";
+        public const string Fortune = "fortune";
+        public const string Misfortune = "misfortune";
+        public const string Sanctuary = "sanctuary";
+        public const string Resistance = "resistance";
+        public const string Weakness = "weakness";
+        public const string StrikeDamage = "strike-damage";
+        public const string Striking = "striking";
+
+        /// <summary>A resistance type chosen when cast: the energy type the caster's foes deal most (Resist Energy).</summary>
+        public const string ChooseEnergy = "choose-energy";
+
+        public static readonly string[] Effects = { SeeInvisible, Fortune, Misfortune, Sanctuary, Resistance, Weakness, StrikeDamage, Striking };
+
+        /// <summary>A special effect instead of a condition: see-invisible, fortune, misfortune, sanctuary, resistance, weakness, strike-damage, striking.</summary>
+        public string Effect { get; set; }
+
+        /// <summary>Fortune and misfortune: the kinds of roll ("attack", "save", "skill", "perception").</summary>
+        public List<string> Rolls { get; set; } = new List<string>();
+
+        /// <summary>Used up by the next roll of one of <see cref="Rolls"/>.</summary>
+        public bool NextRollOnly { get; set; }
+
+        /// <summary>The attack ignores concealment and hidden flat checks (Sure Strike).</summary>
+        public bool IgnoresConcealment { get; set; }
+
+        /// <summary>Resistance, weakness or extra Strike damage: the damage type (or choose-energy).</summary>
+        public string DamageType { get; set; }
+
+        /// <summary>Extra Strike damage dice (Infuse Vitality).</summary>
+        public string Dice { get; set; }
+
+        /// <summary>Striking: unarmed attacks only (Runic Body).</summary>
+        public bool UnarmedOnly { get; set; }
+
+        /// <summary>It ends when the target uses a hostile action (Invisibility).</summary>
+        public bool EndsOnHostileAction { get; set; }
+
+        /// <summary>Actions the target loses at the start of its next turn (Command).</summary>
+        public int LoseActions { get; set; }
+
         internal IEnumerable<string> Check()
         {
             if (On.Count == 0 || On.Any(d => !Degrees.Contains(d)))
@@ -201,9 +242,30 @@ namespace Crpg.Data
                 yield return "effect.outcomes.on must list criticalSuccess, success, failure or criticalFailure";
             }
 
-            if ((Condition == null) == (SpeedPenalty == 0))
+            var kinds = (Condition != null ? 1 : 0) + (SpeedPenalty != 0 ? 1 : 0) + (Effect != null ? 1 : 0) + (LoseActions > 0 ? 1 : 0);
+            if (kinds == 0 || (Condition != null && SpeedPenalty != 0) || (Effect != null && (Condition != null || SpeedPenalty != 0)))
             {
-                yield return "effect.outcomes: each outcome needs a condition or a speedPenalty";
+                yield return "effect.outcomes: each outcome needs one of a condition, a speedPenalty, an effect or loseActions";
+            }
+
+            if (Effect != null && !Effects.Contains(Effect))
+            {
+                yield return $"effect.outcomes.effect \"{Effect}\" must be one of {string.Join(", ", Effects)}";
+            }
+
+            if ((Effect == Resistance || Effect == Weakness || Effect == StrikeDamage) && DamageType == null)
+            {
+                yield return "effect.outcomes: resistance, weakness and strike-damage need a damageType";
+            }
+
+            if (Effect == StrikeDamage && !Known.IsDice(Dice ?? string.Empty))
+            {
+                yield return "effect.outcomes: strike-damage needs dice";
+            }
+
+            if ((Effect == Fortune || Effect == Misfortune || NextRollOnly) && Rolls.Count == 0)
+            {
+                yield return "effect.outcomes: fortune, misfortune and next-roll effects need rolls";
             }
         }
     }
@@ -229,6 +291,9 @@ namespace Crpg.Data
 
         /// <summary>Lasts until the start of the caster's next turn instead (Shield).</summary>
         public bool UntilCasterNextTurn { get; set; }
+
+        /// <summary>Used up by the target's next roll the bonus applies to (Guidance).</summary>
+        public bool NextRollOnly { get; set; }
 
         /// <summary>Only on these degrees of the target's save (for penalties); empty for always.</summary>
         public List<string> On { get; set; } = new List<string>();

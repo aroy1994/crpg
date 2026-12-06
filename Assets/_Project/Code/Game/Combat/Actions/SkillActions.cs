@@ -54,7 +54,7 @@ namespace Crpg.Game.Combat.Actions
         public static ActionOutcome Attempt(Encounter encounter, Combatant actor, Combatant foe, IEnumerable<Modifier> extra, string name)
         {
             var dc = foe.Creature.GetStatistic(StandardStatistics.Will).Dc;
-            var check = actor.Creature.GetStatistic(IntimidationSkill, extra).Roll(encounter.Roller, dc);
+            var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(IntimidationSkill, extra), dc, CombatEffects.SkillRoll);
             foe.DemoralizedBy.Add(actor.Id);
             var frightened = check.Degree == DegreeOfSuccess.CriticalSuccess ? 2 : check.Degree == DegreeOfSuccess.Success ? 1 : 0;
             if (frightened > 0)

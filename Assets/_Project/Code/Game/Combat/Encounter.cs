@@ -241,6 +241,7 @@ namespace Crpg.Game.Combat
                 Actions.Grapples.ReleaseAllHeldBy(this, actor);
             }
 
+            SpellWards.AfterHostile(this, action, actor, target);
             CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
             return outcome;
@@ -275,6 +276,18 @@ namespace Crpg.Game.Combat
             }
 
             var foe = target.Creature;
+            var turnedAside = SpellWards.SanctuaryStops(this, action, actor, foe);
+            if (turnedAside != null)
+            {
+                return Fumbled(action, actor, turnedAside, null);
+            }
+
+            // Sure Strike: this attack ignores the flat checks for a concealed or hidden target.
+            if (Actions.ActionTraits.IsAttack(action) && actor.Effects.Any(e => e.IgnoresConcealment))
+            {
+                return null;
+            }
+
             var sightDc = foe != null && foe != actor && SightFlatCheckDc != null && !(action is Actions.IIgnoresConcealment) ? SightFlatCheckDc(actor, foe) : 0;
             var wrongSpot = false;
             var detectionDc = foe != null && foe != actor ? Detection.TargetingDc(actor, foe, out wrongSpot) : 0;
@@ -284,7 +297,8 @@ namespace Crpg.Game.Combat
                 return Fumbled(action, actor, $"{actor.Name}'s {action.Name} finds nothing there.", null);
             }
 
-            var targetingDc = Math.Max(conditions.TargetingFlatCheckDc, Math.Max(sightDc, detectionDc));
+            var ownDc = foe != null && foe != actor ? TargetConcealmentDc(actor, foe, action is Actions.IIgnoresConcealment) : 0;
+            var targetingDc = Math.Max(Math.Max(conditions.TargetingFlatCheckDc, ownDc), Math.Max(sightDc, detectionDc));
             if (foe != null && foe != actor && targetingDc > 0)
             {
                 var flat = Rules.Checks.Check.Flat(Roller, targetingDc, actor.Creature, "the flat check to target");
@@ -296,6 +310,33 @@ namespace Crpg.Game.Combat
 
             return null;
         }
+
+        /// <summary>
+        /// The flat check from the target's own conditions: concealed (5) or invisible (11). Someone who can see the
+        /// invisible (See the Unseen) treats an invisible creature as concealed instead.
+        /// </summary>
+        public const int ConcealedFlatCheckDc = 5;
+
+        public static int TargetConcealmentDc(Combatant observer, Combatant target, bool ignoresConcealment = false)
+        {
+            var dc = target.Creature.Conditions.TargetedFlatCheckDc;
+            if (dc >= Detection.HiddenFlatCheckDc && SeesInvisible(observer))
+            {
+                dc = ConcealedFlatCheckDc;
+            }
+
+            return ignoresConcealment && dc < Detection.HiddenFlatCheckDc ? 0 : dc;
+        }
+
+        /// <summary>The attacker is invisible to the target (or hidden from it), so the target is off-guard to it.</summary>
+        public bool IsUnseenBy(Combatant attacker, Combatant target)
+        {
+            return Detection.IsUnseenBy(attacker, target)
+                || (attacker.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Invisible) && !SeesInvisible(target));
+        }
+
+        /// <summary>A spell lets this creature see invisible things (See the Unseen).</summary>
+        public static bool SeesInvisible(Combatant observer) => observer != null && observer.Effects.Any(e => e.Kind == CombatEffectKind.SeeInvisible);
 
         private ActionOutcome Fumbled(ICombatAction action, Combatant actor, string summary, Rules.Checks.CheckResult flat)
         {

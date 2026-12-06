@@ -16,7 +16,7 @@ namespace Crpg.Tests.EditMode.Data
         [Test]
         public void Conditions_ComeFromJson()
         {
-            Assert.AreEqual(24, ConditionCatalog.All.Count());
+            Assert.AreEqual(28, ConditionCatalog.All.Count());
             var frightened = ConditionCatalog.Get(ConditionCatalog.Frightened);
             Assert.AreEqual(ConditionEnding.DecreasesAtEndOfTurn, frightened.Ending);
             Assert.AreEqual(-1, frightened.Modifiers.Single().AmountPerValue);

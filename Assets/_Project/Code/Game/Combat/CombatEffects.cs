@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Rules.Modifiers;
+using Crpg.Rules.Checks;
+using Crpg.Rules.Statistics;
 
 namespace Crpg.Game.Combat
 {
@@ -33,6 +35,33 @@ namespace Crpg.Game.Combat
 
         /// <summary>A status bonus of Value feet to the owner's Speed (a spell); only the largest counts.</summary>
         SpeedBonus,
+
+        /// <summary>The owner sees invisible creatures (as concealed instead of hidden): See the Unseen.</summary>
+        SeeInvisible,
+
+        /// <summary>The owner rolls twice and takes the better result on rolls of <see cref="CombatEffect.RollKinds"/> (Sure Strike, Bit of Luck).</summary>
+        Fortune,
+
+        /// <summary>The owner rolls twice and takes the worse result on rolls of <see cref="CombatEffect.RollKinds"/> (Ill Omen).</summary>
+        Misfortune,
+
+        /// <summary>Foes must pass a Will save (against <see cref="CombatEffect.Dc"/>) to attack the owner (Sanctuary).</summary>
+        Sanctuary,
+
+        /// <summary>Resistance <see cref="CombatEffect.Value"/> to <see cref="CombatEffect.DamageType"/> (Resist Energy).</summary>
+        Resistance,
+
+        /// <summary>Weakness <see cref="CombatEffect.Value"/> to <see cref="CombatEffect.DamageType"/> (Leaden Steps).</summary>
+        Weakness,
+
+        /// <summary>The owner's Strikes deal extra <see cref="CombatEffect.Dice"/> of <see cref="CombatEffect.DamageType"/> (Infuse Vitality).</summary>
+        StrikeDamage,
+
+        /// <summary>The owner's weapons (or unarmed attacks) count as +Value striking (Runic Weapon, Runic Body).</summary>
+        Striking,
+
+        /// <summary>The owner loses Value actions at the start of its next turn (Command), then the effect ends.</summary>
+        LoseActions,
     }
 
     /// <summary>
@@ -63,6 +92,33 @@ namespace Crpg.Game.Combat
 
         /// <summary>Used up by the next attack it applies to.</summary>
         public bool NextAttackOnly { get; set; }
+
+        /// <summary>Kinds of roll it touches ("attack", "save", "skill", "perception"): fortune, misfortune and one-roll bonuses.</summary>
+        public IReadOnlyCollection<string> RollKinds { get; set; } = Array.Empty<string>();
+
+        /// <summary>Used up by the owner's next roll of one of <see cref="RollKinds"/> (Sure Strike, Guidance, Ill Omen on a failure).</summary>
+        public bool NextRollOnly { get; set; }
+
+        /// <summary>Its attack ignores concealment and hidden flat checks (Sure Strike).</summary>
+        public bool IgnoresConcealment { get; set; }
+
+        /// <summary>A damage type it concerns (resistance, weakness, extra Strike damage).</summary>
+        public string DamageType { get; set; }
+
+        /// <summary>Extra damage dice on Strikes (Infuse Vitality).</summary>
+        public Rules.Dice.DiceExpression Dice { get; set; }
+
+        /// <summary>Striking applies only to unarmed attacks (Runic Body) instead of weapons (Runic Weapon).</summary>
+        public bool UnarmedOnly { get; set; }
+
+        /// <summary>A DC carried by the effect (Sanctuary's Will save uses the caster's spell DC).</summary>
+        public int Dc { get; set; }
+
+        /// <summary>It ends when the owner uses a hostile action (Invisibility, Sanctuary).</summary>
+        public bool EndsOnHostileAction { get; set; }
+
+        /// <summary>Sanctuary: each foe's ruling (the round it may attack in, or barred for good with round −1, or barred this round).</summary>
+        public Dictionary<Combatant, (int Round, bool Allowed)> Rulings { get; } = new Dictionary<Combatant, (int, bool)>();
 
         /// <summary>For <see cref="CombatEffectKind.Condition"/>: the condition it holds.</summary>
         public string ConditionId { get; set; }
@@ -190,6 +246,58 @@ namespace Crpg.Game.Combat
                 .Select(e => new Modifier(e.Name, e.Value, ModifierType.Circumstance));
         }
 
+        public const string AttackRoll = "attack";
+        public const string SaveRoll = "save";
+        public const string SkillRoll = "skill";
+        public const string PerceptionRoll = "perception";
+
+        /// <summary>
+        /// Rolls a check for <paramref name="owner"/>, applying fortune (roll twice, keep the better) and misfortune (keep
+        /// the worse) from its effects; both together cancel out. One-roll effects of this kind are used up.
+        /// </summary>
+        public static CheckResult Roll(Encounter encounter, Combatant owner, StatisticValue statistic, int dc, string kind)
+        {
+            var first = statistic.Roll(encounter.Roller, dc);
+            var fortune = owner.Effects.FirstOrDefault(e => e.Kind == CombatEffectKind.Fortune && e.RollKinds.Contains(kind));
+            var misfortune = owner.Effects.FirstOrDefault(e => e.Kind == CombatEffectKind.Misfortune && e.RollKinds.Contains(kind));
+            var result = first;
+            if ((fortune == null) != (misfortune == null))
+            {
+                var second = statistic.Roll(encounter.Roller, dc);
+                var secondBetter = (int)second.Degree * 1000 + second.Total > (int)first.Degree * 1000 + first.Total;
+                var better = secondBetter ? second : first;
+                var worse = secondBetter ? first : second;
+                result = fortune != null ? better : worse;
+                encounter.Log.Add($"{owner.Name} rolls twice ({(fortune ?? misfortune).Name}): {first.Total} and {second.Total}, keeping {result.Total}.");
+            }
+
+            foreach (var used in owner.Effects.Where(e => e.NextRollOnly && e.RollKinds.Contains(kind)).ToList())
+            {
+                Remove(owner, used);
+            }
+
+            return result;
+        }
+
+        /// <summary>Attack modifiers from the owner's effects for one weapon: Runic Weapon or Runic Body's item bonus.</summary>
+        public static IEnumerable<Modifier> WeaponAttackModifiers(Combatant owner, CombatWeapon weapon)
+        {
+            var striking = Striking(owner, weapon);
+            if (striking != null)
+            {
+                yield return new Modifier(striking.Name, striking.Value, ModifierType.Item);
+            }
+        }
+
+        /// <summary>The Runic Weapon or Runic Body effect that covers this weapon, if any.</summary>
+        public static CombatEffect Striking(Combatant owner, CombatWeapon weapon)
+        {
+            var unarmed = weapon.Profile.Traits.Contains(UnarmedTrait);
+            return owner.Effects.Where(e => e.Kind == CombatEffectKind.Striking && e.UnarmedOnly == unarmed).OrderByDescending(e => e.Value).FirstOrDefault();
+        }
+
+        public const string UnarmedTrait = "trait.unarmed";
+
         /// <summary>After an attack: "next attack" effects that applied to it are used up.</summary>
         public static void UseUpAfterAttack(Combatant attacker, Combatant target, bool melee)
         {
@@ -226,6 +334,11 @@ namespace Crpg.Game.Combat
                 owner.Creature.ConstantModifiers.Add(effect.Bonus);
             }
 
+            if (effect.Kind == CombatEffectKind.Resistance || effect.Kind == CombatEffectKind.Weakness)
+            {
+                owner.Creature.Defenses.AddTemporary(effect, effect.DamageType, effect.Value, effect.Kind == CombatEffectKind.Weakness);
+            }
+
             Refresh(owner);
         }
 
@@ -251,6 +364,7 @@ namespace Crpg.Game.Combat
 
         private static void End(Combatant owner, CombatEffect effect)
         {
+            owner.Creature.Defenses.RemoveTemporary(effect);
             if (effect.Kind == CombatEffectKind.Modifier && effect.Bonus != null)
             {
                 owner.Creature.ConstantModifiers.Remove(effect.Bonus);

@@ -33,6 +33,10 @@ namespace Crpg.Rules.Conditions
         public const string PersistentDamage = "condition.persistent-damage";
         public const string Blinded = "condition.blinded";
         public const string Dazzled = "condition.dazzled";
+        public const string Concealed = "condition.concealed";
+        public const string Invisible = "condition.invisible";
+        public const string Deafened = "condition.deafened";
+        public const string Fascinated = "condition.fascinated";
 
         /// <summary>Worn out: -1 status to AC and saves, no exploration activities while traveling; a full rest clears it.</summary>
         public const string Fatigued = "condition.fatigued";
