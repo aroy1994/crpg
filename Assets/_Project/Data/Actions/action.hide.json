@@ -1,0 +1,10 @@
+{
+  "id": "action.hide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hide",
+  "description": "Use Stealth to become hidden from creatures you have cover or concealment from.",
+  "traits": [
+    "trait.secret"
+  ]
+}

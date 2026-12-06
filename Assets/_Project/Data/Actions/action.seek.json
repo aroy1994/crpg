@@ -1,0 +1,11 @@
+{
+  "id": "action.seek",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seek",
+  "description": "Search an area with Perception to find hidden creatures and objects.",
+  "traits": [
+    "trait.concentrate",
+    "trait.secret"
+  ]
+}

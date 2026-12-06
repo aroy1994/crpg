@@ -1,0 +1,10 @@
+{
+  "id": "action.step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Step",
+  "description": "Move 5 feet carefully. It doesn't provoke reactions that are triggered by moving.",
+  "traits": [
+    "trait.move"
+  ]
+}

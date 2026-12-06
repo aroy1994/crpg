@@ -176,15 +176,18 @@ namespace Crpg.UI.Menu
         private void DrawControls(VisualElement body)
         {
             body.Add(UiKit.Label("Click a key to change it, then press the new key (Esc cancels).", "muted"));
+            var list = new ScrollView(ScrollViewMode.Vertical);
+            list.AddToClassList("options-key-list");
+            body.Add(list);
             foreach (var action in GameInput.Rebindable.ToList())
             {
                 var waiting = _rebinding == action.name;
                 var key = UiKit.Button(waiting ? "Press a key…" : GameInput.Keys(action), () => StartRebind(action), "options-key");
                 key.SetEnabled(_rebinding == null || waiting);
-                body.Add(UiKit.Row(UiKit.Label(action.name, "options-label"), key));
+                list.Add(UiKit.Row(UiKit.Label(action.name, "options-label"), key));
             }
 
-            body.Add(UiKit.Label("1-6 select party members and 1-9 pick dialogue choices; those keys are fixed.", "muted"));
+            body.Add(UiKit.Label("Out of combat, 1-6 select party members; in conversations 1-9 pick answers. Those uses are fixed.", "muted"));
             body.Add(UiKit.Button("Reset to defaults", () =>
             {
                 GameInput.ResetToDefaults();

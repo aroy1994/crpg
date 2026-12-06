@@ -25,6 +25,12 @@ namespace Crpg.Unity.Settings
         public static InputAction PanDown => Map["Pan Down"];
         public static InputAction PanLeft => Map["Pan Left"];
         public static InputAction PanRight => Map["Pan Right"];
+        public static InputAction Spells => Map["Spells"];
+
+        /// <summary>B-9: combat shortcuts for the action bar's buttons in order (and the spell list's rows while it's open).</summary>
+        public const int ActionSlotCount = 10;
+
+        public static InputAction ActionSlot(int index) => Map["Action " + (index + 1)];
 
         /// <summary>The actions in the order the Controls options list them.</summary>
         public static IEnumerable<InputAction> Rebindable => Map.actions;
@@ -44,6 +50,12 @@ namespace Crpg.Unity.Settings
             Button(map, "Pan Down", "<Keyboard>/s", "<Keyboard>/downArrow");
             Button(map, "Pan Left", "<Keyboard>/a", "<Keyboard>/leftArrow");
             Button(map, "Pan Right", "<Keyboard>/d", "<Keyboard>/rightArrow");
+            Button(map, "Spells", "<Keyboard>/b");
+            for (var i = 1; i <= ActionSlotCount; i++)
+            {
+                Button(map, "Action " + i, "<Keyboard>/" + (i % 10));
+            }
+
             map.Enable();
             return map;
         }

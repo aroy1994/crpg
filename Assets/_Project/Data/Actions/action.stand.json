@@ -1,0 +1,10 @@
+{
+  "id": "action.stand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stand",
+  "description": "Get up from prone.",
+  "traits": [
+    "trait.move"
+  ]
+}

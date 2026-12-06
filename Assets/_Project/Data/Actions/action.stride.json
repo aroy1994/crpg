@@ -1,0 +1,10 @@
+{
+  "id": "action.stride",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stride",
+  "description": "Walk up to your Speed.",
+  "traits": [
+    "trait.move"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "action.escape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Escape",
+  "description": "Try to break free of whatever has you grabbed or restrained, using your unarmed attack, Acrobatics or Athletics.",
+  "traits": [
+    "trait.attack"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "action.creature-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strike",
+  "description": "Attack with one of the creature's natural or wielded weapons.",
+  "traits": [
+    "trait.attack"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "action.grapple",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grapple",
+  "description": "Use Athletics against the target's Fortitude DC to grab it with a free hand, or restrain it on a critical success.",
+  "traits": [
+    "trait.attack"
+  ]
+}

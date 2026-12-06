@@ -1,0 +1,10 @@
+{
+  "id": "action.strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strike",
+  "description": "Attack with a weapon or unarmed attack. Each attack after the first in a turn takes the multiple attack penalty.",
+  "traits": [
+    "trait.attack"
+  ]
+}

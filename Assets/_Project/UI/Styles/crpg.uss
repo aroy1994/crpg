@@ -1319,3 +1319,308 @@
     white-space: normal;
     margin-bottom: 6px;
 }
+
+.options-key-list {
+    max-height: 420px;
+}
+
+/* ---- B-9: combat HUD (UI Toolkit) ---- */
+
+.combat-hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.combat-floats {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.combat-float {
+    position: absolute;
+    width: 240px;
+    -unity-text-align: middle-center;
+    font-size: 17px;
+    -unity-font-style: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.combat-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.combat-turn-order {
+    flex-direction: row;
+    padding: 6px;
+    background-color: rgba(20, 17, 14, 0.88);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+}
+
+.combat-tile {
+    width: 104px;
+    min-height: 46px;
+    margin: 0 3px;
+    padding: 2px 4px 4px 4px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 3px;
+    align-items: center;
+    overflow: hidden;
+}
+
+.combat-tile--active {
+    border-color: rgb(255, 255, 255);
+}
+
+.combat-tile-name {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 96px;
+}
+
+.combat-tile-status {
+    font-size: 11px;
+}
+
+.combat-tile-conditions {
+    font-size: 9px;
+    color: rgb(255, 214, 150);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.combat-tile-hp {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: rgb(120, 220, 120);
+}
+
+.combat-warning-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 74px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.combat-warning {
+    color: rgb(255, 122, 92);
+    -unity-font-style: bold;
+    background-color: rgba(20, 17, 14, 0.8);
+    padding: 2px 10px;
+}
+
+.combat-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.combat-bar,
+.combat-more,
+.combat-spells,
+.combat-prompt {
+    width: 760px;
+    background-color: rgba(20, 17, 14, 0.92);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    padding: 4px 8px 6px 8px;
+}
+
+.combat-more {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+}
+
+.combat-spells {
+    max-height: 420px;
+    margin-bottom: 4px;
+}
+
+.combat-spells-header {
+    flex-direction: row;
+    align-items: center;
+}
+
+.combat-spells-scroll {
+    flex-shrink: 1;
+}
+
+.combat-spell-group {
+    margin-top: 4px;
+}
+
+.combat-spell {
+    -unity-text-align: middle-left;
+    height: 26px;
+    margin: 1px 0;
+    font-size: 12px;
+}
+
+.combat-spellshape {
+    font-size: 11px;
+    height: 22px;
+}
+
+.combat-prompt {
+    margin-bottom: 4px;
+    border-color: rgb(242, 200, 75);
+}
+
+.combat-prompt-text {
+    white-space: normal;
+    margin: 4px 0;
+}
+
+.combat-bar-header {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.combat-bar-row {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.combat-action {
+    min-width: 76px;
+    height: 52px;
+    margin: 0 2px;
+    padding: 2px 8px;
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.combat-action--selected {
+    border-color: rgb(214, 178, 98);
+    background-color: rgba(120, 96, 52, 0.7);
+}
+
+.combat-end-turn {
+    min-width: 84px;
+}
+
+.combat-small {
+    font-size: 12px;
+    white-space: normal;
+}
+
+.combat-log {
+    position: absolute;
+    right: 8px;
+    bottom: 104px;
+    width: 430px;
+    max-width: 32%;
+    height: 340px;
+    max-height: 38%;
+    background-color: rgba(20, 17, 14, 0.88);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.combat-log--closed {
+    height: 34px;
+}
+
+.combat-log-toggle {
+    width: 130px;
+    height: 24px;
+    font-size: 12px;
+}
+
+.combat-log-scroll {
+    flex-grow: 1;
+}
+
+.combat-log-entry {
+    font-size: 12px;
+    white-space: normal;
+    margin: 2px 0;
+}
+
+.combat-log-entry:hover {
+    background-color: rgba(120, 96, 52, 0.35);
+}
+
+.combat-log-detail {
+    font-size: 11px;
+    white-space: normal;
+    margin-left: 16px;
+}
+
+.combat-banner-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22%;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.combat-banner {
+    width: 360px;
+    padding: 12px;
+    background-color: rgba(20, 23, 30, 0.97);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    align-items: center;
+}
+
+.combat-banner-title {
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(255, 230, 128);
+}
+
+.combat-banner-text {
+    margin: 6px 0 10px 0;
+}
+
+.combat-hint {
+    position: absolute;
+    left: 10px;
+    bottom: 30px;
+    width: 700px;
+    font-size: 12px;
+    white-space: normal;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.combat-hover {
+    position: absolute;
+    font-size: 12px;
+    background-color: rgba(20, 17, 14, 0.94);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    padding: 3px 7px;
+    max-width: 420px;
+    white-space: normal;
+}

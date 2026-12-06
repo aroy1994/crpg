@@ -1,0 +1,10 @@
+{
+  "id": "action.feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Feint",
+  "description": "Use Deception against a nearby foe's Perception DC to leave it off-guard against your next attack.",
+  "traits": [
+    "trait.mental"
+  ]
+}

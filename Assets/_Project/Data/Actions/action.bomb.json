@@ -1,0 +1,10 @@
+{
+  "id": "action.bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Throw a Bomb",
+  "description": "Throw an alchemical bomb at a target in range. Creatures next to the target take splash damage even on a miss.",
+  "traits": [
+    "trait.attack"
+  ]
+}

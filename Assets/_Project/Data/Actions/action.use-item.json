@@ -1,0 +1,10 @@
+{
+  "id": "action.use-item",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Use an Item",
+  "description": "Drink a potion, apply an elixir or use another consumable you are holding.",
+  "traits": [
+    "trait.manipulate"
+  ]
+}

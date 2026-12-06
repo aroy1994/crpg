@@ -188,6 +188,9 @@ namespace Crpg.UI.Party
             }
         }
 
+        /// <summary>B-9: the document's root, where the combat HUD sits behind the windows.</summary>
+        public VisualElement Root => _root;
+
         /// <summary>B-8: the tutorial hint panel.</summary>
         public Crpg.UI.Story.HintPanel Hints { get; private set; }
 

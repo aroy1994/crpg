@@ -1,0 +1,11 @@
+{
+  "id": "action.sneak",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sneak",
+  "description": "Move at half Speed while staying hidden, rolling Stealth against those who could notice you.",
+  "traits": [
+    "trait.move",
+    "trait.secret"
+  ]
+}

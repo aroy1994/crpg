@@ -1,0 +1,11 @@
+{
+  "id": "action.recall-knowledge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recall Knowledge",
+  "description": "Search your memory for something useful about a creature: its weaknesses, resistances or weakest save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.secret"
+  ]
+}

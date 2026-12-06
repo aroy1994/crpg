@@ -59,6 +59,7 @@ namespace Crpg.Data
             new ContentType("Builds", "build", typeof(BuildData)),
             new ContentType("Merchants", "merchant", typeof(MerchantData)),
             new ContentType("Hints", "hint", typeof(HintData)),
+            new ContentType("Actions", "action", typeof(ActionData)),
         };
 
         public static ContentType ForPrefix(string prefix)

@@ -64,7 +64,40 @@ namespace Crpg.UI.Combat
 
             controller.FloatingTextShown += OnFloatingText;
             controller.CombatStarted += OnCombatStarted;
-            controller.IsPointerOverUi = IsOverPanel;
+            if (LegacyImgui)
+            {
+                controller.IsPointerOverUi = IsOverPanel;
+            }
+        }
+
+        /// <summary>B-9: the old IMGUI HUD, kept only until the UI Toolkit one has passed every PlayMode test.</summary>
+        public static bool LegacyImgui { get; set; }
+
+        private CombatHudView _view;
+
+        /// <summary>The UI Toolkit HUD (null until the party screens' document is ready).</summary>
+        public CombatHudView View => _view;
+
+        private void Update()
+        {
+            if (controller == null || LegacyImgui)
+            {
+                return;
+            }
+
+            if (_view == null)
+            {
+                // The HUD lives in the party screens' UI document, behind their windows.
+                var root = FindAnyObjectByType<Crpg.UI.Party.PartyScreens>()?.Root;
+                if (root == null)
+                {
+                    return;
+                }
+
+                _view = new CombatHudView(root, controller, () => sceneHint, floatingSeconds);
+            }
+
+            _view.Tick();
         }
 
         private void OnDisable()
@@ -76,20 +109,36 @@ namespace Crpg.UI.Combat
 
             controller.FloatingTextShown -= OnFloatingText;
             controller.CombatStarted -= OnCombatStarted;
+            _view?.Detach();
+            _view = null;
         }
 
         /// <summary>The Spells panel above the action bar (the Spells button toggles it).</summary>
         public bool SpellListOpen
         {
-            get => _spellsOpen;
-            set => _spellsOpen = value;
+            get => _view != null ? _view.SpellListOpen : _spellsOpen;
+            set
+            {
+                _spellsOpen = value;
+                if (_view != null)
+                {
+                    _view.SpellListOpen = value;
+                }
+            }
         }
 
         /// <summary>The More row above the action bar (actions that don't fit on the bar).</summary>
         public bool MoreOpen
         {
-            get => _moreOpen;
-            set => _moreOpen = value;
+            get => _view != null ? _view.MoreOpen : _moreOpen;
+            set
+            {
+                _moreOpen = value;
+                if (_view != null)
+                {
+                    _view.MoreOpen = value;
+                }
+            }
         }
 
         private void OnFloatingText(FloatingText text, Vector3 at) => _floating.Add((text, at, Time.time));
@@ -113,6 +162,11 @@ namespace Crpg.UI.Combat
 
         private void OnGUI()
         {
+            if (!LegacyImgui)
+            {
+                return;
+            }
+
             // The Esc menu covers the game; IMGUI would draw over it.
             if (Crpg.Unity.Interface.UiPointer.IsMenuOpen() || Crpg.Unity.Interface.HudLayout.HudHidden)
             {

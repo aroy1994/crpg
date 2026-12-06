@@ -1,0 +1,10 @@
+{
+  "id": "action.administer-first-aid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Administer First Aid",
+  "description": "Use Medicine and a healer's toolkit to stabilize a dying ally or stop bleeding.",
+  "traits": [
+    "trait.manipulate"
+  ]
+}

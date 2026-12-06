@@ -1,0 +1,10 @@
+{
+  "id": "action.trip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trip",
+  "description": "Use Athletics against the target's Reflex DC to knock it prone.",
+  "traits": [
+    "trait.attack"
+  ]
+}

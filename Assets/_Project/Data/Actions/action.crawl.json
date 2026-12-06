@@ -1,0 +1,10 @@
+{
+  "id": "action.crawl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crawl",
+  "description": "While prone, move 5 feet.",
+  "traits": [
+    "trait.move"
+  ]
+}

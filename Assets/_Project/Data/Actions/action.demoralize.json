@@ -1,0 +1,14 @@
+{
+  "id": "action.demoralize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demoralize",
+  "description": "Use Intimidation against the Will DC of a creature within 30 feet to make it frightened.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental"
+  ]
+}

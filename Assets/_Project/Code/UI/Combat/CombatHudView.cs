@@ -1,0 +1,1005 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Game.Combat;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Spells;
+using Crpg.Game.Spells;
+using Crpg.Rules.Conditions;
+using Crpg.UI.Common;
+using Crpg.Unity.Combat;
+using Crpg.Unity.Content;
+using Crpg.Unity.Settings;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Combat
+{
+    /// <summary>
+    /// B-9: the combat HUD in UI Toolkit (replaces the M2 IMGUI one): turn order with HP, conditions and hero points;
+    /// the action bar with action pips, reaction and MAP; action buttons with tooltips and number-key shortcuts; the
+    /// More row and the Spells panel; the hero point prompt; the combat log with expandable breakdowns; floating text;
+    /// the target preview text; and the Victory/Defeat banner. Each section is rebuilt only when what it shows changes.
+    /// </summary>
+    public sealed class CombatHudView
+    {
+        /// <summary>Actions that fit on the bar; the rest go on the More row.</summary>
+        public const int BarSlots = 8;
+
+        private readonly CombatController _controller;
+        private readonly Func<string> _sceneHint;
+        private readonly float _floatingSeconds;
+        private readonly VisualElement _container;
+        private readonly HoverTip _tip;
+
+        private readonly VisualElement _turnOrder;
+        private readonly Label _warning;
+        private readonly VisualElement _bar;
+        private readonly VisualElement _more;
+        private readonly VisualElement _spells;
+        private readonly VisualElement _prompt;
+        private readonly VisualElement _logPanel;
+        private readonly ScrollView _logScroll;
+        private readonly Button _logToggle;
+        private readonly VisualElement _banner;
+        private readonly Label _hint;
+        private readonly Label _hover;
+        private readonly VisualElement _floatLayer;
+
+        private readonly Dictionary<Combatant, (string key, IReadOnlyList<ICombatAction> actions)> _actions = new Dictionary<Combatant, (string, IReadOnlyList<ICombatAction>)>();
+        private readonly HashSet<CombatLogEntry> _expanded = new HashSet<CombatLogEntry>();
+        private readonly HashSet<string> _spellshapes = new HashSet<string>();
+        private readonly List<(Label label, FloatingText text, Vector3 at, float start)> _floating = new List<(Label, FloatingText, Vector3, float)>();
+
+        private string _turnKey;
+        private string _barKey;
+        private string _spellKey;
+        private string _promptKey;
+        private string _bannerKey;
+        private string _hintKey;
+        private Encounter _logEncounter;
+        private int _logCount = -1;
+        private bool _logDirty;
+        private CombatLogEntry _autoExpanded;
+        private bool _bannerDismissed;
+        private bool _logOpen = true;
+
+        /// <summary>The actions on the bar and More row, in key-slot order (slot 1 first).</summary>
+        private List<ICombatAction> _slotActions = new List<ICombatAction>();
+
+        /// <summary>The spell rows, in key-slot order while the Spells panel is open.</summary>
+        private List<CastSpellAction> _slotSpells = new List<CastSpellAction>();
+
+        public CombatHudView(VisualElement root, CombatController controller, Func<string> sceneHint, float floatingSeconds)
+        {
+            _controller = controller;
+            _sceneHint = sceneHint;
+            _floatingSeconds = floatingSeconds;
+
+            // Behind the windows and menus, which already keep clear of the HUD's bands (O-1).
+            _container = Layer("combat-hud");
+            root.Insert(0, _container);
+
+            _floatLayer = Layer("combat-floats");
+            _container.Add(_floatLayer);
+            _turnOrder = Box("combat-turn-order");
+            _container.Add(Centered("combat-top", _turnOrder));
+            _warning = UiKit.Label(string.Empty, "combat-warning");
+            _warning.pickingMode = PickingMode.Ignore;
+            _container.Add(Centered("combat-warning-row", _warning));
+
+            _logPanel = Box("combat-log");
+            _logToggle = UiKit.Button("Combat log ▾", ToggleLog, "combat-log-toggle");
+            var logHeader = UiKit.Row(_logToggle, UiKit.Label("Click an entry for the full roll.", "combat-small"));
+            _logPanel.Add(logHeader);
+            _logScroll = new ScrollView(ScrollViewMode.Vertical);
+            _logScroll.AddToClassList("combat-log-scroll");
+            _logPanel.Add(_logScroll);
+            _container.Add(_logPanel);
+
+            var bottom = Layer("combat-bottom");
+            bottom.pickingMode = PickingMode.Ignore;
+            _spells = Box("combat-spells");
+            _more = Box("combat-more");
+            _prompt = Box("combat-prompt");
+            _bar = Box("combat-bar");
+            bottom.Add(_spells);
+            bottom.Add(_more);
+            bottom.Add(_prompt);
+            bottom.Add(_bar);
+            _container.Add(bottom);
+
+            _banner = Box("combat-banner");
+            _container.Add(Centered("combat-banner-row", _banner));
+            _hint = UiKit.Label(string.Empty, "combat-hint");
+            _hint.pickingMode = PickingMode.Ignore;
+            _container.Add(_hint);
+            _hover = UiKit.Label(string.Empty, "combat-hover");
+            _hover.pickingMode = PickingMode.Ignore;
+            _container.Add(_hover);
+            _tip = new HoverTip(_container);
+
+            controller.FloatingTextShown += OnFloatingText;
+            controller.CombatStarted += OnCombatStarted;
+        }
+
+        public bool SpellListOpen { get; set; }
+
+        public bool MoreOpen { get; set; }
+
+        public VisualElement Container => _container;
+
+        /// <summary>The action buttons now on the bar and More row, for tests.</summary>
+        public IReadOnlyList<ICombatAction> SlotActions => _slotActions;
+
+        public void Detach()
+        {
+            _controller.FloatingTextShown -= OnFloatingText;
+            _controller.CombatStarted -= OnCombatStarted;
+            _container.RemoveFromHierarchy();
+        }
+
+        private void OnCombatStarted()
+        {
+            _bannerDismissed = false;
+            SpellListOpen = false;
+            MoreOpen = false;
+            _actions.Clear();
+            _expanded.Clear();
+            _autoExpanded = null;
+            _logCount = -1;
+        }
+
+        private void OnFloatingText(FloatingText text, Vector3 at)
+        {
+            var label = new Label(text.Text) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("combat-float");
+            label.style.color = ColorFor(text.Kind);
+            _floatLayer.Add(label);
+            _floating.Add((label, text, at, Time.time));
+        }
+
+        // ---- Each frame ----
+
+        public void Tick()
+        {
+            var hidden = Crpg.Unity.Interface.UiPointer.IsMenuOpen() || Crpg.Unity.Interface.HudLayout.HudHidden;
+            _container.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
+            if (hidden)
+            {
+                _tip.Hide();
+                return;
+            }
+
+            UpdateFloatingText();
+            var encounter = _controller.Encounter;
+            var active = encounter != null && encounter.IsActive;
+            Show(_turnOrder.parent, active);
+            Show(_bar, active);
+            Show(_logPanel, encounter != null);
+            UpdateHint(encounter);
+            if (encounter == null)
+            {
+                Show(_warning, false);
+                Show(_more, false);
+                Show(_spells, false);
+                Show(_prompt, false);
+                Show(_banner.parent, false);
+                _hover.style.display = DisplayStyle.None;
+                return;
+            }
+
+            if (active)
+            {
+                UpdateTurnOrder(encounter);
+                UpdateWarning(encounter);
+                UpdateBar(encounter);
+                UpdateSpells(encounter);
+                UpdatePrompt();
+                UpdateHover();
+                HandleKeys(encounter);
+            }
+            else
+            {
+                Show(_warning, false);
+                Show(_more, false);
+                Show(_spells, false);
+                Show(_prompt, false);
+                _hover.style.display = DisplayStyle.None;
+            }
+
+            UpdateLog(encounter);
+            UpdateBanner(encounter);
+        }
+
+        // ---- Turn order ----
+
+        private void UpdateTurnOrder(Encounter encounter)
+        {
+            var order = encounter.OrderForDisplay.ToList();
+            var key = string.Join("|", order.Select(c => $"{c.Name}:{c.Creature.HitPoints}/{c.Creature.MaxHitPoints}:{c.CanFight}:{c.IsDying}:{c == encounter.Active}:{c.HeroPoints?.Current}:{c.Initiative}:{ConditionsText(c)}:{c.KnownFacts.Count}"));
+            if (key == _turnKey)
+            {
+                return;
+            }
+
+            _turnKey = key;
+            _tip.Hide();
+            _turnOrder.Clear();
+            foreach (var c in order)
+            {
+                var view = _controller.ViewOf(c);
+                var color = view != null ? view.Color : Color.grey;
+                var tile = Box("combat-tile");
+                tile.style.backgroundColor = c.CanFight ? color * 0.85f : color * 0.4f;
+                tile.EnableInClassList("combat-tile--active", c == encounter.Active);
+                var pips = HeroPointPips(c);
+                tile.Add(UiKit.Label($"<b>{c.Name}</b>{pips}", "combat-tile-name"));
+                var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
+                tile.Add(UiKit.Label($"{status}  ({c.Initiative})", "combat-tile-status"));
+                var conditions = ConditionsText(c);
+                if (conditions.Length > 0)
+                {
+                    tile.Add(UiKit.Label(conditions, "combat-tile-conditions"));
+                }
+
+                var hp = Box("combat-tile-hp");
+                hp.style.width = Length.Percent(c.Creature.MaxHitPoints <= 0 ? 0f : 100f * Mathf.Clamp01((float)c.Creature.HitPoints / c.Creature.MaxHitPoints));
+                tile.Add(hp);
+                var combatant = c;
+                _tip.Attach(tile, () => TileTip(combatant));
+                _turnOrder.Add(tile);
+            }
+        }
+
+        private static string ConditionsText(Combatant c) =>
+            string.Join(", ", c.Creature.Conditions.Active.Where(i => i.Id != ConditionCatalog.Dying).Select(i => i.DisplayName));
+
+        private static string TileTip(Combatant c)
+        {
+            var lines = new List<string> { $"<b>{c.Name}</b>", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
+            var conditions = ConditionsText(c);
+            if (conditions.Length > 0)
+            {
+                lines.Add("Conditions: " + conditions);
+            }
+
+            if (c.HeroPoints != null)
+            {
+                lines.Add($"Hero points: {c.HeroPoints.Current}");
+            }
+
+            if (c.KnownFacts.Count > 0)
+            {
+                lines.Add("<b>Known</b> (Recall Knowledge)");
+                lines.AddRange(c.KnownFacts.Select(f => "· " + f));
+            }
+
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>A party member's hero points as gold pips after the name (nothing for creatures).</summary>
+        public static string HeroPointPips(Combatant c)
+        {
+            return c.HeroPoints == null || c.HeroPoints.Current == 0 ? string.Empty : $" <color=#f2c84b><size=10>{new string('◆', c.HeroPoints.Current)}</size></color>";
+        }
+
+        private void UpdateWarning(Encounter encounter)
+        {
+            var warning = _controller.EncounterWarning;
+            var show = warning != null && encounter.Round <= 1;
+            Show(_warning, show);
+            if (show)
+            {
+                _warning.text = warning;
+            }
+        }
+
+        // ---- Action bar ----
+
+        private void UpdateBar(Encounter encounter)
+        {
+            var actor = encounter.Active;
+            if (actor == null)
+            {
+                Show(_bar, false);
+                return;
+            }
+
+            var turn = actor.Creature.Turn;
+            var player = _controller.IsPlayerTurn;
+            var actions = player ? ActionsFor(actor) : new List<ICombatAction>();
+            var states = actions.Select(a => State(encounter, actor, a)).ToList();
+            var hasSpells = player && actor.Caster != null && CastSpellAction.For(actor, _spellshapes).Count > 0;
+            if (!hasSpells)
+            {
+                SpellListOpen = false;
+            }
+
+            var overflow = actions.Count > BarSlots ? actions.Skip(BarSlots).ToList() : new List<ICombatAction>();
+            if (overflow.Count == 0)
+            {
+                MoreOpen = false;
+            }
+
+            var pendingInMore = overflow.Contains(_controller.PendingAction);
+            var key = $"{actor.Name}|{turn.ActionsRemaining}|{turn.ReactionsRemaining}|{MapText(turn)}|{player}|{_controller.IsBusy}|{_controller.PendingAction?.Id}|{MoreOpen}|{SpellListOpen}|{hasSpells}|{FocusText(actor)}|"
+                + string.Join(",", actions.Select((a, i) => $"{a.Id}:{states[i].cost}:{states[i].usable}")) + "|" + GameInput.Keys(GameInput.Spells);
+            if (key == _barKey)
+            {
+                return;
+            }
+
+            _barKey = key;
+            _tip.Hide();
+            _bar.Clear();
+            _more.Clear();
+            var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
+            var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
+            var who = actor.Side == CombatSide.Party ? "Your turn" : actor.Side == CombatSide.Allies ? "Ally turn" : "Enemy turn";
+            var header = UiKit.Label($"<b>{who}: {actor.Name}</b>    Actions <size=18>{pips}</size>    Reaction {reaction}    MAP next: {MapText(turn)}", "combat-bar-header");
+            _bar.Add(header);
+            var row = Box("combat-bar-row");
+            _bar.Add(row);
+            _slotActions = actions.ToList();
+            if (!player)
+            {
+                row.Add(UiKit.Label(_controller.IsBusy ? "Moving…" : (actor.Side == CombatSide.Allies ? "Watching your ally act…" : "Watching the enemy act…"), "combat-small"));
+                Show(_more, false);
+                return;
+            }
+
+            for (var i = 0; i < actions.Count && i < BarSlots; i++)
+            {
+                row.Add(ActionButton(actions[i], states[i], i));
+            }
+
+            var spacer = new VisualElement { pickingMode = PickingMode.Ignore };
+            spacer.style.flexGrow = 1f;
+            row.Add(spacer);
+            if (overflow.Count > 0)
+            {
+                var more = UiKit.Button($"More\n<size=10>{overflow.Count} ▸</size>", () =>
+                {
+                    MoreOpen = !MoreOpen;
+                    SpellListOpen &= !MoreOpen;
+                    _barKey = null;
+                }, "combat-action");
+                more.EnableInClassList("combat-action--selected", MoreOpen || pendingInMore);
+                row.Add(more);
+                for (var i = 0; i < overflow.Count; i++)
+                {
+                    _more.Add(ActionButton(overflow[i], states[BarSlots + i], BarSlots + i));
+                }
+            }
+
+            Show(_more, overflow.Count > 0 && (MoreOpen || pendingInMore));
+            if (hasSpells)
+            {
+                var castingNow = _controller.PendingAction is CastSpellAction;
+                var spells = UiKit.Button($"Spells\n<size=10>{FocusText(actor)}</size>", () =>
+                {
+                    SpellListOpen = !(SpellListOpen || castingNow);
+                    MoreOpen &= !SpellListOpen;
+                    if (castingNow)
+                    {
+                        _controller.CancelPendingAction();
+                    }
+
+                    _barKey = null;
+                }, "combat-action");
+                spells.EnableInClassList("combat-action--selected", SpellListOpen || castingNow);
+                _tip.Attach(spells, () => $"<b>Spells</b>\nOpen the spell list. Key: {GameInput.Keys(GameInput.Spells)}");
+                row.Add(spells);
+            }
+
+            var end = UiKit.Button($"End Turn\n<size=10>({GameInput.Keys(GameInput.EndTurn)})</size>", _controller.EndPlayerTurn, "combat-action", "combat-end-turn");
+            row.Add(end);
+        }
+
+        private (int cost, bool usable) State(Encounter encounter, Combatant actor, ICombatAction action)
+        {
+            var cost = action.Cost(encounter, actor, ActionTarget.None);
+            var usable = cost <= actor.Creature.Turn.ActionsRemaining && (action.TargetKind != ActionTargetKind.None || action.WhyNot(encounter, actor, ActionTarget.None) == null);
+            return (cost, usable);
+        }
+
+        private Button ActionButton(ICombatAction action, (int cost, bool usable) state, int slot)
+        {
+            var keyText = slot < GameInput.ActionSlotCount ? GameInput.Keys(GameInput.ActionSlot(slot)) : string.Empty;
+            var button = UiKit.Button($"{action.Name}\n{CombatController.Pips(state.cost)}{(keyText.Length > 0 ? $" <size=9><color=#a9a49a>[{keyText}]</color></size>" : string.Empty)}", () => Choose(action), "combat-action");
+            button.SetEnabled(state.usable);
+            button.EnableInClassList("combat-action--selected", _controller.PendingAction == action);
+            _tip.Attach(button, () => ActionTip(action, state.cost, keyText));
+            return button;
+        }
+
+        private void Choose(ICombatAction action)
+        {
+            _controller.ChooseAction(action);
+            _barKey = null;
+        }
+
+        private string ActionTip(ICombatAction action, int cost, string key)
+        {
+            var encounter = _controller.Encounter;
+            var actor = encounter?.Active;
+            var lines = new List<string> { $"<b>{action.Name}</b>  {CombatController.Pips(cost)}" };
+            var registry = ContentSource.Registry;
+            var traits = ActionInfo.Traits(registry, action);
+            if (traits.Count > 0)
+            {
+                lines.Add($"<color=#d6b262>{string.Join(", ", traits).ToUpperInvariant()}</color>");
+            }
+
+            var description = ActionInfo.Description(registry, action);
+            if (!string.IsNullOrEmpty(description))
+            {
+                lines.Add(description);
+            }
+
+            if (action.TargetKind != ActionTargetKind.None)
+            {
+                lines.Add(action.TargetKind == ActionTargetKind.Ground ? "Then click a spot." : $"Then click {(action.TargetKind == ActionTargetKind.Ally ? "an ally" : "a foe")}.");
+            }
+            else if (encounter != null && actor != null)
+            {
+                var why = action.WhyNot(encounter, actor, ActionTarget.None);
+                if (why != null)
+                {
+                    lines.Add($"<color=#ff9a7a>{why}</color>");
+                }
+            }
+
+            if (key.Length > 0)
+            {
+                lines.Add($"<size=10>Key: {key}</size>");
+            }
+
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>The actor's actions, rebuilt when standing or being held changes what's offered (Stand, Escape).</summary>
+        private IReadOnlyList<ICombatAction> ActionsFor(Combatant actor)
+        {
+            var key = $"{actor.Creature.Conditions.Has(ConditionCatalog.Prone)}|{Grapples.Holds(actor).Any()}";
+            if (!_actions.TryGetValue(actor, out var cached) || cached.key != key)
+            {
+                cached = (key, CombatActions.For(actor));
+                _actions[actor] = cached;
+            }
+
+            return cached.actions;
+        }
+
+        private static string FocusText(Combatant actor)
+        {
+            var focus = actor.Caster?.Focus;
+            return focus != null && focus.Max > 0 ? $"Focus {focus.Current}/{focus.Max}" : string.Empty;
+        }
+
+        private static string MapText(Crpg.Rules.Actions.TurnState turn)
+        {
+            var penalty = turn.NextAttackPenalty(false);
+            var agile = turn.NextAttackPenalty(true);
+            return penalty == null ? "0" : $"{penalty.Value} ({agile.Value} agile)";
+        }
+
+        // ---- Keys ----
+
+        private void HandleKeys(Encounter encounter)
+        {
+            if (!_controller.IsPlayerTurn || Crpg.Unity.Interface.UiPointer.IsTyping())
+            {
+                return;
+            }
+
+            if (GameInput.Pressed(GameInput.Spells) && encounter.Active?.Caster != null)
+            {
+                SpellListOpen = !SpellListOpen;
+                MoreOpen &= !SpellListOpen;
+                _barKey = null;
+                return;
+            }
+
+            for (var slot = 0; slot < GameInput.ActionSlotCount; slot++)
+            {
+                if (!GameInput.Pressed(GameInput.ActionSlot(slot)))
+                {
+                    continue;
+                }
+
+                if (SpellListOpen)
+                {
+                    if (slot < _slotSpells.Count)
+                    {
+                        ChooseSpell(_slotSpells[slot]);
+                    }
+                }
+                else if (slot < _slotActions.Count)
+                {
+                    var action = _slotActions[slot];
+                    var actor = encounter.Active;
+                    if (State(encounter, actor, action).usable)
+                    {
+                        Choose(action);
+                    }
+                }
+
+                return;
+            }
+        }
+
+        // ---- Spells ----
+
+        private void UpdateSpells(Encounter encounter)
+        {
+            var actor = encounter.Active;
+            var open = SpellListOpen && actor != null && _controller.IsPlayerTurn && actor.Caster != null;
+            Show(_spells, open);
+            if (!open)
+            {
+                _spellKey = null;
+                _slotSpells.Clear();
+                return;
+            }
+
+            var spells = CastSpellAction.For(actor, _spellshapes);
+            var turn = actor.Creature.Turn;
+            var states = spells.Select(s =>
+            {
+                var why = s.WhyNot(encounter, actor, ActionTarget.None);
+                var blocked = !s.IsSupported || !s.Option.Usable;
+                var cost = s.Cost(encounter, actor, ActionTarget.None);
+                var usable = !blocked && cost <= turn.ActionsRemaining && (s.TargetKind != ActionTargetKind.None || why == null);
+                return (spell: s, cost, usable, why, blocked);
+            }).ToList();
+            var pending = (_controller.PendingAction as CastSpellAction)?.Id;
+            var key = $"{actor.Name}|{SlotSummary(actor.Caster)}|{pending}|{string.Join(",", _spellshapes)}|" + string.Join(",", states.Select(s => $"{s.spell.Id}:{s.cost}:{s.usable}"));
+            if (key == _spellKey)
+            {
+                return;
+            }
+
+            _spellKey = key;
+            _tip.Hide();
+            _spells.Clear();
+            var header = Box("combat-spells-header");
+            header.Add(UiKit.Label($"<b>Spells</b>    {SlotSummary(actor.Caster)}    <color=#c8d2e6>Spell DC {actor.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.SpellDc).Dc}</color>", "combat-small"));
+            var grow = new VisualElement { pickingMode = PickingMode.Ignore };
+            grow.style.flexGrow = 1f;
+            header.Add(grow);
+
+            // Spellshape feats: toggles that add their extra action to every spell in the list they fit.
+            foreach (var shape in Spellshapes.Feats.Where(f => actor.Feats.Contains(f.Value)).Select(f => f.Key))
+            {
+                var on = _spellshapes.Contains(shape);
+                var id = shape;
+                var toggle = UiKit.Button($"{Spellshapes.Name(shape)} Spell +◆", () =>
+                {
+                    if (!_spellshapes.Remove(id))
+                    {
+                        _spellshapes.Add(id);
+                    }
+
+                    _controller.CancelPendingAction();
+                    _spellKey = null;
+                }, "combat-spellshape");
+                toggle.EnableInClassList("combat-action--selected", on);
+                header.Add(toggle);
+            }
+
+            _spells.Add(header);
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("combat-spells-scroll");
+            _spells.Add(scroll);
+            _slotSpells = states.Select(s => s.spell).ToList();
+            foreach (var group in states.GroupBy(s => GroupName(s.spell)))
+            {
+                scroll.Add(UiKit.Label($"<color=#ffd77a><b>{group.Key}</b></color>", "combat-spell-group"));
+                foreach (var s in group)
+                {
+                    var spell = s.spell;
+                    var index = _slotSpells.IndexOf(spell);
+                    var keyText = index < GameInput.ActionSlotCount ? GameInput.Keys(GameInput.ActionSlot(index)) : string.Empty;
+                    var row = UiKit.Button($"{CombatController.Pips(s.cost)}  {spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=11>{Describe(spell)}</size></color>"
+                        + (keyText.Length > 0 ? $"  <size=9><color=#a9a49a>[{keyText}]</color></size>" : string.Empty),
+                        () => ChooseSpell(spell), "combat-spell");
+                    row.SetEnabled(s.usable);
+                    row.EnableInClassList("combat-action--selected", pending == spell.Id);
+                    var why = s.why;
+                    var blocked = s.blocked;
+                    _tip.Attach(row, () => !spell.IsSupported ? $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md)." : blocked ? why : Tip(spell));
+                    scroll.Add(row);
+                }
+            }
+        }
+
+        private void ChooseSpell(CastSpellAction spell)
+        {
+            if (_controller.PendingAction is CastSpellAction pending && pending.Id == spell.Id)
+            {
+                _controller.CancelPendingAction();
+            }
+            else
+            {
+                _controller.ChooseAction(spell);
+                SpellListOpen = spell.TargetKind != ActionTargetKind.None && _controller.PendingAction != null;
+            }
+
+            _spellKey = null;
+            _barKey = null;
+        }
+
+        private static string GroupName(CastSpellAction spell)
+        {
+            switch (spell.Option.Kind)
+            {
+                case SpellSourceKind.Cantrip: return "Cantrips (at will)";
+                case SpellSourceKind.Focus: return "Focus spells (1 Focus Point)";
+                case SpellSourceKind.Scroll: return "Scrolls";
+                case SpellSourceKind.Wand: return "Wands (once a day)";
+                case SpellSourceKind.Staff: return spell.Option.Item != null ? $"{spell.Option.Item.Item.Name} ({spell.Option.Item.Charges} charges)" : "Staff";
+                default: return $"Rank {spell.Option.Rank}";
+            }
+        }
+
+        private static string SlotSummary(Spellcaster caster)
+        {
+            if (caster.Slots != null)
+            {
+                return string.Join("  ", Enumerable.Range(1, caster.HighestRank).Where(r => caster.Slots.Total(r) > 0).Select(r => $"R{r} {caster.Slots.Remaining(r)}/{caster.Slots.Total(r)}"));
+            }
+
+            if (caster.Prepared != null)
+            {
+                var ready = caster.Prepared.Slots.Count(s => s.IsReady);
+                return $"{ready}/{caster.Prepared.Slots.Count} prepared slots ready";
+            }
+
+            return string.Empty;
+        }
+
+        private static string Heightened(CastSpellAction spell) => spell.Option.IsHeightened ? $" <size=10>(heightened to {spell.Option.Rank})</size>" : string.Empty;
+
+        private static string Describe(CastSpellAction spell)
+        {
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(spell.Option.Label))
+            {
+                parts.Add(spell.Option.Label);
+            }
+
+            if (spell.Option.Kind == SpellSourceKind.PreparedSlot && !spell.Option.Usable)
+            {
+                parts.Add("spent");
+            }
+
+            var numbers = spell.Numbers;
+            if (numbers.Area != null && numbers.Area.SizeFeet > 0)
+            {
+                parts.Add($"{numbers.Area.SizeFeet}-ft {numbers.Area.Shape}");
+            }
+
+            if (!string.IsNullOrEmpty(numbers.Defense))
+            {
+                parts.Add(numbers.Defense == "ac" ? "attack" : numbers.Defense);
+            }
+
+            if (!spell.IsSupported)
+            {
+                parts.Add("not in combat yet");
+            }
+
+            return string.Join(" · ", parts);
+        }
+
+        private static string Tip(CastSpellAction spell)
+        {
+            var effect = spell.Spell.Effect;
+            var numbers = spell.Numbers;
+            var lines = new List<string> { $"<b>{spell.Spell.Name}</b>  {CombatController.Pips(spell.Actions)}" };
+            var traits = ActionInfo.Traits(ContentSource.Registry, spell);
+            if (traits.Count > 0)
+            {
+                lines.Add($"<color=#d6b262>{string.Join(", ", traits).ToUpperInvariant()}</color>");
+            }
+
+            var range = SpellResolver.RangeFeet(spell.Spell, numbers);
+            if (range > 0f)
+            {
+                lines.Add(range <= SpellResolver.TouchReachFeet ? "Range: touch" : $"Range: {range} ft");
+            }
+
+            if (numbers.Damage.Count > 0)
+            {
+                lines.Add("Damage: " + string.Join(" + ", numbers.Damage.Select(d => $"{d.Dice} {d.Type}")));
+            }
+
+            if (numbers.Healing != null)
+            {
+                lines.Add($"Healing: {numbers.Healing}{(numbers.HealingBonus > 0 ? " + " + numbers.HealingBonus : string.Empty)}");
+            }
+
+            if (!string.IsNullOrEmpty(spell.Spell.Description))
+            {
+                lines.Add(spell.Spell.Description);
+            }
+
+            if (effect != null && effect.Narrative)
+            {
+                lines.Add("<i>No combat effect.</i>");
+            }
+
+            return string.Join("\n", lines);
+        }
+
+        // ---- Hero point prompt ----
+
+        private void UpdatePrompt()
+        {
+            var prompt = _controller.HeroPointQuestion;
+            Show(_prompt, prompt != null);
+            var key = prompt == null ? null : $"{prompt.Who.Name}|{prompt.Text}|{prompt.Who.HeroPoints?.Current}";
+            if (key == _promptKey)
+            {
+                return;
+            }
+
+            _promptKey = key;
+            _prompt.Clear();
+            if (prompt == null)
+            {
+                return;
+            }
+
+            _prompt.Add(UiKit.Label($"<b><color=#f2c84b>Hero point</color></b>  {prompt.Who.Name}: {HeroPointPips(prompt.Who)}", "combat-small"));
+            _prompt.Add(UiKit.Label(prompt.Text, "combat-prompt-text"));
+            var row = UiKit.Row(
+                UiKit.Button(prompt.Yes, () => _controller.AnswerHeroPoint(true), "crpg-button--primary"),
+                UiKit.Button(prompt.No, () => _controller.AnswerHeroPoint(false)),
+                UiKit.Label("<size=10>Turn off asking on the character sheet.</size>", "combat-small"));
+            _prompt.Add(row);
+        }
+
+        // ---- Hover text (target preview) ----
+
+        private void UpdateHover()
+        {
+            var text = _controller.HoverText;
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (string.IsNullOrEmpty(text) || mouse == null || _container.panel == null)
+            {
+                _hover.style.display = DisplayStyle.None;
+                return;
+            }
+
+            var screen = mouse.position.ReadValue();
+            var at = RuntimePanelUtils.ScreenToPanel(_container.panel, new Vector2(screen.x, Screen.height - screen.y));
+            _hover.text = text;
+            _hover.style.display = DisplayStyle.Flex;
+            _hover.style.left = at.x + 18f;
+            _hover.style.top = at.y + 14f;
+        }
+
+        // ---- Floating text ----
+
+        private void UpdateFloatingText()
+        {
+            var camera = _controller.ViewCamera;
+            for (var i = _floating.Count - 1; i >= 0; i--)
+            {
+                if (Time.time - _floating[i].start > _floatingSeconds)
+                {
+                    _floating[i].label.RemoveFromHierarchy();
+                    _floating.RemoveAt(i);
+                }
+            }
+
+            if (camera == null || _container.panel == null)
+            {
+                return;
+            }
+
+            var stacked = new Dictionary<Combatant, int>();
+            foreach (var (label, text, at, start) in _floating)
+            {
+                var age = (Time.time - start) / _floatingSeconds;
+                stacked.TryGetValue(text.Target, out var index);
+                stacked[text.Target] = index + 1;
+                var screen = camera.WorldToScreenPoint(at);
+                if (screen.z < 0f)
+                {
+                    label.style.display = DisplayStyle.None;
+                    continue;
+                }
+
+                var point = RuntimePanelUtils.ScreenToPanel(_container.panel, new Vector2(screen.x, Screen.height - screen.y));
+                label.style.display = DisplayStyle.Flex;
+                label.style.left = point.x - 120f;
+                label.style.top = point.y - (age * 40f) - (index * 22f) - 12f;
+                label.style.opacity = 1f - (age * age);
+            }
+        }
+
+        private static Color ColorFor(FloatingTextKind kind)
+        {
+            switch (kind)
+            {
+                case FloatingTextKind.CriticalHit: return new Color(1f, 0.55f, 0.15f);
+                case FloatingTextKind.Hit: return new Color(1f, 0.9f, 0.35f);
+                case FloatingTextKind.Miss: return new Color(0.75f, 0.8f, 0.9f);
+                case FloatingTextKind.Heal: return new Color(0.45f, 1f, 0.5f);
+                default: return Color.white;
+            }
+        }
+
+        // ---- Log ----
+
+        private void ToggleLog()
+        {
+            _logOpen = !_logOpen;
+            _logToggle.text = _logOpen ? "Combat log ▾" : "Combat log ▸";
+            _logPanel.EnableInClassList("combat-log--closed", !_logOpen);
+            Show(_logScroll, _logOpen);
+        }
+
+        private void UpdateLog(Encounter encounter)
+        {
+            var entries = encounter.Log.Entries;
+            if (encounter != _logEncounter)
+            {
+                _logEncounter = encounter;
+                _logCount = -1;
+            }
+
+            if (entries.Count != _logCount)
+            {
+                _logCount = entries.Count;
+
+                // The newest roll opens by itself so its numbers are visible; the one it replaces closes again.
+                var newest = Crpg.Game.Settings.GameplayOptions.ShowRollBreakdowns ? entries.LastOrDefault(e => e.Details.Count > 0) : null;
+                if (newest != null && newest != _autoExpanded)
+                {
+                    if (_autoExpanded != null)
+                    {
+                        _expanded.Remove(_autoExpanded);
+                    }
+
+                    _expanded.Add(newest);
+                    _autoExpanded = newest;
+                }
+
+                _logDirty = true;
+            }
+
+            if (!_logDirty)
+            {
+                return;
+            }
+
+            _logDirty = false;
+            _logScroll.Clear();
+            foreach (var entry in entries)
+            {
+                var open = _expanded.Contains(entry);
+                var line = UiKit.Label((entry.Details.Count > 0 ? (open ? "▾ " : "▸ ") : "   ") + entry.Summary, "combat-log-entry");
+                var item = entry;
+                line.RegisterCallback<ClickEvent>(_ =>
+                {
+                    if (!_expanded.Remove(item))
+                    {
+                        _expanded.Add(item);
+                    }
+
+                    if (item == _autoExpanded)
+                    {
+                        _autoExpanded = null;
+                    }
+
+                    _logDirty = true;
+                });
+                _logScroll.Add(line);
+                if (open)
+                {
+                    foreach (var detail in entry.Details)
+                    {
+                        _logScroll.Add(UiKit.Label($"<color=#c8d2e6>{detail}</color>", "combat-log-detail"));
+                    }
+                }
+            }
+
+            // Scroll to the newest once the new lines have a size.
+            _logScroll.schedule.Execute(() => _logScroll.scrollOffset = new Vector2(0f, float.MaxValue)).StartingIn(0);
+        }
+
+        /// <summary>Whether a log entry's breakdown is open (tests).</summary>
+        public bool IsExpanded(CombatLogEntry entry) => _expanded.Contains(entry);
+
+        // ---- Result ----
+
+        private void UpdateBanner(Encounter encounter)
+        {
+            var state = encounter.State == EncounterState.Victory && !_bannerDismissed ? "victory" : encounter.State == EncounterState.Defeat ? "defeat" : null;
+            Show(_banner.parent, state != null);
+            var key = state == null ? null : $"{state}|{encounter.ExperienceAwarded}";
+            if (key == _bannerKey)
+            {
+                return;
+            }
+
+            _bannerKey = key;
+            _banner.Clear();
+            if (state == "victory")
+            {
+                _banner.Add(UiKit.Label("Victory", "combat-banner-title"));
+                _banner.Add(UiKit.Label($"Each party member earns {encounter.ExperienceAwarded} XP.", "combat-banner-text"));
+                _banner.Add(UiKit.Row(
+                    UiKit.Button("Continue", () => { _bannerDismissed = true; _bannerKey = null; }, "crpg-button--primary"),
+                    UiKit.Button("Restart test", _controller.Restart)));
+            }
+            else if (state == "defeat")
+            {
+                _banner.Add(UiKit.Label("<color=#ff6655>Defeat</color>", "combat-banner-title"));
+                _banner.Add(UiKit.Label("The whole party is down.", "combat-banner-text"));
+                _banner.Add(UiKit.Row(UiKit.Button("Restart", _controller.Restart, "crpg-button--primary")));
+            }
+        }
+
+        // ---- Scene hint ----
+
+        private void UpdateHint(Encounter encounter)
+        {
+            var lines = new List<string>();
+            if (encounter == null)
+            {
+                var hint = _sceneHint();
+                if (!string.IsNullOrEmpty(hint))
+                {
+                    lines.Add(hint);
+                }
+
+                if (_controller.EncounterWarning != null)
+                {
+                    lines.Add($"<color=#ff7a5c><b>{_controller.EncounterWarning}</b></color>");
+                }
+            }
+
+            var key = string.Join("\n", lines);
+            if (key == _hintKey)
+            {
+                return;
+            }
+
+            _hintKey = key;
+            _hint.text = key;
+            Show(_hint, lines.Count > 0);
+        }
+
+        // ---- Helpers ----
+
+        private static void Show(VisualElement element, bool show) => element.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+
+        private static VisualElement Box(string className)
+        {
+            var box = UiKit.Box(className);
+            box.pickingMode = PickingMode.Position;
+            return box;
+        }
+
+        /// <summary>A full-screen layer that lets clicks through to the world except on its panels.</summary>
+        private static VisualElement Layer(string className)
+        {
+            var layer = UiKit.Box(className);
+            layer.pickingMode = PickingMode.Ignore;
+            return layer;
+        }
+
+        private static VisualElement Centered(string className, VisualElement child)
+        {
+            var row = Layer(className);
+            row.Add(child);
+            return row;
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "action.shove",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shove",
+  "description": "Use Athletics against the target's Fortitude DC to push it back 5 feet, or 10 on a critical success.",
+  "traits": [
+    "trait.attack"
+  ]
+}
