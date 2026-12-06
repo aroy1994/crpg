@@ -114,6 +114,7 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 - **Saint avatars:** the Avatar spell's forms are tied to Paizo gods; each saint needs its own avatar form before Avatar is castable.
 
 - **From overnight batch 1 review (2026-12-06):**
+  - **Owner approved:** new games start in Silverdell on the Ravensmoor road; the Grey Company camp gets a rest spot; all worn gloves hide the Mark; suspicion +2/day and mine interrupts 15/30/45% kept; the small rules shortcuts in `docs/overnight-1-summary.md` stay for now.
   - Dream presentation is too faint: the scene stays fully visible and quest toasts show over the dream. Make the dream screen darker and hide toasts/HUD during it.
   - Silverdell still shows the test scene's hint line ("Combat: walk through the doorway into the north room…").
   - The area readout says "Bright light" in the dark mine when a party member carries a torch; show the area's own light level and the carried light separately.
