@@ -58,6 +58,8 @@ Each entry lists what the task covers, what it depends on, and what must be deci
 
 ---
 
+**Overnight batch 1 (queued 2026-12-05, spec `docs/systems/overnight-1.md`):** O-1 HUD fix, 4-2h, 4-9, 4-3g, 4-8, 4-10, M7, M5, M8a (greybox). M6 is mostly covered by 4-4 plus M5's quest saves.
+
 ## Phase 5: Milestones (the playable game)
 
 ### M1 Movement on a test map (done 2026-12-05)
