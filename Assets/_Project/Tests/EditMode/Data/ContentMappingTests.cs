@@ -16,11 +16,14 @@ namespace Crpg.Tests.EditMode.Data
         [Test]
         public void Conditions_ComeFromJson()
         {
-            Assert.AreEqual(19, ConditionCatalog.All.Count());
+            Assert.AreEqual(22, ConditionCatalog.All.Count());
             var frightened = ConditionCatalog.Get(ConditionCatalog.Frightened);
             Assert.AreEqual(ConditionEnding.DecreasesAtEndOfTurn, frightened.Ending);
             Assert.AreEqual(-1, frightened.Modifiers.Single().AmountPerValue);
             CollectionAssert.AreEqual(new[] { ConditionCatalog.OffGuard }, ConditionCatalog.Get(ConditionCatalog.Prone).Implies);
+            Assert.AreEqual(5, ConditionCatalog.Get(ConditionCatalog.Grabbed).ManipulateFlatCheckDc);
+            Assert.AreEqual(11, ConditionCatalog.Get(ConditionCatalog.Blinded).TargetingFlatCheckDc);
+            Assert.IsTrue(ConditionCatalog.Get(ConditionCatalog.Restrained).BlocksAttackAndManipulate);
         }
 
         [Test]

@@ -70,6 +70,9 @@ namespace Crpg.Game.Combat
         /// <summary>For <see cref="CombatEffectKind.Modifier"/>: the bonus or penalty.</summary>
         public Modifier Bonus { get; set; }
 
+        /// <summary>For a grabbed or restrained hold: the DC to Escape it, if not the holder's Athletics or spell DC.</summary>
+        public int? EscapeDc { get; set; }
+
         /// <summary>The spell that made it (sustaining the spell keeps it going).</summary>
         public string SpellId { get; set; }
 

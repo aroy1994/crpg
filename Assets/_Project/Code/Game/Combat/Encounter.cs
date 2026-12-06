@@ -4,6 +4,7 @@ using System.Linq;
 using Crpg.Game.Combat.Actions;
 using Crpg.Game.Combat.Reactions;
 using Crpg.Rules.Actions;
+using Crpg.Rules.Checks;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Progression;
@@ -155,6 +156,12 @@ namespace Crpg.Game.Combat
                 return null;
             }
 
+            whyNot = BlockedByConditions(action, actor);
+            if (whyNot != null)
+            {
+                return null;
+            }
+
             var cost = action.Cost(this, actor, target);
             if (cost > actor.Creature.Turn.ActionsRemaining)
             {
@@ -168,9 +175,68 @@ namespace Crpg.Game.Combat
                 return null;
             }
 
-            var outcome = action.Execute(this, actor, target);
+            var outcome = FailedFlatCheck(action, actor, target) ?? action.Execute(this, actor, target);
+            if (outcome.MovedTo.HasValue)
+            {
+                // A grappler who moves away lets go.
+                Actions.Grapples.ReleaseAllHeldBy(this, actor);
+            }
+
             CheckForEnd();
             return outcome;
+        }
+
+        /// <summary>Restrained allows no attack or manipulate actions except Escape.</summary>
+        private static string BlockedByConditions(ICombatAction action, Combatant actor)
+        {
+            if (action is Actions.EscapeAction || !actor.Creature.Conditions.BlocksAttackAndManipulate)
+            {
+                return null;
+            }
+
+            return Actions.ActionTraits.IsAttack(action) || Actions.ActionTraits.IsManipulate(action) ? $"{actor.Name} is restrained: only Escape will work." : null;
+        }
+
+        /// <summary>
+        /// The flat checks some conditions put on an action, rolled after the actions are spent: grabbed (DC 5) for a
+        /// manipulate action, and dazzled (DC 5) or blinded (DC 11) to target another creature. On a failure the
+        /// actions are lost (an attack still counts toward the multiple attack penalty) and this returns the outcome.
+        /// </summary>
+        private ActionOutcome FailedFlatCheck(ICombatAction action, Combatant actor, ActionTarget target)
+        {
+            var conditions = actor.Creature.Conditions;
+            if (Actions.ActionTraits.IsManipulate(action) && conditions.ManipulateFlatCheckDc > 0)
+            {
+                var flat = Rules.Checks.Check.Flat(Roller, conditions.ManipulateFlatCheckDc);
+                if (!flat.Degree.IsSuccess())
+                {
+                    return Fumbled(action, actor, $"{actor.Name} fumbles the {action.Name} while held.", flat);
+                }
+            }
+
+            var foe = target.Creature;
+            if (foe != null && foe != actor && conditions.TargetingFlatCheckDc > 0)
+            {
+                var flat = Rules.Checks.Check.Flat(Roller, conditions.TargetingFlatCheckDc);
+                if (!flat.Degree.IsSuccess())
+                {
+                    return Fumbled(action, actor, $"{actor.Name} can't make out {foe.Name}: the {action.Name} goes astray.", flat);
+                }
+            }
+
+            return null;
+        }
+
+        private ActionOutcome Fumbled(ICombatAction action, Combatant actor, string summary, Rules.Checks.CheckResult flat)
+        {
+            if (Actions.ActionTraits.IsAttack(action))
+            {
+                actor.Creature.Turn.RecordAttack();
+            }
+
+            Log.Add(summary, $"Flat check: d20 ({flat.NaturalRoll}) vs DC {flat.Dc}: {CombatLog.DescribeDegree(flat.Degree)}");
+            Log.Float(actor, "Fumbled", FloatingTextKind.Miss);
+            return new ActionOutcome(summary);
         }
 
         public ActionOutcome Perform(ICombatAction action, ActionTarget target) => Perform(action, target, out _);
@@ -264,6 +330,7 @@ namespace Crpg.Game.Combat
             CombatEffects.Tick(Combatants, actor, atStart: true);
             actor.ShieldRaised = false;
             actor.UsedFlourish = false;
+            actor.EscapeFumbled = false;
             var dyingBefore = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);
             var report = actor.Creature.StartTurn(Roller);
             if (report.RecoveryCheck != null)

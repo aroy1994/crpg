@@ -130,6 +130,9 @@ namespace Crpg.Game.Combat
         /// <summary>A flourish action was used this turn (only one per turn).</summary>
         public bool UsedFlourish { get; internal set; }
 
+        /// <summary>Critically failed an Escape this turn: no more tries until the next turn.</summary>
+        public bool EscapeFumbled { get; internal set; }
+
         /// <summary>Has decided to run (enemy morale); escapes at the end of its turn.</summary>
         public bool IsFleeing { get; internal set; }
 
@@ -155,6 +158,7 @@ namespace Crpg.Game.Combat
             ShieldRaised = false;
             TakingCover = false;
             UsedFlourish = false;
+            EscapeFumbled = false;
             InitiativeRoll = null;
             DemoralizedBy.Clear();
             foreach (var effect in Effects.ToList())

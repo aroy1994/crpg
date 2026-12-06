@@ -3,8 +3,11 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "grabbed",
-  "description": "Something is holding you in place. You're off-guard and can't move from your space, and manipulating things takes a flat check to succeed.",
+  "description": "Something is holding you in place. You are off-guard and can't move from your space. A manipulate action takes a DC 5 flat check, rolled after you spend the action, and fails if the check does.",
   "hasValue": false,
-  "implies": [ "condition.off-guard" ],
-  "immobilizes": true
+  "implies": [
+    "condition.off-guard"
+  ],
+  "immobilizes": true,
+  "manipulateFlatCheckDc": 5
 }

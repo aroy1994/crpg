@@ -30,6 +30,11 @@ namespace Crpg.Rules.Conditions
         public const string Unconscious = "condition.unconscious";
         public const string Doomed = "condition.doomed";
         public const string PersistentDamage = "condition.persistent-damage";
+        public const string Blinded = "condition.blinded";
+        public const string Dazzled = "condition.dazzled";
+
+        /// <summary>Stunned for a length of time rather than by a value: no actions until it ends (Player Core).</summary>
+        public const string StunnedTimed = "condition.stunned-timed";
 
         private static Dictionary<string, ConditionDefinition> _definitions = new Dictionary<string, ConditionDefinition>();
 

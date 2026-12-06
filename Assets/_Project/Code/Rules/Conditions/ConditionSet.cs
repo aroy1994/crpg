@@ -195,6 +195,18 @@ namespace Crpg.Rules.Conditions
 
         public bool IsImmobilized => EffectiveDefinitions().Any(d => d.Immobilizes);
 
+        /// <summary>
+        /// The flat check needed to target another creature (0 if none). Blinded overrides dazzled, so the highest
+        /// DC counts.
+        /// </summary>
+        public int TargetingFlatCheckDc => EffectiveDefinitions().Select(d => d.TargetingFlatCheckDc).DefaultIfEmpty(0).Max();
+
+        /// <summary>The flat check a manipulate action needs (grabbed: DC 5), or 0.</summary>
+        public int ManipulateFlatCheckDc => EffectiveDefinitions().Select(d => d.ManipulateFlatCheckDc).DefaultIfEmpty(0).Max();
+
+        /// <summary>Restrained: the only attack or manipulate action allowed is the one to get free.</summary>
+        public bool BlocksAttackAndManipulate => EffectiveDefinitions().Any(d => d.BlocksAttackAndManipulate);
+
         /// <summary>Max HP lost to conditions such as drained (level counts as at least 1).</summary>
         public int MaxHitPointReduction(int level)
         {

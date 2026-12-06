@@ -1,0 +1,9 @@
+{
+  "id": "condition.dazzled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "dazzled",
+  "description": "Glare or flashing light fills your eyes. Everything counts as concealed from you, so targeting a creature takes a DC 5 flat check.",
+  "hasValue": false,
+  "targetingFlatCheckDc": 5
+}

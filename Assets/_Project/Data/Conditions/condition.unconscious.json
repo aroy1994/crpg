@@ -5,7 +5,20 @@
   "name": "unconscious",
   "description": "You're knocked out or asleep and can't act, not even with reactions. You can't see and you're off-guard, and you take a -4 status penalty to AC, Perception and Reflex saves.",
   "hasValue": false,
-  "modifiers": [ { "type": "status", "fixed": -4, "targets": [ "ac", "perception", "reflex" ] } ],
-  "implies": [ "condition.off-guard" ],
+  "modifiers": [
+    {
+      "type": "status",
+      "fixed": -4,
+      "targets": [
+        "ac",
+        "perception",
+        "reflex"
+      ]
+    }
+  ],
+  "implies": [
+    "condition.off-guard",
+    "condition.blinded"
+  ],
   "actionEffect": "noActions"
 }

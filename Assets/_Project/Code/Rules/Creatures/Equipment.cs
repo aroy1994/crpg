@@ -92,11 +92,15 @@ namespace Crpg.Rules.Creatures
         /// <summary>The weapon's traits (e.g. "trait.dwarf"), for weapon familiarity.</summary>
         public IReadOnlyCollection<string> Traits { get; private set; } = Array.Empty<string>();
 
-        public WeaponProfile WithIdentity(string weaponId, IEnumerable<string> traits)
+        /// <summary>The weapon group (e.g. "sword"), for a fighter's chosen group.</summary>
+        public string Group { get; private set; }
+
+        public WeaponProfile WithIdentity(string weaponId, IEnumerable<string> traits, string group = null)
         {
             var copy = (WeaponProfile)MemberwiseClone();
             copy.WeaponId = weaponId;
             copy.Traits = traits?.ToList() ?? new List<string>();
+            copy.Group = group;
             return copy;
         }
 

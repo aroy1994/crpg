@@ -28,6 +28,15 @@ namespace Crpg.Data
         /// <summary>Feet taken off all Speeds while the condition lasts.</summary>
         public int SpeedPenalty { get; set; }
 
+        /// <summary>Flat check DC to target another creature (dazzled 5, blinded 11).</summary>
+        public int TargetingFlatCheckDc { get; set; }
+
+        /// <summary>Flat check DC for manipulate actions (grabbed 5).</summary>
+        public int ManipulateFlatCheckDc { get; set; }
+
+        /// <summary>No attack or manipulate actions except to break free (restrained).</summary>
+        public bool BlocksAttackAndManipulate { get; set; }
+
         public ConditionDefinition ToDefinition()
         {
             return new ConditionDefinition(
@@ -40,7 +49,10 @@ namespace Crpg.Data
                 ActionEffect,
                 Immobilizes,
                 MaxHitPointsLostPerLevelPerValue,
-                SpeedPenalty);
+                SpeedPenalty,
+                TargetingFlatCheckDc,
+                ManipulateFlatCheckDc,
+                BlocksAttackAndManipulate);
         }
 
         public override IEnumerable<string> CheckFields()

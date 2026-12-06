@@ -132,6 +132,8 @@ namespace Crpg.Data
             character.SpellcastingAttribute = classData.Spellcasting?.Attribute;
 
             var saint = build.SaintId != null ? registry.Get<SaintData>(build.SaintId) : null;
+            character.FavoredWeaponId = saint?.FavoredWeapon;
+            character.ChosenWeaponGroup = build.WeaponGroup;
             foreach (var skill in StartingSkills(build, classData, background, subclasses, saint))
             {
                 character.Proficiencies.RaiseTo(skill, ProficiencyRank.Trained);

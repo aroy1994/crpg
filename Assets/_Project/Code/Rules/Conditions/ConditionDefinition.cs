@@ -97,7 +97,10 @@ namespace Crpg.Rules.Conditions
             ConditionActionEffect actionEffect = ConditionActionEffect.None,
             bool immobilizes = false,
             int maxHitPointsLostPerLevelPerValue = 0,
-            int speedPenalty = 0)
+            int speedPenalty = 0,
+            int targetingFlatCheckDc = 0,
+            int manipulateFlatCheckDc = 0,
+            bool blocksAttackAndManipulate = false)
         {
             Id = id ?? throw new ArgumentNullException(nameof(id));
             Name = name ?? throw new ArgumentNullException(nameof(name));
@@ -109,6 +112,9 @@ namespace Crpg.Rules.Conditions
             Immobilizes = immobilizes;
             MaxHitPointsLostPerLevelPerValue = maxHitPointsLostPerLevelPerValue;
             SpeedPenalty = speedPenalty;
+            TargetingFlatCheckDc = targetingFlatCheckDc;
+            ManipulateFlatCheckDc = manipulateFlatCheckDc;
+            BlocksAttackAndManipulate = blocksAttackAndManipulate;
         }
 
         /// <summary>Permanent content ID, e.g. "condition.frightened".</summary>
@@ -135,6 +141,18 @@ namespace Crpg.Rules.Conditions
 
         /// <summary>Feet taken off all Speeds while it lasts (encumbered: 10).</summary>
         public int SpeedPenalty { get; }
+
+        /// <summary>
+        /// DC of the flat check to target another creature while this lasts, or 0. Dazzled makes everything concealed
+        /// to you (DC 5); blinded makes everything hidden to you (DC 11).
+        /// </summary>
+        public int TargetingFlatCheckDc { get; }
+
+        /// <summary>DC of the flat check to use a manipulate action while this lasts, or 0 (grabbed: DC 5).</summary>
+        public int ManipulateFlatCheckDc { get; }
+
+        /// <summary>No attack or manipulate actions except to break free (restrained).</summary>
+        public bool BlocksAttackAndManipulate { get; }
 
         public string DisplayName(int value)
         {

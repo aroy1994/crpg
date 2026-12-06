@@ -52,6 +52,11 @@ namespace Crpg.Game.Combat.Actions
                 return $"{actor.Name} can't move.";
             }
 
+            if (actor.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Prone))
+            {
+                return $"{actor.Name} is prone: Stand first.";
+            }
+
             var path = PathFeet(encounter, actor, target.Point.Value);
             if (float.IsInfinity(path))
             {
@@ -109,6 +114,11 @@ namespace Crpg.Game.Combat.Actions
             if (actor.Creature.Speed < MinimumSpeed || actor.Creature.MaxMovementFeet <= 0)
             {
                 return $"{actor.Name} can't Step.";
+            }
+
+            if (actor.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Prone))
+            {
+                return $"{actor.Name} is prone: Stand first.";
             }
 
             var path = encounter.Terrain.PathLengthFeet(actor.Position, target.Point.Value);

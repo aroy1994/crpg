@@ -185,7 +185,7 @@ namespace Crpg.Data
                 isAgile: Traits.Contains("trait.agile"),
                 itemBonus: potency,
                 damageDice: Crpg.Rules.Items.FundamentalRunes.WeaponDamageDice(DiceExpression.Parse(Damage), strikingDice),
-                damageType: DamageType).WithIdentity(Id, Traits);
+                damageType: DamageType).WithIdentity(Id, Traits, Group);
         }
 
         public static string ProficiencyKeyFor(WeaponCategory category)

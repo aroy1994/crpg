@@ -1,0 +1,9 @@
+{
+  "id": "condition.stunned-timed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "stunned",
+  "description": "You're dazed for a set length of time rather than a number of actions: you can't act at all, not even with reactions, until it ends. It overrides slowed.",
+  "hasValue": false,
+  "actionEffect": "noActions"
+}

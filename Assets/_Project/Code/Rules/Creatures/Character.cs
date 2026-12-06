@@ -289,6 +289,15 @@ namespace Crpg.Rules.Creatures
         /// </summary>
         public ISet<string> WeaponFamiliarities { get; } = new HashSet<string>();
 
+        /// <summary>The favored weapon's content ID (a cleric's saint), ranked by <see cref="ProficiencyKeys.DeityFavoredWeapon"/>.</summary>
+        public string FavoredWeaponId { get; set; }
+
+        /// <summary>
+        /// The weapon group a fighter chose at Fighter Weapon Mastery (e.g. "sword"). Simple, martial and unarmed weapons
+        /// in it use <see cref="ProficiencyKeys.ChosenGroupWeapons"/>; advanced ones <see cref="ProficiencyKeys.ChosenGroupAdvancedWeapons"/>.
+        /// </summary>
+        public string ChosenWeaponGroup { get; set; }
+
         /// <summary>
         /// The best rank that applies to a weapon: its category, the category familiarity treats it as, or training
         /// in that one weapon (a proficiency keyed by its content ID, from Weapon Proficiency's advanced weapon).
@@ -310,6 +319,20 @@ namespace Crpg.Rules.Creatures
             if (weapon.WeaponId != null && Proficiencies[weapon.WeaponId] > rank)
             {
                 rank = Proficiencies[weapon.WeaponId];
+            }
+
+            if (weapon.WeaponId != null && weapon.WeaponId == FavoredWeaponId && Proficiencies[ProficiencyKeys.DeityFavoredWeapon] > rank)
+            {
+                rank = Proficiencies[ProficiencyKeys.DeityFavoredWeapon];
+            }
+
+            if (ChosenWeaponGroup != null && weapon.Group == ChosenWeaponGroup)
+            {
+                var groupKey = weapon.ProficiencyKey == ProficiencyKeys.AdvancedWeapons ? ProficiencyKeys.ChosenGroupAdvancedWeapons : ProficiencyKeys.ChosenGroupWeapons;
+                if (Proficiencies[groupKey] > rank)
+                {
+                    rank = Proficiencies[groupKey];
+                }
             }
 
             return rank;

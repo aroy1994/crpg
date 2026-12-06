@@ -5,6 +5,9 @@
   "name": "restrained",
   "description": "You're tied up or pinned tight. You're off-guard and can't move from your space, and the only attacks or manipulation you can attempt are to break free.",
   "hasValue": false,
-  "implies": [ "condition.off-guard" ],
-  "immobilizes": true
+  "implies": [
+    "condition.off-guard"
+  ],
+  "immobilizes": true,
+  "blocksAttackAndManipulate": true
 }

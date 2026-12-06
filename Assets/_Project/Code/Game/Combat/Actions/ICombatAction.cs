@@ -49,6 +49,13 @@ namespace Crpg.Game.Combat.Actions
         public GroundPoint? MovedTo { get; }
 
         public StrikeResult Strike { get; }
+
+        /// <summary>A creature the action moved by force (Shove), so the scene can slide it there.</summary>
+        public Combatant Pushed { get; set; }
+
+        public GroundPoint? PushedFrom { get; set; }
+
+        public GroundPoint? PushedTo { get; set; }
     }
 
     /// <summary>

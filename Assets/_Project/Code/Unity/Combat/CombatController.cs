@@ -348,6 +348,11 @@ namespace Crpg.Unity.Combat
             {
                 StartCoroutine(WalkTo(ViewOf(actor), Terrain.ToWorld(outcome.MovedTo.Value)));
             }
+
+            if (outcome.Pushed != null && outcome.PushedTo.HasValue)
+            {
+                StartCoroutine(WalkTo(ViewOf(outcome.Pushed), Terrain.ToWorld(outcome.PushedTo.Value)));
+            }
             else if (target.Creature != null && ViewOf(target.Creature) != null)
             {
                 KeepInView(ViewOf(target.Creature).transform.position);

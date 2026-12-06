@@ -57,6 +57,12 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("no actions left");
             }
 
+            var getFree = GetFree(encounter, self);
+            if (getFree != null)
+            {
+                return getFree;
+            }
+
             if (self.IsFleeing || self.HitPointFraction <= FleeAtHitPointFraction)
             {
                 return Flee(encounter, self);
@@ -169,6 +175,27 @@ namespace Crpg.Game.Combat.Ai
             }
 
             return AiDecision.Use(CombatActions.Stride, ActionTarget.At(step), $"closes in on {target.Name}");
+        }
+
+        /// <summary>
+        /// A prone creature stands up first. A held one tries to Escape unless an enemy is already in its reach (it can
+        /// still swing at that one where it stands).
+        /// </summary>
+        private static AiDecision GetFree(Encounter encounter, Combatant self)
+        {
+            if (CombatActions.Stand.WhyNot(encounter, self, ActionTarget.None) == null)
+            {
+                return AiDecision.Use(CombatActions.Stand, ActionTarget.None, "gets back up");
+            }
+
+            if (CombatActions.Escape.WhyNot(encounter, self, ActionTarget.None) != null)
+            {
+                return null;
+            }
+
+            var melee = self.MeleeWeapon;
+            var foeInReach = melee != null && encounter.FoesOf(self).Any(f => f.CanFight && CombatGeometry.InReach(self, f, melee));
+            return foeInReach ? null : AiDecision.Use(CombatActions.Escape, ActionTarget.None, "struggles to break free");
         }
 
         private static AiDecision Flee(Encounter encounter, Combatant self)

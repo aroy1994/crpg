@@ -54,6 +54,9 @@ namespace Crpg.Data
         /// <summary>The cleric's saint (gives the divine skill and favored weapon).</summary>
         public string SaintId { get; set; }
 
+        /// <summary>The weapon group a fighter picks at Fighter Weapon Mastery (level 5), e.g. "sword".</summary>
+        public string WeaponGroup { get; set; }
+
         /// <summary>The skill picked for a heritage that trains one (Skilled Human).</summary>
         public string HeritageSkill { get; set; }
 

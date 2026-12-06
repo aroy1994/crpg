@@ -1,0 +1,11 @@
+{
+  "id": "condition.blinded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "blinded",
+  "description": "You can't see. Every creature counts as hidden from you, so picking one out as a target takes a DC 11 flat check, and they all catch you off-guard. You take a -4 status penalty to Perception and can't be affected by things you'd need to see. Blinded replaces dazzled.",
+  "hasValue": false,
+  "modifiers": [ { "type": "status", "fixed": -4, "targets": [ "perception" ] } ],
+  "implies": [ "condition.off-guard" ],
+  "targetingFlatCheckDc": 11
+}

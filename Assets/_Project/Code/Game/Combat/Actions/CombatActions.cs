@@ -20,6 +20,11 @@ namespace Crpg.Game.Combat.Actions
         public static readonly DualStrikeAction TwinFeint = new DualStrikeAction(twinFeint: true);
         public static readonly TakeCoverAction TakeCover = new TakeCoverAction();
         public static readonly AdministerFirstAidAction FirstAid = new AdministerFirstAidAction();
+        public static readonly GrappleAction Grapple = new GrappleAction();
+        public static readonly TripAction Trip = new TripAction();
+        public static readonly ShoveAction Shove = new ShoveAction();
+        public static readonly EscapeAction Escape = new EscapeAction();
+        public static readonly StandAction Stand = new StandAction();
 
         public static IReadOnlyList<StrikeAction> StrikesFor(Combatant combatant)
         {
@@ -57,7 +62,21 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>Everything to show on the action bar, in a sensible order.</summary>
         public static IReadOnlyList<ICombatAction> For(Combatant combatant)
         {
-            var actions = new List<ICombatAction> { Stride, Step };
+            var actions = new List<ICombatAction>();
+
+            // Getting up or getting loose come first while they matter.
+            if (combatant.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Prone))
+            {
+                actions.Add(Stand);
+            }
+
+            if (Grapples.Holds(combatant).Any())
+            {
+                actions.Add(Escape);
+            }
+
+            actions.Add(Stride);
+            actions.Add(Step);
             actions.AddRange(StrikesFor(combatant));
             actions.AddRange(FeatActionsFor(combatant));
 
@@ -70,6 +89,9 @@ namespace Crpg.Game.Combat.Actions
             actions.Add(TakeCover);
             actions.Add(Demoralize);
             actions.Add(Feint);
+            actions.Add(Grapple);
+            actions.Add(Trip);
+            actions.Add(Shove);
             if (combatant.Feats.Contains(FeintAction.OverextendingFeintFeatId))
             {
                 actions.Add(OverextendingFeint);
