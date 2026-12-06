@@ -1,0 +1,99 @@
+{
+  "id": "creature.hollow-banner-archer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Banner Archer",
+  "description": "A former army bowman who keeps watch over Hollow Banner camps and covers their raids from a distance. Given a moment to aim, it can find a gap in nearly any cover.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 2,
+  "size": "medium",
+  "perception": 11,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 2,
+    "dexterity": 4,
+    "constitution": 1,
+    "intelligence": 0,
+    "wisdom": 3,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.acrobatics": 8,
+    "skill.athletics": 6,
+    "skill.intimidation": 4
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 7,
+    "reflex": 10,
+    "will": 7
+  },
+  "hitPoints": 30,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "composite longbow",
+      "ranged": true,
+      "attackBonus": 10,
+      "damage": "1d8+3",
+      "damageType": "piercing",
+      "traits": [
+        "trait.deadly-d10",
+        "trait.propulsive",
+        "trait.volley-30"
+      ],
+      "rangeFeet": 100
+    },
+    {
+      "name": "shortsword",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d6+4",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d4+4",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.finesse",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Careful Aim",
+      "actions": "2",
+      "traits": [
+        "trait.concentrate"
+      ],
+      "description": "Two actions: one ranged Strike at +1 that ignores concealment and lesser or standard cover, and treats greater cover as standard.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special Strikes yet"
+    }
+  ],
+  "loot": [
+    "item.composite-longbow",
+    "item.arrows",
+    "item.leather-armor",
+    "item.shortsword"
+  ],
+  "lootCopper": 300,
+  "factionId": "faction.hollow-banners"
+}

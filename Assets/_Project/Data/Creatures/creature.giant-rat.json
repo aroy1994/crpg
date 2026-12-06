@@ -1,0 +1,68 @@
+{
+  "id": "creature.giant-rat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Rat",
+  "description": "A rat the size of a terrier, grown fat on spilled grain and worse in the mine's lower galleries. Packs of them swarm anything that smells like food, and their bites carry a lingering sickness.",
+  "traits": [
+    "trait.animal"
+  ],
+  "level": -1,
+  "size": "small",
+  "perception": 5,
+  "senses": [
+    "low-light vision",
+    "scent (imprecise) 30 feet"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 1,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": -4,
+    "wisdom": 1,
+    "charisma": -3
+  },
+  "skills": {
+    "skill.acrobatics": 5,
+    "skill.athletics": 2,
+    "skill.stealth": 5
+  },
+  "armorClass": 15,
+  "saves": {
+    "fortitude": 6,
+    "reflex": 7,
+    "will": 3
+  },
+  "hitPoints": 8,
+  "speed": 30,
+  "otherSpeeds": {
+    "climb": 10
+  },
+  "strikes": [
+    {
+      "name": "jaws",
+      "ranged": false,
+      "attackBonus": 7,
+      "damage": "1d6+1",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Putrid Plague",
+      "traits": [
+        "trait.disease"
+      ],
+      "description": "A bite can pass on a wasting sickness (Fortitude DC 14): first no symptoms, then sickened, then sickened and slowed, then unconsciousness and death over days. The sickness can't be shaken off until it's cured.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no diseases yet: needs afflictions with stages"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

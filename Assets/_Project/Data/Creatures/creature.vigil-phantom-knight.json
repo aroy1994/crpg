@@ -1,0 +1,110 @@
+{
+  "id": "creature.vigil-phantom-knight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vigil Phantom Knight",
+  "description": "A knight of the Vigil whose spirit still stands guard, half in this world and half beyond it. It fights with a sword and bow of pale light that can cut flesh or soul as it chooses.",
+  "traits": [
+    "trait.uncommon",
+    "trait.incorporeal",
+    "trait.spirit"
+  ],
+  "level": 4,
+  "size": "medium",
+  "perception": 13,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": -5,
+    "dexterity": 4,
+    "constitution": 0,
+    "intelligence": 0,
+    "wisdom": 5,
+    "charisma": 4
+  },
+  "skills": {
+    "skill.intimidation": 12
+  },
+  "armorClass": 21,
+  "saves": {
+    "fortitude": 8,
+    "reflex": 12,
+    "will": 13
+  },
+  "hitPoints": 45,
+  "speed": 25,
+  "otherSpeeds": {
+    "fly": 25
+  },
+  "immunities": [
+    "bleed",
+    "poison"
+  ],
+  "resistances": {
+    "all": 3
+  },
+  "strikes": [
+    {
+      "name": "phantom sword",
+      "ranged": false,
+      "attackBonus": 14,
+      "damage": "1d8+7",
+      "damageType": "slashing",
+      "traits": [
+        "trait.finesse",
+        "trait.magical",
+        "trait.versatile-p"
+      ]
+    },
+    {
+      "name": "phantom bow",
+      "ranged": true,
+      "attackBonus": 14,
+      "damage": "1d8+5",
+      "damageType": "piercing",
+      "traits": [
+        "trait.deadly-d10",
+        "trait.magical",
+        "trait.volley-30"
+      ],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Incorporeal",
+      "traits": [],
+      "description": "It has no body: it moves through solid things, and its resistance 3 to all damage doesn't apply to force, spirit or vitality damage or ghost touch weapons, and doubles against non-magical attacks.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "resistance exceptions and incorporeal movement aren't modelled; the flat resistance to all damage is"
+    },
+    {
+      "name": "Spirit Immunities",
+      "traits": [],
+      "description": "Also immune to disease, paralysis and precision damage, and takes a -1 penalty to saves against death effects.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "condition and effect immunities aren't data yet"
+    },
+    {
+      "name": "Phantom Touch",
+      "traits": [],
+      "description": "Can make any Strike deal spirit damage instead.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no choice of damage type for creature Strikes yet"
+    },
+    {
+      "name": "Walk Between",
+      "actions": "2",
+      "traits": [],
+      "description": "Two actions: steps fully into the spirit world, or back into both at once.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no planes in combat"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

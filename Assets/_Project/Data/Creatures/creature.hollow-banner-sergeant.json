@@ -1,0 +1,134 @@
+{
+  "id": "creature.hollow-banner-sergeant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Banner Sergeant",
+  "description": "An old sergeant who kept the habits of command when the war ended and the pay stopped. Bandits follow it because it keeps them alive, and it charges into a fight behind a battered shield.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 3,
+  "size": "medium",
+  "perception": 8,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 1,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 1,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.athletics": 11,
+    "skill.diplomacy": 6,
+    "skill.intimidation": 9,
+    "skill.society": 5
+  },
+  "armorClass": 19,
+  "saves": {
+    "fortitude": 10,
+    "reflex": 6,
+    "will": 8
+  },
+  "hitPoints": 45,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "warhammer",
+      "ranged": false,
+      "attackBonus": 13,
+      "damage": "1d8+7",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.shove"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 13,
+      "damage": "1d4+7",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 10,
+      "damage": "1d8+3",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Shield Block",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Uses its shield to soak damage from a hit.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Air of Authority",
+      "traits": [
+        "trait.aura",
+        "trait.emotion",
+        "trait.mental"
+      ],
+      "description": "Creatures of its level or lower within 10 feet have a -2 penalty to their Will DC against its Intimidation.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature auras aren't run yet"
+    },
+    {
+      "name": "Bravery",
+      "traits": [],
+      "description": "A success on a Will save against fear counts as a critical success, and any frightened value it gains is 1 lower.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature save adjustments aren't data yet"
+    },
+    {
+      "name": "Sudden Charge",
+      "actions": "2",
+      "traits": [],
+      "description": "Once a round, two actions: Stride twice, then Strike if an enemy is in reach.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    },
+    {
+      "name": "Shield",
+      "traits": [],
+      "description": "Carries a steel shield: AC 21 with it raised (Hardness 5, 20 HP).",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures don't Raise a Shield yet"
+    }
+  ],
+  "loot": [
+    "item.warhammer",
+    "item.crossbow",
+    "item.bolts",
+    "item.breastplate",
+    "item.steel-shield",
+    "item.dagger"
+  ],
+  "lootCopper": 900,
+  "factionId": "faction.hollow-banners"
+}

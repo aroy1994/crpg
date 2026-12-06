@@ -1,0 +1,19 @@
+{
+  "id": "faction.crowned-circle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Crowned Circle",
+  "shortName": "Crowned Circle",
+  "description": "A secret cult devoted to St. Morwen, the saint the Church calls a heretic. Its members crave power and ask few questions about where it comes from, which makes them the Prisoner's first and most willing servants.",
+  "traits": [],
+  "wants": [
+    "power, by any means",
+    "the Church humbled",
+    "the Prisoner's favour"
+  ],
+  "leaning": "evil",
+  "rivals": [
+    "faction.church"
+  ],
+  "allies": []
+}

@@ -1,0 +1,97 @@
+{
+  "id": "creature.blackwood-knight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood Knight",
+  "description": "One of Lord Blackwood's sworn officers, armoured and armed with a long halberd. It keeps foes at the end of its reach and steers them where it wants them.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 4,
+  "size": "medium",
+  "perception": 12,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 2,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.athletics": 14,
+    "skill.diplomacy": 8,
+    "skill.intimidation": 8
+  },
+  "armorClass": 21,
+  "saves": {
+    "fortitude": 12,
+    "reflex": 10,
+    "will": 10
+  },
+  "hitPoints": 60,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "halberd",
+      "ranged": false,
+      "attackBonus": 14,
+      "damage": "1d10+7",
+      "damageType": "piercing",
+      "traits": [
+        "trait.reach",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 14,
+      "damage": "1d4+7",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Guard's Parry",
+      "actions": "reaction",
+      "traits": [],
+      "description": "When the lord it protects is attacked within its reach, gives them +2 AC against it and gains +2 to its own attacks and damage until its next turn ends.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Crowd Control",
+      "actions": "1",
+      "traits": [],
+      "description": "After a successful halberd Strike, moves the creature it hit anywhere within its reach, without counting toward its multiple attack penalty.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no Reposition yet"
+    }
+  ],
+  "loot": [
+    "item.halberd",
+    "item.chain-mail",
+    "item.manacles-simple"
+  ],
+  "lootCopper": 1500,
+  "factionId": "faction.house-blackwood"
+}

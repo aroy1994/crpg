@@ -1,0 +1,95 @@
+{
+  "id": "creature.pyre-zealot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pyre Zealot",
+  "description": "A lay follower of the Order of the Pyre, sure that witches lurk behind every misfortune. Pain only makes it angrier: wounded, it throws itself into a frenzy until it drops from exhaustion.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 1,
+  "size": "medium",
+  "perception": 4,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 3,
+    "constitution": 2,
+    "intelligence": 1,
+    "wisdom": -1,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.deception": 3,
+    "skill.intimidation": 3,
+    "skill.occultism": 4,
+    "skill.society": 4,
+    "skill.stealth": 6
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 7,
+    "reflex": 8,
+    "will": 4
+  },
+  "hitPoints": 20,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "dagger",
+      "ranged": false,
+      "attackBonus": 7,
+      "damage": "1d4+4",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 7,
+      "damage": "1d4+4",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    },
+    {
+      "name": "thrown dagger",
+      "ranged": true,
+      "attackBonus": 6,
+      "damage": "1d4+4",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.thrown-10",
+        "trait.versatile-s"
+      ],
+      "rangeFeet": 10
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Zealous Frenzy",
+      "actions": "1",
+      "traits": [],
+      "description": "Once it has taken damage, it can work itself into a frenzy for a minute: +1 to attacks, +2 to damage, -2 to AC, then fatigued.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    }
+  ],
+  "loot": [
+    "item.dagger",
+    "item.leather-armor"
+  ],
+  "lootCopper": 150,
+  "factionId": "faction.order-of-the-pyre"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "creature.giant-bat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Bat",
+  "description": "A bat with a wingspan wider than a cart, roosting in the high natural caverns the miners broke into. It finds its way by sound in total darkness and lashes out with its wings when struck.",
+  "traits": [
+    "trait.animal"
+  ],
+  "level": 2,
+  "size": "large",
+  "perception": 11,
+  "senses": [
+    "echolocation (precise) 40 feet",
+    "low-light vision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 2,
+    "constitution": 3,
+    "intelligence": -4,
+    "wisdom": 3,
+    "charisma": -2
+  },
+  "skills": {
+    "skill.acrobatics": 8,
+    "skill.athletics": 8,
+    "skill.stealth": 8
+  },
+  "armorClass": 18,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 8,
+    "will": 7
+  },
+  "hitPoints": 30,
+  "speed": 15,
+  "otherSpeeds": {
+    "fly": 30
+  },
+  "strikes": [
+    {
+      "name": "fangs",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d10+4",
+      "damageType": "piercing",
+      "traits": []
+    },
+    {
+      "name": "wing",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6+4",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Echolocation",
+      "traits": [],
+      "description": "It hears well enough to pinpoint creatures within 40 feet, even in darkness."
+    },
+    {
+      "name": "Wing Thrash",
+      "actions": "reaction",
+      "traits": [],
+      "description": "When an adjacent enemy damages it, it strikes back with a wing and can strike a second adjacent creature too.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

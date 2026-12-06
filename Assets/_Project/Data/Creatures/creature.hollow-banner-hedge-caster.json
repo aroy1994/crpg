@@ -1,0 +1,67 @@
+{
+  "id": "creature.hollow-banner-hedge-caster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Banner Hedge-Caster",
+  "description": "An unlicensed wizard who sells spells to whoever pays, and right now the Hollow Banners pay. It hangs back behind the fighters, battering foes with bolts of force and slicking the ground under their feet.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 3,
+  "size": "medium",
+  "perception": 7,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 0,
+    "dexterity": 2,
+    "constitution": 1,
+    "intelligence": 4,
+    "wisdom": 1,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.arcana": 11,
+    "skill.society": 9,
+    "skill.stealth": 7,
+    "skill.thievery": 9
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 8,
+    "reflex": 9,
+    "will": 10
+  },
+  "hitPoints": 30,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "staff",
+      "ranged": false,
+      "attackBonus": 7,
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.two-hand-d8"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Arcane Prepared Spells",
+      "traits": [],
+      "description": "DC 20, attack +12. 2nd rank: floating flame, knock, see the unseen. 1st rank: force barrage, grease, mystic armor, sure strike. Cantrips (2nd): daze, detect magic, electric arc, light, message, shield, telekinetic hand.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures can't cast spells yet"
+    }
+  ],
+  "loot": [
+    "item.staff",
+    "item.invisibility-potion"
+  ],
+  "lootCopper": 800,
+  "factionId": "faction.hollow-banners"
+}

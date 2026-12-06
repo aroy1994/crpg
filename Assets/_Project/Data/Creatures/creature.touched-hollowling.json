@@ -1,0 +1,125 @@
+{
+  "id": "creature.touched-hollowling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollowling",
+  "description": "A small winged fiend that slipped through the Breach in the Prisoner's wake. It whispers bargains to the desperate, stings with a numbing venom and mends its own wounds with a breath of dark power.",
+  "traits": [
+    "trait.fiend",
+    "trait.touched",
+    "trait.unholy"
+  ],
+  "level": 1,
+  "size": "tiny",
+  "perception": 7,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": -1,
+    "dexterity": 4,
+    "constitution": 0,
+    "intelligence": 1,
+    "wisdom": 2,
+    "charisma": 2
+  },
+  "skills": {
+    "skill.acrobatics": 7,
+    "skill.arcana": 6,
+    "skill.deception": 7,
+    "skill.religion": 5
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 5,
+    "reflex": 9,
+    "will": 7
+  },
+  "hitPoints": 15,
+  "speed": 20,
+  "otherSpeeds": {
+    "fly": 30
+  },
+  "weaknesses": {},
+  "resistances": {
+    "poison": 3
+  },
+  "strikes": [
+    {
+      "name": "stinger",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d4-1",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.finesse",
+        "trait.magical",
+        "trait.unholy"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Holy Weakness",
+      "traits": [],
+      "description": "Takes 3 extra damage from holy effects.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "holy isn't a damage type yet"
+    },
+    {
+      "name": "Hollowling Venom",
+      "traits": [
+        "trait.poison"
+      ],
+      "description": "A sting injects venom (Fortitude DC 16, up to 6 rounds): 1d6 poison and clumsy 1, then slowed 1 as well.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no poisons yet: needs afflictions with stages"
+    },
+    {
+      "name": "Dark Mending",
+      "actions": "1",
+      "traits": [
+        "trait.concentrate",
+        "trait.healing"
+      ],
+      "description": "Once a round, regains 1d6 HP.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    },
+    {
+      "name": "Innate Spells",
+      "traits": [],
+      "description": "Divine, DC 17: invisibility (self only, at will), charm, detect magic.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures can't cast spells yet"
+    },
+    {
+      "name": "Change Shape",
+      "actions": "1",
+      "traits": [
+        "trait.concentrate",
+        "trait.polymorph"
+      ],
+      "description": "Takes the form of a small animal, losing its venom and spells while disguised.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no shapechanging"
+    },
+    {
+      "name": "Whispered Bargain",
+      "actions": "1",
+      "traits": [
+        "trait.fortune",
+        "trait.unholy"
+      ],
+      "description": "Once a day offers a deal: for an hour the target may roll one attack or save twice and take the better. If the target dies within that hour, its soul is forfeit.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "a story hook, not modelled"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

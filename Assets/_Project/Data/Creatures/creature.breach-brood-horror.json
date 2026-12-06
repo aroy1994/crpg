@@ -1,0 +1,92 @@
+{
+  "id": "creature.breach-brood-horror",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brood Horror",
+  "description": "Something the Prisoner left behind: a tentacled, many-mouthed thing nesting in the deepest hall of the Breach. Its stench sickens, its tentacles batter, and it spits clinging larvae that bleed their hosts.",
+  "traits": [
+    "trait.aberration",
+    "trait.touched"
+  ],
+  "level": 5,
+  "size": "medium",
+  "perception": 12,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 5,
+    "dexterity": 4,
+    "constitution": 4,
+    "intelligence": -4,
+    "wisdom": -2,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.athletics": 13,
+    "skill.intimidation": 11,
+    "skill.stealth": 10
+  },
+  "armorClass": 20,
+  "saves": {
+    "fortitude": 15,
+    "reflex": 12,
+    "will": 8
+  },
+  "hitPoints": 100,
+  "speed": 25,
+  "otherSpeeds": {
+    "climb": 20,
+    "swim": 20
+  },
+  "strikes": [
+    {
+      "name": "tentacle",
+      "ranged": false,
+      "attackBonus": 15,
+      "damage": "2d8+8",
+      "damageType": "bludgeoning",
+      "traits": []
+    },
+    {
+      "name": "larval spit",
+      "ranged": true,
+      "attackBonus": 14,
+      "damage": "2d8",
+      "damageType": "bleed",
+      "traits": [],
+      "rangeFeet": 10
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Revolting Stench",
+      "traits": [
+        "trait.aura",
+        "trait.olfactory"
+      ],
+      "description": "A 20-foot aura: creatures entering or starting their turn in it make a DC 20 Fortitude save or are sickened 1 (sickened 2 on a critical failure); a success makes them immune for a minute.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature auras aren't run yet"
+    },
+    {
+      "name": "Clinging Larvae",
+      "traits": [],
+      "description": "Larval spit's bleed is persistent. A larva latches onto the target: drained 1, and the bleed can't end until the larva is pulled off (Escape DC 21) or killed by area damage.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no persistent damage or latching larvae on creature Strikes yet; spit deals its bleed once"
+    },
+    {
+      "name": "Brood Fever",
+      "traits": [
+        "trait.disease"
+      ],
+      "description": "A tentacle hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no diseases yet: needs afflictions with stages"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

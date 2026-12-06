@@ -1,0 +1,17 @@
+{
+  "id": "faction.crown-assessors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Crown Assessors",
+  "shortName": "Crown Assessors",
+  "description": "The Emperor's tax men, sent to make sure the throne gets its share of the new silver. There are too few of them for so wild a vale, and most can be bribed or frightened off.",
+  "traits": [],
+  "wants": [
+    "the Emperor's share of the silver",
+    "honest ledgers",
+    "respect for the Crown"
+  ],
+  "leaning": "lawful",
+  "rivals": [],
+  "allies": []
+}

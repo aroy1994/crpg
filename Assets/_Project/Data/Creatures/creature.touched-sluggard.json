@@ -1,0 +1,114 @@
+{
+  "id": "creature.touched-sluggard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mire Sluggard",
+  "description": "A squat, heavy-jawed fiend born of sloth, dragged into the world by the Prisoner's passing. Some turns it barely stirs; others it erupts in a flurry of claws.",
+  "traits": [
+    "trait.fiend",
+    "trait.touched",
+    "trait.unholy"
+  ],
+  "level": 2,
+  "size": "small",
+  "perception": 6,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 0,
+    "constitution": 4,
+    "intelligence": -3,
+    "wisdom": 0,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.acrobatics": 6,
+    "skill.athletics": 8,
+    "skill.deception": 6,
+    "skill.stealth": 6
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 10,
+    "reflex": 4,
+    "will": 8
+  },
+  "hitPoints": 36,
+  "speed": 20,
+  "strikes": [
+    {
+      "name": "jaws",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d8+4",
+      "damageType": "piercing",
+      "traits": [
+        "trait.magical",
+        "trait.unholy"
+      ]
+    },
+    {
+      "name": "claw",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d6+4",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile",
+        "trait.magical",
+        "trait.unholy"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Holy and Cold Iron Weakness",
+      "traits": [],
+      "description": "Takes 3 extra damage from holy effects and cold iron.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "holy and cold iron aren't damage types yet"
+    },
+    {
+      "name": "Sloth",
+      "traits": [],
+      "description": "At the start of each turn it rolls 1d4 to see how many actions it gets (at most 3).",
+      "needsEngineSupport": true,
+      "engineSupportReason": "variable actions per turn aren't modelled"
+    },
+    {
+      "name": "Cower",
+      "actions": "1",
+      "traits": [],
+      "description": "+4 AC and -2 to attacks until it moves.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    },
+    {
+      "name": "Frenzied Slashes",
+      "actions": "3",
+      "traits": [],
+      "description": "Three actions: three claw Strikes at -2 each against one target, counted as one for its multiple attack penalty; clumsy 2 afterwards.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    },
+    {
+      "name": "Vicious Criticals",
+      "traits": [],
+      "description": "A critical claw hit adds 1d6 persistent bleed.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no on-critical riders for creatures yet"
+    },
+    {
+      "name": "Innate Spells",
+      "traits": [],
+      "description": "Divine, DC 16: fear, slow.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures can't cast spells yet"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

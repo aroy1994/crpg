@@ -1,0 +1,111 @@
+{
+  "id": "creature.hollow-banner-thug",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Banner Thug",
+  "description": "Muscle for the Hollow Banners: a deserter who found that a club and a bad temper pay better than soldiering. Thugs break bones to make a point and drag down anyone who tries to run.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 2,
+  "size": "medium",
+  "perception": 8,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 3,
+    "dexterity": 2,
+    "constitution": 3,
+    "intelligence": -1,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.athletics": 7,
+    "skill.intimidation": 6,
+    "skill.stealth": 6
+  },
+  "armorClass": 18,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 8,
+    "will": 6
+  },
+  "hitPoints": 30,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "club",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6+5",
+      "damageType": "bludgeoning",
+      "traits": []
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d4+5",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    },
+    {
+      "name": "sling",
+      "ranged": true,
+      "attackBonus": 8,
+      "damage": "1d6+5",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.propulsive"
+      ],
+      "rangeFeet": 50
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Sneak Attack",
+      "traits": [],
+      "description": "Deals an extra 1d6 precision damage to off-guard targets.",
+      "precisionDiceVsOffGuard": "1d6"
+    },
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Brutal Beating",
+      "traits": [],
+      "description": "When it scores a critical hit, the target is frightened 1 and can be shoved back up to 10 feet.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no on-critical riders for creatures yet"
+    },
+    {
+      "name": "Combat Grab",
+      "actions": "1",
+      "traits": [],
+      "description": "A melee Strike with a free hand; on a hit the target is grabbed until the end of the thug's next turn.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature Grapple-on-hit isn't run by the AI yet"
+    }
+  ],
+  "loot": [
+    "item.club",
+    "item.sling",
+    "item.sling-bullets",
+    "item.studded-leather-armor"
+  ],
+  "lootCopper": 400,
+  "factionId": "faction.hollow-banners"
+}

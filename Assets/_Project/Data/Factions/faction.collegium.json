@@ -1,0 +1,18 @@
+{
+  "id": "faction.collegium",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Collegium",
+  "description": "The arcane guild that grants licenses to practise magic, and would like to be the only door to it. Its scholars hunger for Elder Age lore, and a broken prison of that age is the most interesting thing to happen in years.",
+  "traits": [],
+  "wants": [
+    "a monopoly on arcane magic",
+    "Elder Age lore to study",
+    "the broken prison opened to its scholars"
+  ],
+  "leaning": "lawful",
+  "rivals": [
+    "faction.hedge-mages"
+  ],
+  "allies": []
+}

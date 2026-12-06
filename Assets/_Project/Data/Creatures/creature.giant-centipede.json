@@ -1,0 +1,66 @@
+{
+  "id": "creature.giant-centipede",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant Centipede",
+  "description": "A man-length centipede that hunts along the timbered walls of old shafts. Its bite carries a venom that numbs and slows the limbs.",
+  "traits": [
+    "trait.animal"
+  ],
+  "level": -1,
+  "size": "medium",
+  "perception": 6,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": -1,
+    "dexterity": 3,
+    "constitution": 1,
+    "intelligence": -5,
+    "wisdom": 1,
+    "charisma": -4
+  },
+  "skills": {
+    "skill.acrobatics": 6,
+    "skill.athletics": 2,
+    "skill.stealth": 6
+  },
+  "armorClass": 15,
+  "saves": {
+    "fortitude": 7,
+    "reflex": 6,
+    "will": 2
+  },
+  "hitPoints": 8,
+  "speed": 30,
+  "otherSpeeds": {
+    "climb": 30
+  },
+  "strikes": [
+    {
+      "name": "mandibles",
+      "ranged": false,
+      "attackBonus": 6,
+      "damage": "1d4-1",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Centipede Venom",
+      "traits": [
+        "trait.poison"
+      ],
+      "description": "A bite injects venom (Fortitude DC 14, up to 6 rounds): 1d4 poison each round, then off-guard as well, then clumsy 1 and fatigued.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no poisons yet: needs afflictions with stages"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

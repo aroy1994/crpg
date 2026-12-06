@@ -1,0 +1,80 @@
+{
+  "id": "creature.sump-ooze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sump Ooze",
+  "description": "A heap of living sludge that collects in flooded sumps where the mine's runoff pools. It has no eyes and no mind, only a hunger for anything that moves.",
+  "traits": [
+    "trait.mindless",
+    "trait.ooze"
+  ],
+  "level": 1,
+  "size": "medium",
+  "perception": 3,
+  "senses": [
+    "motion sense (precise) 60 feet",
+    "no vision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 2,
+    "dexterity": -5,
+    "constitution": 4,
+    "intelligence": -5,
+    "wisdom": 0,
+    "charisma": -5
+  },
+  "skills": {
+    "skill.stealth": 1
+  },
+  "armorClass": 8,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 1,
+    "will": 3
+  },
+  "hitPoints": 40,
+  "speed": 10,
+  "immunities": [
+    "acid",
+    "bleed",
+    "critical-hits",
+    "mental"
+  ],
+  "strikes": [
+    {
+      "name": "pseudopod",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6+1",
+      "damageType": "bludgeoning",
+      "traits": []
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Pseudopod Acid",
+      "traits": [],
+      "description": "Its pseudopod also burns for 1d4 acid damage.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no extra damage of a second type on creature Strikes yet"
+    },
+    {
+      "name": "Ooze Immunities",
+      "traits": [],
+      "description": "Also immune to precision damage, unconsciousness and visual effects.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "condition and precision immunities aren't data yet"
+    },
+    {
+      "name": "Filth Wave",
+      "actions": "1",
+      "traits": [],
+      "description": "Once a minute it heaves out a 20-foot wave of sludge (Reflex DC 17): on a failure, 1d4 acid and -10 feet to Speed for a minute; on a critical failure, also prone.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature area abilities yet"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

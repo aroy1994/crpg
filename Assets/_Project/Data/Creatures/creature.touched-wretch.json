@@ -1,0 +1,100 @@
+{
+  "id": "creature.touched-wretch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moaning Wretch",
+  "description": "Once a miner, now a hunched mass of swollen flesh and claws, mindless and endlessly moaning. Its cry turns the stomach, and when it dies it bursts in a spray of burning bile.",
+  "traits": [
+    "trait.aberration",
+    "trait.mindless",
+    "trait.touched"
+  ],
+  "level": 3,
+  "size": "medium",
+  "perception": 5,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 4,
+    "dexterity": -2,
+    "constitution": 4,
+    "intelligence": -5,
+    "wisdom": 0,
+    "charisma": -3
+  },
+  "skills": {
+    "skill.athletics": 11
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 11,
+    "reflex": 5,
+    "will": 7
+  },
+  "hitPoints": 50,
+  "speed": 20,
+  "immunities": [
+    "acid",
+    "mental"
+  ],
+  "strikes": [
+    {
+      "name": "claw",
+      "ranged": false,
+      "attackBonus": 11,
+      "damage": "1d10+8",
+      "damageType": "slashing",
+      "traits": [
+        "trait.agile"
+      ]
+    },
+    {
+      "name": "bile spew",
+      "ranged": true,
+      "attackBonus": 7,
+      "damage": "2d6",
+      "damageType": "acid",
+      "traits": [
+        "trait.acid",
+        "trait.splash"
+      ],
+      "rangeFeet": 15
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Piteous Moan",
+      "actions": "1",
+      "traits": [
+        "trait.auditory",
+        "trait.aura",
+        "trait.emotion",
+        "trait.mental"
+      ],
+      "description": "A 60-foot aura: creatures entering or starting their turn in it make a DC 17 Will save or are sickened 1 (sickened 2 on a critical failure), then are immune for a minute.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature auras aren't run yet"
+    },
+    {
+      "name": "Bursting Death",
+      "traits": [
+        "trait.acid",
+        "trait.poison"
+      ],
+      "description": "At 0 HP it bursts: everything within 30 feet makes a DC 19 Fortitude save or takes 2d6 acid and is sickened 1 (double damage and sickened 2 on a critical failure).",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no death triggers yet"
+    },
+    {
+      "name": "Splash",
+      "traits": [],
+      "description": "Its bile spew also splashes 1d6 acid around the target.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no splash damage on creature Strikes yet"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

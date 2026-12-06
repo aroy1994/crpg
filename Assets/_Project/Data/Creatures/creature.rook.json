@@ -1,0 +1,96 @@
+{
+  "id": "creature.rook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook",
+  "description": "The Order of the Pyre's witch-hunter in the vale: armoured, devout and utterly certain. Rook wields a greatsword and the healing prayers of St. Hilde, and fights only when the story demands it.",
+  "traits": [
+    "trait.unique",
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 5,
+  "size": "medium",
+  "perception": 11,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 1,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 3,
+    "charisma": 2
+  },
+  "skills": {
+    "skill.athletics": 11,
+    "skill.diplomacy": 11,
+    "skill.medicine": 10,
+    "skill.religion": 12,
+    "skill.society": 7
+  },
+  "armorClass": 23,
+  "saves": {
+    "fortitude": 12,
+    "reflex": 8,
+    "will": 12
+  },
+  "hitPoints": 64,
+  "speed": 20,
+  "strikes": [
+    {
+      "name": "greatsword",
+      "ranged": false,
+      "attackBonus": 13,
+      "damage": "1d12+7",
+      "damageType": "slashing",
+      "traits": [
+        "trait.versatile-p"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 11,
+      "damage": "1d8+3",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Divine Prepared Spells",
+      "traits": [],
+      "description": "DC 20, attack +12. 3rd rank: blindness, haste. 2nd rank: enlarge, harm, heal. 1st rank: harm, heal, sure strike. Cantrips (3rd): daze, divine lance, forbidding ward, guidance, light.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures can't cast spells yet"
+    },
+    {
+      "name": "Responsive Recovery",
+      "actions": "reaction",
+      "traits": [],
+      "description": "When an ally drops to 0 HP, Rook rushes to them and casts heal before they fall.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Channel Smite",
+      "actions": "2",
+      "traits": [],
+      "description": "A melee Strike that spends a heal or harm; on a hit the spell's damage lands too, and the target automatically fails its save.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures can't cast spells yet"
+    }
+  ],
+  "loot": [
+    "item.greatsword",
+    "item.crossbow",
+    "item.bolts",
+    "item.half-plate"
+  ],
+  "lootCopper": 2000,
+  "factionId": "faction.order-of-the-pyre"
+}

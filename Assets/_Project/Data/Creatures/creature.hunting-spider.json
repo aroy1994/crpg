@@ -1,0 +1,93 @@
+{
+  "id": "creature.hunting-spider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cave Hunting Spider",
+  "description": "A spider as big as a hound that strings its lines across dark crosscuts and waits. It drops on prey from above or pins it down with a cast of sticky web before it bites.",
+  "traits": [
+    "trait.animal"
+  ],
+  "level": 1,
+  "size": "medium",
+  "perception": 7,
+  "senses": [
+    "darkvision",
+    "web sense (imprecise tremorsense on its web)"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 2,
+    "dexterity": 4,
+    "constitution": 1,
+    "intelligence": -5,
+    "wisdom": 2,
+    "charisma": -4
+  },
+  "skills": {
+    "skill.acrobatics": 7,
+    "skill.athletics": 5,
+    "skill.stealth": 7
+  },
+  "armorClass": 17,
+  "saves": {
+    "fortitude": 6,
+    "reflex": 9,
+    "will": 5
+  },
+  "hitPoints": 16,
+  "speed": 25,
+  "otherSpeeds": {
+    "climb": 25
+  },
+  "strikes": [
+    {
+      "name": "fangs",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6+2",
+      "damageType": "piercing",
+      "traits": [
+        "trait.finesse"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Spider Venom",
+      "traits": [
+        "trait.poison"
+      ],
+      "description": "A bite injects venom (Fortitude DC 16, up to 6 rounds): poison damage each round with off-guard, growing to clumsy 1 and then clumsy 2.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no poisons yet: needs afflictions with stages"
+    },
+    {
+      "name": "Web",
+      "actions": "1",
+      "traits": [],
+      "description": "Ranged web Strike (+7, range increment 30 feet): a creature it hits is stuck fast to the nearest surface, immobilized until it Escapes (DC 17).",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no non-damaging ranged Strikes or immobilizing webs yet"
+    },
+    {
+      "name": "Spring Upon Prey",
+      "actions": "reaction",
+      "traits": [],
+      "description": "When a creature touches its web before a fight, the spider notices it and can move before initiative is rolled.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no pre-initiative reactions yet"
+    },
+    {
+      "name": "Descend on a Web",
+      "actions": "1",
+      "traits": [
+        "trait.move"
+      ],
+      "description": "It drops up to 40 feet on a line of silk without falling damage and can hang there.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no vertical movement in combat"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

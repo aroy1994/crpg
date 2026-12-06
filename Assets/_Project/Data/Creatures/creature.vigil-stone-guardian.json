@@ -1,0 +1,83 @@
+{
+  "id": "creature.vigil-stone-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vigil Stone Guardian",
+  "description": "A carved statue of a Vigil knight, animated long ago to guard the prison's halls. It grinds forward with stone fists and holds intruders fast.",
+  "traits": [
+    "trait.construct",
+    "trait.mindless"
+  ],
+  "level": 3,
+  "size": "medium",
+  "perception": 9,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 4,
+    "dexterity": -2,
+    "constitution": 5,
+    "intelligence": -5,
+    "wisdom": 0,
+    "charisma": -5
+  },
+  "skills": {
+    "skill.athletics": 11
+  },
+  "armorClass": 19,
+  "saves": {
+    "fortitude": 12,
+    "reflex": 5,
+    "will": 5
+  },
+  "hitPoints": 35,
+  "speed": 20,
+  "immunities": [
+    "bleed",
+    "mental",
+    "poison",
+    "spirit",
+    "vitality",
+    "void"
+  ],
+  "strikes": [
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 11,
+      "damage": "1d8+6",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.magical"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Construct Immunities",
+      "traits": [],
+      "description": "Also immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralysis, sickened and unconsciousness.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "condition and effect immunities aren't data yet"
+    },
+    {
+      "name": "Construct Armor",
+      "traits": [],
+      "description": "Hardness 6 reduces every hit. Once below half HP, or after any critical hit, the hardness is gone and its AC drops to 15.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature hardness isn't modelled"
+    },
+    {
+      "name": "Grab",
+      "actions": "1",
+      "traits": [],
+      "description": "On a fist hit it can grab the target for free.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature Grab on hit isn't run yet"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0
+}

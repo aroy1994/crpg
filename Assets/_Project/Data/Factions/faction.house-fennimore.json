@@ -1,0 +1,17 @@
+{
+  "id": "faction.house-fennimore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "House Fennimore",
+  "shortName": "Fennimore",
+  "description": "A banking family that lends to everyone and forgives no one. Half the Free Lords owe it money, and it means to own the silver by owning the debts.",
+  "traits": [],
+  "wants": [
+    "the silver, through debt",
+    "loans repaid with interest",
+    "no war bad for business"
+  ],
+  "leaning": "neutral",
+  "rivals": [],
+  "allies": []
+}

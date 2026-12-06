@@ -1,0 +1,107 @@
+{
+  "id": "creature.grey-company-veteran",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company Veteran",
+  "description": "A seasoned sellsword of the Grey Company who has fought on every side of the Succession War. It picks one target, studies it, and does not stop until the job is done. Meant to fight alongside the party.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 4,
+  "size": "medium",
+  "perception": 13,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 3,
+    "dexterity": 4,
+    "constitution": 1,
+    "intelligence": 0,
+    "wisdom": 3,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.athletics": 9,
+    "skill.deception": 10,
+    "skill.diplomacy": 8,
+    "skill.intimidation": 8,
+    "skill.stealth": 12,
+    "skill.survival": 9
+  },
+  "armorClass": 21,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 12,
+    "will": 11
+  },
+  "hitPoints": 60,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "falchion",
+      "ranged": false,
+      "attackBonus": 13,
+      "damage": "1d10+6",
+      "damageType": "slashing",
+      "traits": [
+        "trait.forceful",
+        "trait.sweep"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 14,
+      "damage": "1d8+3",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Hunt Prey",
+      "actions": "1",
+      "traits": [
+        "trait.concentrate"
+      ],
+      "description": "Marks one creature as its prey: +2 to Seek or Track it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no creature special actions in the AI yet"
+    },
+    {
+      "name": "Precision Edge",
+      "traits": [],
+      "description": "Its first hit each round against its prey deals 1d8 extra precision damage.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "needs Hunt Prey"
+    },
+    {
+      "name": "Running Reload",
+      "actions": "1",
+      "traits": [],
+      "description": "Strides, Steps or Sneaks, then reloads.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no reload or creature special actions yet"
+    },
+    {
+      "name": "Posse's Edge",
+      "traits": [],
+      "description": "It and its allies get +1 to initiative when its prey is among the foes.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "needs Hunt Prey"
+    }
+  ],
+  "loot": [
+    "item.falchion",
+    "item.crossbow",
+    "item.bolts",
+    "item.studded-leather-armor",
+    "item.manacles-simple"
+  ],
+  "lootCopper": 1200,
+  "factionId": "faction.grey-company"
+}

@@ -44,6 +44,11 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public int Speed { get; set; }
 
+        /// <summary>Other movement in feet: "climb", "fly", "swim", "burrow". Shown, not yet used by combat movement.</summary>
+        public Dictionary<string, int> OtherSpeeds { get; set; } = new Dictionary<string, int>();
+
+        public static readonly IReadOnlyCollection<string> OtherSpeedKinds = new[] { "climb", "fly", "swim", "burrow" };
+
         /// <summary>Item IDs the creature drops when defeated (its gear); repeat an ID for more than one.</summary>
         public List<string> Loot { get; set; } = new List<string>();
 
@@ -124,6 +129,11 @@ namespace Crpg.Data
                 yield return m;
             }
 
+            foreach (var m in Checks.Each(OtherSpeeds.Keys, k => OtherSpeedKinds.Contains(k), k => $"otherSpeeds: \"{k}\" must be climb, fly, swim or burrow"))
+            {
+                yield return m;
+            }
+
             var defenseKeys = Immunities.Concat(Weaknesses.Keys).Concat(Resistances.Keys);
             foreach (var m in Checks.Each(defenseKeys, Known.IsDefenseKey, k => $"\"{k}\" is not a damage type or group"))
             {
@@ -163,6 +173,11 @@ namespace Crpg.Data
                 if (ability.PrecisionDiceVsOffGuard != null && !Known.IsDice(ability.PrecisionDiceVsOffGuard))
                 {
                     yield return $"ability \"{ability.Name}\": precisionDiceVsOffGuard \"{ability.PrecisionDiceVsOffGuard}\" is not a dice expression";
+                }
+
+                if (ability.NeedsEngineSupport && Checks.IsBlank(ability.EngineSupportReason))
+                {
+                    yield return $"ability \"{ability.Name}\": needsEngineSupport needs an engineSupportReason";
                 }
 
                 if (ability.Actions != null && !Known.ActionCosts.Contains(ability.Actions))
@@ -276,5 +291,10 @@ namespace Crpg.Data
         /// or finesse melee weapon or a ranged weapon: sneak attack. Null for abilities without this effect.
         /// </summary>
         public string PrecisionDiceVsOffGuard { get; set; }
+
+        /// <summary>True when the ability's rules aren't applied in combat yet; the reason says what's missing.</summary>
+        public bool NeedsEngineSupport { get; set; }
+
+        public string EngineSupportReason { get; set; }
     }
 }

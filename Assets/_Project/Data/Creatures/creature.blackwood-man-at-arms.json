@@ -1,0 +1,114 @@
+{
+  "id": "creature.blackwood-man-at-arms",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood Man-at-Arms",
+  "description": "A soldier in House Blackwood's colours, drilled to hold a line and guard the soldier beside it. Steady rather than brilliant, and dangerous in numbers.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 2,
+  "size": "medium",
+  "perception": 8,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 0,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 2,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.athletics": 10,
+    "skill.intimidation": 7
+  },
+  "armorClass": 18,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 6,
+    "will": 6
+  },
+  "hitPoints": 28,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "shortsword",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d6+6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d4+6",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 6,
+      "damage": "1d8+2",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Shield Block",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Uses its shield to soak damage from a hit.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creature reactions aren't run yet"
+    },
+    {
+      "name": "Guardian Shield",
+      "actions": "1",
+      "traits": [],
+      "description": "Raises its shield to protect an adjacent ally instead of itself, and can Shield Block for them.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures don't Raise a Shield yet"
+    },
+    {
+      "name": "Shield",
+      "traits": [],
+      "description": "Carries a wooden shield: AC 20 with it raised (Hardness 3, 12 HP).",
+      "needsEngineSupport": true,
+      "engineSupportReason": "creatures don't Raise a Shield yet"
+    }
+  ],
+  "loot": [
+    "item.shortsword",
+    "item.crossbow",
+    "item.bolts",
+    "item.chain-mail",
+    "item.wooden-shield"
+  ],
+  "lootCopper": 200,
+  "factionId": "faction.house-blackwood"
+}
