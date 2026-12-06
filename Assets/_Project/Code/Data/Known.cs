@@ -80,6 +80,21 @@ namespace Crpg.Data
             return DamageTypeValues.Contains(key);
         }
 
+        /// <summary>
+        /// What a creature can be immune to beyond damage types: kinds of effect (by trait) and conditions (by the
+        /// condition ID without its "condition." prefix), as Monster Core stat blocks list them.
+        /// </summary>
+        public static readonly IReadOnlyCollection<string> ImmunityKeys = new HashSet<string>
+        {
+            "auditory", "death-effects", "disease", "emotion", "fear", "healing", "magic", "nonlethal-attacks", "olfactory",
+            "polymorph", "precision", "sleep", "visual",
+            "blinded", "clumsy", "confused", "controlled", "dazzled", "deafened", "doomed", "drained", "enfeebled", "fascinated",
+            "fatigued", "frightened", "grabbed", "immobilized", "paralyzed", "petrified", "prone", "restrained", "sickened",
+            "slowed", "stunned", "stupefied", "unconscious",
+        };
+
+        public static bool IsImmunityKey(string key) => IsDefenseKey(key) || ImmunityKeys.Contains(key);
+
         public static bool IsDice(string text)
         {
             return DiceExpression.TryParse(text, out _);

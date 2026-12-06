@@ -64,7 +64,7 @@ namespace Crpg.Game.Combat.Spells
                 return $"{Spell.Name} can't be cast in combat yet.";
             }
 
-            if (actor.Caster == null || !Option.Usable)
+            if ((actor.Caster == null && actor.Abilities == null) || !Option.Usable)
             {
                 return Option.Kind == SpellSourceKind.Focus ? "No Focus Points left." : "That slot is spent.";
             }
@@ -123,12 +123,13 @@ namespace Crpg.Game.Combat.Spells
         /// </summary>
         public static IReadOnlyList<CastSpellAction> For(Combatant combatant, IReadOnlyCollection<string> spellshapes = null)
         {
-            if (combatant.Caster == null)
+            var options = combatant.Caster?.CastOptions() ?? Enumerable.Empty<SpellCastOption>();
+            if (combatant.Abilities != null)
             {
-                return new List<CastSpellAction>();
+                options = options.Concat(combatant.Abilities.CastOptions());
             }
 
-            return combatant.Caster.CastOptions()
+            return options
                 .SelectMany(o => (o.Spell.CastActions.Count == 0 ? new List<int> { 0 } : o.Spell.CastActions).Select(a => new CastSpellAction(Shape(o, a, spellshapes), a)))
                 .ToList();
         }

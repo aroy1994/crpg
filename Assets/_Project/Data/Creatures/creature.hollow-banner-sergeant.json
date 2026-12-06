@@ -76,16 +76,18 @@
       "actions": "reaction",
       "traits": [],
       "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
     },
     {
       "name": "Shield Block",
       "actions": "reaction",
       "traits": [],
       "description": "Uses its shield to soak damage from a hit.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feat.shield-block"
+      ]
     },
     {
       "name": "Air of Authority",
@@ -96,29 +98,29 @@
       ],
       "description": "Creatures of its level or lower within 10 feet have a -2 penalty to their Will DC against its Intimidation.",
       "needsEngineSupport": true,
-      "engineSupportReason": "creature auras aren't run yet"
+      "engineSupportReason": "the AI doesn't Demoralize, so the aura's penalty to Will DC against it never comes up"
     },
     {
       "name": "Bravery",
       "traits": [],
       "description": "A success on a Will save against fear counts as a critical success, and any frightened value it gains is 1 lower.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature save adjustments aren't data yet"
+      "grants": [
+        "feature.fighter.bravery"
+      ]
     },
     {
       "name": "Sudden Charge",
       "actions": "2",
       "traits": [],
       "description": "Once a round, two actions: Stride twice, then Strike if an enemy is in reach.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "grants": [
+        "feat.sudden-charge"
+      ]
     },
     {
       "name": "Shield",
       "traits": [],
-      "description": "Carries a steel shield: AC 21 with it raised (Hardness 5, 20 HP).",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures don't Raise a Shield yet"
+      "description": "Carries a steel shield: AC 21 with it raised (Hardness 5, 20 HP)."
     }
   ],
   "loot": [
@@ -130,5 +132,12 @@
     "item.dagger"
   ],
   "lootCopper": 900,
-  "factionId": "faction.hollow-banners"
+  "factionId": "faction.hollow-banners",
+  "shield": {
+    "name": "steel shield",
+    "acBonus": 2,
+    "hardness": 5,
+    "hitPoints": 20,
+    "breakThreshold": 10
+  }
 }

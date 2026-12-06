@@ -68,6 +68,12 @@ namespace Crpg.Rules.Conditions
 
         public IEnumerable<ConditionInstance> PersistentDamage => _instances.Where(i => i.PersistentDamage != null);
 
+        /// <summary>Conditions the owner can't gain (a construct's immunity to sickened); set by the creature.</summary>
+        public Func<string, bool> Blocks { get; set; }
+
+        /// <summary>Lowers a condition's value as it's gained (Bravery: frightened 1 lower); set by the creature.</summary>
+        public Func<string, int, int> AdjustGained { get; set; }
+
         public void Add(string id, int value = 1)
         {
             Add(_resolve(id), value);
@@ -78,6 +84,16 @@ namespace Crpg.Rules.Conditions
             if (definition == null)
             {
                 throw new ArgumentNullException(nameof(definition));
+            }
+
+            if (Blocks != null && Blocks(definition.Id))
+            {
+                return;
+            }
+
+            if (definition.HasValue && AdjustGained != null)
+            {
+                value = AdjustGained(definition.Id, value);
             }
 
             if (definition.HasValue && value <= 0)

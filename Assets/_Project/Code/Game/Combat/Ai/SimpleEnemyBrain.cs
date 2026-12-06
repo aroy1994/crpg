@@ -80,13 +80,20 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("nobody left standing to fight");
             }
 
+            // The creature's own abilities and spells, when they beat a plain Strike.
+            var special = CreatureTactics.Before(encounter, self, target);
+            if (special != null)
+            {
+                return special;
+            }
+
             var melee = self.MeleeWeapon;
             if (melee != null && CombatGeometry.InReach(self, target, melee))
             {
                 return FightInReach(encounter, self, target, melee);
             }
 
-            return Approach(encounter, self, target);
+            return CreatureTactics.Charge(encounter, self, target) ?? Approach(encounter, self, target);
         }
 
         /// <summary>Lower is better: distance, minus a lot for off-guard or flankable targets and for wounded ones.</summary>
@@ -120,7 +127,7 @@ namespace Crpg.Game.Combat.Ai
             // First action, ally already on the target, not yet flanking: walk around to the flanking spot.
             if (!flanking && turn.AttacksThisTurn == 0 && turn.ActionsRemaining >= 2)
             {
-                var spot = FlankingSpotFor(encounter, self, target, self.Creature.Speed);
+                var spot = FlankingSpotFor(encounter, self, target, self.Creature.MoveSpeed);
                 if (spot.HasValue)
                 {
                     return AiDecision.Use(CombatActions.Stride, ActionTarget.At(spot.Value), $"moves to flank {target.Name}");
@@ -128,9 +135,22 @@ namespace Crpg.Game.Combat.Ai
             }
 
             var strike = new StrikeAction(melee);
-            if (strike.Preview(encounter, self, target).HitChance >= MinimumHitChance)
+            var chance = strike.Preview(encounter, self, target).HitChance;
+
+            // A last action with poor odds is better spent behind a shield.
+            if (chance < 0.35f && CreatureTactics.RaiseShield(encounter, self) is AiDecision raise)
+            {
+                return raise;
+            }
+
+            if (chance >= MinimumHitChance)
             {
                 return AiDecision.Use(strike, ActionTarget.For(target), $"strikes {target.Name}");
+            }
+
+            if (CreatureTactics.RaiseShield(encounter, self) is AiDecision shield)
+            {
+                return shield;
             }
 
             if (!flanking)
@@ -152,7 +172,7 @@ namespace Crpg.Game.Combat.Ai
 
         private AiDecision Approach(Encounter encounter, Combatant self, Combatant target)
         {
-            var speed = self.Creature.Speed;
+            var speed = self.Creature.MoveSpeed;
             var destination = FlankingSpotFor(encounter, self, target, float.PositiveInfinity) ?? ApproachSpot(self, target);
             var path = encounter.Terrain.PathLengthFeet(self.Position, destination);
 
@@ -213,8 +233,8 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("nothing to flee from");
             }
 
-            var away = CombatGeometry.Away(self.Position, threat.Position, self.Creature.Speed);
-            var spot = encounter.Terrain.PointAlongPath(self.Position, away, self.Creature.Speed);
+            var away = CombatGeometry.Away(self.Position, threat.Position, self.Creature.MoveSpeed);
+            var spot = encounter.Terrain.PointAlongPath(self.Position, away, self.Creature.MoveSpeed);
             if (GroundPoint.Distance(spot, self.Position) < 1f)
             {
                 return AiDecision.EndTurn("cornered");
@@ -235,7 +255,7 @@ namespace Crpg.Game.Combat.Ai
                 }
 
                 var path = encounter.Terrain.PathLengthFeet(self.Position, spot);
-                if (path <= maxFeet + CombatGeometry.ToleranceFeet && path <= self.Creature.Speed * self.Creature.Turn.ActionsRemaining)
+                if (path <= maxFeet + CombatGeometry.ToleranceFeet && path <= self.Creature.MoveSpeed * self.Creature.Turn.ActionsRemaining)
                 {
                     return spot;
                 }

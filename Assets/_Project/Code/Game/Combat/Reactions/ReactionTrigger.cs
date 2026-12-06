@@ -27,6 +27,12 @@ namespace Crpg.Game.Combat.Reactions
 
         /// <summary>The reactor reduced an enemy to 0 HP (You're Next).</summary>
         ReducedFoeToZero,
+
+        /// <summary>A creature's Strike damaged the target (Wing Thrash answers when it's the reactor).</summary>
+        DamagedBy,
+
+        /// <summary>A creature is about to drop to 0 HP (Responsive Recovery answers for allies); Target is the one falling.</summary>
+        AllyFalling,
     }
 
     /// <summary>

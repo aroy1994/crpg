@@ -97,6 +97,15 @@ namespace Crpg.Rules.Creatures
 
         public bool Killed { get; internal set; }
 
+        /// <summary>It would have fallen but was healed first (Responsive Recovery).</summary>
+        public bool Saved { get; internal set; }
+
+        /// <summary>Damage soaked by Hardness (construct armor).</summary>
+        public int Hardness { get; internal set; }
+
+        /// <summary>This damage broke the creature's construct armor.</summary>
+        public bool ArmorBroke { get; internal set; }
+
         /// <summary>Per-type breakdown of defenses, when the damage came from a roll.</summary>
         public System.Collections.Generic.IReadOnlyList<Crpg.Rules.Damage.DamageTypeOutcome> ByType { get; internal set; }
     }

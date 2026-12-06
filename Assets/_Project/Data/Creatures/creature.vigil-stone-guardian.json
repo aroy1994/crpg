@@ -40,7 +40,17 @@
     "poison",
     "spirit",
     "vitality",
-    "void"
+    "void",
+    "death-effects",
+    "disease",
+    "doomed",
+    "drained",
+    "fatigued",
+    "healing",
+    "nonlethal-attacks",
+    "paralyzed",
+    "sickened",
+    "unconscious"
   ],
   "strikes": [
     {
@@ -58,26 +68,26 @@
     {
       "name": "Construct Immunities",
       "traits": [],
-      "description": "Also immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralysis, sickened and unconsciousness.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "condition and effect immunities aren't data yet"
+      "description": "Also immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralysis, sickened and unconsciousness."
     },
     {
       "name": "Construct Armor",
       "traits": [],
-      "description": "Hardness 6 reduces every hit. Once below half HP, or after any critical hit, the hardness is gone and its AC drops to 15.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature hardness isn't modelled"
+      "description": "Hardness 6 reduces every hit. Once below half HP, or after any critical hit, the hardness is gone and its AC drops to 15."
     },
     {
       "name": "Grab",
       "actions": "1",
       "traits": [],
       "description": "On a fist hit it can grab the target for free.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature Grab on hit isn't run yet"
+      "activity": {
+        "kind": "grab",
+        "strikeName": "fist"
+      }
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "hardness": 6,
+  "brokenArmorClass": 15
 }

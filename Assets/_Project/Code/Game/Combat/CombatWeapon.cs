@@ -52,6 +52,17 @@ namespace Crpg.Game.Combat
 
         public bool IsAgile => Profile.IsAgile;
 
+        /// <summary>No potency rune and no magical trait: incorporeal creatures resist it doubly.</summary>
+        public bool IsNonMagical => Profile.ItemBonus == 0 && !Profile.Traits.Contains(MagicalTrait);
+
+        public const string MagicalTrait = "trait.magical";
+
+        /// <summary>Damage types it may deal instead of its own (Phantom Touch: spirit).</summary>
+        public IReadOnlyList<string> AlternateDamageTypes { get; set; } = new List<string>();
+
+        /// <summary>The stat-block Strike this weapon came from (riders: extra damage, on-hit effects), or null.</summary>
+        public Crpg.Data.StrikeData Strike { get; set; }
+
         public bool IsFinesse => Profile.IsFinesse;
 
         /// <summary>Sneak attack works with agile or finesse melee weapons and with ranged weapons.</summary>
@@ -79,6 +90,8 @@ namespace Crpg.Game.Combat
             return new CombatWeapon("strike." + strike.Name, strike.ToWeaponProfile(), range, 0, DeadlySides(strike.Traits), reachFeet: strike.ReachFeet ?? DefaultReachFeet)
             {
                 Affliction = Rules.Afflictions.AfflictionCatalog.Find(strike.Affliction),
+                Strike = strike,
+                AlternateDamageTypes = strike.AlternateDamageTypes,
             };
         }
 

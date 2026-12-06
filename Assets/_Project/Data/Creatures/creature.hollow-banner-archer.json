@@ -84,8 +84,12 @@
         "trait.concentrate"
       ],
       "description": "Two actions: one ranged Strike at +1 that ignores concealment and lesser or standard cover, and treats greater cover as standard.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special Strikes yet"
+      "activity": {
+        "kind": "strike",
+        "strikeName": "composite longbow",
+        "attackBonus": 1,
+        "ignoresCover": true
+      }
     }
   ],
   "loot": [

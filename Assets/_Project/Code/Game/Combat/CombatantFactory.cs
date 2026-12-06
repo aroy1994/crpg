@@ -39,6 +39,8 @@ namespace Crpg.Game.Combat
                 combatant.Features.Add(feature);
             }
 
+            ApplyFeatureRules(combatant);
+
             return combatant;
         }
 
@@ -68,15 +70,44 @@ namespace Crpg.Game.Combat
         public static Combatant FromCreature(CreatureData data, string id, int order) => FromCreature(data, id, order, CombatSide.Enemies);
 
         /// <summary>A creature from its stat block, on the given side (B-1: allies use stat blocks too).</summary>
-        public static Combatant FromCreature(CreatureData data, string id, int order, CombatSide side)
+        public static Combatant FromCreature(CreatureData data, string id, int order, CombatSide side) => FromCreature(data, id, order, side, null);
+
+        /// <summary>
+        /// A creature from its stat block. Its abilities bring their engine rules: granted feats and features
+        /// (Reactive Strike, Shield Block...), a shield, auras and active abilities. Spells need the registry to look up.
+        /// </summary>
+        public static Combatant FromCreature(CreatureData data, string id, int order, CombatSide side, ContentRegistry registry)
         {
             var creature = data.ToStatBlockCreature();
             var precision = data.Abilities.FirstOrDefault(a => a.PrecisionDiceVsOffGuard != null)?.PrecisionDiceVsOffGuard;
-            return new Combatant(id, creature, side, data.Strikes.Select(CombatWeapon.From), order)
+            var combatant = new Combatant(id, creature, side, data.Strikes.Select(CombatWeapon.From), order)
             {
                 PrecisionDiceVsOffGuard = precision != null ? DiceExpression.Parse(precision) : null,
+                StatBlock = data,
+                Shield = data.Shield != null ? new CombatShield(null, data.Shield.Name, data.Shield.AcBonus, data.Shield.Hardness, data.Shield.HitPoints, data.Shield.BreakThreshold) : null,
             };
+            combatant.HeldWeaponIds = DefaultHeld(combatant);
+            foreach (var granted in data.Abilities.SelectMany(a => a.Grants))
+            {
+                (granted.StartsWith("feature.", System.StringComparison.Ordinal) ? combatant.Features : combatant.Feats).Add(granted);
+            }
+
+            ApplyFeatureRules(combatant);
+            combatant.Abilities = new CreatureAbilities(combatant, data, registry);
+            return combatant;
         }
+
+        /// <summary>Class feature rules that live on the creature itself (Bravery's lower frightened).</summary>
+        private static void ApplyFeatureRules(Combatant combatant)
+        {
+            if (combatant.Features.Contains(BraveryFeatureId))
+            {
+                combatant.Creature.FrightenedReduction = 1;
+            }
+        }
+
+        /// <summary>Bravery (fighter, Player Core): a Will success against fear is a critical success; frightened gained is 1 lower.</summary>
+        public const string BraveryFeatureId = "feature.fighter.bravery";
 
         /// <summary>Sneak attack dice from any class feature that gives them, at the character's level.</summary>
         private static DiceExpression SneakAttackDice(Character character, ContentRegistry registry)

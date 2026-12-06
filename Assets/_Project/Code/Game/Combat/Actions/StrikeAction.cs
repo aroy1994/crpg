@@ -89,6 +89,9 @@ namespace Crpg.Game.Combat.Actions
     {
         public const string FlankedSource = "off-guard (flanked)";
 
+        public const string NonlethalTrait = "trait.nonlethal";
+        public const string NonlethalAttacksImmunity = "nonlethal-attacks";
+
         /// <summary>The target can't see the attacker (it's hidden or undetected).</summary>
         public const string UnseenSource = "off-guard (unseen attacker)";
         public const string VolleyTraitPrefix = "trait.volley-";
@@ -134,6 +137,9 @@ namespace Crpg.Game.Combat.Actions
 
         /// <summary>Hook to change the rolled damage after doubling (a bomb's splash, which isn't doubled).</summary>
         protected virtual DamageRollResult AdjustDamage(DamageRollResult damage, Combatant actor, Combatant foe) => damage;
+
+        /// <summary>Changes the cover the target counts as having (Careful Aim ignores lesser and standard cover).</summary>
+        protected virtual CoverLevel AdjustCover(CoverLevel cover) => cover;
 
         /// <summary>Hook for variants with an effect after the Strike resolves (Intimidating Strike, Snagging Strike).</summary>
         protected virtual void AfterStrike(Encounter encounter, Combatant actor, Combatant foe, StrikeResult result)
@@ -221,7 +227,7 @@ namespace Crpg.Game.Combat.Actions
                 acModifiers.Add(new Modifier(FlankedSource, -2, ModifierType.Circumstance));
             }
 
-            var cover = CombatGeometry.CoverAgainst(actor, target, encounter.Combatants, encounter.Terrain);
+            var cover = AdjustCover(CombatGeometry.CoverAgainst(actor, target, encounter.Combatants, encounter.Terrain));
             if (cover != CoverLevel.None)
             {
                 acModifiers.Add(new Modifier($"{cover.ToString().ToLowerInvariant()} cover", CombatGeometry.CoverBonus(cover), ModifierType.Circumstance));
@@ -317,7 +323,8 @@ namespace Crpg.Game.Combat.Actions
             DamageTaken taken = null;
             var deadly = 0;
             var downedFoe = false;
-            if (check.Degree.IsSuccess())
+            // A Strike that deals no damage (a web) only does what its rider says.
+            if (check.Degree.IsSuccess() && Weapon.Strike?.NoDamage != true)
             {
                 var critical = check.Degree == DegreeOfSuccess.CriticalSuccess;
                 var offGuard = preview.OffGuard || foe.Creature.Conditions.IsAffectedBy(ConditionCatalog.OffGuard);
@@ -328,7 +335,23 @@ namespace Crpg.Game.Combat.Actions
                     parts.Add(new DamagePart(new DiceExpression(extraDice, Weapon.WeaponDieSides), Weapon.Profile.DamageType));
                 }
 
-                if (offGuard && actor.PrecisionDiceVsOffGuard != null && Weapon.AllowsSneakAttack)
+                parts.AddRange(StrikeRiders.ExtraParts(Weapon));
+
+                // Precision Edge: extra precision damage the first time each round it hits its hunted prey.
+                var hunter = actor.Abilities;
+                if (hunter?.PreyPrecision != null && hunter.Prey == foe && hunter.PreyHitRound != encounter.Round && !foe.Creature.Defenses.IsImmuneToPrecision)
+                {
+                    hunter.PreyHitRound = encounter.Round;
+                    parts.Add(new DamagePart(hunter.PreyPrecision, Weapon.Profile.DamageType));
+                    details.Add($"Precision Edge: +{hunter.PreyPrecision} precision against its prey.");
+                }
+
+                var precisionImmune = foe.Creature.Defenses.IsImmuneToPrecision;
+                if (offGuard && actor.PrecisionDiceVsOffGuard != null && Weapon.AllowsSneakAttack && precisionImmune)
+                {
+                    details.Add($"{foe.Name} is immune to precision damage (no sneak attack).");
+                }
+                else if (offGuard && actor.PrecisionDiceVsOffGuard != null && Weapon.AllowsSneakAttack)
                 {
                     parts.Add(new DamagePart(actor.PrecisionDiceVsOffGuard, Weapon.Profile.DamageType));
                     details.Add($"Sneak attack: +{actor.PrecisionDiceVsOffGuard} precision (target is off-guard).");
@@ -342,6 +365,13 @@ namespace Crpg.Game.Combat.Actions
                 }
 
                 damage = AdjustDamage(damage, actor, foe);
+                damage = StrikeRiders.WithBestDamageType(damage, Weapon, foe);
+                damage.NonMagical = Weapon.IsNonMagical;
+                if (Weapon.Profile.Traits.Contains(NonlethalTrait) && foe.Creature.Defenses.IsImmuneToTrait(NonlethalAttacksImmunity))
+                {
+                    details.Add($"{foe.Name} is immune to nonlethal attacks.");
+                    damage = new DamageRollResult(damage.Amounts.Select(a => new DamageAmount(a.Type, 0, 0)).ToList(), damage.Rolls, damage.Modifiers, damage.Critical);
+                }
 
                 if (damage.Amounts.Any(a => ShieldBlockReaction.IsPhysical(a.Type) && a.Amount > 0))
                 {
@@ -365,8 +395,17 @@ namespace Crpg.Game.Combat.Actions
                 }
             }
 
+            details.AddRange(StrikeRiders.AfterStrike(encounter, actor, Weapon, foe, check.Degree).ToList());
+            if (actor.Abilities != null && check.Degree.IsSuccess())
+            {
+                actor.Abilities.LastHit = (foe, Weapon.Name, encounter.Round, actor.Creature.Turn.ActionsRemaining);
+            }
             var result = new StrikeResult(check, damage, deadly, taken);
             StrikeAfflictions.AfterStrike(encounter, Weapon, foe, check.Degree, damage);
+            if (taken != null && taken.Amount > 0 && !foe.IsRemoved)
+            {
+                encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.DamagedBy, actor, foe));
+            }
             var summary = Summarize(actor, foe, result);
             encounter.Log.Add(summary, details.ToArray());
             encounter.Log.Float(foe, FloatingFor(result), KindFor(result));

@@ -150,7 +150,7 @@ namespace Crpg.Game.Combat.Actions
 
         public int Cost(Encounter encounter, Combatant actor, ActionTarget target) => 1;
 
-        public static float MaxFeet(Combatant actor) => actor.Creature.Speed / 2f;
+        public static float MaxFeet(Combatant actor) => actor.Creature.MoveSpeed / 2f;
 
         public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
         {

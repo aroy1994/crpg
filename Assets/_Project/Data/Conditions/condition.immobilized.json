@@ -1,0 +1,9 @@
+{
+  "id": "condition.immobilized",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "immobilized",
+  "description": "You're stuck where you are and can't use actions with the move trait. Whatever holds you (a web, a snare) can be broken with Escape against its DC.",
+  "hasValue": false,
+  "immobilizes": true
+}

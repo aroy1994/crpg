@@ -47,6 +47,14 @@ namespace Crpg.Rules.Actions
             AttacksThisTurn = 0;
         }
 
+        /// <summary>Takes actions away after the turn has started (Sloth's roll), never below zero.</summary>
+        public void LoseActions(int count)
+        {
+            var lost = Math.Min(Math.Max(0, count), ActionsRemaining);
+            ActionsRemaining -= lost;
+            ActionsLostThisTurn += lost;
+        }
+
         public bool CanUse(ActionCost cost)
         {
             if (cost.IsReaction)

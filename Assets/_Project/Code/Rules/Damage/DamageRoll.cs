@@ -125,6 +125,9 @@ namespace Crpg.Rules.Damage
 
         public bool Critical { get; }
 
+        /// <summary>From a weapon with no magic (no potency rune): incorporeal creatures resist it doubly.</summary>
+        public bool NonMagical { get; set; }
+
         public int Total => Amounts.Sum(a => a.Amount);
 
         /// <summary>A single-type amount, for persistent damage and effects that deal flat damage.</summary>

@@ -1,0 +1,55 @@
+{
+  "id": "affliction.brood-fever",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brood Fever",
+  "description": "A fever passed on by a brood horror's tentacles: a day later the body weakens, worse each day, until wounds bleed on their own.",
+  "traits": [
+    "trait.disease"
+  ],
+  "kind": "disease",
+  "level": 5,
+  "save": "fortitude",
+  "dc": 20,
+  "onset": "1 day",
+  "stages": [
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 4
+        }
+      ],
+      "damage": "1d8",
+      "damageType": "bleed"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ namespace Crpg.Tests.EditMode.Rules
             {
                 "frightened", "sickened", "clumsy", "enfeebled", "drained", "stupefied", "off-guard", "prone", "grabbed",
                 "restrained", "slowed", "quickened", "stunned", "dying", "wounded", "unconscious", "persistent damage", "doomed", "encumbered",
-                "blinded", "dazzled", "stunned", "fatigued",
+                "blinded", "dazzled", "stunned", "fatigued", "immobilized",
             };
 
             CollectionAssert.AreEquivalent(expected, ConditionCatalog.All.Select(d => d.Name).ToList());

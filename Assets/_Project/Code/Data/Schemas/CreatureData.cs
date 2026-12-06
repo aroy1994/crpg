@@ -65,6 +65,24 @@ namespace Crpg.Data
 
         public List<AbilityData> Abilities { get; set; } = new List<AbilityData>();
 
+        /// <summary>A shield it carries (raised with Raise a Shield; Shield Block if an ability grants it).</summary>
+        public CreatureShieldData Shield { get; set; }
+
+        /// <summary>Hardness, as for objects (construct armor); 0 for none.</summary>
+        public int Hardness { get; set; }
+
+        /// <summary>Construct armor: the AC once the Hardness is gone (below half HP, or after a critical hit). Null if it doesn't break.</summary>
+        public int? BrokenArmorClass { get; set; }
+
+        /// <summary>Damage types its resistance to "all" doesn't cover (incorporeal: force, spirit, vitality).</summary>
+        public List<string> ResistanceExceptions { get; set; } = new List<string>();
+
+        /// <summary>Its resistances double against non-magical damage (incorporeal).</summary>
+        public bool DoubleResistanceVsNonMagical { get; set; }
+
+        /// <summary>Spellcasting entries (innate, prepared, spontaneous).</summary>
+        public List<CreatureSpellcastingData> Spellcasting { get; set; } = new List<CreatureSpellcastingData>();
+
         /// <summary>Faction the creature belongs to, if any.</summary>
         public string FactionId { get; set; }
 
@@ -72,7 +90,30 @@ namespace Crpg.Data
 
         public StatBlockCreature ToStatBlockCreature()
         {
-            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints) { Speed = Speed, HarmedByVitality = Traits.Contains(UndeadTrait), Size = CreatureSizes.Parse(Size) };
+            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints)
+            {
+                Speed = Speed,
+                HarmedByVitality = Traits.Contains(UndeadTrait),
+                Size = CreatureSizes.Parse(Size),
+                FlySpeed = OtherSpeeds.TryGetValue("fly", out var fly) ? fly : 0,
+                Hardness = Hardness,
+                HardnessBreaks = BrokenArmorClass.HasValue,
+                BrokenArmorClass = BrokenArmorClass,
+            };
+            creature.Defenses.DoubleResistanceAgainstNonMagical = DoubleResistanceVsNonMagical;
+            foreach (var type in ResistanceExceptions)
+            {
+                creature.Defenses.ResistanceExceptions.Add(type);
+            }
+
+            // The first spellcasting entry sets the spell DC and attack (one entry per creature in the roster so far).
+            var casting = Spellcasting.FirstOrDefault();
+            if (casting != null)
+            {
+                creature.With(StandardStatistics.SpellDc, casting.Dc);
+                creature.With(StandardStatistics.SpellAttack, casting.Attack);
+            }
+
             creature.With(StandardStatistics.Perception, Perception)
                 .With(StandardStatistics.Fortitude, Saves.Fortitude)
                 .With(StandardStatistics.Reflex, Saves.Reflex)
@@ -134,7 +175,12 @@ namespace Crpg.Data
                 yield return m;
             }
 
-            var defenseKeys = Immunities.Concat(Weaknesses.Keys).Concat(Resistances.Keys);
+            foreach (var m in Checks.Each(Immunities, Known.IsImmunityKey, k => $"immunities: \"{k}\" is not a damage type, effect kind or condition"))
+            {
+                yield return m;
+            }
+
+            var defenseKeys = Weaknesses.Keys.Concat(Resistances.Keys).Concat(ResistanceExceptions);
             foreach (var m in Checks.Each(defenseKeys, Known.IsDefenseKey, k => $"\"{k}\" is not a damage type or group"))
             {
                 yield return m;
@@ -165,6 +211,47 @@ namespace Crpg.Data
                 if (strike.Ranged != strike.RangeFeet.HasValue)
                 {
                     yield return $"strike \"{strike.Name}\": ranged strikes need rangeFeet, melee strikes don't have one";
+                }
+            }
+
+            if (Hardness < 0 || (BrokenArmorClass.HasValue && BrokenArmorClass.Value >= ArmorClass))
+            {
+                yield return "hardness can't be negative, and brokenArmorClass must be below armorClass";
+            }
+
+            if (Speed == 0 && !OtherSpeeds.ContainsKey("fly"))
+            {
+                yield return "a creature with no land Speed needs a fly Speed";
+            }
+
+            foreach (var m in Spellcasting.SelectMany(s => s.Check()))
+            {
+                yield return m;
+            }
+
+            foreach (var ability in Abilities)
+            {
+                foreach (var m in ability.Activity?.Check() ?? Enumerable.Empty<string>())
+                {
+                    yield return $"ability \"{ability.Name}\": {m}";
+                }
+
+                if (ability.ActionsPerTurn != null && !DiceExpression.TryParse(ability.ActionsPerTurn, out _))
+                {
+                    yield return $"ability \"{ability.Name}\": actionsPerTurn \"{ability.ActionsPerTurn}\" is not a dice expression";
+                }
+
+                if (ability.Aura != null && (ability.Aura.RadiusFeet <= 0 || ability.Aura.RadiusFeet % 5 != 0))
+                {
+                    yield return $"ability \"{ability.Name}\": aura radiusFeet must be a positive multiple of 5";
+                }
+            }
+
+            foreach (var strike in Strikes)
+            {
+                foreach (var extra in strike.ExtraDamage.Where(e => !DiceExpression.TryParse(e.Damage, out _)))
+                {
+                    yield return $"strike \"{strike.Name}\": extra damage \"{extra.Damage}\" is not a dice expression";
                 }
             }
 
@@ -218,6 +305,24 @@ namespace Crpg.Data
                 foreach (var trait in strike.Traits)
                 {
                     yield return new ContentReference($"strikes[{strike.Name}].traits", trait, typeof(TraitData));
+                }
+            }
+
+            foreach (var spell in Spellcasting.SelectMany(s => s.Spells))
+            {
+                yield return new ContentReference("spellcasting.spells", spell.Spell, typeof(SpellData));
+            }
+
+            foreach (var ability in Abilities)
+            {
+                foreach (var spell in ability.Activity?.SpendsSpell ?? new List<string>())
+                {
+                    yield return new ContentReference($"abilities[{ability.Name}].activity.spendsSpell", spell, typeof(SpellData));
+                }
+
+                foreach (var spell in ability.Use?.Spells ?? new List<string>())
+                {
+                    yield return new ContentReference($"abilities[{ability.Name}].reaction spell", spell, typeof(SpellData));
                 }
             }
 
@@ -275,6 +380,18 @@ namespace Crpg.Data
         /// <summary>Melee reach in feet when it isn't 5 (stat blocks list "reach 10 feet" on the Strike).</summary>
         public int? ReachFeet { get; set; }
 
+        /// <summary>Damage added on a hit (a second damage type, persistent damage, splash, critical-only bleed).</summary>
+        public List<StrikeExtraDamageData> ExtraDamage { get; set; } = new List<StrikeExtraDamageData>();
+
+        /// <summary>What a hit does besides damage (a web: immobilized until it Escapes DC 17).</summary>
+        public StrikeRiderData OnHit { get; set; }
+
+        /// <summary>Damage types it may deal instead of its own (Phantom Touch: spirit); the engine picks the best against the target.</summary>
+        public List<string> AlternateDamageTypes { get; set; } = new List<string>();
+
+        /// <summary>A Strike that deals no damage (a web): only <see cref="OnHit"/> applies.</summary>
+        public bool NoDamage { get; set; }
+
         public WeaponProfile ToWeaponProfile()
         {
             return new WeaponProfile(
@@ -307,6 +424,33 @@ namespace Crpg.Data
         /// or finesse melee weapon or a ranged weapon: sneak attack. Null for abilities without this effect.
         /// </summary>
         public string PrecisionDiceVsOffGuard { get; set; }
+
+        /// <summary>
+        /// Feats and class features whose engine rules the creature uses as written (Reactive Strike, Shield Block,
+        /// Sudden Charge, Bravery...), by ID.
+        /// </summary>
+        public List<string> Grants { get; set; } = new List<string>();
+
+        /// <summary>An aura around the creature.</summary>
+        public AuraData Aura { get; set; }
+
+        /// <summary>What it does when used (active abilities).</summary>
+        public CreatureActivityData Activity { get; set; }
+
+        /// <summary>What happens around it when it drops to 0 HP (Bursting Death).</summary>
+        public CreatureEffectData OnDeath { get; set; }
+
+        /// <summary>Actions it gets each turn, rolled (Sloth: "1d4", at most 3).</summary>
+        public string ActionsPerTurn { get; set; }
+
+        /// <summary>A built-in reaction by key ("wing-thrash", "responsive-recovery"), for reactions no feat covers.</summary>
+        public string Reaction { get; set; }
+
+        /// <summary>Spells a reaction casts (Responsive Recovery: heal).</summary>
+        public CreatureReactionUseData Use { get; set; }
+
+        /// <summary>Extra precision damage against its hunted prey, first hit each round (Precision Edge: "1d8").</summary>
+        public string PreyPrecisionDice { get; set; }
 
         /// <summary>True when the ability's rules aren't applied in combat yet; the reason says what's missing.</summary>
         public bool NeedsEngineSupport { get; set; }

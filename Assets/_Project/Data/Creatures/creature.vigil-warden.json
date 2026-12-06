@@ -38,13 +38,18 @@
     "will": 8
   },
   "hitPoints": 30,
-  "speed": 25,
+  "speed": 0,
   "otherSpeeds": {
     "fly": 25
   },
   "immunities": [
     "bleed",
-    "poison"
+    "poison",
+    "death-effects",
+    "disease",
+    "paralyzed",
+    "precision",
+    "unconscious"
   ],
   "resistances": {
     "all": 5
@@ -67,16 +72,12 @@
     {
       "name": "Incorporeal",
       "traits": [],
-      "description": "It has no body: it moves through solid things, and its resistance 5 to all damage doesn't apply to force, spirit or vitality damage or ghost touch weapons, and doubles against non-magical attacks.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "resistance exceptions and incorporeal movement aren't modelled; the flat resistance to all damage is"
+      "description": "It has no body: it moves through solid things, and its resistance 5 to all damage doesn't apply to force, spirit or vitality damage or ghost touch weapons, and doubles against non-magical attacks."
     },
     {
       "name": "Spirit Immunities",
       "traits": [],
-      "description": "Also immune to death effects, disease, paralysis, precision damage and unconsciousness.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "condition and effect immunities aren't data yet"
+      "description": "Also immune to death effects, disease, paralysis, precision damage and unconsciousness."
     },
     {
       "name": "Frightful Moan",
@@ -88,8 +89,41 @@
         "trait.mental"
       ],
       "description": "Every living creature within 30 feet makes a DC 21 Will save: frightened 2 on a failure, frightened 3 on a critical failure; a success makes it immune for a minute.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature area abilities yet"
+      "activity": {
+        "kind": "effect",
+        "frequency": "minute",
+        "use": {
+          "defense": "will",
+          "dc": 21,
+          "area": {
+            "shape": "emanation",
+            "sizeFeet": 30
+          },
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "onlyCreatures": "living",
+            "outcomes": [
+              {
+                "on": [
+                  "failure"
+                ],
+                "condition": "condition.frightened",
+                "value": 2,
+                "lasting": true
+              },
+              {
+                "on": [
+                  "criticalFailure"
+                ],
+                "condition": "condition.frightened",
+                "value": 3,
+                "lasting": true
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Bound to the Vigil",
@@ -100,5 +134,11 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "resistanceExceptions": [
+    "force",
+    "spirit",
+    "vitality"
+  ],
+  "doubleResistanceVsNonMagical": true
 }

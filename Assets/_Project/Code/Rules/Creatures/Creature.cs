@@ -23,6 +23,8 @@ namespace Crpg.Rules.Creatures
             Name = string.IsNullOrWhiteSpace(name) ? throw new ArgumentException("A creature needs a name.", nameof(name)) : name;
             Level = level;
             Afflictions = new Crpg.Rules.Afflictions.AfflictionSet(this);
+            Conditions.Blocks = Defenses.IsImmuneToCondition;
+            Conditions.AdjustGained = (id, value) => id == ConditionCatalog.Frightened ? value - FrightenedReduction : value;
         }
 
         public string Name { get; }
@@ -41,6 +43,43 @@ namespace Crpg.Rules.Creatures
             }
             set => BaseSpeed = value;
         }
+
+        /// <summary>Fly Speed in feet (0 for none). Combat movement uses the better of it and the land Speed.</summary>
+        public int FlySpeed { get; set; }
+
+        /// <summary>The Speed a Stride uses: the better of land and fly Speed, with the same penalties (they apply to all Speeds).</summary>
+        public int MoveSpeed
+        {
+            get
+            {
+                if (FlySpeed <= BaseSpeed)
+                {
+                    return Speed;
+                }
+
+                var penalty = Math.Max(0, Conditions.SpeedPenalty + StatusSpeedPenalty - SpeedPenaltyReduction);
+                var speed = FlySpeed + StatusSpeedBonus;
+                return penalty == 0 ? speed : Math.Max(Math.Min(5, speed), speed - penalty);
+            }
+        }
+
+        /// <summary>Called when damage is about to drop it to 0 HP, before it falls or dies (it may heal it).</summary>
+        public Action<Creature> BeforeFalling { get; set; }
+
+        /// <summary>Damage taken is reduced by this much (a construct's armor, like an object's Hardness).</summary>
+        public int Hardness { get; set; }
+
+        /// <summary>
+        /// Construct armor (Monster Core): the Hardness is lost once the creature drops below half its HP or takes damage
+        /// from a critical hit.
+        /// </summary>
+        public bool HardnessBreaks { get; set; }
+
+        /// <summary>The construct armor broke (no more Hardness; a lower AC).</summary>
+        public bool ArmorBroken { get; private set; }
+
+        /// <summary>Frightened gained is this much lower (Bravery: 1).</summary>
+        public int FrightenedReduction { get; set; }
 
         /// <summary>Size category: sets the space it fills in combat and which maneuvers can target it.</summary>
         public CreatureSize Size { get; set; } = CreatureSize.Medium;
@@ -139,12 +178,22 @@ namespace Crpg.Rules.Creatures
             if (!HarmedByVitality && damage.Amounts.Any(a => a.Type == DamageTypes.Vitality))
             {
                 var amounts = damage.Amounts.Select(a => a.Type == DamageTypes.Vitality ? new DamageAmount(a.Type, a.BeforeCritical, 0) : a).ToList();
-                damage = new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical);
+                damage = new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical) { NonMagical = damage.NonMagical };
             }
 
             var outcomes = DamageCalculator.ApplyDefenses(damage, Defenses);
-            var result = TakeDamage(outcomes.Sum(o => o.Final), damage.Critical);
+            var total = outcomes.Sum(o => o.Final);
+            var hardness = Math.Min(Hardness, total);
+            var result = TakeDamage(total - hardness, damage.Critical);
             result.ByType = outcomes;
+            result.Hardness = hardness;
+            if (HardnessBreaks && !ArmorBroken && (damage.Critical && total > 0 || HitPoints * 2 < MaxHitPoints))
+            {
+                ArmorBroken = true;
+                Hardness = 0;
+                result.ArmorBroke = true;
+            }
+
             return result;
         }
 
@@ -183,6 +232,17 @@ namespace Crpg.Rules.Creatures
             var before = HitPoints;
             HitPoints = before - toHitPoints;
             result.HitPointsLost = before - HitPoints;
+
+            // Something may step in before it falls (an ally's Responsive Recovery heals it back up).
+            if (HitPoints == 0 && !wasAtZero && BeforeFalling != null)
+            {
+                BeforeFalling(this);
+                if (HitPoints > 0)
+                {
+                    result.Saved = true;
+                    return result;
+                }
+            }
 
             if (HitPoints == 0)
             {
@@ -310,7 +370,7 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>Feet the creature could still move this turn; 0 if immobilized.</summary>
-        public int MaxMovementFeet => Conditions.IsImmobilized || !CanAct ? 0 : Turn.MaxMovementFeet(Speed);
+        public int MaxMovementFeet => Conditions.IsImmobilized || !CanAct ? 0 : Turn.MaxMovementFeet(MoveSpeed);
 
         /// <summary>
         /// Starts or worsens dying. A creature not yet dying gains the amount plus its wounded value; one

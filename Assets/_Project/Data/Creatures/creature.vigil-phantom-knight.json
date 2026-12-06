@@ -36,13 +36,16 @@
     "will": 13
   },
   "hitPoints": 45,
-  "speed": 25,
+  "speed": 0,
   "otherSpeeds": {
     "fly": 25
   },
   "immunities": [
     "bleed",
-    "poison"
+    "poison",
+    "disease",
+    "paralyzed",
+    "precision"
   ],
   "resistances": {
     "all": 3
@@ -58,6 +61,9 @@
         "trait.finesse",
         "trait.magical",
         "trait.versatile-p"
+      ],
+      "alternateDamageTypes": [
+        "spirit"
       ]
     },
     {
@@ -71,30 +77,27 @@
         "trait.magical",
         "trait.volley-30"
       ],
-      "rangeFeet": 120
+      "rangeFeet": 120,
+      "alternateDamageTypes": [
+        "spirit"
+      ]
     }
   ],
   "abilities": [
     {
       "name": "Incorporeal",
       "traits": [],
-      "description": "It has no body: it moves through solid things, and its resistance 3 to all damage doesn't apply to force, spirit or vitality damage or ghost touch weapons, and doubles against non-magical attacks.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "resistance exceptions and incorporeal movement aren't modelled; the flat resistance to all damage is"
+      "description": "It has no body: it moves through solid things, and its resistance 3 to all damage doesn't apply to force, spirit or vitality damage or ghost touch weapons, and doubles against non-magical attacks."
     },
     {
       "name": "Spirit Immunities",
       "traits": [],
-      "description": "Also immune to disease, paralysis and precision damage, and takes a -1 penalty to saves against death effects.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "condition and effect immunities aren't data yet"
+      "description": "Also immune to disease, paralysis and precision damage, and takes a -1 penalty to saves against death effects."
     },
     {
       "name": "Phantom Touch",
       "traits": [],
-      "description": "Can make any Strike deal spirit damage instead.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no choice of damage type for creature Strikes yet"
+      "description": "Can make any Strike deal spirit damage instead."
     },
     {
       "name": "Walk Between",
@@ -106,5 +109,11 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "resistanceExceptions": [
+    "force",
+    "spirit",
+    "vitality"
+  ],
+  "doubleResistanceVsNonMagical": true
 }

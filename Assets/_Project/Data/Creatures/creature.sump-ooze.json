@@ -39,7 +39,10 @@
     "acid",
     "bleed",
     "critical-hits",
-    "mental"
+    "mental",
+    "precision",
+    "unconscious",
+    "visual"
   ],
   "strikes": [
     {
@@ -48,31 +51,74 @@
       "attackBonus": 9,
       "damage": "1d6+1",
       "damageType": "bludgeoning",
-      "traits": []
+      "traits": [],
+      "extraDamage": [
+        {
+          "damage": "1d4",
+          "damageType": "acid"
+        }
+      ]
     }
   ],
   "abilities": [
     {
       "name": "Pseudopod Acid",
       "traits": [],
-      "description": "Its pseudopod also burns for 1d4 acid damage.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no extra damage of a second type on creature Strikes yet"
+      "description": "Its pseudopod also burns for 1d4 acid damage."
     },
     {
       "name": "Ooze Immunities",
       "traits": [],
-      "description": "Also immune to precision damage, unconsciousness and visual effects.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "condition and precision immunities aren't data yet"
+      "description": "Also immune to precision damage, unconsciousness and visual effects."
     },
     {
       "name": "Filth Wave",
       "actions": "1",
       "traits": [],
       "description": "Once a minute it heaves out a 20-foot wave of sludge (Reflex DC 17): on a failure, 1d4 acid and -10 feet to Speed for a minute; on a critical failure, also prone.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature area abilities yet"
+      "activity": {
+        "kind": "effect",
+        "frequency": "minute",
+        "use": {
+          "defense": "reflex",
+          "dc": 17,
+          "area": {
+            "shape": "emanation",
+            "sizeFeet": 20
+          },
+          "durationRounds": 10,
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "damage": [
+              {
+                "dice": "1d4",
+                "type": "acid"
+              }
+            ],
+            "damageOn": [
+              "failure",
+              "criticalFailure"
+            ],
+            "outcomes": [
+              {
+                "on": [
+                  "failure",
+                  "criticalFailure"
+                ],
+                "speedPenalty": 10
+              },
+              {
+                "on": [
+                  "criticalFailure"
+                ],
+                "condition": "condition.prone",
+                "lasting": true
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "loot": [],

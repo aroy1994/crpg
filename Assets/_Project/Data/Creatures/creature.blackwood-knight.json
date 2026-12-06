@@ -67,8 +67,9 @@
       "actions": "reaction",
       "traits": [],
       "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
     },
     {
       "name": "Guard's Parry",
@@ -76,7 +77,7 @@
       "traits": [],
       "description": "When the lord it protects is attacked within its reach, gives them +2 AC against it and gains +2 to its own attacks and damage until its next turn ends.",
       "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "engineSupportReason": "needs a liege to guard: encounters have no bodyguard pairing yet"
     },
     {
       "name": "Crowd Control",
@@ -84,7 +85,7 @@
       "traits": [],
       "description": "After a successful halberd Strike, moves the creature it hit anywhere within its reach, without counting toward its multiple attack penalty.",
       "needsEngineSupport": true,
-      "engineSupportReason": "no Reposition yet"
+      "engineSupportReason": "no Reposition action yet"
     }
   ],
   "loot": [

@@ -142,6 +142,13 @@ namespace Crpg.Game.Combat
             }
 
             _order.AddRange(Initiative.Roll(Combatants, Roller));
+            foreach (var combatant in Combatants)
+            {
+                // Allies' reactions get a chance before someone falls (Responsive Recovery).
+                var falling = combatant;
+                combatant.Creature.BeforeFalling = _ => RaiseReactions(new ReactionTrigger(ReactionTriggerKind.AllyFalling, falling, falling));
+            }
+
             State = EncounterState.Active;
             Round = 1;
             Log.Add($"Combat! {reason}", _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} {InitiativeName(c)}").ToArray());
@@ -162,6 +169,12 @@ namespace Crpg.Game.Combat
         /// darkness: hidden, DC 11), or 0. Set by the scene, which knows the light; null means everyone is seen clearly.
         /// </summary>
         public Func<Combatant, Combatant, int> SightFlatCheckDc { get; set; }
+
+        /// <summary>Creatures that have already made an aura's save (immune to it for the fight).</summary>
+        public ISet<(Combatant Source, Data.AbilityData Ability, Combatant Target)> AuraImmunity { get; } = new HashSet<(Combatant, Data.AbilityData, Combatant)>();
+
+        /// <summary>The auras each creature was inside after its last action (to notice it walking into one).</summary>
+        public Dictionary<Combatant, ISet<(Combatant Source, Data.AbilityData Ability)>> AurasInside { get; } = new Dictionary<Combatant, ISet<(Combatant, Data.AbilityData)>>();
 
         /// <summary>Who is hidden from or undetected by whom (Hide, Sneak, Seek, Avoid Notice).</summary>
         public Detection Detection { get; } = new Detection();
@@ -228,6 +241,7 @@ namespace Crpg.Game.Combat
                 Actions.Grapples.ReleaseAllHeldBy(this, actor);
             }
 
+            CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
             return outcome;
         }
@@ -261,7 +275,7 @@ namespace Crpg.Game.Combat
             }
 
             var foe = target.Creature;
-            var sightDc = foe != null && foe != actor && SightFlatCheckDc != null ? SightFlatCheckDc(actor, foe) : 0;
+            var sightDc = foe != null && foe != actor && SightFlatCheckDc != null && !(action is Actions.IIgnoresConcealment) ? SightFlatCheckDc(actor, foe) : 0;
             var wrongSpot = false;
             var detectionDc = foe != null && foe != actor ? Detection.TargetingDc(actor, foe, out wrongSpot) : 0;
             if (wrongSpot)
@@ -338,6 +352,7 @@ namespace Crpg.Game.Combat
                 Log.Float(actor, "Fled!");
             }
 
+            CreatureHooks.AfterAction(this, actor);
             CheckForEnd();
             if (IsActive)
             {
@@ -419,6 +434,8 @@ namespace Crpg.Game.Combat
             else if (actor.CanFight)
             {
                 Log.Add($"{actor.Name}'s turn.");
+                CreatureHooks.StartOfTurn(this, actor);
+                CheckForEnd();
             }
         }
 

@@ -40,7 +40,17 @@
     "poison",
     "spirit",
     "vitality",
-    "void"
+    "void",
+    "death-effects",
+    "disease",
+    "doomed",
+    "drained",
+    "fatigued",
+    "healing",
+    "nonlethal-attacks",
+    "paralyzed",
+    "sickened",
+    "unconscious"
   ],
   "strikes": [
     {
@@ -73,18 +83,16 @@
     {
       "name": "Construct Immunities",
       "traits": [],
-      "description": "Also immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralysis, sickened and unconsciousness.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "condition and effect immunities aren't data yet"
+      "description": "Also immune to death effects, disease, doomed, drained, fatigued, healing, nonlethal attacks, paralysis, sickened and unconsciousness."
     },
     {
       "name": "Construct Armor",
       "traits": [],
-      "description": "Hardness 9 reduces every hit. Once below half HP, or after any critical hit, the hardness is gone and its AC drops to 13.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature hardness isn't modelled"
+      "description": "Hardness 9 reduces every hit. Once below half HP, or after any critical hit, the hardness is gone and its AC drops to 13."
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "hardness": 9,
+  "brokenArmorClass": 13
 }

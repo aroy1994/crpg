@@ -82,8 +82,40 @@
       "actions": "1",
       "traits": [],
       "description": "Once it has taken damage, it can work itself into a frenzy for a minute: +1 to attacks, +2 to damage, -2 to AC, then fatigued.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "activity": {
+        "kind": "effect",
+        "frequency": "minute",
+        "afterDamaged": true,
+        "use": {
+          "durationRounds": 10,
+          "effect": {
+            "target": "self",
+            "bonuses": [
+              {
+                "targets": [
+                  "attack"
+                ],
+                "type": "status",
+                "value": 1
+              },
+              {
+                "targets": [
+                  "damage"
+                ],
+                "type": "status",
+                "value": 2
+              },
+              {
+                "targets": [
+                  "ac"
+                ],
+                "type": "untyped",
+                "value": -2
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "loot": [

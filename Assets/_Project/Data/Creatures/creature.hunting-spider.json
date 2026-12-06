@@ -50,6 +50,24 @@
         "trait.finesse"
       ],
       "affliction": "affliction.hunting-spider-venom"
+    },
+    {
+      "name": "web",
+      "ranged": true,
+      "attackBonus": 7,
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "rangeFeet": 30,
+      "noDamage": true,
+      "traits": [],
+      "onHit": {
+        "conditions": [
+          {
+            "id": "condition.immobilized"
+          }
+        ],
+        "escapeDc": 17
+      }
     }
   ],
   "abilities": [
@@ -64,9 +82,7 @@
       "name": "Web",
       "actions": "1",
       "traits": [],
-      "description": "Ranged web Strike (+7, range increment 30 feet): a creature it hits is stuck fast to the nearest surface, immobilized until it Escapes (DC 17).",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no non-damaging ranged Strikes or immobilizing webs yet"
+      "description": "Ranged web Strike (+7, range increment 30 feet): a creature it hits is stuck fast to the nearest surface, immobilized until it Escapes (DC 17)."
     },
     {
       "name": "Spring Upon Prey",
@@ -74,7 +90,7 @@
       "traits": [],
       "description": "When a creature touches its web before a fight, the spider notices it and can move before initiative is rolled.",
       "needsEngineSupport": true,
-      "engineSupportReason": "no pre-initiative reactions yet"
+      "engineSupportReason": "needs a reaction before initiative is rolled"
     },
     {
       "name": "Descend on a Web",

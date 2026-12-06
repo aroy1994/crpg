@@ -26,6 +26,12 @@ namespace Crpg.Game.Spells
 
         /// <summary>A staff the caster prepared today: charges equal to the spell's rank (cantrips are free).</summary>
         Staff,
+
+        /// <summary>A stat-block creature's spell: so many uses a day, or at will.</summary>
+        Creature,
+
+        /// <summary>A stat-block creature's active ability, resolved like a spell with its own DC.</summary>
+        Ability,
     }
 
     /// <summary>One way to cast a spell: which spell, at what rank, and what it spends.</summary>
@@ -44,6 +50,15 @@ namespace Crpg.Game.Spells
 
         /// <summary>The rank it is cast at (heightened when above the spell's own rank).</summary>
         public int Rank { get; }
+
+        /// <summary>The save result to use instead of rolling (Channel Smite: an automatic failure).</summary>
+        public Rules.Checks.DegreeOfSuccess? ForcedDegree { get; set; }
+
+        /// <summary>A fixed DC for this casting (a creature ability's own DC) instead of the caster's spell DC.</summary>
+        public int? Dc { get; set; }
+
+        /// <summary>The creature spell or ability it spends (stat-block creatures), or null.</summary>
+        public object Source { get; set; }
 
         /// <summary>Prepared slots: which slot.</summary>
         public int SlotIndex { get; set; } = -1;
@@ -70,7 +85,7 @@ namespace Crpg.Game.Spells
                 return this;
             }
 
-            var copy = new SpellCastOption(Kind, Spell, rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges };
+            var copy = new SpellCastOption(Kind, Spell, rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges, Dc = Dc, Source = Source };
             copy.Spellshapes.AddRange(Spellshapes);
             return copy;
         }
@@ -78,7 +93,7 @@ namespace Crpg.Game.Spells
         /// <summary>The same casting with one more spellshape (each one costs an extra action).</summary>
         public SpellCastOption WithSpellshape(string shape)
         {
-            var copy = new SpellCastOption(Kind, Spell, Rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges };
+            var copy = new SpellCastOption(Kind, Spell, Rank) { SlotIndex = SlotIndex, Label = Label, Usable = Usable, Item = Item, Charges = Charges, Dc = Dc, Source = Source };
             copy.Spellshapes.AddRange(Spellshapes);
             copy.Spellshapes.Add(shape);
             return copy;

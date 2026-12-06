@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Crpg.Data;
 using Crpg.Game.Movement;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Creatures;
@@ -122,6 +123,17 @@ namespace Crpg.Game.Combat
         public List<Spells.ActiveSpell> ActiveSpells { get; } = new List<Spells.ActiveSpell>();
 
         public ISet<string> Feats { get; } = new HashSet<string>();
+
+        /// <summary>No physical form (ghosts): no Grapple, Shove or Trip against it, or by it against the corporeal.</summary>
+        public bool IsIncorporeal => StatBlock != null && StatBlock.Traits.Contains(IncorporealTrait);
+
+        public const string IncorporealTrait = "trait.incorporeal";
+
+        /// <summary>The stat block a creature came from (null for party members).</summary>
+        public CreatureData StatBlock { get; set; }
+
+        /// <summary>A stat-block creature's abilities in play: auras, active abilities, spells, uses left (null for party members).</summary>
+        public CreatureAbilities Abilities { get; set; }
 
         public GroundPoint Position { get; set; }
 

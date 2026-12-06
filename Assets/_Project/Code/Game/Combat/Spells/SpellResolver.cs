@@ -45,6 +45,7 @@ namespace Crpg.Game.Combat.Spells
         public const string ManipulateTrait = "trait.manipulate";
         public const string AttackTrait = "trait.attack";
         public const string IncapacitationTrait = "trait.incapacitation";
+        public const string FearTrait = "trait.fear";
         public const string SorcerousPotencyFeature = "feature.sorcerer.sorcerous-potency";
         public const float TouchReachFeet = 5f;
         public const int SecondsPerRound = 6;
@@ -75,7 +76,9 @@ namespace Crpg.Game.Combat.Spells
         public static ActionOutcome Cast(Encounter encounter, Combatant caster, SpellCastOption option, int actions, ActionTarget target)
         {
             var spell = option.Spell;
-            var rank = caster.Caster.Spend(option);
+            var rank = option.Kind == SpellSourceKind.Creature || option.Kind == SpellSourceKind.Ability
+                ? caster.Abilities.Spend(option, encounter.Round)
+                : caster.Caster.Spend(option);
             var numbers = SpellNumbers.For(option.WithRank(rank), actions);
             var heading = $"{caster.Name} casts {spell.Name}{RankNote(spell, rank)}";
             caster.TakingCover = false;
@@ -129,6 +132,31 @@ namespace Crpg.Game.Combat.Spells
 
             encounter.Log.Add($"{heading}.", details.ToArray());
             return new ActionOutcome(heading);
+        }
+
+        /// <summary>
+        /// Resolves an effect on creatures already chosen (an aura on the creature that walked into it, a death burst on
+        /// everyone around): no casting, nothing spent, no reactions.
+        /// </summary>
+        public static void Affect(Encounter encounter, Combatant source, SpellCastOption option, IEnumerable<Combatant> targets, string heading)
+        {
+            var spell = option.Spell;
+            var actions = spell.CastActions.Count > 0 ? spell.CastActions[0] : 1;
+            var numbers = SpellNumbers.For(option, actions);
+            var details = new List<string>();
+            var context = new CastContext(encounter, source, spell, option, option.Rank, numbers, details);
+            var list = targets.ToList();
+            foreach (var creature in list)
+            {
+                Resolve(context, creature);
+            }
+
+            if (list.Count == 0)
+            {
+                details.Add("No one is affected.");
+            }
+
+            encounter.Log.Add(heading, details.ToArray());
         }
 
         /// <summary>Who the spell affects: everyone fitting in its area, or the chosen creature (plus the nearest others if it takes more).</summary>
@@ -191,6 +219,13 @@ namespace Crpg.Game.Combat.Spells
             var numbers = context.Numbers;
             var harmed = effect.HealingHarms != null && (effect.HealingHarms == "undead") == target.Creature.HarmedByVitality;
             var defense = numbers.Defense;
+            var immuneTo = spell.Traits.FirstOrDefault(t => target.Creature.Defenses.IsImmuneToTrait(t));
+            if (immuneTo != null)
+            {
+                context.Details.Add($"{target.Name}: immune ({immuneTo.Replace("trait.", string.Empty)} effects)");
+                return;
+            }
+
             if (effect.HealingHarms != null && !harmed)
             {
                 defense = null; // the 3-action Heal: living allies just heal, only the undead save
@@ -212,12 +247,18 @@ namespace Crpg.Game.Combat.Spells
             }
             else if (SaveFor(defense) is string save)
             {
-                var dc = context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
+                var dc = context.Option.Dc ?? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
                 var check = target.Creature.GetStatistic(save, CombatEffects.StatisticModifiers(target, save)).Roll(context.Encounter.Roller, dc);
-                degree = check.Degree;
+                degree = context.Option.ForcedDegree ?? check.Degree;
                 if (spell.Traits.Contains(IncapacitationTrait))
                 {
                     degree = Incapacitation.AdjustSave(degree.Value, target.Creature.Level, context.Rank);
+                }
+
+                // Bravery: a Will success against fear is a critical success.
+                if (degree == DegreeOfSuccess.Success && save == StandardStatistics.Will && spell.Traits.Contains(FearTrait) && target.Features.Contains(CombatantFactory.BraveryFeatureId))
+                {
+                    degree = DegreeOfSuccess.CriticalSuccess;
                 }
 
                 rollText = $"{Capitalize(save)} save " + CombatLog.DescribeCheck(check, "spell DC");

@@ -60,7 +60,14 @@
         "trait.acid",
         "trait.splash"
       ],
-      "rangeFeet": 15
+      "rangeFeet": 15,
+      "extraDamage": [
+        {
+          "damage": "1d6",
+          "damageType": "acid",
+          "splash": true
+        }
+      ]
     }
   ],
   "abilities": [
@@ -74,8 +81,38 @@
         "trait.mental"
       ],
       "description": "A 60-foot aura: creatures entering or starting their turn in it make a DC 17 Will save or are sickened 1 (sickened 2 on a critical failure), then are immune for a minute.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature auras aren't run yet"
+      "activity": {
+        "kind": "aura-on"
+      },
+      "aura": {
+        "radiusFeet": 60,
+        "save": {
+          "defense": "will",
+          "dc": 17,
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "outcomes": [
+              {
+                "on": [
+                  "failure"
+                ],
+                "condition": "condition.sickened",
+                "value": 1,
+                "lasting": true
+              },
+              {
+                "on": [
+                  "criticalFailure"
+                ],
+                "condition": "condition.sickened",
+                "value": 2,
+                "lasting": true
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Bursting Death",
@@ -84,15 +121,52 @@
         "trait.poison"
       ],
       "description": "At 0 HP it bursts: everything within 30 feet makes a DC 19 Fortitude save or takes 2d6 acid and is sickened 1 (double damage and sickened 2 on a critical failure).",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no death triggers yet"
+      "onDeath": {
+        "defense": "fortitude",
+        "dc": 19,
+        "area": {
+          "shape": "emanation",
+          "sizeFeet": 30
+        },
+        "effect": {
+          "target": "creature",
+          "damage": [
+            {
+              "dice": "2d6",
+              "type": "acid"
+            }
+          ],
+          "damageOn": [
+            "failure"
+          ],
+          "damageDoubleOn": [
+            "criticalFailure"
+          ],
+          "outcomes": [
+            {
+              "on": [
+                "failure"
+              ],
+              "condition": "condition.sickened",
+              "value": 1,
+              "lasting": true
+            },
+            {
+              "on": [
+                "criticalFailure"
+              ],
+              "condition": "condition.sickened",
+              "value": 2,
+              "lasting": true
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Splash",
       "traits": [],
-      "description": "Its bile spew also splashes 1d6 acid around the target.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no splash damage on creature Strikes yet"
+      "description": "Its bile spew also splashes 1d6 acid around the target."
     }
   ],
   "loot": [],

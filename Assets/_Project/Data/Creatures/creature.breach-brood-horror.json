@@ -47,7 +47,8 @@
       "attackBonus": 15,
       "damage": "2d8+8",
       "damageType": "bludgeoning",
-      "traits": []
+      "traits": [],
+      "affliction": "affliction.brood-fever"
     },
     {
       "name": "larval spit",
@@ -56,7 +57,23 @@
       "damage": "2d8",
       "damageType": "bleed",
       "traits": [],
-      "rangeFeet": 10
+      "rangeFeet": 10,
+      "noDamage": true,
+      "extraDamage": [
+        {
+          "damage": "2d8",
+          "damageType": "bleed",
+          "persistent": true
+        }
+      ],
+      "onHit": {
+        "conditions": [
+          {
+            "id": "condition.drained",
+            "value": 1
+          }
+        ]
+      }
     }
   ],
   "abilities": [
@@ -67,24 +84,47 @@
         "trait.olfactory"
       ],
       "description": "A 20-foot aura: creatures entering or starting their turn in it make a DC 20 Fortitude save or are sickened 1 (sickened 2 on a critical failure); a success makes them immune for a minute.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature auras aren't run yet"
+      "aura": {
+        "radiusFeet": 20,
+        "save": {
+          "defense": "fortitude",
+          "dc": 20,
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "outcomes": [
+              {
+                "on": [
+                  "failure"
+                ],
+                "condition": "condition.sickened",
+                "value": 1,
+                "lasting": true
+              },
+              {
+                "on": [
+                  "criticalFailure"
+                ],
+                "condition": "condition.sickened",
+                "value": 2,
+                "lasting": true
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Clinging Larvae",
       "traits": [],
-      "description": "Larval spit's bleed is persistent. A larva latches onto the target: drained 1, and the bleed can't end until the larva is pulled off (Escape DC 21) or killed by area damage.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no persistent damage or latching larvae on creature Strikes yet; spit deals its bleed once"
+      "description": "Larval spit's bleed is persistent. A larva latches onto the target: drained 1, and the bleed can't end until the larva is pulled off (Escape DC 21) or killed by area damage."
     },
     {
       "name": "Brood Fever",
       "traits": [
         "trait.disease"
       ],
-      "description": "A tentacle hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no diseases yet: needs afflictions with stages"
+      "description": "A tentacle hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding."
     }
   ],
   "loot": [],

@@ -21,6 +21,7 @@ namespace Crpg.Rules.Conditions
         public const string OffGuard = "condition.off-guard";
         public const string Prone = "condition.prone";
         public const string Grabbed = "condition.grabbed";
+        public const string Immobilized = "condition.immobilized";
         public const string Restrained = "condition.restrained";
         public const string Slowed = "condition.slowed";
         public const string Quickened = "condition.quickened";

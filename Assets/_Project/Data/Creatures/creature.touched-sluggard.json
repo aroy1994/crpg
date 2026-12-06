@@ -60,6 +60,14 @@
         "trait.agile",
         "trait.magical",
         "trait.unholy"
+      ],
+      "extraDamage": [
+        {
+          "damage": "1d6",
+          "damageType": "bleed",
+          "persistent": true,
+          "criticalOnly": true
+        }
       ]
     }
   ],
@@ -75,40 +83,85 @@
       "name": "Sloth",
       "traits": [],
       "description": "At the start of each turn it rolls 1d4 to see how many actions it gets (at most 3).",
-      "needsEngineSupport": true,
-      "engineSupportReason": "variable actions per turn aren't modelled"
+      "actionsPerTurn": "1d4"
     },
     {
       "name": "Cower",
       "actions": "1",
       "traits": [],
       "description": "+4 AC and -2 to attacks until it moves.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "activity": {
+        "kind": "effect",
+        "use": {
+          "durationRounds": 1,
+          "effect": {
+            "target": "self",
+            "bonuses": [
+              {
+                "targets": [
+                  "ac"
+                ],
+                "type": "circumstance",
+                "value": 4
+              },
+              {
+                "targets": [
+                  "attack"
+                ],
+                "type": "untyped",
+                "value": -2
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Frenzied Slashes",
       "actions": "3",
       "traits": [],
       "description": "Three actions: three claw Strikes at -2 each against one target, counted as one for its multiple attack penalty; clumsy 2 afterwards.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "activity": {
+        "kind": "strike",
+        "strikeName": "claw",
+        "strikeCount": 3,
+        "attackBonus": -2,
+        "selfConditionsAfter": [
+          {
+            "id": "condition.clumsy",
+            "value": 2
+          }
+        ]
+      }
     },
     {
       "name": "Vicious Criticals",
       "traits": [],
-      "description": "A critical claw hit adds 1d6 persistent bleed.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no on-critical riders for creatures yet"
+      "description": "A critical claw hit adds 1d6 persistent bleed."
     },
     {
       "name": "Innate Spells",
       "traits": [],
-      "description": "Divine, DC 16: fear, slow.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures can't cast spells yet"
+      "description": "Divine, DC 16: fear, slow."
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "spellcasting": [
+    {
+      "tradition": "divine",
+      "kind": "innate",
+      "dc": 16,
+      "spells": [
+        {
+          "spell": "spell.fear",
+          "rank": 1
+        },
+        {
+          "spell": "spell.slow",
+          "rank": 3
+        }
+      ]
+    }
+  ]
 }

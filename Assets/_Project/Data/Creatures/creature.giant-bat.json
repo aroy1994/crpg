@@ -70,8 +70,7 @@
       "actions": "reaction",
       "traits": [],
       "description": "When an adjacent enemy damages it, it strikes back with a wing and can strike a second adjacent creature too.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "reaction": "wing-thrash"
     }
   ],
   "loot": [],

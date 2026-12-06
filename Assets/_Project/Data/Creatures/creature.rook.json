@@ -64,25 +64,33 @@
     {
       "name": "Divine Prepared Spells",
       "traits": [],
-      "description": "DC 20, attack +12. 3rd rank: blindness, haste. 2nd rank: enlarge, harm, heal. 1st rank: harm, heal, sure strike. Cantrips (3rd): daze, divine lance, forbidding ward, guidance, light.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures can't cast spells yet"
+      "description": "DC 20, attack +12. 3rd rank: blindness, haste. 2nd rank: enlarge, harm, heal. 1st rank: harm, heal, sure strike. Cantrips (3rd): daze, divine lance, forbidding ward, guidance, light."
     },
     {
       "name": "Responsive Recovery",
       "actions": "reaction",
       "traits": [],
       "description": "When an ally drops to 0 HP, Rook rushes to them and casts heal before they fall.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "reaction": "responsive-recovery",
+      "use": {
+        "spells": [
+          "spell.heal"
+        ]
+      }
     },
     {
       "name": "Channel Smite",
       "actions": "2",
       "traits": [],
       "description": "A melee Strike that spends a heal or harm; on a hit the spell's damage lands too, and the target automatically fails its save.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures can't cast spells yet"
+      "activity": {
+        "kind": "strike",
+        "strikeName": "greatsword",
+        "spendsSpell": [
+          "spell.heal",
+          "spell.harm"
+        ]
+      }
     }
   ],
   "loot": [
@@ -92,5 +100,72 @@
     "item.half-plate"
   ],
   "lootCopper": 2000,
-  "factionId": "faction.order-of-the-pyre"
+  "factionId": "faction.order-of-the-pyre",
+  "spellcasting": [
+    {
+      "tradition": "divine",
+      "kind": "prepared",
+      "dc": 20,
+      "attack": 12,
+      "spells": [
+        {
+          "spell": "spell.blindness",
+          "rank": 3
+        },
+        {
+          "spell": "spell.haste",
+          "rank": 3
+        },
+        {
+          "spell": "spell.enlarge",
+          "rank": 2
+        },
+        {
+          "spell": "spell.harm",
+          "rank": 2
+        },
+        {
+          "spell": "spell.heal",
+          "rank": 2
+        },
+        {
+          "spell": "spell.harm",
+          "rank": 1
+        },
+        {
+          "spell": "spell.heal",
+          "rank": 1
+        },
+        {
+          "spell": "spell.sure-strike",
+          "rank": 1
+        },
+        {
+          "spell": "spell.daze",
+          "rank": 3,
+          "uses": 0
+        },
+        {
+          "spell": "spell.divine-lance",
+          "rank": 3,
+          "uses": 0
+        },
+        {
+          "spell": "spell.forbidding-ward",
+          "rank": 3,
+          "uses": 0
+        },
+        {
+          "spell": "spell.guidance",
+          "rank": 3,
+          "uses": 0
+        },
+        {
+          "spell": "spell.light",
+          "rank": 3,
+          "uses": 0
+        }
+      ]
+    }
+  ]
 }

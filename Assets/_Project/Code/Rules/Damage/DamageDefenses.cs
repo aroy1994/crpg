@@ -17,6 +17,35 @@ namespace Crpg.Rules.Damage
 
         public IReadOnlyDictionary<string, int> Resistances => _resistances;
 
+        /// <summary>Damage types a resistance to all damage doesn't cover (an incorporeal creature's force, spirit, vitality).</summary>
+        public ISet<string> ResistanceExceptions { get; } = new HashSet<string>();
+
+        /// <summary>Resistances count double against non-magical damage (incorporeal creatures).</summary>
+        public bool DoubleResistanceAgainstNonMagical { get; set; }
+
+        /// <summary>
+        /// Immune to a condition (constructs: sickened, paralyzed...) when the immunity list names it, e.g. "sickened" for
+        /// "condition.sickened".
+        /// </summary>
+        public bool IsImmuneToCondition(string conditionId)
+        {
+            var key = conditionId.StartsWith(ConditionPrefix, StringComparison.Ordinal) ? conditionId.Substring(ConditionPrefix.Length) : conditionId;
+            return _immunities.Contains(key);
+        }
+
+        /// <summary>Immune to effects with this trait ("mental", "visual", "death-effects"...), given as a trait ID or bare key.</summary>
+        public bool IsImmuneToTrait(string trait)
+        {
+            var key = trait.StartsWith(TraitPrefix, StringComparison.Ordinal) ? trait.Substring(TraitPrefix.Length) : trait;
+            return _immunities.Contains(key) || (key == "death" && _immunities.Contains(DamageTypes.DeathEffects));
+        }
+
+        /// <summary>Immune to precision damage (oozes, incorporeal and constructs often are).</summary>
+        public bool IsImmuneToPrecision => _immunities.Contains(DamageTypes.Precision);
+
+        private const string ConditionPrefix = "condition.";
+        private const string TraitPrefix = "trait.";
+
         public DamageDefenses Immune(string key)
         {
             _immunities.Add(key);
@@ -43,7 +72,16 @@ namespace Crpg.Rules.Damage
         public int WeaknessTo(string damageType) => Highest(_weaknesses, damageType);
 
         /// <summary>Highest resistance covering this type (only one resistance applies), or 0.</summary>
-        public int ResistanceTo(string damageType) => Highest(_resistances, damageType);
+        public int ResistanceTo(string damageType) => ResistanceTo(damageType, nonMagical: false);
+
+        /// <summary>Highest resistance covering this type, doubled against non-magical damage when the creature's rules say so.</summary>
+        public int ResistanceTo(string damageType, bool nonMagical)
+        {
+            var value = _resistances
+                .Where(kv => DamageTypes.Covers(kv.Key, damageType) && !(kv.Key == DamageTypes.All && ResistanceExceptions.Contains(damageType)))
+                .Select(kv => kv.Value).DefaultIfEmpty(0).Max();
+            return nonMagical && DoubleResistanceAgainstNonMagical ? value * 2 : value;
+        }
 
         private static int Highest(Dictionary<string, int> values, string damageType)
         {
@@ -108,7 +146,7 @@ namespace Crpg.Rules.Damage
                 }
 
                 var weakness = defenses.WeaknessTo(amount.Type);
-                var resistance = defenses.ResistanceTo(amount.Type);
+                var resistance = defenses.ResistanceTo(amount.Type, damage.NonMagical);
                 var final = Math.Max(0, rolled + weakness - resistance);
                 outcomes.Add(new DamageTypeOutcome(amount.Type, rolled, false, weakness, resistance, final));
             }

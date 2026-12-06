@@ -81,23 +81,28 @@
       "actions": "reaction",
       "traits": [],
       "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
     },
     {
       "name": "Brutal Beating",
       "traits": [],
       "description": "When it scores a critical hit, the target is frightened 1 and can be shoved back up to 10 feet.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no on-critical riders for creatures yet"
+      "grants": [
+        "feat.brutal-beating"
+      ]
     },
     {
       "name": "Combat Grab",
       "actions": "1",
       "traits": [],
       "description": "A melee Strike with a free hand; on a hit the target is grabbed until the end of the thug's next turn.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature Grapple-on-hit isn't run by the AI yet"
+      "activity": {
+        "kind": "strike",
+        "strikeName": "club",
+        "grabOnHit": true
+      }
     }
   ],
   "loot": [

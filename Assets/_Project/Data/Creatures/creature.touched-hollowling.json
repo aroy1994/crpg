@@ -86,15 +86,21 @@
         "trait.healing"
       ],
       "description": "Once a round, regains 1d6 HP.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "activity": {
+        "kind": "effect",
+        "frequency": "round",
+        "use": {
+          "effect": {
+            "target": "self",
+            "healing": "1d6"
+          }
+        }
+      }
     },
     {
       "name": "Innate Spells",
       "traits": [],
-      "description": "Divine, DC 17: invisibility (self only, at will), charm, detect magic.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures can't cast spells yet"
+      "description": "Divine, DC 17: invisibility (self only, at will), charm, detect magic."
     },
     {
       "name": "Change Shape",
@@ -120,5 +126,29 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "spellcasting": [
+    {
+      "tradition": "divine",
+      "kind": "innate",
+      "dc": 17,
+      "spells": [
+        {
+          "spell": "spell.detect-magic",
+          "rank": 1,
+          "uses": 0
+        },
+        {
+          "spell": "spell.charm",
+          "rank": 1
+        },
+        {
+          "spell": "spell.invisibility",
+          "rank": 2,
+          "uses": 0,
+          "selfOnly": true
+        }
+      ]
+    }
+  ]
 }

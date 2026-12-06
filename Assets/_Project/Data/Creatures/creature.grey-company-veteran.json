@@ -69,15 +69,15 @@
         "trait.concentrate"
       ],
       "description": "Marks one creature as its prey: +2 to Seek or Track it.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "no creature special actions in the AI yet"
+      "activity": {
+        "kind": "hunt-prey"
+      }
     },
     {
       "name": "Precision Edge",
       "traits": [],
       "description": "Its first hit each round against its prey deals 1d8 extra precision damage.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "needs Hunt Prey"
+      "preyPrecisionDice": "1d8"
     },
     {
       "name": "Running Reload",
@@ -85,14 +85,14 @@
       "traits": [],
       "description": "Strides, Steps or Sneaks, then reloads.",
       "needsEngineSupport": true,
-      "engineSupportReason": "no reload or creature special actions yet"
+      "engineSupportReason": "the AI doesn't move and reload in one action yet (its crossbow reloads as part of the next shot)"
     },
     {
       "name": "Posse's Edge",
       "traits": [],
       "description": "It and its allies get +1 to initiative when its prey is among the foes.",
       "needsEngineSupport": true,
-      "engineSupportReason": "needs Hunt Prey"
+      "engineSupportReason": "its prey is chosen during the fight, after initiative is rolled"
     }
   ],
   "loot": [

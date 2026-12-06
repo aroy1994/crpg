@@ -75,16 +75,18 @@
       "actions": "reaction",
       "traits": [],
       "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
     },
     {
       "name": "Shield Block",
       "actions": "reaction",
       "traits": [],
       "description": "Uses its shield to soak damage from a hit.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creature reactions aren't run yet"
+      "grants": [
+        "feat.shield-block"
+      ]
     },
     {
       "name": "Guardian Shield",
@@ -92,14 +94,12 @@
       "traits": [],
       "description": "Raises its shield to protect an adjacent ally instead of itself, and can Shield Block for them.",
       "needsEngineSupport": true,
-      "engineSupportReason": "creatures don't Raise a Shield yet"
+      "engineSupportReason": "raising a shield for an adjacent ally isn't modelled; it raises its own instead"
     },
     {
       "name": "Shield",
       "traits": [],
-      "description": "Carries a wooden shield: AC 20 with it raised (Hardness 3, 12 HP).",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures don't Raise a Shield yet"
+      "description": "Carries a wooden shield: AC 20 with it raised (Hardness 3, 12 HP)."
     }
   ],
   "loot": [
@@ -110,5 +110,12 @@
     "item.wooden-shield"
   ],
   "lootCopper": 200,
-  "factionId": "faction.house-blackwood"
+  "factionId": "faction.house-blackwood",
+  "shield": {
+    "name": "wooden shield",
+    "acBonus": 2,
+    "hardness": 3,
+    "hitPoints": 12,
+    "breakThreshold": 6
+  }
 }

@@ -37,7 +37,7 @@ namespace Crpg.Game.Combat.Actions
 
         public int Cost(Encounter encounter, Combatant actor, ActionTarget target)
         {
-            return target.Point.HasValue ? Math.Max(1, StridesFor(PathFeet(encounter, actor, target.Point.Value), actor.Creature.Speed)) : 1;
+            return target.Point.HasValue ? Math.Max(1, StridesFor(PathFeet(encounter, actor, target.Point.Value), actor.Creature.MoveSpeed)) : 1;
         }
 
         public string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
@@ -63,7 +63,7 @@ namespace Crpg.Game.Combat.Actions
                 return "No path there.";
             }
 
-            return StridesFor(path, actor.Creature.Speed) > actor.Creature.Turn.ActionsRemaining ? "Too far for the actions left." : null;
+            return StridesFor(path, actor.Creature.MoveSpeed) > actor.Creature.Turn.ActionsRemaining ? "Too far for the actions left." : null;
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
@@ -72,7 +72,7 @@ namespace Crpg.Game.Combat.Actions
             var to = target.Point.Value;
             var feet = PathFeet(encounter, actor, to);
             var strides = Cost(encounter, actor, target);
-            var quiet = actor.Feats.Contains(MobilityFeatId) && feet <= actor.Creature.Speed / 2f + CombatGeometry.ToleranceFeet;
+            var quiet = actor.Feats.Contains(MobilityFeatId) && feet <= actor.Creature.MoveSpeed / 2f + CombatGeometry.ToleranceFeet;
             if (!quiet && encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Move, actor)).ActorStopped)
             {
                 var stopped = $"{actor.Name} is cut down before getting away.";
@@ -111,7 +111,7 @@ namespace Crpg.Game.Combat.Actions
                 return "Pick a spot within 5 feet.";
             }
 
-            if (actor.Creature.Speed < MinimumSpeed || actor.Creature.MaxMovementFeet <= 0)
+            if (actor.Creature.MoveSpeed < MinimumSpeed || actor.Creature.MaxMovementFeet <= 0)
             {
                 return $"{actor.Name} can't Step.";
             }

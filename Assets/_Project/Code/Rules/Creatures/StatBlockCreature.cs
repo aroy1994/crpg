@@ -24,6 +24,9 @@ namespace Crpg.Rules.Creatures
 
         public int ArmorClassValue { get; set; }
 
+        /// <summary>The AC once construct armor breaks (null when it has none).</summary>
+        public int? BrokenArmorClass { get; set; }
+
         public override int BaseMaxHitPoints { get; }
 
         /// <summary>Stat-block foes die at 0 HP unless content says otherwise.</summary>
@@ -55,7 +58,8 @@ namespace Crpg.Rules.Creatures
 
         protected override IEnumerable<Modifier> ArmorClassBaseModifiers()
         {
-            yield return new Modifier(StatBlockSource, ArmorClassValue - StatisticValue.DcBase, ModifierType.Base);
+            var ac = ArmorBroken && BrokenArmorClass.HasValue ? BrokenArmorClass.Value : ArmorClassValue;
+            yield return new Modifier(StatBlockSource, ac - StatisticValue.DcBase, ModifierType.Base);
         }
 
         protected override IEnumerable<Modifier> AttackBaseModifiers(WeaponProfile weapon, CoreAttribute attribute)

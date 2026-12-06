@@ -60,6 +60,12 @@ namespace Crpg.Game.Combat.Actions
                 return $"{foe.Name} is too big (more than one size larger).";
             }
 
+            // Incorporeal (GM Core): Strength-based checks only work between two incorporeal creatures, or two corporeal ones.
+            if (foe.IsIncorporeal != actor.IsIncorporeal)
+            {
+                return foe.IsIncorporeal ? $"{foe.Name} has no body to grab or push." : $"{actor.Name} has no body to grab or push with.";
+            }
+
             var reach = Math.Max(CombatWeapon.DefaultReachFeet, weapon?.ReachFeet ?? 0);
             return CombatGeometry.InReach(actor, foe, reach) ? null : "Not in reach.";
         }
@@ -447,7 +453,7 @@ namespace Crpg.Game.Combat.Actions
         public static IEnumerable<CombatEffect> Holds(Combatant held)
         {
             return held.Effects.Where(e => e.Kind == CombatEffectKind.Condition
-                && (e.ConditionId == ConditionCatalog.Grabbed || e.ConditionId == ConditionCatalog.Restrained));
+                && (e.ConditionId == ConditionCatalog.Grabbed || e.ConditionId == ConditionCatalog.Restrained || (e.ConditionId == ConditionCatalog.Immobilized && e.EscapeDc.HasValue)));
         }
 
         public static bool IsHeldBy(Combatant held, Combatant holder) => held.Effects.Any(e => e.Name == EffectName && e.Source == holder);

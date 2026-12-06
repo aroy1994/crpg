@@ -53,9 +53,7 @@
     {
       "name": "Arcane Prepared Spells",
       "traits": [],
-      "description": "DC 20, attack +12. 2nd rank: floating flame, knock, see the unseen. 1st rank: force barrage, grease, mystic armor, sure strike. Cantrips (2nd): daze, detect magic, electric arc, light, message, shield, telekinetic hand.",
-      "needsEngineSupport": true,
-      "engineSupportReason": "creatures can't cast spells yet"
+      "description": "DC 20, attack +12. 2nd rank: floating flame, knock, see the unseen. 1st rank: force barrage, grease, mystic armor, sure strike. Cantrips (2nd): daze, detect magic, electric arc, light, message, shield, telekinetic hand."
     }
   ],
   "loot": [
@@ -63,5 +61,78 @@
     "item.invisibility-potion"
   ],
   "lootCopper": 800,
-  "factionId": "faction.hollow-banners"
+  "factionId": "faction.hollow-banners",
+  "spellcasting": [
+    {
+      "tradition": "arcane",
+      "kind": "prepared",
+      "dc": 20,
+      "attack": 12,
+      "spells": [
+        {
+          "spell": "spell.floating-flame",
+          "rank": 2
+        },
+        {
+          "spell": "spell.knock",
+          "rank": 2
+        },
+        {
+          "spell": "spell.see-the-unseen",
+          "rank": 2
+        },
+        {
+          "spell": "spell.force-barrage",
+          "rank": 1
+        },
+        {
+          "spell": "spell.grease",
+          "rank": 1
+        },
+        {
+          "spell": "spell.mystic-armor",
+          "rank": 1
+        },
+        {
+          "spell": "spell.sure-strike",
+          "rank": 1
+        },
+        {
+          "spell": "spell.daze",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.detect-magic",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.electric-arc",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.light",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.message",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.shield",
+          "rank": 2,
+          "uses": 0
+        },
+        {
+          "spell": "spell.telekinetic-hand",
+          "rank": 2,
+          "uses": 0
+        }
+      ]
+    }
+  ]
 }

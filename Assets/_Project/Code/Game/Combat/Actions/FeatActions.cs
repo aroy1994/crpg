@@ -364,7 +364,7 @@ namespace Crpg.Game.Combat.Actions
             }
 
             var path = encounter.Terrain.PathLengthFeet(actor.Position, Destination(actor, foe, weapon));
-            return path <= actor.Creature.Speed * 2 + CombatGeometry.ToleranceFeet ? null : "Too far to reach with two Strides.";
+            return path <= actor.Creature.MoveSpeed * 2 + CombatGeometry.ToleranceFeet ? null : "Too far to reach with two Strides.";
         }
 
         /// <summary>The nearest point on the line to the foe that has it in reach (where the actor stands, if already in reach).</summary>

@@ -113,7 +113,9 @@ namespace Crpg.Game.Combat
             }
 
             var types = string.Join(", ", (taken?.ByType ?? Array.Empty<DamageTypeOutcome>()).Select(DescribeType));
-            return $"{line} → {types}";
+            var hardness = taken != null && taken.Hardness > 0 ? $"; Hardness absorbs {taken.Hardness}" : string.Empty;
+            var broke = taken != null && taken.ArmorBroke ? "; its armor breaks" : string.Empty;
+            return $"{line} → {types}{hardness}{broke}";
         }
 
         public static string DescribeDegree(DegreeOfSuccess degree)

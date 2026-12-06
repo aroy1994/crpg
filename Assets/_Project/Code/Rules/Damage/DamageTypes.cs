@@ -41,6 +41,10 @@ namespace Crpg.Rules.Damage
         public static bool IsEnergy(string type) => EnergyTypes.Contains(type);
 
         /// <summary>True if a resistance/weakness/immunity keyed by <paramref name="key"/> covers this damage type.</summary>
+        /// <summary>Immunity keys that aren't damage types.</summary>
+        public const string DeathEffects = "death-effects";
+        public const string Precision = "precision";
+
         public static bool Covers(string key, string damageType)
         {
             if (key == damageType || key == All)

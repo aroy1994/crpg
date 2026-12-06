@@ -648,7 +648,7 @@ namespace Crpg.Unity.Combat
             var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners));
             var target = ActionTarget.At(Terrain.ToFeet(corners[corners.Count - 1]));
             var whyNot = action.WhyNot(Encounter, actor, target);
-            var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.Speed) : action.Cost(Encounter, actor, target);
+            var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.MoveSpeed) : action.Cost(Encounter, actor, target);
             ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));
             HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)})";
             if (clicked && whyNot == null)
@@ -903,7 +903,7 @@ namespace Crpg.Unity.Combat
             {
                 var hasPlan = planned.TryGetValue(view, out var plan);
                 var data = hasPlan ? plan.data : registry.Get<CreatureData>(view.ContentId);
-                view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++, view.Side);
+                view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++, view.Side, registry);
                 view.Combatant.ExperienceLevel = hasPlan ? plan.experienceLevel : (int?)null;
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
@@ -1193,7 +1193,7 @@ namespace Crpg.Unity.Combat
             }
 
             var view = ViewOf(actor);
-            var radius = Feet.ToUnits(actor.Creature.Speed);
+            var radius = Feet.ToUnits(actor.Creature.MoveSpeed);
             if (PendingAction is CastSpellAction spell)
             {
                 // While a spell is chosen the ring shows its range instead of the Stride distance.
