@@ -1,0 +1,91 @@
+using System.IO;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Settings;
+using Crpg.Game.Story;
+using Crpg.Unity.Content;
+using UnityEngine;
+
+namespace Crpg.Unity.Settings
+{
+    /// <summary>
+    /// B-8: loads the player's options when the game starts, applies them (graphics, audio, keys, gameplay) and saves
+    /// them to options.json beside the save folder, so they persist across restarts and don't belong to any save.
+    /// Also owns the tutorial hints, which remember what they showed in the same file.
+    /// </summary>
+    public static class OptionsService
+    {
+        private static PlayerOptions _current;
+        private static TutorialHints _hints;
+
+        /// <summary>Tests point this elsewhere so they never touch the player's real options.</summary>
+        public static string PathOverride { get; set; }
+
+        public static string FilePath => PathOverride ?? Path.Combine(Application.persistentDataPath, PlayerOptions.FileName);
+
+        public static PlayerOptions Current => _current ?? (_current = PlayerOptions.Load(FilePath));
+
+        public static TutorialHints Hints => _hints ?? (_hints = new TutorialHints(ContentSource.Registry, Current));
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Startup()
+        {
+            Reload();
+        }
+
+        /// <summary>Reads the file again and applies everything (startup, tests).</summary>
+        public static void Reload()
+        {
+            _current = PlayerOptions.Load(FilePath);
+            _hints = null;
+            ApplyAll();
+        }
+
+        public static void Save()
+        {
+            Current.BindingOverrides = GameInput.SaveOverrides();
+            try
+            {
+                Current.Save(FilePath);
+            }
+            catch (IOException e)
+            {
+                Debug.LogWarning($"Couldn't save the options: {e.Message}");
+            }
+        }
+
+        public static void ApplyAll()
+        {
+            ApplyGraphics();
+            AudioVolumes.Apply(Current.Audio);
+            GameInput.LoadOverrides(Current.BindingOverrides);
+            GameplayOptions.Apply(Current.Gameplay);
+        }
+
+        public static void ApplyGraphics()
+        {
+            var g = Current.Graphics;
+            if (g.Quality >= 0 && g.Quality < QualitySettings.names.Length)
+            {
+                QualitySettings.SetQualityLevel(g.Quality, true);
+            }
+
+            QualitySettings.vSyncCount = g.VSync ? 1 : 0;
+            Application.targetFrameRate = g.VSync || g.FrameCap <= 0 ? -1 : g.FrameCap;
+            if (Application.isEditor || Application.isBatchMode)
+            {
+                return; // the editor window's size and mode are the editor's own
+            }
+
+            var mode = g.Mode == GraphicsOptionsData.Fullscreen ? FullScreenMode.ExclusiveFullScreen
+                : g.Mode == GraphicsOptionsData.Windowed ? FullScreenMode.Windowed : FullScreenMode.FullScreenWindow;
+            var width = g.Width > 0 ? g.Width : Screen.currentResolution.width;
+            var height = g.Height > 0 ? g.Height : Screen.currentResolution.height;
+            Screen.SetResolution(width, height, mode);
+        }
+
+        /// <summary>The screen sizes offered, largest first, without duplicates from refresh rates.</summary>
+        public static (int Width, int Height)[] Resolutions() =>
+            Screen.resolutions.Select(r => (r.width, r.height)).Distinct().OrderByDescending(r => r.width * r.height).ToArray();
+    }
+}

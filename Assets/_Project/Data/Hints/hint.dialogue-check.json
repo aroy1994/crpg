@@ -1,0 +1,10 @@
+{
+  "id": "hint.dialogue-check",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Checks in conversation",
+  "description": "Tutorial hint.",
+  "trigger": "dialogue-check",
+  "text": "Some answers need a skill check; the line shows the skill and how hard it is. You can usually try each check only once, so pick the party member best at it when you get the choice.",
+  "order": 6
+}

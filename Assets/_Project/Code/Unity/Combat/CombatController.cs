@@ -141,6 +141,9 @@ namespace Crpg.Unity.Combat
             set => aiStepDelay = Mathf.Max(0f, value);
         }
 
+        /// <summary>The pause between enemy steps with the player's combat speed option applied.</summary>
+        private float PacedStepDelay => aiStepDelay * Crpg.Game.Settings.GameplayOptions.EnemyTurnPace;
+
         /// <summary>The action the player picked on the bar, waiting for a target. Null = smart click (move or attack).</summary>
         public ICombatAction PendingAction { get; private set; }
 
@@ -372,6 +375,7 @@ namespace Crpg.Unity.Combat
             }
             PendingAction = null;
             CombatStarted?.Invoke();
+            Crpg.Game.Story.HintEvents.Raise(HintData.CombatStarted);
             Encounter.Start(reason);
             if (EncounterWarning != null)
             {
@@ -552,13 +556,13 @@ namespace Crpg.Unity.Combat
 
             var mouse = Mouse.current;
             var keyboard = Keyboard.current;
-            if (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
+            if (keyboard != null && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.EndTurn))
             {
                 EndPlayerTurn();
                 return;
             }
 
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard != null && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Menu))
             {
                 PendingAction = null;
             }
@@ -837,7 +841,7 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
-            _nextAiStep = Time.time + aiStepDelay;
+            _nextAiStep = Time.time + PacedStepDelay;
             var decision = _aiStepsThisTurn++ > 8 ? AiDecision.EndTurn("step limit") : Brain.Decide(Encounter, enemy);
             if (decision.EndsTurn || !TryPerform(decision.Action, decision.Target, out _))
             {
@@ -854,7 +858,7 @@ namespace Crpg.Unity.Combat
         private void OnTurnStarted(Combatant active)
         {
             _aiStepsThisTurn = 0;
-            _nextAiStep = Time.time + aiStepDelay;
+            _nextAiStep = Time.time + PacedStepDelay;
             PendingAction = null;
             foreach (var view in combatants)
             {

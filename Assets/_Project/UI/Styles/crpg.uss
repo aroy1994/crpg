@@ -1259,3 +1259,63 @@
     color: rgb(214, 196, 240);
     -unity-font-style: italic;
 }
+
+/* ---- B-8: options and tutorial hints ---- */
+
+.options-screen {
+    width: 760px;
+    max-height: 92%;
+    background-color: rgb(28, 24, 20);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    padding: 16px 20px;
+}
+
+.options-body {
+    min-height: 360px;
+    margin-bottom: 10px;
+}
+
+.options-choice,
+.options-toggle,
+.options-slider {
+    margin: 4px 0;
+    flex-grow: 1;
+}
+
+.options-value {
+    width: 48px;
+    -unity-text-align: middle-right;
+}
+
+.options-label {
+    width: 220px;
+}
+
+.options-key {
+    width: 260px;
+}
+
+.hint-panel {
+    position: absolute;
+    right: 16px;
+    top: 120px;
+    width: 340px;
+    background-color: rgba(30, 36, 44, 0.95);
+    border-width: 1px;
+    border-color: rgb(120, 150, 190);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.hint-title {
+    -unity-font-style: bold;
+    color: rgb(180, 210, 245);
+    margin-bottom: 4px;
+}
+
+.hint-text {
+    white-space: normal;
+    margin-bottom: 6px;
+}

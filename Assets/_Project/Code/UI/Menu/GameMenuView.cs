@@ -70,7 +70,8 @@ namespace Crpg.UI.Menu
         public void Close()
         {
             Screen?.Close();
-            Options = null;
+            OptionsScreen?.Close();
+            OptionsScreen = null;
             Screen = null;
             _overlay.Clear();
             _overlay.style.display = DisplayStyle.None;
@@ -96,43 +97,22 @@ namespace Crpg.UI.Menu
         }
 
         /// <summary>The Options screen while it's open (tests use it).</summary>
-        public VisualElement Options { get; private set; }
+        public VisualElement Options => OptionsScreen?.Panel;
 
-        /// <summary>4-8: Options, for now just the difficulty setting. It takes effect at once and is kept in the save.</summary>
+        public OptionsView OptionsScreen { get; private set; }
+
+        /// <summary>B-8: the full Options screen; difficulty there changes this game (4-8) and new games' default.</summary>
         public void OpenOptions()
         {
             _buttons.style.display = DisplayStyle.None;
-            Options = UiKit.Box("game-menu-buttons");
-            _overlay.Add(Options);
-            DrawOptions();
-        }
-
-        private void DrawOptions()
-        {
-            Options.Clear();
-            var party = GameSession.PartyForScene();
-            Options.Add(UiKit.Label("Options", "screen-title"));
-            Options.Add(UiKit.Section("Difficulty"));
-            foreach (var choice in new[] { Difficulty.Story, Difficulty.Normal, Difficulty.Hard })
-            {
-                var chosen = party.Difficulty == choice;
-                var button = UiKit.Button((chosen ? "● " : "○ ") + choice, () => SetDifficulty(choice), "menu-button");
-                button.EnableInClassList("crpg-button--primary", chosen);
-                Options.Add(button);
-            }
-
-            Options.Add(UiKit.Label(DifficultyText(party.Difficulty), "muted"));
-            Options.Add(UiKit.Button("Back", CloseOptions, "menu-button"));
+            OptionsScreen = new OptionsView(_overlay, CloseOptions, () => new PartyStateAccess(() => GameSession.PartyForScene().Difficulty, SetDifficulty));
+            OptionsScreen.ShowTab(OptionsView.Tab.Gameplay);
         }
 
         public void SetDifficulty(Difficulty difficulty)
         {
             GameSession.PartyForScene().Difficulty = difficulty;
             UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>()?.OnDifficultyChanged();
-            if (Options != null)
-            {
-                DrawOptions();
-            }
         }
 
         public static string DifficultyText(Difficulty difficulty)
@@ -147,8 +127,8 @@ namespace Crpg.UI.Menu
 
         private void CloseOptions()
         {
-            Options?.RemoveFromHierarchy();
-            Options = null;
+            OptionsScreen?.Close();
+            OptionsScreen = null;
             _buttons.style.display = DisplayStyle.Flex;
         }
 

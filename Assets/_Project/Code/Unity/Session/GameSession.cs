@@ -106,6 +106,9 @@ namespace Crpg.Unity.Session
             mainCharacter.Id = PlayerBuildId;
             mainCharacter.Pack = PlayerPack;
             Party = Create(mainCharacter);
+
+            // B-8: a new game starts at the difficulty chosen in Options (the stand-in test party stays Normal).
+            Party.Difficulty = Crpg.Unity.Settings.OptionsService.Current.Gameplay.Difficulty;
             IsTestParty = false;
             Loot = new LootPile();
             return Party;

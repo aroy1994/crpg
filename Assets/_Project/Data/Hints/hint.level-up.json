@@ -1,0 +1,10 @@
+{
+  "id": "hint.level-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Level up",
+  "description": "Tutorial hint.",
+  "trigger": "level-up",
+  "text": "Someone has enough experience to gain a level. Open the character sheet (C) and choose Level Up to pick new feats, skills and spells.",
+  "order": 8
+}

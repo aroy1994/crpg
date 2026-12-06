@@ -1,3 +1,4 @@
+using Crpg.Unity.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -47,8 +48,12 @@ namespace Crpg.Unity.Movement
         private Rect panBounds = new Rect(-20f, -20f, 40f, 40f);
 
         [Header("Follow")]
-        [SerializeField, Tooltip("Key that toggles following the selected character.")]
+        // B-8: the follow key is now the rebindable "Camera Follow" action (GameInput); the field stays so scenes that
+        // saved it still load cleanly.
+#pragma warning disable CS0414
+        [SerializeField, Tooltip("Unused since B-8: Options > Controls > Camera Follow sets this key.")]
         private Key followKey = Key.F;
+#pragma warning restore CS0414
 
         [SerializeField] private bool following;
 
@@ -87,7 +92,7 @@ namespace Crpg.Unity.Movement
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
 
-            if (keyboard != null && keyboard[followKey].wasPressedThisFrame)
+            if (keyboard != null && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.CameraFollow))
             {
                 following = !following;
             }
@@ -128,10 +133,10 @@ namespace Crpg.Unity.Movement
             var input = Vector2.zero;
             if (keyboard != null)
             {
-                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) input.y += 1f;
-                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) input.y -= 1f;
-                if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) input.x += 1f;
-                if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) input.x -= 1f;
+                if (GameInput.Held(GameInput.PanUp)) input.y += 1f;
+                if (GameInput.Held(GameInput.PanDown)) input.y -= 1f;
+                if (GameInput.Held(GameInput.PanRight)) input.x += 1f;
+                if (GameInput.Held(GameInput.PanLeft)) input.x -= 1f;
             }
 
             var dragging = false;

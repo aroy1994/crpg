@@ -131,6 +131,7 @@ namespace Crpg.UI.Party
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
+            Hints = new Crpg.UI.Story.HintPanel(_safe);
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
             // The Esc menu and conversations both stop the game taking clicks and keys.
             UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
@@ -187,8 +188,12 @@ namespace Crpg.UI.Party
             }
         }
 
+        /// <summary>B-8: the tutorial hint panel.</summary>
+        public Crpg.UI.Story.HintPanel Hints { get; private set; }
+
         private void OnDisable()
         {
+            Hints?.Detach();
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
             UiPointer.IsMenuOpen = () => false;
@@ -331,6 +336,11 @@ namespace Crpg.UI.Party
             }
 
             _notes?.Tick(Time.unscaledTime, hidden);
+            if (!hidden)
+            {
+                Hints?.Tick(Party, Time.unscaledTime);
+            }
+
             if (_refreshStanding)
             {
                 _refreshStanding = false;
@@ -346,22 +356,22 @@ namespace Crpg.UI.Party
             var keyboard = Keyboard.current;
             if (keyboard != null && !IsTyping())
             {
-                if (keyboard.cKey.wasPressedThisFrame && !_gameMenu.IsOpen)
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.CharacterSheet) && !_gameMenu.IsOpen)
                 {
                     ToggleSheet();
                 }
 
-                if (keyboard.iKey.wasPressedThisFrame && !_gameMenu.IsOpen)
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Inventory) && !_gameMenu.IsOpen)
                 {
                     ToggleInventory();
                 }
 
-                if (keyboard.jKey.wasPressedThisFrame && !_gameMenu.IsOpen)
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Journal) && !_gameMenu.IsOpen)
                 {
                     ToggleJournal();
                 }
 
-                if (keyboard.escapeKey.wasPressedThisFrame)
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Menu))
                 {
                     OnEscape();
                 }

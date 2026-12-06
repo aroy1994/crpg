@@ -1,0 +1,10 @@
+{
+  "id": "hint.locked",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Locked",
+  "description": "Tutorial hint.",
+  "trigger": "locked-door",
+  "text": "Locks can be picked with thieves' tools (Thievery) or forced open (Athletics), and a key opens them outright. Picking takes a few tries on harder locks, and a bad fumble can break your picks.",
+  "order": 4
+}

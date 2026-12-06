@@ -225,6 +225,7 @@ namespace Crpg.Game.Dialogue
         /// <summary>Party members who may roll this check (the main character, a named companion, or anyone when the player chooses).</summary>
         public IReadOnlyList<PartyMember> Rollers(DialogueCheck check)
         {
+            HintEvents.Raise(Crpg.Data.HintData.DialogueCheck);
             switch (check.Roller)
             {
                 case CheckRoller.Choose:

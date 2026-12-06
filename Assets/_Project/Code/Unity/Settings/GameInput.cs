@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
+
+namespace Crpg.Unity.Settings
+{
+    /// <summary>
+    /// B-8: the keys players can rebind, as Input System actions built in code (one map, keyboard only). Number keys
+    /// for party slots and dialogue choices stay fixed. Rebinds are kept in the player's options as override JSON.
+    /// </summary>
+    public static class GameInput
+    {
+        private static InputActionMap _map;
+
+        public static InputActionMap Map => _map ?? (_map = Build());
+
+        public static InputAction CharacterSheet => Map["Character Sheet"];
+        public static InputAction Inventory => Map["Inventory"];
+        public static InputAction Journal => Map["Journal"];
+        public static InputAction Menu => Map["Menu"];
+        public static InputAction EndTurn => Map["End Turn"];
+        public static InputAction QuickSave => Map["Quicksave"];
+        public static InputAction QuickLoad => Map["Quickload"];
+        public static InputAction CameraFollow => Map["Camera Follow"];
+        public static InputAction PanUp => Map["Pan Up"];
+        public static InputAction PanDown => Map["Pan Down"];
+        public static InputAction PanLeft => Map["Pan Left"];
+        public static InputAction PanRight => Map["Pan Right"];
+
+        /// <summary>The actions in the order the Controls options list them.</summary>
+        public static IEnumerable<InputAction> Rebindable => Map.actions;
+
+        private static InputActionMap Build()
+        {
+            var map = new InputActionMap("Game");
+            Button(map, "Character Sheet", "<Keyboard>/c");
+            Button(map, "Inventory", "<Keyboard>/i");
+            Button(map, "Journal", "<Keyboard>/j");
+            Button(map, "Menu", "<Keyboard>/escape");
+            Button(map, "End Turn", "<Keyboard>/space", "<Keyboard>/enter");
+            Button(map, "Quicksave", "<Keyboard>/f5");
+            Button(map, "Quickload", "<Keyboard>/f9");
+            Button(map, "Camera Follow", "<Keyboard>/f");
+            Button(map, "Pan Up", "<Keyboard>/w", "<Keyboard>/upArrow");
+            Button(map, "Pan Down", "<Keyboard>/s", "<Keyboard>/downArrow");
+            Button(map, "Pan Left", "<Keyboard>/a", "<Keyboard>/leftArrow");
+            Button(map, "Pan Right", "<Keyboard>/d", "<Keyboard>/rightArrow");
+            map.Enable();
+            return map;
+        }
+
+        private static void Button(InputActionMap map, string name, params string[] paths)
+        {
+            var action = map.AddAction(name, InputActionType.Button);
+            foreach (var path in paths)
+            {
+                action.AddBinding(path);
+            }
+        }
+
+        public static bool Pressed(InputAction action) => action.WasPressedThisFrame();
+
+        public static bool Held(InputAction action) => action.IsPressed();
+
+        /// <summary>The overrides as JSON for the options file ("" when everything is default).</summary>
+        public static string SaveOverrides() => Map.SaveBindingOverridesAsJson();
+
+        public static void LoadOverrides(string json)
+        {
+            Map.RemoveAllBindingOverrides();
+            if (!string.IsNullOrEmpty(json))
+            {
+                Map.LoadBindingOverridesFromJson(json);
+            }
+        }
+
+        public static void ResetToDefaults() => Map.RemoveAllBindingOverrides();
+
+        /// <summary>Waits for the next key and binds it to the action's first binding (Esc cancels).</summary>
+        public static InputActionRebindingExtensions.RebindingOperation Rebind(InputAction action, System.Action done)
+        {
+            Map.Disable();
+            InputActionRebindingExtensions.RebindingOperation operation = null;
+            operation = action.PerformInteractiveRebinding(0)
+                .WithControlsHavingToMatchPath("<Keyboard>")
+                .WithCancelingThrough("<Keyboard>/escape")
+                .OnComplete(_ => Finish())
+                .OnCancel(_ => Finish());
+            void Finish()
+            {
+                operation.Dispose();
+                Map.Enable();
+                done();
+            }
+
+            return operation.Start();
+        }
+
+        /// <summary>The keys bound to an action, for the Controls list ("W / Up Arrow").</summary>
+        public static string Keys(InputAction action)
+        {
+            var names = new List<string>();
+            for (var i = 0; i < action.bindings.Count; i++)
+            {
+                names.Add(action.GetBindingDisplayString(i));
+            }
+
+            return string.Join(" / ", names);
+        }
+    }
+}

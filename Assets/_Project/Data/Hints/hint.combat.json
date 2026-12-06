@@ -1,0 +1,10 @@
+{
+  "id": "hint.combat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Your first fight",
+  "description": "Tutorial hint.",
+  "trigger": "combat-started",
+  "text": "Each turn you get three actions. Moving, striking and most spells cost one or two. Every attack after the first in a turn takes a penalty, so a third swing rarely hits; raising a shield or stepping back is often better. Press Space to end your turn.",
+  "order": 1
+}

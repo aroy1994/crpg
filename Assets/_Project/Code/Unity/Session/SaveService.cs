@@ -135,11 +135,11 @@ namespace Crpg.Unity.Session
                 return;
             }
 
-            if (keyboard.f5Key.wasPressedThisFrame)
+            if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.QuickSave))
             {
                 QuickSave();
             }
-            else if (keyboard.f9Key.wasPressedThisFrame)
+            else if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.QuickLoad))
             {
                 var quick = Slots.Quicksave();
                 if (quick == null)
@@ -160,7 +160,7 @@ namespace Crpg.Unity.Session
         /// <summary>An autosave now (skipped in combat, for the stand-in test party, or if one was made moments ago).</summary>
         public void RequestAutosave(string reason)
         {
-            if (GameSession.Party == null || GameSession.IsTestParty || !InPlayScene || InCombat)
+            if (GameSession.Party == null || GameSession.IsTestParty || !InPlayScene || InCombat || !Crpg.Game.Settings.GameplayOptions.Autosave)
             {
                 return;
             }

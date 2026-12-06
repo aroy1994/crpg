@@ -1,0 +1,10 @@
+{
+  "id": "hint.trap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A trap",
+  "description": "Tutorial hint.",
+  "trigger": "trap-found",
+  "text": "Someone spotted a trap. Click it to try disarming it with Thievery, or simply walk around it. Searching while you explore makes the party better at finding these.",
+  "order": 5
+}

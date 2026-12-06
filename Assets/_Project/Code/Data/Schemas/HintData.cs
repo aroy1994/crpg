@@ -1,0 +1,52 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// A tutorial hint (B-8): a short plain-words tip shown once, the first time its trigger happens. The Journal lists
+    /// the ones already shown so they can be reread.
+    /// </summary>
+    public sealed class HintData : ContentItem
+    {
+        public const string CombatStarted = "combat-started";
+        public const string LowHp = "low-hp";
+        public const string Rested = "rested";
+        public const string LockedDoor = "locked-door";
+        public const string TrapFound = "trap-found";
+        public const string DialogueCheck = "dialogue-check";
+        public const string QuestStarted = "quest-started";
+        public const string LevelUp = "level-up";
+        public const string MarkShows = "mark-shows";
+
+        public static readonly IReadOnlyCollection<string> Triggers = new[]
+        {
+            CombatStarted, LowHp, Rested, LockedDoor, TrapFound, DialogueCheck, QuestStarted, LevelUp, MarkShows,
+        };
+
+        /// <summary>What sets it off (one of <see cref="Triggers"/>).</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Trigger { get; set; }
+
+        /// <summary>The tip itself, in plain words.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Text { get; set; }
+
+        /// <summary>Order in the Journal's Hints list.</summary>
+        public int Order { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (!Triggers.Contains(Trigger))
+            {
+                yield return $"trigger \"{Trigger}\" must be one of {string.Join(", ", Triggers)}";
+            }
+
+            if (Checks.IsBlank(Text))
+            {
+                yield return "text is required";
+            }
+        }
+    }
+}

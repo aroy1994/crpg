@@ -53,7 +53,11 @@ namespace Crpg.Game.Party
         /// <summary>Raised after the party rests (the autosave listens).</summary>
         public event Action Rested;
 
-        public void RaiseRested() => Rested?.Invoke();
+        public void RaiseRested()
+        {
+            Rested?.Invoke();
+            HintEvents.Raise(HintData.Rested);
+        }
 
         /// <summary>Yarn variables and dialogue check attempts (task 4-5).</summary>
         public Crpg.Game.Dialogue.DialogueState Dialogue { get; set; } = new Crpg.Game.Dialogue.DialogueState();

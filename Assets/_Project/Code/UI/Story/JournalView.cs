@@ -15,6 +15,7 @@ namespace Crpg.UI.Story
     {
         private readonly VisualElement _body;
         private QuestStatus _tab = QuestStatus.Active;
+        private bool _hintsTab;
         private string _selected;
 
         public JournalView(VisualElement body)
@@ -26,8 +27,14 @@ namespace Crpg.UI.Story
 
         public string SelectedQuest => _selected;
 
+        /// <summary>B-8: the Hints tab lists the tutorial hints already shown, to reread.</summary>
+        public bool HintsTab => _hintsTab;
+
+        public void ShowHints() => _hintsTab = true;
+
         public void ShowTab(QuestStatus tab)
         {
+            _hintsTab = false;
             _tab = tab;
             _selected = null;
         }
@@ -42,11 +49,33 @@ namespace Crpg.UI.Story
             {
                 var count = party.Quests.WithStatus(tab).Count();
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab);
                 tabs.Add(button);
             }
 
+            var seen = Crpg.Unity.Settings.OptionsService.Hints.Seen();
+            var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
+            hints.EnableInClassList("journal-tab--selected", _hintsTab);
+            tabs.Add(hints);
             _body.Add(tabs);
+            if (_hintsTab)
+            {
+                var page = UiKit.Box("journal-detail");
+                if (seen.Count == 0)
+                {
+                    page.Add(UiKit.Label("Hints appear here once they've popped up.", "journal-empty"));
+                }
+
+                foreach (var hint in seen)
+                {
+                    page.Add(UiKit.Label(hint.Name, "journal-title"));
+                    page.Add(UiKit.Label(hint.Text, "journal-entry"));
+                }
+
+                _body.Add(page);
+                return;
+            }
+
             var columns = UiKit.Box("journal-columns");
             var list = UiKit.Box("journal-list");
             var detail = UiKit.Box("journal-detail");

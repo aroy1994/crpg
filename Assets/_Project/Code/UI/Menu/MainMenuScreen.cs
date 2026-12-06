@@ -53,6 +53,7 @@ namespace Crpg.UI.Menu
             _menu.Add(UiKit.Button("Quick Start", () => Show(_quickStart), "menu-button"));
             _menu.Add(UiKit.Button("Test Fight (stand-in party)", () => SceneManager.LoadScene(SceneNames.TestMovement), "menu-button"));
             _menu.Add(UiKit.Button("Load Game", OpenLoad, "menu-button"));
+            _menu.Add(UiKit.Button("Options", OpenOptions, "menu-button"));
             _menu.Add(UiKit.Button("Quit", Quit, "menu-button"));
             screen.Add(_menu);
 
@@ -61,6 +62,20 @@ namespace Crpg.UI.Menu
             root.Add(screen);
             _screen = screen;
             Show(_menu);
+        }
+
+        /// <summary>B-8: the Options screen while it's open (tests and screenshots use it).</summary>
+        public OptionsView Options { get; private set; }
+
+        public void OpenOptions()
+        {
+            _menu.style.display = DisplayStyle.None;
+            Options = new OptionsView(_screen, () =>
+            {
+                Options?.Close();
+                Options = null;
+                Show(_menu);
+            });
         }
 
         /// <summary>The Load Game screen while it's open (tests use it).</summary>

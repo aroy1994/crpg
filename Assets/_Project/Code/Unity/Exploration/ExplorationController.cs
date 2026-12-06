@@ -309,6 +309,11 @@ namespace Crpg.Unity.Exploration
                     {
                         Log(found);
                         spot.Show();
+                        if (thing.Kind == HiddenKind.Trap)
+                        {
+                            Crpg.Game.Story.HintEvents.Raise(HintData.TrapFound);
+                        }
+
                         SetFlag(spot.SetFlagWhenFound);
                     }
                 }
@@ -348,6 +353,7 @@ namespace Crpg.Unity.Exploration
                 var lockState = box.Lock;
                 if (!lockState.IsOpen)
                 {
+                    Crpg.Game.Story.HintEvents.Raise(HintData.LockedDoor);
                     var holder = Locks.KeyHolder(party, lockState);
                     if (holder != null)
                     {

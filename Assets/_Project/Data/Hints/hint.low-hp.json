@@ -1,0 +1,10 @@
+{
+  "id": "hint.low-hp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Badly hurt",
+  "description": "Tutorial hint.",
+  "trigger": "low-hp",
+  "text": "Someone is down to a quarter of their Hit Points or less. At 0 they fall unconscious and start dying. Pull them back, heal them, or use a potion before the next enemy turn.",
+  "order": 2
+}

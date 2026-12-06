@@ -1,0 +1,285 @@
+using System;
+using System.Linq;
+using Crpg.Game.Combat;
+using Crpg.Game.Settings;
+using Crpg.UI.Common;
+using Crpg.Unity.Settings;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Crpg.UI.Menu
+{
+    /// <summary>
+    /// B-8: the Options screen (Esc menu and main menu): Graphics, Audio, Controls and Gameplay tabs. Every change
+    /// applies at once and is saved to the player's options file, outside the save files.
+    /// </summary>
+    public sealed class OptionsView
+    {
+        public enum Tab
+        {
+            Graphics,
+            Audio,
+            Controls,
+            Gameplay,
+        }
+
+        private readonly VisualElement _panel;
+        private readonly Action _back;
+        private readonly Func<PartyStateAccess> _party;
+        private Tab _tab = Tab.Graphics;
+        private string _rebinding;
+
+        /// <param name="party">The game in progress, so difficulty changes it too; null on the main menu.</param>
+        public OptionsView(VisualElement parent, Action back, Func<PartyStateAccess> party = null)
+        {
+            _back = back;
+            _party = party;
+            _panel = UiKit.Box("options-screen");
+            parent.Add(_panel);
+            Draw();
+        }
+
+        public VisualElement Panel => _panel;
+
+        public Tab Current => _tab;
+
+        private static PlayerOptions Options => OptionsService.Current;
+
+        public void ShowTab(Tab tab)
+        {
+            _tab = tab;
+            Draw();
+        }
+
+        public void Close() => _panel.RemoveFromHierarchy();
+
+        private void Draw()
+        {
+            _panel.Clear();
+            _panel.Add(UiKit.Label("Options", "screen-title"));
+            var tabs = UiKit.Box("journal-tabs");
+            foreach (Tab tab in Enum.GetValues(typeof(Tab)))
+            {
+                var button = UiKit.Button(tab.ToString(), () => ShowTab(tab), "journal-tab");
+                button.EnableInClassList("journal-tab--selected", tab == _tab);
+                tabs.Add(button);
+            }
+
+            _panel.Add(tabs);
+            var body = UiKit.Box("options-body");
+            _panel.Add(body);
+            switch (_tab)
+            {
+                case Tab.Graphics: DrawGraphics(body); break;
+                case Tab.Audio: DrawAudio(body); break;
+                case Tab.Controls: DrawControls(body); break;
+                default: DrawGameplay(body); break;
+            }
+
+            _panel.Add(UiKit.Button("Back", _back, "menu-button"));
+        }
+
+        // ---- Graphics ----
+
+        private void DrawGraphics(VisualElement body)
+        {
+            var g = Options.Graphics;
+            var sizes = OptionsService.Resolutions();
+            var labels = new[] { "Screen's own" }.Concat(sizes.Select(r => $"{r.Width} × {r.Height}")).ToList();
+            var chosen = g.Width <= 0 ? 0 : Math.Max(0, Array.FindIndex(sizes, r => r.Width == g.Width && r.Height == g.Height) + 1);
+            body.Add(Choice("Resolution", labels, chosen, i =>
+            {
+                g.Width = i == 0 ? 0 : sizes[i - 1].Width;
+                g.Height = i == 0 ? 0 : sizes[i - 1].Height;
+                ChangedGraphics();
+            }));
+
+            var modes = new System.Collections.Generic.List<string> { "Fullscreen", "Borderless window", "Windowed" };
+            body.Add(Choice("Display", modes, Math.Max(0, GraphicsOptionsData.Modes.ToList().IndexOf(g.Mode)), i =>
+            {
+                g.Mode = GraphicsOptionsData.Modes[i];
+                ChangedGraphics();
+            }));
+
+            var presets = new[] { "Project default" }.Concat(QualitySettings.names).ToList();
+            body.Add(Choice("Quality", presets, g.Quality + 1, i =>
+            {
+                g.Quality = i - 1;
+                ChangedGraphics();
+            }));
+
+            body.Add(Check("Vertical sync", g.VSync, on =>
+            {
+                g.VSync = on;
+                ChangedGraphics();
+            }));
+
+            var caps = GraphicsOptionsData.FrameCaps.Select(c => c == 0 ? "No limit" : c + " fps").ToList();
+            var cap = Choice("Frame cap (vsync off)", caps, Math.Max(0, GraphicsOptionsData.FrameCaps.ToList().IndexOf(g.FrameCap)), i =>
+            {
+                g.FrameCap = GraphicsOptionsData.FrameCaps[i];
+                ChangedGraphics();
+            });
+            cap.SetEnabled(!g.VSync);
+            body.Add(cap);
+            if (Application.isEditor)
+            {
+                body.Add(UiKit.Label("In the editor, resolution and display mode take effect in a built game.", "muted"));
+            }
+        }
+
+        private void ChangedGraphics()
+        {
+            OptionsService.ApplyGraphics();
+            OptionsService.Save();
+            Draw();
+        }
+
+        // ---- Audio ----
+
+        private void DrawAudio(VisualElement body)
+        {
+            var a = Options.Audio;
+            body.Add(Volume("Master", a.Master, v => a.Master = v));
+            body.Add(Volume("Music", a.Music, v => a.Music = v));
+            body.Add(Volume("Effects", a.Effects, v => a.Effects = v));
+            body.Add(Volume("Voice", a.Voice, v => a.Voice = v));
+            body.Add(Volume("Ambient", a.Ambient, v => a.Ambient = v));
+            if (AudioVolumes.Mixer == null)
+            {
+                body.Add(UiKit.Label("There's no game audio yet; these settings are kept for when there is.", "muted"));
+            }
+        }
+
+        private VisualElement Volume(string name, float value, Action<float> set)
+        {
+            var slider = new Slider(name, 0f, 1f) { value = value };
+            slider.AddToClassList("options-slider");
+            var percent = UiKit.Label(Percent(value), "options-value");
+            slider.RegisterValueChangedCallback(e =>
+            {
+                set(e.newValue);
+                percent.text = Percent(e.newValue);
+                AudioVolumes.Apply(Options.Audio);
+            });
+
+            // Saving on every drag step would write the file dozens of times; save when the pointer lets go.
+            slider.RegisterCallback<PointerCaptureOutEvent>(_ => OptionsService.Save());
+            slider.RegisterCallback<FocusOutEvent>(_ => OptionsService.Save());
+            return UiKit.Row(slider, percent);
+        }
+
+        private static string Percent(float v) => Mathf.RoundToInt(v * 100f) + "%";
+
+        // ---- Controls ----
+
+        private void DrawControls(VisualElement body)
+        {
+            body.Add(UiKit.Label("Click a key to change it, then press the new key (Esc cancels).", "muted"));
+            foreach (var action in GameInput.Rebindable.ToList())
+            {
+                var waiting = _rebinding == action.name;
+                var key = UiKit.Button(waiting ? "Press a key…" : GameInput.Keys(action), () => StartRebind(action), "options-key");
+                key.SetEnabled(_rebinding == null || waiting);
+                body.Add(UiKit.Row(UiKit.Label(action.name, "options-label"), key));
+            }
+
+            body.Add(UiKit.Label("1-6 select party members and 1-9 pick dialogue choices; those keys are fixed.", "muted"));
+            body.Add(UiKit.Button("Reset to defaults", () =>
+            {
+                GameInput.ResetToDefaults();
+                OptionsService.Save();
+                Draw();
+            }, "menu-button"));
+        }
+
+        private void StartRebind(UnityEngine.InputSystem.InputAction action)
+        {
+            if (_rebinding != null)
+            {
+                return;
+            }
+
+            _rebinding = action.name;
+            Draw();
+            GameInput.Rebind(action, () =>
+            {
+                _rebinding = null;
+                OptionsService.Save();
+                Draw();
+            });
+        }
+
+        // ---- Gameplay ----
+
+        private void DrawGameplay(VisualElement body)
+        {
+            var p = Options.Gameplay;
+            var game = _party?.Invoke();
+            var difficulties = new[] { Difficulty.Story, Difficulty.Normal, Difficulty.Hard };
+            var current = game != null ? game.Difficulty : p.Difficulty;
+            body.Add(Choice(game != null ? "Difficulty (this game)" : "Difficulty (new games)", difficulties.Select(d => d.ToString()).ToList(),
+                Array.IndexOf(difficulties, current), i =>
+                {
+                    p.Difficulty = difficulties[i];
+                    game?.SetDifficulty(difficulties[i]);
+                    ChangedGameplay();
+                }));
+            body.Add(UiKit.Label(GameMenuView.DifficultyText(current), "muted"));
+
+            body.Add(Check("Ask before using hero points (new characters)", p.HeroPointPrompts, on => { p.HeroPointPrompts = on; ChangedGameplay(); }));
+            body.Add(Check("Offer a hero point reroll after a plain success", p.HeroPointRerollOnSuccess, on => { p.HeroPointRerollOnSuccess = on; ChangedGameplay(); }));
+
+            var paces = GameplayOptionsData.Paces;
+            var pace = Math.Max(0, paces.ToList().FindIndex(x => Math.Abs(x.Pace - p.EnemyTurnPace) < 0.01f));
+            body.Add(Choice("Enemy turn speed", paces.Select(x => x.Name).ToList(), pace, i => { p.EnemyTurnPace = paces[i].Pace; ChangedGameplay(); }));
+
+            body.Add(Check("Open each new roll's breakdown in the combat log", p.ShowRollBreakdowns, on => { p.ShowRollBreakdowns = on; ChangedGameplay(); }));
+            body.Add(Check("Autosave", p.Autosave, on => { p.Autosave = on; ChangedGameplay(); }));
+            body.Add(Check("Tutorial hints", p.Hints, on => { p.Hints = on; ChangedGameplay(); }));
+            body.Add(UiKit.Button("Show all hints again", () => { OptionsService.Hints.Reset(); OptionsService.Save(); Draw(); }, "menu-button"));
+        }
+
+        private void ChangedGameplay()
+        {
+            GameplayOptions.Apply(Options.Gameplay);
+            OptionsService.Save();
+            Draw();
+        }
+
+        // ---- Building blocks ----
+
+        private static VisualElement Choice(string label, System.Collections.Generic.List<string> choices, int index, Action<int> chosen)
+        {
+            var field = new DropdownField(label, choices, Mathf.Clamp(index, 0, choices.Count - 1));
+            field.AddToClassList("options-choice");
+            field.RegisterValueChangedCallback(_ => chosen(field.index));
+            return field;
+        }
+
+        private static VisualElement Check(string label, bool value, Action<bool> changed)
+        {
+            var toggle = new Toggle(label) { value = value };
+            toggle.AddToClassList("options-toggle");
+            toggle.RegisterValueChangedCallback(e => changed(e.newValue));
+            return toggle;
+        }
+    }
+
+    /// <summary>What the Options screen needs from a game in progress (its difficulty).</summary>
+    public sealed class PartyStateAccess
+    {
+        public PartyStateAccess(Func<Difficulty> get, Action<Difficulty> set)
+        {
+            _get = get;
+            _set = set;
+        }
+
+        private readonly Func<Difficulty> _get;
+        private readonly Action<Difficulty> _set;
+
+        public Difficulty Difficulty => _get();
+
+        public void SetDifficulty(Difficulty difficulty) => _set(difficulty);
+    }
+}

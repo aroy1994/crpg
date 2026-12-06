@@ -28,7 +28,7 @@ namespace Crpg.Game.Party
         }
 
         /// <summary>The "Ask to use hero points" toggle on the character sheet: off means never offer to spend them.</summary>
-        public bool Ask { get; set; } = true;
+        public bool Ask { get; set; } = Settings.GameplayOptions.HeroPointPromptsByDefault;
 
         /// <summary>Can and wants to be asked about spending one now.</summary>
         public bool CanOffer => Ask && Current > 0;

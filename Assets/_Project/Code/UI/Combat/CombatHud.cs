@@ -707,7 +707,7 @@ namespace Crpg.UI.Combat
                 _logScroll.y = float.MaxValue;
 
                 // The newest roll opens by itself so its numbers are visible; the one it replaces closes again.
-                var newest = entries.LastOrDefault(e => e.Details.Count > 0);
+                var newest = Crpg.Game.Settings.GameplayOptions.ShowRollBreakdowns ? entries.LastOrDefault(e => e.Details.Count > 0) : null;
                 if (newest != null && newest != _autoExpanded)
                 {
                     if (_autoExpanded != null)
