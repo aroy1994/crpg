@@ -29,6 +29,26 @@
       "description": "Increase the damage by 2d6."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "needs a summoned or controlled minion target, which is slain, then explodes around it"
+  "engineNotes": "Always fire damage; the cold variant for cold or water minions isn't built.",
+  "effect": {
+    "target": "creature",
+    "onlyCreatures": "own-minion",
+    "sacrificeBurstFeet": 20,
+    "damage": [
+      {
+        "dice": "6d6",
+        "type": "fire"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "2d6"
+          }
+        ]
+      }
+    ]
+  }
 }

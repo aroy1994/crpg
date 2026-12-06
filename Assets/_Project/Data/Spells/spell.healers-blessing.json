@@ -26,6 +26,20 @@
       "description": "The extra healing grows by 2 HP."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "modifies healing from other spells instead of acting directly"
+  "effect": {
+    "target": "ally",
+    "onlyCreatures": "living",
+    "outcomes": [
+      {
+        "effect": "healing-bonus",
+        "value": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "valueIncrease": 2
+      }
+    ]
+  }
 }

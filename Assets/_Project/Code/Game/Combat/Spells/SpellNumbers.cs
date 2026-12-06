@@ -38,6 +38,9 @@ namespace Crpg.Game.Combat.Spells
         /// <summary>A heightened replacement for condition values and bonuses, or 0 to keep the data's own.</summary>
         public int BonusValue { get; private set; }
 
+        /// <summary>Added to valued outcomes by repeating heightened steps.</summary>
+        public int ValueIncrease { get; private set; }
+
         public int? RangeFeet { get; private set; }
 
         public SpellAreaData Area { get; private set; }
@@ -153,6 +156,8 @@ namespace Crpg.Game.Combat.Spells
             {
                 BonusValue = step.BonusValue;
             }
+
+            ValueIncrease += step.ValueIncrease;
         }
     }
 }

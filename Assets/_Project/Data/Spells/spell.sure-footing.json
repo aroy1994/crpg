@@ -35,6 +35,13 @@
       "description": "As 4th rank, and the list also includes petrified and stunned."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "counteracts effects"
+  "engineNotes": "Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. Paralyzed isn't a condition in the engine yet; the rank 4+ additions aren't added.",
+  "effect": {
+    "target": "ally",
+    "counteract": "conditions",
+    "conditions": [
+      "condition.clumsy",
+      "condition.grabbed"
+    ]
+  }
 }

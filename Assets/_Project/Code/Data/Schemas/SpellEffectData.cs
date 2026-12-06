@@ -35,8 +35,37 @@ namespace Crpg.Data
         /// <summary>Area spells: only these sides are affected ("enemy" or "ally"); null for everyone in the area.</summary>
         public string AreaAffects { get; set; }
 
-        /// <summary>Only creatures with/without these traits are affected (vitality spells: "living"; void: "undead").</summary>
+        /// <summary>
+        /// Only these creatures are affected: "living" (vitality spells), "undead" (void), or "own-minion" (a creature the
+        /// caster summoned: Fortify Summoning, Final Sacrifice).
+        /// </summary>
         public string OnlyCreatures { get; set; }
+
+        public const string OwnMinion = "own-minion";
+
+        public const string CounteractConditions = "conditions";
+        public const string CounteractDispel = "dispel";
+        public const string CounteractAffliction = "affliction";
+
+        /// <summary>
+        /// A counteracting spell: "conditions" (end one of <see cref="Conditions"/>: Clear Mind, Sound Body), "dispel"
+        /// (end a hostile spell on the target: Dispel Magic) or "affliction" (lower an affliction's stage: Cleanse Affliction).
+        /// </summary>
+        public string Counteract { get; set; }
+
+        /// <summary>The conditions a "conditions" counteract can end.</summary>
+        public List<string> Conditions { get; set; } = new List<string>();
+
+        public const string ManeuverTripOrShove = "trip-or-shove";
+
+        /// <summary>An Athletics maneuver made with a spell attack (Telekinetic Maneuver): "trip-or-shove".</summary>
+        public string Maneuver { get; set; }
+
+        /// <summary>
+        /// The target (the caster's own minion) is slain and the spell's damage hits everyone within this many feet of it
+        /// (Final Sacrifice).
+        /// </summary>
+        public int SacrificeBurstFeet { get; set; }
 
         public List<SpellDamageData> Damage { get; set; } = new List<SpellDamageData>();
 
@@ -98,9 +127,19 @@ namespace Crpg.Data
                 yield return "effect.areaAffects must be enemy or ally";
             }
 
-            if (OnlyCreatures != null && OnlyCreatures != "living" && OnlyCreatures != "undead")
+            if (OnlyCreatures != null && OnlyCreatures != "living" && OnlyCreatures != "undead" && OnlyCreatures != OwnMinion)
             {
-                yield return "effect.onlyCreatures must be living or undead";
+                yield return "effect.onlyCreatures must be living, undead or own-minion";
+            }
+
+            if (Counteract != null && Counteract != CounteractConditions && Counteract != CounteractDispel && Counteract != CounteractAffliction)
+            {
+                yield return "effect.counteract must be conditions, dispel or affliction";
+            }
+
+            if (Maneuver != null && Maneuver != ManeuverTripOrShove)
+            {
+                yield return "effect.maneuver must be trip-or-shove";
             }
 
             if (HealingHarms != null && HealingHarms != "living" && HealingHarms != "undead")
@@ -167,7 +206,7 @@ namespace Crpg.Data
             }
         }
 
-        public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions);
+        public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions).Concat(Conditions);
     }
 
     /// <summary>What a summoning spell calls: a creature with any of these traits (e.g. trait.animal).</summary>
@@ -265,11 +304,14 @@ namespace Crpg.Data
         public const string Weakness = "weakness";
         public const string StrikeDamage = "strike-damage";
         public const string Striking = "striking";
+        public const string SpiritLink = "spirit-link";
+        public const string HealingBonus = "healing-bonus";
+        public const string HealingHalo = "healing-halo";
 
         /// <summary>A resistance type chosen when cast: the energy type the caster's foes deal most (Resist Energy).</summary>
         public const string ChooseEnergy = "choose-energy";
 
-        public static readonly string[] Effects = { SeeInvisible, Fortune, Misfortune, Sanctuary, Resistance, Weakness, StrikeDamage, Striking };
+        public static readonly string[] Effects = { SeeInvisible, Fortune, Misfortune, Sanctuary, Resistance, Weakness, StrikeDamage, Striking, SpiritLink, HealingBonus, HealingHalo };
 
         /// <summary>A special effect instead of a condition: see-invisible, fortune, misfortune, sanctuary, resistance, weakness, strike-damage, striking.</summary>
         public string Effect { get; set; }
@@ -298,6 +340,15 @@ namespace Crpg.Data
         /// <summary>Actions the target loses at the start of its next turn (Command).</summary>
         public int LoseActions { get; set; }
 
+        /// <summary>
+        /// The condition depends on the target's highest attribute modifier: Strength enfeebled, Dexterity clumsy,
+        /// Constitution drained, a mental one stupefied (Jealous Hex). Leave Condition empty.
+        /// </summary>
+        public bool ByHighestAttribute { get; set; }
+
+        /// <summary>The target can attempt this save again at the start of each of the caster's turns, ending it on a success.</summary>
+        public string SaveToEnd { get; set; }
+
         internal IEnumerable<string> Check()
         {
             // An empty list means always (a spell with no save or attack, like Blur).
@@ -306,10 +357,10 @@ namespace Crpg.Data
                 yield return "effect.outcomes.on must list criticalSuccess, success, failure or criticalFailure";
             }
 
-            var kinds = (Condition != null ? 1 : 0) + (SpeedPenalty != 0 ? 1 : 0) + (Effect != null ? 1 : 0) + (LoseActions > 0 ? 1 : 0);
+            var kinds = (Condition != null ? 1 : 0) + (SpeedPenalty != 0 ? 1 : 0) + (Effect != null ? 1 : 0) + (LoseActions > 0 ? 1 : 0) + (ByHighestAttribute ? 1 : 0);
             if (kinds == 0 || (Condition != null && SpeedPenalty != 0) || (Effect != null && (Condition != null || SpeedPenalty != 0)))
             {
-                yield return "effect.outcomes: each outcome needs one of a condition, a speedPenalty, an effect or loseActions";
+                yield return "effect.outcomes: each outcome needs one of a condition, a speedPenalty, an effect, loseActions or byHighestAttribute";
             }
 
             if (Effect != null && !Effects.Contains(Effect))
@@ -406,6 +457,9 @@ namespace Crpg.Data
 
         /// <summary>A replacement value for valued conditions and bonuses (e.g. a status bonus of +2 instead of +1).</summary>
         public int BonusValue { get; set; }
+
+        /// <summary>Added to valued outcomes each time this step applies (Spirit Link: +2 HP per rank).</summary>
+        public int ValueIncrease { get; set; }
     }
 
     /// <summary>One action count of a variable-action spell (Heal, Force Barrage).</summary>

@@ -18,6 +18,23 @@
   "range": "30 feet",
   "rangeFeet": 30,
   "targets": "1 creature you summoned",
-  "needsEngineSupport": true,
-  "engineNotes": "needs summoned creatures and a choice of effects"
+  "engineNotes": "The bonus covers attacks, AC, saves, skills and Perception; the minion's own ability DCs aren't raised.",
+  "effect": {
+    "target": "ally",
+    "onlyCreatures": "own-minion",
+    "bonuses": [
+      {
+        "targets": [
+          "attack",
+          "ac",
+          "save",
+          "skill",
+          "perception"
+        ],
+        "type": "status",
+        "value": 1,
+        "rounds": 10
+      }
+    ]
+  }
 }

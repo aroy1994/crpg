@@ -267,6 +267,17 @@ namespace Crpg.Rules.Creatures
         }
 
         /// <summary>
+        /// Loses HP as a transfer, not damage (Spirit Link): no defenses or temporary HP, and never below 1, so the link
+        /// stops rather than knock the giver out. Returns HP lost.
+        /// </summary>
+        public int LoseHitPoints(int amount)
+        {
+            var lost = Math.Max(0, Math.Min(amount, HitPoints - 1));
+            HitPoints -= lost;
+            return lost;
+        }
+
+        /// <summary>
         /// Restores HP up to max. A creature healed above 0 HP stops dying (gaining wounded) and wakes up.
         /// Returns HP actually restored.
         /// </summary>
@@ -561,6 +572,9 @@ namespace Crpg.Rules.Creatures
         protected abstract IEnumerable<Modifier> ArmorClassBaseModifiers();
 
         protected abstract IEnumerable<Modifier> AttackBaseModifiers(WeaponProfile weapon, CoreAttribute attribute);
+
+        /// <summary>The creature's modifier for an attribute (used by effects that key off the highest one, such as Jealous Hex).</summary>
+        public abstract int AttributeModifier(CoreAttribute attribute);
 
         protected virtual CoreAttribute AttackAttribute(WeaponProfile weapon)
         {

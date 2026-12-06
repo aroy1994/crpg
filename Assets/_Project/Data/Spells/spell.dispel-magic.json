@@ -21,6 +21,9 @@
   "range": "120 feet",
   "rangeFeet": 120,
   "targets": "1 spell effect or unattended magic item",
-  "needsEngineSupport": true,
-  "engineNotes": "counteract check against a spell effect or magic item"
+  "engineNotes": "In combat it targets a creature: it tries to end the strongest spell a foe placed on it (or banish a foe's summoned creature). Dispelling magic items and spells on the ground isn't built.",
+  "effect": {
+    "target": "creature",
+    "counteract": "dispel"
+  }
 }

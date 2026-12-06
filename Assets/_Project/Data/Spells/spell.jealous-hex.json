@@ -22,6 +22,26 @@
   "defense": "will",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "condition chosen by target's highest attribute"
+  "engineNotes": "On a tie between attributes the engine picks Strength, then Dexterity, then Constitution, then the mental ones (the rules let the target choose).",
+  "effect": {
+    "target": "enemy",
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "byHighestAttribute": true,
+        "value": 1,
+        "saveToEnd": "will"
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "byHighestAttribute": true,
+        "value": 2,
+        "saveToEnd": "will"
+      }
+    ]
+  }
 }

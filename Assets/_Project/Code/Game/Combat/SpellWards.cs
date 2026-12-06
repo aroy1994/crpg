@@ -118,9 +118,108 @@ namespace Crpg.Game.Combat
             }
         }
 
+        /// <summary>
+        /// Spirit Link: the target regains up to Value HP (no more than it's missing) and the caster loses as many; it
+        /// ignores temporary HP and bonuses. Ends if the caster is at 0 HP.
+        /// </summary>
+        public static string SpiritTransfer(Encounter encounter, Combatant caster, Combatant target, CombatEffect link)
+        {
+            if (caster.Creature.HitPoints == 0)
+            {
+                CombatEffects.Remove(target, link);
+                return "the link breaks";
+            }
+
+            var amount = System.Math.Min(link.Value, System.Math.Min(target.Creature.MaxHitPoints - target.Creature.HitPoints, caster.Creature.HitPoints));
+            if (amount <= 0 || target == caster)
+            {
+                return "linked";
+            }
+
+            target.Creature.Heal(amount);
+            caster.Creature.LoseHitPoints(amount);
+            return $"linked: {amount} HP passes from {caster.Name}";
+        }
+
+        /// <summary>
+        /// Jealous Hex: the condition for the target's highest attribute modifier. On a tie the creature would choose; we
+        /// take the first in the order Strength, Dexterity, Constitution, then the mental attributes.
+        /// </summary>
+        public static string ConditionForHighestAttribute(Crpg.Rules.Creatures.Creature creature)
+        {
+            var order = new[]
+            {
+                (Crpg.Rules.Statistics.CoreAttribute.Strength, Crpg.Rules.Conditions.ConditionCatalog.Enfeebled),
+                (Crpg.Rules.Statistics.CoreAttribute.Dexterity, Crpg.Rules.Conditions.ConditionCatalog.Clumsy),
+                (Crpg.Rules.Statistics.CoreAttribute.Constitution, Crpg.Rules.Conditions.ConditionCatalog.Drained),
+                (Crpg.Rules.Statistics.CoreAttribute.Intelligence, Crpg.Rules.Conditions.ConditionCatalog.Stupefied),
+                (Crpg.Rules.Statistics.CoreAttribute.Wisdom, Crpg.Rules.Conditions.ConditionCatalog.Stupefied),
+                (Crpg.Rules.Statistics.CoreAttribute.Charisma, Crpg.Rules.Conditions.ConditionCatalog.Stupefied),
+            };
+            var best = order[0];
+            foreach (var pair in order)
+            {
+                if (creature.AttributeModifier(pair.Item1) > creature.AttributeModifier(best.Item1))
+                {
+                    best = pair;
+                }
+            }
+
+            return best.Item2;
+        }
+
+        /// <summary>
+        /// Extra HP from a healing vitality spell: Healer's Blessing on the target (once per casting), and Angelic Halo
+        /// (double the rank of heal) for an ally within 15 feet of the halo's bearer.
+        /// </summary>
+        public static int ExtraHealing(Encounter encounter, Crpg.Data.SpellData spell, int rank, Combatant target)
+        {
+            var extra = 0;
+            if (spell.Traits.Contains("trait.healing") && spell.Traits.Contains("trait.vitality"))
+            {
+                extra += target.Effects.Where(e => e.Kind == CombatEffectKind.HealingBonus).Select(e => e.Value).DefaultIfEmpty(0).Max();
+            }
+
+            if (spell.Id == HealSpellId)
+            {
+                var halo = encounter.Combatants.Any(c => !c.IsRemoved && !c.IsFoeOf(target) && c.Effects.Any(e => e.Kind == CombatEffectKind.HealingHalo && e.Source == c)
+                    && CombatGeometry.Distance(c, target) <= HaloFeet + CombatGeometry.ToleranceFeet);
+                extra += halo ? rank * 2 : 0;
+            }
+
+            return extra;
+        }
+
+        public const string HealSpellId = "spell.heal";
+        public const float HaloFeet = 15f;
+
         /// <summary>At the start of a turn: actions lost to Command and similar effects.</summary>
         public static void StartOfTurn(Encounter encounter, Combatant actor)
         {
+            foreach (var held in encounter.Combatants.Where(c => !c.IsRemoved).ToList())
+            {
+                foreach (var hex in held.Effects.Where(e => e.SaveToEnd != null && e.Source == actor && e.Dc > 0).ToList())
+                {
+                    var check = CombatEffects.Roll(encounter, held, held.Creature.GetStatistic(hex.SaveToEnd), hex.Dc, CombatEffects.SaveRoll);
+                    var ended = check.Degree.IsSuccess();
+                    if (ended)
+                    {
+                        CombatEffects.Remove(held, hex);
+                    }
+
+                    encounter.Log.Add($"{held.Name} fights off {hex.Name}: {CombatLog.DescribeCheck(check, "DC")} — " + (ended ? "it ends." : "it holds."));
+                }
+            }
+
+            foreach (var linked in encounter.Combatants.ToList())
+            {
+                foreach (var link in linked.Effects.Where(e => e.Kind == CombatEffectKind.SpiritLink && e.Source == actor).ToList())
+                {
+                    var line = SpiritTransfer(encounter, actor, linked, link);
+                    encounter.Log.Add($"{link.Name}: {linked.Name} — {line}.");
+                }
+            }
+
             foreach (var effect in actor.Effects.Where(e => e.Kind == CombatEffectKind.LoseActions).ToList())
             {
                 actor.Creature.Turn.LoseActions(effect.Value);

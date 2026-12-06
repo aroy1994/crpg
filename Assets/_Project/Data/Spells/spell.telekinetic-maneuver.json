@@ -21,6 +21,9 @@
   "range": "60 feet",
   "rangeFeet": 60,
   "targets": "1 creature",
-  "needsEngineSupport": true,
-  "engineNotes": "Disarm/Reposition/Shove/Trip maneuvers"
+  "engineNotes": "Trips a standing target or shoves a prone one, with the spell attack in place of Athletics. Disarm and Reposition aren't offered.",
+  "effect": {
+    "target": "enemy",
+    "maneuver": "trip-or-shove"
+  }
 }

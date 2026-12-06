@@ -123,6 +123,11 @@ namespace Crpg.Game.Combat.Spells
             }
 
             var context = new CastContext(encounter, caster, spell, option, rank, numbers, details);
+            if (effect.SacrificeBurstFeet > 0)
+            {
+                targets = Sacrifice(context, targets.FirstOrDefault(), effect.SacrificeBurstFeet);
+            }
+
             if (spell.Traits.Contains(AttackTrait) || numbers.Defense == "ac")
             {
                 context.AttacksBefore = caster.Creature.Turn.AttacksThisTurn;
@@ -225,6 +230,11 @@ namespace Crpg.Game.Combat.Spells
             else if ((effect.Target == SpellEffectData.Enemy && !caster.IsFoeOf(creature)) || (effect.Target == SpellEffectData.Ally && caster.IsFoeOf(creature)))
             {
                 return false;
+            }
+
+            if (effect.OnlyCreatures == SpellEffectData.OwnMinion)
+            {
+                return creature.SummonedBy == caster;
             }
 
             var undead = creature.Creature.HarmedByVitality;
@@ -336,7 +346,7 @@ namespace Crpg.Game.Combat.Spells
                 }
                 else if (!target.Creature.IsDead)
                 {
-                    var healed = target.Creature.Heal(amount);
+                    var healed = target.Creature.Heal(amount + SpellWards.ExtraHealing(context.Encounter, context.Spell, context.Rank, target));
                     line.Add($"heals {healed} HP");
                     floating.Add($"+{healed} HP");
                 }
@@ -346,6 +356,16 @@ namespace Crpg.Game.Combat.Spells
             {
                 target.Creature.Conditions.Remove(condition);
                 line.Add($"no longer {ConditionName(condition, 0).ToLowerInvariant()}");
+            }
+
+            if (effect.Counteract != null)
+            {
+                line.Add(CounteractOn(context, target));
+            }
+
+            if (effect.Maneuver != null)
+            {
+                line.Add(TelekineticManeuver(context, target));
             }
 
             if (numbers.TempHp > 0)
@@ -496,12 +516,110 @@ namespace Crpg.Game.Combat.Spells
             return new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical);
         }
 
+        /// <summary>Final Sacrifice: the minion is slain and everyone within the burst around it is the spell's target.</summary>
+        private static List<Combatant> Sacrifice(CastContext context, Combatant minion, int feet)
+        {
+            if (minion == null || minion.SummonedBy != context.Caster)
+            {
+                return new List<Combatant>();
+            }
+
+            var around = context.Encounter.Combatants
+                .Where(c => c != minion && !c.IsRemoved && CombatGeometry.Distance(minion, c) <= feet + CombatGeometry.ToleranceFeet)
+                .ToList();
+            if (minion.SummonHolder != null)
+            {
+                CombatEffects.Remove(context.Caster, minion.SummonHolder);
+            }
+
+            minion.IsBanished = true;
+            context.Details.Add($"{minion.Name} bursts apart.");
+            return around;
+        }
+
+        private static string CounteractOn(CastContext context, Combatant target)
+        {
+            var effect = context.Spell.Effect;
+            switch (effect.Counteract)
+            {
+                case SpellEffectData.CounteractConditions:
+                    return Counteract.Conditions(context.Encounter, context.Caster, context.Rank, target, effect.Conditions);
+                case SpellEffectData.CounteractDispel:
+                    return Counteract.Dispel(context.Encounter, context.Caster, context.Rank, target);
+                default:
+                    var worst = target.Creature.Afflictions.Active.OrderByDescending(a => a.Stage).FirstOrDefault();
+                    if (worst == null)
+                    {
+                        return "no affliction";
+                    }
+
+                    return target.Creature.Afflictions.ReduceOnce(worst.Definition.Id, context.Encounter.Roller)
+                        ? $"{worst.Definition.Name} eases to stage {worst.Stage}"
+                        : $"{worst.Definition.Name} can't be eased further";
+            }
+        }
+
+        /// <summary>
+        /// Telekinetic Maneuver: a spell attack against the target's Reflex DC to trip it, or its Fortitude DC to shove it
+        /// 5 feet (10 on a critical success) if it's already prone. A critical failure knocks the caster prone, as the
+        /// maneuvers do.
+        /// </summary>
+        private static string TelekineticManeuver(CastContext context, Combatant target)
+        {
+            var trip = !target.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Prone);
+            var save = trip ? StandardStatistics.Reflex : StandardStatistics.Fortitude;
+            var modifiers = new List<Modifier>();
+            var penalty = MultipleAttackPenalty.AsModifier(context.AttacksBefore, agile: false);
+            if (penalty != null)
+            {
+                modifiers.Add(penalty);
+            }
+
+            var attack = context.Caster.Creature.GetStatistic(StandardStatistics.SpellAttack, modifiers);
+            var check = CombatEffects.Roll(context.Encounter, context.Caster, attack, target.Creature.GetStatistic(save).Dc, CombatEffects.AttackRoll);
+            var text = (trip ? "trip " : "shove ") + CombatLog.DescribeCheck(check, "DC");
+            if (check.Degree == DegreeOfSuccess.CriticalFailure)
+            {
+                context.Caster.Creature.Conditions.Add(Rules.Conditions.ConditionCatalog.Prone);
+                return text + $"; {context.Caster.Name} falls prone";
+            }
+
+            if (!check.Degree.IsSuccess())
+            {
+                return text;
+            }
+
+            if (trip)
+            {
+                target.Creature.Conditions.Add(Rules.Conditions.ConditionCatalog.Prone);
+                if (check.Degree == DegreeOfSuccess.CriticalSuccess)
+                {
+                    var taken = target.Creature.TakeDamage(new DamageRoll(Actions.TripAction.CriticalDamage, DamageTypes.Bludgeoning).Roll(context.Encounter.Roller));
+                    return text + $"; prone, {taken.Amount} bludgeoning";
+                }
+
+                return text + "; prone";
+            }
+
+            var feet = Actions.ShoveAction.Push(context.Encounter, context.Caster, target,
+                check.Degree == DegreeOfSuccess.CriticalSuccess ? Actions.ShoveAction.CriticalPushFeet : Actions.ShoveAction.PushFeet);
+            return text + $"; pushed {feet} ft";
+        }
+
         private static string ApplyOutcome(CastContext context, Combatant target, SpellOutcomeData outcome)
         {
             var value = ValueFor(outcome, context.Numbers);
             if (outcome.Effect != null || outcome.LoseActions > 0)
             {
                 return ApplySpecial(context, target, outcome, value);
+            }
+
+            if (outcome.ByHighestAttribute)
+            {
+                var chosen = SpellWards.ConditionForHighestAttribute(target.Creature);
+                var hex = new CombatEffect(context.Spell.Name, CombatEffectKind.Condition, context.Caster, value) { ConditionId = chosen, SaveToEnd = outcome.SaveToEnd };
+                Time(context, target, hex, outcome.Rounds, outcome.UntilCasterNextTurn);
+                return ConditionName(chosen, value);
             }
 
             if (outcome.Lasting && outcome.Condition != null)
@@ -518,6 +636,7 @@ namespace Crpg.Game.Combat.Spells
                 ? new CombatEffect(context.Spell.Name, CombatEffectKind.Condition, context.Caster, value) { ConditionId = outcome.Condition }
                 : new CombatEffect(context.Spell.Name, CombatEffectKind.SpeedPenalty, context.Caster, outcome.SpeedPenalty);
             effect.EndsOnHostileAction = outcome.EndsOnHostileAction;
+            effect.SaveToEnd = outcome.SaveToEnd;
             Time(context, target, effect, outcome.Rounds, outcome.UntilCasterNextTurn);
             return outcome.Condition != null ? ConditionName(outcome.Condition, value) : $"−{outcome.SpeedPenalty} ft Speed";
         }
@@ -563,6 +682,9 @@ namespace Crpg.Game.Combat.Spells
                 case CombatEffectKind.Fortune: return $"rolls twice on {string.Join("/", outcome.Rolls)}";
                 case CombatEffectKind.Misfortune: return $"must roll twice (worse) on {string.Join("/", outcome.Rolls)}";
                 case CombatEffectKind.Sanctuary: return "warded by sanctuary";
+                case CombatEffectKind.SpiritLink: return SpellWards.SpiritTransfer(context.Encounter, context.Caster, target, effect);
+                case CombatEffectKind.HealingBonus: return $"+{value} HP from healing spells";
+                case CombatEffectKind.HealingHalo: return "a healing halo";
                 default: return "sees the invisible";
             }
         }
@@ -577,6 +699,9 @@ namespace Crpg.Game.Combat.Spells
             [SpellOutcomeData.Weakness] = CombatEffectKind.Weakness,
             [SpellOutcomeData.StrikeDamage] = CombatEffectKind.StrikeDamage,
             [SpellOutcomeData.Striking] = CombatEffectKind.Striking,
+            [SpellOutcomeData.SpiritLink] = CombatEffectKind.SpiritLink,
+            [SpellOutcomeData.HealingBonus] = CombatEffectKind.HealingBonus,
+            [SpellOutcomeData.HealingHalo] = CombatEffectKind.HealingHalo,
         };
 
         public static readonly string[] EnergyTypes = { "fire", "cold", "electricity", "acid", "sonic" };
@@ -617,6 +742,11 @@ namespace Crpg.Game.Combat.Spells
         private static void Time(CastContext context, Combatant target, CombatEffect effect, int rounds, bool untilCasterNextTurn)
         {
             effect.SpellId = context.Spell.Id;
+            effect.SpellRank = context.Rank;
+            if (effect.Dc == 0)
+            {
+                effect.Dc = context.Option.Dc ?? (context.Caster.Creature.SpellcastingAttribute != null ? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc : 0);
+            }
             if (untilCasterNextTurn)
             {
                 effect.UntilStartOfNextTurn(context.Caster);
@@ -635,7 +765,7 @@ namespace Crpg.Game.Combat.Spells
             context.Encounter.AddEffect(target, effect);
         }
 
-        private static int ValueFor(SpellOutcomeData outcome, SpellNumbers numbers) => numbers.BonusValue != 0 && outcome.Value > 0 ? numbers.BonusValue : outcome.Value;
+        private static int ValueFor(SpellOutcomeData outcome, SpellNumbers numbers) => outcome.Value <= 0 ? outcome.Value : (numbers.BonusValue != 0 ? numbers.BonusValue : outcome.Value) + numbers.ValueIncrease;
 
         private static string SaveFor(string defense)
         {

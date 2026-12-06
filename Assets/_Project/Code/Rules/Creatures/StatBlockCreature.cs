@@ -72,6 +72,11 @@ namespace Crpg.Rules.Creatures
             yield return new Modifier(StatBlockSource, weapon.FixedAttackBonus.Value, ModifierType.Base);
         }
 
+        public override int AttributeModifier(CoreAttribute attribute)
+        {
+            return _modifiers.TryGetValue(AttributeKey(attribute), out var value) ? value : 0;
+        }
+
         /// <summary>Key for an attribute modifier given in the stat block, e.g. AttributeKey(Strength) = "attribute.strength".</summary>
         public static string AttributeKey(CoreAttribute attribute)
         {

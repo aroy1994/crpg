@@ -29,6 +29,20 @@
       "description": "The Hit Points transferred each time rise by 2."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "ongoing HP transfer from caster to target each turn"
+  "engineNotes": "The caster won't drop below 1 HP from the transfer. Blocking the caster's own regeneration and fast healing isn't built.",
+  "effect": {
+    "target": "ally",
+    "outcomes": [
+      {
+        "effect": "spirit-link",
+        "value": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "valueIncrease": 2
+      }
+    ]
+  }
 }

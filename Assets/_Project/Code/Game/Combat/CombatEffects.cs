@@ -66,6 +66,15 @@ namespace Crpg.Game.Combat
         /// <summary>Keeps a summoned creature here; it's banished when this ends.</summary>
         Summoning,
 
+        /// <summary>At the start of the source's turns, Value HP move from the source to the owner (Spirit Link).</summary>
+        SpiritLink,
+
+        /// <summary>The owner regains Value extra HP from healing vitality spells (Healer's Blessing).</summary>
+        HealingBonus,
+
+        /// <summary>Allies within 15 feet of the owner regain extra HP from heal (Angelic Halo): double the heal's rank.</summary>
+        HealingHalo,
+
         /// <summary>Times a lingering spell area the owner cast (<see cref="Spells.SpellZone"/>); the area ends with it.</summary>
         Zone,
     }
@@ -116,6 +125,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>Striking applies only to unarmed attacks (Runic Body) instead of weapons (Runic Weapon).</summary>
         public bool UnarmedOnly { get; set; }
+
+        /// <summary>A save the owner attempts at the start of each of the source's turns; a success ends the effect (Jealous Hex).</summary>
+        public string SaveToEnd { get; set; }
+
+        /// <summary>The rank of the spell that made it (for counteracting).</summary>
+        public int SpellRank { get; set; }
 
         /// <summary>A DC carried by the effect (Sanctuary's Will save uses the caster's spell DC).</summary>
         public int Dc { get; set; }

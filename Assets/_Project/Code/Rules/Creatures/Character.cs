@@ -30,6 +30,8 @@ namespace Crpg.Rules.Creatures
 
         public AttributeSet Attributes { get; }
 
+        public override int AttributeModifier(CoreAttribute attribute) => Attributes[attribute];
+
         public ProficiencyTable Proficiencies { get; } = new ProficiencyTable();
 
         public int AncestryHitPoints { get; }

@@ -31,6 +31,10 @@
       "description": "When the affliction is a curse, disease, or poison, you also try to counteract it."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "afflictions (stages) and counteracting"
+  "engineNotes": "Lowers the target's worst affliction by one stage, once per case. The rank 3+ counteract attempt isn't built.",
+  "effect": {
+    "target": "ally",
+    "counteract": "affliction",
+    "conditions": []
+  }
 }

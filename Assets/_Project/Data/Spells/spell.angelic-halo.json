@@ -23,6 +23,15 @@
   },
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true,
-  "engineNotes": "modifies healing from another spell (heal) for allies in an aura."
+  "engineNotes": "Allies within 15 feet of the caster when they're healed by heal gain double heal's rank in extra HP.",
+  "effect": {
+    "target": "ally",
+    "areaAffects": "ally",
+    "outcomes": [
+      {
+        "effect": "healing-halo",
+        "value": 1
+      }
+    ]
+  }
 }

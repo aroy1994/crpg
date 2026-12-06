@@ -274,5 +274,117 @@ namespace Crpg.Tests.EditMode.Game
             encounter.Perform(CombatActions.Stride, ActionTarget.At(new Crpg.Game.Movement.GroundPoint(-5, 0)));
             Assert.IsTrue(minion.IsBanished);
         }
+
+        // ---- counteracting and other combat spells ----
+
+        [Test]
+        public void Counteract_RankLimitsFollowTheDegree()
+        {
+            Assert.IsTrue(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.CriticalSuccess, 1, 4));
+            Assert.IsFalse(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.CriticalSuccess, 1, 5));
+            Assert.IsTrue(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.Success, 1, 2));
+            Assert.IsFalse(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.Failure, 2, 2));
+            Assert.IsTrue(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.Failure, 2, 1));
+            Assert.IsFalse(Counteract.Succeeds(Crpg.Rules.Checks.DegreeOfSuccess.CriticalFailure, 10, 0));
+            Assert.AreEqual(15, Counteract.LevelDc(1));
+            Assert.AreEqual(40, Counteract.LevelDc(20));
+            Assert.AreEqual(1, Counteract.RankOfLevel(1));
+            Assert.AreEqual(10, Counteract.RankOfLevel(20));
+        }
+
+        [Test]
+        public void SoundBody_CounteractsSickened()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var fighter = Party(Fighter, 5, 0);
+            var foe = Enemy(0, 30);
+            var encounter = StartWithFirstActing(dice, null, vance, fighter, foe);
+            fighter.Creature.Conditions.SetValue(ConditionCatalog.Sickened, 1);
+
+            dice.Enqueue(20);
+            Affect(encounter, vance, "spell.sound-body", fighter);
+            Assert.AreEqual(0, fighter.Creature.Conditions.ValueOf(ConditionCatalog.Sickened));
+        }
+
+        [Test]
+        public void DispelMagic_EndsAFoesSpellOnAFoe()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 30);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+            Affect(encounter, foe, "spell.blur", foe);
+            Assume.That(Encounter.TargetConcealmentDc(vance, foe), Is.EqualTo(5));
+
+            dice.Enqueue(20);
+            Affect(encounter, vance, "spell.dispel-magic", foe);
+            Assert.AreEqual(0, Encounter.TargetConcealmentDc(vance, foe));
+        }
+
+        [Test]
+        public void JealousHex_HitsTheHighestAttribute_UntilASaveAtTheCastersTurn()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 30);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+            var condition = SpellWards.ConditionForHighestAttribute(foe.Creature);
+
+            dice.Enqueue(1); // critical failure
+            Affect(encounter, vance, "spell.jealous-hex", foe);
+            Assert.AreEqual(2, foe.Creature.Conditions.ValueOf(condition));
+
+            dice.Enqueue(20);
+            SpellWards.StartOfTurn(encounter, vance);
+            Assert.AreEqual(0, foe.Creature.Conditions.ValueOf(condition));
+        }
+
+        [Test]
+        public void SpiritLink_MovesHitPointsFromTheCaster()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var fighter = Party(Fighter, 5, 0);
+            var encounter = StartWithFirstActing(dice, null, vance, fighter, Enemy(0, 60));
+            fighter.Creature.TakeDamage(Crpg.Rules.Damage.DamageRollResult.Flat(5, "slashing"));
+            var vanceBefore = vance.Creature.HitPoints;
+            var fighterBefore = fighter.Creature.HitPoints;
+
+            Affect(encounter, vance, "spell.spirit-link", fighter);
+            Assert.AreEqual(fighterBefore + 2, fighter.Creature.HitPoints);
+            Assert.AreEqual(vanceBefore - 2, vance.Creature.HitPoints);
+
+            SpellWards.StartOfTurn(encounter, vance);
+            Assert.AreEqual(fighterBefore + 4, fighter.Creature.HitPoints, "again at the caster's turn");
+        }
+
+        [Test]
+        public void TelekineticManeuver_TripsAStandingFoe()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var foe = Enemy(0, 30);
+            var encounter = StartWithFirstActing(dice, null, vance, foe);
+
+            dice.Enqueue(20, 3); // critical success, then the 1d6 fall
+            Affect(encounter, vance, "spell.telekinetic-maneuver", foe);
+            Assert.IsTrue(foe.Creature.Conditions.Has(ConditionCatalog.Prone));
+        }
+
+        [Test]
+        public void HealersBlessing_AndAngelicHalo_AddToHeal()
+        {
+            var dice = new ScriptedDiceRoller();
+            var vance = Party("build.vance", 0, 0);
+            var fighter = Party(Fighter, 5, 0);
+            var encounter = StartWithFirstActing(dice, null, vance, fighter, Enemy(0, 60));
+            var heal = Registry.Get<SpellData>(SpellWards.HealSpellId);
+
+            Affect(encounter, vance, "spell.healers-blessing", fighter);
+            Assert.AreEqual(2, SpellWards.ExtraHealing(encounter, heal, 1, fighter));
+            Affect(encounter, vance, "spell.angelic-halo", vance);
+            Assert.AreEqual(2 + 2 * 2, SpellWards.ExtraHealing(encounter, heal, 2, fighter), "halo: double heal's rank");
+        }
     }
 }

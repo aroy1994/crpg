@@ -36,6 +36,13 @@
       "description": "As the 4th-rank version, and also add doomed and stunned."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "counteract effects"
+  "engineNotes": "Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. The 'suppress if within 2 ranks' fallback isn't built. Fleeing isn't a condition in the engine yet; the rank 4+ additions aren't added.",
+  "effect": {
+    "target": "ally",
+    "counteract": "conditions",
+    "conditions": [
+      "condition.frightened",
+      "condition.stupefied"
+    ]
+  }
 }
