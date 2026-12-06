@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Inventory;
+using Crpg.Game.Party;
+using Crpg.Rules.Conditions;
+using Newtonsoft.Json.Linq;
+
+namespace Crpg.Game.Saves
+{
+    /// <summary>A save read back into game objects, with anything the loaded content couldn't account for.</summary>
+    public sealed class LoadedGame
+    {
+        public PartyState Party { get; set; }
+
+        public LootPile Loot { get; set; }
+
+        public SaveHeader Header { get; set; }
+
+        public SceneState Scene { get; set; }
+
+        public string GameVersion { get; set; }
+
+        /// <summary>Packs and IDs the save uses that aren't loaded; their data is kept and saved again.</summary>
+        public List<string> Missing { get; } = new List<string>();
+    }
+
+    /// <summary>
+    /// Reads a save: migrates the raw JSON to the current version, then rebuilds the party and story state. Content
+    /// that isn't loaded doesn't stop the load: it's listed in <see cref="LoadedGame.Missing"/> and kept as raw JSON
+    /// so the next save still has it.
+    /// </summary>
+    public static class SaveReader
+    {
+        public static SaveHeader ReadHeader(JObject raw)
+        {
+            SaveMigrations.Upgrade(raw);
+            return SaveFormat.From<SaveHeader>(raw["header"] ?? new JObject());
+        }
+
+        public static LoadedGame Read(JObject raw, ContentRegistry registry)
+        {
+            if (registry == null)
+            {
+                throw new ArgumentNullException(nameof(registry));
+            }
+
+            SaveMigrations.Upgrade(raw);
+            var file = SaveFormat.From<SaveFile>(raw);
+            var result = new LoadedGame { Header = file.Header, Scene = file.Scene, GameVersion = file.GameVersion };
+            var missing = new SortedSet<string>(StringComparer.Ordinal);
+            var loadedPacks = new HashSet<string>(registry.All.Select(i => i.Pack));
+            foreach (var pack in file.Packs.Where(p => !loadedPacks.Contains(p.Id)))
+            {
+                missing.Add($"pack {pack.Id}");
+            }
+
+            var party = new PartyState(registry, Math.Max(0, file.Copper));
+            party.PlaySeconds = file.Header?.PlaySeconds ?? 0;
+            party.Clock.Restore(file.Clock.Seconds, file.Clock.LastRestStarted, file.Clock.Immunities);
+            foreach (var raw0 in file.Party)
+            {
+                ReadMember(party, raw0, registry, missing);
+            }
+
+            foreach (var token in file.Stash)
+            {
+                var item = ReadItem(token, registry, missing);
+                if (item != null)
+                {
+                    party.Stash.Add(item);
+                }
+                else
+                {
+                    party.KeptStash.Add(token.DeepClone());
+                }
+            }
+
+            var loot = new LootPile();
+            foreach (var token in file.Loot.Items)
+            {
+                var item = ReadItem(token, registry, missing);
+                if (item != null)
+                {
+                    loot.Add(item);
+                }
+                else
+                {
+                    party.KeptLoot.Add(token.DeepClone());
+                }
+            }
+
+            loot.AddCopper(file.Loot.Copper);
+            var missingStanding = new List<string>();
+            party.Standing.Import(file.Standing, missingStanding);
+            missing.UnionWith(missingStanding);
+            party.Flags.Import(file.Flags);
+            missing.UnionWith(party.Flags.Undeclared.Keys);
+            party.SaveSections["quests"] = file.Quests ?? new JObject();
+            party.SaveSections["dialogue"] = file.Dialogue ?? new JObject();
+
+            result.Party = party;
+            result.Loot = loot;
+            result.Missing.AddRange(missing);
+            return result;
+        }
+
+        private static void ReadMember(PartyState party, JObject raw, ContentRegistry registry, ISet<string> missing)
+        {
+            MemberState state;
+            BuildData build;
+            try
+            {
+                state = SaveFormat.From<MemberState>(raw);
+                build = state.Build.ToObject<BuildData>(SaveFormat.Content);
+            }
+            catch (Exception e) when (e is Newtonsoft.Json.JsonException || e is ArgumentException)
+            {
+                missing.Add("a character the game can't read");
+                party.KeptMembers.Add(raw.DeepClone());
+                return;
+            }
+
+            var unknown = build.References().Select(r => r.TargetId).Where(id => id != null && !registry.Contains(id)).ToList();
+            if (unknown.Count > 0 || party.Members.Count >= PartyState.MaxMembers)
+            {
+                missing.UnionWith(unknown);
+                party.KeptMembers.Add(raw.DeepClone());
+                return;
+            }
+
+            var member = party.Add(build);
+            var placed = new Dictionary<int, InventoryItem>();
+            member.RestoreInventory(() =>
+            {
+                for (var i = 0; i < state.Items.Count; i++)
+                {
+                    var token = state.Items[i];
+                    var item = ReadItem(token, registry, missing);
+                    if (item == null)
+                    {
+                        member.KeptItems.Add(token.DeepClone());
+                        continue;
+                    }
+
+                    Place(member.Inventory, item, SaveFormat.From<ItemState>(token));
+                    placed[i] = item;
+                }
+            });
+
+            member.RestoreProgress(state.Experience, state.PendingRespecLevels);
+            member.DisabledReactions.Clear();
+            member.DisabledReactions.UnionWith(state.DisabledReactions);
+            member.LooseUses.Clear();
+            foreach (var pair in state.LooseUses.Where(p => registry.Contains(p.Key)))
+            {
+                member.LooseUses[pair.Key] = pair.Value;
+            }
+
+            member.Spells.Restore(state.Spells);
+            member.Spells.PreparedStaff = state.PreparedStaff.HasValue && placed.TryGetValue(state.PreparedStaff.Value, out var staff) ? staff : null;
+
+            var c = member.Character;
+            foreach (var condition in c.Conditions.Active.Select(i => i.Id).ToList())
+            {
+                c.Conditions.Remove(condition);
+            }
+
+            foreach (var condition in state.Conditions)
+            {
+                if (ConditionCatalog.IsLoaded && ConditionCatalog.All.Any(d => d.Id == condition.Id))
+                {
+                    c.Conditions.Add(ConditionCatalog.Get(condition.Id), condition.Value);
+                }
+                else
+                {
+                    missing.Add(condition.Id);
+                }
+            }
+
+            member.Buffs.Clear();
+            foreach (var elixir in state.Elixirs)
+            {
+                if (registry.TryGet<ConsumableData>(elixir.Item, out var item) && item.Elixir != null)
+                {
+                    member.Buffs.Restore(item, elixir.EndsAtSecond);
+                }
+                else
+                {
+                    missing.Add(elixir.Item);
+                }
+            }
+
+            c.RemoveTemporaryHitPoints();
+            c.GainTemporaryHitPoints(state.TemporaryHitPoints);
+            c.UpdateEncumbrance(member.Inventory.TotalBulk);
+            c.SetHitPoints(c.MaxHitPoints - state.Damage);
+        }
+
+        private static void Place(CharacterInventory inventory, InventoryItem item, ItemState state)
+        {
+            if (state.Slot != null && state.Slot != ItemState.Grid && Enum.TryParse<EquipSlot>(state.Slot, true, out var slot)
+                && inventory.Equipment.WhyNot(item, slot) == null)
+            {
+                foreach (var displaced in inventory.Equipment.Equip(item, slot))
+                {
+                    inventory.Grid.TryAdd(displaced);
+                }
+
+                return;
+            }
+
+            if (!inventory.Grid.TryPlace(item, state.X, state.Y))
+            {
+                inventory.Grid.TryAdd(item);
+            }
+        }
+
+        /// <summary>An item from its saved state, or null when its item or spell isn't loaded (those IDs go to <paramref name="missing"/>).</summary>
+        private static InventoryItem ReadItem(JToken token, ContentRegistry registry, ISet<string> missing)
+        {
+            var state = SaveFormat.From<ItemState>(token);
+            if (state?.Item == null || !registry.TryGet<ItemData>(state.Item, out var data))
+            {
+                missing.Add(state?.Item ?? "an unreadable item");
+                return null;
+            }
+
+            SpellData spell = null;
+            if (state.Spell != null && !registry.TryGet(state.Spell, out spell))
+            {
+                missing.Add(state.Spell);
+                return null;
+            }
+
+            var quantity = data.Stacks() ? Math.Max(1, state.Quantity) : 1;
+            return new InventoryItem(data, quantity)
+            {
+                Spell = spell,
+                Damage = state.Damage,
+                Charges = state.Charges,
+                UsedToday = state.UsedToday,
+            };
+        }
+    }
+}

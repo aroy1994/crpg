@@ -24,6 +24,8 @@ namespace Crpg.Game.Story
         private readonly HashSet<string> _warned = new HashSet<string>();
         private readonly HashSet<string> _confronted = new HashSet<string>();
         private readonly List<StandingLogEntry> _log = new List<StandingLogEntry>();
+        private readonly Dictionary<string, int> _keptValues = new Dictionary<string, int>();
+        private readonly HashSet<string> _keptIds = new HashSet<string>();
 
         /// <param name="clock">Game time in seconds for the log (the party clock); 0 when absent.</param>
         public PlayerStanding(ContentRegistry registry, Func<long> clock = null)
@@ -63,6 +65,92 @@ namespace Crpg.Game.Story
 
         /// <summary>Values that differ from where they started, by ID.</summary>
         public IReadOnlyDictionary<string, int> Values => _values;
+
+        /// <summary>The whole state for a save, including entries kept from content that isn't loaded.</summary>
+        public StandingState Export()
+        {
+            var state = new StandingState
+            {
+                Values = new Dictionary<string, int>(_values),
+                Met = _met.ToList(),
+                Left = _left.ToList(),
+                Warned = _warned.ToList(),
+                Confronted = _confronted.ToList(),
+                MarkHidden = IsMarkHidden,
+                Log = _log.Select(e => new StandingLogState { Id = e.Id, Amount = e.Amount, Reason = e.Reason, GameSeconds = e.GameSeconds }).ToList(),
+            };
+            foreach (var pair in _keptValues)
+            {
+                state.Values[pair.Key] = pair.Value;
+            }
+
+            state.Met.AddRange(_keptIds.Where(id => !state.Met.Contains(id)));
+            return state;
+        }
+
+        /// <summary>
+        /// Replaces everything with a saved state, raising no events. Values and met entries for IDs no loaded pack
+        /// declares are kept aside and written back on the next save; <paramref name="missing"/> collects them.
+        /// </summary>
+        public void Import(StandingState state, ICollection<string> missing = null)
+        {
+            _values.Clear();
+            _met.Clear();
+            _left.Clear();
+            _warned.Clear();
+            _confronted.Clear();
+            _log.Clear();
+            _keptValues.Clear();
+            _keptIds.Clear();
+            if (state == null)
+            {
+                return;
+            }
+
+            foreach (var pair in state.Values ?? new Dictionary<string, int>())
+            {
+                if (IsKnown(pair.Key))
+                {
+                    _values[pair.Key] = pair.Value;
+                }
+                else
+                {
+                    _keptValues[pair.Key] = pair.Value;
+                    missing?.Add(pair.Key);
+                }
+            }
+
+            foreach (var id in state.Met ?? new List<string>())
+            {
+                if (IsKnown(id))
+                {
+                    _met.Add(id);
+                }
+                else
+                {
+                    _keptIds.Add(id);
+                }
+            }
+
+            _left.UnionWith((state.Left ?? new List<string>()).Where(IsKnown));
+            _warned.UnionWith((state.Warned ?? new List<string>()).Where(IsKnown));
+            _confronted.UnionWith((state.Confronted ?? new List<string>()).Where(IsKnown));
+            IsMarkHidden = state.MarkHidden;
+            _log.AddRange((state.Log ?? new List<StandingLogState>()).Select(e => new StandingLogEntry(e.Id, e.Amount, e.Reason, e.GameSeconds)));
+        }
+
+        private bool IsKnown(string id)
+        {
+            try
+            {
+                KindOf(id);
+                return true;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+        }
 
         public int Get(string id)
         {

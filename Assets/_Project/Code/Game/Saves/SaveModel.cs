@@ -1,0 +1,213 @@
+using System;
+using System.Collections.Generic;
+using Crpg.Game.Spells;
+using Crpg.Game.Story;
+using Newtonsoft.Json.Linq;
+
+namespace Crpg.Game.Saves
+{
+    public enum SaveKind
+    {
+        Manual,
+        Quick,
+        Auto,
+    }
+
+    /// <summary>
+    /// One save file, as written to JSON. Everything refers to content by ID. Characters and items are kept as raw
+    /// JSON here so that one the game can't read (content from a pack that isn't loaded) can be kept and written back.
+    /// </summary>
+    public sealed class SaveFile
+    {
+        public int SaveVersion { get; set; }
+
+        public string GameVersion { get; set; }
+
+        /// <summary>Content packs in use when saved.</summary>
+        public List<PackState> Packs { get; set; } = new List<PackState>();
+
+        public SaveHeader Header { get; set; } = new SaveHeader();
+
+        public SceneState Scene { get; set; } = new SceneState();
+
+        public ClockState Clock { get; set; } = new ClockState();
+
+        /// <summary>Party members in order (the main character first); each is a <see cref="MemberState"/>.</summary>
+        public List<JObject> Party { get; set; } = new List<JObject>();
+
+        /// <summary>Characters waiting outside the party (none until companions can be swapped out).</summary>
+        public List<JObject> Reserve { get; set; } = new List<JObject>();
+
+        /// <summary>The shared stash; each is an <see cref="ItemState"/>.</summary>
+        public List<JToken> Stash { get; set; } = new List<JToken>();
+
+        public int Copper { get; set; }
+
+        /// <summary>Loot left on the ground after a fight.</summary>
+        public LootState Loot { get; set; } = new LootState();
+
+        public StandingState Standing { get; set; } = new StandingState();
+
+        /// <summary>Story flags that differ from their default: true/false or a whole number.</summary>
+        public Dictionary<string, object> Flags { get; set; } = new Dictionary<string, object>();
+
+        /// <summary>Quest state (filled from M5).</summary>
+        public JObject Quests { get; set; } = new JObject();
+
+        /// <summary>Dialogue state: Yarn variables, visited nodes, check attempts (filled by 4-5).</summary>
+        public JObject Dialogue { get; set; } = new JObject();
+    }
+
+    public sealed class PackState
+    {
+        public string Id { get; set; }
+
+        public string Version { get; set; }
+    }
+
+    /// <summary>What the slot list shows without reading the whole save.</summary>
+    public sealed class SaveHeader
+    {
+        /// <summary>The player's name for a manual save; "Quicksave" or "Autosave" otherwise.</summary>
+        public string Name { get; set; }
+
+        public SaveKind Kind { get; set; }
+
+        public DateTime SavedAtUtc { get; set; }
+
+        public double PlaySeconds { get; set; }
+
+        public string Location { get; set; }
+
+        public int PartyLevel { get; set; }
+    }
+
+    public sealed class SceneState
+    {
+        /// <summary>Unity scene name (Build Settings).</summary>
+        public string Scene { get; set; }
+
+        /// <summary>Location name for the slot list.</summary>
+        public string Location { get; set; }
+
+        public List<PositionState> Positions { get; set; } = new List<PositionState>();
+
+        public CameraState Camera { get; set; }
+    }
+
+    public sealed class PositionState
+    {
+        public string BuildId { get; set; }
+
+        public float X { get; set; }
+
+        public float Y { get; set; }
+
+        public float Z { get; set; }
+
+        /// <summary>Facing, in degrees around the vertical axis.</summary>
+        public float Yaw { get; set; }
+    }
+
+    public sealed class CameraState
+    {
+        public float X { get; set; }
+
+        public float Y { get; set; }
+
+        public float Z { get; set; }
+
+        public float Zoom { get; set; }
+    }
+
+    public sealed class ClockState
+    {
+        public long Seconds { get; set; }
+
+        public long? LastRestStarted { get; set; }
+
+        /// <summary>Healing immunities: key ("what|patient|from") to the minute they end.</summary>
+        public Dictionary<string, long> Immunities { get; set; } = new Dictionary<string, long>();
+    }
+
+    public sealed class LootState
+    {
+        public List<JToken> Items { get; set; } = new List<JToken>();
+
+        public int Copper { get; set; }
+    }
+
+    /// <summary>One character: their build (every choice, by ID) and everything that happened to them since.</summary>
+    public sealed class MemberState
+    {
+        public JObject Build { get; set; }
+
+        public int Experience { get; set; }
+
+        public int PendingRespecLevels { get; set; }
+
+        /// <summary>HP lost (max HP is worked out again from the build).</summary>
+        public int Damage { get; set; }
+
+        public int TemporaryHitPoints { get; set; }
+
+        public List<ConditionState> Conditions { get; set; } = new List<ConditionState>();
+
+        public List<ElixirState> Elixirs { get; set; } = new List<ElixirState>();
+
+        public List<string> DisabledReactions { get; set; } = new List<string>();
+
+        /// <summary>Loose ammunition left from opened bundles, by item ID.</summary>
+        public Dictionary<string, int> LooseUses { get; set; } = new Dictionary<string, int>();
+
+        public SpellcasterState Spells { get; set; }
+
+        /// <summary>Index in <see cref="Items"/> of the staff prepared today, if any.</summary>
+        public int? PreparedStaff { get; set; }
+
+        /// <summary>Grid and equipped items; each is an <see cref="ItemState"/>.</summary>
+        public List<JToken> Items { get; set; } = new List<JToken>();
+
+        /// <summary>Invested item IDs (the engine has no investing yet; kept for when it does).</summary>
+        public List<string> Invested { get; set; } = new List<string>();
+    }
+
+    public sealed class ConditionState
+    {
+        public string Id { get; set; }
+
+        public int Value { get; set; }
+    }
+
+    public sealed class ElixirState
+    {
+        public string Item { get; set; }
+
+        public long EndsAtSecond { get; set; }
+    }
+
+    public sealed class ItemState
+    {
+        public const string Grid = "grid";
+
+        public string Item { get; set; }
+
+        /// <summary>The spell a scroll or wand holds.</summary>
+        public string Spell { get; set; }
+
+        public int Quantity { get; set; } = 1;
+
+        public int Damage { get; set; }
+
+        public int Charges { get; set; }
+
+        public bool UsedToday { get; set; }
+
+        /// <summary>"grid", or the equipment slot: "armor", "mainHand", "offHand", "worn". Null in the stash and loot.</summary>
+        public string Slot { get; set; }
+
+        public int X { get; set; }
+
+        public int Y { get; set; }
+    }
+}

@@ -31,6 +31,28 @@ namespace Crpg.Game.Party
             };
         }
 
+        /// <summary>Real time played, in seconds (the save slot list shows it). The Unity side adds to it each frame.</summary>
+        public double PlaySeconds { get; set; }
+
+        /// <summary>
+        /// Save sections owned by later systems (quests, dialogue), stored as raw JSON so the save keeps them even
+        /// before those systems read them.
+        /// </summary>
+        public Dictionary<string, Newtonsoft.Json.Linq.JToken> SaveSections { get; } = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+
+        /// <summary>Saved characters whose content isn't loaded, kept to write back.</summary>
+        public List<Newtonsoft.Json.Linq.JToken> KeptMembers { get; } = new List<Newtonsoft.Json.Linq.JToken>();
+
+        /// <summary>Saved stash and loot items whose content isn't loaded, kept to write back.</summary>
+        public List<Newtonsoft.Json.Linq.JToken> KeptStash { get; } = new List<Newtonsoft.Json.Linq.JToken>();
+
+        public List<Newtonsoft.Json.Linq.JToken> KeptLoot { get; } = new List<Newtonsoft.Json.Linq.JToken>();
+
+        /// <summary>Raised after the party rests (the autosave listens).</summary>
+        public event Action Rested;
+
+        public void RaiseRested() => Rested?.Invoke();
+
         /// <summary>The global story flags (task 4-7).</summary>
         public StoryFlags Flags { get; }
 

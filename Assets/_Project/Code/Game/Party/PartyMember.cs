@@ -32,7 +32,13 @@ namespace Crpg.Game.Party
             Inventory.LoadStartingKit(Built, registry);
             AttachItems(Spells);
             ItemCasting.DailyPreparations(new[] { (Name, Spells) });
-            Inventory.Changed += () => Replace(Build);
+            Inventory.Changed += () =>
+            {
+                if (!_restoring)
+                {
+                    Replace(Build);
+                }
+            };
             Character.UpdateEncumbrance(Inventory.TotalBulk);
         }
 
@@ -40,6 +46,49 @@ namespace Crpg.Game.Party
         public const string LoyaltySource = "Loyalty";
 
         private int _loyaltyBonus;
+        private bool _restoring;
+
+        /// <summary>
+        /// Saved items whose content isn't loaded (a DLC that's missing), kept as they were so the next save writes
+        /// them back instead of losing them.
+        /// </summary>
+        public List<Newtonsoft.Json.Linq.JToken> KeptItems { get; } = new List<Newtonsoft.Json.Linq.JToken>();
+
+        /// <summary>
+        /// Loading a save: empties the inventory, lets <paramref name="fill"/> put the saved items back, then rebuilds
+        /// once (instead of once per item).
+        /// </summary>
+        public void RestoreInventory(Action fill)
+        {
+            _restoring = true;
+            try
+            {
+                foreach (var item in Inventory.Equipment.All.ToList())
+                {
+                    Inventory.Equipment.Unequip(item);
+                }
+
+                foreach (var item in Inventory.Grid.Items.ToList())
+                {
+                    Inventory.Grid.Remove(item);
+                }
+
+                fill();
+            }
+            finally
+            {
+                _restoring = false;
+            }
+
+            Replace(Build);
+        }
+
+        /// <summary>Loading a save: XP and levels still to retake after a respec.</summary>
+        public void RestoreProgress(int experience, int pendingRespecLevels)
+        {
+            Experience = Math.Max(0, experience);
+            PendingRespecLevels = Math.Max(0, pendingRespecLevels);
+        }
 
         /// <summary>
         /// Status bonus to initiative and Will saves from a Loyal companion's approval (S-7), kept through rebuilds. The

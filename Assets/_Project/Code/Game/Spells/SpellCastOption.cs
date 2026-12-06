@@ -113,6 +113,23 @@ namespace Crpg.Game.Spells
         };
     }
 
+    /// <summary>What a spellcaster has prepared and spent today, as saves store it.</summary>
+    public sealed class SpellcasterState
+    {
+        public SpellPreparation Preparation { get; set; }
+
+        /// <summary>A preparation chosen after casting, waiting for the next rest.</summary>
+        public SpellPreparation Planned { get; set; }
+
+        /// <summary>Indexes of expended prepared slots.</summary>
+        public List<int> Expended { get; set; } = new List<int>();
+
+        /// <summary>Spontaneous slots used, by rank.</summary>
+        public Dictionary<int, int> Used { get; set; } = new Dictionary<int, int>();
+
+        public int FocusSpent { get; set; }
+    }
+
     /// <summary>Spell IDs the rules name directly (a divine font holds only these).</summary>
     public static class SpellIds
     {

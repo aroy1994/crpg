@@ -421,6 +421,66 @@ namespace Crpg.Game.Spells
         /// Takes over the day from the caster this one replaces (the character was rebuilt): same preparation, and
         /// the same slots and Focus Points already spent. A brand-new caster gets a default preparation.
         /// </summary>
+        /// <summary>Today's spell state, for saves.</summary>
+        public SpellcasterState Capture()
+        {
+            var state = new SpellcasterState
+            {
+                Preparation = LastPreparation?.Clone(),
+                Planned = Planned?.Clone(),
+                FocusSpent = Focus.Max - Focus.Current,
+            };
+            if (IsPrepared && Prepared != null)
+            {
+                for (var i = 0; i < Prepared.Slots.Count; i++)
+                {
+                    if (Prepared.Slots[i].Expended)
+                    {
+                        state.Expended.Add(i);
+                    }
+                }
+            }
+            else if (IsSpontaneous)
+            {
+                for (var rank = 1; rank <= SpellRanks.Max; rank++)
+                {
+                    if (Slots.Used(rank) > 0)
+                    {
+                        state.Used[rank] = Slots.Used(rank);
+                    }
+                }
+            }
+
+            return state;
+        }
+
+        /// <summary>Puts back a saved spell state: the same preparation, then what was spent. Spell IDs no longer loaded are dropped by preparing.</summary>
+        public void Restore(SpellcasterState state)
+        {
+            PrepareDaily(state?.Preparation ?? DefaultPreparation());
+            if (state == null)
+            {
+                return;
+            }
+
+            Planned = state.Planned?.Clone();
+            Focus.Restore(Focus.Max - state.FocusSpent);
+            if (IsPrepared && Prepared != null)
+            {
+                foreach (var index in state.Expended.Where(i => i >= 0 && i < Prepared.Slots.Count && Prepared.Slots[i].IsReady))
+                {
+                    Prepared.Expend(index);
+                }
+            }
+            else if (IsSpontaneous)
+            {
+                foreach (var pair in state.Used)
+                {
+                    Slots.SetUsed(pair.Key, pair.Value);
+                }
+            }
+        }
+
         public void CarryOver(Spellcaster old)
         {
             PrepareDaily(old?.LastPreparation ?? DefaultPreparation());

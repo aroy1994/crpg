@@ -43,6 +43,13 @@ namespace Crpg.Game.Inventory
             Changed?.Invoke();
         }
 
+        /// <summary>Coins waiting to be picked up (a loaded save puts them back).</summary>
+        public void AddCopper(int copper)
+        {
+            Copper += Math.Max(0, copper);
+            Changed?.Invoke();
+        }
+
         public void Add(InventoryItem item)
         {
             var stack = item.Item.Stacks() ? _items.FirstOrDefault(i => i.StacksWith(item)) : null;

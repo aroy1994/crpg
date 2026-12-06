@@ -1,0 +1,134 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Inventory;
+using Crpg.Game.Party;
+using Newtonsoft.Json.Linq;
+
+namespace Crpg.Game.Saves
+{
+    /// <summary>Turns the game's state into a save file. The Unity side supplies what only it knows (scene, positions, thumbnail).</summary>
+    public static class SaveWriter
+    {
+        /// <summary>Pack version until packs carry their own (Addressables, later).</summary>
+        public const string DefaultPackVersion = "1";
+
+        public static JObject Write(PartyState party, LootPile loot, SaveHeader header, SceneState scene, string gameVersion)
+        {
+            if (party == null)
+            {
+                throw new ArgumentNullException(nameof(party));
+            }
+
+            header = header ?? new SaveHeader();
+            header.PlaySeconds = party.PlaySeconds;
+            header.PartyLevel = party.Members.Select(m => m.Level).DefaultIfEmpty(1).Max();
+            header.Location = header.Location ?? scene?.Location;
+            var file = new SaveFile
+            {
+                SaveVersion = SaveMigrations.CurrentVersion,
+                GameVersion = gameVersion,
+                Packs = party.Registry.All.Select(i => i.Pack).Distinct().OrderBy(p => p, StringComparer.Ordinal)
+                    .Select(p => new PackState { Id = p, Version = DefaultPackVersion }).ToList(),
+                Header = header,
+                Scene = scene ?? new SceneState(),
+                Clock = new ClockState
+                {
+                    Seconds = party.Clock.Seconds,
+                    LastRestStarted = party.Clock.LastRestStarted,
+                    Immunities = party.Clock.Immunities.ToDictionary(p => p.Key, p => p.Value),
+                },
+                Party = party.Members.Select(Member).Concat(party.KeptMembers.Select(k => (JObject)k.DeepClone())).ToList(),
+                Stash = party.Stash.Items.Select(i => (JToken)Item(i, null, null)).Concat(party.KeptStash.Select(k => k.DeepClone())).ToList(),
+                Copper = party.Purse.Copper,
+                Loot = new LootState
+                {
+                    Items = (loot?.Items ?? new List<InventoryItem>()).Select(i => (JToken)Item(i, null, null)).Concat(party.KeptLoot.Select(k => k.DeepClone())).ToList(),
+                    Copper = loot?.Copper ?? 0,
+                },
+                Standing = party.Standing.Export(),
+                Flags = new Dictionary<string, object>(party.Flags.Export()),
+                Quests = Section(party, "quests"),
+                Dialogue = Section(party, "dialogue"),
+            };
+            return SaveFormat.ToJson(file);
+        }
+
+        private static JObject Section(PartyState party, string name)
+        {
+            return party.SaveSections.TryGetValue(name, out var section) && section is JObject o ? (JObject)o.DeepClone() : new JObject();
+        }
+
+        private static JObject Member(PartyMember member)
+        {
+            var c = member.Character;
+            var items = new List<JToken>();
+            int? staff = null;
+            void Add(InventoryItem item, string slot, GridPosition? at)
+            {
+                if (item == member.Spells.PreparedStaff)
+                {
+                    staff = items.Count;
+                }
+
+                items.Add(Item(item, slot, at));
+            }
+
+            var equipment = member.Inventory.Equipment;
+            foreach (var (slot, item) in new[] { (EquipSlot.Armor, equipment.Armor), (EquipSlot.MainHand, equipment.MainHand), (EquipSlot.OffHand, equipment.OffHand) })
+            {
+                if (item != null)
+                {
+                    Add(item, SlotName(slot), null);
+                }
+            }
+
+            foreach (var item in equipment.Worn)
+            {
+                Add(item, SlotName(EquipSlot.Worn), null);
+            }
+
+            foreach (var item in member.Inventory.Grid.Items)
+            {
+                Add(item, ItemState.Grid, member.Inventory.Grid.PositionOf(item));
+            }
+
+            items.AddRange(member.KeptItems.Select(k => k.DeepClone()));
+            var state = new MemberState
+            {
+                Build = JObject.FromObject(member.Build, SaveFormat.Content),
+                Experience = member.Experience,
+                PendingRespecLevels = member.PendingRespecLevels,
+                Damage = c.MaxHitPoints - c.HitPoints,
+                TemporaryHitPoints = c.TemporaryHitPoints,
+                Conditions = c.Conditions.Active.Where(i => i.PersistentDamage == null).Select(i => new ConditionState { Id = i.Id, Value = i.Value }).ToList(),
+                Elixirs = member.Buffs.Active.Select(b => new ElixirState { Item = b.Item.Id, EndsAtSecond = b.EndsAtSecond }).ToList(),
+                DisabledReactions = member.DisabledReactions.OrderBy(r => r, StringComparer.Ordinal).ToList(),
+                LooseUses = new Dictionary<string, int>(member.LooseUses),
+                Spells = member.Spells.Capture(),
+                PreparedStaff = staff,
+                Items = items,
+            };
+            return SaveFormat.ToJson(state);
+        }
+
+        public static string SlotName(EquipSlot slot) => char.ToLowerInvariant(slot.ToString()[0]) + slot.ToString().Substring(1);
+
+        private static JObject Item(InventoryItem item, string slot, GridPosition? at)
+        {
+            return SaveFormat.ToJson(new ItemState
+            {
+                Item = item.ItemId,
+                Spell = item.Spell?.Id,
+                Quantity = item.Quantity,
+                Damage = item.Damage,
+                Charges = item.Charges,
+                UsedToday = item.UsedToday,
+                Slot = slot,
+                X = at?.X ?? 0,
+                Y = at?.Y ?? 0,
+            });
+        }
+    }
+}

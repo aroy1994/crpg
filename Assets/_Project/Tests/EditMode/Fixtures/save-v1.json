@@ -1,0 +1,758 @@
+{
+  "saveVersion": 1,
+  "gameVersion": "0.1.0-test",
+  "packs": [
+    {
+      "id": "base",
+      "version": "1"
+    }
+  ],
+  "header": {
+    "name": "Before the gate",
+    "kind": "manual",
+    "savedAtUtc": "2026-12-05T18:30:00Z",
+    "playSeconds": 3725.5,
+    "location": "Test grounds",
+    "partyLevel": 1
+  },
+  "scene": {
+    "scene": "Test_Movement",
+    "location": "Test grounds",
+    "positions": [
+      {
+        "buildId": "build.hero",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "yaw": 90.0
+      },
+      {
+        "buildId": "build.wren-ashby",
+        "x": 1.0,
+        "y": 0.0,
+        "z": 2.0,
+        "yaw": 90.0
+      },
+      {
+        "buildId": "build.vance",
+        "x": 2.0,
+        "y": 0.0,
+        "z": 4.0,
+        "yaw": 90.0
+      },
+      {
+        "buildId": "build.quickstart-sorcerer",
+        "x": 3.0,
+        "y": 0.0,
+        "z": 6.0,
+        "yaw": 90.0
+      }
+    ],
+    "camera": {
+      "x": 1.0,
+      "y": 10.0,
+      "z": -3.0,
+      "zoom": 12.0
+    }
+  },
+  "clock": {
+    "seconds": 34200,
+    "lastRestStarted": 90,
+    "immunities": {
+      "treat-wounds|build.hero|": 630
+    }
+  },
+  "party": [
+    {
+      "build": {
+        "ancestryId": "ancestry.human",
+        "heritageId": "heritage.versatile-human",
+        "backgroundId": "background.succession-war-veteran",
+        "classId": "class.fighter",
+        "subclassIds": [],
+        "companionId": null,
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "strength",
+            "dexterity"
+          ],
+          "ancestryTwoFree": false,
+          "background": "strength",
+          "backgroundFree": "constitution",
+          "key": "strength",
+          "free": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "wisdom"
+          ]
+        },
+        "trainedSkills": [
+          "skill.athletics",
+          "skill.medicine",
+          "skill.acrobatics",
+          "skill.survival"
+        ],
+        "feats": [
+          "feat.power-attack",
+          "feat.natural-ambition",
+          "feat.toughness"
+        ],
+        "weapons": [
+          "item.greatsword"
+        ],
+        "armor": "item.scale-mail",
+        "shield": null,
+        "gear": [
+          "item.healers-toolkit"
+        ],
+        "worn": [],
+        "saintId": null,
+        "heritageSkill": null,
+        "spells": [],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [
+          {
+            "feat": "feat.natural-ambition",
+            "values": [
+              "feat.sudden-charge"
+            ]
+          }
+        ],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": null,
+        "id": "build.hero",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Hero",
+        "description": "Test-party main character: a two-handed front-line fighter who served in the Succession War.",
+        "traits": []
+      },
+      "experience": 400,
+      "pendingRespecLevels": 0,
+      "damage": 5,
+      "temporaryHitPoints": 3,
+      "conditions": [
+        {
+          "id": "condition.wounded",
+          "value": 1
+        },
+        {
+          "id": "condition.drained",
+          "value": 1
+        }
+      ],
+      "elixirs": [
+        {
+          "item": "item.cheetahs-elixir-lesser",
+          "endsAtSecond": 34260
+        }
+      ],
+      "disabledReactions": [
+        "reaction.test"
+      ],
+      "looseUses": {
+        "item.arrows": 6
+      },
+      "spells": {
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.scale-mail",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.greatsword",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.healers-toolkit",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.human",
+        "heritageId": "heritage.skilled-human",
+        "backgroundId": "background.guard",
+        "classId": "class.fighter",
+        "subclassIds": [],
+        "companionId": "companion.wren-ashby",
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "strength",
+            "constitution"
+          ],
+          "ancestryTwoFree": false,
+          "background": "strength",
+          "backgroundFree": "wisdom",
+          "key": "strength",
+          "free": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "wisdom"
+          ]
+        },
+        "trainedSkills": [
+          "skill.athletics",
+          "skill.medicine",
+          "skill.diplomacy",
+          "skill.acrobatics",
+          "skill.society"
+        ],
+        "feats": [
+          "feat.power-attack",
+          "feat.cooperative-nature"
+        ],
+        "weapons": [
+          "item.longsword"
+        ],
+        "armor": "item.chain-mail",
+        "shield": "item.steel-shield",
+        "gear": [
+          "item.healers-toolkit"
+        ],
+        "worn": [],
+        "saintId": null,
+        "heritageSkill": null,
+        "spells": [],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": null,
+        "id": "build.wren-ashby",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Wren Ashby",
+        "description": "Wren at 1st level: a former town guard who fights with sword and shield and patches up the others.",
+        "traits": []
+      },
+      "experience": 0,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "looseUses": {},
+      "spells": {
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.chain-mail",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.longsword",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.steel-shield",
+          "quantity": 1,
+          "damage": 4,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "offHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.healers-toolkit",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.human",
+        "heritageId": "heritage.versatile-human",
+        "backgroundId": "background.scholar",
+        "classId": "class.wizard",
+        "subclassIds": [
+          "subclass.wizard.battle-magic",
+          "subclass.wizard.spell-substitution"
+        ],
+        "companionId": "companion.aurelian-vance",
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "intelligence",
+            "dexterity"
+          ],
+          "ancestryTwoFree": false,
+          "background": "intelligence",
+          "backgroundFree": "dexterity",
+          "key": "intelligence",
+          "free": [
+            "intelligence",
+            "constitution",
+            "wisdom",
+            "charisma"
+          ]
+        },
+        "trainedSkills": [
+          "skill.occultism",
+          "skill.crafting",
+          "skill.medicine",
+          "skill.society",
+          "skill.nature",
+          "skill.religion",
+          "skill.diplomacy"
+        ],
+        "feats": [
+          "feat.adapted-cantrip",
+          "feat.toughness"
+        ],
+        "weapons": [
+          "item.crossbow",
+          "item.dagger"
+        ],
+        "armor": null,
+        "shield": null,
+        "gear": [
+          "item.bolts",
+          "item.bolts",
+          "item.staff-of-fire",
+          "item.1st-rank-scroll@spell.heal",
+          "item.1st-rank-scroll@spell.heal",
+          "item.magic-wand-1st-rank-spell@spell.sleep"
+        ],
+        "worn": [],
+        "saintId": null,
+        "heritageSkill": null,
+        "spells": [
+          "spell.shield",
+          "spell.telekinetic-projectile",
+          "spell.frostbite",
+          "spell.ignition",
+          "spell.electric-arc",
+          "spell.detect-magic",
+          "spell.light",
+          "spell.prestidigitation",
+          "spell.daze",
+          "spell.gale-blast",
+          "spell.sleep",
+          "spell.grease",
+          "spell.fear",
+          "spell.sure-strike",
+          "spell.runic-weapon",
+          "spell.force-barrage",
+          "spell.breathe-fire"
+        ],
+        "subclassVariant": null,
+        "prepared": {
+          "cantrips": [
+            "spell.telekinetic-projectile",
+            "spell.electric-arc",
+            "spell.frostbite",
+            "spell.ignition",
+            "spell.daze",
+            "spell.shield"
+          ],
+          "slots": [
+            "spell.fear",
+            "spell.sleep",
+            "spell.breathe-fire"
+          ]
+        },
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": null,
+        "id": "build.vance",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Vance",
+        "description": "Test-party wizard: an academy-trained battle mage who prepares force and fire spells, with a crossbow as backup.",
+        "traits": []
+      },
+      "experience": 0,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "looseUses": {},
+      "spells": {
+        "preparation": {
+          "cantrips": [
+            "spell.telekinetic-projectile",
+            "spell.electric-arc",
+            "spell.frostbite",
+            "spell.ignition",
+            "spell.daze",
+            "spell.shield"
+          ],
+          "slots": [
+            "spell.fear",
+            "spell.sleep",
+            "spell.breathe-fire"
+          ],
+          "blends": []
+        },
+        "planned": {
+          "cantrips": [
+            "spell.telekinetic-projectile",
+            "spell.electric-arc",
+            "spell.frostbite",
+            "spell.ignition",
+            "spell.daze",
+            "spell.shield"
+          ],
+          "slots": [
+            "spell.breathe-fire",
+            "spell.sleep",
+            "spell.fear"
+          ],
+          "blends": []
+        },
+        "expended": [
+          0
+        ],
+        "used": {},
+        "focusSpent": 1
+      },
+      "preparedStaff": 3,
+      "items": [
+        {
+          "item": "item.crossbow",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.dagger",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.bolts",
+          "quantity": 2,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "item": "item.staff-of-fire",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 1,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "item": "item.1st-rank-scroll",
+          "spell": "spell.heal",
+          "quantity": 2,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "item": "item.magic-wand-1st-rank-spell",
+          "spell": "spell.sleep",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": true,
+          "slot": "grid",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.halfling",
+        "heritageId": "heritage.twilight-halfling",
+        "backgroundId": "background.merchant",
+        "classId": "class.sorcerer",
+        "subclassIds": [
+          "subclass.sorcerer.angelic"
+        ],
+        "companionId": null,
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "charisma"
+          ],
+          "ancestryTwoFree": false,
+          "background": "charisma",
+          "backgroundFree": "constitution",
+          "key": "charisma",
+          "free": [
+            "charisma",
+            "dexterity",
+            "constitution",
+            "wisdom"
+          ]
+        },
+        "trainedSkills": [
+          "skill.deception",
+          "skill.medicine",
+          "skill.occultism"
+        ],
+        "feats": [
+          "feat.halfling-luck"
+        ],
+        "weapons": [
+          "item.dagger"
+        ],
+        "armor": "item.explorers-clothing",
+        "shield": null,
+        "gear": [
+          "item.minor-healing-potion"
+        ],
+        "worn": [],
+        "saintId": null,
+        "heritageSkill": null,
+        "spells": [
+          "spell.divine-lance",
+          "spell.vitality-lash",
+          "spell.shield",
+          "spell.stabilize",
+          "spell.guidance",
+          "spell.heal",
+          "spell.bless",
+          "spell.command"
+        ],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": {
+          "body": "body.slender",
+          "head": "head.6",
+          "hair": "hair.wild",
+          "skinColor": "#f1d1b5",
+          "hairColor": "#d8d4cc",
+          "eyeColor": "#a07a2a",
+          "clothingColor": "#5a4a6a"
+        },
+        "portrait": "portrait.placeholder-1",
+        "id": "build.quickstart-sorcerer",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Pip Thornbury",
+        "description": "Quick-start sorcerer: a halfling merchant's child whose angelic blood woke with a healer's light.",
+        "traits": []
+      },
+      "experience": 0,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "looseUses": {},
+      "spells": {
+        "expended": [],
+        "used": {
+          "1": 1
+        },
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.explorers-clothing",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.dagger",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.minor-healing-potion",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "invested": []
+    }
+  ],
+  "reserve": [],
+  "stash": [
+    {
+      "item": "item.elixir-of-life-minor",
+      "quantity": 2,
+      "damage": 0,
+      "charges": 0,
+      "usedToday": false,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "copper": 12345,
+  "loot": {
+    "items": [
+      {
+        "item": "item.longsword",
+        "quantity": 1,
+        "damage": 0,
+        "charges": 0,
+        "usedToday": false,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "copper": 77
+  },
+  "standing": {
+    "values": {
+      "faction.grey-company": 20,
+      "faction.hollow-banners": -10,
+      "companion.wren-ashby": -35,
+      "standing.mark": 3,
+      "standing.law-chaos": -12
+    },
+    "met": [
+      "faction.grey-company"
+    ],
+    "left": [],
+    "warned": [
+      "companion.wren-ashby"
+    ],
+    "confronted": [],
+    "markHidden": true,
+    "log": [
+      {
+        "id": "faction.grey-company",
+        "amount": 20,
+        "reason": "kept the camp safe",
+        "gameSeconds": 34200
+      },
+      {
+        "id": "faction.hollow-banners",
+        "amount": -10,
+        "reason": "rival of The Grey Company: kept the camp safe",
+        "gameSeconds": 34200
+      },
+      {
+        "id": "companion.wren-ashby",
+        "amount": -35,
+        "reason": "lied to her",
+        "gameSeconds": 34200
+      },
+      {
+        "id": "companion.wren-ashby",
+        "amount": 0,
+        "reason": "warning: approval fell to the warning threshold",
+        "gameSeconds": 34200
+      },
+      {
+        "id": "standing.mark",
+        "amount": 3,
+        "reason": "took the whisper's help",
+        "gameSeconds": 34200
+      },
+      {
+        "id": "standing.law-chaos",
+        "amount": -12,
+        "reason": "broke a curfew",
+        "gameSeconds": 34200
+      }
+    ]
+  },
+  "flags": {
+    "flag.test-gate-opened": true,
+    "flag.test-gate-visits": 3
+  },
+  "quests": {},
+  "dialogue": {
+    "variables": {
+      "$asked_about_toll": true
+    }
+  }
+}

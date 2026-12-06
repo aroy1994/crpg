@@ -78,6 +78,21 @@ namespace Crpg.Game.Party
             return _immuneUntil.TryGetValue(Key(what, patient, from), out var until) ? Math.Max(0, until - Minutes) : 0;
         }
 
+        /// <summary>Every immunity's key and end minute, for saves.</summary>
+        public IReadOnlyDictionary<string, long> Immunities => _immuneUntil;
+
+        /// <summary>Puts the clock back to a saved state (no Advanced event: nothing should expire because of a load).</summary>
+        public void Restore(long seconds, long? lastRestStarted, IEnumerable<KeyValuePair<string, long>> immunities)
+        {
+            Seconds = Math.Max(0, seconds);
+            LastRestStarted = lastRestStarted;
+            _immuneUntil.Clear();
+            foreach (var pair in immunities ?? new Dictionary<string, long>())
+            {
+                _immuneUntil[pair.Key] = pair.Value;
+            }
+        }
+
         public override string ToString() => $"Day {Day}, {Minutes % MinutesPerDay / 60:00}:{Minutes % 60:00}";
 
         private static string Key(string what, string patient, string from) => $"{what}|{patient}|{from}";

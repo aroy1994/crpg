@@ -64,6 +64,14 @@ namespace Crpg.Game.Characters
             return hurt > 0 ? $"{item.Name} takes hold ({hurt} damage as it does)." : $"{item.Name} takes hold for {elixir.DurationMinutes} min.";
         }
 
+        /// <summary>Puts back an elixir from a save: its bonuses only (temporary HP and damage were saved with the character).</summary>
+        public void Restore(ConsumableData item, long endsAtSecond)
+        {
+            _active.RemoveAll(b => b.Item.Id == item.Id);
+            _active.Add(new TimedBuff(item, endsAtSecond));
+            Apply();
+        }
+
         /// <summary>Ends elixirs whose time is up. Returns the ones that ended.</summary>
         public IReadOnlyList<TimedBuff> Expire(long nowSecond)
         {

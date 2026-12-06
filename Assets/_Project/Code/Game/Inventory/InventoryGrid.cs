@@ -52,7 +52,8 @@ namespace Crpg.Game.Inventory
 
         public int Height { get; }
 
-        public IEnumerable<InventoryItem> Items => _positions.Keys;
+        /// <summary>Items in reading order (top row first, left to right), so lists and saves come out the same every time.</summary>
+        public IEnumerable<InventoryItem> Items => _positions.OrderBy(p => p.Value.Y).ThenBy(p => p.Value.X).Select(p => p.Key);
 
         public event Action Changed;
 
