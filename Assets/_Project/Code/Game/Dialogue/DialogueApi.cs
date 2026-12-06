@@ -241,6 +241,9 @@ namespace Crpg.Game.Dialogue
 
         public bool CheckPassed() => LastCheck != null && LastCheck.Succeeded;
 
+        /// <summary>A new conversation starts with no "last check" (check_result() is empty until one is rolled).</summary>
+        public void ForgetLastCheck() => LastCheck = null;
+
         public void RequestAutosave() => Autosave("before a choice");
     }
 }

@@ -1,0 +1,119 @@
+using System;
+using Crpg.Game.Dialogue;
+using Crpg.Game.Party;
+using Crpg.Unity.Session;
+using UnityEngine;
+using Yarn.Unity;
+
+namespace Crpg.Unity.Dialogue
+{
+    /// <summary>
+    /// Connects Yarn Spinner to the game: owns the dialogue runner, keeps Yarn's variables in the party's save
+    /// state, and registers every command and function from <see cref="DialogueBindings"/>. The UI's dialogue panel
+    /// is the runner's presenter.
+    /// </summary>
+    [RequireComponent(typeof(DialogueRunner))]
+    public sealed class DialogueController : MonoBehaviour
+    {
+        private DialogueRunner _runner;
+        private PartyVariableStorage _storage;
+
+        /// <summary>The conversation running now, if any (the game locks movement and shortcuts while it runs).</summary>
+        public static DialogueController Active { get; private set; }
+
+        public static bool IsAnyOpen => Active != null && Active.IsRunning;
+
+        public DialogueRunner Runner => _runner;
+
+        public DialogueApi Api { get; private set; }
+
+        public bool IsRunning => _runner != null && _runner.IsDialogueRunning;
+
+        /// <summary>Who the player is talking to (the NPC's name, for the panel when a line has no speaker).</summary>
+        public string Partner { get; private set; }
+
+        /// <summary>Raised when a conversation starts and when it ends.</summary>
+        public event Action<bool> RunningChanged;
+
+        private void Awake()
+        {
+            _runner = GetComponent<DialogueRunner>();
+            _storage = GetComponent<PartyVariableStorage>();
+            if (_storage == null)
+            {
+                _storage = gameObject.AddComponent<PartyVariableStorage>();
+            }
+
+            _runner.VariableStorage = _storage;
+            var tracker = gameObject.AddComponent<ConversationTracker>();
+            tracker.Ended = OnComplete;
+            _runner.AddPresenter(tracker);
+
+            DialogueBindings.EnsureRegistered(_runner);
+        }
+
+        private void Start()
+        {
+            Bind(GameSession.PartyForScene());
+        }
+
+        /// <summary>Points dialogue at a party (the scene's party; a loaded game brings a new one with its own state).</summary>
+        public void Bind(PartyState party)
+        {
+            Api = new DialogueApi(party)
+            {
+                Autosave = reason =>
+                {
+                    if (SaveService.Current != null)
+                    {
+                        SaveService.Current.RequestAutosave(reason);
+                    }
+                },
+            };
+            _storage.State = party.Dialogue;
+            if (_runner.YarnProject != null)
+            {
+                _storage.Program = _runner.YarnProject.Program;
+            }
+        }
+
+        /// <summary>Starts a conversation at a Yarn node.</summary>
+        public void StartConversation(string node, string partner)
+        {
+            if (IsAnyOpen || string.IsNullOrEmpty(node))
+            {
+                return;
+            }
+
+            if (Api == null || Api.Party != GameSession.PartyForScene())
+            {
+                Bind(GameSession.PartyForScene());
+            }
+
+            Partner = partner;
+            Active = this;
+            DialogueBindings.Current = Api;
+            Api.ForgetLastCheck();
+            _runner.StartDialogue(node);
+            RunningChanged?.Invoke(true);
+        }
+
+        private void OnComplete()
+        {
+            if (Active == this)
+            {
+                Active = null;
+            }
+
+            RunningChanged?.Invoke(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (Active == this)
+            {
+                Active = null;
+            }
+        }
+    }
+}

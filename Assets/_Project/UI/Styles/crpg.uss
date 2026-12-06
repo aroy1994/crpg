@@ -1012,3 +1012,128 @@
     color: rgb(220, 120, 100);
     white-space: normal;
 }
+
+/* ---- Dialogue (4-5) ---- */
+
+/* A band along the bottom, above the controls line; toasts stay at the top so standing notes show over a conversation. */
+.dialogue-panel {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    width: 980px;
+    margin-left: -490px;
+    flex-direction: row;
+    align-items: flex-start;
+    background-color: rgba(20, 17, 14, 0.95);
+    border-width: 1px;
+    border-color: rgb(110, 92, 64);
+    border-radius: 4px;
+    padding: 14px 18px;
+}
+
+.dialogue-portrait {
+    width: 96px;
+    height: 128px;
+    margin-right: 16px;
+    flex-shrink: 0;
+    background-color: rgb(46, 40, 34);
+    border-width: 2px;
+    border-color: rgb(150, 122, 78);
+    -unity-background-scale-mode: scale-and-crop;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialogue-portrait-letter {
+    font-size: 44px;
+    color: rgb(170, 150, 116);
+    -unity-font-style: bold;
+}
+
+/* The Mark: a sickly violet, never a friendly colour. */
+.dialogue-portrait--mark {
+    background-color: rgb(36, 22, 44);
+    border-color: rgb(140, 96, 170);
+}
+
+.dialogue-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dialogue-speaker {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(214, 178, 110);
+    margin-bottom: 4px;
+}
+
+.dialogue-speaker--mark {
+    color: rgb(170, 128, 200);
+    -unity-font-style: bold-and-italic;
+}
+
+.dialogue-text {
+    font-size: 16px;
+    white-space: normal;
+    color: rgb(232, 220, 196);
+    margin-bottom: 8px;
+}
+
+.dialogue-text--mark {
+    color: rgb(184, 150, 212);
+    -unity-font-style: italic;
+}
+
+.dialogue-roll {
+    font-size: 13px;
+    color: rgb(170, 160, 140);
+    margin-bottom: 4px;
+}
+
+.dialogue-roll--success {
+    color: rgb(150, 200, 130);
+}
+
+.dialogue-roll--failure {
+    color: rgb(220, 130, 110);
+}
+
+.dialogue-options {
+    flex-direction: column;
+}
+
+.dialogue-option {
+    -unity-text-align: middle-left;
+    white-space: normal;
+    margin: 2px 0;
+    padding: 5px 10px;
+    background-color: rgba(58, 50, 42, 0.6);
+}
+
+.dialogue-option--check {
+    color: rgb(226, 200, 140);
+}
+
+/* A check already tried: dimmed, not highlighted. */
+.dialogue-option:disabled {
+    background-color: rgba(30, 27, 24, 0.6);
+    border-color: rgb(70, 62, 52);
+    color: rgb(150, 140, 124);
+    opacity: 0.75;
+}
+
+.dialogue-option--used:disabled {
+    -unity-font-style: italic;
+}
+
+.dialogue-who {
+    color: rgb(214, 178, 110);
+    margin-bottom: 4px;
+}
+
+.dialogue-hint {
+    font-size: 12px;
+    color: rgb(130, 120, 104);
+    -unity-text-align: middle-right;
+}

@@ -238,6 +238,48 @@ namespace Crpg.Tests.PlayMode
             yield return CaptureWithUi("4-6-1");
         }
 
+        /// <summary>4-5: the test conversation: a [The Mark] whisper (4-5-2), then the sergeant's line over options with two failed checks greyed (4-5-1).</summary>
+        [UnityTest]
+        public IEnumerator Dialogue_1_CheckOptionAndMark()
+        {
+#if UNITY_EDITOR
+            UseFixedGameViewSize(1920, 1080);
+            Crpg.Unity.Session.GameSession.Clear();
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Editor only.");
+            yield break;
+#endif
+            yield return new WaitForSeconds(0.5f);
+            var controller = Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>();
+            var panel = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().Dialogue;
+            var dice = new Crpg.Rules.Dice.ScriptedDiceRoller(4, 3);
+            controller.Api.Dice = dice;
+            DialogueDriver.Reset(panel);
+            controller.StartConversation("GateSergeant", "Sergeant Marsh");
+            yield return DialogueDriver.Line(panel, "Sergeant Marsh");
+            yield return DialogueDriver.Choose(panel, "Why is the gate shut?");
+            yield return DialogueDriver.Line(panel, "Sergeant Marsh");
+            yield return DialogueDriver.Line(panel, "Tobs");
+            yield return DialogueDriver.Choose(panel, "Waive the toll");
+            yield return DialogueDriver.Line(panel, "Sergeant Marsh", "Nice try");
+            yield return DialogueDriver.WaitFor(() => panel.IsMarkLine && panel.IsWaitingOnLine, "the whisper");
+            yield return new WaitForSeconds(0.3f);
+            yield return CaptureWithUi("4-5-2");
+            yield return DialogueDriver.Line(panel, Crpg.UI.Dialogue.DialoguePanel.MarkSpeaker);
+            yield return DialogueDriver.Choose(panel, "Ignore the whisper");
+            yield return DialogueDriver.Line(panel, "", "fades");
+            yield return DialogueDriver.Choose(panel, "toll laws");
+            yield return DialogueDriver.WaitFor(() => panel.IsWaitingOnLine && panel.Text.Contains("charter"), "the answer");
+            yield return DialogueDriver.Line(panel, "Sergeant Marsh");
+            yield return DialogueDriver.Options(panel);
+            yield return new WaitForSeconds(0.3f);
+            yield return CaptureWithUi("4-5-1");
+            yield return DialogueDriver.Choose(panel, "Leave.");
+            yield return DialogueDriver.Line(panel, "Sergeant Marsh");
+            Crpg.Unity.Session.GameSession.Clear();
+        }
+
         /// <summary>4-4: the Load screen from the Esc menu, with a manual save, the quicksave and an autosave.</summary>
         [UnityTest]
         public IEnumerator Saves_1_LoadScreen()

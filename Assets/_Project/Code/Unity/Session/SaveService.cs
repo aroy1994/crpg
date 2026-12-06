@@ -93,6 +93,8 @@ namespace Crpg.Unity.Session
         /// <summary>What the last load couldn't find (missing packs and IDs), for the warning.</summary>
         public IReadOnlyList<string> LastMissing { get; private set; } = new List<string>();
 
+        public const string ConversationMessage = "You can't save during a conversation.";
+
         public bool InCombat => _combat != null && _combat.InCombat;
 
         public static bool InPlayScene => PlayScenes.Contains(SceneManager.GetActiveScene().name);
@@ -125,7 +127,7 @@ namespace Crpg.Unity.Session
             }
 
             var keyboard = Keyboard.current;
-            if (keyboard == null || UiPointer.IsTyping())
+            if (keyboard == null || UiPointer.IsTyping() || Dialogue.DialogueController.IsAnyOpen)
             {
                 return;
             }
@@ -298,6 +300,16 @@ namespace Crpg.Unity.Session
             if (GameSession.Party == null || !InPlayScene)
             {
                 var result = new SaveResult { Message = "There's no game to save here." };
+                Say(result.Message);
+                done?.Invoke(result);
+                return;
+            }
+
+            // A save can't hold a conversation's place, so only the conversation's own <<autosave>> saves during one
+            // (loading that puts the party back before they started talking).
+            if (kind != SaveKind.Auto && Dialogue.DialogueController.IsAnyOpen)
+            {
+                var result = new SaveResult { Message = ConversationMessage };
                 Say(result.Message);
                 done?.Invoke(result);
                 return;

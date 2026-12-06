@@ -1,0 +1,145 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Crpg.Data;
+using Crpg.Game.Dialogue;
+using Crpg.Game.Party;
+using NUnit.Framework;
+using Yarn.Compiler;
+
+namespace Crpg.Tests.EditMode.Game
+{
+    /// <summary>
+    /// 4-5: every Yarn script compiles with our declared commands and functions, and every content ID a script
+    /// mentions (flags, factions, people, companions, standing axes), every Mark amount, approval word and check tag
+    /// is real. This is the typo check promised in 4-7: a misspelt flag fails here, not in play.
+    /// </summary>
+    public class DialogueScriptTests
+    {
+        private const string Folder = "Assets/_Project/Dialogue";
+        private const string ProjectFile = Folder + "/Crpg.yarnproject";
+
+        private static readonly Regex IdPattern = new Regex(@"\b(?:flag|faction|individual|companion|standing)\.[a-z0-9][a-z0-9.-]*[a-z0-9]\b");
+        private static readonly Regex MarkCommand = new Regex(@"<<\s*mark\s+(\S+?)\s*>>");
+        private static readonly Regex ApprovalWord = new Regex(@"approval_at_least\(\s*""[^""]+""\s*,\s*""([^""]+)""\s*\)");
+        private static readonly Regex Tags = new Regex(@"(?:^|\s)#(\S+)");
+
+        private static IEnumerable<string> Scripts => Directory.GetFiles(Folder, "*.yarn", SearchOption.AllDirectories);
+
+        [Test]
+        public void TheProject_CompilesWithoutErrorsOrWarnings()
+        {
+            var project = Project.LoadFromFile(Path.GetFullPath(ProjectFile));
+            Assert.IsNotEmpty(project.SourceFiles, "the project finds the scripts");
+            var result = Compiler.Compile(CompilationJob.CreateFromProject(project));
+            var problems = result.Diagnostics.Where(d => d.Severity != Diagnostic.DiagnosticSeverity.Info).Select(d => d.ToString()).ToList();
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+            Assert.IsTrue(result.Program.Nodes.ContainsKey("GateSergeant"), "nodes: " + string.Join(", ", result.Program.Nodes.Keys));
+        }
+
+        [Test]
+        public void EveryContentIdInTheScripts_Exists()
+        {
+            var party = new PartyState(TestContent.Loaded.Registry);
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                foreach (var (line, number) in Lines(path))
+                {
+                    foreach (Match match in IdPattern.Matches(line))
+                    {
+                        var id = match.Value;
+                        if (id.StartsWith("flag.", StringComparison.Ordinal))
+                        {
+                            if (!party.Flags.IsDeclared(id))
+                            {
+                                problems.Add($"{Path.GetFileName(path)}:{number}: no flag {id}");
+                            }
+
+                            continue;
+                        }
+
+                        try
+                        {
+                            party.Standing.KindOf(id);
+                        }
+                        catch (ArgumentException)
+                        {
+                            problems.Add($"{Path.GetFileName(path)}:{number}: no faction, person, companion or axis {id}");
+                        }
+                    }
+
+                    foreach (Match match in MarkCommand.Matches(line))
+                    {
+                        try
+                        {
+                            party.Standing.MarkAmount(match.Groups[1].Value);
+                        }
+                        catch (ArgumentException)
+                        {
+                            problems.Add($"{Path.GetFileName(path)}:{number}: no Mark amount {match.Groups[1].Value}");
+                        }
+                    }
+
+                    foreach (Match match in ApprovalWord.Matches(line))
+                    {
+                        if (!party.Standing.Settings.Words.Any(w => w.Approval == match.Groups[1].Value))
+                        {
+                            problems.Add($"{Path.GetFileName(path)}:{number}: no approval word {match.Groups[1].Value}");
+                        }
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        [Test]
+        public void EveryCheckTag_IsWellFormed_WithItsOwnLineId()
+        {
+            var problems = new List<string>();
+            var lineIds = new HashSet<string>();
+            var checks = 0;
+            foreach (var path in Scripts)
+            {
+                foreach (var (line, number) in Lines(path))
+                {
+                    var tags = Tags.Matches(line).Cast<Match>().Select(m => m.Groups[1].Value).ToList();
+                    var lineId = tags.FirstOrDefault(t => t.StartsWith("line:", StringComparison.Ordinal));
+                    if (lineId != null && !lineIds.Add(lineId))
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{number}: #{lineId} is used twice");
+                    }
+
+                    try
+                    {
+                        if (DialogueCheck.FromTags(tags, lineId) != null)
+                        {
+                            checks++;
+                        }
+                    }
+                    catch (FormatException e)
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{number}: {e.Message}");
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+            Assert.Greater(checks, 0, "the test conversation has checks");
+        }
+
+        private static IEnumerable<(string line, int number)> Lines(string path)
+        {
+            var lines = File.ReadAllLines(path);
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var text = lines[i];
+                var comment = text.IndexOf("//", StringComparison.Ordinal);
+                yield return (comment >= 0 ? text.Substring(0, comment) : text, i + 1);
+            }
+        }
+    }
+}

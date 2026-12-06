@@ -7,12 +7,14 @@ using Crpg.UI.Party;
 using Crpg.Unity.World;
 using Crpg.Unity.Combat;
 using Crpg.Unity.Movement;
+using Crpg.Unity.Dialogue;
 using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
+using Yarn.Unity;
 
 namespace Crpg.Editor
 {
@@ -26,6 +28,7 @@ namespace Crpg.Editor
         public const string ScenePath = "Assets/_Project/Scenes/Test_Movement.unity";
         private const string AssetFolder = "Assets/_Project/Scenes/Test_Movement";
         private const string NavMeshPath = AssetFolder + "/NavMesh-Environment.asset";
+        private const string YarnProjectPath = "Assets/_Project/Dialogue/Crpg.yarnproject";
 
         [MenuItem("CRPG/Build Test Movement Scene")]
         public static void Build()
@@ -43,6 +46,7 @@ namespace Crpg.Editor
             var partyController = BuildParty(viewCamera, rig, marker, views);
             BuildEnemies(views);
             BuildCombat(viewCamera, rig, partyController, views);
+            BuildDialogue();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -62,6 +66,64 @@ namespace Crpg.Editor
                 Debug.LogException(e);
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// 4-5: adds the dialogue runner and the test gate sergeant to the existing scene (if they aren't there yet),
+        /// without rebuilding the rest. Batch mode: -executeMethod Crpg.Editor.TestMovementSceneBuilder.AddDialogueFromCommandLine
+        /// </summary>
+        [MenuItem("CRPG/Add Dialogue To Test Movement Scene")]
+        public static void AddDialogue()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            if (UnityEngine.Object.FindAnyObjectByType<DialogueController>() == null)
+            {
+                BuildDialogue();
+                EditorSceneManager.SaveScene(scene);
+                Debug.Log($"Added dialogue to {ScenePath}");
+            }
+        }
+
+        public static void AddDialogueFromCommandLine()
+        {
+            try
+            {
+                AddDialogue();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        /// <summary>The Yarn dialogue runner (its variables kept in the party's save state) and a test NPC to talk to.</summary>
+        private static void BuildDialogue()
+        {
+            var project = AssetDatabase.LoadAssetAtPath<YarnProject>(YarnProjectPath);
+            if (project == null)
+            {
+                throw new InvalidOperationException($"No compiled Yarn project at {YarnProjectPath}.");
+            }
+
+            var root = new GameObject("Dialogue");
+            var runner = root.AddComponent<DialogueRunner>();
+            var storage = root.AddComponent<PartyVariableStorage>();
+            root.AddComponent<DialogueController>();
+            var data = new SerializedObject(runner);
+            data.FindProperty("yarnProject").objectReferenceValue = project;
+            data.FindProperty("variableStorage").objectReferenceValue = storage;
+            data.ApplyModifiedPropertiesWithoutUndo();
+
+            // A clearly-test NPC by the south room's east side, where the party can reach them from the start.
+            var npcs = new GameObject("NPCs");
+            var sergeant = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            Place(sergeant, npcs, "Sergeant Marsh (test)", new Vector3(3.5f, 0.75f, -14f), new Vector3(0.8f, 0.75f, 0.8f), Mat("Gate Sergeant", new Color(0.36f, 0.42f, 0.5f)));
+            Interactable(sergeant, InteractableKind.Talk, "Sergeant Marsh", new string[0], "GateSergeant");
+            var obstacle = sergeant.AddComponent<NavMeshObstacle>();
+            obstacle.shape = NavMeshObstacleShape.Capsule;
+            obstacle.carving = true;
         }
 
         private static void SetUpLighting()
@@ -138,12 +200,13 @@ namespace Crpg.Editor
             "item.bedroll", "item.silver-chunk",
         };
 
-        private static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock)
+        private static void Interactable(GameObject go, InteractableKind kind, string displayName, string[] stock, string yarnNode = "")
         {
             var interactable = go.AddComponent<Interactable>();
             var data = new SerializedObject(interactable);
             data.FindProperty("kind").enumValueIndex = (int)kind;
             data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("yarnNode").stringValue = yarnNode;
             var array = data.FindProperty("stockItemIds");
             array.arraySize = stock.Length;
             for (var i = 0; i < stock.Length; i++)

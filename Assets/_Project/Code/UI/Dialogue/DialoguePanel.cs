@@ -1,0 +1,404 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using Crpg.Data;
+using Crpg.Game.Dialogue;
+using Crpg.Game.Party;
+using Crpg.UI.Common;
+using Crpg.Unity.Characters;
+using Crpg.Unity.Content;
+using Crpg.Unity.Dialogue;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using Yarn.Unity;
+
+namespace Crpg.UI.Dialogue
+{
+    /// <summary>One option as the panel shows it.</summary>
+    public sealed class ShownOption
+    {
+        public DialogueOption Option { get; set; }
+
+        /// <summary>The option's skill check, or null.</summary>
+        public DialogueCheck Check { get; set; }
+
+        public CheckStatus Status { get; set; }
+
+        /// <summary>What the button says: "[Diplomacy DC 15] Talk him round." plus a result for used checks.</summary>
+        public string Text { get; set; }
+
+        public bool Enabled { get; set; }
+    }
+
+    /// <summary>
+    /// The bottom-of-screen dialogue panel and Yarn's presenter: speaker name and portrait, the line (click or Space
+    /// to go on), numbered options (keys 1-9) with check labels, used checks greyed with their result, [The Mark]
+    /// whispers, and a short note of each check roll. Checks are rolled here, by the rules engine through
+    /// <see cref="DialogueApi"/>, between the player's pick and Yarn running the option.
+    /// </summary>
+    public sealed class DialoguePanel : DialoguePresenterBase
+    {
+        public const string MarkTag = "mark";
+        public const string MarkSpeaker = "[The Mark]";
+
+        private VisualElement _panel;
+        private VisualElement _portrait;
+        private Label _portraitLetter;
+        private Label _speaker;
+        private Label _text;
+        private Label _roll;
+        private Label _hint;
+        private VisualElement _options;
+        private DialogueController _controller;
+        private List<ShownOption> _shown = new List<ShownOption>();
+        private ShownOption _picked;
+        private PartyMember _pickedRoller;
+        private List<PartyMember> _rollers;
+        private bool _clearRollAfterLine;
+
+        public bool IsOpen => _panel != null && _panel.style.display == DisplayStyle.Flex;
+
+        /// <summary>True while a line is on screen waiting for click/Space.</summary>
+        public bool IsWaitingOnLine { get; private set; }
+
+        /// <summary>True while options are on screen waiting for a pick.</summary>
+        public bool IsWaitingOnOptions => _shown.Count > 0 && _rollers == null;
+
+        /// <summary>True while asking which party member rolls a check.</summary>
+        public bool IsChoosingRoller => _rollers != null;
+
+        public string Speaker => _speaker?.text;
+
+        public string Text => _text?.text;
+
+        public string RollNote => _roll?.text;
+
+        public bool IsMarkLine { get; private set; }
+
+        /// <summary>Counts lines shown, so a test can tell a new line from the one it just continued.</summary>
+        public int LineCount { get; private set; }
+
+        /// <summary>Counts option sets shown, likewise.</summary>
+        public int OptionsCount { get; private set; }
+
+        public IReadOnlyList<ShownOption> Options => _shown;
+
+        public IReadOnlyList<PartyMember> Rollers => _rollers ?? new List<PartyMember>();
+
+        private DialogueApi Api => _controller?.Api;
+
+        /// <summary>Builds the panel inside the party screens' root.</summary>
+        public void Attach(VisualElement root)
+        {
+            _panel = UiKit.Box("dialogue-panel");
+            _panel.style.display = DisplayStyle.None;
+            _portrait = UiKit.Box("dialogue-portrait");
+            _portraitLetter = UiKit.Label("", "dialogue-portrait-letter");
+            _portrait.Add(_portraitLetter);
+            _panel.Add(_portrait);
+
+            var body = UiKit.Box("dialogue-body");
+            _speaker = UiKit.Label("", "dialogue-speaker");
+            _roll = UiKit.Label("", "dialogue-roll");
+            _text = UiKit.Label("", "dialogue-text");
+            _options = UiKit.Box("dialogue-options");
+            _hint = UiKit.Label("Click or press Space to continue", "dialogue-hint");
+            body.Add(_speaker);
+            body.Add(_roll);
+            body.Add(_text);
+            body.Add(_options);
+            body.Add(_hint);
+            _panel.Add(body);
+            _panel.RegisterCallback<ClickEvent>(_ => { if (IsWaitingOnLine) Continue(); });
+            root.Add(_panel);
+        }
+
+        private void Start()
+        {
+            _controller = FindAnyObjectByType<DialogueController>();
+            if (_controller != null)
+            {
+                _controller.Runner.AddPresenter(this);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_controller != null && _controller.Runner != null)
+            {
+                _controller.Runner.RemovePresenter(this);
+            }
+        }
+
+        // ---- Player input (tests call these too) ----
+
+        public void Continue()
+        {
+            if (IsWaitingOnLine)
+            {
+                _controller.Runner.RequestNextContent();
+            }
+        }
+
+        /// <summary>Picks the option with this number on screen (1-based, as the keys).</summary>
+        public void Choose(int number)
+        {
+            var index = number - 1;
+            if (_rollers == null && index >= 0 && index < _shown.Count && _shown[index].Enabled)
+            {
+                _picked = _shown[index];
+            }
+        }
+
+        public void ChooseRoller(PartyMember member)
+        {
+            if (_rollers != null && _rollers.Contains(member))
+            {
+                _pickedRoller = member;
+            }
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null || !IsOpen)
+            {
+                return;
+            }
+
+            if (IsWaitingOnLine && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
+            {
+                Continue();
+                return;
+            }
+
+            for (var n = 1; n <= 9; n++)
+            {
+                if (keyboard[Key.Digit1 + (n - 1)].wasPressedThisFrame || keyboard[Key.Numpad1 + (n - 1)].wasPressedThisFrame)
+                {
+                    if (_rollers != null)
+                    {
+                        if (n <= _rollers.Count)
+                        {
+                            ChooseRoller(_rollers[n - 1]);
+                        }
+                    }
+                    else
+                    {
+                        Choose(n);
+                    }
+                }
+            }
+        }
+
+        // ---- Yarn presenter ----
+
+        public override YarnTask OnDialogueStartedAsync(CancellationToken token)
+        {
+            SetRoll(string.Empty);
+            _text.text = string.Empty;
+            _options.Clear();
+            _panel.style.display = DisplayStyle.Flex;
+            return YarnTask.CompletedTask;
+        }
+
+        public override YarnTask OnDialogueCompleteAsync(CancellationToken token)
+        {
+            _panel.style.display = DisplayStyle.None;
+            _shown = new List<ShownOption>();
+            _rollers = null;
+            IsWaitingOnLine = false;
+            return YarnTask.CompletedTask;
+        }
+
+        public override async YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
+        {
+            IsMarkLine = line.Metadata != null && line.Metadata.Contains(MarkTag);
+            var speaker = IsMarkLine ? MarkSpeaker : line.CharacterName ?? string.Empty;
+            ShowSpeaker(speaker);
+            _text.text = line.TextWithoutCharacterName.Text;
+            _text.EnableInClassList("dialogue-text--mark", IsMarkLine);
+            _options.Clear();
+            _hint.style.display = DisplayStyle.Flex;
+
+            LineCount++;
+            IsWaitingOnLine = true;
+            await YarnTask.WaitUntilCanceled(token.NextContentToken).SuppressCancellationThrow();
+            IsWaitingOnLine = false;
+
+            // A roll's note stays up for the line that answers it, then goes.
+            if (_clearRollAfterLine)
+            {
+                SetRoll(string.Empty);
+                _clearRollAfterLine = false;
+            }
+        }
+
+        public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken token)
+        {
+            _hint.style.display = DisplayStyle.None;
+            _shown = dialogueOptions.Where(o => o.IsAvailable).Select(Describe).Where(o => o != null).ToList();
+            _picked = null;
+            OptionsCount++;
+            ShowOptions();
+
+            await YarnTask.WaitUntil(() => _picked != null, token.NextContentToken).SuppressCancellationThrow();
+            var picked = _picked;
+            if (picked == null)
+            {
+                _shown = new List<ShownOption>();
+                return null;
+            }
+
+            if (picked.Check != null)
+            {
+                var roller = await PickRoller(picked.Check, token);
+                var attempt = Api.Roll(picked.Check, roller);
+                var who = Api.Party.Members.First(m => m.Build.Id == attempt.RolledBy);
+                SetRoll($"{who.Name}: {DialogueApi.Describe(picked.Check, attempt)}");
+                _roll.EnableInClassList("dialogue-roll--success", attempt.Succeeded);
+                _roll.EnableInClassList("dialogue-roll--failure", !attempt.Succeeded);
+                _clearRollAfterLine = true;
+            }
+
+            _shown = new List<ShownOption>();
+            _options.Clear();
+            return picked.Option;
+        }
+
+        // ---- Building the view ----
+
+        /// <summary>The option as shown, or null to hide it (a check nobody here can roll, e.g. a companion who's away).</summary>
+        private ShownOption Describe(DialogueOption option)
+        {
+            var text = option.Line.TextWithoutCharacterName.Text;
+            DialogueCheck check;
+            try
+            {
+                check = DialogueCheck.FromTags(option.Line.Metadata, option.TextID);
+            }
+            catch (FormatException e)
+            {
+                Debug.LogError($"Dialogue option \"{text}\": {e.Message}");
+                check = null;
+            }
+
+            if (check == null)
+            {
+                return new ShownOption { Option = option, Text = text, Enabled = true };
+            }
+
+            var status = Api.StatusOf(check);
+            var attempt = Api.AttemptOf(check);
+            if (status == CheckStatus.Used && attempt == null)
+            {
+                return null;
+            }
+
+            var shown = new ShownOption { Option = option, Check = check, Status = status, Enabled = status != CheckStatus.Used };
+            shown.Text = $"{check.Label} {text}";
+            if (status == CheckStatus.Used)
+            {
+                shown.Text += attempt.Succeeded ? "  (succeeded)" : $"  (failed: {attempt.Total} vs DC {attempt.Dc})";
+            }
+            else if (status == CheckStatus.Reopened)
+            {
+                shown.Text += "  (you've improved: try again)";
+            }
+
+            return shown;
+        }
+
+        private void ShowOptions()
+        {
+            _options.Clear();
+            for (var i = 0; i < _shown.Count; i++)
+            {
+                var number = i + 1;
+                var shown = _shown[i];
+                var button = UiKit.Button($"{number}. {shown.Text}", () => Choose(number), "dialogue-option");
+                button.SetEnabled(shown.Enabled);
+                button.EnableInClassList("dialogue-option--check", shown.Check != null);
+                button.EnableInClassList("dialogue-option--used", shown.Status == CheckStatus.Used && shown.Check != null);
+                _options.Add(button);
+            }
+        }
+
+        private async YarnTask<PartyMember> PickRoller(DialogueCheck check, LineCancellationToken token)
+        {
+            var candidates = Api.Rollers(check).ToList();
+            if (check.Roller != CheckRoller.Choose || candidates.Count < 2)
+            {
+                return candidates.OrderByDescending(m => Api.ModifierOf(m, check.Skill)).First();
+            }
+
+            _rollers = candidates;
+            _pickedRoller = null;
+            _options.Clear();
+            _options.Add(UiKit.Label($"Who tries? {check.Label}", "dialogue-who"));
+            for (var i = 0; i < candidates.Count; i++)
+            {
+                var member = candidates[i];
+                _options.Add(UiKit.Button($"{i + 1}. {member.Name} ({UiKit.Signed(Api.ModifierOf(member, check.Skill))})", () => ChooseRoller(member), "dialogue-option"));
+            }
+
+            await YarnTask.WaitUntil(() => _pickedRoller != null, token.NextContentToken).SuppressCancellationThrow();
+            _rollers = null;
+            return _pickedRoller ?? candidates[0];
+        }
+
+        private void SetRoll(string text)
+        {
+            _roll.text = text;
+            _roll.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        private void ShowSpeaker(string speaker)
+        {
+            _speaker.text = speaker;
+            _speaker.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+            _speaker.EnableInClassList("dialogue-speaker--mark", speaker == MarkSpeaker);
+            _portrait.EnableInClassList("dialogue-portrait--mark", speaker == MarkSpeaker);
+            _portrait.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+            var member = PartyMemberNamed(speaker);
+            if (member != null)
+            {
+                _portrait.style.backgroundImage = new StyleBackground(PortraitLibrary.Get(member.Build.Portrait));
+                _portraitLetter.text = string.Empty;
+            }
+            else
+            {
+                _portrait.style.backgroundImage = StyleKeyword.None;
+                _portraitLetter.text = speaker == MarkSpeaker || string.IsNullOrEmpty(speaker) ? string.Empty : speaker.Substring(0, 1).ToUpperInvariant();
+            }
+        }
+
+        /// <summary>The party member a line's speaker name means: a companion's short name ("Tobs") or a member's name.</summary>
+        private PartyMember PartyMemberNamed(string speaker)
+        {
+            if (Api == null || string.IsNullOrEmpty(speaker))
+            {
+                return null;
+            }
+
+            foreach (var member in Api.Party.Members)
+            {
+                if (string.Equals(member.Name, speaker, StringComparison.OrdinalIgnoreCase))
+                {
+                    return member;
+                }
+
+                var companionId = member.Build.CompanionId;
+                if (!string.IsNullOrEmpty(companionId) && ContentSource.Registry.TryGet<CompanionData>(companionId, out var companion)
+                    && string.Equals(companion.ShortName, speaker, StringComparison.OrdinalIgnoreCase))
+                {
+                    return member;
+                }
+            }
+
+            return null;
+        }
+    }
+}

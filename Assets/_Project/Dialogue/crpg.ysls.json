@@ -1,0 +1,245 @@
+{
+  "commands": [
+    {
+      "yarnName": "standing",
+      "definitionName": "standing",
+      "language": "csharp",
+      "documentation": "Change a faction, person or companion's standing (shows a note) or a morality axis (hidden).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "faction.*, individual.*, companion.* or standing.*"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "documentation": "Positive or negative."
+        }
+      ]
+    },
+    {
+      "yarnName": "meet",
+      "definitionName": "meet",
+      "language": "csharp",
+      "documentation": "The player has met this faction or person: they show on the Standing tab.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "faction.* or individual.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "mark",
+      "definitionName": "mark",
+      "language": "csharp",
+      "documentation": "Change the hidden Mark score by a named amount.",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "string",
+          "documentation": "favor, gift or rite"
+        }
+      ]
+    },
+    {
+      "yarnName": "set_flag",
+      "definitionName": "set_flag",
+      "language": "csharp",
+      "documentation": "Set a story flag.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "flag.*"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "documentation": "true/false for a bool flag, a whole number for an int flag"
+        }
+      ]
+    },
+    {
+      "yarnName": "inc_flag",
+      "definitionName": "inc_flag",
+      "language": "csharp",
+      "documentation": "Add 1 to an int story flag.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "flag.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "autosave",
+      "definitionName": "autosave",
+      "language": "csharp",
+      "documentation": "Autosave now (before a big choice).",
+      "parameters": []
+    }
+  ],
+  "functions": [
+    {
+      "yarnName": "standing",
+      "definitionName": "standing",
+      "language": "csharp",
+      "documentation": "A standing value, -100 to 100 (the Mark 0 to 100).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "standing_word",
+      "definitionName": "standing_word",
+      "language": "csharp",
+      "documentation": "The word for a faction, person or companion's standing (Friendly, Loyal...).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "morality_label",
+      "definitionName": "morality_label",
+      "language": "csharp",
+      "documentation": "The player's morality label (Lawful Good, True Neutral...).",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "mark_stage",
+      "definitionName": "mark_stage",
+      "language": "csharp",
+      "documentation": "The Mark's stage: 0 faint, 1 spreading, 2 marked, 3 claimed.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "flag",
+      "definitionName": "flag",
+      "language": "csharp",
+      "documentation": "A bool story flag.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "flag.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "flag_int",
+      "definitionName": "flag_int",
+      "language": "csharp",
+      "documentation": "An int story flag.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "flag.*"
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "in_party",
+      "definitionName": "in_party",
+      "language": "csharp",
+      "documentation": "Is this companion in the party now?",
+      "parameters": [
+        {
+          "name": "companionId",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "approval_word",
+      "definitionName": "approval_word",
+      "language": "csharp",
+      "documentation": "The companion's approval word (Neutral, Friendly, Loyal...).",
+      "parameters": [
+        {
+          "name": "companionId",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "approval_at_least",
+      "definitionName": "approval_at_least",
+      "language": "csharp",
+      "documentation": "Is the companion's approval this word or better?",
+      "parameters": [
+        {
+          "name": "companionId",
+          "type": "string",
+          "documentation": "companion.*"
+        },
+        {
+          "name": "word",
+          "type": "string",
+          "documentation": "Hostile, Disillusioned, Uneasy, Neutral, Friendly, Loyal or Devoted"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "check_result",
+      "definitionName": "check_result",
+      "language": "csharp",
+      "documentation": "The last check's result: crit_success, success, failure or crit_failure.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "check_passed",
+      "definitionName": "check_passed",
+      "language": "csharp",
+      "documentation": "Did the last check succeed (success or critical success)?",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    }
+  ]
+}

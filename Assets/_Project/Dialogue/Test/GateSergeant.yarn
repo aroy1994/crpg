@@ -1,0 +1,81 @@
+title: GateSergeant
+---
+// TEST CONVERSATION (task 4-5). It exercises every dialogue feature; it is not the real Silverdell slice (M5).
+<<declare $asked_about_gate = false>>
+<<declare $mark_offered = false>>
+<<inc_flag flag.test-gate-visits>>
+<<if flag("flag.test-gate-opened")>>
+    Sergeant Marsh: Back again? The gate's open for you. Visit number {flag_int("flag.test-gate-visits")}, by my count.
+<<else>>
+    Sergeant Marsh: Hold there. Nobody passes the Silverdell gate after dusk without a word with me.
+<<endif>>
+<<jump GateSergeant_Menu>>
+===
+title: GateSergeant_Menu
+---
+-> Why is the gate shut? <<if not $asked_about_gate>>
+    <<set $asked_about_gate to true>>
+    Sergeant Marsh: Hollow Banner cutthroats on the north road. The Grey Company pays well for word of their camps.
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Pays well and doesn't ask who's talking. My favourite sort of employer.
+    <<endif>>
+-> We saw cutthroats in the north room, past the doorway. <<if $asked_about_gate and not flag("flag.test-gate-opened")>>
+    <<meet individual.elinor-thorne>>
+    Sergeant Marsh: Four of them? I'll send word to the Company, and to Lady Thorne's riders when they pass.
+    <<standing faction.grey-company 10>>
+    <<standing individual.elinor-thorne 5>>
+    <<if in_party("companion.wren-ashby")>>
+        <<standing companion.wren-ashby 3>>
+        Wren: Good. Better the watch knows than finds out the hard way.
+        <<if approval_at_least("companion.wren-ashby", "Friendly")>>
+            Wren: You did right by these people. I won't forget it.
+        <<endif>>
+    <<endif>>
+    Sergeant Marsh: The Company will remember you as {standing_word("faction.grey-company")}. Go on through.
+    <<set_flag flag.test-gate-opened true>>
+-> Waive the toll for us. #check:diplomacy:18 #line:test_gate_toll
+    <<if check_result() == "crit_success">>
+        Sergeant Marsh: Ha! You'd talk a wolf out of its supper. Through you go, and no toll.
+        <<set_flag flag.test-gate-opened true>>
+    <<elseif check_passed()>>
+        Sergeant Marsh: Fine. Just this once. Don't tell the others.
+        <<set_flag flag.test-gate-opened true>>
+    <<else>>
+        Sergeant Marsh: Nice try. The toll stands.
+        <<jump GateSergeant_Mark>>
+    <<endif>>
+-> Quote the vale's toll laws back at him. #check:society:20 #retry_on_improve #line:test_gate_laws
+    <<if check_passed()>>
+        Sergeant Marsh: ...You've read the charter. Most haven't. Fine, the toll's waived.
+        <<set_flag flag.test-gate-opened true>>
+    <<else>>
+        Sergeant Marsh: That's not how the charter reads, friend. Learn it better and try me again.
+    <<endif>>
+-> Let one of us spin him a story. #check:deception:16 #check_by:choose #line:test_gate_story
+    <<if check_passed()>>
+        Sergeant Marsh: A royal courier? Why didn't you say so. Go on.
+        <<set_flag flag.test-gate-opened true>>
+    <<else>>
+        Sergeant Marsh: And I'm the Duke of the Thornvale. Pull the other one.
+    <<endif>>
+-> Leave.
+    Sergeant Marsh: Mind the road.
+    <<stop>>
+<<jump GateSergeant_Menu>>
+===
+title: GateSergeant_Mark
+---
+<<if $mark_offered>>
+    <<jump GateSergeant_Menu>>
+<<endif>>
+<<set $mark_offered to true>>
+<<autosave>>
+He wants to say yes. Let me give him a reason. It costs you so little. #mark
+-> \[Accept the Mark's gift\] #line:test_gate_mark_accept
+    <<mark gift>>
+    A cold weight settles behind your eyes. The sergeant blinks, frowns, and steps aside without a word.
+    <<set_flag flag.test-gate-opened true>>
+-> Ignore the whisper. #line:test_gate_mark_refuse
+    The whisper fades, unhappy.
+<<jump GateSergeant_Menu>>
+===

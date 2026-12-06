@@ -1,0 +1,9 @@
+{
+  "projectFileVersion": 3,
+  "sourceFiles": [ "**/*.yarn" ],
+  "excludeFiles": [ "~*/**/*.yarn" ],
+  "localisation": {},
+  "baseLanguage": "en",
+  "definitions": "crpg.ysls.json",
+  "compilerOptions": {}
+}

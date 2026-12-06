@@ -75,6 +75,9 @@ namespace Crpg.UI.Party
 
         public SidePanelView Side => _side;
 
+        /// <summary>The dialogue panel (Yarn's presenter).</summary>
+        public Crpg.UI.Dialogue.DialoguePanel Dialogue { get; private set; }
+
         /// <summary>The level-up screen while it's open (tests drive it).</summary>
         public LevelUpView LevelUp { get; private set; }
 
@@ -98,11 +101,19 @@ namespace Crpg.UI.Party
             _modal = UiKit.Box("modal");
             _modal.style.display = DisplayStyle.None;
             _root.Add(_modal);
+            Dialogue = GetComponent<Crpg.UI.Dialogue.DialoguePanel>();
+            if (Dialogue == null)
+            {
+                Dialogue = gameObject.AddComponent<Crpg.UI.Dialogue.DialoguePanel>();
+            }
+
+            Dialogue.Attach(_root);
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_root, () => InCombat);
-            UiPointer.IsMenuOpen = () => _gameMenu != null && _gameMenu.IsOpen;
+            // The Esc menu and conversations both stop the game taking clicks and keys.
+            UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
             var loadMessage = Crpg.Unity.Session.SaveService.Instance.TakeLoadMessage();
             if (loadMessage != null)
             {
@@ -206,6 +217,12 @@ namespace Crpg.UI.Party
             {
                 _refreshStanding = false;
                 _sheet.Refresh();
+            }
+
+            // A conversation owns the keyboard and mouse until it ends (its panel handles Space, 1-9 and clicks).
+            if (Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
+            {
+                return;
             }
 
             var keyboard = Keyboard.current;
@@ -536,6 +553,11 @@ namespace Crpg.UI.Party
             if (interactable.Kind == InteractableKind.Stash)
             {
                 OpenStash();
+            }
+            else if (interactable.Kind == InteractableKind.Talk)
+            {
+                CloseAll();
+                FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(interactable.YarnNode, interactable.DisplayName);
             }
             else
             {
