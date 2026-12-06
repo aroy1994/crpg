@@ -71,6 +71,12 @@ namespace Crpg.Game.Combat.Ai
             var target = PickTarget(encounter, self);
             if (target == null)
             {
+                // Foes it can't find: look for them.
+                if (SeekAction.InRange(encounter, self).Any(f => f.CanFight))
+                {
+                    return AiDecision.Use(CombatActions.Seek, ActionTarget.None, "searches for someone it lost track of");
+                }
+
                 return AiDecision.EndTurn("nobody left standing to fight");
             }
 
@@ -99,7 +105,7 @@ namespace Crpg.Game.Combat.Ai
         private static Combatant PickTarget(Encounter encounter, Combatant self)
         {
             return encounter.FoesOf(self)
-                .Where(f => f.CanFight)
+                .Where(f => f.CanFight && encounter.Detection.Of(self, f) != Awareness.Undetected)
                 .Where(f => !float.IsInfinity(encounter.Terrain.PathLengthFeet(self.Position, f.Position)) || encounter.Terrain.HasLineOfSight(self.Position, f.Position))
                 .OrderBy(f => TargetScore(encounter, self, f))
                 .ThenBy(f => f.Order)

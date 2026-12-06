@@ -163,6 +163,9 @@ namespace Crpg.Game.Combat
         /// </summary>
         public Func<Combatant, Combatant, int> SightFlatCheckDc { get; set; }
 
+        /// <summary>Who is hidden from or undetected by whom (Hide, Sneak, Seek, Avoid Notice).</summary>
+        public Detection Detection { get; } = new Detection();
+
         private static string InitiativeName(Combatant c)
         {
             return c.InitiativeStatistic == null ? "Perception" : Rules.Statistics.StandardStatistics.Get(c.InitiativeStatistic).DisplayName;
@@ -198,7 +201,21 @@ namespace Crpg.Game.Combat
             }
 
             var pending = actor.PendingStride;
+
+            // Anything but Hide, Sneak or Step gives a hidden creature away: just before it acts, or after a Strike lands.
+            var reveals = !Actions.Stealth.KeepsHidden(action);
+            if (reveals && !Actions.Stealth.RevealsAfter(action))
+            {
+                Detection.Reveal(actor);
+            }
+
             var outcome = FailedFlatCheck(action, actor, target) ?? action.Execute(this, actor, target);
+            if (reveals)
+            {
+                Detection.Reveal(actor);
+            }
+
+            Actions.Stealth.Recheck(this);
             if (actor.PendingStride == pending)
             {
                 // A free Stride has to come right after the action that granted it.
@@ -245,7 +262,15 @@ namespace Crpg.Game.Combat
 
             var foe = target.Creature;
             var sightDc = foe != null && foe != actor && SightFlatCheckDc != null ? SightFlatCheckDc(actor, foe) : 0;
-            var targetingDc = Math.Max(conditions.TargetingFlatCheckDc, sightDc);
+            var wrongSpot = false;
+            var detectionDc = foe != null && foe != actor ? Detection.TargetingDc(actor, foe, out wrongSpot) : 0;
+            if (wrongSpot)
+            {
+                // Guessing where an undetected creature is: the guess was wrong (the check is secret, so nothing more is said).
+                return Fumbled(action, actor, $"{actor.Name}'s {action.Name} finds nothing there.", null);
+            }
+
+            var targetingDc = Math.Max(conditions.TargetingFlatCheckDc, Math.Max(sightDc, detectionDc));
             if (foe != null && foe != actor && targetingDc > 0)
             {
                 var flat = Rules.Checks.Check.Flat(Roller, targetingDc, actor.Creature, "the flat check to target");
@@ -265,7 +290,15 @@ namespace Crpg.Game.Combat
                 actor.Creature.Turn.RecordAttack();
             }
 
-            Log.Add(summary, $"Flat check: d20 ({flat.NaturalRoll}) vs DC {flat.Dc}: {CombatLog.DescribeDegree(flat.Degree)}");
+            if (flat != null)
+            {
+                Log.Add(summary, $"Flat check: d20 ({flat.NaturalRoll}) vs DC {flat.Dc}: {CombatLog.DescribeDegree(flat.Degree)}");
+            }
+            else
+            {
+                Log.Add(summary);
+            }
+
             Log.Float(actor, "Fumbled", FloatingTextKind.Miss);
             return new ActionOutcome(summary);
         }

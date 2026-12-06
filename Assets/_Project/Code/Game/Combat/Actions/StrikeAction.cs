@@ -88,6 +88,9 @@ namespace Crpg.Game.Combat.Actions
     public class StrikeAction : ICombatAction
     {
         public const string FlankedSource = "off-guard (flanked)";
+
+        /// <summary>The target can't see the attacker (it's hidden or undetected).</summary>
+        public const string UnseenSource = "off-guard (unseen attacker)";
         public const string VolleyTraitPrefix = "trait.volley-";
         public const string PointBlankStanceFeatId = "feat.point-blank-stance";
         public const string UnbalancingBlowFeatId = "feat.unbalancing-blow";
@@ -232,6 +235,12 @@ namespace Crpg.Game.Combat.Actions
             acModifiers.AddRange(extraArmorClass ?? Enumerable.Empty<Modifier>());
             acModifiers.AddRange(ExtraArmorClassModifiers(actor, target));
             acModifiers.AddRange(CombatEffects.ArmorClassModifiers(target, actor, !Weapon.IsRanged));
+            if (encounter.Detection.IsUnseenBy(actor, target))
+            {
+                // A creature you're hidden from or undetected by is off-guard to you.
+                acModifiers.Add(new Modifier(UnseenSource, -2, ModifierType.Circumstance));
+            }
+
             var offGuard = acModifiers.Any(m => m.Source.StartsWith("off-guard"));
             return new StrikePreview(actor.Creature.AttackRoll(Weapon.Profile, attackModifiers), target.Creature.ArmorClass(acModifiers), flanked, cover, increment, offGuard);
         }

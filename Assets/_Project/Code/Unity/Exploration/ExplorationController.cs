@@ -24,7 +24,7 @@ namespace Crpg.Unity.Exploration
     {
         public const string SettingsId = "settings.exploration";
 
-        /// <summary>Enemies this close (feet) are about: no resting.</summary>
+        /// <summary>How far (feet) an enemy can be and still be aware of a resting party; within it, Perception against Stealth decides (B-3).</summary>
         public const float HostileAwareFeet = 60f;
 
         /// <summary>How close (feet) someone must be to work a lock or a door.</summary>
@@ -126,9 +126,35 @@ namespace Crpg.Unity.Exploration
 
         public bool HostilesAware()
         {
-            var party = PartyViews.Select(v => v.transform.position).ToList();
+            // A sleeping party isn't sneaking: any enemy that can see toward the camp and would notice someone there.
+            var party = PartyViews.Where(v => v.Combatant != null).ToList();
             return combat.Views.Any(v => v.Side == CombatSide.Enemies && v.gameObject.activeInHierarchy && v.Combatant != null && !v.Combatant.Creature.IsDead
-                && party.Any(p => Vector3.Distance(p, v.transform.position) * FeetPerUnit <= HostileAwareFeet));
+                && party.Any(p => Vector3.Distance(p.transform.position, v.transform.position) * FeetPerUnit <= HostileAwareFeet
+                    && combat.Terrain.HasLineOfSight(combat.Terrain.ToFeet(v.transform.position), combat.Terrain.ToFeet(p.transform.position))
+                    && Notices(v, p, avoidingNotice: false)));
+        }
+
+        private readonly Noticing _noticing = new Noticing();
+
+        /// <summary>Perception against Stealth for one enemy and one party figure (see <see cref="Noticing"/>).</summary>
+        private bool Notices(CombatantView enemy, CombatantView member, bool avoidingNotice)
+        {
+            var hidden = Lighting.Perceive(VisionOf(enemy), LightAt(member.transform.position)) == Visibility.Hidden;
+            return _noticing.Notices(enemy.Combatant, member.Combatant, avoidingNotice, hidden, Roller);
+        }
+
+        private bool Notices(Combatant enemy, Combatant member)
+        {
+            var enemyView = combat.Views.FirstOrDefault(v => v.Combatant == enemy);
+            var memberView = combat.Views.FirstOrDefault(v => v.Combatant == member);
+            if (enemyView == null || memberView == null)
+            {
+                return true;
+            }
+
+            var partyMember = MemberOf(memberView);
+            var activity = partyMember != null ? ExplorationActivities.Effective(partyMember) : ExplorationActivity.None;
+            return Notices(enemyView, memberView, activity == ExplorationActivity.AvoidNotice || activity == ExplorationActivity.FollowTheExpert);
         }
 
         // ---- Unity ----
@@ -139,6 +165,11 @@ namespace Crpg.Unity.Exploration
             if (combat == null)
             {
                 combat = FindAnyObjectByType<CombatController>();
+            }
+
+            if (combat != null)
+            {
+                combat.Notices = Notices;
             }
         }
 
@@ -543,7 +574,8 @@ namespace Crpg.Unity.Exploration
             }
 
             ExplorationActivities.PrepareInitiative(party, encounter.Combatants);
-            encounter.BeforeFirstTurn = e => ExplorationActivities.RaiseDefendingShields(party, e.Combatants).ToList();
+            encounter.BeforeFirstTurn = e => ExplorationActivities.RaiseDefendingShields(party, e.Combatants).Concat(ExplorationActivities.ApplyAvoidNotice(party, e)).ToList();
+            _noticing.Clear();
             encounter.SightFlatCheckDc = (actor, target) => combat.Stepper.OnMainThreadNow(() => SightDc(actor, target));
         }
 

@@ -40,6 +40,11 @@ namespace Crpg.Unity.Combat
         [SerializeField, Tooltip("How far enemies notice the party, in feet.")]
         private float sightRangeFeet = CombatTrigger.DefaultSightRangeFeet;
 
+        /// <summary>Whether an enemy notices a party member it can see toward (set by the exploration controller: Perception against Stealth).</summary>
+        public System.Func<Combatant, Combatant, bool> Notices { get; set; }
+
+        public float SightRangeFeet => sightRangeFeet;
+
         [SerializeField, Tooltip("Pause between enemy actions, in seconds, so the player can follow them.")]
         private float aiStepDelay = 0.6f;
 
@@ -878,7 +883,7 @@ namespace Crpg.Unity.Combat
         private void CheckForSighting()
         {
             var live = combatants.Where(v => v.gameObject.activeInHierarchy && v.Combatant != null).Select(v => v.Combatant).ToList();
-            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet);
+            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet, Notices);
             if (sighting.HasValue)
             {
                 var marker = _views.TryGetValue(sighting.Value.enemy, out var seen) ? seen.GetComponentInParent<EncounterMarker>() : null;

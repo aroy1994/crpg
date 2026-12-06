@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Game.Combat;
+using Crpg.Game.Combat.Actions;
 using Crpg.Game.Party;
 using Crpg.Rules.Modifiers;
 using Crpg.Rules.Statistics;
@@ -136,6 +137,41 @@ namespace Crpg.Game.Exploration
             }
 
             yield return new Modifier($"Follow the Expert ({expert.Name})", (int)rank, ModifierType.Circumstance);
+        }
+
+        /// <summary>
+        /// Avoid Notice at the start of a fight (Player Core): the Stealth initiative roll is compared with each enemy's
+        /// Perception DC, as for Sneak. Anyone who meets it and has cover or concealment from that enemy starts the fight
+        /// undetected by it. Followers of an expert count too (they rolled Stealth as well).
+        /// </summary>
+        public static IEnumerable<string> ApplyAvoidNotice(PartyState party, Encounter encounter)
+        {
+            var byCharacter = encounter.Combatants.ToDictionary(c => c.Creature);
+            foreach (var member in party.Members.Where(m => !m.Character.IsDead))
+            {
+                var activity = Effective(member);
+                if ((activity != ExplorationActivity.AvoidNotice && activity != ExplorationActivity.FollowTheExpert)
+                    || !byCharacter.TryGetValue(member.Character, out var sneak) || sneak.InitiativeRoll == null || sneak.InitiativeStatistic != StealthId)
+                {
+                    continue;
+                }
+
+                var unnoticedBy = new List<string>();
+                foreach (var enemy in encounter.FoesOf(sneak).Where(e => e.CanFight))
+                {
+                    var dc = enemy.Creature.GetStatistic(StandardStatistics.Perception).Dc;
+                    if (sneak.Initiative >= dc && Stealth.CanHideFrom(encounter, enemy, sneak))
+                    {
+                        encounter.Detection.Set(enemy, sneak, Awareness.Undetected);
+                        unnoticedBy.Add(enemy.Name);
+                    }
+                }
+
+                if (unnoticedBy.Count > 0)
+                {
+                    yield return $"{member.Name} goes unnoticed by {string.Join(", ", unnoticedBy)}.";
+                }
+            }
         }
 
         /// <summary>Defend: raise the shields of those who were defending, before anyone's first turn.</summary>

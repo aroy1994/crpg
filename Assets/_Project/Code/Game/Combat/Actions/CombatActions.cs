@@ -28,6 +28,9 @@ namespace Crpg.Game.Combat.Actions
         public static readonly CrawlAction Crawl = new CrawlAction();
         public static readonly FollowShoveAction FollowShove = new FollowShoveAction();
         public static readonly SlipAwayAction SlipAway = new SlipAwayAction();
+        public static readonly HideAction Hide = new HideAction();
+        public static readonly SneakAction Sneak = new SneakAction();
+        public static readonly SeekAction Seek = new SeekAction();
 
         public static IReadOnlyList<StrikeAction> StrikesFor(Combatant combatant)
         {
@@ -87,6 +90,9 @@ namespace Crpg.Game.Combat.Actions
 
             actions.Add(Stride);
             actions.Add(Step);
+            actions.Add(Hide);
+            actions.Add(Sneak);
+            actions.Add(Seek);
             actions.AddRange(StrikesFor(combatant));
             actions.AddRange(FeatActionsFor(combatant));
 
