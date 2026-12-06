@@ -191,13 +191,20 @@ namespace Crpg.Game.Combat
                 return null;
             }
 
-            if (!actor.Creature.TryUse(ActionCost.OfActions(cost)))
+            if (!actor.Creature.TryUse(cost == 0 ? ActionCost.Free : ActionCost.OfActions(cost)))
             {
                 whyNot = $"{actor.Name} can't act.";
                 return null;
             }
 
+            var pending = actor.PendingStride;
             var outcome = FailedFlatCheck(action, actor, target) ?? action.Execute(this, actor, target);
+            if (actor.PendingStride == pending)
+            {
+                // A free Stride has to come right after the action that granted it.
+                actor.PendingStride = null;
+            }
+
             if (outcome.MovedTo.HasValue)
             {
                 // A grappler who moves away lets go.
@@ -229,7 +236,7 @@ namespace Crpg.Game.Combat
             var conditions = actor.Creature.Conditions;
             if (Actions.ActionTraits.IsManipulate(action) && conditions.ManipulateFlatCheckDc > 0)
             {
-                var flat = Rules.Checks.Check.Flat(Roller, conditions.ManipulateFlatCheckDc);
+                var flat = Rules.Checks.Check.Flat(Roller, conditions.ManipulateFlatCheckDc, actor.Creature, "the flat check to manipulate");
                 if (!flat.Degree.IsSuccess())
                 {
                     return Fumbled(action, actor, $"{actor.Name} fumbles the {action.Name} while held.", flat);
@@ -241,7 +248,7 @@ namespace Crpg.Game.Combat
             var targetingDc = Math.Max(conditions.TargetingFlatCheckDc, sightDc);
             if (foe != null && foe != actor && targetingDc > 0)
             {
-                var flat = Rules.Checks.Check.Flat(Roller, targetingDc);
+                var flat = Rules.Checks.Check.Flat(Roller, targetingDc, actor.Creature, "the flat check to target");
                 if (!flat.Degree.IsSuccess())
                 {
                     return Fumbled(action, actor, $"{actor.Name} can't make out {foe.Name}: the {action.Name} goes astray.", flat);
@@ -355,6 +362,7 @@ namespace Crpg.Game.Combat
             actor.ShieldRaised = false;
             actor.UsedFlourish = false;
             actor.EscapeFumbled = false;
+            actor.PendingStride = null;
             var dyingBefore = actor.Creature.Conditions.ValueOf(Rules.Conditions.ConditionCatalog.Dying);
             var report = actor.Creature.StartTurn(Roller);
             if (report.RecoveryCheck != null)

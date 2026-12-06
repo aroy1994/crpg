@@ -153,9 +153,25 @@ namespace Crpg.Tests.EditMode.Game
             encounter.Perform(CombatActions.Grapple, ActionTarget.For(enemy));
             Assert.IsFalse(enemy.Creature.Conditions.Has(ConditionCatalog.Grabbed));
 
+            // Critical failure: a target that could Grapple back grabs the grappler instead of tripping them.
+            dice.Enqueue(1);
+            encounter.Perform(CombatActions.Grapple, ActionTarget.For(enemy));
+            Assert.IsTrue(fighter.Creature.Conditions.Has(ConditionCatalog.Grabbed));
+            Assert.IsTrue(Grapples.IsHeldBy(fighter, enemy));
+            Assert.IsFalse(fighter.Creature.Conditions.Has(ConditionCatalog.Prone));
+        }
+
+        [Test]
+        public void Grapple_CriticalFailure_TargetTooSmallToGrabBack_TripsInstead()
+        {
+            var fighter = PartyAtLevel(Fighter, 1, 0, 0);
+            var enemy = Enemy(0, 5, 1);
+            enemy.Creature.Size = CreatureSize.Tiny; // a Medium grappler is two sizes larger than it
+            var (encounter, dice) = Fight(fighter, enemy);
             dice.Enqueue(1);
             encounter.Perform(CombatActions.Grapple, ActionTarget.For(enemy));
             Assert.IsTrue(fighter.Creature.Conditions.Has(ConditionCatalog.Prone));
+            Assert.IsFalse(fighter.Creature.Conditions.Has(ConditionCatalog.Grabbed));
         }
 
         [Test]
@@ -192,6 +208,138 @@ namespace Crpg.Tests.EditMode.Game
             dice.Enqueue(5); // meets DC 5
             encounter.Perform(fiddle, ActionTarget.None);
             Assert.AreEqual(1, fiddle.Used);
+        }
+
+        // ---- Sizes ----
+
+        [Test]
+        public void Sizes_ComeFromData_AndBigCreaturesFillMoreSpace()
+        {
+            Assert.AreEqual(CreatureSize.Large, TestContent.Loaded.Registry.Get<CreatureData>("creature.giant-bat").ToStatBlockCreature().Size);
+            Assert.AreEqual(CreatureSize.Small, CreatureSizes.Parse("small"));
+            Assert.AreEqual(10, CreatureSizes.SpaceFeet(CreatureSize.Large));
+            Assert.AreEqual(20, CreatureSizes.SpaceFeet(CreatureSize.Gargantuan));
+
+            var fighter = PartyAtLevel(Fighter, 1, 0, 0);
+            var enemy = Enemy(0, 10, 1);
+            Assert.IsFalse(CombatGeometry.InReach(fighter, enemy, 5f), "a Medium creature 10 ft away is out of 5-ft reach");
+            enemy.Creature.Size = CreatureSize.Large;
+            Assert.IsTrue(CombatGeometry.InReach(fighter, enemy, 5f), "a Large creature's space comes 5 ft closer");
+        }
+
+        [Test]
+        public void Strikes_UseTheirListedReach()
+        {
+            var strike = new StrikeData { Name = "tentacle", AttackBonus = 5, Damage = "1d6", DamageType = "bludgeoning", ReachFeet = 10 };
+            Assert.AreEqual(10, CombatWeapon.From(strike).ReachFeet);
+            strike.ReachFeet = null;
+            Assert.AreEqual(5, CombatWeapon.From(strike).ReachFeet);
+        }
+
+        [TestCase(1)]
+        [TestCase(20)]
+        public void Maneuvers_NeedATargetNoMoreThanOneSizeLarger(int level)
+        {
+            var fighter = PartyAtLevel(Fighter, level, 0, 0);
+            var enemy = Enemy(0, 5, 1);
+            var (encounter, _) = Fight(fighter, enemy);
+            enemy.Creature.Size = CreatureSize.Large;
+            Assert.IsNull(CombatActions.Grapple.WhyNot(encounter, fighter, ActionTarget.For(enemy)));
+            enemy.Creature.Size = CreatureSize.Huge;
+            foreach (var maneuver in new AthleticsManeuver[] { CombatActions.Grapple, CombatActions.Shove, CombatActions.Trip })
+            {
+                StringAssert.Contains("too big", maneuver.WhyNot(encounter, fighter, ActionTarget.For(enemy)));
+            }
+        }
+
+        // ---- Free Strides and Crawl ----
+
+        [TestCase(1)]
+        [TestCase(20)]
+        public void Shove_OffersAFreeFollowUpStride_SameDistanceAndDirection(int level)
+        {
+            var fighter = PartyAtLevel(Fighter, level, 0, 0);
+            var enemy = Enemy(0, 5, 1);
+            var (encounter, dice) = Fight(fighter, enemy);
+            dice.Enqueue(AthleticsDie(fighter, Dc(enemy, StandardStatistics.Fortitude), DegreeOfSuccess.Success));
+            encounter.Perform(CombatActions.Shove, ActionTarget.For(enemy));
+            Assert.IsTrue(CombatActions.For(fighter).Contains(CombatActions.FollowShove));
+
+            var before = fighter.Creature.Turn.ActionsRemaining;
+            Assert.IsNotNull(encounter.Perform(CombatActions.FollowShove, ActionTarget.None));
+            Assert.AreEqual(5f, fighter.Position.Z, 0.01f);
+            Assert.AreEqual(before, fighter.Creature.Turn.ActionsRemaining, "the follow-up costs no action");
+            Assert.IsNull(fighter.PendingStride);
+        }
+
+        [Test]
+        public void FreeStride_IsLost_WhenAnythingElseIsDone()
+        {
+            var fighter = PartyAtLevel(Fighter, 1, 0, 0);
+            var enemy = Enemy(0, 5, 1);
+            var (encounter, dice) = Fight(fighter, enemy);
+            dice.Enqueue(AthleticsDie(fighter, Dc(enemy, StandardStatistics.Fortitude), DegreeOfSuccess.Success));
+            encounter.Perform(CombatActions.Shove, ActionTarget.For(enemy));
+            encounter.Perform(CombatActions.Step, ActionTarget.At(new GroundPoint(-5, 0)));
+            Assert.IsNull(fighter.PendingStride);
+            Assert.IsNotNull(CombatActions.FollowShove.WhyNot(encounter, fighter, ActionTarget.None));
+        }
+
+        [Test]
+        public void Escape_BreaksOneHoldAtATime_TheEasiestUnlessATargetIsPicked()
+        {
+            var weak = Enemy(-5, 0, 1);
+            var strong = Enemy(5, 0, 2);
+            var hero = PartyAtLevel(Fighter, 20, 0, 0);
+            var (encounter, dice) = Fight(hero, weak, strong);
+            Grapples.Hold(encounter, weak, hero, ConditionCatalog.Grabbed);
+            Grapples.Hold(encounter, strong, hero, ConditionCatalog.Grabbed);
+            var holds = Grapples.Holds(hero).ToList();
+            holds.Single(h => h.Source == strong).EscapeDc = 40;
+
+            dice.Enqueue(15); // a level 20 fighter beats the cutthroat's Athletics DC
+            encounter.Perform(CombatActions.Escape, ActionTarget.None);
+            Assert.IsFalse(Grapples.IsHeldBy(hero, weak));
+            Assert.IsTrue(Grapples.IsHeldBy(hero, strong));
+            Assert.IsTrue(hero.Creature.Conditions.Has(ConditionCatalog.Grabbed), "still grabbed by the other one");
+            Assert.AreSame(holds.Single(h => h.Source == strong), EscapeAction.Chosen(hero, ActionTarget.For(strong)));
+        }
+
+        [Test]
+        public void Escape_CriticalSuccess_OffersAFree5FootStride()
+        {
+            var enemy = Enemy(0, 5, 1);
+            var hero = PartyAtLevel(Fighter, 20, 0, 0);
+            var (encounter, dice) = Fight(hero, enemy);
+            Grapples.Hold(encounter, enemy, hero, ConditionCatalog.Grabbed);
+            dice.Enqueue(20);
+            encounter.Perform(CombatActions.Escape, ActionTarget.None);
+            Assert.IsFalse(hero.Creature.Conditions.Has(ConditionCatalog.Grabbed));
+            Assert.IsTrue(CombatActions.For(hero).Contains(CombatActions.SlipAway));
+            StringAssert.Contains("Too far", CombatActions.SlipAway.WhyNot(encounter, hero, ActionTarget.At(new GroundPoint(0, -10))));
+
+            var before = hero.Creature.Turn.ActionsRemaining;
+            encounter.Perform(CombatActions.SlipAway, ActionTarget.At(new GroundPoint(0, -5)));
+            Assert.AreEqual(-5f, hero.Position.Z, 0.01f);
+            Assert.AreEqual(before, hero.Creature.Turn.ActionsRemaining);
+        }
+
+        [Test]
+        public void Crawl_MovesFiveFeet_AndStaysProne()
+        {
+            var hero = PartyAtLevel(Fighter, 1, 0, 0);
+            var enemy = Enemy(20, 20, 1);
+            var (encounter, _) = Fight(hero, enemy);
+            StringAssert.Contains("isn't prone", CombatActions.Crawl.WhyNot(encounter, hero, ActionTarget.At(new GroundPoint(0, 5))));
+            hero.Creature.Conditions.Add(ConditionCatalog.Prone);
+            Assert.IsTrue(CombatActions.For(hero).Contains(CombatActions.Crawl));
+            StringAssert.Contains("5 feet", CombatActions.Crawl.WhyNot(encounter, hero, ActionTarget.At(new GroundPoint(0, 10))));
+
+            var before = hero.Creature.Turn.ActionsRemaining;
+            encounter.Perform(CombatActions.Crawl, ActionTarget.At(new GroundPoint(0, 5)));
+            Assert.AreEqual(5f, hero.Position.Z, 0.01f);
+            Assert.IsTrue(hero.Creature.Conditions.Has(ConditionCatalog.Prone));
+            Assert.AreEqual(before - 1, hero.Creature.Turn.ActionsRemaining);
         }
 
         // ---- Escape ----

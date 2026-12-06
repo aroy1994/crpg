@@ -200,6 +200,18 @@ namespace Crpg.Data
         /// <summary>Items that count as thieves' tools for Pick a Lock.</summary>
         public List<string> LockpickItems { get; set; } = new List<string>();
 
+        /// <summary>For each thieves' toolkit, the replacement picks that fix it when its picks break (Player Core).</summary>
+        public Dictionary<string, string> ReplacementPicks { get; set; } = new Dictionary<string, string>();
+
+        /// <summary>Repair toolkits: needed to Repair broken picks with Crafting.</summary>
+        public List<string> RepairItems { get; set; } = new List<string>();
+
+        /// <summary>Crafting DC to Repair broken picks: the DC to Craft a thieves' toolkit (level 0).</summary>
+        public int PicksRepairDc { get; set; } = 14;
+
+        /// <summary>How long a Repair takes (Player Core: 10 minutes).</summary>
+        public int RepairMinutes { get; set; } = 10;
+
         /// <summary>Items that count as a crowbar for Force Open (no −2 penalty).</summary>
         public List<string> CrowbarItems { get; set; } = new List<string>();
 

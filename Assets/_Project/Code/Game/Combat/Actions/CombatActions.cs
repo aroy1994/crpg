@@ -25,6 +25,9 @@ namespace Crpg.Game.Combat.Actions
         public static readonly ShoveAction Shove = new ShoveAction();
         public static readonly EscapeAction Escape = new EscapeAction();
         public static readonly StandAction Stand = new StandAction();
+        public static readonly CrawlAction Crawl = new CrawlAction();
+        public static readonly FollowShoveAction FollowShove = new FollowShoveAction();
+        public static readonly SlipAwayAction SlipAway = new SlipAwayAction();
 
         public static IReadOnlyList<StrikeAction> StrikesFor(Combatant combatant)
         {
@@ -64,10 +67,17 @@ namespace Crpg.Game.Combat.Actions
         {
             var actions = new List<ICombatAction>();
 
-            // Getting up or getting loose come first while they matter.
+            // A free Stride on offer comes first: it's lost as soon as anything else is done.
+            if (combatant.PendingStride != null)
+            {
+                actions.Add(combatant.PendingStride.Destination.HasValue ? (ICombatAction)FollowShove : SlipAway);
+            }
+
+            // Getting up or getting loose come next while they matter.
             if (combatant.Creature.Conditions.Has(Rules.Conditions.ConditionCatalog.Prone))
             {
                 actions.Add(Stand);
+                actions.Add(Crawl);
             }
 
             if (Grapples.Holds(combatant).Any())

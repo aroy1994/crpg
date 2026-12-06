@@ -238,7 +238,7 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
-        public void PickALock_CriticalFailureBreaksThePicks_UntilTheNextRest()
+        public void PickALock_CriticalFailureBreaksThePicks_AndRestDoesNotFixThem()
         {
             var party = PartyOf(Rogue);
             var rogue = party.Members[0];
@@ -249,8 +249,71 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsNotNull(Locks.WhyCantPick(rogue, lockState, Settings));
 
             PartyCare.Rest(party);
+            Assert.IsTrue(rogue.BrokenPicks, "picks are fixed by replacing or Repairing them, not by sleeping");
+        }
+
+        [Test]
+        public void BrokenPicks_ReplacementPicksFixThem_AndAreUsedUp()
+        {
+            var party = PartyOf(Rogue);
+            var rogue = party.Members[0];
+            Give(rogue, "item.thieves-toolkit");
+            rogue.BrokenPicks = true;
+            Assert.IsNull(Locks.ReplacementPicksFor(rogue, Settings));
+            StringAssert.Contains("no replacement picks", Locks.ReplacePicks(rogue, Settings));
+
+            // Infiltrator picks don't fit a plain toolkit.
+            Give(rogue, "item.thieves-toolkit-infiltrator-picks");
+            Assert.IsNull(Locks.ReplacementPicksFor(rogue, Settings));
+
+            Give(rogue, "item.thieves-toolkit-replacement-picks");
+            Locks.ReplacePicks(rogue, Settings);
             Assert.IsFalse(rogue.BrokenPicks);
-            Assert.IsNull(Locks.WhyCantPick(rogue, lockState, Settings));
+            Assert.IsFalse(rogue.Inventory.AllItems.Any(i => i.Item.Id == "item.thieves-toolkit-replacement-picks"));
+            Assert.IsNull(Locks.WhyCantPick(rogue, new LockState("average"), Settings));
+        }
+
+        [Test]
+        public void BrokenPicks_RepairNeedsARepairToolkit_AndACraftingSuccess()
+        {
+            var party = PartyOf(Rogue);
+            var rogue = party.Members[0];
+            Give(rogue, "item.thieves-toolkit");
+            rogue.BrokenPicks = true;
+            StringAssert.Contains("repair toolkit", Locks.WhyCantRepairPicks(rogue, Settings));
+
+            Give(rogue, "item.repair-toolkit");
+            var crafting = rogue.Character.GetStatistic(Locks.CraftingId).Modifier;
+            var failDie = Enumerable.Range(2, 18).First(d => d + crafting < Settings.PicksRepairDc);
+            Locks.RepairPicks(rogue, Settings, new ScriptedDiceRoller(failDie));
+            Assert.IsTrue(rogue.BrokenPicks);
+
+            var passDie = Enumerable.Range(2, 18).First(d => d + crafting >= Settings.PicksRepairDc);
+            StringAssert.Contains("repairs", Locks.RepairPicks(rogue, Settings, new ScriptedDiceRoller(passDie)));
+            Assert.IsFalse(rogue.BrokenPicks);
+            Assert.AreEqual(14, Settings.PicksRepairDc, "the DC to Craft a level 0 item");
+        }
+
+        [Test]
+        public void Fatigued_BlocksTravelActivities_PenalizesAcAndSaves_AndRestClearsIt()
+        {
+            var party = PartyOf(Fighter);
+            var member = party.Members[0];
+            var c = member.Character;
+            var ac = c.ArmorClass().Dc;
+            var will = c.GetStatistic(StandardStatistics.Will).Modifier;
+            member.Activity = ExplorationActivity.Scout;
+            c.Conditions.Add(ConditionCatalog.Fatigued);
+
+            Assert.AreEqual(ac - 1, c.ArmorClass().Dc);
+            Assert.AreEqual(will - 1, c.GetStatistic(StandardStatistics.Will).Modifier);
+            Assert.AreEqual(ExplorationActivity.None, ExplorationActivities.Effective(member));
+            StringAssert.Contains("fatigued", ExplorationActivities.WhyNot(member, ExplorationActivity.Search));
+            Assert.AreEqual(new[] { ExplorationActivity.None }, ExplorationActivities.Available(member).ToArray());
+
+            PartyCare.Rest(party);
+            Assert.IsFalse(c.Conditions.Has(ConditionCatalog.Fatigued));
+            Assert.AreEqual(ExplorationActivity.Scout, ExplorationActivities.Effective(member));
         }
 
         [Test]

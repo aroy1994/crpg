@@ -295,6 +295,25 @@ namespace Crpg.Unity.Exploration
                             () => Work(box, picker, () => Locks.PickALock(picker, lockState, settings, Roller))));
                     }
 
+                    // Broken picks: swap in spares, or spend 10 minutes Repairing them.
+                    foreach (var member in party.Members.Where(m => m.BrokenPicks && !m.Character.IsDead))
+                    {
+                        var who = member;
+                        if (Locks.ReplacementPicksFor(who, settings) != null)
+                        {
+                            options.Add(($"Swap in replacement picks ({who.Name})", () => Log(Locks.ReplacePicks(who, settings))));
+                        }
+
+                        if (Locks.WhyCantRepairPicks(who, settings) == null)
+                        {
+                            options.Add(($"Repair the picks ({who.Name}, Crafting, {settings.RepairMinutes} min)", () =>
+                            {
+                                party.Clock.Advance(settings.RepairMinutes);
+                                Log(Locks.RepairPicks(who, settings, Roller));
+                            }));
+                        }
+                    }
+
                     var forcer = Locks.BestForcer(party, settings);
                     if (forcer != null)
                     {

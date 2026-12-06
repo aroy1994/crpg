@@ -70,7 +70,7 @@ namespace Crpg.Game.Combat
         public static CombatWeapon From(StrikeData strike)
         {
             var range = strike.Ranged ? strike.RangeFeet ?? DefaultReachFeet : (int?)null;
-            return new CombatWeapon("strike." + strike.Name, strike.ToWeaponProfile(), range, 0, DeadlySides(strike.Traits));
+            return new CombatWeapon("strike." + strike.Name, strike.ToWeaponProfile(), range, 0, DeadlySides(strike.Traits), reachFeet: strike.ReachFeet ?? DefaultReachFeet);
         }
 
         private static int DeadlySides(IEnumerable<string> traits)

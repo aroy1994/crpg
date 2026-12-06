@@ -5,13 +5,14 @@ using Crpg.Rules.Conditions;
 using Crpg.Rules.Creatures;
 using Crpg.Rules.Dice;
 using Crpg.Rules.Statistics;
+using Crpg.Game.Settings;
 
 namespace Crpg.Game.Combat
 {
     /// <summary>Who decides whether to spend hero points: the player through a prompt, or a test.</summary>
     public interface IHeroPointChoices
     {
-        /// <summary>The character just failed this check: spend 1 hero point to reroll it?</summary>
+        /// <summary>The character just rolled this check (a failure, or a success when the option is on): spend 1 hero point to reroll it? The statistic is null for flat checks.</summary>
         bool Reroll(Combatant who, StatisticValue statistic, CheckResult result);
 
         /// <summary>The character's dying value would rise to this: spend every hero point on Heroic Recovery?</summary>
@@ -22,10 +23,11 @@ namespace Crpg.Game.Combat
     /// The fight's dice, with hero points (Player Core) added. After a party member fails or critically fails a check
     /// (an attack roll, a save, a skill check), it asks whether to spend 1 hero point to reroll; the second result
     /// stands, whatever it is. A hero point reroll is a fortune effect and only one can apply to a check; no other
-    /// fortune effects exist in the engine yet, so nothing else needs to be checked. Flat checks (the recovery check)
-    /// aren't offered, because they don't go through a statistic.
+    /// fortune effects exist in the engine yet, so nothing else needs to be checked. Flat checks (the recovery check,
+    /// targeting a hidden foe) are offered too: the Remaster says "reroll a check" and a flat check is a check. With
+    /// <see cref="GameplayOptions.HeroPointRerollOnSuccess"/> on, a plain success is offered as well (never a critical).
     /// </summary>
-    public sealed class HeroPointDice : IDiceRoller, ICheckReviewer
+    public sealed class HeroPointDice : IDiceRoller, ICheckReviewer, IFlatCheckReviewer
     {
         private readonly Encounter _encounter;
         private readonly IHeroPointChoices _choices;
@@ -73,14 +75,30 @@ namespace Crpg.Game.Combat
             }
         }
 
+        /// <summary>Whether a result is worth offering a reroll for: failures, and successes when the option is on.</summary>
+        public static bool Offers(DegreeOfSuccess degree)
+        {
+            return !degree.IsSuccess() || (degree == DegreeOfSuccess.Success && GameplayOptions.HeroPointRerollOnSuccess);
+        }
+
         public CheckResult Review(StatisticValue statistic, CheckResult result, Func<CheckResult> reroll)
         {
-            if (result.Degree.IsSuccess() || statistic.Owner == null)
+            return statistic.Owner == null ? result : Offer(statistic.Owner, statistic, result, reroll);
+        }
+
+        public CheckResult ReviewFlat(Creature owner, string what, CheckResult result, Func<CheckResult> reroll)
+        {
+            return Offer(owner, null, result, reroll);
+        }
+
+        private CheckResult Offer(Creature owner, StatisticValue statistic, CheckResult result, Func<CheckResult> reroll)
+        {
+            if (!Offers(result.Degree))
             {
                 return result;
             }
 
-            var who = _encounter.Combatants.FirstOrDefault(c => c.Creature == statistic.Owner);
+            var who = _encounter.Combatants.FirstOrDefault(c => c.Creature == owner);
             var points = who?.HeroPoints;
             if (points == null || !points.CanOffer || !_choices.Reroll(who, statistic, result) || !points.SpendOne())
             {

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Inventory;
 using Crpg.Game.Party;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Dice;
@@ -79,7 +80,7 @@ namespace Crpg.Game.Exploration
 
             if (member.BrokenPicks)
             {
-                return $"{member.Name}'s picks are broken until the next rest.";
+                return $"{member.Name}'s picks are broken: swap in replacement picks or Repair them.";
             }
 
             return Carries(member, settings.LockpickItems) ? null : $"{member.Name} needs thieves' tools.";
@@ -100,7 +101,7 @@ namespace Crpg.Game.Exploration
 
         /// <summary>
         /// Pick a Lock (2 actions): critical success counts as two successes, success as one; critical failure breaks
-        /// the picks (Player Core). Repairing or replacing picks isn't built: they're usable again after a rest.
+        /// the picks (Player Core). Broken picks stay broken until replacement picks are swapped in or they're Repaired.
         /// </summary>
         public static string PickALock(PartyMember member, LockState lockState, ExplorationSettingsData settings, IDiceRoller roller)
         {
@@ -135,6 +136,71 @@ namespace Crpg.Game.Exploration
             }
 
             return $"{member.Name} makes progress on the lock: {lockState.Progress}/{grade.Successes} ({roll}).";
+        }
+
+        public static readonly string CraftingId = StandardStatistics.SkillId("crafting");
+
+        /// <summary>The replacement picks this member carries that fit one of their toolkits, or null.</summary>
+        public static InventoryItem ReplacementPicksFor(PartyMember member, ExplorationSettingsData settings)
+        {
+            var wanted = new HashSet<string>(member.Inventory.AllItems
+                .Where(i => settings.ReplacementPicks.ContainsKey(i.Item.Id))
+                .Select(i => settings.ReplacementPicks[i.Item.Id]));
+            return member.Inventory.AllItems.FirstOrDefault(i => wanted.Contains(i.Item.Id));
+        }
+
+        /// <summary>Swaps fresh picks into a broken toolkit (no check, no Repair needed), using up one set of replacement picks.</summary>
+        public static string ReplacePicks(PartyMember member, ExplorationSettingsData settings)
+        {
+            if (!member.BrokenPicks)
+            {
+                return $"{member.Name}'s picks aren't broken.";
+            }
+
+            var picks = ReplacementPicksFor(member, settings);
+            if (picks == null)
+            {
+                return $"{member.Name} has no replacement picks for their toolkit.";
+            }
+
+            PartyCare.TakeOne(member, picks);
+            member.BrokenPicks = false;
+            return $"{member.Name} swaps fresh picks into the toolkit.";
+        }
+
+        /// <summary>Why this member can't Repair their broken picks, or null.</summary>
+        public static string WhyCantRepairPicks(PartyMember member, ExplorationSettingsData settings)
+        {
+            if (!member.BrokenPicks)
+            {
+                return $"{member.Name}'s picks aren't broken.";
+            }
+
+            return Carries(member, settings.RepairItems) ? null : $"{member.Name} needs a repair toolkit.";
+        }
+
+        /// <summary>
+        /// Repair the broken picks (Player Core): 10 minutes and a Crafting check against the DC to Craft the toolkit. A
+        /// success or better fixes them. A critical failure damages an item in the rules; picks have no Hit Points here,
+        /// so it's simply another failure.
+        /// </summary>
+        public static string RepairPicks(PartyMember member, ExplorationSettingsData settings, IDiceRoller roller)
+        {
+            var why = WhyCantRepairPicks(member, settings);
+            if (why != null)
+            {
+                return why;
+            }
+
+            var check = member.Character.GetStatistic(CraftingId).Roll(roller, settings.PicksRepairDc);
+            var roll = $"Crafting {check.Total} vs DC {settings.PicksRepairDc}";
+            if (!check.Degree.IsSuccess())
+            {
+                return $"{member.Name} can't get the picks working ({roll}).";
+            }
+
+            member.BrokenPicks = false;
+            return $"{member.Name} repairs the picks ({roll}).";
         }
 
         /// <summary>

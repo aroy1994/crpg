@@ -238,18 +238,19 @@ namespace Crpg.Game.Combat.Ai
             return null;
         }
 
-        /// <summary>The spot 5 ft from the target on this creature's side: adjacent, ready to Strike.</summary>
+        /// <summary>The spot just touching the target's space on this creature's side: adjacent, ready to Strike.</summary>
         private static GroundPoint ApproachSpot(Combatant self, Combatant target)
         {
             var dx = self.Position.X - target.Position.X;
             var dz = self.Position.Z - target.Position.Z;
             var length = (float)Math.Sqrt((dx * dx) + (dz * dz));
-            return length < 1e-4f ? self.Position : new GroundPoint(target.Position.X + (dx / length * CombatGeometry.SpaceFeet), target.Position.Z + (dz / length * CombatGeometry.SpaceFeet));
+            var gap = CombatGeometry.Radius(self) + CombatGeometry.Radius(target);
+            return length < 1e-4f ? self.Position : new GroundPoint(target.Position.X + (dx / length * gap), target.Position.Z + (dz / length * gap));
         }
 
         private static bool IsOccupied(Encounter encounter, Combatant self, GroundPoint spot)
         {
-            return encounter.Combatants.Any(c => c != self && !c.IsRemoved && GroundPoint.Distance(c.Position, spot) < CombatGeometry.SpaceFeet - CombatGeometry.ToleranceFeet);
+            return encounter.Combatants.Any(c => c != self && !c.IsRemoved && CombatGeometry.Overlaps(self, spot, c, c.Position));
         }
 
         private static bool IsOffGuardTo(Encounter encounter, Combatant self, Combatant target)

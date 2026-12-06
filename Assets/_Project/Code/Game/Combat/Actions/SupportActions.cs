@@ -115,7 +115,7 @@ namespace Crpg.Game.Combat.Actions
                 return $"{patient.Name} isn't dying.";
             }
 
-            return CombatGeometry.Distance(actor, patient) <= CombatGeometry.SpaceFeet + CombatGeometry.HalfSpace + CombatGeometry.ToleranceFeet ? null : "Move next to them first.";
+            return CombatGeometry.InReach(actor, patient, CombatGeometry.SpaceFeet) ? null : "Move next to them first.";
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)

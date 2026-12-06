@@ -21,7 +21,7 @@ namespace Crpg.Game.Combat.Actions
                 return $"{patient.Name} is dead.";
             }
 
-            return patient == actor || CombatGeometry.Distance(actor, patient) <= CombatGeometry.SpaceFeet + CombatGeometry.HalfSpace + CombatGeometry.ToleranceFeet
+            return patient == actor || CombatGeometry.InReach(actor, patient, CombatGeometry.SpaceFeet)
                 ? null
                 : "Move next to them first.";
         }

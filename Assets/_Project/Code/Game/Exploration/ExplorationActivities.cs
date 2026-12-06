@@ -56,6 +56,11 @@ namespace Crpg.Game.Exploration
         /// <summary>Why this member can't take up the activity, or null.</summary>
         public static string WhyNot(PartyMember member, ExplorationActivity activity)
         {
+            if (activity != ExplorationActivity.None && IsFatigued(member))
+            {
+                return "Too tired (fatigued): rest first.";
+            }
+
             switch (activity)
             {
                 case ExplorationActivity.Defend:
@@ -66,6 +71,12 @@ namespace Crpg.Game.Exploration
                     return null;
             }
         }
+
+        /// <summary>Fatigued characters can't keep up exploration activities while traveling (Player Core).</summary>
+        public static bool IsFatigued(PartyMember member) => member.Character.Conditions.Has(Crpg.Rules.Conditions.ConditionCatalog.Fatigued);
+
+        /// <summary>The activity that actually counts: none while fatigued, whatever was picked before.</summary>
+        public static ExplorationActivity Effective(PartyMember member) => IsFatigued(member) ? ExplorationActivity.None : member.Activity;
 
         public static IEnumerable<ExplorationActivity> Available(PartyMember member)
         {
@@ -79,7 +90,7 @@ namespace Crpg.Game.Exploration
         public static void PrepareInitiative(PartyState party, IEnumerable<Combatant> combatants)
         {
             var byCharacter = combatants.ToDictionary(c => c.Creature);
-            var scouting = party.Members.Any(m => m.Activity == ExplorationActivity.Scout && !m.Character.IsDead);
+            var scouting = party.Members.Any(m => Effective(m) == ExplorationActivity.Scout && !m.Character.IsDead);
             var expert = BestSneak(party);
             foreach (var member in party.Members)
             {
@@ -95,11 +106,11 @@ namespace Crpg.Game.Exploration
                     combatant.InitiativeModifiers.Add(new Modifier("Scout", ScoutBonus, ModifierType.Circumstance));
                 }
 
-                if (member.Activity == ExplorationActivity.AvoidNotice)
+                if (Effective(member) == ExplorationActivity.AvoidNotice)
                 {
                     combatant.InitiativeStatistic = StealthId;
                 }
-                else if (member.Activity == ExplorationActivity.FollowTheExpert && expert != null && expert != member)
+                else if (Effective(member) == ExplorationActivity.FollowTheExpert && expert != null && expert != member)
                 {
                     combatant.InitiativeStatistic = StealthId;
                     combatant.InitiativeModifiers.AddRange(FollowBonus(member, expert));
@@ -131,7 +142,7 @@ namespace Crpg.Game.Exploration
         public static IEnumerable<string> RaiseDefendingShields(PartyState party, IEnumerable<Combatant> combatants)
         {
             var byCharacter = combatants.ToDictionary(c => c.Creature);
-            foreach (var member in party.Members.Where(m => m.Activity == ExplorationActivity.Defend))
+            foreach (var member in party.Members.Where(m => Effective(m) == ExplorationActivity.Defend))
             {
                 if (byCharacter.TryGetValue(member.Character, out var combatant) && combatant.ShieldBonus > 0)
                 {
@@ -145,7 +156,7 @@ namespace Crpg.Game.Exploration
         private static PartyMember BestSneak(PartyState party)
         {
             return party.Members
-                .Where(m => m.Activity == ExplorationActivity.AvoidNotice && !m.Character.IsDead && m.Character.Proficiencies[StealthId] >= ProficiencyRank.Expert)
+                .Where(m => Effective(m) == ExplorationActivity.AvoidNotice && !m.Character.IsDead && m.Character.Proficiencies[StealthId] >= ProficiencyRank.Expert)
                 .OrderByDescending(m => m.Character.Proficiencies[StealthId])
                 .FirstOrDefault();
         }

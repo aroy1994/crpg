@@ -72,7 +72,7 @@ namespace Crpg.Data
 
         public StatBlockCreature ToStatBlockCreature()
         {
-            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints) { Speed = Speed, HarmedByVitality = Traits.Contains(UndeadTrait) };
+            var creature = new StatBlockCreature(Name, Level, ArmorClass, HitPoints) { Speed = Speed, HarmedByVitality = Traits.Contains(UndeadTrait), Size = CreatureSizes.Parse(Size) };
             creature.With(StandardStatistics.Perception, Perception)
                 .With(StandardStatistics.Fortitude, Saves.Fortitude)
                 .With(StandardStatistics.Reflex, Saves.Reflex)
@@ -155,6 +155,11 @@ namespace Crpg.Data
                 if (!Known.IsDamageType(strike.DamageType))
                 {
                     yield return $"strike \"{strike.Name}\": unknown damageType \"{strike.DamageType}\"";
+                }
+
+                if (strike.ReachFeet.HasValue && (strike.Ranged || strike.ReachFeet.Value <= 0 || strike.ReachFeet.Value % 5 != 0))
+                {
+                    yield return $"strike \"{strike.Name}\": reachFeet is for melee strikes and must be a positive multiple of 5";
                 }
 
                 if (strike.Ranged != strike.RangeFeet.HasValue)
@@ -258,6 +263,9 @@ namespace Crpg.Data
         public List<string> Traits { get; set; } = new List<string>();
 
         public int? RangeFeet { get; set; }
+
+        /// <summary>Melee reach in feet when it isn't 5 (stat blocks list "reach 10 feet" on the Strike).</summary>
+        public int? ReachFeet { get; set; }
 
         public WeaponProfile ToWeaponProfile()
         {

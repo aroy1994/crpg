@@ -27,6 +27,13 @@ namespace Crpg.Rules.Checks
             return Roll(roller, Enumerable.Empty<Modifier>(), dc);
         }
 
+        /// <summary>A flat check someone attempts, which a fortune effect (a hero point) may reroll.</summary>
+        public static CheckResult Flat(IDiceRoller roller, int dc, Creatures.Creature owner, string what)
+        {
+            var result = Flat(roller, dc);
+            return roller is IFlatCheckReviewer reviewer && owner != null ? reviewer.ReviewFlat(owner, what, result, () => Flat(roller, dc)) : result;
+        }
+
         /// <summary>Resolves a check for a die face that has already been rolled.</summary>
         public static CheckResult Resolve(int naturalRoll, IEnumerable<Modifier> modifiers, int dc)
         {

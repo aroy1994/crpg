@@ -29,10 +29,16 @@ namespace Crpg.Tests.EditMode.Game
 
             public List<int> RecoveriesOffered { get; } = new List<int>();
 
+            /// <summary>Overrides <see cref="Answer"/> for rerolls only, when set.</summary>
+            public bool? RerollAnswer { get; set; }
+
+            public List<StatisticValue> RerollStatistics { get; } = new List<StatisticValue>();
+
             public bool Reroll(Combatant who, StatisticValue statistic, CheckResult result)
             {
                 RerollsOffered.Add(result);
-                return Answer;
+                RerollStatistics.Add(statistic);
+                return RerollAnswer ?? Answer;
             }
 
             public bool HeroicRecovery(Combatant who, int dyingWouldBe)
@@ -225,11 +231,49 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(1, hero.Creature.Conditions.ValueOf(ConditionCatalog.Dying));
 
             choices.Answer = true;
+            choices.RerollAnswer = false; // keep the failed recovery check rather than reroll it
             dice.Enqueue(2); // recovery check fails: dying would be 2
             hero.Creature.RecoveryCheck(encounter.Roller);
             Assert.AreEqual(2, choices.RecoveriesOffered.Last());
             Assert.IsFalse(hero.Creature.IsDying);
             Assert.AreEqual(0, hero.HeroPoints.Current);
+        }
+
+        [Test]
+        public void FailedRecoveryCheck_IsOfferedAReroll_AsAFlatCheck()
+        {
+            var hero = HeroAtLevel(1, 2);
+            var enemy = Enemy(0, 5, 1);
+            var (encounter, dice, choices) = Fight(hero, enemy);
+            choices.Answer = false;
+            hero.Creature.TakeDamage(hero.Creature.HitPoints);
+
+            var offeredBefore = choices.RecoveriesOffered.Count;
+            choices.RerollAnswer = true;
+            dice.Enqueue(2);  // fails (dying 1: DC 11)
+            dice.Enqueue(15); // the reroll succeeds
+            hero.Creature.RecoveryCheck(encounter.Roller);
+            Assert.IsNull(choices.RerollStatistics.Last(), "a flat check has no statistic");
+            Assert.AreEqual(1, hero.HeroPoints.Current);
+            Assert.AreEqual(offeredBefore, choices.RecoveriesOffered.Count, "the reroll succeeded, so dying never rose");
+        }
+
+        [Test]
+        public void Success_IsOfferedOnlyWithTheOption()
+        {
+            try
+            {
+                Crpg.Game.Settings.GameplayOptions.HeroPointRerollOnSuccess = false;
+                Assert.IsFalse(HeroPointDice.Offers(DegreeOfSuccess.Success));
+                Assert.IsTrue(HeroPointDice.Offers(DegreeOfSuccess.Failure));
+                Crpg.Game.Settings.GameplayOptions.HeroPointRerollOnSuccess = true;
+                Assert.IsTrue(HeroPointDice.Offers(DegreeOfSuccess.Success));
+                Assert.IsFalse(HeroPointDice.Offers(DegreeOfSuccess.CriticalSuccess), "never worth rerolling a critical success");
+            }
+            finally
+            {
+                Crpg.Game.Settings.GameplayOptions.HeroPointRerollOnSuccess = false;
+            }
         }
 
         [Test]

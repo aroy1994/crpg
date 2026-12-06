@@ -145,6 +145,9 @@ namespace Crpg.Game.Combat
         /// <summary>Critically failed an Escape this turn: no more tries until the next turn.</summary>
         public bool EscapeFumbled { get; internal set; }
 
+        /// <summary>A free Stride the last action granted (Shove's follow-up, Escape's 5 feet); gone once anything else is done.</summary>
+        public Actions.FreeStride PendingStride { get; internal set; }
+
         /// <summary>A player character's hero points (shared with its party member); null for creatures.</summary>
         public Party.HeroPoints HeroPoints { get; set; }
 
@@ -177,6 +180,7 @@ namespace Crpg.Game.Combat
             TakingCover = false;
             UsedFlourish = false;
             EscapeFumbled = false;
+            PendingStride = null;
             InitiativeRoll = null;
             DemoralizedBy.Clear();
             foreach (var effect in Effects.ToList())

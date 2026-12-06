@@ -1,0 +1,9 @@
+{
+  "id": "condition.fatigued",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "fatigued",
+  "description": "You're worn out. You take a -1 status penalty to AC and saving throws, and you're too tired for exploration activities while traveling (searching, scouting, avoiding notice and the like). A full night's rest clears it.",
+  "hasValue": false,
+  "modifiers": [ { "type": "status", "fixed": -1, "targets": [ "ac", "save" ] } ]
+}

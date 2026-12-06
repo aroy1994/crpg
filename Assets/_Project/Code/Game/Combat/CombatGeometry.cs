@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Game.Movement;
+using Crpg.Rules.Creatures;
 
 namespace Crpg.Game.Combat
 {
@@ -42,10 +43,25 @@ namespace Crpg.Game.Combat
             return weapon != null && !weapon.IsRanged && InReach(attacker, target, weapon.ReachFeet + extraReachFeet);
         }
 
-        /// <summary>Within this reach in feet (a free hand reaches 5 feet).</summary>
+        /// <summary>
+        /// Within this reach in feet (a free hand reaches 5 feet). Bigger creatures fill more space, so reach is measured
+        /// from the edge of each one's space: every 5 feet of space beyond the usual 5 adds half that to the allowance.
+        /// </summary>
         public static bool InReach(Combatant attacker, Combatant target, float reachFeet)
         {
-            return Distance(attacker, target) <= reachFeet + HalfSpace + ToleranceFeet;
+            return Distance(attacker, target) <= reachFeet + HalfSpace + ExtraRadius(attacker) + ExtraRadius(target) + ToleranceFeet;
+        }
+
+        /// <summary>Half the creature's space, the distance from its center to its edge.</summary>
+        public static float Radius(Combatant who) => CreatureSizes.SpaceFeet(who.Creature.Size) / 2f;
+
+        /// <summary>How much farther than a Medium creature's the edge of this one's space is from its center.</summary>
+        public static float ExtraRadius(Combatant who) => Radius(who) - HalfSpace;
+
+        /// <summary>True if two creatures standing at these points would overlap.</summary>
+        public static bool Overlaps(Combatant a, GroundPoint aAt, Combatant b, GroundPoint bAt)
+        {
+            return GroundPoint.Distance(aAt, bAt) < Radius(a) + Radius(b) - ToleranceFeet;
         }
 
         /// <summary>

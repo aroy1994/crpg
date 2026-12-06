@@ -179,6 +179,7 @@ namespace Crpg.Data
             }
 
             character.Speed = speed;
+            character.Size = CreatureSizes.Parse(ancestry.Size);
             character.DexterityToFinesseMeleeDamage = subclasses.Any(s => s.DexterityToFinesseMeleeDamage);
 
             var granted = classData.Levels.Concat(subclasses.SelectMany(s => s.Levels))

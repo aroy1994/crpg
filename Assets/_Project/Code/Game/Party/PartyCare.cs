@@ -111,8 +111,8 @@ namespace Crpg.Game.Party
         }
 
         /// <summary>
-        /// Rest for 8 hours (Player Core): each member regains Constitution modifier (minimum 1) × level HP, and drained and
-        /// doomed drop by 1. Anyone back at full HP after it also loses wounded. Only once every 24 hours.
+        /// Rest for 8 hours (Player Core): each member regains Constitution modifier (minimum 1) × level HP, drained and
+        /// doomed drop by 1, and fatigued ends. Anyone back at full HP after it also loses wounded. Only once every 24 hours.
         /// </summary>
         /// <summary>The start of the line Rest returns when the last rest was less than a day ago.</summary>
         public const string TooSoonPrefix = "The party rested less than a day";
@@ -136,12 +136,12 @@ namespace Crpg.Game.Party
                 var regained = c.Heal(amount);
                 Lower(c, ConditionCatalog.Drained);
                 Lower(c, ConditionCatalog.Doomed);
+                c.Conditions.Remove(ConditionCatalog.Fatigued);
                 if (c.HitPoints == c.MaxHitPoints)
                 {
                     c.Conditions.Remove(ConditionCatalog.Wounded);
                 }
 
-                member.BrokenPicks = false;
                 lines.Add($"{member.Name} regains {regained} HP ({c.HitPoints}/{c.MaxHitPoints}).");
                 foreach (var problem in member.Spells.PrepareDaily(member.Spells.NextPreparation))
                 {

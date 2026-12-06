@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Exploration",
-  "description": "Lock grades (Player Core: the Thievery DC to pick each grade and how many successes it takes), the items that count as thieves' tools and crowbars, the switch for rations and supplies (off, the PM default), and how close a searching character must come to a hidden thing (M7).",
+  "description": "Lock grades (Player Core: the Thievery DC to pick each grade and how many successes it takes), the items that count as thieves' tools and crowbars, the replacement picks for each toolkit and the Repair DC for broken picks (a level 0 item: DC 14, 10 minutes with a repair toolkit), the switch for rations and supplies (off, the PM default), and how close a searching character must come to a hidden thing (M7).",
   "exploration": {
     "locks": [
       { "grade": "poor", "dc": 15, "successes": 2 },
@@ -13,6 +13,10 @@
       { "grade": "superior", "dc": 40, "successes": 6 }
     ],
     "lockpickItems": [ "item.thieves-toolkit", "item.thieves-toolkit-infiltrator" ],
+    "replacementPicks": { "item.thieves-toolkit": "item.thieves-toolkit-replacement-picks", "item.thieves-toolkit-infiltrator": "item.thieves-toolkit-infiltrator-picks" },
+    "repairItems": [ "item.repair-toolkit", "item.repair-toolkit-superb" ],
+    "picksRepairDc": 14,
+    "repairMinutes": 10,
     "crowbarItems": [ "item.crowbar", "item.crowbar-levered" ],
     "useSupplies": false,
     "searchRangeFeet": 30

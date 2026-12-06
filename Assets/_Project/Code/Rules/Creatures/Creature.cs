@@ -41,6 +41,9 @@ namespace Crpg.Rules.Creatures
             set => BaseSpeed = value;
         }
 
+        /// <summary>Size category: sets the space it fills in combat and which maneuvers can target it.</summary>
+        public CreatureSize Size { get; set; } = CreatureSize.Medium;
+
         /// <summary>Speed before condition penalties. Setting <see cref="Speed"/> sets this.</summary>
         public int BaseSpeed { get; set; } = 25;
 
@@ -276,7 +279,7 @@ namespace Crpg.Rules.Creatures
             {
                 var damage = persistent.PersistentDamage.Roll(roller);
                 var damageTaken = TakePersistentDamage(damage.Total, persistent.DamageType);
-                var flatCheck = Check.Flat(roller, DyingRules.PersistentDamageFlatCheckDc);
+                var flatCheck = Check.Flat(roller, DyingRules.PersistentDamageFlatCheckDc, this, "the flat check to end persistent damage");
                 var ended = flatCheck.Degree.IsSuccess();
                 if (ended)
                 {
@@ -337,7 +340,7 @@ namespace Crpg.Rules.Creatures
         public CheckResult RecoveryCheck(IDiceRoller roller)
         {
             var dying = Conditions.ValueOf(ConditionCatalog.Dying);
-            var result = Check.Flat(roller, RecoveryCheckDc);
+            var result = Check.Flat(roller, RecoveryCheckDc, this, "the recovery check");
             SetDying(dying + DyingRules.RecoveryChange(result.Degree));
             return result;
         }

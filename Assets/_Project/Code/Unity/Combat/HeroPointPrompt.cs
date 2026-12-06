@@ -29,7 +29,7 @@ namespace Crpg.Unity.Combat
 
         public static HeroPointPrompt ForReroll(Combatant who, StatisticValue statistic, CheckResult result)
         {
-            var what = Describe(statistic.Id);
+            var what = statistic == null ? "a flat check" : Describe(statistic.Id);
             var outcome = CombatLog.DescribeDegree(result.Degree);
             var text = $"{who.Name} rolled {result.NaturalRoll} on {what}: {result.Total} vs DC {result.Dc}, {outcome}.\n"
                 + $"Spend 1 of {who.HeroPoints.Current} hero point{Plural(who.HeroPoints.Current)} to reroll? The second roll stands.";

@@ -33,6 +33,9 @@ namespace Crpg.Rules.Conditions
         public const string Blinded = "condition.blinded";
         public const string Dazzled = "condition.dazzled";
 
+        /// <summary>Worn out: -1 status to AC and saves, no exploration activities while traveling; a full rest clears it.</summary>
+        public const string Fatigued = "condition.fatigued";
+
         /// <summary>Stunned for a length of time rather than by a value: no actions until it ends (Player Core).</summary>
         public const string StunnedTimed = "condition.stunned-timed";
 

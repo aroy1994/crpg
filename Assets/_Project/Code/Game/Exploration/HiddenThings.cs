@@ -86,7 +86,7 @@ namespace Crpg.Game.Exploration
                 return false;
             }
 
-            var searching = member.Activity == ExplorationActivity.Search;
+            var searching = ExplorationActivities.Effective(member) == ExplorationActivity.Search;
             var anyone = thing.Kind == HiddenKind.Trap && thing.NoticeRank == ProficiencyRank.Untrained;
             return (searching || anyone)
                 && member.Character.Proficiencies[StandardStatistics.Perception] >= thing.NoticeRank
@@ -110,7 +110,7 @@ namespace Crpg.Game.Exploration
         /// <summary>Detect Magic: a member keeping it up senses a magical hidden thing nearby (not where it is exactly).</summary>
         public static string SenseMagic(PartyMember member, HiddenThing thing)
         {
-            if (!thing.Magical || thing.Found || member.Activity != ExplorationActivity.DetectMagic || thing.Checked.Contains(member))
+            if (!thing.Magical || thing.Found || ExplorationActivities.Effective(member) != ExplorationActivity.DetectMagic || thing.Checked.Contains(member))
             {
                 return null;
             }

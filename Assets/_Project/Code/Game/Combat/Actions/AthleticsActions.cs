@@ -16,7 +16,7 @@ namespace Crpg.Game.Combat.Actions
     /// <summary>
     /// The Athletics attacks (Player Core): 1 action with the attack trait, so the multiple attack penalty applies and
     /// they count toward it. Each needs a free hand, or a held weapon with the matching trait (which also lends its
-    /// reach and agile penalty). Size limits aren't checked yet: creatures don't have sizes in combat.
+    /// reach and agile penalty). The target can be at most one size larger than you.
     /// </summary>
     public abstract class AthleticsManeuver : ICombatAction, ITraitedAction
     {
@@ -53,6 +53,11 @@ namespace Crpg.Game.Combat.Actions
             if (weapon == null && !actor.HasFreeHand && !NeedsNoHand(actor, foe))
             {
                 return "Needs a free hand.";
+            }
+
+            if (!CreatureSizes.CanManeuver(actor.Creature.Size, foe.Creature.Size))
+            {
+                return $"{foe.Name} is too big (more than one size larger).";
             }
 
             var reach = Math.Max(CombatWeapon.DefaultReachFeet, weapon?.ReachFeet ?? 0);
@@ -124,8 +129,8 @@ namespace Crpg.Game.Combat.Actions
     /// <summary>
     /// Grapple: Athletics against Fortitude DC. Critical success restrained, success grabbed, both until the end of
     /// your next turn (Grapple again to keep it up; moving lets go). Failure lets go of a creature you held. Critical
-    /// failure also lets go and you fall prone (the rules let the target choose to grab you instead; the engine always
-    /// takes prone).
+    /// failure also lets go, and the target chooses: grab you back (as if its own Grapple succeeded) or knock you prone.
+    /// The target picks the grab whenever it could Grapple you itself (a free hand, you no more than one size larger).
     /// </summary>
     public sealed class GrappleAction : AthleticsManeuver
     {
@@ -155,8 +160,26 @@ namespace Crpg.Game.Combat.Actions
                     return new ManeuverResult(Grapples.Release(actor, foe) ? $"{foe.Name} slips free" : null);
                 default:
                     Grapples.Release(actor, foe);
-                    return new ManeuverResult(FallProne(encounter, actor));
+                    return new ManeuverResult(CounterGrab(encounter, actor, foe));
             }
+        }
+
+        /// <summary>The target's choice on a critical failure: grab the grappler back when it can, otherwise trip it.</summary>
+        public static bool TargetGrabsBack(Combatant actor, Combatant foe)
+        {
+            return foe.CanFight && foe.HasFreeHand && CreatureSizes.CanManeuver(foe.Creature.Size, actor.Creature.Size);
+        }
+
+        private static string CounterGrab(Encounter encounter, Combatant actor, Combatant foe)
+        {
+            if (!TargetGrabsBack(actor, foe))
+            {
+                return FallProne(encounter, actor);
+            }
+
+            Grapples.Hold(encounter, foe, actor, ConditionCatalog.Grabbed);
+            encounter.Log.Float(actor, "Grabbed");
+            return $"{foe.Name} grabs {actor.Name} instead";
         }
     }
 
@@ -202,7 +225,8 @@ namespace Crpg.Game.Combat.Actions
     /// <summary>
     /// Shove: Athletics against Fortitude DC. Success pushes the target 5 feet straight away from you, critical success
     /// 10 feet; forced movement doesn't trigger reactions. A wall or another creature stops the push short. Critical
-    /// failure: you fall prone. (The optional Stride after the target isn't offered yet.)
+    /// failure: you fall prone. After a push you may Stride after the target, the same distance in the same direction,
+    /// as a free follow-up (offered as the Follow action until you do anything else).
     /// </summary>
     public sealed class ShoveAction : AthleticsManeuver
     {
@@ -238,6 +262,8 @@ namespace Crpg.Game.Combat.Actions
             }
 
             Grapples.ReleaseAllHeldBy(encounter, foe);
+            var follow = new GroundPoint(actor.Position.X + (foe.Position.X - from.X), actor.Position.Z + (foe.Position.Z - from.Z));
+            actor.PendingStride = new FreeStride(Name, feet, follow);
             encounter.Log.Float(foe, $"Shoved {feet} ft");
             return new ManeuverResult($"{foe.Name} is pushed back {feet} ft", foe, from, foe.Position);
         }
@@ -271,16 +297,15 @@ namespace Crpg.Game.Combat.Actions
                 return false;
             }
 
-            return !encounter.Combatants.Any(c => c != target && !c.IsRemoved && GroundPoint.Distance(c.Position, spot) < CombatGeometry.SpaceFeet - CombatGeometry.ToleranceFeet);
+            return !encounter.Combatants.Any(c => c != target && !c.IsRemoved && CombatGeometry.Overlaps(target, spot, c, c.Position));
         }
     }
 
     /// <summary>
     /// Escape (Player Core): 1 action, attack trait. Roll your best of unarmed attack, Athletics or Acrobatics against
-    /// the DC of whatever holds you (a grappler's Athletics DC, a spell's DC). Success or better frees you from all of
-    /// it (the rules have you pick one effect at a time; the engine frees you from every hold, using the highest DC).
-    /// Critical failure: you can't try again until your next turn. The critical success's free 5-foot Stride isn't
-    /// offered yet.
+    /// the DC of one thing holding you (a grappler's Athletics DC, a spell's DC). Pick the holder as the target, or leave
+    /// it empty to go for the easiest hold. Success frees you from that one; a critical success also lets you Stride
+    /// 5 feet for free (Slip Away). Critical failure: you can't try again until your next turn.
     /// </summary>
     public sealed class EscapeAction : ICombatAction, ITraitedAction
     {
@@ -308,8 +333,8 @@ namespace Crpg.Game.Combat.Actions
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
-            var holds = Grapples.Holds(actor).ToList();
-            var dc = holds.Max(Grapples.EscapeDc);
+            var hold = Chosen(actor, target);
+            var dc = Grapples.EscapeDc(hold);
             var penalty = actor.Creature.Turn.NextAttackPenalty(agile: false);
             var extra = penalty != null ? new[] { penalty } : Array.Empty<Modifier>();
             var best = Options(actor, extra).OrderByDescending(o => o.Value.Modifier).First();
@@ -318,15 +343,14 @@ namespace Crpg.Game.Combat.Actions
             string result;
             if (check.Degree.IsSuccess())
             {
-                foreach (var hold in holds)
-                {
-                    CombatEffects.Remove(actor, hold);
-                }
-
-                actor.Creature.Conditions.Remove(ConditionCatalog.Grabbed);
-                actor.Creature.Conditions.Remove(ConditionCatalog.Restrained);
+                CombatEffects.Remove(actor, hold);
                 encounter.Log.Float(actor, "Escaped!");
-                result = "breaks free";
+                result = $"breaks free of {HoldName(hold)}";
+                if (check.Degree == DegreeOfSuccess.CriticalSuccess && !actor.Creature.Conditions.IsImmobilized)
+                {
+                    actor.PendingStride = new FreeStride(Name, StepAction.StepFeet);
+                    result += " and can slip 5 ft away";
+                }
             }
             else
             {
@@ -343,6 +367,16 @@ namespace Crpg.Game.Combat.Actions
             encounter.Log.Add(summary, $"{best.Key}: " + CombatLog.DescribeCheck(check, "DC"));
             return new ActionOutcome(summary);
         }
+
+        /// <summary>The hold to break: the one the target creature imposes, otherwise the one with the lowest DC.</summary>
+        public static CombatEffect Chosen(Combatant actor, ActionTarget target)
+        {
+            var holds = Grapples.Holds(actor).ToList();
+            return holds.FirstOrDefault(h => target.Creature != null && h.Source == target.Creature)
+                ?? holds.OrderBy(Grapples.EscapeDc).First();
+        }
+
+        private static string HoldName(CombatEffect hold) => hold.Source != null && hold.SpellId == null ? hold.Source.Name : hold.Name;
 
         /// <summary>The three ways to Escape: Athletics, Acrobatics, or an unarmed attack (a character's fist or a creature's natural attack).</summary>
         public static IEnumerable<KeyValuePair<string, StatisticValue>> Options(Combatant actor, IEnumerable<Modifier> extra)
