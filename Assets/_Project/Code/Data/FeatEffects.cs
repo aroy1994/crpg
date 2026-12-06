@@ -77,6 +77,9 @@ namespace Crpg.Data
                 case FeatEffectType.NextArmorTraining:
                     TrainNextArmor(character);
                     break;
+                case FeatEffectType.FastAfflictionRecovery:
+                    character.FastAfflictionRecovery = true;
+                    break;
                 case FeatEffectType.MartialWeaponTraining:
                     character.Proficiencies.RaiseTo(ProficiencyKeys.MartialWeapons, character.Level >= WeaponProficiencyExpertLevel ? ProficiencyRank.Expert : ProficiencyRank.Trained);
                     break;

@@ -277,8 +277,12 @@ namespace Crpg.Game.Combat.Spells
             else if (SaveFor(defense) is string save)
             {
                 var dc = context.Option.Dc ?? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
-                var check = CombatEffects.Roll(context.Encounter, target, target.Creature.GetStatistic(save, CombatEffects.StatisticModifiers(target, save)), dc, CombatEffects.SaveRoll);
-                degree = context.Option.ForcedDegree ?? check.Degree;
+                var traits = spell.Traits;
+                var modifiers = CombatEffects.StatisticModifiers(target, save).Concat(SaveTraits.Modifiers(target, save, traits, spell.Id));
+                var check = CombatEffects.Roll(context.Encounter, target, target.Creature.GetStatistic(save, modifiers), dc, CombatEffects.SaveRoll);
+
+                // A-4: saves that know the spell's traits (Forlorn against emotion, Unwavering Mien against sleep).
+                degree = context.Option.ForcedDegree ?? SaveTraits.Adjust(target, save, traits, check.Degree, spell.Id);
                 if (spell.Traits.Contains(IncapacitationTrait))
                 {
                     degree = Incapacitation.AdjustSave(degree.Value, target.Creature.Level, context.Rank);
@@ -767,7 +771,14 @@ namespace Crpg.Game.Combat.Spells
             else
             {
                 var spellRounds = (context.Spell.DurationSeconds ?? 0) / SecondsPerRound;
-                effect.ForRounds(target, rounds > 0 ? rounds : Math.Max(1, spellRounds));
+                var lasting = rounds > 0 ? rounds : Math.Max(1, spellRounds);
+                if (context.Caster.IsFoeOf(target))
+                {
+                    // A-4, Unwavering Mien: a foe's mental effect lasting 2 rounds or more is 1 round shorter.
+                    lasting = SaveTraits.MentalRounds(target, context.Spell.Traits, lasting);
+                }
+
+                effect.ForRounds(target, lasting);
             }
 
             context.Encounter.AddEffect(target, effect);

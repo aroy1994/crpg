@@ -9,5 +9,19 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "saveRules": [
+    {
+      "traits": [
+        "trait.mental"
+      ],
+      "spells": [
+        "spell.command",
+        "spell.charm",
+        "spell.dominate",
+        "spell.suggestion",
+        "spell.subconscious-suggestion"
+      ],
+      "successIsCritical": true
+    }
+  ]
 }

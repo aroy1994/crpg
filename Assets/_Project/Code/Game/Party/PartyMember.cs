@@ -159,6 +159,8 @@ namespace Crpg.Game.Party
                 combatant.BattleMedicineFrom.Add(healer);
             }
 
+            combatant.Vision = Exploration.Lighting.VisionOf(this, _registry);
+
             // A-3: worn and held gear that lets its wearer ignore difficult terrain (Arboreal Boots).
             combatant.TerrainIgnores.AddRange(Inventory.Equipment.All.Select(i => i.Item.IgnoresDifficultTerrain).Where(i => i != null));
 

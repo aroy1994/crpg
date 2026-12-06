@@ -132,9 +132,16 @@ namespace Crpg.Game.Party
             foreach (var member in party.Members.Where(m => !m.Character.IsDead))
             {
                 var c = member.Character;
-                var amount = Math.Max(1, c.Attributes[CoreAttribute.Constitution]) * c.Level;
+                // A-4, Fast Recovery: twice the HP, and drained drops by 2.
+                var fast = c.FastAfflictionRecovery;
+                var amount = Math.Max(1, c.Attributes[CoreAttribute.Constitution]) * c.Level * (fast ? 2 : 1);
                 var regained = c.Heal(amount);
                 Lower(c, ConditionCatalog.Drained);
+                if (fast)
+                {
+                    Lower(c, ConditionCatalog.Drained);
+                }
+
                 Lower(c, ConditionCatalog.Doomed);
                 c.Conditions.Remove(ConditionCatalog.Fatigued);
                 if (c.HitPoints == c.MaxHitPoints)

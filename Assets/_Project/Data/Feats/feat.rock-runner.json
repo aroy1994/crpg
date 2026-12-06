@@ -9,5 +9,11 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "ignoresDifficultTerrain": {
+    "tags": [
+      "stone",
+      "earth",
+      "rubble"
+    ]
+  }
 }

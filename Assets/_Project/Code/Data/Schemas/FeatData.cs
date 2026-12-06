@@ -16,6 +16,9 @@ namespace Crpg.Data
 
     public sealed class FeatData : ContentItem
     {
+        /// <summary>A-4: rules for saves against effects with certain traits (Forlorn, Unwavering Mien).</summary>
+        public List<SaveRuleData> SaveRules { get; set; } = new List<SaveRuleData>();
+
         /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
         public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
 
@@ -241,6 +244,9 @@ namespace Crpg.Data
 
         /// <summary>Trained in martial weapons; expert from level 11 (Weapon Proficiency).</summary>
         MartialWeaponTraining,
+
+        /// <summary>A-4: successful saves against an ongoing poison or disease lower its stage further (Fast Recovery).</summary>
+        FastAfflictionRecovery,
     }
 
     public enum FeatChoiceKind

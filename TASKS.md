@@ -614,5 +614,30 @@ Spec section "A-3". **Result:** Done. Fact-checked on AoN (Remaster Player Core)
 4. Should the next batch build spell reactions? They'd unlock 10 flagged spells, including the cleric's Protector's Sacrifice.
 5. Unimpeded Stride also frees you from restrained, since restrained includes immobilized. Is that OK?
 
-## [ ] A-4 Feats and items pass 3
-Spec section "A-4". **Result:**
+## [x] A-4 Feats and items pass 3
+Spec section "A-4". **Result:** Built 6 feats and 4 items that the engine could now support, and refreshed `docs/4-11-status.md`: feats 62 working / 126 flagged, items 248 / 143. There's a new "Revisited in A-4" section, and stale group headings were updated.
+- **New engine rule, saves that know their effect's traits:** feats and elixirs carry `saveRules`. Each rule can give a bonus, turn a success into a critical success, improve the degree by one, or shorten mental effects. Spell saves read the spell's traits; affliction saves read the poison or disease kind.
+- **Feats:**
+  - Forlorn, Unwavering Mien and Haughty Obstinacy (save rules).
+  - Feather Step (Step into ordinary difficult terrain).
+  - Rock Runner (ignores stone, earth and rubble terrain).
+  - Fast Recovery (bigger stage drops against poison and disease; double HP from rest; drained drops by 2).
+- **Items:**
+  - Darkvision Elixir, lesser and moderate (darkvision while it lasts).
+  - Antidote and Antiplague, lesser (+2 item to Fortitude against poison or disease).
+- **Save format:** unchanged.
+- **Tests:** FeatsItemsPass3Tests (26), with level 1 and level 20 cases. EditMode 1189 passed, 1 skipped; PlayMode 52 passed.
+- **Checked on AoN (Remaster):** all ten entries, including the durations (10 min, 1 h, 6 h, 24 h) and bonuses.
+- **Partly built:** Rock Runner's Balance part and Haughty Obstinacy's Coerce part aren't in, because the game has no Balance action and nobody Coerces the party.
+- **Questions for the owner:**
+  1. Haughty Obstinacy counts only a listed set of spells as "taking control" (Command, Charm, Dominate, Suggestion, Subconscious Suggestion). OK, or should spells get a "controls" marker instead?
+  2. Unwavering Mien shortens only spell effects that come from foes. Its sleep bonus covers spell saves only.
+  3. Fast Recovery uses one flag for both the stage drops and the resting bonus.
+  4. Left flagged:
+     - Arsenic, an ingested poison: there's no way to dose food or drink.
+     - Belladonna: the game has no confused condition.
+     - Leadenleg: afflictions can't apply a Speed penalty yet.
+     - Bottled Catharsis: elixirs can't counteract yet.
+     - The Recall Knowledge feats: free or reaction uses, Lore, identification.
+     - Watchful Halfling: needs Sense Motive and Aid.
+     - Treat Disease and Treat Poison feats: those actions don't exist yet.

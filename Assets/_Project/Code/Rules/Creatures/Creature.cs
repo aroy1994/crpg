@@ -63,6 +63,15 @@ namespace Crpg.Rules.Creatures
             }
         }
 
+        /// <summary>
+        /// A-4, Fast Recovery: a success against an ongoing poison or disease lowers its stage by 2 (1 if virulent), a
+        /// critical success by 3 (2 if virulent).
+        /// </summary>
+        public bool FastAfflictionRecovery { get; set; }
+
+        /// <summary>A-4: extra modifiers to saves against an affliction of this kind (Antidote: +2 item against poisons).</summary>
+        public Func<Afflictions.AfflictionKind, IEnumerable<Modifier>> AfflictionSaveModifiers { get; set; }
+
         /// <summary>Called when damage is about to drop it to 0 HP, before it falls or dies (it may heal it).</summary>
         public Action<Creature> BeforeFalling { get; set; }
 

@@ -115,7 +115,7 @@ namespace Crpg.Rules.Afflictions
             }
 
             var target = dc ?? definition.Dc;
-            var save = _owner.GetStatistic(definition.SaveId).Roll(roller, target);
+            var save = _owner.GetStatistic(definition.SaveId, _owner.AfflictionSaveModifiers?.Invoke(definition.Kind)).Roll(roller, target);
             return Afflict(definition, save.Degree, roller, $" (save {save.Total} vs DC {target})", dc);
         }
 
@@ -255,11 +255,17 @@ namespace Crpg.Rules.Afflictions
         private string Save(AfflictionState state, IDiceRoller roller)
         {
             var definition = state.Definition;
-            var check = _owner.GetStatistic(definition.SaveId).Roll(roller, state.Dc);
+            var check = _owner.GetStatistic(definition.SaveId, _owner.AfflictionSaveModifiers?.Invoke(definition.Kind)).Roll(roller, state.Dc);
             var stage = state.Stage;
+            var fast = _owner.FastAfflictionRecovery && definition.Kind != AfflictionKind.Curse;
             switch (check.Degree)
             {
                 case DegreeOfSuccess.CriticalSuccess:
+                    stage -= (definition.Virulent ? 1 : 2) + (fast ? 1 : 0);
+                    state.SuccessesInARow = 0;
+                    break;
+                case DegreeOfSuccess.Success when fast:
+                    // Fast Recovery: every success counts, even against a virulent affliction.
                     stage -= definition.Virulent ? 1 : 2;
                     state.SuccessesInARow = 0;
                     break;

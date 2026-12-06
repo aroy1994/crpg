@@ -128,7 +128,7 @@ namespace Crpg.Game.Combat
             var fromEffects = mover.Effects.Where(e => e.Kind == CombatEffectKind.TerrainIgnore && e.TerrainIgnore != null && e.Holds(mover)).Select(e => e.TerrainIgnore);
             foreach (var ignore in mover.TerrainIgnores.Concat(fromEffects))
             {
-                if ((ignore.StrideAndStepOnly && !striding) || (ignore.Tags.Count > 0 && !ignore.Tags.Any(t => patch.Tags.Contains(t))))
+                if (ignore.StepIntoOnly || (ignore.StrideAndStepOnly && !striding) || (ignore.Tags.Count > 0 && !ignore.Tags.Any(t => patch.Tags.Contains(t))))
                 {
                     continue;
                 }
@@ -186,8 +186,18 @@ namespace Crpg.Game.Combat
         }
 
         /// <summary>Why a Step can't go there (difficult terrain at the destination), or null.</summary>
-        public static string WhyNoStep(Encounter encounter, Combatant mover, GroundPoint to) =>
-            At(encounter, mover, to) != TerrainDifficulty.None ? "You can't Step into difficult terrain." : null;
+        public static string WhyNoStep(Encounter encounter, Combatant mover, GroundPoint to)
+        {
+            var terrain = At(encounter, mover, to);
+            if (terrain == TerrainDifficulty.None)
+            {
+                return null;
+            }
+
+            // A-4, Feather Step: ordinary difficult terrain is fine to Step into.
+            var featherStep = terrain == TerrainDifficulty.Difficult && mover.TerrainIgnores.Any(i => i.StepIntoOnly);
+            return featherStep ? null : "You can't Step into difficult terrain.";
+        }
 
         /// <summary>
         /// Gathers a party member's or creature's ways of ignoring terrain from its feats, heritage and worn items. Unknown

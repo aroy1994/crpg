@@ -127,7 +127,13 @@ namespace Crpg.Game.Exploration
             return vision;
         }
 
-        public static Vision VisionOf(PartyMember member, ContentRegistry registry) => VisionOf(member.Build, registry);
+        public static Vision VisionOf(PartyMember member, ContentRegistry registry)
+        {
+            // A-4: a darkvision elixir works while it lasts.
+            var vision = VisionOf(member.Build, registry);
+            var elixir = Parse(member.Buffs?.Vision, vision);
+            return elixir > vision ? elixir : vision;
+        }
 
         public static string Name(LightLevel light) => light == LightLevel.Bright ? "Bright light" : light == LightLevel.Dim ? "Dim light" : "Darkness";
 

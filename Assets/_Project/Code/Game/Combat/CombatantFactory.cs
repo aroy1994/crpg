@@ -52,6 +52,13 @@ namespace Crpg.Game.Combat
 
             ApplyFeatureRules(combatant);
             combatant.TerrainIgnores.AddRange(DifficultTerrain.IgnoresFrom(registry, built.Feats.Append(built.Build.HeritageId)));
+            foreach (var feat in built.Feats.Distinct())
+            {
+                if (registry != null && registry.TryGet<FeatData>(feat, out var data))
+                {
+                    combatant.SaveRules.AddRange(data.SaveRules);
+                }
+            }
 
             return combatant;
         }

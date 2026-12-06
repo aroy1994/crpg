@@ -9,5 +9,18 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "saveRules": [
+    {
+      "traits": [
+        "trait.mental"
+      ],
+      "mentalDurationReduction": 1
+    },
+    {
+      "traits": [
+        "trait.sleep"
+      ],
+      "degreeStep": 1
+    }
+  ]
 }

@@ -442,6 +442,12 @@ namespace Crpg.Data
         /// <summary>Damage the drinker takes, per level (quicksilver mutagen: 2).</summary>
         public int DamagePerLevel { get; set; }
 
+        /// <summary>A-4: sight it grants while it lasts ("darkvision", "low-light").</summary>
+        public string Vision { get; set; }
+
+        /// <summary>A-4: rules for saves while it lasts (Antidote: +2 item to Fortitude against poisons).</summary>
+        public List<SaveRuleData> SaveRules { get; set; } = new List<SaveRuleData>();
+
         public IEnumerable<string> Check()
         {
             if (DurationMinutes <= 0)

@@ -9,5 +9,14 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "saveRules": [
+    {
+      "traits": [
+        "trait.emotion"
+      ],
+      "bonus": 1,
+      "bonusType": "circumstance",
+      "successIsCritical": true
+    }
+  ]
 }

@@ -15,5 +15,7 @@
       "minimum": 2
     }
   ],
-  "needsEngineSupport": true
+  "ignoresDifficultTerrain": {
+    "stepIntoOnly": true
+  }
 }

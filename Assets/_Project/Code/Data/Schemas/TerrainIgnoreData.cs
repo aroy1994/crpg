@@ -17,5 +17,10 @@ namespace Crpg.Data
 
         /// <summary>Only while Striding or Stepping (Light Step).</summary>
         public bool StrideAndStepOnly { get; set; }
+
+        /// <summary>
+        /// A-4: the terrain still costs extra, but you may Step into (ordinary) difficult terrain (Feather Step).
+        /// </summary>
+        public bool StepIntoOnly { get; set; }
     }
 }

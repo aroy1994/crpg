@@ -15,5 +15,9 @@
       "minimum": 2
     }
   ],
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "fastAfflictionRecovery"
+    }
+  ]
 }

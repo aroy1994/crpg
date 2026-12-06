@@ -36,6 +36,21 @@ namespace Crpg.Game.Characters
         public TimedBuffs(Character character)
         {
             _character = character;
+            _character.AfflictionSaveModifiers = AfflictionSaveModifiers;
+        }
+
+        /// <summary>A-4: the best sight an elixir gives now ("darkvision"), or null.</summary>
+        public string Vision => _active.Select(b => b.Item.Elixir.Vision).Where(v => v != null).OrderByDescending(v => v == "darkvision").FirstOrDefault();
+
+        /// <summary>A-4: save rules from the elixirs working now (Antidote, Antiplague).</summary>
+        public IEnumerable<Crpg.Data.SaveRuleData> SaveRules => _active.SelectMany(b => b.Item.Elixir.SaveRules);
+
+        /// <summary>A-4: an elixir's bonus to saves against a poison or disease (the best of each type counts).</summary>
+        private IEnumerable<Modifier> AfflictionSaveModifiers(Crpg.Rules.Afflictions.AfflictionKind kind)
+        {
+            var trait = "trait." + kind.ToString().ToLowerInvariant();
+            return SaveRules.Where(r => r.Bonus != 0 && r.Traits.Contains(trait))
+                .Select(r => new Modifier(Prefix + "against " + kind.ToString().ToLowerInvariant(), r.Bonus, Crpg.Game.Combat.SaveTraits.ModifierTypeOf(r.BonusType)));
         }
 
         public IReadOnlyList<TimedBuff> Active => _active;
@@ -105,6 +120,7 @@ namespace Crpg.Game.Characters
         public void Attach(Character character)
         {
             _character = character;
+            _character.AfflictionSaveModifiers = AfflictionSaveModifiers;
             Apply();
         }
 

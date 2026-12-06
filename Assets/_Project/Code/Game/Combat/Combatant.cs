@@ -147,6 +147,9 @@ namespace Crpg.Game.Combat
         /// <summary>A-3: ways this creature ignores difficult terrain (feats, heritage, worn items, its stat block).</summary>
         public List<Crpg.Data.TerrainIgnoreData> TerrainIgnores { get; } = new List<Crpg.Data.TerrainIgnoreData>();
 
+        /// <summary>A-4: rules from feats for saves against effects with certain traits (Forlorn, Unwavering Mien).</summary>
+        public List<Crpg.Data.SaveRuleData> SaveRules { get; } = new List<Crpg.Data.SaveRuleData>();
+
         /// <summary>How it sees in the dark (darkvision sees through magical darkness).</summary>
         public Exploration.Vision Vision { get; set; }
 

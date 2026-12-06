@@ -1,13 +1,13 @@
 # Task 4-11 status: level 1–3 feats and level 0–4 items
 
-Generated at the end of task 4-11. Scope: every level 1–3 feat a first-release character can take (general and skill
+Generated at the end of task 4-11; counts and lists refreshed in A-4. Scope: every level 1–3 feat a first-release character can take (general and skill
 feats, Fighter/Rogue/Cleric/Sorcerer/Wizard class feats, Human/Dwarf/Elf/Halfling ancestry feats) and every item of
 level 0–4.
 
 | | Working | Still flagged (`needsEngineSupport`) | Total |
 |---|---|---|---|
-| Feats | 56 | 132 | 188 |
-| Items | 244 | 147 | 391 |
+| Feats | 62 | 126 | 188 |
+| Items | 248 | 143 | 391 |
 
 "Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
 they're listed under **Partly implemented** below. Everything else that's still flagged is listed with the reason.
@@ -47,6 +47,21 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 | `item.smoke-ball-lesser` | A 5-foot concealing burst around the user for 1 minute. (It is now a consumable, so it shows up in the combat pack.) |
 
 **Recall Knowledge** (new action, Player Core): 1 action against an enemy. The skill comes from the creature's traits (the best of them for the character), the DC is the GM Core level-based DC (+2 uncommon, +5 rare, +10 unique), and the roll is secret (no hero point prompt). Success: one fact (weakest save, then weaknesses, resistances, immunities, strongest save); critical success: two; critical failure: a false fact that looks like a true one. One try per character per creature per fight.
+
+## Revisited in A-4 (feats and items pass 3)
+
+| ID | Notes |
+|---|---|
+| `feat.forlorn` | +1 circumstance to saves against emotion effects, and a success against one is a critical success. Spells carry their traits, so this works for any emotion spell. |
+| `feat.unwavering-mien` | A foe's mental spell effect that lasts 2 rounds or more is 1 round shorter; saves against sleep effects are a degree better. |
+| `feat.haughty-obstinacy` | A success against a mental spell that takes control of you is a critical success. Which spells count is a list in the feat's data (Command, Charm, Dominate, Suggestion, Subconscious Suggestion). The Coerce part isn't in: nobody Coerces the party yet. |
+| `feat.feather-step` | You may Step into difficult terrain (not greater). It still costs the extra movement. |
+| `feat.rock-runner` | Ignores difficult terrain tagged stone, earth or rubble. The Balance part waits for Balance (no balancing in the game yet). |
+| `feat.fast-recovery` | A success against an ongoing poison or disease lowers its stage by 2 (1 if virulent, and every success counts), a critical success by 3 (2 if virulent). Resting gives twice the HP and lowers drained by 2. |
+| `item.darkvision-elixir-lesser`, `item.darkvision-elixir-moderate` | Darkvision for 10 minutes or 1 hour, in exploration lighting and in fights. |
+| `item.antidote-lesser`, `item.antiplague-lesser` | +2 item bonus to Fortitude saves against poisons (6 hours) or diseases (24 hours), including the saves at the end of each stage. |
+
+**Saves that know their effect's traits** (new): feats and elixirs carry save rules (the traits they cover, a bonus, success becomes critical success, a degree better, shorter mental effects). Spell saves read the spell's traits; affliction saves read the affliction's kind.
 
 ## Partly implemented
 
@@ -177,18 +192,16 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Survey Wildlife (`feat.survey-wildlife`, skill 1)
 - Terrain Stalker (`feat.terrain-stalker`, skill 1)
 
-**Needs Recall Knowledge, which isn't an action yet.** (4)
+**Recall Knowledge exists since B-6; these feats' own effects (free or reaction uses, Lore and identification) aren't built yet.** (4)
 
 - Automatic Knowledge (`feat.automatic-knowledge`, skill 2)
 - Clever Gambit (`feat.clever-gambit`, class 2, rogue)
 - Oddity Identification (`feat.oddity-identification`, skill 1)
 - Unmistakable Lore (`feat.unmistakable-lore`, skill 2)
 
-**Needs terrain types (difficult, uneven, water), which the movement system doesn't have.** (5)
+**Difficult terrain exists since A-3; these need water, swimming or terrain types the game doesn't have.** (3)
 
 - Breath Control (`feat.breath-control`, general 1)
-- Feather Step (`feat.feather-step`, general 1)
-- Rock Runner (`feat.rock-runner`, ancestry 1, dwarf)
 - Terrain Expertise (`feat.terrain-expertise`, skill 1)
 - Underwater Marauder (`feat.underwater-marauder`, skill 1)
 
@@ -199,11 +212,8 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Tumble Behind (`feat.tumble-behind-rogue`, class 1, rogue)
 - Underhanded Assault (`feat.underhanded-assault`, class 2, rogue)
 
-**Needs saves that know their effect's traits (mental, emotion, fear...).** (4)
+**Saves know their effect's traits since A-4; this needs Sense Motive and Aid against enchantment.** (1)
 
-- Forlorn (`feat.forlorn`, ancestry 1, elf)
-- Haughty Obstinacy (`feat.haughty-obstinacy`, ancestry 1, human)
-- Unwavering Mien (`feat.unwavering-mien`, ancestry 1, elf)
 - Watchful Halfling (`feat.watchful-halfling`, ancestry 1, halfling)
 
 **Needs forced movement. Shove and Grapple exist since 4-2h; Reposition and these feats' own effects aren't built yet.** (4)
@@ -230,9 +240,8 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Quick Draw (`feat.quick-draw`, class 2, rogue)
 - Rebounding Toss (`feat.rebounding-toss`, class 2, fighter)
 
-**Afflictions (poisons and diseases) exist since B-3; these feats' own effects aren't built yet.** (3)
+**Afflictions exist since B-3; these need Treat Disease and Treat Poison, which aren't actions yet.** (2)
 
-- Fast Recovery (`feat.fast-recovery`, general 1)
 - Robust Recovery (`feat.robust-recovery`, skill 2)
 - Unusual Treatment (`feat.unusual-treatment`, skill 2)
 
@@ -411,14 +420,12 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Thieves' Toolkit (Infiltrator) (`item.thieves-toolkit-infiltrator`, level 3)
 - Spyglass (Fine) (`item.spyglass-fine`, level 4)
 
-**Needs vision and light rules (darkness, darkvision, concealment).** (7)
+**Needs vision and light rules (darkness, darkvision, concealment).** (5)
 
 - Corrective Lenses (`item.corrective-lenses`, level 0)
 - Oil (`item.oil`, level 0)
 - Matchstick (`item.matchstick`, level 1)
 - Cat's Eye Elixir (`item.cats-eye-elixir`, level 2)
-- Darkvision Elixir (Lesser) (`item.darkvision-elixir-lesser`, level 2)
-- Darkvision Elixir (Moderate) (`item.darkvision-elixir-moderate`, level 4)
 - Mistform Elixir (Lesser) (`item.mistform-elixir-lesser`, level 4)
 
 **Poison: needs afflictions and applying poison to weapons.** (5)
@@ -470,10 +477,8 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Ghost Touch (`item.ghost-touch`, level 4)
 - Reinforcing Rune (Minor) (`item.reinforcing-rune-minor`, level 4)
 
-**Protects against afflictions, which aren't modeled yet.** (2)
+**Protects against afflictions (built in A-4).** (0)
 
-- Antidote (Lesser) (`item.antidote-lesser`, level 1)
-- Antiplague (Lesser) (`item.antiplague-lesser`, level 1)
 
 **Changes appearance only; no character appearance editing yet.** (2)
 
