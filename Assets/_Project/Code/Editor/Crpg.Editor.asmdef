@@ -9,7 +9,10 @@
         "Unity.AI.Navigation.Editor",
         "Crpg.Data",
         "YarnSpinner.Unity",
-        "Crpg.Rules"
+        "Crpg.Rules",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [
         "Editor"

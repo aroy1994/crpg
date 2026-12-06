@@ -6,7 +6,9 @@
         "Crpg.Game",
         "Crpg.Data",
         "Unity.InputSystem",
-        "YarnSpinner.Unity"
+        "YarnSpinner.Unity",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
