@@ -1,0 +1,103 @@
+# System Doc: Batch 4, the Story Build (2026-12-12)
+
+Turn the approved quest outline (`docs/story/quest-outline.md`) into the playable first release story: the opening, the main quest M1–M7, three companion quests, six side quests, and the art to stage them. Read the outline and `docs/world/*.md` first.
+
+**Run rules:** the "Overnight rules" in `docs/systems/overnight-1.md` (no waiting for an OK, no stopping to ask, "Questions for the owner" in each Result, push after every task, `[!]` and move on if blocked). This batch is long: commit often. Finish with `docs/batch-4-summary.md`, including **a flowchart of every story choice and the flags it sets** (`docs/story/choices-and-flags.md`).
+
+Where this spec says "PM default", the project manager chose it; build it with numbers in data.
+
+## Writing rules (apply to every line of dialogue)
+- **Tone:** hopeful but scarred. Mostly serious; warmth and dry wit come from characters, never from mocking the world. **Teen:** darkness by implication, no gore. **No romance, no sexual content, no innuendo.**
+- **Original words only.** No Paizo setting names or text. Our names only (see the world docs and the Glossary terms used there).
+- **Voices:**
+  - **Lady Elinor Thorne:** proud, tired, precise; debts have taught her to count every word.
+  - **Inquisitor Matthias Rook:** cold, methodical, never raises his voice; asks the same question twice.
+  - **Brunna Ironvein:** blunt dwarf guildmaster; grief comes out as anger.
+  - **Osric Penn:** smooth banker's agent; polite, evasive, everything has a price.
+  - **Sir Garrick Vane:** courteous, charming, threatening only by implication.
+  - **Father Tobin:** gentle, frightened of what came out of the mine, steady when it counts.
+  - **Captain Hale:** practical veteran, money first, decent underneath.
+  - **Wren:** steady, dry humor, tired of war but not of doing right.
+  - **Tobs:** quick, funny, evasive, guilty.
+  - **Vance:** brilliant, charming, hungry for knowledge; never quite answers a moral question.
+  - **[The Mark] / Vaelthas:** few words, intimate, patient, always offering; never threatens outright.
+- **Length:** most lines under 30 words; most conversations under 25 nodes. Every important conversation offers at least one choice that a companion reacts to.
+- **Checks:** label as "[Skill DC N]". **PM default DCs:** use the GM Core DC-by-level table (fact-check on AoN) for the area's level; "hard" checks +2, "easy" −2. Failed checks are final unless tagged `#retry_on_improve`.
+- **Standing:** use the 4-6 named amounts; a typical choice moves a faction or person ±5, a major choice ±10 to ±15; morality ±5 for most choices, ±10 for major ones. Document every change in `choices-and-flags.md`.
+- Write a short **companion interjection** wherever a companion would obviously have something to say.
+
+## Mark favors and gifts (PM defaults; the owner may change them)
+- **Favors** (offered by whispers in dialogue or combat; each accepted favor is `mark.favor`, +3):
+  - **Second Chance:** reroll a just-failed check (fortune).
+  - **Whispered Secret:** reveal one hidden dialogue option or an NPC's secret.
+  - **Cold Surge:** your next Strike or spell this turn deals an extra 1d6 void damage.
+- **Gifts** (lasting; `mark.gift`, +10):
+  - **Breaking the ward (M6):** *Unwritten Sight*: darkvision, and once per day ask the Mark a question (a Whispered Secret with no Mark score cost).
+  - **First dream, if accepted:** *Hollow Strength*: +1 status bonus to Intimidation, and the [The Mark] option in some conversations.
+- Mending the ward (M6) and St. Corvin's rite (S3) count as **rites** (`mark.rite`, −5) and give the **Vigil's Blessing** (+1 status bonus to saves against occult effects).
+- Build these as data (feats or effects) with the existing systems; fact-check anything that borrows a rules element.
+
+## Companion banter and Devoted moves
+- **Banter (PM default):** short 2–4 line exchanges triggered by data (on entering an area the first time, after major choices, at rests), only between companions in the party. Write about 12 across the release.
+- **Devoted moves:** still open; leave the data slots empty.
+
+---
+
+## T-1 Fading walls and mine terrain
+- **Wall fading:** walls, roofs and props between the camera and any party member (or the hovered target) fade to a see-through dither, Owlcat-style, instead of being cut away. Works in all gameplay scenes, with a tunable distance and fade speed.
+- **Difficult terrain** patches (rubble, mud, flood water) in the three mine scenes, using the A-3 terrain system.
+- **Done when:** walls fade in town and mine; screenshots; pushed.
+
+## T-2 Blender prop kit and world dressing (do right after T-1)
+Build with Blender scripts (see CLAUDE.md, "Art tools"). Painted-style materials or vertex-color gradients that sit well next to the free dungeon pack under our lighting.
+- **Mine:** timber supports and beams, rubble piles (3 sizes), collapsed-tunnel pieces, ore carts and rails, lanterns, ladders, barrels, crates, a winch, blasting-powder kegs, fuse cord coils.
+- **Elder Age:** carved pillars, arch, wall panels with "carvings" (relief made with geometry), broken ward stones (whole and shattered), the hero **ward stone** for M6 (with an emissive rune channel), a sealed door.
+- **Story props:** the sealed order (scroll with wax seal), strongbox, ledger, letters, Blackwood silver coins in a chest, Hollow Banner badge, chapel cots and candles, a tithe barn shell, market stall variants.
+- **Town building kit (the owner says the world looks bare and blocky; this is a priority):** modular timber-frame walls, plaster panels, doors, shuttered windows, roofs (thatch and shingle), chimneys, porches, so Old Dell gets real houses, Thorne Manor, the chapel (with a bell tower), the mill (with a wheel), the Lucky Strike tavern, the assay house, the counting-house and the guildhall. **Boomtown pieces:** canvas tents, timber shacks, lean-tos, signboards, hitching rails, a mine-gate headframe.
+- **Set dressing everywhere:** fences, walls, carts, wagons, sacks, firewood, tools, market goods, a well, troughs, barrels and crates, lanterns on posts, laundry lines, banners. **Nature:** rocks and boulders, stumps, logs, bushes, simple stylized trees (low-poly trunks with clumped leaf cards), grass and flower patches, mud puddles. Sculpt the ground (terrain or meshes) so nothing sits on a flat plane: paths, slopes, a river bank for the mill.
+- **Lighting and life:** the dungeon and town-dusk lighting presets from A-1 in the real scenes; torches, windows that glow, chimney smoke and dust particles; a few idle townsfolk (Polytope + painted look + Kevin Iglesias idle and walk) standing, working or wandering on simple routes.
+- Replace greybox props in the four story scenes with the kit (and the dungeon pack where it fits). Every key building and room in the outline should read as what it is from the game camera.
+- **Done when:** the kit builds from scripts, the scenes use it, `docs/art/prop-kit.md` lists every prop, 4–6 screenshots from the game camera (Old Dell, the Diggings, the mine gate, a mine level, the Breach); pushed.
+
+## T-3 The opening (M1)
+- New scene or section for the **mine approach and blast**: arrival at the mine gate, Foreman Coombs's camp, the blast (camera shake, dust, light flash, sound if any is imported), the deep gallery with the carvings splitting, the cold rush and the Mark (a short in-engine sequence using Yarn and camera moves; no cinematic tools needed).
+- **The escape:** a tutorial path to the surface with hints (movement, combat with a few vermin, helping an injured miner with Medicine or carrying), ending in a fade.
+- **The chapel:** waking in the Chapel of St. Wendel with Father Tobin.
+- Character creation (and Quick Start) leads straight into this.
+- **Done when:** a new game plays from creation through the chapel; screenshots; pushed.
+
+## T-4 Main quest in town (M2, M4)
+- Quest data (`quest.unwritten-door` with stages) and Yarn for Lady Thorne, Rook (questioning and the first suspicion check), Brunna, Captain Hale (**Wren joins**), Osric Penn, Father Tobin, Sir Garrick Vane's visit, and **Vance joining**.
+- Any-two-of-three leads logic; journal entries for every stage.
+- **The first dream** after the first rest in M4 (offers the *Hollow Strength* gift).
+- Town NPC "bark" lines (one-liners when clicked) for ordinary townsfolk, reacting to the blast, the player's reputation and the mark's stage.
+- **Done when:** M2 and M4 play through with every choice working; tests for the quest logic; pushed.
+
+## T-5 The mine (M3, M5)
+- **Upper Workings:** trapped-miner rescues (a timed choice using the party clock or turns), saboteur fights, **Tobs's rescue and joining**, clues.
+- **Deep Works:** flooded galleries (difficult terrain), the hideout, **Mags Vettel** (fight, bribe or talk down), the evidence room (items with IDs: orders, silver, Vane's letter, the paymaster's ledger), the captured Banner, and **Tobs's secret** with its three outcomes.
+- Encounters rebalanced to the outline's levels; loot fitting levels 1–3.
+- **Done when:** both levels play through with every branch; pushed.
+
+## T-6 The Breach and the finale (M6, M7)
+- **Breach:** the Touched, the Vigil's ghosts (fight or reason; Father Tobin's rite knowledge as a bonus or an extra option), Vance's fragment, the **final fight**, the **ward choice** (mend → rite + Vigil's Blessing; break → *Unwritten Sight* gift).
+- **Finale:** Bishop Anselm arrives; the four claimants; **the proof choice** with all consequences (standing, flags, Wren leaving or turning hostile on "sell to Blackwood", a final fight if she turns), **Rook's verdict** (outcomes by suspicion stage and choices), the **epilogue dream**, and an end screen with a short summary of the player's choices ("The story continues…").
+- **Done when:** every ending is reachable; pushed.
+
+## T-7 Companion quests (C1–C3), interjections and banter
+- C1 Wren (Edwin Harrow in Vane's guard; duel, justice or letting go; needs Loyal), C2 Tobs (families, the fuse-lighter; testify, revenge or run), C3 Vance (the Elder text, the arcane gift, first part only).
+- Confrontation scenes for each companion (S-6 hook), written for real now.
+- Interjections in every main conversation where they fit, and ~12 banter exchanges.
+- **Done when:** each quest and confrontation plays; pushed.
+
+## T-8 Side quests (S1–S6)
+- S1 Powder and Lies, S2 Paper Debts, S3 The Quiet Sleep (by implication only: the sleepers are still and cold, nothing more), S4 Old Soldiers (scaled side content on the Ravensmoor road: add a small road area to Silverdell or a new scene), S5 The Witch at the Woods' Edge (Elsa Reed; a small woods'-edge area), S6 The Tithe Barn.
+- Each with journal entries, rewards, standing changes and at least one companion reaction.
+- **Done when:** each side quest plays through every outcome; pushed.
+
+## T-9 Balance and full playthrough
+- XP so the party reaches level 2 around the end of the Upper Workings and level 3 before the Breach (whatever side quests the player does); adjust quest XP rewards, not the leveling table.
+- Merchants' stock and prices for levels 1–3; loot tables.
+- **Automated playthrough tests:** scripted runs through the main quest for each proof choice and both ward choices (fights auto-resolved by AI on both sides is fine), checking flags, journal state and that saves load at every quest stage.
+- Write `docs/story/choices-and-flags.md` (every choice, its standing changes, the flags it sets, what reads them).
+- **Done when:** all runs pass; pushed; `docs/batch-4-summary.md` written with screenshots of the opening, a town conversation, the mine, the Breach and the end screen.

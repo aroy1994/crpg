@@ -641,3 +641,36 @@ Spec section "A-4". **Result:** Built 6 feats and 4 items that the engine could 
      - The Recall Knowledge feats: free or reaction uses, Lore, identification.
      - Watchful Halfling: needs Sense Motive and Aid.
      - Treat Disease and Treat Poison feats: those actions don't exist yet.
+
+---
+
+# Batch 4: the story build (queued 2026-12-12)
+
+**Runs unattended like Batches 1–3.** Spec: `docs/systems/batch-4-story.md`; the story itself: `docs/story/quest-outline.md` (owner-approved). Follow the "Overnight rules" in `docs/systems/overnight-1.md`. This is the longest batch yet: commit often, push after every task. Finish with `docs/batch-4-summary.md` and `docs/story/choices-and-flags.md`.
+
+## [ ] T-1 Fading walls and mine terrain
+Spec section "T-1". **Result:**
+
+## [ ] T-2 Blender prop kit and world dressing
+Spec section "T-2". The owner says the world looks bare and blocky: make it feel lived-in. **Result:**
+
+## [ ] T-3 The opening (M1)
+Spec section "T-3". **Result:**
+
+## [ ] T-4 Main quest in town (M2, M4)
+Spec section "T-4". **Result:**
+
+## [ ] T-5 The mine (M3, M5)
+Spec section "T-5". **Result:**
+
+## [ ] T-6 The Breach and the finale (M6, M7)
+Spec section "T-6". **Result:**
+
+## [ ] T-7 Companion quests, interjections and banter
+Spec section "T-7". **Result:**
+
+## [ ] T-8 Side quests (S1–S6)
+Spec section "T-8". **Result:**
+
+## [ ] T-9 Balance and full playthrough
+Spec section "T-9". **Result:**
