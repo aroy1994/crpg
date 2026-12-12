@@ -673,8 +673,40 @@ Spec section "T-1". **Result:** Done.
 2. Faded walls are 75% see-through and still cast their shadow. Change `fadedAmount` on the camera's WallFader if you want them lighter or heavier.
 3. The mine is still very dark without torches. T-2 brings in the A-1 lighting presets.
 
-## [ ] T-2 Blender prop kit and world dressing
-Spec section "T-2". The owner says the world looks bare and blocky: make it feel lived-in. **Result:**
+## [x] T-2 Blender prop kit and world dressing
+Spec section "T-2". The owner says the world looks bare and blocky: make it feel lived-in. **Result:** Done. See `docs/art/prop-kit.md` for the prop list and how to rebuild.
+
+- **The kit:** 102 props, built by script in Blender 5.3 (`Tools/Blender/build_kit.py` with `kitlib.py`).
+  - Categories: Mine (24), Elder (9), Story (12), Town (20), Boomtown (8), Dressing (16), Nature (13).
+  - Each prop is exported as an FBX to `Art/Generated/<Category>/`, with a `.blend` per category in `Tools/Blender/Sources/`.
+  - Every prop is vertex-painted: flat tones with a soft gradient and noise. Small props stay under about 1,000 triangles, buildings under about 1,700.
+- **Prefabs** (`KitLibrary`, *CRPG > Art > Build Kit Prefabs*):
+  - Three shared materials on the T-1 painted shader: paint, warm glow and violet rune.
+  - A fitted collider on each prop (some have none or only a trunk; the tavern's open front and the arch's way through stay open).
+  - A Fadeable on tall pieces, flickering lights in lanterns and candles, smoke points on chimneys, and a turning mill wheel.
+- **Scenes** (the greybox build runs the kit first):
+  - **Rule:** every greybox piece that blocks movement keeps its collider, name and place. The kit either replaces it (buildings, with their own colliders) or dresses it (the kit model shows and the box still blocks). Scattered dressing never blocks.
+  - **Silverdell:**
+    - Painted ground mesh: two greens, dry patches, worn roads and paths, hills past the edges and behind the mine gate.
+    - Kit versions of every building: the manor, chapel, mill and wheel, Lucky Strike, assay house, counting-house and guildhall, plus six cottages.
+    - Stalls, shacks, tents and the headframe; carts, wells, fences and trees.
+    - About 500 scattered grass and flower patches, bushes and stones.
+    - Dusk grade, chimney smoke, and campfire flames and smoke.
+    - Seven NPC figures, and five townsfolk walking rounds.
+  - **Mine:** rock-chunk walls, timber frames, track, an ore cart, stores, the saboteurs' kegs and fuse, a winch, the evidence room's props, dust, and the dungeon grade.
+  - **Breach:** Elder masonry, pillars, two arches, carved panels, shattered ward stones with sparks, and the sealed door.
+  - **Lights:** greybox lamps are kit lantern posts with flicker. The scene build now refreshes the ambient probe.
+- **New runtime components:** `LightFlicker`, `SlowSpin`, `TownsfolkRound`.
+- **Suites:** EditMode 1189 passed (1 skipped); PlayMode 57 passed (25 skipped: the screenshot tests).
+- **Screenshots:** T-2-1 (Old Dell), T-2-2 (the Diggings and the Lucky Strike), T-2-3 (the mine gate), T-2-4 (the Upper Workings by torchlight), T-2-5 (the Breach's broken wards).
+- **ProjectSettings:** no changes. **Packages:** none.
+
+**Questions for the owner:**
+1. The NPC figures and townsfolk use the free Polytope and Kevin Iglesias packs (A-1). Those packs are git-ignored, so a clone without them shows capsules: the builder skips the figures. Keep it that way, or should the packs go into the repo? Check their license before committing them.
+2. Captain Hale and Maren keep capsules: the docs give no pronoun or look for them. Lady Thorne and Brunna wear the pack's light-armor outfit, because the free pack has no plain women's clothes. Please confirm or describe their looks.
+3. The mines stay as dark as B-1 makes them (6% ambient in darkness, 45% in dim light), so the kit reads only near a light. Raise that floor if it's too dark to play.
+4. The hills are decoration only: the walkable ground stays flat at y = 0. Real slopes would need NavMesh and test work later.
+5. Townsfolk are background only: no dialogue, and they give way to the party.
 
 ## [ ] T-3 The opening (M1)
 Spec section "T-3". **Result:**

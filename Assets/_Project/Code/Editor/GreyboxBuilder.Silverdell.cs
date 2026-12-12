@@ -1,6 +1,9 @@
+using System.Collections.Generic;
+using Crpg.Unity.Art;
 using Crpg.Unity.Session;
 using Crpg.Unity.World;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Crpg.Editor
 {
@@ -8,6 +11,8 @@ namespace Crpg.Editor
     /// M8a: Silverdell as one scene (120 x 80 units, 1 unit = 5 ft). Old Dell to the west, the Diggings to the east
     /// with the mine gate against the hill, and the outskirts along the south: the road to Ravensmoor, the edge of
     /// the deep woods and the Grey Company camp.
+    /// T-2: dressed with the Blender kit: kit buildings (with their own colliders) where the boxes stood, a painted
+    /// ground that rises into hills past the edges, dusk grading, chimney smoke, a campfire, and townsfolk.
     /// </summary>
     public static partial class GreyboxBuilder
     {
@@ -16,11 +21,30 @@ namespace Crpg.Editor
 
         public const string OutfitterId = "merchant.silverdell-outfitter";
 
+        private static readonly Rect SilverdellBounds = new Rect(-60f, -40f, 120f, 80f);
+
+        /// <summary>Roads and bare yards, painted into the ground (and kept clear of scattered grass).</summary>
+        private static readonly (Rect rect, Color color, float feather)[] SilverdellPaths =
+        {
+            (new Rect(-60f, -2.5f, 112f, 5f), new Color(0.42f, 0.34f, 0.25f), 1.6f),     // main street
+            (new Rect(-3f, -40f, 6f, 42f), new Color(0.42f, 0.35f, 0.26f), 1.6f),        // Ravensmoor road
+            (new Rect(40f, 2f, 6f, 16f), new Color(0.36f, 0.3f, 0.23f), 1.4f),           // mine track
+            (new Rect(40f, 13f, 12f, 10f), new Color(0.34f, 0.29f, 0.23f), 2f),          // gate yard
+            (new Rect(-8f, -16f, 58f, 12f), new Color(0.37f, 0.3f, 0.22f), 3f),          // the Diggings' trodden mud
+            (new Rect(-47.5f, 2f, 3f, 15f), new Color(0.5f, 0.46f, 0.4f), 0.8f),         // manor drive (gravel)
+            (new Rect(-23f, 2f, 2.5f, 17f), new Color(0.44f, 0.37f, 0.28f), 0.8f),       // chapel path
+            (new Rect(4.8f, 2f, 2.5f, 16f), new Color(0.44f, 0.37f, 0.28f), 0.8f),       // counting-house path
+            (new Rect(24.8f, 2f, 2.5f, 19f), new Color(0.44f, 0.37f, 0.28f), 0.8f),      // guildhall path
+            (new Rect(11f, 2f, 12f, 4f), new Color(0.4f, 0.33f, 0.24f), 1f),             // Lucky Strike front
+            (new Rect(3f, -31.5f, 18f, 3f), new Color(0.42f, 0.35f, 0.26f), 1.2f),       // track to the camp
+            (new Rect(21f, -37f, 14f, 14f), new Color(0.38f, 0.32f, 0.24f), 2.5f),       // camp ground
+        };
+
         private static void BuildSilverdell()
         {
             var scene = StartScene(SceneNames.Silverdell);
-            SetLighting(new Color(1f, 0.74f, 0.52f), 0.9f, new Vector3(30f, -55f, 0f),
-                new Color(0.42f, 0.45f, 0.55f), new Color(0.3f, 0.3f, 0.32f), new Color(0.16f, 0.15f, 0.14f));
+            SetLighting(new Color(1f, 0.7f, 0.48f), 0.95f, new Vector3(28f, -55f, 0f),
+                new Color(0.4f, 0.42f, 0.52f), new Color(0.3f, 0.28f, 0.3f), new Color(0.16f, 0.15f, 0.14f), new Color(0.32f, 0.3f, 0.33f), 0.004f);
 
             var env = Root("Environment");
             var grass = Mat("Town Grass", new Color(0.3f, 0.35f, 0.24f));
@@ -28,89 +52,115 @@ namespace Crpg.Editor
             var green = Mat("Village Green", new Color(0.36f, 0.45f, 0.27f));
             var stone = Mat("Town Stone", new Color(0.5f, 0.48f, 0.45f));
             var timber = Mat("Timber", new Color(0.4f, 0.29f, 0.2f));
-            var plaster = Mat("Plaster", new Color(0.62f, 0.58f, 0.5f));
-            var roof = Mat("Roof", new Color(0.3f, 0.17f, 0.14f));
-            var canvas = Mat("Canvas", new Color(0.6f, 0.55f, 0.42f));
-            var leaves = Mat("Leaves", new Color(0.16f, 0.24f, 0.14f));
             var rock = Mat("Hill Rock", new Color(0.36f, 0.35f, 0.34f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
             var water = Mat("Water", new Color(0.12f, 0.2f, 0.25f), 0.9f);
 
-            Floor(env, "Ground", new Rect(-60f, -40f, 120f, 80f), grass);
+            // The flat floor still carries the collider and NavMesh; the painted ground over it is what you see.
+            HideRenderer(Floor(env, "Ground", SilverdellBounds, grass));
+            var dressing = Root("Dressing");
+            PaintedGround(dressing, "Ground-Silverdell", SilverdellBounds, 30f, SilverdellGround, MineHillLift);
             var labels = Root("Labels");
             var people = Root("People");
             var spawns = Root("Spawn Points");
             var areas = Root("Areas");
             var lights = Root("Lights");
+            var life = Root("Life");
+            Grade(lights, ArtLookTestBuilder.TownProfilePath);
 
-            // Roads: the main street east-west, the Ravensmoor road south, and the track to the mine gate.
-            Strip(env, "Main Street", new Rect(-60f, -2.5f, 112f, 5f), mud);
-            Strip(env, "Ravensmoor Road", new Rect(-3f, -40f, 6f, 42f), mud);
-            Strip(env, "Mine Track", new Rect(40f, 2f, 6f, 16f), mud);
-            Strip(env, "Gate Yard", new Rect(40f, 13f, 12f, 10f), mud);
-            Strip(env, "Diggings Mud", new Rect(-8f, -16f, 58f, 12f), mud, 0.015f);
+            // Roads: the main street east-west, the Ravensmoor road south, and the track to the mine gate (painted
+            // into the ground now; the strips stay, unseen, so the layout reads the same in the editor's hierarchy).
+            HideRenderer(Strip(env, "Main Street", new Rect(-60f, -2.5f, 112f, 5f), mud));
+            HideRenderer(Strip(env, "Ravensmoor Road", new Rect(-3f, -40f, 6f, 42f), mud));
+            HideRenderer(Strip(env, "Mine Track", new Rect(40f, 2f, 6f, 16f), mud));
+            HideRenderer(Strip(env, "Gate Yard", new Rect(40f, 13f, 12f, 10f), mud));
+            HideRenderer(Strip(env, "Diggings Mud", new Rect(-8f, -16f, 58f, 12f), mud, 0.015f));
 
             // ---- Old Dell ----
-            Strip(env, "Village Green", new Rect(-42f, -16f, 20f, 12f), green, 0.03f);
-            Tree(env, new Vector3(-32f, 0f, -10f), 1.4f, timber, leaves);
+            HideRenderer(Strip(env, "Village Green", new Rect(-42f, -16f, 20f, 12f), green, 0.03f));
+            Kit(env, "tree_b", "Tree", new Vector3(-35f, 0f, -12.5f), 40f, 1.2f);
+            Kit(env, "well", "Well", new Vector3(-29.5f, 0f, -12.5f), 15f);
+            Kit(env, "bench", "Bench", new Vector3(-37.5f, 0f, -7.5f), 80f);
+            Kit(env, "bench", "Bench", new Vector3(-25f, 0f, -14.5f), 10f);
+            Decor(env, "banner_pole", "Green Banner", new Vector3(-23.5f, 0f, -5f), 200f);
             Label(labels, "Village green", new Vector3(-32f, 7f, -10f));
             LatePerson(people, "Inquisitor Rook", new Vector3(-28f, 0f, -7f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
 
-            Box(env, "Thorne Manor", new Vector3(-46f, 3f, 24f), new Vector3(14f, 6f, 9f), plaster);
-            Box(env, "Thorne Manor Roof", new Vector3(-46f, 6.6f, 24f), new Vector3(14.4f, 1.2f, 9.4f), roof);
-            Cylinder(env, "Thorne Manor Tower", new Vector3(-38f, 4.5f, 28f), new Vector3(4f, 4.5f, 4f), stone);
-            Box(env, "Manor Wall West", new Vector3(-54f, 0.8f, 14f), new Vector3(0.6f, 1.6f, 12f), stone);
-            Box(env, "Manor Wall East", new Vector3(-36f, 0.8f, 12f), new Vector3(0.6f, 1.6f, 8f), stone);
-            Label(labels, "Thorne Manor", new Vector3(-46f, 10f, 24f), 1.3f);
+            Kit(env, "thorne_manor", "Thorne Manor", new Vector3(-46f, 0f, 24.5f), 180f);
+            StoneWall(env, "Manor Wall West", new Vector3(-54f, 0f, 14f), 12f, stone);
+            StoneWall(env, "Manor Wall East", new Vector3(-36f, 0f, 12f), 8f, stone);
+            Label(labels, "Thorne Manor", new Vector3(-46f, 14f, 24f), 1.3f);
             Person(people, "Lady Elinor Thorne", new Vector3(-46f, 0f, 16.5f), "Silverdell_LadyThorne", new Color(0.35f, 0.18f, 0.32f));
 
-            Box(env, "Chapel of St. Wendel", new Vector3(-22f, 2.5f, 26f), new Vector3(6f, 5f, 11f), stone);
-            Box(env, "Chapel Roof", new Vector3(-22f, 5.5f, 26f), new Vector3(6.4f, 1f, 11.4f), roof);
-            Cylinder(env, "Chapel Steeple", new Vector3(-22f, 5f, 33f), new Vector3(2.2f, 5f, 2.2f), stone);
-            Label(labels, "Chapel of St. Wendel", new Vector3(-22f, 11.5f, 26f), 1.2f);
+            Kit(env, "chapel_st_wendel", "Chapel of St. Wendel", new Vector3(-22f, 0f, 26f), 90f);
+            Decor(env, "candle_cluster", "Chapel Candles", new Vector3(-20.6f, 0f, 19.6f));
+            Label(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
             Person(people, "Father Tobin", new Vector3(-22f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
 
-            Box(env, "Mill", new Vector3(-52f, 2f, 0f), new Vector3(6f, 4f, 6f), timber);
-            Box(env, "Mill Roof", new Vector3(-52f, 4.5f, 0f), new Vector3(6.4f, 1f, 6.4f), roof);
-            var wheel = Cylinder(env, "Mill Wheel", new Vector3(-52f, 2f, 3.6f), new Vector3(4f, 0.3f, 4f), timber);
-            wheel.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
+            Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
             Strip(env, "Mill Race", new Rect(-60f, 4f, 16f, 2f), water, 0.04f);
-            Label(labels, "Mill", new Vector3(-52f, 7f, 0f));
-            Label(labels, "OLD DELL", new Vector3(-36f, 14f, 6f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
+            Kit(env, "sack_pile", "Flour Sacks", new Vector3(-47.2f, 0f, -4.2f), 30f);
+            Label(labels, "Mill", new Vector3(-52f, 10f, 0f));
+            Label(labels, "OLD DELL", new Vector3(-36f, 16f, 6f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
+
+            // Cottages around Old Dell, with a little yard each.
+            Kit(env, "house_small_a", "Cottage", new Vector3(-30f, 0f, 8.5f), 180f);
+            Kit(env, "house_small_b", "Cottage", new Vector3(-14f, 0f, 9f), 180f);
+            Kit(env, "house_long", "Cottage", new Vector3(-9f, 0f, 27f), 180f);
+            Kit(env, "house_small_a", "Cottage", new Vector3(-16f, 0f, -10f));
+            Kit(env, "house_small_b", "Cottage", new Vector3(-52f, 0f, -10f));
+            Kit(env, "house_small_b", "Cottage", new Vector3(-31f, 0f, 36f), 180f);
+            for (var i = 0; i < 3; i++)
+            {
+                Kit(env, "fence_section", "Fence", new Vector3(-33f + (i * 3f), 0f, 13f));
+                Kit(env, "fence_section", "Fence", new Vector3(-19f + (i * 3f), 0f, -14.5f));
+            }
+
+            Kit(env, "firewood_stack", "Firewood", new Vector3(-25.5f, 0f, 9f), 90f);
+            Decor(env, "laundry_line", "Washing", new Vector3(-12f, 0f, 14f), 10f);
+            Kit(env, "trough", "Trough", new Vector3(-17.5f, 0f, -5.4f));
 
             // ---- The Diggings ----
-            // The Lucky Strike is open at the front so the party can walk in and rest.
-            Box(env, "Lucky Strike Back Wall", new Vector3(17f, 2f, 14.2f), new Vector3(10.4f, 4f, 0.4f), timber);
-            Box(env, "Lucky Strike West Wall", new Vector3(12f, 2f, 10f), new Vector3(0.4f, 4f, 8.4f), timber);
-            Box(env, "Lucky Strike East Wall", new Vector3(22f, 2f, 10f), new Vector3(0.4f, 4f, 8.4f), timber);
-            Box(env, "Lucky Strike Bar", new Vector3(17f, 0.6f, 12.6f), new Vector3(6f, 1.2f, 0.8f), timber);
-            Box(env, "Table 1", new Vector3(14.5f, 0.45f, 9f), new Vector3(1.4f, 0.9f, 1.4f), timber);
-            Box(env, "Table 2", new Vector3(19.5f, 0.45f, 8.5f), new Vector3(1.4f, 0.9f, 1.4f), timber);
-            Label(labels, "The Lucky Strike (rest here)", new Vector3(17f, 7f, 10f), 1.2f);
+            // The Lucky Strike is open at the front so the party can walk in and rest (its prefab blocks only the back,
+            // the sides and the bar).
+            Kit(env, "lucky_strike", "Lucky Strike", new Vector3(17f, 0f, 10f), 180f);
+            Kit(env, "table", "Table 1", new Vector3(14.5f, 0f, 9f), 0f);
+            Kit(env, "table", "Table 2", new Vector3(19.5f, 0f, 8.5f), 0f);
+            foreach (var (x, z) in new[] { (14.5f, 8.1f), (14.5f, 9.9f), (19.5f, 7.6f), (19.5f, 9.4f) })
+            {
+                Decor(env, "bench", "Bench", new Vector3(x, 0f, z));
+            }
+
+            Kit(env, "hitching_rail", "Hitching Rail", new Vector3(11f, 0f, 4.2f));
+            Label(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
             Area(areas, "area.lucky-strike", new Vector3(17f, 1f, 10f), new Vector3(10f, 6f, 8f));
             Lamp(lights, "Lucky Strike Lamp", new Vector3(17f, 0f, 6.5f), new Color(1f, 0.7f, 0.4f), 10f, "bright");
             LatePerson(people, "Magister Aurelian Vance", new Vector3(24f, 0f, 5f), "Silverdell_Vance", new Color(0.2f, 0.22f, 0.45f), "flag.vance-arrived");
 
-            Box(env, "Assay House", new Vector3(32f, 2f, 9f), new Vector3(6f, 4f, 6f), stone);
-            Label(labels, "Assay house", new Vector3(32f, 6.5f, 9f));
+            Kit(env, "assay_house", "Assay House", new Vector3(32f, 0f, 9f), 180f);
+            Kit(env, "barrel", "Barrel", new Vector3(36.2f, 0f, 5.4f));
+            Kit(env, "barrel", "Barrel", new Vector3(36.9f, 0f, 6.3f));
+            Label(labels, "Assay house", new Vector3(32f, 8f, 9f));
 
-            Box(env, "Fennimore Counting-House", new Vector3(6f, 3f, 25f), new Vector3(9f, 6f, 7f), plaster);
-            Box(env, "Counting-House Roof", new Vector3(6f, 6.4f, 25f), new Vector3(9.4f, 0.8f, 7.4f), roof);
-            Label(labels, "House Fennimore counting-house", new Vector3(6f, 9.5f, 25f), 1.1f);
+            Kit(env, "counting_house", "Fennimore Counting-House", new Vector3(6f, 0f, 26f), 180f);
+            Label(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f);
             Person(people, "Master Osric Penn", new Vector3(6f, 0f, 19.5f), "Silverdell_OsricPenn", new Color(0.55f, 0.45f, 0.2f));
 
-            Box(env, "Compact Guildhall", new Vector3(26f, 3f, 27f), new Vector3(11f, 6f, 8f), stone);
-            Box(env, "Guildhall Roof", new Vector3(26f, 6.5f, 27f), new Vector3(11.4f, 1f, 8.4f), roof);
-            Label(labels, "Deepdelve Compact guildhall", new Vector3(26f, 10f, 27f), 1.1f);
+            Kit(env, "guildhall", "Compact Guildhall", new Vector3(26f, 0f, 28.5f), 180f);
+            Label(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
             Person(people, "Brunna Ironvein", new Vector3(26f, 0f, 21.5f), "Silverdell_Brunna", new Color(0.45f, 0.3f, 0.2f));
 
+            var stalls = new[] { "market_stall_produce", "market_stall_cloth", "market_stall_tools", "market_stall_produce" };
             for (var i = 0; i < 4; i++)
             {
-                var x = -4f + (i * 3.5f);
-                Box(env, $"Market Stall {i + 1}", new Vector3(x, 0.5f, -10f), new Vector3(2.4f, 1f, 1.4f), timber);
-                Box(env, $"Market Awning {i + 1}", new Vector3(x, 2.1f, -10f), new Vector3(2.8f, 0.15f, 2f), canvas);
+                Kit(env, stalls[i], $"Market Stall {i + 1}", new Vector3(-4f + (i * 3.5f), 0f, -10f), 180f);
             }
 
+            Decor(env, "market_goods", "Market Goods", new Vector3(-8f, 0f, -9.2f), 90f);
+            Kit(env, "sack_pile", "Market Sacks", new Vector3(9.6f, 0f, -9.6f));
+            Kit(env, "cart", "Handcart", new Vector3(12.5f, 0f, -13.5f), 30f);
+            Decor(env, "banner_pole", "Market Banner", new Vector3(1f, 0f, -6.6f), 170f);
             Label(labels, "Market", new Vector3(1f, 5f, -10f));
 
             // B-7: an outfitter at the first stall sells clothes that hide the Mark and replacement picks (merchant data).
@@ -118,21 +168,49 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Place(outfitter, people, "Maren (outfitter)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
             TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Maren's Outfitters", new string[0], merchantId: OutfitterId);
             Label(outfitter, "Maren's Outfitters", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
+
+            var shacks = new[] { "shack_a", "shack_b", "lean_to" };
             for (var i = 0; i < 6; i++)
             {
                 var x = 30f + ((i % 3) * 6f);
                 var z = -13f + ((i / 3) * 6f);
-                Box(env, $"Shack {i + 1}", new Vector3(x, 1.2f, z), new Vector3(3.6f, 2.4f, 3f), i % 2 == 0 ? timber : canvas, i * 17f);
+                Kit(env, shacks[i % 3], $"Shack {i + 1}", new Vector3(x, 0f, z), i * 17f);
             }
 
-            Label(labels, "THE DIGGINGS", new Vector3(20f, 14f, 0f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
+            Kit(env, "tent_canvas", "Prospector's Tent", new Vector3(18.5f, 0f, -14.5f), 5f);
+            Kit(env, "tent_large", "Store Tent", new Vector3(47f, 0f, -12f), 90f);
+            Decor(env, "laundry_line", "Washing", new Vector3(36f, 0f, -16.5f), 0f);
+            Kit(env, "firewood_stack", "Firewood", new Vector3(44.5f, 0f, -7.5f), 20f);
+            Kit(env, "signboard", "Diggings Sign", new Vector3(-6.5f, 0f, -4.6f), 0f);
+            Label(labels, "THE DIGGINGS", new Vector3(20f, 16f, 0f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
-            // The mine gate, cut into the hill at the east edge.
-            Box(env, "Hill", new Vector3(58f, 5f, 18f), new Vector3(8f, 10f, 30f), rock);
+            // The mine gate, cut into the hill at the east edge: the hill box still blocks, the painted ground climbs over
+            // it, and rock chunks frame the mouth under a big timber frame.
+            HideRenderer(Box(env, "Hill", new Vector3(58f, 5f, 18f), new Vector3(8f, 10f, 30f), rock));
             Box(env, "Mine Mouth", new Vector3(53.6f, 2f, 18f), new Vector3(1f, 4f, 5f), dark);
-            Cylinder(env, "Gate Post North", new Vector3(52f, 2.5f, 21.5f), new Vector3(0.8f, 2.5f, 0.8f), timber);
-            Cylinder(env, "Gate Post South", new Vector3(52f, 2.5f, 14.5f), new Vector3(0.8f, 2.5f, 0.8f), timber);
-            Box(env, "Gate Lintel", new Vector3(52f, 5.2f, 18f), new Vector3(0.8f, 0.6f, 8f), timber);
+            var gatePost = Cylinder(env, "Gate Post North", new Vector3(52f, 2.5f, 21.5f), new Vector3(0.8f, 2.5f, 0.8f), timber);
+            Dress(gatePost, "mine_support_frame", new Vector3(52.2f, 0f, 18f), 90f, new Vector3(2.5f, 1.8f, 1.6f));
+            HideRenderer(Cylinder(env, "Gate Post South", new Vector3(52f, 2.5f, 14.5f), new Vector3(0.8f, 2.5f, 0.8f), timber));
+            HideRenderer(Box(env, "Gate Lintel", new Vector3(52f, 5.2f, 18f), new Vector3(0.8f, 0.6f, 8f), timber));
+            foreach (var (kitName, x, z, scale) in new[]
+            {
+                ("rock_wall_c", 55.5f, 12f, 1.6f), ("rock_wall_c", 55.5f, 24.5f, 1.6f), ("rock_wall_a", 56f, 7f, 1.5f), ("rock_wall_a", 56f, 29f, 1.5f),
+                ("rock_wall_b", 58f, 18f, 1.8f), ("boulder", 55f, 3f, 1f), ("boulder", 55f, 33f, 1.1f),
+            })
+            {
+                Decor(env, kitName, "Hill Rock", new Vector3(x, 0f, z), x * z, scale);
+            }
+
+            for (var z = 3f; z < 18f; z += 2f)
+            {
+                Decor(env, "rail_straight", "Track", new Vector3(43f, 0f, z));
+            }
+
+            Kit(env, "ore_cart", "Ore Cart", new Vector3(47.6f, 0f, 8f));
+            Kit(env, "headframe", "Headframe", new Vector3(47f, 0f, 29f));
+            Kit(env, "powder_kegs_stack", "Powder Kegs", new Vector3(44.5f, 0f, 13.8f), 30f);
+            Kit(env, "crate", "Crate", new Vector3(50.6f, 0f, 22.4f), 10f);
+            Kit(env, "crate_small", "Crate", new Vector3(49.4f, 0f, 22.8f), 35f);
             Exit(env, "Mine gate to the Upper Workings", new Vector3(51.5f, 1f, 18f), new Vector3(1.2f, 2f, 5f), SceneNames.MineUpperWorkings, UpperFromTownSpawn, dark);
             Spawn(spawns, SilverdellMineGateSpawn, new Vector3(46f, 0f, 18f), 270f);
             Lamp(lights, "Mine Gate Lantern", new Vector3(49f, 0f, 13f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
@@ -140,29 +218,48 @@ namespace Crpg.Editor
 
             // ---- The outskirts ----
             Label(labels, "Road to Ravensmoor", new Vector3(0f, 4f, -37f), 1.1f);
-            Box(env, "Signpost", new Vector3(4f, 1.2f, -34f), new Vector3(0.25f, 2.4f, 0.25f), timber);
-            Box(env, "Signpost Arm", new Vector3(4f, 2.1f, -34.6f), new Vector3(0.15f, 0.4f, 1.4f), timber);
+            var signpost = Box(env, "Signpost", new Vector3(4f, 1.2f, -34f), new Vector3(0.25f, 2.4f, 0.25f), timber);
+            Dress(signpost, "signboard", new Vector3(4.9f, 0f, -34f), 0f, Vector3.one * 0.8f);
+            HideRenderer(Box(env, "Signpost Arm", new Vector3(4f, 2.1f, -34.6f), new Vector3(0.15f, 0.4f, 1.4f), timber));
+            Decor(env, "cart", "Broken Cart", new Vector3(-6.5f, 0f, -24f), 70f);
             var start = Spawn(spawns, SilverdellRoadSpawn, new Vector3(0f, 0f, -30f), 0f);
 
+            var trees = new[] { "tree_a", "tree_b", "tree_c", "tree_c" };
             for (var i = 0; i < 26; i++)
             {
                 var x = -58f + ((i % 7) * 3.6f) + Mathf.PerlinNoise(i * 0.7f, 1f) * 2.5f;
                 var z = -38f + ((i / 7) * 5.5f) + Mathf.PerlinNoise(1f, i * 0.7f) * 2.5f;
-                Tree(env, new Vector3(x, 0f, z), 0.9f + (Mathf.PerlinNoise(i, i) * 0.6f), timber, leaves);
+                Kit(env, trees[(int)(Hash(x, z) * 4f) % 4], "Tree", new Vector3(x, 0f, z), Hash(z, x) * 360f, 0.9f + (Mathf.PerlinNoise(i, i) * 0.6f));
             }
 
-            Label(labels, "Edge of the deep woods", new Vector3(-46f, 9f, -28f), 1.2f);
+            foreach (var (x, z) in new[] { (-58f, 22f), (-57f, 35f), (-40f, 38f), (-14f, 38f), (16f, 37f), (36f, 37f), (50f, -30f), (56f, -22f), (57f, -38f), (-20f, -30f), (-14f, -36f), (14f, -38f) })
+            {
+                Kit(env, trees[(int)(Hash(x, z) * 3f) % 3], "Tree", new Vector3(x, 0f, z), Hash(z, x) * 360f, 0.9f + (Hash(x * 2f, z) * 0.5f));
+            }
+
+            Label(labels, "Edge of the deep woods", new Vector3(-46f, 11f, -28f), 1.2f);
 
             for (var i = 0; i < 4; i++)
             {
                 var angle = (i * 90f) + 45f;
                 var at = new Vector3(28f, 0f, -30f) + (Quaternion.Euler(0f, angle, 0f) * new Vector3(0f, 0f, 6f));
-                Box(env, $"Company Tent {i + 1}", at + new Vector3(0f, 1f, 0f), new Vector3(3f, 2f, 4f), canvas, angle);
+                Kit(env, "tent_canvas", $"Company Tent {i + 1}", at, angle);
             }
 
             var fire = Cylinder(env, "Campfire", new Vector3(28f, 0.15f, -30f), new Vector3(1.4f, 0.15f, 1.4f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
             TestMovementSceneBuilder.Interactable(fire, InteractableKind.Camp, "Campfire", new string[0]);
+            for (var i = 0; i < 8; i++)
+            {
+                var stoneAt = new Vector3(28f, 0f, -30f) + (Quaternion.Euler(0f, i * 45f, 0f) * new Vector3(0f, 0f, 0.95f));
+                Decor(env, "rock_c", "Fire Stone", stoneAt, i * 70f, 0.35f);
+            }
+
+            Particles(life, "Campfire Flames", new Vector3(28f, 0.2f, -30f), ParticleLook.Fire);
+            Particles(life, "Campfire Smoke", new Vector3(28f, 1.4f, -30f), ParticleLook.Smoke, 0.6f);
             Lamp(lights, "Camp Fire Glow", new Vector3(28f, -1f, -30f), new Color(1f, 0.55f, 0.25f), 10f, "bright");
+            Kit(env, "firewood_stack", "Firewood", new Vector3(31f, 0f, -27.6f), 45f);
+            Kit(env, "wagon", "Company Wagon", new Vector3(37f, 0f, -24f), 90f);
+            Decor(env, "banner_pole", "Company Banner", new Vector3(23.6f, 0f, -24.6f), 220f);
             Label(labels, "Grey Company camp (campfire: rest, swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
             Person(people, "Captain Hale", new Vector3(23f, 0f, -20.5f), "Silverdell_CaptainHale", new Color(0.4f, 0.4f, 0.42f));
             Label(labels, "OUTSKIRTS", new Vector3(10f, 12f, -28f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
@@ -173,15 +270,131 @@ namespace Crpg.Editor
             Area(areas, "area.grey-company-camp", new Vector3(28f, 1f, -30f), new Vector3(18f, 6f, 18f));
             Area(areas, "area.silverdell-outskirts", Vector3.zero, Vector3.zero);
 
-            FinishScene(scene, SceneNames.Silverdell, env, new Rect(-60f, -40f, 120f, 80f), start);
+            // Last, once everything that blocks is placed: grass, flowers, bushes and stones on the open ground.
+            bool OffThePaths(float x, float z) => SilverdellBounds.Contains(new Vector2(x, z)) && PathCoverage(x, z) < 0.15f;
+            Scatter(dressing, SilverdellBounds, 6f, 0.35f, new[] { "bush_a", "bush_b", "rock_a", "rock_c" }, OffThePaths, 2.2f);
+            Scatter(dressing, SilverdellBounds, 2.6f, 0.4f, new[] { "grass_patch", "grass_patch", "flower_patch" }, OffThePaths, 1f);
+            ChimneySmoke(env, life);
+            SilverdellTownsfolk(life);
+
+            FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
         }
 
-        private static void Tree(GameObject parent, Vector3 at, float scale, Material trunk, Material leaves)
+        /// <summary>The town's colors: grass in two greens with dry patches, and the paths worn into it.</summary>
+        private static Color SilverdellGround(float x, float z)
         {
-            Cylinder(parent, "Tree Trunk", at + new Vector3(0f, 1.5f * scale, 0f), new Vector3(0.5f * scale, 1.5f * scale, 0.5f * scale), trunk);
-            var crown = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            TestMovementSceneBuilder.Place(crown, parent, "Tree Crown", at + new Vector3(0f, 3.6f * scale, 0f), new Vector3(3f, 2.6f, 3f) * scale, leaves);
-            Object.DestroyImmediate(crown.GetComponent<Collider>());
+            var lush = Color.Lerp(new Color(0.22f, 0.29f, 0.16f), new Color(0.35f, 0.4f, 0.22f), Mathf.PerlinNoise(x * 0.08f, z * 0.08f));
+            var color = Color.Lerp(lush, new Color(0.45f, 0.42f, 0.27f), Mathf.Clamp01((Mathf.PerlinNoise((x * 0.03f) + 40f, z * 0.03f) - 0.55f) * 3f));
+            if (new Rect(-42f, -16f, 20f, 12f).Contains(new Vector2(x, z)))
+            {
+                color = Color.Lerp(color, new Color(0.3f, 0.42f, 0.2f), 0.6f);
+            }
+
+            foreach (var (rect, pathColor, feather) in SilverdellPaths)
+            {
+                var worn = pathColor * (0.88f + (0.24f * Mathf.PerlinNoise(x * 0.5f, z * 0.5f)));
+                color = Color.Lerp(color, worn, Coverage(rect, x, z, feather));
+            }
+
+            color.a = 1f;
+            return color;
+        }
+
+        private static float PathCoverage(float x, float z)
+        {
+            var most = 0f;
+            foreach (var (rect, _, feather) in SilverdellPaths)
+            {
+                most = Mathf.Max(most, Coverage(rect, x, z, feather));
+            }
+
+            return most;
+        }
+
+        /// <summary>The hill the mine is cut into rises behind the gate (the hill box under it does the blocking).</summary>
+        private static float MineHillLift(float x, float z)
+        {
+            var east = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(53.5f, 59f, x));
+            var along = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-4f, 6f, z)) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(40f, 30f, z));
+            return east * along * (7f + (3f * Mathf.PerlinNoise(x * 0.1f, z * 0.1f)));
+        }
+
+        /// <summary>A low stone wall: the greybox box still blocks, kit wall sections show along it.</summary>
+        private static void StoneWall(GameObject parent, string name, Vector3 center, float length, Material material)
+        {
+            HideRenderer(Box(parent, name, center + new Vector3(0f, 0.8f, 0f), new Vector3(0.6f, 1.6f, length), material));
+            var sections = Mathf.CeilToInt(length / 3f);
+            for (var i = 0; i < sections; i++)
+            {
+                var z = center.z - (length / 2f) + ((i + 0.5f) * length / sections);
+                Decor(parent, "stone_wall_section", name + " (art)", new Vector3(center.x, 0f, z), 90f, new Vector3(length / sections / 3f, 1.37f, 1f));
+            }
+        }
+
+        // ---- People ----
+
+        private static readonly string[] PlainClothes = { "head_01", "hair_01", "beard_01", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "cloth_00_gauntlets" };
+        private static readonly string[] CleanShaven = { "head_01", "hair_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "cloth_00_gauntlets" };
+        private static readonly string[] Armored = { "head_01", "hair_01", "beard_01", "01_A_body", "01_A_legs", "01_A_boots", "01_A_gauntlets" };
+        private static readonly string[] WomanTravelling = { "head_01", "hair_30", "05_C_body", "05_C_legs", "05_C_boots", "05_C_gauntlets" };
+
+        /// <summary>
+        /// Named NPCs whose look the world docs settle (pronoun, title or ancestry): they get a figure; the rest keep
+        /// the marker capsule until their look is decided. Scale 0.75 is a dwarf.
+        /// </summary>
+        private static readonly Dictionary<string, (bool female, string[] parts, float scale)> NpcLooks = new Dictionary<string, (bool, string[], float)>
+        {
+            ["Lady Elinor Thorne"] = (true, WomanTravelling, 1f),
+            ["Brunna Ironvein"] = (true, WomanTravelling, 0.75f),
+            ["Father Tobin"] = (false, CleanShaven, 1f),
+            ["Master Osric Penn"] = (false, CleanShaven, 1f),
+            ["Sir Garrick Vane"] = (false, Armored, 1f),
+            ["Inquisitor Rook"] = (false, Armored, 1f),
+            ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
+        };
+
+        /// <summary>T-2: a standing figure in place of an NPC's capsule (the capsule stays, unseen, for clicks and dialogue).</summary>
+        private static void DressPerson(GameObject capsule, string name, Color color)
+        {
+            if (!NpcLooks.TryGetValue(name, out var look))
+            {
+                return;
+            }
+
+            var colors = new Dictionary<string, Color>
+            {
+                ["_CLOTH1COLOR"] = color, ["_CLOTH2COLOR"] = color * 0.6f, ["_CLOTH3COLOR"] = new Color(0.45f, 0.38f, 0.28f),
+                ["_METAL1COLOR"] = new Color(0.55f, 0.55f, 0.58f), ["_LEATHER1COLOR"] = new Color(0.35f, 0.24f, 0.15f),
+                ["_HAIRCOLOR"] = Color.Lerp(new Color(0.1f, 0.08f, 0.06f), new Color(0.45f, 0.3f, 0.15f), Hash(color.r, color.b)),
+            };
+            var bottom = capsule.transform.position - new Vector3(0f, 1f, 0f);
+            var figure = ArtLookTestBuilder.BuildTownsperson("NPC " + name, look.female, look.parts, colors, bottom, 180f);
+            if (figure == null)
+            {
+                return;
+            }
+
+            // A standing NPC doesn't walk: no agent, so the idle plays and the capsule's obstacle does the blocking.
+            Object.DestroyImmediate(figure.GetComponent<LookTestWalker>());
+            Object.DestroyImmediate(figure.GetComponent<NavMeshAgent>());
+            figure.transform.SetParent(capsule.transform, true);
+            figure.transform.localScale = new Vector3(1f / capsule.transform.localScale.x, 1f / capsule.transform.localScale.y, 1f / capsule.transform.localScale.z) * look.scale;
+            figure.name = "Figure";
+            Object.DestroyImmediate(capsule.GetComponent<MeshRenderer>());
+        }
+
+        private static void SilverdellTownsfolk(GameObject life)
+        {
+            Color Muted(float r, float g, float b) => new Color(r, g, b);
+            var miner = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.33f, 0.29f, 0.24f), ["_CLOTH2COLOR"] = Muted(0.22f, 0.2f, 0.18f), ["_HAIRCOLOR"] = Muted(0.12f, 0.09f, 0.07f) };
+            var carter = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.42f, 0.3f, 0.2f), ["_CLOTH2COLOR"] = Muted(0.3f, 0.32f, 0.24f), ["_HAIRCOLOR"] = Muted(0.35f, 0.22f, 0.1f) };
+            var soldier = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.36f, 0.37f, 0.38f), ["_CLOTH2COLOR"] = Muted(0.25f, 0.25f, 0.26f), ["_METAL1COLOR"] = Muted(0.5f, 0.5f, 0.52f), ["_HAIRCOLOR"] = Muted(0.2f, 0.15f, 0.1f) };
+            var shopper = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.45f, 0.32f, 0.3f), ["_CLOTH2COLOR"] = Muted(0.3f, 0.26f, 0.22f), ["_METAL1COLOR"] = Muted(0.45f, 0.4f, 0.32f), ["_HAIRCOLOR"] = Muted(0.3f, 0.18f, 0.08f) };
+            Townsfolk(life, "Townsfolk Miner", false, PlainClothes, miner, new Vector3(20f, 0f, 1f), new Vector3(43f, 0f, 9f), new Vector3(46f, 0f, 16f), new Vector3(30f, 0f, -1f));
+            Townsfolk(life, "Townsfolk Shopper", true, WomanTravelling, shopper, new Vector3(-2f, 0f, -7.5f), new Vector3(9f, 0f, -7.5f), new Vector3(10f, 0f, -12.5f), new Vector3(-7f, 0f, -12.5f));
+            Townsfolk(life, "Townsfolk Carter", false, CleanShaven, carter, new Vector3(0f, 0f, -20f), new Vector3(0f, 0f, -4f), new Vector3(-12f, 0f, 0f));
+            Townsfolk(life, "Townsfolk At The Well", false, PlainClothes, carter, new Vector3(-30f, 0f, -9f), new Vector3(-38f, 0f, -1f), new Vector3(-24f, 0f, 1f));
+            Townsfolk(life, "Grey Company Sentry", false, Armored, soldier, new Vector3(28f, 0f, -23.4f), new Vector3(34.6f, 0f, -30f), new Vector3(28f, 0f, -36.6f), new Vector3(21.4f, 0f, -30f));
         }
     }
 }

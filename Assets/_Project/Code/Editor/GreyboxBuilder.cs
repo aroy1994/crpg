@@ -49,6 +49,9 @@ namespace Crpg.Editor
 
             // The NPCs' placeholder Yarn nodes must be in the compiled Yarn project.
             AssetDatabase.ImportAsset("Assets/_Project/Dialogue/Crpg.yarnproject", ImportAssetOptions.ForceUpdate);
+
+            // T-2: the scenes are dressed with the Blender kit, so its prefabs must be current.
+            KitLibrary.Build();
             BuildSilverdell();
             BuildUpperWorkings();
             BuildDeepWorks();
@@ -198,6 +201,8 @@ namespace Crpg.Editor
             RenderSettings.ambientSkyColor = sky;
             RenderSettings.ambientEquatorColor = equator;
             RenderSettings.ambientGroundColor = ground;
+            // T-2: recompute the ambient probe from these colors now; otherwise a batch-mode build keeps the template's.
+            DynamicGI.UpdateEnvironment();
             RenderSettings.fog = fog.HasValue;
             if (fog.HasValue)
             {
@@ -278,7 +283,7 @@ namespace Crpg.Editor
         /// Rock walls around a set of floor rectangles: every grid cell outside the floors that touches one gets a
         /// rock block, so any layout of rooms and corridors is closed in. The blocks are marked not walkable.
         /// </summary>
-        private static void WallsAround(GameObject parent, IList<Rect> floors, Material material)
+        private static void WallsAround(GameObject parent, IList<Rect> floors, Material material, params string[] kitWalls)
         {
             var walls = new GameObject("Walls");
             walls.transform.SetParent(parent.transform, false);
@@ -314,7 +319,17 @@ namespace Crpg.Editor
                     {
                         // A little height variety reads as rough rock rather than a tiled wall.
                         var height = WallHeight + (Mathf.PerlinNoise(x * 0.37f, z * 0.37f) * 1.2f);
-                        Box(walls, $"Rock {count++}", new Vector3(x, height / 2f, z), new Vector3(CellSize, height, CellSize), material);
+                        var rock = Box(walls, $"Rock {count++}", new Vector3(x, height / 2f, z), new Vector3(CellSize, height, CellSize), material);
+                        if (kitWalls.Length > 0)
+                        {
+                            // T-2: the block keeps blocking; a kit rock chunk (or Elder masonry) is what you see.
+                            var kitName = kitWalls[(int)(Hash(x, z) * kitWalls.Length) % kitWalls.Length];
+                            var spread = kitName.StartsWith("elder") ? 1f : 0.8f;
+                            var yaw = kitName.StartsWith("elder") ? 0f : Hash(z, x) * 360f;
+                            var art = Dress(rock, kitName, new Vector3(x, 0f, z), yaw, new Vector3(spread, 1f, spread));
+                            var tall = art.GetComponentInChildren<Renderer>().bounds.max.y;
+                            art.transform.localScale = new Vector3(spread, (height + 0.6f) / tall, spread);
+                        }
                     }
                 }
             }
@@ -372,6 +387,7 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Place(figure, parent, name, at + new Vector3(0f, 1f, 0f), new Vector3(0.8f, 1f, 0.8f), Mat("Person " + name, color));
             TestMovementSceneBuilder.Interactable(figure, InteractableKind.Talk, name, new string[0], yarnNode);
             Label(figure, name, at + new Vector3(0f, 2.8f, 0f), 0.7f);
+            DressPerson(figure, name, color);
             return figure;
         }
 
@@ -464,8 +480,16 @@ namespace Crpg.Editor
         /// <summary>A light source the party can see by: a point light plus a dim light zone around it.</summary>
         private static void Lamp(GameObject parent, string name, Vector3 at, Color color, float range, string zoneLight = "dim")
         {
-            var post = Cylinder(parent, name, at + new Vector3(0f, 0.6f, 0f), new Vector3(0.2f, 0.6f, 0.2f), Mat("Lamp Post", new Color(0.25f, 0.2f, 0.15f)));
-            UnityEngine.Object.DestroyImmediate(post.GetComponent<Collider>());
+            // T-2: a kit lantern post (its own light taken out: the lamp's light below is the one that counts). Glows
+            // placed under the floor (a campfire, a ward stone) have no post.
+            if (at.y >= 0f)
+            {
+                var post = Decor(parent, "lantern_post", name, at, 0f);
+                foreach (var own in post.GetComponentsInChildren<Light>())
+                {
+                    UnityEngine.Object.DestroyImmediate(own.gameObject);
+                }
+            }
             var light = new GameObject(name + " Light").AddComponent<Light>();
             light.transform.SetParent(parent.transform, false);
             light.transform.position = at + new Vector3(0f, 1.6f, 0f);
@@ -474,6 +498,7 @@ namespace Crpg.Editor
             light.range = range;
             light.intensity = 2.5f;
             light.shadows = LightShadows.Soft;
+            light.gameObject.AddComponent<LightFlicker>();
             var zone = new GameObject(name + " Zone").AddComponent<LightZone>();
             zone.transform.SetParent(parent.transform, false);
             zone.transform.position = at;
@@ -494,16 +519,10 @@ namespace Crpg.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void Rubble(GameObject parent, string name, Vector3 at, int pieces, Material material, float spread = 1.6f)
+        /// <summary>T-2: a kit rubble heap where a tunnel fell in. It blocks, as the old greybox blocks did; more pieces, bigger heap.</summary>
+        private static void Rubble(GameObject parent, string name, Vector3 at, int pieces)
         {
-            for (var i = 0; i < pieces; i++)
-            {
-                var angle = i * 2.4f;
-                var size = 0.6f + (0.5f * Mathf.PerlinNoise(at.x + i, at.z));
-                var spot = at + (new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (spread * (i % 3) / 2f));
-                var block = Box(parent, $"{name} {i}", spot + new Vector3(0f, size * 0.4f, 0f), new Vector3(size * 1.3f, size, size), material, angle * 40f);
-                block.transform.rotation *= Quaternion.Euler(angle * 7f, 0f, angle * 5f);
-            }
+            Kit(parent, pieces <= 4 ? "rubble_medium" : "rubble_large", name, at, Hash(at.x, at.z) * 360f);
         }
 
         private static Material Mat(string name, Color color, float smoothness = 0.15f, Color? emission = null)

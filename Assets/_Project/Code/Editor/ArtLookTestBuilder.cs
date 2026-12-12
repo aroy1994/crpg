@@ -497,6 +497,30 @@ namespace Crpg.Editor
 
         // ---- Party ----
 
+        /// <summary>
+        /// T-2: one ambient townsperson for the story scenes, built like the party here (Polytope parts, the
+        /// material without the outline, Kevin Iglesias idle and walk). Null when either free pack is missing from the project.
+        /// </summary>
+        public static GameObject BuildTownsperson(string name, bool female, string[] parts, Dictionary<string, Color> colors, Vector3 at, float yaw)
+        {
+            if (!AssetDatabase.IsValidFolder(PolytopePack.TrimEnd('/')) || !AssetDatabase.IsValidFolder(KevinPack.TrimEnd('/')))
+            {
+                return null;
+            }
+
+            var spot = new GameObject("Spot").transform;
+            var walker = BuildCharacter(new Kit { Name = name, Female = female, Parts = parts, Colors = colors }, spot, 1, out var materials);
+            Object.DestroyImmediate(spot.gameObject);
+            foreach (var renderer in walker.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                // The plain variant: the painted one's outline turns to scribble at the game camera's distance.
+                renderer.sharedMaterials = Enumerable.Repeat(materials.plain, renderer.sharedMaterials.Length).ToArray();
+            }
+
+            walker.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));
+            return walker.gameObject;
+        }
+
         private static LookTestWalker BuildCharacter(Kit kit, Transform spot, int index, out (Material plain, Material painted) materials)
         {
             var prefabPath = PolytopePack + (kit.Female ? "Prefabs/Modular_Armors/PT_Lowpoly_Armors_Female_Moduar_Free.prefab" : "Prefabs/Modular_Armors/PT_Lowpoly_Armors_Male_Moduar_Free.prefab");

@@ -1,0 +1,287 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Crpg.Unity.World;
+using UnityEditor;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Crpg.Editor
+{
+    /// <summary>
+    /// T-2: turns the Blender kit (Tools/Blender/build_kit.py, exported to Art/Generated/&lt;Category&gt;/*.fbx) into
+    /// prefabs the scene builders place: the kit materials (painted world shader with vertex colors, plus warm glow and
+    /// violet rune glow), a collider that fits the piece, a Fadeable on anything above head height, and a flickering
+    /// light in lanterns. Rebuilt in place, so scenes keep their prefab links.
+    /// Batch mode: -executeMethod Crpg.Editor.KitLibrary.BuildFromCommandLine
+    /// </summary>
+    public static class KitLibrary
+    {
+        public const string GeneratedFolder = "Assets/_Project/Art/Generated";
+        public const string PrefabFolder = GeneratedFolder + "/Prefabs";
+        public const string MaterialFolder = GeneratedFolder + "/Materials";
+
+        /// <summary>Pieces you walk over or through: no collider (grass, puddles, small things on tables).</summary>
+        private static readonly HashSet<string> NoCollider = new HashSet<string>
+        {
+            "grass_patch", "flower_patch", "mud_puddle", "rail_straight", "rail_end", "fuse_coil", "pickaxe", "lantern_hanging",
+            "sealed_order", "ledger", "letters", "banner_badge", "candle_cluster", "mine_beam", "laundry_line",
+            "mine_support_frame", "ladder",
+        };
+
+        public const string SmokePoint = "Smoke Point";
+
+        /// <summary>
+        /// Where each building's chimney comes out (local, Unity axes: the FBX arrives turned half a circle, so Blender's
+        /// x and y both change sign). The scene builders put smoke there.
+        /// </summary>
+        private static readonly Dictionary<string, Vector3[]> Chimneys = new Dictionary<string, Vector3[]>
+        {
+            ["house_small_a"] = new[] { new Vector3(-2f, 6.8f, -0.75f) },
+            ["house_small_b"] = new[] { new Vector3(1.5f, 6.8f, -0.75f) },
+            ["house_long"] = new[] { new Vector3(-3.5f, 9.8f, -0.9f) },
+            ["thorne_manor"] = new[] { new Vector3(4.5f, 9.8f, -1.35f) },
+            ["counting_house"] = new[] { new Vector3(3f, 9.8f, -1.05f) },
+            ["guildhall"] = new[] { new Vector3(-4f, 9.8f, -1.2f) },
+            ["lucky_strike"] = new[] { new Vector3(-3f, 9.8f, -2f) },
+            ["chimney"] = new[] { new Vector3(0f, 4.8f, 0f) },
+        };
+
+        /// <summary>Trees and posts block only at the trunk, not under the whole crown.</summary>
+        private static readonly HashSet<string> TrunkOnly = new HashSet<string> { "tree_a", "tree_b", "tree_c", "banner_pole", "lantern_post" };
+
+        /// <summary>Pieces with a light of their own (warm, flickering).</summary>
+        private static readonly Dictionary<string, (Vector3 at, float range, float intensity)> Lights = new Dictionary<string, (Vector3, float, float)>
+        {
+            ["lantern_post"] = (new Vector3(0.42f, 1.4f, 0f), 7f, 1.6f),
+            ["lantern_hanging"] = (new Vector3(0f, 0.15f, 0f), 6f, 1.4f),
+            ["candle_cluster"] = (new Vector3(0f, 0.45f, 0f), 3.5f, 0.8f),
+        };
+
+        [MenuItem("CRPG/Art/Build Kit Prefabs")]
+        public static void Build()
+        {
+            EnsureFolder(PrefabFolder);
+            EnsureFolder(MaterialFolder);
+            var paint = KitMaterial("Kit Paint", Color.black);
+            var glow = KitMaterial("Kit Glow", new Color(1.5f, 0.95f, 0.45f));
+            var rune = KitMaterial("Kit Rune", new Color(0.9f, 0.45f, 2.4f));
+            var byName = new Dictionary<string, Material> { ["Paint"] = paint, ["Glow"] = glow, ["Rune"] = rune };
+
+            Cache.Clear();
+            var count = 0;
+            foreach (var path in AssetDatabase.FindAssets("t:Model", new[] { GeneratedFolder }).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p => p))
+            {
+                var category = Path.GetFileName(Path.GetDirectoryName(path));
+                var name = Path.GetFileNameWithoutExtension(path);
+                MakePrefab(path, category, name, byName);
+                count++;
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Built {count} kit prefabs");
+        }
+
+        public static void BuildFromCommandLine()
+        {
+            try
+            {
+                AssetDatabase.Refresh();
+                Build();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        public static string PrefabPath(string category, string name) => $"{PrefabFolder}/{category}/{name}.prefab";
+
+        /// <summary>The kit prefab with this name, from any category.</summary>
+        public static GameObject Find(string name)
+        {
+            if (Cache.TryGetValue(name, out var cached) && cached != null)
+            {
+                return cached;
+            }
+
+            var guid = AssetDatabase.FindAssets($"{name} t:Prefab", new[] { PrefabFolder })
+                .FirstOrDefault(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)) == name);
+            return guid == null ? throw new InvalidOperationException($"No kit prefab '{name}': run CRPG > Art > Build Kit Prefabs.")
+                : Cache[name] = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+        }
+
+        private static readonly Dictionary<string, GameObject> Cache = new Dictionary<string, GameObject>();
+
+        private static void MakePrefab(string modelPath, string category, string name, Dictionary<string, Material> materials)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            var root = new GameObject(name);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
+            PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            instance.name = "Model";
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>())
+            {
+                renderer.sharedMaterials = renderer.sharedMaterials
+                    .Select(m => m != null && materials.TryGetValue(m.name.Replace(" (Instance)", string.Empty), out var kit) ? kit : materials["Paint"])
+                    .ToArray();
+            }
+
+            var bounds = BoundsOf(root);
+            AddCollider(root, name, category, bounds);
+            if (bounds.max.y >= 1.8f && !NoCollider.Contains(name))
+            {
+                root.AddComponent<Fadeable>();
+            }
+
+            if (Lights.TryGetValue(name, out var spec))
+            {
+                var light = new GameObject("Light").AddComponent<Light>();
+                light.transform.SetParent(root.transform, false);
+                light.transform.localPosition = spec.at;
+                light.type = LightType.Point;
+                light.color = new Color(1f, 0.68f, 0.38f);
+                light.range = spec.range;
+                light.intensity = spec.intensity;
+                light.shadows = LightShadows.None;
+                light.gameObject.AddComponent<LightFlicker>();
+            }
+
+            if (Chimneys.TryGetValue(name, out var chimneys))
+            {
+                foreach (var at in chimneys)
+                {
+                    var point = new GameObject(SmokePoint).transform;
+                    point.SetParent(root.transform, false);
+                    point.localPosition = at;
+                }
+            }
+
+            if (name == "mill_wheel")
+            {
+                root.AddComponent<SlowSpin>();
+            }
+
+            EnsureFolder($"{PrefabFolder}/{category}");
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(category, name));
+            Object.DestroyImmediate(root);
+        }
+
+        private static void AddCollider(GameObject root, string name, string category, Bounds bounds)
+        {
+            if (NoCollider.Contains(name))
+            {
+                return;
+            }
+
+            if (name == "lucky_strike")
+            {
+                // The taproom opens to the street: the back, the sides and the bar block, the front doesn't. The FBX
+                // comes in turned half a circle, so a building's front faces +Z and its back wall is at -Z.
+                Box(root, new Vector3(0f, 1.5f, -4f), new Vector3(10f, 3f, 0.4f));
+                Box(root, new Vector3(-5f, 1.5f, 0f), new Vector3(0.4f, 3f, 8f));
+                Box(root, new Vector3(5f, 1.5f, 0f), new Vector3(0.4f, 3f, 8f));
+                Box(root, new Vector3(0f, 0.5f, -3.4f), new Vector3(6f, 1f, 0.6f));
+                return;
+            }
+
+            if (name == "elder_arch")
+            {
+                // Only the two piers block; the way through stays open.
+                Box(root, new Vector3(-2.6f, 2.1f, 0f), new Vector3(1.2f, 4.2f, 1.2f));
+                Box(root, new Vector3(2.6f, 2.1f, 0f), new Vector3(1.2f, 4.2f, 1.2f));
+                return;
+            }
+
+            if (TrunkOnly.Contains(name))
+            {
+                Box(root, new Vector3(0f, 1f, 0f), new Vector3(0.6f, 2f, 0.6f));
+                return;
+            }
+
+            // Buildings block up to the eaves inside their walls, not under the roof's overhang.
+            var shrink = category == "Town" || category == "Story" && bounds.size.x > 6f ? 0.6f : 0f;
+            var size = new Vector3(Mathf.Max(0.2f, bounds.size.x - shrink), Mathf.Min(bounds.size.y, 4f), Mathf.Max(0.2f, bounds.size.z - shrink));
+            Box(root, new Vector3(bounds.center.x, size.y / 2f, bounds.center.z), size);
+        }
+
+        private static void Box(GameObject root, Vector3 center, Vector3 size)
+        {
+            var box = root.AddComponent<BoxCollider>();
+            box.center = center;
+            box.size = size;
+        }
+
+        private static Bounds BoundsOf(GameObject root)
+        {
+            var renderers = root.GetComponentsInChildren<Renderer>();
+            var bounds = renderers[0].bounds;
+            foreach (var renderer in renderers.Skip(1))
+            {
+                bounds.Encapsulate(renderer.bounds);
+            }
+
+            return bounds;
+        }
+
+        private static Material KitMaterial(string name, Color glow)
+        {
+            var path = $"{MaterialFolder}/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var shader = Shader.Find(GreyboxBuilder.WorldShader);
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.shader = shader;
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_VertexColors", 1f);
+            material.EnableKeyword("_VERTEX_COLORS");
+            material.SetColor("_EmissionColor", glow);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        public static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path))
+            {
+                return;
+            }
+
+            var parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+    }
+
+    /// <summary>T-2: import settings for the Blender kit: meters, no animation, cameras or lights, materials by name.</summary>
+    public sealed class KitModelImporter : AssetPostprocessor
+    {
+        private void OnPreprocessModel()
+        {
+            if (!assetPath.StartsWith(KitLibrary.GeneratedFolder, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            var importer = (ModelImporter)assetImporter;
+            importer.globalScale = 1f;
+            importer.useFileScale = true;
+            importer.importAnimation = false;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.importBlendShapes = false;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
+            importer.isReadable = false;
+            importer.addCollider = false;
+        }
+    }
+}

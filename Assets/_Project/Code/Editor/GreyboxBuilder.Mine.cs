@@ -19,10 +19,15 @@ namespace Crpg.Editor
         private static readonly Color LampWarm = new Color(1f, 0.66f, 0.36f);
         private static readonly Color WardViolet = new Color(0.62f, 0.35f, 1f);
 
+        /// <summary>T-2: the kit's rock chunks that make the mine's walls.</summary>
+        private static readonly string[] MineRock = { "rock_wall_a", "rock_wall_b", "rock_wall_c" };
+
         private static void MineLighting()
         {
-            SetLighting(new Color(0.6f, 0.62f, 0.75f), 0.35f, new Vector3(60f, -40f, 0f),
-                new Color(0.12f, 0.13f, 0.17f), new Color(0.08f, 0.08f, 0.1f), new Color(0.05f, 0.05f, 0.05f));
+            // T-2: a touch more ambient than the greybox had, so the kit's rock and timber read in the dark (the rules'
+            // light levels come from the light zones, not from this).
+            SetLighting(new Color(0.6f, 0.62f, 0.75f), 0.4f, new Vector3(60f, -40f, 0f),
+                new Color(0.2f, 0.21f, 0.27f), new Color(0.14f, 0.13f, 0.15f), new Color(0.08f, 0.07f, 0.07f));
         }
 
         private static void BuildUpperWorkings()
@@ -57,7 +62,8 @@ namespace Crpg.Editor
                 Floor(env, $"Floor {i + 1}", rooms[i], floor);
             }
 
-            WallsAround(env, rooms, rock);
+            WallsAround(env, rooms, rock, MineRock);
+            Grade(lights, ArtLookTestBuilder.DungeonProfilePath);
 
             Exit(env, "Way out to Silverdell", new Vector3(0.8f, 1f, 0f), new Vector3(0.6f, 2f, 4f), SceneNames.Silverdell, SilverdellMineGateSpawn, daylight);
             var start = Spawn(spawns, UpperFromTownSpawn, new Vector3(4f, 0f, 0f), 90f);
@@ -65,13 +71,35 @@ namespace Crpg.Editor
             Label(labels, "Entrance gallery", new Vector3(7f, 5f, -3f));
             for (var x = 8f; x < 34f; x += 6f)
             {
-                Box(props, "Prop Post North", new Vector3(x, 1.5f, x < 14f ? 5.5f : 1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
-                Box(props, "Prop Post South", new Vector3(x, 1.5f, x < 14f ? -5.5f : -1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
+                var north = Box(props, "Prop Post North", new Vector3(x, 1.5f, x < 14f ? 5.5f : 1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
+                var south = Box(props, "Prop Post South", new Vector3(x, 1.5f, x < 14f ? -5.5f : -1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
+                if (x >= 14f)
+                {
+                    // T-2: in the tunnel the two posts become one timber frame across it (the posts still block).
+                    Dress(north, "mine_support_frame", new Vector3(x, 0f, 0f), 90f, new Vector3(1.15f, 1.05f, 1f));
+                    HideRenderer(south);
+                }
             }
 
-            Rubble(props, "Fallen Rock", new Vector3(24f, 0f, 1.2f), 4, rock, 0.8f);
-            Rubble(props, "Collapse West", new Vector3(37f, 0f, 7f), 6, rock);
-            Rubble(props, "Collapse East", new Vector3(48f, 0f, -8f), 5, rock);
+            // T-2: the gallery and tunnel dressed as a working mine: track, an ore cart, tools, stores, drifting dust.
+            for (var x = 15f; x < 34f; x += 2f)
+            {
+                Decor(props, "rail_straight", "Track", new Vector3(x, 0f, -0.6f), 90f);
+            }
+
+            Kit(props, "ore_cart", "Ore Cart", new Vector3(10.5f, 0f, -4.6f), 90f);
+            Kit(props, "barrel", "Barrel", new Vector3(1.6f, 0f, 5f));
+            Kit(props, "crate", "Crate", new Vector3(12.8f, 0f, 4.8f), 15f);
+            Kit(props, "crate_small", "Crate", new Vector3(11.7f, 0f, 5.2f), 40f);
+            Kit(props, "tools_rack", "Tool Rack", new Vector3(7f, 0f, 5.6f), 180f);
+            Decor(props, "pickaxe", "Pickaxe", new Vector3(3f, 0f, -5f), 30f);
+            Decor(props, "collapse_beams", "Fallen Timbers", new Vector3(38.5f, 0f, -4f), 20f);
+            Particles(props, "Dust", new Vector3(7f, 1.5f, 0f), ParticleLook.Dust);
+            Particles(props, "Dust", new Vector3(42f, 1.5f, 0f), ParticleLook.Dust);
+
+            Rubble(props, "Fallen Rock", new Vector3(24f, 0f, 1.2f), 4);
+            Rubble(props, "Collapse West", new Vector3(37f, 0f, 7f), 6);
+            Rubble(props, "Collapse East", new Vector3(48f, 0f, -8f), 5);
 
             // T-1: loose rubble from the blast is difficult terrain; the worst of the collapse is greater.
             var terrain = Root("Terrain");
@@ -84,7 +112,7 @@ namespace Crpg.Editor
             Encounter("encounter.mine-vermin-nest", new Vector3(44f, 0f, -5f), false, "creature.giant-rat", "creature.giant-rat", "creature.giant-centipede");
             Encounter("encounter.mine-wandering-vermin", new Vector3(46f, 0f, 6f), true, "creature.giant-rat", "creature.giant-rat");
 
-            Rubble(props, "Rockfall", new Vector3(36f, 0f, 33f), 5, rock);
+            Rubble(props, "Rockfall", new Vector3(36f, 0f, 33f), 5);
             Lamp(lights, "Miners' Candle", new Vector3(48f, 0f, 33f), LampWarm, 7f);
             for (var i = 0; i < 3; i++)
             {
@@ -94,13 +122,18 @@ namespace Crpg.Editor
 
             Label(labels, "Trapped miners", new Vector3(44f, 5f, 30f), 1.2f);
 
-            Box(props, "Crate 1", new Vector3(38f, 0.5f, -32f), new Vector3(1f, 1f, 1f), timber);
-            Box(props, "Crate 2", new Vector3(39.2f, 0.4f, -32.4f), new Vector3(0.8f, 0.8f, 0.8f), timber, 20f);
+            Dress(Box(props, "Crate 1", new Vector3(38f, 0.5f, -32f), new Vector3(1f, 1f, 1f), timber), "crate", new Vector3(38f, 0f, -32f), 0f, Vector3.one * 1.08f);
+            Dress(Box(props, "Crate 2", new Vector3(39.2f, 0.4f, -32.4f), new Vector3(0.8f, 0.8f, 0.8f), timber, 20f), "crate_small", new Vector3(39.2f, 0f, -32.4f), 20f, Vector3.one * 1.4f);
+            Decor(props, "candle_cluster", "Tobs's Candles", new Vector3(45.5f, 0f, -32.6f));
             Box(props, "Bedroll", new Vector3(44f, 0.08f, -31f), new Vector3(1f, 0.15f, 2f), Mat("Bedroll", new Color(0.4f, 0.32f, 0.22f)));
             Label(labels, "Tobs's hiding place", new Vector3(42f, 5f, -29f), 1.2f);
 
             Lamp(lights, "Saboteurs' Lantern", new Vector3(70f, 0f, 6f), LampWarm, 9f);
-            Box(props, "Powder Kegs", new Vector3(77f, 0.5f, -6f), new Vector3(1.2f, 1f, 1.2f), Mat("Powder Keg", new Color(0.3f, 0.2f, 0.12f)));
+            var kegs = Box(props, "Powder Kegs", new Vector3(77f, 0.5f, -6f), new Vector3(1.2f, 1f, 1.2f), Mat("Powder Keg", new Color(0.3f, 0.2f, 0.12f)));
+            Dress(kegs, "powder_kegs_stack", new Vector3(77f, 0f, -6f), 0f, Vector3.one);
+            Decor(props, "fuse_coil", "Fuse", new Vector3(75.2f, 0f, -5.4f), 160f);
+            Kit(props, "crate", "Crate", new Vector3(78.6f, 0f, -3.6f), 10f);
+            Decor(props, "winch", "Shaft Winch", new Vector3(78f, 0f, 5f), 90f);
             Label(labels, "Saboteurs' working", new Vector3(73f, 6f, -4f), 1.2f);
             Encounter("encounter.mine-saboteurs", new Vector3(72f, 0f, -2f), false, "creature.hollow-banner-cutthroat", "creature.hollow-banner-cutthroat");
 
@@ -143,7 +176,8 @@ namespace Crpg.Editor
                 Floor(env, $"Floor {i + 1}", rooms[i], floor);
             }
 
-            WallsAround(env, rooms, rock);
+            WallsAround(env, rooms, rock, MineRock);
+            Grade(lights, ArtLookTestBuilder.DungeonProfilePath);
 
             Exit(env, "Shaft up to the Upper Workings", new Vector3(1.2f, 0.6f, 0f), new Vector3(1.6f, 1.2f, 2f), SceneNames.MineUpperWorkings, UpperFromDeepSpawn, dark);
             var start = Spawn(spawns, DeepFromUpperSpawn, new Vector3(4f, 0f, 0f), 90f);
@@ -160,7 +194,8 @@ namespace Crpg.Editor
             Terrain(terrain, "Silt Bank", new Vector3(55f, 0f, 0f), new Vector2(6f, 5f), false, silt, "mud");
             for (var z = -8f; z <= 8f; z += 8f)
             {
-                Box(props, "Gallery Pillar", new Vector3(40f, 2f, z), new Vector3(1.6f, 4f, 1.6f), rock);
+                var pillar = Box(props, "Gallery Pillar", new Vector3(40f, 2f, z), new Vector3(1.6f, 4f, 1.6f), rock);
+                Dress(pillar, "rock_wall_b", new Vector3(40f, 0f, z), z * 20f, new Vector3(0.62f, 1f, 0.62f));
             }
 
             Label(labels, "Flooded galleries", new Vector3(40f, 6f, 0f), 1.2f);
@@ -173,18 +208,24 @@ namespace Crpg.Editor
                 Box(props, $"Hideout Bedroll {i + 1}", new Vector3(66.5f + (i * 2f), 0.08f, -8f), new Vector3(1f, 0.15f, 2f), Mat("Bedroll", new Color(0.4f, 0.32f, 0.22f)));
             }
 
-            Box(props, "Hideout Crates", new Vector3(80f, 0.6f, -8f), new Vector3(1.2f, 1.2f, 1.2f), timber);
+            Dress(Box(props, "Hideout Crates", new Vector3(80f, 0.6f, -8f), new Vector3(1.2f, 1.2f, 1.2f), timber), "crate", new Vector3(80f, 0f, -8f), 0f, Vector3.one * 1.3f);
+            Kit(props, "barrel", "Barrel", new Vector3(81f, 0f, -5.6f));
+            Kit(props, "sack_pile", "Stores", new Vector3(65.6f, 0f, 5f), 90f);
+            Decor(props, "ladder", "Ladder Up", new Vector3(0.7f, 0f, 2.6f), 90f);
+            Particles(props, "Dust", new Vector3(20f, 1.5f, 0f), ParticleLook.Dust, 0.7f);
             Label(labels, "Hollow Banner hideout", new Vector3(73f, 6f, -4f), 1.2f);
             Encounter("encounter.mine-banner-hideout", new Vector3(74f, 0f, 2f), false, "creature.hollow-banner-sergeant", "creature.hollow-banner-cutthroat");
 
-            Box(props, "Evidence Table", new Vector3(75f, 0.5f, 16f), new Vector3(3f, 1f, 1.6f), timber);
-            Box(props, "Orders", new Vector3(74.5f, 1.02f, 16f), new Vector3(0.6f, 0.03f, 0.8f), paper, 15f);
-            Box(props, "Letter", new Vector3(75.6f, 1.02f, 15.8f), new Vector3(0.5f, 0.03f, 0.6f), paper, -10f);
-            Box(props, "Silver Chest", new Vector3(78f, 0.4f, 18.5f), new Vector3(1.2f, 0.8f, 0.8f), Mat("Silver Chest", new Color(0.45f, 0.45f, 0.5f), 0.6f));
+            Dress(Box(props, "Evidence Table", new Vector3(75f, 0.5f, 16f), new Vector3(3f, 1f, 1.6f), timber), "table", new Vector3(75f, 0f, 16f), 0f, new Vector3(1.9f, 1.2f, 1.8f));
+            Dress(Box(props, "Orders", new Vector3(74.5f, 1.02f, 16f), new Vector3(0.6f, 0.03f, 0.8f), paper, 15f), "ledger", new Vector3(74.5f, 1f, 16f), 15f, Vector3.one * 1.4f);
+            Dress(Box(props, "Letter", new Vector3(75.6f, 1.02f, 15.8f), new Vector3(0.5f, 0.03f, 0.6f), paper, -10f), "letters", new Vector3(75.8f, 1f, 15.8f), -10f, Vector3.one * 1.4f);
+            Decor(props, "sealed_order", "Sealed Order", new Vector3(76.6f, 1f, 16.3f), 30f, 1.3f);
+            Dress(Box(props, "Silver Chest", new Vector3(78f, 0.4f, 18.5f), new Vector3(1.2f, 0.8f, 0.8f), Mat("Silver Chest", new Color(0.45f, 0.45f, 0.5f), 0.6f)), "silver_chest", new Vector3(78f, 0f, 18.5f), 180f, Vector3.one);
+            Kit(props, "strongbox", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
             Lamp(lights, "Evidence Candle", new Vector3(72f, 0f, 18f), LampWarm, 6f);
             Label(labels, "Evidence room", new Vector3(75f, 5f, 15f), 1.2f);
 
-            Rubble(props, "Crack Rubble", new Vector3(70f, 0f, -30f), 4, rock);
+            Rubble(props, "Crack Rubble", new Vector3(70f, 0f, -30f), 4);
             Exit(env, "Crack down to the Breach", new Vector3(78f, 0.6f, -30f), new Vector3(2f, 1.2f, 2.5f), SceneNames.MineBreach, BreachFromDeepSpawn, Mat("Breach Glow", new Color(0.2f, 0.1f, 0.3f), 0.2f, new Color(0.3f, 0.1f, 0.5f)));
             Spawn(spawns, DeepFromBreachSpawn, new Vector3(74f, 0f, -27f), 0f);
 
@@ -220,11 +261,12 @@ namespace Crpg.Editor
                 Floor(env, $"Floor Elder {i}", rooms[i], elder);
             }
 
-            WallsAround(env, rooms, elderWall);
+            WallsAround(env, rooms, elderWall, "elder_wall_block");
+            Grade(lights, ArtLookTestBuilder.DungeonProfilePath);
 
             Exit(env, "Crack up to the Deep Works", new Vector3(1.2f, 0.6f, 0f), new Vector3(1.6f, 1.2f, 2.5f), SceneNames.MineDeepWorks, DeepFromBreachSpawn, dark);
             var start = Spawn(spawns, BreachFromDeepSpawn, new Vector3(4f, 0f, 0f), 90f);
-            Rubble(props, "Blast Rubble", new Vector3(9f, 0f, -4f), 5, rough);
+            Rubble(props, "Blast Rubble", new Vector3(9f, 0f, -4f), 5);
 
             // T-1: the blast's spill and the shattered ward ring are difficult terrain.
             var terrain = Root("Terrain");
@@ -237,9 +279,23 @@ namespace Crpg.Editor
             {
                 foreach (var z in new[] { -8f, 8f })
                 {
-                    Cylinder(props, "Elder Pillar", new Vector3(x, 3f, z), new Vector3(1.6f, 3f, 1.6f), elder);
+                    var pillar = Cylinder(props, "Elder Pillar", new Vector3(x, 3f, z), new Vector3(1.6f, 3f, 1.6f), elder);
+                    Dress(pillar, "elder_pillar", new Vector3(x, 0f, z), 0f, new Vector3(1.45f, 6f / 5.4f, 1.45f));
                 }
             }
+
+            // T-2: Elder Age stonework: arches at both ends of the ward passage, carved panels and fallen pillars.
+            Kit(props, "elder_arch", "Elder Arch West", new Vector3(40f, 0f, 0f), 90f);
+            Kit(props, "elder_arch", "Elder Arch East", new Vector3(56f, 0f, 0f), 90f);
+            foreach (var x in new[] { 20f, 32f })
+            {
+                Decor(props, "elder_wall_panel", "Carved Panel", new Vector3(x, 0f, 13.7f), 180f);
+                Decor(props, "elder_wall_panel", "Carved Panel", new Vector3(x, 0f, -13.7f), 0f);
+            }
+
+            Kit(props, "elder_pillar_broken", "Fallen Pillar", new Vector3(14.6f, 0f, 11.4f), 200f);
+            Kit(props, "elder_pillar_broken", "Fallen Pillar", new Vector3(37.4f, 0f, -11.4f), 30f);
+            Particles(props, "Dust", new Vector3(26f, 1.5f, 0f), ParticleLook.Dust);
 
             Label(labels, "Elder Age stone halls", new Vector3(26f, 7f, 0f), 1.3f, new Color(0.8f, 0.8f, 1f));
             Encounter("encounter.breach-touched", new Vector3(30f, 0f, 4f), false, "creature.touched-wretch", "creature.touched-hollowling");
@@ -249,13 +305,17 @@ namespace Crpg.Editor
             {
                 var stone = Cylinder(props, $"Ward Stone {i + 1}", new Vector3(44f + (i * 4f), 0.7f, i % 2 == 0 ? 2.2f : -2.2f), new Vector3(0.6f, 0.7f, 0.6f), ward);
                 stone.transform.rotation = Quaternion.Euler(15f + (i * 10f), i * 40f, 20f);
+                Dress(stone, "ward_stone_shattered", new Vector3(stone.transform.position.x, 0f, stone.transform.position.z), i * 40f, Vector3.one);
+                Particles(props, $"Ward Sparks {i + 1}", stone.transform.position + new Vector3(0f, 0.6f, 0f), ParticleLook.Embers, 0.6f);
                 Lamp(lights, $"Ward Glow {i + 1}", new Vector3(44f + (i * 4f), -1f, i % 2 == 0 ? 2.2f : -2.2f), WardViolet, 6f);
             }
 
             Label(labels, "Broken wards", new Vector3(48f, 5f, 0f), 1.2f, new Color(0.85f, 0.75f, 1f));
 
             Cylinder(props, "Dais", new Vector3(68f, 0.15f, 0f), new Vector3(10f, 0.15f, 10f), elder);
-            Box(props, "The Broken Seal", new Vector3(79f, 3f, 0f), new Vector3(1f, 6f, 8f), ward);
+            var seal = Box(props, "The Broken Seal", new Vector3(79f, 3f, 0f), new Vector3(1f, 6f, 8f), ward);
+            Dress(seal, "elder_sealed_door", new Vector3(79.3f, 0f, 0f), -90f, new Vector3(1.8f, 1.35f, 1f));
+            Particles(props, "Seal Sparks", new Vector3(77.5f, 2.5f, 0f), ParticleLook.Embers, 1.5f);
             Lamp(lights, "Seal Glow", new Vector3(76f, 0f, 0f), WardViolet, 14f);
             Label(labels, "Final chamber", new Vector3(68f, 7f, 0f), 1.4f, new Color(0.85f, 0.75f, 1f));
             Encounter("encounter.breach-vigil-final", new Vector3(70f, 0f, 0f), false, "creature.vigil-warden", "creature.vigil-armor", "creature.vigil-armor");
