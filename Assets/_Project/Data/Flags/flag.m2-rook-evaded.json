@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-rook-evaded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kept quiet with Rook",
+  "description": "M2: the player claimed to have been knocked senseless and kept their hand out of sight. Suspicion +5.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_RookQuestions."
+}

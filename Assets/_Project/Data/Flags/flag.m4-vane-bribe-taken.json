@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vane-bribe-taken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Took Blackwood's coin",
+  "description": "M4: the player took Sir Garrick's purse (50 gp) and promised to stop digging.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_VaneVisit."
+}

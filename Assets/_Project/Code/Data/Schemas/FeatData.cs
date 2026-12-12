@@ -12,6 +12,12 @@ namespace Crpg.Data
         Class,
         General,
         Skill,
+
+        /// <summary>
+        /// T-4: given by the story, never picked at level up (the Mark's gifts, a rite's blessing). Kept in
+        /// <see cref="BuildData.StoryFeats"/>.
+        /// </summary>
+        Story,
     }
 
     public sealed class FeatData : ContentItem

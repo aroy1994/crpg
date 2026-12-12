@@ -41,7 +41,90 @@
       "objectives": [
         {
           "id": "see-thorne",
-          "text": "Go to Lady Thorne at Thorne Manor"
+          "text": "Go to Lady Thorne at Thorne Manor",
+          "completeOnFlag": "flag.m2-thorne-met"
+        }
+      ]
+    },
+    {
+      "id": "leads",
+      "journal": "Lady Thorne took me into her service: find out who caused the blast. She named three people worth asking: Brunna Ironvein of the Deepdelve Compact, Captain Hale of the Grey Company, and Master Osric Penn at the counting-house. An inquisitor of the Pyre has come to town as well.",
+      "objectives": [
+        {
+          "id": "ask-brunna",
+          "text": "Ask Brunna Ironvein what her miners saw",
+          "completeOnFlag": "flag.m2-lead-brunna",
+          "optional": true
+        },
+        {
+          "id": "ask-hale",
+          "text": "Hire an escort from Captain Hale at the Grey Company camp",
+          "completeOnFlag": "flag.m2-lead-hale",
+          "optional": true
+        },
+        {
+          "id": "ask-penn",
+          "text": "Find out what Master Osric Penn knows about Lady Thorne's debts",
+          "completeOnFlag": "flag.m2-lead-penn",
+          "optional": true
+        },
+        {
+          "id": "two-leads",
+          "text": "Follow any two of the leads",
+          "completeOnFlag": "flag.m2-leads-done"
+        }
+      ]
+    },
+    {
+      "id": "enter-mine",
+      "journal": "Two leads tell the same story: the blast was no accident. Whoever set it went into the mine, and that is where the answers are. Time to go down into the Upper Workings.",
+      "objectives": [
+        {
+          "id": "enter",
+          "text": "Enter the Upper Workings of the Deepdelve mine",
+          "completeOnFlag": "flag.m2-entered-mine"
+        }
+      ]
+    },
+    {
+      "id": "upper-workings",
+      "journal": "I'm in the Upper Workings. Miners are still trapped down here, and whoever set the blast may be covering their tracks.",
+      "objectives": [
+        {
+          "id": "clear-upper",
+          "text": "Search the Upper Workings",
+          "completeOnFlag": "flag.m3-done"
+        }
+      ]
+    },
+    {
+      "id": "magister",
+      "journal": "Back in town, things are moving. A Collegium magister has arrived asking about the mine (and about me), and Duke Blackwood's envoy wants a word.",
+      "objectives": [
+        {
+          "id": "meet-vance",
+          "text": "Speak with Magister Aurelian Vance",
+          "completeOnFlag": "flag.m4-vance-met"
+        },
+        {
+          "id": "hear-vane",
+          "text": "Hear what Sir Garrick Vane wants",
+          "completeOnFlag": "flag.m4-vane-visited"
+        },
+        {
+          "id": "rest",
+          "text": "Rest before going deeper",
+          "completeOnFlag": "flag.m4-dreamt"
+        }
+      ]
+    },
+    {
+      "id": "deep-works",
+      "journal": "The trail leads down into the flooded Deep Works, where the Hollow Banners are said to be holed up.",
+      "objectives": [
+        {
+          "id": "find-hideout",
+          "text": "Find the Hollow Banners' hideout in the Deep Works"
         }
       ]
     }

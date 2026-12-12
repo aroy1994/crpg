@@ -355,6 +355,8 @@ namespace Crpg.Tests.EditMode.Game
         public void Dreams_PickTheEligibleDream_OnceOnly()
         {
             var party = FullParty();
+            Assert.IsNull(Dreams.Pick(party), "T-4: the test dream never plays in a real game");
+            party.Flags.Set("flag.test-dreams", true);
             var dream = Dreams.Pick(party);
             Assert.AreEqual(Dream, dream.Id);
             Assert.AreEqual("TestDream_Whispers", dream.YarnNode);

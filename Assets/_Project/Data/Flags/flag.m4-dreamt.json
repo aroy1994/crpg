@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-dreamt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The first dream",
+  "description": "M4: the player had the first dream after resting in M4 (accepted or refused).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Dream_FirstBargain."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-started",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Magister arrives",
+  "description": "M4: back in town after the Upper Workings; Vance has arrived and Vane wants a word.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_Return (a story trigger in Silverdell once flag.m3-done is set)."
+}

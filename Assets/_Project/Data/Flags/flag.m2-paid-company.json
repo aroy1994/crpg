@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-paid-company",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paid the Grey Company",
+  "description": "M2: the player paid Captain Hale for Wren's sword (full price or haggled).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Silverdell_CaptainHale."
+}

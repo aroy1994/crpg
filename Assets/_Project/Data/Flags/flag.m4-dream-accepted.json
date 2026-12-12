@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-dream-accepted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Accepted the Prisoner's first gift",
+  "description": "M4: the player accepted Hollow Strength from the Mark (+10 Mark).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Dream_FirstBargain."
+}

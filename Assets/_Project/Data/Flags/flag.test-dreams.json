@@ -1,0 +1,10 @@
+{
+  "id": "flag.test-dreams",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test: test dreams on",
+  "description": "Test only: lets the test dream play (it never plays in a real game).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Tests."
+}

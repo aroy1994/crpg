@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vance-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Turned Vance away",
+  "description": "M4: the player turned Vance down for now; he waits at the Lucky Strike and can still be asked to join.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Silverdell_Vance."
+}

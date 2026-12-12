@@ -40,6 +40,12 @@ namespace Crpg.Data
         /// <summary>Feats chosen for the build's feat slots (granted feats come from class data).</summary>
         public List<string> Feats { get; set; } = new List<string>();
 
+        /// <summary>
+        /// T-4: feats the story gave this character (the Mark's gifts, a rite's blessing), not taken in a slot. Saved with
+        /// the build; older saves have none.
+        /// </summary>
+        public List<string> StoryFeats { get; set; } = new List<string>();
+
         public List<string> Weapons { get; set; } = new List<string>();
 
         public string Armor { get; set; }

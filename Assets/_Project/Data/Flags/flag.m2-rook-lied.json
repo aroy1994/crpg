@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-rook-lied",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lied to Rook",
+  "description": "M2: the player told Rook they saw nothing (a Deception check; failure raises suspicion).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_RookQuestions."
+}

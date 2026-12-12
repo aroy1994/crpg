@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vane-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Refused Blackwood's coin",
+  "description": "M4: the player turned down Sir Garrick's purse.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_VaneVisit."
+}

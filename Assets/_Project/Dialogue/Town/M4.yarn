@@ -1,0 +1,182 @@
+// T-4: M4, The Magister (an interlude in town after the Upper Workings). Vance arrives and offers to join, Sir
+// Garrick Vane offers coin to stop digging, Rook watches the Mark, and the first rest brings the first dream.
+
+title: M4_Return
+---
+// Story trigger in Silverdell once the Upper Workings are done (flag.m3-done).
+<<set_flag flag.vance-arrived true>>
+<<quest_stage quest.unwritten-door magister>>
+Silverdell has had news while you were underground. A Collegium magister rode in this morning asking about the mine.
+And a liveried man from the Lucky Strike has been asking after you, very politely, three times.
+<<hint "Magister Vance is at the Lucky Strike. Rest before you go deeper.">>
+===
+
+title: Silverdell_Vance
+---
+<<if flag("flag.m4-vance-joined")>>
+    Vance: Lead on. I'm taking notes.
+    <<stop>>
+<<endif>>
+<<if flag("flag.m4-vance-refused")>>
+    Vance: Changed your mind? The offer stands. I'm patient. Scholarship rewards patience.
+    -> Come with us, then. #line:m4_vance_join_later
+        <<jump M4_VanceJoins>>
+    -> Not yet. #line:m4_vance_not_yet
+        Vance: As you like.
+    <<stop>>
+<<endif>>
+<<set_flag flag.m4-vance-met true>>
+Vance: Aurelian Vance, Magister of the Collegium. You'll be the one who came up out of the deep gallery.
+Vance: Don't look so wary. I've read every survey of these hills since the Elder Age. Your carvings aren't in any of them.
+Vance: That makes them the most interesting thing in the kingdom. And you're the only person who saw them open.
+<<if mark_stage() >= 1>>
+    Vance: And that on your hand. Yes, I can see it. I can see a great deal that Inquisitor Rook can't.
+<<else>>
+    Vance: You're carrying something. A cold spot, in the corner of my sight. Don't worry. I'm not the Pyre.
+<<endif>>
+Vance: Here is my offer. My papers open doors in the mine that the Compact would keep shut. My spells are yours.
+Vance: In return, you take me to the breach. And I keep quiet about whatever you're carrying. Both are worth a great deal.
+<<autosave>>
+-> Agreed. Come with us. #line:m4_vance_accept
+    <<standing companion.aurelian-vance 5>>
+    <<jump M4_VanceJoins>>
+-> What do you want with the breach? #line:m4_vance_why
+    Vance: To understand it. What else is there to want?
+    Vance: People will tell you some doors should stay shut. People said that about the printing press.
+    -> Fine. Come along. #line:m4_vance_accept_after
+        <<jump M4_VanceJoins>>
+    -> That's not an answer. Not yet. #line:m4_vance_refuse_after
+        <<jump M4_VanceRefused>>
+-> Your silence sounds like a threat. #line:m4_vance_threat
+    Vance: Does it? I meant it as a courtesy. The Pyre would burn you on rumour, and me for knowing you.
+    Vance: Think it over. I'll be at the Lucky Strike, drinking their terrible wine.
+    <<jump M4_VanceRefused>>
+===
+
+title: M4_VanceJoins
+---
+<<set_flag flag.m4-vance-joined true>>
+<<join_party companion.aurelian-vance>>
+Vance: Splendid. We'll get along, I think. You don't strike me as superstitious.
+<<if in_party("companion.wren-ashby")>>
+    Wren: I'll be watching you, Magister.
+    Vance: Everyone does, eventually. It's the robes.
+<<endif>>
+<<jump M4_Check>>
+===
+
+title: M4_VanceRefused
+---
+<<set_flag flag.m4-vance-refused true>>
+<<standing companion.aurelian-vance -5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Good. Man looks at you like a locked book.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+<<jump M4_Check>>
+===
+
+title: M4_VaneVisit
+---
+// Story trigger in Silverdell, once M4 has started.
+<<meet individual.garrick-vane>>
+<<meet faction.house-blackwood>>
+<<set_flag flag.m4-vane-visited true>>
+Sir Garrick: Forgive me for approaching you in the street. Sir Garrick Vane, at your service. And at Duke Blackwood's, of course.
+Sir Garrick: Such a terrible accident. Bad air, bad luck, an old mine. These things happen to people who dig too deep.
+Sir Garrick: The Duke would hate for any more of them to happen. To anyone. He asked me to make that easier.
+He sets a heavy purse on the well's edge. It clinks like a promise.
+Sir Garrick: Fifty gold. For your trouble, and for letting the dead rest. The mine is closed. Why go down again?
+<<autosave>>
+-> Take the purse. Tell him you're done with the mine. #line:m4_vane_take
+    <<set_flag flag.m4-vane-bribe-taken true>>
+    <<give_copper 5000>>
+    <<standing faction.house-blackwood 10>>
+    <<standing individual.garrick-vane 5>>
+    <<standing standing.good-evil -5>>
+    Sir Garrick: Splendid. The Duke values sensible people. He remembers them.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Blackwood silver. I know what it smells like. Like smoke.
+        <<standing companion.wren-ashby -10>>
+    <<endif>>
+    <<if in_party("companion.aurelian-vance")>>
+        Vance: Money is money. Though I'd hate to think it buys you out of the breach.
+    <<endif>>
+-> Keep your money. #line:m4_vane_refuse
+    <<set_flag flag.m4-vane-refused true>>
+    <<standing faction.house-blackwood -5>>
+    <<standing individual.garrick-vane -5>>
+    Sir Garrick: As you wish. It's a dangerous place, that mine. I would so hate for you to find that out.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: That was a threat with good manners.
+        <<standing companion.wren-ashby 5>>
+    <<endif>>
+-> Why does a duke a hundred miles away care about Silverdell's mine? #check:diplomacy:17 #line:m4_vane_why
+    <<if check_passed()>>
+        <<set_flag flag.m4-vane-slipped true>>
+        Sir Garrick: The Duke cares about all the valley's... future prospects. Its land. Its debts.
+        He catches himself, and smiles a little too late.
+        Sir Garrick: Its people, naturally. Good day.
+    <<else>>
+        Sir Garrick: The Duke cares about every soul in the kingdom. It's his great burden. Good day.
+    <<endif>>
+    He takes the purse back with him.
+<<jump M4_Check>>
+===
+
+title: Dream_FirstBargain
+---
+// The first dream (dream.first-bargain): after the first completed rest in M4.
+<<set_flag flag.m4-dreamt true>>
+You dream of the deep gallery. The carvings are whole again, and something on the far side of them is breathing.
+You've been busy. Good. I like watching you work. #mark
+They're afraid of you already, a little. The priest. The inquisitor. They have reason. #mark
+Let me give them a little more. Nothing that costs you. Only the weight behind your voice. #mark
+<<autosave>>
+-> \[Accept the Mark's gift\] Let it in. #line:m4_dream_accept
+    <<set_flag flag.m4-dream-accepted true>>
+    <<mark gift>>
+    <<grant_feat feat.hollow-strength>>
+    The cold settles into your chest like a second heartbeat. It isn't unpleasant. That's the worst of it.
+    There. Now they'll listen. #mark
+-> No. Whatever you are, I want nothing from you. #line:m4_dream_refuse
+    <<set_flag flag.m4-dream-refused true>>
+    As you like. I'm patient. I've had a great deal of practice. #mark
+You wake with the taste of stone in your mouth.
+<<jump M4_Check>>
+===
+
+title: M4_Check
+---
+// M4 is done once Vance has been heard, Sir Garrick has called and the first dream has come.
+<<if flag("flag.m4-vance-met") and flag("flag.m4-vane-visited") and flag("flag.m4-dreamt") and quest_stage("quest.unwritten-door") == "magister">>
+    <<quest_stage quest.unwritten-door deep-works>>
+<<endif>>
+===
+
+title: Silverdell_GarrickVane
+---
+<<if flag("flag.m4-vane-bribe-taken")>>
+    Sir Garrick: Our sensible friend. I trust you're enjoying your retirement from mining.
+<<elseif flag("flag.m4-vane-visited")>>
+    Sir Garrick: Still digging? How very determined. Do mind your footing.
+<<else>>
+    Sir Garrick: A fine evening. Terrible business at the mine. Terrible. Do excuse me.
+<<endif>>
+===
+
+title: Silverdell_FatherTobin
+---
+<<if flag("flag.m4-dream-accepted")>>
+    Father Tobin: You look tired. Not the honest kind of tired. Are you sleeping? What are you dreaming?
+    -> Nothing worth telling. #line:town_tobin_dream_lie
+        Father Tobin: I'll pray anyway. It's free, and it's all I've got.
+    -> Something offered me a gift. I took it. #line:town_tobin_dream_truth
+        <<standing individual.father-tobin -5>>
+        Father Tobin: Oh, child. Come back when you're ready to put it down. The door's always open.
+<<elseif flag("flag.m2-thorne-met")>>
+    Father Tobin: The wounded are mending, most of them. Wendel keep you in the dark places.
+<<else>>
+    Father Tobin: Lady Thorne is waiting at the manor. Go on. Come back if the cold gets worse.
+<<endif>>
+===

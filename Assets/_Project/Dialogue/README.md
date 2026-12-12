@@ -160,3 +160,14 @@ is being said and no fight is on. Props the script moves are **StageMarker**s (a
 | `<<tend_wounds>>` | Days of care: a full rest, then everyone alive back to full HP (waking in the chapel). |
 
 The script tests check that every item, quest (with its stages and objectives) and travel scene named in the scripts exists.
+
+## Story feats and coin (T-4)
+| Yarn | Does |
+|---|---|
+| `<<grant_feat feat.hollow-strength>>` | Gives the main character a story feat (`featType: story`): a Mark gift or a rite's blessing. It joins their build (`storyFeats`), so it's saved, and its effects apply at once. Pair a gift with `<<mark gift>>`. |
+| `has_feat("feat.hollow-strength")` | Does the main character have it? Use it for the gift's [The Mark] options: `-> \[The Mark\] Say nothing. <<if has_feat("feat.hollow-strength")>> #line:x`. |
+| `<<give_copper 1500>>`, `<<pay_copper 500>>`, `copper()` | Coin in copper (100 cp = 1 gp). Paying does nothing if the purse is short, so offer it as `-> Pay. <<if copper() >= 500>>`. |
+
+**Conditional options go inline.** An option inside its own `<<if>>` block becomes a separate choice from the options
+after it, so the player gets two rounds of choices. Write `-> Text <<if condition>> #line:id` instead (the script tests
+catch the block form).

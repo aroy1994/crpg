@@ -424,6 +424,15 @@ namespace Crpg.Editor
             }
 
             person.transform.SetParent(parent.transform, true);
+
+            // T-4: click a townsperson for a one-line bark (Silverdell_Townsfolk). A trigger collider: clickable, and it
+            // never blocks the party or the NavMesh bake.
+            var body = person.AddComponent<CapsuleCollider>();
+            body.isTrigger = true;
+            body.center = new Vector3(0f, 0.9f, 0f);
+            body.height = 1.8f;
+            body.radius = 0.4f;
+            TestMovementSceneBuilder.Interactable(person, InteractableKind.Talk, "Townsperson", new string[0], "Silverdell_Townsfolk");
             var walker = person.AddComponent<TownsfolkRound>();
             var data = new SerializedObject(walker);
             var array = data.FindProperty("stops");

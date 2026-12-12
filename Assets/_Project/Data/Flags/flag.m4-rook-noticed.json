@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-rook-noticed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook saw the Mark",
+  "description": "M4: Rook noticed the Mark on the player's hand in town (suspicion +10).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Silverdell_Rook."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-leads-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Two leads followed",
+  "description": "M2: two leads agree it was sabotage; the quest moves on to the mine.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_LeadFound."
+}

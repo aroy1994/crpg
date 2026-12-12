@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-rook-truth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Told Rook the truth",
+  "description": "M2: the player told Rook something cold came out of the carvings. Suspicion +20.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_RookQuestions."
+}

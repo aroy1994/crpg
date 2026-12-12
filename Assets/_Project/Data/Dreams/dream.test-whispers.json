@@ -3,9 +3,12 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Test: whispers in the dark",
-  "description": "Test dream (M5): plays once after the first completed rest. The Mark speaks and makes an offer.",
+  "description": "Test dream (M5): plays once after the first completed rest. The Mark speaks and makes an offer. T-4: only when flag.test-dreams is set, so it never plays in a real game.",
   "yarnNode": "TestDream_Whispers",
   "priority": 1,
   "minMarkStage": 0,
-  "onceOnly": true
+  "onceOnly": true,
+  "requiresFlags": [
+    "flag.test-dreams"
+  ]
 }

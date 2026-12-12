@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vane-visited",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sir Garrick's visit",
+  "description": "M4: Sir Garrick Vane called on the player with an offer of coin to stop digging.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_VaneVisit (a story trigger in Silverdell)."
+}

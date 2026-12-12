@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vane-slipped",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vane let a name slip",
+  "description": "M4: a Diplomacy check got Sir Garrick to imply Duke Blackwood is behind his offer.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_VaneVisit."
+}

@@ -1,0 +1,118 @@
+using System;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Dialogue;
+using Crpg.Game.Party;
+using Crpg.Game.Saves;
+using Crpg.Game.Story;
+using Crpg.Rules.Dice;
+using NUnit.Framework;
+
+namespace Crpg.Tests.EditMode.Game
+{
+    /// <summary>T-4: story feats (the Mark's gifts), coin from dialogue, the main quest's town stages and the first dream.</summary>
+    public class MainQuestTownTests
+    {
+        private const string HollowStrength = "feat.hollow-strength";
+        private const string Quest = "quest.unwritten-door";
+
+        private static ContentRegistry Registry => TestContent.Loaded.Registry;
+
+        private static PartyState Hero(string buildId = "build.hero")
+        {
+            var party = new PartyState(Registry);
+            party.Add(Registry.Get<BuildData>(buildId).Clone());
+            return party;
+        }
+
+        private static DialogueApi Api(PartyState party) => new DialogueApi(party, new ScriptedDiceRoller());
+
+        private static int Intimidation(PartyState party) => party.MainCharacter.Character.GetStatistic("skill.intimidation").Modifier;
+
+        private static PartyState RoundTrip(PartyState party)
+        {
+            var header = new SaveHeader { Name = "T-4", Kind = SaveKind.Manual, SavedAtUtc = new DateTime(2026, 12, 12, 0, 0, 0, DateTimeKind.Utc) };
+            var scene = new SceneState { Scene = "Silverdell", Location = "Silverdell", Camera = new CameraState() };
+            var save = SaveWriter.Write(party, new Crpg.Game.Inventory.LootPile(), header, scene, "0.1.0-test");
+            return SaveReader.Read(SaveFormat.Parse(SaveFormat.Text(save)), Registry).Party;
+        }
+
+        [Test]
+        public void HollowStrength_IsAStoryFeat_WithAStatusBonusToIntimidation()
+        {
+            var feat = Registry.Get<FeatData>(HollowStrength);
+            Assert.AreEqual(FeatType.Story, feat.FeatType);
+            Assert.AreEqual("status", feat.Effects.Single().BonusType.ToString().ToLowerInvariant());
+            CollectionAssert.AreEqual(new[] { "skill.intimidation" }, feat.Effects.Single().Targets);
+        }
+
+        [TestCase("build.hero")]
+        [TestCase("build.quickstart-rogue")]
+        public void GrantingAStoryFeat_AppliesNow_SurvivesARebuildAndASave_AndOnlyOnce(string buildId)
+        {
+            var party = Hero(buildId);
+            var api = Api(party);
+            var before = Intimidation(party);
+            Assert.IsFalse(api.HasStoryFeat(HollowStrength));
+
+            api.GrantStoryFeat(HollowStrength);
+            api.GrantStoryFeat(HollowStrength);
+            Assert.AreEqual(before + 1, Intimidation(party), "+1 status, once");
+            Assert.IsTrue(api.HasStoryFeat(HollowStrength));
+
+            var rebuilt = CharacterFactory.Create(party.MainCharacter.Build.Clone(), Registry).Character;
+            Assert.AreEqual(before + 1, rebuilt.GetStatistic("skill.intimidation").Modifier, "the build keeps it");
+
+            var loaded = RoundTrip(party);
+            Assert.AreEqual(before + 1, Intimidation(loaded), "saved with the build");
+        }
+
+        [Test]
+        public void ABuildWithoutStoryFeats_StillLoads_WithNone()
+        {
+            var json = Registry.Get<BuildData>("build.hero").ToJson().Replace("\"storyFeats\": [],", string.Empty);
+            StringAssert.DoesNotContain("storyFeats", json);
+            var build = Newtonsoft.Json.JsonConvert.DeserializeObject<BuildData>(json, ContentLoader.Settings);
+            Assert.IsNotNull(build.StoryFeats);
+            Assert.IsEmpty(build.StoryFeats);
+        }
+
+        [Test]
+        public void Coin_IsPaidOnlyWhenThereIsEnough()
+        {
+            var party = Hero();
+            var api = Api(party);
+            api.GiveCopper(1500);
+            Assert.AreEqual(1500, api.Copper);
+            Assert.IsFalse(api.PayCopper(2000));
+            Assert.AreEqual(1500, api.Copper, "nothing paid");
+            Assert.IsTrue(api.PayCopper(1500));
+            Assert.AreEqual(0, api.Copper);
+        }
+
+        [Test]
+        public void TheMainQuest_HasEveryTownStage_InOrder_WithJournalText()
+        {
+            var quest = Registry.Get<QuestData>(Quest);
+            CollectionAssert.AreEqual(
+                new[] { "sealed-order", "escape", "summoned", "leads", "enter-mine", "upper-workings", "magister", "deep-works" },
+                quest.Stages.Take(8).Select(s => s.Id));
+            Assert.IsTrue(quest.Stages.All(s => !string.IsNullOrWhiteSpace(s.Journal)), "every stage has a journal entry");
+            var leads = quest.Stage("leads");
+            Assert.AreEqual(3, leads.Objectives.Count(o => o.Optional), "three optional leads");
+            Assert.AreEqual("flag.m2-leads-done", leads.Objectives.Single(o => !o.Optional).CompleteOnFlag, "any two finish the stage");
+        }
+
+        [Test]
+        public void TheFirstDream_ComesOnlyInM4_AndTheTestDreamNeverInARealGame()
+        {
+            var party = Hero();
+            Assert.IsNull(Dreams.Pick(party), "no dream before M4");
+            party.Flags.Set("flag.m4-started", true);
+            Assert.AreEqual("dream.first-bargain", Dreams.Pick(party).Id);
+            Assert.AreEqual("Dream_FirstBargain", Dreams.Pick(party).YarnNode);
+            Dreams.Dreamt(Dreams.Pick(party), party);
+            Assert.IsNull(Dreams.Pick(party), "once only");
+        }
+    }
+}

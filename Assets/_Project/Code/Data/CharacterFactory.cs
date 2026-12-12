@@ -200,6 +200,9 @@ namespace Crpg.Data
             AddTaken(instances, FeatureChoicesOfKind(build, registry, FeatureChoiceData.ClassFeat), new List<BuildFeatChoiceData>(), registry);
 
             AddTaken(instances, granted.Concat(background.SkillFeat != null ? new[] { background.SkillFeat } : Array.Empty<string>()), leftover, registry);
+
+            // T-4: feats the story gave (the Mark's gifts, a rite's blessing).
+            AddTaken(instances, build.StoryFeats ?? new List<string>(), new List<BuildFeatChoiceData>(), registry);
             var feats = instances.Select(i => i.Id).Distinct().ToList();
 
             // Granted feats can name class features that aren't feat content; only real feats carry effects. A

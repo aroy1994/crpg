@@ -429,6 +429,45 @@
       "language": "csharp",
       "documentation": "T-3: days of care: a full rest, then everyone alive back to full HP.",
       "parameters": []
+    },
+    {
+      "yarnName": "grant_feat",
+      "definitionName": "grant_feat",
+      "language": "csharp",
+      "documentation": "T-4: give the main character a story feat (feat.*, featType story), such as a Mark gift.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "feat.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "give_copper",
+      "definitionName": "give_copper",
+      "language": "csharp",
+      "documentation": "T-4: add coin to the party purse (in copper: 100 is 1 gp).",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "pay_copper",
+      "definitionName": "pay_copper",
+      "language": "csharp",
+      "documentation": "T-4: pay from the party purse (in copper). Check copper() first; nothing is paid if there isn't enough.",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
     }
   ],
   "functions": [
@@ -655,6 +694,32 @@
       ],
       "return": {
         "type": "bool"
+      }
+    },
+    {
+      "yarnName": "has_feat",
+      "definitionName": "has_feat",
+      "language": "csharp",
+      "documentation": "T-4: does the main character have this story feat?",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "feat.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "copper",
+      "definitionName": "copper",
+      "language": "csharp",
+      "documentation": "T-4: the party's coin, in copper.",
+      "parameters": [],
+      "return": {
+        "type": "number"
       }
     }
   ]

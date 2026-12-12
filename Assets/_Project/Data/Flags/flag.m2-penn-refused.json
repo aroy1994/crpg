@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-penn-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Walked away from Penn",
+  "description": "M2: the player left Penn without his information (the lead can still be had later).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Silverdell_OsricPenn."
+}

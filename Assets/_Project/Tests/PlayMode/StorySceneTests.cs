@@ -124,6 +124,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator AfterACompletedRest_TheTestDreamPlays_InTheDreamPresentation()
         {
             var party = _combat.Party;
+            party.Flags.Set("flag.test-dreams", true);
             foreach (var (view, i) in _exploration.PartyViews.Select((v, i) => (v, i)))
             {
                 view.Agent.Warp(new Vector3(-8f + i * 0.8f, 0f, -15f));

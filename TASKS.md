@@ -749,8 +749,46 @@ Spec section "T-3". **Result:** Done. A new game (character creation or Quick St
 5. The Medicine check is DC 15 (the level-1 DC). A failure still saves him: the player carries him instead.
 6. The player is a capsule in the screenshots: the quick-start builds have no pack figure. That's unchanged from before.
 
-## [ ] T-4 Main quest in town (M2, M4)
-Spec section "T-4". **Result:**
+## [x] T-4 Main quest in town (M2, M4)
+Spec section "T-4". **Result:** Done. M2 and M4 play through in town with every choice wired up.
+- **M2** (`Dialogue/Town/M2.yarn`):
+  - **Lady Thorne:** takes back the sealed order (unopened), hires the player, pays 15 gp for an escort, names the three leads and warns about Rook.
+  - **Rook's first suspicion check** (a story trigger in Old Dell): tell the truth (+20 suspicion), lie with [Deception DC 17] (+15 on a failure), or claim to have been knocked senseless (+5). He asks the same question twice.
+  - **Brunna:** powder, not gas. She remembers Dace and the powder smelled in M1, argues about Lady Thorne, and gives *Brunna's Map of the Upper Workings* (`item.compact-map`) for M3.
+  - **Captain Hale:** pay 15 gp, haggle with [Diplomacy DC 15] for 10, or refuse to pay. **Wren joins** either way: unpaid, she volunteers.
+  - **Osric Penn:** pay 5 gp, [Diplomacy DC 17], [Intimidation DC 15], a hidden [The Mark] option with Hollow Strength, or walk away.
+  - **The leads:** any two of the three set `flag.m2-leads-done` and move the quest on. M2 ends with a story trigger at the Upper Workings entrance.
+- **M4** (`Dialogue/Town/M4.yarn`): starts when `flag.m3-done` is set (T-5 sets it).
+  - The news in town, then **Sir Garrick's visit**: take 50 gp of Blackwood silver, refuse, or [Diplomacy DC 17] to make him hint at Blackwood.
+  - **Vance** offers to join: yes, ask why first, or refuse (he waits at the Lucky Strike and can be asked again).
+  - Rook notices the Mark if it shows, or reacts to Hollow Strength.
+  - **The first dream** (`dream.first-bargain`) after the first rest in M4 offers *Hollow Strength*. Accepting is `mark gift` plus the feat.
+  - Father Tobin reacts to the dream.
+- **Barks:** Silverdell's townsfolk can be clicked for one line. It reacts to the blast, to Dace, to Blackwood's coin, to the leads, to the Magister, and to a visible Mark.
+- **Quest:** `quest.unwritten-door` gains the stages leads, enter-mine, upper-workings, magister and deep-works, each with journal text. M3 and M5 hold placeholder objectives for T-5.
+- **Engine:**
+  - **Story feats:** `featType: story` plus `BuildData.storyFeats`, applied by CharacterFactory and saved with the build. Older saves load with none.
+  - New Yarn commands `grant_feat`, `has_feat()`, `give_copper`, `pay_copper` and `copper()`.
+  - `feat.hollow-strength` gives a +1 status bonus to Intimidation.
+- **Fixes:**
+  - StoryDirector dropped a scene a story trigger queued before the director's first Update. That race lost the chapel waking scene now and then.
+  - The test dream (`dream.test-whispers`) would have played in real games. It now needs `flag.test-dreams`.
+  - Options wrapped in their own `<<if>>` split into two rounds of choices (Hale could even charge twice). They now use inline conditions, and a new script test catches the pattern.
+- **Data:** 32 new flags (`flag.m2-*`, `flag.m3-done`, `flag.m4-*`, `flag.test-dreams`), the quest stages, the feat, the dream and the map.
+- **Tests:**
+  - `MainQuestTownTests` (EditMode): story feats survive a rebuild and a save, coin, the quest stages, and dream eligibility.
+  - `MainQuestTownSceneTests` (PlayMode): four playthroughs covering the main and other branches of M2 and M4, including two-of-three, Wren volunteering, the bribe, Vance asked twice, and the dream accepted and refused.
+  - Suites: EditMode 1198 passed (1 skipped); PlayMode 62 passed (27 skipped, the screenshot tests).
+- **Screenshots:** T-4-1 (Lady Thorne), T-4-2 (Wren joins at the camp), T-4-3 (the first dream).
+- **ProjectSettings:** none. **Packages:** none.
+
+**Questions for the owner:**
+1. Money: Thorne pays 15 gp, Hale charges 15 gp (or 10 if haggled), Penn wants 5 gp, and Vane's bribe is 50 gp. Are these fine for levels 1–2?
+2. Suspicion: truth +20, a failed lie +15, evading +5, and +10 when Rook sees the Mark in M4. Lying to Rook in front of Wren costs 5 approval.
+3. Wren always joins, even unpaid, because the outline says she joins. Hale's standing drops by 5 if she volunteers.
+4. Rook's lie check is DC 17: the level-1 DC (15) plus 2 for a hard check, standing in for his Perception DC.
+5. M4 starts on `flag.m3-done`, and T-5 sets it when the Upper Workings are done. Vance and Vane come on the first return to town.
+6. Hollow Strength's [The Mark] options so far: Penn (if the lead is still open) and Rook in M4. Each costs `mark favor` (+3). Is that right, or should they be free once the gift is taken?
 
 ## [ ] T-5 The mine (M3, M5)
 Spec section "T-5". **Result:**

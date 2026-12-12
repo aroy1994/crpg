@@ -151,6 +151,63 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsEmpty(problems, string.Join("\n", problems));
         }
 
+        /// <summary>
+        /// T-4: an option wrapped in its own &lt;&lt;if&gt;&gt; block becomes a separate choice from the options after it (Yarn
+        /// ends an option group at the block), so the player would see two rounds of choices. Use an inline condition:
+        /// "-> Pay him. &lt;&lt;if copper() &gt;= 500&gt;&gt;".
+        /// </summary>
+        [Test]
+        public void NoOptionIsWrappedInAnIfBlock_NextToOtherOptions()
+        {
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                var lines = File.ReadAllLines(path);
+                int Indent(string line) => line.Length - line.TrimStart().Length;
+                int NextLine(int from)
+                {
+                    for (var i = from; i < lines.Length; i++)
+                    {
+                        if (lines[i].Trim().Length > 0 && !lines[i].Trim().StartsWith("//", StringComparison.Ordinal))
+                        {
+                            return i;
+                        }
+                    }
+
+                    return -1;
+                }
+
+                for (var i = 0; i < lines.Length; i++)
+                {
+                    var text = lines[i].Trim();
+                    var first = NextLine(i + 1);
+                    if (!text.StartsWith("<<if", StringComparison.Ordinal) || first < 0 || !lines[first].Trim().StartsWith("->", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
+                    // Find the matching <<endif>>, then look at what follows at the same depth.
+                    var depth = 0;
+                    var end = -1;
+                    for (var j = i; j < lines.Length && end < 0; j++)
+                    {
+                        var t = lines[j].Trim();
+                        depth += t.StartsWith("<<if", StringComparison.Ordinal) ? 1 : 0;
+                        depth -= t.StartsWith("<<endif", StringComparison.Ordinal) ? 1 : 0;
+                        end = depth == 0 ? j : -1;
+                    }
+
+                    var after = end < 0 ? -1 : NextLine(end + 1);
+                    if (after >= 0 && Indent(lines[after]) == Indent(lines[i]) && lines[after].Trim().StartsWith("->", StringComparison.Ordinal))
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{i + 1}: an option inside <<if>> next to other options; use an inline condition");
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
         [Test]
         public void EveryCheckTag_IsWellFormed_WithItsOwnLineId()
         {

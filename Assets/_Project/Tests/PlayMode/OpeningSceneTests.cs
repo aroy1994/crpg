@@ -109,15 +109,14 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(party.Flags.GetBool("flag.m1-miner-saved"));
             Assert.IsFalse(party.Flags.GetBool("flag.m1-miner-left"));
 
-            // Daylight: the fade, then the chapel.
+            // Daylight: the fade, then the chapel. Hurt on the way out: days of care heal it.
+            var hero = party.MainCharacter.Character;
+            hero.SetHitPoints(1);
             Warp(new Vector3(19f, 0f, -3.5f));
             yield return Talk("daylight", Prefer());
             Assert.IsTrue(party.Flags.GetBool("flag.m1-escaped"));
             yield return WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Chapel && Object.FindAnyObjectByType<PartyController>() != null, "the chapel");
             Assert.AreSame(party, GameSession.PartyForScene());
-            var hero = party.MainCharacter.Character;
-            hero.SetHitPoints(1);
-            Debug.Log($"Chapel arrival at {Leader.transform.position}");
             yield return Talk("waking with Father Tobin", Prefer("Something cold"), capture, "chapel", whenText: "Did you... see anything");
             Assert.IsTrue(party.Flags.GetBool("flag.m1-woke"));
             Assert.IsTrue(party.Flags.GetBool("flag.m1-told-tobin-mark"));
@@ -141,13 +140,13 @@ namespace Crpg.Tests.PlayMode
 
         private static PartyMember Leader => Object.FindAnyObjectByType<PartyController>().Leader;
 
-        private static bool HasItem(Crpg.Game.Party.PartyState party, string id) =>
+        internal static bool HasItem(Crpg.Game.Party.PartyState party, string id) =>
             party.Members.Any(m => m.Inventory.AllItems.Any(i => i.Item.Id == id));
 
         private static GameObject Marker(string id) =>
             Object.FindObjectsByType<StageMarker>(FindObjectsInactive.Include).Single(m => m.Id == id).gameObject;
 
-        private static void Warp(Vector3 at)
+        internal static void Warp(Vector3 at)
         {
             Assert.IsTrue(NavMesh.SamplePosition(at, out var hit, 2f, NavMesh.AllAreas), $"walkable at {at}");
             var members = Object.FindAnyObjectByType<PartyController>().Members.ToList();
@@ -155,16 +154,19 @@ namespace Crpg.Tests.PlayMode
             {
                 members[i].Agent.Warp(hit.position + new Vector3(0f, 0f, i * 0.8f));
             }
+
+            // The camera goes with them (follow is off by default).
+            Object.FindAnyObjectByType<IsometricCameraRig>()?.LookAt(hit.position);
         }
 
-        private static string[] Prefer(params string[] options) => options;
+        internal static string[] Prefer(params string[] options) => options;
 
         /// <summary>
         /// Waits for a conversation to open, then plays it through: continues every line and picks the first option that
         /// contains one of <paramref name="preferred"/> (else the first one). Captures once on a line containing
         /// <paramref name="whenText"/>.
         /// </summary>
-        private static IEnumerator Talk(string what, string[] preferred, Func<string, IEnumerator> capture = null, string shot = null, string whenText = null)
+        internal static IEnumerator Talk(string what, string[] preferred, Func<string, IEnumerator> capture = null, string shot = null, string whenText = null)
         {
             yield return WaitFor(() => DialogueController.IsAnyOpen, what + " to start");
             var panel = Object.FindAnyObjectByType<PartyScreens>().Dialogue;
@@ -187,6 +189,7 @@ namespace Crpg.Tests.PlayMode
                 {
                     var texts = panel.Options.Select(o => o.Text).ToList();
                     var pick = texts.FindIndex(t => preferred.Any(p => t.Contains(p)));
+                    Debug.Log($"[{what}] options: {string.Join(" | ", texts)} -> {Math.Max(0, pick) + 1}");
                     panel.Choose(Math.Max(0, pick) + 1);
                 }
 
@@ -271,7 +274,7 @@ namespace Crpg.Tests.PlayMode
             yield return new WaitForSeconds(1f);
         }
 
-        private static IEnumerator WaitFor(Func<bool> condition, string what, float seconds = 30f)
+        internal static IEnumerator WaitFor(Func<bool> condition, string what, float seconds = 30f)
         {
             var start = Time.realtimeSinceStartup;
             while (!condition() && Time.realtimeSinceStartup - start < seconds)

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-dream-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Refused the Prisoner's first gift",
+  "description": "M4: the player refused the Mark's first bargain.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Dream_FirstBargain."
+}

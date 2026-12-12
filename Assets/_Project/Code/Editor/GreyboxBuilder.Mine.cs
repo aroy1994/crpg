@@ -67,6 +67,9 @@ namespace Crpg.Editor
 
             Exit(env, "Way out to Silverdell", new Vector3(0.8f, 1f, 0f), new Vector3(0.6f, 2f, 4f), SceneNames.Silverdell, SilverdellMineGateSpawn, daylight);
             var start = Spawn(spawns, UpperFromTownSpawn, new Vector3(4f, 0f, 0f), 90f);
+
+            // T-4: M2 ends on entering the mine with two leads in hand.
+            Trigger(Root("Story Triggers"), "M2_EnterMine", new Vector3(6f, 1f, 0f), new Vector3(8f, 4f, 8f), "flag.m2-entered-mine", "flag.m2-leads-done");
             Lamp(lights, "Entrance Lamp", new Vector3(5f, 0f, 4.5f), LampWarm, 10f);
             Label(labels, "Entrance gallery", new Vector3(7f, 5f, -3f));
             for (var x = 8f; x < 34f; x += 6f)

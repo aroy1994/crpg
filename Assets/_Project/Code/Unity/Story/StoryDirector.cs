@@ -114,9 +114,15 @@ namespace Crpg.Unity.Story
 
         private void Bind(PartyState party)
         {
+            // T-3: a story trigger can queue a scene before this director's first Update picks up the party; that queue
+            // belongs to this game, so only a switch from one party to another (a load) throws it away.
+            if (_party != null)
+            {
+                _pending.Clear();
+            }
+
             Unbind();
             _party = party;
-            _pending.Clear();
             _lastRoster = -1;
             if (_party == null)
             {

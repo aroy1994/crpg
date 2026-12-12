@@ -420,6 +420,49 @@ namespace Crpg.Game.Dialogue
             }
         }
 
+        // ---- T-4: story feats and coin ----
+
+        /// <summary>
+        /// Gives the main character a story feat (a Mark gift, a rite's blessing): it joins their build, so it's saved and
+        /// survives rebuilds, and its effects apply now. Nothing happens if they already have it.
+        /// </summary>
+        public void GrantStoryFeat(string featId)
+        {
+            var member = Party.MainCharacter;
+            var feat = Party.Registry.Get<Crpg.Data.FeatData>(featId);
+            if (member == null || member.Build.StoryFeats.Contains(featId))
+            {
+                return;
+            }
+
+            member.Build.StoryFeats.Add(featId);
+            Crpg.Data.FeatEffects.Apply(member.Character, feat);
+            Report($"{member.Name} gains {feat.Name}.");
+        }
+
+        public bool HasStoryFeat(string featId) => Party.MainCharacter?.Build.StoryFeats.Contains(featId) ?? false;
+
+        /// <summary>Coin in copper (100 cp is 1 gp).</summary>
+        public int Copper => Party.Purse.Copper;
+
+        public void GiveCopper(int copper)
+        {
+            Party.Purse.Add(copper);
+            Report($"Received {Crpg.Game.Inventory.Purse.Format(copper)}.");
+        }
+
+        /// <summary>Pays from the party purse; false (and nothing paid) when there isn't enough.</summary>
+        public bool PayCopper(int copper)
+        {
+            var paid = Party.Purse.TrySpend(copper);
+            if (paid)
+            {
+                Report($"Paid {Crpg.Game.Inventory.Purse.Format(copper)}.");
+            }
+
+            return paid;
+        }
+
         public bool HasItem(string itemId) => Party.Members.Any(m => m.Inventory.AllItems.Any(i => i.Item.Id == itemId));
     }
 }

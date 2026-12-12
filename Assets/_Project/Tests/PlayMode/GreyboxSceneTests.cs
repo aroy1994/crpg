@@ -127,10 +127,13 @@ namespace Crpg.Tests.PlayMode
 
             party.Flags.Set("flag.rook-arrived", true);
             party.Flags.Set("flag.vance-arrived", true);
+
+            // T-4: keep the story triggers (Rook stopping the player) out of this walk round the people.
+            party.Flags.Set("flag.m2-rook-questioned", true);
             yield return null;
             Assert.IsTrue(gates.All(g => g.Showing));
 
-            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk).ToList();
+            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk && i.DisplayName != "Townsperson").ToList();
             var expected = new[]
             {
                 "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",
@@ -146,9 +149,8 @@ namespace Crpg.Tests.PlayMode
                 Reset(panel);
                 dialogue.StartConversation(person.YarnNode, person.DisplayName);
                 yield return WaitFor(() => panel.IsWaitingOnLine && panel.LineCount > 0, $"{person.DisplayName}'s line");
-                StringAssert.Contains("Placeholder", panel.Text, person.DisplayName);
-                panel.Continue();
-                yield return WaitFor(() => !DialogueController.IsAnyOpen, $"{person.DisplayName}'s conversation to end");
+                StringAssert.DoesNotContain("Placeholder", panel.Text, $"T-4: {person.DisplayName} has a real conversation");
+                yield return OpeningSceneTests.Talk(person.DisplayName, new string[0]);
             }
 
             Assert.IsNotNull(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).SingleOrDefault(i => i.Kind == InteractableKind.Camp), "the Grey Company campfire");

@@ -278,6 +278,13 @@ namespace Crpg.Editor
             ChimneySmoke(env, life);
             SilverdellTownsfolk(life);
 
+            // T-4: the main quest's town beats. Rook stops the player in Old Dell once Lady Thorne has hired them; back
+            // from the Upper Workings (M4), the news and Sir Garrick's visit come wherever the player is in town.
+            var story = Root("Story Triggers");
+            Trigger(story, "M2_RookQuestions", new Vector3(-36f, 1f, 8f), new Vector3(30f, 6f, 40f), "flag.m2-rook-questioned", "flag.m2-thorne-met");
+            Trigger(story, "M4_Return", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-started", "flag.m3-done");
+            Trigger(story, "M4_VaneVisit", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-vane-visited", "flag.m4-started");
+
             FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
         }
 

@@ -1,0 +1,14 @@
+{
+  "id": "dream.first-bargain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The first bargain",
+  "description": "M4: after the first rest once back in town from the Upper Workings, the Prisoner speaks in a dream and offers its first gift, Hollow Strength.",
+  "yarnNode": "Dream_FirstBargain",
+  "priority": 10,
+  "minMarkStage": 0,
+  "requiresFlags": [
+    "flag.m4-started"
+  ],
+  "onceOnly": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "feat.hollow-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hollow Strength",
+  "description": "The Prisoner's first gift. Something patient and cold lends weight to your words: you gain a +1 status bonus to Intimidation checks, and the Mark sometimes offers you a way through a conversation that others can't see.",
+  "traits": [
+    "trait.occult"
+  ],
+  "level": 1,
+  "featType": "story",
+  "prerequisites": [],
+  "effects": [
+    {
+      "type": "modifier",
+      "value": 1,
+      "bonusType": "status",
+      "targets": [
+        "skill.intimidation"
+      ]
+    }
+  ]
+}

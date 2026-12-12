@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-entered-mine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Entered the mine",
+  "description": "M2 ends: the party entered the Upper Workings with two leads in hand.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_EnterMine (a story trigger in Mine_UpperWorkings)."
+}

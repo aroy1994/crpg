@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-rook-questioned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Questioned by Rook",
+  "description": "M2: Inquisitor Rook questioned the player about the deep gallery (the first suspicion check).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_RookQuestions (a story trigger on the green after meeting Lady Thorne)."
+}

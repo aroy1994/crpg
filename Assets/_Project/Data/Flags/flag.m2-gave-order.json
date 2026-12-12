@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-gave-order",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gave back the sealed order",
+  "description": "M2: the player handed Lady Thorne her unopened order.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Silverdell_LadyThorne."
+}

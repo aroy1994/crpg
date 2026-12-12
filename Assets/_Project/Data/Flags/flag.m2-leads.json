@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-leads",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leads followed",
+  "description": "M2: how many of the three leads the player has followed. Any two move the quest on.",
+  "type": "int",
+  "default": 0,
+  "setBy": "M2_LeadFound (inc_flag)."
+}

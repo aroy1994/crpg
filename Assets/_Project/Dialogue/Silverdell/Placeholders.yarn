@@ -1,34 +1,28 @@
-// M8a GREYBOX: one placeholder line for each key person in Silverdell, so they can all be talked to. Real
-// conversations replace these nodes later (same node names).
-title: Silverdell_LadyThorne
+// T-4: the key people's placeholder lines became real conversations (Dialogue/Town/M2.yarn and M4.yarn).
+// What's left here: one-line "barks" for ordinary townsfolk when clicked. They react to the blast, to what the
+// player has done (the miner, Blackwood's coin), and to the Mark once it shows.
+
+title: Silverdell_Townsfolk
 ---
-Lady Thorne: Placeholder. Lady Elinor Thorne looks up from a ledger full of other people's debts.
-===
-title: Silverdell_Brunna
----
-Brunna: Placeholder. The Compact's master is counting the names of the dead, and she isn't finished.
-===
-title: Silverdell_OsricPenn
----
-Osric Penn: Placeholder. House Fennimore's agent smiles as if you were a sum that came out right.
-===
-title: Silverdell_GarrickVane
----
-Sir Garrick: Placeholder. Duke Blackwood's envoy is courteous, patient and watching the mine gate.
-===
-title: Silverdell_FatherTobin
----
-Father Tobin: Placeholder. The priest of St. Wendel's has blood on his sleeves and fear in his eyes.
-===
-title: Silverdell_CaptainHale
----
-Captain Hale: Placeholder. The Grey Company's captain names a price per sword, per day.
-===
-title: Silverdell_Rook
----
-Inquisitor Rook: Placeholder. The inquisitor asks a question and waits far too long for the answer.
-===
-title: Silverdell_Vance
----
-Magister Vance: Placeholder. The Collegium wizard is very interested in the mine, and in you.
+<<declare $bark_roll = 0>>
+<<set $bark_roll to dice(4)>>
+<<if mark_visible() and $bark_roll <= 2>>
+    Townsperson: Don't... don't come closer. What's wrong with your hand?
+<<elseif flag("flag.m4-vane-bribe-taken") and $bark_roll == 1>>
+    Townsperson: They say Blackwood's man paid you off. Is that true? No, don't tell me.
+<<elseif flag("flag.m1-miner-saved") and $bark_roll == 1>>
+    Townsperson: You're the one who carried Dace Hollin out. Bless you. Bless you.
+<<elseif flag("flag.m1-miner-left") and $bark_roll == 1>>
+    Townsperson: Dace Hollin's wife won't look at anyone. Least of all you.
+<<elseif flag("flag.m2-leads-done") and $bark_roll == 2>>
+    Townsperson: People are saying it wasn't gas. People are saying it was done on purpose.
+<<elseif flag("flag.m4-started") and $bark_roll == 3>>
+    Townsperson: There's a wizard at the Lucky Strike asking questions. And an inquisitor asking about the wizard.
+<<elseif $bark_roll == 3>>
+    Townsperson: My brother was on the night shift. They haven't found him yet. They will. They will.
+<<elseif $bark_roll == 4>>
+    Townsperson: Mine's closed, the guild's shouting, and bread's gone up a copper. Lovely week.
+<<else>>
+    Townsperson: Eleven dead. You can still smell it, down by the gate.
+<<endif>>
 ===

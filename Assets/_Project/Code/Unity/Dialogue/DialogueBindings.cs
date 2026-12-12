@@ -48,6 +48,13 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "give_item", (Action<string>)(id => api().GiveItem(id)));
             Command(runner, "take_item", (Action<string>)(id => api().TakeItem(id)));
             Command(runner, "tend_wounds", (Action)(() => api().TendWounds()));
+
+            // T-4: story feats (the Mark's gifts) and coin.
+            Command(runner, "grant_feat", (Action<string>)(id => api().GrantStoryFeat(id)));
+            Command(runner, "give_copper", (Action<int>)(copper => api().GiveCopper(copper)));
+            Command(runner, "pay_copper", (Action<int>)(copper => api().PayCopper(copper)));
+            Function(runner, "has_feat", (Func<string, bool>)(id => api().HasStoryFeat(id)));
+            Function(runner, "copper", (Func<float>)(() => api().Copper));
             Command(runner, "hint", (Action<string>)Story.Stage.SetHint);
             Command(runner, "camera_to", (Func<string, float, float, System.Collections.IEnumerator>)Story.Stage.CameraTo);
             Command(runner, "camera_to_party", (Func<float, System.Collections.IEnumerator>)Story.Stage.CameraToParty);
