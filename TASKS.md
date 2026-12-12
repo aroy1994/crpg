@@ -840,8 +840,65 @@ T-4 was built before the review fixes were pulled. Read "Review fixes (2026-12-1
 3. Rook's hearing is optional (an optional journal objective). If the player meets him in town first, he holds it there. Should it be required before the mine gate opens?
 4. Anathema: Hilde and Corvin forbid Mark bargains. Should Mara, Wendel, Isolde, Aldric or Gerard also count? I said no.
 
-## [ ] T-5 The mine (M3, M5)
-Spec section "T-5". **Result:**
+## [x] T-5 The mine (M3, M5)
+Spec section "T-5". **Result:** Done. Both mine levels now play through with every branch, including leaving Tobs.
+- **M3, the Upper Workings** (`Dialogue/Mine/M3.yarn`). Walking into a room starts its beat.
+  - **The trapped miners** (four, led by **Gil Haddow**). This is the timed choice, and it uses the party clock:
+    - Dig them all out ([Athletics DC 15]: one hour on a success, two on a failure). The saboteurs use that time to escape down the shaft, and you find their camp empty.
+    - Free the two by the gap (20 minutes). Two die. The saboteurs are still there to fight.
+    - Use [The Mark] to find the key stone. All four come out in minutes and the Mark gains a favor. There is an [Anathema] version for clerics.
+    - Leave them: Compact −10, Brunna −5, Good −5, Wren −10.
+    - Flags: `m3-miners-saved` (0/2/4), `m3-gil-saved` (he can testify in S1 and M7), `m3-saboteurs-fled` and `m3-miners-left`. When saved, Gil appears in Silverdell by the Compact hall, and his bark changes with how many got out.
+  - **Tobs** is pinned under a fallen prop in his hiding place. You can free him (he joins) or leave him (`m3-tobs-left`). If you leave him, he waits by the Grey Company camp fire and can be recruited there (`Silverdell_TobsAtCamp`). You can also talk to him again in the mine and free him then.
+  - **Clues:**
+    - Foreman Coombs's satchel in the entrance gallery holds his log (R6, `item.coombs-log`).
+    - The saboteurs' things, searched after the fight or after they flee, give the Hollow Banner badge, fresh fuse cord and R7 signed "— Mags".
+    - Tobs and Wren comment on each clue. Coombs's log, Tobs's lines and Vettel explain why the saboteurs are still below: the wall was not rock, and the charge brought down their way out.
+  - **The shaft:** its timbers cracked in the blast. Once the clues are found, the beat by the shaft sets `flag.m3-done` (M4 starts from it) and tells the player to go back to town. The way down is gated on the new `flag.m4-done`, which M4_Check sets ("Brunna sends word: the shaft is shored").
+- **M5, the Deep Works** (`Dialogue/Mine/M5.yarn`).
+  - **Mags Vettel's crew** waits to talk: a new **parley** setting on the encounter means they don't attack on sight, though clicking them still starts a fight. Her options:
+    - Talk her into surrendering with [Diplomacy DC 18] or [Intimidation DC 18]. If both fail, [The Mark] (plus an [Anathema] version) gives one more try.
+    - Bribe her: thirty crowns. She leaves with her crew and is not a witness. Law −10, Good −5, Wren −10, Tobs +5.
+    - Fight her. A new `<<fight>>` command starts the encounter when the talk closes. Afterwards you either bind her or let her go.
+  - Alive and bound or surrendered, she is in custody: `flag.m5-vettel-custody`, a witness for M7. Peaceful endings hide her crew.
+  - She speaks the line "I keep what I'm told to burn" in every ending.
+  - Vettel is a new creature, `creature.mags-vettel`: the sergeant's stat block under her name.
+  - **The evidence room** opens once she is dealt with. It holds R8 (`item.blackwood-orders`), R9 (`item.vane-letter`), R10 (`item.banner-ledger`) and the Raven silver (`item.raven-silver`, evidence with no cash value). "The halfling" in the ledger names Tobs (`m5-tobs-named`).
+  - **Tobs's secret** comes out there, or at the camp if he isn't with you. You choose one of four outcomes:
+    - Forgive him (+10).
+    - Turn him in (he leaves the party; Lady Thorne +5 and Compact +5).
+    - Make him a witness, either by asking (+5) or by forcing him (−10; both set `m5-tobs-witness`).
+    - Use it as leverage (−10, Good −5, Wren −5; `m5-tobs-leverage` will lock one C2 ending in T-7).
+  - Finding the evidence sets `flag.m5-done`, moves the quest to a new **breach** stage and opens the crack down.
+- **Mark favors (+3 each):** M3's hollow stone is a *Whispered Secret*, and M5's "Ask again" after a failed check is a *Second Chance* (a reroll). Each has an [Anathema] version for clerics. That brings the release to about 8 favor offers; T-9 checks the totals.
+- **Engine** (small additions, no ProjectSettings changes):
+  - `EncounterMarker.Parley`.
+  - `EncounterData.victoryFlag`, which CombatController sets when the party wins that fight (`m3-saboteurs-beaten`, `m5-vettel-beaten`).
+  - The Yarn commands `<<fight encounter.x>>` (StoryDirector starts it once no dialogue is open) and `<<pass_time minutes>>`.
+  - `CreatureData.loreFacts`: Recall Knowledge now gives the bestiary's facts in the world's words first, then the numbers.
+- **Bestiary names:** Tunnel Rat, Rubble Crawler (I kept the centipede stat block and model and described it as a crawler), Sump Slime, Shaft Spider and Gallery Bat, each with three lore facts. The Hollow Banners got lore facts too. The rats' disease now shows as "Rat Fever" (the ID `affliction.putrid-plague` is unchanged).
+- **Encounters:** I checked them against the outline's levels and found them already right. M3 fights are at level 1: the vermin nest is low (60 XP), the wanderers trivial (40) and the saboteurs moderate (80). M5 fights are at level 2: the flooded gallery is low (60), the patrol low (60), and Vettel plus a cutthroat comes to 90 XP, a little over moderate, which suits the M5 boss. Loot comes from each creature's existing list (L1–3 gear, potions and coin).
+- **Data:**
+  - 30 new flags.
+  - 8 items.
+  - 5 readables: R6–R10, with the text copied from `docs/world/readables.md`.
+  - `creature.mags-vettel`.
+  - Quest objectives for upper-workings and deep-works, and a breach stage.
+  - Dialogue README section "Fights and time from dialogue".
+- **Tests:**
+  - EditMode: 1207 passed, 1 skipped. The Recall Knowledge test was updated for lore facts.
+  - PlayMode: the full suite passed. New `MineStorySceneTests` has three playthroughs:
+    - All miners out, Tobs freed, saboteurs fled, Vettel talked down, Tobs forgiven.
+    - Miners and Tobs left, saboteurs fought, Vettel fought and let go, Tobs held as leverage at the camp.
+    - Two miners out, Gil in town, Vettel bribed, Tobs forced to testify, then turned in.
+  - The route tests open the shaft and the crack. The encounter test now checks that the hideout waits to talk and starts when clicked.
+- Screenshots: `docs/screenshots/T-5-1.png` (the trapped miners), `T-5-2.png` (Tobs), `T-5-3.png` (Vettel).
+- **Questions for the owner** (defaults I chose):
+  1. **Digging out every miner lets the saboteurs escape**, so you find their camp empty and the clues on the ground, with no fight. Saving two keeps the fight. Is that the trade-off you want?
+  2. **The two left behind die** when you save only two ("Brunna's crews got to Pell and Marrow two days on. Too late."). Leaving all four also implies they die. Both are offscreen and stay within Teen.
+  3. **Bribe price:** thirty crowns, the same as the first half of Blackwood's payment. Bribing her loses her as a witness.
+  4. **The shaft is cracked until M4 ends**, which forces a return to town between M3 and M5 as the outline describes. The gate is `flag.m4-done`.
+  5. **Raven silver** is evidence and has no sale value (priceCopper 0).
 
 ## [ ] T-6 The Breach and the finale (M6, M7)
 Spec section "T-6". **Result:**
