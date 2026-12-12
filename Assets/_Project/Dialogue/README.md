@@ -181,5 +181,15 @@ catch the block form).
 | `<<news companion.wren-ashby -10>>` | Approval news that reaches a recruited companion even at camp (plain `standing` only touches companions in the party). |
 | `<<mark marking>>`, `<<mark question>>` | The marking in M1 (+10, the Mark's starting score) and Unwritten Sight's daily question (+1). |
 
+## Fights and time from dialogue (T-5)
+| Yarn | Does |
+|---|---|
+| `<<fight encounter.mine-banner-hideout>>` | Starts the fight with that encounter in this scene once the conversation closes. Pair it with a **parley** encounter (`EncounterMarker.Parley`): its creatures don't attack on sight, so a story trigger can open the talk first (clicking them still attacks). |
+| `<<pass_time 60>>` | Advances the party clock by some minutes (digging out the trapped miners). |
+| `victoryFlag` on an encounter | Not Yarn: a flag set when the party wins that fight (`flag.m3-saboteurs-beaten`, `flag.m5-vettel-beaten`), for triggers and Yarn to follow it. |
+
+Mine scripts live in `Dialogue/Mine/` (M3 Upper Workings, M5 Deep Works). Things to search are Talk interactables,
+like readables (`M3_CoombsSatchel`, `M3_SearchCamp`, `M5_Evidence`).
+
 **Names:** the Prisoner's true name never appears in player-visible text (a script test checks). Coin in dialogue is
 penny, shilling, crown and sovereign (cp, sp, gp, pp). Townsfolk say "the ring-people", never "Vigil" or "ward stone".

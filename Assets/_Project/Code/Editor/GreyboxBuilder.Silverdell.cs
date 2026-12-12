@@ -159,6 +159,8 @@ namespace Crpg.Editor
             Kit(env, "guildhall", "Compact Guildhall", new Vector3(26f, 0f, 28.5f), 180f);
             Label(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
             Person(people, "Brunna Ironvein", new Vector3(26f, 0f, 21.5f), "Silverdell_Brunna", new Color(0.45f, 0.3f, 0.2f));
+            // T-5: a miner saved in M3 back in town, by the Compact hall.
+            Person(Gate(people, "Gil Haddow (if saved)", "flag.m3-gil-saved", true), "Gil Haddow", new Vector3(28.5f, 0f, 19.5f), "Silverdell_GilHaddow", new Color(0.4f, 0.33f, 0.25f));
 
             var stalls = new[] { "market_stall_produce", "market_stall_cloth", "market_stall_tools", "market_stall_produce" };
             for (var i = 0; i < 4; i++)
@@ -274,6 +276,10 @@ namespace Crpg.Editor
             Decor(env, "banner_pole", "Company Banner", new Vector3(23.6f, 0f, -24.6f), 220f);
             Label(labels, "Grey Company camp (campfire: rest, swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
             Person(people, "Captain Hale", new Vector3(23f, 0f, -20.5f), "Silverdell_CaptainHale", new Color(0.4f, 0.4f, 0.42f));
+
+            // T-5: Tobs waits by the camp fire if the party left him pinned in M3 (Brunna's crew dug him out).
+            var dugOut = Gate(Gate(people, "Tobs (left in M3)", "flag.m3-tobs-left", true), "Tobs (until recruited)", "flag.m3-tobs-joined", false);
+            Person(dugOut, "Tobs", new Vector3(25.5f, 0f, -27f), "Silverdell_TobsAtCamp", new Color(0.45f, 0.4f, 0.3f));
             Label(labels, "OUTSKIRTS", new Vector3(10f, 12f, -28f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // Districts: the outskirts are everything not inside Old Dell or the Diggings (smaller zones win).
@@ -372,6 +378,8 @@ namespace Crpg.Editor
             ["Master Ludo Brack"] = (false, PlainClothes, 1f),
             ["Hettie Larch"] = (true, WomanTravelling, 1f),
             ["Compact Digger"] = (false, PlainClothes, 1f),
+            ["Tobs"] = (false, PlainClothes, 0.6f),
+            ["Gil Haddow"] = (false, PlainClothes, 1f),
             ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
         };
 

@@ -1,0 +1,210 @@
+// T-5: M3, The Upper Workings (docs/story/quest-outline.md). Scene Mine_UpperWorkings.
+// Story triggers: M3_TrappedMiners (the miners' pocket), M3_Tobs (his hiding place), M3_ShaftDown (by the shaft).
+// Clickable: the foreman's satchel (Coombs's log, R6) and the saboteurs' things (badge, fuse, R7).
+// The choice at the miners is the timed one: every miner out costs hours, and the saboteurs use them to get away.
+
+title: M3_TrappedMiners
+---
+<<set_flag flag.m3-miners-found true>>
+<<camera_to trapped-miners 1.2 0>>
+Behind the rockfall, a lamp still burns. Four faces, grey with dust, turn toward your light.
+Gil Haddow: Saints' bones. Saints' bones, somebody came. Four of us. Pell's leg's broken. The air's going bad.
+Gil Haddow: We heard boots go past an hour back. Not miners. Going east, toward the old working, in a hurry.
+<<if in_party("companion.wren-ashby")>>
+    Wren: That rock's settled loose. Two can come out quick through the gap. All four means shifting the whole fall.
+<<endif>>
+<<autosave>>
+-> Dig them all out, however long it takes. #check:athletics:15 #line:m3_miners_all
+    <<if check_passed()>>
+        <<pass_time 60>>
+        You set your shoulder to the worst of it, and the fall gives faster than it has any right to. An hour.
+    <<else>>
+        <<pass_time 120>>
+        It takes two hours, stone by stone. Somewhere east, boots don't wait for you.
+    <<endif>>
+    <<jump M3_AllOut>>
+-> Get the two by the gap out, then go after whoever passed. #line:m3_miners_two
+    <<pass_time 20>>
+    <<set_flag flag.m3-miners-saved 2>>
+    <<set_flag flag.m3-gil-saved true>>
+    <<standing faction.deepdelve-compact 5>>
+    Gil and a boy called Ash squeeze out through the gap. Pell and old Marrow stay behind the stone.
+    Gil Haddow: Go. Find them. We'll tell Brunna where the others are. She'll come.
+    <<set_flag flag.m3-miners-resolved true>>
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Hard call. Right one, maybe. Ask me again when we've caught them.
+    <<endif>>
+-> \[The Mark\] Listen. Something knows where the stone is hollow. <<if not mark_forbidden()>> #line:m3_miners_mark
+    <<jump M3_MarkWhisper>>
+-> \[The Mark\] \[Anathema\] Listen for the hollow stone, against your saint. <<if mark_forbidden()>> #line:m3_miners_mark_anathema
+    <<anathema>>
+    <<jump M3_MarkWhisper>>
+-> Leave them for Brunna's crews. Whoever did this is getting away. #line:m3_miners_leave
+    <<set_flag flag.m3-miners-left true>>
+    <<standing faction.deepdelve-compact -10>>
+    <<standing individual.brunna-ironvein -5>>
+    <<standing standing.good-evil -5>>
+    Gil Haddow: You're... you're leaving us? Please. Please.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: We'll be back for them. Say we'll be back for them.
+        <<standing companion.wren-ashby -10>>
+    <<endif>>
+    You go east. Behind you the lamp gutters, and nobody calls out again.
+    <<set_flag flag.m3-miners-resolved true>>
+===
+
+title: M3_AllOut
+---
+<<set_flag flag.m3-miners-saved 4>>
+<<set_flag flag.m3-gil-saved true>>
+<<set_flag flag.m3-saboteurs-fled true>>
+<<set_flag flag.m3-miners-resolved true>>
+<<standing faction.deepdelve-compact 10>>
+<<standing individual.brunna-ironvein 5>>
+<<standing standing.good-evil 5>>
+All four come out: Gil, young Ash, Pell on a door for a stretcher, and old Marrow, who won't stop thanking St. Wendel.
+Gil Haddow: The Compact won't forget this. Brunna won't let it.
+Gil Haddow: Those boots, though. They'll be long gone by now.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Good. Whoever they are, they'll keep. These four wouldn't have.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+===
+
+title: M3_MarkWhisper
+---
+<<mark favor>>
+There. And there. The stone remembers being moved. #mark
+You see it: one wedge in the fall bearing all the weight. You pull it, and the rockfall sighs open.
+<<set_flag flag.m3-miners-saved 4>>
+<<set_flag flag.m3-gil-saved true>>
+<<standing faction.deepdelve-compact 10>>
+<<standing individual.brunna-ironvein 5>>
+All four come out in minutes. Gil Haddow looks at your hand, and then doesn't.
+<<set_flag flag.m3-miners-resolved true>>
+Gil Haddow: Lucky. Very lucky. Saints keep you.
+<<if in_party("companion.aurelian-vance")>>
+    Vance: That wasn't luck. Fascinating. We'll talk about it later.
+<<endif>>
+===
+
+title: M3_Tobs
+---
+<<set_flag flag.m3-tobs-found true>>
+<<camera_to tobs 1.2 0>>
+A fallen prop has a halfling pinned by the legs. He's been here a while: candles, a bedroll, a very short temper.
+Tobs: Oh, thank every saint with a name. Lift that, would you? It's been sitting on me since the hill fell down.
+Tobs: Tobs. Tobias Underhill, if you're writing it down. Mucker. Well. I was a mucker.
+<<autosave>>
+-> What's a mucker doing camped down here with candles? #line:m3_tobs_why
+    Tobs: Hired on three weeks back. Shovelled spoil, learned every tunnel. Liked it down here. Quiet.
+    Tobs: Then it wasn't quiet. Can we talk about this after the large timber?
+    <<if in_party("companion.wren-ashby")>>
+        Wren: He's lying about something. Most people are. Get him out anyway.
+    <<endif>>
+-> Hold still. #line:m3_tobs_hold
+Tobs: Get me out and I'll take you anywhere in this mine. Every crawl, every shaft. I know where the boots went.
+-> Lift the prop. #line:m3_tobs_free
+    <<jump M3_TobsJoins>>
+-> I don't trust you. Brunna's crews can dig you out. #line:m3_tobs_leave
+    <<set_flag flag.m3-tobs-left true>>
+    Tobs: Fair. Honestly, fair. I wouldn't trust me either.
+    Tobs: If they dig me out, I'll be at the Grey Company fire. Bring something to drink.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: He's not going anywhere. Literally. The crew'll find him.
+    <<endif>>
+===
+
+title: M3_TobsJoins
+---
+<<set_flag flag.m3-tobs-joined true>>
+<<join_party companion.tobias-underhill>>
+He rolls out, swearing, and stands on a leg that mostly works.
+Tobs: Wonderful. Feeling's coming back. That's worse, actually.
+Tobs: Right. The boots went east, toward the old working. There's a shaft down from there. And the old shaft up, if it's still standing.
+<<if in_party("companion.wren-ashby")>>
+    Wren: You know a lot about where saboteurs would run, for a mucker.
+    Tobs: I'm observant. It's a curse.
+<<endif>>
+===
+
+title: M3_CoombsSatchel
+---
+<<if flag("flag.m3-coombs-log")>>
+    Coombs's satchel is empty now.
+    <<stop>>
+<<endif>>
+<<set_flag flag.m3-coombs-log true>>
+A foreman's satchel, dropped by the wall: a tally stick, a stub of pencil, and a greasy notebook.
+<<give_item item.coombs-log>>
+<<read readable.coombs-log>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Strangers asking about the deep gallery. Said they were buyers. Huh. Huh.
+<<endif>>
+===
+
+title: M3_SearchCamp
+---
+<<if flag("flag.m3-clues-found")>>
+    You've already taken everything worth taking.
+    <<stop>>
+<<endif>>
+<<if not flag("flag.m3-saboteurs-fled") and not flag("flag.m3-saboteurs-beaten")>>
+    Not while the people who left these are standing over them.
+    <<stop>>
+<<endif>>
+<<set_flag flag.m3-clues-found true>>
+<<if flag("flag.m3-saboteurs-fled")>>
+    Their camp is cold. They left in a hurry: a kicked-over pot, a dropped badge, a coil of fuse they couldn't carry.
+<<else>>
+    On the fallen saboteurs: a soldier's badge with its middle cut out, and fresh fuse cord.
+<<endif>>
+<<give_item item.banner-badge>>
+<<give_item item.fuse-cord>>
+And a torn tavern bill, scrawled on the back in charcoal.
+<<give_item item.vettel-note>>
+<<read readable.vettel-note>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Hollow Banners. Deserters. "We want the gallery down, not us." Somebody's plan went wrong.
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Mags. Huh. Common name. Very common. Shall we keep moving?
+<<endif>>
+===
+
+title: M3_ShaftDown
+---
+// Story trigger by the shaft once the saboteurs' camp is searched: M3 ends; the shaft needs shoring (M4 in town).
+<<set_flag flag.m3-done true>>
+Fresh boot prints lead to the old shaft up, and stop at a wall of fallen rock. Whoever set the charge didn't get out this way.
+They went down instead. The rope on the winch is new. The timbers around the shaft are cracked through.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: The wall they blew wasn't rock, you know. Too hard, too smooth. The charge went the wrong way. Took the old shaft with it.
+    Tobs: So I'm told. By... people. Mining's a gossipy trade.
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Nobody's going down that on cracked timber. We need Brunna's crew to shore it.
+<<endif>>
+<<hint "Return to Silverdell. Brunna's crews will shore the shaft while you're in town.">>
+===
+
+title: M3_ShaftShut
+---
+// The shaft down before M4 is over: Brunna's crew is shoring it.
+<<if flag("flag.m3-done")>>
+    The timbers are cracked through. Brunna's crew will need a day or two to shore the shaft.
+<<else>>
+    A shaft down into the dark. Someone has been using the winch. Recently.
+<<endif>>
+===
+
+title: Silverdell_GilHaddow
+---
+// T-5: Gil Haddow in town, once saved in M3. He saw the boots go past, and can say so before a court (S1, M7).
+<<if flag_int("flag.m3-miners-saved") >= 4>>
+    Gil Haddow: All four of us home. Pell's leg will mend crooked, but it'll mend. Marrow lit a candle for you at St. Wendel's.
+<<else>>
+    Gil Haddow: Ash and me made it. Brunna's crews got to Pell and Marrow two days on. Too late. I don't blame you. Mostly.
+<<endif>>
+Gil Haddow: Those boots I heard, going east. If anyone wants it said in front of a lord, I'll say it.
+===

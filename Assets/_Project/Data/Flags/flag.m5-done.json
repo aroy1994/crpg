@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M5 done",
+  "description": "M5 is over: Vettel dealt with and the evidence found. The way down to the Breach opens.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_Check."
+}

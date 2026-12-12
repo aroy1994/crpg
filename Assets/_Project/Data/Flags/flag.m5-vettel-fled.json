@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-vettel-fled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vettel limped away",
+  "description": "M5: beaten, Vettel was let go. Not a witness.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_VettelAfter."
+}

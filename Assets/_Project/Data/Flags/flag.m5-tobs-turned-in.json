@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-tobs-turned-in",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Turned Tobs in",
+  "description": "M5: the player handed Tobs over to Lady Thorne's justice. He leaves the party.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_TobsSecret."
+}

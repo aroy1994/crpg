@@ -1,0 +1,17 @@
+{
+  "id": "item.blackwood-orders",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unsigned Orders",
+  "description": "Orders under black wax and a silver raven, with no signature. Double-click to read them.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.blackwood-orders"
+}

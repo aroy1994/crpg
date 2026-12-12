@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-tobs-witness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs will testify",
+  "description": "M5: Tobs will testify against Blackwood in M7 (proof strength).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_TobsSecret."
+}

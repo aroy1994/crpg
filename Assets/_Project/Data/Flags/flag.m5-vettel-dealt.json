@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-vettel-dealt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Decided Vettel's fate",
+  "description": "M5: after beating Vettel's crew, the party bound her or let her go (M5_VettelAfter ran).",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger M5_VettelAfter (once flag)."
+}

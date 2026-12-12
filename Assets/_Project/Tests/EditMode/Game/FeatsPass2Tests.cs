@@ -51,7 +51,10 @@ namespace Crpg.Tests.EditMode.Game
             encounter.Perform(CombatActions.RecallKnowledge, ActionTarget.For(foe));
 
             Assert.AreEqual(2, foe.KnownFacts.Count);
-            Assert.AreEqual("weakest save: Will", foe.KnownFacts[0]);
+            // T-5: the bestiary lore comes first, in the world's words (docs/world/bestiary-lore.md), then the numbers.
+            Assert.AreEqual(foe.StatBlock.LoreFacts[0], foe.KnownFacts[0]);
+            Assert.AreEqual(foe.StatBlock.LoreFacts[1], foe.KnownFacts[1]);
+            CollectionAssert.Contains(RecallKnowledgeAction.TrueFacts(foe).ToList(), "weakest save: Will");
             Assert.IsNotNull(CombatActions.RecallKnowledge.WhyNot(encounter, fighter, ActionTarget.For(foe)), "one try per fight");
         }
 

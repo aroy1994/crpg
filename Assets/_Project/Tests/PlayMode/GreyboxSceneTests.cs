@@ -122,6 +122,13 @@ namespace Crpg.Tests.PlayMode
         {
             GameSession.PartyForScene().Flags.Set("flag.m2-leads-done", true);
             GameSession.PartyForScene().Flags.Set("flag.m2-entered-mine", true);
+
+            // T-5: the shaft down is shored after M4 and the crack opens after M5; the story beats on the way are done.
+            foreach (var flag in new[] { "flag.m4-done", "flag.m5-done", "flag.m3-miners-found", "flag.m3-tobs-found", "flag.m5-vettel-met" })
+            {
+                GameSession.PartyForScene().Flags.Set(flag, true);
+            }
+
             yield return null;
         }
 
@@ -185,6 +192,12 @@ namespace Crpg.Tests.PlayMode
             var combat = Object.FindAnyObjectByType<CombatController>();
             var marker = Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Single(m => m.EncounterId == encounterId);
             Assert.IsFalse(marker.Dormant);
+            var parley = marker.Parley;
+            if (parley)
+            {
+                // T-5: the story beat that opens the talk is the M5 tests' job.
+                GameSession.PartyForScene().Flags.Set("flag.m5-vettel-met", true);
+            }
 
             // Walk in until they see the party.
             var approach = marker.transform.position + new Vector3(-4f, 0f, 0f);
@@ -193,6 +206,14 @@ namespace Crpg.Tests.PlayMode
             foreach (var member in Object.FindAnyObjectByType<PartyController>().Members)
             {
                 member.Agent.Warp(hit.position + new Vector3(-0.8f * member.Slot, 0f, 0f));
+            }
+
+            if (parley)
+            {
+                // T-5: a crew waiting to talk doesn't attack on sight; attacking them (a click) starts the fight.
+                yield return new WaitForSeconds(1.5f);
+                Assert.IsFalse(combat.InCombat, encounterId + " waits to talk");
+                combat.StartCombat("The party attacks.", marker);
             }
 
             yield return WaitFor(() => combat.InCombat, $"{encounterId} to start", 5f);

@@ -2,8 +2,8 @@
   "id": "creature.giant-centipede",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Giant Centipede",
-  "description": "A man-length centipede that hunts along the timbered walls of old shafts. Its bite carries a venom that numbs and slows the limbs.",
+  "name": "Rubble Crawler",
+  "description": "A pale, many-legged crawler the size of a dog, driven up from the deep cracks by the blast.",
   "traits": [
     "trait.animal"
   ],
@@ -61,5 +61,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "its bite is venomous; the venom matters more than the wound",
+    "weak alone, they come in numbers",
+    "they came up from below the mine: something deeper woke them"
+  ]
 }

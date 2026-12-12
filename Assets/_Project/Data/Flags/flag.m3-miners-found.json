@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-miners-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found the trapped miners",
+  "description": "M3: the party reached the trapped miners and chose what to do.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TrappedMiners."
+}

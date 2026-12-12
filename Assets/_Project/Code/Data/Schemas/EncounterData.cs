@@ -30,6 +30,9 @@ namespace Crpg.Data
         /// <summary>Scaled encounters never grow past this party level.</summary>
         public int MaxLevel { get; set; } = 1;
 
+        /// <summary>T-5: a story flag set when the party wins this fight (story triggers and Yarn read it), or null.</summary>
+        public string VictoryFlag { get; set; }
+
         /// <summary>trivial, low, moderate, severe or extreme.</summary>
         [JsonProperty(Required = Required.Always)]
         public string Threat { get; set; }

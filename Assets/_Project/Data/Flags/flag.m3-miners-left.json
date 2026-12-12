@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-miners-left",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Left the trapped miners",
+  "description": "M3: the party left the trapped miners to Brunna's crews and pressed on. They didn't make it.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TrappedMiners."
+}

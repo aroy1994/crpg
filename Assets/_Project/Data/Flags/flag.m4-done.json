@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M4 done",
+  "description": "M4 is over (Vance heard, Sir Garrick's visit, the first dream). Brunna's crew has shored the shaft down to the Deep Works.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_Check."
+}

@@ -94,18 +94,35 @@
     },
     {
       "id": "upper-workings",
-      "journal": "I'm in the Upper Workings. Miners are still trapped down here, and whoever set the blast may be covering their tracks.",
+      "journal": "I'm in the Upper Workings. Miners are still trapped down here, and whoever set the blast may be covering their tracks. Brunna's map shows where her people were working.",
       "objectives": [
         {
+          "id": "rescue-miners",
+          "text": "Reach the trapped miners marked on Brunna's map",
+          "completeOnFlag": "flag.m3-miners-found",
+          "optional": true
+        },
+        {
+          "id": "find-tobs",
+          "text": "Find out who's calling for help in the south tunnel",
+          "completeOnFlag": "flag.m3-tobs-found",
+          "optional": true
+        },
+        {
+          "id": "saboteurs",
+          "text": "Find out who set the blast",
+          "completeOnFlag": "flag.m3-clues-found"
+        },
+        {
           "id": "clear-upper",
-          "text": "Search the Upper Workings",
+          "text": "Find the way down",
           "completeOnFlag": "flag.m3-done"
         }
       ]
     },
     {
       "id": "magister",
-      "journal": "Back in town, things are moving. A Collegium magister has arrived asking about the mine (and about me), and Duke Blackwood's envoy wants a word.",
+      "journal": "The way down needs shoring, so I'm back in town. Things are moving here too: a Collegium magister has arrived asking about the mine (and about me), and Duke Blackwood's envoy wants a word.",
       "objectives": [
         {
           "id": "meet-vance",
@@ -126,11 +143,34 @@
     },
     {
       "id": "deep-works",
-      "journal": "The trail leads down into the flooded Deep Works, where the Hollow Banners are said to be holed up.",
+      "journal": "Brunna's crew has shored the shaft. The trail leads down into the flooded Deep Works, where the Hollow Banners are trapped by their own blast. The note was signed \"— Mags\".",
       "objectives": [
         {
           "id": "find-hideout",
-          "text": "Find the Hollow Banners' hideout in the Deep Works"
+          "text": "Find the Hollow Banners' hideout in the Deep Works",
+          "completeOnFlag": "flag.m5-vettel-met"
+        },
+        {
+          "id": "vettel",
+          "text": "Deal with Sergeant Mags Vettel",
+          "completeOnFlag": "flag.m5-evidence-found"
+        },
+        {
+          "id": "tobs-secret",
+          "text": "Decide what to do about Tobs",
+          "completeOnFlag": "flag.m5-tobs-resolved",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "breach",
+      "journal": "Blackwood paid for the blast, Sir Garrick arranged it and the Hollow Banners lit it. But the blast opened something older than any of them. The crack below the Deep Works leads down to where the cold came from.",
+      "objectives": [
+        {
+          "id": "enter-breach",
+          "text": "Go down into the Breach",
+          "completeOnFlag": "flag.m6-entered"
         }
       ]
     }

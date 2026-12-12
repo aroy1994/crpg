@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-tobs-forgiven",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forgave Tobs",
+  "description": "M5: the player forgave Tobs. Approval +10.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_TobsSecret."
+}

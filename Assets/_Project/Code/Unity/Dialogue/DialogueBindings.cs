@@ -29,6 +29,8 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "standing", (Action<string, int>)((id, amount) => api().ChangeStanding(id, amount)));
             Command(runner, "meet", (Action<string>)(id => api().Meet(id)));
             Command(runner, "mark", (Action<string>)(amount => api().Mark(amount)));
+            Command(runner, "fight", (Action<string>)(id => { if (Story.StoryDirector.Instance != null) { Story.StoryDirector.Instance.PendingFight = id; } }));
+            Command(runner, "pass_time", (Action<int>)(minutes => api().PassTime(minutes)));
             Command(runner, "news", (Action<string, int>)((id, amount) => api().News(id, amount)));
             Command(runner, "anathema", (Action)(() => api().BreakAnathemaIfForbidden()));
             Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));

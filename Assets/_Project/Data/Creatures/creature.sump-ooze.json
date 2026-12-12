@@ -2,8 +2,8 @@
   "id": "creature.sump-ooze",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Sump Ooze",
-  "description": "A heap of living sludge that collects in flooded sumps where the mine's runoff pools. It has no eyes and no mind, only a hunger for anything that moves.",
+  "name": "Sump Slime",
+  "description": "A grey skin on the flood water that moves.",
   "traits": [
     "trait.mindless",
     "trait.ooze"
@@ -122,5 +122,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "mindless: it can't be frightened or tricked",
+    "its touch burns like lye",
+    "it is slow; you can simply walk away"
+  ]
 }

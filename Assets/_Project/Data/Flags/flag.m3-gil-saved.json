@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-gil-saved",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gil Haddow saved",
+  "description": "M3: Gil Haddow, the miner who saw the powder carts, came out alive. He can testify (S1, M7 proof strength).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TrappedMiners."
+}

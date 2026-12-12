@@ -1,0 +1,234 @@
+// T-5: M5, The Deep Works (docs/story/quest-outline.md). Scene Mine_DeepWorks.
+// Story triggers: M5_Vettel (the hideout; her crew waits to talk, a parley encounter), M5_VettelAfter (after a fight),
+// M5_TobsSecret (after the evidence, if Tobs is with the party). Clickable: the evidence table (R8, R9, R10, silver).
+// Vettel alive and in custody is a witness for M7; so is Tobs, if he testifies.
+
+title: M5_Vettel
+---
+<<set_flag flag.m5-vettel-met true>>
+<<camera_to vettel 1.2 0>>
+Sergeant Vettel: That's far enough. Sit if you like. We've nothing to offer but water, and plenty of that.
+Sergeant Vettel: Mags Vettel. Late of the Duke's Second Foot, late of a lot of things. You'll be the one Thorne sent.
+<<if in_party("companion.tobias-underhill")>>
+    She looks past you, at Tobs, for one long second. He looks at the floor.
+<<endif>>
+-> You blew up a mine full of people. #line:m5_vettel_accuse
+    Sergeant Vettel: We blew up a wall. The wall was wrong. Black, smooth, old. We doubled the charge on it.
+    Sergeant Vettel: The hill came down the wrong way. Took the gallery, the men in it, and the old shaft we meant to leave by.
+-> How long have you been down here? #line:m5_vettel_how_long
+    Sergeant Vettel: Since the night of the third. Food ran out four days ago. The water tastes of tin.
+    Sergeant Vettel: Every miner who might have seen us is a rope round our necks. You understand. Nobody liked that part.
+Sergeant Vettel: So. You can't let us walk out the front, and we can't stay here. That's a problem with three answers.
+<<autosave>>
+-> Surrender to Lady Thorne. You'll hang slower than you'll starve. #check:diplomacy:18 #line:m5_vettel_talk
+    <<if check_passed()>>
+        <<jump M5_VettelSurrenders>>
+    <<else>>
+        Sergeant Vettel: Thorne's justice. No. I've seen lords' justice.
+        <<jump M5_VettelRefuses>>
+    <<endif>>
+-> Put your swords down. Now. Or I put you down. #check:intimidation:18 #line:m5_vettel_intimidate
+    <<if check_passed()>>
+        She looks at her one man left, and the empty pot, and laughs, and drops her blade.
+        <<jump M5_VettelSurrenders>>
+    <<else>>
+        Sergeant Vettel: You and whose army? Mine left me. Yours won't help you.
+        <<jump M5_VettelRefuses>>
+    <<endif>>
+-> Thirty crowns, and you walk out past the Compact at night. Leave everything else. <<if copper() >= 3000>> #line:m5_vettel_bribe
+    <<pay_copper 3000>>
+    <<set_flag flag.m5-vettel-bribed true>>
+    <<set_flag flag.m5-vettel-peaceful true>>
+    <<standing standing.law-chaos -10>>
+    <<standing standing.good-evil -5>>
+    Sergeant Vettel: Now that's an offer from someone who's been a soldier. Everything else is through there. Take it.
+    Sergeant Vettel: One thing for free. I keep what I'm told to burn. You'll see.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Nine dead, and she walks out with our silver. I'll remember that.
+        <<standing companion.wren-ashby -10>>
+    <<endif>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Paid. Everybody gets paid. Funny how that works.
+        <<standing companion.tobias-underhill 5>>
+    <<endif>>
+    She and her man climb past you toward the shaft, and don't look back.
+-> Then we do this the old way. #line:m5_vettel_fight
+    Sergeant Vettel: Always is.
+    <<fight encounter.mine-banner-hideout>>
+===
+
+title: M5_VettelRefuses
+---
+Sergeant Vettel: Last chance to walk away. No? Then we're done talking.
+-> \[The Mark\] Ask again. This time she'll hear you. <<if not mark_forbidden()>> #check:diplomacy:18 #line:m5_vettel_mark_again
+    <<jump M5_VettelMarkAgain>>
+-> \[The Mark\] \[Anathema\] Ask again, against your saint. <<if mark_forbidden()>> #check:diplomacy:18 #line:m5_vettel_mark_again_anathema
+    <<anathema>>
+    <<jump M5_VettelMarkAgain>>
+-> Fight. #line:m5_vettel_refused_fight
+    <<fight encounter.mine-banner-hideout>>
+===
+
+title: M5_VettelMarkAgain
+---
+<<mark favor>>
+Again. I'll steady your voice. #mark
+<<if check_passed()>>
+    <<jump M5_VettelSurrenders>>
+<<endif>>
+Sergeant Vettel: No.
+<<fight encounter.mine-banner-hideout>>
+===
+
+title: M5_VettelSurrenders
+---
+<<set_flag flag.m5-vettel-surrendered true>>
+<<set_flag flag.m5-vettel-custody true>>
+<<set_flag flag.m5-vettel-peaceful true>>
+<<standing individual.elinor-thorne 5>>
+<<standing standing.law-chaos 5>>
+Sergeant Vettel: Fine. Fine. Thorne's rope, then. At least it comes with bread.
+Sergeant Vettel: Everything's through there. Orders, silver, the lot. I keep what I'm told to burn. Old habit. Saved my life once.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Alive, she can talk in front of a court. That's worth more than a body.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+Brunna's diggers will take her and her man up the shaft to Lady Thorne.
+===
+
+title: M5_VettelAfter
+---
+// Story trigger in the hideout once the party has won the fight (flag.m5-vettel-beaten).
+Vettel is down but breathing, her blade out of reach.
+Sergeant Vettel: Well. Get on with it.
+-> Bind her. Lady Thorne will want her alive. #line:m5_vettel_bind
+    <<set_flag flag.m5-vettel-custody true>>
+    <<standing individual.elinor-thorne 5>>
+    Sergeant Vettel: Alive. Your mistake. Everything's through there. I keep what I'm told to burn.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Good. Let a court do the rest.
+    <<endif>>
+-> Go. Crawl out however you can. I won't carry you. #line:m5_vettel_release
+    <<set_flag flag.m5-vettel-fled true>>
+    <<standing standing.law-chaos -5>>
+    She gets up, slowly, and limps into the dark toward the shaft.
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: She'll make it. She always makes it. That's the problem with Mags.
+    <<endif>>
+===
+
+title: M5_Evidence
+---
+<<if flag("flag.m5-evidence-found")>>
+    The table's bare now. Everything worth taking is in your pack.
+    <<stop>>
+<<endif>>
+<<if not flag("flag.m5-vettel-peaceful") and not flag("flag.m5-vettel-beaten")>>
+    Not with Vettel's crew between you and it.
+    <<stop>>
+<<endif>>
+<<set_flag flag.m5-evidence-found true>>
+<<set_flag flag.m5-tobs-named true>>
+A table of papers, a chest of coin. Everything they were told to burn, kept.
+<<give_item item.blackwood-orders>>
+<<give_item item.vane-letter>>
+<<give_item item.banner-ledger>>
+<<give_item item.raven-silver>>
+<<read readable.vane-letter>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: "G. Vane." He signed it. He actually signed it.
+    Wren: Harrow. Captain Harrow brought the powder. I know that name.
+<<endif>>
+<<read readable.banner-ledger>>
+"The halfling," two crowns. There's only one halfling who knows this mine.
+<<if in_party("companion.tobias-underhill")>>
+    <<jump M5_TobsSecret>>
+<<else>>
+    You'll have words with Tobs, wherever he is.
+    <<jump M5_Check>>
+<<endif>>
+===
+
+title: M5_TobsSecret
+---
+// Tobs's secret: forgive, turn in, or use him (as a witness, asked or forced, or as leverage).
+<<if flag("flag.m5-vettel-custody")>>
+    Sergeant Vettel's voice, from where Brunna's diggers hold her: "Ask your halfling who laid the fuse."
+<<endif>>
+Tobs: ...Yes. All right. Yes. I was on the crew. I laid the fuse along the gallery.
+Tobs: Nobody said there'd be men in the deep end. Nobody said the wall was... that. I ran when it went. Didn't get far.
+Tobs: I was going to tell you. I was. There just wasn't a good moment between the rats.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Nine people. You let us carry you past their families.
+<<endif>>
+<<autosave>>
+-> You didn't know. Stay. Help me make it right. #line:m5_tobs_forgive
+    <<set_flag flag.m5-tobs-forgiven true>>
+    <<standing companion.tobias-underhill 10>>
+    Tobs: That's... nobody's ever said that to me. I'll stay. I'll earn it.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: I hope you're right about him.
+    <<endif>>
+-> You'll answer to Lady Thorne. Brunna's diggers will take you up. #line:m5_tobs_turn_in
+    <<set_flag flag.m5-tobs-turned-in true>>
+    <<standing individual.elinor-thorne 5>>
+    <<standing faction.deepdelve-compact 5>>
+    Tobs: Yes. Fair. That's fair. Tell Hester Coombs I'm sorry, would you? I can't.
+    <<leave_party companion.tobias-underhill>>
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Right thing. Doesn't feel like it.
+    <<endif>>
+-> I need you to tell a court what you just told me. Will you? #line:m5_tobs_witness_ask
+    <<set_flag flag.m5-tobs-witness true>>
+    <<standing companion.tobias-underhill 5>>
+    Tobs: Stand up in front of lords and say it out loud. Saints. Yes. Yes, I'll do it.
+-> You'll testify against Blackwood, or I hand you to Thorne. Your choice. #line:m5_tobs_witness_force
+    <<set_flag flag.m5-tobs-witness true>>
+    <<set_flag flag.m5-tobs-witness-forced true>>
+    <<standing companion.tobias-underhill -10>>
+    Tobs: Some choice. Fine. I'll say my piece. Don't expect me to like you for it.
+-> This stays between us. As long as you do what I say. #line:m5_tobs_leverage
+    <<set_flag flag.m5-tobs-leverage true>>
+    <<standing companion.tobias-underhill -10>>
+    <<standing standing.good-evil -5>>
+    Tobs: Ah. So that's who you are. All right. I know the type. I used to work for it.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: That's not mercy. That's a leash.
+        <<standing companion.wren-ashby -5>>
+    <<endif>>
+<<set_flag flag.m5-tobs-resolved true>>
+<<jump M5_Check>>
+===
+
+title: M5_Check
+---
+// M5 is done once the evidence is found (Tobs's secret can wait if he isn't with the party).
+<<if flag("flag.m5-evidence-found") and not flag("flag.m5-done")>>
+    <<set_flag flag.m5-done true>>
+    <<quest_stage quest.unwritten-door breach>>
+    Somewhere below the hideout, a crack in the floor breathes cold air. It wasn't there before the blast.
+<<endif>>
+===
+
+title: Silverdell_TobsAtCamp
+---
+// Tobs at the Grey Company camp, if the party left him in M3 and hasn't recruited him since.
+<<if flag("flag.m5-tobs-named") and not flag("flag.m5-tobs-resolved")>>
+    Tobs: You've got a face like a ledger. You found it, didn't you. "The halfling."
+    <<jump M5_TobsSecretAtCamp>>
+<<endif>>
+Tobs: Look who it is. Brunna's lot dug me out, no thanks to you. No hard feelings. Some soft ones.
+-> Come with us. You know the mine. #line:camp_tobs_join
+    <<set_flag flag.m3-tobs-joined true>>
+    <<join_party companion.tobias-underhill>>
+    Tobs: Knew you'd come round. Everybody does.
+-> Not now. #line:camp_tobs_not_now
+    Tobs: I'll be here. Drinking Hale's terrible ale.
+===
+
+title: M5_TobsSecretAtCamp
+---
+<<set_flag flag.m3-tobs-joined true>>
+<<join_party companion.tobias-underhill>>
+<<jump M5_TobsSecret>>
+===

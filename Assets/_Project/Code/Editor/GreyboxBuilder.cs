@@ -468,7 +468,7 @@ namespace Crpg.Editor
 
         private static Color EnemyColor(string creatureId)
         {
-            if (creatureId.Contains("hollow-banner"))
+            if (creatureId.Contains("hollow-banner") || creatureId.Contains("vettel"))
             {
                 return new Color(0.45f, 0.18f, 0.16f);
             }

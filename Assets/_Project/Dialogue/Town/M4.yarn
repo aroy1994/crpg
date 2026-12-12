@@ -177,6 +177,8 @@ title: M4_Check
 // M4 is done once Vance has been heard, Sir Garrick has called and the first dream has come.
 <<if flag("flag.m4-vance-met") and flag("flag.m4-vane-visited") and flag("flag.m4-dreamt") and quest_stage("quest.unwritten-door") == "magister">>
     <<quest_stage quest.unwritten-door deep-works>>
+    <<set_flag flag.m4-done true>>
+    <<hint "Brunna sends word: the shaft in the Upper Workings is shored. The way down to the Deep Works is open.">>
 <<endif>>
 ===
 

@@ -4,12 +4,17 @@
   "pack": "base",
   "name": "Hollow Banner Cutthroat",
   "description": "A former soldier who traded the war for banditry. Cutthroats slip in ahead of a raid to cut ropes, foul wells and open gates, and they fight dirty when caught: a quick blade to anyone who turns their back.",
-  "traits": [ "trait.human", "trait.humanoid" ],
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
   "level": 1,
   "size": "medium",
   "perception": 7,
   "senses": [],
-  "languages": [ "common" ],
+  "languages": [
+    "common"
+  ],
   "attributes": {
     "strength": 2,
     "dexterity": 4,
@@ -26,7 +31,11 @@
     "skill.thievery": 7
   },
   "armorClass": 16,
-  "saves": { "fortitude": 7, "reflex": 10, "will": 4 },
+  "saves": {
+    "fortitude": 7,
+    "reflex": 10,
+    "will": 4
+  },
   "hitPoints": 19,
   "speed": 25,
   "strikes": [
@@ -36,7 +45,11 @@
       "attackBonus": 9,
       "damage": "1d6+2",
       "damageType": "piercing",
-      "traits": [ "trait.agile", "trait.finesse", "trait.versatile-s" ]
+      "traits": [
+        "trait.agile",
+        "trait.finesse",
+        "trait.versatile-s"
+      ]
     },
     {
       "name": "shortbow",
@@ -44,7 +57,9 @@
       "attackBonus": 9,
       "damage": "1d6",
       "damageType": "piercing",
-      "traits": [ "trait.deadly-d10" ],
+      "traits": [
+        "trait.deadly-d10"
+      ],
       "rangeFeet": 60
     }
   ],
@@ -55,7 +70,19 @@
       "precisionDiceVsOffGuard": "1d6"
     }
   ],
-  "loot": [ "item.shortsword", "item.shortbow", "item.arrows", "item.leather-armor", "item.minor-healing-potion", "item.1st-rank-scroll@spell.heal" ],
+  "loot": [
+    "item.shortsword",
+    "item.shortbow",
+    "item.arrows",
+    "item.leather-armor",
+    "item.minor-healing-potion",
+    "item.1st-rank-scroll@spell.heal"
+  ],
   "lootCopper": 350,
-  "factionId": "faction.hollow-banners"
+  "factionId": "faction.hollow-banners",
+  "loreFacts": [
+    "ex-soldiers: they flank, focus the weakest and retreat when a fight turns",
+    "most were abandoned unpaid by their lords; some can be talked down with coin or a fair offer",
+    "Mags Vettel's crew carries army-grade blasting powder"
+  ]
 }

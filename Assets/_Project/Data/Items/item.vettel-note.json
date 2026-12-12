@@ -1,0 +1,17 @@
+{
+  "id": "item.vettel-note",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saboteur's Note",
+  "description": "Charcoal on the back of a torn tavern bill. Double-click to read it.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.vettel-note"
+}

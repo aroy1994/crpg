@@ -76,6 +76,9 @@ namespace Crpg.Game.Dialogue
             Party.Standing.Change(id, amount, "dialogue");
         }
 
+        /// <summary>T-5: time passes in a conversation (digging out the trapped miners).</summary>
+        public void PassTime(int minutes) => Party.Clock.Advance(minutes);
+
         /// <summary>T-4: news that reaches a recruited companion wherever they are (in the party or waiting at camp), such as
         /// Wren hearing that the player took Blackwood's silver. Companions never recruited don't hear it.</summary>
         public void News(string companionId, int amount)

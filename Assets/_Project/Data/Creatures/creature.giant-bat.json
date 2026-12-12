@@ -2,7 +2,7 @@
   "id": "creature.giant-bat",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Giant Bat",
+  "name": "Gallery Bat",
   "description": "A bat with a wingspan wider than a cart, roosting in the high natural caverns the miners broke into. It finds its way by sound in total darkness and lashes out with its wings when struck.",
   "traits": [
     "trait.animal"
@@ -74,5 +74,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "it finds you by sound, so darkness won't hide you",
+    "strike it and its wings batter you back",
+    "bats mean moving air: there is, or was, another way out"
+  ]
 }

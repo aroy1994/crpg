@@ -328,6 +328,12 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
+            _fighting = encounter;
+            if (encounter != null)
+            {
+                encounter.Parley = false;
+            }
+
             if (Encounter != null)
             {
                 // A second fight in the same session: same creatures (HP and conditions carry over), fresh per-fight state.
@@ -920,6 +926,7 @@ namespace Crpg.Unity.Combat
             {
                 AwardExperience();
                 DropLoot();
+                MarkVictory();
             }
 
             if (state == EncounterState.Victory && partyController != null)
@@ -929,6 +936,21 @@ namespace Crpg.Unity.Combat
             }
 
             CombatEnded?.Invoke(state);
+        }
+
+        private EncounterMarker _fighting;
+
+        /// <summary>T-5: a won encounter with a victoryFlag sets it, so the story can follow the fight.</summary>
+        private void MarkVictory()
+        {
+            var party = GameSession.PartyForScene();
+            if (_fighting == null || party == null || !ContentSource.Registry.TryGet<Crpg.Data.EncounterData>(_fighting.EncounterId, out var data)
+                || string.IsNullOrEmpty(data.VictoryFlag))
+            {
+                return;
+            }
+
+            party.Flags.Set(data.VictoryFlag, true);
         }
 
         private static bool Joins(CombatantView view, EncounterMarker encounter)
@@ -958,7 +980,9 @@ namespace Crpg.Unity.Combat
         private void CheckForSighting()
         {
             var live = combatants.Where(v => v.gameObject.activeInHierarchy && v.Combatant != null).Select(v => v.Combatant).ToList();
-            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet, Notices);
+            // T-5: enemies waiting to talk (a parley) don't start the fight by spotting the party.
+            bool Talking(Crpg.Game.Combat.Combatant c) => _views.TryGetValue(c, out var v) && (v.GetComponentInParent<EncounterMarker>()?.Parley ?? false);
+            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies && !Talking(c)), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet, Notices);
             if (sighting.HasValue)
             {
                 var marker = _views.TryGetValue(sighting.Value.enemy, out var seen) ? seen.GetComponentInParent<EncounterMarker>() : null;

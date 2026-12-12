@@ -28,6 +28,15 @@ namespace Crpg.Unity.Combat
             set => dormant = value;
         }
 
+        [SerializeField, Tooltip("Waits to talk (T-5): its creatures don't spot the party; a story beat (Yarn fight) or the player attacking starts the fight")]
+        private bool parley;
+
+        public bool Parley
+        {
+            get => parley;
+            set => parley = value;
+        }
+
         /// <summary>The figures the last plan used.</summary>
         public System.Collections.Generic.List<CombatantView> PlannedFigures { get; internal set; } = new System.Collections.Generic.List<CombatantView>();
 

@@ -2,7 +2,7 @@
   "id": "creature.hunting-spider",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Cave Hunting Spider",
+  "name": "Shaft Spider",
   "description": "A spider as big as a hound that strings its lines across dark crosscuts and waits. It drops on prey from above or pins it down with a cast of sticky web before it bites.",
   "traits": [
     "trait.animal"
@@ -104,5 +104,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "its bite is venomous",
+    "it throws web to hold prey; cut or tear free",
+    "it strikes from above; watch the roof"
+  ]
 }

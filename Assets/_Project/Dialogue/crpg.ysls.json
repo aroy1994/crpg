@@ -45,6 +45,20 @@
       ]
     },
     {
+      "yarnName": "fight",
+      "definitionName": "fight",
+      "language": "csharp",
+      "documentation": "T-5: start the fight with an encounter in this scene once the conversation closes (parley encounters wait for this).",
+      "parameters": [ { "name": "encounter", "type": "string", "documentation": "encounter.x" } ]
+    },
+    {
+      "yarnName": "pass_time",
+      "definitionName": "pass_time",
+      "language": "csharp",
+      "documentation": "T-5: advance the party clock by some minutes.",
+      "parameters": [ { "name": "minutes", "type": "number", "documentation": "Minutes." } ]
+    },
+    {
       "yarnName": "news",
       "definitionName": "news",
       "language": "csharp",

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-miners-saved",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miners saved",
+  "description": "M3: how many of the four trapped miners the party got out (0, 2 or 4). Saved miners turn up in town; read by barks, S1 and M7.",
+  "type": "int",
+  "default": 0,
+  "setBy": "M3_TrappedMiners."
+}

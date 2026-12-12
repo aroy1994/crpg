@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-tobs-joined",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs joined",
+  "description": "Tobs joined the party (in M3, or later at the Grey Company camp).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TobsJoins, Silverdell_TobsAtCamp."
+}

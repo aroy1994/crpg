@@ -140,6 +140,11 @@ namespace Crpg.Game.Combat.Actions
 
         public static IEnumerable<string> TrueFacts(Combatant foe)
         {
+            foreach (var fact in foe.StatBlock?.LoreFacts ?? new List<string>())
+            {
+                yield return fact;
+            }
+
             var saves = Saves(foe);
             yield return $"weakest save: {saves.First().Name}";
             var defenses = foe.Creature.Defenses;

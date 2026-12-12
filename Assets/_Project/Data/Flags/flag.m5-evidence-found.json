@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-evidence-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found the evidence",
+  "description": "M5: the party took the evidence room: Blackwood's orders (R8), Raven silver, Vane's letter (R9) and the paymaster's ledger (R10).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_Evidence."
+}

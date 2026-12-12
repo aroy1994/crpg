@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-tobs-leverage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Holding it over Tobs",
+  "description": "M5: the player keeps Tobs's secret as leverage. Approval -10; locks one C2 ending.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_TobsSecret."
+}

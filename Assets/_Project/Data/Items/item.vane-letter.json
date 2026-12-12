@@ -1,0 +1,17 @@
+{
+  "id": "item.vane-letter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sir Garrick's Letter",
+  "description": "Fine paper in a careful hand, signed, with \"burn this\" written on the outside. Double-click to read it.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.vane-letter"
+}

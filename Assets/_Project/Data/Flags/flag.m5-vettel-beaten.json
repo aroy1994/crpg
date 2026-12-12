@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-vettel-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beat Vettel's crew",
+  "description": "M5: the party won the fight in the hideout (encounter.mine-banner-hideout victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

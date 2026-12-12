@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Crpg.Data;
 using Crpg.Game.Party;
@@ -32,6 +33,9 @@ namespace Crpg.Unity.Story
         public string LastDream { get; private set; }
 
         public int PendingCount => _pending.Count;
+
+        /// <summary>T-5: an encounter Yarn asked to fight (<c>fight</c>); it starts once the conversation closes.</summary>
+        public string PendingFight { get; set; }
 
         private void Awake()
         {
@@ -72,6 +76,22 @@ namespace Crpg.Unity.Story
                     {
                         combat.RefreshPartyFigures();
                     }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(PendingFight) && !DialogueController.IsAnyOpen)
+            {
+                var id = PendingFight;
+                PendingFight = null;
+                var marker = FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).FirstOrDefault(m => m.EncounterId == id);
+                var combat = FindAnyObjectByType<CombatController>();
+                if (marker != null && combat != null)
+                {
+                    combat.StartCombat("Steel comes out.", marker);
+                }
+                else
+                {
+                    Debug.LogWarning($"No encounter {id} to fight in this scene.");
                 }
             }
 

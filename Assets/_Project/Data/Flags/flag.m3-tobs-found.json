@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-tobs-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found Tobs",
+  "description": "M3: the party found Tobs pinned in his hiding place.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_Tobs."
+}

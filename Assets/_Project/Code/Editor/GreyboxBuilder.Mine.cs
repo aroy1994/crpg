@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Crpg.Unity.Session;
+using Crpg.Unity.Story;
 using UnityEngine;
 
 namespace Crpg.Editor
@@ -69,7 +70,14 @@ namespace Crpg.Editor
             var start = Spawn(spawns, UpperFromTownSpawn, new Vector3(4f, 0f, 0f), 90f);
 
             // T-4: M2 ends on entering the mine with two leads in hand.
-            Trigger(Root("Story Triggers"), "M2_EnterMine", new Vector3(6f, 1f, 0f), new Vector3(8f, 4f, 8f), "flag.m2-entered-mine", "flag.m2-leads-done");
+            var triggers = Root("Story Triggers");
+            Trigger(triggers, "M2_EnterMine", new Vector3(6f, 1f, 0f), new Vector3(8f, 4f, 8f), "flag.m2-entered-mine", "flag.m2-leads-done");
+
+            // T-5 (M3): the trapped miners, Tobs, the saboteurs' clues and the end of the level by the shaft.
+            Trigger(triggers, "M3_TrappedMiners", new Vector3(44f, 1f, 30f), new Vector3(12f, 4f, 10f), "flag.m3-miners-found");
+            Trigger(triggers, "M3_Tobs", new Vector3(42f, 1f, -32f), new Vector3(10f, 4f, 8f), "flag.m3-tobs-found");
+            Trigger(triggers, "M3_ShaftDown", new Vector3(75f, 1f, 3f), new Vector3(8f, 4f, 8f), "flag.m3-done", "flag.m3-clues-found");
+            ReadSpot(props, "Foreman's Satchel", new Vector3(4f, 0.45f, -5.2f), "M3_CoombsSatchel");
             Lamp(lights, "Entrance Lamp", new Vector3(5f, 0f, 4.5f), LampWarm, 10f);
             Label(labels, "Entrance gallery", new Vector3(7f, 5f, -3f));
             for (var x = 8f; x < 34f; x += 6f)
@@ -117,10 +125,13 @@ namespace Crpg.Editor
 
             Rubble(props, "Rockfall", new Vector3(36f, 0f, 33f), 5);
             Lamp(lights, "Miners' Candle", new Vector3(48f, 0f, 33f), LampWarm, 7f);
-            for (var i = 0; i < 3; i++)
+            var stillTrapped = Gate(props, "Trapped Miners (until the choice)", "flag.m3-miners-resolved", false);
+            stillTrapped.AddComponent<StageMarker>().Id = "trapped-miners";
+            stillTrapped.transform.position = new Vector3(44f, 0f, 31f);
+            for (var i = 0; i < 4; i++)
             {
                 var miner = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                TestMovementSceneBuilder.Place(miner, props, $"Trapped Miner {i + 1}", new Vector3(44f + (i * 1.4f), 0.9f, 31f + (i % 2)), new Vector3(0.75f, 0.9f, 0.75f), Mat("Miner", new Color(0.45f, 0.38f, 0.28f)));
+                TestMovementSceneBuilder.Place(miner, stillTrapped, $"Trapped Miner {i + 1}", new Vector3(44f + (i * 1.4f), 0.9f, 31f + (i % 2)), new Vector3(0.75f, 0.9f, 0.75f), Mat("Miner", new Color(0.45f, 0.38f, 0.28f)));
             }
 
             Label(labels, "Trapped miners", new Vector3(44f, 5f, 30f), 1.2f);
@@ -131,6 +142,13 @@ namespace Crpg.Editor
             Box(props, "Bedroll", new Vector3(44f, 0.08f, -31f), new Vector3(1f, 0.15f, 2f), Mat("Bedroll", new Color(0.4f, 0.32f, 0.22f)));
             Label(labels, "Tobs's hiding place", new Vector3(42f, 5f, -29f), 1.2f);
 
+            // T-5: Tobs, pinned under a prop until freed (talking to him again offers it again).
+            var pinned = Gate(props, "Tobs (until freed)", "flag.m3-tobs-joined", false);
+            pinned.AddComponent<StageMarker>().Id = "tobs";
+            pinned.transform.position = new Vector3(42f, 0f, -32f);
+            Person(pinned, "Tobs", new Vector3(42f, 0f, -32f), "M3_Tobs", new Color(0.45f, 0.4f, 0.3f));
+            Box(pinned, "Fallen Prop", new Vector3(42f, 0.3f, -31.2f), new Vector3(3f, 0.4f, 0.4f), timber, 25f);
+
             Lamp(lights, "Saboteurs' Lantern", new Vector3(70f, 0f, 6f), LampWarm, 9f);
             var kegs = Box(props, "Powder Kegs", new Vector3(77f, 0.5f, -6f), new Vector3(1.2f, 1f, 1.2f), Mat("Powder Keg", new Color(0.3f, 0.2f, 0.12f)));
             Dress(kegs, "powder_kegs_stack", new Vector3(77f, 0f, -6f), 0f, Vector3.one);
@@ -138,9 +156,14 @@ namespace Crpg.Editor
             Kit(props, "crate", "Crate", new Vector3(78.6f, 0f, -3.6f), 10f);
             Decor(props, "winch", "Shaft Winch", new Vector3(78f, 0f, 5f), 90f);
             Label(labels, "Saboteurs' working", new Vector3(73f, 6f, -4f), 1.2f);
-            Encounter("encounter.mine-saboteurs", new Vector3(72f, 0f, -2f), false, "creature.hollow-banner-cutthroat", "creature.hollow-banner-cutthroat");
+            // T-5: if digging out every miner took hours, the saboteurs are gone down the shaft before the party arrives.
+            var saboteurs = Encounter("encounter.mine-saboteurs", new Vector3(72f, 0f, -2f), false, "creature.hollow-banner-cutthroat", "creature.hollow-banner-cutthroat");
+            saboteurs.transform.SetParent(Gate(props, "Saboteurs (unless fled)", "flag.m3-saboteurs-fled", false).transform, true);
+            ReadSpot(props, "Saboteurs' Things", new Vector3(75.5f, 0.45f, -3.2f), "M3_SearchCamp");
 
-            Exit(env, "Shaft down to the Deep Works", new Vector3(78f, 0.6f, 5f), new Vector3(2f, 1.2f, 2f), SceneNames.MineDeepWorks, DeepFromUpperSpawn, dark);
+            // T-5: the shaft's timbers cracked in the blast; Brunna's crew shores it while the party is in town (M4).
+            Exit(Gate(env, "Shaft (shored)", "flag.m4-done", true), "Shaft down to the Deep Works", new Vector3(78f, 0.6f, 5f), new Vector3(2f, 1.2f, 2f), SceneNames.MineDeepWorks, DeepFromUpperSpawn, dark);
+            ReadSpot(Gate(env, "Shaft (cracked)", "flag.m4-done", false), "Cracked Shaft", new Vector3(78f, 1.4f, 3.4f), "M3_ShaftShut");
             Spawn(spawns, UpperFromDeepSpawn, new Vector3(74f, 0f, 4f), 270f);
 
             Area(Root("Areas"), "area.mine-upper-workings", Vector3.zero, Vector3.zero);
@@ -217,7 +240,15 @@ namespace Crpg.Editor
             Decor(props, "ladder", "Ladder Up", new Vector3(0.7f, 0f, 2.6f), 90f);
             Particles(props, "Dust", new Vector3(20f, 1.5f, 0f), ParticleLook.Dust, 0.7f);
             Label(labels, "Hollow Banner hideout", new Vector3(73f, 6f, -4f), 1.2f);
-            Encounter("encounter.mine-banner-hideout", new Vector3(74f, 0f, 2f), false, "creature.hollow-banner-sergeant", "creature.hollow-banner-cutthroat");
+            // T-5 (M5): Vettel's crew waits to talk (a parley): the story trigger opens it; a peaceful end hides them.
+            var hideout = Encounter("encounter.mine-banner-hideout", new Vector3(74f, 0f, 2f), false, "creature.mags-vettel", "creature.hollow-banner-cutthroat");
+            hideout.Parley = true;
+            Lamp(lights, "Vettel's Lantern", new Vector3(75.5f, 0f, 3.5f), LampWarm, 8f);
+            hideout.gameObject.AddComponent<StageMarker>().Id = "vettel";
+            hideout.transform.SetParent(Gate(props, "Vettel's Crew (unless stood down)", "flag.m5-vettel-peaceful", false).transform, true);
+            var deepTriggers = Root("Story Triggers");
+            Trigger(deepTriggers, "M5_Vettel", new Vector3(70f, 1f, 0f), new Vector3(12f, 4f, 16f), "flag.m5-vettel-met");
+            Trigger(deepTriggers, "M5_VettelAfter", new Vector3(72f, 1f, 0f), new Vector3(16f, 4f, 18f), "flag.m5-vettel-dealt", "flag.m5-vettel-beaten");
 
             Dress(Box(props, "Evidence Table", new Vector3(75f, 0.5f, 16f), new Vector3(3f, 1f, 1.6f), timber), "table", new Vector3(75f, 0f, 16f), 0f, new Vector3(1.9f, 1.2f, 1.8f));
             Dress(Box(props, "Orders", new Vector3(74.5f, 1.02f, 16f), new Vector3(0.6f, 0.03f, 0.8f), paper, 15f), "ledger", new Vector3(74.5f, 1f, 16f), 15f, Vector3.one * 1.4f);
@@ -227,9 +258,11 @@ namespace Crpg.Editor
             Kit(props, "strongbox", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
             Lamp(lights, "Evidence Candle", new Vector3(72f, 0f, 18f), LampWarm, 6f);
             Label(labels, "Evidence room", new Vector3(75f, 5f, 15f), 1.2f);
+            ReadSpot(props, "Evidence Table", new Vector3(73.2f, 1.3f, 16.9f), "M5_Evidence");
 
             Rubble(props, "Crack Rubble", new Vector3(70f, 0f, -30f), 4);
-            Exit(env, "Crack down to the Breach", new Vector3(78f, 0.6f, -30f), new Vector3(2f, 1.2f, 2.5f), SceneNames.MineBreach, BreachFromDeepSpawn, Mat("Breach Glow", new Color(0.2f, 0.1f, 0.3f), 0.2f, new Color(0.3f, 0.1f, 0.5f)));
+            // T-5: the crack only opens once the evidence is found (M5 done).
+            Exit(Gate(env, "Crack (open)", "flag.m5-done", true), "Crack down to the Breach", new Vector3(78f, 0.6f, -30f), new Vector3(2f, 1.2f, 2.5f), SceneNames.MineBreach, BreachFromDeepSpawn, Mat("Breach Glow", new Color(0.2f, 0.1f, 0.3f), 0.2f, new Color(0.3f, 0.1f, 0.5f)));
             Spawn(spawns, DeepFromBreachSpawn, new Vector3(74f, 0f, -27f), 0f);
 
             Area(Root("Areas"), "area.mine-deep-works", Vector3.zero, Vector3.zero);

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-saboteurs-fled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The saboteurs got away",
+  "description": "M3: digging out every miner took too long; the saboteurs went down the shaft to the Deep Works. Their camp is found abandoned.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TrappedMiners."
+}

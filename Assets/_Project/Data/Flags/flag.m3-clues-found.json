@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-clues-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found the saboteurs' clues",
+  "description": "M3: the party searched the saboteurs' working: a Hollow Banner badge, fresh fuse cord and the note signed \"— Mags\".",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_SearchCamp."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.banner-ledger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paymaster's Ledger",
+  "description": "A soldier's account book in columns of figures. Double-click to read it.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.banner-ledger"
+}

@@ -207,7 +207,7 @@ namespace Crpg.Tests.PlayMode
             yield return null;
         }
 
-        private static IEnumerator Fight(string encounterId, bool required)
+        internal static IEnumerator Fight(string encounterId, bool required)
         {
             var marker = Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Single(m => m.EncounterId == encounterId);
             var combat = Object.FindAnyObjectByType<CombatController>();

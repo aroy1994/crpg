@@ -2,8 +2,8 @@
   "id": "creature.giant-rat",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Giant Rat",
-  "description": "A rat the size of a terrier, grown fat on spilled grain and worse in the mine's lower galleries. Packs of them swarm anything that smells like food, and their bites carry a lingering sickness.",
+  "name": "Tunnel Rat",
+  "description": "A fat grey rat grown bold since the blast left food and no miners. They swarm in the rubble.",
   "traits": [
     "trait.animal"
   ],
@@ -55,7 +55,7 @@
   ],
   "abilities": [
     {
-      "name": "Putrid Plague",
+      "name": "Rat Fever",
       "traits": [
         "trait.disease"
       ],
@@ -63,5 +63,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "they panic in bright light and scatter from torches",
+    "their bite can carry rat fever; wash the wound",
+    "rats this bold mean nothing bigger has eaten them yet"
+  ]
 }

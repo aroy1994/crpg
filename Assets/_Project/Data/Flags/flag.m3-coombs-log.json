@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-coombs-log",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found Coombs's log",
+  "description": "M3: the party picked up Foreman Coombs's log from his satchel in the entrance gallery.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_CoombsSatchel."
+}

@@ -27,6 +27,10 @@ namespace Crpg.Data
 
         public List<string> Languages { get; set; } = new List<string>();
 
+        /// <summary>T-5: what Recall Knowledge can tell about it in the world's words (docs/world/bestiary-lore.md),
+        /// learned in order before the numbers (weakest save, weaknesses).</summary>
+        public List<string> LoreFacts { get; set; } = new List<string>();
+
         /// <summary>Attribute modifiers by name, e.g. "dexterity": 4.</summary>
         [JsonProperty(Required = Required.Always)]
         public Dictionary<string, int> Attributes { get; set; }

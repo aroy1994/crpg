@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-tobs-left",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Left Tobs",
+  "description": "M3: the party left Tobs pinned. Brunna's crew digs him out; he waits at the Grey Company camp and can still be recruited.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_Tobs."
+}

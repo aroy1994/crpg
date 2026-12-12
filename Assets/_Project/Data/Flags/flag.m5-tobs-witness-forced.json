@@ -1,0 +1,10 @@
+{
+  "id": "flag.m5-tobs-witness-forced",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs forced to testify",
+  "description": "M5: the player made Tobs testify rather than asking him. Approval -10.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M5_TobsSecret."
+}

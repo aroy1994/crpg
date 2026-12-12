@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-saboteurs-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beat the saboteurs",
+  "description": "M3: the party won the fight with the saboteurs in the Upper Workings (encounter.mine-saboteurs victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

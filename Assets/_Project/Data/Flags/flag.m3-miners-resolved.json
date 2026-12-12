@@ -1,0 +1,10 @@
+{
+  "id": "flag.m3-miners-resolved",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trapped miners settled",
+  "description": "M3: the choice at the trapped miners is made (dug out, two saved, or left). Hides their figures.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M3_TrappedMiners, M3_AllOut, M3_MarkWhisper."
+}
