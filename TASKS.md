@@ -1155,3 +1155,28 @@ Spec section "T-9". **Result:** Done. XP is budgeted, there are three new shops,
   3. **Scrolls aren't sold:** shop stock can't name a scroll's spell yet (loot can). Add `item@spell` support to merchants?
   4. **Brother Kell's path** is my design: the Ashen or Tobin, with a Mark variant.
   5. The **hedge-caster's wand** is set up but no encounter uses that creature yet.
+
+# Batch 5: polish and look (queued 2026-12-12)
+
+**Runs unattended like Batches 1–4.** Spec: `docs/systems/batch-5.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Push after every task. Finish with `docs/batch-5-summary.md`, with the owner's download list at the top.
+
+## [ ] U-1 Owner decisions on Batch 4
+Spec section "U-1": coin names in the UI, a Talk action for companions, scrolls in shops, the three Devoted moves, checks against the round-2 decisions, HUD overlaps. **Result:**
+
+## [ ] U-2 Ancestry and heritage data
+Spec section "U-2": confirm the Player Core 1 and 2 list on the Archives; reedfolk, dragonblood and duskwalker as data only. **Result:**
+
+## [ ] U-3 Lighting and readability
+Spec section "U-3": every story scene readable; the Breach and the Burnt Mill brighter. **Result:**
+
+## [ ] U-4 Models for the placeholders
+Spec section "U-4": placeholder list, people, the Vigil, the Touched, constructs; gaps to `docs/art/needs.md`. **Result:**
+
+## [ ] U-5 Combat feel
+Spec section "U-5": hit feedback, spell projectiles and impacts, missing animations listed. **Result:**
+
+## [ ] U-6 Audio
+Spec section "U-6": audio director, music by situation, ambience, effect hooks; wire imported packs. **Result:**
+
+## [ ] U-7 Full playthrough, bugs and build
+Spec section "U-7": six playthroughs, bug fixes, text checks, Windows build, summary. **Result:**
