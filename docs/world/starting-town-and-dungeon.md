@@ -30,7 +30,7 @@ Deeper detail for World Bible section 8. Written for the owner and for future Cl
 | **Sir Garrick Vane** | Blackwood's envoy in town | To make Lady Thorne's ruin look like bad luck |
 | **Father Tobin** | Priest of the Chapel of St. Wendel | To care for the injured; he fears what came out of the mine |
 | **Captain Hale** | Leader of the Grey Company camp | Paid work protecting the town |
-| **Inquisitor Matthias Rook** | Order of the Pyre inquisitor; cold and methodical; arrives after the escape | To find the "witch" responsible; suspects the marked player |
+| **Inquisitor Matthias Rook** | Ashen Order inquisitor; cold and methodical; arrives after the escape | To find the "witch" responsible; suspects the marked player |
 | **Magister Aurelian Vance** | Collegium wizard; arrives days after the blast | Access to the breach; becomes a companion |
 
 ## The first dungeon: the collapsed Deepdelve mine

@@ -55,7 +55,15 @@ An independent review of the docs found problems. The world docs in `docs/world/
 - **Final fight:** add ward-wraiths so it's severe for a level 3 party (a level 5 creature alone is only moderate); check the budget.
 - **Mark favor and gift fixes:** Cold Surge deals void damage, which doesn't hurt the Vigil's undead: keep that, and have the Mark comment on it. Unwritten Sight: a character who already has darkvision gets a +1 status bonus to Perception in darkness instead.
 
-**Waiting on the owner (don't build yet; placeholders are fine):** the new name for "the Order of the Pyre" (keep the ID `faction.order-of-the-pyre`; display names may change), the Mark's Faint stage and starting score, turning on Fennimore/Greenwarden/Collegium reputation, Rook's verdict outcomes, Vane and Harrow's endings, proof strength, Mark offers for clerics. The project manager will add these to this spec once decided.
+**Owner decisions (2026-12-12, all approved; build these):**
+- **Rename "the Order of the Pyre" to "the Ashen Order"** (short "the Ashen"; "Ashen inquisitor"; the Pyre House is now the Ash House). **Keep the ID `faction.order-of-the-pyre`** and other IDs such as `readable.pyre-proclamation`; change every display name, description, Yarn line and item text in data and dialogue. The motto "Ash is honest" and the flaming-sword arms stay.
+- **The Mark:** starts at **10** when the player is marked (M1); Faint is **faintly visible on a close look** (the M2 hand check and the existing Deception hook work at Faint). Plan the favor offers so always accepting ends the release in Marked (45+) and never accepting stays Faint. Unwritten Sight's daily question costs +1 Mark. Update `settings.standing.json` and anything that assumed Faint is invisible.
+- **Reputation:** turn on `faction.house-fennimore`, `faction.greenwardens` and `faction.collegium` for the first release (Standing tab, notes, standing changes in S2, S5, M4/C3 and M7).
+- **M7:** Factor **Lucan Teague** (new individual, House Fennimore) represents the bank; Baron Harwick sends a rider and letter when the Free Lords rally; **proof strength** from Vettel alive, Tobs testifying, Penn's ledger, Jem Tarrow's confession and a saved miner's testimony; **Vane and Harrow endings** by proof choice; **Rook's verdict** Cleared / Watched / Denounced. Exact rules are in `docs/story/quest-outline.md` (M7).
+- **Clerics and the Mark:** warning tag on Mark offers for clerics whose saint's anathema forbids such bargains; accepting breaks anathema with the Remaster's consequences (fact-check on AoN) until the player atones with Father Tobin (a short atonement option). Extra lines from Rook, Tobin and Vance by the player's tradition and saint.
+- **Companion quests:** Tobs's and Vance's start from the story; approval decides their best ending. Wren's needs Loyal.
+- **Wren** is about 40, **Harrow** about 55. No Lowmere scene this release.
+- **Scale** stays: 1 unit = 5 ft for rules, 1 m for art.
 
 ## Lore pack (added 2026-12-12, owner-approved; read before T-4)
 Seven approved lore docs are now in `docs/world/`. Use them in every remaining task:
@@ -66,7 +74,7 @@ Seven approved lore docs are now in `docs/world/`. Use them in every remaining t
 - **`heraldry-and-symbols.md`:** every banner, seal and badge with colors; check the T-2 banners and seals against it.
 - **`calendar-coin-customs.md`:** dates (the blast is 3 Leaffall, 812 AC), weekday and month names, coin names in dialogue (penny, shilling, crown, sovereign; the UI may keep cp/sp/gp/pp), Raven silver, oaths and sayings. Corvin's Night (1 Frostfall) may fall during the story: a short solemn town moment is welcome.
 - **`the-thornvale.md`:** places for side quests: the Burnt Mill on the Ravensmoor road (S4; where Harrow delivered the powder), Reed's Hollow at the woods' edge (S5), Lowmere's ruins (C1), Saint's Ford (the Bishop).
-- Name change to respect: the archbishop of Kingsbridge is **Ambrose Crane** (not Matthias Crane).
+- Name changes to respect: the archbishop of Kingsbridge is **Ambrose Crane** (not Matthias Crane); the Order of the Pyre is now **the Ashen Order** (display names only).
 
 ## Mark favors and gifts (PM defaults; the owner may change them)
 - **Favors** (offered by whispers in dialogue or combat; each accepted favor is `mark.favor`, +3):

@@ -30,9 +30,9 @@ The actual text of letters, notes, notices and inscriptions the player can read 
 >
 > *Light a lamp for them on Corvin's Night.*
 
-### R3. Pyre proclamation — `readable.pyre-proclamation` (M2–M4, nailed up in the Diggings)
+### R3. Ashen proclamation — `readable.pyre-proclamation` (M2–M4, nailed up in the Diggings)
 *Red-bordered, with the flaming-sword seal.*
-> BY AUTHORITY OF THE ORDER OF THE PYRE, under the protection of His Grace the Archbishop of Stonehaven:
+> BY AUTHORITY OF THE ASHEN ORDER, under the protection of His Grace the Archbishop of Stonehaven:
 >
 > Whereas an unholy thing has come forth from beneath the hill of Silverdell,
 > all persons who saw, heard or felt it are commanded to present themselves to the Inquisitor at the Chapel of St. Wendel.

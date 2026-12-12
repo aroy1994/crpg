@@ -28,7 +28,7 @@ Copied from the owner's "Companions" project doc (approved 2026-12-04). Mechanic
 ## Magister Aurelian Vance: the Tempter
 - Human Collegium wizard sent to study the breach. Brilliant, charming, hungry for knowledge. Lawful Neutral, drifting toward evil.
 - Fascinated by the Elder prison, the Prisoner and the player's mark; pushes the player to use its power.
-- Approves: curiosity, ambition, using every tool, bending rules for knowledge. Disapproves: destroying Elder Age lore, superstition, the Order of the Pyre.
+- Approves: curiosity, ambition, using every tool, bending rules for knowledge. Disapproves: destroying Elder Age lore, superstition, the Ashen Order.
 - Joins: arrives in Silverdell days after the blast with Collegium papers; offers help, and silence about the mark, for access to the breach.
 
 ## Later candidates (not in the first release)

@@ -15,7 +15,7 @@ Colors (hex guides for texturing), the main charge, mottos, and where each symbo
 ## The Church and the saints
 - **Church of the Most High:** the Sevenfold Ray, a gold ring with seven short rays on white. White #F2EFE6, gold #C9A227. On chapel doors, priests' stoles, Bishop Anselm's seal, the tithe claim.
 - **Saints' emblems:** Aldric, a plain round shield · Mara, a well-bucket or a cup with three drops · Corvin, a key with a ring-shaped bow (the ring quietly echoes the Vigil's sign; no one knows why) · Wendel, a pick crossed with a wheat stalk (big carving over the chapel door) · Isolde, a hooded lantern · Gerard, a walking staff with a knotted cord · Hilde, a sword wreathed in flame · Morwen (heretic), an upside-down crown, never shown openly.
-- **Order of the Pyre:** St. Hilde's flaming sword, white on deep red, point down. Red #7A1414, white #EDE6DA. Motto: *"Ash is honest."* On Rook's tabard and seal, wanted notices, the brand on confiscated goods.
+- **Ashen Order:** St. Hilde's flaming sword, white on deep red, point down. Red #7A1414, white #EDE6DA. Motto: *"Ash is honest."* On Rook's tabard and seal, wanted notices, the brand on confiscated goods.
 
 ## Guilds, companies and bands
 - **The Collegium:** an open book with a silver key across it, on dark blue. Blue #1F2E4F, silver #C0C4C8. Motto: *"Knowledge licensed is knowledge kept."* (hedge mages: *"knowledge leashed"*). On Vance's papers and seal ring, magic licenses.
@@ -34,7 +34,7 @@ Colors (hex guides for texturing), the main charge, mottos, and where each symbo
 1. Blackwood raven banner, tabard, wax seal.
 2. Thorne thorns banner (manor gate) and armband.
 3. Sevenfold Ray door plaque; St. Wendel pick-and-wheat carving.
-4. Pyre red banner; wanted-notice header.
+4. Ashen red banner; wanted-notice header.
 5. Collegium seal (paper prop).
 6. Fennimore scales hanging sign.
 7. Compact crossed-picks plaque; miners' brass tags.

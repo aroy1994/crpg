@@ -24,7 +24,7 @@ In-world descriptions and **Recall Knowledge** facts for first-release creatures
 
 ### Inquisitor Matthias Rook
 - A cold, plainly dressed warpriest of St. Hilde with an unhurried voice.
-- **Skill:** Religion or Society. **Facts:** (1) Inquisitor of the Order of the Pyre, divine caster of St. Hilde. (2) Never known to burn anyone without a confession; he gets confessions. (3) Archbishop Holt protects him; harming him brings the Order down on the whole vale.
+- **Skill:** Religion or Society. **Facts:** (1) Inquisitor of the Ashen Order, divine caster of St. Hilde. (2) Never known to burn anyone without a confession; he gets confessions. (3) Archbishop Holt protects him; harming him brings the Order down on the whole vale.
 
 ## The Touched (the Breach and near it)
 Living things, and some old things, that **the escaping Prisoner brushed past** (internal note: Vaelthas; never name him to the player). Miners call them "the Touched". Whether he made them on purpose is never stated.

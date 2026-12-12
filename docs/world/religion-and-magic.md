@@ -35,7 +35,7 @@ Edicts, anathema and cleric spell lists are **drafts**. Domains use the official
 - **Wendel:** Edicts: work honestly, share the harvest and the ore fairly, keep tunnels and fields safe. Anathema: cheat a laborer of wages, leave a trapped worker behind.
 - **Isolde:** Edicts: seek and tell the truth, judge fairly, preserve knowledge. Anathema: bear false witness, destroy books or records to hide the truth.
 - **Gerard:** Edicts: help travelers, give to the poor, keep roads and inns safe. Anathema: rob a pilgrim, turn a stranger from your door in a storm.
-- **Hilde:** Edicts: root out heresy and forbidden magic, defend the faithful with force, never yield to evil. Anathema: make a pact with an evil power, show mercy to a confessed servant of the forbidden. Her followers are the Order of the Pyre (witch-hunters).
+- **Hilde:** Edicts: root out heresy and forbidden magic, defend the faithful with force, never yield to evil. Anathema: make a pact with an evil power, show mercy to a confessed servant of the forbidden. Her followers are the Ashen Order (witch-hunters).
 - **Morwen (heretic):** Edicts: seize power, repay every slight, keep your true faith hidden. Anathema: kneel to a rival, reveal the cult's secrets. Worshiped in secret by the Crowned Circle; the path for evil divine characters.
 
 ## Magic traditions in Westerland

@@ -2,6 +2,8 @@
 
 Approved by the owner on 2026-12-12, including the new names (Foreman Jory Coombs, Sergeant Mags Vettel, Edwin Harrow, Elsa Reed), the ward-stone choice, and keeping S6. Background: `docs/world/starting-town-and-dungeon.md`, `docs/world/companions.md`, `docs/world/religion-and-magic.md`.
 
+**The Mark:** the score starts at **10** from the marking; at Faint it's faintly visible on a close look (Rook's M2 hand check). Offer enough favors that always accepting ends the release in Marked. Mark offers carry a warning for clerics whose saint's anathema forbids them; accepting breaks anathema until the player atones with Father Tobin. Rook, Tobin and Vance have extra lines by the player's magic tradition and saint.
+
 **Name rule:** the Prisoner's true name (Vaelthas) never appears in anything the player can read in this release: not in dialogue, speaker labels, the journal, items, the HUD or the end screen. Use "the Unwritten King", "the Prisoner", "the voice" or [The Mark]. Never give him a "Whispering" title.
 
 Levels: the party starts at 1, reaches 2 around the end of the Upper Workings, and 3 before the Breach. Main story fights are fixed level; side quests scale within their range.
@@ -52,9 +54,12 @@ Levels: the party starts at 1, reaches 2 around the end of the Upper Workings, a
 
 ### M7. The Proof (finale, level 3)
 - In Silverdell everyone wants the evidence: Lady Thorne, **Bishop Anselm** (arrives from Saint's Ford; seeded earlier by S6's steward, a letter to Father Tobin and rumor 6), the bank (a factor sent by Dame Constance Fennimore arrives; if S2 exposed Penn she already distrusts him, otherwise Penn stands beside the factor and R12 can expose him on the spot), and Sir Garrick Vane for Blackwood.
-- **The choice:** Lady Thorne (the Free Lords rally; war looms) · the Bishop (Church leverage; the Pyre grows) · the bankers (debts settled; Fennimore owns the vale's future) · **sell to Blackwood** (rich reward; Wren leaves or turns on the player; the Free Lords hate them).
+- **The choice:** Lady Thorne (the Free Lords rally; war looms) · the Bishop (Church leverage; the Ashen Order grows) · the bankers (debts settled; Fennimore owns the vale's future) · **sell to Blackwood** (rich reward; Wren leaves or turns on the player; the Free Lords hate them).
 - **Wren on "sell to Blackwood":** she fights the player only if she is Uneasy or worse; otherwise she leaves, promising they'll meet again.
-- **Rook's verdict**, from suspicion and the player's dealings with the mark (outcomes pending the owner's decision; never a trial, torture or pyre on screen).
+- **Factor Lucan Teague** speaks for the bank (sent by Dame Constance Fennimore). **Baron Harwick** sends a rider and a letter when the Free Lords rally.
+- **Proof strength:** Vettel alive, Tobs testifying, Penn's ledger, Jem Tarrow's confession and a saved miner's testimony each strengthen the case. A strong case makes the chosen outcome land harder; a thin one lets Blackwood shrug it off.
+- **Vane and Harrow:** Lady Thorne: Sergeant Ada Moss arrests them (or they flee if warned) · the Bishop: handed to a Church court · the bankers: quietly allowed to leave · Blackwood: they stay, smug. C1 changes how Harrow's part ends, not whether it happens.
+- **Rook's verdict** (never a trial, torture or pyre on screen): **Cleared** (he leaves, unconvinced) · **Watched** (he stays in the vale; flag for release 2) · **Denounced** (he names the player a witch; they stay free only under the protection of whoever got the proof).
 - **Epilogue dream, three versions:** broke the ward: he thanks the player; mended it: amused patience ("you closed a door I no longer need"); high Mark score: he speaks as to a partner. Always a promise to find them again, never a threat. Story flags record every choice for the next release.
 
 ## Companion quests

@@ -5,7 +5,7 @@ Instructions for Claude Code in this repo. Read this at the start of every sessi
 ## What this project is
 An isometric, turn-based party RPG built on **Pathfinder 2e (Remaster)** rules, in an original setting. Unity (LTS), Universal Render Pipeline, C#, Windows PC only. Hobby project. Owner: Anthony Roy.
 
-System specs for build tasks are copied into `docs/systems/` in this repo; read the one a task points to. The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. When a task needs design detail that isn't in this file, **ask the owner to paste the relevant doc section** rather than guessing.
+System specs for build tasks are copied into `docs/systems/` in this repo; read the one a task points to. The full design lives in the owner's claude.ai project docs (Core Design Doc, CRPG Decisions Log, World Bible and others), which you cannot read directly. Approved world and story docs are copied into `docs/world/` and `docs/story/`; read them for setting and story detail. When a task needs design detail that isn't in this file or those folders, **ask the owner to paste the relevant doc section** rather than guessing.
 
 ## Key design facts (summary)
 - **Visuals: full 3D world, isometric camera at a fixed angle** (pans and zooms, no rotation), like Owlcat's Pathfinder games. **Art style: stylized, hand-painted, with moody lighting** (keep it grounded, not cartoonish).
@@ -83,4 +83,5 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 ## Content rules
 - Original setting only. Pathfinder **mechanics** are fine; **no Paizo setting content** (no Golarion places, gods or characters, no Paizo setting text).
 - Rated Teen: darkness by implication, no gore. **No nudity or sexual content of any kind. No romance.**
+- **The Prisoner's true name is never shown to the player** in the first release (internal IDs and notes are fine).
 - Keep a license notice for Pathfinder mechanics used under the ORC license (add `LICENSES/ORC-NOTICE.md` when the first rules data is created; the owner will confirm the wording).

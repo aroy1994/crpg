@@ -9,13 +9,13 @@ Everyday details for dialogue, the journal, shops and readables.
 
 ## Calendar
 - 365 days: 12 months of 30 days, plus **5 Saints' Days** at midwinter.
-- **Weekdays** (one per recognized saint; Morwen has none): Aldricsday (oaths and contracts) · Marasday (healers keep open doors) · Corvinsday (graves tended) · Wendelsday (market day) · Isoldesday (courts sit) · Gerardsday (travel; alms) · Hildesday (rest, church, the Pyre's sermons).
+- **Weekdays** (one per recognized saint; Morwen has none): Aldricsday (oaths and contracts) · Marasday (healers keep open doors) · Corvinsday (graves tended) · Wendelsday (market day) · Isoldesday (courts sit) · Gerardsday (travel; alms) · Hildesday (rest, church, the Ashen Order's sermons).
 - **Months:** 1 Deepwinter · 2 Thawing · 3 Sowing · 4 Greening (Mara's Wells) · 5 Blossom · 6 Midsummer (Midsummer Fires) · 7 Haying · 8 Harvest · 9 Reaping (Wendel's Day) · 10 **Leaffall (the first release begins)** · 11 Frostfall (Corvin's Night) · 12 Darkening (Crowning Day, then the Saints' Days).
 - **The blast: 3 Leaffall, 812 AC.** The story covers a few weeks of autumn.
 
 ## Holidays
 - **Mara's Wells** (Greening): wells dressed with flowers; healers bless water.
-- **Midsummer Fires** (Midsummer): hill bonfires; officially St. Hilde's, really older; the Pyre dislikes how much country folk enjoy it.
+- **Midsummer Fires** (Midsummer): hill bonfires; officially St. Hilde's, really older; the Ashen dislike how much country folk enjoy it.
 - **Wendel's Day** (20 Reaping): miners and farmers process with picks and sheaves; Silverdell's biggest feast ever, two weeks before the blast.
 - **Corvin's Night** (1 Frostfall): night of the dead; lamps left in windows so the dead find the Gate. Silverdell keeps it solemnly this year; **it can fall during the first release.**
 - **Crowning Day** (25 Darkening): the Empire's founding feast.

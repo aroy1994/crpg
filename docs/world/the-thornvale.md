@@ -37,7 +37,7 @@ The starting region beyond Silverdell, for placing side quests and later content
 - Old forest filling the northern hills; Greenwarden country.
 - Old standing stones (human-made, pre-Church, nothing to do with the Elder Age) mark old-faith places.
 - Mother Sorrel lives deep inside; few can find her.
-- The Pyre doesn't dare go far in.
+- The Ashen don't dare go far in.
 - Rumor says older ruins lie deeper (whether they're Elder Age is never confirmed).
 
 ## Power in the vale
