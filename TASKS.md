@@ -790,6 +790,21 @@ Spec section "T-4". **Result:** Done. M2 and M4 play through in town with every 
 5. M4 starts on `flag.m3-done`, and T-5 sets it when the Upper Workings are done. Vance and Vane come on the first return to town.
 6. Hollow Strength's [The Mark] options so far: Penn (if the lead is still open) and Rook in M4. Each costs `mark favor` (+3). Is that right, or should they be free once the gift is taken?
 
+## [ ] T-4b Apply the docs-review fixes to T-3 and T-4 (do before T-5)
+T-4 was built before the review fixes were pulled. Read "Review fixes (2026-12-12)" and "Owner decisions" in `docs/systems/batch-4-story.md` and the updated `docs/story/quest-outline.md` and `docs/world/*.md`, then bring the opening and the town story in line. At least:
+- The "Fix first" items: sealed order with **green wax, three thorns** and R1's text as `readable.thorne-order` (Lady Thorne takes it back, so let the player read it first); the Prisoner's true name nowhere player-facing; the Breach rebuilt from the Elder kit only.
+- **The Ashen Order** rename across all data, Yarn and UI text (keep every ID).
+- **The Mark** starts at 10 on marking; Faint is visible on a close look, so Rook's M2 check is a close look at the hand (keep your suspicion numbers).
+- **Rook** was already at Saint's Ford, arrives the next day and holds hearings in Father Tobin's chapel. Lady Thorne names the deadline (debts due on the last Saints' Day). Brunna's crews open the gate once two leads are done.
+- **Penn's lead:** Ludo Brack or Hettie Larch lets the debt sale slip; Penn admits it only on a check (keep the bribe, Intimidation and [The Mark] options as ways through that check).
+- **Hale's lead** becomes what his scouts saw on the Ravensmoor road (riders, a cart of kegs); Wren joining stays as built.
+- **Vance refused:** set `flag.vance-refused` (he goes down anyway, reports the mark to the Collegium, not Rook). **Vane's coin:** keep as built; Vane remembers in M7.
+- Turn on **Fennimore, Greenwarden and Collegium** reputation; add **Factor Lucan Teague** (individual, House Fennimore) for M7.
+- Townsfolk barks use "ring-people", "old watchers", "ring-stones", never "Vigil" or "ward stone"; rumors 8 and 9 only after M6. Coin names in dialogue (penny, shilling, crown).
+- Opening lines by background (why Lady Thorne trusted the player), if T-3 doesn't have them.
+- Answers to your T-4 questions: the money amounts, suspicion numbers, Hale −5 when Wren volunteers, DC 17 for Rook's lie check are all fine. Hollow Strength's [The Mark] options keep costing +3 (every use of the Mark's power counts).
+- Push when done. **Result:**
+
 ## [ ] T-5 The mine (M3, M5)
 Spec section "T-5". **Result:**
 

@@ -64,6 +64,7 @@ An independent review of the docs found problems. The world docs in `docs/world/
 - **Companion quests:** Tobs's and Vance's start from the story; approval decides their best ending. Wren's needs Loyal.
 - **Wren** is about 40, **Harrow** about 55. No Lowmere scene this release.
 - **Scale** stays: 1 unit = 5 ft for rules, 1 m for art.
+- **Duskwalkers (W16, optional flavor):** a duskwalker player or NPC draws extra suspicion and a line or two from Rook ("what walks back from the Gate may not be what left"). Reedfolk, dragonblood and duskwalker are world and data only, not player choices. Lore: `docs/world/ancestries-and-cultures.md`.
 
 ## Lore pack (added 2026-12-12, owner-approved; read before T-4)
 Seven approved lore docs are now in `docs/world/`. Use them in every remaining task:
