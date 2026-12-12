@@ -133,6 +133,13 @@ Each entry lists what the task covers, what it depends on, and what must be deci
   - B-2: set the company name to Roy Games in Player Settings (approved ProjectSettings change).
   - B-8: create `Assets/Resources/Audio/GameMixer.mixer` with the five exposed volume parameters (a 2-minute editor step).
 
+- **From Batch 3 review (2026-12-12), owner decisions:**
+  - Painted-look shader on every character (Polytope parts) in gameplay scenes.
+  - Walls between the camera and the party **fade out** (Owlcat-style) instead of being cut away.
+  - **No paid assets for now.** Free packs plus Blender (driven by Claude Code from scripts) fill the gaps: props, Elder Age stonework, kit variations, and cleanup.
+  - Add rubble and mud difficult-terrain patches to the greybox mine scenes.
+  - Next rules pass: spell reactions, confused condition, Treat Poison and Treat Disease.
+
 ## Not yet scheduled
 - Level bands for later DLC, and which classes and ancestries unlock in which release.
 - Companion banter writing.
