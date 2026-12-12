@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Lead: someone buys Thorne's debts",
-  "description": "M2 lead: Osric Penn let slip that someone is buying up Lady Thorne's debts.",
+  "description": "M2 lead (the debts): Master Ludo Brack or Hettie Larch let slip that someone is buying up Lady Thorne's debts, or Osric Penn admitted it to a check.",
   "type": "bool",
   "default": false,
-  "setBy": "Silverdell_OsricPenn."
+  "setBy": "Silverdell_LudoBrack, Silverdell_HettieLarch, M2_PennTalks."
 }

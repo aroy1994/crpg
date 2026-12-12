@@ -84,7 +84,8 @@ namespace Crpg.Editor
             Kit(env, "bench", "Bench", new Vector3(-25f, 0f, -14.5f), 10f);
             Decor(env, "banner_pole", "Green Banner", new Vector3(-23.5f, 0f, -5f), 200f);
             Label(labels, "Village green", new Vector3(-32f, 7f, -10f));
-            LatePerson(people, "Inquisitor Rook", new Vector3(-28f, 0f, -7f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
+            // T-4 review: Rook holds his hearings in Father Tobin's chapel; between them he stands at its door.
+            LatePerson(people, "Inquisitor Rook", new Vector3(-18.5f, 0f, 20.5f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
 
             Kit(env, "thorne_manor", "Thorne Manor", new Vector3(-46f, 0f, 24.5f), 180f);
             StoneWall(env, "Manor Wall West", new Vector3(-54f, 0f, 14f), 12f, stone);
@@ -97,6 +98,8 @@ namespace Crpg.Editor
             Label(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
             Person(people, "Father Tobin", new Vector3(-22f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
             Spawn(spawns, SilverdellChapelSpawn, new Vector3(-24.5f, 0f, 17.5f), 180f);
+            Exit(env, "Chapel door", new Vector3(-24.5f, 1.2f, 20.2f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
+            ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList");
 
             Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
             Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
@@ -121,6 +124,7 @@ namespace Crpg.Editor
             Kit(env, "firewood_stack", "Firewood", new Vector3(-25.5f, 0f, 9f), 90f);
             Decor(env, "laundry_line", "Washing", new Vector3(-12f, 0f, 14f), 10f);
             Kit(env, "trough", "Trough", new Vector3(-17.5f, 0f, -5.4f));
+            Person(people, "Hettie Larch", new Vector3(-20f, 0f, -5f), "Silverdell_HettieLarch", new Color(0.55f, 0.5f, 0.42f));
 
             // ---- The Diggings ----
             // The Lucky Strike is open at the front so the party can walk in and rest (its prefab blocks only the back,
@@ -137,9 +141,13 @@ namespace Crpg.Editor
             Label(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
             Area(areas, "area.lucky-strike", new Vector3(17f, 1f, 10f), new Vector3(10f, 6f, 8f));
             Lamp(lights, "Lucky Strike Lamp", new Vector3(17f, 0f, 6.5f), new Color(1f, 0.7f, 0.4f), 10f, "bright");
-            LatePerson(people, "Magister Aurelian Vance", new Vector3(24f, 0f, 5f), "Silverdell_Vance", new Color(0.2f, 0.22f, 0.45f), "flag.vance-arrived");
+            // Refused (M4), he goes down into the mine on his own: gone from town until M6.
+            var vanceGate = Gate(people, "Vance (until refused)", "flag.vance-refused", false);
+            LatePerson(vanceGate, "Magister Aurelian Vance", new Vector3(24f, 0f, 5f), "Silverdell_Vance", new Color(0.2f, 0.22f, 0.45f), "flag.vance-arrived");
+            ReadSpot(env, "Notice Board", new Vector3(21.5f, 1.4f, 4.4f), "Read_NoticeBoard");
 
             Kit(env, "assay_house", "Assay House", new Vector3(32f, 0f, 9f), 180f);
+            Person(people, "Master Ludo Brack", new Vector3(29.5f, 0f, 3.8f), "Silverdell_LudoBrack", new Color(0.4f, 0.36f, 0.3f));
             Kit(env, "barrel", "Barrel", new Vector3(36.2f, 0f, 5.4f));
             Kit(env, "barrel", "Barrel", new Vector3(36.9f, 0f, 6.3f));
             Label(labels, "Assay house", new Vector3(32f, 8f, 9f));
@@ -183,6 +191,7 @@ namespace Crpg.Editor
             Decor(env, "laundry_line", "Washing", new Vector3(36f, 0f, -16.5f), 0f);
             Kit(env, "firewood_stack", "Firewood", new Vector3(44.5f, 0f, -7.5f), 20f);
             Kit(env, "signboard", "Diggings Sign", new Vector3(-6.5f, 0f, -4.6f), 0f);
+            ReadSpot(env, "Ashen Proclamation", new Vector3(-4.6f, 1.4f, -4.6f), "Read_AshenProclamation");
             Label(labels, "THE DIGGINGS", new Vector3(20f, 16f, 0f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // The mine gate, cut into the hill at the east edge: the hill box still blocks, the painted ground climbs over
@@ -212,7 +221,9 @@ namespace Crpg.Editor
             Kit(env, "powder_kegs_stack", "Powder Kegs", new Vector3(44.5f, 0f, 13.8f), 30f);
             Kit(env, "crate", "Crate", new Vector3(50.6f, 0f, 22.4f), 10f);
             Kit(env, "crate_small", "Crate", new Vector3(49.4f, 0f, 22.8f), 35f);
-            Exit(env, "Mine gate to the Upper Workings", new Vector3(51.5f, 1f, 18f), new Vector3(1.2f, 2f, 5f), SceneNames.MineUpperWorkings, UpperFromTownSpawn, dark);
+            // T-4 review: the gate opens once two leads are done (Brunna's crews clear it); until then a digger turns the party back.
+            Exit(Gate(env, "Mine Gate (open)", "flag.m2-leads-done", true), "Mine gate to the Upper Workings", new Vector3(51.5f, 1f, 18f), new Vector3(1.2f, 2f, 5f), SceneNames.MineUpperWorkings, UpperFromTownSpawn, dark);
+            Person(Gate(people, "Mine Gate (shut)", "flag.m2-leads-done", false), "Compact Digger", new Vector3(49.5f, 0f, 16f), "M2_GateShut", new Color(0.45f, 0.35f, 0.25f));
             Spawn(spawns, SilverdellMineGateSpawn, new Vector3(46f, 0f, 18f), 270f);
             Lamp(lights, "Mine Gate Lantern", new Vector3(49f, 0f, 13f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
             Person(people, "Sir Garrick Vane", new Vector3(43f, 0f, 24f), "Silverdell_GarrickVane", new Color(0.12f, 0.12f, 0.16f));
@@ -278,10 +289,9 @@ namespace Crpg.Editor
             ChimneySmoke(env, life);
             SilverdellTownsfolk(life);
 
-            // T-4: the main quest's town beats. Rook stops the player in Old Dell once Lady Thorne has hired them; back
-            // from the Upper Workings (M4), the news and Sir Garrick's visit come wherever the player is in town.
+            // T-4: the main quest's town beats. Rook's hearing is in the chapel (Chapel_StWendel); back from the Upper
+            // Workings (M4), the news and Sir Garrick's visit come wherever the player is in town.
             var story = Root("Story Triggers");
-            Trigger(story, "M2_RookQuestions", new Vector3(-36f, 1f, 8f), new Vector3(30f, 6f, 40f), "flag.m2-rook-questioned", "flag.m2-thorne-met");
             Trigger(story, "M4_Return", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-started", "flag.m3-done");
             Trigger(story, "M4_VaneVisit", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-vane-visited", "flag.m4-started");
 
@@ -359,6 +369,9 @@ namespace Crpg.Editor
             ["Master Osric Penn"] = (false, CleanShaven, 1f),
             ["Sir Garrick Vane"] = (false, Armored, 1f),
             ["Inquisitor Rook"] = (false, Armored, 1f),
+            ["Master Ludo Brack"] = (false, PlainClothes, 1f),
+            ["Hettie Larch"] = (true, WomanTravelling, 1f),
+            ["Compact Digger"] = (false, PlainClothes, 1f),
             ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
         };
 

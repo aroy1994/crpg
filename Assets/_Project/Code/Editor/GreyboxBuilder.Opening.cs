@@ -257,6 +257,11 @@ namespace Crpg.Editor
             var start = Spawn(spawns, ChapelCotSpawn, new Vector3(-1.4f, 0f, -6f), 90f);
             Spawn(spawns, ChapelDoorSpawn, new Vector3(0f, 0f, -7.6f), 0f);
             Trigger(story, "Chapel_Waking", new Vector3(0f, 1f, -5f), new Vector3(8f, 4f, 8f), "flag.m1-woke");
+
+            // T-4 review: Rook hears every survivor here (M2's first suspicion check), from the day after the blast.
+            LatePerson(people, "Inquisitor Rook", new Vector3(2f, 0f, -0.6f), "Chapel_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
+            Trigger(story, "M2_RookQuestions", new Vector3(0f, 1f, -4f), new Vector3(8f, 4f, 10f), "flag.m2-rook-questioned", "flag.rook-arrived");
+            ReadSpot(props, "Miners' Prayer", new Vector3(-3.9f, 1.6f, 6.6f), "Read_WendelPlaque");
             Exit(env, "Door to Old Dell", new Vector3(0f, 1.2f, -9.3f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Silverdell, SilverdellChapelSpawn, timber);
             Label(labels, "Chapel of St. Wendel", new Vector3(0f, 6f, 0f), 1.1f);
 
@@ -265,6 +270,25 @@ namespace Crpg.Editor
         }
 
         // ---- Helpers ----
+
+        /// <summary>T-4: a FlagGate holder: its children show only while the flag has the given value.</summary>
+        private static GameObject Gate(GameObject parent, string name, string flagId, bool showWhen)
+        {
+            var gate = new GameObject(name).AddComponent<FlagGate>();
+            gate.transform.SetParent(parent.transform, false);
+            gate.FlagId = flagId;
+            gate.ShowWhen = showWhen;
+            return gate.gameObject;
+        }
+
+        /// <summary>T-4: something to read in the world (a notice, a plaque): a paper panel that opens a Yarn node
+        /// running <c>read</c>.</summary>
+        private static void ReadSpot(GameObject parent, string name, Vector3 at, string yarnNode)
+        {
+            var panel = Box(parent, "Readable " + name, at, new Vector3(0.7f, 0.9f, 0.08f), Mat("Notice Paper", new Color(0.82f, 0.76f, 0.6f)));
+            TestMovementSceneBuilder.Interactable(panel, InteractableKind.Talk, name, new string[0], yarnNode);
+            Label(panel, name, at + new Vector3(0f, 1f, 0f), 0.5f);
+        }
 
         private static void Trigger(GameObject parent, string node, Vector3 at, Vector3 size, string onceFlag, string requiresFlag = null)
         {

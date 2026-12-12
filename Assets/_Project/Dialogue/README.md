@@ -171,3 +171,15 @@ The script tests check that every item, quest (with its stages and objectives) a
 **Conditional options go inline.** An option inside its own `<<if>>` block becomes a separate choice from the options
 after it, so the player gets two rounds of choices. Write `-> Text <<if condition>> #line:id` instead (the script tests
 catch the block form).
+
+## Readables, who the player is, news and anathema (T-4 review fixes)
+| Yarn | Does |
+|---|---|
+| `<<read readable.notice-board>>` | Shows a readable (`Data/Readables/`, R1–R18 from `docs/world/readables.md`) in the reading panel and waits until the player puts it down. A world object to read is a Talk interactable whose node is just this command (`Read_*` nodes). Items with `readable` open it on double-click. |
+| `pc_background()`, `pc_class()`, `pc_saint()`, `pc_tradition()` | The main character's background, class and saint IDs, and magic tradition (arcane, divine, occult, primal or empty): for lines that depend on who the player is. |
+| `mark_forbidden()`, `<<anathema>>` | A cleric whose saint forbids the Mark's bargains (`forbidsMarkBargains` on the saint: Hilde, Corvin) sees a second version of every Mark offer tagged `\[Anathema\]`; accepting it runs `<<anathema>>` (sets `flag.anathema-broken`). Write offers as a pair: `<<if not mark_forbidden()>>` and `<<if mark_forbidden()>>`. |
+| `<<news companion.wren-ashby -10>>` | Approval news that reaches a recruited companion even at camp (plain `standing` only touches companions in the party). |
+| `<<mark marking>>`, `<<mark question>>` | The marking in M1 (+10, the Mark's starting score) and Unwritten Sight's daily question (+1). |
+
+**Names:** the Prisoner's true name never appears in player-visible text (a script test checks). Coin in dialogue is
+penny, shilling, crown and sovereign (cp, sp, gp, pp). Townsfolk say "the ring-people", never "Vigil" or "ward stone".

@@ -98,6 +98,8 @@ namespace Crpg.Tests.EditMode.Game
 
         private static readonly Regex ItemId = new Regex(@"\bitem\.[a-z0-9][a-z0-9.-]*[a-z0-9]\b");
         private static readonly Regex QuestCommand = new Regex(@"<<\s*quest_(start|stage|objective|complete|fail)\s+(\S+)(?:\s+(\S+))?\s*>>");
+        private static readonly Regex ReadableId = new Regex(@"\breadable\.[a-z0-9][a-z0-9.-]*[a-z0-9]\b");
+
         private static readonly Regex TravelCommand = new Regex(@"<<\s*travel\s+(\S+)\s+(\S+)\s*>>");
 
         /// <summary>T-3: items, quests (with their stages and objectives) and travel scenes named in the scripts exist.</summary>
@@ -138,6 +140,14 @@ namespace Crpg.Tests.EditMode.Game
                         }
                     }
 
+                    foreach (Match match in ReadableId.Matches(line))
+                    {
+                        if (!registry.TryGet<Crpg.Data.ReadableData>(match.Value, out _))
+                        {
+                            problems.Add($"{at}: no readable {match.Value}");
+                        }
+                    }
+
                     foreach (Match match in TravelCommand.Matches(line))
                     {
                         if (!File.Exists($"Assets/_Project/Scenes/{match.Groups[1].Value}.unity"))
@@ -149,6 +159,41 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        /// <summary>
+        /// T-4 (owner's name rule): the Prisoner's true name never appears in anything the player can read in the first
+        /// release. Comments in the scripts and IDs or notes in data are fine; spoken lines, options, item and readable
+        /// text, journal entries, feat and dream text are not.
+        /// </summary>
+        [Test]
+        public void ThePrisonersName_NeverReachesThePlayer()
+        {
+            const string name = "Vaelthas";
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                foreach (var (line, number) in Lines(path))
+                {
+                    var spoken = line.Split(new[] { "//" }, System.StringSplitOptions.None)[0];
+                    if (spoken.IndexOf(name, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{number}");
+                    }
+                }
+            }
+
+            foreach (var item in TestContent.Loaded.Registry.All.Where(i => !(i is Crpg.Data.FlagData)))
+            {
+                var shown = item.Name + " " + item.Description + " " + (item as Crpg.Data.ReadableData)?.Text + " "
+                    + string.Join(" ", (item as Crpg.Data.QuestData)?.Stages.Select(st => st.Journal + " " + string.Join(" ", st.Objectives.Select(o => o.Text))) ?? new string[0]);
+                if (shown.IndexOf(name, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    problems.Add(item.Id);
+                }
+            }
+
+            Assert.IsEmpty(problems, "the Prisoner's name shows in: " + string.Join(", ", problems));
         }
 
         /// <summary>

@@ -29,6 +29,9 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "standing", (Action<string, int>)((id, amount) => api().ChangeStanding(id, amount)));
             Command(runner, "meet", (Action<string>)(id => api().Meet(id)));
             Command(runner, "mark", (Action<string>)(amount => api().Mark(amount)));
+            Command(runner, "news", (Action<string, int>)((id, amount) => api().News(id, amount)));
+            Command(runner, "anathema", (Action)(() => api().BreakAnathemaIfForbidden()));
+            Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
@@ -73,6 +76,11 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "quest_state", (Func<string, string>)(id => api().QuestState(id)));
             Function(runner, "quest_stage", (Func<string, string>)(id => api().QuestStageOf(id)));
             Function(runner, "suspicion_stage", (Func<float>)(() => api().SuspicionStage()));
+            Function(runner, "mark_forbidden", (Func<bool>)(() => api().MarkForbidden()));
+            Function(runner, "pc_background", (Func<string>)(() => api().PlayerBackground));
+            Function(runner, "pc_class", (Func<string>)(() => api().PlayerClass));
+            Function(runner, "pc_saint", (Func<string>)(() => api().PlayerSaint));
+            Function(runner, "pc_tradition", (Func<string>)(() => api().PlayerTradition));
             Function(runner, "mark_visible", (Func<bool>)(() => api().MarkVisible()));
             Function(runner, "mark_hidden", (Func<bool>)(() => api().MarkHidden()));
             Function(runner, "mark_close_look", (Func<float, bool>)(dc => api().MarkCloseLook((int)dc)));
@@ -89,6 +97,16 @@ namespace Crpg.Unity.Dialogue
         }
 
         private static void Command(DialogueRunner runner, string name, Delegate handler) => runner.AddCommandHandler(name, handler);
+
+        // T-4: the conversation waits while the player reads (unless no reading panel exists, as in some tests).
+        private static System.Collections.IEnumerator Read(Crpg.Game.Dialogue.DialogueApi api, string id)
+        {
+            api.Read(id);
+            while (Crpg.Game.Story.Readables.HasViewer && Crpg.Game.Story.Readables.Showing != null)
+            {
+                yield return null;
+            }
+        }
 
         private static void Function(DialogueRunner runner, string name, Delegate handler) => runner.AddFunction(name, handler);
     }

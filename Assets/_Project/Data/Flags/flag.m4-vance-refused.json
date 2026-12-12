@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Turned Vance away",
-  "description": "M4: the player turned Vance down for now; he waits at the Lucky Strike and can still be asked to join.",
+  "description": "M4: the player turned Vance down. Final since the 2026-12-12 review: he goes down alone (see flag.vance-refused).",
   "type": "bool",
   "default": false,
   "setBy": "Silverdell_Vance."

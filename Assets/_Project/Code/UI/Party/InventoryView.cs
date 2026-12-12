@@ -153,6 +153,13 @@ namespace Crpg.UI.Party
 
         private void QuickEquip(PartyMember member, InventoryItem item)
         {
+            if (!string.IsNullOrEmpty(item.Item.Readable))
+            {
+                // T-4: letters and orders are read, not equipped.
+                Crpg.Game.Story.Readables.Open(_screens.Party.Registry.Get<ReadableData>(item.Item.Readable));
+                return;
+            }
+
             if (item.Item is ConsumableData consumable && !string.IsNullOrEmpty(consumable.Healing))
             {
                 // Double-click a potion or elixir of life to drink it (in combat it's on the action bar instead).

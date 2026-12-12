@@ -37,7 +37,7 @@
     },
     {
       "id": "summoned",
-      "journal": "I woke in the Chapel of St. Wendel. Foreman Coombs is dead, and Lady Thorne's order is still sealed in my pocket. She has sent for me.",
+      "journal": "I woke in the Chapel of St. Wendel. Foreman Coombs is dead, and Lady Thorne's order never reached him. She has sent for me.",
       "objectives": [
         {
           "id": "see-thorne",
@@ -48,7 +48,7 @@
     },
     {
       "id": "leads",
-      "journal": "Lady Thorne took me into her service: find out who caused the blast. She named three people worth asking: Brunna Ironvein of the Deepdelve Compact, Captain Hale of the Grey Company, and Master Osric Penn at the counting-house. An inquisitor of the Pyre has come to town as well.",
+      "journal": "Lady Thorne took me into her service: find out who caused the blast, before her debts come due on the last Saints' Day. Brunna Ironvein of the miners' Compact, Captain Hale's Grey Company scouts, and whoever is whispering about her debts may know something. An Ashen inquisitor, Rook, is hearing every survivor in the chapel.",
       "objectives": [
         {
           "id": "ask-brunna",
@@ -58,14 +58,20 @@
         },
         {
           "id": "ask-hale",
-          "text": "Hire an escort from Captain Hale at the Grey Company camp",
+          "text": "Hire an escort at the Grey Company camp and ask what Captain Hale's scouts saw",
           "completeOnFlag": "flag.m2-lead-hale",
           "optional": true
         },
         {
           "id": "ask-penn",
-          "text": "Find out what Master Osric Penn knows about Lady Thorne's debts",
+          "text": "Find out who is asking about Lady Thorne's debts (the Assay House, the laundry, the counting-house)",
           "completeOnFlag": "flag.m2-lead-penn",
+          "optional": true
+        },
+        {
+          "id": "rook-hearing",
+          "text": "Go before Inquisitor Rook in the Chapel of St. Wendel",
+          "completeOnFlag": "flag.m2-rook-questioned",
           "optional": true
         },
         {
@@ -77,7 +83,7 @@
     },
     {
       "id": "enter-mine",
-      "journal": "Two leads tell the same story: the blast was no accident. Whoever set it went into the mine, and that is where the answers are. Time to go down into the Upper Workings.",
+      "journal": "Two leads tell the same story: the blast was no accident. Whoever set it went into the mine, and Brunna's crews have cleared the gate. Time to go down into the Upper Workings.",
       "objectives": [
         {
           "id": "enter",

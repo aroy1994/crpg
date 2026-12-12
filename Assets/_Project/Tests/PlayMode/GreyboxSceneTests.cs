@@ -91,6 +91,7 @@ namespace Crpg.Tests.PlayMode
             // A real game (the stand-in test party never autosaves).
             GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone(), withTestCompanions: true);
             yield return Open(SceneNames.Silverdell);
+            yield return OpenTheMineGate();
             var party = GameSession.PartyForScene();
 
             var hops = new[] { SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks, SceneNames.MineBreach };
@@ -116,12 +117,21 @@ namespace Crpg.Tests.PlayMode
             Assert.AreSame(party, GameSession.PartyForScene());
         }
 
+        /// <summary>T-4: the mine gate opens once two M2 leads are done; route tests skip ahead.</summary>
+        private static IEnumerator OpenTheMineGate()
+        {
+            GameSession.PartyForScene().Flags.Set("flag.m2-leads-done", true);
+            GameSession.PartyForScene().Flags.Set("flag.m2-entered-mine", true);
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator EveryKeyPerson_CanBeTalkedTo_AndLateArrivalsWaitForTheirFlag()
         {
             yield return Open(SceneNames.Silverdell);
+            yield return OpenTheMineGate();
             var party = GameSession.PartyForScene();
-            var gates = Object.FindObjectsByType<FlagGate>(FindObjectsInactive.Exclude);
+            var gates = Object.FindObjectsByType<FlagGate>(FindObjectsInactive.Exclude).Where(g => g.FlagId == "flag.rook-arrived" || g.FlagId == "flag.vance-arrived").ToArray();
             Assert.AreEqual(2, gates.Length);
             Assert.IsTrue(gates.All(g => !g.Showing), "Rook and Vance haven't arrived yet");
 
@@ -133,11 +143,11 @@ namespace Crpg.Tests.PlayMode
             yield return null;
             Assert.IsTrue(gates.All(g => g.Showing));
 
-            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk && i.DisplayName != "Townsperson").ToList();
+            var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Where(i => i.Kind == InteractableKind.Talk && i.DisplayName != "Townsperson" && i.DisplayName != "Compact Digger" && !i.YarnNode.StartsWith("Read_")).ToList();
             var expected = new[]
             {
                 "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",
-                "Inquisitor Rook", "Magister Aurelian Vance",
+                "Inquisitor Rook", "Magister Aurelian Vance", "Master Ludo Brack", "Hettie Larch",
             };
             CollectionAssert.AreEquivalent(expected, people.Select(p => p.DisplayName));
 
@@ -197,6 +207,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Resting_InTownOnlyAtTheLuckyStrike_AndInTheMine()
         {
             yield return Open(SceneNames.Silverdell);
+            yield return OpenTheMineGate();
             Assert.IsEmpty(Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>().SceneHint, "B-1: no test-scene hint line in Silverdell");
             var exploration = Object.FindAnyObjectByType<ExplorationController>();
             var views = exploration.PartyViews.ToArray();
@@ -237,6 +248,7 @@ namespace Crpg.Tests.PlayMode
         {
             GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone(), withTestCompanions: true);
             yield return Open(SceneNames.Silverdell);
+            yield return OpenTheMineGate();
             var service = SaveService.Instance;
             yield return TravelThrough(ExitTo(SceneNames.MineUpperWorkings));
             var party = GameSession.PartyForScene();

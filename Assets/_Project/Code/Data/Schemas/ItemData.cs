@@ -25,6 +25,9 @@ namespace Crpg.Data
     /// <summary>Fields every item has. "itemType" picks the concrete class when loading.</summary>
     public abstract class ItemData : ContentItem
     {
+        /// <summary>T-4: a readable this item can be read as (double-click it in the inventory), or null.</summary>
+        public string Readable { get; set; }
+
         /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
         public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
 

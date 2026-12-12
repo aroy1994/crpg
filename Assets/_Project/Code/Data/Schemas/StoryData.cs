@@ -204,3 +204,25 @@ namespace Crpg.Data
         }
     }
 }
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// T-4: an in-game text the player can read (a letter, a notice, an inscription). <c>description</c> says what it
+    /// looks like (shown in italics above the text); <c>text</c> is the text itself, with blank lines between paragraphs.
+    /// Items point at one with <c>readable</c>; Yarn opens one with <c>&lt;&lt;read readable.x&gt;&gt;</c>.
+    /// </summary>
+    public sealed class ReadableData : ContentItem
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string Text { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Checks.IsBlank(Text))
+            {
+                yield return "a readable needs its text";
+            }
+        }
+    }
+}

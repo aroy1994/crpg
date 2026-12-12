@@ -1625,3 +1625,43 @@
     border-color: rgb(200, 180, 120);
     border-width: 1px;
 }
+
+/* ---- T-4: the reading panel (letters, notices, inscriptions) ---- */
+.readable-panel {
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    top: 12%;
+    max-height: 70%;
+    background-color: rgb(226, 212, 182);
+    border-width: 2px;
+    border-color: rgb(110, 84, 52);
+    border-radius: 3px;
+    padding: 18px 22px;
+}
+
+.readable-title {
+    -unity-font-style: bold;
+    font-size: 18px;
+    color: rgb(60, 40, 22);
+    margin-bottom: 4px;
+}
+
+.readable-look {
+    -unity-font-style: italic;
+    white-space: normal;
+    color: rgb(96, 76, 54);
+    margin-bottom: 10px;
+}
+
+.readable-scroll {
+    flex-shrink: 1;
+    margin-bottom: 10px;
+}
+
+.readable-text {
+    white-space: normal;
+    color: rgb(40, 30, 20);
+    font-size: 15px;
+    margin-bottom: 8px;
+}

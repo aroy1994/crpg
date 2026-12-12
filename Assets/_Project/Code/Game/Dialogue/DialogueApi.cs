@@ -76,6 +76,16 @@ namespace Crpg.Game.Dialogue
             Party.Standing.Change(id, amount, "dialogue");
         }
 
+        /// <summary>T-4: news that reaches a recruited companion wherever they are (in the party or waiting at camp), such as
+        /// Wren hearing that the player took Blackwood's silver. Companions never recruited don't hear it.</summary>
+        public void News(string companionId, int amount)
+        {
+            if (Party.FindCompanion(companionId) != null)
+            {
+                Party.Standing.Change(companionId, amount, "news");
+            }
+        }
+
         // ---- Quests (M5) ----
 
         /// <summary>Lines for the game log when a quest pays out (the Unity side shows them).</summary>
@@ -160,6 +170,9 @@ namespace Crpg.Game.Dialogue
         public void Meet(string id) => Party.Standing.Meet(id);
 
         public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");
+
+        /// <summary>T-4: shows a readable (a letter, a notice). Unknown IDs are a content error.</summary>
+        public void Read(string readableId) => Crpg.Game.Story.Readables.Open(Party.Registry.Get<Crpg.Data.ReadableData>(readableId));
 
         // ---- Flags ----
 
@@ -441,6 +454,38 @@ namespace Crpg.Game.Dialogue
         }
 
         public bool HasStoryFeat(string featId) => Party.MainCharacter?.Build.StoryFeats.Contains(featId) ?? false;
+
+        /// <summary>T-4: the main character's background, class and saint IDs (empty when none), for lines that
+        /// depend on who the player is.</summary>
+        public string PlayerBackground => Party.MainCharacter?.Build.BackgroundId ?? string.Empty;
+
+        public string PlayerClass => Party.MainCharacter?.Build.ClassId ?? string.Empty;
+
+        public string PlayerSaint => Party.MainCharacter?.Build.SaintId ?? string.Empty;
+
+        /// <summary>T-4: is the main character a cleric whose saint's anathema forbids the Mark's bargains?</summary>
+        public bool MarkForbidden()
+        {
+            var build = Party.MainCharacter?.Build;
+            if (build == null || build.ClassId != "class.cleric" || string.IsNullOrEmpty(build.SaintId))
+            {
+                return false;
+            }
+
+            return Party.Registry.TryGet<Crpg.Data.SaintData>(build.SaintId, out var saint) && saint.ForbidsMarkBargains;
+        }
+
+        /// <summary>T-4: accepting a Mark offer as such a cleric breaks anathema (flag.anathema-broken) until they atone.</summary>
+        public void BreakAnathemaIfForbidden()
+        {
+            if (MarkForbidden())
+            {
+                Party.Flags.Set("flag.anathema-broken", true);
+            }
+        }
+
+        /// <summary>arcane, divine, occult or primal; empty for a character who casts no spells.</summary>
+        public string PlayerTradition => Party.MainCharacter?.Spells?.Tradition ?? string.Empty;
 
         /// <summary>Coin in copper (100 cp is 1 gp).</summary>
         public int Copper => Party.Purse.Copper;

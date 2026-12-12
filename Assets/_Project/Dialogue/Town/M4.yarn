@@ -18,11 +18,7 @@ title: Silverdell_Vance
     <<stop>>
 <<endif>>
 <<if flag("flag.m4-vance-refused")>>
-    Vance: Changed your mind? The offer stands. I'm patient. Scholarship rewards patience.
-    -> Come with us, then. #line:m4_vance_join_later
-        <<jump M4_VanceJoins>>
-    -> Not yet. #line:m4_vance_not_yet
-        Vance: As you like.
+    Vance: Lady Thorne has given me leave to go down. I'll see you at the bottom, I expect.
     <<stop>>
 <<endif>>
 <<set_flag flag.m4-vance-met true>>
@@ -32,10 +28,14 @@ Vance: That makes them the most interesting thing in the kingdom. And you're the
 <<if mark_stage() >= 1>>
     Vance: And that on your hand. Yes, I can see it. I can see a great deal that Inquisitor Rook can't.
 <<else>>
-    Vance: You're carrying something. A cold spot, in the corner of my sight. Don't worry. I'm not the Pyre.
+    Vance: You're carrying something. A cold spot, in the corner of my sight. Don't worry. I'm not the Ashen.
 <<endif>>
 Vance: Here is my offer. My papers open doors in the mine that the Compact would keep shut. My spells are yours.
 Vance: In return, you take me to the breach. And I keep quiet about whatever you're carrying. Both are worth a great deal.
+-> Show me your papers first. #line:m4_vance_papers
+    Vance: Naturally. Lady Thorne asked the same, and read them twice.
+    <<read readable.vance-commission>>
+-> Go on. #line:m4_vance_go_on
 <<autosave>>
 -> Agreed. Come with us. #line:m4_vance_accept
     <<standing companion.aurelian-vance 5>>
@@ -48,14 +48,15 @@ Vance: In return, you take me to the breach. And I keep quiet about whatever you
     -> That's not an answer. Not yet. #line:m4_vance_refuse_after
         <<jump M4_VanceRefused>>
 -> Your silence sounds like a threat. #line:m4_vance_threat
-    Vance: Does it? I meant it as a courtesy. The Pyre would burn you on rumour, and me for knowing you.
-    Vance: Think it over. I'll be at the Lucky Strike, drinking their terrible wine.
+    Vance: Does it? I meant it as a courtesy. The Ashen would burn you on rumour, and me for knowing you.
     <<jump M4_VanceRefused>>
 ===
 
 title: M4_VanceJoins
 ---
 <<set_flag flag.m4-vance-joined true>>
+<<meet faction.collegium>>
+<<standing faction.collegium 5>>
 <<join_party companion.aurelian-vance>>
 Vance: Splendid. We'll get along, I think. You don't strike me as superstitious.
 <<if in_party("companion.wren-ashby")>>
@@ -67,8 +68,14 @@ Vance: Splendid. We'll get along, I think. You don't strike me as superstitious.
 
 title: M4_VanceRefused
 ---
+// Final: he goes down on Lady Thorne's leave, is met again in M6, and tells the Collegium (not Rook) about the mark.
 <<set_flag flag.m4-vance-refused true>>
+<<set_flag flag.vance-refused true>>
 <<standing companion.aurelian-vance -5>>
+<<meet faction.collegium>>
+<<standing faction.collegium -5>>
+Vance: As you like. Lady Thorne has already given me leave to go down. I'll go alone, then, and write it all down.
+Vance: The Collegium will want to hear about your hand, of course. Not the inquisitor. I'm not a monster.
 <<if in_party("companion.wren-ashby")>>
     Wren: Good. Man looks at you like a locked book.
     <<standing companion.wren-ashby 5>>
@@ -86,7 +93,7 @@ Sir Garrick: Forgive me for approaching you in the street. Sir Garrick Vane, at 
 Sir Garrick: Such a terrible accident. Bad air, bad luck, an old mine. These things happen to people who dig too deep.
 Sir Garrick: The Duke would hate for any more of them to happen. To anyone. He asked me to make that easier.
 He sets a heavy purse on the well's edge. It clinks like a promise.
-Sir Garrick: Fifty gold. For your trouble, and for letting the dead rest. The mine is closed. Why go down again?
+Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and for letting the dead rest. The mine is closed. Why go down again?
 <<autosave>>
 -> Take the purse. Tell him you're done with the mine. #line:m4_vane_take
     <<set_flag flag.m4-vane-bribe-taken true>>
@@ -97,8 +104,10 @@ Sir Garrick: Fifty gold. For your trouble, and for letting the dead rest. The mi
     Sir Garrick: Splendid. The Duke values sensible people. He remembers them.
     <<if in_party("companion.wren-ashby")>>
         Wren: Blackwood silver. I know what it smells like. Like smoke.
-        <<standing companion.wren-ashby -10>>
     <<endif>>
+    // She hears about it at the camp if she isn't here: the town talks.
+    <<news companion.wren-ashby -10>>
+    He'll remember this, you suspect. Men like Sir Garrick keep accounts of the people they've bought.
     <<if in_party("companion.aurelian-vance")>>
         Vance: Money is money. Though I'd hate to think it buys you out of the breach.
     <<endif>>
@@ -133,15 +142,32 @@ You've been busy. Good. I like watching you work. #mark
 They're afraid of you already, a little. The priest. The inquisitor. They have reason. #mark
 Let me give them a little more. Nothing that costs you. Only the weight behind your voice. #mark
 <<autosave>>
--> \[Accept the Mark's gift\] Let it in. #line:m4_dream_accept
-    <<set_flag flag.m4-dream-accepted true>>
-    <<mark gift>>
-    <<grant_feat feat.hollow-strength>>
-    The cold settles into your chest like a second heartbeat. It isn't unpleasant. That's the worst of it.
-    There. Now they'll listen. #mark
+<<if mark_forbidden()>>
+    Somewhere far off, a bell you know rings once. Your saint forbids this bargain.
+<<endif>>
+-> \[Accept the Mark's gift\] Let it in. <<if not mark_forbidden()>> #line:m4_dream_accept
+    <<jump M4_DreamAccept>>
+-> \[Accept the Mark's gift\] \[Anathema\] Let it in, and break faith with your saint. <<if mark_forbidden()>> #line:m4_dream_accept_anathema
+    <<anathema>>
+    <<jump M4_DreamAccept>>
 -> No. Whatever you are, I want nothing from you. #line:m4_dream_refuse
     <<set_flag flag.m4-dream-refused true>>
     As you like. I'm patient. I've had a great deal of practice. #mark
+    <<jump M4_DreamWake>>
+===
+
+title: M4_DreamAccept
+---
+<<set_flag flag.m4-dream-accepted true>>
+<<mark gift>>
+<<grant_feat feat.hollow-strength>>
+The cold settles into your chest like a second heartbeat. It isn't unpleasant. That's the worst of it.
+There. Now they'll listen. #mark
+<<jump M4_DreamWake>>
+===
+
+title: M4_DreamWake
+---
 You wake with the taste of stone in your mouth.
 <<jump M4_Check>>
 ===

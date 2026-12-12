@@ -15,6 +15,10 @@ namespace Crpg.Data
         /// <summary>Who or what the saint watches over.</summary>
         public List<string> PatronOf { get; set; } = new List<string>();
 
+        /// <summary>T-4: true when the saint's anathema forbids the Mark's bargains (a pact, or trading with a spirit for
+        /// power): the saint's clerics see a warning on every Mark offer, and accepting one breaks anathema.</summary>
+        public bool ForbidsMarkBargains { get; set; }
+
         /// <summary>Domain IDs (domain.protection...).</summary>
         public List<string> Domains { get; set; } = new List<string>();
 

@@ -33,10 +33,11 @@ namespace Crpg.Tests.PlayMode
             StoryDirector.Instance.Queue("Silverdell_LadyThorne");
             yield return Talk("Lady Thorne", Prefer("I'll find them"), Shot4, "T-4-1", "Someone did this to my mine");
 
-            Warp(new Vector3(21.5f, 0f, -18.5f));
-            yield return new WaitForSeconds(1f);
-            StoryDirector.Instance.Queue("Silverdell_CaptainHale");
-            yield return Talk("Captain Hale", Prefer("Fifteen gold. Here."), Shot4, "T-4-2", "Wren Ashby. Grey Company");
+            // Rook's hearing in the chapel: the close look at the player's hand.
+            party.Flags.Set("flag.m2-rook-questioned", false);
+            yield return MainQuestTownSceneTests.Go(SceneNames.Chapel, "chapel.door");
+            yield return Talk("Rook's hearing", Prefer("Hold them out", "It said"), Shot4, "T-4-2", "faint grey tracing");
+            yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, "silverdell.chapel");
 
             party.Flags.Set("flag.m4-started", true);
             Warp(new Vector3(17f, 0f, 9f));

@@ -99,7 +99,8 @@ namespace Crpg.Tests.EditMode.Game
                 quest.Stages.Take(8).Select(s => s.Id));
             Assert.IsTrue(quest.Stages.All(s => !string.IsNullOrWhiteSpace(s.Journal)), "every stage has a journal entry");
             var leads = quest.Stage("leads");
-            Assert.AreEqual(3, leads.Objectives.Count(o => o.Optional), "three optional leads");
+            Assert.AreEqual(3, leads.Objectives.Count(o => o.Optional && o.Id.StartsWith("ask-")), "three optional leads");
+            Assert.IsTrue(leads.Objectives.Any(o => o.Id == "rook-hearing" && o.Optional), "Rook's hearing is optional");
             Assert.AreEqual("flag.m2-leads-done", leads.Objectives.Single(o => !o.Optional).CompleteOnFlag, "any two finish the stage");
         }
 
@@ -113,6 +114,73 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual("Dream_FirstBargain", Dreams.Pick(party).YarnNode);
             Dreams.Dreamt(Dreams.Pick(party), party);
             Assert.IsNull(Dreams.Pick(party), "once only");
+        }
+
+        [Test]
+        public void TheSealedOrder_ReadsAsLadyThornesOrder_UnderGreenWax()
+        {
+            var item = Registry.Get<ItemData>("item.sealed-order");
+            StringAssert.Contains("green wax", item.Description);
+            var order = Registry.Get<ReadableData>(item.Readable);
+            StringAssert.StartsWith("To Jory Coombs", order.Text);
+            StringAssert.Contains("2 Leaffall, 812", order.Text);
+        }
+
+        [Test]
+        public void ReadingFromDialogue_OpensTheReadable()
+        {
+            ReadableData shown = null;
+            void Listen(ReadableData r) => shown = r;
+            Readables.Opened += Listen;
+            try
+            {
+                Api(Hero()).Read("readable.notice-board");
+                Assert.AreEqual("readable.notice-board", shown?.Id);
+                Assert.AreSame(shown, Readables.Showing);
+            }
+            finally
+            {
+                Readables.Opened -= Listen;
+                Readables.Close();
+            }
+
+            Assert.IsNull(Readables.Showing);
+        }
+
+        [Test]
+        public void TheMarking_StartsTheMarkAt10_StillFaint()
+        {
+            var party = Hero();
+            party.Standing.ChangeMark("marking", "test");
+            Assert.AreEqual(10, party.Standing.Get(StandingIds.Mark));
+            Assert.AreEqual(0, party.Standing.GetMarkStage(), "Faint: only a close look finds it");
+            Assert.IsFalse(party.MarkVisible);
+            Assert.AreEqual(1, party.Standing.MarkAmount("question"));
+        }
+
+        [TestCase("saint.hilde", true)]
+        [TestCase("saint.corvin", true)]
+        [TestCase("saint.aldric", false)]
+        public void AClericWhoseSaintForbidsBargains_IsWarned_AndAcceptingBreaksAnathema(string saint, bool forbidden)
+        {
+            var build = Registry.Get<BuildData>("build.quickstart-cleric").Clone();
+            build.SaintId = saint;
+            var party = new PartyState(Registry);
+            party.Add(build);
+            var api = Api(party);
+            Assert.AreEqual(forbidden, api.MarkForbidden());
+            Assert.AreEqual("divine", api.PlayerTradition);
+            api.BreakAnathemaIfForbidden();
+            Assert.AreEqual(forbidden, party.Flags.GetBool("flag.anathema-broken"));
+        }
+
+        [Test]
+        public void ANonCleric_IsNeverWarned()
+        {
+            var api = Api(Hero("build.quickstart-fighter"));
+            Assert.IsFalse(api.MarkForbidden());
+            Assert.AreEqual(string.Empty, api.PlayerTradition);
+            Assert.AreEqual("class.fighter", api.PlayerClass);
         }
     }
 }

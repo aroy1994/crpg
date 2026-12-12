@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Lady Thorne's Sealed Order",
-  "description": "A folded order under Lady Thorne's red seal, addressed to Foreman Jory Coombs: stop work in the new deep gallery at once. It arrived too late, and the seal is still unbroken.",
+  "description": "Lady Thorne's order to Foreman Jory Coombs, folded under green wax stamped with three thorns. The seal cracked in the fall; the order never reached him. Double-click to read it.",
   "traits": [],
   "itemType": "gear",
   "level": 0,
@@ -12,5 +12,6 @@
   "gridWidth": 1,
   "gridHeight": 1,
   "needsEngineSupport": false,
-  "usage": "carried"
+  "usage": "carried",
+  "readable": "readable.thorne-order"
 }

@@ -40,7 +40,37 @@
         {
           "name": "amount",
           "type": "string",
-          "documentation": "favor, gift or rite"
+          "documentation": "favor, gift or rite (also marking, the first +10, and question, +1)"
+        }
+      ]
+    },
+    {
+      "yarnName": "news",
+      "definitionName": "news",
+      "language": "csharp",
+      "documentation": "T-4: change a recruited companion's approval even if they wait at camp (they hear the news).",
+      "parameters": [
+        { "name": "companion", "type": "string", "documentation": "companion.x" },
+        { "name": "amount", "type": "number", "documentation": "The change." }
+      ]
+    },
+    {
+      "yarnName": "anathema",
+      "definitionName": "anathema",
+      "language": "csharp",
+      "documentation": "T-4: after accepting a Mark offer: a cleric whose saint forbids the bargain breaks anathema (flag.anathema-broken).",
+      "parameters": []
+    },
+    {
+      "yarnName": "read",
+      "definitionName": "read",
+      "language": "csharp",
+      "documentation": "T-4: show a readable (readable.x) and wait until the player puts it down.",
+      "parameters": [
+        {
+          "name": "readable",
+          "type": "string",
+          "documentation": "The readable ID."
         }
       ]
     },
@@ -668,6 +698,56 @@
       "parameters": [],
       "return": {
         "type": "number"
+      }
+    },
+    {
+      "yarnName": "mark_forbidden",
+      "definitionName": "mark_forbidden",
+      "language": "csharp",
+      "documentation": "T-4: true for a cleric whose saint's anathema forbids the Mark's bargains (show the [Anathema] warning).",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "pc_background",
+      "definitionName": "pc_background",
+      "language": "csharp",
+      "documentation": "T-4: the main character's background ID, e.g. background.miner.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "pc_class",
+      "definitionName": "pc_class",
+      "language": "csharp",
+      "documentation": "T-4: the main character's class ID, e.g. class.cleric.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "pc_saint",
+      "definitionName": "pc_saint",
+      "language": "csharp",
+      "documentation": "T-4: the main character's saint ID, or empty.",
+      "parameters": [],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "pc_tradition",
+      "definitionName": "pc_tradition",
+      "language": "csharp",
+      "documentation": "T-4: arcane, divine, occult or primal, or empty if the main character casts no spells.",
+      "parameters": [],
+      "return": {
+        "type": "string"
       }
     },
     {

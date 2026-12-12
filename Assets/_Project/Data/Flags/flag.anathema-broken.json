@@ -1,0 +1,10 @@
+{
+  "id": "flag.anathema-broken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anathema broken",
+  "description": "A cleric whose saint forbids the Mark's bargains accepted one. They lose their divine font and cleric spellcasting until they atone with Father Tobin (engine effect and atonement: T-6).",
+  "setBy": "<<anathema>> after a Mark offer.",
+  "type": "bool",
+  "default": false
+}

@@ -1,14 +1,19 @@
-// T-4: M2, Ashes and Accusations. Lady Thorne, Inquisitor Rook's questions, and the three leads (any two move on).
-// The people are in Silverdell (GreyboxBuilder.Silverdell); Rook's questions and entering the mine are story triggers.
+// T-4: M2, Ashes and Accusations (docs/story/quest-outline.md, with the 2026-12-12 review fixes).
+// Lady Thorne hires the player and sends them to the Grey Company camp; Rook hears every survivor in Father Tobin's
+// chapel (the first suspicion check: a close look at the player's hand); any two of three leads open the mine gate:
+//   Brunna (powder, not gas) · Captain Hale (what his scouts saw on the Ravensmoor road) · the debts (Ludo Brack or
+//   Hettie Larch lets it slip; Penn admits more only to a check).
+// Coin in dialogue uses the common names: penny, shilling, crown (the UI keeps cp/sp/gp).
 
 title: Silverdell_LadyThorne
 ---
 <<if not flag("flag.m2-thorne-met")>>
     <<jump M2_ThorneFirst>>
-<<elseif flag("flag.m2-leads-done")>>
-    Lady Thorne: Two people telling you the same thing is not proof. But it's a direction. Go down and find me proof.
+<<endif>>
+<<if flag("flag.m2-leads-done")>>
+    Lady Thorne: The Compact says the gate's clear. Go carefully. I can't afford another list on the chapel door.
 <<else>>
-    Lady Thorne: Brunna at the Compact hall. Hale at the camp south of town. Penn at the counting-house. I'd start with whoever dislikes me least.
+    Lady Thorne: Brunna, the Grey Company, and whoever's been whispering about my debts. Two of those will tell you something.
 <<endif>>
 ===
 
@@ -16,20 +21,16 @@ title: M2_ThorneFirst
 ---
 <<meet individual.elinor-thorne>>
 <<meet faction.free-lords>>
-Lady Thorne: You walked out of that hole. Eleven of my people didn't.
+Lady Thorne: You walked out of that hole. Nine of my people didn't.
 Lady Thorne: Sit, if you need to. I won't keep you long. I can't afford to keep anyone long.
-<<if has_item("item.sealed-order")>>
-    -> Your order, my lady. The seal's unbroken. It never reached him. #line:m2_thorne_order
-        <<take_item item.sealed-order>>
-        <<set_flag flag.m2-gave-order true>>
-        <<standing individual.elinor-thorne 5>>
-        She turns it over once and doesn't open it.
-        Lady Thorne: I know what it says. I wrote it at midnight and paid a rider double. Double wasn't enough.
-    -> I'm sorry. I was too late. #line:m2_thorne_sorry
-        Lady Thorne: You were on time. The mine was early.
-<<else>>
-    Lady Thorne: My order never reached Coombs. That isn't your fault. Mine, perhaps.
-<<endif>>
+-> Your order, my lady. The seal cracked in the fall. It never reached him. <<if has_item("item.sealed-order")>> #line:m2_thorne_order
+    <<take_item item.sealed-order>>
+    <<set_flag flag.m2-gave-order true>>
+    <<standing individual.elinor-thorne 5>>
+    She presses the broken green wax flat with her thumb, three thorns and all, and doesn't unfold it.
+    Lady Thorne: I know what it says. I wrote it at midnight and paid a rider double. Double wasn't enough.
+-> I'm sorry. I was too late. #line:m2_thorne_sorry
+    Lady Thorne: You were on time. The mine was early.
 Lady Thorne: The guild says gas. Fennimore's man says bad luck. I don't believe in luck that convenient.
 Lady Thorne: Someone did this to my mine and my people. I want to know who. I'd like you to find out.
 -> I'll find them. #line:m2_thorne_accept
@@ -37,18 +38,22 @@ Lady Thorne: Someone did this to my mine and my people. I want to know who. I'd 
     <<standing standing.law-chaos 5>>
     Lady Thorne: Good. You'll be paid, whatever you think of the work.
 -> What does it pay? #line:m2_thorne_pay
-    Lady Thorne: Fifteen gold now, for an escort into the mine. More when you bring me a name. I count every coin twice, so don't waste it.
+    Lady Thorne: Fifteen crowns now, to hire an escort. More when you bring me a name. I count every coin twice, so don't waste it.
 -> Why did you want the digging stopped? #line:m2_thorne_why
     Lady Thorne: My grandmother said the old marks under these hills were warnings, not ornaments. I thought she was being dramatic.
     Lady Thorne: I've since found I'd rather be dramatic than buried. Will you do it?
     -> I'll do it. #line:m2_thorne_accept_after
         <<standing individual.elinor-thorne 5>>
 <<give_copper 1500>>
-Lady Thorne: Three people are worth your time. Brunna Ironvein runs the miners' Compact. She'll shout at you; let her.
-Lady Thorne: Captain Hale's Grey Company camps south of town. Sellswords, but honest ones. Hire someone who knows how to hold a tunnel.
-Lady Thorne: And Master Osric Penn, at the counting-house. He holds my debts for House Fennimore. He knows things he shouldn't.
-Lady Thorne: One more thing. An inquisitor of the Pyre rode in this morning. Rook. He's asking about the deep gallery.
-Lady Thorne: Be careful what you tell him. Inquisitors find what they came for.
+Lady Thorne: And you'll need to be quick. My debts come due on the last Saints' Day. A shut mine pays nothing.
+Lady Thorne: Go to the Grey Company's camp, south of town, and hire someone who can hold a tunnel. Captain Hale's scouts ride the Ravensmoor road; ask what they've seen.
+Lady Thorne: Brunna Ironvein runs the miners' Compact. She'll shout at you. Let her.
+Lady Thorne: And listen in the Diggings. Somebody's been asking after my debts. The Assay House and the washing lines hear everything.
+Lady Thorne: Last thing. An Ashen inquisitor rode in from Saint's Ford the day after the blast. Rook. He's hearing every survivor in Father Tobin's chapel.
+Lady Thorne: He'll want you. Be careful what you tell him. Inquisitors find what they came for.
+<<if in_party("companion.wren-ashby")>>
+    Wren: I've met his kind. They don't ask questions they don't already have an answer for.
+<<endif>>
 <<set_flag flag.rook-arrived true>>
 <<set_flag flag.m2-thorne-met true>>
 <<quest_stage quest.unwritten-door leads>>
@@ -56,45 +61,55 @@ Lady Thorne: Be careful what you tell him. Inquisitors find what they came for.
 
 title: M2_RookQuestions
 ---
-// Story trigger on the green once Lady Thorne has met the player. The first suspicion check.
+// Story trigger inside the chapel once Rook has arrived (or he starts it himself if the player meets him in town).
+// The first suspicion check: the Mark is Faint, which only a close look finds.
 <<meet individual.matthias-rook>>
 <<meet faction.order-of-the-pyre>>
-Inquisitor Rook: A moment. You came up out of the deep gallery. The only one who did.
-Inquisitor Rook: I am Matthias Rook, of the Order of the Pyre. What did you see down there?
+Inquisitor Rook: Sit. I am Matthias Rook, of the Ashen Order. You came up out of the deep gallery. The only one who did.
+<<if pc_tradition() == "divine">>
+    Inquisitor Rook: A priest. Good. Then you know I don't enjoy this, and that I'll do it properly anyway.
+<<elseif pc_tradition() == "arcane">>
+    Inquisitor Rook: The Collegium licenses you, I assume. I'll want to see the paper later.
+<<elseif pc_tradition() == "occult" or pc_tradition() == "primal">>
+    Inquisitor Rook: You carry the smell of a craft the Church doesn't bless. Don't worry. Smells aren't evidence.
+<<endif>>
+Inquisitor Rook: Your hands. Palms up, please. Everyone who came out of that hill shows me their hands.
 <<if in_party("companion.wren-ashby")>>
     Wren: Careful. He writes everything down, even the pauses.
 <<endif>>
 <<autosave>>
--> Something cold came out of the carvings. I can't explain it. #line:m2_rook_truth
+-> Hold them out. Tell him about the cold that went through you. #line:m2_rook_truth
     <<set_flag flag.m2-rook-truth true>>
     <<suspicion 20>>
     <<standing individual.matthias-rook 5>>
-    Inquisitor Rook: Cold.
-    Inquisitor Rook: What did you see down there?
-    -> I've told you. #line:m2_rook_truth_again
-        Inquisitor Rook: You have. Honesty is rarer than you'd think. I'll remember it. And you.
--> Dust and dark. Nothing else. #check:deception:17 #line:m2_rook_lie
-    <<set_flag flag.m2-rook-lied true>>
-    Inquisitor Rook: Nothing else.
-    Inquisitor Rook: What did you see down there?
+    He turns your right hand to the light and finds the faint grey tracing under the skin, like frost on a pane.
+    Inquisitor Rook: Cold. It spoke?
+    -> It said it had been waiting. #line:m2_rook_truth_again
+        Inquisitor Rook: Honesty is rarer than you'd think. I'll remember it. And you.
+-> Show them, but keep the marked palm turned from the lamp. #check:thievery:17 #line:m2_rook_hide
+    <<set_flag flag.m2-rook-evaded true>>
     <<if check_passed()>>
-        Inquisitor Rook: Dust and dark, then. Many men saw dust and dark that night. Good day.
+        He looks at your knuckles, your nails, the scabs from the ladder. Then he lets go.
+        Inquisitor Rook: Ladder burns. Next.
     <<else>>
         <<suspicion 15>>
-        Inquisitor Rook: You looked at your hand when you said it. People do that, when they're lying about something close.
+        He takes your wrist, quite gently, and turns the palm up himself.
+        Inquisitor Rook: You hid that from the light. People only hide what they've already noticed.
     <<endif>>
--> I was knocked senseless. Ask someone who was awake. #line:m2_rook_evade
-    <<set_flag flag.m2-rook-evaded true>>
-    <<suspicion 5>>
-    You keep your hand in your coat.
-    Inquisitor Rook: Senseless. And yet you walked out, when the men around you didn't.
-    Inquisitor Rook: What did you see down there?
-    -> Nothing I remember. #line:m2_rook_evade_again
-        Inquisitor Rook: Then I'll ask again when your memory improves.
+-> A burn from the blast. That's all it is. #check:deception:17 #line:m2_rook_lie
+    <<set_flag flag.m2-rook-lied true>>
+    He studies the faint grey tracing for a long breath.
+    <<if check_passed()>>
+        <<suspicion 5>>
+        Inquisitor Rook: Burns do strange things. I'll note it as a burn. For now.
+    <<else>>
+        <<suspicion 15>>
+        Inquisitor Rook: I've seen a great many burns. None of them were cold.
+    <<endif>>
 <<set_flag flag.m2-rook-questioned true>>
 <<if in_party("companion.wren-ashby")>>
-    <<if flag("flag.m2-rook-lied")>>
-        Wren: I didn't hear that. But I'd rather not have to not hear it again.
+    <<if flag("flag.m2-rook-lied") or flag("flag.m2-rook-evaded")>>
+        Wren: I didn't see that. I'd rather not have to not see it again.
         <<standing companion.wren-ashby -5>>
     <<else>>
         Wren: He'll be back. That kind always comes back.
@@ -104,20 +119,29 @@ Inquisitor Rook: I am Matthias Rook, of the Order of the Pyre. What did you see 
 
 title: Silverdell_Rook
 ---
+<<if not flag("flag.m2-rook-questioned")>>
+    Inquisitor Rook: You were told to come to the chapel. No matter. We'll do it here.
+    <<jump M2_RookQuestions>>
+<<endif>>
 <<if mark_visible() and not flag("flag.m4-rook-noticed") and flag("flag.m4-started")>>
-    Inquisitor Rook: Your hand. May I see it?
-    He doesn't wait for permission. He looks a long moment, then lets go.
+    Inquisitor Rook: Your hand. May I see it again?
+    He doesn't wait for permission. The grey has spread past the wrist now. He looks a long moment, then lets go.
     <<suspicion 10>>
     <<set_flag flag.m4-rook-noticed true>>
     Inquisitor Rook: A bruise, the physicians would say. I'm not a physician.
     <<if in_party("companion.aurelian-vance")>>
-        Vance: Inquisitor. Surely the Order has real witches to burn.
+        Vance: Inquisitor. Surely the Ashen have real witches to burn.
         Inquisitor Rook: Magister. The Order is always pleased to learn what the Collegium thinks is real.
     <<endif>>
 <<elseif has_feat("feat.hollow-strength")>>
     Inquisitor Rook: You stand differently than you did. Like someone with something standing behind them.
-    -> \[The Mark\] Look at him until he looks away. #line:m4_rook_mark_stare
+    -> \[The Mark\] Look at him until he looks away. <<if not mark_forbidden()>> #line:m4_rook_mark_stare
         <<mark favor>>
+        He holds your gaze a breath too long, then makes a note and turns away.
+        Inquisitor Rook: Good day.
+    -> \[The Mark\] \[Anathema\] Look at him until he looks away, against your saint. <<if mark_forbidden()>> #line:m4_rook_mark_stare_anathema
+        <<mark favor>>
+        <<anathema>>
         He holds your gaze a breath too long, then makes a note and turns away.
         Inquisitor Rook: Good day.
     -> Good day, Inquisitor. #line:m4_rook_good_day
@@ -132,7 +156,11 @@ title: Silverdell_Brunna
 <<meet individual.brunna-ironvein>>
 <<meet faction.deepdelve-compact>>
 <<if flag("flag.m2-lead-brunna")>>
-    Brunna: You've got my map. Bring my people out. Or bring me the ones who buried them.
+    <<if flag("flag.m2-leads-done")>>
+        Brunna: Gate's clear. My lads did it with their hands. Bring my people out.
+    <<else>>
+        Brunna: My crews are on the gate, day and night. It'll be open by the time you've something worth taking down there.
+    <<endif>>
     <<stop>>
 <<endif>>
 Brunna: If you're here to tell me it was gas, save your breath. I've heard it from Fennimore's man and I'll hear it from nobody else.
@@ -153,14 +181,14 @@ Brunna: We hadn't blasted in a week. So someone else did.
     <<standing individual.brunna-ironvein 10>>
     Brunna: Did you now. Then that's two of us who aren't mad, and a lot of people who are lying.
 -> Go on. #line:m2_brunna_go_on
-    Brunna: There's nothing more to it. Powder, and eleven dead.
+    Brunna: There's nothing more to it. Powder, and nine dead. Rot and rust.
 Brunna: Lady Thorne's grand order came a day late. Does she get to wash her hands of that?
 <<autosave>>
 -> She tried to stop it. Her order would have saved them. #line:m2_brunna_defend
     <<set_flag flag.m2-brunna-defended-thorne true>>
     <<standing individual.elinor-thorne 5>>
     <<standing individual.brunna-ironvein -5>>
-    Brunna: Would have. Would have. I've eleven widows who'd have liked "would have".
+    Brunna: Would have. Would have. I've nine families who'd have liked "would have".
     <<if in_party("companion.wren-ashby")>>
         Wren: She's angry because she's grieving. Doesn't make her wrong.
     <<endif>>
@@ -177,6 +205,7 @@ Brunna: Lady Thorne's grand order came a day late. Does she get to wash her hand
 Brunna: Some of my people are still down there. Alive, maybe. Here's where they were working.
 <<give_item item.compact-map>>
 Brunna: That map's Compact property. Bring it back with names on it, one way or the other.
+Brunna: My crews are clearing the gate now. Bring me one more reason to open it and it's yours.
 <<set_flag flag.m2-lead-brunna true>>
 <<jump M2_LeadFound>>
 ===
@@ -185,13 +214,17 @@ title: Silverdell_CaptainHale
 ---
 <<meet individual.captain-hale>>
 <<meet faction.grey-company>>
-<<if flag("flag.m2-lead-hale")>>
-    Captain Hale: Wren's yours till the job's done. Bring her back in one piece. She's expensive to replace.
+<<if flag("flag.m2-paid-company") or flag("flag.m2-wren-volunteered")>>
+    <<if in_party("companion.wren-ashby")>>
+        Captain Hale: Wren's yours till the job's done. Bring her back in one piece. She's expensive to replace.
+    <<else>>
+        Captain Hale: Ashby's at the fire, still waiting on you. Use the camp if you want her back.
+    <<endif>>
     <<stop>>
 <<endif>>
 Captain Hale: Lady Thorne's runner. She sent you with money or with promises? I only take one of those.
-Captain Hale: You want an escort into the Deepdelve. Fifteen gold for one good sword, for as long as the job lasts.
--> Fifteen gold. Here. <<if copper() >= 1500>> #line:m2_hale_pay
+Captain Hale: You want an escort into the Deepdelve. Fifteen crowns for one good sword, for as long as the job lasts.
+-> Fifteen crowns. Here. <<if copper() >= 1500>> #line:m2_hale_pay
     <<pay_copper 1500>>
     <<set_flag flag.m2-paid-company true>>
     <<standing individual.captain-hale 5>>
@@ -215,7 +248,7 @@ title: M2_HaleNoDeal
 Captain Hale: Then we're done here. I'm not a charity.
 Wren: I'll go, Captain. Take it out of my share.
 Captain Hale: Ashby. You're not serious.
-Wren: Eleven dead miners. Somebody ought to go and look who doesn't need paying first.
+Wren: Nine dead miners. Somebody ought to go and look who doesn't need paying first.
 Captain Hale: ...Fine. Fool. Don't get killed, it's bad for business.
 <<set_flag flag.m2-wren-volunteered true>>
 <<standing individual.captain-hale -5>>
@@ -230,10 +263,58 @@ Wren: Blackwood's riders burned my village during the war. I don't like fires I 
 <<if flag("flag.m2-wren-volunteered")>>
     <<standing companion.wren-ashby 5>>
 <<endif>>
-Captain Hale: One more thing, since you paid in something. My scouts saw riders on the north road the night before the blast.
-Captain Hale: Armed, no colours, moving like soldiers. Hollow Banners, if I had to guess. Deserters who sell their swords to anyone.
+Captain Hale: One more thing. My scouts were on the Ravensmoor road the night before the blast.
+Captain Hale: Riders, no colours, moving like soldiers. And a cart of kegs, roped down tight, going up toward the mine. In the dark.
+Captain Hale: Hollow Banners, if I had to guess. Deserters who sell their swords to anyone.
 Wren: Banners don't blow up mines for fun. Someone paid them.
 <<set_flag flag.m2-lead-hale true>>
+<<jump M2_LeadFound>>
+===
+
+title: Silverdell_LudoBrack
+---
+<<if flag("flag.m2-lead-penn")>>
+    Master Brack: I've said too much already. Please. I value ore, not people.
+    <<stop>>
+<<endif>>
+Master Brack: The Assay House is closed. Well, open. But there's nothing to assay, is there, with the gate shut.
+-> How rich is the vein? #line:m2_brack_vein
+    Master Brack: Richer than anything in the vale. Richer than the Lady knows, I think. That's the trouble with good numbers.
+    Master Brack: People start asking about them. The wrong people.
+-> Has anyone been asking about Lady Thorne? #line:m2_brack_asking
+    Master Brack: Asking? No. Well. One man. Raven silver in his purse, Diggings boots on his feet.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Raven silver. Say that again, slowly.
+<<endif>>
+Master Brack: He didn't ask about the ore. He asked what Lady Thorne's notes would fetch if the mine stayed shut past the Saints' Days.
+Master Brack: Somebody's buying up her debts. Cheap. I shouldn't have told you that. Saints keep me, I shouldn't have.
+<<set_flag flag.m2-lead-penn true>>
+<<jump M2_LeadFound>>
+===
+
+title: Silverdell_HettieLarch
+---
+<<if flag("flag.m2-lead-penn")>>
+    Hettie Larch: Gossip's a penny a basket, and you've had your basket. Unless you've seen a grey cat called Tinder?
+    <<stop>>
+<<endif>>
+Hettie Larch: Sheets, shirts and secrets, love. A penny for the first two. The third costs more.
+-> Five pennies for whatever you've heard about Lady Thorne. <<if copper() >= 5>> #line:m2_hettie_pay
+    <<pay_copper 5>>
+    Hettie Larch: Now that's a proper customer.
+-> You hear a lot, for someone who only washes. #check:diplomacy:13 #line:m2_hettie_charm
+    <<if check_passed()>>
+        Hettie Larch: Ha! Flattery. Go on, then, it's a slow day.
+    <<else>>
+        Hettie Larch: And I'll keep hearing it, for free, while you pay. Come back with pennies.
+        <<stop>>
+    <<endif>>
+-> Never mind. #line:m2_hettie_leave
+    <<stop>>
+Hettie Larch: I do Master Penn's shirts. Fennimore's man. Beautiful linen. Ink on every cuff.
+Hettie Larch: Last week, letters with a little raven on the seal, burned in his grate. Didn't all catch.
+Hettie Larch: "Thorne notes, all of them, at the price agreed." That's what the bit I saw said. Somebody's buying up the Lady.
+<<set_flag flag.m2-lead-penn true>>
 <<jump M2_LeadFound>>
 ===
 
@@ -241,43 +322,50 @@ title: Silverdell_OsricPenn
 ---
 <<meet individual.osric-penn>>
 <<meet faction.house-fennimore>>
-<<if flag("flag.m2-lead-penn")>>
+<<if flag("flag.m2-penn-admitted") or flag("flag.m2-penn-refused")>>
     Osric Penn: A pleasure, as always. Do give Lady Thorne my regards. While she can still afford them.
     <<stop>>
 <<endif>>
 Osric Penn: Lady Thorne's new investigator. How exciting. House Fennimore is always glad to help, within reason.
-Osric Penn: Reason, I'm afraid, has a price. What is it you want to know?
--> Who gains if Lady Thorne's mine fails? #line:m2_penn_ask
+-> I hear someone's buying up Lady Thorne's debts. Through you. <<if flag("flag.m2-lead-penn")>> #line:m2_penn_heard
+    Osric Penn: You hear a great deal. The Diggings are full of ears and empty of sense.
+-> Who gains if Lady Thorne's mine fails? <<if not flag("flag.m2-lead-penn")>> #line:m2_penn_ask
     Osric Penn: Everyone she owes money to, and some she doesn't. I couldn't possibly name names.
 <<autosave>>
--> Five gold says you could. <<if copper() >= 500>> #line:m2_penn_pay
+-> Five crowns says you could tell me more. <<if copper() >= 500>> #line:m2_penn_pay
     <<pay_copper 500>>
     <<set_flag flag.m2-paid-penn true>>
     <<standing individual.osric-penn 5>>
     <<standing standing.law-chaos -5>>
     Osric Penn: How refreshingly direct.
     <<jump M2_PennTalks>>
--> House Fennimore holds her debts. You'd know who's been asking about them. #check:diplomacy:17 #line:m2_penn_diplomacy
+-> House Fennimore holds her notes. Nothing moves without your hand on it. #check:diplomacy:17 #line:m2_penn_diplomacy
     <<if check_passed()>>
         Osric Penn: Clever. And flattering. I do like flattering.
         <<jump M2_PennTalks>>
     <<else>>
+        <<set_flag flag.m2-penn-refused true>>
         Osric Penn: Fennimore's ledgers are as private as a confessional. More, in fact. Priests gossip.
     <<endif>>
--> Eleven people died. Tell me, or I'll tell the whole town you wouldn't. #check:intimidation:15 #line:m2_penn_intimidate
+-> Nine people died. Tell me, or I'll tell the whole town you wouldn't. #check:intimidation:15 #line:m2_penn_intimidate
     <<if check_passed()>>
         Osric Penn: There's no need for that. None at all. Very well.
         <<standing individual.osric-penn -5>>
         <<jump M2_PennTalks>>
     <<else>>
+        <<set_flag flag.m2-penn-refused true>>
         Osric Penn: Tell them. They'll still owe me money in the morning.
     <<endif>>
--> \[The Mark\] Say nothing. Let the cold do the asking. <<if has_feat("feat.hollow-strength")>> #line:m2_penn_mark
+-> \[The Mark\] Say nothing. Let the cold do the asking. <<if has_feat("feat.hollow-strength") and not mark_forbidden()>> #line:m2_penn_mark
     <<mark favor>>
     Osric Penn: I... yes. Quite. There's no need to look at me like that.
     <<jump M2_PennTalks>>
+-> \[The Mark\] \[Anathema\] Let the cold do the asking, against your saint. <<if has_feat("feat.hollow-strength") and mark_forbidden()>> #line:m2_penn_mark_anathema
+    <<mark favor>>
+    <<anathema>>
+    Osric Penn: I... yes. Quite. There's no need to look at me like that.
+    <<jump M2_PennTalks>>
 -> Keep your secrets. #line:m2_penn_leave
-    <<set_flag flag.m2-penn-refused true>>
     Osric Penn: I always do. Come back when you've something to trade.
     <<if in_party("companion.wren-ashby")>>
         Wren: Man's a counting-frame in a good coat.
@@ -286,16 +374,18 @@ Osric Penn: Reason, I'm afraid, has a price. What is it you want to know?
 
 title: M2_PennTalks
 ---
-Osric Penn: Strictly between us. Someone has been buying up Lady Thorne's notes. Quietly, through three different houses.
-Osric Penn: A great many notes. At a very good price, for paper that was worth nothing a week ago.
-Osric Penn: And now the mine has blown up, and the paper is worth a valley. Whoever bought it is a very patient investor.
--> Who? #line:m2_penn_who
+<<set_flag flag.m2-penn-admitted true>>
+Osric Penn: Strictly between us. An offer was made for Lady Thorne's notes. An offer I was obliged to pass on.
+Osric Penn: To whom, and from whom, is a matter for the House. A bank that talks is a bank that closes.
+-> Who made the offer? #line:m2_penn_who
     Osric Penn: I'm discreet, not suicidal. Someone with a great deal of silver and a long memory for the war.
 <<if in_party("companion.wren-ashby")>>
     Wren: Long memory for the war. There's only one lord around here who fits that.
 <<endif>>
-<<set_flag flag.m2-lead-penn true>>
-<<jump M2_LeadFound>>
+<<if not flag("flag.m2-lead-penn")>>
+    <<set_flag flag.m2-lead-penn true>>
+    <<jump M2_LeadFound>>
+<<endif>>
 ===
 
 title: M2_LeadFound
@@ -304,8 +394,18 @@ title: M2_LeadFound
 <<if flag_int("flag.m2-leads") >= 2 and not flag("flag.m2-leads-done")>>
     <<set_flag flag.m2-leads-done true>>
     <<quest_stage quest.unwritten-door enter-mine>>
-    Powder, not gas. Riders in the night. Debts bought cheap. It wasn't an accident, and whoever did it came through the mine.
+    Powder, not gas. Riders and kegs in the night. Debts bought cheap. It wasn't an accident, and whoever did it came through the mine.
+    A Compact runner finds you: Brunna's crews have cleared the mine gate.
     <<hint "The mine gate is at the north-east end of the Diggings.">>
+<<endif>>
+===
+
+title: M2_GateShut
+---
+// The mine gate before two leads are done: Brunna's crews are still clearing it.
+Compact Digger: Gate's shut. Half the hill's lying behind it. We'll have it clear when we have it clear.
+<<if not flag("flag.m2-lead-brunna")>>
+    Compact Digger: Brunna's orders. Talk to her if you want it quicker.
 <<endif>>
 ===
 
@@ -318,4 +418,33 @@ The air in the Upper Workings still tastes of powder. Somewhere below, timber gr
 <<if in_party("companion.wren-ashby")>>
     Wren: Shields up, lamps low. If anyone's still down here, they've heard us already.
 <<endif>>
+===
+
+title: Read_NoticeBoard
+---
+<<read readable.notice-board>>
+===
+
+title: Read_AshenProclamation
+---
+<<read readable.pyre-proclamation>>
+===
+
+title: Read_ChapelList
+---
+<<read readable.chapel-list>>
+===
+
+title: Read_WendelPlaque
+---
+<<read readable.wendel-plaque>>
+===
+
+title: Chapel_Rook
+---
+// Rook in the chapel (from flag.rook-arrived): the hearing if the player hasn't had it, otherwise his town lines.
+<<if not flag("flag.m2-rook-questioned")>>
+    <<jump M2_RookQuestions>>
+<<endif>>
+<<jump Silverdell_Rook>>
 ===

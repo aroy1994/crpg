@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Told Rook the truth",
-  "description": "M2: the player told Rook something cold came out of the carvings. Suspicion +20.",
+  "description": "M2: the player showed Rook their hand and told him about the cold. Suspicion +20.",
   "type": "bool",
   "default": false,
   "setBy": "M2_RookQuestions."

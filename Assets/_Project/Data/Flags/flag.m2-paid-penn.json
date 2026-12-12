@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Paid Osric Penn",
-  "description": "M2: the player paid Osric Penn for his information.",
+  "description": "M2: the player paid Osric Penn five crowns to get past his discretion (one of the ways through his check). He then admits the offer (flag.m2-penn-admitted).",
   "type": "bool",
   "default": false,
   "setBy": "Silverdell_OsricPenn."

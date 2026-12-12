@@ -790,7 +790,7 @@ Spec section "T-4". **Result:** Done. M2 and M4 play through in town with every 
 5. M4 starts on `flag.m3-done`, and T-5 sets it when the Upper Workings are done. Vance and Vane come on the first return to town.
 6. Hollow Strength's [The Mark] options so far: Penn (if the lead is still open) and Rook in M4. Each costs `mark favor` (+3). Is that right, or should they be free once the gift is taken?
 
-## [ ] T-4b Apply the docs-review fixes to T-3 and T-4 (do before T-5)
+## [x] T-4b Apply the docs-review fixes to T-3 and T-4 (do before T-5)
 T-4 was built before the review fixes were pulled. Read "Review fixes (2026-12-12)" and "Owner decisions" in `docs/systems/batch-4-story.md` and the updated `docs/story/quest-outline.md` and `docs/world/*.md`, then bring the opening and the town story in line. At least:
 - The "Fix first" items: sealed order with **green wax, three thorns** and R1's text as `readable.thorne-order` (Lady Thorne takes it back, so let the player read it first); the Prisoner's true name nowhere player-facing; the Breach rebuilt from the Elder kit only.
 - **The Ashen Order** rename across all data, Yarn and UI text (keep every ID).
@@ -803,7 +803,42 @@ T-4 was built before the review fixes were pulled. Read "Review fixes (2026-12-1
 - Townsfolk barks use "ring-people", "old watchers", "ring-stones", never "Vigil" or "ward stone"; rumors 8 and 9 only after M6. Coin names in dialogue (penny, shilling, crown).
 - Opening lines by background (why Lady Thorne trusted the player), if T-3 doesn't have them.
 - Answers to your T-4 questions: the money amounts, suspicion numbers, Hale −5 when Wren volunteers, DC 17 for Rook's lie check are all fine. Hollow Strength's [The Mark] options keep costing +3 (every use of the Mark's power counts).
-- Push when done. **Result:**
+- Push when done. **Result:** Done.
+- **M2 now follows the fixed outline:**
+  - **Rook** holds hearings in Father Tobin's chapel. A new door from Old Dell leads into the chapel scene, and walking in starts the hearing; meeting him in town starts it on the spot. The check is a close look at the hand: tell the truth (+20 suspicion), hide the palm with [Thievery DC 17] (+15 if caught), or call it a burn with [Deception DC 17] (+5 or +15).
+  - **Lady Thorne** names the deadline (the last Saints' Day) and sends the player to the camp to hire an escort.
+  - **Captain Hale's lead** is what his scouts saw on the Ravensmoor road: riders and a cart of kegs.
+  - **The debts lead** comes from **Master Ludo Brack** (Assay House) or **Hettie Larch** (laundress; 5 pennies or [Diplomacy DC 13]). Both are newly placed. **Penn** admits "an offer I was obliged to pass on" only to [Diplomacy DC 17], [Intimidation DC 15] or the Mark (`flag.m2-penn-admitted`, new). Paying him five crowns is kept as another way through.
+  - **The mine gate** stays shut until two leads are done: a Compact digger turns the party back, then Brunna's crews clear it.
+- **M4:** Refusing Vance is final. He goes down alone (`flag.vance-refused`, new), leaves town, and tells the Collegium. Vance's commission (R4) can be read. Taking Vane's coin costs Wren 10 approval even if she waits at camp (new `<<news>>` command).
+- **Fix-first items:**
+  - The sealed order now has green wax and three thorns, and reads as R1 (`readable.thorne-order`; double-click it in the inventory).
+  - "Vaelthas" appears nowhere the player can read, and a new script test checks this.
+  - The Breach dressing is **left for T-6**, where the Breach is built.
+- **Reputation:** Fennimore (Penn), the Collegium (Vance joining +5, refusing −5) and the Greenwardens (from S5, in T-8) now appear on the Standing tab once met. **Factor Lucan Teague** (`individual.lucan-teague`, House Fennimore) is added for M7.
+- **The Ashen Order:** display names and text changed everywhere (the faction, Rook, the Ashen Zealot creature, Hilde, Vance, the Greenwardens, the hedge mages). IDs are unchanged.
+- **The Mark:** starts at 10 at the marking (new `marking` amount) and stays Faint, which only Rook's close look finds. A `question` amount (+1) is ready for Unwritten Sight.
+- **Clerics and the Mark:**
+  - Saints gain `forbidsMarkBargains`, set for Hilde (pacts) and Corvin (bargaining with a spirit for power).
+  - Such a cleric sees an [Anathema] version of each Mark offer, and accepting sets `flag.anathema-broken`.
+  - Fact-checked on AoN (Remaster Cleric, Classes.aspx?ID=33; Atone, Rituals.aspx?ID=2): enough anathema costs divine font and cleric spellcasting until an Atone ritual. The loss of those abilities and Father Tobin's atonement are built in **T-6**, with the other rites.
+- **Readables system:**
+  - `ReadableData` (`Data/Readables/`), a parchment reading panel, `<<read>>`, and an item `readable` field.
+  - Six readables added: R1, R2 (on the chapel door), R3 (by the Diggings sign), R4, R5 (by the Lucky Strike) and R17 (in the chapel).
+- **Opening:** one line per background explains why Lady Thorne trusted the player. The death count is now nine everywhere, matching R2.
+- **Barks:** now drawn from the approved rumors and street chatter (rumors 8–9 wait for M6).
+- **Yarn functions:** `pc_background()`, `pc_class()`, `pc_saint()`, `pc_tradition()` and `mark_forbidden()`. Rook has a line for each magic tradition.
+- **Tests:**
+  - New: readables, the Mark start, anathema for Hilde, Corvin and Aldric, readable IDs in scripts, and the name rule.
+  - Scene tests: Rook's hearing in the chapel, the debts lead from Brack, and Vance's final refusal.
+  - Suites: EditMode 1206 passed (1 skipped); PlayMode 62 passed (27 skipped).
+- **Screenshots:** T-4-2 is now Rook's hearing in the chapel.
+
+**Questions for the owner:**
+1. R3 says "the Archbishop of Stonehaven", but the lore pack's name list says the archbishop is of Kingsbridge (Ambrose Crane). I kept R3's text exactly. Which see is it?
+2. Hettie Larch charges 5 pennies for the debts gossip (or [Diplomacy DC 13]); Ludo Brack tells it for free once asked. Are these fine?
+3. Rook's hearing is optional (an optional journal objective). If the player meets him in town first, he holds it there. Should it be required before the mine gate opens?
+4. Anathema: Hilde and Corvin forbid Mark bargains. Should Mara, Wendel, Isolde, Aldric or Gerard also count? I said no.
 
 ## [ ] T-5 The mine (M3, M5)
 Spec section "T-5". **Result:**

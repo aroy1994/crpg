@@ -1,0 +1,10 @@
+{
+  "id": "flag.vance-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vance went down alone",
+  "description": "M4: refused, Vance goes into the mine on Lady Thorne's leave, is met again in M6, and reports the mark to the Collegium (not to Rook). Read by M6, C3 and M7.",
+  "setBy": "M4_VanceRefused.",
+  "type": "bool",
+  "default": false
+}

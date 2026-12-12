@@ -10,12 +10,12 @@ Father Tobin: They brought you up with the others. Fewer than went down.
 -> What happened at the mine? #line:chapel_wake_mine
     Father Tobin: A blast in the deep gallery. They're calling it gas. The ones who work there aren't.
 -> How many are dead? #line:chapel_wake_dead
-    Father Tobin: Eleven so far. More still missing. The diggers haven't stopped.
+    Father Tobin: Seven we've brought up. Two are still under the hill. The diggers haven't stopped.
 -> Where are my things? #line:chapel_wake_things
     Father Tobin: Under the cot. Nobody's touched them. Not even the letter.
 Father Tobin: Foreman Coombs didn't come up. They found him at the gate.
 <<if has_item("item.sealed-order")>>
-    Lady Thorne's order is still in your coat, the red seal unbroken. It never reached him.
+    Lady Thorne's order is still in your coat. The green wax cracked when you fell. It never reached him.
 <<endif>>
 <<if flag("flag.m1-miner-saved")>>
     Father Tobin: Dace Hollin asks after you every hour. He says you got him up the ladder. His wife wants to feed you.

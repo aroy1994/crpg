@@ -5,7 +5,30 @@
 title: Opening_Start
 ---
 The track to the Deepdelve climbs out of the valley in the last of the light.
-Inside your coat is Lady Thorne's order under her red seal, for Foreman Jory Coombs: stop all digging in the new deep gallery.
+Inside your coat is Lady Thorne's order under green wax and three thorns, for Foreman Jory Coombs: stop all digging in the new deep gallery.
+<<if pc_background() == "background.miner">>
+    She sent you because you know Coombs. You dug beside him once. He might listen to someone who has.
+<<elseif pc_background() == "background.succession-war-veteran">>
+    She sent you because you rode for her in the war, and you never once lost a dispatch.
+<<elseif pc_background() == "background.acolyte">>
+    She sent you because you carry Father Tobin's letters up and down the vale, and everyone opens the door to you.
+<<elseif pc_background() == "background.guard">>
+    She sent you because you stood her gate for two winters and never took a bribe. She remembers that kind of thing.
+<<elseif pc_background() == "background.minor-noble">>
+    She sent you because your family's name still opens doors, and she needed this one opened tonight.
+<<elseif pc_background() == "background.merchant">>
+    She sent you because you were riding up anyway with a cart of lamp oil, and you owe her a favor.
+<<elseif pc_background() == "background.scholar">>
+    She sent you because you'd asked to see the carvings. Better a careful eye than a pickaxe, she said.
+<<elseif pc_background() == "background.hunter">>
+    She sent you because you know the hill paths in the dark better than her own riders do.
+<<elseif pc_background() == "background.farmhand">>
+    She sent you because you were the only one in the stable yard awake, and you didn't ask questions.
+<<elseif pc_background() == "background.street-urchin">>
+    She sent you because you run messages faster than anyone in Silverdell, and nobody stops a ragged runner.
+<<else>>
+    She sent you because there was no one else she trusted to get there tonight.
+<<endif>>
 <<give_item item.sealed-order>>
 <<quest_start quest.unwritten-door>>
 The miners found carvings down there, the messenger said. Old ones. Lady Thorne didn't say why that frightened her.
@@ -56,6 +79,7 @@ A crack runs down the middle of them, slow as a drawn breath.
 <<burst cold-rush>>
 Something cold comes out of the crack and goes straight through you.
 <<set_flag flag.m1-marked true>>
+<<mark marking>>
 <<quest_stage quest.unwritten-door escape>>
 There you are. #mark
 I have waited such a long time for someone to come down. #mark

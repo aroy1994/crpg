@@ -1,0 +1,10 @@
+{
+  "id": "flag.m2-penn-admitted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penn admitted the offer",
+  "description": "M2: a check (or the Mark) forced Osric Penn to admit he passed on an offer for Lady Thorne's notes. Read by S2 and M7 (proof against Penn).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M2_PennTalks."
+}

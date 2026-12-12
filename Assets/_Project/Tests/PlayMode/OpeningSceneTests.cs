@@ -174,7 +174,14 @@ namespace Crpg.Tests.PlayMode
             var start = Time.realtimeSinceStartup;
             while (DialogueController.IsAnyOpen && Time.realtimeSinceStartup - start < 90f)
             {
-                if (panel.IsWaitingOnLine)
+                var reading = Object.FindAnyObjectByType<PartyScreens>().Reading;
+                if (reading.IsOpen)
+                {
+                    // T-4: a letter or notice opened by the conversation: read, then put it down.
+                    Debug.Log($"[{what}] reads: {reading.Text.Split('\n')[0]}");
+                    reading.Close();
+                }
+                else if (panel.IsWaitingOnLine)
                 {
                     if (!captured && capture != null && whenText != null && panel.Text.Contains(whenText))
                     {

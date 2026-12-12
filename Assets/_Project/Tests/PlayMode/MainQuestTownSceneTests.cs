@@ -7,6 +7,7 @@ using Crpg.Unity.Exploration;
 using Crpg.Unity.Movement;
 using Crpg.Unity.Session;
 using Crpg.Unity.Story;
+using Crpg.Unity.World;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -80,22 +81,24 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(party.Flags.GetBool("flag.m2-thorne-met"));
             Assert.IsTrue(party.Flags.GetBool("flag.rook-arrived"), "the inquisitor has arrived");
             Assert.AreEqual("leads", party.Quests.StageOf(Quest));
-            Assert.AreEqual(copper + 1500, party.Purse.Copper, "fifteen gold for an escort");
+            Assert.AreEqual(copper + 1500, party.Purse.Copper, "fifteen crowns for an escort");
 
-            // Rook's questions: the truth raises suspicion.
-            yield return Play("M2_RookQuestions", "Something cold", "I've told you");
+            // Rook's hearing, in the chapel: walking in starts it. The truth raises suspicion.
+            yield return Go(SceneNames.Chapel, "chapel.door");
+            yield return Talk("Rook's hearing", Prefer("Hold them out", "It said it had been waiting"));
             Assert.IsTrue(party.Flags.GetBool("flag.m2-rook-truth"));
             Assert.AreEqual(20, party.Standing.Get(StandingIds.Suspicion));
+            yield return Go(SceneNames.Silverdell, "silverdell.chapel");
 
             // Lead one: Captain Hale, paid. Wren joins.
-            yield return Play("Silverdell_CaptainHale", "Fifteen gold. Here.");
+            yield return Play("Silverdell_CaptainHale", "Fifteen crowns. Here.");
             Assert.IsTrue(party.Flags.GetBool("flag.m2-lead-hale"));
             Assert.IsTrue(party.Members.Any(m => m.Build.CompanionId == "companion.wren-ashby"), "Wren joins");
             Assert.AreEqual(1, party.Flags.GetInt("flag.m2-leads"));
             Assert.AreEqual("leads", party.Quests.StageOf(Quest), "one lead isn't enough");
 
-            // Lead two: Osric Penn, paid. Two leads move the quest on.
-            yield return Play("Silverdell_OsricPenn", "Who gains", "Five gold says", "Who?");
+            // Lead two: the debts, from Master Brack at the Assay House. Two leads move the quest on.
+            yield return Play("Silverdell_LudoBrack", "Has anyone been asking");
             Assert.IsTrue(party.Flags.GetBool("flag.m2-lead-penn"));
             Assert.IsTrue(party.Flags.GetBool("flag.m2-leads-done"));
             Assert.AreEqual("enter-mine", party.Quests.StageOf(Quest));
@@ -123,13 +126,15 @@ namespace Crpg.Tests.PlayMode
             yield return Play("Silverdell_LadyThorne", "What does it pay?");
             Assert.AreEqual("leads", party.Quests.StageOf(Quest));
 
-            yield return Play("M2_RookQuestions", "knocked senseless", "Nothing I remember");
+            // Met in town before the hearing, Rook holds it on the spot. Hiding the hand is a Thievery check.
+            yield return Play("Silverdell_Rook", "keep the marked palm");
             Assert.IsTrue(party.Flags.GetBool("flag.m2-rook-evaded"));
-            Assert.AreEqual(5, party.Standing.Get(StandingIds.Suspicion));
+            Assert.IsTrue(party.Flags.GetBool("flag.m2-rook-questioned"));
+            CollectionAssert.Contains(new[] { 0, 15 }, party.Standing.Get(StandingIds.Suspicion), "hidden, or caught hiding it");
 
-            // Penn sent away: no lead.
+            // Penn sent away: no lead, and he can be asked again.
             yield return Play("Silverdell_OsricPenn", "Who gains", "Keep your secrets");
-            Assert.IsTrue(party.Flags.GetBool("flag.m2-penn-refused"));
+            Assert.IsFalse(party.Flags.GetBool("flag.m2-penn-refused"));
             Assert.IsFalse(party.Flags.GetBool("flag.m2-lead-penn"));
             Assert.AreEqual(0, party.Flags.GetInt("flag.m2-leads"));
 
@@ -148,7 +153,7 @@ namespace Crpg.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator M4_TheOtherBranches_TheBribe_VanceAskedTwice_AndTheDreamRefused()
+        public IEnumerator M4_TheOtherBranches_TheBribe_VanceRefused_AndTheDreamRefused()
         {
             var party = AfterTheOpening();
             foreach (var flag in new[] { "flag.m2-thorne-met", "flag.m2-leads-done", "flag.m2-entered-mine", "flag.m3-done" })
@@ -160,16 +165,21 @@ namespace Crpg.Tests.PlayMode
             yield return Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             yield return Talk("the news in town", Prefer());
             var copper = party.Purse.Copper;
+            // Wren waits at the camp (recruited in M2): she hears about the silver anyway.
+            party.AddToCamp(ContentSource.Registry.Get<Crpg.Data.BuildData>("build.wren-ashby").Clone());
+            var wren = party.Standing.Get("companion.wren-ashby");
             yield return Talk("Sir Garrick's visit", Prefer("Take the purse"));
             Assert.IsTrue(party.Flags.GetBool("flag.m4-vane-bribe-taken"));
-            Assert.AreEqual(copper + 5000, party.Purse.Copper, "fifty gold of Blackwood silver");
+            Assert.AreEqual(copper + 5000, party.Purse.Copper, "fifty crowns of Raven silver");
+            Assert.AreEqual(wren - 10, party.Standing.Get("companion.wren-ashby"), "Wren hears of it");
             Assert.Greater(party.Standing.Get("faction.house-blackwood"), 0);
 
             yield return Play("Silverdell_Vance", "sounds like a threat");
             Assert.IsTrue(party.Flags.GetBool("flag.m4-vance-refused"));
+            Assert.IsTrue(party.Flags.GetBool("flag.vance-refused"), "refusing is final: he goes down alone");
             Assert.IsFalse(party.Members.Any(m => m.Build.CompanionId == "companion.aurelian-vance"));
-            yield return Play("Silverdell_Vance", "Come with us, then");
-            Assert.IsTrue(party.Members.Any(m => m.Build.CompanionId == "companion.aurelian-vance"), "asked again, he joins");
+            yield return null;
+            Assert.IsFalse(Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).Any(i => i.DisplayName == "Magister Aurelian Vance"), "gone from town");
 
             StoryDirector.Instance.Queue("Dream_FirstBargain", dream: true);
             yield return Talk("the first dream", Prefer("I want nothing from you"));

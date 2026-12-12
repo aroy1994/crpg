@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "St. Hilde the Burning",
-  "description": "A crusader who went to the pyre rather than recant. The Order of the Pyre, the Church's witch-hunters, fight in her name.",
+  "description": "A crusader who went to the pyre rather than recant. The Ashen Order, the Church's witch-hunters, fight in her name.",
   "traits": [],
   "patronOf": [
     "crusaders",
@@ -41,5 +41,6 @@
     "make a pact with an evil power",
     "show mercy to a confessed servant of the forbidden"
   ],
-  "draft": true
+  "draft": true,
+  "forbidsMarkBargains": true
 }
