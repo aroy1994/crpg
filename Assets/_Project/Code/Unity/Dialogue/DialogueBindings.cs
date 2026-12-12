@@ -44,6 +44,24 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "suspicion", (Action<int>)(amount => api().ChangeSuspicion(amount)));
             Command(runner, "hide_mark", (Action<bool>)(hidden => api().HideMark(hidden)));
 
+            // T-3: story items and staging for scripted scenes.
+            Command(runner, "give_item", (Action<string>)(id => api().GiveItem(id)));
+            Command(runner, "take_item", (Action<string>)(id => api().TakeItem(id)));
+            Command(runner, "tend_wounds", (Action)(() => api().TendWounds()));
+            Command(runner, "hint", (Action<string>)Story.Stage.SetHint);
+            Command(runner, "camera_to", (Func<string, float, float, System.Collections.IEnumerator>)Story.Stage.CameraTo);
+            Command(runner, "camera_to_party", (Func<float, System.Collections.IEnumerator>)Story.Stage.CameraToParty);
+            Command(runner, "shake", (Action<float, float>)Story.Stage.Shake);
+            Command(runner, "flash", (Action<string, float>)Story.Stage.Flash);
+            Command(runner, "fade_out", (Func<float, System.Collections.IEnumerator>)(seconds => Story.Stage.Fade(1f, seconds)));
+            Command(runner, "fade_in", (Func<float, System.Collections.IEnumerator>)(seconds => Story.Stage.Fade(0f, seconds)));
+            Command(runner, "show", (Action<string>)(id => Story.Stage.Show(id, true)));
+            Command(runner, "hide", (Action<string>)(id => Story.Stage.Show(id, false)));
+            Command(runner, "burst", (Action<string>)Story.Stage.Burst);
+            Command(runner, "move_party", (Action<string>)Story.Stage.MoveParty);
+            Command(runner, "travel", (Action<string, string>)Story.Stage.Travel);
+            Function(runner, "has_item", (Func<string, bool>)(id => api().HasItem(id)));
+
             Function(runner, "standing", (Func<string, float>)(id => api().Standing(id)));
             Function(runner, "quest_state", (Func<string, string>)(id => api().QuestState(id)));
             Function(runner, "quest_stage", (Func<string, string>)(id => api().QuestStageOf(id)));

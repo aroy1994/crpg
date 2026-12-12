@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-woke",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Woke in the chapel",
+  "description": "M1: the player woke in the Chapel of St. Wendel and spoke with Father Tobin.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The chapel's waking trigger (Chapel_Waking)."
+}

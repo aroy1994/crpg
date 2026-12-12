@@ -215,6 +215,220 @@
           "documentation": ""
         }
       ]
+    },
+    {
+      "yarnName": "give_item",
+      "definitionName": "give_item",
+      "language": "csharp",
+      "documentation": "T-3: give the party one of an item (the main character's pack first).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "item.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "take_item",
+      "definitionName": "take_item",
+      "language": "csharp",
+      "documentation": "T-3: take one of an item from whoever carries it.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "item.*"
+        }
+      ]
+    },
+    {
+      "yarnName": "hint",
+      "definitionName": "hint",
+      "language": "csharp",
+      "documentation": "T-3: show a hint line on the HUD (empty text clears it).",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "documentation": "The hint, in quotes."
+        }
+      ]
+    },
+    {
+      "yarnName": "camera_to",
+      "definitionName": "camera_to",
+      "language": "csharp",
+      "documentation": "T-3: move the camera to a stage marker over some seconds (waits).",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": "A StageMarker id in this scene."
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "documentation": "Zoom distance; 0 keeps the current one."
+        }
+      ]
+    },
+    {
+      "yarnName": "camera_to_party",
+      "definitionName": "camera_to_party",
+      "language": "csharp",
+      "documentation": "T-3: move the camera back to the party leader (waits).",
+      "parameters": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "shake",
+      "definitionName": "shake",
+      "language": "csharp",
+      "documentation": "T-3: shake the camera, strongest at first.",
+      "parameters": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "documentation": "About 0.3 (a tremor) to 1.5 (a blast)."
+        }
+      ]
+    },
+    {
+      "yarnName": "flash",
+      "definitionName": "flash",
+      "language": "csharp",
+      "documentation": "T-3: a full-screen flash that fades.",
+      "parameters": [
+        {
+          "name": "color",
+          "type": "string",
+          "documentation": "white, violet or orange"
+        },
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "fade_out",
+      "definitionName": "fade_out",
+      "language": "csharp",
+      "documentation": "T-3: fade to black (waits).",
+      "parameters": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "fade_in",
+      "definitionName": "fade_in",
+      "language": "csharp",
+      "documentation": "T-3: fade back from black (waits).",
+      "parameters": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "show",
+      "definitionName": "show",
+      "language": "csharp",
+      "documentation": "T-3: show a staged object (a StageMarker id).",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "hide",
+      "definitionName": "hide",
+      "language": "csharp",
+      "documentation": "T-3: hide a staged object (a StageMarker id).",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "burst",
+      "definitionName": "burst",
+      "language": "csharp",
+      "documentation": "T-3: play the particle effects on a staged object.",
+      "parameters": [
+        {
+          "name": "marker",
+          "type": "string",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "move_party",
+      "definitionName": "move_party",
+      "language": "csharp",
+      "documentation": "T-3: move the party to a spawn point in this scene.",
+      "parameters": [
+        {
+          "name": "spawn",
+          "type": "string",
+          "documentation": "A SpawnPoint id."
+        }
+      ]
+    },
+    {
+      "yarnName": "travel",
+      "definitionName": "travel",
+      "language": "csharp",
+      "documentation": "T-3: go to another scene once the conversation ends.",
+      "parameters": [
+        {
+          "name": "scene",
+          "type": "string",
+          "documentation": "A scene name."
+        },
+        {
+          "name": "spawn",
+          "type": "string",
+          "documentation": "A spawn point id there."
+        }
+      ]
+    },
+    {
+      "yarnName": "tend_wounds",
+      "definitionName": "tend_wounds",
+      "language": "csharp",
+      "documentation": "T-3: days of care: a full rest, then everyone alive back to full HP.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -423,6 +637,22 @@
       "language": "csharp",
       "documentation": "True when the Mark shows (Spreading or worse, and nothing hides it).",
       "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "has_item",
+      "definitionName": "has_item",
+      "language": "csharp",
+      "documentation": "T-3: does anyone in the party carry this item?",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "item.*"
+        }
+      ],
       "return": {
         "type": "bool"
       }

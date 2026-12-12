@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-vermin-warned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heard the vermin",
+  "description": "M1: the escape's warning before the vermin (the combat tutorial).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_Collapse (the warning follows the collapse)."
+}

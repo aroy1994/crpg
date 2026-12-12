@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-miner-saved",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saved Dace Hollin",
+  "description": "M1: the player brought the injured miner out alive (treated him or carried him). Brunna and the Compact remember.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_InjuredMiner."
+}

@@ -517,7 +517,7 @@ namespace Crpg.Tests.PlayMode
 
             // The ally test fight: the Grey Company veteran fights beside the party; Hard makes the bandits elite (long names).
             Crpg.Unity.Session.GameSession.Clear();
-            Crpg.Unity.Session.GameSession.NewGame(registry.Get<Crpg.Data.BuildData>("build.hero").Clone()).Difficulty = Crpg.Game.Combat.Difficulty.Hard;
+            Crpg.Unity.Session.GameSession.NewGame(registry.Get<Crpg.Data.BuildData>("build.hero").Clone(), withTestCompanions: true).Difficulty = Crpg.Game.Combat.Difficulty.Hard;
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/_Project/Scenes/Test_Allies.unity", new LoadSceneParameters(LoadSceneMode.Single));
             yield return new WaitForSeconds(0.5f);
             var combat = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
@@ -962,7 +962,7 @@ namespace Crpg.Tests.PlayMode
         {
 #if UNITY_EDITOR
             UseFixedGameViewSize(1920, 1080);
-            Crpg.Unity.Session.GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>(buildId).Clone());
+            Crpg.Unity.Session.GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>(buildId).Clone(), withTestCompanions: true);
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
             HeroPointQuiet.ForSceneParty();
 #else

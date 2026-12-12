@@ -1,0 +1,58 @@
+{
+  "id": "quest.unwritten-door",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Unwritten Door",
+  "description": "The main quest of the first release (M1-M7): the blast at the Deepdelve mine, who caused it, and what it let out.",
+  "giver": "Lady Elinor Thorne",
+  "category": "main",
+  "stages": [
+    {
+      "id": "sealed-order",
+      "journal": "Lady Thorne sent me up to the Deepdelve mine with a sealed order for Foreman Jory Coombs: stop digging in the new deep gallery, where the miners found strange carvings.",
+      "objectives": [
+        {
+          "id": "reach-coombs",
+          "text": "Bring the order to Foreman Coombs at the mine gate",
+          "completeOnFlag": "flag.m1-arrived"
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "journal": "The mine blew up as I arrived. I was thrown down into the deep gallery, and the carvings split open. Something cold went through me. Now I have to find a way back up.",
+      "objectives": [
+        {
+          "id": "reach-surface",
+          "text": "Climb out of the mine",
+          "completeOnFlag": "flag.m1-escaped"
+        },
+        {
+          "id": "save-miner",
+          "text": "Help the injured miner",
+          "completeOnFlag": "flag.m1-miner-saved",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "summoned",
+      "journal": "I woke in the Chapel of St. Wendel. Foreman Coombs is dead, and Lady Thorne's order is still sealed in my pocket. She has sent for me.",
+      "objectives": [
+        {
+          "id": "see-thorne",
+          "text": "Go to Lady Thorne at Thorne Manor"
+        }
+      ]
+    }
+  ],
+  "completedText": "",
+  "failedText": "",
+  "rewards": {
+    "experience": 0,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-start",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The opening began",
+  "description": "M1: the opening's first lines played (the player was given the sealed order and the main quest began).",
+  "type": "bool",
+  "default": false,
+  "setBy": "The opening's start trigger (Opening_Start)."
+}

@@ -96,6 +96,7 @@ namespace Crpg.Editor
             Decor(env, "candle_cluster", "Chapel Candles", new Vector3(-20.6f, 0f, 19.6f));
             Label(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
             Person(people, "Father Tobin", new Vector3(-22f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
+            Spawn(spawns, SilverdellChapelSpawn, new Vector3(-24.5f, 0f, 17.5f), 180f);
 
             Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
             Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
@@ -347,6 +348,7 @@ namespace Crpg.Editor
             ["Lady Elinor Thorne"] = (true, WomanTravelling, 1f),
             ["Brunna Ironvein"] = (true, WomanTravelling, 0.75f),
             ["Father Tobin"] = (false, CleanShaven, 1f),
+            ["Foreman Jory Coombs"] = (false, PlainClothes, 1f),
             ["Master Osric Penn"] = (false, CleanShaven, 1f),
             ["Sir Garrick Vane"] = (false, Armored, 1f),
             ["Inquisitor Rook"] = (false, Armored, 1f),

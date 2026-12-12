@@ -1,0 +1,291 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Unity.Dialogue;
+using Crpg.Unity.Movement;
+using Crpg.Unity.Session;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Crpg.Unity.Story
+{
+    /// <summary>
+    /// T-3: staging for scripted scenes, driven from Yarn (see Assets/_Project/Dialogue/README.md, "Staging"): camera
+    /// moves, a camera shake, a full-screen flash or fade, showing and hiding staged objects, particle bursts, moving
+    /// the party, travelling to another scene once the conversation ends, and the hint line. One per scene, made on
+    /// first use. Scene-specific objects are found through <see cref="StageMarker"/>s.
+    /// </summary>
+    public sealed class Stage : MonoBehaviour
+    {
+        private static Stage _instance;
+
+        private readonly Dictionary<string, StageMarker> _markers = new Dictionary<string, StageMarker>();
+        private float _fade;
+        private Color _flashColor;
+        private float _flash;
+        private float _flashSpeed;
+        private float _shakeUntil;
+        private float _shakeStrength;
+        private Vector3 _shakeOffset;
+        private Camera _shaken;
+        private (string scene, string spawn)? _travel;
+
+        /// <summary>The hint line the HUD shows while it isn't empty (a tutorial step: "Left-click the ground to walk.").</summary>
+        public static string Hint { get; private set; } = string.Empty;
+
+        /// <summary>How dark the fade is now, 0 (clear) to 1 (black). Tests look at it.</summary>
+        public static float FadeAmount => _instance == null ? 0f : _instance._fade;
+
+        /// <summary>Where the last <c>travel</c> is headed (tests look at it), until it happens.</summary>
+        public static string PendingTravel => _instance?._travel?.scene;
+
+        private float? _playerDistance;
+
+        public static Stage Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = new GameObject("Stage").AddComponent<Stage>();
+                }
+
+                return _instance;
+            }
+        }
+
+        private void Awake()
+        {
+            _instance = this;
+            Hint = string.Empty;
+            RenderPipelineManager.beginCameraRendering += BeginCamera;
+            RenderPipelineManager.endCameraRendering += EndCamera;
+        }
+
+        private void OnDestroy()
+        {
+            RenderPipelineManager.beginCameraRendering -= BeginCamera;
+            RenderPipelineManager.endCameraRendering -= EndCamera;
+            if (_instance == this)
+            {
+                _instance = null;
+                Hint = string.Empty;
+            }
+        }
+
+        // ---- Commands (registered in DialogueBindings) ----
+
+        public static void SetHint(string text) => Hint = text ?? string.Empty;
+
+        public static IEnumerator CameraTo(string markerId, float seconds, float distance)
+        {
+            // The player's own zoom, from before the first scripted move: going back to the party restores it.
+            var rig = FindAnyObjectByType<IsometricCameraRig>();
+            if (rig != null && Instance._playerDistance == null)
+            {
+                Instance._playerDistance = rig.Distance;
+            }
+
+            return Move(markerId, seconds, distance);
+        }
+
+        private static IEnumerator Move(string markerId, float seconds, float distance)
+        {
+            var rig = FindAnyObjectByType<IsometricCameraRig>();
+            var marker = Instance.Marker(markerId);
+            if (rig == null || marker == null)
+            {
+                yield break;
+            }
+
+            var from = rig.transform.position;
+            var fromDistance = rig.Distance;
+
+            var to = marker.transform.position;
+            var toDistance = distance > 0f ? distance : fromDistance;
+            for (var t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                var k = Mathf.SmoothStep(0f, 1f, t / seconds);
+                rig.LookAt(Vector3.Lerp(from, to, k));
+                rig.Distance = Mathf.Lerp(fromDistance, toDistance, k);
+                yield return null;
+            }
+
+            rig.LookAt(to);
+            rig.Distance = toDistance;
+        }
+
+        /// <summary>Back to the party: the camera looks at the leader again.</summary>
+        public static IEnumerator CameraToParty(float seconds)
+        {
+            var party = FindAnyObjectByType<PartyController>();
+            if (party?.Leader == null)
+            {
+                yield break;
+            }
+
+            var marker = Instance.TemporaryMarker(party.Leader.transform.position);
+            var restore = Instance._playerDistance ?? -1f;
+            Instance._playerDistance = null;
+            yield return Move(marker.Id, seconds, restore);
+            Destroy(marker.gameObject);
+        }
+
+        public static void Shake(float seconds, float strength)
+        {
+            Instance._shakeUntil = Time.time + seconds;
+            Instance._shakeStrength = strength;
+        }
+
+        public static void Flash(string color, float seconds)
+        {
+            Instance._flashColor = color switch
+            {
+                "violet" => new Color(0.6f, 0.35f, 1f),
+                "orange" => new Color(1f, 0.6f, 0.25f),
+                _ => Color.white,
+            };
+            Instance._flash = 1f;
+            Instance._flashSpeed = 1f / Mathf.Max(0.05f, seconds);
+        }
+
+        public static IEnumerator Fade(float to, float seconds)
+        {
+            var stage = Instance;
+            var from = stage._fade;
+            for (var t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                stage._fade = Mathf.Lerp(from, to, t / seconds);
+                yield return null;
+            }
+
+            stage._fade = to;
+        }
+
+        public static void Show(string markerId, bool shown)
+        {
+            var marker = Instance.Marker(markerId);
+            if (marker != null)
+            {
+                marker.gameObject.SetActive(shown);
+            }
+        }
+
+        /// <summary>Plays every particle system on the marker (shown first, if it was hidden).</summary>
+        public static void Burst(string markerId)
+        {
+            var marker = Instance.Marker(markerId);
+            if (marker == null)
+            {
+                return;
+            }
+
+            marker.gameObject.SetActive(true);
+            foreach (var system in marker.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                system.Clear(true);
+                system.Play(true);
+            }
+        }
+
+        /// <summary>Moves the party to a spawn point in this scene (around it, facing its way) and the camera with them.</summary>
+        public static void MoveParty(string spawnId)
+        {
+            var party = FindAnyObjectByType<PartyController>();
+            if (party != null)
+            {
+                party.PlaceAtSpawn(spawnId);
+            }
+        }
+
+        /// <summary>Travels once the conversation is over (the scene that's running it shouldn't vanish mid-line).</summary>
+        public static void Travel(string scene, string spawnId) => Instance._travel = (scene, spawnId);
+
+        // ---- Running ----
+
+        private void Update()
+        {
+            if (_flash > 0f)
+            {
+                _flash = Mathf.Max(0f, _flash - (_flashSpeed * Time.deltaTime));
+            }
+
+            if (_travel != null && !DialogueController.IsAnyOpen)
+            {
+                var (scene, spawn) = _travel.Value;
+                _travel = null;
+                GameSession.Travel(scene, spawn);
+            }
+        }
+
+        private void BeginCamera(ScriptableRenderContext context, Camera camera)
+        {
+            if (Time.time >= _shakeUntil || camera.cameraType != CameraType.Game)
+            {
+                return;
+            }
+
+            // Strongest at the start, settling out.
+            var left = (_shakeUntil - Time.time) * _shakeStrength;
+            _shakeOffset = new Vector3(Mathf.PerlinNoise(Time.time * 25f, 0f) - 0.5f, Mathf.PerlinNoise(0f, Time.time * 25f) - 0.5f, 0f) * Mathf.Min(left, _shakeStrength) * 0.6f;
+            _shaken = camera;
+            camera.transform.position += camera.transform.rotation * _shakeOffset;
+        }
+
+        private void EndCamera(ScriptableRenderContext context, Camera camera)
+        {
+            if (_shaken == camera)
+            {
+                camera.transform.position -= camera.transform.rotation * _shakeOffset;
+                _shaken = null;
+            }
+        }
+
+        private void OnGUI()
+        {
+            if (_flash > 0f)
+            {
+                GUI.color = new Color(_flashColor.r, _flashColor.g, _flashColor.b, _flash * 0.85f);
+                GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+            }
+
+            if (_fade > 0f)
+            {
+                GUI.color = new Color(0f, 0f, 0f, _fade);
+                GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+            }
+
+            GUI.color = Color.white;
+        }
+
+        private StageMarker Marker(string id)
+        {
+            if (!_markers.TryGetValue(id, out var marker) || marker == null)
+            {
+                _markers.Clear();
+                foreach (var each in FindObjectsByType<StageMarker>(FindObjectsInactive.Include).Where(m => m.gameObject.scene.IsValid()))
+                {
+                    _markers[each.Id] = each;
+                }
+
+                _markers.TryGetValue(id, out marker);
+            }
+
+            if (marker == null)
+            {
+                Debug.LogWarning($"No stage marker \"{id}\" in this scene.");
+            }
+
+            return marker;
+        }
+
+        private StageMarker TemporaryMarker(Vector3 at)
+        {
+            var marker = new GameObject("Stage Temp").AddComponent<StageMarker>();
+            marker.Id = "__temp";
+            marker.transform.position = at;
+            _markers[marker.Id] = marker;
+            return marker;
+        }
+    }
+}

@@ -1,0 +1,333 @@
+using System.Collections.Generic;
+using Crpg.Unity.Art;
+using Crpg.Unity.Session;
+using Crpg.Unity.Story;
+using Crpg.Unity.World;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Crpg.Editor
+{
+    /// <summary>
+    /// T-3: the opening (M1) and the chapel.
+    /// Opening_Deepdelve: the track up to the mine and Foreman Coombs's camp at the gate (outdoors, west), and, well
+    /// east of the ridge and never joined to it, the deep gallery and the broken tunnels the player climbs out through: the
+    /// carvings, a collapse, two vermin fights, the injured miner, and a ladder up to daylight.
+    /// Chapel_StWendel: the chapel's nave full of cots, where the player wakes; its door opens onto Old Dell.
+    /// The scripted beats are Yarn nodes (Dialogue/Opening) started by story triggers; staged props are StageMarkers.
+    /// </summary>
+    public static partial class GreyboxBuilder
+    {
+        public const string OpeningTrackSpawn = "opening.track";
+        public const string OpeningGallerySpawn = "opening.gallery";
+        public const string ChapelCotSpawn = "chapel.cot";
+        public const string ChapelDoorSpawn = "chapel.door";
+        public const string SilverdellChapelSpawn = "silverdell.chapel";
+
+        private static readonly Rect OpeningYard = new Rect(-44f, -14f, 34f, 28f);
+
+        private static void BuildOpening()
+        {
+            var scene = StartScene(SceneNames.Opening);
+            SetLighting(new Color(1f, 0.68f, 0.45f), 0.9f, new Vector3(22f, -60f, 0f),
+                new Color(0.4f, 0.42f, 0.52f), new Color(0.3f, 0.28f, 0.3f), new Color(0.15f, 0.14f, 0.13f), new Color(0.34f, 0.31f, 0.33f), 0.006f);
+            var env = Root("Environment");
+            var dressing = Root("Dressing");
+            var labels = Root("Labels");
+            var people = Root("People");
+            var spawns = Root("Spawn Points");
+            var lights = Root("Lights");
+            var props = Root("Props");
+            var staging = Root("Staging");
+            var story = Root("Story Triggers");
+            var areas = Root("Areas");
+            Grade(lights, ArtLookTestBuilder.TownProfilePath);
+
+            var grass = Mat("Town Grass", new Color(0.3f, 0.35f, 0.24f));
+            var rock = Mat("Hill Rock", new Color(0.36f, 0.35f, 0.34f));
+            var floor = Mat("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
+            var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
+
+            // ---- Outside: the track and Coombs's camp ----
+            HideRenderer(Floor(env, "Yard", OpeningYard, grass));
+            PaintedGround(dressing, "Ground-Opening", OpeningYard, 26f, OpeningGround, MineFaceLift);
+            HideRenderer(Box(env, "Hill", new Vector3(-7f, 5f, 0f), new Vector3(6f, 10f, 40f), rock));
+            Box(env, "Mine Mouth", new Vector3(-10.2f, 2f, 0f), new Vector3(0.6f, 4f, 5f), dark);
+            Kit(env, "mine_support_frame", "Mine Gate", new Vector3(-10.8f, 0f, 0f), 90f, new Vector3(2f, 1.7f, 1.4f));
+            Kit(env, "headframe", "Headframe", new Vector3(-14f, 0f, 9f), 0f);
+            foreach (var (kitName, x, z, scale) in new[] { ("rock_wall_c", -9f, -5f, 1.7f), ("rock_wall_a", -9f, 5.5f, 1.6f), ("rock_wall_b", -8.5f, -11f, 1.6f), ("boulder", -9f, 12.5f, 1.1f) })
+            {
+                Decor(env, kitName, "Hill Rock", new Vector3(x, 0f, z), x * z, scale);
+            }
+
+            Kit(env, "tent_canvas", "Camp Tent", new Vector3(-24f, 0f, 8f), 170f);
+            Kit(env, "tent_large", "Mess Tent", new Vector3(-30f, 0f, 9f), 180f);
+            Kit(env, "wagon", "Ore Wagon", new Vector3(-27f, 0f, -9f), 80f);
+            Kit(env, "powder_kegs_stack", "Powder", new Vector3(-14f, 0f, -6f), 20f);
+            Kit(env, "crate", "Crate", new Vector3(-16f, 0f, -7.5f), 10f);
+            Kit(env, "crate_small", "Crate", new Vector3(-17.2f, 0f, -7.2f), 40f);
+            Kit(env, "barrel", "Water Barrel", new Vector3(-20.5f, 0f, 6.5f));
+            Kit(env, "tools_rack", "Tool Rack", new Vector3(-18f, 0f, 9.5f), 180f);
+            for (var x = -20f; x < -11f; x += 2f)
+            {
+                Decor(env, "rail_straight", "Track", new Vector3(x, 0f, 0f), 90f);
+            }
+
+            var fire = Cylinder(env, "Camp Fire", new Vector3(-22f, 0.15f, 2f), new Vector3(1.2f, 0.15f, 1.2f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
+            UnityEngine.Object.DestroyImmediate(fire.GetComponent<Collider>());
+            Particles(props, "Camp Fire Flames", new Vector3(-22f, 0.2f, 2f), ParticleLook.Fire, 0.8f);
+            Particles(props, "Camp Fire Smoke", new Vector3(-22f, 1.3f, 2f), ParticleLook.Smoke, 0.5f);
+            Lamp(lights, "Camp Fire Glow", new Vector3(-22f, -1f, 2f), new Color(1f, 0.55f, 0.25f), 9f, "bright");
+            Lamp(lights, "Gate Lantern", new Vector3(-12.5f, 0f, -3.6f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
+            Label(labels, "The Deepdelve mine", new Vector3(-12f, 9f, 0f), 1.4f, new Color(0.85f, 0.8f, 0.6f));
+
+            var coombs = Person(people, "Foreman Jory Coombs", new Vector3(-15.5f, 0f, 2.5f), "Opening_CoombsAgain", new Color(0.4f, 0.32f, 0.22f));
+            coombs.AddComponent<StageMarker>().Id = "coombs";
+            StandingFigure(people, "Miner at the Gate", false, PlainClothes, new Color(0.33f, 0.29f, 0.24f), new Vector3(-13f, 0f, 4.5f), 250f);
+            StandingFigure(people, "Miner by the Fire", false, CleanShaven, new Color(0.3f, 0.3f, 0.26f), new Vector3(-23.5f, 0f, 3.2f), 120f);
+
+            var start = Spawn(spawns, OpeningTrackSpawn, new Vector3(-40f, 0f, -2f), 90f);
+            Trigger(story, "Opening_Start", new Vector3(-40f, 1f, -2f), new Vector3(6f, 4f, 8f), "flag.m1-start");
+            Trigger(story, "Opening_Arrival", new Vector3(-19f, 1f, 1f), new Vector3(8f, 4f, 16f), "flag.m1-arrived", "flag.m1-start");
+
+            // The blast: a burst of dust and smoke out of the gate (played by the Yarn script).
+            var blast = new GameObject("Blast");
+            blast.transform.SetParent(staging.transform, false);
+            blast.transform.position = new Vector3(-11.5f, 1.5f, 0f);
+            blast.AddComponent<StageMarker>().Id = "blast";
+            for (var i = 0; i < 3; i++)
+            {
+                var puff = Particles(blast, $"Blast Smoke {i}", new Vector3(-11.5f - i, 1.5f + (i * 0.6f), (i - 1) * 1.5f), ParticleLook.Smoke, 2.5f);
+                OneShot(puff, 40);
+            }
+
+            var flame = Particles(blast, "Blast Flame", new Vector3(-11.5f, 1.5f, 0f), ParticleLook.Fire, 3f);
+            OneShot(flame, 60);
+            var wreck = Decor(staging, "collapse_pile", "Gate Collapse", new Vector3(-11.5f, 0f, 0f), 90f, 1.1f);
+            wreck.AddComponent<StageMarker>().Id = "gate-collapse";
+            wreck.SetActive(false);
+
+            // ---- Inside: the deep gallery and the way out ----
+            var rooms = new List<Rect>
+            {
+                new Rect(60f, -8f, 16f, 16f),   // the deep gallery
+                new Rect(44f, -2f, 16f, 4f),    // the tunnel west
+                new Rect(32f, -7f, 12f, 14f),   // the old working (the first rat)
+                new Rect(24f, -2f, 8f, 4f),      // the low tunnel (a second rat)
+                new Rect(18f, -5f, 6f, 10f),    // the ladder room
+            };
+            for (var i = 0; i < rooms.Count; i++)
+            {
+                Floor(env, $"Tunnel Floor {i + 1}", rooms[i], floor);
+            }
+
+            WallsAround(env, rooms, rock, MineRock);
+            Spawn(spawns, OpeningGallerySpawn, new Vector3(67f, 0f, -3f), 0f);
+            Label(labels, "The deep gallery", new Vector3(68f, 6f, -2f), 1.2f, new Color(0.85f, 0.8f, 1f));
+
+            var carvings = Kit(staging, "elder_wall_panel", "Carvings", new Vector3(68f, 0f, 7.4f), 180f, new Vector3(1.6f, 1f, 1f));
+            carvings.AddComponent<StageMarker>().Id = "carvings";
+            var split = Kit(staging, "elder_sealed_door", "Carvings Split", new Vector3(68f, 0f, 7.6f), 180f, new Vector3(1.5f, 1f, 1f));
+            split.AddComponent<StageMarker>().Id = "carvings-split";
+            var splitGlow = new GameObject("Split Glow").AddComponent<Light>();
+            splitGlow.transform.SetParent(split.transform, false);
+            splitGlow.transform.localPosition = new Vector3(0f, 2f, 1.2f);
+            splitGlow.type = LightType.Point;
+            splitGlow.color = WardViolet;
+            splitGlow.range = 12f;
+            splitGlow.intensity = 2.2f;
+            splitGlow.gameObject.AddComponent<LightFlicker>();
+            split.SetActive(false);
+            var rush = new GameObject("Cold Rush");
+            rush.transform.SetParent(staging.transform, false);
+            rush.transform.position = new Vector3(68f, 2f, 5f);
+            rush.AddComponent<StageMarker>().Id = "cold-rush";
+            OneShot(Particles(rush, "Cold Rush Sparks", new Vector3(68f, 2f, 5f), ParticleLook.Embers, 1.2f), 50);
+            Lamp(lights, "Gallery Lamp (guttering)", new Vector3(63f, 0f, -6f), LampWarm, 8f);
+            Kit(props, "pickaxe", "Dropped Pick", new Vector3(65f, 0f, 2f), 40f);
+            Kit(props, "ore_cart", "Overturned Cart", new Vector3(72.5f, 0f, -5f), 30f);
+            Decor(props, "collapse_beams", "Fallen Timbers", new Vector3(73f, 0f, 3f), 200f);
+            Particles(props, "Dust", new Vector3(66f, 1.5f, 0f), ParticleLook.Dust, 0.8f);
+            Trigger(story, "Opening_Collapse", new Vector3(51f, 1f, 0f), new Vector3(3f, 4f, 4f), "flag.m1-collapse", "flag.m1-marked");
+            var fall = Decor(staging, "collapse_pile", "Tunnel Collapse", new Vector3(57.5f, 0f, 0f), 90f, 0.9f);
+            fall.AddComponent<StageMarker>().Id = "collapse";
+            fall.SetActive(false);
+            var fallDust = new GameObject("Collapse Dust");
+            fallDust.transform.SetParent(staging.transform, false);
+            fallDust.transform.position = new Vector3(56f, 1.5f, 0f);
+            fallDust.AddComponent<StageMarker>().Id = "collapse-dust";
+            OneShot(Particles(fallDust, "Collapse Smoke", new Vector3(56f, 1.5f, 0f), ParticleLook.Smoke, 1.6f), 30);
+
+            Lamp(lights, "Tunnel Lantern", new Vector3(48f, 0f, 1.4f), LampWarm, 8f);
+            for (var x = 47f; x < 60f; x += 5f)
+            {
+                Decor(props, "mine_support_frame", "Tunnel Frame", new Vector3(x, 0f, 0f), 90f, new Vector3(1.15f, 1.05f, 1f));
+            }
+
+            Lamp(lights, "Old Working Lamp", new Vector3(34f, 0f, -5.5f), LampWarm, 9f);
+            Kit(props, "barrel", "Barrel", new Vector3(33f, 0f, 6f));
+            Kit(props, "crate", "Crate", new Vector3(42.8f, 0f, 6f), 20f);
+            Decor(props, "rubble_small", "Loose Rock", new Vector3(40f, 0f, -5.6f));
+            Encounter("encounter.opening-rat", new Vector3(36f, 0f, 3f), false, "creature.giant-rat");
+            Encounter("encounter.opening-rat-tunnel", new Vector3(27f, 0f, 0f), false, "creature.giant-rat");
+
+            // The ladder room: the injured miner, and grey daylight down the shaft.
+            var miner = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            TestMovementSceneBuilder.Place(miner, people, "Dace Hollin", new Vector3(20.5f, 0.35f, 3f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
+            miner.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            TestMovementSceneBuilder.Interactable(miner, InteractableKind.Talk, "Dace Hollin", new string[0], "Opening_InjuredMiner");
+            Label(people, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
+            Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
+            Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);
+            Lamp(lights, "Daylight", new Vector3(19f, 2f, -3.5f), new Color(0.75f, 0.8f, 0.9f), 8f, "dim");
+            Trigger(story, "Opening_InjuredMiner", new Vector3(23f, 1f, 0f), new Vector3(2f, 4f, 10f), "flag.m1-miner-found", "flag.m1-collapse");
+            Trigger(story, "Opening_Daylight", new Vector3(19f, 1f, -3.5f), new Vector3(2.4f, 4f, 2.4f), "flag.m1-escaped", "flag.m1-miner-found");
+            Label(labels, "Daylight above", new Vector3(19f, 4.5f, -3.5f), 0.9f, new Color(0.9f, 0.9f, 0.85f));
+
+            Area(areas, "area.deepdelve-deep-gallery", new Vector3(47f, 1f, 0f), new Vector3(64f, 10f, 24f));
+            Area(areas, "area.deepdelve-approach", Vector3.zero, Vector3.zero);
+            FinishScene(scene, SceneNames.Opening, env, new Rect(-46f, -16f, 126f, 32f), start);
+        }
+
+        private static void BuildChapel()
+        {
+            var scene = StartScene(SceneNames.Chapel);
+            SetLighting(new Color(0.9f, 0.75f, 0.6f), 0.25f, new Vector3(40f, -30f, 0f),
+                new Color(0.25f, 0.24f, 0.27f), new Color(0.2f, 0.18f, 0.17f), new Color(0.1f, 0.09f, 0.08f));
+            var env = Root("Environment");
+            var labels = Root("Labels");
+            var people = Root("People");
+            var spawns = Root("Spawn Points");
+            var lights = Root("Lights");
+            var props = Root("Props");
+            var story = Root("Story Triggers");
+            Grade(lights, ArtLookTestBuilder.TownProfilePath);
+
+            var stone = Mat("Town Stone", new Color(0.5f, 0.48f, 0.45f));
+            var flags = Mat("Chapel Flagstones", new Color(0.42f, 0.4f, 0.37f));
+            var timber = Mat("Timber", new Color(0.4f, 0.29f, 0.2f));
+            var glass = Mat("Chapel Window", new Color(0.9f, 0.75f, 0.45f), 0.1f, new Color(0.7f, 0.5f, 0.25f));
+
+            var nave = new Rect(-4f, -9f, 8f, 18f);
+            Floor(env, "Nave Floor", nave, flags);
+            Box(env, "West Wall", new Vector3(-4.3f, 2.5f, 0f), new Vector3(0.6f, 5f, 19.2f), stone);
+            Box(env, "East Wall", new Vector3(4.3f, 2.5f, 0f), new Vector3(0.6f, 5f, 19.2f), stone);
+            Box(env, "North Wall", new Vector3(0f, 2.5f, 9.3f), new Vector3(9.2f, 5f, 0.6f), stone);
+            Box(env, "South Wall West", new Vector3(-2.6f, 2.5f, -9.3f), new Vector3(3.4f, 5f, 0.6f), stone);
+            Box(env, "South Wall East", new Vector3(2.6f, 2.5f, -9.3f), new Vector3(3.4f, 5f, 0.6f), stone);
+            foreach (var z in new[] { -5f, 0f, 5f })
+            {
+                Box(env, "Window", new Vector3(-4f, 2.6f, z), new Vector3(0.1f, 1.6f, 0.7f), glass);
+                Box(env, "Window", new Vector3(4f, 2.6f, z), new Vector3(0.1f, 1.6f, 0.7f), glass);
+            }
+
+            // The altar end: a table with candles and the saint's pick on the wall.
+            Kit(props, "table", "Altar", new Vector3(0f, 0f, 7.6f), 0f, new Vector3(1.3f, 1.2f, 1f));
+            Decor(props, "candle_cluster", "Altar Candles", new Vector3(-0.5f, 1f, 7.6f));
+            Decor(props, "candle_cluster", "Altar Candles", new Vector3(0.6f, 1f, 7.5f), 60f);
+            Decor(props, "pickaxe", "St. Wendel's Pick", new Vector3(0f, 2.6f, 8.9f), 0f, 1.6f);
+            Lamp(lights, "Altar Candles Glow", new Vector3(0f, -0.6f, 7f), new Color(1f, 0.75f, 0.45f), 9f);
+
+            // The wounded fill the nave: cots in two rows, candles between them.
+            var cots = new List<Vector3>();
+            for (var i = 0; i < 4; i++)
+            {
+                cots.Add(new Vector3(-2.7f, 0f, -6f + (i * 3.4f)));
+                cots.Add(new Vector3(2.7f, 0f, -6f + (i * 3.4f)));
+            }
+
+            for (var i = 0; i < cots.Count; i++)
+            {
+                Kit(props, "chapel_cot", "Cot", cots[i], 90f);
+            }
+
+            foreach (var at in new[] { new Vector3(-3.5f, 0f, -4.3f), new Vector3(3.5f, 0f, 2.5f), new Vector3(-3.5f, 0f, 4f) })
+            {
+                Decor(props, "candle_cluster", "Candles", at);
+            }
+
+            Lamp(lights, "Nave Candles", new Vector3(0f, -0.6f, -2f), new Color(1f, 0.72f, 0.42f), 12f);
+            Kit(props, "bench", "Bench", new Vector3(0f, 0f, 4.6f), 0f);
+            Kit(props, "firewood_stack", "Firewood", new Vector3(3.2f, 0f, -8.2f), 0f, 0.7f);
+
+            Person(people, "Father Tobin", new Vector3(-1.2f, 0f, -3.2f), "Chapel_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
+            StandingFigure(people, "A Miner's Wife", true, WomanTravelling, new Color(0.42f, 0.32f, 0.3f), new Vector3(1.6f, 0f, 2.6f), 260f);
+
+            var start = Spawn(spawns, ChapelCotSpawn, new Vector3(-1.4f, 0f, -6f), 90f);
+            Spawn(spawns, ChapelDoorSpawn, new Vector3(0f, 0f, -7.6f), 0f);
+            Trigger(story, "Chapel_Waking", new Vector3(0f, 1f, -5f), new Vector3(8f, 4f, 8f), "flag.m1-woke");
+            Exit(env, "Door to Old Dell", new Vector3(0f, 1.2f, -9.3f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Silverdell, SilverdellChapelSpawn, timber);
+            Label(labels, "Chapel of St. Wendel", new Vector3(0f, 6f, 0f), 1.1f);
+
+            Area(Root("Areas"), "area.chapel-st-wendel", Vector3.zero, Vector3.zero);
+            FinishScene(scene, SceneNames.Chapel, env, new Rect(-6f, -11f, 12f, 22f), start);
+        }
+
+        // ---- Helpers ----
+
+        private static void Trigger(GameObject parent, string node, Vector3 at, Vector3 size, string onceFlag, string requiresFlag = null)
+        {
+            var trigger = new GameObject("Trigger " + node).AddComponent<StoryTrigger>();
+            trigger.transform.SetParent(parent.transform, false);
+            trigger.transform.position = at;
+            trigger.Node = node;
+            trigger.Size = size;
+            trigger.OnceFlag = onceFlag;
+            trigger.RequiresFlag = requiresFlag;
+            EditorUtility.SetDirty(trigger);
+        }
+
+        /// <summary>A particle effect that plays once when burst (not looping, not on awake).</summary>
+        private static void OneShot(ParticleSystem system, int count)
+        {
+            var main = system.main;
+            main.loop = false;
+            main.prewarm = false;
+            main.playOnAwake = false;
+            main.duration = 1.5f;
+            var emission = system.emission;
+            emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) });
+        }
+
+        /// <summary>A figure who stands about (no dialogue): background people for a scene.</summary>
+        private static void StandingFigure(GameObject parent, string name, bool female, string[] parts, Color cloth, Vector3 at, float yaw)
+        {
+            var colors = new Dictionary<string, Color>
+            {
+                ["_CLOTH1COLOR"] = cloth, ["_CLOTH2COLOR"] = cloth * 0.7f, ["_HAIRCOLOR"] = new Color(0.2f, 0.14f, 0.09f),
+                ["_LEATHER1COLOR"] = new Color(0.35f, 0.24f, 0.15f),
+            };
+            var figure = ArtLookTestBuilder.BuildTownsperson(name, female, parts, colors, at, yaw);
+            if (figure == null)
+            {
+                return;
+            }
+
+            UnityEngine.Object.DestroyImmediate(figure.GetComponent<LookTestWalker>());
+            UnityEngine.Object.DestroyImmediate(figure.GetComponent<NavMeshAgent>());
+            figure.transform.SetParent(parent.transform, true);
+        }
+
+        private static Color OpeningGround(float x, float z)
+        {
+            var color = Color.Lerp(new Color(0.27f, 0.31f, 0.19f), new Color(0.38f, 0.38f, 0.24f), Mathf.PerlinNoise(x * 0.09f, z * 0.09f));
+            var track = new Rect(-44f, -3.5f, 33f, 5f);
+            var camp = new Rect(-30f, -6f, 18f, 14f);
+            color = Color.Lerp(color, new Color(0.38f, 0.31f, 0.23f) * (0.9f + (0.2f * Mathf.PerlinNoise(x * 0.5f, z * 0.5f))), Mathf.Max(Coverage(track, x, z, 1.5f), Coverage(camp, x, z, 3f) * 0.85f));
+            color.a = 1f;
+            return color;
+        }
+
+        /// <summary>
+        /// The mountainside the mine is cut into rises steeply east of the gate, then the ground drops away out of sight,
+        /// so it never hides the tunnels (which lie well east of the ridge, inside the mountain).
+        /// </summary>
+        private static float MineFaceLift(float x, float z)
+        {
+            var rise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-10.5f, -5f, x)) * (8f + (3f * Mathf.PerlinNoise(x * 0.12f, z * 0.12f)));
+            return x > -3f ? -60f : rise;
+        }
+    }
+}

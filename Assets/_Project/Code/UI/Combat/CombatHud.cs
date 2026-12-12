@@ -81,7 +81,8 @@ namespace Crpg.UI.Combat
                     return;
                 }
 
-                _view = new CombatHudView(root, controller, () => sceneHint, floatingSeconds)
+                // T-3: a scripted scene's hint (Stage.Hint) wins over the scene's own while it shows.
+                _view = new CombatHudView(root, controller, () => string.IsNullOrEmpty(Crpg.Unity.Story.Stage.Hint) ? sceneHint : Crpg.Unity.Story.Stage.Hint, floatingSeconds)
                 {
                     SpellListOpen = _spellsOpen,
                     MoreOpen = _moreOpen,

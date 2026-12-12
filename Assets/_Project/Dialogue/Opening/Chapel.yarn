@@ -1,0 +1,52 @@
+// T-3: waking in the Chapel of St. Wendel (end of M1). Scene Chapel_StWendel.
+
+title: Chapel_Waking
+---
+<<tend_wounds>>
+Candlelight. Rough wool. Someone nearby is praying under their breath, the same few words over and over.
+<<meet individual.father-tobin>>
+Father Tobin: Easy. Easy, now. You've been asleep three days. You're in the Chapel of St. Wendel.
+Father Tobin: They brought you up with the others. Fewer than went down.
+-> What happened at the mine? #line:chapel_wake_mine
+    Father Tobin: A blast in the deep gallery. They're calling it gas. The ones who work there aren't.
+-> How many are dead? #line:chapel_wake_dead
+    Father Tobin: Eleven so far. More still missing. The diggers haven't stopped.
+-> Where are my things? #line:chapel_wake_things
+    Father Tobin: Under the cot. Nobody's touched them. Not even the letter.
+Father Tobin: Foreman Coombs didn't come up. They found him at the gate.
+<<if has_item("item.sealed-order")>>
+    Lady Thorne's order is still in your coat, the red seal unbroken. It never reached him.
+<<endif>>
+<<if flag("flag.m1-miner-saved")>>
+    Father Tobin: Dace Hollin asks after you every hour. He says you got him up the ladder. His wife wants to feed you.
+<<elseif flag("flag.m1-miner-left")>>
+    Father Tobin: The diggers are still clearing the lower ladder. They found a man there. Too late.
+    Father Tobin: Wendel asks us not to leave a trapped worker behind. But you were hurt too. Nobody blames you.
+<<endif>>
+Father Tobin: You were the deepest of any of them. Down in the new gallery. Did you... see anything there?
+-> Something cold came out of the carvings. It spoke to me. #line:chapel_wake_tell
+    <<set_flag flag.m1-told-tobin-mark true>>
+    <<standing individual.father-tobin 5>>
+    Father Tobin: Spoke.
+    He looks at your hand a moment too long, then makes himself look away.
+    Father Tobin: Keep that between us. There'll be people asking questions soon, and not all of them kindly.
+-> Only dust and dark. #line:chapel_wake_lie
+    Father Tobin: Yes. Of course. Dust and dark.
+    He doesn't sound as if he believes it. He doesn't sound as if he wants to.
+-> Why do you ask? #line:chapel_wake_why
+    Father Tobin: Some of the wounded talk in their sleep. About knocking. About something cold.
+    Father Tobin: Fevers, I tell them. I would like to keep telling them that.
+Father Tobin: Lady Thorne sent word twice. She wants to see you at the manor as soon as you can stand.
+<<quest_stage quest.unwritten-door summoned>>
+Father Tobin: The door's behind you. Go gently. And come back if the cold gets worse.
+<<hint "Thorne Manor is on the west side of Old Dell, past the chapel.">>
+===
+
+title: Chapel_FatherTobin
+---
+<<if flag("flag.m1-told-tobin-mark")>>
+    Father Tobin: Is it still cold? Your hand. ...Never mind. Go and see Lady Thorne.
+<<else>>
+    Father Tobin: Lady Thorne's waiting for you at the manor. I'll pray for your road.
+<<endif>>
+===

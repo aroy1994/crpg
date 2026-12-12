@@ -137,7 +137,9 @@ namespace Crpg.UI.Menu
 
             var build = MainMenuScreen.QuickStartBuildIds.Select(id => ContentSource.Registry.TryGet<BuildData>(id, out var b) ? b : null).First(b => b != null);
             Write($"Main menu up; Quick Start as {build.Name}");
-            MainMenuScreen.StartWith(build);
+            // T-3: the smoke test skips the opening and brings the test companions, as new games did before the story.
+            GameSession.NewGame(build.Clone(), withTestCompanions: true);
+            GameSession.BeginNewGameSkippingOpening();
 
             // 2. Arrive in Silverdell on the road.
             foreach (var wait in WaitForScene(SceneNames.Silverdell))
@@ -145,7 +147,7 @@ namespace Crpg.UI.Menu
                 yield return wait;
             }
 
-            var road = FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude).FirstOrDefault(s => s.Id == SceneNames.NewGameSpawn);
+            var road = FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude).FirstOrDefault(s => s.Id == SceneNames.SilverdellRoadSpawn);
             var leader = FindAnyObjectByType<PartyController>().Leader;
             if (road == null || Vector3.Distance(road.transform.position, leader.transform.position) > 4f)
             {

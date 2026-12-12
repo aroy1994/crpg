@@ -1,0 +1,15 @@
+{
+  "id": "area.deepdelve-deep-gallery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deep Gallery",
+  "description": "The new deep gallery where the miners found carvings, and the broken tunnels the player climbs out through after the blast. Dim, not dark: the deep crew's lamps still burn and the blast opened cracks to the sky (the player has no light of their own yet).",
+  "scene": "Opening_Deepdelve",
+  "light": "dim",
+  "restAllowed": false,
+  "town": false,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 1
+}

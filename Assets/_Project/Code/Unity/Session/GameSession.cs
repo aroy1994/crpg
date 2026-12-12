@@ -67,6 +67,9 @@ namespace Crpg.Unity.Session
         /// <summary>B-1: after NewGame, puts the new party on the road into Silverdell.</summary>
         public static void BeginNewGame() => Travel(SceneNames.NewGameScene, SceneNames.NewGameSpawn);
 
+        /// <summary>Starts on the Ravensmoor road into Silverdell, skipping the opening (the smoke test).</summary>
+        public static void BeginNewGameSkippingOpening() => Travel(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
+
         /// <summary>The spawn point the starting scene should put the party at, once; null when not travelling.</summary>
         public static string TakePendingSpawn()
         {
@@ -100,12 +103,15 @@ namespace Crpg.Unity.Session
         /// <summary>Throws away loot nobody picked up (the test scene's Restart).</summary>
         public static void ClearLoot() => Loot = new LootPile();
 
-        /// <summary>Starts a new game with this main character and the test companions.</summary>
-        public static PartyState NewGame(BuildData mainCharacter)
+        /// <summary>
+        /// Starts a new game with this main character. T-3: the story starts them alone (companions join in the story);
+        /// <paramref name="withTestCompanions"/> brings the three test companions along, as every new game did before.
+        /// </summary>
+        public static PartyState NewGame(BuildData mainCharacter, bool withTestCompanions = false)
         {
             mainCharacter.Id = PlayerBuildId;
             mainCharacter.Pack = PlayerPack;
-            Party = Create(mainCharacter);
+            Party = Create(mainCharacter, withTestCompanions);
 
             // B-8: a new game starts at the difficulty chosen in Options (the stand-in test party stays Normal).
             Party.Difficulty = Crpg.Unity.Settings.OptionsService.Current.Gameplay.Difficulty;
@@ -133,7 +139,7 @@ namespace Crpg.Unity.Session
             {
                 _testPartyScene = scene;
                 var registry = ContentSource.Registry;
-                Party = Create(registry.Get<BuildData>(TestMainCharacterBuildId).Clone());
+                Party = Create(registry.Get<BuildData>(TestMainCharacterBuildId).Clone(), withTestCompanions: true);
                 IsTestParty = true;
                 Loot = new LootPile();
             }
@@ -141,12 +147,13 @@ namespace Crpg.Unity.Session
             return Party;
         }
 
-        private static PartyState Create(BuildData mainCharacter)
+        private static PartyState Create(BuildData mainCharacter, bool withTestCompanions)
         {
             var registry = ContentSource.Registry;
-            var party = new PartyState(registry, StartingCopperPerMember * (1 + TestCompanionBuildIds.Count));
+            var companions = withTestCompanions ? TestCompanionBuildIds : new string[0];
+            var party = new PartyState(registry, StartingCopperPerMember * (1 + companions.Count));
             party.Add(mainCharacter);
-            foreach (var id in TestCompanionBuildIds)
+            foreach (var id in companions)
             {
                 party.Add(registry.Get<BuildData>(id).Clone());
             }

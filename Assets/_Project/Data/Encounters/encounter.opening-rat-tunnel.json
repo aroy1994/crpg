@@ -1,0 +1,20 @@
+{
+  "id": "encounter.opening-rat-tunnel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A rat in the low tunnel",
+  "description": "M1 escape: a second giant rat in the low tunnel before the ladder room. Moderate for one level-1 character.",
+  "creatures": [
+    {
+      "creatureId": "creature.giant-rat",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 1,
+  "maxLevel": 1,
+  "threat": "moderate",
+  "kind": "filler"
+}

@@ -380,5 +380,46 @@ namespace Crpg.Game.Dialogue
         public void ForgetLastCheck() => LastCheck = null;
 
         public void RequestAutosave() => Autosave("before a choice");
+
+        // ---- T-3: story items ----
+
+        /// <summary>Puts one of the item into the first pack (of the main character first) that has room.</summary>
+        public void GiveItem(string itemId)
+        {
+            var item = new Crpg.Game.Inventory.InventoryItem(Party.Registry.Get<Crpg.Data.ItemData>(itemId));
+            var placed = Party.Members.OrderBy(m => m == Party.MainCharacter ? 0 : 1).Any(m => m.Inventory.Grid.TryAdd(item));
+            Report(placed ? $"Received: {item.Item.Name}" : $"No room for {item.Item.Name}");
+        }
+
+        /// <summary>Takes one of the item from whoever carries it (packs or worn); false when nobody has it.</summary>
+        public bool TakeItem(string itemId)
+        {
+            foreach (var member in Party.Members)
+            {
+                var item = member.Inventory.AllItems.FirstOrDefault(i => i.Item.Id == itemId);
+                if (item != null && member.Inventory.Remove(item))
+                {
+                    Report($"Gave away: {item.Item.Name}");
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// T-3: days of care (the chapel after the blast): a full night's rest (spells, hero points, conditions), then
+        /// everyone alive is back to full HP.
+        /// </summary>
+        public void TendWounds()
+        {
+            PartyCare.Rest(Party);
+            foreach (var member in Party.Members.Where(m => !m.Character.IsDead))
+            {
+                member.Character.Heal(member.Character.MaxHitPoints);
+            }
+        }
+
+        public bool HasItem(string itemId) => Party.Members.Any(m => m.Inventory.AllItems.Any(i => i.Item.Id == itemId));
     }
 }

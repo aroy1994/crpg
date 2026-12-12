@@ -138,3 +138,25 @@ highest-priority eligible dream plays once, in the dream presentation (dark viol
 Give the NPC an `Interactable` of kind **Talk** with the start node's name. Clicking them opens the dialogue panel:
 click or Space to continue, 1-9 or click to choose. Movement, the C/I/Esc shortcuts and saving wait until the
 conversation ends.
+
+## Staging scripted scenes (T-3)
+Story beats that play as the player walks (the opening, later the Breach) use a **StoryTrigger** in the scene: a box
+with a Yarn node, a once-flag it sets when it fires, and optionally a flag it waits for. It waits until nothing else
+is being said and no fight is on. Props the script moves are **StageMarker**s (an id, unique in the scene).
+
+| Yarn | Does |
+|---|---|
+| `<<camera_to carvings 2 15>>` | Moves the camera to a marker over 2 seconds at zoom 15 (0 keeps the zoom). The conversation waits. |
+| `<<camera_to_party 1.5>>` | Back to the party leader, at the player's own zoom from before the first `camera_to`. |
+| `<<shake 2.5 1.5>>` | Shakes the camera for 2.5 seconds: 0.3 is a tremor, 1.5 a blast. |
+| `<<flash violet 1.5>>` | A full-screen flash that fades: `white`, `violet` or `orange`. |
+| `<<fade_out 2>>`, `<<fade_in 2>>` | Fades to or from black (waits). A new scene always starts unfaded. |
+| `<<show collapse>>`, `<<hide carvings>>` | Shows or hides a staged object. |
+| `<<burst blast>>` | Plays the marker's particle effects once. |
+| `<<move_party opening.gallery>>` | Moves the party to a spawn point in this scene. |
+| `<<travel Chapel_StWendel chapel.cot>>` | Goes to another scene when the conversation ends. |
+| `<<hint "Head west.">>`, `<<hint "">>` | Shows (or clears) a hint line on the HUD. |
+| `<<give_item item.sealed-order>>`, `<<take_item item.x>>`, `has_item("item.x")` | Story items: into the first pack with room (the main character's first), out of whoever carries it, and a check. |
+| `<<tend_wounds>>` | Days of care: a full rest, then everyone alive back to full HP (waking in the chapel). |
+
+The script tests check that every item, quest (with its stages and objectives) and travel scene named in the scripts exists.

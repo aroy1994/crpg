@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-escaped",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reached the surface",
+  "description": "M1: the player climbed out of the mine and collapsed (the opening ends).",
+  "type": "bool",
+  "default": false,
+  "setBy": "The opening's daylight trigger (Opening_Daylight)."
+}

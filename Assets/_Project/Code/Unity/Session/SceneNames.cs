@@ -13,8 +13,15 @@ namespace Crpg.Unity.Session
         public const string MineDeepWorks = "Mine_DeepWorks";
         public const string MineBreach = "Mine_Breach";
 
-        // B-1: where a new game starts (the Ravensmoor road into Silverdell).
-        public const string NewGameScene = Silverdell;
-        public const string NewGameSpawn = "silverdell.road";
+        // T-3: the opening (M1): the mine approach, the blast and the escape; then the chapel where the player wakes.
+        public const string Opening = "Opening_Deepdelve";
+        public const string Chapel = "Chapel_StWendel";
+
+        // T-3: a new game starts at the opening, on the track up to the mine (B-1 started on the Ravensmoor road).
+        public const string NewGameScene = Opening;
+        public const string NewGameSpawn = "opening.track";
+
+        // The Ravensmoor road into Silverdell: where a run that skips the opening starts (the smoke test).
+        public const string SilverdellRoadSpawn = "silverdell.road";
     }
 }

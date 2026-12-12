@@ -1,0 +1,145 @@
+// T-3: the opening (M1, The Sealed Order). Scene Opening_Deepdelve.
+// Story triggers start these nodes as the player walks; each trigger sets its own once-flag (see the scene builder).
+// Staging commands (camera_to, shake, flash, show, burst, move_party, travel) are listed in Dialogue/README.md.
+
+title: Opening_Start
+---
+The track to the Deepdelve climbs out of the valley in the last of the light.
+Inside your coat is Lady Thorne's order under her red seal, for Foreman Jory Coombs: stop all digging in the new deep gallery.
+<<give_item item.sealed-order>>
+<<quest_start quest.unwritten-door>>
+The miners found carvings down there, the messenger said. Old ones. Lady Thorne didn't say why that frightened her.
+<<hint "Click the ground to walk there. Pan the camera with WASD and zoom with the mouse wheel. Follow the track up to the mine.">>
+===
+
+title: Opening_Arrival
+---
+// Talking to Coombs first starts this too, so it marks itself as seen (the camp trigger then stays quiet).
+<<set_flag flag.m1-arrived true>>
+<<hint "">>
+<<camera_to coombs 1.2 0>>
+Foreman Coombs: You're Thorne's runner? Good. Come to tell me how to dig, I expect.
+-> Lady Thorne's order. Stop work in the deep gallery. #line:op_arrival_order
+    Foreman Coombs: Is it now. Sealed and all. She's never once set foot down there.
+-> I'm only the messenger. #line:op_arrival_messenger
+    Foreman Coombs: Aren't we all. Hand it here, then.
+-> Why does the camp smell of fresh blasting powder? #line:op_arrival_powder
+    <<set_flag flag.m1-smelled-powder true>>
+    Foreman Coombs: Powder? We've not blasted in a week. Gas and damp, that's all you smell.
+    Foreman Coombs: ...Though now you say it.
+Foreman Coombs: There's a man at the gate says the deep crew heard knocking. From the far side of the stone.
+Foreman Coombs: Miners' talk. Still. Give me the—
+<<set_flag flag.m1-blast true>>
+<<burst blast>>
+<<flash white 1.2>>
+<<shake 2.5 1.5>>
+The mountain shouts.
+<<show gate-collapse>>
+The ground goes out from under you. Dust, then the dark, then a long fall.
+<<fade_out 0.6>>
+<<move_party opening.gallery>>
+<<camera_to_party 0.1>>
+<<jump Opening_DeepGallery>>
+===
+
+title: Opening_DeepGallery
+---
+<<fade_in 2>>
+You wake on broken stone. A lamp gutters somewhere. Your ears ring, and the air tastes of powder.
+<<camera_to carvings 2 15>>
+The far wall is covered in carvings: rings within rings, cut by hands that weren't in any hurry.
+<<shake 1.2 0.4>>
+A crack runs down the middle of them, slow as a drawn breath.
+<<hide carvings>>
+<<show carvings-split>>
+<<flash violet 1.5>>
+<<burst cold-rush>>
+Something cold comes out of the crack and goes straight through you.
+<<set_flag flag.m1-marked true>>
+<<quest_stage quest.unwritten-door escape>>
+There you are. #mark
+I have waited such a long time for someone to come down. #mark
+-> Who's there? #line:op_gallery_who
+    Not yet. You'll want to know. That's a start. #mark
+-> Get out of my head. #line:op_gallery_out
+    As you like. I'll be quiet. I'm very good at quiet. #mark
+-> (Say nothing.) #line:op_gallery_silent
+    Careful. I like careful. #mark
+The cold settles into the back of your hand and stays there.
+<<camera_to_party 1.5>>
+Behind you the gallery groans. The only way out is the tunnel west, and it won't stay open long.
+<<hint "Head west through the tunnel. The way back up is somewhere ahead.">>
+===
+
+title: Opening_Collapse
+---
+<<shake 1.6 1>>
+<<burst collapse-dust>>
+<<show collapse>>
+The tunnel roof comes down behind you in a roar of timber and stone. No going back for the gallery now.
+<<set_flag flag.m1-vermin-warned true>>
+As the dust settles, something big scrabbles in the dark ahead. The blast drove the vermin out of their holes, and they're frightened and hungry.
+<<hint "A giant rat. Click it to start the fight. Each turn you get three actions: step, strike, strike again.">>
+===
+
+title: Opening_InjuredMiner
+---
+<<hint "">>
+<<camera_to_party 0.6>>
+Dace: Hey! Hey, over here. Don't step on me.
+A miner lies pinned beside a fallen prop, grey with dust. One leg is twisted under him, and there's blood in his hair.
+Dace: Dace Hollin. Deep crew. Is it... is anyone else coming?
+-> Hold still. Let me see that leg. #check:medicine:15 #line:op_miner_medicine
+    <<if check_passed()>>
+        You set the leg as well as the dark allows and bind it to a timber. He goes white, but he can hobble.
+        Dace: Saints. That's... that'll hold. I can climb on that, if you're behind me.
+    <<else>>
+        You try to straighten the leg. Dace screams and nearly passes out. Nothing for it but to carry him.
+        Dace: Sorry. Sorry. Just... get me up.
+    <<endif>>
+    <<jump Opening_MinerSaved>>
+-> I'll carry you. Arm round my neck. #line:op_miner_carry
+    You heave him up over your shoulders. He's heavier than he looks, and every step up the ladder burns.
+    Dace: Wendel keep you. I'll buy you a drink. Ten drinks.
+    <<jump Opening_MinerSaved>>
+-> I'll send help back for you. #line:op_miner_leave
+    Dace: Send... right. Right. Don't be long.
+    He lies back and doesn't watch you go.
+    <<set_flag flag.m1-miner-left true>>
+    <<standing standing.good-evil -5>>
+    <<hint "The ladder up is in the corner. Daylight above.">>
+===
+
+title: Opening_MinerSaved
+---
+<<set_flag flag.m1-miner-saved true>>
+<<quest_objective quest.unwritten-door save-miner>>
+<<meet faction.deepdelve-compact>>
+<<standing faction.deepdelve-compact 5>>
+<<standing standing.good-evil 5>>
+Dace: Ladder's in the corner. I can see the sky. Look at that. Grey, but it's the sky.
+<<hint "The ladder up is in the corner. Daylight above.">>
+===
+
+title: Opening_Daylight
+---
+<<hint "">>
+<<if flag("flag.m1-miner-saved")>>
+    You come up into cold grey air with Dace on your back, and hands reach for both of you.
+<<else>>
+    You come up into cold grey air. Someone shouts. Hands reach for you.
+<<endif>>
+Then your legs give out, and the sky tilts, and the cold in your hand is the last thing you feel.
+<<quest_objective quest.unwritten-door reach-surface>>
+<<fade_out 2.5>>
+<<travel Chapel_StWendel chapel.cot>>
+===
+
+title: Opening_CoombsAgain
+---
+<<if flag("flag.m1-arrived")>>
+    Foreman Coombs: Well? Out with it.
+<<else>>
+    <<jump Opening_Arrival>>
+<<endif>>
+===

@@ -96,6 +96,61 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsEmpty(problems, string.Join("\n", problems));
         }
 
+        private static readonly Regex ItemId = new Regex(@"\bitem\.[a-z0-9][a-z0-9.-]*[a-z0-9]\b");
+        private static readonly Regex QuestCommand = new Regex(@"<<\s*quest_(start|stage|objective|complete|fail)\s+(\S+)(?:\s+(\S+))?\s*>>");
+        private static readonly Regex TravelCommand = new Regex(@"<<\s*travel\s+(\S+)\s+(\S+)\s*>>");
+
+        /// <summary>T-3: items, quests (with their stages and objectives) and travel scenes named in the scripts exist.</summary>
+        [Test]
+        public void EveryItemQuestAndScene_InTheScripts_Exists()
+        {
+            var registry = TestContent.Loaded.Registry;
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                foreach (var (line, number) in Lines(path))
+                {
+                    var at = $"{Path.GetFileName(path)}:{number}";
+                    foreach (Match match in ItemId.Matches(line))
+                    {
+                        if (!registry.TryGet<Crpg.Data.ItemData>(match.Value, out _))
+                        {
+                            problems.Add($"{at}: no item {match.Value}");
+                        }
+                    }
+
+                    foreach (Match match in QuestCommand.Matches(line))
+                    {
+                        if (!registry.TryGet<Crpg.Data.QuestData>(match.Groups[2].Value, out var quest))
+                        {
+                            problems.Add($"{at}: no quest {match.Groups[2].Value}");
+                            continue;
+                        }
+
+                        var part = match.Groups[3].Value;
+                        if (match.Groups[1].Value == "stage" && quest.Stage(part) == null)
+                        {
+                            problems.Add($"{at}: {quest.Id} has no stage {part}");
+                        }
+                        else if (match.Groups[1].Value == "objective" && !quest.Stages.Any(st => st.Objectives.Any(o => o.Id == part)))
+                        {
+                            problems.Add($"{at}: {quest.Id} has no objective {part}");
+                        }
+                    }
+
+                    foreach (Match match in TravelCommand.Matches(line))
+                    {
+                        if (!File.Exists($"Assets/_Project/Scenes/{match.Groups[1].Value}.unity"))
+                        {
+                            problems.Add($"{at}: no scene {match.Groups[1].Value}");
+                        }
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
         [Test]
         public void EveryCheckTag_IsWellFormed_WithItsOwnLineId()
         {

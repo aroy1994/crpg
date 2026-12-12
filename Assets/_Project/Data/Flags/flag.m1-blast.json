@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The blast went off",
+  "description": "M1: the blast at the mine; the player was thrown into the deep gallery.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_Arrival, at the blast."
+}

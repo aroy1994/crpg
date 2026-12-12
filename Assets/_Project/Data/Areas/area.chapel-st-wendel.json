@@ -1,0 +1,15 @@
+{
+  "id": "area.chapel-st-wendel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Chapel of St. Wendel",
+  "description": "The miners' chapel in Old Dell, full of cots and the wounded from the blast.",
+  "scene": "Chapel_StWendel",
+  "light": "dim",
+  "restAllowed": false,
+  "town": true,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 1
+}

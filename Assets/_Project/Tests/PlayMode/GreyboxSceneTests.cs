@@ -89,7 +89,7 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator TheRoute_FromSilverdell_DownToTheFinalChamber_AndBack()
         {
             // A real game (the stand-in test party never autosaves).
-            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone());
+            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone(), withTestCompanions: true);
             yield return Open(SceneNames.Silverdell);
             var party = GameSession.PartyForScene();
 
@@ -233,7 +233,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator Saves_WorkAcrossScenes()
         {
-            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone());
+            GameSession.NewGame(Crpg.Unity.Content.ContentSource.Registry.Get<Crpg.Data.BuildData>("build.hero").Clone(), withTestCompanions: true);
             yield return Open(SceneNames.Silverdell);
             var service = SaveService.Instance;
             yield return TravelThrough(ExitTo(SceneNames.MineUpperWorkings));

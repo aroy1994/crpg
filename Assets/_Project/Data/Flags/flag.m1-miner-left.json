@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-miner-left",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Left Dace Hollin behind",
+  "description": "M1: the player went on without the injured miner. He didn't come out.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_InjuredMiner."
+}

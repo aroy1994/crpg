@@ -1,0 +1,15 @@
+{
+  "id": "area.deepdelve-approach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deepdelve Gate",
+  "description": "The track up to the Deepdelve mine and Foreman Coombs's camp at the gate, late in the day.",
+  "scene": "Opening_Deepdelve",
+  "light": "bright",
+  "restAllowed": false,
+  "town": false,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 1
+}

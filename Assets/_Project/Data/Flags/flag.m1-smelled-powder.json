@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-smelled-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smelled fresh powder at the gate",
+  "description": "M1: before the blast, the player noticed fresh blasting powder where nobody should have been blasting (a clue that it was no accident; Brunna's lead in M2 can use it).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Opening_Arrival (a Perception check)."
+}

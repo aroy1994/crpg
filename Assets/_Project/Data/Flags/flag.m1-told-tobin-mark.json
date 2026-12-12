@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-told-tobin-mark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Told Father Tobin about the cold",
+  "description": "M1: the player told Father Tobin what happened in the deep gallery (the cold, the voice). He keeps it to himself.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Chapel_Waking."
+}

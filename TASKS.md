@@ -708,8 +708,44 @@ Spec section "T-2". The owner says the world looks bare and blocky: make it feel
 4. The hills are decoration only: the walkable ground stays flat at y = 0. Real slopes would need NavMesh and test work later.
 5. Townsfolk are background only: no dialogue, and they give way to the party.
 
-## [ ] T-3 The opening (M1)
-Spec section "T-3". **Result:**
+## [x] T-3 The opening (M1)
+Spec section "T-3". **Result:** Done. A new game (character creation or Quick Start) now starts in the opening and plays through to the chapel and out into Old Dell.
+- **New scenes** (both in the build list):
+  - `Opening_Deepdelve`: the track up to the mine and Foreman Coombs's camp at the gate; then the deep gallery with the carvings, the tunnel west, the old working, the low tunnel and the ladder room.
+  - `Chapel_StWendel`: the nave full of cots, Father Tobin, and a door out to a new `silverdell.chapel` spawn in Old Dell.
+- **The sequence** (Yarn in `Dialogue/Opening/`, started by story triggers as the player walks):
+  - The track: Lady Thorne's sealed order goes into the pack and *The Unwritten Door* starts, with a movement hint.
+  - Coombs: three replies, one of which notices fresh powder (`flag.m1-smelled-powder`, a lead for M2). Then the blast: burst, white flash, a hard shake, the gate falls in, and a fade.
+  - The deep gallery: the camera moves to the carvings, which split. A violet flash and the cold rush set `flag.m1-marked`. Three [The Mark] lines, and the player can answer.
+  - The escape: the tunnel collapses behind the player, with a warning and a combat hint. Two single giant rats follow (the tutorial fights).
+  - Dace Hollin, the injured miner: [Medicine DC 15] to set his leg, carry him, or leave him (Good −5; saving him is Good +5 and Deepdelve Compact +5).
+  - Daylight: a fade, and the player wakes in the chapel (a full heal). Tobin brings up Coombs's death, Dace's fate and the unopened order, then asks what the player saw: tell him about the cold (Tobin +5), deny it, or ask why. The quest moves to "summoned".
+- **Engine pieces:**
+  - `StoryTrigger` (a box that queues a node once), `StageMarker` and `Stage`.
+  - New Yarn commands: `camera_to`, `camera_to_party`, `shake`, `flash`, `fade_out`/`fade_in`, `show`/`hide`, `burst`, `move_party`, `travel`, `hint`, `give_item`/`take_item`/`has_item()` and `tend_wounds`. They're declared in `crpg.ysls.json` and documented under "Staging" in `Dialogue/README.md`.
+  - The HUD hint line shows the stage hint.
+  - Every greybox scene now has a StoryDirector. It was missing, so quest toasts and dreams didn't run in Silverdell or the mine.
+- **New games:**
+  - `GameSession.NewGame` starts the main character alone; tests and the smoke test pass `withTestCompanions: true`.
+  - `BeginNewGame()` goes to the opening; the smoke test uses `BeginNewGameSkippingOpening()` (the Silverdell road).
+- **Data:**
+  - 13 `flag.m1-*` flags and the `quest.unwritten-door` M1 stages (sealed-order, escape, summoned).
+  - `item.sealed-order`, three areas, and two encounters (`encounter.opening-rat`, `encounter.opening-rat-tunnel`).
+- **Checked:** the DC by level (GM Core table: level 1 = 15) and the giant rat (level −1, AC 15, HP 8, jaws +7, 1d6+1) are already in the engine and data from earlier fact-checks; I didn't re-fetch AoN.
+- **Tests:**
+  - `OpeningSceneTests` plays the whole thing: new game, triggers, choices, both fights, the chapel, and the door to Old Dell.
+  - The Yarn checks now also verify items, quests with their stages and objectives, and travel scenes.
+  - Suites: EditMode 1190 passed (1 skipped); PlayMode 58 passed (26 skipped, the screenshot tests).
+- **Screenshots:** T-3-1 (the carvings split), T-3-2 (Dace Hollin in the ladder room), T-3-3 (waking with Father Tobin).
+- **ProjectSettings:** EditorBuildSettings adds the two scenes. **Packages:** none.
+
+**Questions for the owner:**
+1. Each fight is one giant rat. Two at once (+7 jaws each) can kill a lone level-1 Sorcerer, which is a bad first fight. In play the second rat often hears the first fight and joins it anyway. Is that OK?
+2. The deep gallery is dim light, not darkness, because the player is alone with no torch. The text says the crew's lamps still burn and cracks reach the sky.
+3. Dace Hollin, the injured miner, and Foreman Coombs's first name, Jory, are from the outline. Dace is a new name. Waking takes three days and heals fully.
+4. Leaving Dace costs Good −5 (it breaks St. Wendel's anathema against leaving a trapped worker). Saving him gives Deepdelve Compact +5 and Good +5. Should Brunna remember it in M2?
+5. The Medicine check is DC 15 (the level-1 DC). A failure still saves him: the player carries him instead.
+6. The player is a capsule in the screenshots: the quick-start builds have no pack figure. That's unchanged from before.
 
 ## [ ] T-4 Main quest in town (M2, M4)
 Spec section "T-4". **Result:**

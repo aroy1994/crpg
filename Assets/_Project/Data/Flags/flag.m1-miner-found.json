@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-miner-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Found the injured miner",
+  "description": "M1: the player found Dace Hollin, the injured miner, near the surface.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The opening's miner trigger (Opening_InjuredMiner)."
+}

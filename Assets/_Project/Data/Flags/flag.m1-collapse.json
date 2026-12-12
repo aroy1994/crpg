@@ -1,0 +1,10 @@
+{
+  "id": "flag.m1-collapse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The tunnel came down behind",
+  "description": "M1: the escape tunnel collapsed behind the player (no way back to the deep gallery).",
+  "type": "bool",
+  "default": false,
+  "setBy": "The opening's collapse trigger (Opening_Collapse)."
+}

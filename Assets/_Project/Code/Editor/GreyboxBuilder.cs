@@ -6,6 +6,7 @@ using Crpg.Game.Combat;
 using Crpg.Unity.Combat;
 using Crpg.Unity.Exploration;
 using Crpg.Unity.Movement;
+using Crpg.Unity.Session;
 using Crpg.Unity.World;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -53,6 +54,8 @@ namespace Crpg.Editor
             // T-2: the scenes are dressed with the Blender kit, so its prefabs must be current.
             KitLibrary.Build();
             BuildSilverdell();
+            BuildOpening();
+            BuildChapel();
             BuildUpperWorkings();
             BuildDeepWorks();
             BuildBreach();
@@ -154,6 +157,12 @@ namespace Crpg.Editor
             AssetDatabase.DeleteAsset(navPath);
             AssetDatabase.CreateAsset(surface.navMeshData, navPath);
 
+            // T-3: every story scene runs the story director (story triggers, quest toasts, dreams after rests).
+            if (UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Story.StoryDirector>() == null)
+            {
+                new GameObject("Story Director").AddComponent<Crpg.Unity.Story.StoryDirector>();
+            }
+
             var rig = UnityEngine.Object.FindAnyObjectByType<IsometricCameraRig>();
             var rigData = new SerializedObject(rig);
             rigData.FindProperty("panBounds").rectValue = bounds;
@@ -179,7 +188,7 @@ namespace Crpg.Editor
         private static void AddToBuildSettings()
         {
             var scenes = EditorBuildSettings.scenes.ToList();
-            foreach (var name in new[] { "Silverdell", "Mine_UpperWorkings", "Mine_DeepWorks", "Mine_Breach" })
+            foreach (var name in new[] { "Silverdell", "Mine_UpperWorkings", "Mine_DeepWorks", "Mine_Breach", SceneNames.Opening, SceneNames.Chapel })
             {
                 var path = ScenePath(name);
                 if (scenes.All(s => s.path != path))

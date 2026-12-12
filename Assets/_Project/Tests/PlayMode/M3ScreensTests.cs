@@ -65,13 +65,13 @@ namespace Crpg.Tests.PlayMode
             Assert.AreEqual("class.fighter", main.Build.ClassId);
             Assert.AreEqual(GameSession.PlayerBuildId, main.Build.Id);
             Assert.AreEqual(4, main.Character.Attributes[CoreAttribute.Strength]);
-            Assert.AreEqual(4, GameSession.Party.Members.Count, "joined by the test companions");
+            Assert.AreEqual(1, GameSession.Party.Members.Count, "T-3: the story starts the main character alone");
         }
 
         [UnityTest]
         public IEnumerator Sheet_Opens_AndLevelsUpOnce()
         {
-            GameSession.NewGame(ContentSource.Registry.Get<BuildData>("build.quickstart-rogue").Clone());
+            GameSession.NewGame(ContentSource.Registry.Get<BuildData>("build.quickstart-rogue").Clone(), withTestCompanions: true);
             yield return Load(PlayScenePath);
             var screens = Object.FindAnyObjectByType<PartyScreens>();
             screens.Select(0);
@@ -109,7 +109,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator Inventory_MovesAnItemInTheGrid_ThenEquipsIt()
         {
-            GameSession.NewGame(ContentSource.Registry.Get<BuildData>("build.quickstart-fighter").Clone());
+            GameSession.NewGame(ContentSource.Registry.Get<BuildData>("build.quickstart-fighter").Clone(), withTestCompanions: true);
             yield return Load(PlayScenePath);
             var screens = Object.FindAnyObjectByType<PartyScreens>();
             screens.Select(0);
