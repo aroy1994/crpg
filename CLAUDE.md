@@ -65,6 +65,15 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 - **Screenshots:** at the end of every milestone task, save 1–3 Play-mode screenshots to `docs/screenshots/<task>-<n>.png` and commit them (see TASKS.md rule 5).
 - At the end of a session, summarize what changed and anything the owner should record in the CRPG Decisions Log.
 
+## Art tools (Blender)
+- **No paid assets for now** (owner decision 2026-12-12). Free Asset Store packs plus models made in Blender fill the gaps.
+- **Blender 5.3.1** is installed on the laptop at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (check the folder name if that path fails).
+- Run it **in the background from scripts**: `blender.exe --background --python Tools/Blender/<script>.py -- <args>`. Keep the Python scripts in `Tools/Blender/` (committed), so every model can be rebuilt.
+- Export FBX into `Assets/_Project/Art/Generated/<Category>/`. Keep the `.blend` source next to the script output in `Tools/Blender/Sources/` (Git LFS).
+- Good uses: props, Elder Age stonework, rubble, mine supports, kit variations, LODs, batch cleanup of AI-made or pack models. Not for faces, bodies or character animation.
+- Match the art direction: stylized, hand-painted look, moody lighting. Use our scale (1 Unity unit = 1 m in art, 5 ft in rules), keep triangle counts modest, unwrap UVs, and give each model a simple painted-style material or vertex-color gradient.
+- Never edit third-party pack files; work on copies.
+
 ## Rules accuracy (fact-check every number)
 - **Check every rules number against the Archives of Nethys** (https://2e.aonprd.com), using the **Remaster** versions: proficiency levels, HP, feature levels, heritages, feat prerequisites, spell ranks and stats, item stats, creature numbers.
 - If the Archives and your memory disagree, **follow the Archives**. If the Archives is unclear or unreachable, note it in the task's Result line for the owner.
