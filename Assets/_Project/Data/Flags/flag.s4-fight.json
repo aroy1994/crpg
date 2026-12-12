@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burnt Mill fight called",
+  "description": "S4: the fight at the Burnt Mill started (hides Holloway, shows the encounter).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S4_Fight"
+}

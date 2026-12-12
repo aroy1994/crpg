@@ -1,0 +1,10 @@
+{
+  "id": "flag.s6-farmers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tithe barn kept by the farmers",
+  "description": "S6: the player sided with Old Dell's farmers.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S6_Farmers"
+}

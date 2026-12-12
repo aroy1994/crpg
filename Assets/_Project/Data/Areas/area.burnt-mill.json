@@ -1,0 +1,15 @@
+{
+  "id": "area.burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Burnt Mill",
+  "description": "A burned-out mill on the Ravensmoor road, south of Silverdell (S4).",
+  "scene": "Road_BurntMill",
+  "light": "dim",
+  "restAllowed": false,
+  "town": false,
+  "restInterruptChance": 0,
+  "interruptEncounters": [],
+  "minLevel": 1,
+  "maxLevel": 3
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-locked-away",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleepers locked away",
+  "description": "S3: the player helped Rook seal the sleepers beneath the chapel.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Rook"
+}

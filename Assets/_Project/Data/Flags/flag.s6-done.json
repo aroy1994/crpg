@@ -1,0 +1,10 @@
+{
+  "id": "flag.s6-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S6 done",
+  "description": "S6: The Tithe Barn is finished.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S6_Done"
+}

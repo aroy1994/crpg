@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-after-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the Burnt Mill fight",
+  "description": "S4: the after-fight scene has played (story trigger once flag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Story trigger."
+}

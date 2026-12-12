@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burnt Mill bandits beaten",
+  "description": "S4: the party won the Burnt Mill fight (encounter.s4-burnt-mill victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

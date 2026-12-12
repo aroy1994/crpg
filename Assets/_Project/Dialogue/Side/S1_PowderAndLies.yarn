@@ -1,0 +1,148 @@
+// T-8: S1 Powder and Lies (giver Brunna). Who sold the blasting powder? Pratt's Supply (R11) leads to Jem Tarrow,
+// a Diggings pawnbroker and fence who bought it for Captain Harrow. If Tarrow names Harrow, that counts toward M7's
+// proof (flag.s1-tarrow-confessed). Ends: hand him to the Compact's guild justice or to Lady Thorne's court.
+
+title: S1_Offer
+---
+<<set_flag flag.s1-offered true>>
+Brunna: Gate's clear. Now, that powder. Army grade, my lads say. Somebody in this town sold it.
+Brunna: I want the seller's name. The Compact pays for names.
+-> I'll find out who sold it. #line:s1_offer_yes
+    <<quest_start quest.s1-powder>>
+    Brunna: Start at the market. Pratt sells blasting powder, Compact license only. Supposedly.
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Pratt's. Yes. Start at Pratt's.
+    <<endif>>
+-> Not now. #line:s1_offer_no
+    <<set_flag flag.s1-offered false>>
+    Brunna: Offer stands. Names don't spoil.
+===
+
+title: S1_Brunna
+---
+// Brunna's hub while S1 is open.
+<<if flag("flag.s1-bill-found")>>
+    Brunna: Tarrow? That soft-handed thief. Get the name out of him. Then bring him to someone who'll judge him.
+<<else>>
+    Brunna: Pratt's stall, in the market. Ask him who's been buying powder without a license.
+<<endif>>
+===
+
+title: S1_Pratt
+---
+<<if quest_state("quest.s1-powder") == "not_started">>
+    Pratt: Blasting powder, fuse, caps. Compact license only. Show me one or move along.
+    <<stop>>
+<<endif>>
+<<if flag("flag.s1-bill-found")>>
+    Pratt: I've told you everything. Leave me be.
+    <<stop>>
+<<endif>>
+A thin man behind a stall of kegs and coiled fuse. He goes grey when you mention the blast.
+Pratt: I sell to the Compact. Only the Compact. Everybody knows that.
+-> Then you won't mind me reading your bills of sale. #check:intimidation:15 #line:s1_pratt_intimidate
+    <<jump S1_PrattCheck>>
+-> Someone used powder like yours to kill nine miners. Help me find them. #check:diplomacy:15 #line:s1_pratt_diplomacy
+    <<jump S1_PrattCheck>>
+-> \[While he talks\] Leaf through the bills on his counter. #check:thievery:16 #line:s1_pratt_thievery
+    <<jump S1_PrattCheck>>
+-> Five crowns says you remember who bought powder off the books. <<if copper() >= 500>> #line:s1_pratt_pay
+    <<pay_copper 500>>
+    Pratt looks at the coins for a long moment, then sweeps them off the counter.
+    <<jump S1_PrattBill>>
+-> Leave him. #line:s1_pratt_leave
+===
+
+title: S1_PrattCheck
+---
+<<if not check_passed()>>
+    Pratt: I've nothing to say to you. Nothing. Go away.
+    He won't meet your eye. There's something here. Try again another way.
+    <<stop>>
+<<endif>>
+<<jump S1_PrattBill>>
+===
+
+title: S1_PrattBill
+---
+<<set_flag flag.s1-bill-found true>>
+Pratt pulls a crumpled bill from the bottom of a drawer and pushes it at you as if it burns.
+<<read readable.powder-bill>>
+Pratt: Jem Tarrow. Pawnshop in the Diggings. Buys anything. I didn't ask why. I should have.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Raven silver again. Everything in this town smells of it.
+<<endif>>
+===
+
+title: S1_Tarrow
+---
+<<if flag("flag.s1-done")>>
+    Jem Tarrow: Closed. For good, it seems.
+    <<stop>>
+<<endif>>
+<<if not flag("flag.s1-bill-found")>>
+    Jem Tarrow: Buying or selling? I do both. Quietly.
+    <<stop>>
+<<endif>>
+A round, soft-handed man in a shop full of other people's things. He sees the bill and sighs.
+Jem Tarrow: Pratt. Never trust a man with a conscience.
+Jem Tarrow: I bought powder. Powder's no crime. What someone did with it after is not my business.
+-> Who did you buy it for? Say it now. #check:intimidation:17 #line:s1_tarrow_intimidate
+    <<jump S1_TarrowCheck>>
+-> Tell me, and I'll speak for you when they come for you. #check:diplomacy:17 #line:s1_tarrow_diplomacy
+    <<jump S1_TarrowCheck>>
+-> \[The Mark\] Let the cold in your hand ask him. <<if not mark_forbidden()>> #line:s1_tarrow_mark
+    <<mark favor>>
+    The room grows cold. Tarrow's breath shows. He stares at your hand and starts talking very fast.
+    <<jump S1_Named>>
+-> \[The Mark\] \[Anathema\] Let the cold ask him, against your saint. <<if mark_forbidden()>> #line:s1_tarrow_mark_anathema
+    <<mark favor>>
+    <<anathema>>
+    The room grows cold. Tarrow stares at your hand and starts talking very fast.
+    <<jump S1_Named>>
+===
+
+title: S1_TarrowCheck
+---
+<<if check_passed()>>
+    <<jump S1_Named>>
+<<endif>>
+Jem Tarrow: Names? I forget names. It's very good for business.
+Still, he bought the powder, and the bill proves it. That's enough to hand him over.
+<<jump S1_Hand>>
+===
+
+title: S1_Named
+---
+<<set_flag flag.s1-tarrow-confessed true>>
+Jem Tarrow: Harrow. Captain Harrow, Sir Garrick's man. Paid in Raven silver. Said it was to bring down "an old wall".
+Jem Tarrow: I'll say it again if I must. Just don't let the Raven men know it was me.
+<<if in_party("companion.wren-ashby")>>
+    Wren goes very still at the name.
+<<endif>>
+<<jump S1_Hand>>
+===
+
+title: S1_Hand
+---
+-> Hand him to the Compact. They lost the most. #line:s1_compact
+    <<set_flag flag.s1-tarrow-compact true>>
+    Brunna's diggers march him off between them. Nobody is gentle, but nobody is cruel.
+    <<standing faction.deepdelve-compact 10>>
+    <<standing individual.brunna-ironvein 5>>
+    <<standing standing.law-chaos -5>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Compact justice. He'll wish it was the Lady's. But it's fair, in its way.
+    <<endif>>
+-> Hand him to Lady Thorne's court. #line:s1_court
+    <<set_flag flag.s1-tarrow-court true>>
+    Sergeant Ada Moss takes him for Lady Thorne's court. Brunna grumbles, but she pays.
+    <<standing individual.elinor-thorne 5>>
+    <<standing standing.law-chaos 5>>
+    <<if in_party("companion.wren-ashby")>>
+        Wren: A court. Good. Let it be done properly.
+        <<standing companion.wren-ashby 5>>
+    <<endif>>
+<<set_flag flag.s1-done true>>
+<<quest_complete quest.s1-powder>>
+===

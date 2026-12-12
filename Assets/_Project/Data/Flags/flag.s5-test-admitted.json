@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-test-admitted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook admitted his test",
+  "description": "S5: the player asked, and Rook admitted the errand is a test.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5_Offer"
+}

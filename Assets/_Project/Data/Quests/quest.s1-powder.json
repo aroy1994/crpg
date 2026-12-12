@@ -1,0 +1,50 @@
+{
+  "id": "quest.s1-powder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Powder and Lies",
+  "description": "S1: who sold the blasting powder?",
+  "giver": "Brunna Ironvein",
+  "giverId": "individual.brunna-ironvein",
+  "category": "side",
+  "stages": [
+    {
+      "id": "find",
+      "journal": "Brunna wants the name of whoever sold the army-grade powder used in the blast. Pratt, at the market, sells blasting powder to the Compact.",
+      "objectives": [
+        {
+          "id": "pratt",
+          "text": "Find out what Pratt knows",
+          "completeOnFlag": "flag.s1-bill-found"
+        }
+      ],
+      "nextStageWhenDone": "tarrow"
+    },
+    {
+      "id": "tarrow",
+      "journal": "Pratt's bill of sale names Jem Tarrow, a pawnbroker in the Diggings, who bought four kegs \"for a friend of the Burnt Mill\".",
+      "objectives": [
+        {
+          "id": "name",
+          "text": "Get a name out of Jem Tarrow",
+          "completeOnFlag": "flag.s1-tarrow-confessed",
+          "optional": true
+        },
+        {
+          "id": "hand",
+          "text": "Hand Tarrow over to someone who will judge him",
+          "completeOnFlag": "flag.s1-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Jem Tarrow sold the powder, and someone will judge him for it.",
+  "failedText": "",
+  "rewards": {
+    "experience": 60,
+    "copper": 2000,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

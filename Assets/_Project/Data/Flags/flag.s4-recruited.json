@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-recruited",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old soldiers recruited",
+  "description": "S4: Holloway's band went back to the Grey Company.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S4_RecruitCheck"
+}

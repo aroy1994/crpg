@@ -1,0 +1,108 @@
+// T-8: S3 The Quiet Sleep (giver Father Tobin, after M5). Three miners who worked nearest the old wall came up and
+// will not wake: still and cold, nothing more is shown. Cures: St. Corvin's rite with the Warden's Ring from the
+// Vigil's halls (Mark -5, the Vigil's Blessing), or Elsa Reed's wakeroot (S5). Third way: help Rook lock them away.
+
+title: S3_Offer
+---
+<<set_flag flag.s3-offered true>>
+Father Tobin: Before you go. Three of the miners you brought up from the deep. They're asleep, and they won't wake.
+Father Tobin: Not fever. Not a blow to the head. They're just... still. And cold, however many blankets I pile on.
+Father Tobin: They were working nearest that old wall, the families say. Will you help me find a way to wake them?
+-> I'll help. #line:s3_offer_yes
+    <<quest_start quest.s3-quiet-sleep>>
+    Father Tobin: Bless you. I'll keep them warm and keep praying. The Inquisitor's been asking about them too.
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: I know them. Ossie, Bell and young Carrow. Please.
+    <<endif>>
+-> I can't promise anything. #line:s3_offer_no
+    <<set_flag flag.s3-offered false>>
+    Father Tobin: Nobody can. Come back if you find something.
+===
+
+title: S3_Tobin
+---
+// Father Tobin's hub while S3 is open: the cures the party has found so far.
+Father Tobin: They're no worse. No better. Have you found anything?
+-> \[Warden's Ring\] This came from the old watchers in the Breach. <<if has_item("item.warden-ring")>> #line:s3_rite
+    <<jump S3_Rite>>
+-> \[Wakeroot\] Elsa Reed sent this. Steeped, not boiled. <<if has_item("item.wakeroot")>> #line:s3_wakeroot
+    <<jump S3_Wakeroot>>
+-> \[Elsa's notes\] Her notes say how to make the wakeroot remedy. <<if flag("flag.s5-notes-read") and not has_item("item.wakeroot")>> #check:medicine:16 #line:s3_brew
+    <<if check_passed()>>
+        <<jump S3_Wakeroot>>
+    <<endif>>
+    The roots you dig at the woods' edge are the wrong ones. The brew does nothing. You could try again.
+-> Not yet. #line:s3_nothing
+    Father Tobin: Then I'll keep praying. It's what I have.
+===
+
+title: S3_Rite
+---
+<<set_flag flag.s3-cure-rite true>>
+Father Tobin turns the ring over in his hands. It doesn't warm.
+Father Tobin: Corvin's watchers. Keepers of doors. Then the old rite might reach them. Hold this, and say the words with me.
+<<mark rite>>
+<<grant_feat feat.vigils-blessing>>
+You speak the rite over each sleeper in turn. The cold goes out of the room, and out of your hand with it.
+One by one they breathe deeper, and wake, and ask for water.
+<<standing individual.father-tobin 10>>
+<<standing faction.church 5>>
+<<standing standing.good-evil 5>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: A ring and a prayer. I'd like very much to know why that worked.
+<<endif>>
+<<jump S3_Woken>>
+===
+
+title: S3_Wakeroot
+---
+<<set_flag flag.s3-cure-wakeroot true>>
+<<take_item item.wakeroot>>
+Father Tobin: Old remedies. My grandmother would have known it. Let's try.
+You steep the root as the notes say. By evening the sleepers stir, then wake, and ask for water.
+Father Tobin: The Church doesn't teach this. Maybe it should.
+<<standing individual.father-tobin 5>>
+<<standing faction.hedge-mages 5>>
+<<standing standing.good-evil 5>>
+<<if flag("flag.s5-elsa-hidden")>>
+    <<suspicion 5>>
+    Inquisitor Rook will hear about a witch's remedy. He hears about everything.
+<<endif>>
+<<jump S3_Woken>>
+===
+
+title: S3_Woken
+---
+<<set_flag flag.s3-done true>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Carrow's asking for his mother. He's asking for his mother. Thank you.
+    <<standing companion.tobias-underhill 10>>
+<<endif>>
+<<quest_complete quest.s3-quiet-sleep>>
+===
+
+title: S3_Rook
+---
+// Inquisitor Rook's offer while S3 is open: lock the sleepers away.
+<<set_flag flag.s3-rook-asked true>>
+Inquisitor Rook: The sleepers. You've seen them. Cold, like your hand. The Order has a place for such things.
+Inquisitor Rook: A sealed room beneath the chapel, under guard, until we understand it. Help me carry them down.
+-> Do it. Lock them away. #line:s3_lock
+    <<set_flag flag.s3-locked-away true>>
+    <<set_flag flag.s3-done true>>
+    You carry them down the crypt stair in silence. Rook seals the door with grey wax.
+    Father Tobin watches from the chapel door and says nothing at all.
+    <<standing individual.matthias-rook 10>>
+    <<standing faction.order-of-the-pyre 10>>
+    <<standing individual.father-tobin -10>>
+    <<standing standing.good-evil -5>>
+    <<standing standing.law-chaos 5>>
+    <<suspicion -10>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: They're miners. Not things. You put them in a hole in the ground.
+        <<standing companion.tobias-underhill -10>>
+    <<endif>>
+    <<quest_complete quest.s3-quiet-sleep>>
+-> No. They're Father Tobin's to tend. #line:s3_lock_no
+    Inquisitor Rook: As you like. I'll be watching them, and you.
+===

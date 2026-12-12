@@ -1,0 +1,10 @@
+{
+  "id": "flag.s1-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S1 offered",
+  "description": "S1: Brunna offered Powder and Lies (false again if the player said not now).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S1_Offer"
+}

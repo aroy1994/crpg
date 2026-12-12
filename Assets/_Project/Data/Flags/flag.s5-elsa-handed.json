@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-elsa-handed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elsa handed to Rook",
+  "description": "S5: Elsa Reed was turned in to Inquisitor Rook.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5_TurnIn"
+}

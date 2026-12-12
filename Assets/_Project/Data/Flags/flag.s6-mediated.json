@@ -1,0 +1,10 @@
+{
+  "id": "flag.s6-mediated",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tithe barn mediated",
+  "description": "S6: the grant's own terms split it: the Church keeps the barn, the village keeps the mill.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S6_Mediate"
+}

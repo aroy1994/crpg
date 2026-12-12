@@ -1,0 +1,137 @@
+// T-8: S5 The Witch at the Woods' Edge (giver Inquisitor Rook, from M4). Find Elsa Reed at Reed's Hollow. It is
+// also Rook's test of the player, which he admits if asked. Ends: turn her in, or hide her. Her notes (R14) carry
+// the closed-ring sign (flag.closed-ring-sign), which helps with the Vigil in M6, and the wakeroot remedy for S3.
+
+title: S5_Offer
+---
+<<set_flag flag.s5-offered true>>
+Inquisitor Rook: A task, since you're so useful. There's a herb-woman at Reed's Hollow, where the deep woods start.
+Inquisitor Rook: Elsa Reed. Remedies, charms, old words over sick cows. The farmers trust her. I'd like to meet her.
+Inquisitor Rook: Bring her to me. Gently, if you can.
+-> Why send me? You have your own people. #line:s5_why
+    <<set_flag flag.s5-test-admitted true>>
+    Inquisitor Rook: Because I'd like to see what you do. Yes, it's a test. You'd have worked that out.
+    Inquisitor Rook: Most people pass it by doing what they're told. I find that tells me very little.
+    <<if in_party("companion.aurelian-vance")>>
+        Vance: An honest inquisitor. Something's wrong with the world.
+    <<endif>>
+    <<jump S5_Accept>>
+-> I'll find her. #line:s5_yes
+    <<jump S5_Accept>>
+-> No. #line:s5_no
+    <<set_flag flag.s5-offered false>>
+    Inquisitor Rook: Noted.
+===
+
+title: S5_Accept
+---
+<<quest_start quest.s5-witch>>
+Inquisitor Rook: South and west, past the last of Old Dell. Follow the smoke and the smell of drying herbs.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: My mam bought fever-bark from her once. Worked, too.
+<<endif>>
+===
+
+title: S5_Elsa
+---
+<<if flag("flag.s5-elsa-met")>>
+    <<if flag("flag.s5-elsa-hidden")>>
+        Elsa Reed: Still here? Go on, before someone sees you with me.
+    <<else>>
+        Elsa Reed: Well? Are you taking me, or aren't you?
+        <<jump S5_Choice>>
+    <<endif>>
+    <<stop>>
+<<endif>>
+<<set_flag flag.s5-elsa-met true>>
+A small grey-haired woman stands outside a hut hung with drying plants. She doesn't seem surprised.
+Elsa Reed: The Inquisitor sent you. He always sends someone first. To see.
+Elsa Reed: Sit, then. I'll not run. My knees are too old for running.
+<<if mark_visible()>>
+    She takes your marked hand without asking and turns it to the light.
+    Elsa Reed: Something old and cold is in you. Not much. Not yet.
+<<endif>>
+<<if quest_state("quest.s3-quiet-sleep") != "not_started">>
+    Elsa Reed: And a cold sleep on the miners, Father Tobin says. I've something for that. But read this first.
+<<else>>
+    Elsa Reed: Something old is stirring under that hill. I feel it on cold mornings. You'd best read this.
+<<endif>>
+She hands you a small bound book of plant drawings.
+<<set_flag flag.s5-notes-read true>>
+<<set_flag flag.closed-ring-sign true>>
+<<read readable.reed-notes>>
+Elsa Reed: Mother S. taught me that. I've drawn the ring the way she drew it. I don't know what it means.
+<<if in_party("companion.aurelian-vance")>>
+    Vance: A sealed ring. I've seen that shape. Somewhere very old.
+<<endif>>
+<<jump S5_Choice>>
+===
+
+title: S5_Choice
+---
+-> Come with me. The Inquisitor's waiting. #line:s5_turn_in
+    <<jump S5_TurnIn>>
+-> Hide. Somewhere he won't look. I'll tell him you'd gone. #line:s5_hide
+    <<jump S5_Hide>>
+-> I need to think. #line:s5_think
+    Elsa Reed: Think, then. I'll put the kettle on.
+===
+
+title: S5_TurnIn
+---
+<<set_flag flag.s5-elsa-handed true>>
+<<set_flag flag.s5-done true>>
+Elsa Reed: Well. I've had a long life, and most of it was mine. Let's not keep him waiting.
+She walks back with you, slowly. Rook meets you at the edge of Old Dell and takes her arm, quite gently.
+Inquisitor Rook: Thank you. You did as you were asked. I'll remember that, for good and ill.
+<<standing individual.matthias-rook 10>>
+<<standing faction.order-of-the-pyre 5>>
+<<standing faction.hedge-mages -10>>
+<<standing standing.good-evil -5>>
+<<standing standing.law-chaos 5>>
+<<suspicion -10>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: She cured my mam's fever. That's what she did. That's all she ever did.
+    <<standing companion.tobias-underhill -10>>
+<<endif>>
+<<quest_complete quest.s5-witch>>
+===
+
+title: S5_Hide
+---
+<<set_flag flag.s5-elsa-hidden true>>
+Elsa Reed: There's a charcoal-burner's hut three valleys over. He'll ask no questions. Take this, for your sleepers.
+<<give_item item.wakeroot>>
+Elsa Reed: Steeped, not boiled. Don't forget that.
+<<standing faction.hedge-mages 10>>
+<<standing standing.good-evil 5>>
+<<standing standing.law-chaos -5>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Good. Good. She'll be all right.
+    <<standing companion.tobias-underhill 5>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Rook won't believe you, you know.
+<<endif>>
+===
+
+title: S5_Report
+---
+// Inquisitor Rook, once Elsa is hidden.
+Inquisitor Rook: Well? Where is Elsa Reed?
+-> Gone when I got there. The hut was cold. #check:deception:20 #line:s5_lie
+    <<if check_passed()>>
+        Inquisitor Rook: Gone. How unfortunate. Well. People do go.
+        <<suspicion 5>>
+    <<else>>
+        Inquisitor Rook: The kettle on her hearth was still warm, I'm told. You should lie about smaller things.
+        <<suspicion 15>>
+        <<standing individual.matthias-rook -10>>
+    <<endif>>
+-> I found her. I let her go. She's a herb-woman, nothing more. #line:s5_truth
+    Inquisitor Rook: The truth. That's rarer than you'd think. I'm not pleased. But I'm interested.
+    <<suspicion 10>>
+    <<standing individual.matthias-rook 5>>
+<<set_flag flag.s5-done true>>
+<<quest_complete quest.s5-witch>>
+===

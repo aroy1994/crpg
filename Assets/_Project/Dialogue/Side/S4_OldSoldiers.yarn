@@ -1,0 +1,135 @@
+// T-8: S4 Old Soldiers (giver Captain Hale). Veteran bandits at the Burnt Mill on the Ravensmoor road, led by
+// Sergeant Bea Holloway. Some served with Wren in the Grey Company. Ends: recruit them (back into the Company),
+// scatter them, or wipe them out (encounter.s4-burnt-mill, scaled for levels 1-3).
+
+title: S4_Offer
+---
+<<set_flag flag.s4-offered true>>
+Captain Hale: Work, if you want it. Somebody's robbing carts on the Ravensmoor road. Out of the old Burnt Mill.
+Captain Hale: They're not boys. They hold a road like soldiers. Because they were soldiers. Some of them mine.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Holloway. It's Bea Holloway's lot, isn't it?
+    Captain Hale: It is. Deserted after Ravensmoor. Took six with her.
+<<endif>>
+Captain Hale: Twenty crowns to clear the road. How is up to you. I'd rather not bury old friends.
+-> I'll clear the road. #line:s4_offer_yes
+    <<quest_start quest.s4-old-soldiers>>
+    Captain Hale: South past the signpost. You'll smell the old smoke before you see it.
+-> Not now. #line:s4_offer_no
+    <<set_flag flag.s4-offered false>>
+    Captain Hale: The road will still be there. So will they.
+===
+
+title: S4_Hale
+---
+<<if flag("flag.s4-done")>>
+    <<if flag("flag.s4-recruited")>>
+        Captain Hale: Holloway's back on the books. On probation. Don't tell her I said it's good to have her.
+    <<elseif flag("flag.s4-wiped-out")>>
+        Captain Hale: The road's clear. I've paid. Don't expect me to thank you for how.
+    <<else>>
+        Captain Hale: Road's clear. Holloway's gone south, they say. Good. Let someone else worry about her.
+    <<endif>>
+<<else>>
+    Captain Hale: The Burnt Mill. South road, past the signpost.
+<<endif>>
+===
+
+title: S4_Holloway
+---
+<<if flag("flag.s4-done")>>
+    <<stop>>
+<<endif>>
+A broad woman sits by a smoky fire in the mill's black shell, a sword across her knees. Six others watch you come.
+Sergeant Bea Holloway: That's close enough. Hale send you? He always did hate doing his own work.
+<<if in_party("companion.wren-ashby")>>
+    Sergeant Bea Holloway: Ashby. Saints. They've still got you holding the line for crowns.
+    Wren: Better than robbing farm carts, Bea.
+<<endif>>
+Sergeant Bea Holloway: A Raven captain paid us to keep four kegs dry here for one night, before the mine went up. We didn't ask.
+Sergeant Bea Holloway: Since then, nobody hires. So we take tolls. Say your piece.
+-> Come back to the Company. Hale will take you. <<if not in_party("companion.wren-ashby")>> #check:diplomacy:18 #line:s4_recruit
+    <<jump S4_RecruitCheck>>
+-> Wren can vouch for you. Come back to the Company. <<if in_party("companion.wren-ashby")>> #check:diplomacy:15 #line:s4_recruit_wren
+    <<jump S4_RecruitCheck>>
+-> Leave the vale tonight, or we fight. #check:intimidation:18 #line:s4_scatter
+    <<jump S4_ScatterCheck>>
+-> You've robbed this road long enough. #line:s4_fight
+    <<jump S4_Fight>>
+===
+
+title: S4_RecruitCheck
+---
+<<if not check_passed()>>
+    Sergeant Bea Holloway: Back to Hale, hat in hand? No. I'd sooner hang.
+    <<jump S4_LastWord>>
+<<endif>>
+<<set_flag flag.s4-recruited true>>
+Holloway looks at the fire a long time. Then she sheathes the sword.
+Sergeant Bea Holloway: Fine. Tell Hale we'll want back pay. He won't give it. Tell him anyway.
+<<standing individual.captain-hale 10>>
+<<standing faction.grey-company 10>>
+<<standing standing.good-evil 5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Thank you. Truly.
+    <<standing companion.wren-ashby 10>>
+<<endif>>
+<<jump S4_Done>>
+===
+
+title: S4_ScatterCheck
+---
+<<if not check_passed()>>
+    Sergeant Bea Holloway: Brave. I've been threatened by better. Nobody's leaving.
+    <<jump S4_LastWord>>
+<<endif>>
+<<set_flag flag.s4-scattered true>>
+Sergeant Bea Holloway: ...All right. There are easier roads than this one. Pack up, lads.
+By nightfall the mill is empty except for the smoke.
+<<standing individual.captain-hale 5>>
+<<standing standing.law-chaos -5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Somebody else's road now. Somebody else's problem.
+<<endif>>
+<<jump S4_Done>>
+===
+
+title: S4_LastWord
+---
+-> Then we fight. #line:s4_last_fight
+    <<jump S4_Fight>>
+-> Walk away for now. #line:s4_last_leave
+    Sergeant Bea Holloway: That's the first sensible thing you've said.
+===
+
+title: S4_Fight
+---
+<<set_flag flag.s4-fight true>>
+Holloway stands, and her people stand with her.
+Sergeant Bea Holloway: Ravensmoor taught us how this goes. Come on, then.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Bea, don't. Please.
+<<endif>>
+<<fight encounter.s4-burnt-mill>>
+===
+
+title: S4_AfterFight
+---
+<<set_flag flag.s4-wiped-out true>>
+Smoke, and the quiet after. Nobody in the old mill will rob a road again.
+<<standing individual.captain-hale 5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: I knew her. I knew all of them. I'll bury them myself.
+    <<standing companion.wren-ashby -10>>
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Soldiers. Like the ones who lit our fuse. Still doesn't feel like winning.
+<<endif>>
+<<jump S4_Done>>
+===
+
+title: S4_Done
+---
+<<set_flag flag.s4-done true>>
+<<quest_complete quest.s4-old-soldiers>>
+===

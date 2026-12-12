@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-ledger-copied",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penn's ledger copied",
+  "description": "S2: the player copied Penn's ledger and left it in place.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Desk"
+}

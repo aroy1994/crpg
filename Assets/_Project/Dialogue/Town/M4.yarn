@@ -228,6 +228,12 @@ title: Silverdell_FatherTobin
 <<if flag("flag.m5-done") and not flag("flag.m6-done") and not flag("flag.m6-corvin-rite")>>
     <<jump Tobin_CorvinRite>>
 <<endif>>
+// T-8: S3 The Quiet Sleep, after the rite (or after M6).
+<<if flag("flag.m5-done") and quest_state("quest.s3-quiet-sleep") == "not_started">>
+    <<jump S3_Offer>>
+<<elseif quest_state("quest.s3-quiet-sleep") == "active">>
+    <<jump S3_Tobin>>
+<<endif>>
 <<if flag("flag.m4-dream-accepted")>>
     Father Tobin: You look tired. Not the honest kind of tired. Are you sleeping? What are you dreaming?
     -> Nothing worth telling. #line:town_tobin_dream_lie

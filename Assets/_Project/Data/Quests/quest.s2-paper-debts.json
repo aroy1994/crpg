@@ -1,0 +1,43 @@
+{
+  "id": "quest.s2-paper-debts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paper Debts",
+  "description": "S2: Penn is selling Lady Thorne's debts to Blackwood.",
+  "giver": "Master Ludo Brack",
+  "category": "side",
+  "stages": [
+    {
+      "id": "ledger",
+      "journal": "Master Brack, the assayer, saw figures on Osric Penn's desk: Lady Thorne's debts, with a price beside each. Penn keeps a private red ledger in his back room.",
+      "objectives": [
+        {
+          "id": "take",
+          "text": "Steal or copy Penn's ledger",
+          "completeOnFlag": "flag.s2-ledger-taken"
+        }
+      ],
+      "nextStageWhenDone": "penn"
+    },
+    {
+      "id": "penn",
+      "journal": "Penn is selling Lady Thorne's debts to the House of Blackwood through Sir Garrick, for a commission he hides from his own House. What I do with that is up to me.",
+      "objectives": [
+        {
+          "id": "decide",
+          "text": "Decide what to do about Penn",
+          "completeOnFlag": "flag.s2-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Penn's sale is settled, one way or another.",
+  "failedText": "",
+  "rewards": {
+    "experience": 60,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

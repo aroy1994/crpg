@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S2 done",
+  "description": "S2: Paper Debts is finished.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Expose, S2_Blackmail, S2_Cut"
+}

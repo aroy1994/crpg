@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-penn-cut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Took a cut from Penn",
+  "description": "S2: the player took 30 crowns of Penn's commission and gave the ledger back to burn; the sale goes ahead.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Cut"
+}

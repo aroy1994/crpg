@@ -1,0 +1,137 @@
+// T-8: S6 The Tithe Barn (small). Brother Osgood, the Bishop's steward, claims Old Dell's tithe barn and mill (R13).
+// Will Thatcher speaks for the farmers. Ends: mediate, side with the Church, or side with the farmers. Tobs scorns
+// the Church's claim; Wren favors a fair mediation. The steward reports to Bishop Anselm, who remembers it in M7.
+
+title: S6_Claim
+---
+<<declare $s6_argued = false>>
+A notice is nailed to a post by the barn door, under a church seal. Someone has written on it in charcoal.
+<<read readable.tithe-claim>>
+<<if quest_state("quest.s6-tithe-barn") == "not_started">>
+    <<quest_start quest.s6-tithe-barn>>
+<<endif>>
+===
+
+title: S6_Osgood
+---
+<<if flag("flag.s6-done")>>
+    <<if flag("flag.s6-church")>>
+        Brother Osgood: The Bishop will hear of your help. He forgets nothing, you know.
+    <<else>>
+        Brother Osgood: Good day. I've a long report to write.
+    <<endif>>
+    <<stop>>
+<<endif>>
+<<if quest_state("quest.s6-tithe-barn") == "not_started">>
+    <<quest_start quest.s6-tithe-barn>>
+<<endif>>
+A neat man in grey with a satchel of papers and a seal ring. He smiles as if it costs him.
+Brother Osgood: The barn and mill are Church land, granted in the year 604. His Excellency merely asks for what is his.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: His. In a year when half of Old Dell is burying someone.
+<<endif>>
+<<jump S6_Choice>>
+===
+
+title: S6_Will
+---
+<<if flag("flag.s6-done")>>
+    <<if flag("flag.s6-farmers")>>
+        Will Thatcher: Still our barn. Still our mill. We won't forget it.
+    <<else>>
+        Will Thatcher: It's done. Doesn't mean I have to like it.
+    <<endif>>
+    <<stop>>
+<<endif>>
+<<if quest_state("quest.s6-tithe-barn") == "not_started">>
+    <<quest_start quest.s6-tithe-barn>>
+<<endif>>
+A big farmer with flour in his beard stands in the mill door as if he could hold it shut alone.
+Will Thatcher: Six hundred and four. Nobody's seen this grant. Our grandfathers built that barn with their own hands.
+Will Thatcher: If the Bishop takes the mill, we grind at his price. In a bad year, that's hunger.
+<<jump S6_Choice>>
+===
+
+title: S6_Choice
+---
+-> Let me see this grant. If it's real, we'll find terms both sides can live with. <<if not $s6_argued>> #check:diplomacy:16 #line:s6_mediate
+    <<if check_passed()>>
+        <<jump S6_Mediate>>
+    <<endif>>
+    Brother Osgood: The grant is in Saint's Ford. You may write to the Bishop for it.
+    Will Thatcher: There. You see? There is no grant.
+    <<set $s6_argued to true>>
+    <<jump S6_Choice>>
+-> Grants like that have terms. Let me read them. <<if not $s6_argued>> #check:society:15 #line:s6_society
+    <<if check_passed()>>
+        <<jump S6_Mediate>>
+    <<endif>>
+    You don't know church grants well enough to argue them. Osgood smiles.
+    <<set $s6_argued to true>>
+    <<jump S6_Choice>>
+-> The Church has the grant. The barn is the Bishop's. #line:s6_church
+    <<jump S6_Church>>
+-> The farmers built it. It's theirs. Go home, Brother. #line:s6_farmers
+    <<jump S6_Farmers>>
+-> I'll think about it. #line:s6_later
+===
+
+title: S6_Mediate
+---
+<<set_flag flag.s6-mediated true>>
+Osgood shows you a copy of the grant. It's real. It also says the Church must keep the mill "for the common grinding".
+You point at the line. The steward reads it twice.
+Brother Osgood: ...The Church keeps the barn. The mill stays with the village, at the old rate. That is what it says.
+Will Thatcher: I'll take that. And I'll take it in writing.
+<<standing faction.church 5>>
+<<standing individual.anselm 5>>
+<<standing standing.law-chaos 5>>
+<<standing standing.good-evil 5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Nobody got everything. That's usually how you know it was fair.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+<<jump S6_Done>>
+===
+
+title: S6_Church
+---
+<<set_flag flag.s6-church true>>
+Brother Osgood: Thank you. Order is a kindness, though few see it at the time.
+Will Thatcher spits in the dust and goes back inside the mill. The door bangs.
+<<standing faction.church 10>>
+<<standing individual.anselm 10>>
+<<standing standing.law-chaos 5>>
+<<standing standing.good-evil -5>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: The Church gets its barn. Old Dell gets a sermon about it. Lovely.
+    <<standing companion.tobias-underhill -10>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: You didn't even ask to see the grant.
+    <<standing companion.wren-ashby -5>>
+<<endif>>
+<<jump S6_Done>>
+===
+
+title: S6_Farmers
+---
+<<set_flag flag.s6-farmers true>>
+Brother Osgood: I see. I will write that the village refused, and who helped them refuse.
+He folds the claim very small and leaves for Saint's Ford. Will Thatcher shakes your hand hard enough to hurt.
+<<standing faction.church -10>>
+<<standing individual.anselm -10>>
+<<standing standing.law-chaos -5>>
+<<standing standing.good-evil 5>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Ha! Did you see his face?
+    <<standing companion.tobias-underhill 10>>
+<<endif>>
+<<jump S6_Done>>
+===
+
+title: S6_Done
+---
+<<set_flag flag.s6-done true>>
+<<quest_complete quest.s6-tithe-barn>>
+===

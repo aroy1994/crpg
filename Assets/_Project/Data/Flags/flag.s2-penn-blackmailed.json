@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-penn-blackmailed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penn blackmailed",
+  "description": "S2: the player blackmailed Penn for 50 crowns and kept the ledger.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Blackmail"
+}

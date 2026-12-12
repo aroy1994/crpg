@@ -1,0 +1,10 @@
+{
+  "id": "flag.s1-tarrow-compact",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tarrow to the Compact",
+  "description": "S1: Jem Tarrow was handed to the Compact's guild justice.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S1_Hand"
+}

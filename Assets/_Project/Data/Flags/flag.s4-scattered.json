@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-scattered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old soldiers scattered",
+  "description": "S4: Holloway's band left the vale.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S4_ScatterCheck"
+}

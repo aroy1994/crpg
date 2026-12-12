@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S2 offered",
+  "description": "S2: Brack told the player about Penn's sale (false again if the player declined).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Offer"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "quest.s6-tithe-barn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Tithe Barn",
+  "description": "S6: the Bishop's steward claims Old Dell's tithe barn and mill.",
+  "giver": "Brother Osgood",
+  "category": "side",
+  "stages": [
+    {
+      "id": "dispute",
+      "journal": "Brother Osgood, the Bishop's steward, has nailed a claim to Old Dell's tithe barn: the barn and mill are Church land by a grant of 604. Will Thatcher and the farmers say no one has seen the grant.",
+      "objectives": [
+        {
+          "id": "settle",
+          "text": "Settle the tithe barn dispute",
+          "completeOnFlag": "flag.s6-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "The tithe barn dispute is settled.",
+  "failedText": "",
+  "rewards": {
+    "experience": 30,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

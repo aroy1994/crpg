@@ -1,0 +1,32 @@
+{
+  "id": "quest.s3-quiet-sleep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Quiet Sleep",
+  "description": "S3: three miners who worked near the old wall will not wake.",
+  "giver": "Father Tobin",
+  "giverId": "individual.father-tobin",
+  "category": "side",
+  "stages": [
+    {
+      "id": "cure",
+      "journal": "Three miners brought up from the deep will not wake: still and cold, Father Tobin says, however he warms them. Something from the old place might reach them, or an old remedy. Inquisitor Rook has his own ideas.",
+      "objectives": [
+        {
+          "id": "wake",
+          "text": "Find a way to wake the sleepers, or decide their fate",
+          "completeOnFlag": "flag.s3-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "The sleepers' fate is settled.",
+  "failedText": "",
+  "rewards": {
+    "experience": 80,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 1
+  }
+}

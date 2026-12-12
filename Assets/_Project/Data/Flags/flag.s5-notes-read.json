@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-notes-read",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Elsa's notes",
+  "description": "S5: the player read Elsa's herb notes (R14); with them the wakeroot can be brewed for S3.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5_Elsa"
+}

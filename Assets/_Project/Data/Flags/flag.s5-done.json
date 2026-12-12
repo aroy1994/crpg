@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S5 done",
+  "description": "S5: The Witch at the Woods' Edge is finished.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5_TurnIn, S5_Report"
+}

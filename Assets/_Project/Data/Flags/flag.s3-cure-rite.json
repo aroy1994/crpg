@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-cure-rite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleepers cured by the rite",
+  "description": "S3: St. Corvin's rite with the Warden's Ring woke the sleepers.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Rite"
+}

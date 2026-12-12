@@ -1,0 +1,30 @@
+{
+  "id": "encounter.s4-burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old soldiers at the Burnt Mill",
+  "description": "S4: Bea Holloway (a Hollow Banner sergeant block) and her deserters. Built at level 2: 60 + 20 = 80 XP, moderate; scales to level 3 with more cutthroats or thugs.",
+  "creatures": [
+    {
+      "creatureId": "creature.hollow-banner-sergeant",
+      "count": 1,
+      "placement": "front"
+    },
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [
+    "creature.hollow-banner-cutthroat",
+    "creature.hollow-banner-thug",
+    "creature.hollow-banner-archer"
+  ],
+  "levelType": "scaled",
+  "minLevel": 2,
+  "maxLevel": 3,
+  "threat": "moderate",
+  "kind": "side",
+  "victoryFlag": "flag.s4-beaten"
+}

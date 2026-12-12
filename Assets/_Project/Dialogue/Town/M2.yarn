@@ -137,7 +137,17 @@ title: Silverdell_Rook
         Vance: Inquisitor. Surely the Ashen have real witches to burn.
         Inquisitor Rook: Magister. The Order is always pleased to learn what the Collegium thinks is real.
     <<endif>>
-<<elseif has_feat("feat.hollow-strength")>>
+    <<stop>>
+<<endif>>
+// T-8: S5 (his test: Elsa Reed) and S3 (locking the sleepers away).
+<<if flag("flag.s5-elsa-hidden") and not flag("flag.s5-done")>>
+    <<jump S5_Report>>
+<<elseif quest_state("quest.s3-quiet-sleep") == "active" and not flag("flag.s3-rook-asked")>>
+    <<jump S3_Rook>>
+<<elseif flag("flag.m4-started") and quest_state("quest.s5-witch") == "not_started">>
+    <<jump S5_Offer>>
+<<endif>>
+<<if has_feat("feat.hollow-strength")>>
     Inquisitor Rook: You stand differently than you did. Like someone with something standing behind them.
     -> \[The Mark\] Look at him until he looks away. <<if not mark_forbidden()>> #line:m4_rook_mark_stare
         <<mark favor>>
@@ -161,6 +171,12 @@ title: Silverdell_Brunna
 <<meet faction.deepdelve-compact>>
 <<if flag("flag.m2-lead-brunna")>>
     <<if flag("flag.m2-leads-done")>>
+        // T-8: S1 Powder and Lies.
+        <<if quest_state("quest.s1-powder") == "not_started">>
+            <<jump S1_Offer>>
+        <<elseif quest_state("quest.s1-powder") == "active">>
+            <<jump S1_Brunna>>
+        <<endif>>
         Brunna: Gate's clear. My lads did it with their hands. Bring my people out.
     <<else>>
         Brunna: My crews are on the gate, day and night. It'll be open by the time you've something worth taking down there.
@@ -219,6 +235,12 @@ title: Silverdell_CaptainHale
 <<meet individual.captain-hale>>
 <<meet faction.grey-company>>
 <<if flag("flag.m2-paid-company") or flag("flag.m2-wren-volunteered")>>
+    // T-8: S4 Old Soldiers, once the mine is open.
+    <<if flag("flag.m2-leads-done") and quest_state("quest.s4-old-soldiers") == "not_started">>
+        <<jump S4_Offer>>
+    <<elseif quest_state("quest.s4-old-soldiers") != "not_started">>
+        <<jump S4_Hale>>
+    <<endif>>
     <<if in_party("companion.wren-ashby")>>
         Captain Hale: Wren's yours till the job's done. Bring her back in one piece. She's expensive to replace.
     <<else>>
@@ -278,6 +300,12 @@ Wren: Banners don't blow up mines for fun. Someone paid them.
 title: Silverdell_LudoBrack
 ---
 <<if flag("flag.m2-lead-penn")>>
+    // T-8: S2 Paper Debts.
+    <<if quest_state("quest.s2-paper-debts") == "not_started">>
+        <<jump S2_Offer>>
+    <<elseif quest_state("quest.s2-paper-debts") == "active">>
+        <<jump S2_Brack>>
+    <<endif>>
     Master Brack: I've said too much already. Please. I value ore, not people.
     <<stop>>
 <<endif>>
@@ -326,6 +354,9 @@ title: Silverdell_OsricPenn
 ---
 <<meet individual.osric-penn>>
 <<meet faction.house-fennimore>>
+<<if flag("flag.s2-ledger-taken") and not flag("flag.s2-done")>>
+    <<jump S2_Penn>>
+<<endif>>
 <<if flag("flag.m2-penn-admitted") or flag("flag.m2-penn-refused")>>
     Osric Penn: A pleasure, as always. Do give Lady Thorne my regards. While she can still afford them.
     <<stop>>

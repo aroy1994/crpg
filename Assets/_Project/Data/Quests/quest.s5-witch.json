@@ -1,0 +1,37 @@
+{
+  "id": "quest.s5-witch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Witch at the Woods' Edge",
+  "description": "S5: Rook wants Elsa Reed brought to him. It's also his test of the player.",
+  "giver": "Inquisitor Rook",
+  "giverId": "individual.matthias-rook",
+  "category": "side",
+  "stages": [
+    {
+      "id": "find",
+      "journal": "Inquisitor Rook wants me to bring him Elsa Reed, a herb-woman at Reed's Hollow where the deep woods begin.",
+      "objectives": [
+        {
+          "id": "elsa",
+          "text": "Find Elsa Reed at Reed's Hollow",
+          "completeOnFlag": "flag.s5-elsa-met"
+        },
+        {
+          "id": "decide",
+          "text": "Bring her to Rook, or don't",
+          "completeOnFlag": "flag.s5-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "Elsa Reed's fate is settled, and Rook has his answer about me.",
+  "failedText": "",
+  "rewards": {
+    "experience": 60,
+    "copper": 0,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}

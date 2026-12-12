@@ -59,6 +59,7 @@ namespace Crpg.Editor
             BuildUpperWorkings();
             BuildDeepWorks();
             BuildBreach();
+            BuildBurntMill();
             BuildAllyTest();
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
@@ -188,7 +189,7 @@ namespace Crpg.Editor
         private static void AddToBuildSettings()
         {
             var scenes = EditorBuildSettings.scenes.ToList();
-            foreach (var name in new[] { "Silverdell", "Mine_UpperWorkings", "Mine_DeepWorks", "Mine_Breach", SceneNames.Opening, SceneNames.Chapel })
+            foreach (var name in new[] { "Silverdell", "Mine_UpperWorkings", "Mine_DeepWorks", "Mine_Breach", SceneNames.Opening, SceneNames.Chapel, SceneNames.BurntMill })
             {
                 var path = ScenePath(name);
                 if (scenes.All(s => s.path != path))

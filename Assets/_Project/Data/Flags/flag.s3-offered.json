@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S3 offered",
+  "description": "S3: Father Tobin asked for help with the sleepers (false again if declined).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Offer"
+}

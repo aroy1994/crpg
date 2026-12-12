@@ -1,0 +1,164 @@
+// T-8: S2 Paper Debts (giver Master Ludo Brack, the assayer). Penn is selling Lady Thorne's debts to Blackwood.
+// Steal or copy his private ledger (R12) from the counting-house, then expose him, blackmail him, or take a cut.
+// M7 reads flag.s2-ledger-taken (proof) and flag.s2-penn-exposed (Teague already distrusts Penn).
+
+title: S2_Offer
+---
+<<declare $s2_pressed = false>>
+<<set_flag flag.s2-offered true>>
+Master Brack: You again. I've been thinking about that man with the Raven silver. I can't stop.
+Master Brack: I saw the numbers on Master Penn's desk. The Lady's notes, all of them, and a price beside each.
+Master Brack: Penn's selling her debts. To Blackwood. If they own her debts, they own the mine.
+-> I'll get proof. Where does he keep it? #line:s2_offer_yes
+    <<quest_start quest.s2-paper-debts>>
+    Master Brack: A private ledger, not the House books. A red one, in the desk in his back room.
+    Master Brack: Please. Don't say it was me. I value ore, not people, and people know it.
+    <<if in_party("companion.aurelian-vance")>>
+        Vance: Accounts. Finally, a crime that can be read.
+    <<endif>>
+-> Not my business. #line:s2_offer_no
+    <<set_flag flag.s2-offered false>>
+    Master Brack: No. No, of course. Forget I said anything.
+===
+
+title: S2_Brack
+---
+<<if flag("flag.s2-ledger-taken")>>
+    Master Brack: You have it? Don't show me. I don't want to have seen it.
+<<else>>
+    Master Brack: The red ledger. Penn's back room. Please be careful.
+<<endif>>
+===
+
+title: S2_Desk
+---
+<<if quest_state("quest.s2-paper-debts") == "not_started">>
+    A clerk's desk, locked. Penn's business is his own.
+    <<stop>>
+<<endif>>
+<<if flag("flag.s2-ledger-taken")>>
+    The drawer is as you left it.
+    <<stop>>
+<<endif>>
+Penn's back room. A locked desk, and through the door the scratch of the clerk's pen.
+-> Pick the lock and take the ledger. #check:thievery:17 #line:s2_desk_steal
+    <<if check_passed()>>
+        <<set_flag flag.s2-ledger-stolen true>>
+        <<jump S2_Ledger>>
+    <<endif>>
+    The pick slips. The clerk's pen stops. You step away before he looks in.
+-> Open it gently and copy the pages. He'll never know. #check:society:16 #line:s2_desk_copy
+    <<if check_passed()>>
+        <<set_flag flag.s2-ledger-copied true>>
+        <<pass_time 30>>
+        You work out the figures that matter and copy them in a clean hand, then put everything back.
+        <<jump S2_Ledger>>
+    <<endif>>
+    The columns don't make sense yet. Penn writes in a merchant's shorthand. Come back with a clearer head.
+-> \[Vance\] Let Vance copy it. <<if in_party("companion.aurelian-vance")>> #line:s2_desk_vance
+    <<set_flag flag.s2-ledger-copied true>>
+    <<pass_time 30>>
+    Vance: Hold the lamp. Merchants think shorthand is a lock. It's a courtesy.
+    <<standing companion.aurelian-vance 5>>
+    <<jump S2_Ledger>>
+-> Wait for the clerk to step out, however long it takes. Then take it. #line:s2_desk_wait
+    <<pass_time 180>>
+    <<set_flag flag.s2-ledger-stolen true>>
+    It takes most of the afternoon. When the clerk finally goes for his supper, you force the drawer.
+    <<jump S2_Ledger>>
+-> Leave it for now. #line:s2_desk_leave
+===
+
+title: S2_Ledger
+---
+<<set_flag flag.s2-ledger-taken true>>
+<<give_item item.penn-ledger>>
+<<read readable.penn-ledger>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: A hundred and twenty crowns. For selling a whole valley. Some men come cheap.
+<<endif>>
+===
+
+title: S2_Penn
+---
+// Penn's hub once the party has the ledger.
+Osric Penn: Ah. You have the look of someone who's been reading. Close the door, would you?
+Osric Penn: Let me guess. You found a little red book. And now you'd like something.
+-> I'm taking this to Lady Thorne. #line:s2_expose
+    <<jump S2_Expose>>
+-> Keep quiet costs fifty crowns. And you'll owe me. <<if not $s2_pressed>> #line:s2_blackmail
+    <<jump S2_Blackmail>>
+-> Blackwood pays you a hundred and twenty. Give me a share and I'll forget this. #line:s2_cut
+    <<jump S2_Cut>>
+-> Not yet. #line:s2_penn_later
+    Osric Penn: Of course. Take your time. Everything's for sale eventually.
+===
+
+title: S2_Expose
+---
+<<set_flag flag.s2-penn-exposed true>>
+<<set_flag flag.s2-done true>>
+Osric Penn: She can't pay them anyway, you know. Somebody will own those notes. Better a House that keeps accounts.
+Lady Thorne has the ledger by evening. Penn's door is shut by morning, and a letter goes south to Dame Constance.
+<<standing individual.elinor-thorne 10>>
+<<standing individual.osric-penn -10>>
+<<standing faction.house-fennimore -5>>
+<<standing standing.law-chaos 5>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Good. Out in the light, where everyone can see it.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+<<quest_complete quest.s2-paper-debts>>
+===
+
+title: S2_Blackmail
+---
+Osric Penn: Fifty. You know, I think I've misjudged you. I do hate that.
+-> Pay, Penn. #check:intimidation:16 #line:s2_blackmail_press
+    <<if check_passed()>>
+        <<set_flag flag.s2-penn-blackmailed true>>
+        <<set_flag flag.s2-done true>>
+        <<give_copper 5000>>
+        Penn counts it out without looking at it. You keep the ledger. He knows you will.
+        Osric Penn: A pleasure. I'll remember you.
+        <<standing individual.osric-penn -5>>
+        <<standing standing.good-evil -5>>
+        <<standing standing.law-chaos -5>>
+        <<if in_party("companion.tobias-underhill")>>
+            Tobs: Now that's how you talk to a man like that.
+            <<standing companion.tobias-underhill 5>>
+        <<endif>>
+        <<if in_party("companion.wren-ashby")>>
+            Wren: That's not justice. That's just a better price.
+            <<standing companion.wren-ashby -5>>
+        <<endif>>
+        <<quest_complete quest.s2-paper-debts>>
+    <<else>>
+        Osric Penn: No. I don't think you will. Show it to whomever you like, and we'll see whose word the Lady trusts.
+        <<set $s2_pressed to true>>
+        <<jump S2_Penn>>
+    <<endif>>
+===
+
+title: S2_Cut
+---
+<<set_flag flag.s2-penn-cut true>>
+<<set_flag flag.s2-ledger-taken false>>
+<<set_flag flag.s2-done true>>
+Osric Penn: Now that's the most sensible thing anyone's said to me in Silverdell. Thirty crowns, and the book.
+<<take_item item.penn-ledger>>
+<<give_copper 3000>>
+Penn drops the ledger into the fire and watches it curl. The sale goes ahead.
+<<standing individual.osric-penn 10>>
+<<standing faction.house-fennimore 5>>
+<<standing individual.elinor-thorne -5>>
+<<standing standing.good-evil -10>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: You sold her. For thirty crowns.
+    <<standing companion.wren-ashby -10>>
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Crude. But I suppose debts were always going to be bought by someone.
+<<endif>>
+<<quest_complete quest.s2-paper-debts>>
+===

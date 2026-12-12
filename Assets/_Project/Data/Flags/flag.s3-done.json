@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S3 done",
+  "description": "S3: The Quiet Sleep is finished.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Woken, S3_Rook"
+}

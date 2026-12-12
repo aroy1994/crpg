@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-cure-wakeroot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleepers cured with wakeroot",
+  "description": "S3: Elsa Reed's wakeroot remedy woke the sleepers.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Wakeroot"
+}

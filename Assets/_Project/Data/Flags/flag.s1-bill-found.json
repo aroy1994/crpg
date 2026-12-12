@@ -1,0 +1,10 @@
+{
+  "id": "flag.s1-bill-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Powder bill found",
+  "description": "S1: Pratt gave up the bill of sale (R11) naming Jem Tarrow.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S1_PrattCheck"
+}

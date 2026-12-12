@@ -1,0 +1,10 @@
+{
+  "id": "flag.s1-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S1 done",
+  "description": "S1: Powder and Lies is finished (Tarrow is gone from his shop).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S1_Hand"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.s3-rook-asked",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook asked about the sleepers",
+  "description": "S3: Rook has made his offer (once).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S3_Rook"
+}

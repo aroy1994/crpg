@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S5 offered",
+  "description": "S5: Rook asked the player to bring in Elsa Reed (false again if refused). Shows Elsa at Reed's Hollow.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5_Offer"
+}

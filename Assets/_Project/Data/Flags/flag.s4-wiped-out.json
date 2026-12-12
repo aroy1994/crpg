@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-wiped-out",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old soldiers wiped out",
+  "description": "S4: Holloway's band was killed at the Burnt Mill.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S4_AfterFight"
+}

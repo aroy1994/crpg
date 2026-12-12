@@ -1,0 +1,10 @@
+{
+  "id": "flag.s4-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "S4 offered",
+  "description": "S4: Captain Hale offered the Burnt Mill job (false again if declined).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S4_Offer"
+}

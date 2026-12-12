@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-ledger-stolen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penn's ledger stolen",
+  "description": "S2: the player stole Penn's private ledger.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2_Desk"
+}

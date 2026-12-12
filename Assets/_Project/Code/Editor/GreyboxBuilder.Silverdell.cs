@@ -155,7 +155,7 @@ namespace Crpg.Editor
 
             Kit(env, "counting_house", "Fennimore Counting-House", new Vector3(6f, 0f, 26f), 180f);
             Label(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f);
-            Person(people, "Master Osric Penn", new Vector3(6f, 0f, 19.5f), "Silverdell_OsricPenn", new Color(0.55f, 0.45f, 0.2f));
+            Person(Gate(people, "Penn (until exposed in S2)", "flag.s2-penn-exposed", false), "Master Osric Penn", new Vector3(6f, 0f, 19.5f), "Silverdell_OsricPenn", new Color(0.55f, 0.45f, 0.2f));
 
             Kit(env, "guildhall", "Compact Guildhall", new Vector3(26f, 0f, 28.5f), 180f);
             Label(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
@@ -330,6 +330,25 @@ namespace Crpg.Editor
             Person(people, "Old Hamm", new Vector3(-28.6f, 0f, 18f), "C2_Hamm", new Color(0.45f, 0.42f, 0.38f));
             LatePerson(Gate(people, "Fletch (until C2 ends)", "flag.c2-done", false), "Nab Fletch", new Vector3(14.5f, 0f, 8f), "C2_Fletch", new Color(0.3f, 0.26f, 0.2f), "flag.c2-doors-done");
 
+            // T-8: the side quests. S1: Pratt at the market's tool stall, Jem Tarrow's pawnshop in the Diggings. S2: Penn's
+            // back room. S5: Elsa Reed's hut at Reed's Hollow, just outside the deep woods. S6: the tithe barn between the
+            // southern cottages, with its claim nailed up, the steward and the farmers' man. S4: the road south to the Burnt Mill.
+            Person(people, "Pratt", new Vector3(3f, 0f, -11.6f), "S1_Pratt", new Color(0.4f, 0.37f, 0.3f));
+            Kit(env, "lean_to", "Pawnshop", new Vector3(24f, 0f, -12.5f), 200f);
+            Person(Gate(people, "Tarrow (until S1 ends)", "flag.s1-done", false), "Jem Tarrow", new Vector3(24.5f, 0f, -9f), "S1_Tarrow", new Color(0.5f, 0.42f, 0.32f));
+            ReadSpot(env, "Penn's Back Room", new Vector3(10.5f, 1.4f, 21f), "S2_Desk");
+            Kit(env, "house_long", "Tithe Barn", new Vector3(-34f, 0f, -12f));
+            Label(labels, "Tithe barn", new Vector3(-34f, 8f, -12f));
+            ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim");
+            Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
+            Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
+            var elsa = Gate(Gate(people, "Elsa (until S5 ends)", "flag.s5-done", false), "Elsa (until hidden)", "flag.s5-elsa-hidden", false);
+            LatePerson(elsa, "Elsa Reed", new Vector3(-30f, 0f, -31f), "S5_Elsa", new Color(0.36f, 0.4f, 0.3f), "flag.s5-offered");
+            Kit(env, "lean_to", "Elsa's Hut", new Vector3(-31f, 0f, -35f), 10f);
+            Kit(env, "sack_pile", "Herb Sacks", new Vector3(-27.5f, 0f, -33.5f), 60f);
+            Label(labels, "Reed's Hollow", new Vector3(-30f, 6f, -34f), 1f);
+            Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", new Vector3(8f, 1f, -39f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber);
+
             var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);
             foreach (var at in new[] { new Vector3(-30f, 1.2f, 8f), new Vector3(-18f, 1.2f, 8f), new Vector3(-30f, 1.2f, 16f), new Vector3(-18f, 1.2f, 16f) })
             {
@@ -415,6 +434,16 @@ namespace Crpg.Editor
             ["Compact Digger"] = (false, PlainClothes, 1f),
             ["Tobs"] = (false, PlainClothes, 0.6f),
             ["Gil Haddow"] = (false, PlainClothes, 1f),
+            // T-7 and T-8 townsfolk.
+            ["Hester Coombs"] = (true, WomanTravelling, 1f),
+            ["Gerta Stone"] = (true, WomanTravelling, 1f),
+            ["Old Hamm"] = (false, PlainClothes, 1f),
+            ["Pratt"] = (false, CleanShaven, 1f),
+            ["Jem Tarrow"] = (false, PlainClothes, 1f),
+            ["Brother Osgood"] = (false, CleanShaven, 1f),
+            ["Will Thatcher"] = (false, PlainClothes, 1f),
+            ["Elsa Reed"] = (true, WomanTravelling, 1f),
+            ["Sergeant Bea Holloway"] = (true, WomanTravelling, 1f),
             ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
         };
 

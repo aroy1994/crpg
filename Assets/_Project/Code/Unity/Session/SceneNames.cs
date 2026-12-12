@@ -17,6 +17,9 @@ namespace Crpg.Unity.Session
         public const string Opening = "Opening_Deepdelve";
         public const string Chapel = "Chapel_StWendel";
 
+        // T-8: the Burnt Mill on the Ravensmoor road (side quest S4).
+        public const string BurntMill = "Road_BurntMill";
+
         // T-3: a new game starts at the opening, on the track up to the mine (B-1 started on the Ravensmoor road).
         public const string NewGameScene = Opening;
         public const string NewGameSpawn = "opening.track";

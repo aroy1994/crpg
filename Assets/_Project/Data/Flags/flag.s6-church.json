@@ -1,0 +1,10 @@
+{
+  "id": "flag.s6-church",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tithe barn to the Church",
+  "description": "S6: the player sided with the Bishop's steward.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S6_Church"
+}

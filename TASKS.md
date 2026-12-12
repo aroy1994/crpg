@@ -1047,8 +1047,62 @@ Spec section "T-7". **Result:** Done. All three companion quests and the confron
   6. **Devoted moves** stay empty, as decided.
   7. **New townsfolk placement:** Hester Coombs stands by the trough and Gerta Stone by the mill, where the path test could reach them.
 
-## [ ] T-8 Side quests (S1–S6)
-Spec section "T-8". **Result:**
+## [x] T-8 Side quests (S1–S6)
+Spec section "T-8". **Result:** Done. All six side quests play through every outcome (`Dialogue/Side/`), each with journal stages, rewards, standing changes and companion reactions.
+- **S1 Powder and Lies** (Brunna, once the gate is clear):
+  - **Pratt** at the market's tool stall gives up the bill of sale (R11) on Intimidation 15, Diplomacy 15 or Thievery 16. If every check fails, five crowns buys it.
+  - **Jem Tarrow** has a pawnshop in the Diggings. He names Harrow on Intimidation or Diplomacy 17, or a [The Mark] option (with an [Anathema] version). Naming sets `s1-tarrow-confessed`, which counts toward M7's proof.
+  - Hand him to the **Compact** (Compact +10, Brunna +5, Law −5) or to **Lady Thorne's court** (Thorne +5, Law +5, Wren +5).
+  - Reward: 60 XP, 20 crowns.
+- **S2 Paper Debts** (Master Brack):
+  - **Penn's back room** (next to the counting-house). Steal the ledger (Thievery 17), copy it (Society 16, or Vance without a check), or wait out the clerk (three hours, no check).
+  - Then confront Penn:
+    - **Expose him:** `s2-penn-exposed`; M7's Teague line already reads it. Thorne +10, Fennimore −5.
+    - **Blackmail him:** Intimidation 16, 50 crowns; you keep the ledger for M7. Good −5, Law −5.
+    - **Take a cut:** 30 crowns; the ledger is burned, so there's no M7 proof. Good −10, Wren −10.
+  - Reward: 60 XP.
+- **S3 The Quiet Sleep** (Father Tobin, after M5 and after his Corvin rite). Three sleepers, shown only as still and cold.
+  - **St. Corvin's rite** with the Warden's Ring from M6: Mark −5, the Vigil's Blessing, Tobin +10.
+  - **Wakeroot:** from Elsa if she was hidden, or brewed from her notes (Medicine 16).
+  - **Rook locks them away** (his offer comes once): Ashen Order +10, Rook +10, suspicion −10, Tobin −10, Good −5, Tobs −10.
+  - Reward: 80 XP, 1 hero point.
+- **S4 Old Soldiers** (Captain Hale):
+  - A new small scene, **`Road_BurntMill`**, south of Silverdell. The road exit appears once Hale gives the job.
+  - Sergeant **Bea Holloway**'s deserters, some of them Wren's old comrades. Holloway also says a Raven captain paid them to keep four kegs dry there (ties to R11).
+  - **Recruit:** Diplomacy 18, or 15 with Wren. Hale +10, Grey Company +10, Wren +10.
+  - **Scatter:** Intimidation 18.
+  - **Wipe out:** `encounter.s4-burnt-mill`, scaled for levels 2–3, moderate. Wren −10.
+  - Reward: 80 XP, 20 crowns.
+- **S5 The Witch at the Woods' Edge** (Rook, from M4):
+  - Rook admits it's a test if asked.
+  - **Elsa Reed** appears at Reed's Hollow, just outside the deep woods. Her notes (R14) set `closed-ring-sign` (for M6) and `s5-notes-read` (for S3).
+  - **Turn her in:** Rook +10, suspicion −10, Hedge mages −10, Good −5, Tobs −10.
+  - **Hide her:** she gives the wakeroot; Hedge mages +10. Then tell Rook either:
+    - a lie (Deception 20; suspicion +5, or +15 and Rook −10 if it fails), or
+    - the truth (suspicion +10, Rook +5).
+  - Reward: 60 XP.
+- **S6 The Tithe Barn** (small; started from the claim (R13), Brother Osgood or Will Thatcher, by the new tithe barn in Old Dell):
+  - **Mediate** (Diplomacy 16 or Society 15): the grant's own terms keep the mill with the village. Church +5, Anselm +5, Wren +5.
+  - **Church:** Church +10, Anselm +10, Tobs −10, Wren −5.
+  - **Farmers:** Church −10, Anselm −10, Tobs +10.
+  - Reward: 30 XP.
+- **Hubs:**
+  - Brunna, Brack, Penn, Hale, Tobin and Rook route to their side quest.
+  - Rook's M4 look at the hand now ends with `<<stop>>`, so it still comes first.
+- **Data:**
+  - 35 flags, 6 quests, 4 readables (R11–R14, from readables.md), `item.penn-ledger` and `item.wakeroot`.
+  - `encounter.s4-burnt-mill`, `area.burnt-mill`, and figures for the new townsfolk (plus T-7's three families).
+- **Tests:**
+  - EditMode: 1222 passed, 1 skipped.
+  - PlayMode: new `SideQuestSceneTests` (16 tests, every outcome, checks forced); the full suite passed (94 passed, 31 skipped).
+- Screenshots: `docs/screenshots/T-8-1.png` (Holloway at the Burnt Mill), `T-8-2.png` (Elsa Reed), `T-8-3.png` (the tithe barn).
+- **Questions for the owner** (defaults I chose):
+  1. **New names:** Pratt, Bea Holloway, Brother Osgood (the steward), Will Thatcher (the farmers' man), and the sleepers Ossie, Bell and young Carrow.
+  2. **S3's rite item** is the Warden's Ring from M6, so the rite cure needs M6 done. Wakeroot and Rook work before it.
+  3. **S2 "take a cut"** gives the ledger back to Penn to burn, so the M7 proof is lost. Blackmail keeps it.
+  4. **S5:** Elsa's notes always give the closed-ring sign, whichever way the player goes.
+  5. **Burnt Mill** is its own small scene rather than part of the Silverdell map (the map ends at the road).
+  6. **Rewards** (XP and crowns) are first guesses; T-9 balances them.
 
 ## [ ] T-9 Balance and full playthrough
 Spec section "T-9". **Result:**

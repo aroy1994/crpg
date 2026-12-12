@@ -1,0 +1,32 @@
+{
+  "id": "quest.s4-old-soldiers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Soldiers",
+  "description": "S4: Bea Holloway's deserters are robbing the Ravensmoor road from the Burnt Mill.",
+  "giver": "Captain Hale",
+  "giverId": "individual.captain-hale",
+  "category": "side",
+  "stages": [
+    {
+      "id": "mill",
+      "journal": "Captain Hale wants the Ravensmoor road cleared of Bea Holloway's band, Grey Company deserters camped at the Burnt Mill. How is up to me; he would rather not bury old friends.",
+      "objectives": [
+        {
+          "id": "road",
+          "text": "Deal with the band at the Burnt Mill",
+          "completeOnFlag": "flag.s4-done"
+        }
+      ]
+    }
+  ],
+  "completedText": "The Ravensmoor road is clear.",
+  "failedText": "",
+  "rewards": {
+    "experience": 80,
+    "copper": 2000,
+    "items": [],
+    "standing": {},
+    "heroPoints": 0
+  }
+}
