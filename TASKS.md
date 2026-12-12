@@ -648,8 +648,30 @@ Spec section "A-4". **Result:** Built 6 feats and 4 items that the engine could 
 
 **Runs unattended like Batches 1–3.** Spec: `docs/systems/batch-4-story.md`; the story itself: `docs/story/quest-outline.md` (owner-approved). Follow the "Overnight rules" in `docs/systems/overnight-1.md`. This is the longest batch yet: commit often, push after every task. Finish with `docs/batch-4-summary.md` and `docs/story/choices-and-flags.md`.
 
-## [ ] T-1 Fading walls and mine terrain
-Spec section "T-1". **Result:**
+## [x] T-1 Fading walls and mine terrain
+Spec section "T-1". **Result:** Done.
+- **Wall fading (Owlcat-style):**
+  - A new world shader, `Crpg/World/Painted` (`Art/Shaders/CrpgWorldPainted.shader`), lights in the same painted-band style as the character shader. It has a `_Fade` value that throws away pixels in a fixed 4×4 dither pattern. A faded wall keeps its shadow, so the room behind it doesn't light up.
+  - `Fadeable` marks pieces that may fade. `WallFader` sits on the camera. Each frame it fades anything standing between the camera and a party member, or the ground under the cursor, and fades it back when that changes.
+  - A gap opens around each target, so a stretch of wall fades rather than a pinhole. Walls behind the party stay solid.
+  - Tunable on the component: fade amount (0.75), fade speed, reveal radius, and the maximum distance from the target.
+  - Every greybox material now uses the painted world shader. Anything whose top is above head height (walls, buildings, roofs, pillars) gets a `Fadeable` automatically, in all five built scenes.
+- **Mine terrain** (A-3 system, using the builder's new `Terrain` helper):
+  - **Upper Workings:** scree from the collapse (difficult; the east heap is greater), tagged rubble and stone.
+  - **Deep Works:** the flooded tunnel and gallery (difficult water), a greater-difficult sump in the middle, and a silt bank (mud).
+  - **Breach:** the blast spill and the shattered ward ring (rubble and stone).
+- **Tests:** `WallFadingTests`:
+  - a building hiding the party fades, and comes back once they leave;
+  - the occlusion rule;
+  - every mine scene has tagged terrain and fadeable walls.
+- **Suites:** EditMode 1189 passed (1 skipped); PlayMode 57 passed (24 skipped).
+- **Screenshots:** T-1-1 (the chapel fading over the party), T-1-2 (the Upper Workings scree, with the near rock wall dithered open), T-1-3 (the flooded tunnel).
+- **ProjectSettings:** no changes. **Packages:** none.
+
+**Questions for the owner:**
+1. "The hovered target" is the ground point under the cursor, so walls also fade over wherever you point, enemies included. OK?
+2. Faded walls are 75% see-through and still cast their shadow. Change `fadedAmount` on the camera's WallFader if you want them lighter or heavier.
+3. The mine is still very dark without torches. T-2 brings in the A-1 lighting presets.
 
 ## [ ] T-2 Blender prop kit and world dressing
 Spec section "T-2". The owner says the world looks bare and blocky: make it feel lived-in. **Result:**

@@ -32,6 +32,12 @@ namespace Crpg.Editor
         /// <summary>Test-scene roots that hold test content rather than the working core.</summary>
         private static readonly string[] TestContentRoots = { "Props", "Cellar Rats", "NPCs", "Cellar Things", "Enemies", "Environment", "Areas" };
 
+        /// <summary>T-1: pieces whose top is at least this high (walls, buildings, roofs, pillars) fade when they hide the party.</summary>
+        private const float FadeableHeight = 1.8f;
+
+        /// <summary>T-1: the painted world shader (dithered fading) used by every greybox material.</summary>
+        public const string WorldShader = "Crpg/World/Painted";
+
         private const float CellSize = 2f;
         private const float WallHeight = 3f;
 
@@ -123,6 +129,14 @@ namespace Crpg.Editor
             }
 
             data.ApplyModifiedPropertiesWithoutUndo();
+
+            // T-1: walls and buildings between the camera and the party fade (the fader sits on the camera).
+            var camera = UnityEngine.Object.FindAnyObjectByType<IsometricCameraRig>().GetComponentInChildren<Camera>();
+            if (camera.GetComponent<WallFader>() == null)
+            {
+                camera.gameObject.AddComponent<WallFader>();
+            }
+
             return scene;
         }
 
@@ -204,6 +218,7 @@ namespace Crpg.Editor
         {
             var box = TestMovementSceneBuilder.Box(parent, name, center, size, material);
             box.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            MakeFadeableIfTall(box, center.y + (size.y / 2f));
             return box;
         }
 
@@ -211,7 +226,38 @@ namespace Crpg.Editor
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             TestMovementSceneBuilder.Place(go, parent, name, center, scale, material);
+            MakeFadeableIfTall(go, center.y + scale.y);
             return go;
+        }
+
+        /// <summary>T-1: pieces reaching above head height (walls, buildings, roofs) fade when they hide the party.</summary>
+        private static void MakeFadeableIfTall(GameObject go, float top)
+        {
+            if (top >= FadeableHeight && go.GetComponent<Fadeable>() == null)
+            {
+                go.AddComponent<Fadeable>();
+            }
+        }
+
+        /// <summary>
+        /// T-1: a patch of difficult terrain for fights (A-3), with a visible surface: rubble, mud or flood water.
+        /// Sizes are world units; tags say what it's made of (Rock Runner ignores stone and rubble).
+        /// </summary>
+        private static DifficultTerrainZone Terrain(GameObject parent, string name, Vector3 center, Vector2 size, bool greater, Material surface, params string[] tags)
+        {
+            var zone = new GameObject("Terrain " + name).AddComponent<DifficultTerrainZone>();
+            zone.transform.SetParent(parent.transform, false);
+            zone.transform.position = center;
+            zone.Size = size;
+            zone.Greater = greater;
+            zone.Tags.AddRange(tags);
+            if (surface != null)
+            {
+                var patch = Strip(zone.gameObject, name + " Surface", new Rect(center.x - (size.x / 2f), center.z - (size.y / 2f), size.x, size.y), surface, greater ? 0.1f : 0.06f);
+                patch.transform.SetParent(zone.transform, true);
+            }
+
+            return zone;
         }
 
         /// <summary>A flat floor piece whose top is at y = 0.</summary>
@@ -464,19 +510,21 @@ namespace Crpg.Editor
         {
             var path = $"{AssetFolder}/Materials/{name}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var shader = Shader.Find(WorldShader);
             if (material == null)
             {
-                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                material = new Material(shader);
                 AssetDatabase.CreateAsset(material, path);
             }
 
+            // T-1: every greybox material uses the painted world shader (it fades by dithering). Primitive meshes
+            // have no vertex colors, so those are off; only wet or polished surfaces get a sheen.
+            material.shader = shader;
             material.SetColor("_BaseColor", color);
-            material.SetFloat("_Smoothness", smoothness);
-            if (emission.HasValue)
-            {
-                material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", emission.Value);
-            }
+            material.SetFloat("_VertexColors", 0f);
+            material.DisableKeyword("_VERTEX_COLORS");
+            material.SetFloat("_Smoothness", smoothness >= 0.5f ? smoothness : 0f);
+            material.SetColor("_EmissionColor", emission ?? Color.black);
 
             EditorUtility.SetDirty(material);
             return material;

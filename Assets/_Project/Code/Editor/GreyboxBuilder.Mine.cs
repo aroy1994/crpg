@@ -72,6 +72,14 @@ namespace Crpg.Editor
             Rubble(props, "Fallen Rock", new Vector3(24f, 0f, 1.2f), 4, rock, 0.8f);
             Rubble(props, "Collapse West", new Vector3(37f, 0f, 7f), 6, rock);
             Rubble(props, "Collapse East", new Vector3(48f, 0f, -8f), 5, rock);
+
+            // T-1: loose rubble from the blast is difficult terrain; the worst of the collapse is greater.
+            var terrain = Root("Terrain");
+            var scree = Mat("Mine Scree", new Color(0.34f, 0.31f, 0.27f));
+            Terrain(terrain, "Fallen Rock Scree", new Vector3(24f, 0f, 0f), new Vector2(5f, 4f), false, scree, "rubble", "stone");
+            Terrain(terrain, "Collapse West Scree", new Vector3(37.5f, 0f, 5f), new Vector2(6f, 6f), false, scree, "rubble", "stone");
+            Terrain(terrain, "Collapse East Heap", new Vector3(47f, 0f, -7f), new Vector2(5f, 5f), true, scree, "rubble", "stone");
+            Terrain(terrain, "Rockfall Scree", new Vector3(37f, 0f, 30f), new Vector2(5f, 6f), false, scree, "rubble", "stone");
             Label(labels, "Collapsed tunnels", new Vector3(42f, 6f, 0f), 1.2f);
             Encounter("encounter.mine-vermin-nest", new Vector3(44f, 0f, -5f), false, "creature.giant-rat", "creature.giant-rat", "creature.giant-centipede");
             Encounter("encounter.mine-wandering-vermin", new Vector3(46f, 0f, 6f), true, "creature.giant-rat", "creature.giant-rat");
@@ -141,8 +149,15 @@ namespace Crpg.Editor
             var start = Spawn(spawns, DeepFromUpperSpawn, new Vector3(4f, 0f, 0f), 90f);
             Lamp(lights, "Landing Lamp", new Vector3(5f, 0f, 4.5f), LampWarm, 9f);
 
-            Strip(env, "Flood Tunnel", new Rect(14f, -3f, 16f, 6f), water, 0.08f);
-            Strip(env, "Flood Gallery", new Rect(30f, -12f, 18f, 24f), water, 0.08f);
+            // T-1: the flooded galleries are difficult terrain (knee-deep water), the sump in the middle greater, and
+            // the silt banks by the hideout tunnel are mud.
+            var terrain = Root("Terrain");
+            var deepWater = Mat("Deep Flood Water", new Color(0.04f, 0.09f, 0.12f), 0.95f);
+            var silt = Mat("Mine Silt", new Color(0.22f, 0.19f, 0.15f), 0.55f);
+            Terrain(terrain, "Flood Tunnel", new Vector3(22f, 0f, 0f), new Vector2(16f, 6f), false, water, "water");
+            Terrain(terrain, "Flood Gallery", new Vector3(39f, 0f, 0f), new Vector2(18f, 24f), false, water, "water");
+            Terrain(terrain, "Sump", new Vector3(44f, 0f, 0f), new Vector2(5f, 7f), true, deepWater, "water");
+            Terrain(terrain, "Silt Bank", new Vector3(55f, 0f, 0f), new Vector2(6f, 5f), false, silt, "mud");
             for (var z = -8f; z <= 8f; z += 8f)
             {
                 Box(props, "Gallery Pillar", new Vector3(40f, 2f, z), new Vector3(1.6f, 4f, 1.6f), rock);
@@ -210,6 +225,12 @@ namespace Crpg.Editor
             Exit(env, "Crack up to the Deep Works", new Vector3(1.2f, 0.6f, 0f), new Vector3(1.6f, 1.2f, 2.5f), SceneNames.MineDeepWorks, DeepFromBreachSpawn, dark);
             var start = Spawn(spawns, BreachFromDeepSpawn, new Vector3(4f, 0f, 0f), 90f);
             Rubble(props, "Blast Rubble", new Vector3(9f, 0f, -4f), 5, rough);
+
+            // T-1: the blast's spill and the shattered ward ring are difficult terrain.
+            var terrain = Root("Terrain");
+            var spill = Mat("Breach Spill", new Color(0.27f, 0.25f, 0.24f));
+            Terrain(terrain, "Blast Spill", new Vector3(8.5f, 0f, -3f), new Vector2(6f, 5f), false, spill, "rubble", "stone");
+            Terrain(terrain, "Shattered Wards", new Vector3(48f, 0f, 0f), new Vector2(10f, 5f), false, spill, "rubble", "stone");
             Lamp(lights, "Crack Glow", new Vector3(6f, 0f, 4f), new Color(0.75f, 0.6f, 1f), 7f);
 
             for (var x = 18f; x <= 34f; x += 8f)
