@@ -157,7 +157,7 @@ namespace Crpg.Tests.PlayMode
                 "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",
                 "Inquisitor Rook", "Magister Aurelian Vance", "Master Ludo Brack", "Hettie Larch",
                 "Hester Coombs", "Gerta Stone", "Old Hamm",
-                "Pratt", "Jem Tarrow", "Penn's Back Room", "Brother Osgood", "Will Thatcher", "Tithe Claim",
+                "Brother Kell", "Pratt", "Jem Tarrow", "Penn's Back Room", "Brother Osgood", "Will Thatcher", "Tithe Claim",
             };
             CollectionAssert.AreEquivalent(expected, people.Select(p => p.DisplayName));
 

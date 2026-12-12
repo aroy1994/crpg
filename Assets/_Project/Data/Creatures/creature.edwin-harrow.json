@@ -91,9 +91,11 @@
   "loot": [
     "item.halberd",
     "item.chain-mail",
-    "item.manacles-simple"
+    "item.manacles-simple",
+    "item.healing-potion-lesser",
+    "item.bracelet-of-dashing"
   ],
-  "lootCopper": 1500,
+  "lootCopper": 3000,
   "factionId": "faction.house-blackwood",
   "loreFacts": [
     "thirty years a soldier: hard to rattle",

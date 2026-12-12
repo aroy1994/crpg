@@ -161,10 +161,18 @@ namespace Crpg.Game.Story
                 return;
             }
 
+            // A stage's milestone XP is paid once: a journal that already holds the stage's entry has been here before.
+            var firstVisit = progress.Entries.All(e => e.Text != stage.Journal);
             progress.Stage = stageId;
             progress.Done.Clear();
             Write(progress, stage.Journal);
             Changed?.Invoke(new QuestEvent(questId, QuestEventKind.Updated, $"Quest updated: {quest.Name}"));
+            if (firstVisit && stage.Experience > 0)
+            {
+                _party.AwardExperience(stage.Experience);
+                Changed?.Invoke(new QuestEvent(questId, QuestEventKind.Updated, $"{stage.Experience} XP each."));
+            }
+
             CatchUpOnFlags(progress);
         }
 

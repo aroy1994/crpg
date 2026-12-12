@@ -1,0 +1,26 @@
+{
+  "id": "merchant.diggings-alchemist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fennick's Alchemicals",
+  "description": "T-9: a Diggings alchemist who sells to miners and anyone else: bombs, mutagens and elixirs up to level 3.",
+  "stock": [
+    "item.alchemists-fire-lesser",
+    "item.acid-flask-lesser",
+    "item.frost-vial-lesser",
+    "item.bottled-lightning-lesser",
+    "item.blasting-stone-lesser",
+    "item.glue-bomb-lesser",
+    "item.smoke-ball-lesser",
+    "item.alchemists-fire-moderate",
+    "item.acid-flask-moderate",
+    "item.frost-vial-moderate",
+    "item.bottled-lightning-moderate",
+    "item.darkvision-elixir-lesser",
+    "item.eagle-eye-elixir-lesser",
+    "item.cheetahs-elixir-lesser",
+    "item.juggernaut-mutagen-lesser",
+    "item.quicksilver-mutagen-lesser",
+    "item.cognitive-mutagen-lesser"
+  ]
+}

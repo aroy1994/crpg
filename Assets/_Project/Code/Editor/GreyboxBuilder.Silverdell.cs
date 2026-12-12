@@ -181,6 +181,11 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Maren's Outfitters", new string[0], merchantId: OutfitterId);
             Label(outfitter, "Maren's Outfitters", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
 
+            // T-9: three more shops for levels 1-3: a smith in the Diggings, the chapel's stores and an alchemist.
+            Shop(people, "Dunstan's Forge", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
+            Shop(people, "St. Wendel's Stores", new Vector3(-28f, 0f, 16.5f), "merchant.chapel-stores", new Color(0.4f, 0.4f, 0.42f));
+            Shop(people, "Fennick's Alchemicals", new Vector3(12f, 0f, -7f), "merchant.diggings-alchemist", new Color(0.3f, 0.45f, 0.35f));
+
             var shacks = new[] { "shack_a", "shack_b", "lean_to" };
             for (var i = 0; i < 6; i++)
             {
@@ -333,6 +338,8 @@ namespace Crpg.Editor
             // T-8: the side quests. S1: Pratt at the market's tool stall, Jem Tarrow's pawnshop in the Diggings. S2: Penn's
             // back room. S5: Elsa Reed's hut at Reed's Hollow, just outside the deep woods. S6: the tithe barn between the
             // southern cottages, with its claim nailed up, the steward and the farmers' man. S4: the road south to the Burnt Mill.
+            // T-9: Brother Kell by the chapel (his path: the Ashen or Father Tobin).
+            Person(people, "Brother Kell", new Vector3(-20f, 0f, 15.5f), "Silverdell_Kell", new Color(0.42f, 0.33f, 0.24f));
             Person(people, "Pratt", new Vector3(3f, 0f, -11.6f), "S1_Pratt", new Color(0.4f, 0.37f, 0.3f));
             Kit(env, "lean_to", "Pawnshop", new Vector3(24f, 0f, -12.5f), 200f);
             Person(Gate(people, "Tarrow (until S1 ends)", "flag.s1-done", false), "Jem Tarrow", new Vector3(24.5f, 0f, -9f), "S1_Tarrow", new Color(0.5f, 0.42f, 0.32f));
@@ -436,9 +443,10 @@ namespace Crpg.Editor
             ["Gil Haddow"] = (false, PlainClothes, 1f),
             // T-7 and T-8 townsfolk.
             ["Hester Coombs"] = (true, WomanTravelling, 1f),
-            ["Gerta Stone"] = (true, WomanTravelling, 1f),
+            ["Gerta Stone"] = (true, WomanTravelling, 0.75f),
             ["Old Hamm"] = (false, PlainClothes, 1f),
             ["Pratt"] = (false, CleanShaven, 1f),
+            ["Brother Kell"] = (false, CleanShaven, 1f),
             ["Jem Tarrow"] = (false, PlainClothes, 1f),
             ["Brother Osgood"] = (false, CleanShaven, 1f),
             ["Will Thatcher"] = (false, PlainClothes, 1f),
@@ -446,6 +454,15 @@ namespace Crpg.Editor
             ["Sergeant Bea Holloway"] = (true, WomanTravelling, 1f),
             ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
         };
+
+        /// <summary>T-9: a shopkeeper: a capsule that opens the merchant's stock when clicked.</summary>
+        private static void Shop(GameObject parent, string name, Vector3 at, string merchantId, Color color)
+        {
+            var keeper = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            TestMovementSceneBuilder.Place(keeper, parent, name, at + new Vector3(0f, 1f, 0f), new Vector3(0.8f, 1f, 0.8f), Mat("Person " + name, color));
+            TestMovementSceneBuilder.Interactable(keeper, InteractableKind.Merchant, name, new string[0], merchantId: merchantId);
+            Label(keeper, name, at + new Vector3(0f, 2.8f, 0f), 0.7f);
+        }
 
         /// <summary>T-2: a standing figure in place of an NPC's capsule (the capsule stays, unseen, for clicks and dialogue).</summary>
         private static void DressPerson(GameObject capsule, string name, Color color)

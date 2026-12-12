@@ -1,0 +1,10 @@
+{
+  "id": "flag.end-mark-stage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mark stage at the end",
+  "description": "T-9: the Mark stage (0 faint, 1 spreading at 20, 2 marked at 45, 3 claimed at 70) when the end screen showed (M7).",
+  "type": "int",
+  "default": 0,
+  "setBy": "StoryEnding.Show"
+}

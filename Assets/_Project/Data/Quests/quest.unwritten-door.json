@@ -33,7 +33,8 @@
           "completeOnFlag": "flag.m1-miner-saved",
           "optional": true
         }
-      ]
+      ],
+      "experience": 60
     },
     {
       "id": "summoned",
@@ -44,7 +45,8 @@
           "text": "Go to Lady Thorne at Thorne Manor",
           "completeOnFlag": "flag.m2-thorne-met"
         }
-      ]
+      ],
+      "experience": 40
     },
     {
       "id": "leads",
@@ -79,7 +81,8 @@
           "text": "Follow any two of the leads",
           "completeOnFlag": "flag.m2-leads-done"
         }
-      ]
+      ],
+      "experience": 60
     },
     {
       "id": "enter-mine",
@@ -90,7 +93,8 @@
           "text": "Enter the Upper Workings of the Deepdelve mine",
           "completeOnFlag": "flag.m2-entered-mine"
         }
-      ]
+      ],
+      "experience": 120
     },
     {
       "id": "upper-workings",
@@ -118,7 +122,8 @@
           "text": "Find the way down",
           "completeOnFlag": "flag.m3-done"
         }
-      ]
+      ],
+      "experience": 100
     },
     {
       "id": "magister",
@@ -139,7 +144,8 @@
           "text": "Rest before going deeper",
           "completeOnFlag": "flag.m4-dreamt"
         }
-      ]
+      ],
+      "experience": 400
     },
     {
       "id": "deep-works",
@@ -161,7 +167,8 @@
           "completeOnFlag": "flag.m5-tobs-resolved",
           "optional": true
         }
-      ]
+      ],
+      "experience": 250
     },
     {
       "id": "breach",
@@ -187,7 +194,8 @@
           "text": "Decide the broken ward stone's fate",
           "completeOnFlag": "flag.m6-ward-chosen"
         }
-      ]
+      ],
+      "experience": 540
     },
     {
       "id": "proof",

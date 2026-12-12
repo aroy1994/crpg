@@ -1095,6 +1095,7 @@ Spec section "T-8". **Result:** Done. All six side quests play through every out
 - **Tests:**
   - EditMode: 1222 passed, 1 skipped.
   - PlayMode: new `SideQuestSceneTests` (16 tests, every outcome, checks forced); the full suite passed (94 passed, 31 skipped).
+- **ProjectSettings:** EditorBuildSettings adds `Road_BurntMill`. **Packages:** none.
 - Screenshots: `docs/screenshots/T-8-1.png` (Holloway at the Burnt Mill), `T-8-2.png` (Elsa Reed), `T-8-3.png` (the tithe barn).
 - **Questions for the owner** (defaults I chose):
   1. **New names:** Pratt, Bea Holloway, Brother Osgood (the steward), Will Thatcher (the farmers' man), and the sleepers Ossie, Bell and young Carrow.
@@ -1104,5 +1105,53 @@ Spec section "T-8". **Result:** Done. All six side quests play through every out
   5. **Burnt Mill** is its own small scene rather than part of the Silverdell map (the map ends at the road).
   6. **Rewards** (XP and crowns) are first guesses; T-9 balances them.
 
-## [ ] T-9 Balance and full playthrough
-Spec section "T-9". **Result:**
+## [x] T-9 Balance and full playthrough
+Spec section "T-9". **Result:** Done. XP is budgeted, there are three new shops, the end of the main quest is played four ways with real saves, the text and domain checks are done, and `docs/story/choices-and-flags.md` is written.
+- **XP:**
+  - Quest stages can now carry **milestone XP** (`experience` on a stage), paid once when the stage is first reached. A journal that already holds the stage's entry pays nothing, so old saves need no migration.
+  - Main quest: escape 60, summoned 40, leads 60, enter-mine 120, upper-workings 100, **magister 400**, deep-works 250, **breach 540**.
+  - **Critical path:** the unavoidable fights at the expected party level (220 XP to M3's end, 210 in M5), plus stages, give **exactly 1000 XP as M3 ends** (level 2) and **2000 as the Breach begins** (level 3).
+  - **Doing everything** (every side quest and every optional fight at its most generous) comes to about **2950**, under level 4.
+  - S3 and S4 dropped to 60 XP each. The leveling table is unchanged.
+  - `BalanceTests` checks all three budgets from the data, so new content that breaks them fails a test.
+- **Treasure** (checked on AoN, GM Core Table 10-9: a party of four gets 175, 300 and 500 gp of treasure at levels 1–3):
+  - Mags Vettel's chest: a **+1 weapon** (`item.magic-weapon-1`, 35 gp on AoN), two minor healing potions and 40 crowns.
+  - Harrow: a lesser healing potion, a bracelet of dashing and 30 crowns.
+  - Hollow Banner sergeants (Holloway): a lesser healing potion. The hedge-caster carries a wand of force barrage (not placed yet).
+  - Quest coin from S1, S2 and S4.
+- **Shops** (all stock level 0–3, priced, nothing that needs engine support; a test checks it):
+  - **Dunstan's Forge** (Diggings): arms, armor, ammunition, the +1 weapon potency rune (35 gp, checked) and a +1 weapon.
+  - **St. Wendel's Stores** (by the chapel): healing potions, elixir of life, holy water, remedies, an expanded healer's kit.
+  - **Fennick's Alchemicals** (market): lesser and moderate bombs, elixirs, mutagens.
+  - Maren's Outfitters is unchanged.
+- **Playthroughs:**
+  - `PlaythroughSceneTests` (PlayMode): four runs that cover every **proof choice** (Thorne, Church, Bank, Blackwood), every **band** (thin, solid, strong) and **both ward choices**. Each plays the ward in the Breach, does a real quicksave and load, plays the return and the council in Silverdell to the end screen, then saves and loads again.
+  - `PlaythroughSaveTests` (EditMode) walks the main quest **stage by stage, saving and loading at every stage**: stage, journal and milestone XP all come back.
+  - Earlier milestones keep their own scene tests (Opening, M2/M4, M3/M5, M6, M7, C1–C3, S1–S6).
+- **Text checks:**
+  - No "Vaelthas" or "Matthias Crane" anywhere.
+  - "Pyre" appears only in kept IDs (`faction.order-of-the-pyre`, `creature.pyre-zealot`, `readable.pyre-proclamation`) and as an ordinary word in two descriptions, never as a display name.
+  - "Vigil" and "ward stone" appear only in M6 and in items, feats and creatures met in or after M6. No townsfolk line before M6 uses them.
+- **Domains** (AoN, current non-legacy entries, all from *Divine Mysteries*). Ours match exactly:
+  - Duty: Swear Oath, Dutiful Challenge.
+  - Repose: Share Burden, Font of Serenity.
+  - Soul: Eject Soul, Ectoplasmic Interstice.
+  - Toil: Practice Makes Perfect, Tireless Worker.
+  - The pages don't print the word "Remaster"; they are the current, non-legacy entries.
+- **For later releases:**
+  - **Brother Kell's path** was in the lore only, so I added a short scene by the chapel. Kell goes to the Ashen (`kell-ashen`; he stands with Rook at the M7 council) or stays with Father Tobin (`kell-stays`, or `kell-saw-mark` if the player shows him the Mark).
+  - The **Mark score and stage at the end** are recorded as `flag.end-mark-score` and `flag.end-mark-stage` when the end screen shows.
+- **`docs/story/choices-and-flags.md`:**
+  - A hand-written table of every flag later releases read (proof, ward, Tobs, Elsa, Vane and Harrow, Vettel, Penn, Tarrow, sleepers, Old Soldiers, tithe barn, first dream, fragment, Vance, Vane's coin, Rook, Kell, end Mark, companions).
+  - A generated list of **150 choices** with their effects and **205 flags**, each with what sets it and what reads it.
+  - Rebuild it with `node Tools/Docs/choices-and-flags.js`.
+- Fix: Gerta Stone is a dwarf (silverdell-life), so her figure is now dwarf-sized.
+- **Tests:** EditMode 1228 passed, 1 skipped. PlayMode 100 passed, 32 skipped (the full suite).
+- Screenshots: `docs/screenshots/T-9-1.png` (Dunstan's Forge), `T-9-2.png` (Brother Kell), `T-9-3.png` (the end screen).
+- **Couldn't confirm on AoN:** the prices of minor and lesser healing potions, scrolls, holy water and the lesser antidote. AoN's list and search pages didn't render for the fetch tool. These items were checked when they were first added (earlier tasks), and I didn't change them.
+- **Questions for the owner** (defaults I chose):
+  1. **Milestone XP:** level 2 and 3 come mostly from story stages, because the first release has few fights (220 XP of unavoidable fights before level 2). Is that the feel you want, or should there be more fights?
+  2. **The UI shows prices in gp/sp** (from B-7), while dialogue uses crowns and shillings. Should the purse and shops say crowns, shillings and pennies? It's a small change, but many tests check the current text.
+  3. **Scrolls aren't sold:** shop stock can't name a scroll's spell yet (loot can). Add `item@spell` support to merchants?
+  4. **Brother Kell's path** is my design: the Ashen or Tobin, with a Mark variant.
+  5. The **hedge-caster's wand** is set up but no encounter uses that creature yet.

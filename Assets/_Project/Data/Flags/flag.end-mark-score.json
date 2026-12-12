@@ -1,0 +1,10 @@
+{
+  "id": "flag.end-mark-score",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mark score at the end",
+  "description": "T-9: the hidden Mark score when the end screen showed (M7). Later releases read it.",
+  "type": "int",
+  "default": 0,
+  "setBy": "StoryEnding.Show"
+}

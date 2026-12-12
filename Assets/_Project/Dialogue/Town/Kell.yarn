@@ -1,0 +1,47 @@
+// T-9: Brother Kell, Father Tobin's young assistant, frightened and eager, who wants to join the Ashen Order.
+// His path (a later release reads it): he goes with Rook to the Ashen (flag.kell-ashen) or stays with Father Tobin
+// (flag.kell-stays). Seeing the Mark up close (flag.kell-saw-mark) can change his mind, and Rook may hear of it.
+
+title: Silverdell_Kell
+---
+<<if flag("flag.kell-ashen")>>
+    Brother Kell: I leave with the Inquisitor when he goes. He says I have a steady heart. I'm trying to.
+    <<stop>>
+<<elseif flag("flag.kell-stays")>>
+    Brother Kell: Father Tobin has me sweeping the chapel and sitting up with the sick. It's good work. Quieter.
+    <<stop>>
+<<endif>>
+<<if not flag("flag.rook-arrived")>>
+    A thin young man in a brown habit, carrying too many candles at once.
+    Brother Kell: Father Tobin's out with the wounded. I'm Kell. His assistant. Mostly I carry things.
+    <<stop>>
+<<endif>>
+A thin young man in a brown habit, twisting a candle in his hands until the wax gives.
+Brother Kell: The Inquisitor says the Ashen need young men with steady hearts. He looked at me when he said it.
+Brother Kell: Father Tobin says I'm needed here. I'm not sure that's true. What would you do?
+-> Go with Rook. The Order could use someone who still gets frightened. #line:kell_ashen
+    <<set_flag flag.kell-ashen true>>
+    Brother Kell: Yes. Yes, that's what I thought too. I'll tell Father Tobin. He'll understand. He always does.
+    <<standing individual.matthias-rook 5>>
+    <<standing individual.father-tobin -5>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Another one off to burn herb-women. Lovely.
+    <<endif>>
+-> Stay. Father Tobin needs you more than Rook does. #line:kell_stay
+    <<set_flag flag.kell-stays true>>
+    Brother Kell: You think so? ...Then I'll stay. Someone has to carry the candles.
+    <<standing individual.father-tobin 5>>
+-> \[The Mark\] Show him your hand. Ask if he'd still burn something like this. <<if mark_visible()>> #line:kell_mark
+    <<set_flag flag.kell-saw-mark true>>
+    <<set_flag flag.kell-stays true>>
+    He stares at the grey under your skin. He doesn't step back, which surprises you both.
+    Brother Kell: You're not a monster. You're just cold. I... I need to think about what the Order would make me do.
+    Brother Kell: I'll stay. And I won't tell him. I don't think I will.
+    <<suspicion 5>>
+    <<standing individual.father-tobin 5>>
+    <<if in_party("companion.aurelian-vance")>>
+        Vance: Dangerous, showing that to a would-be inquisitor. Effective, though.
+    <<endif>>
+-> It's your choice, not mine. #line:kell_own
+    Brother Kell: That's what Father Tobin says too. I wish someone would just tell me.
+===

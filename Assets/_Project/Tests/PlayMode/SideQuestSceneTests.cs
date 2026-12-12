@@ -268,6 +268,28 @@ namespace Crpg.Tests.PlayMode
             AssertDone(party, "quest.s5-witch", "flag.closed-ring-sign");
         }
 
+        // ---- Brother Kell's path (T-9) ----
+
+        [UnityTest]
+        public IEnumerator Kell_GoesToTheAshen()
+        {
+            var party = InTown();
+            yield return ToTown();
+            yield return Play("Silverdell_Kell", "Go with Rook");
+            Assert.IsTrue(party.Flags.GetBool("flag.kell-ashen"));
+        }
+
+        [UnityTest]
+        public IEnumerator Kell_SeesTheMark_AndStays()
+        {
+            var party = InTown();
+            party.Standing.Set(StandingIds.Mark, 30, "test: the Mark shows");
+            yield return ToTown();
+            yield return Play("Silverdell_Kell", "Show him your hand");
+            Assert.IsTrue(party.Flags.GetBool("flag.kell-saw-mark"));
+            Assert.IsTrue(party.Flags.GetBool("flag.kell-stays"));
+        }
+
         // ---- S6 The Tithe Barn ----
 
         [UnityTest]

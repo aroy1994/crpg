@@ -129,9 +129,12 @@
     "item.bolts",
     "item.breastplate",
     "item.steel-shield",
-    "item.dagger"
+    "item.dagger",
+    "item.magic-weapon-1",
+    "item.minor-healing-potion",
+    "item.minor-healing-potion"
   ],
-  "lootCopper": 900,
+  "lootCopper": 4000,
   "factionId": "faction.hollow-banners",
   "shield": {
     "name": "steel shield",

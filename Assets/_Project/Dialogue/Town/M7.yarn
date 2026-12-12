@@ -26,6 +26,9 @@ title: M7_Council
 <<camera_to council 1.1 0>>
 They're all here on the green before St. Wendel's. Lady Thorne, Sir Garrick Vane, a bishop in grey, a lean man in bank black.
 Townsfolk crowd the fence. Inquisitor Rook watches from the chapel steps, saying nothing.
+<<if flag("flag.kell-ashen")>>
+    Brother Kell stands a step behind him, in Ashen grey now, not quite meeting Father Tobin's eye.
+<<endif>>
 Lady Thorne: You went down for answers. Whoever paid for that blast killed my miners. Give me the proof, and the Free Lords will answer for them.
 Bishop Anselm: Answer with what, my lady? Swords? The Church can bring a court. A court outlasts any war.
 Factor Teague: Dame Constance sends her regards. The vale owes her House a great deal. Proof like that is worth a great deal more.

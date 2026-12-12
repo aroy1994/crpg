@@ -116,6 +116,12 @@ namespace Crpg.Data
 
         /// <summary>When every objective that isn't optional is done, the quest moves on to this stage (optional).</summary>
         public string NextStageWhenDone { get; set; }
+
+        /// <summary>
+        /// T-9: XP each party member gets the first time the quest reaches this stage (a story milestone; PF2e awards XP
+        /// for accomplishments as well as fights). 0 for none.
+        /// </summary>
+        public int Experience { get; set; }
     }
 
     public sealed class QuestObjectiveData

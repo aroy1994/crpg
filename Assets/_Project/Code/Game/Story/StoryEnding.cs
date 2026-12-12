@@ -19,8 +19,15 @@ namespace Crpg.Game.Story
         /// <summary>Is anything listening (an end panel exists)? Yarn only waits for the player when it is.</summary>
         public static bool HasViewer => Shown != null;
 
+        /// <summary>T-9: the Mark score and stage when the story's first part ends, kept for later releases to read.</summary>
+        public const string EndMarkScoreFlag = "flag.end-mark-score";
+
+        public const string EndMarkStageFlag = "flag.end-mark-stage";
+
         public static void Show(PartyState party)
         {
+            party.Flags.Set(EndMarkScoreFlag, party.Standing.Get(StandingIds.Mark));
+            party.Flags.Set(EndMarkStageFlag, party.Standing.GetMarkStage());
             Showing = Summarize(party);
             Shown?.Invoke(Showing);
         }
