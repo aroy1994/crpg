@@ -648,6 +648,8 @@ Spec section "A-4". **Result:** Built 6 feats and 4 items that the engine could 
 
 **Runs unattended like Batches 1–3.** Spec: `docs/systems/batch-4-story.md`; the story itself: `docs/story/quest-outline.md` (owner-approved). Follow the "Overnight rules" in `docs/systems/overnight-1.md`. This is the longest batch yet: commit often, push after every task. Finish with `docs/batch-4-summary.md` and `docs/story/choices-and-flags.md`.
 
+**Added 2026-12-12 (before T-4):** an approved lore pack is now in `docs/world/` (readables, townsfolk and rumors, bestiary names and Recall Knowledge facts, the Elder Age look, heraldry, calendar and coin, the Thornvale). Read the new "Lore pack" section of `docs/systems/batch-4-story.md` and use it from T-4 on; fold the small fixes it lists (sealed-order text, cracked ward stone, creature display names) into the tasks they touch.
+
 ## [x] T-1 Fading walls and mine terrain
 Spec section "T-1". **Result:** Done.
 - **Wall fading (Owlcat-style):**

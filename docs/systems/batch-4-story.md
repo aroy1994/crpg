@@ -26,6 +26,17 @@ Where this spec says "PM default", the project manager chose it; build it with n
 - **Standing:** use the 4-6 named amounts; a typical choice moves a faction or person ±5, a major choice ±10 to ±15; morality ±5 for most choices, ±10 for major ones. Document every change in `choices-and-flags.md`.
 - Write a short **companion interjection** wherever a companion would obviously have something to say.
 
+## Lore pack (added 2026-12-12, owner-approved; read before T-4)
+Seven approved lore docs are now in `docs/world/`. Use them in every remaining task:
+- **`readables.md`:** 18 finished in-game texts (R1–R18): the sealed order, the list of the dead, the Pyre proclamation, Vance's commission, the notice board, Coombs's log, the saboteur's note, Blackwood's orders, Vane's letter, the paymaster's ledger, the powder bill, Penn's ledger, the tithe claim, Elsa Reed's notes, the Vigil inscriptions, Vance's field notes, the miners' prayer, the Lowmere marker. **Use the text as written**, as `readable.*` items placed where each entry says. If T-3 already wrote a version of R1 (the sealed order), replace it with this text.
+- **`silverdell-life.md`:** shopkeepers (Nell Hesketh, Barnaby Crook, Durgan Ironvein, Ludo Brack, Agna Pike, Wat Cobb), townsfolk (Old Hamm, Hester and Pip Coombs, Hettie Larch, Brother Kell, Sergeant Ada Moss, Lark and others), 12 rumors, street chatter and the daily rhythm. Use them for barks, the Lucky Strike, shops and the townsfolk placed in T-2.
+- **`bestiary-lore.md`:** in-world creature names for the HUD (tunnel rats, rubble crawlers, the Touched, ward-wraiths, the Touched horror) and **Recall Knowledge facts**. Change display names only; never IDs. The Vigil can be calmed with the closed-ring sign or St. Corvin's rites.
+- **`elder-age-look.md`:** the Breach's art direction. **Ward stones have three states (intact, cracked, broken)**; add the cracked state to the T-2 kit if it's missing. The breach edge is the key shot.
+- **`heraldry-and-symbols.md`:** every banner, seal and badge with colors; check the T-2 banners and seals against it.
+- **`calendar-coin-customs.md`:** dates (the blast is 3 Leaffall, 812 AC), weekday and month names, coin names in dialogue (penny, shilling, crown, sovereign; the UI may keep cp/sp/gp/pp), Raven silver, oaths and sayings. Corvin's Night (1 Frostfall) may fall during the story: a short solemn town moment is welcome.
+- **`the-thornvale.md`:** places for side quests: the Burnt Mill on the Ravensmoor road (S4; where Harrow delivered the powder), Reed's Hollow at the woods' edge (S5), Lowmere's ruins (C1), Saint's Ford (the Bishop).
+- Name change to respect: the archbishop of Kingsbridge is **Ambrose Crane** (not Matthias Crane).
+
 ## Mark favors and gifts (PM defaults; the owner may change them)
 - **Favors** (offered by whispers in dialogue or combat; each accepted favor is `mark.favor`, +3):
   - **Second Chance:** reroll a just-failed check (fortune).
