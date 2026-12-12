@@ -2,7 +2,7 @@
 
 Approved by the owner on 2026-12-12, including the new names (Foreman Jory Coombs, Sergeant Mags Vettel, Edwin Harrow, Elsa Reed), the ward-stone choice, and keeping S6. Background: `docs/world/starting-town-and-dungeon.md`, `docs/world/companions.md`, `docs/world/religion-and-magic.md`.
 
-**The Mark:** the score starts at **10** from the marking; at Faint it's faintly visible on a close look (Rook's M2 hand check). Offer enough favors that always accepting ends the release in Marked. Mark offers carry a warning for clerics whose saint's anathema forbids them; accepting breaks anathema until the player atones with Father Tobin. Rook, Tobin and Vance have extra lines by the player's magic tradition and saint.
+**The Mark:** the score starts at **10** from the marking; at Faint it's faintly visible on a close look (Rook's M2 hand check). About 8 favor offers across the release, so always accepting ends in Marked (about 54); Claimed is for release 2. Mark offers carry a warning for clerics whose saint's anathema forbids them; accepting breaks anathema until the player atones with Father Tobin. Rook, Tobin and Vance have extra lines by the player's magic tradition and saint.
 
 **Name rule:** the Prisoner's true name (Vaelthas) never appears in anything the player can read in this release: not in dialogue, speaker labels, the journal, items, the HUD or the end screen. Use "the Unwritten King", "the Prisoner", "the voice" or [The Mark]. Never give him a "Whispering" title.
 
@@ -68,11 +68,11 @@ Levels: the party starts at 1, reaches 2 around the end of the Upper Workings, a
 - **C3 Vance, "The Locked Margin"** (starts in the Breach): he wants to study an Elder text and the player's mark. Helping him unlocks a lasting arcane gift and pushes him further toward darkness. First release covers only the start.
 
 ## Side quests
-- **S1 Powder and Lies** (Brunna; 1–3): who sold the blasting powder → Pratt's Supply (R11) → **Jem Tarrow**, a Diggings pawnbroker and fence, who bought it for Captain Harrow. Tarrow can name Harrow. Hand Tarrow to the Compact's guild justice or Lady Thorne's court.
-- **S2 Paper Debts** (Osric Penn; 1–3): Penn sells Thorne's debts to Blackwood. Steal or copy his ledger; expose, blackmail, or take a cut.
-- **S3 The Quiet Sleep** (Father Tobin; 2–3): miners near the breach fall into a deathly sleep (by implication only). Cure through St. Corvin's rite (an item from the Vigil's halls) or an old remedy from the woods' edge. Rook wants the sleepers locked away; helping him do it is a third outcome, with its own standing changes.
-- **S4 Old Soldiers** (Captain Hale; 1–3): veteran bandits raid carts on the Ravensmoor road; some are Wren's old comrades. Recruit, scatter, or wipe out.
-- **S5 The Witch at the Woods' Edge** (Rook; 2–3): Rook hunts a hedge-witch, **Elsa Reed**, a Greenwarden apprentice who is innocent and knows Vigil lore. It's also Rook's test of the player, and he says so if asked. Turn her in or hide her. Her notes (R14) carry the closed-ring sign, which helps with the Vigil in M6. Foreshadows Mother Sorrel.
+- **S1 Powder and Lies** (giver Brunna; 1–3): who sold the blasting powder → Pratt's Supply (R11) → **Jem Tarrow**, a Diggings pawnbroker and fence, who bought it for Captain Harrow. Tarrow can name Harrow. Hand Tarrow to the Compact's guild justice or Lady Thorne's court.
+- **S2 Paper Debts** (giver **Master Ludo Brack**, the frightened assayer who saw the sale figures; 1–3): Penn sells Thorne's debts to Blackwood. Steal or copy his ledger; expose, blackmail, or take a cut.
+- **S3 The Quiet Sleep** (giver Father Tobin; 2–3): miners near the breach fall into a deathly sleep (by implication only). Cure through St. Corvin's rite (an item from the Vigil's halls) or an old remedy from the woods' edge. Rook wants the sleepers locked away; helping him do it is a third outcome, with its own standing changes.
+- **S4 Old Soldiers** (giver Captain Hale; 1–3): veteran bandits raid carts on the Ravensmoor road; some are Wren's old comrades. Recruit, scatter, or wipe out.
+- **S5 The Witch at the Woods' Edge** (giver Rook; 2–3): Rook hunts a hedge-witch, **Elsa Reed**, a Greenwarden apprentice who is innocent and knows Vigil lore. It's also Rook's test of the player, and he says so if asked. Turn her in or hide her. Her notes (R14) carry the closed-ring sign, which helps with the Vigil in M6. Foreshadows Mother Sorrel.
 - **S6 The Tithe Barn** (1–3, small): the Bishop's agent claims Old Dell's tithe barn and mill; the farmers refuse. Mediate, side with the Church, or side with the farmers. Tobs scorns the Church's claim; Wren favors a fair mediation.
 
 ## Notes

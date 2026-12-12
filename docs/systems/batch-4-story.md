@@ -32,7 +32,7 @@ An independent review of the docs found problems. The world docs in `docs/world/
 **Fix first (things already built in T-2 and T-3):**
 1. **Sealed order:** Lady Thorne's seal is **green wax with three thorns** (not red). Replace the `item.sealed-order` description and any Yarn mention, and make it readable with R1's exact text (`readable.thorne-order`).
 2. **The Prisoner's name:** "Vaelthas" must never appear in anything the player can read (dialogue, speaker labels, journal, item text, HUD, end screen). Internal IDs, data notes and comments are fine. Search the Yarn and data now and again at T-9.
-3. **The Breach dressing:** rebuild it from the Elder kit only (see T-2 above and `elder-age-look.md`): smooth pillars, scraped cartouches, three ward-stone states, the breach edge. Remove dungeon-pack brick and any carved pillars or faces from the Breach.
+3. **The Breach dressing:** `docs/art/prop-kit.md` shows T-2 built the old look (masonry, carved pillars, a stepped arch, a two-leaf door with a disc lock, relief panels, two ward-stone states). Replace them with the Elder kit in `elder-age-look.md`: a full **ring arch**, **smooth** pillars with a spiral ward-light channel, **seamless** panels, a **round one-piece door** with the closed ring (plus a cracked-open variant), **three ward-stone states**, and the six missing pieces (scraped cartouche, script band, ring floor tiles plus a cracked variant, warden alcove with a smooth mask, dark well, breach edge). No faces, no tool marks, no dungeon-pack brick in the Breach. Update `prop-kit.md`.
 
 **Story changes (all within the approved outline; see `quest-outline.md`):**
 - **Wren always joins:** Lady Thorne sends the player to the Grey Company camp in M2. Hale's lead becomes what his scouts saw. Wren stays recruitable at the camp until M7.
@@ -64,29 +64,38 @@ An independent review of the docs found problems. The world docs in `docs/world/
 - **Companion quests:** Tobs's and Vance's start from the story; approval decides their best ending. Wren's needs Loyal.
 - **Wren** is about 40, **Harrow** about 55. No Lowmere scene this release.
 - **Scale** stays: 1 unit = 5 ft for rules, 1 m for art.
+**Pending owner decisions (build the PM default below unless this section is updated):**
+- **Clerics and the Mark:** three strikes, in data. Each accepted favor is one strike; a gift is three. A warning line from the saint at strikes one and two. At three, the cleric loses their divine font and divine spells until **Father Tobin's atonement** (a day on the party clock and the Remaster atone ritual's cost: fact-check it on the Archives of Nethys). Affects clerics of **St. Corvin and St. Hilde** only; a St. Morwen cleric is encouraged instead. Fact-check the cleric anathema rule wording.
+- **Proof strength thresholds:** 0–1 **thin** (Blackwood's people call it forgery; rewards and standing gains halved; Vane walks whatever the choice) · 2–3 **solid** (outcomes as written) · 4–5 **strong** (one extra consequence per choice: Harwick comes in person; the Bishop writes to Archbishop Ward, not Holt; the bank cancels the sale to Blackwood outright; Blackwood pays double and remembers).
+- **Rook's verdict and the epilogue dreams:** use `docs/story/m7-drafts.md` **as a guide** (keep its beats and best lines; adjust to fit the built choices and Yarn).
+- **Devoted moves:** leave the data slots empty until the owner decides (proposals are in the docs review).
 - **Duskwalkers (W16, optional flavor):** a duskwalker player or NPC draws extra suspicion and a line or two from Rook ("what walks back from the Gate may not be what left"). Reedfolk, dragonblood and duskwalker are world and data only, not player choices. Lore: `docs/world/ancestries-and-cultures.md`.
 
 ## Lore pack (added 2026-12-12, owner-approved; read before T-4)
-Seven approved lore docs are now in `docs/world/`. Use them in every remaining task:
-- **`readables.md`:** 18 finished in-game texts (R1–R18): the sealed order, the list of the dead, the Pyre proclamation, Vance's commission, the notice board, Coombs's log, the saboteur's note, Blackwood's orders, Vane's letter, the paymaster's ledger, the powder bill, Penn's ledger, the tithe claim, Elsa Reed's notes, the Vigil inscriptions, Vance's field notes, the miners' prayer, the Lowmere marker. **Use the text as written**, as `readable.*` items placed where each entry says. If T-3 already wrote a version of R1 (the sealed order), replace it with this text.
-- **`silverdell-life.md`:** shopkeepers (Nell Hesketh, Barnaby Crook, Durgan Ironvein, Ludo Brack, Agna Pike, Wat Cobb), townsfolk (Old Hamm, Hester and Pip Coombs, Hettie Larch, Brother Kell, Sergeant Ada Moss, Lark and others), 12 rumors, street chatter and the daily rhythm. Use them for barks, the Lucky Strike, shops and the townsfolk placed in T-2.
-- **`bestiary-lore.md`:** in-world creature names for the HUD (tunnel rats, rubble crawlers, the Touched, ward-wraiths, the Touched horror) and **Recall Knowledge facts**. Change display names only; never IDs. The Vigil can be calmed with the closed-ring sign or St. Corvin's rites.
-- **`elder-age-look.md`:** the Breach's art direction. **Ward stones have three states (intact, cracked, broken)**; add the cracked state to the T-2 kit if it's missing. The breach edge is the key shot.
-- **`heraldry-and-symbols.md`:** every banner, seal and badge with colors; check the T-2 banners and seals against it.
-- **`calendar-coin-customs.md`:** dates (the blast is 3 Leaffall, 812 AC), weekday and month names, coin names in dialogue (penny, shilling, crown, sovereign; the UI may keep cp/sp/gp/pp), Raven silver, oaths and sayings. Corvin's Night (1 Frostfall) may fall during the story: a short solemn town moment is welcome.
-- **`the-thornvale.md`:** places for side quests: the Burnt Mill on the Ravensmoor road (S4; where Harrow delivered the powder), Reed's Hollow at the woods' edge (S5), Lowmere's ruins (C1), Saint's Ford (the Bishop).
-- Name changes to respect: the archbishop of Kingsbridge is **Ambrose Crane** (not Matthias Crane); the Order of the Pyre is now **the Ashen Order** (display names only).
+Approved lore docs are in `docs/world/`. Use them in every remaining task:
+- **`readables.md`:** 18 finished in-game texts (R1–R18): the sealed order, the list of the dead, the Ashen proclamation, Vance's commission, the notice board, Coombs's log, the saboteur's note, Blackwood's orders, Vane's letter, the paymaster's ledger, the powder bill, Penn's ledger, the tithe claim, Elsa Reed's notes, the Vigil inscriptions, Vance's field notes, the miners' prayer, Wren's Lowmere rubbing. **Use the text as written**, as `readable.*` items placed where each entry says.
+- **`silverdell-life.md`:** shopkeepers, townsfolk (Old Hamm, Hester and Pip Coombs, Hettie Larch, Brother Kell, Sergeant Ada Moss, Lark and others), 12 rumors (8 and 9 only after M6), street chatter and the daily rhythm.
+- **`bestiary-lore.md`:** in-world creature names for the HUD and **Recall Knowledge facts** for every placed creature, including the Touched, the Vigil's works and the renamed abilities. Display names only; never IDs.
+- **`elder-age-look.md`:** the Breach's art direction and the Elder kit list.
+- **`heraldry-and-symbols.md`:** every banner, seal and badge with colors.
+- **`calendar-coin-customs.md`:** dates (the blast is 3 Leaffall, 812 AC), coin names in dialogue (penny, shilling, crown, sovereign), Raven silver, oaths and sayings. A short solemn Corvin's Night moment (1 Frostfall) is welcome.
+- **`the-thornvale.md`:** the Burnt Mill on the Ravensmoor road (S4), Reed's Hollow (S5), Saint's Ford (the Bishop). There is **no Lowmere scene** this release.
+- **`ancestries-and-cultures.md`, `companions.md`, `starting-town-and-dungeon.md`, `religion-and-magic.md`:** current world facts (Ashen Order, ages, duskwalkers).
+- Names: archbishop **Ambrose Crane**; **the Ashen Order** ("the Ashen", "an Ashen inquisitor", "one of the Ashen"; avoid the phrase "an Ashen man").
 
 ## Mark favors and gifts (PM defaults; the owner may change them)
-- **Favors** (offered by whispers in dialogue or combat; each accepted favor is `mark.favor`, +3):
+- **Score:** starts at **10** on marking (M1). Favor `mark.favor` +3; gift `mark.gift` +10; rite `mark.rite` −5. **Plan about 8 favor offers across the release**, so always accepting ends near 54 (Marked) and never accepting stays Faint. **Claimed (70+) is for release 2**; Rook's verdict keys off suspicion and choices, not the Claimed stage.
+- **Suspicion and the Mark:** the daily +2 in town applies **only from Spreading**; at Faint, suspicion moves only through close-look checks and choices. *(PM default pending owner confirmation; see the Decisions Log.)*
+- **Favors** (offered in dialogue or combat):
   - **Second Chance:** reroll a just-failed check (fortune).
   - **Whispered Secret:** reveal one hidden dialogue option or an NPC's secret.
-  - **Cold Surge:** your next Strike or spell this turn deals an extra 1d6 void damage.
-- **Gifts** (lasting; `mark.gift`, +10):
-  - **Breaking the ward (M6):** *Unwritten Sight*: darkvision, and once per day ask the Mark a question (a Whispered Secret with no Mark score cost).
-  - **First dream, if accepted:** *Hollow Strength*: +1 status bonus to Intimidation, and the [The Mark] option in some conversations.
-- Mending the ward (M6) and St. Corvin's rite (S3) count as **rites** (`mark.rite`, −5) and give the **Vigil's Blessing** (+1 status bonus to saves against occult effects).
-- Build these as data (feats or effects) with the existing systems; fact-check anything that borrows a rules element.
+  - **Cold Surge:** your next Strike or spell this turn deals an extra 1d6 void damage. (It doesn't hurt the Vigil's undead: keep that, and let the Mark comment on it.)
+- **Gifts:**
+  - **First dream, if accepted:** *Hollow Strength*: +1 status bonus to Intimidation, and [The Mark] options in some conversations (each use still costs +3).
+  - **Breaking the ward (M6):** *Unwritten Sight*: darkvision (or, if the character already has darkvision, a +1 status bonus to Perception in darkness), and once per day ask the Mark a question (a Whispered Secret costing **+1 Mark**).
+- Mending the ward (M6) and St. Corvin's rite (S3) count as **rites** and give the **Vigil's Blessing** (+1 status bonus to saves against occult effects).
+- **Clerics:** see "Owner decisions" above for how Mark offers interact with anathema.
+- Build these as data with the existing systems; fact-check anything that borrows a rules element.
 
 ## Companion banter and Devoted moves
 - **Banter (PM default):** short 2–4 line exchanges triggered by data (on entering an area the first time, after major choices, at rests), only between companions in the party. Write about 12 across the release.
@@ -117,38 +126,65 @@ Build with Blender scripts (see CLAUDE.md, "Art tools"). Painted-style materials
 - Character creation (and Quick Start) leads straight into this.
 - **Done when:** a new game plays from creation through the chapel; screenshots; pushed.
 
-## T-4 Main quest in town (M2, M4)
-- Quest data (`quest.unwritten-door` with stages) and Yarn for Lady Thorne, Rook (questioning and the first suspicion check), Brunna, Captain Hale (**Wren joins**), Osric Penn, Father Tobin, Sir Garrick Vane's visit, and **Vance joining**.
-- Any-two-of-three leads logic; journal entries for every stage.
-- **The first dream** after the first rest in M4 (offers the *Hollow Strength* gift).
-- Town NPC "bark" lines (one-liners when clicked) for ordinary townsfolk, reacting to the blast, the player's reputation and the mark's stage.
-- **Done when:** M2 and M4 play through with every choice working; tests for the quest logic; pushed.
+## T-4 Main quest in town (M2, M4) — done; fixes in T-4b (TASKS.md)
 
 ## T-5 The mine (M3, M5)
-- **Upper Workings:** trapped-miner rescues (a timed choice using the party clock or turns), saboteur fights, **Tobs's rescue and joining**, clues.
-- **Deep Works:** flooded galleries (difficult terrain), the hideout, **Mags Vettel** (fight, bribe or talk down), the evidence room (items with IDs: orders, silver, Vane's letter, the paymaster's ledger), the captured Banner, and **Tobs's secret** with its three outcomes.
-- Encounters rebalanced to the outline's levels; loot fitting levels 1–3.
-- **Done when:** both levels play through with every branch; pushed.
+- **Upper Workings (M3):**
+  - Trapped-miner rescues (a timed choice using the party clock or turns). Saved miners set flags, appear in town with barks, raise the Compact's standing, and one can testify (S1, proof strength).
+  - Saboteur fights and clues (a Hollow Banner badge, fresh fuse cord, R7 signed "— Mags", R6 if not found earlier).
+  - **Why the saboteurs are still below:** the "soft wall" was Elder stone; the blast was far bigger than planned and brought down their way out by the old shaft. They're trapped, short of food and silencing witnesses. Show it through clues and Vettel's words.
+  - **Tobs:** trapped by the collapse; offers to guide the party if freed. He knows the mine because he hired on as a mucker weeks before to scout it. **If the player leaves him,** Brunna's crew digs him out later; he waits at the Grey Company camp and can be recruited, and M5 still names him.
+  - Set `flag.m3-done` at the end (M4 starts from it).
+- **Deep Works (M5):**
+  - Flooded galleries (difficult terrain), the hideout, **Mags Vettel**: fight, bribe or talk her into surrendering. Alive and in custody she is a witness (proof strength). She kept Vane's letter: "I keep what I'm told to burn."
+  - The evidence room: R8 orders, Raven silver, R9 Vane's letter, R10 the paymaster's ledger (names Harrow, for C1), each a `readable.*` or item with an ID.
+  - **Tobs's secret:** a captured Banner names him (R10's "the halfling"). **Four outcomes:** **forgive**, **turn in**, **witness** (he testifies in M7; approval up if asked, down if forced) or **leverage** (approval down; one C2 ending locked).
+- Encounters rebalanced to the outline's levels; loot for levels 1–3. Creatures shown by their bestiary names.
+- **Done when:** both levels play through with every branch, including leaving Tobs; pushed.
 
 ## T-6 The Breach and the finale (M6, M7)
-- **Breach:** the Touched, the Vigil's ghosts (fight or reason; Father Tobin's rite knowledge as a bonus or an extra option), Vance's fragment, the **final fight**, the **ward choice** (mend → rite + Vigil's Blessing; break → *Unwritten Sight* gift).
-- **Finale:** Bishop Anselm arrives; the four claimants; **the proof choice** with all consequences (standing, flags, Wren leaving or turning hostile on "sell to Blackwood", a final fight if she turns), **Rook's verdict** (outcomes by suspicion stage and choices), the **epilogue dream**, and an end screen with a short summary of the player's choices ("The story continues…").
+- **The Breach (M6):** built from the Elder kit only (see "Fix first").
+  - **The Touched** (hollowlings, sluggards, the stood-up, Touched rats and crawlers) and **the Vigil's works** (ward-frame, the Hands, Vigil sentinels), all with their bestiary names and renamed abilities.
+  - **The Vigil's ghosts:** fight or reason. Diplomacy works only once something lets the player be understood: Father Tobin's St. Corvin rite, the closed-ring sign (from Elsa Reed's notes, S5) or Vance's reading. Religion or Occultism checks help; a higher Mark makes it harder; taking the fragment makes it harder. **Reasoning** gives the item for S3's rite and one line of rendered speech; **fighting** gives loot and closes that option. Tobin's line to clerics of St. Corvin: the wardens are spirits to guide on, not undead to destroy.
+  - The Vigil inscriptions (R15) and Vance's field notes (R16).
+  - **Vance's fragment:** taking it starts C3, makes reasoning with the Vigil harder, sets `flag.ward-fragment-taken`.
+  - **Final fight:** the Touched horror (state which stat block it uses) plus **ward-wraiths** (build a level 1–2 stat block from the GM Core tables if none fits) so the fight is **severe** for four level 3 characters; check the budget.
+  - **Ward choice:** mend (rite, Vigil's Blessing) or break (*Unwritten Sight*). Vance disapproves of breaking it unless he took the fragment first.
+- **The finale (M7):**
+  - Claimants: Lady Thorne; **Bishop Anselm** (arrives from Saint's Ford, seeded earlier by S6's steward, a letter to Tobin and rumor 6); the bank (**Factor Lucan Teague**, sent by Dame Constance Fennimore; if S2 exposed Penn she already distrusts him, otherwise Penn stands beside Teague and R12 can expose him on the spot); **Sir Garrick Vane** for Blackwood. **Baron Harwick** sends a rider and a letter if the Free Lords rally.
+  - **Proof strength:** one point each for Vettel alive, Tobs as witness, Penn's ledger (R12), Jem Tarrow's confession (S1) and a saved miner's testimony. Thresholds and their effects: see "Owner decisions".
+  - **The proof choice** and its consequences (standing, flags). **Vane and Harrow:** Lady Thorne: Sergeant Ada Moss arrests them (or they flee if warned) · the Bishop: a Church court · the bank: quietly allowed to leave · Blackwood: they stay, smug.
+  - **Wren on "sell to Blackwood":** fights only if Uneasy or worse; otherwise leaves, promising they'll meet again.
+  - **Rook's verdict** (Cleared / Watched / Denounced; by suspicion and choices, not the Claimed stage). Use `docs/story/m7-drafts.md` (see "Owner decisions" for whether as written or as a guide). Never a trial, torture or pyre on screen.
+  - **Epilogue dream, three versions** (broke the ward, mended it, Marked or higher), also in `docs/story/m7-drafts.md`. Always a promise, never a threat; never the true name.
+  - End screen with a short summary of the player's choices ("The story continues…"); Corvin's Night lamps are a good backdrop.
 - **Done when:** every ending is reachable; pushed.
 
 ## T-7 Companion quests (C1–C3), interjections and banter
-- C1 Wren (Edwin Harrow in Vane's guard; duel, justice or letting go; needs Loyal), C2 Tobs (families, the fuse-lighter; testify, revenge or run), C3 Vance (the Elder text, the arcane gift, first part only).
-- Confrontation scenes for each companion (S-6 hook), written for real now.
-- Interjections in every main conversation where they fit, and ~12 banter exchanges.
+- **C1 Wren, "The Burned Village"** (needs Loyal): Edwin Harrow (about 55; use the Raven knight stat block, `blackwood-knight`) captains Vane's guard in Silverdell. Wren shows her charcoal rubbing of the Lowmere marker (R18). End: a duel, Lady Thorne's justice, or letting it go. No Lowmere scene.
+- **C2 Tobs, "What We Buried"** (after M5, if he stays): return the dead miners' Compact brass tags door by door, starting with Hester and Pip Coombs (the player may also give Hester the sealed order); find the Banner who lit the fuse knowing people were below. End: testify, revenge or run (the leverage outcome locks one).
+- **C3 Vance, "The Locked Margin"** (starts in the Breach, `flag.ward-fragment-taken` or Vance's request): the Elder text and the player's mark; a short [The Mark] beat when he reads rings aloud; helping him unlocks a lasting arcane gift and pushes him further toward darkness. First part only.
+- Confrontation scenes for each companion (S-6 hook), written for real.
+- Interjections in every main conversation where they fit, and about 12 banter exchanges.
+- **Devoted moves:** see "Owner decisions" (build them if approved there; otherwise leave the slots empty).
 - **Done when:** each quest and confrontation plays; pushed.
 
 ## T-8 Side quests (S1–S6)
-- S1 Powder and Lies, S2 Paper Debts, S3 The Quiet Sleep (by implication only: the sleepers are still and cold, nothing more), S4 Old Soldiers (scaled side content on the Ravensmoor road: add a small road area to Silverdell or a new scene), S5 The Witch at the Woods' Edge (Elsa Reed; a small woods'-edge area), S6 The Tithe Barn.
+- **S1 Powder and Lies** (giver Brunna): Pratt's Supply (R11) → **Jem Tarrow**, a Diggings pawnbroker and fence who bought the powder for Captain Harrow. Tarrow can name Harrow (proof strength). Hand him to the Compact's guild justice or Lady Thorne's court.
+- **S2 Paper Debts** (giver **Master Ludo Brack**, the assayer, who saw the sale figures and is frightened): Penn is selling Lady Thorne's debts to Blackwood. Steal or copy his ledger (R12); expose him, blackmail him, or take a cut. Exposing him changes M7 (Teague distrusts Penn).
+- **S3 The Quiet Sleep** (giver Father Tobin): sleepers near the breach (by implication only: still and cold, nothing more). Cures: St. Corvin's rite (item from the Vigil's halls; a rite, −5 Mark and the Vigil's Blessing) or Elsa Reed's wakeroot remedy. **Third outcome:** help Rook lock them away, with its own standing changes.
+- **S4 Old Soldiers** (giver Captain Hale): veteran bandits at **the Burnt Mill** on the Ravensmoor road; some are Wren's old comrades. Recruit, scatter or wipe out. Scaled side content; add a small road area.
+- **S5 The Witch at the Woods' Edge** (giver Rook): find **Elsa Reed** at Reed's Hollow. It's also Rook's test of the player (he admits it if asked). Turn her in or hide her. Her notes (R14) carry the closed-ring sign, which helps with the Vigil in M6.
+- **S6 The Tithe Barn** (small): the Bishop's steward claims Old Dell's tithe barn and mill (R13). Mediate, side with the Church, or side with the farmers. Tobs scorns the Church's claim; Wren favors a fair mediation. The steward seeds Bishop Anselm for M7.
 - Each with journal entries, rewards, standing changes and at least one companion reaction.
 - **Done when:** each side quest plays through every outcome; pushed.
 
 ## T-9 Balance and full playthrough
-- XP so the party reaches level 2 around the end of the Upper Workings and level 3 before the Breach (whatever side quests the player does); adjust quest XP rewards, not the leveling table.
+- XP so the party reaches level 2 around the end of the Upper Workings and level 3 before the Breach; adjust quest XP rewards, not the leveling table.
 - Merchants' stock and prices for levels 1–3; loot tables.
-- **Automated playthrough tests:** scripted runs through the main quest for each proof choice and both ward choices (fights auto-resolved by AI on both sides is fine), checking flags, journal state and that saves load at every quest stage.
-- Write `docs/story/choices-and-flags.md` (every choice, its standing changes, the flags it sets, what reads them).
+- **Automated playthrough tests:** scripted runs through the main quest for each proof choice, each proof-strength band and both ward choices (fights auto-resolved is fine), checking flags, journal state and that saves load at every quest stage.
+- **Checks:**
+  - Search all Yarn, data and UI text: no "Vaelthas", no "Order of the Pyre" or "Pyre" display names, no "Matthias Crane", no townsfolk "Vigil" or "ward stone" before M6.
+  - **Confirm on the Archives of Nethys** that the saints' domains **duty, repose, soul and toil** are Remaster domains (and their source), and that their focus spells are the Remaster versions. Note anything that isn't.
+- Write `docs/story/choices-and-flags.md`: every choice, its standing changes, the flags it sets, what reads them. **It must include these flags, which later releases read:** proof choice · proof strength · ward mended or broken · Tobs forgiven, turned in, witness or leverage · Elsa hidden or handed over · Vane and Harrow alive, and where · Vettel alive · Penn exposed · Jem Tarrow's fate · the sleepers' cure · Old Soldiers outcome · tithe barn outcome · first-dream gift taken · ward fragment taken · Vance refused · Vane's coin taken · Rook's verdict · Brother Kell's path · the Mark score and stage at the end.
 - **Done when:** all runs pass; pushed; `docs/batch-4-summary.md` written with screenshots of the opening, a town conversation, the mine, the Breach and the end screen.
