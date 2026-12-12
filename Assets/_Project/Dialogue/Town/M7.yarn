@@ -296,6 +296,11 @@ title: M7_Given
 title: M7_VaneHarrow
 ---
 // Vane and Captain Harrow, by the proof's holder. C1 (T-7) changes how Harrow's part ends, not whether it happens.
+<<if flag("flag.c1-justice")>>
+    Captain Harrow is already in Lady Thorne's cells, for Lowmere. Whatever happens to Sir Garrick, his captain won't be at his side.
+<<elseif flag("flag.c1-duel")>>
+    Sir Garrick has no captain now. Harrow left the vale after Wren beat him, and nobody has seen him since.
+<<endif>>
 <<if flag("flag.m7-proof-blackwood")>>
     <<set_flag flag.m7-vane-stays true>>
     Sir Garrick and his captain, Edwin Harrow, stroll back to their lodgings. Nobody stops them. Nobody would dare.

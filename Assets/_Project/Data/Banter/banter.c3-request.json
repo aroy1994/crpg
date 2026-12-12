@@ -1,0 +1,20 @@
+{
+  "id": "banter.c3-request",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C3: Vance asks to study the mark",
+  "description": "After M6, if the fragment was left, Vance asks to study the mark instead.",
+  "yarnNode": "C3_Request",
+  "trigger": "flag",
+  "companions": [
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.m6-done"
+  ],
+  "requiresNotFlags": [
+    "flag.ward-fragment-taken",
+    "flag.c3-requested"
+  ],
+  "priority": 10
+}

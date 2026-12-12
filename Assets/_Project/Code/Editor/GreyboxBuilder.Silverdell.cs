@@ -317,6 +317,19 @@ namespace Crpg.Editor
             var wren = Encounter("encounter.m7-wren", new Vector3(-24f, 0f, 7f), false, "creature.wren-ashby");
             wren.Parley = true;
             wren.transform.SetParent(Gate(people, "Wren (if she turns)", "flag.m7-wren-turns", true).transform, true);
+            // T-7: the companion quests. C1: Captain Harrow by Sir Garrick's lodgings, and his duel. C2: the three families
+            // who get their brass tags back, and Nab Fletch at the Lucky Strike once they have.
+            var harrow = Gate(Gate(people, "Harrow (until C1 ends)", "flag.c1-done", false), "Harrow (until the duel)", "flag.c1-duel-called", false);
+            LatePerson(harrow, "Captain Edwin Harrow", new Vector3(45.5f, 0f, 24f), "C1_Harrow", new Color(0.12f, 0.12f, 0.16f), "flag.c1-started");
+            var duel = Encounter("encounter.c1-harrow", new Vector3(45f, 0f, 19f), false, "creature.edwin-harrow", "creature.blackwood-man-at-arms");
+            duel.Parley = true;
+            duel.transform.SetParent(Gate(people, "Harrow's duel", "flag.c1-duel-called", true).transform, true);
+            Trigger(story, "C1_DuelAfter", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.c1-duel-after", "flag.c1-harrow-beaten");
+            Person(people, "Hester Coombs", new Vector3(-12f, 0f, -5f), "C2_Hester", new Color(0.42f, 0.36f, 0.32f));
+            Person(people, "Gerta Stone", new Vector3(-44.5f, 0f, -1.5f), "C2_Gerta", new Color(0.35f, 0.3f, 0.3f));
+            Person(people, "Old Hamm", new Vector3(-28.6f, 0f, 18f), "C2_Hamm", new Color(0.45f, 0.42f, 0.38f));
+            LatePerson(Gate(people, "Fletch (until C2 ends)", "flag.c2-done", false), "Nab Fletch", new Vector3(14.5f, 0f, 8f), "C2_Fletch", new Color(0.3f, 0.26f, 0.2f), "flag.c2-doors-done");
+
             var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);
             foreach (var at in new[] { new Vector3(-30f, 1.2f, 8f), new Vector3(-18f, 1.2f, 8f), new Vector3(-30f, 1.2f, 16f), new Vector3(-18f, 1.2f, 16f) })
             {

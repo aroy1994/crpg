@@ -1,0 +1,14 @@
+{
+  "id": "banter.wren-vance-town",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Vance: for my histories",
+  "description": "Wren and Vance: for my histories",
+  "yarnNode": "Banter_WrenVance_Town",
+  "trigger": "area",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.aurelian-vance"
+  ],
+  "areaId": "area.silverdell-diggings"
+}

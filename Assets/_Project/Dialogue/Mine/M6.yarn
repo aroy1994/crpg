@@ -231,7 +231,7 @@ title: M6_VigilStance
 <<set $vigil_read to true>>
 <<if check_passed()>>
     <<set $vigil_hard to $vigil_hard - 1>>
-    You read it: guardians, not hungry dead. They take you for the thing's servant. They are waiting to be proved wrong.
+    You read it. Guardians, not hungry dead. They take you for the thing's servant. They are waiting to be proved wrong.
 <<else>>
     You can't read them. They wait. The waiting has an edge to it.
 <<endif>>
@@ -417,7 +417,7 @@ Father Tobin: There's a rite for it: atonement. A day of fasting and prayer, and
 -> I'm ready to atone. <<if copper() >= atonement_cost()>> #line:tobin_atone_yes
     <<atone>>
     <<standing individual.father-tobin 5>>
-    The day passes slowly: kneeling, fasting, the same words over and over until they mean something again.
+    The day passes slowly in kneeling, fasting, the same words over and over until they mean something again.
     At dusk, warmth comes back into your prayers, thin at first, then whole.
     Father Tobin: There. Welcome home. Try not to make a habit of leaving.
 -> I can't pay that yet. <<if copper() < atonement_cost()>> #line:tobin_atone_cant

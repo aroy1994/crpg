@@ -1,0 +1,15 @@
+{
+  "id": "banter.all-old-dell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren, Tobs and Vance: Old Dell",
+  "description": "Wren, Tobs and Vance: Old Dell",
+  "yarnNode": "Banter_WrenTobsVance_OldDell",
+  "trigger": "area",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ],
+  "areaId": "area.silverdell-old-dell"
+}

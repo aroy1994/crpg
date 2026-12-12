@@ -1,0 +1,14 @@
+{
+  "id": "banter.wren-tobs-upper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Tobs: just passing through",
+  "description": "Wren and Tobs: just passing through",
+  "yarnNode": "Banter_WrenTobs_Upper",
+  "trigger": "area",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill"
+  ],
+  "areaId": "area.mine-upper-workings"
+}

@@ -161,9 +161,13 @@ namespace Crpg.Tests.PlayMode
             Reset(Panel);
             party.Standing.Change("companion.wren-ashby", -200, "test");
             yield return WaitFor(() => Panel.IsOpen, "Wren's confrontation");
-            yield return Line(Panel, "Wren", "We need to talk");
+            // T-7: the real confrontation (Companions/Confrontations.yarn).
+            yield return Line(Panel, "Wren", "I need to say this");
+            yield return Line(Panel, "Wren", "watched what you do");
+            yield return Line(Panel, "Wren", "out of reasons");
             yield return Choose(Panel, "Then go");
             yield return Line(Panel, "Wren", "Look after yourself");
+            yield return Line(Panel, "", "shoulders her pack");
             yield return WaitFor(() => !DialogueController.IsAnyOpen, "the confrontation to end");
             yield return null;
 

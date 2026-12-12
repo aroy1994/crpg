@@ -1,0 +1,15 @@
+{
+  "id": "banter.tobs-vance-diggings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs and Vance: what a magister's paid",
+  "description": "Tobs and Vance: what a magister's paid",
+  "yarnNode": "Banter_TobsVance_Diggings",
+  "trigger": "area",
+  "companions": [
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ],
+  "areaId": "area.silverdell-diggings",
+  "priority": -1
+}

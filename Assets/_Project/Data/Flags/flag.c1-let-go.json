@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-let-go",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C1: let it go",
+  "description": "Wren let Harrow be.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C1_LetGo."
+}

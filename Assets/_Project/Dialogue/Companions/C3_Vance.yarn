@@ -1,0 +1,90 @@
+// T-7: C3 Vance, "The Locked Margin" (first part only). Starts in the Breach when the ward fragment is taken
+// (flag.c3-started, M6), or after M6 by Vance's request if the fragment was left. The scene plays at a rest, as companion
+// scene banter.c3-margin: Vance reads the Elder rings aloud, and the Mark answers. Helping him gives a lasting arcane
+// gift (Margin Reader) and pushes him toward darkness (flag.c3-vance-darker).
+
+title: C3_Request
+---
+// After M6, if the fragment was left: Vance asks to study the mark instead.
+<<set_flag flag.c3-requested true>>
+Vance: May I ask you something? Not as a magister. As whatever I am to you now.
+Vance: You left the fragment. Fine. But the rings down there answered your hand. I saw them. I want to understand why.
+Vance: Let me study it. Your mark. Only looking, only notes. I'll stop the moment you say so.
+-> All right. Carefully. #line:c3_request_yes
+    <<set_flag flag.c3-started true>>
+    <<standing companion.aurelian-vance 5>>
+    Vance: Carefully. Of course. Thank you.
+-> Not now. Maybe not ever. #line:c3_request_no
+    <<standing companion.aurelian-vance -5>>
+    Vance: Not ever is a long time. I'll ask again, I expect.
+    <<stop>>
+<<quest_start quest.c3-locked-margin>>
+===
+
+title: C3_Margin
+---
+// At a rest once C3 has started: Vance reads the rings aloud.
+<<if quest_state("quest.c3-locked-margin") == "not_started">>
+    <<quest_start quest.c3-locked-margin>>
+<<endif>>
+<<set_flag flag.c3-margin-read true>>
+Late, by the fire, Vance has his notes open across his knees.
+<<if flag("flag.ward-fragment-taken")>>
+    The ward fragment sits on a stone beside him, giving off its thin cold light.
+<<endif>>
+Vance: Listen. I think the rings are meant to be read aloud. Every one is a closure. A lock, said in sound.
+He reads one aloud. It isn't a word. It's a shape the mouth makes, opened, then sealed.
+The cold in your hand wakes. Then it laughs, very softly, from a long way down. #mark
+Again. Ask him to read it again. Tell him where it opens. #mark
+<<if in_party("companion.wren-ashby")>>
+    Wren: Your hand. Look at your hand. Stop him.
+<<endif>>
+-> Stop. Don't read any more of it aloud. #line:c3_stop
+    <<jump C3_Stop>>
+-> Go on. I want to know too. #line:c3_go_on
+    <<jump C3_Help>>
+-> \[The Mark\] Tell him where the ring opens. <<if not mark_forbidden()>> #line:c3_mark
+    <<mark favor>>
+    <<jump C3_MarkHelp>>
+-> \[The Mark\] \[Anathema\] Tell him where the ring opens, against your saint. <<if mark_forbidden()>> #line:c3_mark_anathema
+    <<mark favor>>
+    <<anathema>>
+    <<jump C3_MarkHelp>>
+===
+
+title: C3_Stop
+---
+<<set_flag flag.c3-refused true>>
+Vance shuts the notebook. His hands are shaking, just a little.
+Vance: You're right. I felt it too. I didn't want to.
+Vance: I'll keep my notes. I won't read them aloud. Not near you, at least.
+<<standing companion.aurelian-vance -5>>
+<<quest_stage quest.c3-locked-margin waiting>>
+===
+
+title: C3_Help
+---
+<<set_flag flag.c3-helped true>>
+<<set_flag flag.c3-vance-darker true>>
+He reads another. And another. The cold in your hand keeps time with him, and the firelight bends a little towards you both.
+Vance: There. Do you see? It isn't a lock. It's a margin. A space where something was written out.
+He's smiling. You've never seen him look so happy, or so far away.
+<<grant_feat feat.margin-reader>>
+<<standing companion.aurelian-vance 10>>
+<<standing faction.collegium 5>>
+<<quest_stage quest.c3-locked-margin waiting>>
+===
+
+title: C3_MarkHelp
+---
+<<set_flag flag.c3-helped true>>
+<<set_flag flag.c3-vance-darker true>>
+<<set_flag flag.c3-mark-taught true>>
+You tell him, though you don't know how you know. The ring opens there, at the turn.
+Vance reads it that way. The fire goes white for a heartbeat, and the shadows lean in to listen.
+Good. He listens well. Keep him close. #mark
+Vance: How did you... no. Don't tell me. Not yet. Let me find it myself.
+<<grant_feat feat.margin-reader>>
+<<standing companion.aurelian-vance 10>>
+<<quest_stage quest.c3-locked-margin waiting>>
+===

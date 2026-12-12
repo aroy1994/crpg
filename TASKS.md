@@ -988,8 +988,64 @@ Spec section "T-6". **Result:** Done. The main quest now plays from the Breach t
   7. **Unwritten Sight** needs a senses system for its darkvision, so it is data only for now.
   8. **T-6-1 is dark:** the breach edge barely shows in the screenshot. The Breach lighting is a candidate for the art pass.
 
-## [ ] T-7 Companion quests, interjections and banter
-Spec section "T-7". **Result:**
+## [x] T-7 Companion quests, interjections and banter
+Spec section "T-7". **Result:** Done. All three companion quests and the confrontations play through, and banter runs from data.
+- **Banter engine:**
+  - New `banter.*` content type (`BanterData`): a Yarn node, the companions who must all be present, and a trigger. Triggers are **area** (entering an area), **flag** (as soon as its flags are true, when idle and out of combat) or **rest** (after a rest with no dream).
+  - Optional `requiresNotFlags`, `minApproval` and `priority`.
+  - Each banter plays once. Seen banter is saved as `banterSeen` in the quest section; older saves simply have none, so no migration is needed.
+  - `StoryDirector` plays it. `StoryDirector.BanterOn` lets the scripted PlayMode tests switch it off (`PlayModeSetup`).
+- **12 banter exchanges** (`Dialogue/Companions/Banter.yarn`):
+  - Wren–Tobs ×5: the upper workings, the camp, after Tobs is forgiven, and at rest once Tobs is named.
+  - Wren–Vance ×4: the Diggings, the Breach, the fragment, the broken ward.
+  - Tobs–Vance ×3: the Diggings, the Deep Works, at rest.
+  - All three: Old Dell.
+- **C1 Wren, "The Burned Village"** (`C1_Wren.yarn`, `quest.c1-burned-village`):
+  - **Start:** once R10 has named Harrow (`m5-evidence-found`) and Wren is **Loyal**, she shows the **Lowmere rubbing** (R18).
+  - **Harrow:** Captain Edwin Harrow stands by Sir Garrick's lodgings. His block is `creature.edwin-harrow`, a copy of the Raven knight.
+  - **Duel:** Harrow plus a man-at-arms, 90 XP, moderate. Wren beats him, spares him, and he leaves the vale.
+  - **Lady Thorne's justice:** needs the ledger. Ada Moss arrests him before M7.
+  - **Let it go:** Wren decides herself if Devoted; otherwise she asks the player to choose.
+  - M7 now notes Harrow already jailed (justice) or gone (duel).
+- **C2 Tobs, "What We Buried"** (`C2_Tobs.yarn`, `quest.c2-what-we-buried`):
+  - Starts after M5 if Tobs wasn't turned in.
+  - **Brass tags** go home to **Hester and Pip Coombs** (the player may give Hester the sealed order: Lady Thorne +5, Good +5), **Gerta Stone** and **Old Hamm**. All three are new people in Silverdell.
+  - Then **Nab Fletch**, the Banner who lit the fuse knowing men were below, at the Lucky Strike. Three endings:
+    - **Testify:** Fletch arrested, and `m5-tobs-witness` set, which counts toward M7's proof. **Locked by M5 leverage.**
+    - **Revenge:** offscreen.
+    - **Run:** Tobs leaves the party.
+- **C3 Vance, "The Locked Margin"** (`C3_Vance.yarn`, first part only):
+  - Starts from the fragment (M6) or, if it was left, from Vance's request after M6.
+  - At a rest, he reads the rings aloud and the Mark answers.
+    - **Stop him:** Vance −5.
+    - **Go on:** **Margin Reader** feat (+1 to Elder/occult Recall Knowledge and Decipher Writing; needsEngineSupport), Vance +10, Collegium +5.
+    - **[The Mark] (with an [Anathema] version):** a Mark favor, and he learns where the ring opens.
+  - Helping sets `c3-vance-darker` for release 2. The quest waits at stage "waiting".
+- **Confrontations** (`Companions/Confrontations.yarn`): real scenes for Wren, Tobs and Vance replace the test versions; the test sellsword's stays.
+  - Each offers one try to talk them round ([Diplomacy DC 20], or Deception for Wren), plus:
+    - Tobs: a [Leverage] threat (Intimidation DC 18; he stays, but bitter).
+    - Vance: a [The Mark] option.
+  - On failure they leave for good (`wren-left`, `tobs-left`, `vance-left`).
+- **Interjections:** Tobs now speaks in M4 (the news, Sir Garrick's offer, both answers, Vance joining), and Wren or Tobs notices the first dream. M2, M3, M5, M6 and M7 already had them where they fit. The Opening has no companions yet.
+- **Fixes:** the speaker-colon lint now also catches short prefixes with a lowercase word, which found five more lines (M3 ×3, M6 ×2). All are reworded.
+- **Data:**
+  - 30 flags, 16 banter entries and 3 quests.
+  - `item.compact-tags`, R18 `readable.lowmere-rubbing` (text from readables.md) and `feat.margin-reader`.
+  - `creature.edwin-harrow` and `encounter.c1-harrow`.
+- **Tests:**
+  - EditMode: 1222 passed, 1 skipped. New `BanterTests` covers who must be present, flags, Loyal for C1, once only and saving.
+  - PlayMode: the full suite passed (78 passed, 30 skipped).
+    - New `CompanionQuestSceneTests`: Wren's duel, Lady Thorne's justice, Tobs's three doors and testimony, Tobs under leverage running, and Vance's margin at a rest.
+    - Also camp banter, played by the director. The confrontation test now uses Wren's real scene.
+- Screenshots: `docs/screenshots/T-7-1.png` (Wren and the rubbing), `T-7-2.png` (Captain Harrow), `T-7-3.png` (Hester Coombs's door).
+- **Questions for the owner** (defaults I chose):
+  1. **Companion quests start by themselves** (as flag- or rest-triggered scenes), because there's no "talk to a companion" action yet. Should a talk-to-companion button come later?
+  2. **Harrow's duel** is the party against Harrow and one man-at-arms, since there's no one-on-one duel mode. Wren spares him and he leaves the vale.
+  3. **Fletch:** I invented "Nab Fletch" as the Banner who lit the fuse, drinking at the Lucky Strike. Tobs's revenge happens offscreen (Teen).
+  4. **C2's three families** are Coombs, Gerta Stone (from silverdell-life) and Old Hamm, whose nephew I made one of the dead.
+  5. **Margin Reader** is the "lasting arcane gift". Its narrow bonuses need engine support, so it is flagged.
+  6. **Devoted moves** stay empty, as decided.
+  7. **New townsfolk placement:** Hester Coombs stands by the trough and Gerta Stone by the mill, where the path test could reach them.
 
 ## [ ] T-8 Side quests (S1–S6)
 Spec section "T-8". **Result:**

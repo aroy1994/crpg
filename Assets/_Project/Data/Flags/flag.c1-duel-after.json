@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-duel-after",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the duel",
+  "description": "C1: the scene after the duel ran (once flag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger C1_DuelAfter."
+}

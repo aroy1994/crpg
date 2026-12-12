@@ -156,6 +156,7 @@ namespace Crpg.Tests.PlayMode
             {
                 "Lady Elinor Thorne", "Brunna Ironvein", "Master Osric Penn", "Sir Garrick Vane", "Father Tobin", "Captain Hale",
                 "Inquisitor Rook", "Magister Aurelian Vance", "Master Ludo Brack", "Hettie Larch",
+                "Hester Coombs", "Gerta Stone", "Old Hamm",
             };
             CollectionAssert.AreEquivalent(expected, people.Select(p => p.DisplayName));
 

@@ -151,6 +151,91 @@ namespace Crpg.Data
     /// A dream (M5): a Yarn node that plays, once, after a completed rest when its conditions hold. The highest priority
     /// eligible dream plays; offers inside it use the Mark commands.
     /// </summary>
+    /// <summary>
+    /// T-7: a short exchange between companions (2–4 lines), played once when every companion it names is in the party
+    /// and its trigger fires: entering an area for the first time ("area", with areaId), right after its flags come
+    /// true ("flag"), or after a rest with no dream ("rest"). A companion quest's opening scene uses the same data with
+    /// one companion and, if it needs one, a minimum approval.
+    /// </summary>
+    public sealed class BanterData : ContentItem
+    {
+        public const string AreaTrigger = "area";
+        public const string FlagTrigger = "flag";
+        public const string RestTrigger = "rest";
+
+        [JsonProperty(Required = Required.Always)]
+        public string YarnNode { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Trigger { get; set; }
+
+        /// <summary>For "area" banter: the area entered.</summary>
+        public string AreaId { get; set; }
+
+        /// <summary>Companions who must all be in the party (two for banter, one for a companion's own scene).</summary>
+        public List<string> Companions { get; set; } = new List<string>();
+
+        /// <summary>Approval every named companion must have at least (30 is Loyal), or null for none.</summary>
+        public int? MinApproval { get; set; }
+
+        public List<string> RequiresFlags { get; set; } = new List<string>();
+
+        public List<string> RequiresNotFlags { get; set; } = new List<string>();
+
+        public int Priority { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Checks.IsBlank(YarnNode))
+            {
+                yield return "banter needs a yarnNode";
+            }
+
+            if (Trigger != AreaTrigger && Trigger != FlagTrigger && Trigger != RestTrigger)
+            {
+                yield return "trigger must be area, flag or rest";
+            }
+
+            if (Trigger == AreaTrigger && Checks.IsBlank(AreaId))
+            {
+                yield return "area banter needs an areaId";
+            }
+
+            if (Trigger == FlagTrigger && RequiresFlags.Count == 0)
+            {
+                yield return "flag banter needs requiresFlags";
+            }
+
+            if (Companions.Count < 1)
+            {
+                yield return "banter needs at least one companion";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var id in RequiresFlags.Concat(RequiresNotFlags))
+            {
+                yield return new ContentReference("requiresFlags", id, typeof(FlagData));
+            }
+
+            foreach (var id in Companions)
+            {
+                yield return new ContentReference("companions", id, typeof(CompanionData));
+            }
+
+            if (!string.IsNullOrEmpty(AreaId))
+            {
+                yield return new ContentReference("areaId", AreaId, typeof(AreaData));
+            }
+        }
+    }
+
     public sealed class DreamData : ContentItem
     {
         [JsonProperty(Required = Required.Always)]

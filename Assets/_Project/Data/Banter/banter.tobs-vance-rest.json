@@ -1,0 +1,13 @@
+{
+  "id": "banter.tobs-vance-rest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs and Vance: can't sleep",
+  "description": "Tobs and Vance: can't sleep",
+  "yarnNode": "Banter_TobsVance_Rest",
+  "trigger": "rest",
+  "companions": [
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.c2-order-given",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gave Hester the sealed order",
+  "description": "C2: Hester learned Lady Thorne tried to stop the digging.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C2_Hester."
+}

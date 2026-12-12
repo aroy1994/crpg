@@ -1,0 +1,10 @@
+{
+  "id": "flag.c2-testify",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C2: Tobs testified",
+  "description": "Fletch arrested; Tobs gave his statement (also sets flag.m5-tobs-witness). Locked by M5 leverage.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C2_Testify."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.c3-helped",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Helped Vance read",
+  "description": "C3: the player helped Vance; Margin Reader granted.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C3_Help, C3_MarkHelp."
+}

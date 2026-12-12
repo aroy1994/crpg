@@ -1,0 +1,19 @@
+{
+  "id": "banter.c2-start",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C2 begins: Tobs's brass tags",
+  "description": "C2 starts after M5 if Tobs is still with the party.",
+  "yarnNode": "C2_Start",
+  "trigger": "flag",
+  "companions": [
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [
+    "flag.m5-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m5-tobs-turned-in"
+  ],
+  "priority": 10
+}

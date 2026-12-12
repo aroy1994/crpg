@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-harrow-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harrow beaten",
+  "description": "C1: Harrow and his man beaten (encounter.c1-harrow victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

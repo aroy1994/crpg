@@ -1,0 +1,132 @@
+// T-7: each companion's confrontation (S-6): it plays when their approval falls to Hostile. The player can try to talk
+// them round once; a failure or a shrug means they leave for good (<<leave_party>>). They never leave silently.
+
+title: Wren_Confrontation
+---
+Wren: Stop. I need to say this, and you need to hear it.
+Wren: I've watched what you do. Lying, bullying, money you shouldn't take. Every time, I told myself you had a reason.
+<<if flag("flag.m4-vane-bribe-taken")>>
+    Wren: You took Blackwood's coin. Blackwood. You know what they did to my village.
+<<endif>>
+Wren: I'm out of reasons. Give me one, or I'm gone.
+-> I've been wrong. I'll do better, starting now. #check:diplomacy:20 #line:wren_conf_better
+    <<jump Wren_ConfrontationCheck>>
+-> Everything I did kept us alive. You know it did. #check:deception:20 #line:wren_conf_alive
+    <<jump Wren_ConfrontationCheck>>
+-> Then go. #line:wren_conf_go
+    <<jump Wren_Leaves>>
+===
+
+title: Wren_ConfrontationCheck
+---
+<<if check_passed()>>
+    <<standing companion.wren-ashby 25>>
+    Wren: All right. One more chance. Not because I believe you. Because I'd like to.
+    Wren: Don't make me sorry.
+<<else>>
+    Wren looks at you a long time.
+    Wren: No. You almost had me. That's the trouble with you.
+    <<jump Wren_Leaves>>
+<<endif>>
+===
+
+title: Wren_Leaves
+---
+<<set_flag flag.wren-left true>>
+<<leave_party companion.wren-ashby>>
+Wren: Look after yourself. Someone should.
+She shoulders her pack and walks off towards the Grey Company camp without looking back.
+===
+
+title: Tobs_Confrontation
+---
+Tobs: Right. We need to have a talk, you and me. The kind where I don't make a joke halfway through.
+Tobs: I've followed worse people. Not many. I keep waiting for you to be better than the Banners, and you keep not.
+<<if flag("flag.m5-tobs-leverage")>>
+    Tobs: And you're still holding that fuse over my head. Every day. You think I don't feel it?
+<<endif>>
+Tobs: So. Give me one reason, or I'm walking.
+-> You're my friend, Tobs. I need you. #check:diplomacy:20 #line:tobs_conf_friend
+    <<jump Tobs_ConfrontationCheck>>
+-> \[Leverage\] Walk, and everyone hears about the fuse. <<if flag("flag.m5-tobs-leverage")>> #check:intimidation:18 #line:tobs_conf_threat
+    <<jump Tobs_ConfrontationThreat>>
+-> Then walk. #line:tobs_conf_go
+    <<jump Tobs_Leaves>>
+===
+
+title: Tobs_ConfrontationCheck
+---
+<<if check_passed()>>
+    <<standing companion.tobias-underhill 25>>
+    Tobs: Flattery. Real flattery, too, not the cheap stuff. Fine. I'll stay. For now.
+<<else>>
+    Tobs: Nice try. Honestly. Nicer than most.
+    <<jump Tobs_Leaves>>
+<<endif>>
+===
+
+title: Tobs_ConfrontationThreat
+---
+<<if check_passed()>>
+    <<standing companion.tobias-underhill 10>>
+    <<standing standing.good-evil -5>>
+    Tobs goes white. Then he laughs, short and ugly.
+    Tobs: There it is. Fine. I'll stay. But don't ever call me your friend again.
+<<else>>
+    Tobs: Tell them. Tell everyone. I've been telling myself every night for a month. Doesn't scare me anymore.
+    <<jump Tobs_Leaves>>
+<<endif>>
+===
+
+title: Tobs_Leaves
+---
+<<set_flag flag.tobs-left true>>
+<<leave_party companion.tobias-underhill>>
+Tobs: See you around. Or not. Probably not.
+He's gone, quick and quiet, the way only a halfling can manage.
+===
+
+title: Vance_Confrontation
+---
+Vance: A word. Privately, if this road allows such a thing.
+Vance: I came for knowledge. You've given me superstition, timidity and petty cruelty, sometimes all before lunch.
+<<if flag("flag.m6-ward-mended")>>
+    Vance: And the ward. You sealed the greatest find in three centuries like a man bricking up a cellar.
+<<endif>>
+Vance: Persuade me I'm wasting my time somewhere useful. Otherwise I'll go and waste it alone.
+-> There's more to learn with me than without me. #check:diplomacy:20 #line:vance_conf_learn
+    <<jump Vance_ConfrontationCheck>>
+-> \[The Mark\] Show him your hand. Let him feel it answer. <<if not mark_forbidden()>> #line:vance_conf_mark
+    <<mark favor>>
+    The cold rises to meet him. Vance's breath catches.
+    Yes. Show him. He was always going to stay. #mark
+    <<standing companion.aurelian-vance 25>>
+    Vance: ...Very well. I stay. Saints help me, I stay.
+-> \[The Mark\] \[Anathema\] Show him your hand, against your saint. <<if mark_forbidden()>> #line:vance_conf_mark_anathema
+    <<mark favor>>
+    <<anathema>>
+    The cold rises to meet him. Vance's breath catches.
+    <<standing companion.aurelian-vance 25>>
+    Vance: ...Very well. I stay. Saints help me, I stay.
+-> Then go. #line:vance_conf_go
+    <<jump Vance_Leaves>>
+===
+
+title: Vance_ConfrontationCheck
+---
+<<if check_passed()>>
+    <<standing companion.aurelian-vance 25>>
+    Vance: Hm. A fair argument, fairly made. I'll stay, and I'll take notes on whether you were right.
+<<else>>
+    Vance: No. I've heard better arguments from first-year students.
+    <<jump Vance_Leaves>>
+<<endif>>
+===
+
+title: Vance_Leaves
+---
+<<set_flag flag.vance-left true>>
+<<leave_party companion.aurelian-vance>>
+Vance: Goodbye. Do try not to get yourself unwritten.
+He walks away with his notebook under his arm, already writing.
+===

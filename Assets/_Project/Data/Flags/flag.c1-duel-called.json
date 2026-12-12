@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-duel-called",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren called Harrow out",
+  "description": "C1: the duel is on (shows his fight).",
+  "type": "bool",
+  "default": false,
+  "setBy": "C1_Duel."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banter.tobs-vance-deep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs and Vance: the wall that sang",
+  "description": "Tobs and Vance: the wall that sang",
+  "yarnNode": "Banter_TobsVance_Deep",
+  "trigger": "area",
+  "companions": [
+    "companion.tobias-underhill",
+    "companion.aurelian-vance"
+  ],
+  "areaId": "area.mine-deep-works"
+}

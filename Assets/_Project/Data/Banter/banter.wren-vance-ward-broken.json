@@ -1,0 +1,16 @@
+{
+  "id": "banter.wren-vance-ward-broken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Vance: on purpose",
+  "description": "Wren and Vance: on purpose",
+  "yarnNode": "Banter_WrenVance_WardBroken",
+  "trigger": "flag",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.m6-ward-broken"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "banter.c3-margin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C3: the locked margin",
+  "description": "At a rest once C3 has started: Vance reads the Elder rings aloud.",
+  "yarnNode": "C3_Margin",
+  "trigger": "rest",
+  "companions": [
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.c3-started"
+  ],
+  "priority": 10
+}

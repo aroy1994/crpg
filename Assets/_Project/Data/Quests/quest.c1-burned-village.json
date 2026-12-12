@@ -1,0 +1,22 @@
+{
+  "id": "quest.c1-burned-village",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Burned Village",
+  "description": "Wren's quest (C1): Captain Edwin Harrow ordered her village burned in 783.",
+  "giver": "Wren Ashby",
+  "category": "companion",
+  "stages": [
+    {
+      "id": "start",
+      "journal": "Wren showed me a rubbing from the marker stone at Lowmere: forty-one names. The man who ordered the village burned, Edwin Harrow, is captain of Sir Garrick Vane's guard, here in Silverdell.",
+      "objectives": [
+        {
+          "id": "face",
+          "text": "Take Wren to face Captain Harrow",
+          "completeOnFlag": "flag.c1-harrow-confronted"
+        }
+      ]
+    }
+  ]
+}

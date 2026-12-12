@@ -55,6 +55,7 @@ namespace Crpg.Data
             new ContentType("Afflictions", "affliction", typeof(AfflictionData)),
             new ContentType("Quests", "quest", typeof(QuestData)),
             new ContentType("Dreams", "dream", typeof(DreamData)),
+            new ContentType("Banter", "banter", typeof(BanterData)),
             new ContentType("Flags", "flag", typeof(FlagData)),
             new ContentType("Builds", "build", typeof(BuildData)),
             new ContentType("Merchants", "merchant", typeof(MerchantData)),

@@ -1,0 +1,16 @@
+{
+  "id": "banter.wren-tobs-rest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Tobs: names in his sleep",
+  "description": "Wren and Tobs: names in his sleep",
+  "yarnNode": "Banter_WrenTobs_Rest",
+  "trigger": "rest",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.tobias-underhill"
+  ],
+  "requiresFlags": [
+    "flag.m5-tobs-named"
+  ]
+}

@@ -93,6 +93,9 @@ namespace Crpg.Game.Story
         /// <summary>Dreams that have played (once-only dreams don't play again).</summary>
         public ISet<string> DreamsSeen { get; } = new HashSet<string>();
 
+        /// <summary>T-7: banter already played (each plays once). Older saves have none.</summary>
+        public ISet<string> BanterSeen { get; } = new HashSet<string>();
+
         private ContentRegistry Registry => _party.Registry;
 
         public QuestProgress Progress(string questId) => _quests.TryGetValue(questId, out var progress) ? progress : null;
@@ -242,6 +245,7 @@ namespace Crpg.Game.Story
             {
                 ["quests"] = quests,
                 ["dreamsSeen"] = new JArray(DreamsSeen.OrderBy(d => d, StringComparer.Ordinal)),
+                ["banterSeen"] = new JArray(BanterSeen.OrderBy(d => d, StringComparer.Ordinal)),
             };
         }
 
@@ -251,6 +255,7 @@ namespace Crpg.Game.Story
             _quests.Clear();
             _kept.Clear();
             DreamsSeen.Clear();
+            BanterSeen.Clear();
             if (section == null)
             {
                 return;
@@ -276,6 +281,11 @@ namespace Crpg.Game.Story
             if (section["dreamsSeen"] is JArray dreams)
             {
                 DreamsSeen.UnionWith(dreams.Select(d => (string)d));
+            }
+
+            if (section["banterSeen"] is JArray banter)
+            {
+                BanterSeen.UnionWith(banter.Select(d => (string)d));
             }
         }
 

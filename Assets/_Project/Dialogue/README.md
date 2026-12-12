@@ -193,3 +193,16 @@ like readables (`M3_CoombsSatchel`, `M3_SearchCamp`, `M5_Evidence`).
 
 **Names:** the Prisoner's true name never appears in player-visible text (a script test checks). Coin in dialogue is
 penny, shilling, crown and sovereign (cp, sp, gp, pp). Townsfolk say "the ring-people", never "Vigil" or "ward stone".
+
+## Banter and companion scenes (T-7)
+- `banter.*` data (`Data/Banter`) names a Yarn node, the companions who must all be in the party, and a trigger:
+  - `area`: on entering `areaId`.
+  - `flag`: as soon as `requiresFlags` are all true, whenever the party is idle out of combat.
+  - `rest`: after a completed rest when no dream plays.
+- Each plays once (saved in `banterSeen`). `requiresNotFlags`, `minApproval` (30 is Loyal) and `priority` narrow it.
+- Banter is two to four lines between companions (`Dialogue/Companions/Banter.yarn`). A companion quest's opening scene uses the
+  same data with one companion (`banter.c1-start`, `c2-start`, `c3-request`, `c3-margin`).
+- The scripted PlayMode tests switch banter off (`StoryDirector.BanterOn`); `CompanionQuestSceneTests` switches it on.
+- `<<end_screen>>` (T-6) shows the end-of-chapter summary and waits until the player closes it.
+- A narration line must never have a colon after its first few words: Yarn reads "The far wall is carved: rings" as a
+  speaker called "The far wall is carved". A lint test checks every script.

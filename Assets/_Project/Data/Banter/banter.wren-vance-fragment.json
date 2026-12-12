@@ -1,0 +1,17 @@
+{
+  "id": "banter.wren-vance-fragment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Vance: colder every day",
+  "description": "Wren and Vance: colder every day",
+  "yarnNode": "Banter_WrenVance_Fragment",
+  "trigger": "flag",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.aurelian-vance"
+  ],
+  "requiresFlags": [
+    "flag.ward-fragment-taken",
+    "flag.m6-done"
+  ]
+}

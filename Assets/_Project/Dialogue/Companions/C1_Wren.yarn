@@ -1,0 +1,128 @@
+// T-7: C1 Wren, "The Burned Village" (needs Loyal). Starts as companion scene banter.c1-start once the paymaster's
+// ledger (R10) has named Harrow and Wren is Loyal. Captain Edwin Harrow (about 55) waits by Sir Garrick's lodgings.
+// Ends: a duel (the party fights him), Lady Thorne's justice (Ada Moss arrests him before M7), or letting it go.
+
+title: C1_Start
+---
+<<set_flag flag.c1-started true>>
+<<quest_start quest.c1-burned-village>>
+Wren: The ledger. The note in the margin. "He burned Lowmere and got a captaincy for it." I've read it a hundred times.
+Wren: I was eleven. I've never told anyone here. I'm telling you.
+She takes a folded cloth from inside her coat, soft with handling.
+<<read readable.lowmere-rubbing>>
+Wren: Forty-one names. I took that rubbing from the marker stone when I was nineteen. I've carried it ever since.
+Wren: Edwin Harrow. Captain of Vane's guard, in this town, right now. I want to look him in the face.
+-> Then we'll find him together. #line:c1_start_together
+    <<standing companion.wren-ashby 5>>
+    Wren: Thank you. I mean it.
+-> What will you do when you see him? #line:c1_start_what
+    Wren: I don't know. That's the truth. I've imagined it a thousand ways and none of them ended well.
+-> Is this wise, with Blackwood watching us? #line:c1_start_wise
+    Wren: No. It isn't. I'm asking anyway.
+<<hint "Captain Edwin Harrow is with Sir Garrick's men, by their lodgings in the Diggings.">>
+===
+
+title: C1_Harrow
+---
+// Captain Edwin Harrow, by Sir Garrick's lodgings (while C1 is open).
+<<if not flag("flag.c1-started")>>
+    Captain Harrow: Move along. Sir Garrick isn't receiving.
+    <<stop>>
+<<endif>>
+<<if not in_party("companion.wren-ashby")>>
+    Captain Harrow: You again. Where's your Grey Company friend? She's been staring at me across the street for days.
+    <<stop>>
+<<endif>>
+<<set_flag flag.c1-harrow-confronted true>>
+A grey, square man in Blackwood black. He looks at Wren, then looks again.
+Captain Harrow: Grey Company. I know the look. What do you want?
+Wren: Lowmere. Third year of the war. You gave the order.
+Harrow is quiet for a long moment.
+Captain Harrow: I gave a lot of orders. I was twenty-three and my colonel was drunk. It was war.
+Captain Harrow: I won't say sorry. It wouldn't help you, and it wouldn't be true enough to matter.
+-> Let Wren decide. #line:c1_wren_decides
+    <<jump C1_WrenDecides>>
+-> Draw on him, Wren. Here and now. #line:c1_duel
+    <<jump C1_Duel>>
+-> \[Lowmere and the ledger\] Lady Thorne's court can hear this. <<if has_item("item.banner-ledger")>> #line:c1_justice
+    <<jump C1_Justice>>
+-> Walk away, Wren. He isn't worth it. #line:c1_let_go
+    <<jump C1_LetGo>>
+===
+
+title: C1_WrenDecides
+---
+Wren looks at Harrow for a long time. Then at you.
+<<if approval_at_least("companion.wren-ashby", "Devoted")>>
+    Wren: Twenty years I've carried this. I don't want to carry him too.
+    <<jump C1_LetGo>>
+<<endif>>
+Wren: I can't decide. You decide. I'll live with it. That's what you're for, isn't it? The one who decides.
+-> Then he fights you. Fairly. #line:c1_decides_duel
+    <<jump C1_Duel>>
+-> \[Lowmere and the ledger\] Then Lady Thorne's court. <<if has_item("item.banner-ledger")>> #line:c1_decides_justice
+    <<jump C1_Justice>>
+-> Then let him go. #line:c1_decides_let_go
+    <<jump C1_LetGo>>
+===
+
+title: C1_Duel
+---
+<<set_flag flag.c1-duel-called true>>
+Wren: Draw, Captain. You can have your men. I'll have mine.
+Captain Harrow: Fine. It's been a long time since anyone asked properly.
+<<fight encounter.c1-harrow>>
+===
+
+title: C1_DuelAfter
+---
+// Story trigger once Harrow is beaten (flag.c1-harrow-beaten).
+<<set_flag flag.c1-duel true>>
+Harrow is down, sword gone, breathing hard. Wren stands over him with her blade at his collar.
+Captain Harrow: Go on. I would have.
+Wren holds it there a long time. Then she sheathes it.
+Wren: No. You'll get up every morning knowing a girl from Lowmere beat you and let you live. Leave the vale.
+Captain Harrow leaves Silverdell before dark. Sir Garrick finds himself without a captain.
+<<standing companion.wren-ashby 10>>
+<<standing standing.law-chaos -5>>
+<<standing faction.house-blackwood -5>>
+<<jump C1_Done>>
+===
+
+title: C1_Justice
+---
+<<set_flag flag.c1-justice true>>
+You take the ledger, Wren's rubbing and Wren herself to Lady Thorne. Within the hour, Sergeant Ada Moss comes for Harrow.
+Sergeant Moss: Captain Edwin Harrow. Lady Thorne wants a word about Lowmere. And about some powder.
+Captain Harrow: Sir Garrick will have something to say about this.
+Sergeant Moss: I expect he will. He can say it to her.
+Wren: Thank you. A court. Witnesses. His name in a record. That's more than Lowmere ever got.
+<<standing companion.wren-ashby 10>>
+<<standing standing.law-chaos 5>>
+<<standing individual.elinor-thorne 5>>
+<<standing faction.house-blackwood -10>>
+<<jump C1_Done>>
+===
+
+title: C1_LetGo
+---
+<<set_flag flag.c1-let-go true>>
+Wren breathes out, slowly, as if she'd been holding it since she was eleven.
+Wren: No. I came to look at him. I've looked. He's an old man in another man's coat.
+Wren: Forty-one names. He doesn't know one of them. I know all of them. That's what I'll keep.
+She turns her back on him and doesn't look round.
+<<standing companion.wren-ashby 5>>
+<<standing standing.good-evil 5>>
+<<jump C1_Done>>
+===
+
+title: C1_Done
+---
+<<set_flag flag.c1-done true>>
+<<quest_complete quest.c1-burned-village>>
+<<if not flag("flag.c1-let-go")>>
+    Wren: It's done. I thought I'd feel lighter. I feel tired. That's probably the same thing, at my age.
+<<else>>
+    Wren: Come on. We've got living people to worry about.
+<<endif>>
+===

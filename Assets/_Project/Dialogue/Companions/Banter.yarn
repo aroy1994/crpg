@@ -1,0 +1,95 @@
+// T-7: companion banter (Data/Banter). Each plays once, only when every companion it names is in the party: on
+// entering an area, right after a choice (its flags), or after a quiet rest.
+
+title: Banter_WrenTobs_Upper
+---
+Wren: You know these tunnels well, for a man who says he was "just passing through".
+Tobs: I pass through a lot of places. Thoroughly. It's a gift.
+Wren: Hm.
+===
+
+title: Banter_WrenTobs_Forgiven
+---
+Wren: For what it's worth, I'd have forgiven you too. Eventually. After some shouting.
+Tobs: You'd have shouted?
+Wren: Quietly. For about a week.
+Tobs: That's fair. That's honestly very fair.
+===
+
+title: Banter_WrenTobs_Camp
+---
+Tobs: So the Grey Company. Is it true you lot fight for whoever pays?
+Wren: Whoever pays, as long as they're not burning villages. You'd be amazed how short that list gets.
+Tobs: Huh. The Banners never had a list.
+Wren: I know.
+===
+
+title: Banter_WrenVance_Town
+---
+Vance: Ashby. You were in the Succession War, weren't you? I'd love to hear about it, for my histories.
+Wren: No.
+Vance: Just a few details. Dates, places, the moods of the officers—
+Wren: No.
+===
+
+title: Banter_WrenVance_Breach
+---
+Wren: Don't touch anything, Magister.
+Vance: I'm a scholar, Ashby. Touching things is the entire job.
+Wren: Then be a scholar with his hands in his pockets.
+===
+
+title: Banter_WrenVance_Fragment
+---
+Wren: That bit of stone you took. It's colder than it should be. It's colder every day.
+Vance: Fascinating, isn't it?
+Wren: That's not the word I'd use.
+===
+
+title: Banter_TobsVance_Diggings
+---
+Tobs: Magister. What's a Collegium man paid, roughly? Asking for a friend.
+Vance: More than a mucker, less than a duke, and never on time.
+Tobs: Huh. Same as a Banner, then. Minus the stabbing.
+Vance: Usually.
+===
+
+title: Banter_TobsVance_Deep
+---
+Vance: Underhill. You were down here before the blast. Did you notice anything unusual? Sounds? Cold spots?
+Tobs: A wall that sang, now you mention it. I thought it was the beer.
+Vance: It wasn't the beer.
+Tobs: I was afraid you'd say that.
+===
+
+title: Banter_TobsVance_Rest
+---
+Tobs: Can't sleep. You?
+Vance: I never sleep near anything interesting.
+Tobs: Wren's snoring is interesting?
+Vance: I meant our friend's hand. But yes, a little.
+===
+
+title: Banter_WrenTobs_Rest
+---
+Wren: Tobs. You talk in your sleep.
+Tobs: Do I say anything good?
+Wren: Names.
+Tobs: ...Oh.
+===
+
+title: Banter_WrenTobsVance_OldDell
+---
+Tobs: Old Dell. Nicest bit of Silverdell. Nobody here's got any money to steal.
+Wren: Tobs.
+Tobs: Joke! It was a joke. Mostly.
+Vance: The chapel is centuries older than the town, by the stonework.
+Wren: Nobody asked, Magister.
+===
+
+title: Banter_WrenVance_WardBroken
+---
+Wren: You let it out. Whatever was left in that stone, you let it out on purpose.
+Vance: On purpose is the only way to do anything worth doing.
+Wren: Shut up, Vance.
+===

@@ -62,7 +62,7 @@ title: M3_AllOut
 <<standing faction.deepdelve-compact 10>>
 <<standing individual.brunna-ironvein 5>>
 <<standing standing.good-evil 5>>
-All four come out: Gil, young Ash, Pell on a door for a stretcher, and old Marrow, who won't stop thanking St. Wendel.
+All four come out. Gil, young Ash, Pell on a door for a stretcher, and old Marrow, who won't stop thanking St. Wendel.
 Gil Haddow: The Compact won't forget this. Brunna won't let it.
 Gil Haddow: Those boots, though. They'll be long gone by now.
 <<if in_party("companion.wren-ashby")>>
@@ -75,7 +75,7 @@ title: M3_MarkWhisper
 ---
 <<mark favor>>
 There. And there. The stone remembers being moved. #mark
-You see it: one wedge in the fall bearing all the weight. You pull it, and the rockfall sighs open.
+You see it. One wedge in the fall bearing all the weight. You pull it, and the rockfall sighs open.
 <<set_flag flag.m3-miners-saved 4>>
 <<set_flag flag.m3-gil-saved true>>
 <<standing faction.deepdelve-compact 10>>
@@ -157,7 +157,7 @@ title: M3_SearchCamp
 <<if flag("flag.m3-saboteurs-fled")>>
     Their camp is cold. They left in a hurry. A kicked-over pot, a dropped badge, a coil of fuse they couldn't carry.
 <<else>>
-    On the fallen saboteurs: a soldier's badge with its middle cut out, and fresh fuse cord.
+    On the fallen saboteurs you find a soldier's badge with its middle cut out, and fresh fuse cord.
 <<endif>>
 <<give_item item.banner-badge>>
 <<give_item item.fuse-cord>>

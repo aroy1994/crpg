@@ -1,0 +1,10 @@
+{
+  "id": "flag.c3-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stopped Vance reading",
+  "description": "C3: the player stopped him.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C3_Stop."
+}

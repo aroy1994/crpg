@@ -1,0 +1,10 @@
+{
+  "id": "flag.c3-mark-taught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark taught Vance",
+  "description": "C3: the player told Vance where the ring opens, through the Mark.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C3_MarkHelp."
+}

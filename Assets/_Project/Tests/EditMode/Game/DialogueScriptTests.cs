@@ -290,7 +290,7 @@ namespace Crpg.Tests.EditMode.Game
 
         /// <summary>
         /// T-6: Yarn reads everything before a line's first colon as the speaker's name, so a narration line like "The wall
-        /// is carved: rings within rings" would show "The wall is carved" as the speaker. Speaker names are short.
+        /// is carved: rings within rings" would show "The wall is carved" as the speaker. Speaker names are short and capitalized.
         /// </summary>
         [Test]
         public void NarrationNeverHasAColonThatYarnWouldReadAsASpeaker()
@@ -320,7 +320,8 @@ namespace Crpg.Tests.EditMode.Game
 
                     var colon = text.IndexOf(": ", StringComparison.Ordinal);
                     var markup = text.IndexOfAny(new[] { '<', '{', '[' });
-                    if (colon > 0 && (markup < 0 || markup > colon) && text.Substring(0, colon).Split(' ').Length > 4)
+                    var words = colon > 0 ? text.Substring(0, colon).Split(' ') : new string[0];
+                    if (colon > 0 && (markup < 0 || markup > colon) && (words.Length > 4 || words.Any(w => w.Length > 0 && char.IsLower(w[0]))))
                     {
                         problems.Add($"{Path.GetFileName(path)}:{number}: \"{text.Substring(0, colon)}\" would show as the speaker");
                     }

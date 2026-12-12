@@ -1,0 +1,173 @@
+// T-7: C2 Tobs, "What We Buried" (after M5, if he stays). Starts as companion scene banter.c2-start. Tobs returns the
+// dead miners' Compact brass tags door by door (Hester and Pip Coombs, Gerta Stone, Old Hamm), then finds Nab Fletch,
+// the Banner who lit the fuse knowing men were below, at the Lucky Strike. Ends: testify, revenge or run. The leverage
+// outcome of M5 locks "testify": Tobs won't stand up for a case that's being held over him.
+
+title: C2_Start
+---
+<<set_flag flag.c2-started true>>
+<<quest_start quest.c2-what-we-buried>>
+Tobs is quiet a long time. Then he takes a little cloth bag from his pack and tips it into his palm.
+Brass tags, crossed picks under a mountain, each stamped with a name.
+Tobs: I took them. That night, after. Off the ones we could reach. I don't know why. Couldn't leave them in the dark.
+Tobs: Three families in town never got them back. I've been carrying them like stones.
+<<give_item item.compact-tags>>
+-> Then let's take them home. #line:c2_start_home
+    <<standing companion.tobias-underhill 5>>
+    Tobs: Yeah. Yeah, all right. You knock, though. I'm not good at doors.
+-> Are you sure you want to face them? #line:c2_start_sure
+    Tobs: No. But I'm sure I don't want to keep not facing them.
+-> You should have given those to Brunna. #line:c2_start_brunna
+    Tobs: I know. I know. I'm giving them now. With you, if you'll come.
+<<hint "Return the brass tags: Hester and Pip Coombs in Old Dell, Gerta Stone, and Old Hamm on the chapel steps.">>
+===
+
+title: C2_Hester
+---
+<<if not flag("flag.c2-started") or flag("flag.c2-coombs")>>
+    Hester Coombs: Good day. Pip, inside, please.
+    <<stop>>
+<<endif>>
+<<set_flag flag.c2-coombs true>>
+<<inc_flag flag.c2-doors>>
+A tired woman opens the door with a small boy tucked behind her skirts.
+Hester Coombs: You were at the mine. Everyone says so. You saw Jory.
+Tobs puts the tag in her hand. It says COOMBS.
+Hester Coombs: Thank you. They said there was nothing left to give back.
+Pip: Is that Da's?
+Hester Coombs: It is, love. Hold it for me.
+-> \[Sealed order\] Give her Lady Thorne's order. Jory was meant to stop digging. <<if has_item("item.sealed-order")>> #line:c2_give_order
+    <<take_item item.sealed-order>>
+    <<set_flag flag.c2-order-given true>>
+    Hester reads it twice. Her mouth goes thin.
+    Hester Coombs: She tried to stop it. Jory always said she was the only one up there who listened.
+    <<standing individual.elinor-thorne 5>>
+    <<standing standing.good-evil 5>>
+-> Say nothing more. #line:c2_hester_nothing
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: I'm sorry. For— I'm just sorry.
+    Hester looks at him for a long moment, and doesn't ask what for.
+<<endif>>
+<<jump C2_Door>>
+===
+
+title: C2_Gerta
+---
+<<if not flag("flag.c2-started") or flag("flag.c2-stone")>>
+    Gerta Stone: The humans, the bankers, the Duke. In that order. Write it down.
+    <<stop>>
+<<endif>>
+<<set_flag flag.c2-stone true>>
+<<inc_flag flag.c2-doors>>
+A dwarf woman with a face like a shut door. She takes the tag marked STONE without a word.
+Gerta Stone: Forty years he dug. Never so much as a broken toe. Then the human lady wants her silver faster.
+Gerta Stone: Don't tell me it wasn't her fault. I know whose fault it was. I'll know it till I die.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs opens his mouth. Closes it again. You can see what it costs him.
+<<endif>>
+<<jump C2_Door>>
+===
+
+title: C2_Hamm
+---
+<<if not flag("flag.c2-started") or flag("flag.c2-hamm")>>
+    Old Hamm: The deep gallery was singing, the week before. Nobody listens to a one-handed man.
+    <<stop>>
+<<endif>>
+<<set_flag flag.c2-hamm true>>
+<<inc_flag flag.c2-doors>>
+Old Hamm turns the tag marked HAMM over and over with his one good hand.
+Old Hamm: My nephew. Daft lad. I got him the job. Told him it was safe as houses.
+Old Hamm: Thank you for bringing him up. Even this much of him.
+<<jump C2_Door>>
+===
+
+title: C2_Door
+---
+<<if flag_int("flag.c2-doors") >= 3>>
+    <<set_flag flag.c2-doors-done true>>
+    <<take_item item.compact-tags>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: That's the last of them. Bag's empty. Doesn't feel lighter.
+        Tobs: There's one more thing. Nab Fletch lit the fuse. He knew they were down there. He laughed about it after.
+        Tobs: I heard he's drinking at the Lucky Strike under another name. I want to see him.
+    <<endif>>
+    <<hint "Nab Fletch, the Banner who lit the fuse, is drinking at the Lucky Strike.">>
+<<endif>>
+===
+
+title: C2_Fletch
+---
+<<if not flag("flag.c2-doors-done")>>
+    A wiry man in a mucker's coat, nursing a cheap ale. He doesn't look up.
+    <<stop>>
+<<endif>>
+<<if not in_party("companion.tobias-underhill")>>
+    The wiry man glances at the door, then at you, and decides you're nobody. Tobs would know him.
+    <<stop>>
+<<endif>>
+<<set_flag flag.c2-fletch-found true>>
+The wiry man sees Tobs and goes very still.
+Fletch: Well. Tobs Underhill. Thought the mountain ate you.
+Tobs: You knew. You knew they were down there. You lit it anyway.
+Fletch: Orders were orders. Vettel paid double for that wall. What do you want, a hug?
+-> Tobs, you testify. Both of you go in front of Lady Thorne. <<if not flag("flag.m5-tobs-leverage")>> #line:c2_testify
+    <<jump C2_Testify>>
+-> \[Leverage\] Tobs won't testify while you're holding his secret. <<if flag("flag.m5-tobs-leverage")>> #line:c2_testify_locked
+    Tobs: Testify? With what you're holding over me? No. Not for you. Pick something else.
+    <<jump C2_Fletch_Again>>
+-> Do what you need to, Tobs. #line:c2_revenge
+    <<jump C2_Revenge>>
+-> You don't owe anyone this, Tobs. Walk away if you need to. #line:c2_walk
+    <<jump C2_Run>>
+===
+
+title: C2_Fletch_Again
+---
+-> Do what you need to, Tobs. #line:c2_revenge_again
+    <<jump C2_Revenge>>
+-> You don't owe anyone this, Tobs. Walk away if you need to. #line:c2_walk_again
+    <<jump C2_Run>>
+===
+
+title: C2_Testify
+---
+<<set_flag flag.c2-testify true>>
+<<set_flag flag.m5-tobs-witness true>>
+Tobs takes a breath that seems to go all the way down to his boots.
+Tobs: All right. All right. I'll say what I did. And I'll say what he did. All of it, in front of everyone.
+Sergeant Ada Moss takes Fletch out in irons. Tobs walks behind, hat in his hands, to give his statement.
+<<standing companion.tobias-underhill 10>>
+<<standing standing.law-chaos 5>>
+<<standing faction.deepdelve-compact 5>>
+<<jump C2_Done>>
+===
+
+title: C2_Revenge
+---
+<<set_flag flag.c2-revenge true>>
+Tobs: Outside, Nab. Just you and me.
+They go out the back. You hear one shout, then nothing. Tobs comes back alone, knuckles split, and sits down hard.
+Tobs: He won't be lighting any more fuses. Don't ask me any more than that. Please.
+<<standing companion.tobias-underhill 5>>
+<<standing standing.good-evil -5>>
+<<standing standing.law-chaos -5>>
+<<jump C2_Done>>
+===
+
+title: C2_Run
+---
+<<set_flag flag.c2-ran true>>
+Tobs looks at Fletch, then at the door, then at you.
+Tobs: Walk away. Yeah. I'm good at that. I can't stay here, with them all looking at me.
+Tobs: I'm sorry. You were good to me. Better than I earned.
+<<leave_party companion.tobias-underhill>>
+He's gone before you can stop him. Fletch laughs into his ale.
+<<jump C2_Done>>
+===
+
+title: C2_Done
+---
+<<set_flag flag.c2-done true>>
+<<quest_complete quest.c2-what-we-buried>>
+===

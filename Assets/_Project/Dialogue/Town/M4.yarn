@@ -8,6 +8,9 @@ title: M4_Return
 <<quest_stage quest.unwritten-door magister>>
 Silverdell has had news while you were underground. A Collegium magister rode in this morning asking about the mine.
 And a liveried man from the Lucky Strike has been asking after you, very politely, three times.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Liveried. Polite. Asking three times. That's Blackwood. They're polite right up until they aren't.
+<<endif>>
 <<hint "Magister Vance is at the Lucky Strike. Rest before you go deeper.">>
 ===
 
@@ -63,6 +66,10 @@ Vance: Splendid. We'll get along, I think. You don't strike me as superstitious.
     Wren: I'll be watching you, Magister.
     Vance: Everyone does, eventually. It's the robes.
 <<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: A wizard. Lovely. Do you do anything useful, or is it all books?
+    Vance: Mostly books. Occasionally fire.
+<<endif>>
 <<jump M4_Check>>
 ===
 
@@ -94,6 +101,9 @@ Sir Garrick: Such a terrible accident. Bad air, bad luck, an old mine. These thi
 Sir Garrick: The Duke would hate for any more of them to happen. To anyone. He asked me to make that easier.
 He sets a heavy purse on the well's edge. It clinks like a promise.
 Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and for letting the dead rest. The mine is closed. Why go down again?
+<<if in_party("companion.tobias-underhill")>>
+    Tobs keeps very still behind you, hat pulled low. Sir Garrick's eyes pass over him without stopping. Almost.
+<<endif>>
 <<autosave>>
 -> Take the purse. Tell him you're done with the mine. #line:m4_vane_take
     <<set_flag flag.m4-vane-bribe-taken true>>
@@ -108,6 +118,10 @@ Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and fo
     // She hears about it at the camp if she isn't here: the town talks.
     <<news companion.wren-ashby -10>>
     He'll remember this, you suspect. Men like Sir Garrick keep accounts of the people they've bought.
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Good coin. Blood on it, but good coin. Can't say I've never taken the same.
+        <<standing companion.tobias-underhill 5>>
+    <<endif>>
     <<if in_party("companion.aurelian-vance")>>
         Vance: Money is money. Though I'd hate to think it buys you out of the breach.
     <<endif>>
@@ -119,6 +133,9 @@ Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and fo
     <<if in_party("companion.wren-ashby")>>
         Wren: That was a threat with good manners.
         <<standing companion.wren-ashby 5>>
+    <<endif>>
+    <<if in_party("companion.tobias-underhill")>>
+        Tobs: Turned down Raven silver to his face. You're either brave or daft. I like it either way.
     <<endif>>
 -> Why does a duke a hundred miles away care about Silverdell's mine? #check:diplomacy:17 #line:m4_vane_why
     <<if check_passed()>>
@@ -169,6 +186,11 @@ There. Now they'll listen. #mark
 title: M4_DreamWake
 ---
 You wake with the taste of stone in your mouth.
+<<if in_party("companion.wren-ashby")>>
+    Wren is already awake, watching you. She doesn't ask. She doesn't look away, either.
+<<elseif in_party("companion.tobias-underhill")>>
+    Tobs: You were talking in your sleep. Not in any language I know. Just so you're aware.
+<<endif>>
 <<jump M4_Check>>
 ===
 

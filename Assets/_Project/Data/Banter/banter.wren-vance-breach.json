@@ -1,0 +1,14 @@
+{
+  "id": "banter.wren-vance-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren and Vance: hands in pockets",
+  "description": "Wren and Vance: hands in pockets",
+  "yarnNode": "Banter_WrenVance_Breach",
+  "trigger": "area",
+  "companions": [
+    "companion.wren-ashby",
+    "companion.aurelian-vance"
+  ],
+  "areaId": "area.mine-breach"
+}

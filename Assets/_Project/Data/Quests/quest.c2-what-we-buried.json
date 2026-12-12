@@ -1,0 +1,37 @@
+{
+  "id": "quest.c2-what-we-buried",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "What We Buried",
+  "description": "Tobs's quest (C2): return the dead miners' brass tags and find the Banner who lit the fuse.",
+  "giver": "Tobs",
+  "category": "companion",
+  "stages": [
+    {
+      "id": "start",
+      "journal": "Tobs took the brass tags off the dead miners the night of the blast. Three families never got them back.",
+      "objectives": [
+        {
+          "id": "coombs",
+          "text": "Return Jory Coombs's tag to Hester and Pip in Old Dell",
+          "completeOnFlag": "flag.c2-coombs"
+        },
+        {
+          "id": "stone",
+          "text": "Return the Stone tag to Gerta Stone",
+          "completeOnFlag": "flag.c2-stone"
+        },
+        {
+          "id": "hamm",
+          "text": "Return the Hamm tag to Old Hamm on the chapel steps",
+          "completeOnFlag": "flag.c2-hamm"
+        },
+        {
+          "id": "fletch",
+          "text": "Find Nab Fletch at the Lucky Strike",
+          "completeOnFlag": "flag.c2-fletch-found"
+        }
+      ]
+    }
+  ]
+}

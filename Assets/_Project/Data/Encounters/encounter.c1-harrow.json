@@ -1,0 +1,26 @@
+{
+  "id": "encounter.c1-harrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harrow's duel",
+  "description": "C1: Captain Harrow (the Raven knight block, level 4) and one man-at-arms. 60 + 30 = 90 XP, moderate for four level 3 characters (severe starts at 120).",
+  "creatures": [
+    {
+      "creatureId": "creature.edwin-harrow",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.blackwood-man-at-arms",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "moderate",
+  "kind": "story",
+  "victoryFlag": "flag.c1-harrow-beaten"
+}

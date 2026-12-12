@@ -26,8 +26,14 @@ namespace Crpg.Unity.Story
         private PartyState _party;
         private int _lastDay;
         private int _lastRoster = -1;
+        private string _lastArea;
+        private float _nextBanterCheck;
 
         public static StoryDirector Instance { get; private set; }
+
+        /// <summary>T-7: companion banter plays (on by default). The scripted PlayMode tests switch it off so a chance
+        /// exchange can't stand in for the scene they wait for; the banter tests switch it back on.</summary>
+        public static bool BanterOn { get; set; } = true;
 
         /// <summary>The last dream started (tests and screenshots look at it).</summary>
         public string LastDream { get; private set; }
@@ -93,6 +99,12 @@ namespace Crpg.Unity.Story
                 {
                     Debug.LogWarning($"No encounter {id} to fight in this scene.");
                 }
+            }
+
+            if (BanterOn && _pending.Count == 0 && !DialogueController.IsAnyOpen && Time.unscaledTime >= _nextBanterCheck)
+            {
+                _nextBanterCheck = Time.unscaledTime + 0.5f;
+                TryBanter();
             }
 
             if (_pending.Count > 0 && !DialogueController.IsAnyOpen)
@@ -204,7 +216,50 @@ namespace Crpg.Unity.Story
             {
                 Dreams.Dreamt(dream, _party);
                 Queue(dream.YarnNode, true);
+                return;
             }
+
+            // T-7: a quiet night with no dream is a chance for the companions to talk.
+            if (BanterOn)
+            {
+                Play(Banter.Pick(_party, BanterData.RestTrigger));
+            }
+        }
+
+        /// <summary>T-7: banter on entering a new area, or once its flags come true (out of combat, nothing else queued).</summary>
+        private void TryBanter()
+        {
+            var combat = FindAnyObjectByType<CombatController>();
+            if (combat != null && combat.InCombat)
+            {
+                return;
+            }
+
+            var exploration = FindAnyObjectByType<ExplorationController>();
+            var area = exploration != null ? exploration.CurrentArea?.Id : null;
+            if (area != _lastArea)
+            {
+                _lastArea = area;
+                if (area != null && Play(Banter.Pick(_party, BanterData.AreaTrigger, area)))
+                {
+                    return;
+                }
+            }
+
+            Play(Banter.Pick(_party, BanterData.FlagTrigger));
+        }
+
+        private bool Play(BanterData banter)
+        {
+            if (banter == null)
+            {
+                return false;
+            }
+
+            Banter.Played(banter, _party);
+            Debug.Log($"[Story] banter: {banter.Id}");
+            Queue(banter.YarnNode);
+            return true;
         }
 
         private void OnClock()

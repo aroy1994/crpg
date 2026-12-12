@@ -1,0 +1,103 @@
+{
+  "id": "creature.edwin-harrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Captain Edwin Harrow",
+  "description": "Captain of Sir Garrick Vane's guard, about fifty-five, grey and square. A young officer in the Succession War; he gave the order at Lowmere. He fights like a man who has done it for thirty years.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 4,
+  "size": "medium",
+  "perception": 12,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 2,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 2,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.athletics": 14,
+    "skill.diplomacy": 8,
+    "skill.intimidation": 8
+  },
+  "armorClass": 21,
+  "saves": {
+    "fortitude": 12,
+    "reflex": 10,
+    "will": 10
+  },
+  "hitPoints": 60,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "halberd",
+      "ranged": false,
+      "attackBonus": 14,
+      "damage": "1d10+7",
+      "damageType": "piercing",
+      "traits": [
+        "trait.reach",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 14,
+      "damage": "1d4+7",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
+    },
+    {
+      "name": "Guard's Parry",
+      "actions": "reaction",
+      "traits": [],
+      "description": "When the lord it protects is attacked within its reach, gives them +2 AC against it and gains +2 to its own attacks and damage until its next turn ends.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "needs a liege to guard: encounters have no bodyguard pairing yet"
+    },
+    {
+      "name": "Crowd Control",
+      "actions": "1",
+      "traits": [],
+      "description": "After a successful halberd Strike, moves the creature it hit anywhere within its reach, without counting toward its multiple attack penalty.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "no Reposition action yet"
+    }
+  ],
+  "loot": [
+    "item.halberd",
+    "item.chain-mail",
+    "item.manacles-simple"
+  ],
+  "lootCopper": 1500,
+  "factionId": "faction.house-blackwood",
+  "loreFacts": [
+    "thirty years a soldier: hard to rattle",
+    "heavy armor: blades do better than clubs at his joints",
+    "he fights to win, not to die"
+  ]
+}

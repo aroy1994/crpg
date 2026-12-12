@@ -1,0 +1,27 @@
+{
+  "id": "quest.c3-locked-margin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Locked Margin",
+  "description": "Vance's quest (C3), first part: the Elder rings and the player's mark.",
+  "giver": "Magister Aurelian Vance",
+  "category": "companion",
+  "stages": [
+    {
+      "id": "start",
+      "journal": "Vance wants to study the Elder rings, and my mark. He thinks the rings are meant to be read aloud.",
+      "objectives": [
+        {
+          "id": "read",
+          "text": "Rest with Vance in the party",
+          "completeOnFlag": "flag.c3-margin-read"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "journal": "Vance read the rings aloud by the fire, and my mark answered. Whatever he is looking for, he's closer to it now. (The story continues in a later chapter.)",
+      "objectives": []
+    }
+  ]
+}

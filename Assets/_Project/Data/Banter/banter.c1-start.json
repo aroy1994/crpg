@@ -1,0 +1,17 @@
+{
+  "id": "banter.c1-start",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C1 begins: Wren and Lowmere",
+  "description": "C1 starts once the paymaster's ledger has named Harrow and Wren is Loyal (needs Loyal).",
+  "yarnNode": "C1_Start",
+  "trigger": "flag",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [
+    "flag.m5-evidence-found"
+  ],
+  "minApproval": 30,
+  "priority": 10
+}

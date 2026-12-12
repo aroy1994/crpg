@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-duel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C1: the duel",
+  "description": "Wren beat Harrow and let him live; he left the vale. M7 reads it.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C1_DuelAfter."
+}
