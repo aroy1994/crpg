@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-bank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof to the bank",
+  "description": "M7: House Fennimore settles the debts and owns the vale's future. Read by release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveBank."
+}

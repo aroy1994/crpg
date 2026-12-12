@@ -1,0 +1,10 @@
+{
+  "id": "flag.closed-ring-sign",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knows the closed-ring sign",
+  "description": "S5: Elsa Reed's notes taught the Vigil's closed-ring sign; it lets the player be understood in M6.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5 (T-8)."
+}

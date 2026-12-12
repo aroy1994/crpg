@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Hollowling",
-  "description": "A small winged fiend that slipped through the Breach in the Prisoner's wake. It whispers bargains to the desperate, stings with a numbing venom and mends its own wounds with a breath of dark power.",
+  "description": "A cave bat hollowed out by the cold: violet frost, too still, murmuring words it doesn't understand.",
   "traits": [
     "trait.fiend",
     "trait.touched",
@@ -150,5 +150,10 @@
         }
       ]
     }
+  ],
+  "loreFacts": [
+    "its sting carries a numbing venom",
+    "it can vanish from sight; listen for the murmur",
+    "it repeats what the voice offers; it doesn't understand the words"
   ]
 }

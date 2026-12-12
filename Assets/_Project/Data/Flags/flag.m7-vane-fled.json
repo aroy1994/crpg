@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-vane-fled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vane and Harrow fled",
+  "description": "M7: warned (Vettel escaped), Vane and Harrow fled before Lady Thorne's arrest.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_VaneHarrow."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "creature.wren-ashby",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren Ashby",
+  "description": "Wren, turned against the player over the sale to Blackwood. Twenty years a sellsword, and she fights like it: patient, then all at once. She means to beat them, not kill them.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 4,
+  "size": "medium",
+  "perception": 13,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 3,
+    "dexterity": 4,
+    "constitution": 1,
+    "intelligence": 0,
+    "wisdom": 3,
+    "charisma": 0
+  },
+  "skills": {
+    "skill.athletics": 9,
+    "skill.deception": 10,
+    "skill.diplomacy": 8,
+    "skill.intimidation": 8,
+    "skill.stealth": 12,
+    "skill.survival": 9
+  },
+  "armorClass": 21,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 12,
+    "will": 11
+  },
+  "hitPoints": 60,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "falchion",
+      "ranged": false,
+      "attackBonus": 13,
+      "damage": "1d10+6",
+      "damageType": "slashing",
+      "traits": [
+        "trait.forceful",
+        "trait.sweep"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 14,
+      "damage": "1d8+3",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Hunt Prey",
+      "actions": "1",
+      "traits": [
+        "trait.concentrate"
+      ],
+      "description": "Marks one creature as its prey: +2 to Seek or Track it.",
+      "activity": {
+        "kind": "hunt-prey"
+      }
+    },
+    {
+      "name": "Precision Edge",
+      "traits": [],
+      "description": "Its first hit each round against its prey deals 1d8 extra precision damage.",
+      "preyPrecisionDice": "1d8"
+    },
+    {
+      "name": "Running Reload",
+      "actions": "1",
+      "traits": [],
+      "description": "Strides, Steps or Sneaks, then reloads.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "the AI doesn't move and reload in one action yet (its crossbow reloads as part of the next shot)"
+    },
+    {
+      "name": "Posse's Edge",
+      "traits": [],
+      "description": "It and its allies get +1 to initiative when its prey is among the foes.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "its prey is chosen during the fight, after initiative is rolled"
+    }
+  ],
+  "loot": [
+    "item.falchion",
+    "item.crossbow",
+    "item.bolts",
+    "item.studded-leather-armor",
+    "item.manacles-simple"
+  ],
+  "lootCopper": 1200,
+  "factionId": "faction.grey-company",
+  "loreFacts": [
+    "she fights the one who sold the proof, not the others",
+    "twenty years of the Succession War: she has seen every trick",
+    "she will yield rather than die for this"
+  ]
+}

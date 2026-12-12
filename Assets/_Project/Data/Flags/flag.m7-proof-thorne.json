@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-thorne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof to Lady Thorne",
+  "description": "M7: the Free Lords rally; war looms. Read by release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveThorne."
+}

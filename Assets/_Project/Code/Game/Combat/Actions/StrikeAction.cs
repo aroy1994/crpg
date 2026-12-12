@@ -462,8 +462,14 @@ namespace Crpg.Game.Combat.Actions
                 return "Miss";
             }
 
-            var type = result.Damage.Amounts.FirstOrDefault()?.Type ?? string.Empty;
             var prefix = result.Degree == DegreeOfSuccess.CriticalSuccess ? "Critical hit!" : "Hit!";
+            if (result.Taken == null)
+            {
+                // A hit that dealt no damage (none rolled, or a reaction took it all), as Summarize already allows.
+                return prefix;
+            }
+
+            var type = result.Damage?.Amounts.FirstOrDefault()?.Type ?? string.Empty;
             return $"{prefix} {result.Taken.Amount} {type}".TrimEnd();
         }
 

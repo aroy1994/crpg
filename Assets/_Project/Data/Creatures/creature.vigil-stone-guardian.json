@@ -2,8 +2,8 @@
   "id": "creature.vigil-stone-guardian",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Vigil Stone Guardian",
-  "description": "A carved statue of a Vigil knight, animated long ago to guard the prison's halls. It grinds forward with stone fists and holds intruders fast.",
+  "name": "The Hands",
+  "description": "A smooth dark pillar with two great stone hands.",
   "traits": [
     "trait.construct",
     "trait.mindless"
@@ -54,7 +54,7 @@
   ],
   "strikes": [
     {
-      "name": "fist",
+      "name": "stone hand",
       "ranged": false,
       "attackBonus": 11,
       "damage": "1d8+6",
@@ -79,15 +79,20 @@
       "name": "Grab",
       "actions": "1",
       "traits": [],
-      "description": "On a fist hit it can grab the target for free.",
+      "description": "On a stone hand hit it can grab the target for free.",
       "activity": {
         "kind": "grab",
-        "strikeName": "fist"
+        "strikeName": "stone hand"
       }
     }
   ],
   "loot": [],
   "lootCopper": 0,
   "hardness": 6,
-  "brokenArmorClass": 15
+  "brokenArmorClass": 15,
+  "loreFacts": [
+    "made, not living",
+    "it seizes and holds; don't stand alone near it",
+    "the carvings here show hands and never faces; no one knows why"
+  ]
 }

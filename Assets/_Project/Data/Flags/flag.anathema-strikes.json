@@ -1,0 +1,10 @@
+{
+  "id": "flag.anathema-strikes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anathema strikes",
+  "description": "T-6: strikes against a cleric's saint for accepting Mark offers (a favor is 1, a gift 3); at 3, flag.anathema-broken.",
+  "type": "int",
+  "default": 0,
+  "setBy": "<<anathema>>, <<anathema_gift>> (DialogueApi.AnathemaStrike); cleared by <<atone>>."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.c3-started",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C3 started",
+  "description": "Vance's quest (C3, The Locked Margin) begins: the ward fragment was taken.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_FragmentTaken."
+}

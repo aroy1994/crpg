@@ -1,0 +1,17 @@
+{
+  "id": "item.vance-notes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vance's Field Notes",
+  "description": "Magister Vance's notes on the Elder script, in a quick, excited hand. Double-click to read them.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.vance-notes"
+}

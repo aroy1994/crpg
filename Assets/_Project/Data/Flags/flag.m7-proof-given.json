@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-given",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gave the proof",
+  "description": "M7: the player gave the evidence to a claimant (set in M7).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7 (T-6)."
+}

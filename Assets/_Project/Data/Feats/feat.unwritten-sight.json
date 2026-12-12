@@ -1,0 +1,14 @@
+{
+  "id": "feat.unwritten-sight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unwritten Sight",
+  "description": "The Prisoner's second gift. You see in darkness as if it were dim light (darkvision); if you already had darkvision, you gain a +1 status bonus to Perception in darkness instead. Once a day you may ask the Mark a question, and it answers (the Mark grows by 1).",
+  "traits": [
+    "trait.occult"
+  ],
+  "level": 1,
+  "featType": "story",
+  "prerequisites": [],
+  "needsEngineSupport": true
+}

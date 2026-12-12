@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-penn-exposed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penn exposed at the council",
+  "description": "M7: the player showed Teague Penn's ledger on the spot.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Council."
+}

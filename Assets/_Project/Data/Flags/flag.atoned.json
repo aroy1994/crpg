@@ -1,0 +1,10 @@
+{
+  "id": "flag.atoned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Atoned",
+  "description": "T-6: the player has atoned with Father Tobin at least once.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Tobin_Atonement (<<atone>>)."
+}

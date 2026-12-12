@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-horror-beaten",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beat the Touched horror",
+  "description": "M6: the final fight is won (encounter.breach-touched-horror victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

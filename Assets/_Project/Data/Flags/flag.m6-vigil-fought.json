@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-vigil-fought",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fought the Vigil",
+  "description": "M6: the party destroyed the wardens (encounter.breach-vigil-final victoryFlag). Closes reasoning.",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

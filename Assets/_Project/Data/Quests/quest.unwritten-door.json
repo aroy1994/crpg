@@ -171,6 +171,32 @@
           "id": "enter-breach",
           "text": "Go down into the Breach",
           "completeOnFlag": "flag.m6-entered"
+        },
+        {
+          "id": "wardens",
+          "text": "Get past the ward passage",
+          "completeOnFlag": "flag.m6-vigil-passed"
+        },
+        {
+          "id": "horror",
+          "text": "Find what is feeding on the broken ward",
+          "completeOnFlag": "flag.m6-horror-beaten"
+        },
+        {
+          "id": "ward",
+          "text": "Decide the broken ward stone's fate",
+          "completeOnFlag": "flag.m6-ward-chosen"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "journal": "I'm back in Silverdell with proof of who paid for the blast. Lady Thorne, the Church, the bank and Blackwood's man all want it. Whoever gets it decides the vale's future.",
+      "objectives": [
+        {
+          "id": "choose",
+          "text": "Decide who gets the proof",
+          "completeOnFlag": "flag.m7-proof-given"
         }
       ]
     }

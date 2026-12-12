@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-ward-chosen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chose the ward's fate",
+  "description": "M6: mended or broke the ward stone.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Mend, M6_Break."
+}

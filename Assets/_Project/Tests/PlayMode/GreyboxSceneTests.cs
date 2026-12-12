@@ -124,7 +124,8 @@ namespace Crpg.Tests.PlayMode
             GameSession.PartyForScene().Flags.Set("flag.m2-entered-mine", true);
 
             // T-5: the shaft down is shored after M4 and the crack opens after M5; the story beats on the way are done.
-            foreach (var flag in new[] { "flag.m4-done", "flag.m5-done", "flag.m3-miners-found", "flag.m3-tobs-found", "flag.m5-vettel-met" })
+            foreach (var flag in new[] { "flag.m4-done", "flag.m5-done", "flag.m3-miners-found", "flag.m3-tobs-found", "flag.m5-vettel-met",
+                "flag.m6-entered", "flag.m6-fragment-offered", "flag.m6-vigil-met", "flag.m6-horror-seen" })
             {
                 GameSession.PartyForScene().Flags.Set(flag, true);
             }
@@ -181,6 +182,7 @@ namespace Crpg.Tests.PlayMode
             yield return new object[] { SceneNames.MineDeepWorks, "encounter.mine-banner-hideout" };
             yield return new object[] { SceneNames.MineBreach, "encounter.breach-touched" };
             yield return new object[] { SceneNames.MineBreach, "encounter.breach-vigil-final" };
+            yield return new object[] { SceneNames.MineBreach, "encounter.breach-touched-horror" };
         }
 
         [UnityTest]
@@ -195,8 +197,16 @@ namespace Crpg.Tests.PlayMode
             var parley = marker.Parley;
             if (parley)
             {
-                // T-5: the story beat that opens the talk is the M5 tests' job.
+                // T-5/T-6: the story beat that opens the talk is the M5 and M6 tests' job.
                 GameSession.PartyForScene().Flags.Set("flag.m5-vettel-met", true);
+                GameSession.PartyForScene().Flags.Set("flag.m6-vigil-met", true);
+                GameSession.PartyForScene().Flags.Set("flag.m6-horror-seen", true);
+            }
+
+            // Other encounters nearby (the Breach is compact) would spot the party first; this test is about one encounter.
+            foreach (var other in Object.FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude).Where(m => m != marker))
+            {
+                other.gameObject.SetActive(false);
             }
 
             // Walk in until they see the party.

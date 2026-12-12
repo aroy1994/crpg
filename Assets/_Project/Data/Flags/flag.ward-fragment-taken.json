@@ -1,0 +1,10 @@
+{
+  "id": "flag.ward-fragment-taken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Took the ward fragment",
+  "description": "M6: the player took (or let Vance take) a fragment of an Elder ward stone. Starts C3; makes reasoning with the Vigil harder.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_FragmentTaken."
+}

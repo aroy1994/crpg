@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-harwick-came",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Baron Harwick came in person",
+  "description": "M7: Thorne with strong proof; Harwick rides in himself instead of sending a rider.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveThorne."
+}

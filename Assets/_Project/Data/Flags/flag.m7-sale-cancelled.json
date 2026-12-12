@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-sale-cancelled",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The bank cancelled the sale",
+  "description": "M7: bank with strong proof; the sale of Thorne's debts to Blackwood is cancelled outright.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveBank."
+}

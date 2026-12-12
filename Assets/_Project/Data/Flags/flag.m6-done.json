@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M6 done",
+  "description": "The Breach is done; M7 (the proof) begins in Silverdell.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Done."
+}

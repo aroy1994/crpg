@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-fragment-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Left the ward fragment",
+  "description": "M6: the player refused Vance's ward fragment. Vance -5.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Fragment."
+}

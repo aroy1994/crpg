@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-strong",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The proof was strong",
+  "description": "M7: proof strength 4-5. One extra consequence for the chosen claimant.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Proof."
+}

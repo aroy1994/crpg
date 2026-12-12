@@ -2,8 +2,8 @@
   "id": "creature.vigil-armor",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Vigil Armor",
-  "description": "An empty suit of Vigil plate that still walks its rounds, a long glaive in its gauntlets. It keeps intruders at the end of its blade.",
+  "name": "Ward-Frame",
+  "description": "Bands of pale alloy in the outline of a standing figure, turning slowly, holding a ring-bladed staff.",
   "traits": [
     "trait.construct",
     "trait.mindless"
@@ -54,7 +54,7 @@
   ],
   "strikes": [
     {
-      "name": "glaive",
+      "name": "ring-bladed staff",
       "ranged": false,
       "attackBonus": 10,
       "damage": "1d8+4",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "gauntlet",
+      "name": "band",
       "ranged": false,
       "attackBonus": 9,
       "damage": "1d6+4",
@@ -94,5 +94,10 @@
   "loot": [],
   "lootCopper": 0,
   "hardness": 9,
-  "brokenArmorClass": 13
+  "brokenArmorClass": 13,
+  "loreFacts": [
+    "made, not living: no fear, no pain",
+    "its bands shrug off blows until enough of them break; then it is far easier to hurt",
+    "it guards one doorway and won't follow"
+  ]
 }

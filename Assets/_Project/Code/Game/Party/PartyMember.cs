@@ -384,8 +384,12 @@ namespace Crpg.Game.Party
         }
 
         /// <summary>Lets the spellcaster see scrolls, wands and staves carried, worn or held, and use up scrolls.</summary>
+        /// <summary>T-6: whether this member is cut off from their saint (set by the party: the main character's anathema).</summary>
+        public Func<bool> CutOffFromSaint { get; set; }
+
         private void AttachItems(Spellcaster spells)
         {
+            spells.CutOffFromSaint = () => CutOffFromSaint?.Invoke() == true;
             spells.Items = () => Inventory.Grid.Items.Concat(Inventory.Equipment.Worn)
                 .Concat(new[] { Inventory.Equipment.MainHand, Inventory.Equipment.OffHand }).Where(i => i != null).Distinct();
             spells.UseUp = item => PartyCare.TakeOne(this, item);

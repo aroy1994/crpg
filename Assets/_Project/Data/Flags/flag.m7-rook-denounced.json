@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-rook-denounced",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook: Denounced",
+  "description": "M7: Rook names the player touched; they stay free under the proof-holder's protection.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Rook."
+}

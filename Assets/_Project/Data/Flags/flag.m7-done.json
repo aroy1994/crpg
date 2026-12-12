@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The first release's story is done",
+  "description": "M7 is finished and the end screen shown. The world stays open.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_End."
+}

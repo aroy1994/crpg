@@ -2,8 +2,8 @@
   "id": "creature.vigil-phantom-knight",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Vigil Phantom Knight",
-  "description": "A knight of the Vigil whose spirit still stands guard, half in this world and half beyond it. It fights with a sword and bow of pale light that can cut flesh or soul as it chooses.",
+  "name": "Vigil Sentinel",
+  "description": "A warden who died armed, half in this world and half beyond it.",
   "traits": [
     "trait.uncommon",
     "trait.incorporeal",
@@ -52,7 +52,7 @@
   },
   "strikes": [
     {
-      "name": "phantom sword",
+      "name": "ring-staff",
       "ranged": false,
       "attackBonus": 14,
       "damage": "1d8+7",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "phantom bow",
+      "name": "ward-bolt",
       "ranged": true,
       "attackBonus": 14,
       "damage": "1d8+5",
@@ -115,5 +115,10 @@
     "spirit",
     "vitality"
   ],
-  "doubleResistanceVsNonMagical": true
+  "doubleResistanceVsNonMagical": true,
+  "loreFacts": [
+    "ordinary weapons pass half through it; magic and holy power bite",
+    "its touch chills more than flesh",
+    "like the other wardens, it stops for the closed-ring sign"
+  ]
 }

@@ -82,6 +82,12 @@ namespace Crpg.Game.Party
         /// <summary>The global story flags (task 4-7).</summary>
         public StoryFlags Flags { get; }
 
+        /// <summary>T-6: set when a cleric's anathema strikes reach three; cleared by Father Tobin's atonement.</summary>
+        public const string AnathemaBrokenFlag = "flag.anathema-broken";
+
+        /// <summary>T-6: strikes against a cleric's anathema (an accepted Mark favor is one, a gift three).</summary>
+        public const string AnathemaStrikesFlag = "flag.anathema-strikes";
+
         /// <summary>Morality, the Mark, reputation and companion approval (task 4-6).</summary>
         public PlayerStanding Standing { get; }
 
@@ -121,6 +127,7 @@ namespace Crpg.Game.Party
             }
 
             var member = new PartyMember(build, Registry);
+            member.CutOffFromSaint = () => member == MainCharacter && Flags.GetBool(AnathemaBrokenFlag);
             member.HeroPoints.Current = HeroPoints.SettingsFrom(Registry).Starting;
             _members.Add(member);
             UpdateLoyalty();

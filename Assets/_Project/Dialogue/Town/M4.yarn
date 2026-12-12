@@ -148,7 +148,7 @@ Let me give them a little more. Nothing that costs you. Only the weight behind y
 -> \[Accept the Mark's gift\] Let it in. <<if not mark_forbidden()>> #line:m4_dream_accept
     <<jump M4_DreamAccept>>
 -> \[Accept the Mark's gift\] \[Anathema\] Let it in, and break faith with your saint. <<if mark_forbidden()>> #line:m4_dream_accept_anathema
-    <<anathema>>
+    <<anathema_gift>>
     <<jump M4_DreamAccept>>
 -> No. Whatever you are, I want nothing from you. #line:m4_dream_refuse
     <<set_flag flag.m4-dream-refused true>>
@@ -195,6 +195,13 @@ title: Silverdell_GarrickVane
 
 title: Silverdell_FatherTobin
 ---
+// T-6: an atonement first if the player's saint has turned away; St. Corvin's rite before the Breach.
+<<if flag("flag.anathema-broken")>>
+    <<jump Tobin_Atonement>>
+<<endif>>
+<<if flag("flag.m5-done") and not flag("flag.m6-done") and not flag("flag.m6-corvin-rite")>>
+    <<jump Tobin_CorvinRite>>
+<<endif>>
 <<if flag("flag.m4-dream-accepted")>>
     Father Tobin: You look tired. Not the honest kind of tired. Are you sleeping? What are you dreaming?
     -> Nothing worth telling. #line:town_tobin_dream_lie

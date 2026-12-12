@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-started",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M7 started",
+  "description": "Back in Silverdell with the evidence; the claimants gather (M7_Return).",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger M7_Return."
+}

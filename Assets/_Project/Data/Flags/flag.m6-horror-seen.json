@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-horror-seen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saw the Touched horror",
+  "description": "M6: the party reached the last arch.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Horror."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-ward-broken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Broke the ward",
+  "description": "M6: broke the ward for power: Unwritten Sight, Mark gift (+10). Read by the epilogue dream.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Break."
+}

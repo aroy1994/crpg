@@ -1,0 +1,81 @@
+{
+  "id": "creature.ward-wraith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ward-Wraith",
+  "description": "A dim, flickering shape of a broken ward's light and the cold, drifting near a cracked ward stone. Some are shaped like a miner's lantern.",
+  "traits": [
+    "trait.spirit",
+    "trait.touched"
+  ],
+  "level": 1,
+  "size": "small",
+  "perception": 7,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": -2,
+    "dexterity": 4,
+    "constitution": 0,
+    "intelligence": -4,
+    "wisdom": 2,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.acrobatics": 7,
+    "skill.stealth": 7
+  },
+  "armorClass": 16,
+  "saves": {
+    "fortitude": 4,
+    "reflex": 10,
+    "will": 7
+  },
+  "hitPoints": 16,
+  "speed": 0,
+  "otherSpeeds": {
+    "fly": 25
+  },
+  "immunities": [
+    "cold"
+  ],
+  "weaknesses": {},
+  "resistances": {},
+  "strikes": [
+    {
+      "name": "cold flicker",
+      "ranged": false,
+      "attackBonus": 9,
+      "damage": "1d6+3",
+      "damageType": "cold",
+      "traits": [
+        "trait.magical"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Holy Weakness",
+      "traits": [],
+      "description": "Takes 3 extra damage from holy effects.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "holy isn't a damage type yet"
+    },
+    {
+      "name": "Bound to the Stone",
+      "traits": [],
+      "description": "Never moves more than 30 feet from the broken ward stone it came from. Mending that stone unmakes it.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "leash to a scene object; mending is handled by the story"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0,
+  "loreFacts": [
+    "bound to broken wards; it won't stray far",
+    "holy power and an intact ward's steady light unmake it",
+    "mending a ward stone ends the wraiths near it"
+  ]
+}

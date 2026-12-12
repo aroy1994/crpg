@@ -2,8 +2,8 @@
   "id": "creature.touched-wretch",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Moaning Wretch",
-  "description": "Once a miner, now a hunched mass of swollen flesh and claws, mindless and endlessly moaning. Its cry turns the stomach, and when it dies it bursts in a spray of burning bile.",
+  "name": "Stood-Up",
+  "description": "A miner's coat, rope and props that the cold has stood on its feet, soaked in sump water. Its timbers groan.",
   "traits": [
     "trait.aberration",
     "trait.mindless",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "bile spew",
+      "name": "sump spew",
       "ranged": true,
       "attackBonus": 7,
       "damage": "2d6",
@@ -72,7 +72,7 @@
   ],
   "abilities": [
     {
-      "name": "Piteous Moan",
+      "name": "Timber Groan",
       "actions": "1",
       "traits": [
         "trait.auditory",
@@ -115,7 +115,7 @@
       }
     },
     {
-      "name": "Bursting Death",
+      "name": "Bursts Apart",
       "traits": [
         "trait.acid",
         "trait.poison"
@@ -170,5 +170,10 @@
     }
   ],
   "loot": [],
-  "lootCopper": 0
+  "lootCopper": 0,
+  "loreFacts": [
+    "the groan of its timbers shakes the nerve",
+    "it spews foul mine water",
+    "it bursts apart when it falls; step back first"
+  ]
 }

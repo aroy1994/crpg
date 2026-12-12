@@ -17,13 +17,14 @@ from mathutils import Matrix, Vector
 PAINT = "Paint"
 GLOW = "Glow"
 RUNE = "Rune"
+WARD = "Ward"  # T-6: cold blue-white Elder ward-light
 
 _rng = random.Random(7)
 
 
 def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    for name in (PAINT, GLOW, RUNE):
+    for name in (PAINT, GLOW, RUNE, WARD):
         if name not in bpy.data.materials:
             bpy.data.materials.new(name)
 

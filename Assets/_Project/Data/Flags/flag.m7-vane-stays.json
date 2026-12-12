@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-vane-stays",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vane and Harrow stay",
+  "description": "M7: Vane walks free (sold to Blackwood, or the proof was thin) and stays, smug.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_VaneHarrow."
+}

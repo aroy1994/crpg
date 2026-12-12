@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-vigil-reasoned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reasoned with the Vigil",
+  "description": "M6: the player made the wardens understand them; they gave the warden's ring (S3's rite item) and one rendered line.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_VigilTalk."
+}

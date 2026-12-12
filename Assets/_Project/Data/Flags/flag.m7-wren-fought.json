@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-wren-fought",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren fought the player",
+  "description": "M7: Wren (Uneasy or worse) fought the player over the sale to Blackwood (encounter.m7-wren victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

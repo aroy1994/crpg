@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-rook-watched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook: Watched",
+  "description": "M7: Rook stays in the vale to watch the player. Read by release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Rook."
+}

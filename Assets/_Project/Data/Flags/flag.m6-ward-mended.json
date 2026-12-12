@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-ward-mended",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mended the ward",
+  "description": "M6: closed the broken ward stone: Vigil's Blessing, Mark rite (-5). Read by the epilogue dream.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Mend."
+}

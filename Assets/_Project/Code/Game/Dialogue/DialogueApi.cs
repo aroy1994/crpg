@@ -478,13 +478,60 @@ namespace Crpg.Game.Dialogue
             return Party.Registry.TryGet<Crpg.Data.SaintData>(build.SaintId, out var saint) && saint.ForbidsMarkBargains;
         }
 
-        /// <summary>T-4: accepting a Mark offer as such a cleric breaks anathema (flag.anathema-broken) until they atone.</summary>
-        public void BreakAnathemaIfForbidden()
+        /// <summary>T-6: strikes that break a cleric's anathema (PM default: three).</summary>
+        public const int AnathemaStrikesToBreak = 3;
+
+        /// <summary>
+        /// T-6: accepting a Mark offer as such a cleric is a strike against their saint's anathema: one for a favor, three
+        /// for a gift. The saint warns at the first and second; at the third, anathema is broken (flag.anathema-broken) and
+        /// the cleric loses divine font and cleric spellcasting until Father Tobin's atonement. Returns the strikes now.
+        /// </summary>
+        public int AnathemaStrike(int strikes = 1)
         {
-            if (MarkForbidden())
+            if (!MarkForbidden() || Party.Flags.GetBool(PartyState.AnathemaBrokenFlag))
             {
-                Party.Flags.Set("flag.anathema-broken", true);
+                return Party.Flags.GetInt(PartyState.AnathemaStrikesFlag);
             }
+
+            var total = Math.Min(AnathemaStrikesToBreak, Party.Flags.GetInt(PartyState.AnathemaStrikesFlag) + strikes);
+            Party.Flags.Set(PartyState.AnathemaStrikesFlag, total);
+            var saint = Party.Registry.Get<Crpg.Data.SaintData>(Party.MainCharacter.Build.SaintId).Name;
+            if (total >= AnathemaStrikesToBreak)
+            {
+                Party.Flags.Set(PartyState.AnathemaBrokenFlag, true);
+                Report?.Invoke($"{saint} has turned away. Your divine font and cleric spells are gone until you atone (Father Tobin).");
+            }
+            else
+            {
+                Report?.Invoke(total == 1
+                    ? $"A cold weight settles on your prayers. {saint} has seen what you took. (Anathema: 1 of {AnathemaStrikesToBreak})"
+                    : $"Your prayers come back hollow. {saint} will not watch this again. (Anathema: 2 of {AnathemaStrikesToBreak})");
+            }
+
+            return total;
+        }
+
+        /// <summary>
+        /// T-6: the Atone ritual's cost (Player Core 2 / Remaster: 20 gp times the target's level), in copper. Father
+        /// Tobin leads it; the cleric pays the materials and a day passes.
+        /// </summary>
+        public int AtonementCost() => 2000 * Math.Max(1, Party.MainCharacter?.Level ?? 1);
+
+        /// <summary>T-6: Father Tobin's atonement: pays the cost, takes a day, and restores the saint's gifts.</summary>
+        public bool Atone()
+        {
+            var cost = AtonementCost();
+            if (!Party.Flags.GetBool(PartyState.AnathemaBrokenFlag) || !Party.Purse.CanAfford(cost))
+            {
+                return false;
+            }
+
+            Party.Purse.TrySpend(cost);
+            Party.Clock.Advance(24 * 60);
+            Party.Flags.Set(PartyState.AnathemaBrokenFlag, false);
+            Party.Flags.Set(PartyState.AnathemaStrikesFlag, 0);
+            Party.Flags.Set("flag.atoned", true);
+            return true;
         }
 
         /// <summary>arcane, divine, occult or primal; empty for a character who casts no spells.</summary>

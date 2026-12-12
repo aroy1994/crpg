@@ -15,7 +15,7 @@ namespace Crpg.Tests.EditMode.Game
         {
             "encounter.mine-vermin-nest", "encounter.mine-saboteurs", "encounter.mine-wandering-vermin",
             "encounter.mine-flooded-gallery", "encounter.mine-banner-hideout", "encounter.mine-banner-patrol",
-            "encounter.breach-touched", "encounter.breach-vigil-final", "encounter.breach-wandering-touched",
+            "encounter.breach-touched", "encounter.breach-vigil-final", "encounter.breach-wandering-touched", "encounter.breach-touched-horror",
         };
 
         [TestCaseSource(nameof(MineEncounters))]
@@ -34,7 +34,8 @@ namespace Crpg.Tests.EditMode.Game
         public void OnlyTheFinalEncounter_IsSevere()
         {
             var severe = MineEncounters.Where(id => Registry.Get<EncounterData>(id).Threat == "severe").ToList();
-            CollectionAssert.AreEqual(new[] { "encounter.breach-vigil-final" }, severe);
+            // T-6: the Vigil's wardens (reason with them or fight) and the final fight are severe.
+            CollectionAssert.AreEquivalent(new[] { "encounter.breach-touched-horror", "encounter.breach-vigil-final" }, severe);
         }
 
         [Test]

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-vane-arrested",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vane and Harrow arrested",
+  "description": "M7: Sergeant Ada Moss arrested Vane and Captain Harrow for Lady Thorne.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_VaneHarrow."
+}

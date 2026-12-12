@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-vigil-met",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Met the Vigil's wardens",
+  "description": "M6: the wardens rose in the ward passage.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Vigil."
+}

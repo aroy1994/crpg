@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-blackwood-remembers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood remembers",
+  "description": "M7: Blackwood with strong proof; paid double, and will remember the price.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveBlackwood."
+}

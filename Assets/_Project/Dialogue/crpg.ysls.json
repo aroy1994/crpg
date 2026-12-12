@@ -49,14 +49,26 @@
       "definitionName": "fight",
       "language": "csharp",
       "documentation": "T-5: start the fight with an encounter in this scene once the conversation closes (parley encounters wait for this).",
-      "parameters": [ { "name": "encounter", "type": "string", "documentation": "encounter.x" } ]
+      "parameters": [
+        {
+          "name": "encounter",
+          "type": "string",
+          "documentation": "encounter.x"
+        }
+      ]
     },
     {
       "yarnName": "pass_time",
       "definitionName": "pass_time",
       "language": "csharp",
       "documentation": "T-5: advance the party clock by some minutes.",
-      "parameters": [ { "name": "minutes", "type": "number", "documentation": "Minutes." } ]
+      "parameters": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "documentation": "Minutes."
+        }
+      ]
     },
     {
       "yarnName": "news",
@@ -64,15 +76,23 @@
       "language": "csharp",
       "documentation": "T-4: change a recruited companion's approval even if they wait at camp (they hear the news).",
       "parameters": [
-        { "name": "companion", "type": "string", "documentation": "companion.x" },
-        { "name": "amount", "type": "number", "documentation": "The change." }
+        {
+          "name": "companion",
+          "type": "string",
+          "documentation": "companion.x"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "documentation": "The change."
+        }
       ]
     },
     {
       "yarnName": "anathema",
       "definitionName": "anathema",
       "language": "csharp",
-      "documentation": "T-4: after accepting a Mark offer: a cleric whose saint forbids the bargain breaks anathema (flag.anathema-broken).",
+      "documentation": "T-6: after accepting a Mark favor: one strike against a cleric's anathema (three break it).",
       "parameters": []
     },
     {
@@ -512,6 +532,20 @@
           "documentation": ""
         }
       ]
+    },
+    {
+      "yarnName": "anathema_gift",
+      "definitionName": "anathema_gift",
+      "language": "csharp",
+      "documentation": "T-6: a cleric accepts a Mark gift against their saint: three strikes (breaks anathema).",
+      "parameters": []
+    },
+    {
+      "yarnName": "atone",
+      "definitionName": "atone",
+      "language": "csharp",
+      "documentation": "T-6: Father Tobin's atonement: pays atonement_cost(), a day passes, anathema restored.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -811,6 +845,26 @@
       "definitionName": "copper",
       "language": "csharp",
       "documentation": "T-4: the party's coin, in copper.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "anathema_strikes",
+      "definitionName": "anathema_strikes",
+      "language": "csharp",
+      "documentation": "T-6: strikes against the cleric's anathema (0-3).",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "atonement_cost",
+      "definitionName": "atonement_cost",
+      "language": "csharp",
+      "documentation": "T-6: copper cost of the Atone ritual (20 gp x level).",
       "parameters": [],
       "return": {
         "type": "number"

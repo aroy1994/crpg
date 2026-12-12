@@ -1,0 +1,55 @@
+{
+  "id": "affliction.cold-fever",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Cold Fever",
+  "description": "A chill that settles in the bones after a Touched horror's frost limb strikes: weakness and a creeping numbness.",
+  "traits": [
+    "trait.disease"
+  ],
+  "kind": "disease",
+  "level": 5,
+  "save": "fortitude",
+  "dc": 20,
+  "onset": "1 day",
+  "stages": [
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "interval": "1 day",
+      "conditions": [
+        {
+          "id": "condition.enfeebled",
+          "value": 4
+        }
+      ],
+      "damage": "1d8",
+      "damageType": "bleed"
+    }
+  ]
+}

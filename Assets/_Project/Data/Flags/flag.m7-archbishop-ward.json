@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-archbishop-ward",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Bishop wrote to Archbishop Ward",
+  "description": "M7: Church with strong proof; the matter goes to Ward, not Holt.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveChurch."
+}

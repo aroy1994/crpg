@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-vigil-passed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Past the wardens",
+  "description": "M6: the ward passage is open (reasoned or fought).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_VigilTalk, M6_VigilAfter."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.s5-elsa-hidden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hid Elsa Reed",
+  "description": "S5: the player hid Elsa from Rook. Rook watches them in M7 (unless the suspicion is high).",
+  "type": "bool",
+  "default": false,
+  "setBy": "S5 (T-8)."
+}

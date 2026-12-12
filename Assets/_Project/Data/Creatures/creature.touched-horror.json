@@ -1,0 +1,140 @@
+{
+  "id": "creature.touched-horror",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touched Horror",
+  "description": "A large thing fattened on the power leaking from a broken ward stone: a knot of frost, shadow and stolen ward-light around a crawler's shell.",
+  "traits": [
+    "trait.aberration",
+    "trait.touched"
+  ],
+  "level": 5,
+  "size": "medium",
+  "perception": 12,
+  "senses": [
+    "darkvision"
+  ],
+  "languages": [],
+  "attributes": {
+    "strength": 5,
+    "dexterity": 4,
+    "constitution": 4,
+    "intelligence": -4,
+    "wisdom": -2,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.athletics": 13,
+    "skill.intimidation": 11,
+    "skill.stealth": 10
+  },
+  "armorClass": 20,
+  "saves": {
+    "fortitude": 15,
+    "reflex": 12,
+    "will": 8
+  },
+  "hitPoints": 100,
+  "speed": 25,
+  "otherSpeeds": {
+    "climb": 20,
+    "swim": 20
+  },
+  "strikes": [
+    {
+      "name": "frost limb",
+      "ranged": false,
+      "attackBonus": 15,
+      "damage": "2d8+8",
+      "damageType": "bludgeoning",
+      "traits": [],
+      "affliction": "affliction.cold-fever"
+    },
+    {
+      "name": "shard spit",
+      "ranged": true,
+      "attackBonus": 14,
+      "damage": "2d8",
+      "damageType": "bleed",
+      "traits": [],
+      "rangeFeet": 10,
+      "noDamage": true,
+      "extraDamage": [
+        {
+          "damage": "2d8",
+          "damageType": "bleed",
+          "persistent": true
+        }
+      ],
+      "onHit": {
+        "conditions": [
+          {
+            "id": "condition.drained",
+            "value": 1
+          }
+        ]
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Ward-bleed",
+      "traits": [
+        "trait.aura"
+      ],
+      "description": "A 20-foot aura of wrongness from the stolen ward-light: creatures entering or starting their turn in it make a DC 20 Fortitude save or are sickened 1 (sickened 2 on a critical failure); a success makes them immune for a minute.",
+      "aura": {
+        "radiusFeet": 20,
+        "save": {
+          "defense": "fortitude",
+          "dc": 20,
+          "effect": {
+            "target": "creature",
+            "excludeSelf": true,
+            "outcomes": [
+              {
+                "on": [
+                  "failure"
+                ],
+                "condition": "condition.sickened",
+                "value": 1,
+                "lasting": true
+              },
+              {
+                "on": [
+                  "criticalFailure"
+                ],
+                "condition": "condition.sickened",
+                "value": 2,
+                "lasting": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Clinging Frost",
+      "traits": [],
+      "description": "Larval spit's bleed is persistent. A larva latches onto the target: drained 1, and the bleed can't end until the larva is pulled off (Escape DC 21) or killed by area damage.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "partly built: the hit drains the target (drained 1); the larva stopping bleed recovery until Escaped (DC 21), and area damage clearing it, are not modelled yet"
+    },
+    {
+      "name": "The Cold Fever",
+      "traits": [
+        "trait.disease"
+      ],
+      "description": "A tentacle hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "partly built: the disease and its enfeebled stages work; the stages that raise the DC to recover from bleeding are not modelled"
+    }
+  ],
+  "loot": [],
+  "lootCopper": 0,
+  "loreFacts": [
+    "cutting it off from the stone weakens it",
+    "slow to turn: attackers on two sides do well",
+    "it is not the thing that escaped, only something it left behind"
+  ]
+}

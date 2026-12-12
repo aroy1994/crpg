@@ -32,7 +32,11 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "fight", (Action<string>)(id => { if (Story.StoryDirector.Instance != null) { Story.StoryDirector.Instance.PendingFight = id; } }));
             Command(runner, "pass_time", (Action<int>)(minutes => api().PassTime(minutes)));
             Command(runner, "news", (Action<string, int>)((id, amount) => api().News(id, amount)));
-            Command(runner, "anathema", (Action)(() => api().BreakAnathemaIfForbidden()));
+            Command(runner, "anathema", (Action)(() => api().AnathemaStrike(1)));
+            Command(runner, "anathema_gift", (Action)(() => api().AnathemaStrike(3)));
+            Command(runner, "atone", (Action)(() => api().Atone()));
+            Function(runner, "anathema_strikes", (Func<float>)(() => api().Party.Flags.GetInt(Crpg.Game.Party.PartyState.AnathemaStrikesFlag)));
+            Function(runner, "atonement_cost", (Func<float>)(() => api().AtonementCost()));
             Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));

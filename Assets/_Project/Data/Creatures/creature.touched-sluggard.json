@@ -2,8 +2,8 @@
   "id": "creature.touched-sluggard",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Mire Sluggard",
-  "description": "A squat, heavy-jawed fiend born of sloth, dragged into the world by the Prisoner's passing. Some turns it barely stirs; others it erupts in a flurry of claws.",
+  "name": "Sluggard",
+  "description": "A crawler gone heavy and frost-rimed. Some turns it barely stirs; hurt, it lashes out in a flurry.",
   "traits": [
     "trait.fiend",
     "trait.touched",
@@ -163,5 +163,10 @@
         }
       ]
     }
+  ],
+  "loreFacts": [
+    "standing near it saps the will to move",
+    "hurt, it cowers, then lashes out in a flurry",
+    "fire wakes it; cold does nothing"
   ]
 }

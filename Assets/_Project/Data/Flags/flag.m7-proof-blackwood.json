@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-blackwood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof sold to Blackwood",
+  "description": "M7: sold to Sir Garrick Vane; the Free Lords hate the player. Read by release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveBlackwood."
+}

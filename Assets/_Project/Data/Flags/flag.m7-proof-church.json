@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-church",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof to the Bishop",
+  "description": "M7: Church leverage; the Ashen Order grows. Read by release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_GiveChurch."
+}

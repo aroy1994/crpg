@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "The Touched",
-  "description": "A wretch and a hollowling, twisted by what passed through the Breach.",
+  "description": "A stood-up miner's coat, a hollowling and frost-rimed rats in the Elder halls.",
   "creatures": [
     {
       "creatureId": "creature.touched-wretch",
@@ -14,12 +14,17 @@
       "creatureId": "creature.touched-hollowling",
       "count": 1,
       "placement": "any"
+    },
+    {
+      "creatureId": "creature.touched-rat",
+      "count": 2,
+      "placement": "any"
     }
   ],
   "allowedExtras": [],
   "levelType": "fixed",
   "minLevel": 3,
   "maxLevel": 3,
-  "threat": "low",
+  "threat": "moderate",
   "kind": "filler"
 }

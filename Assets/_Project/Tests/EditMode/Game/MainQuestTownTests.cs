@@ -170,8 +170,43 @@ namespace Crpg.Tests.EditMode.Game
             var api = Api(party);
             Assert.AreEqual(forbidden, api.MarkForbidden());
             Assert.AreEqual("divine", api.PlayerTradition);
-            api.BreakAnathemaIfForbidden();
-            Assert.AreEqual(forbidden, party.Flags.GetBool("flag.anathema-broken"));
+            api.AnathemaStrike(3);
+            Assert.AreEqual(forbidden, party.Flags.GetBool("flag.anathema-broken"), "a gift is three strikes");
+        }
+
+        [Test]
+        public void AnathemaStrikes_WarnTwice_ThenCutTheClericOff_UntilTobinsAtonement()
+        {
+            var build = Registry.Get<BuildData>("build.quickstart-cleric").Clone();
+            build.SaintId = "saint.hilde";
+            var party = new PartyState(Registry, 10000);
+            var cleric = party.Add(build);
+            var api = Api(party);
+            var reports = new System.Collections.Generic.List<string>();
+            api.Report = reports.Add;
+            Assert.IsNotEmpty(cleric.Spells.CastOptions().Where(o => o.Kind == Crpg.Game.Spells.SpellSourceKind.Cantrip || o.Kind == Crpg.Game.Spells.SpellSourceKind.PreparedSlot));
+
+            // Two accepted favors: two warnings, still a cleric.
+            Assert.AreEqual(1, api.AnathemaStrike());
+            Assert.AreEqual(2, api.AnathemaStrike());
+            Assert.AreEqual(2, reports.Count);
+            Assert.IsFalse(party.Flags.GetBool("flag.anathema-broken"));
+            Assert.IsNotEmpty(cleric.Spells.CastOptions().Where(o => o.Kind == Crpg.Game.Spells.SpellSourceKind.Cantrip || o.Kind == Crpg.Game.Spells.SpellSourceKind.PreparedSlot));
+
+            // The third: divine font and cleric spellcasting are gone.
+            Assert.AreEqual(3, api.AnathemaStrike());
+            Assert.IsTrue(party.Flags.GetBool("flag.anathema-broken"));
+            Assert.IsEmpty(cleric.Spells.CastOptions().Where(o => o.Kind == Crpg.Game.Spells.SpellSourceKind.Cantrip || o.Kind == Crpg.Game.Spells.SpellSourceKind.PreparedSlot), "no font, no cleric spells");
+
+            // Atone (AoN Remaster Atone: 20 gp x level; a day): restored, strikes cleared.
+            var minutes = party.Clock.Minutes;
+            Assert.AreEqual(2000 * cleric.Level, api.AtonementCost());
+            Assert.IsTrue(api.Atone());
+            Assert.AreEqual(10000 - (2000 * cleric.Level), party.Purse.Copper);
+            Assert.AreEqual(24 * 60, party.Clock.Minutes - minutes);
+            Assert.IsFalse(party.Flags.GetBool("flag.anathema-broken"));
+            Assert.AreEqual(0, party.Flags.GetInt("flag.anathema-strikes"));
+            Assert.IsNotEmpty(cleric.Spells.CastOptions().Where(o => o.Kind == Crpg.Game.Spells.SpellSourceKind.Cantrip || o.Kind == Crpg.Game.Spells.SpellSourceKind.PreparedSlot));
         }
 
         [Test]

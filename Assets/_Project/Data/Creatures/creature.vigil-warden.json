@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Vigil Warden",
-  "description": "The ghost of one of the Vigil, the knightly order sworn to keep the prison shut. Death didn't release it from its oath. It drifts the halls it once guarded, and its moan fills the living with dread.",
+  "description": "A tall robed figure in a smooth, eyeless mask, holding a ring-topped staff and glowing the blue-white of the wards. Its oath outlived it.",
   "traits": [
     "trait.ghost",
     "trait.incorporeal",
@@ -140,5 +140,10 @@
     "spirit",
     "vitality"
   ],
-  "doubleResistanceVsNonMagical": true
+  "doubleResistanceVsNonMagical": true,
+  "loreFacts": [
+    "a guardian, not hungry dead: it attacks only what it judges the Prisoner's servant",
+    "it responds to the closed-ring sign and to St. Corvin's rites; showing either can pause a fight",
+    "it senses the mark; the more it has grown, the harder it is to reason with"
+  ]
 }

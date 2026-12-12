@@ -1,0 +1,21 @@
+{
+  "id": "encounter.m7-wren",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren turns",
+  "description": "Wren Ashby draws on the player over the sale to Blackwood (only if Uneasy or worse). One level 4 creature: 60 XP, low for four level 3 characters, moderate for the three left.",
+  "creatures": [
+    {
+      "creatureId": "creature.wren-ashby",
+      "count": 1,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "low",
+  "kind": "story",
+  "victoryFlag": "flag.m7-wren-fought"
+}

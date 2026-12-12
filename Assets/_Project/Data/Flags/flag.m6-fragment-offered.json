@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-fragment-offered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vance's fragment offered",
+  "description": "M6: the party reached the cracked ward stone in the halls (the fragment scene ran or was skipped).",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger M6_Fragment (once flag)."
+}

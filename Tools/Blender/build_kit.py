@@ -13,7 +13,7 @@ import sys
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import kitlib as k  # noqa: E402
-from kitlib import GLOW, RUNE, box, cone, cylinder, lump, plank_ring, sphere, wedge  # noqa: E402
+from kitlib import GLOW, RUNE, WARD, box, cone, cylinder, lump, plank_ring, sphere, wedge  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -40,6 +40,7 @@ ROPE = "9d8659"
 SILVER = "c3c7cf"
 GOLD = "b8923a"
 WAX = "8e231c"
+THORNE_GREEN_WAX = "3f6a3a"  # Lady Thorne's seal is green wax with three thorns (T-4b fix)
 PAPER = "ddd1b1"
 LEATHER = "5a3a24"
 CLOTH_RED = "7a2e26"
@@ -272,116 +273,266 @@ def rock_wall_c():
 
 # ======================================================================================== Elder Age
 
-def carved_band(width, z, depth=0.06):
-    """A raised band of carvings: interlocking squares and wedges standing out from a wall face (at -Y)."""
+# T-6: the Elder kit (docs/world/elder-age-look.md): seamless dark green-black stone, rings and curves, cold
+# blue-white ward-light, violet where the Prisoner passed. No faces, no tool marks, no mortar or brick.
+ELDER_STONE = "1e2622"
+ELDER_SHEEN = "6e8a86"
+ELDER_ALLOY = "a9aca6"
+WARD_LIGHT = "bfd8ff"
+PRISONER_VIOLET = "7a4fb0"
+
+
+def _ward(*args, **kw):
+    """A cold ward-light part (the Ward material: blue-white emission in Unity)."""
+    return box(*args, WARD_LIGHT, material=WARD, gradient=0, **kw)
+
+
+def ring_upright(radius, thickness, depth, color, segments=24, z=0.0, material=None, gap=None):
+    """A ring standing up in the XZ plane (facing -Y), centered at height z: a circle of short boxes.
+    gap: skip the segments within this many degrees of the top (the closed ring's gap is then barred)."""
     parts = []
-    count = max(2, int(width / 0.5))
-    for i in range(count):
-        x = -width / 2 + (i + 0.5) * width / count
-        if i % 2 == 0:
-            parts.append(box(0.3, depth, 0.3, ELDER).rotate(45, "Y").move(x, -depth / 2, z))
-        else:
-            parts.append(box(0.08, depth, 0.36, ELDER).move(x, -depth / 2, z - 0.05))
-            parts.append(box(0.3, depth, 0.08, ELDER).move(x, -depth / 2, z + 0.15))
+    step = 360.0 / segments
+    length = 2 * math.pi * radius / segments * 1.08
+    for i in range(segments):
+        theta = i * step
+        if gap is not None and abs(((theta - 90.0) + 180.0) % 360.0 - 180.0) < gap:
+            continue
+        kw = {"material": material, "gradient": 0} if material else {}
+        piece = box(length, depth, thickness, color, base=False, **kw)
+        x, zz = radius * math.cos(math.radians(theta)), radius * math.sin(math.radians(theta))
+        parts.append(piece.rotate(-(theta + 90.0), "Y").move(x, 0, z + zz))
+    return parts
+
+
+def ring_flat(radius, width, height, color, segments=24, z=0.0, material=None):
+    """A ring lying on the floor (XY plane)."""
+    parts = []
+    step = 360.0 / segments
+    length = 2 * math.pi * radius / segments * 1.08
+    for i in range(segments):
+        theta = i * step
+        kw = {"material": material, "gradient": 0} if material else {}
+        piece = box(length, width, height, color, **kw)
+        parts.append(piece.rotate(theta + 90.0).move(radius * math.cos(math.radians(theta)), radius * math.sin(math.radians(theta)), z))
+    return parts
+
+
+def closed_ring(radius, y, z, thickness=0.06, material=None, color=None):
+    """The Vigil's sign: a ring with one gap at the top, sealed by a bar."""
+    color = color or WARD_LIGHT
+    material = material or WARD
+    parts = ring_upright(radius, thickness, 0.04, color, segments=20, z=z, material=material, gap=20)
+    parts = [p.move(0, y, 0) for p in parts]
+    parts.append(box(0.06, 0.04, radius * 0.7, color, material=material, gradient=0, base=False).move(0, y, z + radius))
     return parts
 
 
 @prop("Elder")
 def elder_pillar():
-    parts = [box(1.1, 1.1, 0.4, ELDER_DARK), cylinder(0.42, 4.6, ELDER, segments=8).move(0, 0, 0.4),
-             box(1.1, 1.1, 0.4, ELDER_DARK).move(0, 0, 5.0)]
-    for i in range(4):
-        parts.append(box(0.12, 0.92, 0.12, ELDER_DARK).rotate(i * 45).move(0, 0, 1.5 + i * 0.9))
+    """A smooth round pillar with no capital or base; a thin spiral channel of ward-light winds up it."""
+    parts = [cylinder(0.5, 5.4, ELDER_STONE, segments=16, gradient=0.15, noise=0.02)]
+    for i in range(18):
+        angle = i * 40.0
+        parts.append(_ward(0.06, 0.05, 0.36).rotate(-25, "X").move(0, -0.5, 0.35 + i * 0.27).rotate(angle))
     return parts
 
 
 @prop("Elder")
 def elder_pillar_broken():
+    """A smooth pillar snapped by the blast: the stump, the fallen length and a little rock from the mine side."""
     seeded("elder_pillar_broken")
-    parts = [box(1.1, 1.1, 0.4, ELDER_DARK), cylinder(0.42, 2.1, ELDER, segments=8).move(0, 0, 0.4)]
-    parts.append(cylinder(0.42, 1.8, ELDER, segments=8).rotate(80, "X").move(0.3, 1.4, 0.4))
-    parts += rubble(0.3, 4, 0.9)
+    parts = [cylinder(0.5, 2.0, ELDER_STONE, segments=16, gradient=0.15, noise=0.02),
+             cylinder(0.5, 2.6, ELDER_STONE, segments=16, gradient=0.15, noise=0.02).rotate(84, "X").move(0.2, 1.5, 0.45)]
+    for i in range(5):
+        parts.append(box(0.05, 0.04, 0.3, PRISONER_VIOLET, material=RUNE, gradient=0).rotate(-25, "X").move(0, -0.5, 0.35 + i * 0.32).rotate(i * 40.0))
+    parts += rubble(0.25, 3, 0.8)
     return parts
 
 
 @prop("Elder")
 def elder_arch():
-    """A heavy stepped arch, 4 m wide inside, 5 m tall."""
-    parts = [box(1.2, 1.2, 4.2, ELDER).move(-2.6, 0, 0), box(1.2, 1.2, 4.2, ELDER).move(2.6, 0, 0)]
-    for i, w in enumerate((6.4, 5.2, 4.0)):
-        parts.append(box(w, 1.25, 0.45, ELDER_DARK if i % 2 else ELDER).move(0, 0, 4.2 + i * 0.45))
-    parts.append(box(1.0, 1.3, 1.0, RUNE_VIOLET, material=RUNE, gradient=0).scale(0.4).rotate(45, "Y").move(0, -0.4, 5.2))
+    """A doorway made of one full stone ring, a little too tall and narrow, with a ward-light line inside it."""
+    parts = ring_upright(2.2, 0.55, 1.0, ELDER_STONE, segments=28, z=2.4)
+    parts += ring_upright(1.9, 0.05, 1.02, WARD_LIGHT, segments=28, z=2.4, material=WARD)
+    parts += [box(0.7, 1.0, 0.5, ELDER_STONE).move(-1.75, 0, 0), box(0.7, 1.0, 0.5, ELDER_STONE).move(1.75, 0, 0)]
+    parts += closed_ring(0.22, -0.52, 4.6)
     return parts
 
 
 @prop("Elder")
 def elder_wall_panel():
-    """A 4 m wall section with two bands of relief carvings on its face."""
-    parts = [box(4.0, 0.8, 4.5, ELDER_DARK).move(0, 0.4, 0)]
-    parts += carved_band(3.6, 1.4) + carved_band(3.6, 3.0)
-    parts.append(box(3.8, 0.1, 0.12, ELDER).move(0, -0.05, 2.2))
+    """A plain 4 m panel of seamless dark stone; hairline seams only."""
+    parts = [box(4.0, 0.8, 4.5, ELDER_STONE, gradient=0.2, noise=0.02).move(0, 0.4, 0)]
+    for x in (-1.0, 1.0):
+        parts.append(box(0.015, 0.02, 4.4, ELDER_SHEEN).move(x, -0.005, 0.05))
+    return parts
+
+
+@prop("Elder")
+def elder_wall_cartouche():
+    """A panel with an oval ground flat and rough-edged: a name and likeness scraped away in a hurry."""
+    seeded("elder_wall_cartouche")
+    parts = elder_wall_panel()
+    parts.append(cylinder(0.75, 0.06, ELDER_SHEEN, segments=14).scale(1, 1, 1).rotate(90, "X").scale(1, 1, 1.5).move(0, -0.02, 2.2))
+    for i in range(7):
+        angle = i * 360.0 / 7 + k.jitter(12)
+        parts.append(lump(0.09, ELDER_SHEEN, roughness=0.5).move(0.8 * math.cos(math.radians(angle)), -0.06, 2.2 + 1.15 * math.sin(math.radians(angle))))
+    return parts
+
+
+@prop("Elder")
+def elder_wall_script():
+    """A panel with a band of the Elder script: interlocking circles and arcs, never letters."""
+    parts = elder_wall_panel()
+    for i in range(7):
+        x = -1.65 + i * 0.55
+        r = 0.18 if i % 2 == 0 else 0.12
+        for p in ring_upright(r, 0.035, 0.04, WARD_LIGHT, segments=10, z=2.6 + (0.08 if i % 3 == 0 else 0.0), material=WARD,
+                              gap=60 if i % 3 == 1 else None):
+            parts.append(p.move(x, -0.02, 0))
+    parts.append(_ward(3.6, 0.03, 0.025).move(0, -0.02, 2.25))
+    parts.append(_ward(3.6, 0.03, 0.025).move(0, -0.02, 2.95))
     return parts
 
 
 @prop("Elder")
 def elder_wall_block():
-    """Plain Elder masonry for the Breach's walls: a 2 m block, slightly worn."""
-    seeded("elder_wall_block")
-    parts = [box(2.0, 2.0, 4.2, ELDER_DARK)]
-    for z in (1.05, 2.1, 3.15):
-        parts.append(box(2.04, 2.04, 0.08, ELDER).move(0, 0, z))
+    """Seamless Elder stone for the Breach's walls: a 2 m block with a faint sheen and no mortar."""
+    return [box(2.0, 2.0, 4.2, ELDER_STONE, gradient=0.2, noise=0.02), box(2.01, 2.01, 0.02, ELDER_SHEEN).move(0, 0, 2.6)]
+
+
+@prop("Elder")
+def elder_floor_rings():
+    """A 4 m floor tile carved with concentric rings."""
+    parts = [box(4.0, 4.0, 0.12, ELDER_STONE, gradient=0.1, noise=0.02)]
+    for r in (0.6, 1.1, 1.6):
+        parts += ring_flat(r, 0.05, 0.02, ELDER_SHEEN, segments=20, z=0.12)
+    parts += ring_flat(0.25, 0.04, 0.02, WARD_LIGHT, segments=12, z=0.12, material=WARD)
     return parts
 
 
-def ward_stone(shattered=False, hero=False):
-    parts = [cylinder(0.75, 0.25, ELDER_DARK, segments=8)]
-    if shattered:
-        parts.append(box(0.7, 0.5, 0.8, ELDER).rotate(20).move(0, 0, 0.25))
-        parts += [lump(0.25, ELDER, roughness=0.4).move(0.8, 0.3, 0), lump(0.3, ELDER_DARK, roughness=0.4).move(-0.6, 0.7, 0),
-                  box(0.5, 0.4, 0.9, ELDER).rotate(70, "Y").move(0.4, -0.8, 0.2)]
-        parts.append(box(0.1, 0.52, 0.5, RUNE_VIOLET, material=RUNE, gradient=0).move(0.32, 0, 0.45).scale(1, 1, 0.6))
-        return parts
-    parts.append(box(0.75, 0.55, 1.9, ELDER).move(0, 0, 0.25))
-    parts.append(wedge(0.75, 0.55, 0.35, ELDER_DARK).move(0, 0, 2.15))
-    # The rune channel: a glowing groove up the front face (the hero stone's is wider, with a ring).
-    width = 0.14 if hero else 0.08
-    parts.append(box(width, 0.04, 1.5, RUNE_VIOLET, material=RUNE, gradient=0).move(0, -0.29, 0.45))
-    for z in (0.7, 1.2, 1.7):
-        parts.append(box(0.4 if hero else 0.28, 0.04, width, RUNE_VIOLET, material=RUNE, gradient=0).move(0, -0.29, z))
-    if hero:
-        parts.append(cylinder(1.3, 0.12, ELDER, segments=12))
-        for i in range(8):
-            parts.append(box(0.3, 0.06, 0.04, RUNE_VIOLET, material=RUNE, gradient=0).move(1.05, 0, 0.13).rotate(i * 45))
+@prop("Elder")
+def elder_floor_rings_cracked():
+    """The ring tile split by the blast: one half tilted up, violet frost in the crack."""
+    parts = [box(4.0, 2.0, 0.12, ELDER_STONE, gradient=0.1, noise=0.02).move(0, -1.0, 0)]
+    half = [box(4.0, 2.0, 0.12, ELDER_STONE, gradient=0.1, noise=0.02).move(0, 1.0, 0)]
+    for r in (0.6, 1.1, 1.6):
+        parts += [p for p in ring_flat(r, 0.05, 0.02, ELDER_SHEEN, segments=20, z=0.12)]
+    parts += [p.rotate(9, "X").move(0, 0, 0.18) for p in half]
+    parts.append(box(3.8, 0.12, 0.05, PRISONER_VIOLET, material=RUNE, gradient=0).move(0, 0, 0.1))
     return parts
+
+
+def ward_stone(state, scale=1.0):
+    """Egg-shaped, waist-to-shoulder high, carved with rings and lit from inside.
+    state: intact (steady ward-light), cracked (a split and a dimmer light), broken (dark, split open, violet frost)."""
+    parts = [cylinder(0.55, 0.12, ELDER_STONE, segments=14)]
+    if state == "broken":
+        left = sphere(0.55, ELDER_STONE, subdivisions=2, squash=1.6).move(0, 0, 0.85).scale(0.55, 1, 1)
+        right = sphere(0.55, ELDER_STONE, subdivisions=2, squash=1.6).move(0, 0, 0.85).scale(0.55, 1, 1)
+        parts += [left.rotate(-14, "Y").move(-0.32, 0, 0), right.rotate(18, "Y").move(0.34, 0, -0.05)]
+        for i in range(6):
+            parts.append(lump(0.12, PRISONER_VIOLET, roughness=0.5, material=RUNE, gradient=0).move(0.9 * math.cos(i), 0.9 * math.sin(i), 0))
+        parts.append(box(0.08, 0.5, 1.2, PRISONER_VIOLET, material=RUNE, gradient=0).move(0, 0, 0.3))
+    else:
+        parts.append(sphere(0.55, ELDER_STONE, subdivisions=2, squash=1.6).move(0, 0, 0.95))
+        for z in (0.55, 0.95, 1.35):
+            r = 0.56 - abs(z - 0.95) * 0.35
+            parts += ring_flat(r, 0.03, 0.04, WARD_LIGHT, segments=18, z=z, material=WARD)
+        if state == "cracked":
+            parts.append(box(0.04, 1.2, 1.3, PRISONER_VIOLET, material=RUNE, gradient=0).rotate(12, "Y").move(0.05, 0, 0.35))
+        parts += closed_ring(0.16, -0.56, 1.0)
+    return [p.scale(scale) for p in parts] if scale != 1.0 else parts
 
 
 @prop("Elder")
 def ward_stone_whole():
-    return ward_stone()
+    """Ward stone, intact: a steady blue-white glow from its carved rings."""
+    return ward_stone("intact")
+
+
+@prop("Elder")
+def ward_stone_cracked():
+    """Ward stone, cracked: split down one side; its light flickers (the builder adds the flicker)."""
+    return ward_stone("cracked")
 
 
 @prop("Elder")
 def ward_stone_shattered():
+    """Ward stone, broken: dark, split open, violet frost around it."""
     seeded("ward_stone_shattered")
-    return ward_stone(shattered=True)
+    return ward_stone("broken")
 
 
 @prop("Elder")
 def ward_stone_hero():
-    """The ward stone of M6: taller rune channel, a ring of runes in the floor around it."""
-    return [p.scale(1.25) for p in ward_stone(hero=True)]
+    """The M6 ward stone, mended: larger, intact, on a ring dais."""
+    return ward_stone("intact", 1.5) + ring_flat(1.6, 0.2, 0.12, ELDER_STONE, segments=24) + ring_flat(1.6, 0.05, 0.13, WARD_LIGHT, segments=24, material=WARD)
+
+
+@prop("Elder")
+def ward_stone_hero_broken():
+    """The M6 ward stone where the final fight happens: broken, with violet frost across its dais."""
+    seeded("ward_stone_hero_broken")
+    return ward_stone("broken", 1.5) + ring_flat(1.6, 0.2, 0.12, ELDER_STONE, segments=24) + ring_flat(1.2, 0.3, 0.02, PRISONER_VIOLET, segments=16, material=RUNE)
+
+
+def round_door(open_crack=False):
+    parts = ring_upright(2.25, 0.5, 1.0, ELDER_STONE, segments=28, z=2.3)
+    face = cylinder(2.0, 0.4, ELDER_STONE, segments=28, gradient=0.15, noise=0.02, base=False).rotate(90, "X").move(0, 0, 2.3)
+    if open_crack:
+        parts.append(face.rotate(-28).move(0.9, 0.9, 0))
+        parts.append(box(0.3, 0.6, 4.2, PRISONER_VIOLET, material=RUNE, gradient=0).move(-1.55, 0.1, 0.2))
+        parts += [p.rotate(-28).move(0.9, 0.9, 0) for p in closed_ring(1.1, -0.22, 2.3, thickness=0.12, material=RUNE, color=PRISONER_VIOLET)]
+    else:
+        parts.append(face)
+        parts += closed_ring(1.1, -0.22, 2.3, thickness=0.12)
+    return parts
 
 
 @prop("Elder")
 def elder_sealed_door():
-    """A sealed stone door in its frame: two leaves, a carved disc lock across the seam."""
-    parts = [box(4.4, 1.0, 0.5, ELDER_DARK).move(0, 0, 4.0), box(0.7, 1.0, 4.0, ELDER_DARK).move(-1.85, 0, 0),
-             box(0.7, 1.0, 4.0, ELDER_DARK).move(1.85, 0, 0)]
-    parts.append(box(1.48, 0.35, 4.0, ELDER).move(-0.76, 0, 0))
-    parts.append(box(1.48, 0.35, 4.0, ELDER).move(0.76, 0, 0))
-    parts.append(cylinder(0.7, 0.2, ELDER_DARK, segments=12).rotate(90, "X").move(0, -0.2, 2.0))
-    parts.append(cylinder(0.35, 0.22, RUNE_VIOLET, segments=12, material=RUNE, gradient=0).rotate(90, "X").move(0, -0.22, 2.0))
-    parts += carved_band(2.6, 3.4, depth=0.05)
+    """A round one-piece stone door carved with the closed ring, sealed."""
+    return round_door()
+
+
+@prop("Elder")
+def elder_door_open():
+    """The round door cracked open and pushed aside, violet frost where something went through."""
+    return round_door(open_crack=True)
+
+
+@prop("Elder")
+def warden_alcove():
+    """A tall narrow niche holding a smooth eyeless mask on a stand. Never shows what is behind a mask."""
+    parts = [box(1.6, 0.9, 4.2, ELDER_STONE).move(0, 0.45, 0), box(0.25, 0.9, 4.2, ELDER_STONE).move(-0.85, 0, 0),
+             box(0.25, 0.9, 4.2, ELDER_STONE).move(0.85, 0, 0)]
+    parts += ring_upright(0.8, 0.2, 0.9, ELDER_STONE, segments=14, z=4.2)
+    parts.append(cylinder(0.05, 1.7, ELDER_ALLOY, segments=6).move(0, -0.15, 0))
+    parts.append(sphere(0.24, ELDER_ALLOY, subdivisions=2, squash=1.3).scale(1, 0.45, 1).move(0, -0.2, 1.95))
+    parts += closed_ring(0.18, -0.5, 3.3)
+    return parts
+
+
+@prop("Elder")
+def dark_well():
+    """A round shaft of still black water with a smooth stone lip; it reflects the ward-light."""
+    parts = ring_flat(1.4, 0.35, 0.45, ELDER_STONE, segments=24)
+    parts.append(cylinder(1.25, 0.3, "05080a", segments=24, gradient=0, noise=0))
+    parts += ring_flat(1.4, 0.04, 0.46, WARD_LIGHT, segments=24, material=WARD)
+    return parts
+
+
+@prop("Elder")
+def breach_edge():
+    """Where the blast broke through: jagged mine rock meeting perfectly smooth Elder stone, rubble spilling in."""
+    seeded("breach_edge")
+    parts = [box(2.0, 1.2, 4.2, ELDER_STONE, gradient=0.2, noise=0.02).move(1.0, 0, 0)]
+    for i in range(7):
+        z = 0.3 + i * 0.6
+        parts.append(lump(0.55 + k.jitter(0.15), ROCK_DARK, roughness=0.45).move(-0.3 + k.jitter(0.25), k.jitter(0.3), z))
+    parts += rubble(0.3, 6, 1.4)
+    parts.append(box(0.05, 1.22, 4.0, ELDER_SHEEN).move(0.02, 0, 0.1))
     return parts
 
 
@@ -389,8 +540,8 @@ def elder_sealed_door():
 
 @prop("Story")
 def sealed_order():
-    """Lady Thorne's order: a rolled letter tied with a ribbon and a red wax seal."""
-    return [cylinder(0.04, 0.32, PAPER, segments=8).rotate(90, "Y").move(0, 0, 0.04), box(0.03, 0.09, 0.09, WAX).move(0, -0.04, 0.04),
+    """Lady Thorne's order: a rolled letter tied with a ribbon and her green wax seal (three thorns)."""
+    return [cylinder(0.04, 0.32, PAPER, segments=8).rotate(90, "Y").move(0, 0, 0.04), box(0.03, 0.09, 0.09, THORNE_GREEN_WAX).move(0, -0.04, 0.04),
             box(0.02, 0.085, 0.02, CLOTH_RED).move(0.06, 0, 0.04)]
 
 

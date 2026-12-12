@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-vane-left",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vane and Harrow left quietly",
+  "description": "M7: the bank let Vane and Harrow leave the vale quietly.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_VaneHarrow."
+}

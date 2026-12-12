@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proof strength",
+  "description": "M7: one point each for Vettel in custody, Tobs as witness, Penn's ledger, Tarrow's confession and a saved miner. 0-1 thin, 2-3 solid, 4-5 strong.",
+  "type": "int",
+  "default": 0,
+  "setBy": "M7_Proof (inc_flag)."
+}

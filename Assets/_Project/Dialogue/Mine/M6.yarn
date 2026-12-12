@@ -1,0 +1,427 @@
+// T-6: M6, The Breach (docs/story/quest-outline.md). Scene Mine_Breach, built from the Elder kit only.
+// Story triggers: M6_Arrive (the breach edge), M6_Fragment (the cracked ward stone in the halls, with Vance),
+// M6_Vigil (the ward passage; the wardens wait to talk, a parley encounter), M6_VigilAfter (after fighting them),
+// M6_Horror (the last arch), M6_WardChoice (after the horror). Clickable: five Vigil inscriptions (R15).
+// The wardens never speak words the player reads directly: their meaning comes "rendered roughly" through checks,
+// Father Tobin's rite or Vance. Townsfolk never say "Vigil"; the party may, down here.
+
+title: M6_Arrive
+---
+<<declare $vigil_hard = 0>>
+<<declare $vigil_read = false>>
+<<declare $inscription = "">>
+<<set_flag flag.m6-entered true>>
+The mine's rough rock stops in a jagged line. Past it, the stone is smooth as still water, dark green-black, and cold.
+No tool made this. There are no seams you can find, and no corners.
+It's very quiet. Your torches look small.
+Closer. You're closer than you've ever been. #mark
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Elder work. Untouched. Do you understand what this is worth? Don't answer. Nobody does.
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: That's the wall we blew. That's the "soft" wall. Saints. We blew a hole in that.
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Nobody touches anything they can't name. That's an order, if I get to give orders.
+<<endif>>
+<<hint "The rings on the walls can be read with Occultism, Religion or Society, or with help.">>
+===
+
+title: M6_Render
+---
+// Shared: renders the inscription in $inscription. Vance or Father Tobin's rite renders it without a check.
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Let me. It's not letters, it's... closures. Roughly, it says:
+    <<jump M6_Rendered>>
+<<elseif flag("flag.m6-corvin-rite")>>
+    Father Tobin's rite is still with you. The rings settle, almost into sense.
+    <<jump M6_Rendered>>
+<<endif>>
+Rings inside rings, opened and sealed. Not an alphabet you know.
+-> Work out the shape of it. #check:occultism:18 #line:m6_render_occultism
+    <<jump M6_RenderCheck>>
+-> Read it as a prayer. #check:religion:18 #line:m6_render_religion
+    <<jump M6_RenderCheck>>
+-> Read it as a law. #check:society:18 #line:m6_render_society
+    <<jump M6_RenderCheck>>
+-> Leave it. #line:m6_render_leave
+===
+
+title: M6_RenderCheck
+---
+<<if check_passed()>>
+    <<jump M6_Rendered>>
+<<endif>>
+The rings slide away from your eye. Whatever it says, it doesn't say it to you.
+===
+
+title: M6_Rendered
+---
+"{$inscription}" (rendered roughly) #line:m6_rendered
+===
+
+title: M6_Inscription_Door
+---
+Carved over the round door, the deepest ring of all.
+<<set $inscription to "Here the name ends.">>
+<<jump M6_Render>>
+===
+
+title: M6_Inscription_Stone
+---
+A band of rings around the ward stone, repeating.
+<<set $inscription to "Keep the ring closed. Keep it closed. Keep it closed.">>
+<<jump M6_Render>>
+===
+
+title: M6_Inscription_Panel
+---
+Beside an oval ground flat and rough, as if something was scraped away in a hurry, a line of rings survives.
+<<if in_party("companion.aurelian-vance")>>
+    Vance: The scraping isn't vandalism. Same hands, same care. Someone unmade a name on purpose.
+<<endif>>
+<<set $inscription to "Let no hand write him. Let no mouth carry him. Let no one remember, and he will not be able to return.">>
+<<jump M6_Render>>
+===
+
+title: M6_Inscription_Alcove
+---
+A tall niche holds a smooth mask on a stand. No eyeholes. The rings are cut beneath it.
+<<set $inscription to "We are the lock. When the lock fails, we remain.">>
+<<jump M6_Render>>
+===
+
+title: M6_Inscription_Edge
+---
+Scratched into the smooth stone by the breach edge, not carved. Newer than the rest.
+<<set $inscription to "Is anyone still watching?">>
+<<jump M6_Render>>
+===
+
+title: M6_Fragment
+---
+// The cracked ward stone in the halls. Vance urges taking a fragment (in the party, or here alone if refused).
+<<if flag("flag.ward-fragment-taken") or flag("flag.m6-fragment-refused")>>
+    <<if not in_party("companion.aurelian-vance") and flag("flag.vance-refused")>>
+        Vance: Go on. I'll catch up. I always do.
+    <<else>>
+        The cracked ward stone stutters on, dimmer than before.
+    <<endif>>
+    <<stop>>
+<<endif>>
+<<if not in_party("companion.aurelian-vance") and not flag("flag.vance-refused")>>
+    A cracked ward stone, its light stuttering. A sliver of it has come loose.
+    <<stop>>
+<<endif>>
+<<if not in_party("companion.aurelian-vance")>>
+    Vance is here before you, alone, lamp in hand, notebook open. He doesn't look surprised.
+    Vance: You came anyway. So did I. Look at this.
+<<endif>>
+Vance: A ward stone, cracked. And a fragment, loose. Elder work, in a hand. Do you know how many scholars have held one?
+Vance: None. None who wrote it down, at least. I'd like to be the first. With your help, or your permission.
+<<give_item item.vance-notes>>
+Vance: Here. My notes so far. Read them; then decide.
+<<read readable.vance-notes>>
+-> Take it. Carefully. #line:m6_fragment_take
+    <<jump M6_FragmentTaken>>
+-> \[The Mark\] It wants you to take it. Take it. <<if not mark_forbidden()>> #line:m6_fragment_mark
+    <<mark favor>>
+    Yes. Hold it. Feel how thin they made the walls. #mark
+    <<jump M6_FragmentTaken>>
+-> \[The Mark\] \[Anathema\] Take it, as the cold asks, against your saint. <<if mark_forbidden()>> #line:m6_fragment_mark_anathema
+    <<mark favor>>
+    <<anathema>>
+    Yes. Hold it. Feel how thin they made the walls. #mark
+    <<jump M6_FragmentTaken>>
+-> Leave it in the stone. It's holding something shut. #line:m6_fragment_leave
+    <<set_flag flag.m6-fragment-refused true>>
+    <<news companion.aurelian-vance -5>>
+    Vance: Holding something shut. Yes. That's rather the point of studying it. Very well. Your call.
+    <<if in_party("companion.wren-ashby")>>
+        Wren: Good. Leave the old things be.
+    <<endif>>
+===
+
+title: M6_FragmentTaken
+---
+<<set_flag flag.ward-fragment-taken true>>
+<<set_flag flag.c3-started true>>
+<<give_item item.ward-fragment>>
+<<news companion.aurelian-vance 5>>
+The sliver comes away like ice from a window. The ward stone's light dims, and doesn't come back.
+Vance: Thank you. Truly. We'll talk about the rings later, you and I. I have so many questions.
+<<if in_party("companion.wren-ashby")>>
+    Wren: That light just got dimmer. I'm writing that down, in case anyone asks who did it.
+    <<standing companion.wren-ashby -5>>
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: First rule of digging: don't take the bit that holds the roof up. Just saying.
+<<endif>>
+===
+
+title: M6_Vigil
+---
+<<set_flag flag.m6-vigil-met true>>
+<<camera_to wardens 1.2 0>>
+Light gathers in the passage: tall figures, robed, masked, ring-topped staffs raised. They fade at the edges.
+They turn their smooth masks toward you. Toward your hand.
+The cold under your skin goes very still, the way a fox goes still.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Ghosts. Easy. Nobody move.
+<<endif>>
+<<set $vigil_hard to 0>>
+<<set $vigil_read to false>>
+<<if mark_stage() >= 1>>
+    <<set $vigil_hard to $vigil_hard + 1>>
+    They lean toward you, the way a dog leans into a scent.
+<<endif>>
+<<if flag("flag.ward-fragment-taken")>>
+    <<set $vigil_hard to $vigil_hard + 1>>
+    One staff points, unmistakably, at the pack with the fragment in it.
+<<endif>>
+<<if flag("flag.m6-corvin-rite")>>
+    Father Tobin's rite comes back to you, and with it a sense of their stance: not hunger. Judgment.
+    <<if pc_saint() == "saint.corvin">>
+        You remember Tobin's words to you: these are spirits to guide on, not undead to destroy.
+    <<endif>>
+<<endif>>
+<<if flag("flag.closed-ring-sign")>>
+    You know the sign from Elsa Reed's notes: a ring, its gap closed by a bar.
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Their staffs. The rings. It's the same grammar as the walls. I can give you their meaning, roughly.
+<<endif>>
+<<autosave>>
+<<jump M6_VigilChoice>>
+===
+
+title: M6_VigilChoice
+---
+-> Read their stance. <<if not $vigil_read>> #check:religion:18 #line:m6_vigil_religion
+    <<jump M6_VigilStance>>
+-> Read the ward-light in them. <<if not $vigil_read>> #check:occultism:18 #line:m6_vigil_occultism
+    <<jump M6_VigilStance>>
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_sign_easy
+    <<jump M6_VigilTalk>>
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_sign
+    <<jump M6_VigilTalk>>
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_sign_hard
+    <<jump M6_VigilTalk>>
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_rite_easy
+    <<jump M6_VigilTalk>>
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_rite
+    <<jump M6_VigilTalk>>
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_rite_hard
+    <<jump M6_VigilTalk>>
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_vance_easy
+    <<jump M6_VigilTalk>>
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_vance
+    <<jump M6_VigilTalk>>
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_vance_hard
+    <<jump M6_VigilTalk>>
+-> Raise your hands and speak. They won't understand you. <<if not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and not in_party("companion.aurelian-vance")>> #line:m6_vigil_no_words
+    You speak. The masks don't move. Whatever you said, it was only noise to them.
+    <<jump M6_VigilChoice>>
+-> Draw steel. #line:m6_vigil_fight
+    <<jump M6_VigilFight>>
+===
+
+title: M6_VigilStance
+---
+<<set $vigil_read to true>>
+<<if check_passed()>>
+    <<set $vigil_hard to $vigil_hard - 1>>
+    You read it: guardians, not hungry dead. They take you for the thing's servant. They are waiting to be proved wrong.
+<<else>>
+    You can't read them. They wait. The waiting has an edge to it.
+<<endif>>
+<<jump M6_VigilChoice>>
+===
+
+title: M6_VigilTalk
+---
+<<if not check_passed()>>
+    The masks tilt, all together. Whatever they heard, it was the wrong answer.
+    <<jump M6_VigilFight>>
+<<endif>>
+<<set_flag flag.m6-vigil-reasoned true>>
+<<set_flag flag.m6-vigil-passed true>>
+The staffs lower, one by one. The tallest warden bends, and the cold in the air shapes itself into meaning.
+"You carry his cold, and you came anyway. Then carry our ring as well, and close what he opens." (rendered roughly) #line:m6_vigil_speech
+It sets a ring of pale alloy in your hand. The metal is cold, and doesn't warm.
+<<give_item item.warden-ring>>
+<<standing standing.good-evil 5>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: They spoke. To us. I'll be writing this down for the rest of my life.
+    <<standing companion.aurelian-vance 5>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Nobody died. Down here, I'll take that as a win.
+    <<standing companion.wren-ashby 5>>
+<<endif>>
+The wardens fade into the walls. The passage is open.
+===
+
+title: M6_VigilFight
+---
+<<if in_party("companion.wren-ashby")>>
+    Wren: Here they come.
+<<endif>>
+<<fight encounter.breach-vigil-final>>
+===
+
+title: M6_VigilAfter
+---
+// Story trigger in the passage once the wardens are beaten (flag.m6-vigil-fought).
+<<set_flag flag.m6-vigil-passed true>>
+The last warden comes apart like breath on cold glass. The masks lie where they fell, smooth and empty.
+Nothing in this place will speak to you now.
+<<if pc_saint() == "saint.corvin">>
+    Father Tobin's words come back to you, too late: spirits to guide on, not undead to destroy.
+<<endif>>
+===
+
+title: M6_Horror
+---
+<<set_flag flag.m6-horror-seen true>>
+<<camera_to horror 1.2 0>>
+Beyond the last ring arch, a ward stone lies broken on its dais, violet frost crawling out across the floor.
+Something has wrapped itself around the stone and is drinking from it: frost, shadow, a crawler's shell, stolen light.
+Flickering shapes rise from the cracks, lantern-shaped, and turn toward you.
+That isn't me. Only something I left behind. Clean it up, would you? #mark
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: I take it all back. The rats were fine. Let's go back to the rats.
+<<endif>>
+<<fight encounter.breach-touched-horror>>
+===
+
+title: M6_WardChoice
+---
+// Story trigger at the broken ward stone once the horror is beaten (flag.m6-horror-beaten).
+<<camera_to horror 1.2 0>>
+The broken ward stone lies split on its dais. In the crack, a last thread of blue-white light, and under it, violet.
+You could close it. Or you could open your hand, and take what's left.
+<<if in_party("companion.aurelian-vance")>>
+    <<if flag("flag.ward-fragment-taken")>>
+        Vance: Think what we'd learn if it stayed open. We've already begun, haven't we?
+    <<else>>
+        Vance: Whatever you do, do it on purpose. That's all I ask.
+    <<endif>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Close it. Whatever it is, close it.
+<<endif>>
+<<autosave>>
+-> Mend the ward. Set the halves together and close the ring. #line:m6_ward_mend
+    <<jump M6_Mend>>
+-> \[The Mark\] Break it the rest of the way, and take the power. <<if not mark_forbidden()>> #line:m6_ward_break
+    <<jump M6_Break>>
+-> \[The Mark\] \[Anathema\] Break it and take the power, against your saint. <<if mark_forbidden()>> #line:m6_ward_break_anathema
+    <<anathema_gift>>
+    <<jump M6_Break>>
+===
+
+title: M6_Mend
+---
+<<set_flag flag.m6-ward-mended true>>
+<<set_flag flag.m6-ward-chosen true>>
+<<mark rite>>
+<<grant_feat feat.vigils-blessing>>
+<<standing standing.good-evil 10>>
+You press the halves together. The rings line up, one by one, and the light runs back into them, steady and cold.
+The violet frost shrinks back across the floor and is gone.
+For a moment the cold in your hand is very small, and very far away.
+<<if in_party("companion.wren-ashby")>>
+    Wren: Good. That's good. Let's never come back here.
+    <<standing companion.wren-ashby 10>>
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    <<if flag("flag.ward-fragment-taken")>>
+        Vance: Closed. Well. I still have my sliver. It will have to do.
+        <<standing companion.aurelian-vance -5>>
+    <<else>>
+        Vance: Elegant. Mended, not smashed. I'll grant you that.
+    <<endif>>
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: That's one hole I helped make, closed. Only about nine more things to fix.
+    <<standing companion.tobias-underhill 5>>
+<<endif>>
+<<jump M6_Done>>
+===
+
+title: M6_Break
+---
+<<set_flag flag.m6-ward-broken true>>
+<<set_flag flag.m6-ward-chosen true>>
+<<mark gift>>
+<<grant_feat feat.unwritten-sight>>
+<<standing standing.good-evil -10>>
+You put your marked hand on the stone and open it. The last of the blue-white light goes out like a held breath let go.
+The violet comes up your arm, cool and kind.
+Thank you. I had almost forgotten how that is done. #mark
+The dark doesn't seem as dark any more. It never will again.
+<<if pc_saint() == "saint.morwen" and pc_class() == "class.cleric">>
+    Somewhere, you're sure of it, St. Morwen approves of a door opened by choice.
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    <<if flag("flag.ward-fragment-taken")>>
+        Vance: Yes. Yes. We're in this together now, aren't we?
+        <<standing companion.aurelian-vance 10>>
+    <<else>>
+        Vance: You broke it. A thing older than every kingdom we know, and you broke it. I hope it paid well.
+        <<standing companion.aurelian-vance -10>>
+    <<endif>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: What did you just do? No. Don't tell me. I saw.
+    <<standing companion.wren-ashby -10>>
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Right. Power. Lovely. Can we leave now?
+<<endif>>
+<<jump M6_Done>>
+===
+
+title: M6_Done
+---
+<<set_flag flag.m6-done true>>
+<<quest_stage quest.unwritten-door proof>>
+Above you, a long way up, Silverdell is waiting for what you carry: orders, a letter, a ledger.
+Everyone will want them.
+<<hint "Return to Silverdell. Everyone will want the evidence.">>
+===
+
+title: Tobin_CorvinRite
+---
+// Father Tobin, after M5: St. Corvin's rite for the old watchers before the party goes down to the Breach.
+Father Tobin: You're going down to it. The old place. I can see it on you.
+Father Tobin: St. Corvin kept the dead and the doors between. His rite won't shield you, but it might help you be understood.
+-> Please. Give me the rite. #line:tobin_corvin_rite_yes
+    <<set_flag flag.m6-corvin-rite true>>
+    Father Tobin: Kneel, then. It's short. Corvin never liked speeches.
+    He marks a ring on your brow in lamp-oil, and closes it with his thumb.
+    <<if pc_saint() == "saint.corvin">>
+        Father Tobin: You know this better than I do. Remember: the watchers down there are spirits to guide on, not undead to destroy.
+    <<endif>>
+    Father Tobin: There. Whatever's down there, may it hear you before it judges you.
+-> Not now. #line:tobin_corvin_rite_no
+    Father Tobin: Then come back before you go down. Please.
+===
+
+title: Tobin_Atonement
+---
+// Father Tobin's atonement for a cleric whose saint has turned away (flag.anathema-broken; PM default rules).
+Father Tobin: You've the look of someone whose prayers come back unanswered. I know that look. I've worn it.
+Father Tobin: There's a rite for it: atonement. A day of fasting and prayer, and the materials cost what they cost: {atonement_cost() / 100} crowns.
+-> I'm ready to atone. <<if copper() >= atonement_cost()>> #line:tobin_atone_yes
+    <<atone>>
+    <<standing individual.father-tobin 5>>
+    The day passes slowly: kneeling, fasting, the same words over and over until they mean something again.
+    At dusk, warmth comes back into your prayers, thin at first, then whole.
+    Father Tobin: There. Welcome home. Try not to make a habit of leaving.
+-> I can't pay that yet. <<if copper() < atonement_cost()>> #line:tobin_atone_cant
+    Father Tobin: Then come back when you can. The door stays open.
+-> Not now. #line:tobin_atone_no
+    Father Tobin: When you're ready.
+===

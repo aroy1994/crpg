@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-proof-thin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The proof was thin",
+  "description": "M7: proof strength 0-1. Blackwood calls it forgery; rewards and standing gains halved; Vane walks.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Proof."
+}

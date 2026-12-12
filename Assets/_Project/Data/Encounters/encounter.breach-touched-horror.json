@@ -1,0 +1,26 @@
+{
+  "id": "encounter.breach-touched-horror",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Touched horror",
+  "description": "A Touched horror feeding on the broken ward stone, with two ward-wraiths drifting from the cracks. Severe for four level 3 characters (80 + 20 + 20 XP).",
+  "creatures": [
+    {
+      "creatureId": "creature.touched-horror",
+      "count": 1,
+      "placement": "any"
+    },
+    {
+      "creatureId": "creature.ward-wraith",
+      "count": 2,
+      "placement": "any"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "severe",
+  "kind": "story",
+  "victoryFlag": "flag.m6-horror-beaten"
+}

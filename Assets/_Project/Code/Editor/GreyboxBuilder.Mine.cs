@@ -275,20 +275,26 @@ namespace Crpg.Editor
             MineLighting();
             var env = Root("Environment");
             var rough = Mat("Breach Rubble Floor", new Color(0.22f, 0.21f, 0.2f));
-            var elder = Mat("Elder Stone", new Color(0.42f, 0.45f, 0.5f), 0.35f);
-            var elderWall = Mat("Elder Wall", new Color(0.3f, 0.32f, 0.37f), 0.3f);
+
+            // T-6: the Elder look (docs/world/elder-age-look.md): seamless dark green-black stone (#1E2622) with a pearly
+            // sheen, cold blue-white ward-light (#BFD8FF), violet (#7A4FB0) where the Prisoner passed. Elder kit only.
+            var elder = Mat("Elder Stone", new Color(0.118f, 0.149f, 0.133f), 0.75f);
+            var elderWall = Mat("Elder Wall", new Color(0.1f, 0.13f, 0.115f), 0.7f);
             var ward = Mat("Broken Ward", new Color(0.3f, 0.2f, 0.45f), 0.4f, new Color(0.35f, 0.15f, 0.6f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
+            var wardLight = new Color(0.75f, 0.85f, 1f);
             var labels = Root("Labels");
             var spawns = Root("Spawn Points");
             var lights = Root("Lights");
             var props = Root("Props");
+            var triggers = Root("Story Triggers");
+            var reads = Root("Inscriptions");
 
             var rooms = new List<Rect>
             {
                 new Rect(0f, -6f, 12f, 12f),    // the crack in
                 new Rect(12f, -14f, 28f, 28f),  // stone halls
-                new Rect(40f, -3f, 16f, 6f),    // the broken wards
+                new Rect(40f, -3f, 16f, 6f),    // the ward passage
                 new Rect(56f, -14f, 24f, 28f),  // final chamber
             };
             Floor(env, "Floor Crack", rooms[0], rough);
@@ -311,50 +317,88 @@ namespace Crpg.Editor
             Terrain(terrain, "Shattered Wards", new Vector3(48f, 0f, 0f), new Vector2(10f, 5f), false, spill, "rubble", "stone");
             Lamp(lights, "Crack Glow", new Vector3(6f, 0f, 4f), new Color(0.75f, 0.6f, 1f), 7f);
 
+            // The breach edge: rough mine rock meeting smooth Elder stone (the most important shot in the slice).
+            Kit(props, "breach_edge", "Breach Edge North", new Vector3(11.4f, 0f, 4.6f), 90f);
+            Kit(props, "breach_edge", "Breach Edge South", new Vector3(11.4f, 0f, -4.6f), 90f);
+            ReadSpot(reads, "Scratched Rings", new Vector3(10.6f, 1.4f, 2.4f), "M6_Inscription_Edge");
+            Trigger(triggers, "M6_Arrive", new Vector3(9f, 1f, 0f), new Vector3(6f, 4f, 10f), "flag.m6-entered");
+
+            // The halls: smooth pillars with spiral ward channels, ring floors, scraped cartouches, script bands, alcoves.
             for (var x = 18f; x <= 34f; x += 8f)
             {
                 foreach (var z in new[] { -8f, 8f })
                 {
-                    var pillar = Cylinder(props, "Elder Pillar", new Vector3(x, 3f, z), new Vector3(1.6f, 3f, 1.6f), elder);
-                    Dress(pillar, "elder_pillar", new Vector3(x, 0f, z), 0f, new Vector3(1.45f, 6f / 5.4f, 1.45f));
+                    var pillar = Cylinder(props, "Elder Pillar", new Vector3(x, 3f, z), new Vector3(1f, 3f, 1f), elder);
+                    Dress(pillar, "elder_pillar", new Vector3(x, 0f, z), x * 9f, new Vector3(1f, 6f / 5.4f, 1f));
                 }
             }
 
-            // T-2: Elder Age stonework: arches at both ends of the ward passage, carved panels and fallen pillars.
-            Kit(props, "elder_arch", "Elder Arch West", new Vector3(40f, 0f, 0f), 90f);
-            Kit(props, "elder_arch", "Elder Arch East", new Vector3(56f, 0f, 0f), 90f);
-            foreach (var x in new[] { 20f, 32f })
-            {
-                Decor(props, "elder_wall_panel", "Carved Panel", new Vector3(x, 0f, 13.7f), 180f);
-                Decor(props, "elder_wall_panel", "Carved Panel", new Vector3(x, 0f, -13.7f), 0f);
-            }
-
-            Kit(props, "elder_pillar_broken", "Fallen Pillar", new Vector3(14.6f, 0f, 11.4f), 200f);
+            Decor(props, "elder_floor_rings", "Ring Floor", new Vector3(20f, 0f, 0f));
+            Decor(props, "elder_floor_rings_cracked", "Cracked Ring Floor", new Vector3(26f, 0f, 0f), 15f);
+            Decor(props, "elder_floor_rings", "Ring Floor", new Vector3(34f, 0f, 0f));
+            Decor(props, "elder_wall_cartouche", "Scraped Cartouche", new Vector3(20f, 0f, 13.7f), 180f);
+            Decor(props, "elder_wall_script", "Script Band", new Vector3(28f, 0f, 13.7f), 180f);
+            Decor(props, "elder_wall_script", "Script Band", new Vector3(20f, 0f, -13.7f), 0f);
+            Decor(props, "elder_wall_cartouche", "Scraped Cartouche", new Vector3(32f, 0f, -13.7f), 0f);
+            Kit(props, "warden_alcove", "Warden Alcove", new Vector3(14.2f, 0f, 13.2f), 180f);
+            Kit(props, "warden_alcove", "Warden Alcove", new Vector3(14.2f, 0f, -13.2f), 0f);
+            Kit(props, "dark_well", "Dark Well", new Vector3(22f, 0f, -3.5f));
+            Lamp(lights, "Well Shimmer", new Vector3(22f, 0.6f, -3.5f), wardLight, 4f);
+            ReadSpot(reads, "Scraped Panel", new Vector3(22.2f, 1.4f, 13.1f), "M6_Inscription_Panel");
+            ReadSpot(reads, "Warden's Mask", new Vector3(16f, 1.4f, 12.4f), "M6_Inscription_Alcove");
             Kit(props, "elder_pillar_broken", "Fallen Pillar", new Vector3(37.4f, 0f, -11.4f), 30f);
-            Particles(props, "Dust", new Vector3(26f, 1.5f, 0f), ParticleLook.Dust);
 
-            Label(labels, "Elder Age stone halls", new Vector3(26f, 7f, 0f), 1.3f, new Color(0.8f, 0.8f, 1f));
-            Encounter("encounter.breach-touched", new Vector3(30f, 0f, 4f), false, "creature.touched-wretch", "creature.touched-hollowling");
+            // The cracked ward stone where Vance wants a fragment (he waits here alone if the player refused him in M4).
+            Kit(props, "ward_stone_cracked", "Cracked Ward Stone", new Vector3(30f, 0f, 11f));
+            ReadSpot(reads, "Ward Stone Rings", new Vector3(31.6f, 1.3f, 11.2f), "M6_Inscription_Stone");
+            Trigger(triggers, "M6_Fragment", new Vector3(30f, 1f, 9f), new Vector3(6f, 4f, 5f), "flag.m6-fragment-offered");
+            LatePerson(props, "Magister Aurelian Vance", new Vector3(28.4f, 0f, 10.2f), "M6_Fragment", new Color(0.2f, 0.22f, 0.45f), "flag.vance-refused");
+
+            Label(labels, "Elder Age stone halls", new Vector3(26f, 7f, 0f), 1.3f, new Color(0.8f, 0.85f, 1f));
+            Encounter("encounter.breach-touched", new Vector3(30f, 0f, 4f), false, "creature.touched-wretch", "creature.touched-hollowling", "creature.touched-rat", "creature.touched-rat");
             Encounter("encounter.breach-wandering-touched", new Vector3(20f, 0f, -9f), true, "creature.touched-sluggard", "creature.touched-sluggard");
 
-            for (var i = 0; i < 3; i++)
+            // The ward passage: ring arches at both ends, cracked ward stones, the Vigil's wardens (they wait to be understood).
+            Kit(props, "elder_arch", "Ring Arch West", new Vector3(40f, 0f, 0f), 90f);
+            Kit(props, "elder_arch", "Ring Arch East", new Vector3(56f, 0f, 0f), 90f);
+            Kit(props, "ward_stone_cracked", "Cracked Ward Stone", new Vector3(44f, 0f, 2.2f));
+            Kit(props, "ward_stone_cracked", "Cracked Ward Stone", new Vector3(52f, 0f, -2.2f), 140f);
+            Label(labels, "The ward passage", new Vector3(48f, 5f, 0f), 1.2f, new Color(0.8f, 0.88f, 1f));
+            var wardens = Encounter("encounter.breach-vigil-final", new Vector3(49f, 0f, 0f), false, "creature.vigil-warden", "creature.vigil-armor", "creature.vigil-armor");
+            wardens.Parley = true;
+            wardens.gameObject.AddComponent<StageMarker>().Id = "wardens";
+            wardens.transform.SetParent(Gate(props, "Wardens (unless understood)", "flag.m6-vigil-reasoned", false).transform, true);
+            Lamp(lights, "Warden Light", new Vector3(49f, 0.5f, 0f), wardLight, 8f);
+            Trigger(triggers, "M6_Vigil", new Vector3(42f, 1f, 0f), new Vector3(3f, 4f, 6f), "flag.m6-vigil-met");
+            Trigger(triggers, "M6_VigilAfter", new Vector3(48f, 1f, 0f), new Vector3(16f, 4f, 6f), "flag.m6-vigil-passed", "flag.m6-vigil-fought");
+
+            // The final chamber: the broken ward stone on its dais (mended after M6 if the player closes it), the Touched
+            // horror and its ward-wraiths, and the round door the Prisoner went out through, cracked open.
+            Cylinder(props, "Dais", new Vector3(68f, 0.15f, 0f), new Vector3(10f, 0.15f, 10f), elder);
+            var broken = Gate(props, "Ward Stone (broken)", "flag.m6-ward-mended", false);
+            var stone = Kit(broken, "ward_stone_hero_broken", "Broken Ward Stone", new Vector3(68f, 0.3f, 0f));
+            stone.AddComponent<StageMarker>().Id = "horror";
+            Particles(broken, "Ward Sparks", new Vector3(68f, 1.2f, 0f), ParticleLook.Embers, 1.2f);
+            Lamp(broken, "Violet Frost", new Vector3(68f, 0.4f, 0f), WardViolet, 12f);
+            Kit(Gate(props, "Ward Stone (mended)", "flag.m6-ward-mended", true), "ward_stone_hero", "Mended Ward Stone", new Vector3(68f, 0.3f, 0f));
+            Kit(props, "elder_door_open", "The Opened Door", new Vector3(79.2f, 0f, 0f), -90f, 1.2f);
+            Lamp(lights, "Door Glow", new Vector3(76f, 0f, 0f), WardViolet, 10f);
+            ReadSpot(reads, "Rings over the Door", new Vector3(77.6f, 1.4f, 3.6f), "M6_Inscription_Door");
+            Decor(props, "elder_floor_rings_cracked", "Cracked Ring Floor", new Vector3(62f, 0f, 8f), 200f);
+            Decor(props, "elder_floor_rings_cracked", "Cracked Ring Floor", new Vector3(74f, 0f, -8f), 40f);
+            foreach (var z in new[] { -11f, 11f })
             {
-                var stone = Cylinder(props, $"Ward Stone {i + 1}", new Vector3(44f + (i * 4f), 0.7f, i % 2 == 0 ? 2.2f : -2.2f), new Vector3(0.6f, 0.7f, 0.6f), ward);
-                stone.transform.rotation = Quaternion.Euler(15f + (i * 10f), i * 40f, 20f);
-                Dress(stone, "ward_stone_shattered", new Vector3(stone.transform.position.x, 0f, stone.transform.position.z), i * 40f, Vector3.one);
-                Particles(props, $"Ward Sparks {i + 1}", stone.transform.position + new Vector3(0f, 0.6f, 0f), ParticleLook.Embers, 0.6f);
-                Lamp(lights, $"Ward Glow {i + 1}", new Vector3(44f + (i * 4f), -1f, i % 2 == 0 ? 2.2f : -2.2f), WardViolet, 6f);
+                var pillar = Cylinder(props, "Elder Pillar", new Vector3(62f, 3f, z), new Vector3(1f, 3f, 1f), elder);
+                Dress(pillar, "elder_pillar", new Vector3(62f, 0f, z), z * 7f, new Vector3(1f, 6f / 5.4f, 1f));
             }
 
-            Label(labels, "Broken wards", new Vector3(48f, 5f, 0f), 1.2f, new Color(0.85f, 0.75f, 1f));
-
-            Cylinder(props, "Dais", new Vector3(68f, 0.15f, 0f), new Vector3(10f, 0.15f, 10f), elder);
-            var seal = Box(props, "The Broken Seal", new Vector3(79f, 3f, 0f), new Vector3(1f, 6f, 8f), ward);
-            Dress(seal, "elder_sealed_door", new Vector3(79.3f, 0f, 0f), -90f, new Vector3(1.8f, 1.35f, 1f));
-            Particles(props, "Seal Sparks", new Vector3(77.5f, 2.5f, 0f), ParticleLook.Embers, 1.5f);
-            Lamp(lights, "Seal Glow", new Vector3(76f, 0f, 0f), WardViolet, 14f);
             Label(labels, "Final chamber", new Vector3(68f, 7f, 0f), 1.4f, new Color(0.85f, 0.75f, 1f));
-            Encounter("encounter.breach-vigil-final", new Vector3(70f, 0f, 0f), false, "creature.vigil-warden", "creature.vigil-armor", "creature.vigil-armor");
+            // It feeds and doesn't notice the party until the beat at the last arch (a parley in name only: it ends in <<fight>>).
+            var horror = Encounter("encounter.breach-touched-horror", new Vector3(66f, 0f, 0f), false, "creature.touched-horror", "creature.ward-wraith", "creature.ward-wraith");
+            horror.Parley = true;
+            horror.transform.SetParent(Gate(props, "The Touched horror (until beaten)", "flag.m6-horror-beaten", false).transform, true);
+            Trigger(triggers, "M6_Horror", new Vector3(55f, 1f, 0f), new Vector3(3f, 4f, 6f), "flag.m6-horror-seen");
+            Trigger(triggers, "M6_WardChoice", new Vector3(66f, 1f, 0f), new Vector3(18f, 4f, 24f), "flag.m6-ward-chosen", "flag.m6-horror-beaten");
 
             Area(Root("Areas"), "area.mine-breach", Vector3.zero, Vector3.zero);
             FinishScene(scene, SceneNames.MineBreach, env, new Rect(-5f, -20f, 90f, 40f), start);

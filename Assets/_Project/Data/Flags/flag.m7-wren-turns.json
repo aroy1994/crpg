@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-wren-turns",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren turns on the player",
+  "description": "M7: Wren draws on the player; shows her as a foe in Silverdell.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_Wren."
+}

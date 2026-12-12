@@ -25,6 +25,7 @@ namespace Crpg.Editor
         /// <summary>Pieces you walk over or through: no collider (grass, puddles, small things on tables).</summary>
         private static readonly HashSet<string> NoCollider = new HashSet<string>
         {
+            "elder_floor_rings", "elder_floor_rings_cracked",
             "grass_patch", "flower_patch", "mud_puddle", "rail_straight", "rail_end", "fuse_coil", "pickaxe", "lantern_hanging",
             "sealed_order", "ledger", "letters", "banner_badge", "candle_cluster", "mine_beam", "laundry_line",
             "mine_support_frame", "ladder",
@@ -59,6 +60,16 @@ namespace Crpg.Editor
             ["candle_cluster"] = (new Vector3(0f, 0.45f, 0f), 3.5f, 0.8f),
         };
 
+        /// <summary>T-6: Elder pieces lit by cold ward-light (blue-white; the cracked stone flickers, the intact ones don't).</summary>
+        private static readonly Dictionary<string, (Vector3 at, float range, float intensity, bool flicker)> WardLights =
+            new Dictionary<string, (Vector3, float, float, bool)>
+            {
+                ["ward_stone_whole"] = (new Vector3(0f, 1.2f, 0f), 6f, 1.4f, false),
+                ["ward_stone_cracked"] = (new Vector3(0f, 1.2f, 0f), 5f, 0.9f, true),
+                ["ward_stone_hero"] = (new Vector3(0f, 1.8f, 0f), 10f, 2f, false),
+                ["elder_arch"] = (new Vector3(0f, 2.4f, 0f), 5f, 0.7f, false),
+            };
+
         [MenuItem("CRPG/Art/Build Kit Prefabs")]
         public static void Build()
         {
@@ -67,7 +78,8 @@ namespace Crpg.Editor
             var paint = KitMaterial("Kit Paint", Color.black);
             var glow = KitMaterial("Kit Glow", new Color(1.5f, 0.95f, 0.45f));
             var rune = KitMaterial("Kit Rune", new Color(0.9f, 0.45f, 2.4f));
-            var byName = new Dictionary<string, Material> { ["Paint"] = paint, ["Glow"] = glow, ["Rune"] = rune };
+            var ward = KitMaterial("Kit Ward", new Color(1.1f, 1.5f, 2.4f));
+            var byName = new Dictionary<string, Material> { ["Paint"] = paint, ["Glow"] = glow, ["Rune"] = rune, ["Ward"] = ward };
 
             Cache.Clear();
             var count = 0;
@@ -150,6 +162,22 @@ namespace Crpg.Editor
                 light.gameObject.AddComponent<LightFlicker>();
             }
 
+            if (WardLights.TryGetValue(name, out var cold))
+            {
+                var light = new GameObject("Ward Light").AddComponent<Light>();
+                light.transform.SetParent(root.transform, false);
+                light.transform.localPosition = cold.at;
+                light.type = LightType.Point;
+                light.color = new Color(0.75f, 0.85f, 1f);
+                light.range = cold.range;
+                light.intensity = cold.intensity;
+                light.shadows = LightShadows.None;
+                if (cold.flicker)
+                {
+                    light.gameObject.AddComponent<LightFlicker>();
+                }
+            }
+
             if (Chimneys.TryGetValue(name, out var chimneys))
             {
                 foreach (var at in chimneys)
@@ -190,9 +218,9 @@ namespace Crpg.Editor
 
             if (name == "elder_arch")
             {
-                // Only the two piers block; the way through stays open.
-                Box(root, new Vector3(-2.6f, 2.1f, 0f), new Vector3(1.2f, 4.2f, 1.2f));
-                Box(root, new Vector3(2.6f, 2.1f, 0f), new Vector3(1.2f, 4.2f, 1.2f));
+                // T-6: a ring arch: only its two sides block; the way through stays open.
+                Box(root, new Vector3(-2.1f, 2.2f, 0f), new Vector3(0.8f, 4.4f, 1f));
+                Box(root, new Vector3(2.1f, 2.2f, 0f), new Vector3(0.8f, 4.4f, 1f));
                 return;
             }
 

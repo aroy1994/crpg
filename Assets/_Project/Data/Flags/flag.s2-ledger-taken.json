@@ -1,0 +1,10 @@
+{
+  "id": "flag.s2-ledger-taken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Has Penn's ledger",
+  "description": "S2: the player stole or copied Penn's ledger (R12). +1 proof in M7.",
+  "type": "bool",
+  "default": false,
+  "setBy": "S2 (T-8)."
+}

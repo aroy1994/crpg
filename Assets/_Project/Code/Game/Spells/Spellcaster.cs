@@ -188,8 +188,19 @@ namespace Crpg.Game.Spells
         /// <summary>Every way to cast something right now, cantrips first, then by rank, then items.</summary>
         public IEnumerable<SpellCastOption> CastOptions() => OwnOptions().Concat(ItemCasting.Options(this));
 
+        /// <summary>
+        /// T-6: a cleric who has broken their saint's anathema loses divine font and cleric spellcasting until they
+        /// atone (Player Core, Cleric: anathema). Null or false for everyone else.
+        /// </summary>
+        public Func<bool> CutOffFromSaint { get; set; }
+
         private IEnumerable<SpellCastOption> OwnOptions()
         {
+            if (CutOffFromSaint?.Invoke() == true)
+            {
+                yield break;
+            }
+
             foreach (var id in Cantrips())
             {
                 yield return new SpellCastOption(SpellSourceKind.Cantrip, Spell(id), CantripRank);

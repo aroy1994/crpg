@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-corvin-rite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Corvin's rite",
+  "description": "M6: Father Tobin gave the player St. Corvin's rite before the Breach; it helps the Vigil understand them and renders inscriptions.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Tobin_CorvinRite."
+}

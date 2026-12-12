@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-council",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The claimants met",
+  "description": "M7: the council on the chapel green ran at least once.",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger M7_Council."
+}
