@@ -184,6 +184,10 @@ title: M4_Check
 
 title: Silverdell_GarrickVane
 ---
+<<if flag("flag.m7-started") and not flag("flag.m7-proof-given")>>
+    Sir Garrick: Ah. Shall we talk business? Everyone else is.
+    <<jump M7_Choice>>
+<<endif>>
 <<if flag("flag.m4-vane-bribe-taken")>>
     Sir Garrick: Our sensible friend. I trust you're enjoying your retirement from mining.
 <<elseif flag("flag.m4-vane-visited")>>

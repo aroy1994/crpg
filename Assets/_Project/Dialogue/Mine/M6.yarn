@@ -163,7 +163,7 @@ title: M6_Vigil
 ---
 <<set_flag flag.m6-vigil-met true>>
 <<camera_to wardens 1.2 0>>
-Light gathers in the passage: tall figures, robed, masked, ring-topped staffs raised. They fade at the edges.
+Light gathers in the passage into tall figures, robed and masked, ring-topped staffs raised. They fade at the edges.
 They turn their smooth masks toward you. Toward your hand.
 The cold under your skin goes very still, the way a fox goes still.
 <<if in_party("companion.wren-ashby")>>
@@ -180,13 +180,13 @@ The cold under your skin goes very still, the way a fox goes still.
     One staff points, unmistakably, at the pack with the fragment in it.
 <<endif>>
 <<if flag("flag.m6-corvin-rite")>>
-    Father Tobin's rite comes back to you, and with it a sense of their stance: not hunger. Judgment.
+    Father Tobin's rite comes back to you, and with it a sense of their stance. Not hunger. Judgment.
     <<if pc_saint() == "saint.corvin">>
-        You remember Tobin's words to you: these are spirits to guide on, not undead to destroy.
+        You remember Tobin's words to you. These are spirits to guide on, not undead to destroy.
     <<endif>>
 <<endif>>
 <<if flag("flag.closed-ring-sign")>>
-    You know the sign from Elsa Reed's notes: a ring, its gap closed by a bar.
+    You know the sign from Elsa Reed's notes, a ring with its gap closed by a bar.
 <<endif>>
 <<if in_party("companion.aurelian-vance")>>
     Vance: Their staffs. The rings. It's the same grammar as the walls. I can give you their meaning, roughly.
@@ -277,7 +277,7 @@ title: M6_VigilAfter
 The last warden comes apart like breath on cold glass. The masks lie where they fell, smooth and empty.
 Nothing in this place will speak to you now.
 <<if pc_saint() == "saint.corvin">>
-    Father Tobin's words come back to you, too late: spirits to guide on, not undead to destroy.
+    Father Tobin's words come back to you, too late. Spirits to guide on, not undead to destroy.
 <<endif>>
 ===
 
@@ -286,7 +286,7 @@ title: M6_Horror
 <<set_flag flag.m6-horror-seen true>>
 <<camera_to horror 1.2 0>>
 Beyond the last ring arch, a ward stone lies broken on its dais, violet frost crawling out across the floor.
-Something has wrapped itself around the stone and is drinking from it: frost, shadow, a crawler's shell, stolen light.
+Something has wrapped itself around the stone and is drinking from it. Frost, shadow, a crawler's shell, stolen light.
 Flickering shapes rise from the cracks, lantern-shaped, and turn toward you.
 That isn't me. Only something I left behind. Clean it up, would you? #mark
 <<if in_party("companion.tobias-underhill")>>
@@ -387,7 +387,7 @@ title: M6_Done
 ---
 <<set_flag flag.m6-done true>>
 <<quest_stage quest.unwritten-door proof>>
-Above you, a long way up, Silverdell is waiting for what you carry: orders, a letter, a ledger.
+Above you, a long way up, Silverdell is waiting for what you carry. Orders, a letter, a ledger.
 Everyone will want them.
 <<hint "Return to Silverdell. Everyone will want the evidence.">>
 ===

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-wren-yielded",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wren yielded",
+  "description": "M7: after Wren's fight, she yielded and left (M7_AfterWren ran).",
+  "type": "bool",
+  "default": false,
+  "setBy": "StoryTrigger M7_AfterWren (once flag)."
+}

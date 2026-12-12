@@ -133,6 +133,7 @@ namespace Crpg.UI.Party
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
             Hints = new Crpg.UI.Story.HintPanel(_safe);
             Reading = new Crpg.UI.Story.ReadablePanel(_safe);
+            Ending = new Crpg.UI.Story.EndPanel(_safe);
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
             // The Esc menu and conversations both stop the game taking clicks and keys.
             UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
@@ -198,10 +199,14 @@ namespace Crpg.UI.Party
         /// <summary>T-4: the reading panel for letters and notices.</summary>
         public Crpg.UI.Story.ReadablePanel Reading { get; private set; }
 
+        /// <summary>T-6: the end screen of the first release.</summary>
+        public Crpg.UI.Story.EndPanel Ending { get; private set; }
+
         private void OnDisable()
         {
             Hints?.Detach();
             Reading?.Detach();
+            Ending?.Detach();
             UiPointer.Unregister(IsOverUi);
             UiPointer.IsTyping = () => false;
             UiPointer.IsMenuOpen = () => false;

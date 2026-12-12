@@ -1665,3 +1665,33 @@
     font-size: 15px;
     margin-bottom: 8px;
 }
+
+/* ---- T-6: the end screen of the first release ---- */
+.end-panel {
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: 10%;
+    max-height: 78%;
+    background-color: rgba(14, 16, 26, 0.94);
+    border-width: 2px;
+    border-color: rgb(196, 168, 104);
+    border-radius: 3px;
+    padding: 22px 26px;
+}
+
+.end-panel .readable-look {
+    color: rgb(196, 186, 160);
+}
+
+.end-panel .readable-text {
+    color: rgb(232, 224, 204);
+}
+
+.end-title {
+    -unity-font-style: bold;
+    font-size: 26px;
+    color: rgb(232, 206, 140);
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+}

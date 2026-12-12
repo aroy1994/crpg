@@ -5,7 +5,7 @@
 title: Opening_Start
 ---
 The track to the Deepdelve climbs out of the valley in the last of the light.
-Inside your coat is Lady Thorne's order under green wax and three thorns, for Foreman Jory Coombs: stop all digging in the new deep gallery.
+Inside your coat is Lady Thorne's order under green wax and three thorns, for Foreman Jory Coombs. It orders him to stop all digging in the new deep gallery.
 <<if pc_background() == "background.miner">>
     She sent you because you know Coombs. You dug beside him once. He might listen to someone who has.
 <<elseif pc_background() == "background.succession-war-veteran">>
@@ -70,7 +70,7 @@ title: Opening_DeepGallery
 <<fade_in 2>>
 You wake on broken stone. A lamp gutters somewhere. Your ears ring, and the air tastes of powder.
 <<camera_to carvings 2 15>>
-The far wall is covered in carvings: rings within rings, cut by hands that weren't in any hurry.
+The far wall is covered in carvings. Rings within rings, cut by hands that weren't in any hurry.
 <<shake 1.2 0.4>>
 A crack runs down the middle of them, slow as a drawn breath.
 <<hide carvings>>

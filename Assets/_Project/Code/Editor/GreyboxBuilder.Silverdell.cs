@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Crpg.Unity.Art;
 using Crpg.Unity.Session;
+using Crpg.Unity.Story;
 using Crpg.Unity.World;
 using UnityEngine;
 using UnityEngine.AI;
@@ -300,6 +301,27 @@ namespace Crpg.Editor
             var story = Root("Story Triggers");
             Trigger(story, "M4_Return", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-started", "flag.m3-done");
             Trigger(story, "M4_VaneVisit", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m4-vane-visited", "flag.m4-started");
+
+            // T-6: M7, the proof. Back from the Breach, the claimants gather on the green before the chapel; Bishop Anselm
+            // and Factor Teague wait there (Lady Thorne and Sir Garrick come to the council in the dialogue). Wren waits as
+            // a foe only if she turns on the player; Corvin's Night lamps light the green after the last dream.
+            Trigger(story, "M7_Return", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m7-started", "flag.m6-done");
+            Trigger(story, "M7_Council", new Vector3(-24f, 1f, 11f), new Vector3(14f, 4f, 9f), "flag.m7-council", "flag.m7-started");
+            Trigger(story, "M7_AfterWren", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m7-wren-yielded", "flag.m7-wren-fought");
+            var council = Root("M7 Council");
+            council.transform.position = new Vector3(-24f, 0f, 12f);
+            council.AddComponent<StageMarker>().Id = "council";
+            var claimants = Gate(people, "Claimants (until the story ends)", "flag.m7-done", false);
+            LatePerson(claimants, "Bishop Anselm", new Vector3(-28f, 0f, 13f), "M7_Claimant", new Color(0.5f, 0.5f, 0.52f), "flag.m7-started");
+            LatePerson(claimants, "Factor Lucan Teague", new Vector3(-20f, 0f, 13f), "M7_Claimant", new Color(0.1f, 0.1f, 0.12f), "flag.m7-started");
+            var wren = Encounter("encounter.m7-wren", new Vector3(-24f, 0f, 7f), false, "creature.wren-ashby");
+            wren.Parley = true;
+            wren.transform.SetParent(Gate(people, "Wren (if she turns)", "flag.m7-wren-turns", true).transform, true);
+            var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);
+            foreach (var at in new[] { new Vector3(-30f, 1.2f, 8f), new Vector3(-18f, 1.2f, 8f), new Vector3(-30f, 1.2f, 16f), new Vector3(-18f, 1.2f, 16f) })
+            {
+                Lamp(lamps, "Corvin's Night Lamp", at, new Color(1f, 0.75f, 0.42f), 7f);
+            }
 
             FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
         }

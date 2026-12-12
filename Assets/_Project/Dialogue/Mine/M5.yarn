@@ -153,7 +153,7 @@ title: M5_TobsSecret
 ---
 // Tobs's secret: forgive, turn in, or use him (as a witness, asked or forced, or as leverage).
 <<if flag("flag.m5-vettel-custody")>>
-    Sergeant Vettel's voice, from where Brunna's diggers hold her: "Ask your halfling who laid the fuse."
+    Sergeant Vettel calls out from where Brunna's diggers hold her. "Ask your halfling who laid the fuse."
 <<endif>>
 Tobs: ...Yes. All right. Yes. I was on the crew. I laid the fuse along the gallery.
 Tobs: Nobody said there'd be men in the deep end. Nobody said the wall was... that. I ran when it went. Didn't get far.

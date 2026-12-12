@@ -109,6 +109,13 @@
       ]
     },
     {
+      "yarnName": "end_screen",
+      "definitionName": "end_screen",
+      "language": "csharp",
+      "documentation": "T-6: show the end screen (a summary of the player's choices) and wait until the player closes it.",
+      "parameters": []
+    },
+    {
       "yarnName": "set_flag",
       "definitionName": "set_flag",
       "language": "csharp",
@@ -803,6 +810,16 @@
       "definitionName": "mark_visible",
       "language": "csharp",
       "documentation": "True when the Mark shows (Spreading or worse, and nothing hides it).",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "mark_hidden",
+      "definitionName": "mark_hidden",
+      "language": "csharp",
+      "documentation": "True when onlookers can't see the Mark (it doesn't show yet, content hid it, or clothes cover it).",
       "parameters": [],
       "return": {
         "type": "bool"

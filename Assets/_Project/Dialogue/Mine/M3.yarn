@@ -92,7 +92,7 @@ title: M3_Tobs
 ---
 <<set_flag flag.m3-tobs-found true>>
 <<camera_to tobs 1.2 0>>
-A fallen prop has a halfling pinned by the legs. He's been here a while: candles, a bedroll, a very short temper.
+A fallen prop has a halfling pinned by the legs. He's been here a while. Candles, a bedroll, a very short temper.
 Tobs: Oh, thank every saint with a name. Lift that, would you? It's been sitting on me since the hill fell down.
 Tobs: Tobs. Tobias Underhill, if you're writing it down. Mucker. Well. I was a mucker.
 <<autosave>>
@@ -135,7 +135,7 @@ title: M3_CoombsSatchel
     <<stop>>
 <<endif>>
 <<set_flag flag.m3-coombs-log true>>
-A foreman's satchel, dropped by the wall: a tally stick, a stub of pencil, and a greasy notebook.
+A foreman's satchel lies dropped by the wall. Inside are a tally stick, a stub of pencil and a greasy notebook.
 <<give_item item.coombs-log>>
 <<read readable.coombs-log>>
 <<if in_party("companion.tobias-underhill")>>
@@ -155,7 +155,7 @@ title: M3_SearchCamp
 <<endif>>
 <<set_flag flag.m3-clues-found true>>
 <<if flag("flag.m3-saboteurs-fled")>>
-    Their camp is cold. They left in a hurry: a kicked-over pot, a dropped badge, a coil of fuse they couldn't carry.
+    Their camp is cold. They left in a hurry. A kicked-over pot, a dropped badge, a coil of fuse they couldn't carry.
 <<else>>
     On the fallen saboteurs: a soldier's badge with its middle cut out, and fresh fuse cord.
 <<endif>>

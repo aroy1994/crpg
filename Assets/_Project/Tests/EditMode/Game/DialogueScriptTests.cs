@@ -288,6 +288,48 @@ namespace Crpg.Tests.EditMode.Game
             Assert.Greater(checks, 0, "the test conversation has checks");
         }
 
+        /// <summary>
+        /// T-6: Yarn reads everything before a line's first colon as the speaker's name, so a narration line like "The wall
+        /// is carved: rings within rings" would show "The wall is carved" as the speaker. Speaker names are short.
+        /// </summary>
+        [Test]
+        public void NarrationNeverHasAColonThatYarnWouldReadAsASpeaker()
+        {
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                var inBody = false;
+                foreach (var (line, number) in Lines(path))
+                {
+                    var text = line.Trim();
+                    if (text == "---" || text == "===")
+                    {
+                        inBody = text == "---";
+                        continue;
+                    }
+
+                    if (!inBody || text.Length == 0 || text.StartsWith("<<") || text.StartsWith("#"))
+                    {
+                        continue;
+                    }
+
+                    if (text.StartsWith("->"))
+                    {
+                        text = text.Substring(2).TrimStart();
+                    }
+
+                    var colon = text.IndexOf(": ", StringComparison.Ordinal);
+                    var markup = text.IndexOfAny(new[] { '<', '{', '[' });
+                    if (colon > 0 && (markup < 0 || markup > colon) && text.Substring(0, colon).Split(' ').Length > 4)
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{number}: \"{text.Substring(0, colon)}\" would show as the speaker");
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
         private static IEnumerable<(string line, int number)> Lines(string path)
         {
             var lines = File.ReadAllLines(path);

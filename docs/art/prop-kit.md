@@ -99,21 +99,31 @@ Timber, track, stores and rock for the Deepdelve mine's three levels.
 | `rock_wall_b` | 320 | 2.73 x 2.96 x 4.48 |  |
 | `rock_wall_c` | 320 | 2.91 x 2.87 x 5.26 |  |
 
-### Elder (9)
+### Elder (19)
 
-Elder Age stonework for the Breach: masonry, pillars, an arch, carved panels, ward stones and the sealed door.
+Elder Age stonework for the Breach (T-6, per `docs/world/elder-age-look.md`): seamless dark green-black stone (#1E2622) with a pearly sheen, cold blue-white ward-light (#BFD8FF), violet (#7A4FB0) where the Prisoner passed. Rings everywhere, no corners. The Breach uses this kit only.
 
 | Prop | Triangles | Size (m, x × depth × height) | Notes |
 |---|---:|---|---|
-| `elder_pillar` | 100 | 1.1 x 1.1 x 5.4 |  |
-| `elder_pillar_broken` | 388 | 1.36 x 2.5 x 2.53 |  |
-| `elder_arch` | 72 | 6.4 x 1.28 x 5.62 | A heavy stepped arch, 4 m wide inside, 5 m tall. |
-| `elder_wall_panel` | 264 | 4.0 x 0.9 x 4.5 | A 4 m wall section with two bands of relief carvings on its face. |
-| `elder_wall_block` | 48 | 2.04 x 2.04 x 4.2 | Plain Elder masonry for the Breach's walls: a 2 m block, slightly worn. |
-| `ward_stone_whole` | 94 | 1.5 x 1.5 x 2.5 |  |
-| `ward_stone_shattered` | 224 | 2.28 x 2.05 x 1.09 |  |
-| `ward_stone_hero` | 234 | 3.25 x 3.25 x 3.12 | The ward stone of M6: taller rune channel, a ring of runes in the floor around it. |
-| `elder_sealed_door` | 232 | 4.4 x 1.0 x 4.5 | A sealed stone door in its frame: two leaves, a carved disc lock across the seam. |
+| `elder_pillar` | 276 | 1.04 x 1.02 x 5.4 | Smooth, seamless, with a spiral ward channel that glows faintly (Ward material). |
+| `elder_pillar_broken` | 420 | 1.25 x 2.69 x 2.05 | A fallen pillar, the channel dark. |
+| `elder_arch` | 912 | 4.95 x 1.05 x 4.97 | A ring arch: the opening is a closed ring, 4 m across. Box colliders on the two legs only. |
+| `elder_wall_panel` | 36 | 4.0 x 0.81 x 4.5 | A plain 4 m wall section, seamless. |
+| `elder_wall_cartouche` | 648 | 4.0 x 0.99 x 4.5 | A wall section with an oval scraped flat and rough: a name unmade on purpose. |
+| `elder_wall_script` | 804 | 4.0 x 0.84 x 4.5 | A wall section with bands of ring script (rings opened and sealed). |
+| `elder_wall_block` | 24 | 2.01 x 2.01 x 4.2 | Plain Elder masonry for the Breach's walls: a 2 m block, no seams. |
+| `elder_floor_rings` | 876 | 4.0 x 4.0 x 0.14 | Concentric ring channels set into the floor. No collider (walk over it). |
+| `elder_floor_rings_cracked` | 756 | 4.0 x 3.98 x 0.61 | The same, cracked and lifted, violet where the Prisoner passed. No collider. |
+| `ward_stone_whole` | 996 | 1.15 x 1.17 x 1.83 | An intact ward stone, cold blue-white light (a light is added in the prefab). |
+| `ward_stone_cracked` | 1008 | 1.15 x 1.2 x 1.83 | Cracked; its light flickers (prefab light flickers). |
+| `ward_stone_shattered` | 704 | 2.06 x 1.98 x 1.76 | Broken apart, dark. |
+| `ward_stone_hero` | 1572 | 3.4 x 3.4 x 2.75 | M6's ward stone, mended (shown after the player mends it). Strong cold light. |
+| `ward_stone_hero_broken` | 1184 | 3.4 x 3.4 x 2.64 | M6's ward stone split on its dais, violet frost in the crack. |
+| `elder_sealed_door` | 660 | 5.0 x 1.0 x 5.0 | A round door, sealed: a closed ring. |
+| `elder_door_open` | 672 | 5.26 x 2.52 x 5.0 | The round door cracked open from the inside, where the Prisoner went out. |
+| `warden_alcove` | 520 | 1.95 x 1.42 x 5.12 | A tall niche with a smooth, eyeless mask on a stand. |
+| `dark_well` | 668 | 3.15 x 3.15 x 0.46 | A shallow round well, dark water with a faint shimmer (a light in the scene). |
+| `breach_edge` | 1064 | 3.07 x 2.63 x 5.15 | Rough mine rock meeting smooth Elder stone in a jagged line: the Breach's signature shot. |
 
 ### Story (12)
 

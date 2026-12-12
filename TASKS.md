@@ -900,8 +900,93 @@ Spec section "T-5". **Result:** Done. Both mine levels now play through with eve
   4. **The shaft is cracked until M4 ends**, which forces a return to town between M3 and M5 as the outline describes. The gate is `flag.m4-done`.
   5. **Raven silver** is evidence and has no sale value (priceCopper 0).
 
-## [ ] T-6 The Breach and the finale (M6, M7)
-Spec section "T-6". **Result:**
+## [x] T-6 The Breach and the finale (M6, M7)
+Spec section "T-6". **Result:** Done. The main quest now plays from the Breach to the end screen, and every ending is reachable.
+- **The Breach** (`Mine_Breach`) is rebuilt from the Elder kit only:
+  - Rough mine rock meets smooth Elder stone at the **breach edge**.
+  - **The halls:** smooth pillars with spiral ward channels, ring floors (whole and cracked), cartouches with the name scraped off, script bands, warden alcoves with eyeless masks, a dark well, and ward stones in three states (whole, cracked with a flickering light, shattered).
+  - **The ward passage** has ring arches at each end. In the **final chamber**, the hero ward stone lies broken on its dais. It shows mended if the player mends it, and the round door stands cracked open.
+  - **Kit:** 10 new or redone Elder pieces in `build_kit.py`, with a new emissive "Ward" material and cold ward lights in the prefabs. `docs/art/prop-kit.md` lists all 19.
+- **M6** (`Dialogue/Mine/M6.yarn`):
+  - **Arrival** at the breach edge.
+  - **Five Vigil inscriptions (R15).** You can read them with [Occultism/Religion/Society DC 18], or without a check through Vance or Father Tobin's rite. Each shows its meaning "(rendered roughly)".
+  - **Vance's fragment** at a cracked ward stone. Vance is there either in the party or, if he was refused in M4, waiting alone. He hands over his field notes (R16, `item.vance-notes`).
+    - **Take it:** `flag.ward-fragment-taken`, C3 starts, Vance +5. A [The Mark] version counts as a favor, and an [Anathema] version exists.
+    - **Leave it:** Vance −5.
+  - **The Vigil's wardens** wait to talk (parley). Diplomacy only appears once the player can be understood: St. Corvin's rite (from Tobin, after M5), the closed-ring sign (S5) or Vance.
+    - The DC is 16, plus 2 if the Mark has spread and 2 if the player took the fragment. A Religion or Occultism read of their stance lowers it by 2.
+    - **Reasoning** gives the **Warden's Ring** (`item.warden-ring`, S3's rite item) and one rendered line, Good +5.
+    - **Fighting** them (`encounter.breach-vigil-final`, severe) closes reasoning.
+    - Tobin's line to St. Corvin clerics ("spirits to guide on, not undead to destroy") plays before the talk, and again after a fight.
+  - **The Touched horror** and two ward-wraiths: the Mark speaks first ("only something I left behind"), then the fight starts.
+  - **The ward choice:**
+    - **Mend** it: a Mark rite, the **Vigil's Blessing** feat (+1 status to saves against occult effects), Good +10.
+    - **Break** it: a Mark gift, the ***Unwritten Sight*** feat (darkvision; needsEngineSupport, since senses aren't modelled), Good −10, plus an [Anathema] gift version.
+    - Vance disapproves of breaking it (−10) unless he took the fragment first (+10).
+  - Then `flag.m6-done` and the quest's new **proof** stage.
+- **Creatures** (IDs unchanged; bestiary names and renamed abilities):
+  - Hollowling, Sluggard, the Stood-Up, Ward-Frame, the Hands and the Vigil sentinel, each with lore facts.
+  - New Touched rat and Touched crawler: cold-immune copies.
+  - The **Touched horror** (`creature.touched-horror`) uses the **brood-horror** stat block (level 5), renamed: frost limb, shard spit, Clinging Frost, The Cold Fever (`affliction.cold-fever`). The original brood horror stays for later.
+  - New **ward-wraith** (level 1 spirit), built from the GM Core level 1 row:
+    - Perception +7, AC 16, HP 16; Fort +4, Ref +10, Will +7; fly 25 ft; immune to cold.
+    - Strike: cold flicker +9, 1d6+3 cold.
+    - Holy Weakness and Bound to the Stone are marked needsEngineSupport.
+- **Budgets:**
+  - The final fight is horror (+2 = 80 XP) plus two wraiths (−2 = 20 each): 120 XP, **severe** for four level 3 characters.
+  - The halls fight gained two Touched rats (now moderate).
+  - The data test now allows exactly two severe Breach fights, the wardens and the horror.
+- **Clerics and the Mark** (PM default):
+  - `<<anathema>>` is one strike and `<<anathema_gift>>` is three.
+  - The saint warns at strikes 1 and 2. At 3, divine font and cleric spells are cut off (`Spellcaster.CutOffFromSaint`).
+  - **Father Tobin's atonement** costs 20 gp × level (checked on AoN, Atone ritual) and takes a day on the party clock.
+  - Only clerics of St. Corvin and St. Hilde are affected.
+- **M7** (`Dialogue/Town/M7.yarn`):
+  - **The council:** back in town, a runner sends the player to the chapel green. Lady Thorne, Bishop Anselm, Factor Lucan Teague and Sir Garrick each make their case. If Penn wasn't exposed in S2, he stands by Teague, and Penn's ledger can expose him on the spot.
+  - **Proof strength** counts one point each for: Vettel in custody, Tobs as witness, Penn's ledger (S2), Tarrow's confession (S1), and a saved miner. It is stored as `flag.m7-proof-strength`.
+    - **Thin (0–1):** Vane calls it forgery, rewards and standing gains are halved, and Vane walks.
+    - **Strong (4–5):** each choice gets one extra consequence: Harwick rides in person, the Bishop writes to Archbishop Ward, the bank cancels the sale outright, or Blackwood pays double and remembers.
+    - The player can ask Lady Thorne how strong the case is.
+  - **The four choices** (each with standing, coin and companion reactions):
+    - **Lady Thorne:** Free Lords +10, 60 crowns, Harwick's letter (`readable.harwick-letter`).
+    - **The Bishop:** Church +10, the Ashen Order +5, 40 crowns.
+    - **The bank:** Fennimore +10, 100 crowns.
+    - **Blackwood:** 200 crowns, Free Lords −20, Good −10.
+  - **Vane and Harrow:**
+    - Lady Thorne: Sergeant Ada Moss arrests them, or they have fled if Vettel escaped to warn them.
+    - The Bishop: a Church court.
+    - The bank: they leave quietly.
+    - Blackwood, or thin proof: they stay, smug.
+  - **Wren on the sale to Blackwood:** at Uneasy or worse she draws (`encounter.m7-wren`, Wren as a level 4 Grey Company veteran, 60 XP), then yields and leaves. Otherwise she just leaves: "I'll see you again."
+  - **Rook's verdict**, staged in the chapel and following m7-drafts:
+    - **Denounced** if suspicion is Suspicious or higher, or if the player broke the ward with the mark showing. The proof-holder's protector speaks for the player.
+    - **Watched** if suspicion is Curious, or if Elsa was hidden (S5).
+    - **Cleared** otherwise. He asks the same question twice, and a different second answer moves Cleared to Watched.
+  - **The epilogue dream** (three versions, from m7-drafts, ending on a promise): partner if the Mark is Marked or higher, otherwise broke or mended. The player's three replies are included.
+  - **End screen:** a new `<<end_screen>>` command and `EndPanel` list the big choices ("The story continues…"), from `StoryEnding.Summarize`. The player can keep exploring or leave to the menu. Corvin's Night lamps light the green after the dream.
+- **Fixes:**
+  - `StrikeAction` crashed on a hit that dealt no damage; it no longer does.
+  - The Vigil sentinel's grab follows its renamed "stone hand".
+  - **17 narration lines across the game** (Opening, M2, M3, M5, M6, M7) had a colon that Yarn read as a speaker name, so "The far wall is covered in carvings" showed as the speaker. They are reworded, and a new lint test stops it coming back.
+- **Data:**
+  - 51 new flags. The S-quest flags T-8 will set are declared now (`s1-tarrow-confessed`, `s2-ledger-taken`, `s2-penn-exposed`, `s5-elsa-hidden`).
+  - 3 items, 2 feats, 2 readables (R16, Harwick's letter), 6 creatures and 2 encounters.
+  - Proof-stage quest objectives.
+- **Tests:**
+  - EditMode: 1217 passed, 1 skipped. New: anathema strikes and atonement, the end summary, and the speaker-colon lint.
+  - PlayMode: the full suite passed (72 passed, 29 skipped).
+    - `BreachStorySceneTests` has two playthroughs: (1) rite, fragment left, wardens reasoned with, ward mended; (2) Vance alone, fragment taken, wardens fought, ward broken.
+    - `ProofStorySceneTests` has four: (1) Thorne with solid proof, Vane arrested, Rook clears; (2) Blackwood with thin proof, Wren fights, Rook denounces, the partner dream; (3) the bank with strong proof, Penn exposed, sale cancelled; (4) Blackwood with Wren Friendly, she leaves, Rook watches.
+- Screenshots: `docs/screenshots/T-6-1.png` (the breach edge), `T-6-2.png` (the Vigil's wardens), `T-6-3.png` (the council on the chapel green).
+- **Questions for the owner** (defaults I chose):
+  1. **Vigil DCs:** base 16, +2 if the Mark has spread, +2 for the fragment, −2 for a successful stance read. Without the rite, the sign or Vance, the player can only fight.
+  2. **Rewards:** Thorne 60 crowns, Church 40, bank 100, Blackwood 200 (400 with strong proof). T-9 will check these against level 3 treasure.
+  3. **"Vane flees if warned"** uses Vettel escaping (`m5-vettel-fled`) as the warning.
+  4. **Rook's verdict** uses suspicion stages (Curious → Watched, Suspicious → Denounced), never the Mark's stage, except "embraced the mark": breaking the ward while the mark is visible.
+  5. **The Bishop's choice** costs Tobs −10 and Vance −5 (Tobs scorns the Church, and Vance dislikes the Ashen Order). Thorne's choice gives Wren +10.
+  6. **The end screen** lets the player keep exploring after M7 (side quests stay open) rather than ending the game.
+  7. **Unwritten Sight** needs a senses system for its darkvision, so it is data only for now.
+  8. **T-6-1 is dark:** the breach edge barely shows in the screenshot. The Breach lighting is a candidate for the art pass.
 
 ## [ ] T-7 Companion quests, interjections and banter
 Spec section "T-7". **Result:**

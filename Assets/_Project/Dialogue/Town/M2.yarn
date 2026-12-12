@@ -7,6 +7,10 @@
 
 title: Silverdell_LadyThorne
 ---
+<<if flag("flag.m7-started") and not flag("flag.m7-proof-given")>>
+    Lady Thorne: Not here. On the green, in front of everyone. That's how this has to be done.
+    <<jump M7_Choice>>
+<<endif>>
 <<if not flag("flag.m2-thorne-met")>>
     <<jump M2_ThorneFirst>>
 <<endif>>
@@ -395,7 +399,7 @@ title: M2_LeadFound
     <<set_flag flag.m2-leads-done true>>
     <<quest_stage quest.unwritten-door enter-mine>>
     Powder, not gas. Riders and kegs in the night. Debts bought cheap. It wasn't an accident, and whoever did it came through the mine.
-    A Compact runner finds you: Brunna's crews have cleared the mine gate.
+    A Compact runner finds you. Brunna's crews have cleared the mine gate.
     <<hint "The mine gate is at the north-east end of the Diggings.">>
 <<endif>>
 ===

@@ -38,6 +38,7 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "anathema_strikes", (Func<float>)(() => api().Party.Flags.GetInt(Crpg.Game.Party.PartyState.AnathemaStrikesFlag)));
             Function(runner, "atonement_cost", (Func<float>)(() => api().AtonementCost()));
             Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));
+            Command(runner, "end_screen", (Func<System.Collections.IEnumerator>)(() => EndScreen(api())));
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
@@ -109,6 +110,16 @@ namespace Crpg.Unity.Dialogue
         {
             api.Read(id);
             while (Crpg.Game.Story.Readables.HasViewer && Crpg.Game.Story.Readables.Showing != null)
+            {
+                yield return null;
+            }
+        }
+
+        /// <summary>T-6: the end screen; the conversation waits until the player closes it.</summary>
+        private static System.Collections.IEnumerator EndScreen(Crpg.Game.Dialogue.DialogueApi api)
+        {
+            Crpg.Game.Story.StoryEnding.Show(api.Party);
+            while (Crpg.Game.Story.StoryEnding.HasViewer && Crpg.Game.Story.StoryEnding.Showing != null)
             {
                 yield return null;
             }

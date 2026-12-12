@@ -1,0 +1,585 @@
+// T-6: M7, The Proof (docs/story/quest-outline.md; Rook's verdict and the dreams from docs/story/m7-drafts.md, as a guide).
+// Story triggers in Silverdell: M7_Return (back in town after M6), M7_Council (the chapel green), M7_AfterWren (after
+// Wren's fight). Bishop Anselm and Factor Teague wait on the green; Lady Thorne and Sir Garrick come to the council.
+// Proof strength: one point each for Vettel in custody, Tobs as witness, Penn's ledger (S2), Tarrow's confession (S1)
+// and a saved miner. 0-1 thin, 2-3 solid, 4-5 strong (PM default thresholds).
+
+title: M7_Return
+---
+<<declare $proof = 0>>
+<<declare $gain = 10>>
+<<declare $rook_first = "">>
+<<declare $rook_verdict = "">>
+<<declare $strength_asked = false>>
+Silverdell knows you're back before you've reached the green. Doors open. People stare at your hands, then your faces.
+A runner in Thorne green finds you, out of breath.
+Runner: My lady says come to the chapel green. Everyone's there. The Bishop came in from Saint's Ford, and a bank man from Avonmere.
+Runner: They all want what you found. Every one of them.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Funny. Nobody wanted anything to do with that mine last week.
+<<endif>>
+<<hint "Go to the chapel green. Everyone wants the evidence.">>
+===
+
+title: M7_Council
+---
+<<camera_to council 1.1 0>>
+They're all here on the green before St. Wendel's. Lady Thorne, Sir Garrick Vane, a bishop in grey, a lean man in bank black.
+Townsfolk crowd the fence. Inquisitor Rook watches from the chapel steps, saying nothing.
+Lady Thorne: You went down for answers. Whoever paid for that blast killed my miners. Give me the proof, and the Free Lords will answer for them.
+Bishop Anselm: Answer with what, my lady? Swords? The Church can bring a court. A court outlasts any war.
+Factor Teague: Dame Constance sends her regards. The vale owes her House a great deal. Proof like that is worth a great deal more.
+<<if flag("flag.s2-penn-exposed")>>
+    Factor Teague: Master Penn won't be joining us. Dame Constance read your account of his books. So did I.
+<<else>>
+    Master Penn stands at Teague's shoulder, smiling at everyone, sweating a little.
+<<endif>>
+Sir Garrick: Or, and I say this as a friend, you could simply sell it. Blackwood pays very well for paper it would like to burn.
+<<if flag("flag.m4-vane-bribe-taken")>>
+    Sir Garrick: You took my coin once and kept digging. I don't hold grudges. I do keep accounts.
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Thorne paid for my sword, but that's not why I'm saying it. Give it to the people who were blown up.
+<<endif>>
+<<autosave>>
+<<jump M7_Choice>>
+===
+
+title: M7_Choice
+---
+<<jump M7_CountProof>>
+===
+
+title: M7_CountProof
+---
+// Counted fresh each time, so side quests done before choosing still count.
+<<set $proof to 0>>
+<<if flag("flag.m5-vettel-custody")>>
+    <<set $proof to $proof + 1>>
+<<endif>>
+<<if flag("flag.m5-tobs-witness")>>
+    <<set $proof to $proof + 1>>
+<<endif>>
+<<if flag("flag.s2-ledger-taken")>>
+    <<set $proof to $proof + 1>>
+<<endif>>
+<<if flag("flag.s1-tarrow-confessed")>>
+    <<set $proof to $proof + 1>>
+<<endif>>
+<<if flag_int("flag.m3-miners-saved") > 0>>
+    <<set $proof to $proof + 1>>
+<<endif>>
+<<set $gain to 10>>
+<<if $proof <= 1>>
+    <<set $gain to 5>>
+<<endif>>
+<<jump M7_Decide>>
+===
+
+title: M7_Decide
+---
+-> How strong is what I've got? <<if not $strength_asked>> #line:m7_strength
+    <<jump M7_Strength>>
+-> \[Penn's ledger\] Show Factor Teague what Penn's been doing. <<if flag("flag.s2-ledger-taken") and not flag("flag.s2-penn-exposed") and not flag("flag.m7-penn-exposed")>> #line:m7_expose_penn
+    <<set_flag flag.m7-penn-exposed true>>
+    <<standing faction.house-fennimore 5>>
+    <<standing individual.lucan-teague 5>>
+    <<standing individual.osric-penn -10>>
+    Teague reads two pages and closes the ledger very gently.
+    Factor Teague: Master Penn. Walk with my clerk, please. Slowly.
+    Penn goes, white as chalk. The crowd at the fence enjoys it enormously.
+    <<jump M7_Decide>>
+-> Give it to Lady Thorne. #line:m7_give_thorne
+    <<jump M7_GiveThorne>>
+-> Give it to Bishop Anselm. #line:m7_give_church
+    <<jump M7_GiveChurch>>
+-> Give it to Factor Teague, for House Fennimore. #line:m7_give_bank
+    <<jump M7_GiveBank>>
+-> Sell it to Sir Garrick. #line:m7_give_blackwood
+    <<jump M7_GiveBlackwood>>
+-> Not yet. I need time to think. #line:m7_not_yet
+    Lady Thorne: Then think. But don't make us wait long. Nobody here is patient.
+    <<hint "When you're ready, talk to the Bishop or the factor on the chapel green.">>
+===
+
+title: M7_Strength
+---
+<<set $strength_asked to true>>
+<<if $proof <= 1>>
+    Lady Thorne: Thin. A letter anyone could have forged, and no one alive to swear to it. Blackwood will call it paper and shrug.
+<<elseif $proof <= 3>>
+    Lady Thorne: Solid. Not every witness I'd like, but enough that no one can laugh it off.
+<<else>>
+    Lady Thorne: Strong. Witnesses, books, a confession. Whoever holds this can hurt Blackwood badly.
+<<endif>>
+<<if not flag("flag.m5-vettel-custody")>>
+    Vettel's sworn word would help. She's not here to give it.
+<<endif>>
+<<if not flag("flag.s2-ledger-taken")>>
+    Someone should be looking at Penn's books. Master Brack at the assay house seemed to think so.
+<<endif>>
+<<if not flag("flag.s1-tarrow-confessed")>>
+    Whoever sold that powder could name a name. Brunna has been asking.
+<<endif>>
+<<jump M7_Decide>>
+===
+
+title: M7_GiveThorne
+---
+<<set_flag flag.m7-proof-thorne true>>
+<<detour M7_Given>>
+Lady Thorne takes the orders, the letter and the ledger, and holds them as if they might bite.
+Lady Thorne: Thank you. My miners will have their answer. So will Blackwood.
+<<standing faction.free-lords {$gain}>>
+<<standing individual.elinor-thorne {$gain}>>
+<<standing faction.house-blackwood -10>>
+<<standing standing.law-chaos 5>>
+<<if $proof <= 1>>
+    <<give_copper 3000>>
+<<else>>
+    <<give_copper 6000>>
+<<endif>>
+Lady Thorne: The vale's thanks, in coin. It's not enough. Nothing would be.
+<<if flag("flag.m7-proof-strong")>>
+    <<set_flag flag.m7-harwick-came true>>
+    Before the day is out, Baron Harwick himself rides in. Grey, heavy, mud to the knee, twenty riders behind him.
+    Baron Harwick: I read the copy on the road. It's enough. The Free Lords will not be bought and blown up one mine at a time.
+    Baron Harwick: I'm calling the banners. Blackwood will call his. You did the vale a service. You also started a war.
+<<else>>
+    Before the day is out, a rider comes in hard from the north with a letter from Baron Harwick.
+    <<read readable.harwick-letter>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: Good. That was right. War's coming, but that was right.
+    <<standing companion.wren-ashby 10>>
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: The Lady's not perfect. But she came to the funerals.
+    <<standing companion.tobias-underhill 5>>
+<<endif>>
+<<jump M7_VaneHarrow>>
+===
+
+title: M7_GiveChurch
+---
+<<set_flag flag.m7-proof-church true>>
+<<detour M7_Given>>
+Bishop Anselm takes the proof and hands it, without looking, to a clerk in grey.
+Bishop Anselm: The Church thanks you. A court will sit. Justice is slow, but it's thorough.
+<<standing faction.church {$gain}>>
+<<standing individual.anselm {$gain}>>
+<<standing faction.order-of-the-pyre 5>>
+<<standing standing.law-chaos 5>>
+<<standing individual.elinor-thorne -5>>
+<<if $proof <= 1>>
+    <<give_copper 2000>>
+<<else>>
+    <<give_copper 4000>>
+<<endif>>
+Bishop Anselm: A gift for the road, and the Church's blessing. One of those is worth more than it looks.
+<<if flag("flag.m7-proof-strong")>>
+    <<set_flag flag.m7-archbishop-ward true>>
+    Bishop Anselm: This goes higher than me. I'll write to Archbishop Ward himself. Not Holt. Ward.
+    Up on the chapel steps, Rook goes very still at that name.
+<<else>>
+    Bishop Anselm: I'll write to Archbishop Holt. He'll know what to do with it.
+<<endif>>
+Lady Thorne says nothing. She doesn't need to. Her face says it all.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: The Church. Lovely. Who's going to bury the miners, the Bishop?
+    <<standing companion.tobias-underhill -10>>
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: You've just made the Ashen Order a great deal stronger. I hope you know that.
+    <<standing companion.aurelian-vance -5>>
+<<endif>>
+<<jump M7_VaneHarrow>>
+===
+
+title: M7_GiveBank
+---
+<<set_flag flag.m7-proof-bank true>>
+<<detour M7_Given>>
+Factor Teague takes the proof with two fingers, reads every page, and puts it away in a locked case.
+Factor Teague: House Fennimore will settle the vale's debts. All of them. And then, naturally, the vale will owe us.
+<<standing faction.house-fennimore {$gain}>>
+<<standing individual.lucan-teague {$gain}>>
+<<standing faction.free-lords -5>>
+<<standing individual.elinor-thorne -10>>
+<<if $proof <= 1>>
+    <<give_copper 5000>>
+<<else>>
+    <<give_copper 10000>>
+<<endif>>
+Factor Teague: Your fee. Dame Constance likes to pay promptly. It makes people come back.
+<<if flag("flag.m7-proof-strong")>>
+    <<set_flag flag.m7-sale-cancelled true>>
+    Factor Teague: And Master Penn's sale of the Lady's debts to Blackwood? Cancelled. Outright. Blackwood gets nothing.
+    Sir Garrick's smile slips, just for a moment.
+<<endif>>
+Lady Thorne: So the vale belongs to a counting-house now. Well. At least they can count.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Bankers. The only folk who come out of a mine disaster richer.
+    <<standing companion.tobias-underhill -5>>
+<<endif>>
+<<jump M7_VaneHarrow>>
+===
+
+title: M7_GiveBlackwood
+---
+<<set_flag flag.m7-proof-blackwood true>>
+<<detour M7_Given>>
+Sir Garrick takes the proof and tucks it into his coat without even looking at it.
+Sir Garrick: A sensible choice. His Grace rewards sense.
+<<standing faction.house-blackwood {$gain}>>
+<<standing individual.garrick-vane {$gain}>>
+<<standing faction.free-lords -20>>
+<<standing individual.elinor-thorne -20>>
+<<standing standing.good-evil -10>>
+<<if flag("flag.m7-proof-strong")>>
+    <<set_flag flag.m7-blackwood-remembers true>>
+    <<give_copper 40000>>
+    Sir Garrick: Double. For proof this good, His Grace pays double. And he remembers who he paid, and why.
+<<elseif $proof <= 1>>
+    <<give_copper 10000>>
+    Sir Garrick: Half the usual. Forgeries are cheaper to bury.
+<<else>>
+    <<give_copper 20000>>
+    Sir Garrick: Two hundred crowns. More than the mine made in a good year.
+<<endif>>
+Lady Thorne looks at you as if you were a stranger. Then she turns her back.
+The crowd at the fence goes quiet, then starts to mutter.
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: You sold them. The miners. You sold them to the man who paid for the fuse.
+    <<standing companion.tobias-underhill -10>>
+<<endif>>
+<<jump M7_VaneHarrow>>
+===
+
+title: M7_Given
+---
+// Shared by every choice (a detour): the proof's strength, and who stands up to give it weight.
+<<set_flag flag.m7-proof-given true>>
+<<quest_objective quest.unwritten-door choose>>
+<<if flag("flag.m5-vettel-custody")>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if flag("flag.m5-tobs-witness")>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if flag("flag.s2-ledger-taken")>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if flag("flag.s1-tarrow-confessed")>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if flag_int("flag.m3-miners-saved") > 0>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if $proof <= 1>>
+    <<set_flag flag.m7-proof-thin true>>
+    Sir Garrick: Forgeries. Clever ones, I grant you. Nobody in Stonehaven will believe a word.
+<<elseif $proof >= 4>>
+    <<set_flag flag.m7-proof-strong true>>
+<<endif>>
+<<if flag("flag.m5-tobs-witness") and in_party("companion.tobias-underhill")>>
+    Tobs steps up beside you, hat in his hands, and tells the green what he did and who paid for it.
+<<endif>>
+<<if flag("flag.m5-vettel-custody")>>
+    Mags Vettel, in irons between two guards, looks at Sir Garrick and says nothing. Everyone sees the look.
+<<endif>>
+<<if flag_int("flag.m3-miners-saved") > 0>>
+    A miner you dug out of the upper workings pushes to the fence and tells it plainly. The wall was blown, not fallen.
+<<endif>>
+===
+
+title: M7_VaneHarrow
+---
+// Vane and Captain Harrow, by the proof's holder. C1 (T-7) changes how Harrow's part ends, not whether it happens.
+<<if flag("flag.m7-proof-blackwood")>>
+    <<set_flag flag.m7-vane-stays true>>
+    Sir Garrick and his captain, Edwin Harrow, stroll back to their lodgings. Nobody stops them. Nobody would dare.
+    <<jump M7_Wren>>
+<<elseif flag("flag.m7-proof-thin")>>
+    <<set_flag flag.m7-vane-stays true>>
+    Sir Garrick: Good day, all. Captain Harrow, I think we'll stay a while. The air here is so bracing.
+    He stays, smiling. With proof this thin, no one can touch him.
+<<elseif flag("flag.m7-proof-thorne")>>
+    <<if flag("flag.m5-vettel-fled")>>
+        <<set_flag flag.m7-vane-fled true>>
+        Sergeant Ada Moss goes for Vane's lodgings with six guards. The rooms are empty, the hearth still warm.
+        Sergeant Moss: Gone. Someone warned them. My guess is a sergeant we didn't catch.
+    <<else>>
+        <<set_flag flag.m7-vane-arrested true>>
+        Sergeant Ada Moss: Sir Garrick Vane. Captain Edwin Harrow. By Lady Thorne's order, you're under arrest.
+        Sir Garrick: How tiresome. Very well. Harrow, do try not to break anything.
+        Harrow says nothing. He looks at the crowd as if he were counting it.
+    <<endif>>
+<<elseif flag("flag.m7-proof-church")>>
+    <<set_flag flag.m7-vane-church-court true>>
+    Bishop Anselm: Sir Garrick, Captain Harrow: you'll come to Saint's Ford, as guests of the Church, until the court sits.
+    Sir Garrick: Guests. How charming. I've always wanted to see a Church cell from the inside.
+<<elseif flag("flag.m7-proof-bank")>>
+    <<set_flag flag.m7-vane-left true>>
+    Factor Teague: Sir Garrick, House Fennimore would consider it a kindness if you left the vale. Quietly. Today.
+    Sir Garrick: A kindness. Of course. Harrow, the horses.
+    They're gone by noon. No one is arrested. No one is anything.
+<<endif>>
+<<jump M7_Rook>>
+===
+
+title: M7_Wren
+---
+// Wren on the sale to Blackwood: she fights only if Uneasy or worse; otherwise she leaves.
+<<if not in_party("companion.wren-ashby")>>
+    <<jump M7_Rook>>
+<<endif>>
+<<if not approval_at_least("companion.wren-ashby", "Neutral")>>
+    <<set_flag flag.m7-wren-turns true>>
+    <<leave_party companion.wren-ashby>>
+    Wren: No. No, I've watched you for weeks, and I kept telling myself I'd got you wrong.
+    Wren: I've seen what men like Vane do to villages. You just sold him one. Draw.
+    <<fight encounter.m7-wren>>
+    <<stop>>
+<<endif>>
+<<set_flag flag.m7-wren-left true>>
+<<leave_party companion.wren-ashby>>
+Wren: I'm done. Not angry. Just done.
+Wren: I hope it was worth it. I'll see you again, one day. Pray it's on the same side.
+She walks away towards the Grey Company camp and doesn't look back.
+<<jump M7_Rook>>
+===
+
+title: M7_AfterWren
+---
+// Story trigger once Wren is beaten (flag.m7-wren-fought).
+Wren is down on one knee, breathing hard. She drops her sword before you can tell her to.
+Wren: Fine. You win. You're better than me. That's not the same as right.
+She gets up slowly and limps away. Nobody in the crowd moves to help either of you.
+<<jump M7_Rook>>
+===
+
+title: M7_Rook
+---
+// Rook's verdict: by suspicion and choices, never the Mark's Claimed stage. The second asking is his test.
+<<if suspicion_stage() >= 2 or (flag("flag.m6-ward-broken") and mark_visible())>>
+    <<set $rook_verdict to "denounced">>
+<<elseif suspicion_stage() >= 1 or flag("flag.s5-elsa-hidden")>>
+    <<set $rook_verdict to "watched">>
+<<else>>
+    <<set $rook_verdict to "cleared">>
+<<endif>>
+<<autosave>>
+That evening, Inquisitor Rook sends for you. He's waiting in the Chapel of St. Wendel, alone, a single candle lit.
+<<if $rook_verdict == "denounced">>
+    <<jump M7_RookDenounced>>
+<<elseif $rook_verdict == "watched">>
+    <<jump M7_RookWatched>>
+<<endif>>
+<<jump M7_RookCleared>>
+===
+
+title: M7_RookCleared
+---
+Rook: Sit. This will not take long.
+Rook: On the third of Leaffall you stood nearer the deep gallery than any living soul. What touched you there?
+-> "Cold. Nothing more." #line:m7_rook_cold_1
+    <<set $rook_first to "cold">>
+-> "Ask the dead." #line:m7_rook_dead_1
+    <<set $rook_first to "dead">>
+-> "Something spoke to me. In the dark." #line:m7_rook_truth_1
+    <<set $rook_first to "truth">>
+    <<suspicion 5>>
+Rook: I have nineteen statements from this town. Yours agrees with the frightened ones. That is unusual, in a guilty person.
+Rook: What touched you there?
+-> "Cold. Nothing more." #line:m7_rook_cold_2
+    <<jump M7_RookSecondCold>>
+-> "Ask the dead." #line:m7_rook_dead_2
+    <<jump M7_RookSecondDead>>
+-> "Something spoke to me. In the dark." #line:m7_rook_truth_2
+    <<jump M7_RookSecondTruth>>
+===
+
+title: M7_RookSecondCold
+---
+<<if $rook_first == "cold">>
+    <<jump M7_RookSame>>
+<<endif>>
+<<jump M7_RookChanged>>
+===
+
+title: M7_RookSecondDead
+---
+<<if $rook_first == "dead">>
+    <<jump M7_RookSame>>
+<<endif>>
+<<jump M7_RookChanged>>
+===
+
+title: M7_RookSecondTruth
+---
+<<if $rook_first == "truth">>
+    <<jump M7_RookSame>>
+<<endif>>
+<<suspicion 5>>
+<<jump M7_RookChanged>>
+===
+
+title: M7_RookSame
+---
+Rook: The same answer. Good. Liars improve theirs.
+Rook: I find no cause. I do not find innocence. That was never mine to find.
+Rook: I leave for Saint's Ford on Gerardsday. I keep my notes. Ash is honest.
+<<set_flag flag.m7-rook-cleared true>>
+<<standing individual.matthias-rook 5>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Did he just promise to come back? Politely?
+<<endif>>
+<<jump M7_Dream>>
+===
+
+title: M7_RookChanged
+---
+Rook: A different answer. Interesting. The first was for me. I wonder who the second was for.
+Rook: I find no cause. But I think I will stay a while, all the same.
+<<jump M7_RookStays>>
+===
+
+title: M7_RookWatched
+---
+<<if mark_hidden() and mark_stage() >= 1>>
+    Rook: You wear gloves well. Most people fidget with them.
+<<endif>>
+Rook: I asked you once what touched you in the deep. I ask again.
+-> "Cold. Nothing more." #line:m7_rook_watched_cold
+-> "Ask the dead." #line:m7_rook_watched_dead
+-> "Something spoke to me. In the dark." #line:m7_rook_watched_truth
+    <<suspicion 5>>
+Rook: I have no confession, and I will not invent one. Others in my Order would. Remember that I did not.
+<<jump M7_RookStays>>
+===
+
+title: M7_RookStays
+---
+<<set_flag flag.m7-rook-watched true>>
+Rook: I am staying in the vale. Father Tobin has a spare cell and a patient nature.
+-> "Is that a threat?" #line:m7_rook_threat
+    Rook: It is a schedule.
+-> Say nothing. #line:m7_rook_silent
+Rook: Do good work here. I will see all of it.
+<<if in_party("companion.wren-ashby")>>
+    Wren: I've served under men like him. They don't get tired.
+<<endif>>
+<<jump M7_Dream>>
+===
+
+title: M7_RookDenounced
+---
+<<set_flag flag.m7-rook-denounced true>>
+He doesn't ask you to sit. He walks past you, out onto the chapel steps, where half the town can see.
+Rook: By authority of the Ashen Order, I name this person touched by an unholy thing, and unfit to walk free among the faithful.
+<<if flag("flag.m7-proof-thorne")>>
+    Sergeant Moss: Lady Thorne's court sits in this town, Inquisitor, not yours. This one's in her service and under her roof.
+<<elseif flag("flag.m7-proof-church")>>
+    Bishop Anselm: The Inquisitor forgets whose diocese he stands in. The matter is mine now. It will keep.
+<<elseif flag("flag.m7-proof-bank")>>
+    Factor Teague: House Fennimore has an interest in this person's continued liberty. You may write to Avonmere.
+<<else>>
+    Sir Garrick: His Grace's friends are not yours to take, Inquisitor. Do write to Stonehaven. I'm sure they'll be fascinated.
+<<endif>>
+Rook: A name can be sheltered. It cannot be unsaid.
+Rook: I asked you twice, in the spring and in the deep. You had two chances to be a frightened witness. Now you are a named one.
+Rook: Ash is honest. I can wait.
+He keeps a lock too. A small one. #mark
+<<standing individual.matthias-rook -10>>
+<<jump M7_Dream>>
+===
+
+title: M7_Dream
+---
+// The epilogue dream: the partner version if the Mark is at Marked or higher; otherwise by the ward choice.
+<<set_flag flag.m7-dream-seen true>>
+<<fade_out 1.5>>
+That night you sleep, and the cold comes to find you.
+<<fade_in 1.5>>
+<<if mark_stage() >= 2>>
+    <<jump M7_DreamPartner>>
+<<elseif flag("flag.m6-ward-broken")>>
+    <<jump M7_DreamBroke>>
+<<endif>>
+<<jump M7_DreamMended>>
+===
+
+title: M7_DreamBroke
+---
+You came back. #mark
+Most only listen. You opened your hand. #mark
+Thank you. I had forgotten how that is said, so I am practising. #mark
+The stone you broke was one of many. I will not ask you about the others tonight. #mark
+When you want something, you know how to ask. #mark
+<<jump M7_DreamReply>>
+===
+
+title: M7_DreamMended
+---
+You closed it. Carefully, too. They would have liked you. #mark
+I am not angry. It was a door I no longer need. #mark
+But I notice you kept the hand. #mark
+Keep it. A thing can be mended and still be open. #mark
+I learned patience in the dark, and you have seen how long the dark was. #mark
+<<jump M7_DreamReply>>
+===
+
+title: M7_DreamPartner
+---
+There you are. I was beginning to miss you. #mark
+Count what you have done since the hill. Count how much of it you did alone. #mark
+I do not say it to shame you. Partners keep honest books. #mark
+<<if flag("flag.m7-rook-denounced")>>
+    They have a name for you now, in the town. They have none for me. We can share yours a while. #mark
+<<endif>>
+Rest. There is a great deal to do, and I would not do it with anyone else. #mark
+<<jump M7_DreamReply>>
+===
+
+title: M7_DreamReply
+---
+-> Say nothing. #line:m7_dream_silent
+-> "What are you?" #line:m7_dream_what
+    Unwritten. For now. #mark
+-> "I'm not yours." #line:m7_dream_not_yours
+    No. You are your own. That is why I chose well. #mark
+<<if mark_stage() >= 2>>
+    I will find you again. It will not take long. #mark
+<<elseif flag("flag.m6-ward-broken")>>
+    I will find you again. I always know where the door is. #mark
+<<else>>
+    I will find you again. You need not look for me. #mark
+<<endif>>
+You wake to Corvin's Night lamps in every window of Silverdell, and the cold in your hand, quiet for now.
+<<jump M7_End>>
+===
+
+title: M7_End
+---
+<<set_flag flag.m7-done true>>
+<<quest_complete quest.unwritten-door>>
+<<autosave>>
+<<end_screen>>
+<<hint "The vale is still open. Finish what you started, or rest. The story continues.">>
+===
+
+title: M7_Claimant
+---
+// Bishop Anselm and Factor Teague on the chapel green: back to the choice until the proof is given.
+<<if not flag("flag.m7-proof-given")>>
+    <<jump M7_Choice>>
+<<endif>>
+<<if flag("flag.m7-proof-church")>>
+    Bishop Anselm: The court will sit. Thank you again.
+<<elseif flag("flag.m7-proof-bank")>>
+    Factor Teague: Dame Constance sends her thanks. In writing, naturally.
+<<else>>
+    They have nothing more to say to you. Not politely, anyway.
+<<endif>>
+===

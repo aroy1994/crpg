@@ -175,7 +175,14 @@ namespace Crpg.Tests.PlayMode
             while (DialogueController.IsAnyOpen && Time.realtimeSinceStartup - start < 90f)
             {
                 var reading = Object.FindAnyObjectByType<PartyScreens>().Reading;
-                if (reading.IsOpen)
+                var ending = Object.FindAnyObjectByType<PartyScreens>().Ending;
+                if (ending.IsOpen)
+                {
+                    // T-6: the end screen: log the summary, then keep exploring.
+                    Debug.Log($"[{what}] end screen: {string.Join(" / ", ending.Lines)}");
+                    ending.Close();
+                }
+                else if (reading.IsOpen)
                 {
                     // T-4: a letter or notice opened by the conversation: read, then put it down.
                     Debug.Log($"[{what}] reads: {reading.Text.Split('\n')[0]}");
