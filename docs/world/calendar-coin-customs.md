@@ -16,7 +16,7 @@ Everyday details for dialogue, the journal, shops and readables.
 ## Holidays
 - **Mara's Wells** (Greening): wells dressed with flowers; healers bless water.
 - **Midsummer Fires** (Midsummer): hill bonfires; officially St. Hilde's, really older; the Pyre dislikes how much country folk enjoy it.
-- **Wendel's Day** (20 Reaping): miners and farmers process with picks and sheaves; Silverdell's biggest feast ever, six weeks before the blast.
+- **Wendel's Day** (20 Reaping): miners and farmers process with picks and sheaves; Silverdell's biggest feast ever, two weeks before the blast.
 - **Corvin's Night** (1 Frostfall): night of the dead; lamps left in windows so the dead find the Gate. Silverdell keeps it solemnly this year; **it can fall during the first release.**
 - **Crowning Day** (25 Darkening): the Empire's founding feast.
 - **Saints' Days:** turn of the year; debts are reckoned before the last one (why Fennimore's pressure on Lady Thorne is timed for winter).

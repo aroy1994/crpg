@@ -25,13 +25,14 @@ Minor townsfolk, shops, rumors and street chatter. Adds to `docs/world/starting-
 - **Hettie Larch:** laundress; hears everything; sells gossip for pennies.
 - **Brother Kell:** Father Tobin's young assistant, frightened and eager; wants to join the Pyre.
 - **Sergeant Ada Moss:** Lady Thorne's captain of the guard, four guards for a whole boomtown; overworked and honest.
-- **Fenwick Tully:** peddler of worthless "lucky silver charms"; later sells fake "Vigil relics".
+- **Fenwick Tully:** peddler of worthless "lucky silver charms"; **after M6 only**, sells fake "ring-people relics".
 - **The Hobb twins:** halfling carters from Brackenridge, furious that the Silverrun is ruining their orchards.
 - **Gerta Stone:** dwarf widow of a miner killed in the blast; blames the humans, the bankers and the Duke, in that order.
 - **Lark:** scrappy street kid who runs messages for a penny and knows the Diggings' back ways.
 - **Master Quill:** traveling Collegium clerk who checks magic licenses at the market.
 
 ## Rumors (Lucky Strike and street)
+**Naming rule:** townsfolk don't know the words "Vigil" or "ward stone". They say "the ring-people", "the old watchers" and "the ring-stones". "The Vigil" enters play only through Father Tobin, Vance or the inscriptions in M6.
 Tags are for writers only; the player never sees them.
 1. "It wasn't gas that blew the mine. My cousin smelled black powder." *(True; Brunna's lead.)*
 2. "Lady Thorne owes more than the whole vale is worth." *(Half.)*
@@ -40,8 +41,8 @@ Tags are for writers only; the player never sees them.
 5. "The survivor from the mine has a cursed hand. Saw it glow." *(Half: the mark.)*
 6. "The Pyre burned a witch in Saint's Ford last spring. Wrong woman, they say." *(True.)*
 7. "The old folk in the woods can cure the sleeping sickness." *(Half; S3's second cure.)*
-8. "The ward-stones under the hill were put there by giants." *(False; mystery tease, no one knows who built them.)*
-9. "The Vigil never died. They walk the world in plain clothes, watching." *(Unknown: deliberate mystery. Never confirm or deny.)*
+8. "The ring-stones under the hill were put there by giants." *(False; mystery tease, no one knows who built them. **After M6 only.**)*
+9. "The old watchers never died. They walk the world in plain clothes, watching." *(Unknown: deliberate mystery. Never confirm or deny. **After M6 only.**)*
 10. "The Emperor's dying. When he does, the Duke means to be next." *(True enough.)*
 11. "Baron Harwick would sooner eat his own boots than bow to Blackwood." *(True.)*
 12. "There's silver enough down there to buy a crown." *(Half.)*
@@ -55,7 +56,7 @@ Tags are for writers only; the player never sees them.
 - "The Lady can't hold this town with four guards and a prayer."
 - "Raven silver spends the same as any other. Doesn't mean I'll take it."
 - "Did you hear the bell? Another one gone in the infirmary."
-- "Gloves in summer? Now there's someone with something to hide." *(only when the mark is hidden by gloves)*
+- "Gloves indoors? Now there's someone with something to hide." *(only when the mark is hidden by gloves)*
 - "Pyre's in town. Keep your herbs out of sight."
 - "Grey stream again. My apples taste of tin."
 - "They say the Collegium sent a magister. Now we'll get answers, or bills."

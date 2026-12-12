@@ -4,6 +4,8 @@ Art direction for the Breach (mine level 3) and every future Elder Age ruin, inc
 
 **Mystery rule:** this describes how Elder Age places look and feel. It never says who built them, what they were like, or whether any ancestry descends from them. The look should make players ask those questions, not answer them.
 
+**Build rule (2026-12-12):** the Breach is built **only from the Blender Elder kit** below. The free hand-painted dungeon pack (brick and mortar) is for the mine levels only.
+
 ## One-line feel
 **Too old, too smooth, built for someone not quite human.** The mine is rough timber, mud and lamp-light; the Breach is seamless dark stone, cold ward-light and silence.
 

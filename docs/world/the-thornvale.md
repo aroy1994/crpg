@@ -22,10 +22,10 @@ The starting region beyond Silverdell, for placing side quests and later content
 | Place | Held by | What's there | Story use |
 |---|---|---|---|
 | Silverdell | Lady Elinor Thorne | Boomtown and old village; the Deepdelve mine | First release |
-| Saint's Ford | Bishop Anselm (Church land) | Walled river town at the Avel ford; the vale's cathedral-church and main market | The Bishop comes from here (M7); tithe disputes (S6) |
+| Saint's Ford | Bishop Anselm (Church land) | Walled river town at the Avel ford; the vale's cathedral-church and its yearly fair | The Bishop comes from here (M7); tithe disputes (S6) |
 | Harwick Keep | Baron Harwick | Squat old keep over a mill town on the Avel | Free Lords politics |
 | Pellbrook | disputed (Sir Oswin Pell, recently dead; two heirs) | Manor and three hamlets | Later seed: the disputed inheritance |
-| Merrow | merchant council (unwillingly under Harwick) | Busiest market town on the Avel | Later seed: the free-city charter |
+| Merrow | merchant council (unwillingly under Harwick) | The vale's market town, busiest on the Avel | Later seed: the free-city charter |
 | Greywater Abbey | the Abbess (Church land) | Abbey of St. Mara by a lake; hospice, herb gardens | Healing; neutral ground |
 | Brackenridge | halfling farmers under Harwick | Round-doored farmhouses, orchards, beehives | Downstream of the grey Silverrun |
 | Lowmere (ruins) | no one | Village burned by Blackwood's soldiers in 783 | Wren's home; C1 |

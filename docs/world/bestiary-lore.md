@@ -27,7 +27,7 @@ In-world descriptions and **Recall Knowledge** facts for first-release creatures
 - **Skill:** Religion or Society. **Facts:** (1) Inquisitor of the Order of the Pyre, divine caster of St. Hilde. (2) Never known to burn anyone without a confession; he gets confessions. (3) Archbishop Holt protects him; harming him brings the Order down on the whole vale.
 
 ## The Touched (the Breach and near it)
-Living things, and some old things, that **Vaelthas brushed past** as he escaped. Miners call them "the Touched". Whether he made them on purpose is never stated.
+Living things, and some old things, that **the escaping Prisoner brushed past** (internal note: Vaelthas; never name him to the player). Miners call them "the Touched". Whether he made them on purpose is never stated.
 - **Look:** violet frost on fur, shell or skin; eyes that reflect violet; long stillness then sudden movement; a faint whisper only the marked can hear. **Wrong, not wounded:** no open flesh, no gore.
 
 ### Touched rats and crawlers
@@ -39,7 +39,7 @@ Living things, and some old things, that **Vaelthas brushed past** as he escaped
 
 ### The Touched horror (M6 final fight)
 - A large thing fattened on the power leaking from a broken ward stone: a knot of frost, shadow and stolen ward-light around a crawler's shell.
-- **Skill:** Occultism. **Facts:** (1) Cutting it off from the stone weakens it. (2) Slow to turn: attackers on two sides do well. (3) It's not Vaelthas, only something he left behind.
+- **Skill:** Occultism. **Facts:** (1) Cutting it off from the stone weakens it. (2) Slow to turn: attackers on two sides do well. (3) It is not the thing that escaped, only something it left behind.
 
 ### Brood Horror (kept for later)
 - Level 5, already built as data. Lore to be written when used.

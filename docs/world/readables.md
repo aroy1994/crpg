@@ -1,8 +1,10 @@
-# Readables (repo copy; approved by the owner 2026-12-12, Decisions Log W14)
+# Readables (approved by the owner 2026-12-12, Decisions Log W14; review fixes applied 2026-12-12)
 
 The actual text of letters, notes, notices and inscriptions the player can read in the first release. Each is tied to a step in `docs/story/quest-outline.md`. **Use these texts as written.** Suggested IDs follow our `readable.*` style; rename only if a clash requires it.
 
-**Rules:** original text; Teen; under a minute to read; dates use `docs/world/calendar-coin-customs.md` (the blast is **3 Leaffall, 812 AC**); may hint at the deliberate mysteries but never resolve them.
+**Powder trail (fixed 2026-12-12):** Pratt's Supply → **Jem Tarrow**, a Diggings pawnbroker and fence → Captain Edwin Harrow → the Burnt Mill → Vettel's crew. Side quest S1 follows it to Tarrow, who can name Harrow.
+
+**Rules:** never print the Prisoner's true name in anything the player can read; original text; Teen; under a minute to read; dates use `docs/world/calendar-coin-customs.md` (the blast is **3 Leaffall, 812 AC**); may hint at the deliberate mysteries but never resolve them.
 
 ## Prologue and town
 
@@ -60,19 +62,19 @@ The actual text of letters, notes, notices and inscriptions the player can read 
 *A greasy notebook in a careful hand.*
 > **28 Reaping.** Broke into the new gallery at the forty-yard mark. Good ore. Wall at the end is not rock. Smooth as a church window, black, with rings cut in it. Men don't like it.
 >
-> **30 Reaping.** Ironvein came down and looked. Said she's never seen its like and she's seen a deal. Says leave it. The Lady's agent says dig.
+> **30 Reaping.** Ironvein came down and looked. Said she's never seen its like and she's seen a deal. Says leave it. The bank's man says dig.
 >
 > **1 Leaffall.** Two men quit. Hamm says he hears singing. I hear nothing but I'll admit the lamps burn low by that wall.
 >
 > **2 Leaffall.** Strangers in the camp asking about the deep gallery. Said they were buyers. Didn't look like buyers. Sent word to the Lady.
 >
-> **3 Leaffall.** Waiting for the Lady's answer. Keeping the men out of the deep gallery today whatever the agent says. Saints forgive me if I'm wrong.
+> **3 Leaffall.** Waiting for the Lady's answer. Keeping the men out of the deep gallery today whatever the bank's man says. Saints forgive me if I'm wrong.
 
 ### R7. Saboteur's note — `readable.vettel-note` (M3, on a dead or captured Hollow Banner)
 *Scrawled in charcoal on the back of a torn tavern bill.*
 > Third prop past the bend and the old shaft. Double the charge at the deep end where the wall is soft. Fuse long. We want the gallery down, not us.
 > Burn this.
-> — V.
+> — Mags
 
 ## The Deep Works (M5)
 
@@ -83,7 +85,7 @@ The actual text of letters, notes, notices and inscriptions the player can read 
 > Our friend in Silverdell will see to payment. Burn this when read.
 
 ### R9. Sir Garrick Vane's letter — `readable.vane-letter` (M5, evidence room)
-*Fine paper, careful hand, signed.*
+*Fine paper, careful hand, signed. Vane wrote "burn this" on the outside; Vettel kept it anyway (her line in M5: "I keep what I'm told to burn.").*
 > Sergeant Vettel,
 >
 > Our patron is satisfied with your proposal. The enclosed is half of the agreed sum in good coin. The remainder follows when the deep gallery is closed and the Lady's miners have no work.
@@ -105,7 +107,7 @@ The actual text of letters, notes, notices and inscriptions the player can read 
 
 ### R11. Bill of sale for powder — `readable.powder-bill` (side quest S1)
 *Found at a Diggings merchant's stall.*
-> Sold to "a friend of the Burnt Mill": 4 kegs blasting powder, army grade, no questions. Paid in Raven silver. — J. Pratt, Pratt's Supply
+> Sold to Jem Tarrow, for "a friend of the Burnt Mill": 4 kegs blasting powder, army grade, no questions. Paid in Raven silver. — J. Pratt, Pratt's Supply
 > *(And underneath, scratched out but readable:)* Never again. They looked at me like I was already dead.
 
 ### R12. Osric Penn's private ledger — `readable.penn-ledger` (side quest S2)
@@ -154,8 +156,8 @@ The player can't read Elder script. A successful check (Occultism, Religion or S
 > give us honest work and an honest wage,
 > and bring us home by lamplight.
 
-### R18. Lowmere marker — `readable.lowmere-stone` (Wren's quest C1, at the ruins)
-*A rough stone with names cut by hand, some barely legible.*
+### R18. Lowmere rubbing — `readable.lowmere-rubbing` (Wren's quest C1; Wren carries it)
+*A charcoal rubbing on old cloth, taken from the marker stone at Lowmere's ruins. Wren shows it when C1 begins. (Lowmere itself isn't in the first release.)*
 > Lowmere. 783.
 > Forty-one names follow.
-> *(Wren has added one fresh line, scratched recently:)* Not forgotten.
+> *(Below the rubbing, in Wren's hand:)* Not forgotten.

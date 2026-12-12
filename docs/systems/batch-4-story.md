@@ -20,11 +20,42 @@ Where this spec says "PM default", the project manager chose it; build it with n
   - **Wren:** steady, dry humor, tired of war but not of doing right.
   - **Tobs:** quick, funny, evasive, guilty.
   - **Vance:** brilliant, charming, hungry for knowledge; never quite answers a moral question.
-  - **[The Mark] / Vaelthas:** few words, intimate, patient, always offering; never threatens outright.
+  - **[The Mark] (the Prisoner; his true name is never shown):** few words, intimate, patient, always offering; never threatens outright.
 - **Length:** most lines under 30 words; most conversations under 25 nodes. Every important conversation offers at least one choice that a companion reacts to.
 - **Checks:** label as "[Skill DC N]". **PM default DCs:** use the GM Core DC-by-level table (fact-check on AoN) for the area's level; "hard" checks +2, "easy" −2. Failed checks are final unless tagged `#retry_on_improve`.
 - **Standing:** use the 4-6 named amounts; a typical choice moves a faction or person ±5, a major choice ±10 to ±15; morality ±5 for most choices, ±10 for major ones. Document every change in `choices-and-flags.md`.
 - Write a short **companion interjection** wherever a companion would obviously have something to say.
+
+## Review fixes (2026-12-12; read before continuing; applies to T-4 onward)
+An independent review of the docs found problems. The world docs in `docs/world/` and `docs/story/quest-outline.md` are now fixed; **re-read them**. Summary of what changes for the build:
+
+**Fix first (things already built in T-2 and T-3):**
+1. **Sealed order:** Lady Thorne's seal is **green wax with three thorns** (not red). Replace the `item.sealed-order` description and any Yarn mention, and make it readable with R1's exact text (`readable.thorne-order`).
+2. **The Prisoner's name:** "Vaelthas" must never appear in anything the player can read (dialogue, speaker labels, journal, item text, HUD, end screen). Internal IDs, data notes and comments are fine. Search the Yarn and data now and again at T-9.
+3. **The Breach dressing:** rebuild it from the Elder kit only (see T-2 above and `elder-age-look.md`): smooth pillars, scraped cartouches, three ward-stone states, the breach edge. Remove dungeon-pack brick and any carved pillars or faces from the Breach.
+
+**Story changes (all within the approved outline; see `quest-outline.md`):**
+- **Wren always joins:** Lady Thorne sends the player to the Grey Company camp in M2. Hale's lead becomes what his scouts saw. Wren stays recruitable at the camp until M7.
+- **Penn doesn't volunteer the debt sale:** the lead comes from Ludo Brack or Hettie Larch; Penn admits it only on a check.
+- **Rook** was already at Saint's Ford, arrives the next day and holds hearings in Father Tobin's chapel; M2's suspicion check is a **close look at the player's hand**.
+- Lady Thorne names the deadline (debts due on the last Saints' Day). Brunna's crews open the mine gate once two leads are done.
+- **Refusals:** leaving Tobs (rescued later by Brunna's crew; recruitable at the camp), refusing Vance (he goes down anyway; `flag.vance-refused`), taking Vane's coin (flag; Wren disapproves; Vane remembers in M7).
+- **The saboteurs are trapped** (the Elder wall made the blast far bigger and brought down the old shaft). Tobs knows the mine because he worked weeks as a mucker to scout it.
+- **Powder trail:** Pratt → **Jem Tarrow** (Diggings pawnbroker and fence) → Captain Harrow → the Burnt Mill → Vettel. S1 ends with Tarrow, who can name Harrow.
+- **Vettel** kept Vane's letter ("I keep what I'm told to burn"); alive, she's a witness for M7. The saboteur's note is signed "— Mags".
+- **Payoffs:** saved miners appear in town and can testify; taking the ward fragment starts C3 and makes reasoning with the Vigil harder; reasoning with the Vigil gives S3's rite item, fighting gives loot; Tobs as witness or leverage (two options).
+- **Vigil:** Diplomacy works only after the rite, the closed-ring sign or Vance's reading; Tobin's line to clerics of St. Corvin.
+- **M7:** a factor sent by Dame Constance Fennimore represents the bank; Bishop Anselm is seeded earlier (S6 steward, a letter to Tobin, rumor 6). Wren fights on "sell to Blackwood" only if Uneasy or worse; otherwise she leaves. **Three epilogue dreams** (broke the ward, mended it, high Mark score).
+- **Vance on breaking the ward:** disapproves, unless he took the fragment first (then approves).
+- **First dream:** on the first rest after M4 begins.
+- **Opening lines by background** for why Lady Thorne trusted the player (T-3 follow-up: add if missing).
+- **Townsfolk never say "Vigil" or "ward stone":** they say "the ring-people", "the old watchers", "the ring-stones". Rumors 8–9 and Tully's fake relics only after M6.
+- **Wren's Lowmere marker** is a charcoal rubbing she carries (`readable.lowmere-rubbing`); no Lowmere scene in this release (unless the owner decides otherwise).
+- **Respec trainer:** a Grey Company drillmaster at Hale's camp.
+- **Final fight:** add ward-wraiths so it's severe for a level 3 party (a level 5 creature alone is only moderate); check the budget.
+- **Mark favor and gift fixes:** Cold Surge deals void damage, which doesn't hurt the Vigil's undead: keep that, and have the Mark comment on it. Unwritten Sight: a character who already has darkvision gets a +1 status bonus to Perception in darkness instead.
+
+**Waiting on the owner (don't build yet; placeholders are fine):** the new name for "the Order of the Pyre" (keep the ID `faction.order-of-the-pyre`; display names may change), the Mark's Faint stage and starting score, turning on Fennimore/Greenwarden/Collegium reputation, Rook's verdict outcomes, Vane and Harrow's endings, proof strength, Mark offers for clerics. The project manager will add these to this spec once decided.
 
 ## Lore pack (added 2026-12-12, owner-approved; read before T-4)
 Seven approved lore docs are now in `docs/world/`. Use them in every remaining task:
@@ -62,7 +93,7 @@ Seven approved lore docs are now in `docs/world/`. Use them in every remaining t
 ## T-2 Blender prop kit and world dressing (do right after T-1)
 Build with Blender scripts (see CLAUDE.md, "Art tools"). Painted-style materials or vertex-color gradients that sit well next to the free dungeon pack under our lighting.
 - **Mine:** timber supports and beams, rubble piles (3 sizes), collapsed-tunnel pieces, ore carts and rails, lanterns, ladders, barrels, crates, a winch, blasting-powder kegs, fuse cord coils.
-- **Elder Age:** carved pillars, arch, wall panels with "carvings" (relief made with geometry), broken ward stones (whole and shattered), the hero **ward stone** for M6 (with an emissive rune channel), a sealed door.
+- **Elder Age:** build exactly the kit in `docs/world/elder-age-look.md`: ring arch, **smooth** pillars (no capital, no carving, a spiral ward-light channel), plain panels with hairline seams, scraped cartouche panels, script bands, ring floor tiles (plus a cracked variant), ward stones in **three states** (intact, cracked, broken), the sealed round door (plus cracked-open), the warden alcove with a smooth mask, the dark well, and the breach edge. No faces, no tool marks. The Breach uses this kit only; the dungeon pack is for the mine.
 - **Story props:** the sealed order (scroll with wax seal), strongbox, ledger, letters, Blackwood silver coins in a chest, Hollow Banner badge, chapel cots and candles, a tithe barn shell, market stall variants.
 - **Town building kit (the owner says the world looks bare and blocky; this is a priority):** modular timber-frame walls, plaster panels, doors, shuttered windows, roofs (thatch and shingle), chimneys, porches, so Old Dell gets real houses, Thorne Manor, the chapel (with a bell tower), the mill (with a wheel), the Lucky Strike tavern, the assay house, the counting-house and the guildhall. **Boomtown pieces:** canvas tents, timber shacks, lean-tos, signboards, hitching rails, a mine-gate headframe.
 - **Set dressing everywhere:** fences, walls, carts, wagons, sacks, firewood, tools, market goods, a well, troughs, barrels and crates, lanterns on posts, laundry lines, banners. **Nature:** rocks and boulders, stumps, logs, bushes, simple stylized trees (low-poly trunks with clumped leaf cards), grass and flower patches, mud puddles. Sculpt the ground (terrain or meshes) so nothing sits on a flat plane: paths, slopes, a river bank for the mill.
