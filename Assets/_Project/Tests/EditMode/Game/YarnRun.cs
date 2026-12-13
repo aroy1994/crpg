@@ -1,0 +1,308 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using Crpg.Data;
+using Crpg.Game.Dialogue;
+using Crpg.Game.Party;
+using Yarn.Compiler;
+
+namespace Crpg.Tests.EditMode.Game
+{
+    /// <summary>
+    /// 4c: plays the real Yarn scripts without Unity, the way a player would. The compiled program runs on Yarn's own
+    /// virtual machine; every function and every state-changing command goes to <see cref="DialogueApi"/>, as in the
+    /// game (staging commands like camera moves are only recorded). Options are picked by preferred text, else the first
+    /// one available, so a test can walk a branch to its end and check what was said and set.
+    /// </summary>
+    public sealed class YarnRun : Yarn.IDialogueResponder
+    {
+        private const string ProjectFile = "Assets/_Project/Dialogue/Crpg.yarnproject";
+        private const int MaxSteps = 5000;
+
+        private static CompilationResult _compiled;
+
+        private readonly Yarn.Dialogue _dialogue;
+        private readonly string[] _prefer;
+        private bool _done;
+
+        public YarnRun(PartyState party, params string[] prefer)
+        {
+            Party = party;
+            Dice = new FixedDice();
+            Api = new DialogueApi(party, Dice);
+            _prefer = prefer ?? Array.Empty<string>();
+            var storage = new Yarn.MemoryVariableStore();
+            storage.Program = Compiled.Program;
+            _dialogue = new Yarn.Dialogue(storage) { Responder = this };
+            _dialogue.Program = Compiled.Program;
+            Register();
+        }
+
+        public PartyState Party { get; }
+
+        /// <summary>What every die rolls (capped by its size): 10 by default; 20 passes checks, 1 fails them.</summary>
+        public FixedDice Dice { get; }
+
+        public DialogueApi Api { get; }
+
+        /// <summary>Every line shown, as "Speaker: text" (or plain narration).</summary>
+        public List<string> Lines { get; } = new List<string>();
+
+        /// <summary>Every command run, as written ("set_flag flag.x true").</summary>
+        public List<string> Commands { get; } = new List<string>();
+
+        /// <summary>Every option offered (available or not), as "text" or "(unavailable) text".</summary>
+        public List<string> Offered { get; } = new List<string>();
+
+        public List<string> Chosen { get; } = new List<string>();
+
+        public List<string> Nodes { get; } = new List<string>();
+
+        /// <summary>Lines and chosen options together, in order, for readable failure messages.</summary>
+        public string Transcript => string.Join("\n", Lines);
+
+        public static CompilationResult Compiled
+        {
+            get
+            {
+                if (_compiled == null)
+                {
+                    var project = Project.LoadFromFile(Path.GetFullPath(ProjectFile));
+                    _compiled = Compiler.Compile(CompilationJob.CreateFromProject(project));
+                }
+
+                return _compiled;
+            }
+        }
+
+        public static bool NodeExists(string node) => Compiled.Program.Nodes.ContainsKey(node);
+
+        /// <summary>Plays a node to the end (or to a fight or a stop). Returns this run, for chaining asserts.</summary>
+        public YarnRun Play(string node)
+        {
+            _done = false;
+            _steps = 0;
+            _dialogue.SetNode(node, CancellationToken.None).GetAwaiter().GetResult();
+            _dialogue.Start(_cancel.Token).GetAwaiter().GetResult();
+            return this;
+        }
+
+        private int _steps;
+        private readonly CancellationTokenSource _cancel = new CancellationTokenSource();
+
+        private void Step()
+        {
+            if (++_steps > MaxSteps)
+            {
+                throw new InvalidOperationException($"Didn't finish in {MaxSteps} steps.\n{Transcript}");
+            }
+        }
+
+        public bool Said(string contains) => Lines.Any(l => l.IndexOf(contains, StringComparison.OrdinalIgnoreCase) >= 0);
+
+        public bool Ran(string commandStart) => Commands.Any(c => c.StartsWith(commandStart, StringComparison.Ordinal));
+
+        public bool WasOffered(string contains) => Offered.Any(o => !o.StartsWith("(unavailable)") && o.IndexOf(contains, StringComparison.OrdinalIgnoreCase) >= 0);
+
+        // ---- Yarn handlers ----
+
+        public ValueTask PrepareForLines(List<string> lineIDs, CancellationToken token) => default;
+
+        public ValueTask HandleDialogueComplete()
+        {
+            _done = true;
+            return default;
+        }
+
+        public ValueTask HandleNodeComplete(string node, CancellationToken token) => default;
+
+        public ValueTask HandleNodeStart(string node, CancellationToken token)
+        {
+            Nodes.Add(node);
+            return default;
+        }
+
+        public bool CanCallFunction(string functionName) => _functions.ContainsKey(functionName)
+            || functionName == "visited" || functionName == "visited_count";
+
+        public ValueTask<IConvertible> InvokeFunction(string functionName, IConvertible[] parameters, CancellationToken token)
+        {
+            if (functionName == "visited")
+            {
+                return new ValueTask<IConvertible>(_dialogue.GetNodeVisitCount(parameters[0].ToString()) > 0);
+            }
+
+            if (functionName == "visited_count")
+            {
+                return new ValueTask<IConvertible>((int)_dialogue.GetNodeVisitCount(parameters[0].ToString()));
+            }
+
+            var function = _functions[functionName];
+            var args = function.Method.GetParameters().Select((p, i) => Convert.ChangeType(parameters[i], p.ParameterType)).ToArray();
+            return new ValueTask<IConvertible>((IConvertible)function.DynamicInvoke(args));
+        }
+
+        public ValueTask HandleLine(Yarn.Line line, CancellationToken token)
+        {
+            Step();
+            Lines.Add(Text(line.ID, line.Substitutions));
+            return default;
+        }
+
+        public ValueTask<int> HandleOptions(Yarn.OptionSet options, CancellationToken token)
+        {
+            Step();
+            var shown = options.Options.Select(o => (option: o, text: Text(o.Line.ID, o.Line.Substitutions))).ToList();
+            foreach (var (option, text) in shown)
+            {
+                Offered.Add(option.IsAvailable ? text : "(unavailable) " + text);
+            }
+
+            var available = shown.Where(s => s.option.IsAvailable).ToList();
+            if (available.Count == 0)
+            {
+                throw new InvalidOperationException("No option is available.\n" + Transcript);
+            }
+
+            var pick = available[0];
+            foreach (var preferred in _prefer)
+            {
+                var match = available.FindIndex(s => s.text.IndexOf(preferred, StringComparison.OrdinalIgnoreCase) >= 0);
+                if (match >= 0)
+                {
+                    pick = available[match];
+                    break;
+                }
+            }
+
+            Chosen.Add(pick.text);
+            Lines.Add("> " + pick.text);
+            return new ValueTask<int>(pick.option.ID);
+        }
+
+        public ValueTask HandleCommand(Yarn.Command command, CancellationToken token)
+        {
+            Step();
+            Commands.Add(command.Text);
+            var parts = Split(command.Text);
+            Dispatch(parts[0], parts.Skip(1).ToArray());
+            return default;
+        }
+
+        private void Dispatch(string name, string[] a)
+        {
+            switch (name)
+            {
+                case "standing": Api.ChangeStanding(a[0], int.Parse(a[1])); break;
+                case "meet": Api.Meet(a[0]); break;
+                case "mark": Api.Mark(a[0]); break;
+                case "pass_time": Api.PassTime(int.Parse(a[0])); break;
+                case "news": Api.News(a[0], int.Parse(a[1])); break;
+                case "anathema": Api.AnathemaStrike(1); break;
+                case "anathema_gift": Api.AnathemaStrike(3); break;
+                case "atone": Api.Atone(); break;
+                case "read": Api.Read(a[0]); break;
+                case "set_flag": Api.SetFlag(a[0], a[1]); break;
+                case "inc_flag": Api.IncrementFlag(a[0]); break;
+                case "quest_start": Api.QuestStart(a[0]); break;
+                case "quest_stage": Api.QuestStage(a[0], a[1]); break;
+                case "quest_objective": Api.QuestObjective(a[0], a[1]); break;
+                case "quest_complete": Api.QuestComplete(a[0]); break;
+                case "quest_fail": Api.QuestFail(a[0]); break;
+                case "join_party": Api.JoinParty(a[0]); break;
+                case "leave_party": Api.LeaveParty(a[0]); break;
+                case "suspicion": Api.ChangeSuspicion(int.Parse(a[0])); break;
+                case "hide_mark": Api.HideMark(bool.Parse(a[0])); break;
+                case "give_item": Api.GiveItem(a[0]); break;
+                case "take_item": Api.TakeItem(a[0]); break;
+                case "tend_wounds": Api.TendWounds(); break;
+                case "grant_feat": Api.GrantStoryFeat(a[0]); break;
+                case "give_copper": Api.GiveCopper(int.Parse(a[0])); break;
+                case "pay_copper": Api.PayCopper(int.Parse(a[0])); break;
+                case "hero_point": Api.AwardHeroPoints(HeroPoints.SettingsFrom(Api.Party.Registry).Milestone); break;
+                default: break; // staging (camera, fades, hints, travel, end screen): recorded only
+            }
+        }
+
+        private readonly Dictionary<string, Delegate> _functions = new Dictionary<string, Delegate>();
+
+        private void Register()
+        {
+            var library = this;
+            library.Fn("anathema_strikes", (Func<float>)(() => Api.Party.Flags.GetInt(PartyState.AnathemaStrikesFlag)));
+            library.Fn("atonement_cost", (Func<float>)(() => Api.AtonementCost()));
+            library.Fn("has_feat", (Func<string, bool>)(id => Api.HasStoryFeat(id)));
+            library.Fn("copper", (Func<float>)(() => Api.Copper));
+            library.Fn("has_item", (Func<string, bool>)(id => Api.HasItem(id)));
+            library.Fn("standing", (Func<string, float>)(id => Api.Standing(id)));
+            library.Fn("quest_state", (Func<string, string>)(id => Api.QuestState(id)));
+            library.Fn("quest_stage", (Func<string, string>)(id => Api.QuestStageOf(id)));
+            library.Fn("suspicion_stage", (Func<float>)(() => Api.SuspicionStage()));
+            library.Fn("mark_forbidden", (Func<bool>)(() => Api.MarkForbidden()));
+            library.Fn("pc_background", (Func<string>)(() => Api.PlayerBackground));
+            library.Fn("pc_class", (Func<string>)(() => Api.PlayerClass));
+            library.Fn("pc_saint", (Func<string>)(() => Api.PlayerSaint));
+            library.Fn("pc_tradition", (Func<string>)(() => Api.PlayerTradition));
+            library.Fn("mark_visible", (Func<bool>)(() => Api.MarkVisible()));
+            library.Fn("mark_hidden", (Func<bool>)(() => Api.MarkHidden()));
+            library.Fn("mark_close_look", (Func<float, bool>)(dc => Api.MarkCloseLook((int)dc)));
+            library.Fn("standing_word", (Func<string, string>)(id => Api.StandingWord(id)));
+            library.Fn("morality_label", (Func<string>)(() => Api.MoralityLabel()));
+            library.Fn("mark_stage", (Func<float>)(() => Api.MarkStage()));
+            library.Fn("flag", (Func<string, bool>)(id => Api.Flag(id)));
+            library.Fn("flag_int", (Func<string, float>)(id => Api.FlagInt(id)));
+            library.Fn("in_party", (Func<string, bool>)(id => Api.InParty(id)));
+            library.Fn("recruited", (Func<string, bool>)(id => Api.Recruited(id)));
+            library.Fn("approval_word", (Func<string, string>)(id => Api.ApprovalWord(id)));
+            library.Fn("approval_at_least", (Func<string, string, bool>)((id, word) => Api.ApprovalAtLeast(id, word)));
+            library.Fn("check_result", (Func<string>)(() => Api.CheckResult()));
+            library.Fn("check_passed", (Func<bool>)(() => Api.CheckPassed()));
+        }
+
+        private void Fn(string name, Delegate function) => _functions[name] = function;
+
+        private static string Text(string id, string[] substitutions)
+        {
+            var text = Compiled.StringTable.TryGetValue(id, out var info) ? info.text : id;
+            for (var i = 0; substitutions != null && i < substitutions.Length; i++)
+            {
+                text = text.Replace("{" + i + "}", substitutions[i]);
+            }
+
+            return text;
+        }
+
+        private static string[] Split(string command) =>
+            Regex.Matches(command, "\"[^\"]*\"|\\S+").Cast<Match>().Select(m => m.Value.Trim('"')).ToArray();
+
+        public sealed class FixedDice : Crpg.Rules.Dice.IDiceRoller
+        {
+            public int Value { get; set; } = 10;
+
+            public int Roll(int sides) => Math.Max(1, Math.Min(Value, sides));
+        }
+
+        // ---- Parties for tests ----
+
+        public static ContentRegistry Registry => TestContent.Loaded.Registry;
+
+        /// <summary>The hero alone, plus any companions given as (build, approval).</summary>
+        public static PartyState NewParty(params (string build, int approval)[] companions)
+        {
+            var party = new PartyState(Registry);
+            party.Add(Registry.Get<BuildData>("build.hero").Clone());
+            foreach (var (build, approval) in companions)
+            {
+                var member = Registry.Get<BuildData>(build).Clone();
+                party.Add(member);
+                party.Standing.Set(member.CompanionId, approval, "test");
+            }
+
+            return party;
+        }
+    }
+}

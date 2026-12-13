@@ -11,6 +11,7 @@ title: M7_Return
 <<declare $rook_first = "">>
 <<declare $rook_verdict = "">>
 <<declare $strength_asked = false>>
+<<declare $harrow_here = true>>
 Silverdell knows you're back before you've reached the green. Doors open. People stare at your hands, then your faces.
 A runner in Thorne green finds you, out of breath.
 Runner: My lady says come to the chapel green. Everyone's there. The Bishop came in from Saint's Ford, and a bank man from Avonmere.
@@ -298,7 +299,9 @@ title: M7_Given
 
 title: M7_VaneHarrow
 ---
-// Vane and Captain Harrow, by the proof's holder. C1 (T-7) changes how Harrow's part ends, not whether it happens.
+// Vane and Captain Harrow, by the proof's holder. If C1 already dealt with Harrow (justice or the duel), he isn't here,
+// and no branch names him (4c fix 1). A bribed Vettel warns Vane as surely as one who fled (4c fix 9).
+<<set $harrow_here to not (flag("flag.c1-justice") or flag("flag.c1-duel"))>>
 <<if flag("flag.c1-justice")>>
     Captain Harrow is already in Lady Thorne's cells, for Lowmere. Whatever happens to Sir Garrick, his captain won't be at his side.
 <<elseif flag("flag.c1-duel")>>
@@ -306,42 +309,72 @@ title: M7_VaneHarrow
 <<endif>>
 <<if flag("flag.m7-proof-blackwood")>>
     <<set_flag flag.m7-vane-stays true>>
-    Sir Garrick and his captain, Edwin Harrow, stroll back to their lodgings. Nobody stops them. Nobody would dare.
+    <<if $harrow_here>>
+        Sir Garrick and his captain, Edwin Harrow, stroll back to their lodgings. Nobody stops them. Nobody would dare.
+    <<else>>
+        Sir Garrick strolls back to his lodgings alone. Nobody stops him. Nobody would dare.
+    <<endif>>
     <<jump M7_Wren>>
 <<elseif flag("flag.m7-proof-thin")>>
     <<set_flag flag.m7-vane-stays true>>
-    Sir Garrick: Good day, all. Captain Harrow, I think we'll stay a while. The air here is so bracing.
+    <<if $harrow_here>>
+        Sir Garrick: Good day, all. Captain Harrow, I think we'll stay a while. The air here is so bracing.
+    <<else>>
+        Sir Garrick: Good day, all. I think I'll stay a while. The air here is so bracing.
+    <<endif>>
     He stays, smiling. With proof this thin, no one can touch him.
 <<elseif flag("flag.m7-proof-thorne")>>
-    <<if flag("flag.m5-vettel-fled")>>
+    <<if flag("flag.m5-vettel-fled") or flag("flag.m5-vettel-bribed")>>
         <<set_flag flag.m7-vane-fled true>>
         Sergeant Ada Moss goes for Vane's lodgings with six guards. The rooms are empty, the hearth still warm.
-        Sergeant Moss: Gone. Someone warned them. My guess is a sergeant we didn't catch.
-    <<else>>
+        <<if flag("flag.m5-vettel-bribed")>>
+            Sergeant Moss: Gone. Someone warned him. My guess is a sergeant who was paid to walk away.
+        <<else>>
+            Sergeant Moss: Gone. Someone warned him. My guess is a sergeant we didn't catch.
+        <<endif>>
+    <<elseif $harrow_here>>
         <<set_flag flag.m7-vane-arrested true>>
         Sergeant Ada Moss: Sir Garrick Vane. Captain Edwin Harrow. By Lady Thorne's order, you're under arrest.
         Sir Garrick: How tiresome. Very well. Harrow, do try not to break anything.
         Harrow says nothing. He looks at the crowd as if he were counting it.
+    <<else>>
+        <<set_flag flag.m7-vane-arrested true>>
+        Sergeant Ada Moss: Sir Garrick Vane. By Lady Thorne's order, you're under arrest.
+        Sir Garrick: How tiresome. Very well. Do lead on, Sergeant.
     <<endif>>
 <<elseif flag("flag.m7-proof-church")>>
     <<set_flag flag.m7-vane-church-court true>>
-    Bishop Anselm: Sir Garrick, Captain Harrow: you'll come to Saint's Ford, as guests of the Church, until the court sits.
+    <<if $harrow_here>>
+        Bishop Anselm: Sir Garrick, Captain Harrow, you'll come to Saint's Ford as guests of the Church, until the court sits.
+    <<else>>
+        Bishop Anselm: Sir Garrick, you'll come to Saint's Ford as a guest of the Church, until the court sits.
+    <<endif>>
     Sir Garrick: Guests. How charming. I've always wanted to see a Church cell from the inside.
 <<elseif flag("flag.m7-proof-bank")>>
     <<set_flag flag.m7-vane-left true>>
     Factor Teague: Sir Garrick, House Fennimore would consider it a kindness if you left the vale. Quietly. Today.
-    Sir Garrick: A kindness. Of course. Harrow, the horses.
-    They're gone by noon. No one is arrested. No one is anything.
+    <<if $harrow_here>>
+        Sir Garrick: A kindness. Of course. Harrow, the horses.
+        They're gone by noon. No one is arrested. No one is anything.
+    <<else>>
+        Sir Garrick: A kindness. Of course. I'll see to my own horse.
+        He's gone by noon. No one is arrested. No one is anything.
+    <<endif>>
 <<endif>>
 <<jump M7_Rook>>
 ===
 
 title: M7_Wren
 ---
-// Wren on the sale to Blackwood: she fights only if Uneasy or worse; otherwise she leaves.
-<<if not in_party("companion.wren-ashby")>>
+// Wren on the sale to Blackwood: she fights only if Uneasy or worse; otherwise she leaves. If she's waiting at camp, she
+// hears by evening and walks into town for the same scene (4c fix 3). Either way her open quest closes (4c fix 8).
+<<if not recruited("companion.wren-ashby")>>
     <<jump M7_Rook>>
 <<endif>>
+<<if not in_party("companion.wren-ashby")>>
+    By evening the news has reached the Grey Company camp. Wren comes up the road into town on foot, fast, and finds you.
+<<endif>>
+<<quest_fail quest.c1-burned-village>>
 <<if not approval_at_least("companion.wren-ashby", "Neutral")>>
     <<set_flag flag.m7-wren-turns true>>
     <<leave_party companion.wren-ashby>>

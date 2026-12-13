@@ -34,6 +34,7 @@ title: Wren_Leaves
 ---
 <<set_flag flag.wren-left true>>
 <<leave_party companion.wren-ashby>>
+<<quest_fail quest.c1-burned-village>>
 Wren: Look after yourself. Someone should.
 She shoulders her pack and walks off towards the Grey Company camp without looking back.
 ===
@@ -82,6 +83,7 @@ title: Tobs_Leaves
 ---
 <<set_flag flag.tobs-left true>>
 <<leave_party companion.tobias-underhill>>
+<<quest_fail quest.c2-what-we-buried>>
 Tobs: See you around. Or not. Probably not.
 He's gone, quick and quiet, the way only a halfling can manage.
 ===
@@ -127,6 +129,7 @@ title: Vance_Leaves
 ---
 <<set_flag flag.vance-left true>>
 <<leave_party companion.aurelian-vance>>
+<<quest_fail quest.c3-locked-margin>>
 Vance: Goodbye. Do try not to get yourself unwritten.
 He walks away with his notebook under his arm, already writing.
 ===

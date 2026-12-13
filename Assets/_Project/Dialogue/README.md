@@ -83,6 +83,7 @@ A line tagged `#mark` is spoken by **[The Mark]**, in violet italics. Offers are
 <<endif>>
 ```
 - `in_party(companionId)`: is the companion with the party now?
+- `recruited(companionId)`: is the companion still with you, in the party or waiting at camp (4c)? Use it when someone at camp would still hear about a choice by evening.
 - `approval_word(companionId)`: their word (Hostile, Disillusioned, Uneasy, Neutral, Friendly, Loyal, Devoted).
 - `approval_at_least(companionId, word)`: that word or better. For "or worse", use `not approval_at_least(...)`
   with the next word up.

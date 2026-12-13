@@ -11,6 +11,23 @@ title: Silverdell_LadyThorne
     Lady Thorne: Not here. On the green, in front of everyone. That's how this has to be done.
     <<jump M7_Choice>>
 <<endif>>
+// 4c fix 10: one line after the ending, by where the proof went.
+<<if flag("flag.m7-done")>>
+    <<if flag("flag.m7-proof-blackwood")>>
+        Lady Thorne: You sold the proof to the man who broke my mine. I've nothing more to say to you.
+    <<elseif flag("flag.m7-vane-arrested")>>
+        Lady Thorne: Sir Garrick sits in my cells. The vale will remember who put him there.
+    <<elseif flag("flag.m7-vane-fled")>>
+        Lady Thorne: He ran before my sergeant reached him. But he ran from my court, and the whole vale saw it.
+    <<elseif flag("flag.m7-proof-church")>>
+        Lady Thorne: The Bishop has Vane now. Not the justice I wanted. Justice of a kind, perhaps.
+    <<elseif flag("flag.m7-proof-bank")>>
+        Lady Thorne: The bank softens my debts and lets him ride home. You chose. I'll learn to live with it.
+    <<else>>
+        Lady Thorne: The mine is quiet, and the vale is still mine. For now that will do.
+    <<endif>>
+    <<stop>>
+<<endif>>
 <<if not flag("flag.m2-thorne-met")>>
     <<jump M2_ThorneFirst>>
 <<endif>>
@@ -144,10 +161,23 @@ title: Silverdell_Rook
     <<jump S5_Report>>
 <<elseif quest_state("quest.s3-quiet-sleep") == "active" and not flag("flag.s3-rook-asked")>>
     <<jump S3_Rook>>
-<<elseif flag("flag.m4-started") and quest_state("quest.s5-witch") == "not_started">>
+<<elseif flag("flag.m4-started") and quest_state("quest.s5-witch") == "not_started" and (not flag("flag.m7-done") or flag("flag.m7-rook-watched"))>>
     <<jump S5_Offer>>
 <<endif>>
-<<if has_feat("feat.hollow-strength")>>
+// 4c fix 10: one line after the ending, by his verdict (Cleared, he's gone: the builder hides him).
+<<if flag("flag.m7-done")>>
+    <<if flag("flag.m7-rook-denounced")>>
+        Inquisitor Rook: I've written to Saint's Ford. When they send for you, I'll be the one who comes.
+    <<elseif flag("flag.m7-rook-watched")>>
+        Inquisitor Rook: I'm staying in the vale a while longer. You understand why.
+    <<else>>
+        Inquisitor Rook: Good day.
+    <<endif>>
+    <<stop>>
+<<endif>>
+// 4c fix 6: the stare is offered once, like the other favors. 4c fix 5: his S3 offer can be taken later.
+<<if has_feat("feat.hollow-strength") and not flag("flag.m4-rook-stare-offered")>>
+    <<set_flag flag.m4-rook-stare-offered true>>
     Inquisitor Rook: You stand differently than you did. Like someone with something standing behind them.
     -> \[The Mark\] Look at him until he looks away. <<if not mark_forbidden()>> #line:m4_rook_mark_stare
         <<mark favor>>
@@ -160,6 +190,12 @@ title: Silverdell_Rook
         Inquisitor Rook: Good day.
     -> Good day, Inquisitor. #line:m4_rook_good_day
         Inquisitor Rook: Good day.
+<<elseif quest_state("quest.s3-quiet-sleep") == "active" and flag("flag.s3-rook-asked")>>
+    Inquisitor Rook: The sleepers are still cold. My offer stands, if you've changed your mind.
+    -> Then we'll carry them down. #line:s3_rook_again_yes
+        <<jump S3_Rook>>
+    -> Not today. #line:s3_rook_again_no
+        Inquisitor Rook: As you like.
 <<else>>
     Inquisitor Rook: I'm still listening. Whenever you're ready to say something.
 <<endif>>
@@ -356,6 +392,15 @@ title: Silverdell_OsricPenn
 <<meet faction.house-fennimore>>
 <<if flag("flag.s2-ledger-taken") and not flag("flag.s2-done")>>
     <<jump S2_Penn>>
+<<endif>>
+// 4c fix 10: one line after the ending, by whether the council heard about the debts.
+<<if flag("flag.m7-done")>>
+    <<if flag("flag.m7-penn-exposed")>>
+        Master Penn: Half the vale crosses the road to avoid me now. I hope the truth was worth it to you.
+    <<else>>
+        Master Penn: A quieter vale is good for business. Mine, at least. Good day.
+    <<endif>>
+    <<stop>>
 <<endif>>
 <<if flag("flag.m2-penn-admitted") or flag("flag.m2-penn-refused")>>
     Osric Penn: A pleasure, as always. Do give Lady Thorne my regards. While she can still afford them.

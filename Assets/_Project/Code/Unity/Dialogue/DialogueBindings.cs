@@ -97,6 +97,7 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "flag", (Func<string, bool>)(id => api().Flag(id)));
             Function(runner, "flag_int", (Func<string, float>)(id => api().FlagInt(id)));
             Function(runner, "in_party", (Func<string, bool>)(id => api().InParty(id)));
+            Function(runner, "recruited", (Func<string, bool>)(id => api().Recruited(id)));
             Function(runner, "approval_word", (Func<string, string>)(id => api().ApprovalWord(id)));
             Function(runner, "approval_at_least", (Func<string, string, bool>)((id, word) => api().ApprovalAtLeast(id, word)));
             Function(runner, "check_result", (Func<string>)(() => api().CheckResult()));

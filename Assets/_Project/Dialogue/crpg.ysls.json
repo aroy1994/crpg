@@ -657,6 +657,22 @@
       }
     },
     {
+      "yarnName": "recruited",
+      "definitionName": "recruited",
+      "language": "csharp",
+      "documentation": "Is this companion still with you, in the party or waiting at camp (not left for good)?",
+      "parameters": [
+        {
+          "name": "companionId",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
       "yarnName": "approval_word",
       "definitionName": "approval_word",
       "language": "csharp",

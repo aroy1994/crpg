@@ -1,0 +1,21 @@
+{
+  "id": "banter.c1-after-m7",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C1 after the proof: where Harrow went",
+  "description": "4c fix 2: Wren's quest was open when the proof was given; Harrow's fate follows Vane's (cell, gone, or still at Vane's door).",
+  "yarnNode": "C1_AfterM7",
+  "trigger": "flag",
+  "companions": [
+    "companion.wren-ashby"
+  ],
+  "requiresFlags": [
+    "flag.c1-started",
+    "flag.m7-proof-given"
+  ],
+  "priority": 10,
+  "requiresNotFlags": [
+    "flag.c1-done",
+    "flag.c1-after-m7-seen"
+  ]
+}

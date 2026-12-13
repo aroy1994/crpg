@@ -412,7 +412,6 @@ Father Tobin: St. Corvin kept the dead and the doors between. His rite won't shi
 title: Tobin_Atonement
 ---
 // Father Tobin's atonement for a cleric whose saint has turned away (flag.anathema-broken; PM default rules).
-Father Tobin: You've the look of someone whose prayers come back unanswered. I know that look. I've worn it.
 Father Tobin: There's a rite for it: atonement. A day of fasting and prayer, and the materials cost what they cost: {atonement_cost() / 100} crowns.
 -> I'm ready to atone. <<if copper() >= atonement_cost()>> #line:tobin_atone_yes
     <<atone>>

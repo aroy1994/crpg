@@ -27,11 +27,12 @@ Father Tobin: They're no worse. No better. Have you found anything?
     <<jump S3_Rite>>
 -> \[Wakeroot\] Elsa Reed sent this. Steeped, not boiled. <<if has_item("item.wakeroot")>> #line:s3_wakeroot
     <<jump S3_Wakeroot>>
--> \[Elsa's notes\] Her notes say how to make the wakeroot remedy. <<if flag("flag.s5-notes-read") and not has_item("item.wakeroot")>> #check:medicine:16 #line:s3_brew
+-> \[Elsa's notes\] Her notes say how to make the wakeroot remedy. <<if flag("flag.s5-notes-read") and not has_item("item.wakeroot")>> #check:medicine:16 #retry_on_improve #line:s3_brew
     <<if check_passed()>>
         <<jump S3_Wakeroot>>
     <<endif>>
-    The roots you dig at the woods' edge are the wrong ones. The brew does nothing. You could try again.
+    The roots you dig at the woods' edge are the wrong ones. The brew does nothing.
+    A surer hand at Medicine might get it right. Or Goodwife Pike, at the remedies stall, may sell the true root.
 -> Not yet. #line:s3_nothing
     Father Tobin: Then I'll keep praying. It's what I have.
 ===
@@ -79,6 +80,27 @@ title: S3_Woken
     <<standing companion.tobias-underhill 10>>
 <<endif>>
 <<quest_complete quest.s3-quiet-sleep>>
+===
+
+title: Silverdell_AgnaPike
+---
+// 4c fix 5: the last resort for S3. Goodwife Agna Pike (Pike's Remedies) sells wakeroot once Elsa's notes are read.
+<<meet individual.agna-pike>>
+Goodwife Pike: Remedies, poultices, a good word for the sick. What ails you?
+-> \[Elsa's notes\] Do you have wakeroot? The true kind. <<if flag("flag.s5-notes-read") and not has_item("item.wakeroot") and quest_state("quest.s3-quiet-sleep") == "active">> #line:pike_wakeroot_ask
+    Goodwife Pike: Elsa Reed's remedy. I'd know her hand anywhere. I keep a little, for the ones the Church gives up on.
+    Goodwife Pike: Three crowns. It's dear because it's rare, not because I'm greedy.
+    -> Pay three crowns. <<if copper() >= 300>> #line:pike_wakeroot_buy
+        <<pay_copper 300>>
+        <<give_item item.wakeroot>>
+        <<set_flag flag.s3-wakeroot-bought true>>
+        Goodwife Pike: Steeped, not boiled. And you didn't get it from me, if the grey men ask.
+    -> I can't pay that yet. <<if copper() < 300>> #line:pike_wakeroot_cant
+        Goodwife Pike: Then come back when you can. It keeps.
+    -> Not today. #line:pike_wakeroot_no
+        Goodwife Pike: It keeps.
+-> Nothing today, thank you. #line:pike_nothing
+    Goodwife Pike: Then go gently.
 ===
 
 title: S3_Rook

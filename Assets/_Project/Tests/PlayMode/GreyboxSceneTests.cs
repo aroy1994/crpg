@@ -162,6 +162,8 @@ namespace Crpg.Tests.PlayMode
                 "Inquisitor Rook", "Magister Aurelian Vance", "Master Ludo Brack", "Hettie Larch",
                 "Hester Coombs", "Gerta Stone", "Old Hamm",
                 "Brother Kell", "Pratt", "Jem Tarrow", "Penn's Back Room", "Brother Osgood", "Will Thatcher", "Tithe Claim",
+                // 4c fix 5: S3's last resort.
+                "Goodwife Agna Pike",
             };
             CollectionAssert.AreEquivalent(expected, people.Select(p => p.DisplayName));
 

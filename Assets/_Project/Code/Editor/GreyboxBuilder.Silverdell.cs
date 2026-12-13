@@ -87,7 +87,8 @@ namespace Crpg.Editor
             Decor(env, "banner_pole", "Green Banner", new Vector3(-23.5f, 0f, -5f), 200f);
             Label(labels, "Village green", new Vector3(-32f, 7f, -10f));
             // T-4 review: Rook holds his hearings in Father Tobin's chapel; between them he stands at its door.
-            LatePerson(people, "Inquisitor Rook", new Vector3(-18.5f, 0f, 20.5f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
+            // 4c fix 10: a Cleared verdict sends Rook home after the ending.
+            LatePerson(Gate(people, "Rook (unless cleared)", "flag.m7-rook-cleared", false), "Inquisitor Rook", new Vector3(-18.5f, 0f, 20.5f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
 
             Kit(env, "thorne_manor", "Thorne Manor", new Vector3(-46f, 0f, 24.5f), 180f);
             StoneWall(env, "Manor Wall West", new Vector3(-54f, 0f, 14f), 12f, stone);
@@ -186,6 +187,8 @@ namespace Crpg.Editor
             Shop(people, "Dunstan's Forge", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
             Shop(people, "St. Wendel's Stores", new Vector3(-28f, 0f, 16.5f), "merchant.chapel-stores", new Color(0.4f, 0.4f, 0.42f));
             Shop(people, "Fennick's Alchemicals", new Vector3(12f, 0f, -7f), "merchant.diggings-alchemist", new Color(0.3f, 0.45f, 0.35f));
+            // 4c fix 5: Goodwife Agna Pike, herbalist (Pike's Remedies): S3's last resort, wakeroot for sale.
+            Person(people, "Goodwife Agna Pike", new Vector3(8.5f, 0f, -8.5f), "Silverdell_AgnaPike", new Color(0.4f, 0.42f, 0.3f));
 
             var shacks = new[] { "shack_a", "shack_b", "lean_to" };
             for (var i = 0; i < 6; i++)
@@ -235,7 +238,14 @@ namespace Crpg.Editor
             Person(Gate(people, "Mine Gate (shut)", "flag.m2-leads-done", false), "Compact Digger", new Vector3(49.5f, 0f, 16f), "M2_GateShut", new Color(0.45f, 0.35f, 0.25f));
             Spawn(spawns, SilverdellMineGateSpawn, new Vector3(46f, 0f, 18f), 270f);
             Lamp(lights, "Mine Gate Lantern", new Vector3(49f, 0f, 13f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
-            Person(people, "Sir Garrick Vane", new Vector3(43f, 0f, 24f), "Silverdell_GarrickVane", new Color(0.12f, 0.12f, 0.16f));
+            // 4c fix 10: after the ending, Vane stays only if Blackwood kept the proof or it was too thin to touch him.
+            var vane = people;
+            foreach (var gone in new[] { "flag.m7-vane-arrested", "flag.m7-vane-church-court", "flag.m7-vane-left", "flag.m7-vane-fled" })
+            {
+                vane = Gate(vane, "Vane (not after " + gone.Replace("flag.", string.Empty) + ")", gone, false);
+            }
+
+            Person(vane, "Sir Garrick Vane", new Vector3(43f, 0f, 24f), "Silverdell_GarrickVane", new Color(0.12f, 0.12f, 0.16f));
 
             // ---- The outskirts ----
             Label(labels, "Road to Ravensmoor", new Vector3(0f, 4f, -37f), 1.1f);
@@ -326,6 +336,12 @@ namespace Crpg.Editor
             // T-7: the companion quests. C1: Captain Harrow by Sir Garrick's lodgings, and his duel. C2: the three families
             // who get their brass tags back, and Nab Fletch at the Lucky Strike once they have.
             var harrow = Gate(Gate(people, "Harrow (until C1 ends)", "flag.c1-done", false), "Harrow (until the duel)", "flag.c1-duel-called", false);
+            // 4c: once the proof is given, Harrow goes where Vane goes (arrested, the Church's guest, or gone).
+            foreach (var gone in new[] { "flag.m7-vane-arrested", "flag.m7-vane-church-court", "flag.m7-vane-left", "flag.m7-vane-fled" })
+            {
+                harrow = Gate(harrow, "Harrow (not after " + gone.Replace("flag.", string.Empty) + ")", gone, false);
+            }
+
             LatePerson(harrow, "Captain Edwin Harrow", new Vector3(45.5f, 0f, 24f), "C1_Harrow", new Color(0.12f, 0.12f, 0.16f), "flag.c1-started");
             var duel = Encounter("encounter.c1-harrow", new Vector3(45f, 0f, 19f), false, "creature.edwin-harrow", "creature.blackwood-man-at-arms");
             duel.Parley = true;
@@ -452,6 +468,7 @@ namespace Crpg.Editor
             ["Brother Osgood"] = (false, CleanShaven, 1f),
             ["Will Thatcher"] = (false, PlainClothes, 1f),
             ["Elsa Reed"] = (true, WomanTravelling, 1f),
+            ["Goodwife Agna Pike"] = (true, WomanTravelling, 1f),
             ["Sergeant Bea Holloway"] = (true, WomanTravelling, 1f),
             // U-4: the docs settle these three (he/his).
             ["Captain Hale"] = (false, Armored, 1f),

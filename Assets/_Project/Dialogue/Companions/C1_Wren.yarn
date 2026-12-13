@@ -19,7 +19,58 @@ Wren: Edwin Harrow. Captain of Vane's guard, in this town, right now. I want to 
     Wren: I don't know. That's the truth. I've imagined it a thousand ways and none of them ended well.
 -> Is this wise, with Blackwood watching us? #line:c1_start_wise
     Wren: No. It isn't. I'm asking anyway.
+<<if flag("flag.m7-proof-given")>>
+    <<jump C1_AfterM7>>
+<<endif>>
 <<hint "Captain Edwin Harrow is with Sir Garrick's men, by their lodgings in the Diggings.">>
+===
+
+title: C1_AfterM7
+---
+// 4c fix 2: C1 once the proof has been given. Harrow's fate follows Vane's. Under arrest or in the Church's hands, Wren
+// faces him in his cell; gone with the bank's blessing or fled, C1 closes for now (release 2 can pick it up). Blackwood
+// kept the proof, or it was too thin to touch him: Harrow is still at Vane's door, and C1 plays as written.
+<<set_flag flag.c1-after-m7-seen true>>
+<<if flag("flag.c1-done")>>
+    <<stop>>
+<<endif>>
+<<if flag("flag.m7-vane-arrested") or flag("flag.m7-vane-church-court")>>
+    <<jump C1_Cell>>
+<<elseif flag("flag.m7-vane-left") or flag("flag.m7-vane-fled")>>
+    <<jump C1_Escaped>>
+<<endif>>
+Wren: He's still here. Still standing at Vane's door, as if nothing happened on the green.
+<<hint "Captain Edwin Harrow is with Sir Garrick's men, by their lodgings in the Diggings.">>
+===
+
+title: C1_Cell
+---
+<<set_flag flag.c1-harrow-confronted true>>
+<<if flag("flag.m7-vane-church-court")>>
+    The Church holds Harrow in the chapel undercroft until the escort leaves for Saint's Ford. The guard lets you down.
+<<else>>
+    Harrow sits in Lady Thorne's cells under the keep, in his shirt, his coat folded on the bench beside him.
+<<endif>>
+Captain Harrow: Grey Company. I know the look. Come to watch?
+Wren: Lowmere. The seventh year of the war. You gave the order.
+Captain Harrow: I gave a lot of orders. I won't say sorry. It wouldn't help you, and it wouldn't be true enough to matter.
+-> Tell the court about Lowmere, Wren. Put his name in the record. #line:c1_cell_justice
+    <<set_flag flag.c1-justice true>>
+    Wren: I'll tell them. Every name on the stone. Let it be written down where he can't burn it.
+    <<standing companion.wren-ashby 10>>
+    <<standing standing.law-chaos 5>>
+    <<jump C1_Done>>
+-> Leave him to the court, Wren. You've seen him. #line:c1_cell_let_go
+    <<jump C1_LetGo>>
+===
+
+title: C1_Escaped
+---
+<<set_flag flag.c1-harrow-escaped true>>
+<<set_flag flag.c1-done true>>
+<<quest_complete quest.c1-burned-village>>
+Wren looks down the Ravensmoor road for a long while, the way Vane's riders went.
+Wren: He's gone. Another day.
 ===
 
 title: C1_Harrow
@@ -29,6 +80,9 @@ title: C1_Harrow
     Captain Harrow: Move along. Sir Garrick isn't receiving.
     <<stop>>
 <<endif>>
+<<if flag("flag.m7-proof-given") and not flag("flag.c1-after-m7-seen")>>
+    <<jump C1_AfterM7>>
+<<endif>>
 <<if not in_party("companion.wren-ashby")>>
     Captain Harrow: You again. Where's your Grey Company friend? She's been staring at me across the street for days.
     <<stop>>
@@ -36,7 +90,7 @@ title: C1_Harrow
 <<set_flag flag.c1-harrow-confronted true>>
 A grey, square man in Blackwood black. He looks at Wren, then looks again.
 Captain Harrow: Grey Company. I know the look. What do you want?
-Wren: Lowmere. Third year of the war. You gave the order.
+Wren: Lowmere. The seventh year of the war. You gave the order.
 Harrow is quiet for a long moment.
 Captain Harrow: I gave a lot of orders. I was twenty-three and my colonel was drunk. It was war.
 Captain Harrow: I won't say sorry. It wouldn't help you, and it wouldn't be true enough to matter.
@@ -54,7 +108,7 @@ title: C1_WrenDecides
 ---
 Wren looks at Harrow for a long time. Then at you.
 <<if approval_at_least("companion.wren-ashby", "Devoted")>>
-    Wren: Twenty years I've carried this. I don't want to carry him too.
+    Wren: Near thirty years I've carried this. I don't want to carry him too.
     <<jump C1_LetGo>>
 <<endif>>
 Wren: I can't decide. You decide. I'll live with it. That's what you're for, isn't it? The one who decides.

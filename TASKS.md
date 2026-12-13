@@ -1312,6 +1312,46 @@ Spec section "U-5": hit feedback, spell projectiles and impacts, missing animati
   3. Some damage types borrow a Hovl effect that's close, not exact (void uses pink sparks with a smoke burst; mental uses pink sparks). Fine for now?
 
 
+# Batch 4c: story fixes (queued 2026-12-12)
+
+**Runs after U-5, before U-6, unattended.** Spec: `docs/systems/batch-4c.md` (review round 3, 34 fixes). Overnight rules apply. Every fix gets a test; the dead-end fixes need PlayMode tests that reach the end of the branch. Rebuild `docs/story/choices-and-flags.md` at the end and write `docs/batch-4c-summary.md`. Owner items follow the "Round-3 review decisions" in the Decisions Log, or the PM default when that isn't recorded.
+
+## [x] 4c-1 Branches that break
+Spec "4c-1" (fixes 1–10): Harrow in M7 after C1, C1 after M7, Wren at camp, Tobin's atonement, S3 dead ends, Rook's stare, Tobs's benched secret, companion quests closing, bribed Vettel, town after the ending. **Result:** Done, all ten fixes.
+- **Test runner:** `Tests/EditMode/Game/YarnRun.cs` plays real Yarn nodes in EditMode (Yarn 3.3's `IDialogueResponder`) with the real `DialogueApi`, functions and commands, picking options by preference. `StoryFixes4c1Tests` (37 cases) plays each fixed branch to the end and checks its flags, quest states and lines.
+- **Fix 1:** M7_VaneHarrow sets `$harrow_here`. With `flag.c1-justice` or `flag.c1-duel`, no proof branch (Blackwood, thin, Thorne arrest, Church, bank) names Harrow.
+- **Fix 2:** new nodes C1_AfterM7, C1_Cell and C1_Escaped, plus `banter.c1-after-m7` for a C1 already open when the proof is given. Arrested or with the Church: the cell scene, justice or let go only. Left or fled: "He's gone. Another day.", which sets `flag.c1-harrow-escaped` (new) and closes C1. Blackwood kept it, or the proof was thin: C1 as written. The builder hides Harrow once Vane is taken or gone.
+- **Fix 3:** new Yarn function `recruited(id)` (in the party or at camp, not left; added to ysls, README and DialogueBindings). M7_Wren uses it, and Wren walks in from camp by evening.
+- **Fix 4:** Silverdell_FatherTobin offers "[Atonement]" or "Something else first". The rest of his talk moved to Silverdell_FatherTobinTalk.
+- **Fix 5:** the brew is tagged `#retry_on_improve`, and its text now points to a better Medicine roll or Goodwife Pike. Rook's offer repeats ("My offer stands"). New NPC **Goodwife Agna Pike** (`individual.agna-pike`, Silverdell_AgnaPike, by Fennick's Alchemicals) sells wakeroot for 3 crowns once Elsa's notes are read and S3 is open.
+- **Fix 6:** `flag.m4-rook-stare-offered` makes the stare a one-time offer.
+- **Fix 7:** M5_TobsSecretLater plays from `banter.tobs-secret-later` (the next time Tobs is in the party) and from Talk_Tobs.
+- **Fix 8:** Wren_Leaves, Tobs_Leaves, Vance_Leaves and M7_Wren fail the companion's open quest. Each quest now has `failedText`.
+- **Fix 9:** the Thorne branch tests `m5-vettel-fled` or `m5-vettel-bribed` (with its own line from Moss).
+- **Fix 10:** one post-M7 line each for Thorne (by proof, cold if sold to Blackwood), Penn (by exposure), Vane (only shown if he stays: builder gates) and Rook (by verdict). The builder hides a Cleared Rook. S5 can't start after M7 unless Watched.
+- Also done here: fix 16's two Wren lines ("the seventh year of the war", "Near thirty years").
+- Tests: EditMode 1319 passed, 1 skipped. PlayMode 103 passed (GreyboxSceneTests' people list now includes Agna Pike). Scenes rebuilt.
+- **Questions for the owner:**
+  1. Tobs at camp: the Talk action only works on party members, so a benched Tobs gets the scene once he's back in the party (or the M3 camp version, as before). Should camp members get a Talk button too?
+  2. Agna Pike's price is 3 crowns (PM said "a few crowns"). Is she a stand-in only, or should she become a real merchant (Pike's Remedies)?
+  3. A Cleared Rook leaves after the ending, so an S5 report still owed to him can't be made then. Should S5 close quietly in that case?
+
+## [ ] 4c-2 The Mark adds up
+Spec "4c-2" (fixes 11–13): main-path total of about 50–54 when always accepting, Whispered Secret, Second Chance, Cold Surge, the fragment offer. **Result:**
+
+## [ ] 4c-3 Lore and consistency
+Spec "4c-3" (fixes 14–24). **Result:**
+
+## [ ] 4c-4 Voice and text
+Spec "4c-4" (fixes 25–32). **Result:**
+
+## [ ] 4c-5 Owner choices
+Spec "4c-5" (fixes 33–34): Vigil preparations, Bea as a proof source, reactions at the proof choice. **Result:**
+
+---
+
+# Batch 5, continued
+
 ## [ ] U-6 Audio
 Spec section "U-6": audio director, music by situation, ambience, effect hooks; wire imported packs. **Result:**
 

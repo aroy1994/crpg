@@ -221,6 +221,9 @@ namespace Crpg.Game.Dialogue
             return Companion(companionId) != null;
         }
 
+        /// <summary>4c: still with you, in the party or waiting at camp (someone who left for good isn't).</summary>
+        public bool Recruited(string companionId) => Party.FindCompanion(companionId) != null;
+
         public string ApprovalWord(string companionId) => Party.Standing.GetWord(companionId);
 
         /// <summary>True when the companion's approval word is <paramref name="word"/> or better (Neutral, Friendly, Loyal...).</summary>

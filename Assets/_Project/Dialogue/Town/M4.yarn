@@ -231,6 +231,15 @@ title: Silverdell_GarrickVane
     Sir Garrick: Ah. Shall we talk business? Everyone else is.
     <<jump M7_Choice>>
 <<endif>>
+// 4c fix 10: after the ending he's only here if he stayed (the builder hides him otherwise).
+<<if flag("flag.m7-done")>>
+    <<if flag("flag.m7-proof-blackwood")>>
+        Sir Garrick: My friend. Blackwood remembers its friends. Do drop by when you're next in Ravensmoor.
+    <<else>>
+        Sir Garrick: Still here, you see. Paper is only paper. The vale needs silver, and silver needs me.
+    <<endif>>
+    <<stop>>
+<<endif>>
 <<if flag("flag.m4-vane-bribe-taken")>>
     Sir Garrick: Our sensible friend. I trust you're enjoying your retirement from mining.
 <<elseif flag("flag.m4-vane-visited")>>
@@ -242,10 +251,20 @@ title: Silverdell_GarrickVane
 
 title: Silverdell_FatherTobin
 ---
-// T-6: an atonement first if the player's saint has turned away; St. Corvin's rite before the Breach.
+// T-6: St. Corvin's rite before the Breach. 4c fix 4: for a cleric whose saint has turned away, atonement is one option
+// here, not a gate in front of the rest; the rite, S3 and everything else stay reachable.
 <<if flag("flag.anathema-broken")>>
-    <<jump Tobin_Atonement>>
+    Father Tobin: You've the look of someone whose prayers come back unanswered. I know that look. I've worn it.
+    -> \[Atonement\] I need to make it right with my saint. #line:tobin_atone_ask
+        <<jump Tobin_Atonement>>
+    -> Something else first. #line:tobin_atone_later
+        Father Tobin: Of course. The rite will keep. So will I.
 <<endif>>
+<<jump Silverdell_FatherTobinTalk>>
+===
+
+title: Silverdell_FatherTobinTalk
+---
 <<if flag("flag.m5-done") and not flag("flag.m6-done") and not flag("flag.m6-corvin-rite")>>
     <<jump Tobin_CorvinRite>>
 <<endif>>

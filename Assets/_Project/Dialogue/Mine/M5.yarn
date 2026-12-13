@@ -226,6 +226,17 @@ Tobs: Look who it is. Brunna's lot dug me out, no thanks to you. No hard feeling
     Tobs: I'll be here. Drinking Hale's terrible ale.
 ===
 
+title: M5_TobsSecretLater
+---
+// 4c fix 7: Tobs was benched or at camp when the ledger named him. The secret plays the next time he's in the party
+// (a flag-trigger banter), or when he's talked to (Talk_Tobs).
+<<if flag("flag.m5-tobs-resolved")>>
+    <<stop>>
+<<endif>>
+Tobs: You've got a face like a ledger. You found it, didn't you. "The halfling."
+<<jump M5_TobsSecret>>
+===
+
 title: M5_TobsSecretAtCamp
 ---
 <<set_flag flag.m3-tobs-joined true>>

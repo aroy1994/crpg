@@ -1,0 +1,10 @@
+{
+  "id": "flag.c1-harrow-escaped",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "C1: Harrow escaped",
+  "description": "Harrow left the vale with Vane before Wren could face him (the bank's blessing, or warned and fled). For release 2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "C1_Escaped."
+}
