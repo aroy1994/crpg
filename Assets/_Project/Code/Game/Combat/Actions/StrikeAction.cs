@@ -418,6 +418,13 @@ namespace Crpg.Game.Combat.Actions
             var summary = Summarize(actor, foe, result);
             encounter.Log.Add(summary, details.ToArray());
             encounter.Log.Float(foe, FloatingFor(result), KindFor(result));
+            encounter.Log.Fx(new CombatFx(CombatFxKind.Strike, actor, foe)
+            {
+                Degree = check.Degree,
+                DamageType = damage?.Amounts.OrderByDescending(a => a.Amount).Select(a => a.Type).FirstOrDefault() ?? Weapon.Profile.DamageType,
+                Amount = taken?.Amount ?? 0,
+                Ranged = Weapon.IsRanged,
+            });
             CriticalFeats(encounter, actor, foe, result);
             AfterStrike(encounter, actor, foe, result);
             if (downedFoe)

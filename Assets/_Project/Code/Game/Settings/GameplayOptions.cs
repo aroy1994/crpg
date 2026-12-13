@@ -24,6 +24,9 @@ namespace Crpg.Game.Settings
         /// <summary>Tutorial hints pop up the first time something happens.</summary>
         public static bool Hints { get; set; } = true;
 
+        /// <summary>U-5: the camera shakes a little on a critical hit.</summary>
+        public static bool CameraShake { get; set; } = true;
+
         /// <summary>Copies the gameplay part of the options into effect.</summary>
         public static void Apply(GameplayOptionsData data)
         {
@@ -33,6 +36,7 @@ namespace Crpg.Game.Settings
             ShowRollBreakdowns = data.ShowRollBreakdowns;
             Autosave = data.Autosave;
             Hints = data.Hints;
+            CameraShake = data.CameraShake;
         }
     }
 }

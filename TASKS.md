@@ -1285,8 +1285,32 @@ Spec section "U-4": placeholder list, people, the Vigil, the Touched, constructs
   4. The ghost is close to white at the center. It could be pushed bluer if you want the wardens colder.
 
 
-## [ ] U-5 Combat feel
-Spec section "U-5": hit feedback, spell projectiles and impacts, missing animations listed. **Result:**
+## [x] U-5 Combat feel
+Spec section "U-5": hit feedback, spell projectiles and impacts, missing animations listed. **Result:** Done.
+- **The rules report what to show.** The combat log now also queues visual beats (`CombatFx`, plain C#): each Strike (its degree, damage type, damage, ranged or not), each Shield Block, each spell cast (its damage type, whether it heals, and its area: burst, cone, line or emanation, with origin and aim), and each creature a spell reaches. `CombatController` hands them to a new `CombatFeedback` component after each step, along with the floating text.
+- **Feedback without new animations:**
+  - **Hit:** the target flashes (a new additive `Crpg/Effects/HitFlash` laid over its materials for 0.18 s), gets a small push away from the blow (0.14 m, double on a critical), and sparks fly. Spell hits flash in the damage type's color.
+  - **Miss:** a pale arc sweeps past and the target sways aside.
+  - **Shield Block:** a spray of sparks and a quick light.
+  - **Falling:** bodies tip over over about half a second instead of snapping, and the dead sink a little into the ground over the next second, so the living stand out.
+  - **Critical hits** (and a critically failed save that still did damage) **shake the camera**: short, fading, in the view plane, tunable on the camera rig. **Options > Gameplay > "Camera shake on critical hits"** turns it off (saved in options.json, on by default).
+  - Dressed figures walk with the Kevin Iglesias walk when their creature moves (`FigureMotion`).
+- **Spells:** each damage type has a color (fire, cold, void, vitality, mental, force, electricity, sound, acid, poison, spirit).
+  - Single-target spells fly as a glowing **bolt** with a trail and a moving light. The hit lands when the bolt arrives.
+  - **Bursts** fly to the point and bloom. **Cones** spray from the caster's hands across 90 degrees out to their length. **Lines** shoot as a fast beam. **Emanations** ring out from the caster.
+  - **Heals** rise as warm light.
+  - Impacts and bursts use **Hovl "Magic Effects FREE"** effects through a library (`CombatFxLibrary`, built by `CRPG > Art > Build Combat Effects` into `Art/Resources`). The copies are in `Art/ThirdParty/HovlStudio/Fx` with URP materials and point only at the pack's textures. Without the pack, plain particles (our `Crpg/Effects/SoftGlow` shader) stand in, so nothing is ever magenta or missing.
+- **Animations:** the imported packs have only movement (idle, walk, run, jump, turn, talk). `docs/art/needs.md` lists what's missing (melee, ranged, cast, hit reaction, death, block, dodge, kneel), with free sources (Mixamo with the owner's Adobe account, and free Asset Store sets). Downloads go in `Assets/ThirdParty/Animations/`, which is now in `.gitignore`.
+- **Tests:**
+  - `CombatFxTests` (EditMode): a Strike reports its degree, damage and heaviness at a natural 20 and a natural 1; a cone spell reports its area, then the creature it hits; a heal is reported as healing.
+  - `ShaderCompileTests` covers the two new shaders.
+  - `U5_CombatFeel` (PlayMode): a critical hit shakes the camera, and doesn't with the option off; the controller passes beats to the feedback; effects clean themselves up; every body settles.
+- **Screenshots:** in the flooded gallery: U-5-1 a critical hit (the crawler flashes white), U-5-2 a fire burst (Hovl explosion), U-5-3 a cold cone with a frost impact, U-5-4 a heal on the hero and an electric bolt leaving.
+- **Questions for the owner:**
+  1. **Camera shake strength:** 0.18 m at a critical hit. Tell me if it should be softer or stronger.
+  2. **Animations:** download any of the clips in `needs.md`; hooking them into `CombatFeedback` is a small follow-up task.
+  3. Some damage types borrow a Hovl effect that's close, not exact (void uses pink sparks with a smoke burst; mental uses pink sparks). Fine for now?
+
 
 ## [ ] U-6 Audio
 Spec section "U-6": audio director, music by situation, ambience, effect hooks; wire imported packs. **Result:**

@@ -157,6 +157,9 @@ namespace Crpg.Game.Settings
 
         public bool Hints { get; set; } = true;
 
+        /// <summary>U-5: shake the camera on critical hits.</summary>
+        public bool CameraShake { get; set; } = true;
+
         public void Clamp()
         {
             EnemyTurnPace = float.IsNaN(EnemyTurnPace) ? 1f : Math.Max(0f, Math.Min(3f, EnemyTurnPace));

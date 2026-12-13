@@ -130,6 +130,7 @@ namespace Crpg.Editor
                 Object.DestroyImmediate(body.GetComponent<LookTestWalker>());
                 Object.DestroyImmediate(body.GetComponent<NavMeshAgent>());
                 body.name = "Figure";
+                body.AddComponent<FigureMotion>();
                 if (key.Contains("hollow-banner-sergeant") || key == "mags-vettel")
                 {
                     BackBanner(body);
@@ -152,7 +153,7 @@ namespace Crpg.Editor
         /// </summary>
         private static void Attach(GameObject body, GameObject capsule, float scale)
         {
-            var standingHeight = 0.75f; // CombatantView keeps a standing body's center here
+            var standingHeight = capsule.transform.localPosition.y; // the body's center above the creature's feet
             body.transform.SetParent(capsule.transform, false);
             var s = capsule.transform.localScale;
             body.transform.localScale = new Vector3(scale / s.x, scale / s.y, scale / s.z);

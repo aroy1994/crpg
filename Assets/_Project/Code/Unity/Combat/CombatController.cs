@@ -206,6 +206,9 @@ namespace Crpg.Unity.Combat
 
         public event Action<FloatingText, Vector3> FloatingTextShown;
 
+        /// <summary>U-5: a visual beat to play (a hit, a miss, a spell); <see cref="CombatFeedback"/> listens.</summary>
+        public event Action<CombatFx> FxShown;
+
         private readonly HashSet<CombatantView> _looted = new HashSet<CombatantView>();
 
         public event Action CombatStarted;
@@ -223,6 +226,10 @@ namespace Crpg.Unity.Combat
             }
 
             BuildCombatants();
+            if (GetComponent<CombatFeedback>() == null)
+            {
+                gameObject.AddComponent<CombatFeedback>();
+            }
         }
 
         private void OnDestroy()
@@ -1287,6 +1294,11 @@ namespace Crpg.Unity.Combat
                 var view = ViewOf(text.Target);
                 var at = view != null ? view.transform.position + (Vector3.up * 2.2f) : Vector3.zero;
                 FloatingTextShown?.Invoke(text, at);
+            }
+
+            foreach (var fx in Encounter.Log.DrainFx())
+            {
+                FxShown?.Invoke(fx);
             }
         }
 

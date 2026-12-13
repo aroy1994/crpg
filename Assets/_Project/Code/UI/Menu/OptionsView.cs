@@ -256,6 +256,7 @@ namespace Crpg.UI.Menu
             body.Add(Check("Open each new roll's breakdown in the combat log", p.ShowRollBreakdowns, on => { p.ShowRollBreakdowns = on; ChangedGameplay(); }));
             body.Add(Check("Autosave", p.Autosave, on => { p.Autosave = on; ChangedGameplay(); }));
             body.Add(Check("Tutorial hints", p.Hints, on => { p.Hints = on; ChangedGameplay(); }));
+            body.Add(Check("Camera shake on critical hits", p.CameraShake, on => { p.CameraShake = on; ChangedGameplay(); }));
             body.Add(UiKit.Button("Show all hints again", () => { OptionsService.Hints.Reset(); OptionsService.Save(); Draw(); }, "menu-button"));
         }
 

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ebc6eaefef44d428ee16b1b84d3fee, type: 3}
+  m_Name: CombatFxLibrary
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Combat.CombatFxLibrary
+  entries:
+  - damageType: fire
+    impact: {fileID: 2271491746328769187, guid: d97a7bbcf13d08a4a82ce7dc35d2f750, type: 3}
+    area: {fileID: 3837834041765157182, guid: 5f292a6360102a2428e1bea07861a3c2, type: 3}
+  - damageType: cold
+    impact: {fileID: 4292348791511071714, guid: 8c4f1ef0cfabf504e951b9619662ef75, type: 3}
+    area: {fileID: 2344767827473282550, guid: dc2372a42984bee4d8b34db8125730dc, type: 3}
+  - damageType: electricity
+    impact: {fileID: 1629213894505064495, guid: a3e606b2a52682a4593fbe416f53c944, type: 3}
+    area: {fileID: 6644114732811430245, guid: 411d0e8cd5e38c24a8f4ab366a923f13, type: 3}
+  - damageType: vitality
+    impact: {fileID: 363389342164391234, guid: 0435697a0657f744fa6d04c36df017ae, type: 3}
+    area: {fileID: 363389342164391234, guid: 0435697a0657f744fa6d04c36df017ae, type: 3}
+  - damageType: void
+    impact: {fileID: 5999152792396268182, guid: 6075c934bb85bb94a82cb5b82bc04cb9, type: 3}
+    area: {fileID: 3188810998494505488, guid: 46422140e949b1a4a8d38b9e7aa8973a, type: 3}
+  - damageType: mental
+    impact: {fileID: 5999152792396268182, guid: 6075c934bb85bb94a82cb5b82bc04cb9, type: 3}
+    area: {fileID: 6302833342223032553, guid: e6e91743642de7947bce93f51d15d021, type: 3}
+  - damageType: force
+    impact: {fileID: 4282197944503007690, guid: a6aec0eea12b2df4a94b804feb99f38e, type: 3}
+    area: {fileID: 4241557411076949220, guid: 8f8cddf8a904a0a449f704d4035c5d96, type: 3}
+  - damageType: sound
+    impact: {fileID: 5714930531567346315, guid: e624b03fc704a6a47ad29d3771049c25, type: 3}
+    area: {fileID: 645585686042798191, guid: 7a72075011513d64baf5e95629b1187d, type: 3}
+  - damageType: acid
+    impact: {fileID: 4898429788923222331, guid: 91b588ee704fa3d4fbc8cd6ec78bb3cd, type: 3}
+    area: {fileID: 298201531805404395, guid: d4cc20026ea81c84a899c428bfbf65b0, type: 3}
+  - damageType: poison
+    impact: {fileID: 4898429788923222331, guid: 91b588ee704fa3d4fbc8cd6ec78bb3cd, type: 3}
+    area: {fileID: 298201531805404395, guid: d4cc20026ea81c84a899c428bfbf65b0, type: 3}
+  - damageType: physical
+    impact: {fileID: 3034893803998971139, guid: f853cfd61c0f37544948faf5af475a41, type: 3}
+    area: {fileID: 645585686042798191, guid: 7a72075011513d64baf5e95629b1187d, type: 3}
+  shieldSpark: {fileID: 5714930531567346315, guid: e624b03fc704a6a47ad29d3771049c25, type: 3}
+  glow: {fileID: 2100000, guid: c635e6b3f77883f469a073e437637aab, type: 2}
+  flash: {fileID: 2100000, guid: 51c21700f6b5c4a4db14993da34af6a7, type: 2}

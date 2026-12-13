@@ -761,7 +761,7 @@ namespace Crpg.Editor
         // ---- Materials ----
 
         /// <summary>Points every renderer of a pack instance at URP copies of its materials (the pack stays untouched).</summary>
-        private static void RemapMaterials(GameObject instance, string pack)
+        internal static void RemapMaterials(GameObject instance, string pack)
         {
             foreach (var renderer in instance.GetComponentsInChildren<Renderer>(true))
             {

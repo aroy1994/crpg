@@ -76,6 +76,31 @@ namespace Crpg.Unity.Movement
         }
 
         /// <summary>Moves the view to look at a point, e.g. the leader at the start.</summary>
+        /// <summary>U-5: how hard a shake is at strength 1 (meters of camera movement); tune here.</summary>
+        [SerializeField, Tooltip("Meters the camera moves at shake strength 1.")]
+        private float shakeAmplitude = 0.18f;
+
+        private float _shakeUntil;
+        private float _shakeDuration;
+        private float _shakeStrength;
+
+        /// <summary>U-5: a short shake (a critical hit). Does nothing when the player has turned camera shake off.</summary>
+        public void Shake(float strength = 1f, float duration = 0.25f)
+        {
+            if (!Crpg.Game.Settings.GameplayOptions.CameraShake)
+            {
+                return;
+            }
+
+            _shakeStrength = Mathf.Max(_shakeStrength * ShakeLeft(), strength);
+            _shakeDuration = duration;
+            _shakeUntil = Time.unscaledTime + duration;
+        }
+
+        public bool IsShaking => Time.unscaledTime < _shakeUntil;
+
+        private float ShakeLeft() => _shakeDuration <= 0f ? 0f : Mathf.Clamp01((_shakeUntil - Time.unscaledTime) / _shakeDuration);
+
         public void LookAt(Vector3 point)
         {
             transform.position = ClampToBounds(new Vector3(point.x, 0f, point.z));
@@ -186,7 +211,17 @@ namespace Crpg.Unity.Movement
             }
 
             var rotation = Quaternion.Euler(pitch, yaw, 0f);
-            viewCamera.transform.SetPositionAndRotation(transform.position - (rotation * Vector3.forward * distance), rotation);
+            var shake = Vector3.zero;
+            var left = ShakeLeft();
+            if (left > 0f)
+            {
+                // Fading noise in the camera's own plane, so the view jolts without tilting.
+                var t = Time.unscaledTime * 38f;
+                var amount = shakeAmplitude * _shakeStrength * left * left;
+                shake = (rotation * Vector3.right * (Mathf.PerlinNoise(t, 0.3f) - 0.5f) * 2f + rotation * Vector3.up * (Mathf.PerlinNoise(0.7f, t) - 0.5f) * 2f) * amount;
+            }
+
+            viewCamera.transform.SetPositionAndRotation(transform.position - (rotation * Vector3.forward * distance) + shake, rotation);
         }
 
         private Vector3 ClampToBounds(Vector3 position)

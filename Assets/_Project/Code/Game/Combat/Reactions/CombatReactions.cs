@@ -158,6 +158,7 @@ namespace Crpg.Game.Combat.Reactions
 
             encounter.Log.Add($"{reactor.Name} blocks with the {shield.Name}: {blocked} damage stopped.{state}", $"Hardness {shield.Hardness}; the shield takes {rest} ({shield.HitPoints}/{shield.MaxHitPoints} HP, broken at {shield.BreakThreshold}).");
             encounter.Log.Float(reactor, shield.IsBroken ? "Shield broken!" : $"Blocked {blocked}");
+            encounter.Log.Fx(new CombatFx(CombatFxKind.ShieldBlock, trigger.Actor, reactor) { Amount = blocked });
         }
     }
 

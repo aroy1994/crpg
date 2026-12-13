@@ -55,6 +55,7 @@ namespace Crpg.Game.Combat
     {
         private readonly List<CombatLogEntry> _entries = new List<CombatLogEntry>();
         private readonly Queue<FloatingText> _floating = new Queue<FloatingText>();
+        private readonly Queue<CombatFx> _fx = new Queue<CombatFx>();
 
         public IReadOnlyList<CombatLogEntry> Entries => _entries;
 
@@ -70,6 +71,23 @@ namespace Crpg.Game.Combat
         public void Float(Combatant target, string text, FloatingTextKind kind = FloatingTextKind.Info)
         {
             _floating.Enqueue(new FloatingText(target, text, kind));
+        }
+
+        /// <summary>U-5: records a visual beat for the game to show.</summary>
+        public void Fx(CombatFx fx)
+        {
+            if (fx != null)
+            {
+                _fx.Enqueue(fx);
+            }
+        }
+
+        /// <summary>U-5: takes the visual beats queued since the last call, oldest first.</summary>
+        public IReadOnlyList<CombatFx> DrainFx()
+        {
+            var items = _fx.ToList();
+            _fx.Clear();
+            return items;
         }
 
         /// <summary>Takes the floating text queued since the last call.</summary>

@@ -13,6 +13,8 @@ namespace Crpg.Tests.EditMode.Art
         [TestCase("Crpg/Effects/Ghost")]
         [TestCase("Crpg/Effects/FrostOverlay")]
         [TestCase("Crpg/Effects/SumpSlime")]
+        [TestCase("Crpg/Effects/SoftGlow")]
+        [TestCase("Crpg/Effects/HitFlash")]
         public void Compiles(string name)
         {
             var shader = Shader.Find(name);

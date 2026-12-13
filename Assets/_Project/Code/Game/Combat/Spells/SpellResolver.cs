@@ -134,6 +134,14 @@ namespace Crpg.Game.Combat.Spells
             }
 
             ExactFigure(context, targets);
+            encounter.Log.Fx(new CombatFx(CombatFxKind.SpellCast, caster, target.Creature ?? targets.FirstOrDefault())
+            {
+                SpellId = spell.Id,
+                DamageType = numbers.Damage.Select(d => d.Type).FirstOrDefault(),
+                Healing = effect.HealingHarms != null || spell.Traits.Contains("trait.healing"),
+                Ranged = true,
+                Area = target.Point.HasValue ? AreaFor(caster, numbers, target.Point.Value) : null,
+            });
 
             foreach (var creature in targets)
             {
@@ -432,6 +440,15 @@ namespace Crpg.Game.Combat.Spells
 
             context.Details.Add($"{target.Name}: " + string.Join("; ", new[] { rollText }.Concat(line).Where(s => !string.IsNullOrEmpty(s))));
             context.Encounter.Log.Float(target, FloatText(degree, isAttack, dealt, dealtType, floating), FloatKind(degree, isAttack, dealt, floating));
+            context.Encounter.Log.Fx(new CombatFx(CombatFxKind.SpellHit, context.Caster, target)
+            {
+                SpellId = spell.Id,
+                Degree = degree,
+                IsAttack = isAttack,
+                DamageType = dealtType,
+                Amount = dealt,
+                Healing = floating.Any(t => t.StartsWith("+")),
+            });
         }
 
         private static CheckResult SpellAttack(CastContext context, Combatant target)

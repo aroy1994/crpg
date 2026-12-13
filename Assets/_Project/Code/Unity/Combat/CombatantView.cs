@@ -29,6 +29,63 @@ namespace Crpg.Unity.Combat
         private bool _recordedStart;
         private bool _turnOn;
 
+        // U-5: where the body is heading (it slumps and settles over a moment instead of snapping).
+        private Quaternion _bodyRotation = Quaternion.identity;
+        private Vector3 _bodyPosition = new Vector3(0f, StandingHeight, 0f);
+        private Vector3 _standing = new Vector3(0f, StandingHeight, 0f);
+        private bool _standingKnown;
+        private float _deadSince = -1f;
+        private Vector3 _nudge;
+
+        /// <summary>Where a standing body's center sits above the feet, unless the scene placed it otherwise (small creatures).</summary>
+        public const float StandingHeight = 0.75f;
+
+        /// <summary>The body's standing spot: where the scene put it (small creatures sit lower).</summary>
+        private Vector3 Standing
+        {
+            get
+            {
+                if (!_standingKnown && body != null)
+                {
+                    _standing = body.localPosition;
+                    _bodyPosition = _standing;
+                    _standingKnown = true;
+                }
+
+                return _standing;
+            }
+        }
+
+        /// <summary>U-5: seconds a falling body takes to reach the ground.</summary>
+        public const float SlumpSeconds = 0.45f;
+
+        /// <summary>U-5: how far the dead sink once they've fallen (meters), so the living stand out.</summary>
+        public const float DeadSink = 0.22f;
+
+        /// <summary>U-5: a short push away from a blow, eased back (meters, in world space).</summary>
+        public void Nudge(Vector3 push) => _nudge += push;
+
+        /// <summary>The body has reached where its state puts it (standing, down or dead and settled).</summary>
+        public bool Settled => body == null || (Quaternion.Angle(body.localRotation, _bodyRotation) < 1f && (body.localPosition - TargetBodyPosition).sqrMagnitude < 0.0004f);
+
+        private Vector3 TargetBodyPosition => _bodyPosition - (_deadSince >= 0f ? new Vector3(0f, DeadSink * Mathf.Clamp01((Time.time - _deadSince - SlumpSeconds) / 1.2f), 0f) : Vector3.zero);
+
+        private void Update()
+        {
+            if (body == null)
+            {
+                return;
+            }
+
+            _ = Standing;
+
+            var step = Time.deltaTime / SlumpSeconds;
+            body.localRotation = Quaternion.Slerp(body.localRotation, _bodyRotation, 1f - Mathf.Exp(-6f * step * SlumpSeconds * 2f));
+            _nudge = Vector3.Lerp(_nudge, Vector3.zero, 1f - Mathf.Exp(-12f * Time.deltaTime));
+            var local = TargetBodyPosition + transform.InverseTransformVector(_nudge);
+            body.localPosition = Vector3.Lerp(body.localPosition, local, 1f - Mathf.Exp(-14f * Time.deltaTime));
+        }
+
         /// <summary>U-4: the capsule is hidden under a real figure, so tints show on the ring under it instead.</summary>
         public bool Dressed => bodyRenderer != null && !bodyRenderer.enabled;
 
@@ -124,10 +181,21 @@ namespace Crpg.Unity.Combat
             }
 
             var down = Combatant.Creature.IsDead || !Combatant.Creature.CanAct;
-            if (body != null)
+            _bodyRotation = down ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity;
+            _bodyPosition = down ? new Vector3(0f, Mathf.Min(0.5f, Standing.y), 0f) : Standing;
+            if (Combatant.Creature.IsDead && _deadSince < 0f)
             {
-                body.localRotation = down ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity;
-                body.localPosition = new Vector3(0f, down ? 0.5f : 0.75f, 0f);
+                _deadSince = Time.time;
+            }
+            else if (!Combatant.Creature.IsDead)
+            {
+                _deadSince = -1f;
+            }
+
+            if (body != null && !isActiveAndEnabled)
+            {
+                body.localRotation = _bodyRotation;
+                body.localPosition = _bodyPosition;
             }
 
             Tint(Combatant.Creature.IsDead ? color * 0.35f : down ? color * 0.6f : color);
@@ -149,10 +217,14 @@ namespace Crpg.Unity.Combat
             Agent.enabled = true;
             Agent.Warp(_startPosition);
             transform.rotation = _startRotation;
+            _bodyRotation = Quaternion.identity;
+            _bodyPosition = Standing;
+            _deadSince = -1f;
+            _nudge = Vector3.zero;
             if (body != null)
             {
-                body.localRotation = Quaternion.identity;
-                body.localPosition = new Vector3(0f, 0.75f, 0f);
+                body.localRotation = _bodyRotation;
+                body.localPosition = _bodyPosition;
             }
 
             Tint(color);
