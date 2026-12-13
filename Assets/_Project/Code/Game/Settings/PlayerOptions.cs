@@ -55,6 +55,7 @@ namespace Crpg.Game.Settings
             options.SeenHints = options.SeenHints ?? new List<string>();
             options.BindingOverrides = options.BindingOverrides ?? string.Empty;
             options.Audio.Clamp();
+            options.Graphics.Clamp();
             options.Gameplay.Clamp();
             options.Version = CurrentVersion;
             return options;
@@ -106,6 +107,14 @@ namespace Crpg.Game.Settings
         public int FrameCap { get; set; }
 
         public static readonly IReadOnlyList<int> FrameCaps = new[] { 0, 30, 60, 120, 144 };
+
+        /// <summary>U-3 (owner): an exposure offset in stops, added on top of each scene's own grade. 0 is the default.</summary>
+        public float Brightness { get; set; }
+
+        public const float MinBrightness = -1f;
+        public const float MaxBrightness = 1.5f;
+
+        public void Clamp() => Brightness = System.Math.Max(MinBrightness, System.Math.Min(MaxBrightness, float.IsNaN(Brightness) ? 0f : Brightness));
     }
 
     public sealed class AudioOptionsData

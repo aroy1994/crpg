@@ -44,8 +44,9 @@ namespace Crpg.Editor
         private static void BuildSilverdell()
         {
             var scene = StartScene(SceneNames.Silverdell);
-            SetLighting(new Color(1f, 0.7f, 0.48f), 0.95f, new Vector3(28f, -55f, 0f),
-                new Color(0.4f, 0.42f, 0.52f), new Color(0.3f, 0.28f, 0.3f), new Color(0.16f, 0.15f, 0.14f), new Color(0.32f, 0.3f, 0.33f), 0.004f);
+            // U-3 (owner): the town at dusk, brighter: more sky fill and a higher sun; the warmth stays in the color.
+            SetLighting(new Color(1f, 0.72f, 0.5f), 1.15f, new Vector3(32f, -55f, 0f),
+                new Color(0.52f, 0.54f, 0.66f), new Color(0.4f, 0.37f, 0.38f), new Color(0.2f, 0.18f, 0.16f), new Color(0.34f, 0.32f, 0.35f), 0.0035f);
 
             var env = Root("Environment");
             var grass = Mat("Town Grass", new Color(0.3f, 0.35f, 0.24f));

@@ -1238,6 +1238,13 @@ Spec section "U-3": every story scene readable; the Breach and the Burnt Mill br
   - U-3-8 the Burnt Mill
 - **Screenshots, before:** `U-3-before-3/5/6/7/8.png` (Silverdell, Deep Works, Breach fight, Breach chamber, Burnt Mill), taken with the old lighting.
 - **Test:** `U3_EveryStoryScene` visits every scene and checks the hover highlight turns on and off.
+- **Added after the owner's spec update (night and dusk, Brightness):**
+  - **Brighter dusk everywhere:** the town-at-dusk grade's exposure went from 0.1 to 0.3, with more sky fill and a higher sun in Silverdell, on the opening track and at the Burnt Mill. The chapel interior gets more fill. The mood now comes from color: a cool sky, a warm sun, lamps and windows.
+  - **Rest and dreams:** there is no separate rest scene. Dreams are a deliberate full-screen violet vignette that shows no ground, so I left them as they are.
+  - **Brightness** in Options → Graphics: a slider from −1 to +1.5 stops, saved in `options.json` as `graphics.brightness`. The default is 0, and older files without it read as 0.
+    - It is applied as an exposure offset on top of each scene's own grade, by a global volume above the scene's (`BrightnessVolume`), so every scene keeps its look and just gets lighter or darker.
+    - `Crpg.Unity.asmdef` now references the URP runtime assemblies for this. No ProjectSettings change.
+  - The screenshots above were retaken after this change.
 - **Questions for the owner:**
   1. **Darkness at 60%** keeps the mines moody but clearly readable. If you want them darker, lower `DarknessBrightness`; 0.5 is still readable.
   2. **Silverdell, the opening and the chapel** got only the general brightness change. They read fine in the shots, so I didn't relight them.

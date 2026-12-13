@@ -87,6 +87,7 @@ namespace Crpg.Unity.Settings
 
             QualitySettings.vSyncCount = g.VSync ? 1 : 0;
             Application.targetFrameRate = g.VSync || g.FrameCap <= 0 ? -1 : g.FrameCap;
+            ApplyBrightness();
             if (Application.isEditor || Application.isBatchMode)
             {
                 return; // the editor window's size and mode are the editor's own
@@ -97,6 +98,15 @@ namespace Crpg.Unity.Settings
             var width = g.Width > 0 ? g.Width : Screen.currentResolution.width;
             var height = g.Height > 0 ? g.Height : Screen.currentResolution.height;
             Screen.SetResolution(width, height, mode);
+        }
+
+        /// <summary>U-3 (owner): applies only the Brightness option (cheap, so the slider can call it while it moves).</summary>
+        public static void ApplyBrightness()
+        {
+            if (Application.isPlaying)
+            {
+                BrightnessVolume.Apply(Current.Graphics.Brightness);
+            }
         }
 
         /// <summary>The screen sizes offered, largest first, without duplicates from refresh rates.</summary>

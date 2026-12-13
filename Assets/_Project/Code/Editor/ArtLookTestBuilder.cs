@@ -950,7 +950,7 @@ namespace Crpg.Editor
                 vignette.intensity.Override(0.28f);
                 vignette.smoothness.Override(0.45f);
                 var color = profile.Add<ColorAdjustments>(true);
-                color.postExposure.Override(0.1f);
+                color.postExposure.Override(0.3f); // U-3 (owner): dusk was too dark (was 0.1)
                 color.contrast.Override(10f);
                 color.saturation.Override(-15f);
                 color.colorFilter.Override(new Color(1f, 0.94f, 0.85f));

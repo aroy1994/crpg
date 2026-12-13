@@ -69,6 +69,11 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(stores.GetComponentsInChildren<Renderer>().Any(r => r.HasPropertyBlock()), "hovered: brightened");
             stores.SetHovered(false);
             Assert.IsFalse(stores.GetComponentsInChildren<Renderer>().Any(r => r.HasPropertyBlock()), "back to normal");
+
+            // U-3 (owner): the Brightness option adds to the scene's own exposure, and 0 leaves the scene as built.
+            Crpg.Unity.Settings.BrightnessVolume.Apply(0.5f);
+            Assert.AreEqual(0.3f + 0.5f, Crpg.Unity.Settings.BrightnessVolume.AppliedExposure, 0.01f, "the town's dusk grade (0.3) plus the offset");
+            Crpg.Unity.Settings.BrightnessVolume.Apply(0f);
             StoryDirector.BanterOn = true;
         }
 

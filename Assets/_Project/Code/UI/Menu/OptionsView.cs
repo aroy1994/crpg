@@ -122,6 +122,20 @@ namespace Crpg.UI.Menu
             });
             cap.SetEnabled(!g.VSync);
             body.Add(cap);
+
+            // U-3 (owner): an exposure offset on top of each scene's grade; 0 is the game as designed.
+            var brightness = new Slider("Brightness", GraphicsOptionsData.MinBrightness, GraphicsOptionsData.MaxBrightness) { value = g.Brightness };
+            brightness.AddToClassList("options-slider");
+            var shown = UiKit.Label(BrightnessText(g.Brightness), "options-value");
+            brightness.RegisterValueChangedCallback(e =>
+            {
+                g.Brightness = Mathf.Round(e.newValue * 20f) / 20f;
+                shown.text = BrightnessText(g.Brightness);
+                OptionsService.ApplyBrightness();
+            });
+            brightness.RegisterCallback<PointerCaptureOutEvent>(_ => OptionsService.Save());
+            brightness.RegisterCallback<FocusOutEvent>(_ => OptionsService.Save());
+            body.Add(UiKit.Row(brightness, shown));
             if (Application.isEditor)
             {
                 body.Add(UiKit.Label("In the editor, resolution and display mode take effect in a built game.", "muted"));
@@ -168,6 +182,8 @@ namespace Crpg.UI.Menu
             slider.RegisterCallback<FocusOutEvent>(_ => OptionsService.Save());
             return UiKit.Row(slider, percent);
         }
+
+        private static string BrightnessText(float v) => Mathf.Approximately(v, 0f) ? "Default" : (v > 0f ? "+" : "") + v.ToString("0.00");
 
         private static string Percent(float v) => Mathf.RoundToInt(v * 100f) + "%";
 

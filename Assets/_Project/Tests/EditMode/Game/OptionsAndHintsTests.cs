@@ -51,6 +51,17 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void Brightness_DefaultsToZero_RoundTrips_AndIsClamped()
+        {
+            Assert.AreEqual(0f, PlayerOptions.Parse("{}").Graphics.Brightness, "an old options file without it");
+            var options = new PlayerOptions();
+            options.Graphics.Brightness = 0.45f;
+            Assert.AreEqual(0.45f, PlayerOptions.Parse(options.ToJson()).Graphics.Brightness, 0.0001f);
+            Assert.AreEqual(GraphicsOptionsData.MaxBrightness, PlayerOptions.Parse("{\"graphics\":{\"brightness\":9}}").Graphics.Brightness);
+            Assert.AreEqual(GraphicsOptionsData.MinBrightness, PlayerOptions.Parse("{\"graphics\":{\"brightness\":-9}}").Graphics.Brightness);
+        }
+
+        [Test]
         public void Options_MissingOrDamaged_FallBackToDefaults()
         {
             var missing = PlayerOptions.Load(Path.Combine(Path.GetTempPath(), "no-such-folder-crpg", "options.json"));
