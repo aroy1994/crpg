@@ -1,15 +1,18 @@
-# System Doc: Batch 6b, art import test and music (2026-12-13)
+# System Doc: Batch 6b, art import and music (2026-12-13)
 
 Two short tasks after Batch 6. Owner-approved 2026-12-13. Overnight rules; push after each; screenshots per TASKS.md rule 5.
 
-## W-1 Import test: the Ravenhold wall kit
-The owner's bot computer made 16 draft Blender kits for **future arcs** (not this release). The owner has copied one, the Ravenhold wall kit, to `Tools/Blender/Imported/ravenhold-wall-kit/` (build script, .blend, FBX/GLB exports, baked 1024 maps, renders, NOTES.md), and the approved concept sheets to `docs/art/concepts/ravenhold/` and `docs/art/concepts/elder-age/`.
-- Check `.gitattributes`: .blend, .fbx, .glb and .png go through Git LFS. Commit the kit and the sheets.
-- **Re-run the build script in our Blender (5.3.1)**, headless as in CLAUDE.md. Fix anything that breaks between 4.2 and 5.3. Apply the render-and-check loop.
-- Import the FBX into `Assets/_Project/Art/Generated/Future/Ravenhold/` and build a scratch scene `Art_ImportTest_Ravenhold` (not in the build): a short wall run with a corner tower and a stair, a Polytope figure for scale, the dusk lighting preset and the game camera.
-- Compare **baked textures as made** against **our painted-look materials** on the same pieces. Recommend one in the Result.
-- Check scale (1 m art), pivots, snapping between pieces, triangle counts, LODs needed, colliders.
-- **Done when:** the scene exists, 2–3 screenshots from the game camera, and a Result with what to change before the other 15 kits are brought in. Nothing from this kit is placed in story scenes.
+## W-1 Import the bot computer's art (all kits)
+**Owner decision 2026-12-13: import everything the bot computer has made.** These are for **future arcs** (Ravenhold, more Elder Age, the Regalia, the Skarn north), not this release: nothing goes into a story scene.
+- **Where the files are:** the owner's bot computer copies, between batches, every kit folder (build script, .blend, FBX/GLB exports, baked maps, renders, NOTES.md) to `Tools/Blender/Imported/<kit>/`, and the concept sheets to `docs/art/concepts/<region>/` (ravenhold, elder-age, skarn, creatures). If nothing is there, mark `[!]` and move on.
+- Check `.gitattributes`: .blend, .fbx, .glb and .png go through Git LFS. Commit the kits and sheets.
+- **Re-run each build script in our Blender (5.3.1)**, headless as in CLAUDE.md. Fix anything that breaks between 4.2 and 5.3. Apply the render-and-check loop.
+- Import each kit into `Assets/_Project/Art/Generated/Future/<Region>/<Kit>/` (Region: Ravenhold, Elder, Skarn). Never overwrite the existing `Generated/` folders.
+- **W17 check:** no rings, seamless dark stone, blue-white light or violet frost on any Skarn piece. The **Skarn barrow** and **Skarn props** kits are marked `draft-w17` in their folder name or a README until the recarved versions arrive; when they do, replace them.
+- One scratch scene per region (`Art_Future_Ravenhold`, `Art_Future_Elder`, `Art_Future_Skarn`; not in the build): the kits laid out with a Polytope figure for scale, matching lighting (dusk, Breach-style, winter) and the game camera.
+- On the Ravenhold wall kit, compare the **baked textures as made** against **our painted-look materials**; recommend one for all the kits in the Result.
+- Check scale (1 m art), pivots, snapping, triangle counts, LODs, colliders. Keep the build size in mind: these assets aren't referenced by any scene in the build, so they must not be pulled into it (check the build report).
+- **Done when:** every kit is imported, 1–2 screenshots per region scene, and a Result listing problems per kit.
 
 ## W-2 Music
 The owner has imported the **Fantasy Tavern Music Pack** and the **FREE Adventure Music Pack** through the Package Manager (if not, mark `[!]` and stop).
