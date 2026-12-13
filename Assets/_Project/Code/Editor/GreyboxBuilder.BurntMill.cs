@@ -16,8 +16,9 @@ namespace Crpg.Editor
         private static void BuildBurntMill()
         {
             var scene = StartScene(SceneNames.BurntMill);
-            SetLighting(new Color(1f, 0.62f, 0.42f), 0.7f, new Vector3(18f, -40f, 0f),
-                new Color(0.36f, 0.37f, 0.46f), new Color(0.27f, 0.25f, 0.27f), new Color(0.13f, 0.12f, 0.11f), new Color(0.32f, 0.3f, 0.32f), 0.008f);
+            // U-3: still dusk, but the sun sits higher and the sky fills more, so the road, the camp and the people read.
+            SetLighting(new Color(1f, 0.66f, 0.46f), 1.05f, new Vector3(30f, -40f, 0f),
+                new Color(0.5f, 0.5f, 0.6f), new Color(0.38f, 0.35f, 0.36f), new Color(0.18f, 0.16f, 0.14f), new Color(0.34f, 0.32f, 0.34f), 0.006f);
             var env = Root("Environment");
             var labels = Root("Labels");
             var people = Root("People");
@@ -53,6 +54,9 @@ namespace Crpg.Editor
             Kit(env, "crate", "Toll Crate", camp + new Vector3(2.8f, 0f, 1.2f), 15f);
             Kit(env, "cart", "Taken Cart", new Vector3(-6.5f, 0f, -6f), 110f);
             Lamp(lights, "Campfire", camp + new Vector3(0f, -0.6f, 0f), new Color(1f, 0.6f, 0.32f), 10f);
+            Glow(lights, "Campfire Spill", camp + new Vector3(0f, 2.5f, 0f), new Color(1f, 0.62f, 0.36f), 16f, 1.2f);
+            Glow(lights, "Mill Embers", mill + new Vector3(0f, 1.5f, 0f), new Color(1f, 0.45f, 0.25f), 9f, 1.1f);
+            Glow(lights, "Road Dusk", new Vector3(0f, 4f, -10f), new Color(0.75f, 0.78f, 0.95f), 18f, 0.8f);
 
             var band = Gate(Gate(people, "Holloway (until S4 ends)", "flag.s4-done", false), "Holloway (until the fight)", "flag.s4-fight", false);
             Person(band, "Sergeant Bea Holloway", camp + new Vector3(0f, 0f, 1.4f), "S4_Holloway", new Color(0.33f, 0.3f, 0.26f));

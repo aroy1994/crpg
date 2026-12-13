@@ -27,8 +27,16 @@ namespace Crpg.Editor
         {
             // T-2: a touch more ambient than the greybox had, so the kit's rock and timber read in the dark (the rules'
             // light levels come from the light zones, not from this).
-            SetLighting(new Color(0.6f, 0.62f, 0.75f), 0.4f, new Vector3(60f, -40f, 0f),
-                new Color(0.2f, 0.21f, 0.27f), new Color(0.14f, 0.13f, 0.15f), new Color(0.08f, 0.07f, 0.07f));
+            // U-3: raised again so the floor, the walls and every figure read from the game camera.
+            SetLighting(new Color(0.6f, 0.62f, 0.75f), 0.65f, new Vector3(60f, -40f, 0f),
+                new Color(0.36f, 0.36f, 0.43f), new Color(0.27f, 0.25f, 0.26f), new Color(0.15f, 0.13f, 0.12f));
+        }
+
+        /// <summary>U-3: the Breach is lit by the cold blue-white of the old ward-light, so its fill is cool and stronger.</summary>
+        private static void BreachLighting()
+        {
+            SetLighting(new Color(0.75f, 0.85f, 1f), 0.8f, new Vector3(60f, -40f, 0f),
+                new Color(0.38f, 0.42f, 0.56f), new Color(0.26f, 0.27f, 0.36f), new Color(0.14f, 0.12f, 0.18f));
         }
 
         private static void BuildUpperWorkings()
@@ -272,7 +280,7 @@ namespace Crpg.Editor
         private static void BuildBreach()
         {
             var scene = StartScene(SceneNames.MineBreach);
-            MineLighting();
+            BreachLighting();
             var env = Root("Environment");
             var rough = Mat("Breach Rubble Floor", new Color(0.22f, 0.21f, 0.2f));
 
@@ -399,6 +407,18 @@ namespace Crpg.Editor
             horror.transform.SetParent(Gate(props, "The Touched horror (until beaten)", "flag.m6-horror-beaten", false).transform, true);
             Trigger(triggers, "M6_Horror", new Vector3(55f, 1f, 0f), new Vector3(3f, 4f, 6f), "flag.m6-horror-seen");
             Trigger(triggers, "M6_WardChoice", new Vector3(66f, 1f, 0f), new Vector3(18f, 4f, 24f), "flag.m6-ward-chosen", "flag.m6-horror-beaten");
+
+            // U-3: readable from the game camera. The cold blue-white ward-light and the violet where the Prisoner passed
+            // are the light sources: soft glows for the eye only (the rules still call the Breach dark).
+            foreach (var (x, z) in new[] { (6f, 0f), (18f, 8f), (18f, -8f), (30f, 7f), (30f, -7f), (44f, 0f), (52f, 0f), (68f, 9f), (68f, -9f) })
+            {
+                Glow(lights, "Ward-Light", new Vector3(x, 3.5f, z), wardLight, 13f, 1.5f);
+            }
+
+            foreach (var (x, z) in new[] { (24f, 0f), (36f, -10f), (60f, 6f), (62f, -7f), (74f, 6f), (75f, -6f) })
+            {
+                Glow(lights, "Violet Trace", new Vector3(x, 0.8f, z), WardViolet, 7f, 1.3f);
+            }
 
             Area(Root("Areas"), "area.mine-breach", Vector3.zero, Vector3.zero);
             FinishScene(scene, SceneNames.MineBreach, env, new Rect(-5f, -20f, 90f, 40f), start);

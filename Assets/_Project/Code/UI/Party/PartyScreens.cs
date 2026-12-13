@@ -363,6 +363,7 @@ namespace Crpg.UI.Party
             // A conversation owns the keyboard and mouse until it ends (its panel handles Space, 1-9 and clicks).
             if (Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
             {
+                Hover(null);
                 return;
             }
 
@@ -391,6 +392,7 @@ namespace Crpg.UI.Party
             }
 
             var mouse = Mouse.current;
+            Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
             {
                 ClickWorld(mouse.position.ReadValue());
@@ -725,6 +727,34 @@ namespace Crpg.UI.Party
 
             _tip.Hide();
         }
+
+        /// <summary>U-3: the interactable under the pointer brightens (null: nothing is hovered).</summary>
+        private void Hover(Vector2? screen)
+        {
+            Interactable hovered = null;
+            if (screen.HasValue && viewCamera != null && Physics.Raycast(viewCamera.ScreenPointToRay(screen.Value), out var hit, 500f))
+            {
+                hovered = hit.collider.GetComponentInParent<Interactable>();
+            }
+
+            if (hovered == _hovered)
+            {
+                return;
+            }
+
+            if (_hovered != null)
+            {
+                _hovered.SetHovered(false);
+            }
+
+            _hovered = hovered;
+            if (_hovered != null)
+            {
+                _hovered.SetHovered(true);
+            }
+        }
+
+        private Interactable _hovered;
 
         private void ClickWorld(Vector2 screen)
         {

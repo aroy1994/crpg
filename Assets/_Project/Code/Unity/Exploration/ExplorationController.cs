@@ -46,6 +46,12 @@ namespace Crpg.Unity.Exploration
         private Color _ground;
         private float _brightness = 1f;
 
+        /// <summary>U-3: scene light kept in darkness (was 0.06, which left mines and the Breach unreadable).</summary>
+        public const float DarknessBrightness = 0.6f;
+
+        /// <summary>U-3: scene light kept in dim places (was 0.45).</summary>
+        public const float DimBrightness = 0.82f;
+
         public static ExplorationController Instance => _instance != null ? _instance : _instance = FindAnyObjectByType<ExplorationController>();
 
         private static ExplorationController _instance;
@@ -672,7 +678,9 @@ namespace Crpg.Unity.Exploration
                 }
             }
 
-            var target = PlaceLight == LightLevel.Darkness ? 0.06f : PlaceLight == LightLevel.Dim ? 0.45f : 1f;
+            // U-3: how far the scene's own light falls in dim places and darkness. It's for mood only (the rules' light
+            // levels come from the light zones), so it stops where characters, exits and enemies still read clearly.
+            var target = PlaceLight == LightLevel.Darkness ? DarknessBrightness : PlaceLight == LightLevel.Dim ? DimBrightness : 1f;
             _brightness = Mathf.MoveTowards(_brightness, target, Time.deltaTime * 1.5f);
             if (_sun != null)
             {

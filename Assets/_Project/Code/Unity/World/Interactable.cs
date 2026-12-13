@@ -56,5 +56,56 @@ namespace Crpg.Unity.World
         public string MerchantId => merchantId;
 
         public string YarnNode => yarnNode;
+
+        /// <summary>U-3: how much brighter it looks while the pointer is over it.</summary>
+        public const float HoverBoost = 1.45f;
+
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private static readonly int Color = Shader.PropertyToID("_Color");
+        private MaterialPropertyBlock _block;
+
+        public bool Hovered { get; private set; }
+
+        /// <summary>
+        /// U-3: brightens the object (and its children) while the pointer is over it, so the player can tell it can be
+        /// used. A property block on each renderer, so shared materials are never changed.
+        /// </summary>
+        public void SetHovered(bool on)
+        {
+            if (on == Hovered)
+            {
+                return;
+            }
+
+            Hovered = on;
+            _block ??= new MaterialPropertyBlock();
+            foreach (var renderer in GetComponentsInChildren<Renderer>())
+            {
+                if (renderer is ParticleSystemRenderer || renderer.sharedMaterial == null)
+                {
+                    continue;
+                }
+
+                if (!on)
+                {
+                    renderer.SetPropertyBlock(null);
+                    continue;
+                }
+
+                var material = renderer.sharedMaterial;
+                var id = material.HasProperty(BaseColor) ? BaseColor : material.HasProperty(Color) ? Color : -1;
+                if (id < 0)
+                {
+                    continue;
+                }
+
+                var color = material.GetColor(id);
+                renderer.GetPropertyBlock(_block);
+                _block.SetColor(id, new UnityEngine.Color(Mathf.Min(1f, color.r * HoverBoost + 0.08f), Mathf.Min(1f, color.g * HoverBoost + 0.08f), Mathf.Min(1f, color.b * HoverBoost + 0.08f), color.a));
+                renderer.SetPropertyBlock(_block);
+            }
+        }
+
+        private void OnDisable() => SetHovered(false);
     }
 }

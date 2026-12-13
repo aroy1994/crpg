@@ -518,6 +518,23 @@ namespace Crpg.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>
+        /// U-3: a light for the eye only (no light zone, no post): it makes a place readable without changing what the
+        /// rules say the party can see.
+        /// </summary>
+        private static Light Glow(GameObject parent, string name, Vector3 at, Color color, float range, float intensity = 1.6f, bool shadows = false)
+        {
+            var light = new GameObject(name + " Glow").AddComponent<Light>();
+            light.transform.SetParent(parent.transform, false);
+            light.transform.position = at;
+            light.type = LightType.Point;
+            light.color = color;
+            light.range = range;
+            light.intensity = intensity;
+            light.shadows = shadows ? LightShadows.Soft : LightShadows.None;
+            return light;
+        }
+
         private static void Area(GameObject parent, string areaId, Vector3 center, Vector3 size)
         {
             var zone = new GameObject("Area " + areaId).AddComponent<AreaZone>();

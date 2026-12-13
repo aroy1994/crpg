@@ -1219,8 +1219,29 @@ Spec section "U-2": confirm the Player Core 1 and 2 list on the Archives; reedfo
   2. Should `ancestries-and-cultures.md` mention the versatile heritages from outside Player Core (elemental, ardande, talos, and others) as "exist in the world", or leave them out?
 
 
-## [ ] U-3 Lighting and readability
-Spec section "U-3": every story scene readable; the Breach and the Burnt Mill brighter. **Result:**
+## [x] U-3 Lighting and readability
+Spec section "U-3": every story scene readable; the Breach and the Burnt Mill brighter. **Result:** Done.
+- **Why it was dark:** in dim places and in darkness, exploration turned the scene's sun and ambient light down to 45% and 6%. That dimming is only for mood: the rules' light levels come from the light zones and are unchanged. At 6%, the mines and the Breach were close to black.
+  - The floors are now **82% in dim light and 60% in darkness** (`ExplorationController.DimBrightness` and `DarknessBrightness`).
+- **Mines:** more ambient light and a stronger fill in all three levels.
+- **The Breach:**
+  - It has its own cool lighting: a blue-white fill from the old ward-light.
+  - Nine soft **ward-light** glows (blue-white) and six **violet traces** along the Prisoner's path. They are lights for the eye only (no light zones), so the rules still call the Breach dark and a light source still matters.
+- **The Burnt Mill:** still dusk, but with a higher sun, more sky fill, a wider campfire spill, embers in the mill and a cool glow on the road.
+- **Hover highlight:** an interactable (person, shop, exit, stash, camp) brightens while the pointer is over it. It uses a property block, so shared materials never change, and it clears in combat, in dialogue and over the UI.
+  - **Exits** already show their name in world text ("Road north to Silverdell (click to go)"). With the hover highlight and the brighter floors, they now read in every scene.
+- **New helper:** `Glow(...)` in the greybox builder, for eye-only lights. The scenes were rebuilt with the builder (all eight).
+- **Screenshots, after** (all at 1920×1080):
+  - U-3-1 the opening, U-3-2 the chapel, U-3-3 Silverdell
+  - U-3-4 Upper Workings, U-3-5 Deep Works
+  - U-3-6 a fight in the Breach halls, U-3-7 the Breach's final chamber
+  - U-3-8 the Burnt Mill
+- **Screenshots, before:** `U-3-before-3/5/6/7/8.png` (Silverdell, Deep Works, Breach fight, Breach chamber, Burnt Mill), taken with the old lighting.
+- **Test:** `U3_EveryStoryScene` visits every scene and checks the hover highlight turns on and off.
+- **Questions for the owner:**
+  1. **Darkness at 60%** keeps the mines moody but clearly readable. If you want them darker, lower `DarknessBrightness`; 0.5 is still readable.
+  2. **Silverdell, the opening and the chapel** got only the general brightness change. They read fine in the shots, so I didn't relight them.
+
 
 ## [ ] U-4 Models for the placeholders
 Spec section "U-4": placeholder list, people, the Vigil, the Touched, constructs; gaps to `docs/art/needs.md`. **Result:**
