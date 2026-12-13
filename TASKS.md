@@ -1950,8 +1950,69 @@ Spec section "X-2": named NPCs and companions checked against `docs/world/` (pro
 1. Sergeant Marsh and Brann speak only in test-scene scripts, so they have no portrait. OK? (Default: yes.)
 2. The scar on one male head can't be removed with the free pack. A head or face pack is the biggest single improvement. Worth a look under "no paid assets"? (Default: wait for the painted portraits.)
 
-## [ ] X-3 A less bare world
-Spec section "X-3": Blender market stalls, no capsules, broken-up ground, the bot's world and clutter kits placed in Thornvale scenes with simple colliders, fps kept. **Result:**
+## [x] X-3 A less bare world
+Spec section "X-3": Blender market stalls, no capsules, broken-up ground, the bot's world and clutter kits placed in Thornvale scenes with simple colliders, fps kept. **Result:** Done.
+
+- **Market stalls (Blender, `Tools/Blender/build_market_stalls.py`):** four new stalls replace the kit's box stalls in Silverdell's market.
+  - Each one is built the same way: four posts, an open trestle counter, a striped awning sloping down to the back with a scalloped valance, and a low back shelf.
+  - The goods differ:
+    - produce: baskets of apples and turnips, cabbages, a sack;
+    - cloth: folded stacks, bolts, lengths hung from the back rail;
+    - tools: picks, hammers, a lantern, nails, iron pots;
+    - pottery: jugs, stacked bowls, a crate in straw, storage jars.
+  - Each stall is 700–1,570 triangles and 3.1 × 1.9 × 2.5 m.
+  - I did three render rounds. Round 1 had the awning sloping the wrong way, with the valance floating. Round 2 fixed the slope and the hung tools. Round 3 lined the valance up with the stripes, which had read as a checkerboard.
+  - Previews: `Tools/Blender/Previews/stall_*.jpg`. The PNGs stay on the laptop.
+  - The old `market_stall_*` kit pieces are kept, just no longer placed.
+- **No capsules left:**
+  - Maren (outfitter) and the three T-9 shopkeepers are now figures. The smith is a dwarf, shorter and broader, as silverdell-life.md's Durgan Ironvein; X-5 renames the shops.
+  - Dace now lies on his back under the fallen prop, a figure dressed from his portrait. Before, he was a capsule on its side.
+  - The Grey Company campfire shows the bot's campfire ring; the orange cylinder stays unseen for the click.
+  - (X-2 had already dressed everyone with a portrait.)
+  - The player's own pawn in the screenshots is the test character's placeholder, not an NPC.
+- **Ground:**
+  - Old Dell has cobbles on its stretch of the main street and the chapel forecourt. The cobble texture is painted by script (`GreyboxBuilder.Dressing.cs`: rounded stones in dark earth, ragged edges where stones go missing) and saved as `Art/Generated/Textures/Ground/old-dell-cobbles.png`.
+  - Path edges turn to yellowed, trodden grass.
+  - There are mud puddles in the Diggings, and worn footpaths across the green to the well and up to the cottage doors.
+  - Open ground has small rises and dips off the paths, at most 9 cm.
+  - The Burnt Mill road had a flat floor and a strip. It now has painted ground: a dirt road with two wheel ruts, grass going dry at the edges, mud by the stream, soot round the mill, and hills past the edges.
+- **Bot kits placed** (`world-*` kits; helper `Bot()`; the root's import rotation is kept):
+  - Silverdell:
+    - a signpost at the Ravensmoor road and five lantern posts along the street;
+    - the well's bucket and grain sacks by the mill;
+    - produce crates, sacks and a wheelbarrow at the market;
+    - a forge hearth, anvil, quench trough and bellows behind the smith;
+    - barrels, lumber, a hand cart and hay in the Diggings;
+    - bedrolls, a cooking tripod and a lean-to at the camp, and a milestone on the south road;
+    - bracken, grass, flowers and stones scattered over the outskirts.
+  - The Burnt Mill:
+    - trees, a fallen log and a boulder;
+    - broken fences, a barricade, a milestone and a cartwheel;
+    - ruin rubble in the mill;
+    - Holloway's camp (fire ring, bedrolls, tripod, chest);
+    - ground cover.
+  - The Upper Workings: a barrel and sacks at the entrance, a rope and buckets, rubble, jars, and the saboteurs' bedding and packs.
+  - Pieces that stand on walkable ground get a box collider from their bounds, so the NavMesh goes round them. The rest are decoration with no collider. Paths and doors stay clear.
+  - The future-region kits (Ravenhold, Elder Age, Skarn) aren't used.
+- Tests:
+  - EditMode: 1500 passed, 0 failed, 2 skipped.
+  - PlayMode (editor): 118 passed, 0 failed, 52 skipped.
+  - No ProjectSettings changes.
+  - The fps check against V-5's numbers runs in the built player, so it is in X-6.
+- Screenshots, at midday from the game camera with the release switch off:
+  - `docs/screenshots/X-3-1.jpg`: the market;
+  - `X-3-2.jpg`: Old Dell's cobbles;
+  - `X-3-3.jpg`: the road at the Burnt Mill;
+  - `X-3-4.jpg`: the Upper Workings entrance.
+- **Not found:** the "camp tent under the exit platform" from Batch 6. The road and camp screenshots show no tent under a platform.
+- **What a reference picture would have improved:** a market stall from the owner's mood board (awning shape, whether stalls are carts or trestles), and a cobble pattern for Old Dell.
+- **Left for later:**
+  - The Burnt Mill's walls are still charred boxes; a ruined-mill model would replace them.
+  - The bot kits' FBX are laptop-only (docs/storage.md). A machine without them builds the scenes without those pieces, and nothing breaks.
+
+**Questions for the owner:**
+1. Old Dell's cobbles cover only its stretch of the main street and the chapel forecourt. Should the Diggings stay mud? (Default: yes, the docs call it raw and new.)
+2. Should the market keep four stalls in one row, or become two facing rows with a lane? (Default: one row; the row reads as one long awning from some angles.)
 
 ## [ ] X-5 Answers to Batch 6's questions
 Spec section "X-5": the owner-approved defaults for V-1, V-3 (UI Toolkit exploration panels, UI Scale), V-4, V-5, V-7, Batch 5 looks, W-1, W-2 and W-3. **Result:**

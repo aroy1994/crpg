@@ -186,6 +186,8 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Place(miner, daceGate, "Dace Hollin", new Vector3(20.5f, 0.35f, 3f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
             miner.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
             TestMovementSceneBuilder.Interactable(miner, InteractableKind.Talk, "Dace Hollin", new string[0], "Opening_InjuredMiner");
+            // X-3: Dace lies on his back under the fallen prop, a figure in place of the capsule.
+            DressLying(miner, "Dace Hollin", new Vector3(21.4f, 0f, 3f), 90f);
             Label(daceGate, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
             Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
             var ladder = Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);

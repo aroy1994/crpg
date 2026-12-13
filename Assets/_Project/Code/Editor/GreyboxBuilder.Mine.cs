@@ -175,6 +175,7 @@ namespace Crpg.Editor
             ReadSpot(Gate(env, "Shaft (cracked)", "flag.m4-done", false), "Cracked Shaft", new Vector3(78f, 1.4f, 3.4f), "M3_ShaftShut");
             Spawn(spawns, UpperFromDeepSpawn, new Vector3(74f, 0f, 4f), 270f);
 
+            UpperWorkingsClutter(env, props);
             Area(Root("Areas"), "area.mine-upper-workings", Vector3.zero, Vector3.zero);
             FinishScene(scene, SceneNames.MineUpperWorkings, env, new Rect(-5f, -40f, 90f, 82f), start);
         }

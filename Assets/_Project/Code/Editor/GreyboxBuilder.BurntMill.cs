@@ -33,8 +33,11 @@ namespace Crpg.Editor
             var stone = Mat("Mill Stone", new Color(0.4f, 0.38f, 0.36f));
             var water = Mat("Mill Water", new Color(0.18f, 0.24f, 0.28f), 0.7f);
 
-            Floor(env, "Ground", BurntMillBounds, grass);
-            Strip(env, "Ravensmoor Road", new Rect(-3f, -16f, 6f, 32f), road, 0.02f);
+            // X-3: painted ground (worn road with ruts, grass edges, mud, hills past the edges) over the hidden floor.
+            HideRenderer(Floor(env, "Ground", BurntMillBounds, grass));
+            HideRenderer(Strip(env, "Ravensmoor Road", new Rect(-3f, -16f, 6f, 32f), road, 0.02f));
+            var dressing = Root("Dressing");
+            PaintedGround(dressing, "Ground-BurntMill", BurntMillBounds, 24f, BurntMillGround, (x, z) => GroundRise(x, z, RoadCoverage(x, z)));
             Strip(env, "Mill Stream", new Rect(12f, -16f, 3f, 32f), water, 0.04f);
 
             // The mill: a stone footing and the charred stumps of its walls, open to the sky.
@@ -70,10 +73,72 @@ namespace Crpg.Editor
                 Kit(env, (int)(Hash(x, z) * 3f) % 2 == 0 ? "tree_a" : "tree_b", "Tree", new Vector3(x, 0f, z), Hash(z, x) * 360f, 1f);
             }
 
+            BurntMillClutter(env, dressing, mill, camp);
             var start = Spawn(spawns, BurntMillRoadSpawn, new Vector3(0f, 0f, -12f), 0f);
             Exit(env, "Road north to Silverdell", new Vector3(0f, 1f, -15.4f), new Vector3(5f, 2f, 0.6f), SceneNames.Silverdell, SilverdellRoadSpawn, road);
             Area(Root("Areas"), "area.burnt-mill", Vector3.zero, Vector3.zero);
             FinishScene(scene, SceneNames.BurntMill, env, BurntMillBounds, start);
+        }
+
+        private static float RoadCoverage(float x, float z)
+        {
+            return Mathf.Max(Coverage(new Rect(-3f, -40f, 6f, 80f), x, z, 1.6f), Coverage(new Rect(1f, -6f, 9f, 10f), x, z, 2.5f));
+        }
+
+        /// <summary>X-3: grass going dry and brown, the road's dirt with two wheel ruts, a trodden camp yard, mud by the stream.</summary>
+        private static Color BurntMillGround(float x, float z)
+        {
+            var color = Color.Lerp(new Color(0.24f, 0.29f, 0.17f), new Color(0.38f, 0.38f, 0.22f), Mathf.PerlinNoise((x * 0.09f) + 5f, z * 0.09f));
+            var road = RoadCoverage(x, z);
+            color = Color.Lerp(color, new Color(0.46f, 0.43f, 0.27f), road * (1f - road) * 1.6f);
+            var dirt = new Color(0.4f, 0.33f, 0.24f) * (0.88f + (0.24f * Mathf.PerlinNoise(x * 0.5f, z * 0.5f)));
+            // Wheel ruts a cart's width apart, darker and wetter.
+            var rut = Mathf.Max(1f - Mathf.Abs(Mathf.Abs(x + (Mathf.PerlinNoise(z * 0.1f, 2f) - 0.5f)) - 0.85f) / 0.22f, 0f);
+            dirt = Color.Lerp(dirt, new Color(0.25f, 0.2f, 0.15f), rut * 0.7f * Coverage(new Rect(-3f, -40f, 6f, 80f), x, z, 1.6f));
+            color = Color.Lerp(color, dirt, road);
+            var stream = Coverage(new Rect(11f, -40f, 5f, 80f), x, z, 2f);
+            color = Color.Lerp(color, new Color(0.22f, 0.19f, 0.14f), stream * 0.8f);
+            // Soot where the mill burned.
+            color = Color.Lerp(color, new Color(0.13f, 0.11f, 0.1f), Coverage(new Rect(3f, 2f, 10f, 8f), x, z, 3f) * 0.6f);
+            color.a = 1f;
+            return color;
+        }
+
+        /// <summary>X-3: the bot's road, camp, ruin and nature kits along the Ravensmoor road and in Holloway's camp.</summary>
+        private static void BurntMillClutter(GameObject env, GameObject dressing, Vector3 mill, Vector3 camp)
+        {
+            const string Village = "world-village-and-road-clutter";
+            const string Camp = "world-camp-ruins-study";
+            const string Biomes = "world-biomes-expanded";
+            Bot(env, Village, "road-milestone", new Vector3(-3.8f, 0f, -8f), 90f, 1f, true);
+            Bot(env, Camp, "road-fence-broken", new Vector3(-5.5f, 0f, 2f), 90f, 1f, true);
+            Bot(env, Camp, "road-fence-post-rail", new Vector3(-5.5f, 0f, 6.5f), 90f, 1f, true);
+            Bot(env, Camp, "road-barricade", new Vector3(0f, 0f, 9.5f), 5f, 1f, true);
+            Bot(dressing, Village, "wooden-cartwheel", new Vector3(-8.4f, 0f, -4.6f), 30f);
+            Bot(dressing, Camp, "ruin-rubble-scatter-beams", mill + new Vector3(-1.5f, 0f, -2.2f), 40f);
+            Bot(dressing, Camp, "ruin-rubble-scatter-medium", mill + new Vector3(2.5f, 0f, 2f), 160f);
+            Bot(dressing, Camp, "camp-bedroll-unrolled", camp + new Vector3(-2f, 0f, -1f), 70f);
+            Bot(dressing, Camp, "camp-bedroll-rolled", camp + new Vector3(-1.2f, 0f, 2.2f), 10f);
+            Bot(dressing, Camp, "camp-cooking-pot-tripod", camp + new Vector3(0.9f, 0f, -0.6f), 0f);
+            Bot(dressing, Village, "campfire-ring", camp, 0f);
+            Bot(env, Village, "travel-chest", camp + new Vector3(3.6f, 0f, 0f), 100f, 1f, true);
+            foreach (var (piece, x, z, yaw) in new[]
+            {
+                ("tree-oak-01", -14f, 4f, 40f), ("tree-birch-02", -18f, 0f, 10f), ("tree-dead-01", 14f, -10f, 0f),
+                ("fallen-log-01", -11f, -9f, 70f), ("boulder-mossy-lg", -8.5f, 12.5f, 30f), ("tree-willow-01", 17f, 2f, 200f),
+                ("rock-granite-01", 9f, -13f, 120f), ("tree-stump-01", -7.5f, -13.5f, 0f),
+            })
+            {
+                Bot(env, Biomes, piece, new Vector3(x, 0f, z), yaw, 1f, true);
+            }
+
+            bool Open(float x, float z) => BurntMillBounds.Contains(new Vector2(x, z)) && RoadCoverage(x, z) < 0.1f && Mathf.Abs(x - 13.5f) > 2.5f;
+            BotScatter(dressing, BurntMillBounds, 2.6f, 0.5f, new[]
+            {
+                ("world-biomes-expanded", "bracken-cluster-01"), ("world-biomes-expanded", "tall-grass-tuft-02"),
+                ("world-biomes-expanded", "tall-grass-dry"), ("world-biomes-expanded", "wildflowers-ochre-01"),
+                ("world-biomes-expanded", "pebble-cluster-02"), ("world-biomes-expanded", "reeds-cluster-01"),
+            }, Open, 1f);
         }
     }
 }

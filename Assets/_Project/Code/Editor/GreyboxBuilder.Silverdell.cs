@@ -39,6 +39,11 @@ namespace Crpg.Editor
             (new Rect(11f, 2f, 12f, 4f), new Color(0.4f, 0.33f, 0.24f), 1f),             // Lucky Strike front
             (new Rect(3f, -31.5f, 18f, 3f), new Color(0.42f, 0.35f, 0.26f), 1.2f),       // track to the camp
             (new Rect(21f, -37f, 14f, 14f), new Color(0.38f, 0.32f, 0.24f), 2.5f),       // camp ground
+            // X-3: worn footpaths: across the green to the well, and up to the cottages' doors.
+            (new Rect(-30.6f, -11f, 1.4f, 8.5f), new Color(0.4f, 0.36f, 0.25f), 1f),
+            (new Rect(-30.7f, 2f, 1.4f, 5f), new Color(0.4f, 0.36f, 0.25f), 0.9f),
+            (new Rect(-14.7f, 2f, 1.4f, 5.5f), new Color(0.4f, 0.36f, 0.25f), 0.9f),
+            (new Rect(-16.7f, -8.5f, 1.4f, 6f), new Color(0.4f, 0.36f, 0.25f), 0.9f),
         };
 
         private static void BuildSilverdell()
@@ -61,7 +66,10 @@ namespace Crpg.Editor
             // The flat floor still carries the collider and NavMesh; the painted ground over it is what you see.
             HideRenderer(Floor(env, "Ground", SilverdellBounds, grass));
             var dressing = Root("Dressing");
-            PaintedGround(dressing, "Ground-Silverdell", SilverdellBounds, 30f, SilverdellGround, MineHillLift);
+            PaintedGround(dressing, "Ground-Silverdell", SilverdellBounds, 30f, SilverdellGround, (x, z) => MineHillLift(x, z) + GroundRise(x, z, PathCoverage(x, z)));
+            // X-3: cobbles in Old Dell: its stretch of the main street and the chapel's forecourt.
+            Cobbles(dressing, "Cobbles-OldDell-Street", new Rect(-60f, -2.9f, 51f, 5.8f));
+            Cobbles(dressing, "Cobbles-Chapel-Forecourt", new Rect(-28.5f, 14.5f, 10f, 5f));
             var labels = Root("Labels");
             var people = Root("People");
             var spawns = Root("Spawn Points");
@@ -164,10 +172,11 @@ namespace Crpg.Editor
             // T-5: a miner saved in M3 back in town, by the Compact hall.
             Person(Gate(people, "Gil Haddow (if saved)", "flag.m3-gil-saved", true), "Gil Haddow", new Vector3(28.5f, 0f, 19.5f), "Silverdell_GilHaddow", new Color(0.4f, 0.33f, 0.25f));
 
-            var stalls = new[] { "market_stall_produce", "market_stall_cloth", "market_stall_tools", "market_stall_produce" };
+            // X-3: proper stalls (Tools/Blender/build_market_stalls.py) in place of the kit's box stalls.
+            var stalls = new[] { "stall_cloth", "stall_produce", "stall_pottery", "stall_tools" };
             for (var i = 0; i < 4; i++)
             {
-                Kit(env, stalls[i], $"Market Stall {i + 1}", new Vector3(-4f + (i * 3.5f), 0f, -10f), 180f);
+                Kit(env, stalls[i], $"Market Stall {i + 1}", new Vector3(-5f + (i * 4f), 0f, -10f), 180f);
             }
 
             Decor(env, "market_goods", "Market Goods", new Vector3(-8f, 0f, -9.2f), 90f);
@@ -181,6 +190,7 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Place(outfitter, people, "Maren (outfitter)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
             TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Maren's Outfitters", new string[0], merchantId: OutfitterId);
             Label(outfitter, "Maren's Outfitters", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
+            DressPerson(outfitter, "Maren (outfitter)", new Color(0.5f, 0.35f, 0.45f));
 
             // T-9: three more shops for levels 1-3: a smith in the Diggings, the chapel's stores and an alchemist.
             Shop(people, "Dunstan's Forge", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
@@ -277,10 +287,18 @@ namespace Crpg.Editor
 
             var fire = Cylinder(env, "Campfire", new Vector3(28f, 0.15f, -30f), new Vector3(1.4f, 0.15f, 1.4f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
             TestMovementSceneBuilder.Interactable(fire, InteractableKind.Camp, "Campfire", new string[0]);
-            for (var i = 0; i < 8; i++)
+            // X-3: the bot's campfire ring shows; the cylinder stays, unseen, for the click.
+            if (Bot(dressing, "world-village-and-road-clutter", "campfire-ring", new Vector3(28f, 0f, -30f)) != null)
             {
-                var stoneAt = new Vector3(28f, 0f, -30f) + (Quaternion.Euler(0f, i * 45f, 0f) * new Vector3(0f, 0f, 0.95f));
-                Decor(env, "rock_c", "Fire Stone", stoneAt, i * 70f, 0.35f);
+                HideRenderer(fire);
+            }
+            else
+            {
+                for (var i = 0; i < 8; i++)
+                {
+                    var stoneAt = new Vector3(28f, 0f, -30f) + (Quaternion.Euler(0f, i * 45f, 0f) * new Vector3(0f, 0f, 0.95f));
+                    Decor(env, "rock_c", "Fire Stone", stoneAt, i * 70f, 0.35f);
+                }
             }
 
             Particles(life, "Campfire Flames", new Vector3(28f, 0.2f, -30f), ParticleLook.Fire);
@@ -303,10 +321,22 @@ namespace Crpg.Editor
             Area(areas, "area.grey-company-camp", new Vector3(28f, 1f, -30f), new Vector3(18f, 6f, 18f));
             Area(areas, "area.silverdell-outskirts", Vector3.zero, Vector3.zero);
 
+            SilverdellClutter(env, dressing);
+
             // Last, once everything that blocks is placed: grass, flowers, bushes and stones on the open ground.
             bool OffThePaths(float x, float z) => SilverdellBounds.Contains(new Vector2(x, z)) && PathCoverage(x, z) < 0.15f;
             Scatter(dressing, SilverdellBounds, 6f, 0.35f, new[] { "bush_a", "bush_b", "rock_a", "rock_c" }, OffThePaths, 2.2f);
             Scatter(dressing, SilverdellBounds, 2.6f, 0.4f, new[] { "grass_patch", "grass_patch", "flower_patch" }, OffThePaths, 1f);
+            // X-3: the bot's ground cover in the outskirts and the wood's edge (bracken, tall grass, flowers, stones).
+            bool Outskirts(float x, float z) => OffThePaths(x, z) && (z < -18f || x < -50f || z > 32f);
+            BotScatter(dressing, SilverdellBounds, 3.2f, 0.45f, new[]
+            {
+                ("world-biomes-expanded", "bracken-cluster-01"), ("world-biomes-expanded", "bracken-cluster-02"),
+                ("world-biomes-expanded", "tall-grass-tuft-01"), ("world-biomes-expanded", "tall-grass-dry"),
+                ("world-biomes-expanded", "wildflowers-cream-02"), ("world-biomes-expanded", "wildflowers-ochre-01"),
+                ("world-biomes-expanded", "pebble-cluster-01"), ("world-nature-foliage", "forest-fern-cluster"),
+                ("world-biomes-expanded", "leaf-pile-01"),
+            }, Outskirts, 1.2f);
             ChimneySmoke(env, life);
             SilverdellLife(env, life, lights);
 
@@ -390,14 +420,27 @@ namespace Crpg.Editor
                 color = Color.Lerp(color, new Color(0.3f, 0.42f, 0.2f), 0.6f);
             }
 
+            // X-3: drier, yellower grass where feet wear the edge of a path, and mud puddles in the Diggings.
+            var near = PathCoverage(x, z);
+            color = Color.Lerp(color, new Color(0.46f, 0.43f, 0.27f), near * (1f - near) * 1.6f);
             foreach (var (rect, pathColor, feather) in SilverdellPaths)
             {
                 var worn = pathColor * (0.88f + (0.24f * Mathf.PerlinNoise(x * 0.5f, z * 0.5f)));
                 color = Color.Lerp(color, worn, Coverage(rect, x, z, feather));
             }
 
+            var diggings = Coverage(new Rect(-8f, -16f, 58f, 22f), x, z, 3f);
+            var puddle = Mathf.Clamp01((Mathf.PerlinNoise((x * 0.22f) + 7f, (z * 0.22f) + 3f) - 0.62f) * 6f) * diggings;
+            color = Color.Lerp(color, new Color(0.19f, 0.16f, 0.13f), puddle * 0.85f);
             color.a = 1f;
             return color;
+        }
+
+        /// <summary>X-3: small rises and dips off the paths, so open ground isn't a table top (at most a hand high).</summary>
+        private static float GroundRise(float x, float z, float pathCoverage)
+        {
+            var rise = Mathf.Clamp01((Mathf.PerlinNoise((x * 0.13f) + 31f, (z * 0.13f) + 17f) - 0.35f) * 1.6f) * 0.09f;
+            return rise * (1f - Mathf.Clamp01(pathCoverage * 2.5f));
         }
 
         private static float PathCoverage(float x, float z)
@@ -457,6 +500,11 @@ namespace Crpg.Editor
         private static readonly Dictionary<string, (bool female, string[] parts, float scale)> NpcLooks = new Dictionary<string, (bool, string[], float)>
         {
             ["Lady Elinor Thorne"] = (true, WomanTravelling, 1f),
+            // X-3: the shopkeepers, no longer capsules. The smith is a dwarf (silverdell-life.md: Durgan Ironvein).
+            ["Maren (outfitter)"] = (true, WomanTravelling, 1f),
+            ["Dunstan's Forge"] = (false, PlainClothes, 0.78f),
+            ["St. Wendel's Stores"] = (true, WomanTravelling, 1f),
+            ["Fennick's Alchemicals"] = (false, CleanShaven, 1f),
             ["Brunna Ironvein"] = (true, WomanTravelling, 0.75f),
             ["Father Tobin"] = (false, CleanShaven, 1f),
             ["Foreman Jory Coombs"] = (false, PlainClothes, 1f),
@@ -494,6 +542,8 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Place(keeper, parent, name, at + new Vector3(0f, 1f, 0f), new Vector3(0.8f, 1f, 0.8f), Mat("Person " + name, color));
             TestMovementSceneBuilder.Interactable(keeper, InteractableKind.Merchant, name, new string[0], merchantId: merchantId);
             Label(keeper, name, at + new Vector3(0f, 2.8f, 0f), 0.7f);
+            // X-3: shopkeepers get figures too (no capsules left).
+            DressPerson(keeper, name, color);
         }
 
         /// <summary>T-2: a standing figure in place of an NPC's capsule (the capsule stays, unseen, for clicks and dialogue).</summary>
@@ -514,12 +564,15 @@ namespace Crpg.Editor
             ["Brother Osgood"] = (Hex("e8e2d0"), Hex("b8923a"), Hex("8a8a90")),       // the Bishop's steward
         };
 
+        /// <summary>X-3: dwarves without a portrait (a portrait carries its own breadth).</summary>
+        private static readonly HashSet<string> ShortAndBroad = new HashSet<string> { "Dunstan's Forge" };
+
         private static void DressPerson(GameObject capsule, string name, Color color)
         {
             // V-2: people with a portrait are dressed from its data, so they match it. X-2: a portrait is enough on its
             // own, so no named person with one is left a capsule.
             var portrait = PortraitFor(name);
-            var breadth = 1f;
+            var breadth = ShortAndBroad.Contains(name) ? 1.25f : 1f;
             if (!NpcLooks.TryGetValue(name, out var look) && portrait == null)
             {
                 return;
