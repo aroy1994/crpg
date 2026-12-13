@@ -25,6 +25,8 @@ Batch 4 made the first release playable end to end. Batch 5 applies the owner's 
 ## U-3 Lighting and readability
 - Every story scene (Opening_Deepdelve, Chapel_StWendel, Silverdell, the three mine levels, Road_BurntMill): moody but readable from the game camera. Characters, exits, interactables and enemies must be clearly visible.
 - **The Breach** and **the Burnt Mill** are too dark now. Keep the cold blue-white ward-light and violet traces in the Breach; use them as light sources.
+- **Night and dusk are too dark (owner, 2026-12-12).** Raise ambient and moonlight in every night or dusk setup (the town-at-dusk preset, the opening track, the Burnt Mill, any rest or dream scene) so the ground, paths and characters read clearly from the game camera. Keep the mood with color (cool blue night, warm windows and torches) rather than darkness. Test: in screenshots, the darkest walkable ground is still clearly visible.
+- Add a **Brightness** slider in Options (graphics), saved in `options.json`, applied as a post-process exposure offset, default 0.
 - Interactable highlight on hover; exits always readable.
 - Screenshots of every scene.
 
