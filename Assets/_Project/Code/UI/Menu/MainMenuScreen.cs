@@ -28,6 +28,7 @@ namespace Crpg.UI.Menu
         private VisualElement _menu;
         private VisualElement _quickStart;
         private VisualElement _difficulty;
+        private VisualElement _credits;
         private System.Action _afterDifficulty;
         private HoverTip _tip;
         private VisualElement _screen;
@@ -42,7 +43,7 @@ namespace Crpg.UI.Menu
 
             var screen = UiKit.Box("menu-screen");
             screen.Add(UiKit.Label("Untitled CRPG", "game-title"));
-            screen.Add(UiKit.Label("Test build: milestone 3", "muted"));
+            screen.Add(UiKit.Label("Version " + Application.version, "muted", "menu-version"));
 
             _menu = UiKit.Box("menu-buttons");
             var latest = SaveService.Instance.Slots.Latest();
@@ -58,6 +59,7 @@ namespace Crpg.UI.Menu
             _menu.Add(UiKit.Button("Test Fight (stand-in party)", () => SceneManager.LoadScene(SceneNames.TestMovement), "menu-button"));
             _menu.Add(UiKit.Button("Load Game", OpenLoad, "menu-button"));
             _menu.Add(UiKit.Button("Options", OpenOptions, "menu-button"));
+            _menu.Add(UiKit.Button("Credits", ShowCredits, "menu-button"));
             _menu.Add(UiKit.Button("Quit", Quit, "menu-button"));
             screen.Add(_menu);
 
@@ -65,6 +67,8 @@ namespace Crpg.UI.Menu
             screen.Add(_quickStart);
             _difficulty = UiKit.Box("difficulty-choice");
             screen.Add(_difficulty);
+            _credits = BuildCredits();
+            screen.Add(_credits);
             root.Add(screen);
             _screen = screen;
             Show(_menu);
@@ -75,7 +79,7 @@ namespace Crpg.UI.Menu
 
         public void OpenOptions()
         {
-            _menu.style.display = DisplayStyle.None;
+            Show(null); // every menu panel hides, the Credits too
             Options = new OptionsView(_screen, () =>
             {
                 Options?.Close();
@@ -89,7 +93,7 @@ namespace Crpg.UI.Menu
 
         public void OpenLoad()
         {
-            _menu.style.display = DisplayStyle.None;
+            Show(null); // every menu panel hides, the Credits too
             _load = new SaveLoadView(_screen, SaveLoadMode.Load, () =>
             {
                 _load = null;
@@ -174,6 +178,33 @@ namespace Crpg.UI.Menu
             _menu.style.display = panel == _menu ? DisplayStyle.Flex : DisplayStyle.None;
             _quickStart.style.display = panel == _quickStart ? DisplayStyle.Flex : DisplayStyle.None;
             _difficulty.style.display = panel == _difficulty ? DisplayStyle.Flex : DisplayStyle.None;
+            _credits.style.display = panel == _credits ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void ShowCredits() => Show(_credits);
+
+        /// <summary>True while the Credits panel is showing (for tests).</summary>
+        public bool CreditsOpen => _credits != null && _credits.style.display == DisplayStyle.Flex;
+
+        /// <summary>V-7: the Credits panel, from <see cref="Credits"/>.</summary>
+        private VisualElement BuildCredits()
+        {
+            var panel = UiKit.Box("credits");
+            panel.Add(UiKit.Label("Credits", "window-title"));
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("credits-scroll");
+            foreach (var (heading, lines) in Credits.Sections())
+            {
+                scroll.Add(UiKit.Label(heading, "credits-heading"));
+                foreach (var line in lines)
+                {
+                    scroll.Add(UiKit.Label(line, "credits-line"));
+                }
+            }
+
+            panel.Add(scroll);
+            panel.Add(UiKit.Button("Back", () => Show(_menu)));
+            return panel;
         }
 
         private static void Quit()

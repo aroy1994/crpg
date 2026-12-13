@@ -59,6 +59,68 @@ namespace Crpg.Editor
             }
         }
 
+        /// <summary>
+        /// V-7: the build to share: the player (no test DLC) in Builds/CRPG-&lt;version&gt;-win64, with README.txt and a
+        /// Licenses folder (the ORC notice and the font licences) beside it, zipped to Builds/CRPG-&lt;version&gt;-win64.zip.
+        /// Unity's "DoNotShip" debug folders stay out of the zip.
+        /// </summary>
+        [MenuItem("CRPG/Build/Release Zip")]
+        public static string BuildRelease()
+        {
+            var name = $"CRPG-{Application.version}-win64";
+            var folder = Path.Combine("Builds", name);
+            if (Directory.Exists(folder))
+            {
+                Directory.Delete(folder, true);
+            }
+
+            BuildWindows(folder, false);
+            File.Copy(Path.Combine("docs", "release", "README.txt"), Path.Combine(folder, "README.txt"), true);
+            var licences = Directory.CreateDirectory(Path.Combine(folder, "Licenses")).FullName;
+            File.Copy(Path.Combine("LICENSES", "ORC-NOTICE.md"), Path.Combine(licences, "ORC-NOTICE.md"), true);
+            foreach (var ofl in Directory.GetFiles(Path.Combine("Assets", "_Project", "UI", "Fonts"), "OFL-*.txt"))
+            {
+                File.Copy(ofl, Path.Combine(licences, Path.GetFileName(ofl)), true);
+            }
+
+            var zip = Path.Combine("Builds", name + ".zip");
+            if (File.Exists(zip))
+            {
+                File.Delete(zip);
+            }
+
+            using (var archive = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create))
+            {
+                foreach (var file in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+                {
+                    var relative = file.Substring(folder.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
+                    if (relative.Contains("DoNotShip") || relative.Contains("DontShip"))
+                    {
+                        continue;
+                    }
+
+                    System.IO.Compression.ZipFileExtensions.CreateEntryFromFile(archive, file, name + "/" + relative, System.IO.Compression.CompressionLevel.Optimal);
+                }
+            }
+
+            Debug.Log($"Release zip: {Path.GetFullPath(zip)} ({new FileInfo(zip).Length / (1024 * 1024)} MB)");
+            return zip;
+        }
+
+        public static void BuildReleaseFromCommandLine()
+        {
+            try
+            {
+                BuildRelease();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
         public static void BuildWindowsFromCommandLine()
         {
             try

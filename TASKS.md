@@ -1588,5 +1588,24 @@ Tests: EditMode 1471 pass (2 skipped); PlayMode 112 pass (43 skipped), 0 failed.
 ## [!] V-6 Pack art
 Spec section "V-6": wire in any newly imported packs; otherwise `[!]` "waiting on the owner's downloads". **Result:** `[!]` Waiting on the owner's downloads. No new packs are in `Assets/` since Batch 5 (still the four art packs and two music packs in docs/third-party-assets.md), so there was nothing to wire in. The list of packs to fetch is at the top of docs/batch-6-summary.md. **Questions for the owner:** none until the packs are in; then run V-6 as written.
 
-## [ ] V-7 A build to share
-Spec section "V-7": version 0.1.0, a Credits screen, `CRPG-0.1.0-win64.zip` with README.txt (not committed), `-smoketest` and a scripted playthrough on the build, `docs/batch-6-summary.md`. **Result:**
+## [x] V-7 A build to share
+Spec section "V-7": version 0.1.0, a Credits screen, `CRPG-0.1.0-win64.zip` with README.txt (not committed), `-smoketest` and a scripted playthrough on the build, `docs/batch-6-summary.md`. **Result:**Done.
+- **The zip:** `CRPG-0.1.0-win64.zip` (94 MB) is in **`C:\Users\antho\CRPG\Builds\`**, git-ignored and not committed. Inside one `CRPG-0.1.0-win64/` folder: the game, `README.txt` and `Licenses/` (the ORC notice and the three OFL font licences). Unity's "DoNotShip"/"DontShip" debug folders stay out. Make it again with **CRPG > Build > Release Zip** (or `-executeMethod Crpg.Editor.PlayerBuild.BuildReleaseFromCommandLine`), which builds the player without the test DLC, adds the README and the licences, then zips (docs/building.md).
+- **README.txt** (`docs/release/README.txt`, copied into the build): what the build is, how to start it (including Windows' "unknown publisher" warning, as the exe isn't signed), what you need, the controls (checked against the default bindings), where saves and logs live, and the licences. No installer: unzip and run.
+- **Version 0.1.0** shows under the title on the main menu (from Player Settings, `bundleVersion`, already 0.1.0) and is the first line of every log file (V-5). "Test build: milestone 3" is gone.
+- **Credits** (main menu > Credits; `UI/Menu/Credits.cs`): you; Claude; the four art packs and two music packs, each with its licence (Standard Unity Asset Store EULA); the three fonts (SIL OFL 1.1, licence texts in the Licenses folder); Unity, Yarn Spinner and Json.NET; and the rules line (Pathfinder 2e mechanics under the ORC License, the trademark line, and the setting being original). Keep it in step with `docs/third-party-assets.md`.
+- **ORC notice:** `LICENSES/ORC-NOTICE.md` already held the draft with your placeholders (the exact attribution lines from each book's ORC notice, and whether to name any Expressly Designated Licensed Material). It's unchanged and ships in the zip as is. **Fill in the three attribution lines before sharing the build outside friends.**
+- **Checked on the build:**
+  - `-smoketest` passed twice: on the built folder, and on a fresh unzip of the final zip (SMOKE PASS: Quick Start, Silverdell, walk to the mine, the Upper Workings, a fight won in round 2, quicksave, back to the menu, Continue).
+  - The scripted tour (`-perftest`, V-5) visited all seven story scenes at all three Quality levels with 0 errors logged.
+  - The full story playthrough tests (the opening to the Breach) run as PlayMode tests in the editor, where they all pass. There's no build-side runner for them; the smoke test and the tour cover the build.
+- New PlayMode tests (`ReleaseSceneTests`): the menu shows "Version 0.1.0", and Credits names everyone above with each licence. Options > Graphics offers Low/Medium/High, and the choice survives a reload. Opening Options or Load now hides every menu panel (Credits included). Screenshots: `docs/screenshots/V-7-1.png` (the menu with the version), `V-7-2.png` (Credits).
+
+Tests: EditMode 1471 pass (2 skipped); PlayMode 112 pass (43 skipped), 0 failed; the menu tests again after the last menu fix, 5 pass.
+
+**Questions for the owner:**
+1. **An installer?** Default: none; a zip is simpler and leaves no trace when deleted. An installer (Inno Setup, free) adds a Start-menu entry and an uninstaller. Say if you want one.
+2. **The "Test Fight (stand-in party)" button** is still on the main menu of the shared build. Default: left in (it's handy for testers). Hide it in release builds?
+3. **The title** is still "Untitled CRPG". Is there a working name for 0.1.0?
+4. **Code signing:** the exe is unsigned, so Windows SmartScreen warns. The README explains "Run anyway". A signing certificate costs money, so default: unsigned.
+5. **The ORC attribution lines** (above) need your copy from the books before the build goes past friends.

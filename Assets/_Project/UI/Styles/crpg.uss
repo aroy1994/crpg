@@ -2112,3 +2112,36 @@
     white-space: normal;
     color: rgb(214, 200, 172);
 }
+
+/* V-7: the version line and the Credits panel on the main menu. */
+.menu-version {
+    margin-bottom: 12px;
+}
+
+.credits {
+    width: 640px;
+    max-height: 70%;
+    padding: 16px 24px;
+    background-color: rgba(20, 16, 12, 0.88);
+    border-width: 1px;
+    border-color: rgb(110, 88, 56);
+}
+
+.credits-scroll {
+    flex-shrink: 1;
+    margin: 8px 0 12px 0;
+}
+
+.credits-heading {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    font-size: 18px;
+    color: rgb(214, 180, 112);
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.credits-line {
+    white-space: normal;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
