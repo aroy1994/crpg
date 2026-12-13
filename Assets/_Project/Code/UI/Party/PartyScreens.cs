@@ -352,7 +352,7 @@ namespace Crpg.UI.Party
             _notes?.Tick(Time.unscaledTime, hidden);
             if (!hidden)
             {
-                Hints?.Tick(Party, Time.unscaledTime);
+                Hints?.Tick(Party, Time.unscaledTime, !InCombat && !Crpg.Unity.Dialogue.DialogueController.IsAnyOpen);
             }
 
             if (_refreshStanding)

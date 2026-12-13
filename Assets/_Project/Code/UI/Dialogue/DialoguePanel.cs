@@ -254,6 +254,11 @@ namespace Crpg.UI.Dialogue
         public override async YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
         {
             IsMarkLine = line.Metadata != null && line.Metadata.Contains(MarkTag);
+            if (IsMarkLine)
+            {
+                Crpg.Game.Story.HintEvents.Raise(Crpg.Data.HintData.MarkWhisper);
+            }
+
             var speaker = IsMarkLine ? MarkSpeaker : line.CharacterName ?? string.Empty;
             ShowSpeaker(speaker);
             _text.text = line.TextWithoutCharacterName.Text;

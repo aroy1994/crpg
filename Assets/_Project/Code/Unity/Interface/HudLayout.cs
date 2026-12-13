@@ -32,7 +32,10 @@ namespace Crpg.Unity.Interface
         /// B-1: true while a full-screen presentation (a dream) owns the screen: the HUD, its readouts and the toasts
         /// stay hidden until it ends.
         /// </summary>
-        public static bool HudHidden => Crpg.Unity.Dialogue.DialogueController.Active is { IsDream: true, IsRunning: true };
+        public static bool HudHidden => Loading || Crpg.Unity.Dialogue.DialogueController.Active is { IsDream: true, IsRunning: true };
+
+        /// <summary>V-4: the loading screen is up; the IMGUI panels would otherwise draw over it.</summary>
+        public static bool Loading { get; set; }
 
         /// <summary>Call at the top of OnGUI: IMGUI then draws in reference units (and Event.mousePosition is in them too).</summary>
         public static void BeginGui()

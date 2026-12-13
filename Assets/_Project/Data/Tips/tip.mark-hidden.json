@@ -1,0 +1,9 @@
+{
+  "id": "tip.mark-hidden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "mark hidden",
+  "description": "Loading-screen tip.",
+  "text": "Gloves and high collars can keep the Mark out of sight, for a while.",
+  "afterFlag": "flag.m1-marked"
+}

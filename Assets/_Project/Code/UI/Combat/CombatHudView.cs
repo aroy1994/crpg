@@ -363,6 +363,12 @@ namespace Crpg.UI.Combat
             var pips = new string('◆', turn.ActionsRemaining) + new string('◇', Mathf.Max(0, 3 - turn.ActionsRemaining));
             var reaction = turn.ReactionsRemaining > 0 ? "◆ ready" : "◇ used";
             var who = actor.Side == CombatSide.Party ? "Your turn" : actor.Side == CombatSide.Allies ? "Ally turn" : "Enemy turn";
+            if (actor.Side == CombatSide.Party)
+            {
+                // V-4: the action bar hint, the first time it fills with a party member's actions.
+                Crpg.Game.Story.HintEvents.Raise(Crpg.Data.HintData.PlayerTurn);
+            }
+
             var header = UiKit.Label($"<b>{who}: {actor.Name}</b>  ·  Actions <size=18>{pips}</size>  ·  Reaction {reaction}  ·  MAP next: {MapText(turn)}", "combat-bar-header");
             _bar.Add(header);
             var row = Box("combat-bar-row");

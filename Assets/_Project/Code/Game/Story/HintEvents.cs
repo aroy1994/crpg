@@ -19,11 +19,17 @@ namespace Crpg.Game.Story
         /// Hints that follow the party's state rather than a moment, checked now and then: someone badly hurt, a quest
         /// taken, a level up ready, the Mark showing. Fires each trigger that applies (the hint service ignores repeats).
         /// </summary>
-        public static void CheckState(Party.PartyState party)
+        public static void CheckState(Party.PartyState party, bool exploring = false)
         {
             if (party == null)
             {
                 return;
+            }
+
+            // V-4: free to walk about (no conversation or fight on): the moving hint.
+            if (exploring)
+            {
+                Raise(HintData.Exploring);
             }
 
             foreach (var member in party.Members)

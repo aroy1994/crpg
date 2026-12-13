@@ -65,7 +65,7 @@ namespace Crpg.Tests.PlayMode
         /// Plays the whole opening; <paramref name="capture"/> (optional) is called at the screenshot moments with a name
         /// suffix ("blast", "gallery", "miner", "chapel").
         /// </summary>
-        public static IEnumerator Play(Func<string, IEnumerator> capture)
+        public static IEnumerator Play(Func<string, IEnumerator> capture, Func<IEnumerator> afterFirstLines = null)
         {
             GameSession.NewGame(ContentSource.Registry.Get<Crpg.Data.BuildData>("build.quickstart-fighter").Clone());
             GameSession.BeginNewGame();
@@ -80,6 +80,12 @@ namespace Crpg.Tests.PlayMode
             Assert.IsTrue(HasItem(party, "item.sealed-order"), "the sealed order is in the pack");
             Assert.AreEqual("sealed-order", party.Quests.StageOf("quest.unwritten-door"));
             StringAssert.Contains("Click the ground", Stage.Hint);
+
+            // V-4: a new player stands about for a moment here, which is when the moving hint comes up.
+            if (afterFirstLines != null)
+            {
+                yield return afterFirstLines();
+            }
 
             // Coombs's camp, then the blast throws the player into the deep gallery.
             Warp(new Vector3(-19f, 0f, 1f));

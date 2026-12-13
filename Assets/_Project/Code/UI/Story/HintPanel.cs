@@ -32,7 +32,7 @@ namespace Crpg.UI.Story
 
         public void Detach() => HintEvents.Raised -= OnRaised;
 
-        public void Tick(PartyState party, float now)
+        public void Tick(PartyState party, float now, bool exploring = false)
         {
             if (now < _nextCheck)
             {
@@ -40,14 +40,20 @@ namespace Crpg.UI.Story
             }
 
             _nextCheck = now + StateCheckSeconds;
-            HintEvents.CheckState(party);
+            HintEvents.CheckState(party, exploring);
         }
 
         private void OnRaised(string trigger)
         {
-            // One at a time: a hint already up keeps its place, and the new moment can fire again later.
+            // One at a time: a hint already up keeps its place. V-4: the new moment waits its turn (some, like winning a
+            // first fight, happen only once), and shows when this one is dismissed.
             if (Showing != null)
             {
+                if (!_waiting.Contains(trigger))
+                {
+                    _waiting.Add(trigger);
+                }
+
                 return;
             }
 
@@ -81,6 +87,19 @@ namespace Crpg.UI.Story
         {
             Showing = null;
             _panel.style.display = DisplayStyle.None;
+            while (_waiting.Count > 0)
+            {
+                var next = _waiting[0];
+                _waiting.RemoveAt(0);
+                OnRaised(next);
+                if (Showing != null)
+                {
+                    break;
+                }
+            }
         }
+
+        /// <summary>Moments that happened while another hint was up, oldest first.</summary>
+        private readonly System.Collections.Generic.List<string> _waiting = new System.Collections.Generic.List<string>();
     }
 }

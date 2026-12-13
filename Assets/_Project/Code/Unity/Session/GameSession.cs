@@ -61,8 +61,14 @@ namespace Crpg.Unity.Session
         {
             _pendingSpawn = spawnId;
             _travelTarget = Party != null ? scene : null;
+            RaiseSceneLoading(scene);
             SceneManager.LoadScene(scene);
         }
+
+        /// <summary>V-4: a play scene is about to load (the UI shows the loading screen with a tip).</summary>
+        public static event System.Action<string> SceneLoading;
+
+        public static void RaiseSceneLoading(string scene) => SceneLoading?.Invoke(scene);
 
         /// <summary>B-1: after NewGame, puts the new party on the road into Silverdell.</summary>
         public static void BeginNewGame() => Travel(SceneNames.NewGameScene, SceneNames.NewGameSpawn);

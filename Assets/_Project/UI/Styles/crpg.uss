@@ -2068,3 +2068,47 @@
 .item-row .item-icon {
     margin-right: 6px;
 }
+
+/* V-4: the new-game difficulty choice. */
+.difficulty-choice {
+    width: 520px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+.difficulty-choice .option {
+    padding: 10px 14px;
+}
+
+/* V-4: the loading screen between scenes. */
+.loading-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("../Skin/menu_backdrop.png");
+    -unity-background-scale-mode: scale-and-crop;
+    background-color: rgb(8, 7, 6);
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 120px;
+}
+
+.loading-title {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    font-size: 40px;
+    letter-spacing: 3px;
+    color: rgb(232, 196, 124);
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+    margin-bottom: 18px;
+}
+
+.loading-tip {
+    max-width: 900px;
+    font-size: 20px;
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: rgb(214, 200, 172);
+}

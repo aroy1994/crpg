@@ -1,0 +1,10 @@
+{
+  "id": "hint.action-bar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The action bar",
+  "description": "Tutorial hint.",
+  "trigger": "player-turn",
+  "text": "The bar at the bottom lists what this character can do. The diamonds show how many actions each costs. Hover a button to read it, or press its number key, then pick a target.",
+  "order": 2
+}

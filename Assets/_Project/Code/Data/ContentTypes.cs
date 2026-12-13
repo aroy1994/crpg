@@ -64,6 +64,7 @@ namespace Crpg.Data
             new ContentType("Builds", "build", typeof(BuildData)),
             new ContentType("Merchants", "merchant", typeof(MerchantData)),
             new ContentType("Hints", "hint", typeof(HintData)),
+            new ContentType("Tips", "tip", typeof(TipData)),
             new ContentType("Actions", "action", typeof(ActionData)),
             new ContentType("Readables", "readable", typeof(ReadableData)),
         };

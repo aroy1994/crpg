@@ -3,7 +3,9 @@ using Crpg.Data;
 using Crpg.UI.Common;
 using Crpg.Unity.Characters;
 using Crpg.Unity.Content;
+using Crpg.Game.Combat;
 using Crpg.Unity.Session;
+using Crpg.Unity.Settings;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -25,6 +27,8 @@ namespace Crpg.UI.Menu
 
         private VisualElement _menu;
         private VisualElement _quickStart;
+        private VisualElement _difficulty;
+        private System.Action _afterDifficulty;
         private HoverTip _tip;
         private VisualElement _screen;
         private SaveLoadView _load;
@@ -49,8 +53,8 @@ namespace Crpg.UI.Menu
                 _menu.Add(resume);
             }
 
-            _menu.Add(UiKit.Button("New Game", () => SceneManager.LoadScene(SceneNames.CharacterCreation), "menu-button"));
-            _menu.Add(UiKit.Button("Quick Start", () => Show(_quickStart), "menu-button"));
+            _menu.Add(UiKit.Button("New Game", () => AskDifficulty(() => SceneManager.LoadScene(SceneNames.CharacterCreation)), "menu-button"));
+            _menu.Add(UiKit.Button("Quick Start", () => AskDifficulty(() => Show(_quickStart)), "menu-button"));
             _menu.Add(UiKit.Button("Test Fight (stand-in party)", () => SceneManager.LoadScene(SceneNames.TestMovement), "menu-button"));
             _menu.Add(UiKit.Button("Load Game", OpenLoad, "menu-button"));
             _menu.Add(UiKit.Button("Options", OpenOptions, "menu-button"));
@@ -59,6 +63,8 @@ namespace Crpg.UI.Menu
 
             _quickStart = BuildQuickStart();
             screen.Add(_quickStart);
+            _difficulty = UiKit.Box("difficulty-choice");
+            screen.Add(_difficulty);
             root.Add(screen);
             _screen = screen;
             Show(_menu);
@@ -116,6 +122,47 @@ namespace Crpg.UI.Menu
             return panel;
         }
 
+        /// <summary>V-4: one plain line on each difficulty, for the new-game choice.</summary>
+        public static string DifficultyLine(Difficulty difficulty)
+        {
+            switch (difficulty)
+            {
+                case Difficulty.Story: return "For the tale. Enemies are weaker, so fights forgive mistakes.";
+                case Difficulty.Hard: return "For veterans of the rules. Every enemy is tougher and hits harder.";
+                default: return "Fights as they were made. Plan your turns and use your whole party.";
+            }
+        }
+
+        /// <summary>The difficulty choice while it's open (tests use it).</summary>
+        public bool DifficultyOpen => _difficulty.style.display == DisplayStyle.Flex;
+
+        /// <summary>V-4: a new game first asks how hard the fights should be (it can be changed later in Options).</summary>
+        public void AskDifficulty(System.Action then)
+        {
+            _afterDifficulty = then;
+            _difficulty.Clear();
+            _difficulty.Add(UiKit.Label("How hard should the fights be?", "section-title"));
+            var current = OptionsService.Current.Gameplay.Difficulty;
+            foreach (var difficulty in new[] { Difficulty.Story, Difficulty.Normal, Difficulty.Hard })
+            {
+                var choice = difficulty;
+                _difficulty.Add(UiKit.Option(choice.ToString(), DifficultyLine(choice), GameMenuView.DifficultyText(choice), choice == current, () => ChooseDifficulty(choice), _tip));
+            }
+
+            _difficulty.Add(UiKit.Label("You can change this at any time in Options.", "muted"));
+            _difficulty.Add(UiKit.Button("Back", () => Show(_menu)));
+            Show(_difficulty);
+        }
+
+        public void ChooseDifficulty(Difficulty difficulty)
+        {
+            OptionsService.Current.Gameplay.Difficulty = difficulty;
+            OptionsService.Save();
+            var then = _afterDifficulty;
+            _afterDifficulty = null;
+            then?.Invoke();
+        }
+
         public static void StartWith(BuildData build)
         {
             GameSession.NewGame(build.Clone());
@@ -126,6 +173,7 @@ namespace Crpg.UI.Menu
         {
             _menu.style.display = panel == _menu ? DisplayStyle.Flex : DisplayStyle.None;
             _quickStart.style.display = panel == _quickStart ? DisplayStyle.Flex : DisplayStyle.None;
+            _difficulty.style.display = panel == _difficulty ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private static void Quit()

@@ -1,0 +1,10 @@
+{
+  "id": "hint.companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Companions",
+  "description": "Tutorial hint.",
+  "trigger": "companion-joined",
+  "text": "Someone has joined you. Companions have their own minds. Click them to talk, ask about their past when things are quiet, and watch how they take your choices.",
+  "order": 9
+}

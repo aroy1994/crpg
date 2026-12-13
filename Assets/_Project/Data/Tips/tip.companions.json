@@ -1,0 +1,9 @@
+{
+  "id": "tip.companions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "companions",
+  "description": "Loading-screen tip.",
+  "text": "Companions remember what you do. Talk with them when things are quiet.",
+  "afterFlag": "flag.m1-woke"
+}

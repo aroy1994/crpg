@@ -93,6 +93,9 @@ namespace Crpg.Tests.PlayMode
         {
             OptionsService.Current.Gameplay.Hints = true;
             GameplayOptions.Apply(OptionsService.Current.Gameplay);
+
+            // V-4: the moving hint would come up as soon as the party walks; this test is about the others.
+            OptionsService.Current.SeenHints.Add("hint.move");
             HintEvents.Raise(HintData.LockedDoor);
             yield return null;
             Assert.AreEqual("hint.locked", _screens.Hints.Showing?.Id);
@@ -114,7 +117,7 @@ namespace Crpg.Tests.PlayMode
 
             Assert.IsTrue(combat.InCombat);
             Assert.AreEqual("hint.combat", _screens.Hints.Showing?.Id);
-            CollectionAssert.AreEquivalent(new[] { "hint.locked", "hint.combat" }, OptionsService.Hints.Seen().Select(h => h.Id));
+            CollectionAssert.AreEquivalent(new[] { "hint.move", "hint.locked", "hint.combat" }, OptionsService.Hints.Seen().Select(h => h.Id));
 
             // Seen hints are kept in the options file, so a restart doesn't show them again.
             OptionsService.Reload();

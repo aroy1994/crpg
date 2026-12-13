@@ -120,7 +120,11 @@ namespace Crpg.Game.Dialogue
 
         // ---- Companions joining and leaving (M5) ----
 
-        public void JoinParty(string companionId) => Report(Party.JoinParty(companionId));
+        public void JoinParty(string companionId)
+        {
+            Report(Party.JoinParty(companionId));
+            HintEvents.Raise(Crpg.Data.HintData.CompanionJoined);
+        }
 
         public void LeaveParty(string companionId)
         {

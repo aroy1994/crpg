@@ -12,6 +12,7 @@ namespace Crpg.Data
     {
         public const string CombatStarted = "combat-started";
         public const string LowHp = "low-hp";
+        /// <summary>Still reported after a rest, but no hint uses it since V-4 (the resting hint comes after the first fight won).</summary>
         public const string Rested = "rested";
         public const string LockedDoor = "locked-door";
         public const string TrapFound = "trap-found";
@@ -20,9 +21,17 @@ namespace Crpg.Data
         public const string LevelUp = "level-up";
         public const string MarkShows = "mark-shows";
 
+        // V-4: the first hour's moments.
+        public const string Exploring = "exploring";
+        public const string PlayerTurn = "player-turn";
+        public const string FightWon = "fight-won";
+        public const string CompanionJoined = "companion-joined";
+        public const string MarkWhisper = "mark-whisper";
+
         public static readonly IReadOnlyCollection<string> Triggers = new[]
         {
-            CombatStarted, LowHp, Rested, LockedDoor, TrapFound, DialogueCheck, QuestStarted, LevelUp, MarkShows,
+            CombatStarted, LowHp, LockedDoor, TrapFound, DialogueCheck, QuestStarted, LevelUp, MarkShows,
+            Exploring, PlayerTurn, FightWon, CompanionJoined, MarkWhisper,
         };
 
         /// <summary>What sets it off (one of <see cref="Triggers"/>).</summary>

@@ -191,7 +191,9 @@ namespace Crpg.Unity.Session
 
             LastMissing = loaded.Missing;
             GameSession.LoadGame(loaded);
-            SceneManager.LoadScene(string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene);
+            var scene = string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene;
+            GameSession.RaiseSceneLoading(scene);
+            SceneManager.LoadScene(scene);
             _loadMessage = loaded.Missing.Count == 0 ? $"Loaded \"{slot.Label}\"." : $"Loaded \"{slot.Label}\", but some content is missing: {string.Join(", ", loaded.Missing.Take(6))}{(loaded.Missing.Count > 6 ? "…" : string.Empty)}. Its data is kept.";
             Say(_loadMessage);
             return null;

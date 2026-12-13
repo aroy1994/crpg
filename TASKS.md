@@ -1505,8 +1505,56 @@ They show on the combat action bar, on the turn-order tiles beside conditions, a
 - The UI skin and icons are made by script (`UiSkinBuilder`).
 - The fonts are Alegreya and Cinzel, with Noto Sans Math as a symbol fallback. All are OFL and committed with their licences.
 
-## [ ] V-4 The first hour
-Spec section "V-4": tutorial hints at the right moments, a How to Play journal page, Story/Normal/Hard difficulty, loading-screen tips. A PlayMode test runs the opening to the chapel with every hint firing once. **Result:**
+## [x] V-4 The first hour
+Spec section "V-4": tutorial hints at the right moments, a How to Play journal page, Story/Normal/Hard difficulty, loading-screen tips. A PlayMode test runs the opening to the chapel with every hint firing once. **Result:** Done.
+
+**Hints at the right moment:** four new hints, and the resting hint moved, using the existing B-8 hint system (data in `Data/Hints/`, shown once, kept in the journal).
+- **Getting around** (`hint.move`): the first time the party is free to walk, with no conversation or fight on.
+- **The action bar** (`hint.action-bar`): the first time the bar fills with a party member's actions.
+- **Companions** (`hint.companion`): when a companion first joins.
+- **The voice** (`hint.mark-whisper`): the first time the Mark speaks in violet.
+- **Resting** (`hint.rest`): now comes after the first fight is won, when resting is useful, instead of after the first rest. The "rested" moment is still reported but no hint uses it.
+
+Fights (`hint.combat`) and the journal (`hint.quest`, on the first quest) are unchanged. The journal list is reordered so the first-hour hints come first.
+
+Hints used to be dropped if another was already up. They now wait their turn and show when the current one is dismissed, because some moments, like winning a first fight, happen only once.
+
+**The journal:**
+- A new **How to Play** tab covers getting around, the screens and their keys (shown with the player's own bindings), a turn in a fight (three actions and a reaction, the −5/−10 penalty, −4/−8 with agile weapons), checks and degrees of success (beat the DC by 10, miss by 10, natural 20 and 1), resting and dying, and the Mark and suspicion.
+- Checked: every stage of the main quest through M2 has a concrete objective in the journal, so the next goal is always clear. Nothing important on the opening path can be missed. The injured miner stays optional, as written.
+
+**Difficulty:** New Game and Quick Start now first ask "How hard should the fights be?" Each option has one line:
+- Story: "For the tale. Enemies are weaker, so fights forgive mistakes."
+- Normal: "Fights as they were made. Plan your turns and use your whole party."
+- Hard: "For veterans of the rules. Every enemy is tougher and hits harder."
+
+The rules detail shows on hover. The choice is saved in the options and can still be changed in Options.
+
+**Loading screens:** going through an exit or loading a save shows the painted backdrop (the older IMGUI panels hide while it is up), where the party is going, and a tip. There are 13 tips as a new content type `tip.*` (`Data/Tips/`), each under 30 words. A tip can wait for a story flag: the three about the Mark and companions wait until the player is marked or wakes in the chapel. Scenes still load in one go, so the card stays up through the load and fades about 1.5 seconds after it.
+
+**Tests:**
+- New EditMode FirstHourTests cover each first-hour moment having its hint, the moments being reported, tips being short and spoiler-free with real flags, the Mark tips waiting for the flag, and place names.
+- New PlayMode FirstHourSceneTests: a new game with hints on plays the opening to the chapel and out into Old Dell. A player-like reader dismisses each hint. All six opening hints come up exactly once, in this order: move, quest, mark-whisper, combat, action-bar, rest. Dialogue-check and low-HP also come up once each.
+  - Loading tips show between scenes, and none before its flag.
+  - Wren joining brings up the companions hint.
+  - The How to Play tab shows its six sections.
+  - The difficulty choice shows Story/Normal/Hard with one line each and keeps the choice in the options file.
+- OptionsSceneTests and OpeningSceneTests still pass. The opening test gained an optional pause after the first lines.
+- Full run: EditMode 1416 pass, 1 skipped; PlayMode 110 pass, 43 skipped (screenshots), 0 failures.
+
+**Screenshots:** V-4-1 (the difficulty choice), V-4-2 (the moving hint in Old Dell), V-4-3 (the How to Play page), V-4-4 (a loading screen).
+
+**Questions for the owner:**
+1. The companions hint can't come before the chapel, because nobody joins until Silverdell. The test checks it when Wren joins. Fine?
+2. Should the loading screen show a painted picture of each place (one per scene) instead of the shared backdrop? That needs art you'd want to choose.
+3. Hard is described as "for veterans of the rules". Would you rather name Pathfinder outright?
+4. Should hints also pause the game in a fight, or is the side panel enough?
+
+**For the Decisions Log:**
+- Resting is taught after the first won fight.
+- Loading tips are data (`tip.*`) and can wait on story flags.
+- New games ask for difficulty first.
+- Hints queue instead of being dropped.
 
 ## [ ] V-5 Speed and stability
 Spec section "V-5": 60 fps at 1080p (nothing under 30), a Quality setting, load tests at every quest stage plus the v1 fixture, atomic autosave, logs in `AppData/LocalLow/Roy Games/CRPG/Logs`. An fps table in the Result. **Result:**

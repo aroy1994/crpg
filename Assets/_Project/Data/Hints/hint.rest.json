@@ -4,7 +4,7 @@
   "pack": "base",
   "name": "Resting",
   "description": "Tutorial hint.",
-  "trigger": "rested",
-  "text": "A full night's rest restores Hit Points, spells and daily abilities. You can rest once a day, and only where it's safe: enemies nearby may interrupt you.",
-  "order": 3
+  "trigger": "fight-won",
+  "text": "Fights wear you down. Resting for 8 hours where it is safe restores Hit Points, spells and daily abilities. Use Rest by the area name, or on the character sheet (C). Enemies nearby can interrupt you.",
+  "order": 4
 }

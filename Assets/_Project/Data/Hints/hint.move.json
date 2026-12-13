@@ -1,0 +1,10 @@
+{
+  "id": "hint.move",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Getting around",
+  "description": "Tutorial hint.",
+  "trigger": "exploring",
+  "text": "Click the ground to walk there. Click people to talk and objects to use them. Pan the camera with WASD or the screen edges, and zoom with the mouse wheel.",
+  "order": 0
+}

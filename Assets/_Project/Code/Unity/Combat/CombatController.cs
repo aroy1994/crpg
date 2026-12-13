@@ -941,6 +941,7 @@ namespace Crpg.Unity.Combat
                 AwardExperience();
                 DropLoot();
                 MarkVictory();
+                Crpg.Game.Story.HintEvents.Raise(HintData.FightWon);
             }
 
             if (state == EncounterState.Victory && partyController != null)

@@ -27,16 +27,35 @@ namespace Crpg.UI.Story
 
         public QuestStatus Tab => _tab;
 
+        /// <summary>The page's elements (tests read them).</summary>
+        public VisualElement Body => _body;
+
         public string SelectedQuest => _selected;
 
         /// <summary>B-8: the Hints tab lists the tutorial hints already shown, to reread.</summary>
         public bool HintsTab => _hintsTab;
 
-        public void ShowHints() => _hintsTab = true;
+        public void ShowHints()
+        {
+            _hintsTab = true;
+            _howToTab = false;
+        }
+
+        private bool _howToTab;
+
+        /// <summary>V-4: the How to Play page.</summary>
+        public bool HowToTab => _howToTab;
+
+        public void ShowHowTo()
+        {
+            _howToTab = true;
+            _hintsTab = false;
+        }
 
         public void ShowTab(QuestStatus tab)
         {
             _hintsTab = false;
+            _howToTab = false;
             _tab = tab;
             _selected = null;
         }
@@ -51,7 +70,7 @@ namespace Crpg.UI.Story
             {
                 var count = party.Quests.WithStatus(tab).Count();
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab);
                 tabs.Add(button);
             }
 
@@ -59,7 +78,24 @@ namespace Crpg.UI.Story
             var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
             hints.EnableInClassList("journal-tab--selected", _hintsTab);
             tabs.Add(hints);
+            var howTo = UiKit.Button("How to Play", () => { ShowHowTo(); Refresh(party); }, "journal-tab");
+            howTo.EnableInClassList("journal-tab--selected", _howToTab);
+            tabs.Add(howTo);
             _body.Add(tabs);
+            if (_howToTab)
+            {
+                var scroll = new ScrollView();
+                scroll.AddToClassList("journal-detail");
+                foreach (var (title, text) in HowToPlay.Sections())
+                {
+                    scroll.Add(UiKit.Label(title, "journal-title"));
+                    scroll.Add(UiKit.Label(text, "journal-entry"));
+                }
+
+                _body.Add(scroll);
+                return;
+            }
+
             if (_hintsTab)
             {
                 var page = UiKit.Box("journal-detail");
