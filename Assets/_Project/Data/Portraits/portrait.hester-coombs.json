@@ -1,0 +1,33 @@
+{
+  "id": "portrait.hester-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hester Coombs",
+  "description": "Hester Coombs, the foreman's widow, in dark mourning.",
+  "traits": [],
+  "speakers": [
+    "Hester Coombs",
+    "Hester"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#4A4A50",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_30",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#3A3A40",
+    "trim": "#5A5A60",
+    "metal": "#6A6A6E",
+    "hair": "#5A3A22",
+    "skin": "#E0B494",
+    "scale": 1
+  }
+}

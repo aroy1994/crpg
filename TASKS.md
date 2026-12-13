@@ -1906,8 +1906,49 @@ Spec section "X-1": Chronicles of Tellune, The Unwritten Door, on the menu, wind
 1. Should the exe be renamed (`ChroniclesOfTellune.exe`)? It doesn't move saves, but the smoke-test scripts and docs name `Crpg.exe`. (Default: keep `Crpg.exe`.)
 2. The ORC notice file itself names the licensed works, as the license asks. Is that OK under "don't name Pathfinder in the game", since it's a license file beside the game, not in it? (Default: yes.)
 
-## [ ] X-2 Characters that match the story
-Spec section "X-2": named NPCs and companions checked against `docs/world/` (proportions, age, colours), varied faces, portraits re-rendered, painted portrait override and `docs/art/portraits.md`. **Result:**
+## [x] X-2 Characters that match the story
+Spec section "X-2": named NPCs and companions checked against `docs/world/` (proportions, age, colours), varied faces, portraits re-rendered, painted portrait override and `docs/art/portraits.md`. **Result:** Done, within what the free Polytope pack allows (details below).
+
+- **Every speaker has a portrait now, so no letter tiles are left (P-4 fix 25).** There are 19 new portraits:
+  - Foreman Jory Coombs, Dace Hollin, Gil Haddow, Old Hamm, Gerta Stone;
+  - Hester and Pip Coombs, Hettie Larch, Goodwife Agna Pike;
+  - Sergeant Ada Moss (Thorne green), Sergeant Bea Holloway and Nab Fletch (Hollow Banner coat);
+  - Jem Tarrow, Pratt, Will Thatcher;
+  - Brother Osgood and Brother Kell, Baron Harwick (boar ochre and brown);
+  - one shared "Townsperson" portrait for unnamed voices (Townsperson, Runner, Compact Digger).
+  - A new EditMode test fails if any speaker outside the test scripts has no portrait.
+- **Fixes from the spec:**
+  - Brunna and Gerta are at dwarf proportions: new figure value `breadth` (1.25) with scale 0.78, applied to both portraits and scene figures;
+  - Tobs stays at halfling height (0.6);
+  - Elsa Reed has white hair and paler, older skin;
+  - Father Tobin, Bishop Anselm and Brother Osgood wear undyed white with gold;
+  - Rook wears Ashen grey bordered in red;
+  - Vane and Harrow wear Blackwood black with silver (it was red trim);
+  - Lady Thorne was already in Thorne green.
+  - X-5's look for Factor Teague, done here: an older, sober banker, grey-haired and bearded, in dark purple.
+- **Faces:** the free pack has 2 heads, 3 hair styles (or none) and 3 beard options (or none) per sex, plus armour and helmets. I spread those and the hair, skin and clothing colours, so no two named characters share head, hair, beard and colours. A second new test checks it. Townsfolk shirts were too alike on the first render, so I gave them distinct colours and rendered again.
+- **Scene figures:** anyone with a portrait is now dressed from it in the scenes, even if they weren't on the old look list (fewer capsules; X-3 does the rest). Scenes rebuilt.
+- **Painted portrait override:**
+  - A PNG or JPG named for a portrait ID in `Assets/_Project/Art/Portraits/Painted/` replaces the rendered one everywhere.
+  - The editor keeps a list asset in Resources in step with the folder; there's also a menu item, CRPG > Art > Refresh Painted Portraits.
+  - `docs/art/portraits.md` lists all 35 file names with each person's speaker names and colours, as a brief for painting.
+- Tests:
+  - EditMode 1500 passed, 0 failed, 2 skipped, with the two new portrait tests.
+  - PlayMode (editor) 117 passed, 1 failed, 51 skipped. The failure was `PortraitSceneTests`, which asserted "Townsperson" has no portrait. It now checks the shared portrait, and that a test-scene speaker still gets a letter. It passes.
+  - The override has no automated test: it reads a Resources asset that only exists once a painted file is dropped in. Check by hand with one file.
+  - No ProjectSettings changes.
+- Screenshot: `docs/screenshots/X-2-1.jpg`, the redone contact sheet (35 portraits).
+- **What a face or head pack would still fix:**
+  - Only two face shapes per sex: one male head has a scar, so several men share it, the clergy included.
+  - No old faces or wrinkles: Elsa, Hamm and Teague read as old only by hair colour.
+  - No child head: Pip is a smaller adult figure.
+  - No one-handed arm for Old Hamm.
+  - No stooped idle for Elsa: the free Kevin Iglesias pack has none.
+  - Dace stays a lying capsule in the mine, since there's no lying-down pose.
+
+**Questions for the owner:**
+1. Sergeant Marsh and Brann speak only in test-scene scripts, so they have no portrait. OK? (Default: yes.)
+2. The scar on one male head can't be removed with the free pack. A head or face pack is the biggest single improvement. Worth a look under "no paid assets"? (Default: wait for the painted portraits.)
 
 ## [ ] X-3 A less bare world
 Spec section "X-3": Blender market stalls, no capsules, broken-up ground, the bot's world and clutter kits placed in Thornvale scenes with simple colliders, fps kept. **Result:**

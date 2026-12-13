@@ -516,17 +516,20 @@ namespace Crpg.Editor
 
         private static void DressPerson(GameObject capsule, string name, Color color)
         {
-            if (!NpcLooks.TryGetValue(name, out var look))
+            // V-2: people with a portrait are dressed from its data, so they match it. X-2: a portrait is enough on its
+            // own, so no named person with one is left a capsule.
+            var portrait = PortraitFor(name);
+            var breadth = 1f;
+            if (!NpcLooks.TryGetValue(name, out var look) && portrait == null)
             {
                 return;
             }
 
-            // V-2: people with a portrait are dressed from its data, so they match it.
-            var portrait = PortraitFor(name);
             if (portrait != null)
             {
                 var fromPortrait = LookOf(portrait.Figure);
                 look = (fromPortrait.female, fromPortrait.parts, fromPortrait.scale);
+                breadth = (float)portrait.Figure.Breadth;
             }
 
             var colors = new Dictionary<string, Color>
@@ -559,7 +562,9 @@ namespace Crpg.Editor
             Object.DestroyImmediate(figure.GetComponent<LookTestWalker>());
             Object.DestroyImmediate(figure.GetComponent<NavMeshAgent>());
             figure.transform.SetParent(capsule.transform, true);
-            figure.transform.localScale = new Vector3(1f / capsule.transform.localScale.x, 1f / capsule.transform.localScale.y, 1f / capsule.transform.localScale.z) * look.scale;
+            figure.transform.localScale = Vector3.Scale(
+                new Vector3(1f / capsule.transform.localScale.x, 1f / capsule.transform.localScale.y, 1f / capsule.transform.localScale.z) * look.scale,
+                new Vector3(breadth, 1f, breadth));
             figure.name = "Figure";
             if (name == "Sergeant Bea Holloway")
             {

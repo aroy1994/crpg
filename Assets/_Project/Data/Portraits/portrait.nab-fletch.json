@@ -1,0 +1,34 @@
+{
+  "id": "portrait.nab-fletch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nab Fletch",
+  "description": "Nab Fletch, a Hollow Banner man in a faded coat.",
+  "traits": [],
+  "speakers": [
+    "Fletch",
+    "Nab Fletch"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#4B4136",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "beard_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4B4136",
+    "trim": "#7A2E26",
+    "metal": "#6A6A6E",
+    "hair": "#6A3A1E",
+    "skin": "#C8987A",
+    "scale": 1
+  }
+}

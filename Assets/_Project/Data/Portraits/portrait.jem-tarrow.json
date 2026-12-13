@@ -1,0 +1,34 @@
+{
+  "id": "portrait.jem-tarrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jem Tarrow",
+  "description": "Jem Tarrow, a Diggings pawnbroker with a fence's eye.",
+  "traits": [],
+  "speakers": [
+    "Jem Tarrow",
+    "Tarrow"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#3E3833",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_20",
+      "beard_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#2E2C2E",
+    "trim": "#6B5A2A",
+    "metal": "#8A8070",
+    "hair": "#2A221C",
+    "skin": "#B8866A",
+    "scale": 1
+  }
+}

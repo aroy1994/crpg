@@ -1,0 +1,33 @@
+{
+  "id": "portrait.dace-hollin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dace Hollin",
+  "description": "Dace Hollin, a young miner of the deep crew.",
+  "traits": [],
+  "speakers": [
+    "Dace Hollin",
+    "Dace"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#7D7F7D",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#5E3A2E",
+    "trim": "#7D7F7D",
+    "metal": "#6A6A6E",
+    "hair": "#9A6A3A",
+    "skin": "#D8A884",
+    "scale": 1
+  }
+}

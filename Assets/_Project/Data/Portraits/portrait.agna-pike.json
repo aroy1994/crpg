@@ -1,0 +1,34 @@
+{
+  "id": "portrait.agna-pike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goodwife Agna Pike",
+  "description": "Goodwife Agna Pike, herbalist and midwife, greying at the temples.",
+  "traits": [],
+  "speakers": [
+    "Goodwife Agna Pike",
+    "Goodwife Pike",
+    "Agna Pike"
+  ],
+  "individualId": "individual.agna-pike",
+  "companionId": null,
+  "background": "#4A5A3A",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_30",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4F5E3A",
+    "trim": "#8A6A3A",
+    "metal": "#6A6A6E",
+    "hair": "#7A7068",
+    "skin": "#D9A988",
+    "scale": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "portrait.harwick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Baron Harwick",
+  "description": "Baron Harwick in his boar's ochre and brown.",
+  "traits": [],
+  "speakers": [
+    "Baron Harwick",
+    "Harwick"
+  ],
+  "individualId": "individual.harwick",
+  "companionId": null,
+  "background": "#C89B3C",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "beard_20",
+      "05_C_body",
+      "05_C_legs",
+      "05_C_boots",
+      "05_C_gauntlets"
+    ],
+    "cloth": "#C89B3C",
+    "trim": "#5A3A22",
+    "metal": "#8A7A5A",
+    "hair": "#6A5A4A",
+    "skin": "#C49272",
+    "scale": 1
+  }
+}

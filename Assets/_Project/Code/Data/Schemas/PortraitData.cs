@@ -59,6 +59,11 @@ namespace Crpg.Data
             {
                 yield return "figure scale should be between 0.3 and 1.5";
             }
+
+            if (Figure.Breadth < 0.7 || Figure.Breadth > 1.6)
+            {
+                yield return "figure breadth should be between 0.7 and 1.6";
+            }
         }
 
         public override IEnumerable<ContentReference> References()
@@ -108,5 +113,8 @@ namespace Crpg.Data
 
         /// <summary>0.75 a dwarf, about 0.6 a halfling.</summary>
         public double Scale { get; set; } = 1;
+
+        /// <summary>X-2: width and depth against height (1 = as tall as wide as a human; about 1.25 a dwarf: shorter and broader).</summary>
+        public double Breadth { get; set; } = 1;
     }
 }

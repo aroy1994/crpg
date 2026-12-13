@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Inquisitor Rook",
-  "description": "Rook in grey armour bordered in the Ashen Order's red.",
+  "description": "Inquisitor Rook in Ashen grey bordered in red.",
   "traits": [],
   "speakers": [
     "Inquisitor Rook",
@@ -24,9 +24,9 @@
       "01_A_boots",
       "01_A_gauntlets"
     ],
-    "cloth": "#7A1414",
-    "trim": "#EDE6DA",
-    "metal": "#6B6B70",
+    "cloth": "#6B6B70",
+    "trim": "#7A1414",
+    "metal": "#8A8A90",
     "hair": "#1E1A17",
     "skin": "#C89A7E",
     "scale": 1

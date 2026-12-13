@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Factor Lucan Teague",
-  "description": "Factor Teague in House Fennimore's purple and gold.",
+  "description": "Factor Lucan Teague, an older, sober banker in dark Fennimore purple.",
   "traits": [],
   "speakers": [
     "Factor Teague",
@@ -19,16 +19,17 @@
     "parts": [
       "head_10",
       "hair_01",
+      "beard_20",
       "cloth_00_body",
       "cloth_00_legs",
       "cloth_00_boots",
       "cloth_00_gauntlets",
       "05_C_cape"
     ],
-    "cloth": "#4B2A57",
+    "cloth": "#3A2540",
     "trim": "#C9A227",
     "metal": "#C9A227",
-    "hair": "#151210",
+    "hair": "#8A8580",
     "skin": "#9C6E52",
     "scale": 1
   }

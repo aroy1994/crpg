@@ -1,0 +1,34 @@
+{
+  "id": "portrait.bea-holloway",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Bea Holloway",
+  "description": "Sergeant Bea Holloway in a Hollow Banner's faded coat.",
+  "traits": [],
+  "speakers": [
+    "Sergeant Bea Holloway",
+    "Holloway",
+    "Bea"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#4B4136",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "01_A_body",
+      "01_A_legs",
+      "01_A_boots",
+      "01_A_gauntlets"
+    ],
+    "cloth": "#4B4136",
+    "trim": "#7A2E26",
+    "metal": "#7A7A80",
+    "hair": "#8A5A2A",
+    "skin": "#D8A888",
+    "scale": 1
+  }
+}

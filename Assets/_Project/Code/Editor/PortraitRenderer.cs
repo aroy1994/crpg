@@ -68,7 +68,8 @@ namespace Crpg.Editor
 
             if (shots.Count > 0)
             {
-                ContactSheet(shots, "docs/screenshots/V-2-1.png");
+                // X-2: the redone sheet, as JPG (docs/storage.md).
+                ContactSheet(shots, "docs/screenshots/X-2-1.jpg");
             }
 
             Debug.Log($"Rendered {shots.Count} portraits");
@@ -107,7 +108,8 @@ namespace Crpg.Editor
                 Object.DestroyImmediate(figure.GetComponent<LookTestWalker>());
                 Object.DestroyImmediate(figure.GetComponent<NavMeshAgent>());
                 var scale = (float)look.Scale;
-                figure.transform.localScale = Vector3.one * scale;
+                var breadth = (float)look.Breadth;
+                figure.transform.localScale = new Vector3(scale * breadth, scale, scale * breadth);
 
                 // The idle pose (not the bind pose's spread arms): run the animator a moment in the editor.
                 var animator = figure.GetComponentInChildren<Animator>();
@@ -182,7 +184,7 @@ namespace Crpg.Editor
                 RenderTexture.active = previous;
                 var full = Path.Combine(Path.GetDirectoryName(Application.dataPath), path);
                 Directory.CreateDirectory(Path.GetDirectoryName(full));
-                File.WriteAllBytes(full, sheet.EncodeToPNG());
+                File.WriteAllBytes(full, path.EndsWith(".jpg") ? sheet.EncodeToJPG(85) : sheet.EncodeToPNG());
                 Debug.Log($"Saved {path}");
             }
             finally

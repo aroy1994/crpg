@@ -20,7 +20,8 @@ namespace Crpg.Tests.PlayMode
             var registry = ContentSource.Registry;
             Assert.IsNotNull(PortraitLibrary.ForSpeaker("Inquisitor Rook", registry));
             Assert.IsNotNull(PortraitLibrary.ForSpeaker("Rook", registry));
-            Assert.IsNull(PortraitLibrary.ForSpeaker("Townsperson", registry), "no portrait: the letter stays");
+            Assert.IsNotNull(PortraitLibrary.ForSpeaker("Townsperson", registry), "X-2: townsfolk share one portrait");
+            Assert.IsNull(PortraitLibrary.ForSpeaker("Sergeant Marsh", registry), "a test-scene speaker has none: the letter stays");
             var wren = PortraitLibrary.For(registry.Get<BuildData>("build.wren-ashby"));
             Assert.AreEqual("portrait.wren-ashby", wren.name);
             Assert.AreEqual(PortraitStudio.ShotHeight, wren.height);

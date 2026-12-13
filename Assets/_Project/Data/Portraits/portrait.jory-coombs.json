@@ -1,0 +1,35 @@
+{
+  "id": "portrait.jory-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foreman Jory Coombs",
+  "description": "Foreman Jory Coombs in dusty work clothes.",
+  "traits": [],
+  "speakers": [
+    "Foreman Jory Coombs",
+    "Foreman Coombs",
+    "Coombs"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#7D7F7D",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "beard_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4A3A2A",
+    "trim": "#7D7F7D",
+    "metal": "#6A6A6E",
+    "hair": "#4A3A2C",
+    "skin": "#C08E6E",
+    "scale": 1
+  }
+}

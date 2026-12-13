@@ -1,0 +1,33 @@
+{
+  "id": "portrait.pip-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Coombs",
+  "description": "Pip Coombs, the foreman's young son.",
+  "traits": [],
+  "speakers": [
+    "Pip Coombs",
+    "Pip"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#4A4A50",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#7A6A3A",
+    "trim": "#4A3A2A",
+    "metal": "#6A6A6E",
+    "hair": "#5A3A22",
+    "skin": "#ECC4A4",
+    "scale": 0.62
+  }
+}

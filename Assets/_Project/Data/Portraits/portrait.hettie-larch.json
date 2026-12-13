@@ -1,0 +1,33 @@
+{
+  "id": "portrait.hettie-larch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hettie Larch",
+  "description": "Hettie Larch, the laundress who hears everything.",
+  "traits": [],
+  "speakers": [
+    "Hettie Larch",
+    "Hettie"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#6B5E4E",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#8A6A6A",
+    "trim": "#5A4A3A",
+    "metal": "#6A6A6E",
+    "hair": "#6B4A2A",
+    "skin": "#E2B89A",
+    "scale": 1
+  }
+}

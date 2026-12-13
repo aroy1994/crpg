@@ -1,0 +1,33 @@
+{
+  "id": "portrait.brother-kell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Kell",
+  "description": "Brother Kell, Father Tobin's young assistant, in a novice's plain robe.",
+  "traits": [],
+  "speakers": [
+    "Brother Kell",
+    "Kell"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#C9A227",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#A89E8A",
+    "trim": "#C9A227",
+    "metal": "#8A8A90",
+    "hair": "#B07A3A",
+    "skin": "#F0C8A8",
+    "scale": 1
+  }
+}

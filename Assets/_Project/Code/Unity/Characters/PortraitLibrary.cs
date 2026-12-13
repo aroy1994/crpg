@@ -71,9 +71,13 @@ namespace Crpg.Unity.Characters
             return texture;
         }
 
-        /// <summary>A rendered cast portrait ("portrait.wren-ashby"), or null if there's none.</summary>
+        /// <summary>
+        /// A cast portrait ("portrait.wren-ashby"): the owner's painted one if there is one (X-2), otherwise the rendered
+        /// one; null if there's neither.
+        /// </summary>
         public static Texture2D Rendered(string portraitId) =>
-            string.IsNullOrEmpty(portraitId) || Palettes.ContainsKey(portraitId) ? null : Resources.Load<Texture2D>("Portraits/" + portraitId);
+            string.IsNullOrEmpty(portraitId) || Palettes.ContainsKey(portraitId) ? null
+                : PaintedPortraits.For(portraitId) ?? Resources.Load<Texture2D>("Portraits/" + portraitId);
 
         /// <summary>
         /// A character's portrait: their chosen one, or one rendered from their appearance when they picked that. Use

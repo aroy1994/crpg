@@ -1,0 +1,32 @@
+{
+  "id": "portrait.pratt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pratt",
+  "description": "Pratt of Pratt's Supply, a clean-shaven trader.",
+  "traits": [],
+  "speakers": [
+    "Pratt"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#6B5A44",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#3E5A3A",
+    "trim": "#4A3A2A",
+    "metal": "#6A6A6E",
+    "hair": "#8A6A4A",
+    "skin": "#D4A482",
+    "scale": 1
+  }
+}

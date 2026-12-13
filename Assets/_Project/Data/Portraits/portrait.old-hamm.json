@@ -1,0 +1,33 @@
+{
+  "id": "portrait.old-hamm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Hamm",
+  "description": "Old Hamm, a retired miner with a white beard.",
+  "traits": [],
+  "speakers": [
+    "Old Hamm",
+    "Hamm"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#7D7F7D",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "beard_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4A5A66",
+    "trim": "#7D7F7D",
+    "metal": "#6A6A6E",
+    "hair": "#D8D4CC",
+    "skin": "#C49878",
+    "scale": 1
+  }
+}

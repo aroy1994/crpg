@@ -1,0 +1,33 @@
+{
+  "id": "portrait.brother-osgood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Osgood",
+  "description": "Brother Osgood, the Bishop's steward, in undyed white with gold.",
+  "traits": [],
+  "speakers": [
+    "Brother Osgood",
+    "Osgood"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#C9A227",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#E8E2D0",
+    "trim": "#C9A227",
+    "metal": "#C9A227",
+    "hair": "#3A2E24",
+    "skin": "#E0B898",
+    "scale": 1
+  }
+}

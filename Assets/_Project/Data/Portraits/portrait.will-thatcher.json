@@ -1,0 +1,34 @@
+{
+  "id": "portrait.will-thatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Will Thatcher",
+  "description": "Will Thatcher, a Silverdell townsman.",
+  "traits": [],
+  "speakers": [
+    "Will Thatcher",
+    "Will"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#6B5A44",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "beard_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#3A4A5E",
+    "trim": "#4A3A2A",
+    "metal": "#6A6A6E",
+    "hair": "#7A5030",
+    "skin": "#D2A07E",
+    "scale": 1
+  }
+}
