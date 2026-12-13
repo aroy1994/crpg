@@ -1881,7 +1881,7 @@ Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md
 - Tests: EditMode 1498 passed, 0 failed, 2 skipped. No game code changed, so PlayMode stands as in P-4. No ProjectSettings changes.
 
 **Questions for the owner:**
-1. LFS has about 60 MB left. Batch 7's re-rendered portraits, stall previews and JPG screenshots should fit, but the next bot kit won't. Buy a GitHub data pack ($5/month for 50 GB), or keep new kit FBX laptop-only like W-1b? (Default: laptop-only.)
+1. LFS has about 60 MB left. Batch 7's re-rendered portraits, stall previews and JPG screenshots should fit, but the next bot kit won't. Pay for more GitHub LFS storage (check GitHub's current pricing), or keep new kit FBX laptop-only like W-1b? (Default: laptop-only.)
 2. The stray `Prefabs/Models` folder is safe to delete by hand (3 MB). The overnight rules don't let me delete it. Delete it? (Default: leave it, ignored.)
 
 ## [ ] X-1 Title and release mode
