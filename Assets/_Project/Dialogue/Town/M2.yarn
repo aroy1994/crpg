@@ -127,6 +127,10 @@ Inquisitor Rook: Your hands. Palms up, please. Everyone who came out of that hil
         <<suspicion 15>>
         Inquisitor Rook: I've seen a great many burns. None of them were cold.
     <<endif>>
+// 4c fix 28: he asks twice, on purpose (M7 remembers: "I asked you twice, under this roof").
+Inquisitor Rook: What did you see, in the deep gallery?
+You tell him. Dust, dark, a sound like the hill breathing in.
+Inquisitor Rook: What did you see?
 <<set_flag flag.m2-rook-questioned true>>
 <<if in_party("companion.wren-ashby")>>
     <<if flag("flag.m2-rook-lied") or flag("flag.m2-rook-evaded")>>

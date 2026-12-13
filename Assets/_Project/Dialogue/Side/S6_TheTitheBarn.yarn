@@ -104,7 +104,7 @@ Will Thatcher spits in the dust and goes back inside the mill. The door bangs.
 <<standing standing.law-chaos 5>>
 <<standing standing.good-evil -5>>
 <<if in_party("companion.tobias-underhill")>>
-    Tobs: The Church gets its barn. Old Dell gets a sermon about it. Lovely.
+    Tobs: The Church gets its barn. Old Dell gets a sermon about it. Fair's fair, apparently.
     <<standing companion.tobias-underhill -10>>
 <<endif>>
 <<if in_party("companion.wren-ashby")>>

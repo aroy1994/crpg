@@ -131,7 +131,7 @@ Inquisitor Rook: Well? Where is Elsa Reed?
         <<standing individual.matthias-rook -10>>
     <<endif>>
 -> I found her. I let her go. She's a herb-woman, nothing more. #line:s5_truth
-    Inquisitor Rook: The truth. That's rarer than you'd think. I'm not pleased. But I'm interested.
+    Inquisitor Rook: The truth. I hear it less often than you'd hope. I'm not pleased. But I'm interested.
     <<suspicion 10>>
     <<standing individual.matthias-rook 5>>
 <<set_flag flag.s5-done true>>

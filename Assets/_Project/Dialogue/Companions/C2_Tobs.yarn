@@ -119,7 +119,7 @@ Fletch: Orders were orders. Vettel paid double for that wall. What do you want, 
     <<jump C2_Fletch_Again>>
 -> Do what you need to, Tobs. #line:c2_revenge
     <<jump C2_Revenge>>
--> You don't owe anyone this, Tobs. Walk away if you need to. #line:c2_walk
+-> Go, then. Run, if that's what you need. #line:c2_walk
     <<jump C2_Run>>
 ===
 
@@ -127,7 +127,7 @@ title: C2_Fletch_Again
 ---
 -> Do what you need to, Tobs. #line:c2_revenge_again
     <<jump C2_Revenge>>
--> You don't owe anyone this, Tobs. Walk away if you need to. #line:c2_walk_again
+-> Go, then. Run, if that's what you need. #line:c2_walk_again
     <<jump C2_Run>>
 ===
 
@@ -160,7 +160,7 @@ title: C2_Run
 ---
 <<set_flag flag.c2-ran true>>
 Tobs looks at Fletch, then at the door, then at you.
-Tobs: Walk away. Yeah. I'm good at that. I can't stay here, with them all looking at me.
+Tobs: Run. Yeah. I'm good at that. I can't stay here, with them all looking at me.
 Tobs: I'm sorry. You were good to me. Better than I earned.
 <<leave_party companion.tobias-underhill>>
 He's gone before you can stop him. Fletch laughs into his ale.

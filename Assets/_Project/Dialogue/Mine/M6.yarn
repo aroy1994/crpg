@@ -293,7 +293,7 @@ title: M6_Horror
 Beyond the last ring arch, a ward stone lies broken on its dais, violet frost crawling out across the floor.
 Something has wrapped itself around the stone and is drinking from it. Frost, shadow, a crawler's shell, stolen light.
 Flickering shapes rise from the cracks, lantern-shaped, and turn toward you.
-That isn't me. Only something I left behind. Clean it up, would you? #mark
+That is not me. Only what I spilled. You may tidy it. #mark
 <<if in_party("companion.tobias-underhill")>>
     Tobs: I take it all back. The rats were fine. Let's go back to the rats.
 <<endif>>
@@ -364,7 +364,7 @@ title: M6_Break
 <<standing standing.good-evil -10>>
 You put your marked hand on the stone and open it. The last of the blue-white light goes out like a held breath let go.
 The violet comes up your arm, cool and kind.
-Thank you. I had almost forgotten how that is done. #mark
+There. Now we both know you can. #mark
 The dark doesn't seem as dark any more. It never will again.
 <<if pc_saint() == "saint.morwen" and pc_class() == "class.cleric">>
     Somewhere, you're sure of it, St. Morwen approves of a door opened by choice.
@@ -383,7 +383,7 @@ The dark doesn't seem as dark any more. It never will again.
     <<standing companion.wren-ashby -10>>
 <<endif>>
 <<if in_party("companion.tobias-underhill")>>
-    Tobs: Right. Power. Lovely. Can we leave now?
+    Tobs: Right. Power. Marvellous. Can we leave now?
 <<endif>>
 <<jump M6_Done>>
 ===

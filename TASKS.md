@@ -1368,8 +1368,18 @@ Spec "4c-3" (fixes 14–24). **Result:** Done. `StoryFixes4c3Tests` (14 cases) p
   1. `feat.quick-draw` still lists the rules trait `trait.gunslinger` (it comes from the Remaster feat). Players see it only as a trait tag. Drop it?
   2. Vettel's regiment: I gave the line to Thorne at the council, with a shrug from Vane. Fine, or should it come earlier (M5's report to Thorne)?
 
-## [ ] 4c-4 Voice and text
-Spec "4c-4" (fixes 25–32). **Result:**
+## [x] 4c-4 Voice and text
+Spec "4c-4" (fixes 25–32). **Result:** Done, as a set. `StoryFixes4c4Tests` (7 tests) pins each fix.
+- **25:** every "Rook:" speaker label (eleven in M7's hearing) is now "Inquisitor Rook:".
+- **26:** C3's "it laughs, very softly" is plain narration (no `#mark`).
+- **27:** M6's line after mending is now "There. Now we both know you can." The epilogue keeps "I had forgotten how that is said".
+- **28:** M2_RookQuestions: after the hands, Rook asks "What did you see, in the deep gallery?", the player answers in one line, and he asks "What did you see?" again (M7's "I asked you twice, under this roof" now lands).
+- **29:** S5's line is now "I hear it less often than you'd hope". M2 keeps "rarer than you'd think".
+- **30:** Tobs keeps two "Lovely."s (the wizard in M4, Kell). The others are now "Marvellous" (M6), "Fair's fair, apparently" (S6) and "Course it is" (M7).
+- **31:** both C2 run options read "Go, then. Run, if that's what you need." Tobs answers "Run. Yeah. I'm good at that."
+- **32:** "That is not me. Only what I spilled. You may tidy it."
+- Tests: EditMode 1350 passed, 1 skipped. PlayMode 103 passed (one test now prefers the new run option).
+- **Questions for the owner:** none.
 
 ## [ ] 4c-5 Owner choices
 Spec "4c-5" (fixes 33–34): Vigil preparations, Bea as a proof source, reactions at the proof choice. **Result:**

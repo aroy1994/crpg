@@ -214,7 +214,7 @@ Bishop Anselm: A gift for the road, and the Church's blessing. One of those is w
 <<endif>>
 Lady Thorne says nothing. She doesn't need to. Her face says it all.
 <<if in_party("companion.tobias-underhill")>>
-    Tobs: The Church. Lovely. Who's going to bury the miners, the Bishop?
+    Tobs: The Church. Course it is. Who's going to bury the miners, the Bishop?
     <<standing companion.tobias-underhill -10>>
 <<endif>>
 <<if in_party("companion.aurelian-vance")>>
@@ -446,8 +446,8 @@ That evening, Inquisitor Rook sends for you. He's waiting in the Chapel of St. W
 
 title: M7_RookCleared
 ---
-Rook: Sit. This will not take long.
-Rook: On the third of Leaffall you stood nearer the deep gallery than any living soul. What touched you there?
+Inquisitor Rook: Sit. This will not take long.
+Inquisitor Rook: On the third of Leaffall you stood nearer the deep gallery than any living soul. What touched you there?
 -> "Cold. Nothing more." #line:m7_rook_cold_1
     <<set $rook_first to "cold">>
 -> "Ask the dead." #line:m7_rook_dead_1
@@ -455,8 +455,8 @@ Rook: On the third of Leaffall you stood nearer the deep gallery than any living
 -> "Something spoke to me. In the dark." #line:m7_rook_truth_1
     <<set $rook_first to "truth">>
     <<suspicion 5>>
-Rook: I have nineteen statements from this town. Yours agrees with the frightened ones. That is unusual, in a guilty person.
-Rook: What touched you there?
+Inquisitor Rook: I have nineteen statements from this town. Yours agrees with the frightened ones. That is unusual, in a guilty person.
+Inquisitor Rook: What touched you there?
 -> "Cold. Nothing more." #line:m7_rook_cold_2
     <<jump M7_RookSecondCold>>
 -> "Ask the dead." #line:m7_rook_dead_2
@@ -492,9 +492,9 @@ title: M7_RookSecondTruth
 
 title: M7_RookSame
 ---
-Rook: The same answer. Good. Liars improve theirs.
-Rook: I find no cause. I do not find innocence. That was never mine to find.
-Rook: I leave for Saint's Ford on Gerardsday. I keep my notes. Ash is honest.
+Inquisitor Rook: The same answer. Good. Liars improve theirs.
+Inquisitor Rook: I find no cause. I do not find innocence. That was never mine to find.
+Inquisitor Rook: I leave for Saint's Ford on Gerardsday. I keep my notes. Ash is honest.
 <<set_flag flag.m7-rook-cleared true>>
 <<standing individual.matthias-rook 5>>
 <<if in_party("companion.tobias-underhill")>>
@@ -505,33 +505,33 @@ Rook: I leave for Saint's Ford on Gerardsday. I keep my notes. Ash is honest.
 
 title: M7_RookChanged
 ---
-Rook: A different answer. Interesting. The first was for me. I wonder who the second was for.
-Rook: I find no cause. But I think I will stay a while, all the same.
+Inquisitor Rook: A different answer. Interesting. The first was for me. I wonder who the second was for.
+Inquisitor Rook: I find no cause. But I think I will stay a while, all the same.
 <<jump M7_RookStays>>
 ===
 
 title: M7_RookWatched
 ---
 <<if mark_hidden() and mark_stage() >= 1>>
-    Rook: You wear gloves well. Most people fidget with them.
+    Inquisitor Rook: You wear gloves well. Most people fidget with them.
 <<endif>>
-Rook: I asked you once what touched you in the deep. I ask again.
+Inquisitor Rook: I asked you once what touched you in the deep. I ask again.
 -> "Cold. Nothing more." #line:m7_rook_watched_cold
 -> "Ask the dead." #line:m7_rook_watched_dead
 -> "Something spoke to me. In the dark." #line:m7_rook_watched_truth
     <<suspicion 5>>
-Rook: I have no confession, and I will not invent one. Others in my Order would. Remember that I did not.
+Inquisitor Rook: I have no confession, and I will not invent one. Others in my Order would. Remember that I did not.
 <<jump M7_RookStays>>
 ===
 
 title: M7_RookStays
 ---
 <<set_flag flag.m7-rook-watched true>>
-Rook: I am staying in the vale. Father Tobin has a spare cell and a patient nature.
+Inquisitor Rook: I am staying in the vale. Father Tobin has a spare cell and a patient nature.
 -> "Is that a threat?" #line:m7_rook_threat
-    Rook: It is a schedule.
+    Inquisitor Rook: It is a schedule.
 -> Say nothing. #line:m7_rook_silent
-Rook: Do good work here. I will see all of it.
+Inquisitor Rook: Do good work here. I will see all of it.
 <<if in_party("companion.wren-ashby")>>
     Wren: I've served under men like him. They don't get tired.
 <<endif>>
@@ -542,7 +542,7 @@ title: M7_RookDenounced
 ---
 <<set_flag flag.m7-rook-denounced true>>
 He doesn't ask you to sit. He walks past you, out onto the chapel steps, where half the town can see.
-Rook: By authority of the Ashen Order, I name this person touched by an unholy thing, and unfit to walk free among the faithful.
+Inquisitor Rook: By authority of the Ashen Order, I name this person touched by an unholy thing, and unfit to walk free among the faithful.
 <<if flag("flag.m7-proof-thorne")>>
     Sergeant Moss: Lady Thorne's court sits in this town, Inquisitor, not yours. This one's in her service and under her roof.
 <<elseif flag("flag.m7-proof-church")>>
@@ -552,9 +552,9 @@ Rook: By authority of the Ashen Order, I name this person touched by an unholy t
 <<else>>
     Sir Garrick: His Grace's friends are not yours to take, Inquisitor. Do write to Stonehaven. I'm sure they'll be fascinated.
 <<endif>>
-Rook: A name can be sheltered. It cannot be unsaid.
-Rook: I asked you twice, under this roof. You had two chances to be a frightened witness. Now you are a named one.
-Rook: Ash is honest. I can wait.
+Inquisitor Rook: A name can be sheltered. It cannot be unsaid.
+Inquisitor Rook: I asked you twice, under this roof. You had two chances to be a frightened witness. Now you are a named one.
+Inquisitor Rook: Ash is honest. I can wait.
 He keeps a lock too. A small one. #mark
 <<standing individual.matthias-rook -10>>
 <<jump M7_Dream>>

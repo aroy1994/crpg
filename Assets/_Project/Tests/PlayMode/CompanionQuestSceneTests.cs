@@ -125,7 +125,7 @@ namespace Crpg.Tests.PlayMode
             party.Flags.Set("flag.c2-doors-done", true);
             party.Quests.BanterSeen.Add("banter.c2-start");
             yield return Go(SceneNames.Silverdell, "silverdell.chapel");
-            yield return Play("C2_Fletch", "you testify", "Walk away");
+            yield return Play("C2_Fletch", "you testify", "Run, if that's what you need");
             Assert.IsFalse(party.Flags.GetBool("flag.c2-testify"), "leverage locks testifying");
             Assert.IsTrue(party.Flags.GetBool("flag.c2-ran"));
             Assert.IsFalse(party.Members.Any(m => m.Build.CompanionId == Tobs));
