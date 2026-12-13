@@ -287,5 +287,76 @@ namespace Crpg.Tests.PlayMode
             Debug.Log("P1 fix 9: the log ends " + string.Join(" | ", lines.Skip(System.Math.Max(0, lines.Count - 3))));
             Assert.IsTrue(rat.Combatant.DemoralizedBy.Contains(actor.Id), "Demoralize was used on the rat");
         }
+
+        /// <summary>P-2 fixes 8 and 13: the new game's first fight goes to the player; a Stride takes two clicks, and a tiny one none.</summary>
+        [UnityTest]
+        public IEnumerator Fix8And13_TheFirstFightIsThePlayers_AndAStrideTakesTwoClicks()
+        {
+            VirtualInput.RequireScreen();
+            GameSession.NewGame(ContentSource.Registry.Get<Crpg.Data.BuildData>("build.quickstart-fighter").Clone());
+            GameSession.BeginNewGame();
+            yield return OpeningSceneTests.WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Opening && Party != null, "the opening");
+            HeroPointQuiet.ForSceneParty();
+            yield return OpeningSceneTests.Talk("the opening's first lines", OpeningSceneTests.Prefer());
+            OpeningSceneTests.Warp(new Vector3(-19f, 0f, 1f));
+            yield return OpeningSceneTests.Talk("Coombs and the blast", OpeningSceneTests.Prefer("Lady Thorne's order"));
+            OpeningSceneTests.Warp(new Vector3(51f, 0f, 0f));
+            yield return OpeningSceneTests.Talk("the collapse", OpeningSceneTests.Prefer());
+
+            var marker = Object.FindObjectsByType<Crpg.Unity.Combat.EncounterMarker>(FindObjectsSortMode.None).Single(m => m.EncounterId == "encounter.opening-rat");
+            var combat = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            Assert.IsFalse(GameSession.Party.Flags.GetBool(Crpg.Unity.Combat.CombatController.FirstFightDoneFlag), "a new game hasn't fought yet");
+            OpeningSceneTests.Warp(marker.transform.position + new Vector3(6f, 0f, 0f));
+            yield return OpeningSceneTests.WaitFor(() => combat.InCombat, "the rat spotting the party", 10f);
+            combat.Brain = new OpeningSceneTests.PassiveBrain();
+            Assert.AreEqual(Crpg.Game.Combat.CombatSide.Party, combat.Encounter.Active.Side, "the party acts first in the first fight");
+            StringAssert.Contains("acts first", combat.Encounter.Log.Entries.First().Summary);
+            yield return OpeningSceneTests.WaitFor(() => combat.IsPlayerTurn && !combat.IsBusy, "the player's turn", 30f);
+
+            var actor = combat.ActiveCombatant;
+            var view = combat.Views.First(v => v.Combatant == actor);
+            var start = view.transform.position;
+            var rat = combat.Views.First(v => v.Side == Crpg.Game.Combat.CombatSide.Enemies);
+            var away = (start - rat.transform.position).normalized;
+            var problems = new System.Collections.Generic.List<string>();
+
+            // A click on the hero's own feet (under 5 ft) does nothing.
+            var near = VirtualInput.ScreenPointOf(start + (away * 0.5f));
+            yield return VirtualInput.Point(near);
+            yield return VirtualInput.Click(near);
+            yield return VirtualInput.Click(near);
+            yield return new WaitForSeconds(0.5f);
+            if (Vector3.Distance(view.transform.position, start) > 0.2f)
+            {
+                problems.Add("a click under 5 ft moved the hero");
+            }
+
+            // The first click on the ground shows where the Stride goes; only the second moves.
+            var spot = VirtualInput.ScreenPointOf(start + (away * 3f) + (Vector3.Cross(Vector3.up, away) * 1f));
+            yield return VirtualInput.Point(spot);
+            yield return new WaitForSeconds(0.2f);
+            yield return VirtualInput.Click(spot);
+            yield return new WaitForSeconds(0.6f);
+            Debug.Log("P2 fix 8: after the first click the hover says " + combat.HoverText);
+            if (Vector3.Distance(view.transform.position, start) > 0.2f)
+            {
+                problems.Add("the first click moved the hero");
+            }
+
+            if (combat.HoverText == null || !combat.HoverText.Contains("Click again"))
+            {
+                problems.Add($"the first click didn't ask for a second ('{combat.HoverText}')");
+            }
+
+            yield return VirtualInput.Click(spot);
+            yield return OpeningSceneTests.WaitFor(() => !combat.IsBusy, "the Stride", 10f);
+            yield return new WaitForSeconds(0.5f);
+            if (Vector3.Distance(view.transform.position, start) < 1.5f)
+            {
+                problems.Add("the second click didn't move the hero");
+            }
+
+            CollectionAssert.IsEmpty(problems);
+        }
     }
 }

@@ -127,15 +127,19 @@ namespace Crpg.UI.Party
                     }
                 }
 
-                left.Add(UiKit.Section("Debug"));
-                left.Add(UiKit.Button($"+{ExperienceRules.PerLevel} XP", () => member.AddExperience(ExperienceRules.PerLevel)));
-                left.Add(UiKit.Button($"Respec ({Game.Inventory.Purse.Format(Respec.Fee(member.Level))})", () => _screens.OpenRespec(member)));
-                left.Add(UiKit.Button("Export to JSON", () => Export(member)));
-                if (LastExportPath != null)
+                // P-4 fix 21: the cheats are for developers only.
+                if (Crpg.Unity.Session.DeveloperMode.IsOn)
                 {
-                    var saved = UiKit.Label("Saved " + LastExportPath, "muted");
-                    saved.style.maxWidth = 200;
-                    left.Add(saved);
+                    left.Add(UiKit.Section("Debug"));
+                    left.Add(UiKit.Button($"+{ExperienceRules.PerLevel} XP", () => member.AddExperience(ExperienceRules.PerLevel)));
+                    left.Add(UiKit.Button($"Respec ({Game.Inventory.Purse.Format(Respec.Fee(member.Level))})", () => _screens.OpenRespec(member)));
+                    left.Add(UiKit.Button("Export to JSON", () => Export(member)));
+                    if (LastExportPath != null)
+                    {
+                        var saved = UiKit.Label("Saved " + LastExportPath, "muted");
+                        saved.style.maxWidth = 200;
+                        left.Add(saved);
+                    }
                 }
             }
 

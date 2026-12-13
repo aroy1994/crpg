@@ -363,6 +363,9 @@ namespace Crpg.Editor
             mesh.alignment = TextAlignment.Center;
             mesh.color = color ?? new Color(0.95f, 0.9f, 0.75f);
             label.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+
+            // P-4 fix 21: build and test labels are for developers only.
+            label.AddComponent<DevOnly>();
         }
 
         private static SpawnPoint Spawn(GameObject parent, string id, Vector3 at, float yaw)

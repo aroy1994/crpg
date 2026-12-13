@@ -146,7 +146,7 @@ namespace Crpg.Tests.PlayMode
             yield return null;
             Assert.IsTrue(menu.DifficultyOpen);
             var root = menu.GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement.Q(className: "difficulty-choice");
-            var titles = root.Query<Label>(className: "option-title").ToList().Select(l => l.text).ToList();
+            var titles = root.Query<Label>(className: "option-title").ToList().Select(l => l.text.TrimStart('✓', ' ')).ToList();
             CollectionAssert.AreEqual(new[] { "Story", "Normal", "Hard" }, titles);
             foreach (var difficulty in new[] { Difficulty.Story, Difficulty.Normal, Difficulty.Hard })
             {

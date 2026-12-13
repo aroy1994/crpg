@@ -56,6 +56,18 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void AStride_NeverEndsInsideAnotherCreature()
+        {
+            var hero = CombatTestKit.Party("build.quickstart-fighter", 0, 0);
+            var enemy = CombatTestKit.Enemy(0, 30);
+            var encounter = CombatTestKit.StartWithFirstActing(new ScriptedDiceRoller(), null, enemy, hero);
+            var outcome = encounter.Perform(Crpg.Game.Combat.Actions.CombatActions.Stride, Crpg.Game.Combat.Actions.ActionTarget.At(hero.Position));
+            Assert.IsFalse(CombatGeometry.Overlaps(enemy, enemy.Position, hero, hero.Position), $"the enemy stopped at {enemy.Position}");
+            Assert.Less(Crpg.Game.Movement.GroundPoint.Distance(enemy.Position, hero.Position), 30f, "it still moved up");
+            Assert.IsNotNull(outcome);
+        }
+
+        [Test]
         public void ANumberedCreature_KeepsItsNumberWithItsName()
         {
             var candidates = ShortNames.Candidates("Weak Tunnel Rat 1").ToList();

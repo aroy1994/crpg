@@ -61,6 +61,9 @@ namespace Crpg.Unity.Movement
 
         public bool IsFollowing => following;
 
+        /// <summary>The fixed compass direction the camera looks along (degrees; 0 is north, +Z).</summary>
+        public float Yaw => yaw;
+
         /// <summary>Set by the party controller: the character to follow when following is on.</summary>
         public void SetFollowTarget(Transform target) => _followTarget = target;
 
@@ -112,6 +115,26 @@ namespace Crpg.Unity.Movement
             viewCamera = GetComponentInChildren<Camera>();
         }
 
+        /// <summary>P-4 fix 22: the zoom range every scene gets (closer and further than the old 8 to 40).</summary>
+        public const float WideMinDistance = 5f;
+
+        public const float WideMaxDistance = 55f;
+
+        private void Awake()
+        {
+            // P-4 fix 22: follow is on when a scene starts (panning turns it off; the Camera Follow key turns it back on).
+            following = true;
+            minDistance = Mathf.Min(minDistance, WideMinDistance);
+            maxDistance = Mathf.Max(maxDistance, WideMaxDistance);
+        }
+
+        /// <summary>
+        /// P-4 fix 22: while a conversation, a menu or a typing box is up, or the pointer is over a panel, the view holds
+        /// still: no edge panning from a pointer resting on a panel near the screen edge, no keys moving it behind a menu.
+        /// </summary>
+        private static bool Held(Vector2 pointer) =>
+            Crpg.Unity.Dialogue.DialogueController.IsAnyOpen || Interface.UiPointer.IsMenuOpen() || Interface.UiPointer.IsTyping() || Interface.UiPointer.IsOver(pointer);
+
         private void LateUpdate()
         {
             var keyboard = Keyboard.current;
@@ -122,8 +145,13 @@ namespace Crpg.Unity.Movement
                 following = !following;
             }
 
-            Zoom(mouse);
-            var panned = Pan(keyboard, mouse);
+            var held = Held(mouse != null ? mouse.position.ReadValue() : Vector2.zero);
+            if (!held)
+            {
+                Zoom(mouse);
+            }
+
+            var panned = !held && Pan(keyboard, mouse);
             if (panned)
             {
                 following = false;

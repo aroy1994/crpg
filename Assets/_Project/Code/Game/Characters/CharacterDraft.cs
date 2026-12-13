@@ -366,7 +366,8 @@ namespace Crpg.Game.Characters
                 var first = Class?.Levels.FirstOrDefault(l => l.Level == 1);
                 if (first != null)
                 {
-                    slots.AddRange(first.FeatSlots.Select(s => new FeatSlot(s, Class.Name)));
+                    // P-3 fix 18: a level-1 ancestry feat comes from the ancestry, so it says so (not "Ancestry feat (Cleric)").
+                    slots.AddRange(first.FeatSlots.Select(s => new FeatSlot(s, s == "ancestry" && Ancestry != null ? Ancestry.Name : Class.Name)));
                 }
 
                 if (Heritage != null)
@@ -405,8 +406,12 @@ namespace Crpg.Game.Characters
                 return Enumerable.Empty<FeatData>();
             }
 
-            return FeatRules.Options(_registry, slots[slot].Type, context);
+            // P-3 fix 18 (owner choice 4): this release hides feats whose rules the game doesn't carry out yet.
+            return FeatRules.Options(_registry, slots[slot].Type, context).Where(f => !HideUnsupportedFeats || !f.NeedsEngineSupport);
         }
+
+        /// <summary>Leave out feats marked needsEngineSupport (on for this release: they would do nothing in play).</summary>
+        public bool HideUnsupportedFeats { get; set; } = true;
 
 
         /// <summary>The feat whose choice is shown for a slot: the slot's feat, or the feat it grants.</summary>

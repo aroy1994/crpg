@@ -104,36 +104,55 @@ namespace Crpg.UI.Common
         {
             Root.Add(UiKit.Section("Skills"));
             var lores = c.Proficiencies.All.Keys.Where(k => k.StartsWith("skill.lore.", System.StringComparison.Ordinal))
-                .Select(k => StandardStatistics.Lore(k.Substring("skill.lore.".Length)));
-            foreach (var skill in StandardStatistics.Skills.Concat(lores).OrderBy(s => Names.Of(_registry, s.Id)))
+                .Select(k => StandardStatistics.Lore(k.Substring("skill.lore.".Length))).ToList();
+
+            // P-3 fix 20: Lores sit in their own group under the skills.
+            var groups = new[] { (heading: (string)null, list: StandardStatistics.Skills.OrderBy(s => Names.Of(_registry, s.Id)).ToList()), (heading: "Lore", list: lores.OrderBy(s => Names.Of(_registry, s.Id)).ToList()) };
+            foreach (var (heading, list) in groups)
             {
-                var value = c.GetStatistic(skill);
-                var rank = c.Proficiencies[skill.Id];
-                var row = UiKit.Box("skill-row");
-                row.EnableInClassList("skill-row--trained", rank > ProficiencyRank.Untrained);
-                var name = Names.Of(_registry, skill.Id);
-                row.Add(UiKit.Label(Proficiency.Name(rank).Substring(0, 1).ToUpperInvariant(), "skill-rank"));
-                row.Add(UiKit.Label(name, "skill-name"));
-                row.Add(UiKit.Label(UiKit.Signed(value.Modifier), "skill-value"));
-                _tip?.Attach(row, () => UiKit.Breakdown($"{name} ({Proficiency.Name(rank)})", value));
-                Root.Add(row);
+                if (heading != null && list.Count > 0)
+                {
+                    Root.Add(UiKit.Label($"<color=#c8b48a>{heading}</color>", "feat-group"));
+                }
+
+                foreach (var skill in list)
+                {
+                    AddSkillRow(c, skill);
+                }
             }
+        }
+
+        private void AddSkillRow(Character c, StatisticDefinition skill)
+        {
+            var value = c.GetStatistic(skill);
+            var rank = c.Proficiencies[skill.Id];
+            var row = UiKit.Box("skill-row");
+            row.EnableInClassList("skill-row--trained", rank > ProficiencyRank.Untrained);
+            var name = Names.Of(_registry, skill.Id);
+            row.Add(UiKit.Label(Proficiency.Name(rank).Substring(0, 1).ToUpperInvariant(), "skill-rank"));
+            row.Add(UiKit.Label(name, "skill-name"));
+            row.Add(UiKit.Label(UiKit.Signed(value.Modifier), "skill-value"));
+            _tip?.Attach(row, () => UiKit.Breakdown($"{name} ({Proficiency.Name(rank)})", value));
+            Root.Add(row);
         }
 
         private void AddFeats(BuiltCharacter built)
         {
             Root.Add(UiKit.Section("Feats"));
-            foreach (var id in built.Feats)
-            {
-                if (!_registry.TryGet<FeatData>(id, out var feat))
-                {
-                    continue;
-                }
 
-                var label = UiKit.Label($"{feat.Name} <color=#9a9080>({feat.FeatType.ToString().ToLowerInvariant()} {feat.Level})</color>", "feat-line");
-                label.enableRichText = true;
-                _tip?.Attach(label, () => $"<b>{feat.Name}</b>\n{feat.Description}");
-                Root.Add(label);
+            // P-3 fix 18: each feat once, under the heading of its kind (a skill feat like Battle Medicine under Skill).
+            var feats = built.Feats.Distinct().Select(id => _registry.TryGet<FeatData>(id, out var feat) ? feat : null).Where(f => f != null);
+            foreach (var group in feats.GroupBy(f => f.FeatType).OrderBy(g => g.Key))
+            {
+                Root.Add(UiKit.Label($"<color=#c8b48a>{group.Key} feats</color>", "feat-group"));
+                foreach (var feat in group)
+                {
+                    var shown = feat;
+                    var label = UiKit.Label($"{feat.Name} <color=#9a9080>(level {feat.Level})</color>", "feat-line");
+                    label.enableRichText = true;
+                    _tip?.Attach(label, () => $"<b>{shown.Name}</b>\n{shown.Description}");
+                    Root.Add(label);
+                }
             }
         }
 

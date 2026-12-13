@@ -2158,3 +2158,115 @@
     font-size: 16px;
     margin-bottom: 4px;
 }
+
+/* ---- P-3 fix 16: a clear selected state on every card and button (the painted skin hid the old borders). ---- */
+
+.option--selected {
+    background-image: url("../Skin/button_primary.png");
+    -unity-background-image-tint-color: rgb(255, 222, 160);
+    border-left-width: 4px;
+    border-left-color: rgb(245, 205, 120);
+}
+
+.option--selected .option-title {
+    color: rgb(255, 226, 150);
+}
+
+.option--selected .option-facts {
+    color: rgb(236, 214, 176);
+}
+
+.choice--selected,
+.choice--selected:hover,
+.step--current,
+.step--current:hover {
+    background-image: url("../Skin/button_primary.png");
+    -unity-background-image-tint-color: rgb(255, 222, 160);
+    color: rgb(255, 232, 170);
+    -unity-font-style: bold;
+}
+
+.swatch--selected {
+    border-width: 3px;
+    border-color: rgb(255, 226, 150);
+}
+
+.portrait--selected {
+    border-width: 3px;
+    border-color: rgb(255, 226, 150);
+}
+
+/* ---- P-3 fix 19: creation holds still. ---- */
+
+/* The footer keeps one height whatever the problems say (no jump between steps). */
+.creation-footer {
+    height: 64px;
+    min-height: 64px;
+    max-height: 64px;
+    overflow: hidden;
+}
+
+.creation-footer .problems {
+    max-height: 56px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+/* Nothing in the body can push the page: long sheets clip and the option list scrolls on its own. */
+.creation-body,
+.creation .steps {
+    overflow: hidden;
+}
+
+/* Titles and reminders wrap inside their column instead of running past it. */
+.step-title {
+    white-space: normal;
+}
+
+.feat-choice .step-title {
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+.feat-group {
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+/* ---- P-4 fix 22: the compass (top left, under the HUD's top band). ---- */
+
+.compass {
+    position: absolute;
+    left: 14px;
+    top: 64px;
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background-color: rgba(18, 15, 12, 0.7);
+    border-width: 2px;
+    border-color: rgb(150, 122, 78);
+    align-items: center;
+    justify-content: center;
+}
+
+.compass-needle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.compass-north {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(240, 214, 150);
+    margin: 0;
+    padding: 0;
+}
+
+.compass-arrow {
+    font-size: 12px;
+    color: rgb(220, 90, 70);
+    margin: -4px 0 0 0;
+    padding: 0;
+}

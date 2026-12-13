@@ -55,6 +55,12 @@ namespace Crpg.UI.Creation
         {
             _registry = registry;
             _tip = tip;
+            if (_tip != null)
+            {
+                // P-3 fix 19: in creation the tip sits beside the card it describes.
+                _tip.BesideElement = true;
+            }
+
             _finishText = finishText;
             Draft = draft;
 
@@ -72,11 +78,15 @@ namespace Crpg.UI.Creation
             var stage = UiKit.Box("stage");
             stage.pickingMode = PickingMode.Ignore;
             _sheet = new CharacterSummaryView(registry, tip);
-            _sheet.Root.AddToClassList("live-sheet");
+
+            // P-3 fix 19: the live sheet scrolls on its own, so a long one never pushes the page.
+            var sheetScroll = new ScrollView(ScrollViewMode.Vertical);
+            sheetScroll.AddToClassList("live-sheet");
+            sheetScroll.Add(_sheet.Root);
             body.Add(_steps);
             body.Add(_options);
             body.Add(stage);
-            body.Add(_sheet.Root);
+            body.Add(sheetScroll);
             Root.Add(body);
 
             var footer = UiKit.Box("creation-footer");
@@ -129,7 +139,51 @@ namespace Crpg.UI.Creation
                 return;
             }
 
+            var missing = Step == CreationStep.Class ? MissingClassChoice() : null;
+            if (missing != null)
+            {
+                // P-3 fix 17: the doctrine and saint sit below the classes; Next shows them instead of moving on.
+                var target = _options.Q(SectionName(missing));
+                if (target != null)
+                {
+                    _options.ScrollTo(target);
+                }
+
+                _problems.text = missing == "saint" ? "Choose your saint (below the classes)." : "Choose your " + Draft.SubclassChoices.First(c => c.Key == missing).Name.ToLowerInvariant() + " (below the classes).";
+                return;
+            }
+
             Go(Step + 1);
+        }
+
+        /// <summary>The class step's first unmade choice below the class cards (a subclass key, or "saint"), or null.</summary>
+        private string MissingClassChoice()
+        {
+            if (Draft.Class == null)
+            {
+                return null;
+            }
+
+            foreach (var choice in Draft.SubclassChoices)
+            {
+                if (!Draft.Subclasses.TryGetValue(choice.Key, out var picked) || string.IsNullOrEmpty(picked))
+                {
+                    return choice.Key;
+                }
+            }
+
+            return Draft.IsCleric && string.IsNullOrEmpty(Draft.SaintId) ? "saint" : null;
+        }
+
+        private static string SectionName(string key) => "class-choice-" + key;
+
+        /// <summary>P-3 fix 17: what a saint gives a cleric, and the first of their edicts as a one-line creed.</summary>
+        private string SaintFacts(SaintData saint)
+        {
+            var domains = string.Join(", ", saint.Domains.Select(d => Names.Of(_registry, d)));
+            var facts = $"{Names.Title(saint.DivineFont ?? string.Empty)} font · domains {domains} · favored weapon {Names.Of(_registry, saint.FavoredWeapon)} · divine skill {Names.Of(_registry, saint.DivineSkill)}";
+            var creed = saint.Edicts?.FirstOrDefault();
+            return string.IsNullOrEmpty(creed) ? facts : facts + $"\n<i>“{char.ToUpperInvariant(creed[0])}{creed.Substring(1)}.”</i>";
         }
 
         /// <summary>Records a change and redraws everything, keeping the options list where it was scrolled.</summary>
@@ -144,6 +198,14 @@ namespace Crpg.UI.Creation
         private void Render()
         {
             _tip?.Hide();
+
+            // P-3 fix 20: a class with one possible key attribute has it picked already.
+            var keyOptions = Draft.KeyAttributeOptions.ToList();
+            if (keyOptions.Count == 1 && Draft.KeyAttribute != keyOptions[0])
+            {
+                Draft.KeyAttribute = keyOptions[0];
+            }
+
             RenderSteps();
             _options.Clear();
             _options.Add(UiKit.Label(StepTitles[Step], "step-title"));
@@ -230,7 +292,7 @@ namespace Crpg.UI.Creation
             foreach (var heritage in Draft.HeritageOptions)
             {
                 var h = heritage;
-                _options.Add(UiKit.Option(h.Name, null, h.Description, Draft.HeritageId == h.Id, () => Change(() =>
+                _options.Add(UiKit.Option(h.Name, FirstSentence(h.Description), h.Description, Draft.HeritageId == h.Id, () => Change(() =>
                 {
                     Draft.HeritageId = h.Id;
                     Draft.HeritageSkill = null;
@@ -255,7 +317,7 @@ namespace Crpg.UI.Creation
                     skills.Add("one of " + string.Join("/", b.TrainedOneOf.Select(s => Names.Of(_registry, s))));
                 }
 
-                var facts = $"{string.Join(" or ", b.AttributeBoostOptions.Select(UiKit.AttributeShort))} · {string.Join(", ", skills)} · {Names.Title(b.LoreTopic ?? string.Empty)} Lore · {Names.Of(_registry, b.SkillFeat)}";
+                var facts = $"{string.Join(" or ", b.AttributeBoostOptions.Select(UiKit.AttributeShort))} · {string.Join(", ", skills)} · {Names.Of(_registry, "skill.lore." + (b.LoreTopic ?? string.Empty))} · {Names.Of(_registry, b.SkillFeat)}";
                 _options.Add(UiKit.Option(b.Name, facts, b.Description, Draft.BackgroundId == b.Id, () => Change(() => Draft.SetBackground(b.Id)), _tip));
             }
         }
@@ -272,7 +334,9 @@ namespace Crpg.UI.Creation
             foreach (var choice in Draft.SubclassChoices)
             {
                 var key = choice.Key;
-                _options.Add(UiKit.Section(choice.Name));
+                var section = UiKit.Section(choice.Name);
+                section.name = SectionName(key);
+                _options.Add(section);
                 foreach (var subclass in Draft.SubclassOptions(key))
                 {
                     var s = subclass;
@@ -283,12 +347,13 @@ namespace Crpg.UI.Creation
 
             if (Draft.IsCleric)
             {
-                _options.Add(UiKit.Section("Saint"));
+                var saintSection = UiKit.Section("Saint");
+                saintSection.name = SectionName("saint");
+                _options.Add(saintSection);
                 foreach (var saint in Draft.SaintOptions)
                 {
                     var s = saint;
-                    var facts = $"divine skill {Names.Of(_registry, s.DivineSkill)}";
-                    _options.Add(UiKit.Option(s.Name, facts, s.Description, Draft.SaintId == s.Id, () => Change(() => Draft.SaintId = s.Id), _tip));
+                    _options.Add(UiKit.Option(s.Name, SaintFacts(s), s.Description, Draft.SaintId == s.Id, () => Change(() => Draft.SaintId = s.Id), _tip));
                 }
             }
         }
@@ -304,13 +369,21 @@ namespace Crpg.UI.Creation
             _options.Add(UiKit.Label("Each boost adds +1. Boosts from one source go to different attributes, and no attribute can start above +4.", "muted"));
 
             _options.Add(UiKit.Section($"Ancestry: {Draft.Ancestry.Name}"));
-            var twoFree = new Toggle("Take two free boosts instead (no flaw)") { value = Draft.AncestryTwoFree };
-            twoFree.RegisterValueChangedCallback(e => Change(() =>
+
+            // P-3 fix 20: the "two free boosts" swap only shows where it changes something (not for a human, whose
+            // boosts are already two free ones with no flaw).
+            var givesOnlyFree = Draft.Ancestry.AttributeBoosts.All(b => b == AncestryData.FreeBoost) && Draft.Ancestry.AttributeFlaws.Count == 0;
+            if (!givesOnlyFree || Draft.AncestryTwoFree)
             {
-                Draft.AncestryTwoFree = e.newValue;
-                Draft.AncestryFreeBoosts.Clear();
-            }));
-            _options.Add(twoFree);
+                var twoFree = new Toggle("Take two free boosts instead (no flaw)") { value = Draft.AncestryTwoFree };
+                twoFree.RegisterValueChangedCallback(e => Change(() =>
+                {
+                    Draft.AncestryTwoFree = e.newValue;
+                    Draft.AncestryFreeBoosts.Clear();
+                }));
+                _options.Add(twoFree);
+            }
+
             var fixedBoosts = Draft.AncestryFixedBoosts.ToList();
             var flaws = Draft.AncestryFlaws.ToList();
             if (fixedBoosts.Count > 0 || flaws.Count > 0)
@@ -615,6 +688,10 @@ namespace Crpg.UI.Creation
             });
             field.RegisterCallback<FocusOutEvent>(_ => Change(() => { }));
             _options.Add(field);
+
+            // P-3 fix 20: the box is ready to type in, and a button offers a name that fits the setting.
+            field.schedule.Execute(() => field.Focus());
+            _options.Add(UiKit.Row(UiKit.Button("Random name", () => Change(() => Draft.Name = RandomName()))));
             var portrait = new Image { image = PortraitLibrary.Get(Draft.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
             portrait.AddToClassList("portrait-large");
             _options.Add(portrait);
@@ -629,11 +706,22 @@ namespace Crpg.UI.Creation
                 ("Background", Names.Of(_registry, Draft.BackgroundId)),
                 ("Class", Names.Of(_registry, Draft.ClassId) + string.Concat(Draft.Subclasses.Values.Select(v => ", " + Names.Of(_registry, v)))),
                 ("Skills", string.Join(", ", Draft.TrainedSkills.Select(s => Names.Of(_registry, s)))),
-                ("Feats", string.Join(", ", Draft.Feats.Where(f => f != null).Concat(Draft.AutomaticFeats).Distinct().Select(f => Names.Of(_registry, f)))),
+                // P-3 fix 19: every feat the character will have, granted ones included (General Training's pick).
+                ("Feats", string.Join(", ", (SafePreview()?.Feats ?? Draft.Feats.Where(f => f != null).Concat(Draft.AutomaticFeats)).Distinct().Select(f => Names.Of(_registry, f)))),
             };
             if (Draft.Saint != null)
             {
                 lines.Add(("Saint", Draft.Saint.Name));
+            }
+
+            // P-3 fix 19: what granted feats asked for (a cleric's domain).
+            foreach (var (feat, _, _) in Draft.AutomaticChoices().ToList())
+            {
+                var picks = Draft.PicksForAutomatic(feat.Id);
+                if (picks.Count > 0)
+                {
+                    lines.Add((feat.Choice?.Kind == FeatChoiceKind.Domain ? "Domain" : feat.Name, string.Join(", ", picks.Select(p => Names.Of(_registry, p)))));
+                }
             }
 
             foreach (var (name, value) in lines)
@@ -742,6 +830,28 @@ namespace Crpg.UI.Creation
             }
 
             _options.Add(row);
+        }
+
+        private static readonly System.Random NamePicker = new System.Random();
+
+        /// <summary>A name from the chosen ancestry's list (any ancestry's if none is chosen), never the current one.</summary>
+        private string RandomName()
+        {
+            var pool = (Draft.Ancestry?.SampleNames.Count > 0 ? Draft.Ancestry.SampleNames : _registry.OfType<AncestryData>().SelectMany(a => a.SampleNames))
+                .Where(n => n != Draft.Name).ToList();
+            return pool.Count == 0 ? Draft.Name : pool[NamePicker.Next(pool.Count)];
+        }
+
+        /// <summary>P-3 fix 20: the first sentence of a description, for a card's one-line summary.</summary>
+        internal static string FirstSentence(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return null;
+            }
+
+            var end = text.IndexOf(". ", StringComparison.Ordinal);
+            return end < 0 ? text.Trim() : text.Substring(0, end + 1);
         }
 
         private static string Describe(AncestryData ancestry)

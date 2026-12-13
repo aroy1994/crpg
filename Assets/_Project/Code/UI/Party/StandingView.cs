@@ -42,7 +42,11 @@ namespace Crpg.UI.Party
 
             if (!_screens.InCombat)
             {
-                Debug(scroll, party);
+                if (Crpg.Unity.Session.DeveloperMode.IsOn)
+                {
+                    // P-4 fix 21: setting standing by hand is a developer tool.
+                    Debug(scroll, party);
+                }
             }
         }
 

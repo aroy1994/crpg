@@ -56,7 +56,11 @@ namespace Crpg.UI.Menu
 
             _menu.Add(UiKit.Button("New Game", () => AskDifficulty(() => SceneManager.LoadScene(SceneNames.CharacterCreation)), "menu-button"));
             _menu.Add(UiKit.Button("Quick Start", () => AskDifficulty(() => Show(_quickStart)), "menu-button"));
-            _menu.Add(UiKit.Button("Test Fight (stand-in party)", () => SceneManager.LoadScene(SceneNames.TestMovement), "menu-button"));
+            if (DeveloperMode.IsOn)
+            {
+                // P-4 fix 21: the test fight is a developer tool.
+                _menu.Add(UiKit.Button("Test Fight (stand-in party)", () => SceneManager.LoadScene(SceneNames.TestMovement), "menu-button"));
+            }
             _menu.Add(UiKit.Button("Load Game", OpenLoad, "menu-button"));
             _menu.Add(UiKit.Button("Options", OpenOptions, "menu-button"));
             _menu.Add(UiKit.Button("Credits", ShowCredits, "menu-button"));

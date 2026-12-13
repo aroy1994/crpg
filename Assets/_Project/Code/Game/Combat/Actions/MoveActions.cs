@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Crpg.Game.Combat.Reactions;
 using Crpg.Game.Movement;
 
@@ -69,9 +70,9 @@ namespace Crpg.Game.Combat.Actions
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
             var from = actor.Position;
-            var to = target.Point.Value;
-            var feet = PathFeet(encounter, actor, to);
             var strides = Cost(encounter, actor, target);
+            var to = FreeSpot(encounter, actor, from, target.Point.Value);
+            var feet = PathFeet(encounter, actor, to);
             var quiet = actor.Feats.Contains(MobilityFeatId) && feet <= actor.Creature.MoveSpeed / 2f + CombatGeometry.ToleranceFeet;
             if (!quiet && encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Move, actor)).ActorStopped)
             {
@@ -85,6 +86,32 @@ namespace Crpg.Game.Combat.Actions
             var summary = $"{actor.Name} strides {Math.Round(feet)} ft ({strides} action{(strides == 1 ? string.Empty : "s")}).";
             encounter.Log.Add(summary);
             return new ActionOutcome(summary, from, to);
+        }
+
+        /// <summary>
+        /// P-2 fix 7: nobody ends a move inside someone else's space (Player Core: you can move through an ally's space but
+        /// not end there). A destination that overlaps a creature is pulled back along the last stretch to the first free spot.
+        /// </summary>
+        public static GroundPoint FreeSpot(Encounter encounter, Combatant actor, GroundPoint from, GroundPoint to)
+        {
+            bool Free(GroundPoint spot) => !encounter.Combatants.Any(c => c != actor && !c.IsRemoved && CombatGeometry.Overlaps(actor, spot, c, c.Position));
+            if (Free(to))
+            {
+                return to;
+            }
+
+            var length = GroundPoint.Distance(from, to);
+            for (var back = 1f; back < length; back += 1f)
+            {
+                var t = (length - back) / length;
+                var spot = new GroundPoint(from.X + ((to.X - from.X) * t), from.Z + ((to.Z - from.Z) * t));
+                if (Free(spot))
+                {
+                    return spot;
+                }
+            }
+
+            return from;
         }
 
         /// <summary>The walk's length in feet, with difficult terrain counting double and greater difficult terrain triple.</summary>

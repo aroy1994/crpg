@@ -1730,8 +1730,36 @@ Spec section "P-1": fixes 1 (climb out of the mine), 2 (saving in the opening), 
 3. The fist: I read "works like a free-hand weapon" as "needs a hand not holding anything", so a sword-and-shield fighter can't punch. OK? (Default: as built.)
 4. A home-made cleric gets the Quick Start cleric's weapon even if their saint favors another. Should the kit follow the saint's favored weapon? (Default: as built.)
 
-## [ ] P-2 Playtest section B: combat
-Spec section "P-2": fixes 7, 8 (click twice to confirm a Stride), 10, 11, 12, 13 (player acts first in the first fight of a new game), 14, 15. **Result:**
+## [x] P-2 Playtest section B: combat
+Spec section "P-2": fixes 7, 8 (click twice to confirm a Stride), 10, 11, 12, 13 (player acts first in the first fight of a new game), 14, 15. **Result:** Section B is fixed. The playtest review isn't in the repo, so I worked from the spec's fix list. Fixes 8 and 13 are checked by a new built-player test with real clicks.
+
+- **Fix 7, seeing and crowding:**
+  - Party members and creatures hidden behind a prop or wall now show as a soft outline: gold for the party, red for enemies. It uses a new shader (`Crpg/Effects/BehindSilhouette`) that compares against the camera depth texture, so a figure's own arm doesn't tint it. The material is in the combat effects library. WallFader adds it once a second, so models swapped in later get it too.
+  - Tall walk-through pieces (the opening's timber frames, ladders) now fade like rocks and walls. The kit's "no collider" list had also skipped their fade; the scene builder now adds it. Scenes rebuilt.
+  - No creature ends a Stride inside another creature's space: the destination is pulled back along the last stretch to the first free spot. Player Core allows moving through an ally's space but not ending there.
+- **Fix 8 (owner choice 3):** a Stride takes two clicks. The first shows the path and says "Click again to move"; a second click near the same spot moves. Moves under 5 ft are ignored ("too short to move").
+- **Fix 10, spells:** one row per spell, with "×N" for copies (prepared twice, several slots). A spell with several action counts (heal) gets a small button for each. The list keeps its scroll position and steps aside while a spell is being aimed.
+- **Fix 11:** a new prepared caster's default preparation puts spells the combat code can cast first (an effect and a casting time: the same test the M4 status list uses). The creation Spells step says in one line what preparing means, for clerics too.
+- **Fix 12:** the weak adjustment never takes a creature below half its Hit Points or 4, whichever is higher. Halves round down, as PF2e does; a creature with under 4 HP keeps what it has. Tested at levels −1, 1 and 20.
+- **Fix 13 (owner choice 2):** the party acts first in a new game's first fight: a new story flag `flag.first-fight-done` is set when any fight ends. The log says so. Until then, a creature only starts a fight once it's on screen. A small light now sits by the first rat.
+- **Fix 14:**
+  - the hit is logged before what it causes (the bite, then the Rat Fever save);
+  - hero-point and Halfling Luck rerolls on attacks say "vs AC";
+  - no "Moving…" under the prompt;
+  - a numbered creature keeps its number with its name when the turn card shortens it ("Weak T. Rat 1").
+- **Fix 15:**
+  - no "Restart test" on the Victory box;
+  - the combat log closes after a fight (done in P-1);
+  - a turn-order tile's tooltip gives each condition's rules text, and each disease or poison's stage, next save and DC ("next Fortitude save in 3 rounds, DC 15").
+- Tests: EditMode 1494 passed, 0 failed (2 skipped fixture writers); PlayMode (editor) 114 passed, 0 failed, 50 skipped (screenshot tests and the real-click tests, which ran in the built player); built player 6/6 (PlaytestReproTests, including the new first-fight and two-click test, and HomeMadeJourneyTests). New EditMode tests cover the weak floor (levels −1, 1, 20), the tutorial turn order, the free-spot rule and short names. No ProjectSettings changes.
+- Screenshots: none yet for this task. I'll take combat shots (outline, spell list) with X-6's built-player run and list them there.
+- This commit also carries P-3 and P-4 work in progress (they share files with these fixes); their Results describe it.
+
+**Questions for the owner:**
+1. The tutorial initiative applies to the first fight of any new game, so the rat fight. A save from before any fight also gets it. OK? (Default: as built.)
+2. Two-click Stride is on for every Stride, mouse and keyboard alike. Should there be an option to turn it off for experienced players? (Default: no option yet.)
+3. The outline shows behind any prop for both sides, so it can reveal an enemy hiding behind a wall that the party hasn't seen. Hide enemy outlines unless the enemy has been seen? (Default: show them.)
+4. Fix 14's turn-card item: I read it as the shortened name losing the number, and kept the number with the creature word. If the playtester meant the card should show the full name, the card needs to be wider. Which was it?
 
 ## [ ] P-3 Playtest section C: character creation
 Spec section "P-3": fixes 16 to 20 (hide feats that don't work yet). **Result:**

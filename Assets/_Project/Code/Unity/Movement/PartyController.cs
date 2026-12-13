@@ -389,6 +389,18 @@ namespace Crpg.Unity.Movement
                 return;
             }
 
+            if (_boxSelecting && Mouse.current != null)
+            {
+                Interface.HudLayout.BeginGui();
+                GUI.Box(Interface.HudLayout.ToGui(ScreenRect(_dragStart, Mouse.current.position.ReadValue())), GUIContent.none);
+            }
+
+            // P-4 fix 21: the readout box and the system-font control line are developer tools.
+            if (!Session.DeveloperMode.IsOn)
+            {
+                return;
+            }
+
             _readoutStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 14, richText = true };
             Interface.HudLayout.BeginGui();
 
@@ -405,12 +417,6 @@ namespace Crpg.Unity.Movement
 
             GUI.Label(new Rect(10, Interface.HudLayout.Height - 26, 900, 22),
                 "Left-click: select / move · Shift: add · Drag: box select · 1-4: pick · Right-click: move · WASD, edges, middle-drag: pan · Wheel: zoom");
-
-            if (_boxSelecting && Mouse.current != null)
-            {
-                var rect = ScreenRect(_dragStart, Mouse.current.position.ReadValue());
-                GUI.Box(Interface.HudLayout.ToGui(rect), GUIContent.none);
-            }
         }
 
         private static Rect ScreenRect(Vector2 a, Vector2 b)

@@ -67,7 +67,8 @@ namespace Crpg.UI.Common
             var button = new Button(onClick);
             button.AddToClassList("option");
             button.EnableInClassList("option--selected", selected);
-            button.Add(Label(title, "option-title"));
+            // P-3 fix 16: a chosen card says so in words too, not only in colour.
+            button.Add(Label(selected ? "✓ " + title : title, "option-title"));
             if (!string.IsNullOrEmpty(facts))
             {
                 button.Add(Label(facts, "option-facts"));
@@ -171,11 +172,51 @@ namespace Crpg.UI.Common
             root.Add(_label);
         }
 
+        /// <summary>
+        /// P-3 fix 19: the tip sits beside the hovered card (right of it, or left when there's no room) and stays put,
+        /// instead of following the pointer. Off by default: other screens keep the pointer-following tip.
+        /// </summary>
+        public bool BesideElement { get; set; }
+
         public void Attach(VisualElement element, Func<string> text)
         {
-            element.RegisterCallback<PointerEnterEvent>(e => Show(text(), e.position));
-            element.RegisterCallback<PointerMoveEvent>(e => Move(e.position));
+            element.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                Show(text(), e.position);
+                if (BesideElement)
+                {
+                    PlaceBeside(element);
+                }
+            });
+            element.RegisterCallback<PointerMoveEvent>(e =>
+            {
+                if (!BesideElement)
+                {
+                    Move(e.position);
+                }
+            });
             element.RegisterCallback<PointerLeaveEvent>(_ => Hide());
+        }
+
+        private void PlaceBeside(VisualElement element)
+        {
+            var box = _root.WorldToLocal(element.worldBound);
+            var width = _root.layout.width;
+            var height = _root.layout.height;
+            var x = box.xMax + 10f;
+            if (!float.IsNaN(width) && x + 420f > width)
+            {
+                x = Mathf.Max(0f, box.xMin - 430f);
+            }
+
+            var y = box.yMin;
+            if (!float.IsNaN(height) && y + 220f > height)
+            {
+                y = Mathf.Max(0f, height - 230f);
+            }
+
+            _label.style.left = x;
+            _label.style.top = y;
         }
 
         public void Hide() => _label.style.display = DisplayStyle.None;

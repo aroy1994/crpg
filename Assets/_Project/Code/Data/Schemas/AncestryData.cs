@@ -39,6 +39,9 @@ namespace Crpg.Data
         /// <summary>Abilities every member of the ancestry has (e.g. a halfling's keen eyes), described in words.</summary>
         public List<AncestryFeatureData> Features { get; set; } = new List<AncestryFeatureData>();
 
+        /// <summary>P-3: names that fit the setting, for the creation screen's random-name button (optional).</summary>
+        public List<string> SampleNames { get; set; } = new List<string>();
+
         public const string FreeBoost = "free";
 
         /// <summary>

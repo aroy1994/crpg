@@ -128,6 +128,7 @@ namespace Crpg.UI.Party
             }
 
             Dialogue.Attach(_safe);
+            AddCompass();
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
@@ -356,6 +357,29 @@ namespace Crpg.UI.Party
         }
 
         private void OnStoryMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
+
+        /// <summary>
+        /// P-4 fix 22: a small compass. The camera never turns, so it's set once: north (+Z) drawn turned from screen-up by
+        /// the camera's fixed heading.
+        /// </summary>
+        private void AddCompass()
+        {
+            var rig = FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>();
+            if (rig == null)
+            {
+                return;
+            }
+
+            var compass = UiKit.Box("compass");
+            compass.pickingMode = PickingMode.Ignore;
+            var needle = UiKit.Box("compass-needle");
+            needle.pickingMode = PickingMode.Ignore;
+            needle.Add(UiKit.Label("N", "compass-north"));
+            needle.Add(UiKit.Label("▲", "compass-arrow"));
+            needle.style.rotate = new Rotate(new Angle(-rig.Yaw, AngleUnit.Degree));
+            compass.Add(needle);
+            _root.Add(compass);
+        }
 
         private void Update()
         {
