@@ -72,6 +72,8 @@ Namespaces follow folders: `Crpg.Rules`, `Crpg.Game`, `Crpg.Unity`, `Crpg.UI`.
 - Export FBX into `Assets/_Project/Art/Generated/<Category>/`. Keep the `.blend` source next to the script output in `Tools/Blender/Sources/` (Git LFS).
 - Good uses: props, Elder Age stonework, rubble, mine supports, kit variations, LODs, batch cleanup of AI-made or pack models. Not for faces, bodies or character animation.
 - Match the art direction: stylized, hand-painted look, moody lighting. Use our scale (1 Unity unit = 1 m in art, 5 ft in rules), keep triangle counts modest, unwrap UVs, and give each model a simple painted-style material or vertex-color gradient.
+- **Render and check every model (owner, 2026-12-12).** Don't model blind. For each new or changed model, the script also renders previews (Eevee or Workbench, 512–1024 px): a three-quarter view from the game camera's angle (about 50° down), a front view and a side view, with our scale reference (a 1.8 m figure block) beside it. Save them to `Tools/Blender/Previews/<model>.png`, look at them, and fix what's wrong (proportions, gaps, floating parts, flat or noisy shading, too many triangles), then render again. Do **two or three rounds** per model, or until it reads clearly at game distance. Then check it once in Unity from the game camera under the scene's lighting. Commit the final previews with the script.
+- Use the docs as references (`elder-age-look.md`, `heraldry-and-symbols.md`, the town descriptions) and list in the Result anything a reference picture from the owner would have improved.
 - Never edit third-party pack files; work on copies.
 
 ## Rules accuracy (fact-check every number)
