@@ -42,7 +42,7 @@ Levels: the party starts at 1, reaches 2 around the end of the Upper Workings, a
 - The first rest **after M4 begins**: **the first dream**, the Prisoner's first bargain.
 
 ### M5. The Deep Works (level 2)
-- Flooded galleries and the **Hollow Banner hideout**. Leader **Sergeant Mags Vettel** can be fought, bribed or talked into surrendering. Alive and in custody, she is a witness who strengthens the proof in M7. She kept Vane's letter though he wrote "burn this": "I keep what I'm told to burn."
+- Flooded galleries and the **Hollow Banner hideout**. Leader **Sergeant Mags Vettel** (once of Blackwood's Second Foot, turned off unpaid after the war) can be fought, bribed or talked into surrendering. Alive and in custody, she is a witness who strengthens the proof in M7. She kept Vane's letter though he wrote "burn this": "I keep what I'm told to burn."
 - **Evidence room:** Blackwood's orders, Blackwood silver, **a letter from Sir Garrick Vane**, and a paymaster's ledger (names Edwin Harrow, for C1).
 - **Tobs's secret comes out:** a captured Banner names him as one of the fuse crew (R10's "the halfling"). Choose: **forgive him**, **turn him in**, or **use him**, either as a **witness** (he testifies in M7; approval up if asked, down if forced) or as **leverage** (the player holds it over him; approval down; one C2 ending locked).
 
@@ -57,13 +57,13 @@ Levels: the party starts at 1, reaches 2 around the end of the Upper Workings, a
 - **The choice:** Lady Thorne (the Free Lords rally; war looms) · the Bishop (Church leverage; the Ashen Order grows) · the bankers (debts settled; Fennimore owns the vale's future) · **sell to Blackwood** (rich reward; Wren leaves or turns on the player; the Free Lords hate them).
 - **Wren on "sell to Blackwood":** she fights the player only if she is Uneasy or worse; otherwise she leaves, promising they'll meet again.
 - **Factor Lucan Teague** speaks for the bank (sent by Dame Constance Fennimore). **Baron Harwick** sends a rider and a letter when the Free Lords rally.
-- **Proof strength:** Vettel alive, Tobs testifying, Penn's ledger, Jem Tarrow's confession and a saved miner's testimony each strengthen the case. A strong case makes the chosen outcome land harder; a thin one lets Blackwood shrug it off.
+- **Proof strength:** Vettel alive, Tobs testifying, Penn's ledger, Jem Tarrow's confession, a saved miner's testimony and a recruited Bea Holloway (S4) each add a point (0–1 thin, 2–3 solid, 4–6 strong). A strong case makes the chosen outcome land harder; a thin one lets Blackwood shrug it off.
 - **Vane and Harrow:** Lady Thorne: Sergeant Ada Moss arrests them (or they flee if warned) · the Bishop: handed to a Church court · the bankers: quietly allowed to leave · Blackwood: they stay, smug. C1 changes how Harrow's part ends, not whether it happens.
 - **Rook's verdict** (never a trial, torture or pyre on screen): **Cleared** (he leaves, unconvinced) · **Watched** (he stays in the vale; flag for release 2) · **Denounced** (he names the player a witch; they stay free only under the protection of whoever got the proof).
 - **Epilogue dream, three versions:** broke the ward: he thanks the player; mended it: amused patience ("you closed a door I no longer need"); high Mark score: he speaks as to a partner. Always a promise to find them again, never a threat. Story flags record every choice for the next release.
 
 ## Companion quests
-- **C1 Wren, "The Burned Village"** (needs Loyal): the officer who ordered her village (Lowmere, 783) burned is **Edwin Harrow**, now captain of Sir Garrick Vane's guard, in Silverdell. Wren carries a charcoal rubbing of the Lowmere marker (R18). End: a duel, Lady Thorne's justice, or letting it go. Wren is about 40; Harrow about 55.
+- **C1 Wren, "The Burned Village"** (needs Loyal): the officer who ordered her village (Lowmere, 783) burned is **Edwin Harrow**, now captain of Sir Garrick Vane's guard, in Silverdell. Wren carries a charcoal rubbing of the Lowmere marker (R18). End: a duel, Lady Thorne's justice, or letting it go. If it starts after M7: Harrow in a cell → justice or letting go there; Harrow gone → "Another day" (flag for release 2). Wren is about 40; Harrow about 55.
 - **C2 Tobs, "What We Buried"** (after M5, if he stays): make amends with the dead miners' families (returning their Compact brass tags, door by door, starting with Hester and Pip Coombs) and find the Banner who lit the fuse knowing people were below. End: Tobs testifies, takes revenge, or runs.
 - **C3 Vance, "The Locked Margin"** (starts in the Breach): he wants to study an Elder text and the player's mark. Helping him unlocks a lasting arcane gift and pushes him further toward darkness. First release covers only the start.
 
