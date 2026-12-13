@@ -1,4 +1,4 @@
-# Audio needs (U-6)
+# Audio needs (U-6, checked in W-2)
 
 Every sound in the game is a data cue (`Assets/_Project/Data/Audio/audio.*.json`) with a list of clip paths. A cue with no clips is silent, never an error. To fill a gap, import a free pack and then do one of these:
 - list its clips in the cue's `clips`;
@@ -18,10 +18,12 @@ Then run **CRPG > Audio > Build Audio Library**. Volumes go through the mixer gr
 | `audio.music.combat-severe` | FREE Adventure: dramatic fight situation |
 | `audio.music.victory` | FREE Adventure: heroic build up |
 
+**W-2 check (2026-12-13):** all 10 tracks in the two packs were reviewed (the adventure pack has each one twice, as .ogg and .wav). Nothing else in them fits the Breach or the dreams. Both packs are warm tavern tunes or heroic adventure cues, and their only uneasy loop already plays in the mine. Reusing it for the Breach would lose the change of mood when the party goes deeper, so the Breach stays silent until a darker track arrives. `MusicSceneTests` (PlayMode) checks the music changes by place, time of day and fight, always through the mixer's Music group. It also checks that each Options slider moves only its own mixer volume.
+
 ## Still silent (needs a free pack)
 | Cue | What it should sound like |
 |---|---|
-| `audio.music.breach` | Slow, cold, wordless: low drones, distant bells. The Elder Age under the mine. |
+| `audio.music.breach` | Slow, cold, wordless: low drones, distant bells. The Elder Age under the mine. **Most needed:** the Breach, the first release's last place, is silent outside its fights. |
 | `audio.music.dream` | Soft and unsettling: music box or glass harmonica, reversed swells. |
 | `audio.ambience.town` | Market murmur, a smithy, carts and birds by day. |
 | `audio.ambience.tavern` | Crowd chatter, mugs, a fire. |

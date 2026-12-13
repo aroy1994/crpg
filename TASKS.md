@@ -1639,8 +1639,28 @@ Spec section "W-1": every kit from `Tools/Blender/Imported/<kit>/` re-run in Ble
 3. Should the bot rebuild the Elder vault door lighter, and the crown with fewer triangles? (Default: listed for the bot computer, not changed here.)
 4. Should LODs and colliders be added by our importer, or by the bot's scripts? (Default: by the bot's scripts, so the source stays in one place.)
 
-## [ ] W-2 Music
-Spec section "W-2": fill the `audio.*` music slots from the two imported music packs, through GameMixer; leave poor fits empty and list gaps in `docs/audio/needs.md`; `[!]` if the packs aren't imported. **Result:**
+## [x] W-2 Music
+Spec section "W-2": fill the `audio.*` music slots from the two imported music packs, through GameMixer; leave poor fits empty and list gaps in `docs/audio/needs.md`; `[!]` if the packs aren't imported. **Result:** Both packs are in Assets (git-ignored, not committed). U-6 had already wired every slot these packs fit well; W-2 reviewed all 10 tracks again, added a playback test and updated `docs/audio/needs.md`. No data changed.
+
+| Slot | Track |
+|---|---|
+| `audio.music.title` (menu, character creation) | Fantasy Tavern: Song of Heroes |
+| `audio.music.town-day` (Silverdell, Deepdelve road, the opening) | Fantasy Tavern: The Journey Home, then Traveler's Tale, in turn |
+| `audio.music.town-dusk` (Silverdell 18:00 to 06:00, the chapel) | Fantasy Tavern: Hymn of the Old War |
+| `audio.music.lucky-strike` | Fantasy Tavern: Reveler's Dance, then FREE Adventure: tavern loop |
+| `audio.music.mine` | FREE Adventure: dungeon forest unsettling loop |
+| `audio.music.combat` (below severe) | FREE Adventure: heroic fight theme |
+| `audio.music.combat-severe` (severe, extreme) | FREE Adventure: dramatic fight situation |
+| `audio.music.victory` | FREE Adventure: heroic build up |
+| `audio.music.breach` | **empty**: no dark enough track; reusing the mine loop would lose the change of mood |
+| `audio.music.dream` | **empty**: nothing quiet and unreal in either pack |
+
+- **Mixer:** every music source plays through GameMixer's Music group. The new `MusicSceneTests` (PlayMode, run in the editor window so the audio really plays) walks the opening, Silverdell at noon and at 19:00, inside the Lucky Strike, the Upper Workings, and a fight there. Each place plays its own track, as listed above. A second test turns each of the five Options sliders to zero in turn and checks that only its own mixer volume drops (to −80 dB).
+- **Gaps** (in `docs/audio/needs.md`): Breach and dream music; all six ambiences; every sound effect. The Breach matters most: the first release's last place is silent outside its fights.
+- Tests: EditMode 1475 passed, 0 failed; PlayMode 114 passed, 0 failed (44 editor-window tests skipped in batch mode; MusicSceneTests run and passed in the editor window).
+
+**Questions for the owner:**
+1. Silence in the Breach or the mine loop, quieter? (Default: silence until a darker track is imported.)
 
 ## [ ] W-3 The brood-mother
 Spec section "W-3": `creature.breach-brood-horror` shows as "the brood-mother", with renamed abilities (IDs unchanged); Teen check; not placed in any first-release encounter. **Result:**
