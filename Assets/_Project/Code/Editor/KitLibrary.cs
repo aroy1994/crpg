@@ -93,6 +93,14 @@ namespace Crpg.Editor
                     continue; // U-4: creature figures are put on combatants by the greybox builder, not placed as props
                 }
 
+                // X-4: the bot's kits keep their own baked materials and are placed from their models (BotKitImporter);
+                // kit prefabs with our paint material would look wrong. (A W-1 run made these by mistake, in
+                // Prefabs/Models; that folder is git-ignored and left on disk.)
+                if (path.Replace('\\', '/').Contains("/Generated/Bot/"))
+                {
+                    continue;
+                }
+
                 MakePrefab(path, category, name, byName);
                 count++;
             }

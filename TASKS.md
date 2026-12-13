@@ -1855,8 +1855,34 @@ Spec section "P-4": fixes 21 (the developer switch) to 29. **Result:** Section D
 3. Heal on Dace uses one of the cleric's heals before the first rest. Should it be free in this scene? (Default: it costs a casting, like any spell.)
 4. The compass is a small "N" dial at the top left. Would you rather have an objective marker? (Default: compass.)
 
-## [ ] X-4 Storage
-Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md`, lean-art `.gitignore` rules, and the laptop-only list. No history rewrite, nothing committed deleted, no backup script. **Result:**
+## [x] X-4 Storage
+Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md`, lean-art `.gitignore` rules, and the laptop-only list. No history rewrite, nothing committed deleted, no backup script. **Result:** Done. The W-1b rules were already in; this adds the report, the leftover rules and the laptop-only list. Nothing committed was deleted or rewritten.
+
+- **LFS report:** `docs/storage.md`. LFS holds **940 MB in 1,002 files, about 60 MB under the 1 GB quota**.
+  - The bot kits committed in W-1: 590 MB in `Tools/Blender/Imported`, and 183 MB in `Art/Generated/Bot`.
+  - Screenshots: 123 MB.
+  - By type: PNG 374 MB, FBX 306 MB, GLB 198 MB, BLEND 61 MB. The GLB and BLEND are the bot's working files from before the rules; they stay.
+- **New `.gitignore` rules:**
+  - `.glb`, `.blend`, `.blend1` and `renders/` in `Art/Generated/Bot/` too: bot drops that land straight in Assets.
+  - The stray `Art/Generated/Prefabs/Models/` folder (291 prefabs). A W-1 run of "Build Kit Prefabs" made it by picking up the bot kits and giving them our generic paint instead of their baked materials. The tool now skips bot kits, which are placed from their models as BotKitImporter does. The folder stays on disk; nothing uses it.
+  - The `.gitignore` comment no longer mentions a `Tools/Backup` that doesn't exist.
+- **Lean art from now on:**
+  - Previews, renders and **Batch 7 screenshots are JPG**, at most 1024 px for previews.
+  - Screenshot tests have a new `CaptureJpg` (quality 85, about a fifth of a PNG). The PNGs already committed stay.
+- **Laptop-only list** (in `docs/storage.md`, with sizes and what's unique), for a backup later:
+  - re-downloadable: the Asset Store art packs (255 MB) and music packs (259 MB);
+  - **unique:**
+    - the nine kits' `exports/` (1.15 GB);
+    - the matching FBX and PNG under `Art/Generated/Bot/` (about 600 MB);
+    - the bot's `.blend` sources in `Tools/Blender/Imported/`;
+    - the player data folder (saves, options, logs);
+  - rebuildable: `Builds/` (558 MB) and Unity's caches.
+  - No backup script was written or run, as the owner asked.
+- Tests: EditMode 1498 passed, 0 failed, 2 skipped. No game code changed, so PlayMode stands as in P-4. No ProjectSettings changes.
+
+**Questions for the owner:**
+1. LFS has about 60 MB left. Batch 7's re-rendered portraits, stall previews and JPG screenshots should fit, but the next bot kit won't. Buy a GitHub data pack ($5/month for 50 GB), or keep new kit FBX laptop-only like W-1b? (Default: laptop-only.)
+2. The stray `Prefabs/Models` folder is safe to delete by hand (3 MB). The overnight rules don't let me delete it. Delete it? (Default: leave it, ignored.)
 
 ## [ ] X-1 Title and release mode
 Spec section "X-1": Chronicles of Tellune, The Unwritten Door, on the menu, window, Credits, README and zip name; productName and company unchanged; release mode confirmed from P-4. **Result:**

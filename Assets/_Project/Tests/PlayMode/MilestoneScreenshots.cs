@@ -1070,6 +1070,27 @@ namespace Crpg.Tests.PlayMode
             Debug.Log($"Saved {name}.png (with UI)");
         }
 
+        /// <summary>
+        /// X-4: Batch 7 screenshots are JPG (LFS is nearly full): captured with the UI as a PNG, then re-encoded at
+        /// quality 85 and the PNG removed.
+        /// </summary>
+        private static IEnumerator CaptureJpg(string name)
+        {
+            yield return CaptureWithUi(name);
+            var png = Path.Combine(Folder, name + ".png");
+            if (!File.Exists(png))
+            {
+                yield break;
+            }
+
+            var texture = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            texture.LoadImage(File.ReadAllBytes(png));
+            File.WriteAllBytes(Path.Combine(Folder, name + ".jpg"), texture.EncodeToJPG(85));
+            File.Delete(png);
+            Object.Destroy(texture);
+            Debug.Log($"Saved {name}.jpg");
+        }
+
         private static IEnumerator Capture(string name)
         {
             yield return new WaitForEndOfFrame();

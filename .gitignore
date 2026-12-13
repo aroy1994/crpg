@@ -166,13 +166,21 @@ crashlytics-build.properties
 
 # --- Lean art storage (Batch 7 X-4, first applied in W-1b, 2026-12-13) ---
 # Bot kit drops in Tools/Blender/Imported/: commit the build scripts, NOTES/PROGRESS and the JSON reports.
-# Keep on disk only (back them up with Tools/Backup): .glb duplicates, the bot's .blend files, full-size renders,
-# and the bot's _old/ archives. Files committed before this rule (W-1) stay tracked.
+# Keep on disk only (laptop-only; there's no backup target yet, see docs/storage.md): .glb duplicates, the bot's
+# .blend files, full-size renders, and the bot's _old/ archives. Files committed before this rule (W-1) stay tracked.
 /Tools/Blender/Imported/**/*.glb
 /Tools/Blender/Imported/**/*.blend
 /Tools/Blender/Imported/**/*.blend1
 /Tools/Blender/Imported/*/renders/
 /Tools/Blender/Imported/*/_old/
+# X-4: the same for bot drops that land straight in Assets (Unity would also try to import a .blend there).
+/Assets/_Project/Art/Generated/Bot/**/*.glb
+/Assets/_Project/Art/Generated/Bot/**/*.glb.meta
+/Assets/_Project/Art/Generated/Bot/**/*.blend
+/Assets/_Project/Art/Generated/Bot/**/*.blend.meta
+/Assets/_Project/Art/Generated/Bot/**/*.blend1
+/Assets/_Project/Art/Generated/Bot/**/renders/
+/Assets/_Project/Art/Generated/Bot/**/renders.meta
 
 # W-1b Git LFS quota exception: LFS already holds about 926 MB of a 1 GB quota, and the FBX + textures of the nine
 # Batch 2 kits are about 660 MB, so they stay on this computer until the owner buys LFS space or chooses otherwise.
@@ -198,3 +206,8 @@ crashlytics-build.properties
 /Assets/_Project/Art/Generated/Bot/World/world-tavern-and-home-furniture/Textures/*.png
 /Assets/_Project/Art/Generated/Bot/World/world-town-tavern-craft/Models/*.fbx
 /Assets/_Project/Art/Generated/Bot/World/world-town-tavern-craft/Textures/*.png
+
+# X-4: kit prefabs a W-1 run of "Build Kit Prefabs" made from the bot kits by mistake (our paint, not their baked
+# materials). The tool skips bot kits now; the files stay on disk.
+/Assets/_Project/Art/Generated/Prefabs/Models/
+/Assets/_Project/Art/Generated/Prefabs/Models.meta
