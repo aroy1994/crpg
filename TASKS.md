@@ -1440,3 +1440,29 @@ Spec section "U-7": playthroughs, bug fixes, text checks, Windows build with -sm
 - **Questions for the owner:**
   1. Should the Mark-scene playthroughs also run as PlayMode scene tests (slower), or are the Yarn-level runs enough?
   2. The "before" fight shot is from the Breach halls (U-3), and the "after" is from the Deep Works. Fine?
+
+
+# Batch 6: finishing the first release (queued 2026-12-12)
+
+**Runs unattended like Batches 4–5.** Spec: `docs/systems/batch-6.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Push after every task, and put "Questions for the owner" in each Result. Nothing in V-1 to V-5 may depend on the packs the owner hasn't imported yet. Every Blender model is rendered and checked (CLAUDE.md, "Art tools"). Finish with `docs/batch-6-summary.md`, with the owner's to-do list at the top.
+
+## [ ] V-1 Life in Silverdell
+Spec section "V-1": routines as data (`routine.*`), 25–35 extras at midday, ambient barks by story flags, small life (smoke, signs, laundry, particles, lit windows). Screenshots: the market at midday, the Diggings at dusk, the town at night. **Result:**
+
+## [ ] V-2 Portraits
+Spec section "V-2": render the companions and 13 key NPCs from their in-game models via an editor menu item into `Art/Portraits/`. Use them in dialogue, the party bar, the sheet and the journal. Add player-appearance portraits. Contact sheet in `docs/screenshots/`. **Result:**
+
+## [ ] V-3 UI art pass
+Spec section "V-3": a painted skin made by script, free fonts (body text at least 16 px at 1080p, tested at 1280×720 and 2560×1440), icons made by script, all styling in USS. Before-and-after shots: combat HUD, dialogue, inventory, main menu. **Result:**
+
+## [ ] V-4 The first hour
+Spec section "V-4": tutorial hints at the right moments, a How to Play journal page, Story/Normal/Hard difficulty, loading-screen tips. A PlayMode test runs the opening to the chapel with every hint firing once. **Result:**
+
+## [ ] V-5 Speed and stability
+Spec section "V-5": 60 fps at 1080p (nothing under 30), a Quality setting, load tests at every quest stage plus the v1 fixture, atomic autosave, logs in `AppData/LocalLow/Roy Games/CRPG/Logs`. An fps table in the Result. **Result:**
+
+## [ ] V-6 Pack art
+Spec section "V-6": wire in any newly imported packs; otherwise `[!]` "waiting on the owner's downloads". **Result:**
+
+## [ ] V-7 A build to share
+Spec section "V-7": version 0.1.0, a Credits screen, `CRPG-0.1.0-win64.zip` with README.txt (not committed), `-smoketest` and a scripted playthrough on the build, `docs/batch-6-summary.md`. **Result:**
