@@ -13,6 +13,7 @@ using Crpg.Unity.Session;
 using Crpg.Unity.World;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 namespace Crpg.UI.Menu
 {
@@ -140,6 +141,18 @@ namespace Crpg.UI.Menu
 
             var build = MainMenuScreen.QuickStartBuildIds.Select(id => ContentSource.Registry.TryGet<BuildData>(id, out var b) ? b : null).First(b => b != null);
             Write($"Main menu up; Quick Start as {build.Name}");
+            // X-6: a release build shows no developer items (CLAUDE.md, the one developer switch).
+            var release = !Application.isEditor && !Debug.isDebugBuild;
+            if (release)
+            {
+                var menu = FindAnyObjectByType<MainMenuScreen>();
+                var buttons = menu != null ? menu.GetComponent<UIDocument>().rootVisualElement.Query<Button>().ToList().Select(b => b.text).ToList() : new System.Collections.Generic.List<string>();
+                if (Crpg.Unity.Session.DeveloperMode.IsOn || buttons.Any(t => t.Contains("Test")))
+                {
+                    yield return "a release build shows developer items on the main menu (" + string.Join(", ", buttons) + ")";
+                }
+            }
+
             // T-3: the smoke test skips the opening and brings the test companions, as new games did before the story.
             GameSession.NewGame(build.Clone(), withTestCompanions: true);
             GameSession.BeginNewGameSkippingOpening();
@@ -158,6 +171,17 @@ namespace Crpg.UI.Menu
             }
 
             Write($"Arrived in Silverdell at the road, party of {GameSession.Party.Members.Count}");
+            if (release)
+            {
+                var labels = FindObjectsByType<TextMesh>(FindObjectsSortMode.None).Where(t => t.GetComponent<MeshRenderer>() != null && t.GetComponent<MeshRenderer>().enabled && t.name != "Bark").Select(t => t.text).ToList();
+                if (labels.Count > 0)
+                {
+                    yield return "world labels show in a release build: " + string.Join(", ", labels.Take(5));
+                }
+
+                Write("Release build: developer switch off, no Test Fight, no world labels");
+            }
+
 
             // Nobody is there to answer a Reroll / Keep prompt.
             foreach (var member in GameSession.Party.Members)
@@ -212,8 +236,24 @@ namespace Crpg.UI.Menu
             var brain = new SimpleEnemyBrain();
             var started = Time.time;
             var steps = 0;
+            var nextStatus = Time.time + 20f;
+            var screens = FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
             while (combat.InCombat && Time.time - started < 180f)
             {
+                // X-5 holds the enemies' turns while a tutorial hint is up; close it as a player's next click would.
+                if (screens != null && screens.Hints != null && screens.Hints.Showing != null)
+                {
+                    Write($"  Hint closed: {screens.Hints.Showing.Name}");
+                    screens.Hints.Dismiss();
+                }
+
+                if (Time.time >= nextStatus)
+                {
+                    nextStatus = Time.time + 20f;
+                    var held = CombatController.HoldEnemyTurns != null && CombatController.HoldEnemyTurns();
+                    Write($"  Round {combat.Encounter?.Round}, {combat.Encounter?.Active?.Name}'s turn, player turn {combat.IsPlayerTurn}, busy {combat.IsBusy}, held {held}");
+                }
+
                 if (combat.IsPlayerTurn && !combat.IsBusy && Time.frameCount % 10 == 0)
                 {
                     var active = combat.Encounter.Active;

@@ -2065,5 +2065,27 @@ Spec section "X-5": the owner-approved defaults for V-1, V-3 (UI Toolkit explora
 1. Should the NavMesh agent warnings be fixed properly in a later batch, or left? (Default: leave them; they don't show to players.)
 2. The chapel storekeeper and Fennick the alchemist aren't in silverdell-life.md. Name them in the doc? (Default: an unnamed lay sister for the chapel; Fennick stays.)
 
-## [ ] X-6 Build 0.1.1
-Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed release zip, smoke test and a scripted playthrough on the unzipped build, the release build hides every developer item. **Result:**
+## [x] X-6 Build 0.1.1
+Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed release zip, smoke test and a scripted playthrough on the unzipped build, the release build hides every developer item. **Result:** Done.
+
+- **Version 0.1.1:** one ProjectSettings line (`bundleVersion: 0.1.0` → `0.1.1`). The menu, the logs, README.txt and the zip name pick it up. `ReleaseSceneTests` now expects 0.1.1. No other ProjectSettings changes.
+- **The zip:** `C:\Users\antho\CRPG\Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.1-win64.zip` (124 MB; 0.1.0 was 94 MB, the difference is Batch 7's art). It's git-ignored. The 0.1.0 zip is left beside it (nothing deleted).
+- **P-1's built-player test** (`HomeMadeJourneyTests`: a home-made character from the Deep Gallery to the chapel, saving, then loading) passes in a 0.1.1 player.
+- **Smoke test on a fresh unzip of the final zip:** SMOKE PASS (Quick Start, Silverdell, the mine gate, the Upper Workings, a fight won in round 2, quicksave, the menu, Continue).
+  - The smoke test now also checks release mode: the developer switch is off, there's no "Test" button on the menu and no world label shows in Silverdell.
+  - It first failed ("the fight didn't end"). X-5's hint hold was holding the enemies' turns behind the first-fight tutorial hint, which nobody was there to close. The smoke test now closes hints as a player's click would, and logs each one it closes.
+- **Scripted playthrough (`-perftest` tour, all seven story scenes at High, Medium and Low)** on the unzipped build: 0 errors logged, three runs.
+  - At 1920×1080 (two runs): every scene averages 170–248 fps, every 1% low is 64 or more and the worst single frame is 62 or more. That's within V-5's bar (60 fps, nothing under 30) and steadier than V-5's own run.
+  - The first run (a 1280×720 window) had one hitch in Silverdell on High and Low (a 9 fps frame). It didn't repeat in the two runs after, so it was a one-off.
+  - Silverdell on High draws more (about 575 draw calls, from 459) with X-3's dressing.
+- **Release mode on the build:** the window title becomes "Chronicles of Tellune: The Unwritten Door" about two seconds after start; before that, during Unity's start-up, it reads "CRPG". No developer items, as above. `ReleaseModeTests` (editor, switch off) passes too.
+- **Screenshots** (for P-2, P-3 and P-4, promised there):
+  - `docs/screenshots/X-6-1.jpg`: the combat spell list;
+  - `X-6-2.jpg`: the cleric's Class step, with the doctrine and saint sections, a chosen saint and "Choose a doctrine." holding Next;
+  - `X-6-3.jpg`: the merchant beside the inventory.
+- Tests: EditMode 1504 passed, 0 failed, 2 skipped. PlayMode: the full editor suite at X-5 (121 passed, 0 failed); since then `ReleaseSceneTests`, `ReleaseModeTests` and `BatchSevenAnswersSceneTests` (9 passed). Built player: `HomeMadeJourneyTests` 1/1.
+- Summary: `docs/batch-7-summary.md`.
+
+**Questions for the owner:**
+1. The window title reads "CRPG" for the first two seconds, until the game renames its window. Changing productName would fix it, but it would also move the saves folder (`LocalLow/Roy Games/CRPG`). Leave it? (Default: leave it.)
+2. Should the old `CRPG-0.1.0-win64.zip` in `Builds/` be deleted? (Default: keep it; delete by hand if you like.)

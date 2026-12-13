@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 // Screenshot captures drive the editor's Game view, so they exist only in the editor (not in a test player build).
 using System.Collections;
+using System.Linq;
 using Crpg.Unity.Session;
 using Crpg.Unity.Story;
 using NUnit.Framework;
@@ -84,6 +85,50 @@ namespace Crpg.Tests.PlayMode
                 Crpg.Unity.Settings.UiScaling.Apply(1f);
                 DeveloperMode.Override = null;
                 StoryDirector.BanterOn = true;
+            }
+        }
+
+        /// <summary>X-6: the playtest fixes in pictures: P-2 the spell list in combat, P-3 the cleric's Class step, P-4 item captions.</summary>
+        [UnityTest]
+        public IEnumerator X6_PlaytestFixes()
+        {
+            UseFixedGameViewSize(1920, 1080);
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
+            DeveloperMode.Override = false;
+            try
+            {
+                // P-2 (fix 10): one row per spell with "xN" for copies, in the painted combat HUD.
+                var combat = (Crpg.Unity.Combat.CombatController)null;
+                yield return VanceTurnNearEnemies(c => combat = c);
+                Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>().SpellListOpen = true;
+                yield return new WaitForSeconds(0.8f);
+                yield return CaptureJpg("X-6-1");
+
+                // P-3 (fix 17): the cleric's doctrine and saint as named sections, a saint chosen.
+                yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(CreationScenePath, new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+                yield return new WaitForSeconds(0.3f);
+                var screen = Object.FindAnyObjectByType<Crpg.UI.Creation.CharacterCreationScreen>();
+                var draft = screen.View.Draft;
+                draft.SetAncestry("ancestry.human");
+                draft.SetBackground("background.guard");
+                draft.SetClass("class.cleric");
+                draft.SaintId = "saint.aldric";
+                screen.View.Go(Crpg.Game.Characters.CreationStep.Class);
+                yield return new WaitForSeconds(1.2f);
+                yield return CaptureJpg("X-6-2");
+
+                // P-4 (fix 26): item captions break between words in the inventory beside a merchant.
+                yield return LoadPlaySceneWith("build.quickstart-fighter");
+                var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                var merchant = Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None).First(i => i.Kind == Crpg.Unity.World.InteractableKind.Merchant);
+                screens.Select(0);
+                screens.OpenMerchant(merchant.DisplayName, merchant.StockItemIds);
+                yield return new WaitForSeconds(0.8f);
+                yield return CaptureJpg("X-6-3");
+            }
+            finally
+            {
+                DeveloperMode.Override = null;
             }
         }
 
