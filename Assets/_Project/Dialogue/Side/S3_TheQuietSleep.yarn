@@ -63,7 +63,8 @@ Father Tobin: Old remedies. My grandmother would have known it. Let's try.
 You steep the root as the notes say. By evening the sleepers stir, then wake, and ask for water.
 Father Tobin: The Church doesn't teach this. Maybe it should.
 <<standing individual.father-tobin 5>>
-<<standing faction.hedge-mages 5>>
+<<meet faction.greenwardens>>
+<<standing faction.greenwardens 5>>
 <<standing standing.good-evil 5>>
 <<if flag("flag.s5-elsa-hidden")>>
     <<suspicion 5>>

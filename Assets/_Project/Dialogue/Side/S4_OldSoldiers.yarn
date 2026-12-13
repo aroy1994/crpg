@@ -9,7 +9,7 @@ Captain Hale: Work, if you want it. Somebody's robbing carts on the Ravensmoor r
 Captain Hale: They're not boys. They hold a road like soldiers. Because they were soldiers. Some of them mine.
 <<if in_party("companion.wren-ashby")>>
     Wren: Holloway. It's Bea Holloway's lot, isn't it?
-    Captain Hale: It is. Deserted after Ravensmoor. Took six with her.
+    Captain Hale: It is. Deserted after the Ravensmoor campaign. Took six with her.
 <<endif>>
 Captain Hale: Twenty crowns to clear the road. How is up to you. I'd rather not bury old friends.
 -> I'll clear the road. #line:s4_offer_yes

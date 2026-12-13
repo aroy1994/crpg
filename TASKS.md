@@ -1351,8 +1351,22 @@ Spec "4c-2" (fixes 11–13): main-path total of about 50–54 when always accept
   2. "Main-quest check" is any check option with a `line:m1_`–`line:m7_` line ID. Should S-quest checks count too?
   3. Constructs: AoN only says void harms "living creatures". The engine treats non-undead constructs as living for now (the release has none).
 
-## [ ] 4c-3 Lore and consistency
-Spec "4c-3" (fixes 14–24). **Result:**
+## [x] 4c-3 Lore and consistency
+Spec "4c-3" (fixes 14–24). **Result:** Done. `StoryFixes4c3Tests` (14 cases) pins each fix.
+- **14:** no firearms or cannon in anything the player reads. The test scans all Yarn and item descriptions; the Grievous rune's "Firearm" clause is gone. Vance's printing-press line stays.
+- **15:** "the Empire" in M4 (two lines). "A duke on the far side of the fells". M6's "every kingdom we know" stays.
+- **16:** Wren's "seventh year of the war" and "Near thirty years" (done in 4c-1).
+- **17, 18:** Rook's "I asked you twice, under this roof." Vane's "No court in the Empire will believe a word." The `m7-vane-left` description now says "for Ravensmoor".
+- **19:** Elsa moves `faction.greenwardens`, each time after a `<<meet>>` (S5 turn in and hide, S3 wakeroot).
+- **20:** no change (owner: the world docs will follow the built scenes).
+- **21:** Tobs went back for the tags before the second fall ("Then the roof came down on me, which I'd earned."). The third tag is MERRIWEATHER, for Hobb, Old Hamm's sister's boy. Updated Hamm's scene, the hint, the item, the quest objective and the flag description.
+- **22:** the chapel list notes Dace Hollin among the two beneath the hill (if left in M1), and Pell and Marrow in fresh paint (or all four miners if left). Gil adds "Eleven now. Brunna carved the names herself."
+- **23:** the Bishop, his clerk and Brother Osgood are in undyed white with the gold ray (text and model colors). Kell is "in the Ashen's red-bordered grey". Scenes rebuilt.
+- **24:** Thorne "sent the one person I trusted". Wren's council line branches on `flag.m2-wren-volunteered`. M2_LeadFound names only the leads found. Vettel is "late of His Grace of Ravensmoor's Second Foot, turned off unpaid after the war", and Thorne points it out once at the council (Vane shrugs it off). S4 says "the Ravensmoor campaign" once. Fletch "lit it from the gate end and ran out the front". The ending's lamps are "the lamps the town has lit for its dead".
+- Tests: EditMode 1343 passed, 1 skipped. PlayMode 103 passed.
+- **Questions for the owner:**
+  1. `feat.quick-draw` still lists the rules trait `trait.gunslinger` (it comes from the Remaster feat). Players see it only as a trait tag. Drop it?
+  2. Vettel's regiment: I gave the line to Thorne at the council, with a shrug from Vane. Fine, or should it come earlier (M5's report to Thorne)?
 
 ## [ ] 4c-4 Voice and text
 Spec "4c-4" (fixes 25–32). **Result:**

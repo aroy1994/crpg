@@ -27,7 +27,7 @@ title: Silverdell_Vance
 <<set_flag flag.m4-vance-met true>>
 Vance: Aurelian Vance, Magister of the Collegium. You'll be the one who came up out of the deep gallery.
 Vance: Don't look so wary. I've read every survey of these hills since the Elder Age. Your carvings aren't in any of them.
-Vance: That makes them the most interesting thing in the kingdom. And you're the only person who saw them open.
+Vance: That makes them the most interesting thing in the Empire. And you're the only person who saw them open.
 <<if mark_stage() >= 1>>
     Vance: And that on your hand. Yes, I can see it. I can see a great deal that Inquisitor Rook can't.
 <<else>>
@@ -137,14 +137,14 @@ Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and fo
     <<if in_party("companion.tobias-underhill")>>
         Tobs: Turned down Raven silver to his face. You're either brave or daft. I like it either way.
     <<endif>>
--> Why does a duke a hundred miles away care about Silverdell's mine? #check:diplomacy:17 #line:m4_vane_why
+-> Why does a duke on the far side of the fells care about Silverdell's mine? #check:diplomacy:17 #line:m4_vane_why
     <<if check_passed()>>
         <<set_flag flag.m4-vane-slipped true>>
         Sir Garrick: The Duke cares about all the valley's... future prospects. Its land. Its debts.
         He catches himself, and smiles a little too late.
         Sir Garrick: Its people, naturally. Good day.
     <<else>>
-        Sir Garrick: The Duke cares about every soul in the kingdom. It's his great burden. Good day.
+        Sir Garrick: The Duke cares about every soul in the Empire. It's his great burden. Good day.
     <<endif>>
     He takes the purse back with him.
 -> \[The Mark\] Let the hand tell you what he isn't saying. <<if not mark_forbidden()>> #line:m4_vane_mark

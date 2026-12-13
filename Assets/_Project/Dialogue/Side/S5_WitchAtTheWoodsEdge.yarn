@@ -86,7 +86,8 @@ She walks back with you, slowly. Rook meets you at the edge of Old Dell and take
 Inquisitor Rook: Thank you. You did as you were asked. I'll remember that, for good and ill.
 <<standing individual.matthias-rook 10>>
 <<standing faction.order-of-the-pyre 5>>
-<<standing faction.hedge-mages -10>>
+<<meet faction.greenwardens>>
+<<standing faction.greenwardens -10>>
 <<standing standing.good-evil -5>>
 <<standing standing.law-chaos 5>>
 <<suspicion -10>>
@@ -103,7 +104,8 @@ title: S5_Hide
 Elsa Reed: There's a charcoal-burner's hut three valleys over. He'll ask no questions. Take this, for your sleepers.
 <<give_item item.wakeroot>>
 Elsa Reed: Steeped, not boiled. Don't forget that.
-<<standing faction.hedge-mages 10>>
+<<meet faction.greenwardens>>
+<<standing faction.greenwardens 10>>
 <<standing standing.good-evil 5>>
 <<standing standing.law-chaos -5>>
 <<if in_party("companion.tobias-underhill")>>

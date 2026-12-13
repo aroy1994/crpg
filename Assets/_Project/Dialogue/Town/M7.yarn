@@ -25,10 +25,10 @@ Runner: They all want what you found. Every one of them.
 title: M7_Council
 ---
 <<camera_to council 1.1 0>>
-They're all here on the green before St. Wendel's. Lady Thorne, Sir Garrick Vane, a bishop in grey, a lean man in bank black.
+They're all here on the green before St. Wendel's. Lady Thorne, Sir Garrick Vane, a bishop in undyed white with the gold ray, a lean man in bank black.
 Townsfolk crowd the fence. Inquisitor Rook watches from the chapel steps, saying nothing.
 <<if flag("flag.kell-ashen")>>
-    Brother Kell stands a step behind him, in Ashen grey now, not quite meeting Father Tobin's eye.
+    Brother Kell stands a step behind him, in the Ashen's red-bordered grey now, not quite meeting Father Tobin's eye.
 <<endif>>
 Lady Thorne: You went down for answers. Whoever paid for that blast killed my miners. Give me the proof, and the Free Lords will answer for them.
 Bishop Anselm: Answer with what, my lady? Swords? The Church can bring a court. A court outlasts any war.
@@ -42,7 +42,13 @@ Sir Garrick: Or, and I say this as a friend, you could simply sell it. Blackwood
 <<if flag("flag.m4-vane-bribe-taken")>>
     Sir Garrick: You took my coin once and kept digging. I don't hold grudges. I do keep accounts.
 <<endif>>
-<<if in_party("companion.wren-ashby")>>
+<<if flag("flag.m5-vettel-met")>>
+    Lady Thorne: Your Banner sergeant, Vettel. Late of His Grace of Ravensmoor's Second Foot. Your Duke's own men, Sir Garrick.
+    Sir Garrick: Turned off unpaid after the war, I'm told. Half the vale's bandits were someone's men once.
+<<endif>>
+<<if in_party("companion.wren-ashby") and flag("flag.m2-wren-volunteered")>>
+    Wren: Nobody paid for my sword. I offered it. So hear me. Give it to the people who were blown up.
+<<elseif in_party("companion.wren-ashby")>>
     Wren: Thorne paid for my sword, but that's not why I'm saying it. Give it to the people who were blown up.
 <<endif>>
 // 4c-2: a Whispered Secret (+3, once). The Mark tells the player who is bluffing.
@@ -186,7 +192,7 @@ title: M7_GiveChurch
 ---
 <<set_flag flag.m7-proof-church true>>
 <<detour M7_Given>>
-Bishop Anselm takes the proof and hands it, without looking, to a clerk in grey.
+Bishop Anselm takes the proof and hands it, without looking, to a clerk in undyed white.
 Bishop Anselm: The Church thanks you. A court will sit. Justice is slow, but it's thorough.
 <<standing faction.church {$gain}>>
 <<standing individual.anselm {$gain}>>
@@ -300,7 +306,7 @@ title: M7_Given
 <<endif>>
 <<if $proof <= 1>>
     <<set_flag flag.m7-proof-thin true>>
-    Sir Garrick: Forgeries. Clever ones, I grant you. Nobody in Stonehaven will believe a word.
+    Sir Garrick: Forgeries. Clever ones, I grant you. No court in the Empire will believe a word.
 <<elseif $proof >= 4>>
     <<set_flag flag.m7-proof-strong true>>
 <<endif>>
@@ -547,7 +553,7 @@ Rook: By authority of the Ashen Order, I name this person touched by an unholy t
     Sir Garrick: His Grace's friends are not yours to take, Inquisitor. Do write to Stonehaven. I'm sure they'll be fascinated.
 <<endif>>
 Rook: A name can be sheltered. It cannot be unsaid.
-Rook: I asked you twice, in the spring and in the deep. You had two chances to be a frightened witness. Now you are a named one.
+Rook: I asked you twice, under this roof. You had two chances to be a frightened witness. Now you are a named one.
 Rook: Ash is honest. I can wait.
 He keeps a lock too. A small one. #mark
 <<standing individual.matthias-rook -10>>
@@ -615,7 +621,7 @@ title: M7_DreamReply
 <<else>>
     I will find you again. You need not look for me. #mark
 <<endif>>
-You wake to Corvin's Night lamps in every window of Silverdell, and the cold in your hand, quiet for now.
+You wake to lamps in every window of Silverdell, the lamps the town has lit for its dead, and the cold in your hand, quiet for now.
 <<jump M7_End>>
 ===
 

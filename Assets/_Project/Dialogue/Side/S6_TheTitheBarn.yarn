@@ -25,7 +25,7 @@ title: S6_Osgood
 <<if quest_state("quest.s6-tithe-barn") == "not_started">>
     <<quest_start quest.s6-tithe-barn>>
 <<endif>>
-A neat man in grey with a satchel of papers and a seal ring. He smiles as if it costs him.
+A neat man in undyed white, the gold ray on his breast, with a satchel of papers and a seal ring. He smiles as if it costs him.
 Brother Osgood: The barn and mill are Church land, granted in the year 604. His Excellency merely asks for what is his.
 <<if in_party("companion.tobias-underhill")>>
     Tobs: His. In a year when half of Old Dell is burying someone.

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Vane and Harrow left quietly",
-  "description": "M7: the bank let Vane and Harrow leave the vale quietly.",
+  "description": "M7: the bank let Vane (and Harrow, if C1 hadn't dealt with him) leave the vale quietly, for Ravensmoor.",
   "type": "bool",
   "default": false,
   "setBy": "M7_VaneHarrow."

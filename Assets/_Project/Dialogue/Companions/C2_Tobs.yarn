@@ -9,7 +9,7 @@ title: C2_Start
 <<quest_start quest.c2-what-we-buried>>
 Tobs is quiet a long time. Then he takes a little cloth bag from his pack and tips it into his palm.
 Brass tags, crossed picks under a mountain, each stamped with a name.
-Tobs: I took them. That night, after. Off the ones we could reach. I don't know why. Couldn't leave them in the dark.
+Tobs: I went back for them, in the hours after. Off the ones I could reach. Then the roof came down on me, which I'd earned.
 Tobs: Three families in town never got them back. I've been carrying them like stones.
 <<give_item item.compact-tags>>
 -> Then let's take them home. #line:c2_start_home
@@ -19,7 +19,7 @@ Tobs: Three families in town never got them back. I've been carrying them like s
     Tobs: No. But I'm sure I don't want to keep not facing them.
 -> You should have given those to Brunna. #line:c2_start_brunna
     Tobs: I know. I know. I'm giving them now. With you, if you'll come.
-<<hint "Return the brass tags: Hester and Pip Coombs in Old Dell, Gerta Stone, and Old Hamm on the chapel steps.">>
+<<hint "Return the brass tags: Hester and Pip Coombs in Old Dell, Gerta Stone, and Old Hamm (for Hobb Merriweather) on the chapel steps.">>
 ===
 
 title: C2_Hester
@@ -76,8 +76,8 @@ title: C2_Hamm
 <<endif>>
 <<set_flag flag.c2-hamm true>>
 <<inc_flag flag.c2-doors>>
-Old Hamm turns the tag marked HAMM over and over with his one good hand.
-Old Hamm: My nephew. Daft lad. I got him the job. Told him it was safe as houses.
+Old Hamm turns the tag marked MERRIWEATHER over and over with his one good hand.
+Old Hamm: Hobb. My sister's boy. Daft lad. I got him the job. Told him it was safe as houses.
 Old Hamm: Thank you for bringing him up. Even this much of him.
 <<jump C2_Door>>
 ===
@@ -90,6 +90,7 @@ title: C2_Door
     <<if in_party("companion.tobias-underhill")>>
         Tobs: That's the last of them. Bag's empty. Doesn't feel lighter.
         Tobs: There's one more thing. Nab Fletch lit the fuse. He knew they were down there. He laughed about it after.
+        Tobs: I laid it. He lit it from the gate end and ran out the front, while I was still in the gallery.
         Tobs: I heard he's drinking at the Lucky Strike under another name. I want to see him.
     <<endif>>
     <<hint "Nab Fletch, the Banner who lit the fuse, is drinking at the Lucky Strike.">>

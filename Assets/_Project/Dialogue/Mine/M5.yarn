@@ -8,7 +8,7 @@ title: M5_Vettel
 <<set_flag flag.m5-vettel-met true>>
 <<camera_to vettel 1.2 0>>
 Sergeant Vettel: That's far enough. Sit if you like. We've nothing to offer but water, and plenty of that.
-Sergeant Vettel: Mags Vettel. Late of the Duke's Second Foot, late of a lot of things. You'll be the one Thorne sent.
+Sergeant Vettel: Mags Vettel. Late of His Grace of Ravensmoor's Second Foot, turned off unpaid after the war. You'll be the one Thorne sent.
 <<if in_party("companion.tobias-underhill")>>
     She looks past you, at Tobs, for one long second. He looks at the floor.
 <<endif>>

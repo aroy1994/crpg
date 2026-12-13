@@ -499,8 +499,9 @@ namespace Crpg.Editor
             ["Captain Edwin Harrow"] = (Hex("151515"), Hex("8b1e1e"), Hex("c0c4c8")),
             ["Sergeant Bea Holloway"] = (Hex("4b4136"), Hex("7a2e26"), Hex("7a7a80")), // a Hollow Banner's faded coat
             ["Captain Hale"] = (Hex("5e6166"), Hex("3c3f44"), Hex("8a8c90")),          // the Grey Company
-            ["Bishop Anselm"] = (Hex("e0d8c4"), Hex("6e2430"), Hex("b8923a")),
-            ["Brother Osgood"] = (Hex("8a7f6c"), Hex("6e2430"), Hex("8a8a90")),       // the Bishop's steward: brown, the Bishop's wine trim
+            // 4c fix 23: the Church in undyed white with the gold ray.
+            ["Bishop Anselm"] = (Hex("e8e2d0"), Hex("b8923a"), Hex("b8923a")),
+            ["Brother Osgood"] = (Hex("e8e2d0"), Hex("b8923a"), Hex("8a8a90")),       // the Bishop's steward
         };
 
         private static void DressPerson(GameObject capsule, string name, Color color)
