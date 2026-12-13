@@ -61,6 +61,32 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>X-5: the exploration HUD in the painted skin, at 100% and at 130% UI scale.</summary>
+        [UnityTest]
+        public IEnumerator X5_ExplorationHudAndUiScale()
+        {
+            UseFixedGameViewSize(1920, 1080);
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
+            DeveloperMode.Override = false;
+            StoryDirector.BanterOn = false;
+            try
+            {
+                GameSession.Clear();
+                TownLifeSceneTests.TownAt(12);
+                yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
+                yield return Shot(new Vector3(-12f, 0f, 0f), new Vector3(-12f, 0f, -2f), 18f, "X-5-1");
+                Crpg.Unity.Settings.UiScaling.Apply(1.3f);
+                yield return new WaitForSeconds(0.5f);
+                yield return CaptureJpg("X-5-2");
+            }
+            finally
+            {
+                Crpg.Unity.Settings.UiScaling.Apply(1f);
+                DeveloperMode.Override = null;
+                StoryDirector.BanterOn = true;
+            }
+        }
+
         private static IEnumerator Shot(Vector3 party, Vector3 look, float distance, string name)
         {
             OpeningSceneTests.Warp(party);

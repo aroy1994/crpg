@@ -925,8 +925,20 @@ namespace Crpg.Unity.Combat
 
         // ---- Enemy turn ----
 
+        /// <summary>
+        /// X-5 (V-4): true while something the player should read holds the enemies' turns (a tutorial hint on screen).
+        /// The UI sets it; the turn picks up again a step's delay after it clears.
+        /// </summary>
+        public static System.Func<bool> HoldEnemyTurns { get; set; }
+
         private void RunEnemyStep(Combatant enemy)
         {
+            if (HoldEnemyTurns != null && HoldEnemyTurns())
+            {
+                _nextAiStep = Time.time + PacedStepDelay;
+                return;
+            }
+
             if (Time.time < _nextAiStep)
             {
                 return;

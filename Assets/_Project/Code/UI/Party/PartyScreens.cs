@@ -138,6 +138,8 @@ namespace Crpg.UI.Party
             }
 
             Hints = new Crpg.UI.Story.HintPanel(_safe);
+            // X-5 (V-4): a hint shown in combat holds the enemies until the player's next action closes it.
+            CombatController.HoldEnemyTurns = () => Hints != null && Hints.Showing != null;
             Reading = new Crpg.UI.Story.ReadablePanel(_safe);
             Ending = new Crpg.UI.Story.EndPanel(_safe);
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
@@ -211,6 +213,7 @@ namespace Crpg.UI.Party
         private void OnDisable()
         {
             Hints?.Detach();
+            CombatController.HoldEnemyTurns = null;
             Reading?.Detach();
             Ending?.Detach();
             UiPointer.Unregister(IsOverUi);

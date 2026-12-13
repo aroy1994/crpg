@@ -318,7 +318,7 @@ namespace Crpg.UI.Combat
 
         private static string TileTip(Combatant c)
         {
-            var lines = new List<string> { $"<b>{c.Name}</b>", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
+            var lines = new List<string> { $"<b>{Crpg.Game.Text.Sentences.Start(c.Name)}</b>", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
             var conditions = ConditionsText(c);
             if (conditions.Length > 0)
             {

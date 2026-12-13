@@ -187,13 +187,13 @@ namespace Crpg.Editor
 
             // B-7: an outfitter at the first stall sells clothes that hide the Mark and replacement picks (merchant data).
             var outfitter = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            TestMovementSceneBuilder.Place(outfitter, people, "Maren (outfitter)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
-            TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Maren's Outfitters", new string[0], merchantId: OutfitterId);
-            Label(outfitter, "Maren's Outfitters", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
-            DressPerson(outfitter, "Maren (outfitter)", new Color(0.5f, 0.35f, 0.45f));
+            TestMovementSceneBuilder.Place(outfitter, people, "Nell Hesketh (Hesketh's Wares)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
+            TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Hesketh's Wares", new string[0], merchantId: OutfitterId);
+            Label(outfitter, "Hesketh's Wares", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
+            DressPerson(outfitter, "Nell Hesketh (Hesketh's Wares)", new Color(0.32f, 0.3f, 0.3f));
 
             // T-9: three more shops for levels 1-3: a smith in the Diggings, the chapel's stores and an alchemist.
-            Shop(people, "Dunstan's Forge", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
+            Shop(people, "Ironvein Smithy", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
             Shop(people, "St. Wendel's Stores", new Vector3(-28f, 0f, 16.5f), "merchant.chapel-stores", new Color(0.4f, 0.4f, 0.42f));
             Shop(people, "Fennick's Alchemicals", new Vector3(12f, 0f, -7f), "merchant.diggings-alchemist", new Color(0.3f, 0.45f, 0.35f));
             // 4c fix 5: Goodwife Agna Pike, herbalist (Pike's Remedies): S3's last resort, wakeroot for sale.
@@ -500,9 +500,10 @@ namespace Crpg.Editor
         private static readonly Dictionary<string, (bool female, string[] parts, float scale)> NpcLooks = new Dictionary<string, (bool, string[], float)>
         {
             ["Lady Elinor Thorne"] = (true, WomanTravelling, 1f),
-            // X-3: the shopkeepers, no longer capsules. The smith is a dwarf (silverdell-life.md: Durgan Ironvein).
-            ["Maren (outfitter)"] = (true, WomanTravelling, 1f),
-            ["Dunstan's Forge"] = (false, PlainClothes, 0.78f),
+            // X-3 and X-5: the shopkeepers (silverdell-life.md): Nell Hesketh, a brisk widow in dark clothes, and the smith
+            // Durgan Ironvein, a dwarf. The chapel's storekeeper and Fennick the alchemist aren't in the doc (invented looks).
+            ["Nell Hesketh (Hesketh's Wares)"] = (true, WomanTravelling, 1f),
+            ["Ironvein Smithy"] = (false, PlainClothes, 0.78f),
             ["St. Wendel's Stores"] = (true, WomanTravelling, 1f),
             ["Fennick's Alchemicals"] = (false, CleanShaven, 1f),
             ["Brunna Ironvein"] = (true, WomanTravelling, 0.75f),
@@ -565,7 +566,7 @@ namespace Crpg.Editor
         };
 
         /// <summary>X-3: dwarves without a portrait (a portrait carries its own breadth).</summary>
-        private static readonly HashSet<string> ShortAndBroad = new HashSet<string> { "Dunstan's Forge" };
+        private static readonly HashSet<string> ShortAndBroad = new HashSet<string> { "Ironvein Smithy" };
 
         private static void DressPerson(GameObject capsule, string name, Color color)
         {

@@ -1,31 +1,35 @@
-using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Crpg.Game.Exploration;
+using Crpg.UI.Common;
+using Crpg.UI.Party;
 using Crpg.Unity.Exploration;
 using Crpg.Unity.Interface;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Crpg.UI.Exploration
 {
     /// <summary>
     /// Out-of-combat exploration HUD (M7): the area and light indicator with the Rest button, each member's exploration
     /// activity (click to change), the panel for a clicked lock, trap or secret door, and the latest exploration lines.
+    /// X-5 (V-3): UI Toolkit in the painted skin (it was IMGUI with the system font). Its panels live in the party
+    /// screens' root, so they scale with the UI Scale option and block clicks to the world like every other panel.
     /// </summary>
     public sealed class ExplorationHud : MonoBehaviour
     {
         [SerializeField]
         private ExplorationController controller;
 
-        private readonly List<Rect> _panels = new List<Rect>();
-        private GUIStyle _box;
-        private GUIStyle _label;
-        private GUIStyle _title;
-        private GUIStyle _name;
-        private GUIStyle _button;
+        private PartyScreens _screens;
+        private VisualElement _status;
+        private VisualElement _activities;
+        private VisualElement _selected;
+        private VisualElement _recent;
+        private string _shown;
 
-        private void OnEnable() => UiPointer.Register(IsOverPanel);
-
-        private void OnDisable() => UiPointer.Unregister(IsOverPanel);
+        /// <summary>The panels' root (tests look inside it).</summary>
+        public VisualElement Root { get; private set; }
 
         private void Awake()
         {
@@ -35,100 +39,149 @@ namespace Crpg.UI.Exploration
             }
         }
 
-        private bool IsOverPanel(Vector2 screen)
+        private void OnDisable()
         {
-            var gui = HudLayout.ToGui(screen);
-            return _panels.Any(r => r.Contains(gui));
+            Root?.RemoveFromHierarchy();
+            Root = null;
+            _shown = null;
         }
 
-        private Crpg.UI.Party.PartyScreens _screens;
-
-        private void OnGUI()
+        private void Update()
         {
-            if (UiPointer.IsMenuOpen() || HudLayout.HudHidden || controller == null || controller.Combat == null || controller.Combat.InCombat)
+            if (!Attach())
             {
-                _panels.Clear();
                 return;
             }
 
-            HudLayout.BeginGui();
-            if (Event.current.type == EventType.Layout)
+            var hidden = UiPointer.IsMenuOpen() || HudLayout.HudHidden || controller == null || controller.Combat == null || controller.Combat.InCombat;
+            Root.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
+            if (controller == null)
             {
-                _panels.Clear();
+                return;
             }
 
-            MakeStyles();
-            if (_screens == null)
+            // Rebuilt only when something it shows has changed (kept up to date while hidden, so it's right on showing).
+            var now = Signature();
+            if (now == _shown)
             {
-                _screens = FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                return;
             }
 
-            // V-3: the area panel sits where the inventory's header is; hide it while the inventory is open.
-            if (_screens == null || !_screens.InventoryOpen)
-            {
-                DrawStatus();
-            }
-
-            if (_screens == null || !_screens.LeftWindowOpen)
-            {
-                DrawActivities();
-            }
-
-            DrawSelected();
-            DrawRecent();
+            _shown = now;
+            BuildStatus();
+            BuildActivities();
+            BuildSelected();
+            BuildRecent();
         }
 
-        private void DrawStatus()
+        private bool Attach()
         {
-            // U-1: the rest note goes under the button at full width, and the panel grows to fit it (it used to sit
-            // beside the button and spill out of the panel when it ran to three lines).
+            if (Root != null)
+            {
+                return true;
+            }
+
+            _screens = _screens != null ? _screens : FindAnyObjectByType<PartyScreens>();
+            var host = _screens != null && _screens.Toolbar != null ? _screens.Toolbar.parent : null;
+            if (host == null)
+            {
+                return false;
+            }
+
+            Root = UiKit.Box("explore-hud");
+            Root.pickingMode = PickingMode.Ignore;
+            _status = Panel("explore-status");
+            _activities = Panel("explore-activities");
+            _selected = Panel("explore-selected");
+            _recent = Panel("explore-recent");
+            _recent.pickingMode = PickingMode.Ignore;
+            host.Add(Root);
+            return true;
+        }
+
+        private VisualElement Panel(string className)
+        {
+            var panel = UiKit.Box("explore-panel");
+            panel.AddToClassList(className);
+            Root.Add(panel);
+            return panel;
+        }
+
+        private string Signature()
+        {
+            var text = new StringBuilder();
+            var area = controller.CurrentArea;
+            text.Append(area?.Name).Append('|').Append(controller.LightReadout).Append('|').Append(controller.WhyCantRest).Append('|');
+            text.Append(_screens.InventoryOpen).Append(_screens.LeftWindowOpen).Append('|');
+            if (controller.Party != null)
+            {
+                foreach (var member in controller.Party.Members)
+                {
+                    text.Append(member.Name).Append(member.Activity).Append(',');
+                }
+            }
+
+            var target = controller.Selected;
+            if (target != null)
+            {
+                text.Append('|').Append(target.DisplayName).Append(controller.Status(target));
+                foreach (var (label, act) in controller.Options(target))
+                {
+                    text.Append(label).Append(act != null);
+                }
+            }
+
+            text.Append('|').Append(string.Join("/", controller.Recent));
+            return text.ToString();
+        }
+
+        private void BuildStatus()
+        {
+            _status.Clear();
+            // V-3: the area panel sits where the inventory's header is; hide it while the inventory is open.
+            _status.style.display = _screens.InventoryOpen ? DisplayStyle.None : DisplayStyle.Flex;
             var area = controller.CurrentArea;
             var why = controller.WhyCantRest;
-            var restNote = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
-            var noteHeight = _label.CalcHeight(new GUIContent(restNote), 270f);
-            var rect = Panel(new Rect(HudLayout.Width - 300f, 56f, 290f, 92f + noteHeight));
-            GUI.Box(rect, GUIContent.none, _box);
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 270f, 22f), area != null ? area.Name : "Unknown place", _title);
+            _status.Add(UiKit.Label(area != null ? area.Name : "Unknown place", "explore-title"));
             var light = controller.PlaceLight;
             var color = light == LightLevel.Bright ? "#ffe9a8" : light == LightLevel.Dim ? "#b9a77a" : "#7f8aa6";
             var readout = controller.LightReadout;
             var cut = readout.IndexOf(" · ", System.StringComparison.Ordinal);
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 30f, 270f, 22f), $"<color={color}>● {readout.Substring(0, cut)}</color>{readout.Substring(cut)}", _label);
-
-            GUI.enabled = why == null;
-            if (GUI.Button(new Rect(rect.x + 10f, rect.y + 56f, 120f, 28f), "Rest 8 hours", _button))
-            {
-                controller.Rest();
-            }
-
-            GUI.enabled = true;
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 88f, 270f, noteHeight), restNote, _label);
+            var lightLine = cut >= 0 ? $"<color={color}>● {readout.Substring(0, cut)}</color>{readout.Substring(cut)}" : readout;
+            var lightLabel = UiKit.Label(lightLine, "explore-text");
+            lightLabel.enableRichText = true;
+            _status.Add(lightLabel);
+            var rest = UiKit.Button("Rest 8 hours", () => controller.Rest(), "explore-button");
+            rest.SetEnabled(why == null);
+            _status.Add(rest);
+            var note = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
+            _status.Add(UiKit.Label(note, "explore-text"));
         }
 
-        private void DrawActivities()
+        private void BuildActivities()
         {
+            _activities.Clear();
             var party = controller.Party;
+            _activities.style.display = party == null || _screens.LeftWindowOpen ? DisplayStyle.None : DisplayStyle.Flex;
             if (party == null)
             {
                 return;
             }
 
-            var rect = Panel(new Rect(10f, 84f, 300f, 34f + (party.Members.Count * 26f)));
-            GUI.Box(rect, GUIContent.none, _box);
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 4f, 240f, 22f), "Exploration (click to change)", _title);
-            var y = rect.y + 28f;
+            _activities.Add(UiKit.Label("Exploration (click to change)", "explore-title"));
             foreach (var member in party.Members)
             {
-                // U-1: one line per member (a long name used to wrap onto the next row): the short name, clipped.
-                GUI.Label(new Rect(rect.x + 10f, y, 126f, 24f), new GUIContent(ShortName(member), member.Name), _name);
-                if (GUI.Button(new Rect(rect.x + 140f, y, 150f, 22f), ExplorationActivities.Name(member.Activity), _button))
+                var who = UiKit.Label(ShortName(member), "explore-name");
+                who.tooltip = member.Name;
+                var button = UiKit.Button(ExplorationActivities.Name(member.Activity), () =>
                 {
                     var choices = ExplorationActivities.Available(member).ToList();
                     var next = (choices.IndexOf(member.Activity) + 1) % choices.Count;
                     member.Activity = choices[next];
-                }
-
-                y += 26f;
+                }, "explore-button", "explore-activity");
+                var row = UiKit.Row(who, button);
+                row.AddToClassList("explore-row");
+                _activities.Add(row);
             }
         }
 
@@ -138,87 +191,48 @@ namespace Crpg.UI.Exploration
             return space > 0 ? member.Name.Substring(0, space) : member.Name;
         }
 
-        private void DrawSelected()
+        private void BuildSelected()
         {
+            _selected.Clear();
             var target = controller.Selected;
+            _selected.style.display = target == null ? DisplayStyle.None : DisplayStyle.Flex;
             if (target == null)
             {
                 return;
             }
 
-            var options = controller.Options(target);
+            var close = UiKit.Button("×", () => controller.ClearSelection(), "explore-button", "explore-close");
+            var title = UiKit.Label(target.DisplayName, "explore-title");
+            title.style.flexGrow = 1;
+            var head = UiKit.Row(title, close);
+            head.AddToClassList("explore-row");
+            _selected.Add(head);
             var status = controller.Status(target);
-            var height = 40f + (options.Count * 30f) + (string.IsNullOrEmpty(status) ? 0f : 22f);
-            var rect = Panel(new Rect((HudLayout.Width - 380f) / 2f, HudLayout.Height - height - 150f, 380f, height));
-            GUI.Box(rect, GUIContent.none, _box);
-            GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 300f, 22f), target.DisplayName, _title);
-            if (GUI.Button(new Rect(rect.xMax - 30f, rect.y + 6f, 22f, 22f), "×", _button))
-            {
-                controller.ClearSelection();
-                return;
-            }
-
-            var y = rect.y + 32f;
             if (!string.IsNullOrEmpty(status))
             {
-                GUI.Label(new Rect(rect.x + 10f, y, 360f, 22f), status, _label);
-                y += 22f;
+                _selected.Add(UiKit.Label(status, "explore-text"));
             }
 
-            foreach (var (label, act) in options)
+            foreach (var (label, act) in controller.Options(target))
             {
-                GUI.enabled = act != null;
-                if (GUI.Button(new Rect(rect.x + 10f, y, 360f, 26f), label, _button))
-                {
-                    act();
-                }
-
-                GUI.enabled = true;
-                y += 30f;
+                var option = UiKit.Button(label, () => act?.Invoke(), "explore-button", "explore-option");
+                option.SetEnabled(act != null);
+                _selected.Add(option);
             }
         }
 
-        private void DrawRecent()
+        private void BuildRecent()
         {
+            _recent.Clear();
             var lines = controller.Recent;
-            if (lines.Count == 0)
+            _recent.style.display = lines.Count == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            foreach (var line in lines)
             {
-                return;
+                var label = UiKit.Label(line, "explore-text");
+                label.enableRichText = true;
+                label.pickingMode = PickingMode.Ignore;
+                _recent.Add(label);
             }
-
-            var rect = new Rect(HudLayout.Width - 470f, HudLayout.Height - 30f - (lines.Count * 20f), 460f, 20f + (lines.Count * 20f));
-            GUI.Box(rect, GUIContent.none, _box);
-            for (var i = 0; i < lines.Count; i++)
-            {
-                GUI.Label(new Rect(rect.x + 8f, rect.y + 6f + (i * 20f), 450f, 20f), lines[i], _label);
-            }
-        }
-
-        private Rect Panel(Rect rect)
-        {
-            if (Event.current.type == EventType.Repaint || Event.current.type == EventType.Layout)
-            {
-                _panels.Add(rect);
-            }
-
-            return rect;
-        }
-
-        private void MakeStyles()
-        {
-            if (_box != null)
-            {
-                return;
-            }
-
-            var background = new Texture2D(1, 1);
-            background.SetPixel(0, 0, new Color(0.08f, 0.07f, 0.06f, 0.82f));
-            background.Apply();
-            _box = new GUIStyle(GUI.skin.box) { normal = { background = background } };
-            _label = new GUIStyle(GUI.skin.label) { fontSize = 13, richText = true, wordWrap = true, normal = { textColor = new Color(0.9f, 0.87f, 0.8f) } };
-            _title = new GUIStyle(_label) { fontSize = 15, fontStyle = FontStyle.Bold, wordWrap = false };
-            _name = new GUIStyle(_label) { wordWrap = false, clipping = TextClipping.Clip };
-            _button = new GUIStyle(GUI.skin.button) { fontSize = 13 };
         }
     }
 }

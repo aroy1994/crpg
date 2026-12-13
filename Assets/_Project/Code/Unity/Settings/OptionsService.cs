@@ -83,6 +83,11 @@ namespace Crpg.Unity.Settings
             GraphicsQuality.Apply(g.QualityLevel);
 
             QualitySettings.vSyncCount = g.VSync ? 1 : 0;
+            if (Application.isPlaying)
+            {
+                UiScaling.Apply(g.UiScale);
+            }
+
             Application.targetFrameRate = g.VSync || g.FrameCap <= 0 ? -1 : g.FrameCap;
             ApplyBrightness();
             if (Application.isEditor || Application.isBatchMode)

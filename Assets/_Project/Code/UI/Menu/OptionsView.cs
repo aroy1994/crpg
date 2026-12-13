@@ -139,6 +139,26 @@ namespace Crpg.UI.Menu
             brightness.RegisterCallback<PointerCaptureOutEvent>(_ => OptionsService.Save());
             brightness.RegisterCallback<FocusOutEvent>(_ => OptionsService.Save());
             body.Add(UiKit.Row(brightness, shown));
+
+            // X-5 (V-3): the size of the interface. It changes when the slider is let go (not while it moves, or the
+            // slider would slide away under the pointer).
+            var uiScale = new Slider("UI scale", GraphicsOptionsData.MinUiScale, GraphicsOptionsData.MaxUiScale) { value = g.UiScale };
+            uiScale.AddToClassList("options-slider");
+            var scaleShown = UiKit.Label(Mathf.RoundToInt(g.UiScale * 100f) + "%", "options-value");
+            uiScale.RegisterValueChangedCallback(e =>
+            {
+                g.UiScale = Mathf.Round(e.newValue * 20f) / 20f;
+                scaleShown.text = Mathf.RoundToInt(g.UiScale * 100f) + "%";
+            });
+            void CommitScale()
+            {
+                OptionsService.Save();
+                Crpg.Unity.Settings.UiScaling.Apply(g.UiScale);
+            }
+
+            uiScale.RegisterCallback<PointerCaptureOutEvent>(_ => CommitScale());
+            uiScale.RegisterCallback<FocusOutEvent>(_ => CommitScale());
+            body.Add(UiKit.Row(uiScale, scaleShown));
             if (Application.isEditor)
             {
                 body.Add(UiKit.Label("In the editor, resolution and display mode take effect in a built game.", "muted"));

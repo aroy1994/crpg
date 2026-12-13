@@ -759,7 +759,7 @@ namespace Crpg.Unity.Exploration
                 return;
             }
 
-            _recent.Add(line);
+            _recent.Add(Crpg.Game.Text.Sentences.Start(line));
             if (_recent.Count > RecentLines)
             {
                 _recent.RemoveAt(0);

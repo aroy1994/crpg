@@ -68,7 +68,8 @@ namespace Crpg.Game.Combat
 
         public void Add(string summary, params string[] details)
         {
-            var entry = new CombatLogEntry(summary, details);
+            // X-5 (W-3): a line that starts with a name like "the brood-mother" starts with a capital.
+            var entry = new CombatLogEntry(Crpg.Game.Text.Sentences.Start(summary), details?.Select(Crpg.Game.Text.Sentences.Start).ToArray() ?? details);
             _entries.Add(entry);
             Added?.Invoke(entry);
         }

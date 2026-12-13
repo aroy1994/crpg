@@ -46,7 +46,8 @@ namespace Crpg.Game.Combat
         /// <summary>A-2: the turn-order tile's name ("Cutthroat 2"); null means the tile shows <see cref="Name"/>.</summary>
         public string ShortName { get; set; }
 
-        public string TileName => ShortName ?? Name;
+        /// <summary>X-5 (W-3): "Brood-mother", not "the brood-mother": a tile's name stands alone, so it starts with a capital.</summary>
+        public string TileName => Crpg.Game.Text.Sentences.Label(ShortName ?? Name);
 
         public Creature Creature { get; }
 

@@ -110,8 +110,15 @@ namespace Crpg.Game.Settings
         public const float MinBrightness = -1f;
         public const float MaxBrightness = 1.5f;
 
+        /// <summary>X-5 (V-3): the size of the interface: 1 is 100%, from 80% to 150%.</summary>
+        public float UiScale { get; set; } = 1f;
+
+        public const float MinUiScale = 0.8f;
+        public const float MaxUiScale = 1.5f;
+
         public void Clamp()
         {
+            UiScale = float.IsNaN(UiScale) || UiScale <= 0f ? 1f : System.Math.Max(MinUiScale, System.Math.Min(MaxUiScale, UiScale));
             Brightness = System.Math.Max(MinBrightness, System.Math.Min(MaxBrightness, float.IsNaN(Brightness) ? 0f : Brightness));
             if (QualityLevel != "low" && QualityLevel != "medium" && QualityLevel != "high")
             {

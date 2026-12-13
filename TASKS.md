@@ -2014,8 +2014,56 @@ Spec section "X-3": Blender market stalls, no capsules, broken-up ground, the bo
 1. Old Dell's cobbles cover only its stretch of the main street and the chapel forecourt. Should the Diggings stay mud? (Default: yes, the docs call it raw and new.)
 2. Should the market keep four stalls in one row, or become two facing rows with a lane? (Default: one row; the row reads as one long awning from some angles.)
 
-## [ ] X-5 Answers to Batch 6's questions
-Spec section "X-5": the owner-approved defaults for V-1, V-3 (UI Toolkit exploration panels, UI Scale), V-4, V-5, V-7, Batch 5 looks, W-1, W-2 and W-3. **Result:**
+## [x] X-5 Answers to Batch 6's questions
+Spec section "X-5": the owner-approved defaults for V-1, V-3 (UI Toolkit exploration panels, UI Scale), V-4, V-5, V-7, Batch 5 looks, W-1, W-2 and W-3. **Result:** Done (one item listed rather than fixed, as the spec allows).
+
+- **V-1:** the clock already runs at 6 game minutes per real minute (`ClockMinutesPerRealMinute`). No change. Night doesn't change Stealth or darkvision yet.
+- **V-3:**
+  - The exploration HUD is rebuilt in UI Toolkit with the painted skin. It was IMGUI with the system font. It covers:
+    - the area, light and Rest panel;
+    - the party's exploration activities;
+    - the clicked lock, trap or door panel;
+    - the latest exploration lines.
+  - It uses dark-wood panels with brass-edged buttons and the game's fonts, in the same places as before.
+  - It lives in the party screens' panel, so it blocks clicks to the world like every other window, and it scales with the UI.
+  - IMGUI is left only in `Stage`'s full-screen fade and flash and in the box-select rectangle. Neither has text, so the developer readout (behind the switch) is the only other IMGUI.
+  - **UI Scale** option in Options > Graphics, 80–150% in 5% steps. It applies when the slider is let go, is saved in the options file (old files get 100%), and survives scene changes.
+    - It works by drawing the panels from a smaller or larger reference size.
+    - The panel settings asset is put back when the game stops, so the editor's copy isn't changed.
+- **V-4:**
+  - Nothing the game shows names Pathfinder (searched data, dialogue, UI and code strings).
+  - A tutorial hint on screen in combat now **holds the enemies' turns**. The hint still closes itself on the player's next action (P-1 fix 3), and the enemies go on a step later.
+  - There are still no painted loading pictures.
+- **V-5:**
+  - **4096 shadow atlas on High:** done. `Assets/Settings/PC_RPAsset.asset` sets additional-light shadows to 4096. This is the pipeline asset, not ProjectSettings. Medium and Low still cap it at 1024 and 512.
+  - **NavMesh build warnings, listed rather than fixed:**
+    - The built player logs "Failed to create agent because there is no valid NavMesh" about 60 times on scene loads.
+    - Cause: agents switch on before the scene's NavMeshSurface adds its data, which happens only in the player.
+    - Effect: harmless. The agents are placed (warped) once the data is in.
+    - A clean fix means starting every agent switched off and switching them on after the surface. That touches the party, NPCs, enemies and walkers, so it's more than an hour with real risk.
+- **V-7:** "Test Fight" is hidden (done in P-4 and X-1).
+- **Batch 5 looks:**
+  - Teague, Nab Fletch and Dace were done in X-2: Teague older and grey-bearded in dark purple; Nab Fletch and Dace as men; Dace young.
+  - Shopkeepers per silverdell-life.md:
+    - the market outfitter is now **Hesketh's Wares** (Nell Hesketh, a brisk widow in dark clothes; was Maren's Outfitters);
+    - the smith is now **Ironvein Smithy** (Durgan Ironvein, Brunna's cousin, a dwarf; was Dunstan's Forge);
+    - **Invented where the doc is silent:** the chapel's stores and Fennick's Alchemicals keep their names. The chapel storekeeper is a woman in plain clothes, and Fennick (who already had a U-1 backstory) is clean-shaven.
+  - The merchant IDs are unchanged.
+- **W-1:** the bot kit pieces already use the Baked materials (BotKitImporter). Checked; no change.
+- **W-2:** the Breach music has no clips, so it stays silent. Checked; no change.
+- **W-3:**
+  - Turn-order tiles show "Brood-mother" (a leading "the" dropped, capitalized).
+  - Every combat log line and detail, every exploration line and the enemy hover card's title start with a capital. A new `Crpg.Game.Text.Sentences` skips leading rich-text tags.
+- Tests:
+  - New EditMode `BatchSevenAnswersTests` (4) and PlayMode `BatchSevenAnswersSceneTests` (3): HUD in UI Toolkit, UI scale and restore, hint holds turns.
+  - EditMode: 1504 passed, 0 failed, 2 skipped.
+  - PlayMode: 121 passed, 0 failed, 53 skipped. The HUD test first failed only in the full run, because an earlier test left a conversation open and the HUD skipped building while hidden. It now keeps its contents up to date while hidden.
+  - No ProjectSettings changes.
+- Screenshots: `docs/screenshots/X-5-1.jpg` (the new HUD in Old Dell at 100%) and `X-5-2.jpg` (the same at 130%).
+
+**Questions for the owner:**
+1. Should the NavMesh agent warnings be fixed properly in a later batch, or left? (Default: leave them; they don't show to players.)
+2. The chapel storekeeper and Fennick the alchemist aren't in silverdell-life.md. Name them in the doc? (Default: an unnamed lay sister for the chapel; Fennick stays.)
 
 ## [ ] X-6 Build 0.1.1
 Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed release zip, smoke test and a scripted playthrough on the unzipped build, the release build hides every developer item. **Result:**

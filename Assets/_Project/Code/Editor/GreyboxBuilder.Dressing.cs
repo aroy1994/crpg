@@ -324,7 +324,7 @@ namespace Crpg.Editor
             Bot(env, Craft, "wooden-wheelbarrow", new Vector3(13.8f, 0f, -11f), 120f, 1f, true);
             Bot(dressing, Village, "wooden-cartwheel", new Vector3(11.4f, 0f, -14.6f), 70f);
 
-            // The Diggings: the smith's forge and anvil behind Dunstan, barrels, a hand cart, planks for the shacks.
+            // The Diggings: the smith's forge and anvil behind Durgan Ironvein, barrels, a hand cart, planks for the shacks.
             Bot(env, Craft, "stone-forge-hearth", new Vector3(39.5f, 0f, -6.6f), 180f, 1f, true);
             Bot(env, Craft, "blacksmith-anvil", new Vector3(36.4f, 0f, -5f), 20f, 1f, true);
             Bot(env, Craft, "quench-trough", new Vector3(42.4f, 0f, -5f), 90f, 1f, true);
