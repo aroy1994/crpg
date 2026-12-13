@@ -1,0 +1,34 @@
+{
+  "id": "portrait.anselm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bishop Anselm",
+  "description": "The Bishop in undyed white with the gold Ray.",
+  "traits": [],
+  "speakers": [
+    "Bishop Anselm",
+    "Anselm"
+  ],
+  "individualId": "individual.anselm",
+  "companionId": null,
+  "background": "#C9A227",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets",
+      "01_A_cape"
+    ],
+    "cloth": "#F2EFE6",
+    "trim": "#C9A227",
+    "metal": "#B8923A",
+    "hair": "#8C8780",
+    "skin": "#D8B09A",
+    "scale": 1
+  }
+}

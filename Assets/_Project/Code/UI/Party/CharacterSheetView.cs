@@ -90,7 +90,7 @@ namespace Crpg.UI.Party
         {
             var row = UiKit.Box("sheet-summary");
             var left = UiKit.Box("sheet-left");
-            var portrait = new Image { image = PortraitLibrary.Get(member.Build.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
+            var portrait = new Image { image = PortraitLibrary.For(member.Build), scaleMode = ScaleMode.ScaleAndCrop };
             portrait.AddToClassList("portrait-large");
             left.Add(portrait);
             var xp = member.Level >= Rules.Creatures.Character.MaxLevel ? "Max level" : $"XP {member.Experience} / {ExperienceRules.PerLevel}";

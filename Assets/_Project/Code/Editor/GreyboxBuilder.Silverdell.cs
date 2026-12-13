@@ -438,6 +438,18 @@ namespace Crpg.Editor
         private static readonly string[] Armored = { "head_01", "hair_01", "beard_01", "01_A_body", "01_A_legs", "01_A_boots", "01_A_gauntlets" };
         private static readonly string[] WomanTravelling = { "head_01", "hair_30", "05_C_body", "05_C_legs", "05_C_boots", "05_C_gauntlets" };
 
+        /// <summary>V-2: an outfit name from portrait data (<c>PortraitFigureData.Outfits</c>) to its parts.</summary>
+        public static string[] OutfitParts(string outfit)
+        {
+            switch (outfit)
+            {
+                case "clean-shaven": return CleanShaven;
+                case "armored": return Armored;
+                case "woman-travelling": return WomanTravelling;
+                default: return PlainClothes;
+            }
+        }
+
         /// <summary>
         /// Named NPCs whose look the world docs settle (pronoun, title or ancestry): they get a figure; the rest keep
         /// the marker capsule until their look is decided. Scale 0.75 is a dwarf.
@@ -509,6 +521,14 @@ namespace Crpg.Editor
                 return;
             }
 
+            // V-2: people with a portrait are dressed from its data, so they match it.
+            var portrait = PortraitFor(name);
+            if (portrait != null)
+            {
+                var fromPortrait = LookOf(portrait.Figure);
+                look = (fromPortrait.female, fromPortrait.parts, fromPortrait.scale);
+            }
+
             var colors = new Dictionary<string, Color>
             {
                 ["_CLOTH1COLOR"] = color, ["_CLOTH2COLOR"] = color * 0.6f, ["_CLOTH3COLOR"] = new Color(0.45f, 0.38f, 0.28f),
@@ -521,6 +541,11 @@ namespace Crpg.Editor
                 colors["_CLOTH2COLOR"] = arms.trim;
                 colors["_CLOTH3COLOR"] = arms.trim * 0.85f;
                 colors["_METAL1COLOR"] = arms.metal;
+            }
+
+            if (portrait != null)
+            {
+                colors = LookOf(portrait.Figure).colors;
             }
 
             var bottom = capsule.transform.position - new Vector3(0f, 1f, 0f);

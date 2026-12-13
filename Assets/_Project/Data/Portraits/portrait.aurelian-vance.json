@@ -1,0 +1,36 @@
+{
+  "id": "portrait.aurelian-vance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magister Aurelian Vance",
+  "description": "Vance in Collegium blue with a silver-trimmed cape.",
+  "traits": [],
+  "speakers": [
+    "Vance",
+    "Magister Aurelian Vance",
+    "Magister Vance"
+  ],
+  "individualId": null,
+  "companionId": "companion.aurelian-vance",
+  "background": "#1F2E4F",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_20",
+      "beard_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets",
+      "01_A_cape"
+    ],
+    "cloth": "#1F2E4F",
+    "trim": "#C0C4C8",
+    "metal": "#C0C4C8",
+    "hair": "#2A1D14",
+    "skin": "#D6AA8A",
+    "scale": 1
+  }
+}

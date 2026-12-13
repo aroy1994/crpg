@@ -3,6 +3,8 @@ using Crpg.Data;
 using Crpg.Game.Party;
 using Crpg.Game.Story;
 using Crpg.UI.Common;
+using Crpg.Unity.Characters;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Crpg.UI.Story
@@ -118,7 +120,18 @@ namespace Crpg.UI.Story
             detail.Add(UiKit.Label(data.Name, "journal-title"));
             if (!string.IsNullOrEmpty(data.Giver))
             {
-                detail.Add(UiKit.Label($"From {data.Giver}", "journal-giver"));
+                // V-2: the giver's painted portrait beside their name, when they have one.
+                var giver = UiKit.Box("journal-giver-row");
+                var face = PortraitLibrary.ForSpeaker(data.Giver, party.Registry);
+                if (face != null)
+                {
+                    var image = new Image { image = face, scaleMode = ScaleMode.ScaleAndCrop };
+                    image.AddToClassList("journal-giver-portrait");
+                    giver.Add(image);
+                }
+
+                giver.Add(UiKit.Label($"From {data.Giver}", "journal-giver"));
+                detail.Add(giver);
             }
 
             if (progress.Status == QuestStatus.Active)

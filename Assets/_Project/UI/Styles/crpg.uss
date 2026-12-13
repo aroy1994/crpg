@@ -1699,3 +1699,27 @@
     -unity-text-align: middle-center;
     margin-bottom: 8px;
 }
+
+/* V-2: the quest giver's portrait in the journal. */
+.journal-giver-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.journal-giver-portrait {
+    width: 48px;
+    height: 64px;
+    margin-right: 10px;
+    border-width: 1px;
+    border-color: rgb(150, 122, 78);
+}
+
+/* V-2: a party member's portrait on their turn-order tile. */
+.combat-tile-portrait {
+    width: 36px;
+    height: 48px;
+    margin-bottom: 2px;
+    border-width: 1px;
+    border-color: rgb(150, 122, 78);
+}

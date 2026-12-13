@@ -501,7 +501,7 @@ namespace Crpg.Editor
         /// T-2: one ambient townsperson for the story scenes, built like the party here (Polytope parts, the
         /// material without the outline, Kevin Iglesias idle and walk). Null when either free pack is missing from the project.
         /// </summary>
-        public static GameObject BuildTownsperson(string name, bool female, string[] parts, Dictionary<string, Color> colors, Vector3 at, float yaw)
+        public static GameObject BuildTownsperson(string name, bool female, string[] parts, Dictionary<string, Color> colors, Vector3 at, float yaw, bool painted = false)
         {
             if (!AssetDatabase.IsValidFolder(PolytopePack.TrimEnd('/')) || !AssetDatabase.IsValidFolder(KevinPack.TrimEnd('/')))
             {
@@ -513,8 +513,9 @@ namespace Crpg.Editor
             Object.DestroyImmediate(spot.gameObject);
             foreach (var renderer in walker.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                // The plain variant: the painted one's outline turns to scribble at the game camera's distance.
-                renderer.sharedMaterials = Enumerable.Repeat(materials.plain, renderer.sharedMaterials.Length).ToArray();
+                // The plain variant: the painted one's outline turns to scribble at the game camera's distance. Close
+                // up (V-2's portraits) the painted one is the look.
+                renderer.sharedMaterials = Enumerable.Repeat(painted ? materials.painted : materials.plain, renderer.sharedMaterials.Length).ToArray();
             }
 
             walker.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));

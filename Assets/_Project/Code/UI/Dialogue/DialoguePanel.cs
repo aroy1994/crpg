@@ -468,7 +468,13 @@ namespace Crpg.UI.Dialogue
             var member = PartyMemberNamed(speaker);
             if (member != null)
             {
-                _portrait.style.backgroundImage = new StyleBackground(PortraitLibrary.Get(member.Build.Portrait));
+                _portrait.style.backgroundImage = new StyleBackground(PortraitLibrary.For(member.Build));
+                _portraitLetter.text = string.Empty;
+            }
+            else if (speaker != MarkSpeaker && PortraitLibrary.ForSpeaker(speaker, Api?.Party.Registry) is Texture2D cast)
+            {
+                // V-2: the people the party meets have painted portraits too.
+                _portrait.style.backgroundImage = new StyleBackground(cast);
                 _portraitLetter.text = string.Empty;
             }
             else

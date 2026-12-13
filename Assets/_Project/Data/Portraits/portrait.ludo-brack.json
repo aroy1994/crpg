@@ -1,0 +1,35 @@
+{
+  "id": "portrait.ludo-brack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Ludo Brack",
+  "description": "The assayer in a work apron, ink on his cuffs.",
+  "traits": [],
+  "speakers": [
+    "Master Brack",
+    "Master Ludo Brack",
+    "Ludo Brack"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#7A5C34",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_20",
+      "beard_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#6B5A44",
+    "trim": "#3E342A",
+    "metal": "#9A8A6A",
+    "hair": "#4A3A2A",
+    "skin": "#DDB094",
+    "scale": 1
+  }
+}

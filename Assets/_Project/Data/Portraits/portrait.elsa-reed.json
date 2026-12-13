@@ -1,0 +1,33 @@
+{
+  "id": "portrait.elsa-reed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elsa Reed",
+  "description": "Elsa in woods-green and brown, a twig knotted at her collar.",
+  "traits": [],
+  "speakers": [
+    "Elsa Reed",
+    "Elsa"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#3E4F2A",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4A5A2E",
+    "trim": "#6B4A2A",
+    "metal": "#7A6A4A",
+    "hair": "#A0782E",
+    "skin": "#E4BC9E",
+    "scale": 1
+  }
+}

@@ -524,6 +524,16 @@ namespace Crpg.UI.Creation
 
             _options.Add(grid);
 
+            // V-2: painted from the appearance chosen in the last step (it follows any change made there).
+            _options.Add(UiKit.Section("From your appearance"));
+            var yours = UiKit.Box("portrait-grid");
+            foreach (var option in CreationCatalog.AppearancePortraits)
+            {
+                yours.Add(PortraitButton(option.Id, option.Label));
+            }
+
+            _options.Add(yours);
+
             _options.Add(UiKit.Section("Your own image (PNG or JPG)"));
             var folder = new TextField("Folder") { value = _portraitFolder };
             folder.AddToClassList("wide-field");
@@ -572,7 +582,9 @@ namespace Crpg.UI.Creation
             var button = new Button(() => Change(() => Draft.Portrait = id));
             button.AddToClassList("portrait");
             button.EnableInClassList("portrait--selected", Draft.Portrait == id);
-            var image = new Image { image = PortraitLibrary.Get(id), scaleMode = ScaleMode.ScaleAndCrop };
+            _registry.TryGet<AncestryData>(Draft.AncestryId, out var ancestry);
+            var picture = CreationCatalog.IsAppearancePortrait(id) ? AppearancePortraits.Get(id, Draft.Appearance, ancestry) ?? PortraitLibrary.Get(null) : PortraitLibrary.Get(id);
+            var image = new Image { image = picture, scaleMode = ScaleMode.ScaleAndCrop };
             image.AddToClassList("portrait-image");
             button.Add(image);
             button.Add(UiKit.Label(label, "portrait-label"));

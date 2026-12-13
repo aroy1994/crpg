@@ -54,6 +54,7 @@ namespace Crpg.Data
             new ContentType("Audio", "audio", typeof(AudioCueData)),
             new ContentType("Routines", "routine", typeof(RoutineData)),
             new ContentType("Barks", "bark", typeof(BarkData)),
+            new ContentType("Portraits", "portrait", typeof(PortraitData)),
             new ContentType("Traps", "trap", typeof(TrapData)),
             new ContentType("Afflictions", "affliction", typeof(AfflictionData)),
             new ContentType("Quests", "quest", typeof(QuestData)),

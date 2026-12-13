@@ -234,6 +234,15 @@ namespace Crpg.UI.Combat
                 tile.style.backgroundColor = c.CanFight ? color * 0.85f : color * 0.4f;
                 tile.EnableInClassList("combat-tile--active", c == encounter.Active);
                 tile.EnableInClassList("combat-tile--delaying", c.IsDelaying);
+                // V-2: party members' tiles carry their portrait.
+                var member = view != null ? _controller.MemberOf(view) : null;
+                if (member != null)
+                {
+                    var face = new Image { image = Crpg.Unity.Characters.PortraitLibrary.For(member.Build), scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
+                    face.AddToClassList("combat-tile-portrait");
+                    tile.Add(face);
+                }
+
                 var pips = HeroPointPips(c);
                 tile.Add(UiKit.Label($"<b>{c.TileName}</b>{pips}", "combat-tile-name"));
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";

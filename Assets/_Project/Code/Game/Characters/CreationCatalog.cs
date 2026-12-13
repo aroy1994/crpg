@@ -63,6 +63,18 @@ namespace Crpg.Game.Characters
 
         public static bool IsCustomPortrait(string portrait) => portrait != null && portrait.StartsWith(CustomPortraitPrefix, System.StringComparison.Ordinal);
 
+        /// <summary>V-2: a portrait rendered from the character's own appearance, over one of these backgrounds.</summary>
+        public const string AppearancePortraitPrefix = "appearance:";
+
+        public static readonly IReadOnlyList<PresetOption> AppearancePortraits = new[]
+        {
+            new PresetOption(AppearancePortraitPrefix + "hearth", "Hearth"),
+            new PresetOption(AppearancePortraitPrefix + "dusk", "Dusk"),
+            new PresetOption(AppearancePortraitPrefix + "stone", "Stone"),
+        };
+
+        public static bool IsAppearancePortrait(string portrait) => portrait != null && portrait.StartsWith(AppearancePortraitPrefix, System.StringComparison.Ordinal);
+
         private static IReadOnlyList<PresetOption> BuildPortraits()
         {
             var labels = new[] { "Ember", "Moss", "Slate", "Rust", "Dusk", "Frost", "Amber", "Ash" };

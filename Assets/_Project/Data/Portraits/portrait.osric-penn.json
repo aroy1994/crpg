@@ -1,0 +1,35 @@
+{
+  "id": "portrait.osric-penn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Osric Penn",
+  "description": "Penn in House Fennimore's purple, a gold chain of office.",
+  "traits": [],
+  "speakers": [
+    "Osric Penn",
+    "Master Penn",
+    "Master Osric Penn",
+    "Penn"
+  ],
+  "individualId": "individual.osric-penn",
+  "companionId": null,
+  "background": "#4B2A57",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#4B2A57",
+    "trim": "#C9A227",
+    "metal": "#C9A227",
+    "hair": "#2A1E16",
+    "skin": "#E2BA9C",
+    "scale": 1
+  }
+}

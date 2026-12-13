@@ -1,0 +1,33 @@
+{
+  "id": "portrait.father-tobin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Father Tobin",
+  "description": "Father Tobin in the Church's undyed white with a gold stole.",
+  "traits": [],
+  "speakers": [
+    "Father Tobin",
+    "Tobin"
+  ],
+  "individualId": "individual.father-tobin",
+  "companionId": null,
+  "background": "#C9A227",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#E8E2D0",
+    "trim": "#C9A227",
+    "metal": "#C9A227",
+    "hair": "#6E6A64",
+    "skin": "#D8AC90",
+    "scale": 1
+  }
+}

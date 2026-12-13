@@ -1,0 +1,33 @@
+{
+  "id": "portrait.tobias-underhill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tobs",
+  "description": "Tobs in a faded Hollow Banner coat he hasn't quite thrown away.",
+  "traits": [],
+  "speakers": [
+    "Tobs",
+    "Tobias Underhill"
+  ],
+  "individualId": null,
+  "companionId": "companion.tobias-underhill",
+  "background": "#6E2A22",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets"
+    ],
+    "cloth": "#5A4632",
+    "trim": "#6E2A22",
+    "metal": "#6A6A6E",
+    "hair": "#7A4A22",
+    "skin": "#D9AE8C",
+    "scale": 0.6
+  }
+}

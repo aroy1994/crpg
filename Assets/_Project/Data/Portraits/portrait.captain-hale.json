@@ -1,0 +1,34 @@
+{
+  "id": "portrait.captain-hale",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Captain Hale",
+  "description": "Captain Hale in Grey Company steel.",
+  "traits": [],
+  "speakers": [
+    "Captain Hale",
+    "Hale"
+  ],
+  "individualId": "individual.captain-hale",
+  "companionId": null,
+  "background": "#5E6166",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "beard_01",
+      "01_A_body",
+      "01_A_legs",
+      "01_A_boots",
+      "01_A_gauntlets"
+    ],
+    "cloth": "#5E6166",
+    "trim": "#E8E4D8",
+    "metal": "#8A8C90",
+    "hair": "#3A2A1C",
+    "skin": "#B98A6A",
+    "scale": 1
+  }
+}

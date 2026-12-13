@@ -1,0 +1,35 @@
+{
+  "id": "portrait.lucan-teague",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Factor Lucan Teague",
+  "description": "Factor Teague in House Fennimore's purple and gold.",
+  "traits": [],
+  "speakers": [
+    "Factor Teague",
+    "Factor Lucan Teague",
+    "Teague"
+  ],
+  "individualId": "individual.lucan-teague",
+  "companionId": null,
+  "background": "#4B2A57",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "cloth_00_body",
+      "cloth_00_legs",
+      "cloth_00_boots",
+      "cloth_00_gauntlets",
+      "05_C_cape"
+    ],
+    "cloth": "#4B2A57",
+    "trim": "#C9A227",
+    "metal": "#C9A227",
+    "hair": "#151210",
+    "skin": "#9C6E52",
+    "scale": 1
+  }
+}

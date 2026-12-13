@@ -1,0 +1,35 @@
+{
+  "id": "portrait.edwin-harrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Captain Edwin Harrow",
+  "description": "Harrow, grey now, in Blackwood black and red.",
+  "traits": [],
+  "speakers": [
+    "Captain Harrow",
+    "Captain Edwin Harrow",
+    "Harrow"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#8B1E1E",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_20",
+      "beard_20",
+      "01_A_body",
+      "01_A_legs",
+      "01_A_boots",
+      "01_A_gauntlets"
+    ],
+    "cloth": "#151515",
+    "trim": "#8B1E1E",
+    "metal": "#C0C4C8",
+    "hair": "#8A8580",
+    "skin": "#C8A08A",
+    "scale": 1
+  }
+}

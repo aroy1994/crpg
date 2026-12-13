@@ -2,15 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Crpg.Data;
 using Crpg.Game.Characters;
 using UnityEngine;
 
 namespace Crpg.Unity.Characters
 {
     /// <summary>
-    /// Portrait images. The placeholder portraits are drawn in code (a painted-looking gradient with a silhouette)
-    /// until real art exists; custom portraits are PNG or JPG files the player picks, by default from
-    /// Documents/CRPG/Portraits (CG-3).
+    /// Portrait images. The cast's portraits (V-2, <c>portrait.*</c>) are rendered in the editor into
+    /// Resources/Portraits; portraits of the player's own appearance ("appearance:*") are rendered in play; the
+    /// placeholder portraits are drawn in code (a painted-looking gradient with a silhouette); custom portraits are PNG
+    /// or JPG files the player picks, by default from Documents/CRPG/Portraits (CG-3).
     /// </summary>
     public static class PortraitLibrary
     {
@@ -63,10 +65,50 @@ namespace Crpg.Unity.Characters
                 return cached;
             }
 
-            var texture = CreationCatalog.IsCustomPortrait(portrait) ? Load(portrait.Substring(CreationCatalog.CustomPortraitPrefix.Length)) : null;
+            var texture = CreationCatalog.IsCustomPortrait(portrait) ? Load(portrait.Substring(CreationCatalog.CustomPortraitPrefix.Length)) : Rendered(portrait);
             texture = texture != null ? texture : Placeholder(portrait);
             Cache[portrait] = texture;
             return texture;
+        }
+
+        /// <summary>A rendered cast portrait ("portrait.wren-ashby"), or null if there's none.</summary>
+        public static Texture2D Rendered(string portraitId) =>
+            string.IsNullOrEmpty(portraitId) || Palettes.ContainsKey(portraitId) ? null : Resources.Load<Texture2D>("Portraits/" + portraitId);
+
+        /// <summary>
+        /// A character's portrait: their chosen one, or one rendered from their appearance when they picked that. Use
+        /// this rather than <see cref="Get"/> wherever a build is at hand.
+        /// </summary>
+        public static Texture2D For(BuildData build, AncestryData ancestry = null)
+        {
+            if (build == null)
+            {
+                return Get(null);
+            }
+
+            if (!CreationCatalog.IsAppearancePortrait(build.Portrait))
+            {
+                return Get(build.Portrait);
+            }
+
+            if (ancestry == null)
+            {
+                Crpg.Unity.Content.ContentSource.Registry.TryGet(build.AncestryId, out ancestry);
+            }
+
+            return AppearancePortraits.Get(build.Portrait, build.Appearance, ancestry) ?? Get(null);
+        }
+
+        /// <summary>The cast portrait for a dialogue speaker's name ("Inquisitor Rook", "Rook"); null if they have none.</summary>
+        public static Texture2D ForSpeaker(string speaker, ContentRegistry registry)
+        {
+            if (string.IsNullOrEmpty(speaker) || registry == null)
+            {
+                return null;
+            }
+
+            var portrait = registry.OfType<PortraitData>().FirstOrDefault(p => p.Speakers.Contains(speaker) || p.Name == speaker);
+            return portrait == null ? null : Rendered(portrait.Id);
         }
 
         /// <summary>Reads an image file. Null if it's missing or not a PNG/JPG.</summary>

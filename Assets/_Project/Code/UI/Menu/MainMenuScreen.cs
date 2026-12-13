@@ -102,7 +102,7 @@ namespace Crpg.UI.Menu
                 var build = registry.Get<BuildData>(id);
                 var card = new Button(() => StartWith(build));
                 card.AddToClassList("quick-card");
-                var image = new Image { image = PortraitLibrary.Get(build.Portrait), scaleMode = ScaleMode.ScaleAndCrop };
+                var image = new Image { image = PortraitLibrary.For(build), scaleMode = ScaleMode.ScaleAndCrop };
                 image.AddToClassList("portrait-image");
                 card.Add(image);
                 card.Add(UiKit.Label(build.Name, "option-title"));

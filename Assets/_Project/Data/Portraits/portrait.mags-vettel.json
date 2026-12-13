@@ -1,0 +1,34 @@
+{
+  "id": "portrait.mags-vettel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sergeant Mags Vettel",
+  "description": "Vettel in a Hollow Banner's faded coat over old mail.",
+  "traits": [],
+  "speakers": [
+    "Sergeant Vettel",
+    "Mags Vettel",
+    "Sergeant Mags Vettel"
+  ],
+  "individualId": null,
+  "companionId": null,
+  "background": "#6E2A22",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_30",
+      "01_A_body",
+      "01_A_legs",
+      "01_A_boots",
+      "01_A_gauntlets"
+    ],
+    "cloth": "#6E2A22",
+    "trim": "#4B4540",
+    "metal": "#80807F",
+    "hair": "#2B211A",
+    "skin": "#C4967A",
+    "scale": 1
+  }
+}

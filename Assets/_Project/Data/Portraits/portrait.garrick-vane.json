@@ -1,0 +1,34 @@
+{
+  "id": "portrait.garrick-vane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sir Garrick Vane",
+  "description": "Sir Garrick in Blackwood black with silver and a red border.",
+  "traits": [],
+  "speakers": [
+    "Sir Garrick",
+    "Sir Garrick Vane"
+  ],
+  "individualId": "individual.garrick-vane",
+  "companionId": null,
+  "background": "#8B1E1E",
+  "figure": {
+    "female": false,
+    "outfit": null,
+    "parts": [
+      "head_01",
+      "hair_01",
+      "beard_01",
+      "01_A_body",
+      "01_A_legs",
+      "01_A_boots",
+      "01_A_gauntlets"
+    ],
+    "cloth": "#151515",
+    "trim": "#8B1E1E",
+    "metal": "#C0C4C8",
+    "hair": "#2A2522",
+    "skin": "#D0A286",
+    "scale": 1
+  }
+}

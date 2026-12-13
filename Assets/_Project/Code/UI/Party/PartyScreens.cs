@@ -660,7 +660,7 @@ namespace Crpg.UI.Party
                 var tab = new Button(() => Select(index));
                 tab.AddToClassList("member-tab");
                 tab.EnableInClassList("member-tab--selected", index == Selected);
-                var image = new Image { image = PortraitLibrary.Get(member.Build.Portrait), scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
+                var image = new Image { image = PortraitLibrary.For(member.Build), scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
                 image.AddToClassList("member-tab-image");
                 tab.Add(image);
                 var name = UiKit.Label(member.Name, "member-tab-name");

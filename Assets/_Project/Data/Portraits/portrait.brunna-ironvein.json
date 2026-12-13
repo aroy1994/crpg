@@ -1,0 +1,33 @@
+{
+  "id": "portrait.brunna-ironvein",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brunna Ironvein",
+  "description": "Brunna in Compact grey and black, her red hair tied back.",
+  "traits": [],
+  "speakers": [
+    "Brunna",
+    "Brunna Ironvein"
+  ],
+  "individualId": "individual.brunna-ironvein",
+  "companionId": null,
+  "background": "#7D7F7D",
+  "figure": {
+    "female": true,
+    "outfit": null,
+    "parts": [
+      "head_10",
+      "hair_01",
+      "05_C_body",
+      "05_C_legs",
+      "05_C_boots",
+      "05_C_gauntlets"
+    ],
+    "cloth": "#4A4C4B",
+    "trim": "#1B1B1B",
+    "metal": "#9A8A6A",
+    "hair": "#8A3B1E",
+    "skin": "#D2A07E",
+    "scale": 0.75
+  }
+}
