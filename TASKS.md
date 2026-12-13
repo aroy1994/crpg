@@ -1662,5 +1662,18 @@ Spec section "W-2": fill the `audio.*` music slots from the two imported music p
 **Questions for the owner:**
 1. Silence in the Breach or the mine loop, quieter? (Default: silence until a darker track is imported.)
 
-## [ ] W-3 The brood-mother
-Spec section "W-3": `creature.breach-brood-horror` shows as "the brood-mother", with renamed abilities (IDs unchanged); Teen check; not placed in any first-release encounter. **Result:**
+## [x] W-3 The brood-mother
+Spec section "W-3": `creature.breach-brood-horror` shows as "the brood-mother", with renamed abilities (IDs unchanged); Teen check; not placed in any first-release encounter. **Result:** `creature.breach-brood-horror` now shows as **the brood-mother**; its ID and every other ID are unchanged.
+
+- **Names:** creature "the brood-mother" (lower case, so it reads right mid-sentence: "Kira hits the brood-mother"). Strikes "foreleg" and "spit"; abilities "Rank Musk", "Clinging Brood", "Brood Fever" (kept).
+- **HUD:** turn-order tiles show **brood-mother** (the tile rule keeps the last word of long names), numbered when there are several.
+- **Capital letters:** the combat log now starts every line with a capital. A line opening with the name reads "The brood-mother spits at Kira." No current creature has a lower-case name, so nothing else changes.
+- **Text rewritten:** the creature description no longer says tentacled, many-mouthed or larvae that bleed their hosts. It is now a swollen, many-legged mother-thing whose musk sickens and whose spit carries clinging young. Clinging Brood and Brood Fever descriptions use the new names, and so does `affliction.brood-fever`.
+- **Teen check:** a test scans the creature, ability and affliction text for gore words; none remain. Rules numbers are unchanged, so no new AoN check was needed.
+- **Lore:** none added. `docs/world/bestiary-lore.md` still lists it as "kept for later, lore to be written when used". That file's older note about Touched horror renames refers to the other block; the Breach's final fight uses `creature.touched-horror`.
+- **Placement:** a test confirms no encounter uses it, and that the Breach's final fight uses `creature.touched-horror`.
+- Tests: EditMode 1476 passed, 0 failed; full PlayMode 114 passed, 0 failed, and the combat PlayMode tests again after the log change (6 of 6).
+
+**Questions for the owner:**
+1. Tiles show "brood-mother"; should they show "the brood-mother" in full? (Default: "brood-mother", which fits the tile.)
+2. Where the name stands alone, such as the target panel, it shows as written in data, in lower case. Capitalize it there? (Default: left as written; only log lines are capitalized.)

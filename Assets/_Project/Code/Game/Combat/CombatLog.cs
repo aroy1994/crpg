@@ -39,9 +39,14 @@ namespace Crpg.Game.Combat
     {
         public CombatLogEntry(string summary, IReadOnlyList<string> details)
         {
-            Summary = summary;
-            Details = details ?? Array.Empty<string>();
+            // W-3: some creatures go by a lower-case name ("the brood-mother") so they read right mid-sentence;
+            // a log line that starts with one still starts with a capital.
+            Summary = StartWithCapital(summary);
+            Details = details?.Select(StartWithCapital).ToList() ?? (IReadOnlyList<string>)Array.Empty<string>();
         }
+
+        public static string StartWithCapital(string line) =>
+            string.IsNullOrEmpty(line) || !char.IsLower(line[0]) ? line : char.ToUpperInvariant(line[0]) + line.Substring(1);
 
         public string Summary { get; }
 

@@ -2,8 +2,8 @@
   "id": "creature.breach-brood-horror",
   "schemaVersion": 1,
   "pack": "base",
-  "name": "Brood Horror",
-  "description": "Something the Prisoner left behind: a tentacled, many-mouthed thing nesting in the deepest hall of the Breach. Its stench sickens, its tentacles batter, and it spits clinging larvae that bleed their hosts.",
+  "name": "the brood-mother",
+  "description": "Something the Prisoner left behind: a swollen, many-legged mother-thing nesting in the deepest hall of the Breach. Its musk sickens, its forelegs batter, and its spit carries clinging young that weaken whoever they catch.",
   "traits": [
     "trait.aberration",
     "trait.touched"
@@ -42,7 +42,7 @@
   },
   "strikes": [
     {
-      "name": "tentacle",
+      "name": "foreleg",
       "ranged": false,
       "attackBonus": 15,
       "damage": "2d8+8",
@@ -51,7 +51,7 @@
       "affliction": "affliction.brood-fever"
     },
     {
-      "name": "larval spit",
+      "name": "spit",
       "ranged": true,
       "attackBonus": 14,
       "damage": "2d8",
@@ -78,7 +78,7 @@
   ],
   "abilities": [
     {
-      "name": "Revolting Stench",
+      "name": "Rank Musk",
       "traits": [
         "trait.aura",
         "trait.olfactory"
@@ -115,18 +115,18 @@
       }
     },
     {
-      "name": "Clinging Larvae",
+      "name": "Clinging Brood",
       "traits": [],
-      "description": "Larval spit's bleed is persistent. A larva latches onto the target: drained 1, and the bleed can't end until the larva is pulled off (Escape DC 21) or killed by area damage.",
+      "description": "The spit's bleed is persistent. One of the brood latches onto the target: drained 1, and the bleed can't end until it is pulled off (Escape DC 21) or killed by area damage.",
       "needsEngineSupport": true,
-      "engineSupportReason": "partly built: the hit drains the target (drained 1); the larva stopping bleed recovery until Escaped (DC 21), and area damage clearing it, are not modelled yet"
+      "engineSupportReason": "partly built: the hit drains the target (drained 1); the clinging brood stopping bleed recovery until Escaped (DC 21), and area damage clearing it, are not modelled yet"
     },
     {
       "name": "Brood Fever",
       "traits": [
         "trait.disease"
       ],
-      "description": "A tentacle hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding.",
+      "description": "A foreleg hit can pass on a fever (Fortitude DC 20, over days): growing enfeebled, and wounds that won't stop bleeding.",
       "needsEngineSupport": true,
       "engineSupportReason": "partly built: the disease and its enfeebled stages work; the stages that raise the DC to recover from bleeding are not modelled"
     }
