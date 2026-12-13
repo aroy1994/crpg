@@ -142,10 +142,10 @@ namespace Crpg.Tests.EditMode.Game
         public void ProofBands_Are0To1_2To3_4To5()
         {
             var body = NodeBody("M7_Given") ?? string.Empty;
-            Assert.AreEqual(5, Regex.Matches(body, "inc_flag flag.m7-proof-strength").Count, "five sources");
+            Assert.AreEqual(6, Regex.Matches(body, "inc_flag flag.m7-proof-strength").Count, "six sources (4c fix 33 adds Bea Holloway)");
             var flat = Regex.Replace(body, @"\s+", " ");
             StringAssert.Contains("<<if $proof <= 1>> <<set_flag flag.m7-proof-thin true>>", flat, "0-1 is thin");
-            StringAssert.Contains("<<elseif $proof >= 4>> <<set_flag flag.m7-proof-strong true>>", flat, "4-5 is strong; 2-3 is solid");
+            StringAssert.Contains("<<elseif $proof >= 4>> <<set_flag flag.m7-proof-strong true>>", flat, "4-6 is strong; 2-3 is solid");
         }
     }
 }

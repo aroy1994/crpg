@@ -278,6 +278,18 @@ namespace Crpg.Game.Dialogue
             return CheckStatus.Used;
         }
 
+        /// <summary>4c: applies the story's adjustments to a check read from tags (#dc_less). Returns the same check.</summary>
+        public DialogueCheck Prepare(DialogueCheck check)
+        {
+            if (check?.DcLessFlag != null)
+            {
+                check.Dc = Math.Max(1, check.Dc - Math.Max(0, Party.Flags.GetInt(check.DcLessFlag)));
+                check.DcLessFlag = null;
+            }
+
+            return check;
+        }
+
         public bool CanTry(DialogueCheck check) => StatusOf(check) != CheckStatus.Used;
 
         /// <summary>Rolls the check with the member's real modifier (the rules engine decides the degree) and remembers it.</summary>

@@ -1381,8 +1381,20 @@ Spec "4c-4" (fixes 25–32). **Result:** Done, as a set. `StoryFixes4c4Tests` (7
 - Tests: EditMode 1350 passed, 1 skipped. PlayMode 103 passed (one test now prefers the new run option).
 - **Questions for the owner:** none.
 
-## [ ] 4c-5 Owner choices
-Spec "4c-5" (fixes 33–34): Vigil preparations, Bea as a proof source, reactions at the proof choice. **Result:**
+## [x] 4c-5 Owner choices
+Spec "4c-5" (fixes 33–34): Vigil preparations, Bea as a proof source, reactions at the proof choice. **Result:** Done, with the PM defaults. `StoryFixes4c5Tests` (13 cases).
+- **33:**
+  - Elsa stays an old woman (no change).
+  - M6_VigilChoice counts preparations beyond the first (the closed-ring sign, Tobin's rite, Vance in the party) into `flag.m6-vigil-extra-preparations`. All nine Vigil Diplomacy checks carry a new tag, `#dc_less:flag.m6-vigil-extra-preparations` (`DialogueCheck.DcLessFlag`, `DialogueApi.Prepare`, documented in the Dialogue README). So the DC (and its "[Diplomacy DC n]" label) drops by 1 per extra preparation.
+  - A recruited Bea (`flag.s4-recruited`) is a sixth proof source in both counts. The bands stay: thin 0–1, solid 2–3, strong 4+. RoundTwoDecisionTests now expects six sources.
+- **34:** Wren on the Church and the bank, and Vance on Blackwood, use the spec's lines. Vance's lines where he had none: Thorne ("Usually a sword with a seal on it. Still, she asked nicely.") and the bank ("Settled by ledger. How very modern of you."). They have no approval changes.
+- **Batch 4c done-test:**
+  - The four Batch 4 playthroughs (`PlaythroughSceneTests`) pass, and so do the text checks (`DialogueScriptTests`).
+  - EditMode: 1363 passed, 1 skipped. PlayMode: 103 passed (36 skips are the explicit screenshot tests).
+  - `docs/story/choices-and-flags.md` is rebuilt, and `docs/batch-4c-summary.md` is written.
+- **Questions for the owner:**
+  1. "Vance's reading" counts as Vance being in the party at the Vigil. Should it instead need a specific scene (for example his notes on the fragment)?
+  2. Should the new Vance lines move approval?
 
 ---
 

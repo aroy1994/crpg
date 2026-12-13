@@ -30,6 +30,9 @@ namespace Crpg.Game.Dialogue
         public const string RetryTag = "retry_on_improve";
         public const string ByTag = "check_by:";
 
+        /// <summary>4c: "#dc_less:flag.x" lowers the DC by that int flag's value (preparations that make it easier).</summary>
+        public const string DcLessTag = "dc_less:";
+
         public string LineId { get; set; }
 
         /// <summary>Skill statistic ID ("skill.diplomacy").</summary>
@@ -43,6 +46,9 @@ namespace Crpg.Game.Dialogue
 
         /// <summary>The companion who rolls when <see cref="Roller"/> is Companion.</summary>
         public string CompanionId { get; set; }
+
+        /// <summary>An int flag whose value is taken off the DC (see <see cref="DcLessTag"/>); applied by DialogueApi.Prepare.</summary>
+        public string DcLessFlag { get; set; }
 
         /// <summary>"Diplomacy": the skill's name for the label.</summary>
         public string SkillName => Names(Skill);
@@ -78,6 +84,7 @@ namespace Crpg.Game.Dialogue
             }
 
             var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, RetryOnImprove = list.Contains(RetryTag) };
+            result.DcLessFlag = list.FirstOrDefault(t => t.StartsWith(DcLessTag, StringComparison.Ordinal))?.Substring(DcLessTag.Length);
             var by = list.FirstOrDefault(t => t.StartsWith(ByTag, StringComparison.Ordinal))?.Substring(ByTag.Length);
             if (by == "choose")
             {

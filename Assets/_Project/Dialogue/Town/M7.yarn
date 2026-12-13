@@ -97,6 +97,10 @@ title: M7_CountProof
 <<if flag_int("flag.m3-miners-saved") > 0>>
     <<set $proof to $proof + 1>>
 <<endif>>
+// 4c fix 33: a recruited Bea Holloway (S4) is a sixth source.
+<<if flag("flag.s4-recruited")>>
+    <<set $proof to $proof + 1>>
+<<endif>>
 <<set $gain to 10>>
 <<if $proof <= 1>>
     <<set $gain to 5>>
@@ -185,6 +189,9 @@ Lady Thorne: The vale's thanks, in coin. It's not enough. Nothing would be.
     Tobs: The Lady's not perfect. But she came to the funerals.
     <<standing companion.tobias-underhill 5>>
 <<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: A lord's justice. Usually a sword with a seal on it. Still, she asked nicely.
+<<endif>>
 <<jump M7_VaneHarrow>>
 ===
 
@@ -216,6 +223,9 @@ Lady Thorne says nothing. She doesn't need to. Her face says it all.
 <<if in_party("companion.tobias-underhill")>>
     Tobs: The Church. Course it is. Who's going to bury the miners, the Bishop?
     <<standing companion.tobias-underhill -10>>
+<<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: A court. Fine. Just not his court.
 <<endif>>
 <<if in_party("companion.aurelian-vance")>>
     Vance: You've just made the Ashen Order a great deal stronger. I hope you know that.
@@ -250,6 +260,12 @@ Lady Thorne: So the vale belongs to a counting-house now. Well. At least they ca
     Tobs: Bankers. The only folk who come out of a mine disaster richer.
     <<standing companion.tobias-underhill -5>>
 <<endif>>
+<<if in_party("companion.wren-ashby")>>
+    Wren: They'll own the vale and call it mercy.
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Settled by ledger. How very modern of you.
+<<endif>>
 <<jump M7_VaneHarrow>>
 ===
 
@@ -281,6 +297,9 @@ The crowd at the fence goes quiet, then starts to mutter.
     Tobs: You sold them. The miners. You sold them to the man who paid for the fuse.
     <<standing companion.tobias-underhill -10>>
 <<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Practical. I notice you didn't ask what he'll do with it.
+<<endif>>
 <<jump M7_VaneHarrow>>
 ===
 
@@ -302,6 +321,9 @@ title: M7_Given
     <<inc_flag flag.m7-proof-strength>>
 <<endif>>
 <<if flag_int("flag.m3-miners-saved") > 0>>
+    <<inc_flag flag.m7-proof-strength>>
+<<endif>>
+<<if flag("flag.s4-recruited")>>
     <<inc_flag flag.m7-proof-strength>>
 <<endif>>
 <<if $proof <= 1>>

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-vigil-extra-preparations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M6: extra preparations for the Vigil",
+  "description": "4c fix 33: preparations beyond the first (the closed-ring sign, Tobin's rite, Vance in the party). Each lowers the Diplomacy DC with the Vigil by 1 (#dc_less).",
+  "type": "int",
+  "default": 0,
+  "setBy": "M6_VigilChoice."
+}

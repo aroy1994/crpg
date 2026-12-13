@@ -202,27 +202,35 @@ The cold under your skin goes very still, the way a fox goes still.
 
 title: M6_VigilChoice
 ---
+// 4c fix 33: each preparation beyond the first (the sign, Tobin's rite, Vance's reading) lowers the Diplomacy DC by 1.
+<<set_flag flag.m6-vigil-extra-preparations 0>>
+<<if flag("flag.closed-ring-sign") and flag("flag.m6-corvin-rite")>>
+    <<inc_flag flag.m6-vigil-extra-preparations>>
+<<endif>>
+<<if in_party("companion.aurelian-vance") and (flag("flag.closed-ring-sign") or flag("flag.m6-corvin-rite"))>>
+    <<inc_flag flag.m6-vigil-extra-preparations>>
+<<endif>>
 -> Read their stance. <<if not $vigil_read>> #check:religion:18 #line:m6_vigil_religion
     <<jump M6_VigilStance>>
 -> Read the ward-light in them. <<if not $vigil_read>> #check:occultism:18 #line:m6_vigil_occultism
     <<jump M6_VigilStance>>
--> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_sign_easy
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_sign_easy
     <<jump M6_VigilTalk>>
--> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_sign
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_sign
     <<jump M6_VigilTalk>>
--> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_sign_hard
+-> Show them the closed ring. <<if flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_sign_hard
     <<jump M6_VigilTalk>>
--> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_rite_easy
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard <= 0>> #check:diplomacy:16 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_rite_easy
     <<jump M6_VigilTalk>>
--> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_rite
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard == 1>> #check:diplomacy:18 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_rite
     <<jump M6_VigilTalk>>
--> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_rite_hard
+-> Speak St. Corvin's words. <<if flag("flag.m6-corvin-rite") and not flag("flag.closed-ring-sign") and $vigil_hard >= 2>> #check:diplomacy:20 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_rite_hard
     <<jump M6_VigilTalk>>
--> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard <= 0>> #check:diplomacy:16 #line:m6_vigil_vance_easy
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard <= 0>> #check:diplomacy:16 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_vance_easy
     <<jump M6_VigilTalk>>
--> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard == 1>> #check:diplomacy:18 #line:m6_vigil_vance
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard == 1>> #check:diplomacy:18 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_vance
     <<jump M6_VigilTalk>>
--> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard >= 2>> #check:diplomacy:20 #line:m6_vigil_vance_hard
+-> Answer through Vance. <<if in_party("companion.aurelian-vance") and not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and $vigil_hard >= 2>> #check:diplomacy:20 #dc_less:flag.m6-vigil-extra-preparations #line:m6_vigil_vance_hard
     <<jump M6_VigilTalk>>
 -> Raise your hands and speak. They won't understand you. <<if not flag("flag.closed-ring-sign") and not flag("flag.m6-corvin-rite") and not in_party("companion.aurelian-vance")>> #line:m6_vigil_no_words
     You speak. The masks don't move. Whatever you said, it was only noise to them.

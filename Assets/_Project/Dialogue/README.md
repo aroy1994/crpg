@@ -57,6 +57,7 @@ about (`<<declare $asked_about_gate = false>>`); they're saved too.
   briefly in the panel ("Hero: Diplomacy 4 + 0 = 4 vs DC 18: critical failure").
 - **A check can be tried once per game.** Afterwards it shows greyed with its result. Always offer a way on that
   isn't a check.
+- `#dc_less:flag.x` (4c): the DC is lowered by that int flag's value, for preparations that make a check easier (M6's Vigil).
 - `#retry_on_improve`: after a failure, the option reopens once someone who could roll it has a higher modifier in
   that skill than at the failed attempt.
 - Who rolls: the main character by default. `#check_by:choose` lets the player pick a party member (each listed with

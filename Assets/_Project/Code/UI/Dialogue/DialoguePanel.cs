@@ -331,7 +331,7 @@ namespace Crpg.UI.Dialogue
             DialogueCheck check;
             try
             {
-                check = DialogueCheck.FromTags(option.Line.Metadata, option.TextID);
+                check = Api.Prepare(DialogueCheck.FromTags(option.Line.Metadata, option.TextID));
             }
             catch (FormatException e)
             {
