@@ -130,6 +130,9 @@ namespace Crpg.Game.Party
             }
         }
 
+        /// <summary>U-1: the Devoted move this companion has unlocked (a feat ID), or null. The party sets it from approval.</summary>
+        public string DevotedFeatId { get; set; }
+
         /// <summary>Elixirs working on this member.</summary>
         public TimedBuffs Buffs { get; }
 
@@ -143,6 +146,11 @@ namespace Crpg.Game.Party
         public void JoinFight(Combatant combatant, PartyClock clock = null)
         {
             combatant.DisabledReactions = DisabledReactions;
+            if (DevotedFeatId != null)
+            {
+                combatant.Feats.Add(DevotedFeatId);
+            }
+
             combatant.DailyUses = DailyUses;
             combatant.HeroPoints = HeroPoints;
             combatant.Buffs = Buffs;

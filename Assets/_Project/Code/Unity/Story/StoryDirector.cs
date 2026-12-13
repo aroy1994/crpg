@@ -130,6 +130,32 @@ namespace Crpg.Unity.Story
         /// <summary>Queues a conversation (a dream when <paramref name="dream"/>) to start when the way is clear.</summary>
         public void Queue(string node, bool dream = false) => _pending.Enqueue((node, dream));
 
+        /// <summary>U-1: the Yarn node "Talk" opens for this party member, or null when they have nothing to say.</summary>
+        public static string TalkNodeFor(PartyState party, PartyMember member)
+        {
+            var id = member?.Build.CompanionId;
+            return id != null && party != null && party.Registry.TryGet<CompanionData>(id, out var companion) && !string.IsNullOrEmpty(companion.TalkNode)
+                ? companion.TalkNode
+                : null;
+        }
+
+        /// <summary>
+        /// U-1: the Talk action on a companion in the party. Opens their current conversation (quest, approval, idle
+        /// lines) unless they have none, a fight is on or someone is already talking.
+        /// </summary>
+        public bool TalkTo(PartyMember member)
+        {
+            var node = TalkNodeFor(_party, member);
+            var combat = FindAnyObjectByType<CombatController>();
+            if (node == null || DialogueController.IsAnyOpen || (combat != null && combat.InCombat))
+            {
+                return false;
+            }
+
+            Queue(node);
+            return true;
+        }
+
         private static int Roster(PartyState party)
         {
             unchecked

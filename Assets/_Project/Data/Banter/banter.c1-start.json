@@ -13,5 +13,8 @@
     "flag.m5-evidence-found"
   ],
   "minApproval": 30,
-  "priority": 10
+  "priority": 10,
+  "requiresNotFlags": [
+    "flag.c1-started"
+  ]
 }

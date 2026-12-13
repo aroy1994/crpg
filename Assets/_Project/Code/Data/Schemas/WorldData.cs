@@ -195,8 +195,11 @@ namespace Crpg.Data
         /// <summary>Overrides the standing settings' confrontation threshold for this companion.</summary>
         public int? ConfrontAt { get; set; }
 
-        /// <summary>The once-per-combat action unlocked at Devoted (designed later; empty for now).</summary>
+        /// <summary>U-1: the move unlocked at Devoted (a feat ID; the feat says how often it can be used).</summary>
         public string DevotedAbilityId { get; set; }
+
+        /// <summary>U-1: the Yarn node "Talk" opens for this companion while they're in the party (empty: no Talk).</summary>
+        public string TalkNode { get; set; }
 
         public override IEnumerable<string> CheckFields()
         {
@@ -233,6 +236,11 @@ namespace Crpg.Data
             if (FactionId != null)
             {
                 yield return new ContentReference("factionId", FactionId, typeof(FactionData));
+            }
+
+            if (!string.IsNullOrEmpty(DevotedAbilityId))
+            {
+                yield return new ContentReference("devotedAbilityId", DevotedAbilityId, typeof(FeatData));
             }
         }
     }

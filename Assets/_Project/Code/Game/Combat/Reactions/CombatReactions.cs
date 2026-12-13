@@ -16,8 +16,10 @@ namespace Crpg.Game.Combat.Reactions
         public static readonly NimbleDodgeReaction NimbleDodge = new NimbleDodgeReaction();
         public static readonly ReactiveShieldReaction ReactiveShield = new ReactiveShieldReaction();
         public static readonly YoureNextReaction YoureNext = new YoureNextReaction();
+        public static readonly StandBehindMeReaction StandBehindMe = new StandBehindMeReaction();
+        public static readonly GotYouReaction GotYou = new GotYouReaction();
 
-        private static readonly IReaction[] All = { ReactiveStrike, ShieldBlock, NimbleDodge, ReactiveShield, YoureNext };
+        private static readonly IReaction[] All = { ReactiveStrike, ShieldBlock, NimbleDodge, ReactiveShield, YoureNext, StandBehindMe, GotYou };
 
         public static IEnumerable<IReaction> For(Combatant combatant)
         {
@@ -45,6 +47,10 @@ namespace Crpg.Game.Combat.Reactions
                     return ReactiveShieldReaction.FeatId;
                 case YoureNextReaction _:
                     return YoureNextReaction.FeatId;
+                case StandBehindMeReaction _:
+                    return DevotedMoves.StandBehindMeFeatId;
+                case GotYouReaction _:
+                    return DevotedMoves.GotYouFeatId;
                 default:
                     return null;
             }

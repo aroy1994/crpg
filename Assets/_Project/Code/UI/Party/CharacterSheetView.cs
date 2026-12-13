@@ -111,6 +111,11 @@ namespace Crpg.UI.Party
                     left.Add(UiKit.Button($"Level Up to {member.Level + 1}", () => _screens.OpenLevelUp(member), "crpg-button--primary"));
                 }
 
+                if (Crpg.Unity.Story.StoryDirector.TalkNodeFor(_screens.Party, member) != null)
+                {
+                    left.Add(UiKit.Button($"Talk to {member.Name}", () => _screens.TalkTo(member)));
+                }
+
                 Camp(left);
                 if (member.Buffs.Active.Count > 0)
                 {

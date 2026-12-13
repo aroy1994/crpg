@@ -1,0 +1,14 @@
+{
+  "id": "feat.devoted-got-you",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Got You",
+  "description": "Tobs's Devoted move. Stride to the ally; this movement doesn't trigger reactions. The ally doesn't fall: they stay conscious at 1 HP instead, and their wounded value rises by 1. \"Got you. Don't make it weird.\"",
+  "traits": [],
+  "level": 1,
+  "featType": "story",
+  "actions": "reaction",
+  "trigger": "An ally you could reach with one Stride would gain the dying condition.",
+  "frequency": "once per day",
+  "prerequisites": []
+}

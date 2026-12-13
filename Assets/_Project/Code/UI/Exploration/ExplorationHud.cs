@@ -20,6 +20,7 @@ namespace Crpg.UI.Exploration
         private GUIStyle _box;
         private GUIStyle _label;
         private GUIStyle _title;
+        private GUIStyle _name;
         private GUIStyle _button;
 
         private void OnEnable() => UiPointer.Register(IsOverPanel);
@@ -74,9 +75,14 @@ namespace Crpg.UI.Exploration
 
         private void DrawStatus()
         {
-            var rect = Panel(new Rect(HudLayout.Width - 300f, 56f, 290f, 92f));
-            GUI.Box(rect, GUIContent.none, _box);
+            // U-1: the rest note goes under the button at full width, and the panel grows to fit it (it used to sit
+            // beside the button and spill out of the panel when it ran to three lines).
             var area = controller.CurrentArea;
+            var why = controller.WhyCantRest;
+            var restNote = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
+            var noteHeight = _label.CalcHeight(new GUIContent(restNote), 270f);
+            var rect = Panel(new Rect(HudLayout.Width - 300f, 56f, 290f, 92f + noteHeight));
+            GUI.Box(rect, GUIContent.none, _box);
             GUI.Label(new Rect(rect.x + 10f, rect.y + 6f, 270f, 22f), area != null ? area.Name : "Unknown place", _title);
             var light = controller.PlaceLight;
             var color = light == LightLevel.Bright ? "#ffe9a8" : light == LightLevel.Dim ? "#b9a77a" : "#7f8aa6";
@@ -84,7 +90,6 @@ namespace Crpg.UI.Exploration
             var cut = readout.IndexOf(" · ", System.StringComparison.Ordinal);
             GUI.Label(new Rect(rect.x + 10f, rect.y + 30f, 270f, 22f), $"<color={color}>● {readout.Substring(0, cut)}</color>{readout.Substring(cut)}", _label);
 
-            var why = controller.WhyCantRest;
             GUI.enabled = why == null;
             if (GUI.Button(new Rect(rect.x + 10f, rect.y + 56f, 120f, 28f), "Rest 8 hours", _button))
             {
@@ -92,8 +97,7 @@ namespace Crpg.UI.Exploration
             }
 
             GUI.enabled = true;
-            var restNote = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
-            GUI.Label(new Rect(rect.x + 136f, rect.y + 54f, 150f, 50f), restNote, _label);
+            GUI.Label(new Rect(rect.x + 10f, rect.y + 88f, 270f, noteHeight), restNote, _label);
         }
 
         private void DrawActivities()
@@ -104,14 +108,15 @@ namespace Crpg.UI.Exploration
                 return;
             }
 
-            var rect = Panel(new Rect(10f, 84f, 260f, 34f + (party.Members.Count * 26f)));
+            var rect = Panel(new Rect(10f, 84f, 300f, 34f + (party.Members.Count * 26f)));
             GUI.Box(rect, GUIContent.none, _box);
             GUI.Label(new Rect(rect.x + 10f, rect.y + 4f, 240f, 22f), "Exploration (click to change)", _title);
             var y = rect.y + 28f;
             foreach (var member in party.Members)
             {
-                GUI.Label(new Rect(rect.x + 10f, y, 90f, 24f), member.Name, _label);
-                if (GUI.Button(new Rect(rect.x + 100f, y, 150f, 22f), ExplorationActivities.Name(member.Activity), _button))
+                // U-1: one line per member (a long name used to wrap onto the next row): the short name, clipped.
+                GUI.Label(new Rect(rect.x + 10f, y, 126f, 24f), new GUIContent(ShortName(member), member.Name), _name);
+                if (GUI.Button(new Rect(rect.x + 140f, y, 150f, 22f), ExplorationActivities.Name(member.Activity), _button))
                 {
                     var choices = ExplorationActivities.Available(member).ToList();
                     var next = (choices.IndexOf(member.Activity) + 1) % choices.Count;
@@ -120,6 +125,12 @@ namespace Crpg.UI.Exploration
 
                 y += 26f;
             }
+        }
+
+        private static string ShortName(Crpg.Game.Party.PartyMember member)
+        {
+            var space = member.Name.IndexOf(' ');
+            return space > 0 ? member.Name.Substring(0, space) : member.Name;
         }
 
         private void DrawSelected()
@@ -201,6 +212,7 @@ namespace Crpg.UI.Exploration
             _box = new GUIStyle(GUI.skin.box) { normal = { background = background } };
             _label = new GUIStyle(GUI.skin.label) { fontSize = 13, richText = true, wordWrap = true, normal = { textColor = new Color(0.9f, 0.87f, 0.8f) } };
             _title = new GUIStyle(_label) { fontSize = 15, fontStyle = FontStyle.Bold, wordWrap = false };
+            _name = new GUIStyle(_label) { wordWrap = false, clipping = TextClipping.Clip };
             _button = new GUIStyle(GUI.skin.button) { fontSize = 13 };
         }
     }

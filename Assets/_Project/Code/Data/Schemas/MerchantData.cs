@@ -10,13 +10,16 @@ namespace Crpg.Data
     /// </summary>
     public sealed class MerchantData : ContentItem
     {
-        /// <summary>Item IDs for sale, in the order the shop lists them.</summary>
+        /// <summary>Item IDs for sale, in the order the shop lists them. A scroll or wand names its spell (U-1):
+        /// "item.1st-rank-scroll@spell.heal".</summary>
         [JsonProperty(Required = Required.Always)]
         public List<string> Stock { get; set; } = new List<string>();
 
         public override IEnumerable<ContentReference> References()
         {
-            return base.References().Concat(Stock.Select(id => new ContentReference("stock", id, typeof(ItemData))));
+            return base.References()
+                .Concat(Stock.Select(spec => new ContentReference("stock", ItemSpec.ItemId(spec), typeof(ItemData))))
+                .Concat(Stock.Where(spec => ItemSpec.SpellId(spec) != null).Select(spec => new ContentReference("stock spell", ItemSpec.SpellId(spec), typeof(SpellData))));
         }
 
         public override IEnumerable<string> CheckFields()

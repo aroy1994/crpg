@@ -147,6 +147,27 @@ Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and fo
         Sir Garrick: The Duke cares about every soul in the kingdom. It's his great burden. Good day.
     <<endif>>
     He takes the purse back with him.
+-> \[The Mark\] Let the hand tell you what he isn't saying. <<if not mark_forbidden()>> #line:m4_vane_mark
+    <<jump M4_VaneMark>>
+-> \[The Mark\] \[Anathema\] Let the hand read him, against your saint. <<if mark_forbidden()>> #line:m4_vane_mark_anathema
+    <<anathema>>
+    <<jump M4_VaneMark>>
+<<jump M4_Check>>
+===
+
+title: M4_VaneMark
+---
+// U-1: a Mark favor (about eight across the release, round-2 decision). Same knowledge as the Diplomacy check.
+<<mark favor>>
+He counts debts, not dead men. Look how his thumb strokes the purse. #mark
+<<set_flag flag.m4-vane-slipped true>>
+<<set_flag flag.m4-vane-read true>>
+Under his words you hear it. Land, and loans, and a valley bought cheap once its mine is closed.
+Sir Garrick: You have an odd way of staring. Good day.
+He takes the purse back with him. He doesn't look at your hand. He very carefully doesn't.
+<<if in_party("companion.aurelian-vance")>>
+    Vance: You went somewhere just now. Behind your eyes. I'd like to know where.
+<<endif>>
 <<jump M4_Check>>
 ===
 

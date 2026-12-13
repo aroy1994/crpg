@@ -27,12 +27,16 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator SetUp()
         {
             GameSession.Clear();
+
+            // U-1: companion banter (C2's start, with Tobs along) would take over the conversation being tested.
+            StoryDirector.BanterOn = false;
             yield return null;
         }
 
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            StoryDirector.BanterOn = true;
             Time.timeScale = 1f;
             GameSession.Clear();
             yield return null;

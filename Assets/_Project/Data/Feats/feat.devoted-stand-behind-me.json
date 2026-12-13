@@ -1,0 +1,14 @@
+{
+  "id": "feat.devoted-stand-behind-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stand Behind Me",
+  "description": "Wren's Devoted move. The ally gains resistance to all of that Strike's damage equal to 2 + your level. Then you Stride up to half your Speed toward them, and this movement doesn't trigger reactions. \"Behind me. Now.\"",
+  "traits": [],
+  "level": 1,
+  "featType": "story",
+  "actions": "reaction",
+  "trigger": "An enemy's Strike would damage an ally within 15 feet of you.",
+  "frequency": "once per fight",
+  "prerequisites": []
+}

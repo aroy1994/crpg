@@ -1,0 +1,14 @@
+{
+  "id": "feat.devoted-exact-figure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Exact Figure",
+  "description": "Vance's Devoted move. Every target of that spell takes a -2 status penalty to its save against it. \"Hold still. This is exact.\"",
+  "traits": [],
+  "level": 1,
+  "featType": "story",
+  "actions": "free",
+  "trigger": "You start to Cast a Spell that calls for a saving throw.",
+  "frequency": "once per fight",
+  "prerequisites": []
+}

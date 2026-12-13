@@ -377,6 +377,11 @@ namespace Crpg.Game.Combat.Actions
                     damage = new DamageRollResult(damage.Amounts.Select(a => new DamageAmount(a.Type, 0, 0)).ToList(), damage.Rolls, damage.Modifiers, damage.Critical);
                 }
 
+                if (damage.Amounts.Any(a => a.Amount > 0))
+                {
+                    damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.StrikeDamage, actor, foe) { Damage = damage }).Damage;
+                }
+
                 if (damage.Amounts.Any(a => ShieldBlockReaction.IsPhysical(a.Type) && a.Amount > 0))
                 {
                     damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.PhysicalDamage, actor, foe) { Damage = damage }).Damage;

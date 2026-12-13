@@ -104,19 +104,20 @@ namespace Crpg.UI.Party
             var list = new ScrollView();
             list.AddToClassList("side-list");
             list.userData = DropTarget.Sell();
-            foreach (var stock in _merchant?.Stock ?? Enumerable.Empty<Crpg.Data.ItemData>())
+            foreach (var stock in _merchant?.Offers ?? Enumerable.Empty<Crpg.Game.Inventory.MerchantOffer>())
             {
-                var item = stock;
+                var offer = stock;
+                var item = stock.Item;
                 var row = UiKit.Box("item-row");
                 row.AddToClassList("item--" + item.ItemType.ToString().ToLowerInvariant());
-                row.Add(UiKit.Label(item.Name, "item-name"));
+                row.Add(UiKit.Label(offer.Name, "item-name"));
                 var price = Crpg.Game.Inventory.Merchant.BuyPrice(item);
                 row.Add(UiKit.Label(price == 0 ? "free" : Purse.Format(price), "item-extra"));
-                var buy = UiKit.Button("Buy", () => Take(ItemSource.InShop(item)));
+                var buy = UiKit.Button("Buy", () => Take(ItemSource.InShop(offer)));
                 buy.SetEnabled(_screens.Party.Purse.CanAfford(Crpg.Game.Inventory.Merchant.BuyPrice(item)));
                 row.Add(buy);
                 _screens.Tip.Attach(row, () => InventoryView.Describe(item));
-                _screens.Drag.MakeDraggable(row, () => ItemSource.InShop(item));
+                _screens.Drag.MakeDraggable(row, () => ItemSource.InShop(offer));
                 list.Add(row);
             }
 

@@ -578,7 +578,11 @@
     font-size: 22px;
     -unity-font-style: bold;
     color: rgb(232, 200, 140);
-    width: 190px;
+    /* U-1: at least 190px, longer names push the portraits right instead of running under them. */
+    min-width: 190px;
+    flex-shrink: 0;
+    margin-right: 8px;
+    white-space: nowrap;
 }
 
 .window-body {

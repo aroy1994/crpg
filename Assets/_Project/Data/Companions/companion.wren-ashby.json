@@ -12,9 +12,19 @@
   "goodEvil": "good",
   "personality": "Steady and dry-humored. Says little, means all of it.",
   "backstory": "Blackwood's soldiers burned her village during the Succession War. She joined the Grey Company so that someone would be there the next time.",
-  "approves": [ "protecting innocents", "keeping your word", "standing up to Blackwood" ],
-  "disapproves": [ "cruelty", "lying to allies", "taking bribes" ],
+  "approves": [
+    "protecting innocents",
+    "keeping your word",
+    "standing up to Blackwood"
+  ],
+  "disapproves": [
+    "cruelty",
+    "lying to allies",
+    "taking bribes"
+  ],
   "joinsAt": "the Grey Company camp outside Silverdell",
   "startingLevel": 1,
-  "shortName": "Wren"
+  "shortName": "Wren",
+  "talkNode": "Talk_Wren",
+  "devotedAbilityId": "feat.devoted-stand-behind-me"
 }

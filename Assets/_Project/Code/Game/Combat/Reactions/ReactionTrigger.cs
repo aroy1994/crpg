@@ -31,6 +31,9 @@ namespace Crpg.Game.Combat.Reactions
         /// <summary>A creature's Strike damaged the target (Wing Thrash answers when it's the reactor).</summary>
         DamagedBy,
 
+        /// <summary>U-1: a Strike is about to damage the target (any damage type); Damage can be lowered (Stand Behind Me).</summary>
+        StrikeDamage,
+
         /// <summary>A creature is about to drop to 0 HP (Responsive Recovery answers for allies); Target is the one falling.</summary>
         AllyFalling,
     }

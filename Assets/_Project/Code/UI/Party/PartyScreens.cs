@@ -429,7 +429,7 @@ namespace Crpg.UI.Party
                 stockIds = data.Stock.ToArray();
             }
 
-            Places.Merchant = new Merchant(merchantName, stockIds.Where(registry.Contains).Select(registry.Get<Crpg.Data.ItemData>));
+            Places.Merchant = new Merchant(merchantName, Merchant.OffersFrom(stockIds, registry));
             _side.ShowMerchant(Places.Merchant);
             OpenSide();
         }
@@ -441,7 +441,20 @@ namespace Crpg.UI.Party
             OpenSide();
         }
 
-        public void CloseAll()
+        /// <summary>U-1: closes the windows and opens the companion's current conversation.</summary>
+        public bool TalkTo(PartyMember member)
+        {
+            var director = Crpg.Unity.Story.StoryDirector.Instance;
+            if (director == null || !director.TalkTo(member))
+            {
+                return false;
+            }
+
+            CloseAll();
+            return true;
+        }
+
+                public void CloseAll()
         {
             Show(_journalWindow, false);
             Show(_campWindow, false);
@@ -665,6 +678,19 @@ namespace Crpg.UI.Party
                 }
 
                 tab.userData = DropTarget.OnMember(member);
+                if (Crpg.Unity.Story.StoryDirector.TalkNodeFor(Party, member) != null)
+                {
+                    // U-1: right-click a companion's portrait to talk to them.
+                    tab.tooltip = $"Right-click to talk to {member.Name}";
+                    tab.RegisterCallback<PointerDownEvent>(e =>
+                    {
+                        if (e.button == 1)
+                        {
+                            TalkTo(member);
+                        }
+                    });
+                }
+
                 tabs.Add(tab);
             }
         }

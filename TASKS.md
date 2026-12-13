@@ -1160,12 +1160,45 @@ Spec section "T-9". **Result:** Done. XP is budgeted, there are three new shops,
 
 **Runs unattended like Batches 1–4.** Spec: `docs/systems/batch-5.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Push after every task. Finish with `docs/batch-5-summary.md`, with the owner's download list at the top.
 
-## [ ] U-1 Owner decisions on Batch 4
-Spec section "U-1": coin names in the UI, a Talk action for companions, scrolls in shops, the three Devoted moves, checks against the round-2 decisions, HUD overlaps. **Result:**
+## [x] U-1 Owner decisions on Batch 4
+Spec section "U-1": coin names in the UI, a Talk action for companions, scrolls in shops, the three Devoted moves, checks against the round-2 decisions, HUD overlaps. **Result:** Done.
+- **Coins:** `Purse.Format` now shows "12 sovereigns 3 crowns 4 shillings 5 pennies" (singular "1 crown", "1 penny"; "0 pennies"). Sovereigns only from 100 crowns, as platinum was. It's display only (data stays in copper), so the purse, shops, loot, tooltips, respec fee and quest rewards all change at once. Rules descriptions that quote gp (from the books) are unchanged.
+- **Talk to a companion:** right-click a companion's portrait on the party windows, or press **Talk to <name>** on their sheet.
+  - It opens the node named by the companion's new `talkNode` (`Dialogue/Companions/Talk.yarn`): their quest if it's ready (the same conditions as its banter), its next step while it's open, a line for their approval stage, then two idle questions.
+  - The start banters now skip once their quest has started (`requiresNotFlags`), so a quest never starts twice. Nothing happens in combat or mid-conversation.
+- **Scrolls in shops:** merchant stock can name a spell (`item.1st-rank-scroll@spell.heal`).
+  - St. Wendel's Stores (Father Tobin's chapel) sells 1st-rank heal, bless, sanctuary and 2nd-rank heal, cleanse affliction, clear mind.
+  - Fennick's Alchemicals is the Collegium-friendly shop (Fennick trained there): 1st-rank force barrage, mystic armor, grease, sleep and 2nd-rank knock, see the unseen.
+  - A test checks every scroll's spell fits its rank and isn't a cantrip or focus spell.
+- **Devoted moves** (story feats, in each companion's `devotedAbilityId`; the party adds the move to the companion's fights while approval is Devoted):
+  - **Wren, Stand Behind Me** (reaction, once per fight): an enemy's Strike would damage an ally within 15 ft. The ally resists 2 + Wren's level of each damage type; Wren then Strides up to half her Speed toward them without triggering reactions. This matches the Justice champion's Retributive Strike resistance on the Archives (Player Core 2). A new reaction trigger, "Strike damage", fires for any damage type before Shield Block.
+  - **Tobs, Got You** (reaction, once per day): an ally he could reach with one Stride would gain dying. He Strides to them; they stay up at 1 HP and their wounded value rises by 1 (the Archives' wounded rule).
+  - **Vance, The Exact Figure** (free, once per fight): on the first spell with a save that has a foe among its targets, every target takes a -2 status penalty to the save. The release-2 hook (`flag.ward-fragment-taken`) isn't built.
+  - Tests at levels 1 and 20 (`DevotedMoveTests`).
+- **Round-2 decisions** (`RoundTwoDecisionTests`):
+  - Daily +2 suspicion only from Spreading: already true (the Mark only shows from Spreading). Now tested.
+  - **Favor offers:** there were seven on the main path. I added an eighth in M4: the Mark offers to read Sir Garrick (`M4_VaneMark`, sets `flag.m4-vane-read` and the same `m4-vane-slipped` as the Diplomacy check). Always accepting: 10 + 8 × 3 + 2 gifts × 10 = **54, Marked**. Never accepting stays at 10, Faint. The test checks each node really holds its favor.
+  - Proof bands are 0–1 thin, 2–3 solid, 4–5 strong (five sources): as built, now tested.
+  - S2's giver is Master Ludo Brack: as built, now tested.
+  - **Bestiary names:** every placed creature already showed its in-world name and renamed abilities. One unplaced block, `blackwood-knight`, now shows as **Raven Knight**. All names are tested.
+- **HUD overlaps:** the HUD scales as one, so 1280×720 lays out like 1920×1080.
+  - The rest note now sits under "Rest 8 hours" at full width, and the area panel grows to fit it.
+  - The exploration panel shows one line per member (first name, clipped), so long names no longer wrap into the next row.
+  - Window titles no longer run under the portrait tabs (long shop names pushed them over).
+- **Tests:** a new reaction trigger needed no changes to existing tests. Banter is now switched off in the side-quest and greybox scene tests, because the C2 start banter (Tobs along) took over a test conversation, and a Tobs/Vance banter blocked a quicksave.
+- **Running tests:** the owner's Unity editor was open on the project, so batch-mode tests ran in a mirror of the project in my scratch folder, synced before every run. Final runs: EditMode 1270 passed, 0 failed (1 skipped); PlayMode 103 passed, 0 failed (33 skipped: screenshot and long-play tests).
+- Screenshots: `docs/screenshots/U-1-1.png` (the chapel stores with scrolls, in crowns), `U-1-2.png` (Talk on Wren opens her quest), `U-1-3.png` (the HUD at 1280×720).
+- **Couldn't confirm on the Archives:** scroll prices (the scroll pages list per-spell scrolls without a rank table). Our data's 4 gp (rank 1, level 1) and 12 gp (rank 2, level 3) are unchanged from when they were added.
+- **Questions for the owner** (defaults I chose):
+  1. **Coin text is long** ("60 crowns 6 shillings 7 pennies"). Should shops round to crowns and shillings, or use short forms (60c 6s 7p)?
+  2. **The eighth favor** is in M4 (reading Sir Garrick). OK, or would you rather have it elsewhere?
+  3. **The Exact Figure** also applies to allies caught in the spell (as specified: "every target"). Foes only?
+  4. **Stand Behind Me** uses Wren's reaction for the round, like any reaction.
+  5. **Fennick** is the "Collegium-friendly merchant": there wasn't one, so I gave him a Collegium past.
+
 
 ## [ ] U-2 Ancestry and heritage data
 Spec section "U-2": confirm the Player Core 1 and 2 list on the Archives; reedfolk, dragonblood and duskwalker as data only. **Result:**
-
 ## [ ] U-3 Lighting and readability
 Spec section "U-3": every story scene readable; the Breach and the Burnt Mill brighter. **Result:**
 

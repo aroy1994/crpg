@@ -141,6 +141,10 @@ namespace Crpg.Game.Party
             foreach (var member in _members)
             {
                 member.LoyaltyBonus = member.IsCompanion && Standing.IsLoyal(member.Build.CompanionId) ? Standing.Settings.Companion.LoyaltyBonus : 0;
+
+                // U-1: a Devoted companion brings their Devoted move into fights.
+                member.DevotedFeatId = member.IsCompanion && Standing.IsDevoted(member.Build.CompanionId) && Registry.TryGet<CompanionData>(member.Build.CompanionId, out var companion)
+                    && !string.IsNullOrEmpty(companion.DevotedAbilityId) ? companion.DevotedAbilityId : null;
             }
         }
 

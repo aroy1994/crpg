@@ -133,6 +133,8 @@ namespace Crpg.Game.Combat.Spells
                 context.AttacksBefore = caster.Creature.Turn.AttacksThisTurn;
             }
 
+            ExactFigure(context, targets);
+
             foreach (var creature in targets)
             {
                 Resolve(context, creature);
@@ -278,7 +280,7 @@ namespace Crpg.Game.Combat.Spells
             {
                 var dc = context.Option.Dc ?? context.Caster.Creature.GetStatistic(StandardStatistics.SpellDc).Dc;
                 var traits = spell.Traits;
-                var modifiers = CombatEffects.StatisticModifiers(target, save).Concat(SaveTraits.Modifiers(target, save, traits, spell.Id));
+                var modifiers = CombatEffects.StatisticModifiers(target, save).Concat(SaveTraits.Modifiers(target, save, traits, spell.Id)).Concat(context.SaveModifiers);
                 var check = CombatEffects.Roll(context.Encounter, target, target.Creature.GetStatistic(save, modifiers), dc, CombatEffects.SaveRoll);
 
                 // A-4: saves that know the spell's traits (Forlorn against emotion, Unwavering Mien against sleep).
@@ -504,6 +506,27 @@ namespace Crpg.Game.Combat.Spells
                 ? SorcerousPotency.Bonus(context.Rank, context.Option.Kind == SpellSourceKind.SpontaneousSlot || context.Option.Kind == SpellSourceKind.PreparedSlot)
                 : 0;
         }
+
+        /// <summary>
+        /// U-1: Vance's Devoted move, The Exact Figure (free action, once per fight): as he casts a spell that calls for
+        /// a save, every target takes a -2 status penalty to that save. Used on the first such spell with a foe in it.
+        /// </summary>
+        private static void ExactFigure(CastContext context, IReadOnlyCollection<Combatant> targets)
+        {
+            var caster = context.Caster;
+            if (!caster.Feats.Contains(DevotedMoves.ExactFigureFeatId) || caster.FightUses.Contains(DevotedMoves.ExactFigureFeatId)
+                || SaveFor(context.Numbers.Defense) == null || !targets.Any(caster.IsFoeOf))
+            {
+                return;
+            }
+
+            caster.FightUses.Add(DevotedMoves.ExactFigureFeatId);
+            context.SaveModifiers.Add(new Modifier("The Exact Figure", -ExactFigurePenalty, ModifierType.Status));
+            context.Details.Add($"{caster.Name}: \"Hold still. This is exact.\" (The Exact Figure: -{ExactFigurePenalty} to the save)");
+            context.Encounter.Log.Float(caster, "The Exact Figure");
+        }
+
+        public const int ExactFigurePenalty = 2;
 
         /// <summary>A non-basic save's damage: full or double on the listed degrees, none otherwise.</summary>
         private static DamageRollResult ByDegree(SpellEffectData effect, DamageRollResult damage, DegreeOfSuccess save)
@@ -906,6 +929,9 @@ namespace Crpg.Game.Combat.Spells
             public ActiveSpell Active { get; }
 
             public int AttacksBefore { get; set; }
+
+            /// <summary>U-1: extra modifiers to every target's save against this casting (The Exact Figure).</summary>
+            public List<Modifier> SaveModifiers { get; } = new List<Modifier>();
 
             public DamageRollResult SharedDamage { get; set; }
 

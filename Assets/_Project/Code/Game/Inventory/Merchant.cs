@@ -12,14 +12,40 @@ namespace Crpg.Game.Inventory
     public sealed class Merchant
     {
         public Merchant(string name, IEnumerable<ItemData> stock)
+            : this(name, (stock ?? throw new ArgumentNullException(nameof(stock))).Select(i => new MerchantOffer(i)))
+        {
+        }
+
+        public Merchant(string name, IEnumerable<MerchantOffer> offers)
         {
             Name = name;
-            Stock = (stock ?? throw new ArgumentNullException(nameof(stock))).ToList();
+            Offers = (offers ?? throw new ArgumentNullException(nameof(offers))).ToList();
+            Stock = Offers.Select(o => o.Item).Distinct().ToList();
         }
 
         public string Name { get; }
 
+        /// <summary>U-1: what the shop lists, one row each; a scroll offer names its spell.</summary>
+        public IReadOnlyList<MerchantOffer> Offers { get; }
+
+        /// <summary>The items behind the offers (a scroll stocked with two spells is listed once).</summary>
         public IReadOnlyList<ItemData> Stock { get; }
+
+        /// <summary>Builds a shop's offers from its data stock ("item.id" or "item.id@spell.id").</summary>
+        public static IEnumerable<MerchantOffer> OffersFrom(IEnumerable<string> specs, ContentRegistry registry)
+        {
+            foreach (var spec in specs)
+            {
+                var itemId = ItemSpec.ItemId(spec);
+                var spellId = ItemSpec.SpellId(spec);
+                if (!registry.Contains(itemId) || (spellId != null && !registry.Contains(spellId)))
+                {
+                    continue;
+                }
+
+                yield return new MerchantOffer(registry.Get<ItemData>(itemId), spellId == null ? null : registry.Get<SpellData>(spellId));
+            }
+        }
 
         public static int BuyPrice(ItemData item, int quantity = 1) => item.PriceCopper * quantity;
 
@@ -30,20 +56,29 @@ namespace Crpg.Game.Inventory
             return item.SellsAtFullPrice ? total : total / 2;
         }
 
-        /// <summary>Buys one into the buyer's pack. Returns why not, or null on success.</summary>
+        /// <summary>Buys one plain copy (no spell) into the buyer's pack. Returns why not, or null on success.</summary>
         public string TryBuy(ItemData item, Purse purse, CharacterInventory buyer)
         {
-            if (!Stock.Contains(item))
+            var offer = Offers.FirstOrDefault(o => o.Item == item && o.Spell == null) ?? Offers.FirstOrDefault(o => o.Item == item);
+            return offer == null ? $"{Name} doesn't sell {item.Name}." : TryBuy(offer, purse, buyer);
+        }
+
+        /// <summary>Buys one copy of an offer (a scroll comes with its spell). Returns why not, or null on success.</summary>
+        public string TryBuy(MerchantOffer offer, Purse purse, CharacterInventory buyer)
+        {
+            if (offer == null || !Offers.Any(o => o.Spec == offer.Spec))
             {
-                return $"{Name} doesn't sell {item.Name}.";
+                return $"{Name} doesn't sell {offer?.Name}.";
             }
+
+            var item = offer.Item;
 
             if (!purse.CanAfford(BuyPrice(item)))
             {
-                return $"Not enough money: {item.Name} costs {Purse.Format(BuyPrice(item))}.";
+                return $"Not enough money: {offer.Name} costs {Purse.Format(BuyPrice(item))}.";
             }
 
-            var bought = new InventoryItem(item);
+            var bought = new InventoryItem(item) { Spell = offer.Spell };
             if (!buyer.Grid.TryAdd(bought))
             {
                 return "There's no room in the pack.";
@@ -63,5 +98,24 @@ namespace Crpg.Game.Inventory
 
             purse.Add(SellPrice(item.Item, item.Quantity));
         }
+    }
+
+    /// <summary>U-1: one row in a shop: an item, and for a scroll or wand the spell it holds.</summary>
+    public sealed class MerchantOffer
+    {
+        public MerchantOffer(ItemData item, SpellData spell = null)
+        {
+            Item = item ?? throw new ArgumentNullException(nameof(item));
+            Spell = spell;
+        }
+
+        public ItemData Item { get; }
+
+        public SpellData Spell { get; }
+
+        public string Spec => ItemSpec.Format(Item.Id, Spell?.Id);
+
+        /// <summary>"1st-rank Scroll: heal", or the item's name.</summary>
+        public string Name => Spell == null ? Item.Name : $"{Item.Name}: {Spell.Name}";
     }
 }

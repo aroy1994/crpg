@@ -191,6 +191,36 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         [Test]
+        public void Shop_SellsScrolls_WithTheirSpell()
+        {
+            var merchant = new Merchant("Chapel", Merchant.OffersFrom(new[] { "item.1st-rank-scroll@spell.heal", "item.1st-rank-scroll@spell.bless", "item.missing@spell.heal" }, Registry));
+            Assert.AreEqual(2, merchant.Offers.Count, "unknown items are skipped");
+            Assert.AreEqual(1, merchant.Stock.Count, "one scroll item behind two offers");
+            var purse = new Purse(1000);
+            var inventory = new CharacterInventory();
+            Assert.IsNull(merchant.TryBuy(merchant.Offers[1], purse, inventory));
+            var scroll = inventory.Grid.Items.Single();
+            Assert.AreEqual("spell.bless", scroll.Spell.Id);
+            Assert.AreEqual("item.1st-rank-scroll@spell.bless", scroll.Spec);
+            Assert.AreEqual(600, purse.Copper, "a 1st-rank scroll costs 4 crowns");
+            StringAssert.Contains("doesn't sell", merchant.TryBuy(new MerchantOffer(Registry.Get<ItemData>("item.1st-rank-scroll"), Registry.Get<SpellData>("spell.grease")), purse, inventory));
+        }
+
+        [Test]
+        public void ShopScrolls_HoldSpellsTheirRankCanCarry()
+        {
+            var specs = Registry.OfType<MerchantData>().SelectMany(m => m.Stock).Where(spec => ItemSpec.SpellId(spec) != null).ToList();
+            Assert.GreaterOrEqual(specs.Count, 10, "the chapel and Fennick sell scrolls");
+            foreach (var spec in specs)
+            {
+                var scroll = (ConsumableData)Registry.Get<ItemData>(ItemSpec.ItemId(spec));
+                var spell = Registry.Get<SpellData>(ItemSpec.SpellId(spec));
+                Assert.LessOrEqual(spell.Rank, scroll.SpellRank, spec);
+                Assert.IsFalse(spell.IsCantrip || spell.IsFocus, spec + ": no cantrips or focus spells on scrolls");
+            }
+        }
+
+        [Test]
         public void Shop_BuyAndSell_MoveMoneyAndItems()
         {
             var merchant = new Merchant("Test Merchant", new[] { Registry.Get<ItemData>("item.longsword") });
@@ -207,11 +237,12 @@ namespace Crpg.Tests.EditMode.Game
             CollectionAssert.IsEmpty(inventory.Grid.Items);
         }
 
-        [TestCase(0, "0 cp")]
-        [TestCase(7, "7 cp")]
-        [TestCase(150, "1 gp 5 sp")]
-        [TestCase(6000, "60 gp")]
-        [TestCase(12345, "12 pp 3 gp 4 sp 5 cp")]
+        [TestCase(0, "0 pennies")]
+        [TestCase(1, "1 penny")]
+        [TestCase(7, "7 pennies")]
+        [TestCase(150, "1 crown 5 shillings")]
+        [TestCase(6000, "60 crowns")]
+        [TestCase(12345, "12 sovereigns 3 crowns 4 shillings 5 pennies")]
         public void Purse_ShowsCoins(int copper, string text)
         {
             Assert.AreEqual(text, Purse.Format(copper));
@@ -303,7 +334,7 @@ namespace Crpg.Tests.EditMode.Game
             party.Add(Registry.Get<BuildData>("build.wren-ashby").Clone());
             party.AwardExperience(80);
             Assert.IsTrue(party.Members.All(m => m.Experience == 80));
-            Assert.AreEqual("15 gp", party.Purse.ToString());
+            Assert.AreEqual("15 crowns", party.Purse.ToString());
             Assert.AreSame(party.Members[0], party.MainCharacter);
         }
     }

@@ -29,6 +29,9 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator Fresh()
         {
             GameSession.Clear();
+
+            // U-1: banter (the test companions are Tobs and Vance) would hold a conversation open over a quicksave.
+            Crpg.Unity.Story.StoryDirector.BanterOn = false;
             foreach (var slot in SaveService.Instance.Slots.List())
             {
                 SaveService.Instance.Slots.Delete(slot);
@@ -41,6 +44,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator Forget()
         {
+            Crpg.Unity.Story.StoryDirector.BanterOn = true;
             GameSession.Clear();
             yield return null;
         }

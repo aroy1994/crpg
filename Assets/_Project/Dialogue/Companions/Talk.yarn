@@ -1,0 +1,112 @@
+// U-1: "Talk" on a companion in the party (portrait right-click, or the Talk button on their sheet). Opens their
+// current conversation: their companion quest if it's ready to start, where it stands if it's open, then how they
+// feel about the player (approval), and one or two idle lines. Banter can still start the quests by itself; each
+// start node sets its own started flag, so a quest never starts twice. The node is named in the companion's data
+// (talkNode).
+
+title: Talk_Wren
+---
+<<if flag("flag.m5-evidence-found") and not flag("flag.c1-started") and approval_at_least("companion.wren-ashby", "Loyal")>>
+    <<jump C1_Start>>
+<<endif>>
+<<if quest_state("quest.c1-burned-village") == "active">>
+    <<if not flag("flag.c1-harrow-confronted")>>
+        Wren: Harrow's with Sir Garrick's men, by their lodgings in the Diggings. I'm ready when you are.
+    <<else>>
+        Wren: I've seen his face now. I'll finish this the way I said I would.
+    <<endif>>
+<<endif>>
+<<if approval_at_least("companion.wren-ashby", "Devoted")>>
+    Wren: Whatever comes out of that mine, I'm at your back. You don't have to ask.
+<<elseif approval_at_least("companion.wren-ashby", "Loyal")>>
+    Wren: You keep your word. I've known captains who couldn't manage that.
+<<elseif approval_at_least("companion.wren-ashby", "Friendly")>>
+    Wren: You're all right. Don't let it go to your head.
+<<elseif approval_at_least("companion.wren-ashby", "Neutral")>>
+    Wren: Something on your mind?
+<<else>>
+    Wren: I'm still here. Don't mistake that for agreeing with you.
+<<endif>>
+-> How are you holding up? #line:talk_wren_holding
+    <<if flag("flag.m6-done")>>
+        Wren: I've stood in a lot of bad places. That breach was the worst. I sleep with a candle now.
+    <<elseif flag("flag.m3-done")>>
+        Wren: Tunnels aren't my ground. Give me an open field and a fair enemy.
+    <<else>>
+        Wren: Fine. Boots are dry, blade's sharp. That's most of soldiering.
+    <<endif>>
+-> What do you make of Silverdell? #line:talk_wren_town
+    Wren: Good people, bad landlords. Same as everywhere the war touched.
+-> Nothing. Let's keep moving. #line:talk_wren_bye
+    Wren: Lead on.
+===
+
+title: Talk_Tobs
+---
+<<if flag("flag.m5-done") and not flag("flag.m5-tobs-turned-in") and not flag("flag.c2-started")>>
+    <<jump C2_Start>>
+<<endif>>
+<<if quest_state("quest.c2-what-we-buried") == "active">>
+    <<if not flag("flag.c2-doors-done")>>
+        Tobs: Still got tags in my pocket. Coombs in Old Dell, Gerta Stone, Old Hamm on the chapel steps.
+    <<elseif not flag("flag.c2-fletch-found")>>
+        Tobs: Fletch drinks at the Lucky Strike. I know which stool. I've been not-thinking about it all day.
+    <<else>>
+        Tobs: Let's finish it. Whatever finishing means.
+    <<endif>>
+<<endif>>
+<<if approval_at_least("companion.tobias-underhill", "Devoted")>>
+    Tobs: You know what? I'd follow you down a flooded shaft. I have, actually. Twice.
+<<elseif approval_at_least("companion.tobias-underhill", "Loyal")>>
+    Tobs: Funny thing. I keep waiting for you to sell me out. You keep not doing it.
+<<elseif approval_at_least("companion.tobias-underhill", "Friendly")>>
+    Tobs: Need something? Lock picked, pocket emptied, joke told?
+<<elseif approval_at_least("companion.tobias-underhill", "Neutral")>>
+    Tobs: Boss.
+<<else>>
+    Tobs: What. I'm walking, aren't I?
+<<endif>>
+-> How are you holding up? #line:talk_tobs_holding
+    <<if flag("flag.c2-done")>>
+        Tobs: Lighter. Not light. Lighter.
+    <<elseif flag("flag.m5-done")>>
+        Tobs: I hear the blast sometimes. When it's quiet. So I talk a lot. You've noticed.
+    <<else>>
+        Tobs: Never better. That's a lie, but it's a cheerful one.
+    <<endif>>
+-> Got any advice? #line:talk_tobs_advice
+    Tobs: Never trust a man who counts his coins twice. Or a mine that's gone quiet.
+-> Nothing. Let's go. #line:talk_tobs_bye
+    Tobs: Going.
+===
+
+title: Talk_Vance
+---
+<<if flag("flag.m6-done") and not flag("flag.ward-fragment-taken") and not flag("flag.c3-requested") and not flag("flag.c3-started")>>
+    <<jump C3_Request>>
+<<endif>>
+<<if quest_state("quest.c3-locked-margin") == "active" and not flag("flag.c3-margin-read")>>
+    Vance: When we next rest, I'll read the margin aloud. Somewhere quiet, please. And dry.
+<<endif>>
+<<if approval_at_least("companion.aurelian-vance", "Devoted")>>
+    Vance: I've stopped writing you up as a case study. That's the highest compliment I know how to pay.
+<<elseif approval_at_least("companion.aurelian-vance", "Loyal")>>
+    Vance: You listen. Most people only wait for me to finish.
+<<elseif approval_at_least("companion.aurelian-vance", "Friendly")>>
+    Vance: Yes? I was in the middle of a thought, but it'll keep.
+<<elseif approval_at_least("companion.aurelian-vance", "Neutral")>>
+    Vance: Questions? I have answers. Some of them are even correct.
+<<else>>
+    Vance: I'm still taking notes. You might not like what's in them.
+<<endif>>
+-> How are you holding up? #line:talk_vance_holding
+    <<if flag("flag.m6-done")>>
+        Vance: The rings down there were a language. I read three words of it. I can't stop reading them.
+    <<else>>
+        Vance: Splendidly. Cold, damp and underfunded, but splendidly.
+    <<endif>>
+-> What do you think of the mark? #line:talk_vance_mark
+    Vance: I think it's writing. And writing wants to be read. That should worry us both.
+-> Nothing. Carry on. #line:talk_vance_bye
+    Vance: I always do.
+===

@@ -77,7 +77,7 @@ namespace Crpg.Tests.EditMode.Game
         {
             var merchants = Registry.OfType<MerchantData>().ToList();
             Assert.GreaterOrEqual(merchants.Count, 4, "Maren, the smith, the chapel stores and the alchemist");
-            foreach (var item in merchants.SelectMany(m => m.Stock).Select(id => Registry.Get<ItemData>(id)))
+            foreach (var item in merchants.SelectMany(m => m.Stock).Select(id => Registry.Get<ItemData>(ItemSpec.ItemId(id))))
             {
                 Assert.That(item.Level, Is.InRange(0, 3), item.Id);
                 Assert.Greater(item.PriceCopper, 0, item.Id);

@@ -131,6 +131,9 @@ namespace Crpg.Game.Combat
         /// <summary>Once-a-day abilities already used today (shared with the party member, so it lasts past the fight).</summary>
         public ISet<string> DailyUses { get; set; } = new HashSet<string>();
 
+        /// <summary>U-1: once-a-fight abilities already used in this fight (a combatant lasts one fight).</summary>
+        public ISet<string> FightUses { get; } = new HashSet<string>();
+
         /// <summary>Sneak attack dice against off-guard targets, or null.</summary>
         public DiceExpression PrecisionDiceVsOffGuard { get; set; }
 

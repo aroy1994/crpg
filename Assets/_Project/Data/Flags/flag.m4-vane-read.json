@@ -1,0 +1,10 @@
+{
+  "id": "flag.m4-vane-read",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark read Vane",
+  "description": "M4 (U-1): the player let the Mark read Sir Garrick, a favor. Learns the same as the Diplomacy check (also sets m4-vane-slipped).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M4_VaneMark."
+}

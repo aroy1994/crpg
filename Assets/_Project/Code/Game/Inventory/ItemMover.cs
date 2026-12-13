@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Crpg.Data;
 
 namespace Crpg.Game.Inventory
@@ -16,12 +17,12 @@ namespace Crpg.Game.Inventory
     /// <summary>A dragged item and where it is now. Shop items aren't owned yet: <see cref="StockItem"/> is what would be bought.</summary>
     public sealed class ItemSource
     {
-        private ItemSource(ItemPlace place, InventoryItem item, CharacterInventory owner, ItemData stockItem)
+        private ItemSource(ItemPlace place, InventoryItem item, CharacterInventory owner, MerchantOffer offer)
         {
             Place = place;
             Item = item;
             Owner = owner;
-            StockItem = stockItem;
+            Offer = offer;
         }
 
         public ItemPlace Place { get; }
@@ -31,7 +32,10 @@ namespace Crpg.Game.Inventory
         /// <summary>The character carrying it (grid or slot), else null.</summary>
         public CharacterInventory Owner { get; }
 
-        public ItemData StockItem { get; }
+        public ItemData StockItem => Offer?.Item;
+
+        /// <summary>U-1: the shop row being bought (with a scroll's spell), else null.</summary>
+        public MerchantOffer Offer { get; }
 
         public ItemData Data => Item?.Item ?? StockItem;
 
@@ -43,7 +47,9 @@ namespace Crpg.Game.Inventory
 
         public static ItemSource InLoot(InventoryItem item) => new ItemSource(ItemPlace.Loot, item, null, null);
 
-        public static ItemSource InShop(ItemData stockItem) => new ItemSource(ItemPlace.Shop, null, null, stockItem);
+        public static ItemSource InShop(ItemData stockItem) => new ItemSource(ItemPlace.Shop, null, null, new MerchantOffer(stockItem));
+
+        public static ItemSource InShop(MerchantOffer offer) => new ItemSource(ItemPlace.Shop, null, null, offer);
     }
 
     /// <summary>The shared places items move between: the stash, the loot pile, the party's money and the open shop.</summary>
@@ -186,7 +192,7 @@ namespace Crpg.Game.Inventory
 
         private static string Buy(ItemSource source, CharacterInventory target, ItemPlaces places)
         {
-            return places.Merchant == null ? "No merchant is open." : places.Merchant.TryBuy(source.StockItem, places.Purse, target);
+            return places.Merchant == null ? "No merchant is open." : places.Merchant.TryBuy(places.Merchant.Offers.FirstOrDefault(o => o.Spec == source.Offer?.Spec) ?? source.Offer, places.Purse, target);
         }
 
         private static void Detach(ItemSource source, ItemPlaces places)
