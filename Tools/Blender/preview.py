@@ -50,8 +50,11 @@ def _camera(name, direction, target, distance, ortho_scale):
     return cam
 
 
-def render(objects, path):
-    """Renders the objects (already placed, origin at their base) and saves the three-view PNG to path."""
+def render(objects, path, color_type="VERTEX"):
+    """Renders the objects (already placed, origin at their base) and saves the three-view PNG to path.
+
+    color_type: "VERTEX" for our kit (colors in the mesh), "TEXTURE" for imported models with baked textures (W-1).
+    """
     scene = bpy.context.scene
     lo, hi = _bounds(objects)
     block = _scale_block(hi.x + 0.6)
@@ -61,7 +64,7 @@ def render(objects, path):
 
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "STUDIO"
-    scene.display.shading.color_type = "VERTEX"
+    scene.display.shading.color_type = color_type
     # The kit writes its colors to a "Col" corner attribute; Workbench shows the active one.
     for obj in objects:
         attrs = getattr(obj.data, "color_attributes", None)

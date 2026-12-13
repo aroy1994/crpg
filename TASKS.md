@@ -1609,3 +1609,38 @@ Tests: EditMode 1471 pass (2 skipped); PlayMode 112 pass (43 skipped), 0 failed;
 3. **The title** is still "Untitled CRPG". Is there a working name for 0.1.0?
 4. **Code signing:** the exe is unsigned, so Windows SmartScreen warns. The README explains "Run anyway". A signing certificate costs money, so default: unsigned.
 5. **The ORC attribution lines** (above) need your copy from the books before the build goes past friends.
+
+# Batch 6b: art import test and music (queued 2026-12-13)
+
+**Runs unattended like Batch 6.** Spec: `docs/systems/batch-6b.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Push after every task, and put "Questions for the owner" in each Result. Nothing in W-1 goes into a story scene or the build.
+
+## [x] W-1 Import the bot computer's art (all kits)
+Spec section "W-1": every kit from `Tools/Blender/Imported/<kit>/` re-run in Blender 5.3.1 with render-and-check, imported to `Assets/_Project/Art/Generated/Bot/<Region>/<Kit>/`, W17 check on Skarn pieces, one scratch scene per region (not in the build), baked vs painted comparison on the Ravenhold wall kit; `[!]` if nothing is there. **Result:** All 14 kits from the bot computer are imported, re-built in Blender 5.3.1, checked and laid out in scratch scenes. Full per-piece report in `docs/art/bot-kits.md`; shots `docs/screenshots/W-1-1.png` to `W-1-7.png`; previews `Tools/Blender/Previews/bot-<kit>.png`.
+
+- **Kits found:** 6 Ravenhold (blackwood-hall-furniture, moor-and-slate-props, moor-farmstead, raven-tower-top, ravenhold-gatehouse, ravenhold-wall-kit), 6 Elder (elder-reliquary-plinth, elder-stair-and-bridge, elder-vault-door, and the three Regalia kits, which the bot marks DRAFT), 2 World (world-dungeon-and-ruins-clutter, world-village-and-road-clutter). **No Skarn kits exist**, so there is no Skarn scene and nothing to mark `draft-w17`.
+- **Blender 5.3.1 re-run:** 13 of 14 build scripts ran clean (export and renders). One break: in world-village-and-road-clutter, the road milestone's Exact boolean now carries the cutter's empty material slot across, and the script's checks crashed on it. Fixed by giving the cutter the milestone's stone material (two lines, commented in the script); the kit then built all 11 pieces and its renders look right. Every script also warns that `use_nodes` goes away in Blender 6.0 (fine for now). The 5.3 exports differ in file size from the bot's 4.2 ones (up to about 45% on small props); I imported the bot's own committed exports, not my re-runs.
+- **Import:** `Assets/_Project/Art/Generated/Bot/<Region>/<Kit>/` (68 models, 177 MB) by the new menu CRPG > Art > Import Bot Kits (`Code/Editor/BotKitImporter.cs`, re-runnable). Showcase, assembly-demo and "-set" files are skipped. All textures matched; normal maps set as normal maps. Each material has a Baked (URP Lit) and a Painted (our `Crpg/World/Painted`) version; models use Baked.
+- **Tangents matter:** with Unity's own (Mikk) tangents the normal maps showed dark triangle blotches. Importing the bot's tangents fixed it, so the importer does that.
+- **Scale and pivots:** correct (wall section 8.00 m, door heights fit the 1.8 m figure). Pivots off the ground that look deliberate: ravenhold-parapet-crenellated (sits on a wall), ravenhold-crag and wall-rock-outcrop (sink into the ground), elder-bridge-narrow (raised deck), iron-candle-sconce and iron-wall-chains (wall-mounted). Wall pieces snap on 2 m and 4 m steps.
+- **Triangles:** Ravenhold kits 2.5k to 7k each, fine. Elder pieces are heavy for single props: reliquary plinth 6.7k for one 1.3 m piece, vault door 6.4k. Regalia crown of rings is 6.1k for a 0.27 m object, far more than a 27 cm prop needs. World clutter kits are about 24k across 11 pieces each.
+- **No LODs and no colliders** in any kit; both would have to be added before use in a story scene.
+- **Problems by kit:** elder-vault-door reads as a black disc at game distance (near-black colour map, the emissive rings barely show; W-1-4). Regalia kits are drafts and the crown is over-detailed (W-1-5). The gatehouse and farmstead "-assembled" pieces are whole buildings, useful as a reference but heavy as one mesh. Everything else reads clearly at game distance (W-1-3, W-1-6, W-1-7).
+- **Baked vs painted (Ravenhold wall kit, W-1-1 against W-1-2):** I recommend **Baked** (URP Lit with the bot's normal maps and tangents). It holds the stone detail and sits well in moody dusk light. Painted on the same colour maps gives black patches where the maps have dark baked shading, and loses the block detail. The Painted materials are kept beside the Baked ones for comparison.
+- **Scratch scenes:** `Scenes/ArtFuture/Art_Future_Ravenhold`, `_Elder`, `_World`, with a Polytope figure (1.8 m) for scale (it stands in a T-pose, no animator). Not in the build list. A player build check finds **0** bot assets in the build (200 MB, unchanged).
+- **W17 (concept sheets only):** skarn-hall-01's roof smoke-hole glows blue-white, which W17 allows only for the Breach; skarn-longship-01's round shields could read as rings. Worth fixing before any Skarn kit is made.
+- **Git LFS size:** this commit adds about 566 MB of kits (blend, FBX, GLB, textures, renders) plus 177 MB of Unity copies. With the earlier 135 MB, LFS storage is near 880 MB, close to GitHub's free 1 GB. `*.glb` is now an LFS type.
+- **Reference pictures that would have helped:** a painted-style stone wall you like (to tune the painted look), the vault door as you picture it in its hall, and a Skarn hall.
+- Previews for every kit were rendered in Blender (textured, three views, 1.8 m block). An empty folder `C:\Tools\Blender\Previews` was made by mistake during a preview run; the safety check stopped me removing a folder at drive level, so please delete it.
+- Tests: EditMode 1475 passed, 0 failed.
+
+**Questions for the owner:**
+1. Baked or Painted for the bot kits? (Default: Baked.)
+2. Git LFS is near 880 MB of a likely 1 GB free quota. Buy a data pack, or drop the duplicate GLB exports and renders from LFS in a later task? (Default: nothing changed yet.)
+3. Should the bot rebuild the Elder vault door lighter, and the crown with fewer triangles? (Default: listed for the bot computer, not changed here.)
+4. Should LODs and colliders be added by our importer, or by the bot's scripts? (Default: by the bot's scripts, so the source stays in one place.)
+
+## [ ] W-2 Music
+Spec section "W-2": fill the `audio.*` music slots from the two imported music packs, through GameMixer; leave poor fits empty and list gaps in `docs/audio/needs.md`; `[!]` if the packs aren't imported. **Result:**
+
+## [ ] W-3 The brood-mother
+Spec section "W-3": `creature.breach-brood-horror` shows as "the brood-mother", with renamed abilities (IDs unchanged); Teen check; not placed in any first-release encounter. **Result:**
