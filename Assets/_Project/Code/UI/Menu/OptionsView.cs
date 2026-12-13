@@ -101,12 +101,15 @@ namespace Crpg.UI.Menu
                 ChangedGraphics();
             }));
 
-            var presets = new[] { "Project default" }.Concat(QualitySettings.names).ToList();
-            body.Add(Choice("Quality", presets, g.Quality + 1, i =>
+            // V-5: Low / Medium / High (GraphicsQuality), each with a line on what it gives up.
+            var levels = Crpg.Unity.Settings.GraphicsQuality.Levels;
+            var quality = Choice("Quality", levels.Select(Crpg.Unity.Settings.GraphicsQuality.Label).ToList(), Math.Max(0, Array.IndexOf(levels, g.QualityLevel)), i =>
             {
-                g.Quality = i - 1;
+                g.QualityLevel = levels[i];
                 ChangedGraphics();
-            }));
+            });
+            body.Add(quality);
+            body.Add(UiKit.Label(Crpg.Unity.Settings.GraphicsQuality.Description(g.QualityLevel), "muted"));
 
             body.Add(Check("Vertical sync", g.VSync, on =>
             {

@@ -75,6 +75,7 @@ namespace Crpg.Game.Saves
                 return new List<SaveSlotInfo>();
             }
 
+            RecoverInterruptedWrites();
             return Directory.GetFiles(Folder, "*.json").Select(Info)
                 .OrderByDescending(s => s.Header?.SavedAtUtc ?? File.GetLastWriteTimeUtc(s.Path))
                 .ToList();
@@ -159,19 +160,11 @@ namespace Crpg.Game.Saves
             Directory.CreateDirectory(Folder);
             var path = System.IO.Path.Combine(Folder, file + ".json");
 
-            // Write beside the old file, then swap, so a crash mid-write never leaves a broken save.
-            var temp = path + ".tmp";
-            File.WriteAllText(temp, SaveFormat.Text(save));
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
-
-            File.Move(temp, path);
+            WriteAtomically(path, System.Text.Encoding.UTF8.GetBytes(SaveFormat.Text(save)));
             var thumbnailPath = System.IO.Path.ChangeExtension(path, ".png");
             if (thumbnail != null)
             {
-                File.WriteAllBytes(thumbnailPath, thumbnail);
+                WriteAtomically(thumbnailPath, thumbnail);
             }
             else if (File.Exists(thumbnailPath))
             {
@@ -179,6 +172,61 @@ namespace Crpg.Game.Saves
             }
 
             return new SaveResult { Saved = true, Path = path, Message = kind == SaveKind.Manual ? $"Saved \"{name}\"." : $"{name} done." };
+        }
+
+        /// <summary>The suffix of a file being written; it only becomes the real file once it is complete.</summary>
+        public const string TempSuffix = ".tmp";
+
+        /// <summary>
+        /// V-5: writes the whole file beside the old one (flushed to the disk), then swaps it in with one replace. If the
+        /// game closes at any moment, either the old file or the new one is there whole: never half of one, never none.
+        /// </summary>
+        public static void WriteAtomically(string path, byte[] bytes)
+        {
+            var temp = path + TempSuffix;
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                stream.Write(bytes, 0, bytes.Length);
+                stream.Flush(true);
+            }
+
+            if (File.Exists(path))
+            {
+                File.Replace(temp, path, null);
+            }
+            else
+            {
+                File.Move(temp, path);
+            }
+        }
+
+        /// <summary>
+        /// V-5: a write cut off before its swap leaves a ".tmp" behind. If the save it was for is there, the leftover is
+        /// dropped; if not (a first save cut off at the very end), a complete leftover becomes the save.
+        /// </summary>
+        public void RecoverInterruptedWrites()
+        {
+            foreach (var temp in Directory.GetFiles(Folder, "*" + TempSuffix))
+            {
+                var target = temp.Substring(0, temp.Length - TempSuffix.Length);
+                try
+                {
+                    if (!File.Exists(target) && target.EndsWith(".json"))
+                    {
+                        SaveFormat.Parse(File.ReadAllText(temp));
+                        File.Move(temp, target);
+                    }
+                    else
+                    {
+                        File.Delete(temp);
+                    }
+                }
+                catch (Exception e) when (e is Newtonsoft.Json.JsonException || e is IOException || e is InvalidOperationException)
+                {
+                    // Half-written: it was never the save, so it goes.
+                    File.Delete(temp);
+                }
+            }
         }
 
         private static SaveSlotInfo Info(string path)

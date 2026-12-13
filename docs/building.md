@@ -54,6 +54,17 @@ Last run (2026-12-06), both pack setups:
 | Base game only | pack.base 0.1.0 | 2500 | Passed: fight won in round 2 |
 | With the test DLC | pack.base 0.1.0, pack.test-dlc 0.1.0 | 2504 | Passed: fight won in round 3 |
 
+## The build to share (V-7)
+**CRPG > Build > Release Zip** (batch mode: `-executeMethod Crpg.Editor.PlayerBuild.BuildReleaseFromCommandLine`) builds the player without the test DLC into `Builds/CRPG-<version>-win64/`, adds `README.txt` (from `docs/release/README.txt`) and a `Licenses` folder (`LICENSES/ORC-NOTICE.md` and the fonts' OFL texts), and zips it all to `Builds/CRPG-<version>-win64.zip`. Unity's "DoNotShip" and "DontShip" folders stay out of the zip. `Builds/` is git-ignored: never commit the zip.
+
+The version is **Player Settings > Version** (`bundleVersion`, now 0.1.0). It shows on the main menu and is the first line of each log file.
+
+## Frame rate (V-5)
+`Crpg.exe -perftest [table.md] -screen-width 1920 -screen-height 1080 -screen-fullscreen 0` takes a four-person party round every story scene at midday. In each scene, at each Quality level with vsync off, it settles for 4 s, then pans the camera in a slow circle for 10 s. It writes a table (average, 1% low and worst frame, draw calls) plus any errors logged on the way, then quits. Without a path, the table goes to the data folder as `perftest.md`.
+
+## Log files (V-5)
+The built game writes one log per run to `%USERPROFILE%AppDataLocalLowRoy GamesCRPGLogscrpg-<date>-<time>.log`. It keeps the newest 10. After 4 MB it keeps only warnings and errors. The editor doesn't write these; it keeps to the Console.
+
 ## Known issues
 
 - **Fixed in B-2:** a build used to hang at startup. It read each of its 2,500 content files as a separate Addressables asset and released each one at once, which unloaded and reloaded the bundle every time; a synchronous wait on a bundle that is still unloading never finishes. Packs now ship as one archive each and stay loaded until reading ends. Content loads in about 0.2 s.

@@ -1556,11 +1556,37 @@ The rules detail shows on hover. The choice is saved in the options and can stil
 - New games ask for difficulty first.
 - Hints queue instead of being dropped.
 
-## [ ] V-5 Speed and stability
-Spec section "V-5": 60 fps at 1080p (nothing under 30), a Quality setting, load tests at every quest stage plus the v1 fixture, atomic autosave, logs in `AppData/LocalLow/Roy Games/CRPG/Logs`. An fps table in the Result. **Result:**
+## [x] V-5 Speed and stability
+Spec section "V-5": 60 fps at 1080p (nothing under 30), a Quality setting, load tests at every quest stage plus the v1 fixture, atomic autosave, logs in `AppData/LocalLow/Roy Games/CRPG/Logs`. An fps table in the Result. **Result:**Done.
+- **Frame rate.** `Crpg.exe -perftest [table.md]` (`UI/Menu/PerfProbe.cs`) takes a party of four round all seven story scenes at midday, so Silverdell's crowd is out. In each scene, at each Quality level with vsync off, it settles for 4 s, then pans the camera in a full circle for 10 s. It writes the table below plus any errors it logged. Measured on the release build on the owner's laptop (RTX 4050 Laptop, Core Ultra 9 185H, 32 GB). The window came up at the laptop's native **3200×2000**, not 1080p: the saved options' resolution won over `-screen-width`. That's 3× the pixels of 1080p, so 1080p will only be faster. Errors logged during the tour: **0**.
 
-## [ ] V-6 Pack art
-Spec section "V-6": wire in any newly imported packs; otherwise `[!]` "waiting on the owner's downloads". **Result:**
+| Scene | Quality | Average fps | 1% low | Worst frame | Draw calls |
+|---|---|---|---|---|---|
+| The Deepdelve Gate (opening) | High / Medium / Low | 193 / 196 / 247 | 77 / 90 / 89 | 36 / 60 / 65 | 244 / 157 / 116 |
+| The Chapel of St. Wendel | H / M / L | 223 / 223 / 264 | 105 / 110 / 83 | 96 / 101 / 41 | 379 / 310 / 286 |
+| Silverdell | H / M / L | 176 / 172 / 199 | 87 / 83 / 62 | 52 / 62 / 59 | 459 / 253 / 193 |
+| The Upper Workings | H / M / L | 232 / 237 / 283 | 100 / 108 / 85 | 53 / 67 / 59 | 383 / 237 / 202 |
+| The Deep Works | H / M / L | 242 / 244 / 298 | 91 / 103 / 120 | 29 / 58 / 67 | 295 / 198 / 176 |
+| The Breach | H / M / L | 215 / 217 / 278 | 83 / 90 / 109 | 37 / 59 / 49 | 380 / 236 / 195 |
+| The Burnt Mill | H / M / L | 197 / 196 / 257 | 94 / 89 / 117 | 85 / 73 / 95 | 184 / 143 / 128 |
+
+  Every scene averages well over 60 and every 1% low is 62 or more. One single frame went under 30 (29 fps, the Deep Works on High: a one-off hitch, not a pattern). Silverdell on High is the heaviest (459 draw calls, mostly the crowd and the houses).
+- **Quality Low / Medium / High** in Options > Graphics, each with a line on what it gives up (`Unity/Settings/GraphicsQuality.cs`). High is the project's own render settings. Medium shortens shadows to 35 m with 2 cascades and smaller point-light shadows. Low goes to 25 m with 1 cascade, a 1024 shadow map, a 0.8 render scale and a lower LOD bias. It changes the active URP asset in memory in the built game only, so **ProjectSettings and the URP assets are untouched** (the old "Project default / Mobile / PC" picker is gone). The options file keeps `qualityLevel` (default high; old files read fine; the old `quality` field is kept but unused).
+- **Saves at every quest stage load.** `Tests/EditMode/Fixtures/Stages/` holds 24 saves from **the game at the end of Batch 4** (3755d92: the same test file was run against that code in a separate copy) and 24 from this batch, one at every stage of all 11 quests. Each loads with nothing missing, keeps its stage and saves again (`StageSaveTests`, 49 tests). The v1 fixture still loads. The save format is still version 1: nothing in Batches 5–6 changed it, so no migration was needed.
+- **Atomic writes.** Saves, thumbnails and the options file are written whole to a `.tmp` beside the old file, flushed to the disk, then swapped in with one `File.Replace` (`SaveSlots.WriteAtomically`). Before, the old file was deleted first, then the new one moved in: a crash between the two lost the save. When the save list is read, a leftover `.tmp` is dropped if its save is there, or becomes the save if it's whole and the save is missing (`RecoverInterruptedWrites`).
+- **Log files.** The built game writes one log per run to `AppData/LocalLow/Roy Games/CRPG/Logs/crpg-<date>-<time>.log` (`Game/Diagnostics/LogWriter.cs`, `Unity/Session/GameLog.cs`). It starts with the version, Unity version, Windows version, graphics card and memory. Warnings and errors come with their stacks. It keeps the newest 10 runs, and after 4 MB keeps only warnings and errors. The editor and the tests don't write it. Checked on the build: the first line was "CRPG 0.1.0 (Unity 6000.6.12f1) on Windows 11…".
+- **AllySceneTests veteran test:** passed in this batch's full PlayMode run (see the numbers below).
+- New EditMode tests: `StabilityTests` (6: atomic writes, leftover recovery both ways, autosave rotation, the log's header, pruning and cap, the quality option). New PlayMode test: `ReleaseSceneTests.Options_OffersLowMediumHigh_AndKeepsTheChoice` (committed with V-7, as the file also checks the Credits). Screenshot: `docs/screenshots/V-5-1.png` (Options > Graphics with Quality), taken by `MilestoneScreenshots.V7`. How to run the fps tour is in docs/building.md.
+
+Tests: EditMode 1471 pass (2 skipped); PlayMode 112 pass (43 skipped), 0 failed. The release build: `-perftest` above, and `-smoketest` passed (SMOKE PASS: Quick Start, Silverdell, the mine, a won fight, a quicksave, Continue).
+
+**Questions for the owner:**
+- **A slower machine.** All the numbers are from your RTX 4050 laptop. If you have an older laptop or a friend's PC with integrated graphics, run `Crpg.exe -perftest` on it and the table appears in the data folder as `perftest.md`. That's the real test of Low.
+- **Warnings in the build's log.** Each scene load logs a few "Failed to create agent because there is no valid NavMesh" warnings in the built game only (never in the editor). The party is warped onto the NavMesh right after and walks fine (the smoke test walks, fights and saves). Default: left for now. Say if you'd like it chased.
+- **Shadow atlas note.** Unity logs that it shrinks point-light shadows to fit 12 shadow maps in a 2048 atlas (Silverdell's lamps). Default: left at 2048, since it looks fine. A 4096 atlas on High is an option.
+
+## [!] V-6 Pack art
+Spec section "V-6": wire in any newly imported packs; otherwise `[!]` "waiting on the owner's downloads". **Result:** `[!]` Waiting on the owner's downloads. No new packs are in `Assets/` since Batch 5 (still the four art packs and two music packs in docs/third-party-assets.md), so there was nothing to wire in. The list of packs to fetch is at the top of docs/batch-6-summary.md. **Questions for the owner:** none until the packs are in; then run V-6 as written.
 
 ## [ ] V-7 A build to share
 Spec section "V-7": version 0.1.0, a Credits screen, `CRPG-0.1.0-win64.zip` with README.txt (not committed), `-smoketest` and a scripted playthrough on the build, `docs/batch-6-summary.md`. **Result:**

@@ -80,10 +80,7 @@ namespace Crpg.Unity.Settings
         public static void ApplyGraphics()
         {
             var g = Current.Graphics;
-            if (g.Quality >= 0 && g.Quality < QualitySettings.names.Length)
-            {
-                QualitySettings.SetQualityLevel(g.Quality, true);
-            }
+            GraphicsQuality.Apply(g.QualityLevel);
 
             QualitySettings.vSyncCount = g.VSync ? 1 : 0;
             Application.targetFrameRate = g.VSync || g.FrameCap <= 0 ? -1 : g.FrameCap;

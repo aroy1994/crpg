@@ -66,14 +66,7 @@ namespace Crpg.Game.Settings
         public void Save(string path)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            var temp = path + ".tmp";
-            File.WriteAllText(temp, ToJson());
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
-
-            File.Move(temp, path);
+            Saves.SaveSlots.WriteAtomically(path, System.Text.Encoding.UTF8.GetBytes(ToJson()));
         }
 
         private static readonly JsonSerializerSettings Json = new JsonSerializerSettings
@@ -98,8 +91,11 @@ namespace Crpg.Game.Settings
         public const string Windowed = "windowed";
         public static readonly IReadOnlyList<string> Modes = new[] { Fullscreen, Borderless, Windowed };
 
-        /// <summary>Index into the project's quality presets; -1 keeps the project default.</summary>
+        /// <summary>Before V-5: an index into the project's quality presets. No longer used; kept so old files read.</summary>
         public int Quality { get; set; } = -1;
+
+        /// <summary>V-5: "low", "medium" or "high" (see Crpg.Unity.Settings.GraphicsQuality).</summary>
+        public string QualityLevel { get; set; } = "high";
 
         public bool VSync { get; set; } = true;
 
@@ -114,7 +110,14 @@ namespace Crpg.Game.Settings
         public const float MinBrightness = -1f;
         public const float MaxBrightness = 1.5f;
 
-        public void Clamp() => Brightness = System.Math.Max(MinBrightness, System.Math.Min(MaxBrightness, float.IsNaN(Brightness) ? 0f : Brightness));
+        public void Clamp()
+        {
+            Brightness = System.Math.Max(MinBrightness, System.Math.Min(MaxBrightness, float.IsNaN(Brightness) ? 0f : Brightness));
+            if (QualityLevel != "low" && QualityLevel != "medium" && QualityLevel != "high")
+            {
+                QualityLevel = "high";
+            }
+        }
     }
 
     public sealed class AudioOptionsData
