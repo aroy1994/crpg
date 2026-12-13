@@ -50,6 +50,15 @@ namespace Crpg.Unity.Combat
             return new HeroPointPrompt(who, false, text, $"Assurance ({assured.Total})", "Roll");
         }
 
+        /// <summary>4c-2: the Mark offers Cold Surge on a hit (once a fight).</summary>
+        public static HeroPointPrompt ForColdSurge(Combatant who, Combatant target, bool forbidden)
+        {
+            var text = $"The cold in {who.Name}'s hand stirs as the blow lands on {target.Name}.\n"
+                + $"Let it surge? +{ColdSurge.Dice} void damage, and the Mark grows."
+                + (forbidden ? " [Anathema] Your saint forbids the Mark's bargains." : string.Empty);
+            return new HeroPointPrompt(who, false, text, "Let it surge (the Mark)", "Hold it back");
+        }
+
         public static HeroPointPrompt ForHeroicRecovery(Combatant who, int dyingWouldBe)
         {
             var n = who.HeroPoints.Current;

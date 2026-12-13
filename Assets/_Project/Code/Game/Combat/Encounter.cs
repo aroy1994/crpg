@@ -78,6 +78,9 @@ namespace Crpg.Game.Combat
 
         public IDiceRoller Roller { get; set; }
 
+        /// <summary>4c-2: the Mark's Cold Surge, when the story offers it in this fight (null otherwise).</summary>
+        public ColdSurge ColdSurge { get; set; }
+
         public CombatLog Log { get; } = new CombatLog();
 
         public EncounterState State { get; private set; } = EncounterState.NotStarted;

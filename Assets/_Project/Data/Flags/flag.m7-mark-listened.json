@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-mark-listened",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M7: the Mark listened to the council",
+  "description": "The Mark told the player Sir Garrick's calm is a bluff (a Whispered Secret).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_CouncilMark."
+}

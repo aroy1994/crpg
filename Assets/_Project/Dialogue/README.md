@@ -64,6 +64,9 @@ about (`<<declare $asked_about_gate = false>>`); they're saved too.
   not in the party.
 
 ## [The Mark] (D-3)
+
+4c-2: two Mark offers come from code, not Yarn. **Second Chance** (reroll a failed check, +3 Mark) is offered after a failed check whose option's line ID starts `line:m<n>_` (the main quest), so keep that prefix on M1–M7 check options. **Cold Surge** (+1d6 void on a hit, +3 Mark) is offered once a fight from the Breach on and in the M5 hideout. They share three offers in the release (`flag.mark-boon-offers`). A **Whispered Secret** is an ordinary `<<mark favor>>` option that reveals a secret in a `#mark` line.
+
 ```
 He wants to say yes. Let me give him a reason. #mark
 -> \[Accept the Mark's gift\] #line:test_gate_mark_accept

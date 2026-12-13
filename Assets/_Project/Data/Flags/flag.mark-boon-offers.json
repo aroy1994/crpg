@@ -1,0 +1,10 @@
+{
+  "id": "flag.mark-boon-offers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark's in-the-moment offers",
+  "description": "4c-2: how many times the Mark has offered Second Chance (reroll a failed main-quest check) or Cold Surge (in a fight). At most 3 in the release, shared.",
+  "type": "int",
+  "default": 0,
+  "setBy": "DialogueApi.MarkBoonOffered (dialogue panel, Cold Surge prompt)."
+}

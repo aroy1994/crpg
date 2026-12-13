@@ -1336,8 +1336,20 @@ Spec "4c-1" (fixes 1–10): Harrow in M7 after C1, C1 after M7, Wren at camp, To
   2. Agna Pike's price is 3 crowns (PM said "a few crowns"). Is she a stand-in only, or should she become a real merchant (Pike's Remedies)?
   3. A Cleared Rook leaves after the ending, so an S5 report still owed to him can't be made then. Should S5 close quietly in that case?
 
-## [ ] 4c-2 The Mark adds up
-Spec "4c-2" (fixes 11–13): main-path total of about 50–54 when always accepting, Whispered Secret, Second Chance, Cold Surge, the fragment offer. **Result:**
+## [x] 4c-2 The Mark adds up
+Spec "4c-2" (fixes 11–13): main-path total of about 50–54 when always accepting, Whispered Secret, Second Chance, Cold Surge, the fragment offer. **Result:** Done.
+- **The sum** (`StoryFixes4c2Tests`): always accepting on the main path is the Marking (10), seven favors (Penn, Rook's stare, M3, Vane, Vettel, the fragment, the council: 21) and two gifts (20), for **51, Marked**. Never accepting stays at 10, Faint. Accepting everything in the release (plus S1, C3, Vance's confrontation and all three in-the-moment offers) is 69, still short of Claimed (70).
+- **Whispered Secrets (+3):** Penn's [The Mark] option no longer needs Hollow Strength, and the Mark names Blackwood as the buyer (`flag.m2-penn-whispered`). Vane's existing Mark option now also names Harrow as his captain and the powder buyer (`flag.m4-harrow-whispered`). New at the M7 council: "[The Mark] Let the cold listen to them" (M7_CouncilMark, `flag.m7-mark-listened`): the Mark says Vane's calm is a bluff. Each has an [Anathema] version for a forbidden cleric.
+- **Second Chance (+3):** after a failed main-quest check (an option whose line ID starts `line:m<n>_`), once the hero point offer is done, the panel offers "[The Mark] Second Chance". It is a fortune effect, so never after a hero point reroll. Code: `DialogueApi.SecondChanceFor` and `RerollWithSecondChance`.
+- **Cold Surge (+3):** new `Game/Combat/ColdSurge.cs`, `Game/Story/MarkInCombat.cs` and a HUD prompt. When the hero's Strike or damaging spell hits, it offers +1d6 void, once per fight, from the Breach on (`flag.m5-done`) and in the M5 hideout. Against undead it does nothing and the Mark comments ("They were cold before you were born...").
+- **Rules fix:** void damage now harms only the living. The engine zeroes it against undead and void-healing creatures (`HarmedByVitality`), mirroring vitality. Checked on AoN Remaster (Rules ID 2308, Monster Abilities "Void Healing").
+- **Budget:** Second Chance and Cold Surge share three offers in the release (`flag.mark-boon-offers`). This keeps Claimed out of reach.
+- **The fragment (fix 13):** taken through a [The Mark] option, it sets `flag.m6-fragment-hidden`. The Vigil doesn't sense it (no +1 to their difficulty), with a line saying so.
+- Tests: StoryFixes4c2Tests (10). EditMode 1329 passed, 1 skipped. PlayMode 103 passed. `HeroPointQuiet` also uses up the Mark's three offers, so scripted fights and dialogue don't stall on those prompts.
+- **Questions for the owner:**
+  1. The PM default asked for Second Chance "at most three times" and Cold Surge "once per fight", but both at +3 would push an always-accepting player past Claimed. I made them share one budget of three offers. Is that right, or should Cold Surge give less Mark?
+  2. "Main-quest check" is any check option with a `line:m1_`–`line:m7_` line ID. Should S-quest checks count too?
+  3. Constructs: AoN only says void harms "living creatures". The engine treats non-undead constructs as living for now (the release has none).
 
 ## [ ] 4c-3 Lore and consistency
 Spec "4c-3" (fixes 14–24). **Result:**

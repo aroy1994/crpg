@@ -60,6 +60,9 @@ namespace Crpg.Tests.EditMode.Game
 
         public List<string> Chosen { get; } = new List<string>();
 
+        /// <summary>The line IDs ("line:m6_vigil_sign_easy") of every option that was available.</summary>
+        public List<string> OfferedLineIds { get; } = new List<string>();
+
         public List<string> Nodes { get; } = new List<string>();
 
         /// <summary>Lines and chosen options together, in order, for readable failure messages.</summary>
@@ -160,6 +163,10 @@ namespace Crpg.Tests.EditMode.Game
             foreach (var (option, text) in shown)
             {
                 Offered.Add(option.IsAvailable ? text : "(unavailable) " + text);
+                if (option.IsAvailable)
+                {
+                    OfferedLineIds.Add(option.Line.ID);
+                }
             }
 
             var available = shown.Where(s => s.option.IsAvailable).ToList();

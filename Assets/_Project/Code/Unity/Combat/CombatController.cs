@@ -376,6 +376,13 @@ namespace Crpg.Unity.Combat
                 return true;
             });
             Crpg.Game.Combat.HeroPointDice.Attach(Encounter, new PromptedHeroPointChoices(Stepper));
+            // 4c-2: the Mark's Cold Surge, from the Breach on and in the M5 hideout.
+            var surgeParty = GameSession.Party;
+            var forbidden = surgeParty != null && new Crpg.Game.Dialogue.DialogueApi(surgeParty).MarkForbidden();
+            var fightLog = Encounter.Log;
+            Crpg.Game.Story.MarkInCombat.Attach(Encounter, surgeParty, encounter?.EncounterId,
+                (who, target) => Stepper.Ask(HeroPointPrompt.ForColdSurge(who, target, forbidden)),
+                line => fightLog.Add(line));
             var clock = GameSession.Party?.Clock;
             if (clock != null)
             {

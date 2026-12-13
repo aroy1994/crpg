@@ -184,9 +184,11 @@ namespace Crpg.Rules.Creatures
         /// <summary>Applies rolled damage: defenses per type, then <see cref="TakeDamage(int, bool)"/>.</summary>
         public DamageTaken TakeDamage(DamageRollResult damage)
         {
-            if (!HarmedByVitality && damage.Amounts.Any(a => a.Type == DamageTypes.Vitality))
+            // Void damage is the mirror: it harms only the living, never undead or creatures with void healing (4c-2).
+            var ignored = HarmedByVitality ? DamageTypes.Void : DamageTypes.Vitality;
+            if (damage.Amounts.Any(a => a.Type == ignored))
             {
-                var amounts = damage.Amounts.Select(a => a.Type == DamageTypes.Vitality ? new DamageAmount(a.Type, a.BeforeCritical, 0) : a).ToList();
+                var amounts = damage.Amounts.Select(a => a.Type == ignored ? new DamageAmount(a.Type, a.BeforeCritical, 0) : a).ToList();
                 damage = new DamageRollResult(amounts, damage.Rolls, damage.Modifiers, damage.Critical) { NonMagical = damage.NonMagical };
             }
 

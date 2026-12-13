@@ -126,12 +126,14 @@ Vance: Here. My notes so far. Read them; then decide.
     <<jump M6_FragmentTaken>>
 -> \[The Mark\] It wants you to take it. Take it. <<if not mark_forbidden()>> #line:m6_fragment_mark
     <<mark favor>>
-    Yes. Hold it. Feel how thin they made the walls. #mark
+    <<set_flag flag.m6-fragment-hidden true>>
+    Yes. Hold it. Feel how thin they made the walls. I'll keep it cold, and they won't smell it on you. #mark
     <<jump M6_FragmentTaken>>
 -> \[The Mark\] \[Anathema\] Take it, as the cold asks, against your saint. <<if mark_forbidden()>> #line:m6_fragment_mark_anathema
     <<mark favor>>
     <<anathema>>
-    Yes. Hold it. Feel how thin they made the walls. #mark
+    <<set_flag flag.m6-fragment-hidden true>>
+    Yes. Hold it. Feel how thin they made the walls. I'll keep it cold, and they won't smell it on you. #mark
     <<jump M6_FragmentTaken>>
 -> Leave it in the stone. It's holding something shut. #line:m6_fragment_leave
     <<set_flag flag.m6-fragment-refused true>>
@@ -175,9 +177,12 @@ The cold under your skin goes very still, the way a fox goes still.
     <<set $vigil_hard to $vigil_hard + 1>>
     They lean toward you, the way a dog leans into a scent.
 <<endif>>
-<<if flag("flag.ward-fragment-taken")>>
+// 4c-2: taken with the Mark's help, the fragment is hidden by the cold and doesn't count against reasoning with them.
+<<if flag("flag.ward-fragment-taken") and not flag("flag.m6-fragment-hidden")>>
     <<set $vigil_hard to $vigil_hard + 1>>
     One staff points, unmistakably, at the pack with the fragment in it.
+<<elseif flag("flag.ward-fragment-taken")>>
+    The staffs pass over your pack without pausing. Whatever you carry, the cold has wrapped it.
 <<endif>>
 <<if flag("flag.m6-corvin-rite")>>
     Father Tobin's rite comes back to you, and with it a sense of their stance. Not hunger. Judgment.

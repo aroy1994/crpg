@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Crpg.Game.Party;
 using Crpg.Game.Story;
 using Crpg.Rules.Checks;
@@ -321,6 +322,53 @@ namespace Crpg.Game.Dialogue
             var member = HeroPointRerollFor(attempt) ?? throw new InvalidOperationException($"The check on {check.LineId} can't be rerolled with a hero point.");
             member.HeroPoints.SpendOne();
             return RollAndRecord(check, member, heroPoint: true);
+        }
+
+        // ---- The Mark's Second Chance (4c-2) ----
+
+        /// <summary>
+        /// How many times the Mark has offered Second Chance or Cold Surge (an int flag). PM default (round 3): Second
+        /// Chance at most three times in the release. The two share the budget so that accepting everything, side
+        /// quests included, stays below Claimed (70): see StoryFixes4c2Tests.
+        /// </summary>
+        public const string MarkBoonOffersFlag = "flag.mark-boon-offers";
+
+        public const int MarkBoonLimit = 3;
+
+        public bool MarkBoonLeft => Party.Flags.GetInt(MarkBoonOffersFlag) < MarkBoonLimit;
+
+        /// <summary>An offer was shown (it counts toward the three, taken or not).</summary>
+        public void MarkBoonOffered() => Party.Flags.Set(MarkBoonOffersFlag, Party.Flags.GetInt(MarkBoonOffersFlag) + 1);
+
+        /// <summary>Main-quest checks are the options in M1–M7's nodes, whose line IDs start "line:m&lt;n&gt;_".</summary>
+        public static bool IsMainQuestCheck(DialogueCheck check) => check?.LineId != null && Regex.IsMatch(check.LineId, @"^line:m\d+_");
+
+        /// <summary>
+        /// Can the Mark offer Second Chance on this attempt: a failed main-quest check, not already rerolled (one fortune
+        /// effect per check), the Mark is on the hero, and the Mark's offers aren't used up? Returns who rerolls, or null.
+        /// </summary>
+        public PartyMember SecondChanceFor(DialogueCheck check, CheckAttempt attempt)
+        {
+            if (attempt == null || attempt.Succeeded || attempt.HeroPointReroll || attempt.SecondChance || !IsMainQuestCheck(check)
+                || Party.Standing.Get(Crpg.Game.Story.StandingIds.Mark) <= 0 || !MarkBoonLeft)
+            {
+                return null;
+            }
+
+            return Party.Members.FirstOrDefault(m => m.Build.Id == attempt.RolledBy);
+        }
+
+        /// <summary>Accepts: a favor's worth of Mark (and a strike for a forbidden cleric), then the reroll stands.</summary>
+        public CheckAttempt RerollWithSecondChance(DialogueCheck check)
+        {
+            State.Checks.TryGetValue(check.LineId, out var attempt);
+            var member = Party.Members.FirstOrDefault(m => m.Build.Id == attempt?.RolledBy)
+                ?? throw new InvalidOperationException($"The check on {check.LineId} has no attempt to reroll.");
+            Mark("favor");
+            AnathemaStrike();
+            var again = RollAndRecord(check, member, heroPoint: false);
+            again.SecondChance = true;
+            return again;
         }
 
         /// <summary>The <c>&lt;&lt;hero_point&gt;&gt;</c> command: every party member gains hero points (a story milestone).</summary>

@@ -45,6 +45,24 @@ Sir Garrick: Or, and I say this as a friend, you could simply sell it. Blackwood
 <<if in_party("companion.wren-ashby")>>
     Wren: Thorne paid for my sword, but that's not why I'm saying it. Give it to the people who were blown up.
 <<endif>>
+// 4c-2: a Whispered Secret (+3, once). The Mark tells the player who is bluffing.
+-> \[The Mark\] Let the cold listen to them. <<if not mark_forbidden()>> #line:m7_council_mark
+    <<jump M7_CouncilMark>>
+-> \[The Mark\] \[Anathema\] Let the cold listen, against your saint. <<if mark_forbidden()>> #line:m7_council_mark_anathema
+    <<anathema>>
+    <<jump M7_CouncilMark>>
+-> Hear them out. #line:m7_council_listen
+<<autosave>>
+<<jump M7_Choice>>
+===
+
+title: M7_CouncilMark
+---
+<<mark favor>>
+<<set_flag flag.m7-mark-listened true>>
+The green goes quiet in your ears. Under it, five heartbeats, and one of them running fast.
+The easy one. The one who smiles. He's afraid. If that paper reaches a court, nobody in Ravensmoor will save him. #mark
+Sir Garrick meets your eye, and for a moment his smile doesn't quite hold.
 <<autosave>>
 <<jump M7_Choice>>
 ===

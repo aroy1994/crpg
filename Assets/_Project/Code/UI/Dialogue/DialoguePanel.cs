@@ -302,6 +302,18 @@ namespace Crpg.UI.Dialogue
                     ShowAttempt(picked.Check, attempt);
                 }
 
+                // 4c-2: the Mark's Second Chance, after a failed main-quest check (three offers in the release).
+                var marked = Api.SecondChanceFor(picked.Check, attempt);
+                if (marked != null)
+                {
+                    Api.MarkBoonOffered();
+                    if (await OfferSecondChance(marked, token))
+                    {
+                        attempt = Api.RerollWithSecondChance(picked.Check);
+                        ShowAttempt(picked.Check, attempt);
+                    }
+                }
+
                 _clearRollAfterLine = true;
             }
 
@@ -385,6 +397,22 @@ namespace Crpg.UI.Dialogue
             var n = member.HeroPoints.Current;
             _options.Add(UiKit.Label($"{member.Name} has {n} hero point{(n == 1 ? string.Empty : "s")} ({new string('◆', n)}). Spend 1 to reroll? The second roll stands.", "dialogue-who"));
             _options.Add(UiKit.Button("1. Reroll (1 Hero Point)", () => AnswerHeroPoint(true), "dialogue-option"));
+            _options.Add(UiKit.Button("2. Keep the result", () => AnswerHeroPoint(false), "dialogue-option"));
+            await YarnTask.WaitUntil(() => _heroPointAnswer != null, token.NextContentToken).SuppressCancellationThrow();
+            var reroll = _heroPointAnswer == true;
+            _heroPointOffer = null;
+            _heroPointAnswer = null;
+            return reroll;
+        }
+
+        private async YarnTask<bool> OfferSecondChance(PartyMember member, LineCancellationToken token)
+        {
+            _heroPointOffer = member;
+            _heroPointAnswer = null;
+            _options.Clear();
+            var anathema = Api.MarkForbidden() ? " [Anathema] Your saint forbids the Mark's bargains." : string.Empty;
+            _options.Add(UiKit.Label($"The cold in your hand stirs. Try again, and let it steady you? The Mark grows. The second roll stands.{anathema}", "dialogue-who"));
+            _options.Add(UiKit.Button("1. [The Mark] Second Chance", () => AnswerHeroPoint(true), "dialogue-option"));
             _options.Add(UiKit.Button("2. Keep the result", () => AnswerHeroPoint(false), "dialogue-option"));
             await YarnTask.WaitUntil(() => _heroPointAnswer != null, token.NextContentToken).SuppressCancellationThrow();
             var reroll = _heroPointAnswer == true;

@@ -1,0 +1,10 @@
+{
+  "id": "flag.m6-fragment-hidden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "M6: the fragment hidden by the cold",
+  "description": "4c-2: the fragment was taken with the Mark's help, so the Vigil doesn't sense it (it doesn't count against reasoning with them).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M6_Fragment ([The Mark] options)."
+}

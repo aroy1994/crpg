@@ -436,13 +436,17 @@ Osric Penn: Lady Thorne's new investigator. How exciting. House Fennimore is alw
         <<set_flag flag.m2-penn-refused true>>
         Osric Penn: Tell them. They'll still owe me money in the morning.
     <<endif>>
--> \[The Mark\] Say nothing. Let the cold do the asking. <<if has_feat("feat.hollow-strength") and not mark_forbidden()>> #line:m2_penn_mark
+-> \[The Mark\] Say nothing. Let the cold do the asking. <<if not mark_forbidden()>> #line:m2_penn_mark
     <<mark favor>>
+    <<set_flag flag.m2-penn-whispered true>>
+    Ravens on a seal. Silver from the north. He bought her debts for Blackwood. #mark
     Osric Penn: I... yes. Quite. There's no need to look at me like that.
     <<jump M2_PennTalks>>
--> \[The Mark\] \[Anathema\] Let the cold do the asking, against your saint. <<if has_feat("feat.hollow-strength") and mark_forbidden()>> #line:m2_penn_mark_anathema
+-> \[The Mark\] \[Anathema\] Let the cold do the asking, against your saint. <<if mark_forbidden()>> #line:m2_penn_mark_anathema
     <<mark favor>>
     <<anathema>>
+    <<set_flag flag.m2-penn-whispered true>>
+    Ravens on a seal. Silver from the north. He bought her debts for Blackwood. #mark
     Osric Penn: I... yes. Quite. There's no need to look at me like that.
     <<jump M2_PennTalks>>
 -> Keep your secrets. #line:m2_penn_leave

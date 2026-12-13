@@ -45,5 +45,8 @@ namespace Crpg.Game.Dialogue
 
         /// <summary>This result is a hero point reroll (only one is allowed per check: it's a fortune effect).</summary>
         public bool HeroPointReroll { get; set; }
+
+        /// <summary>4c-2: this result is the Mark's Second Chance (also a fortune effect, so no hero point after it).</summary>
+        public bool SecondChance { get; set; }
     }
 }

@@ -361,6 +361,13 @@ namespace Crpg.Game.Combat.Actions
                     details.Add($"Sneak attack: +{actor.PrecisionDiceVsOffGuard} precision (target is off-guard).");
                 }
 
+                var surge = encounter.ColdSurge?.Offer(actor, foe);
+                if (surge != null)
+                {
+                    parts.Add(surge);
+                    details.Add(ColdSurge.IsHarmless(foe) ? $"Cold Surge: +{ColdSurge.Dice} void (it doesn't harm {foe.Name})." : $"Cold Surge: +{ColdSurge.Dice} void.");
+                }
+
                 damage = actor.Creature.WeaponDamage(Weapon.Profile, DamageModifiers(actor, preview).ToList(), parts).Roll(encounter.Roller, critical);
                 if (critical && Weapon.DeadlyDieSides > 0)
                 {

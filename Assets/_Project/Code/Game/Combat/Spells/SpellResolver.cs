@@ -333,6 +333,14 @@ namespace Crpg.Game.Combat.Spells
                     }
                 }
 
+                // 4c-2: the Mark's Cold Surge rides on the first target a spell from the marked hero harms.
+                var surge = damage != null && damage.Total > 0 ? context.Encounter.ColdSurge?.Offer(context.Caster, target) : null;
+                if (surge != null)
+                {
+                    damage = ColdSurge.AddTo(damage, surge, context.Encounter.Roller, isAttack && degree == DegreeOfSuccess.CriticalSuccess);
+                    context.Details.Add(ColdSurge.IsHarmless(target) ? $"Cold Surge: +{ColdSurge.Dice} void (it doesn't harm {target.Name})." : $"Cold Surge: +{ColdSurge.Dice} void.");
+                }
+
                 if (damage != null && damage.Total > 0)
                 {
                     var taken = target.Creature.TakeDamage(damage);

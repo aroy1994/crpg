@@ -157,9 +157,11 @@ Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and fo
 
 title: M4_VaneMark
 ---
-// U-1: a Mark favor (about eight across the release, round-2 decision). Same knowledge as the Diplomacy check.
+// U-1: a Mark favor. 4c-2: also a Whispered Secret, naming Harrow as Vane's captain and the powder buyer.
 <<mark favor>>
 He counts debts, not dead men. Look how his thumb strokes the purse. #mark
+His captain bought the powder. Harrow. Ask who signed for the Compact's kegs. #mark
+<<set_flag flag.m4-harrow-whispered true>>
 <<set_flag flag.m4-vane-slipped true>>
 <<set_flag flag.m4-vane-read true>>
 Under his words you hear it. Land, and loans, and a valley bought cheap once its mine is closed.
