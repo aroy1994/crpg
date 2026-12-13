@@ -447,12 +447,16 @@ namespace Crpg.Editor
             ["Gerta Stone"] = (true, WomanTravelling, 0.75f),
             ["Old Hamm"] = (false, PlainClothes, 1f),
             ["Pratt"] = (false, CleanShaven, 1f),
-            ["Brother Kell"] = (false, CleanShaven, 1f),
             ["Jem Tarrow"] = (false, PlainClothes, 1f),
+            ["Brother Kell"] = (false, CleanShaven, 1f),
             ["Brother Osgood"] = (false, CleanShaven, 1f),
             ["Will Thatcher"] = (false, PlainClothes, 1f),
             ["Elsa Reed"] = (true, WomanTravelling, 1f),
             ["Sergeant Bea Holloway"] = (true, WomanTravelling, 1f),
+            // U-4: the docs settle these three (he/his).
+            ["Captain Hale"] = (false, Armored, 1f),
+            ["Bishop Anselm"] = (false, CleanShaven, 1f),
+            ["Captain Edwin Harrow"] = (false, Armored, 1f),
             ["Magister Aurelian Vance"] = (false, new[] { "head_01", "hair_20", "beard_20", "cloth_00_body", "cloth_00_legs", "cloth_00_boots", "01_A_cape" }, 1f),
         };
 
@@ -466,6 +470,22 @@ namespace Crpg.Editor
         }
 
         /// <summary>T-2: a standing figure in place of an NPC's capsule (the capsule stays, unseen, for clicks and dialogue).</summary>
+        /// <summary>
+        /// U-4: people whose clothes carry heraldry (heraldry-and-symbols.md): main cloth, trim, and metal. Everyone else
+        /// wears their marker color with a darker trim.
+        /// </summary>
+        private static readonly Dictionary<string, (Color cloth, Color trim, Color metal)> Heraldry = new Dictionary<string, (Color, Color, Color)>
+        {
+            ["Inquisitor Rook"] = (Hex("6b6b70"), Hex("7a1414"), Hex("8a8a90")),       // grey, bordered in the Ashen Order's red
+            ["Lady Elinor Thorne"] = (Hex("2f5233"), Hex("e8e4d8"), Hex("b8923a")),   // Thorne green and white
+            ["Sir Garrick Vane"] = (Hex("151515"), Hex("8b1e1e"), Hex("c0c4c8")),     // Blackwood black, red border, silver
+            ["Captain Edwin Harrow"] = (Hex("151515"), Hex("8b1e1e"), Hex("c0c4c8")),
+            ["Sergeant Bea Holloway"] = (Hex("4b4136"), Hex("7a2e26"), Hex("7a7a80")), // a Hollow Banner's faded coat
+            ["Captain Hale"] = (Hex("5e6166"), Hex("3c3f44"), Hex("8a8c90")),          // the Grey Company
+            ["Bishop Anselm"] = (Hex("e0d8c4"), Hex("6e2430"), Hex("b8923a")),
+            ["Brother Osgood"] = (Hex("8a7f6c"), Hex("6e2430"), Hex("8a8a90")),       // the Bishop's steward: brown, the Bishop's wine trim
+        };
+
         private static void DressPerson(GameObject capsule, string name, Color color)
         {
             if (!NpcLooks.TryGetValue(name, out var look))
@@ -479,6 +499,14 @@ namespace Crpg.Editor
                 ["_METAL1COLOR"] = new Color(0.55f, 0.55f, 0.58f), ["_LEATHER1COLOR"] = new Color(0.35f, 0.24f, 0.15f),
                 ["_HAIRCOLOR"] = Color.Lerp(new Color(0.1f, 0.08f, 0.06f), new Color(0.45f, 0.3f, 0.15f), Hash(color.r, color.b)),
             };
+            if (Heraldry.TryGetValue(name, out var arms))
+            {
+                colors["_CLOTH1COLOR"] = arms.cloth;
+                colors["_CLOTH2COLOR"] = arms.trim;
+                colors["_CLOTH3COLOR"] = arms.trim * 0.85f;
+                colors["_METAL1COLOR"] = arms.metal;
+            }
+
             var bottom = capsule.transform.position - new Vector3(0f, 1f, 0f);
             var figure = ArtLookTestBuilder.BuildTownsperson("NPC " + name, look.female, look.parts, colors, bottom, 180f);
             if (figure == null)
@@ -492,6 +520,11 @@ namespace Crpg.Editor
             figure.transform.SetParent(capsule.transform, true);
             figure.transform.localScale = new Vector3(1f / capsule.transform.localScale.x, 1f / capsule.transform.localScale.y, 1f / capsule.transform.localScale.z) * look.scale;
             figure.name = "Figure";
+            if (name == "Sergeant Bea Holloway")
+            {
+                BackBanner(figure);
+            }
+
             Object.DestroyImmediate(capsule.GetComponent<MeshRenderer>());
         }
 

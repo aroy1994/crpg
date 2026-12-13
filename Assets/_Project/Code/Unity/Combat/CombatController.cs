@@ -1160,6 +1160,11 @@ namespace Crpg.Unity.Combat
 
             var copy = Instantiate(template, spot, template.transform.rotation, template.transform.parent);
             copy.name = $"{template.name} (extra {index})";
+            if (template.ContentId != creatureId)
+            {
+                copy.Undress(); // U-4: another creature's figure would be wrong; its plain marker is honest
+            }
+
             copy.SetContentId(creatureId);
             copy.gameObject.SetActive(true);
             combatants = combatants.Append(copy).ToArray();

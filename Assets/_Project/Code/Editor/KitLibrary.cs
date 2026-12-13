@@ -87,6 +87,11 @@ namespace Crpg.Editor
             {
                 var category = Path.GetFileName(Path.GetDirectoryName(path));
                 var name = Path.GetFileNameWithoutExtension(path);
+                if (category == "Figures")
+                {
+                    continue; // U-4: creature figures are put on combatants by the greybox builder, not placed as props
+                }
+
                 MakePrefab(path, category, name, byName);
                 count++;
             }

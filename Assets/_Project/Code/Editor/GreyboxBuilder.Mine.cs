@@ -140,6 +140,7 @@ namespace Crpg.Editor
             {
                 var miner = GameObject.CreatePrimitive(PrimitiveType.Capsule);
                 TestMovementSceneBuilder.Place(miner, stillTrapped, $"Trapped Miner {i + 1}", new Vector3(44f + (i * 1.4f), 0.9f, 31f + (i % 2)), new Vector3(0.75f, 0.9f, 0.75f), Mat("Miner", new Color(0.45f, 0.38f, 0.28f)));
+                DressMiner(miner, i % 2 == 1, 180f + (i * 25f));
             }
 
             Label(labels, "Trapped miners", new Vector3(44f, 5f, 30f), 1.2f);
@@ -225,6 +226,15 @@ namespace Crpg.Editor
             Terrain(terrain, "Flood Tunnel", new Vector3(22f, 0f, 0f), new Vector2(16f, 6f), false, water, "water");
             Terrain(terrain, "Flood Gallery", new Vector3(39f, 0f, 0f), new Vector2(18f, 24f), false, water, "water");
             Terrain(terrain, "Sump", new Vector3(44f, 0f, 0f), new Vector2(5f, 7f), true, deepWater, "water");
+            // U-4: the sump slime, a grey skin that crawls and heaves on the water (a subdivided plane, so it can heave).
+            var slime = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            slime.name = "Sump Slime Skin";
+            slime.transform.SetParent(terrain.transform, false);
+            slime.transform.position = new Vector3(44f, 0.13f, 0f);
+            slime.transform.localScale = new Vector3(0.5f, 1f, 0.7f);
+            Object.DestroyImmediate(slime.GetComponent<Collider>());
+            slime.GetComponent<Renderer>().sharedMaterial = SlimeMaterial();
+            slime.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             Terrain(terrain, "Silt Bank", new Vector3(55f, 0f, 0f), new Vector2(6f, 5f), false, silt, "mud");
             for (var z = -8f; z <= 8f; z += 8f)
             {

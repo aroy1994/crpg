@@ -27,6 +27,10 @@ namespace Crpg.Unity.Combat
         private Vector3 _startPosition;
         private Quaternion _startRotation;
         private bool _recordedStart;
+        private bool _turnOn;
+
+        /// <summary>U-4: the capsule is hidden under a real figure, so tints show on the ring under it instead.</summary>
+        public bool Dressed => bodyRenderer != null && !bodyRenderer.enabled;
 
         public string ContentId => contentId;
 
@@ -77,6 +81,13 @@ namespace Crpg.Unity.Combat
         /// <summary>Tints the creature while a spell's area preview covers it; null puts its own look back.</summary>
         public void SetAreaHighlight(Color? tint)
         {
+            if (Dressed && turnRing != null)
+            {
+                turnRing.SetActive(tint.HasValue || _turnOn);
+                RingTint(tint);
+                return;
+            }
+
             if (tint.HasValue)
             {
                 Tint(Color.Lerp(color, tint.Value, 0.65f));
@@ -89,6 +100,7 @@ namespace Crpg.Unity.Combat
 
         public void SetTurnHighlight(bool on)
         {
+            _turnOn = on;
             if (turnRing != null)
             {
                 turnRing.SetActive(on);
@@ -150,6 +162,43 @@ namespace Crpg.Unity.Combat
             }
 
             SetTurnHighlight(false);
+        }
+
+        /// <summary>U-4: takes the figure off (back to the plain capsule), for a copy standing in for another creature.</summary>
+        public void Undress()
+        {
+            if (!Dressed)
+            {
+                return;
+            }
+
+            var figure = body != null ? body.Find("Figure") : null;
+            if (figure != null)
+            {
+                Destroy(figure.gameObject);
+            }
+
+            bodyRenderer.enabled = true;
+        }
+
+        private void RingTint(Color? tint)
+        {
+            var ring = turnRing.GetComponent<Renderer>();
+            if (ring == null)
+            {
+                return;
+            }
+
+            if (!tint.HasValue)
+            {
+                ring.SetPropertyBlock(null);
+                return;
+            }
+
+            _block ??= new MaterialPropertyBlock();
+            ring.GetPropertyBlock(_block);
+            _block.SetColor("_BaseColor", tint.Value);
+            ring.SetPropertyBlock(_block);
         }
 
         private void Tint(Color tint)

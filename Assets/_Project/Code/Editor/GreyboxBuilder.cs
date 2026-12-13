@@ -464,6 +464,7 @@ namespace Crpg.Editor
             agent.angularSpeed = 720f;
             agent.acceleration = 20f;
             agent.stoppingDistance = 0.05f;
+            DressCreature(figure, body, creatureId);
             return TestMovementSceneBuilder.AddView(figure, creatureId, CombatSide.Enemies, color, body, ring);
         }
 

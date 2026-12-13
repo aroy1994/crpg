@@ -1250,8 +1250,40 @@ Spec section "U-3": every story scene readable; the Breach and the Burnt Mill br
   2. **Silverdell, the opening and the chapel** got only the general brightness change. They read fine in the shots, so I didn't relight them.
 
 
-## [ ] U-4 Models for the placeholders
-Spec section "U-4": placeholder list, people, the Vigil, the Touched, constructs; gaps to `docs/art/needs.md`. **Result:**
+## [x] U-4 Models for the placeholders
+Spec section "U-4": placeholder list, people, the Vigil, the Touched, constructs; gaps to `docs/art/needs.md`. **Result:** Done.
+- **`docs/art/placeholders.md`** lists every capsule or primitive left in the story scenes and what replaced it, or why it stays. **`docs/art/needs.md`** lists what needs a download or a decision.
+- **People:**
+  - Named NPCs wear their heraldry: Rook in grey with Ashen red; Lady Thorne in Thorne green and white; Sir Garrick and Harrow in Blackwood black, red and silver; Holloway in a Hollow Banner coat with the cut-out banner on her back; Hale in Grey Company grey; the Bishop and his steward in cream, brown and wine.
+  - Captain Hale, Bishop Anselm and Captain Harrow now have figures (the docs give their pronouns). The four trapped miners are Polytope miners.
+  - **Kept as capsules:** Factor Teague, Nab Fletch, the four shopkeepers and Dace Hollin, because the docs don't settle their look (see the questions below). The main character's body comes from character creation, which still uses primitives; that's in `needs.md` as a code task.
+- **Human foes:** Hollow Banners, Vettel, Blackwood men and the Raven Knight, and the Grey Company are Polytope figures in their faction colors. The sergeants and Vettel carry a Blender cut-out war banner.
+- **The Vigil and the Touched:** Blender figures from `Tools/Blender/build_figures.py`, all rigid, no rigs. There are no faces anywhere, and nothing behind the warden's mask.
+  - **Vigil warden:** a tall robe, a smooth eyeless mask with the closed ring on its brow, and a ring-topped staff, in the translucent blue-white **ghost shader** (`Crpg/Effects/Ghost`). It drifts slowly.
+  - **Vigil sentinel:** a warden with a bladed ring-staff and ward-bolts, also in the ghost shader.
+  - **Ward-frame:** alloy bands in a standing outline with a ring-bladed staff. It turns slowly.
+  - **The Hands:** a dark pillar with two great stone hands.
+  - **Stood-up:** a coat, rope and timber props with no body.
+  - **Touched horror:** a crawler's empty shell in shadow, frost spikes and stolen ward-light.
+  - **Ward-wraith:** a lantern-shaped scrap of ward-light, in the ghost shader.
+  - **Violet frost overlay** (`Crpg/Effects/FrostOverlay`): a rim and cold flecks over the stood-up and the horror. The Touched rat, hollowling and sluggard keep their capsules but wear the frost.
+- **Sump slime:** a lumpy body plus an animated surface on the sump water (`Crpg/Effects/SumpSlime`, which heaves, crawls and catches the light).
+- **Animals** (rats, bats, centipedes, spiders): no free pack in the project has them, so they keep their capsules and are listed in `needs.md`.
+- **Engine:**
+  - `GreyboxBuilder.Figures.cs` dresses each combatant. The capsule stays, hidden, for clicks.
+  - When a figure hides the capsule, spell-area highlights show on the ring under it (`CombatantView.Dressed`).
+  - An extra creature copied from another creature's figure goes back to a plain marker (`Undress`), so no creature ever wears the wrong body.
+  - Kit prefabs skip the figures.
+- **Tests:**
+  - `ShaderCompileTests` checks our four shaders compile, including the fog variants.
+  - `U4_FiguresForThePlaceholders` checks the creatures are dressed and named NPCs have figures.
+- **Screenshots:** U-4-1 the town (chapel square), U-4-2 a mine fight (sump slime and crawlers), U-4-3 the Vigil (warden and ward-frames), U-4-4 the final fight (the Touched horror and ward-wraiths).
+- **Questions for the owner:**
+  1. **Looks for Factor Teague, Nab Fletch, Dace Hollin and the shopkeepers** (Maren, Dunstan, Fennick, the chapel stores): the docs don't settle their looks, so they stay markers. Tell me each one's look and pronoun and they'll get figures.
+  2. **Animal packs:** `needs.md` lists a rat, bat, centipede and spider. Download any free ones you like and I'll wire them in.
+  3. **The main character's body** needs character creation to map its choices to Polytope parts. Should that be a task in the next batch?
+  4. The ghost is close to white at the center. It could be pushed bluer if you want the wardens colder.
+
 
 ## [ ] U-5 Combat feel
 Spec section "U-5": hit feedback, spell projectiles and impacts, missing animations listed. **Result:**
