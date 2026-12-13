@@ -45,6 +45,22 @@ namespace Crpg.UI.Menu
             {
                 _name = new TextField("Name") { value = string.Empty };
                 _name.AddToClassList("wide-field");
+                // P-4 fix 27: a hint for an empty name, and Esc in the box closes the screen (the box would keep it).
+                _name.textEdition.placeholder = "Leave empty for the place and time";
+                _name.RegisterCallback<KeyDownEvent>(e =>
+                {
+                    if (e.keyCode == KeyCode.Escape)
+                    {
+                        e.StopPropagation();
+                        _name.Blur();
+                        Close();
+                    }
+                    else if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)
+                    {
+                        e.StopPropagation();
+                        Save(null);
+                    }
+                }, TrickleDown.TrickleDown);
                 var row = UiKit.Row(_name, UiKit.Button("Save as new", () => Save(null), "crpg-button--primary"));
                 row.AddToClassList("save-new-row");
                 _root.Add(row);
@@ -146,10 +162,11 @@ namespace Crpg.UI.Menu
             return row;
         }
 
+        /// <summary>P-4 fix 27: play time in words ("1 h 05 min", "12 min"), so it can't be read as a clock time.</summary>
         public static string PlayTime(double seconds)
         {
             var span = TimeSpan.FromSeconds(Math.Max(0, seconds));
-            return $"{(int)span.TotalHours}:{span.Minutes:00}";
+            return span.TotalHours >= 1 ? $"{(int)span.TotalHours} h {span.Minutes:00} min" : $"{Math.Max(1, span.Minutes)} min";
         }
 
         private void Confirm(VisualElement row, string question, string action, Action yes)

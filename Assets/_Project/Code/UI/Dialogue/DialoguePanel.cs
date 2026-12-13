@@ -9,6 +9,7 @@ using Crpg.UI.Common;
 using Crpg.Unity.Characters;
 using Crpg.Unity.Content;
 using Crpg.Unity.Dialogue;
+using Crpg.Unity.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -135,6 +136,77 @@ namespace Crpg.UI.Dialogue
 
             (root.parent ?? root).Insert(0, _vignette);
             root.Add(_panel);
+
+            // P-4 fix 25: the speaker's name floats over the speaker while they talk.
+            _worldName = UiKit.Label("", "dialogue-world-name");
+            _worldName.pickingMode = PickingMode.Ignore;
+            _worldName.style.display = DisplayStyle.None;
+            root.Add(_worldName);
+        }
+
+        private Label _worldName;
+        private Transform _speakerFigure;
+
+        /// <summary>
+        /// P-4 fix 25: the figure in the scene that's speaking: a Talk interactable named like the speaker ("Foreman
+        /// Coombs" finds "Foreman Jory Coombs"). Null for the narrator, the party and anyone not in the scene.
+        /// </summary>
+        private static Transform FigureOf(string speaker)
+        {
+            if (string.IsNullOrEmpty(speaker) || speaker == MarkSpeaker)
+            {
+                return null;
+            }
+
+            var words = speaker.Split(' ');
+            Interactable best = null;
+            foreach (var candidate in FindObjectsByType<Interactable>(FindObjectsSortMode.None))
+            {
+                var name = candidate.DisplayName ?? string.Empty;
+                if (candidate.Kind != InteractableKind.Talk || name.Length == 0)
+                {
+                    continue;
+                }
+
+                if (string.Equals(name, speaker, StringComparison.OrdinalIgnoreCase))
+                {
+                    return candidate.transform;
+                }
+
+                var parts = name.Split(' ');
+                if (best == null && words.Length > 1 && parts.Length > 1
+                    && string.Equals(parts[0], words[0], StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(parts[parts.Length - 1], words[words.Length - 1], StringComparison.OrdinalIgnoreCase))
+                {
+                    best = candidate;
+                }
+            }
+
+            return best != null ? best.transform : null;
+        }
+
+        private void LateUpdate()
+        {
+            if (_worldName == null)
+            {
+                return;
+            }
+
+            var camera = Camera.main;
+            var show = IsOpen && IsWaitingOnLine && _speakerFigure != null && camera != null && _worldName.panel != null;
+            if (show)
+            {
+                var screen = camera.WorldToScreenPoint(_speakerFigure.position + (Vector3.up * 2.4f));
+                show = screen.z > 0f;
+                if (show)
+                {
+                    var at = RuntimePanelUtils.ScreenToPanel(_worldName.panel, new Vector2(screen.x, Screen.height - screen.y));
+                    _worldName.style.left = at.x;
+                    _worldName.style.top = at.y;
+                }
+            }
+
+            _worldName.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private VisualElement _vignette;
@@ -234,6 +306,8 @@ namespace Crpg.UI.Dialogue
             _text.text = string.Empty;
             _options.Clear();
             _panel.style.display = DisplayStyle.Flex;
+            // P-4 fix 25: open but unseen until the first line or choice, so there's no empty panel flash.
+            _panel.style.visibility = Visibility.Hidden;
             var dream = _controller != null && _controller.IsDream;
             _panel.EnableInClassList("dialogue-panel--dream", dream);
             _vignette.style.display = dream ? DisplayStyle.Flex : DisplayStyle.None;
@@ -261,6 +335,11 @@ namespace Crpg.UI.Dialogue
 
             var speaker = IsMarkLine ? MarkSpeaker : line.CharacterName ?? string.Empty;
             ShowSpeaker(speaker);
+            _speakerFigure = FigureOf(speaker);
+            _worldName.text = speaker;
+            _panel.style.visibility = Visibility.Visible;
+            // P-4 fix 25: a choice button left focused would take Space for itself; Space belongs to "continue".
+            _panel.focusController?.focusedElement?.Blur();
             _text.text = line.TextWithoutCharacterName.Text;
             _text.EnableInClassList("dialogue-text--mark", IsMarkLine);
             _options.Clear();
@@ -282,6 +361,8 @@ namespace Crpg.UI.Dialogue
         public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken token)
         {
             _hint.style.display = DisplayStyle.None;
+            _panel.style.visibility = Visibility.Visible;
+            _speakerFigure = null;
             _shown = dialogueOptions.Where(o => o.IsAvailable).Select(Describe).Where(o => o != null).ToList();
             _picked = null;
             OptionsCount++;

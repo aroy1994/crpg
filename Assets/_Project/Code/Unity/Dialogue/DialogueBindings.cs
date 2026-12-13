@@ -79,6 +79,8 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "move_party", (Action<string>)Story.Stage.MoveParty);
             Command(runner, "travel", (Action<string, string>)Story.Stage.Travel);
             Function(runner, "has_item", (Func<string, bool>)(id => api().HasItem(id)));
+            Function(runner, "can_cast", (Func<string, bool>)(id => api().CanCast(id)));
+            Command(runner, "cast_spell", (Action<string>)(id => api().CastForStory(id)));
 
             Function(runner, "standing", (Func<string, float>)(id => api().Standing(id)));
             Function(runner, "quest_state", (Func<string, string>)(id => api().QuestState(id)));

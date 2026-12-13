@@ -143,6 +143,7 @@ namespace Crpg.UI.Party
                 box.style.top = at.Y * CellSize + 1;
                 box.style.width = item.Width * CellSize - 2;
                 box.style.height = item.Height * CellSize - 2;
+                FitCaption(box, item.Width * CellSize - 8);
                 _screens.Drag.MakeDraggable(box, () => ItemSource.InGrid(member.Inventory, item), () => QuickEquip(member, item));
                 element.Add(box);
             }
@@ -226,6 +227,35 @@ namespace Crpg.UI.Party
 
             _screens.Tip.Attach(box, () => Describe(item));
             return box;
+        }
+
+        /// <summary>
+        /// P-4 fix 26: the caption size (px) at which the name's longest word fits the box's width, so names wrap
+        /// between words rather than inside one. Glyphs average about 0.56 of the font size; 9 px is the floor, and the
+        /// tooltip always has the full name.
+        /// </summary>
+        public static int CaptionSize(string name, float width, int largest = 13, int smallest = 9)
+        {
+            var longest = (name ?? string.Empty).Split(' ').Select(w => w.Length).DefaultIfEmpty(0).Max();
+            for (var size = largest; size > smallest; size--)
+            {
+                if (longest * size * 0.56f <= width)
+                {
+                    return size;
+                }
+            }
+
+            return smallest;
+        }
+
+        private static void FitCaption(VisualElement box, float width)
+        {
+            var name = box.Q<Label>(className: "item-name");
+            if (name != null)
+            {
+                name.style.fontSize = CaptionSize(name.text, width);
+                name.style.overflow = Overflow.Hidden;
+            }
         }
 
         /// <summary>A one-line item for lists (worn items, stash, loot).</summary>

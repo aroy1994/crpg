@@ -60,6 +60,24 @@ namespace Crpg.Tests.PlayMode
             }
         }
 
+        /// <summary>P-4 fix 26: an item caption shrinks until its longest word fits the box, so names break between words.</summary>
+        [Test]
+        public void Fix26_ItemCaptions_FitTheirLongestWord()
+        {
+            Assert.AreEqual(13, InventoryView.CaptionSize("Longsword", 84f), "a two-cell box fits it at full size");
+            Assert.AreEqual(11, InventoryView.CaptionSize("Iron Dagger", 38f), "a one-cell box: smaller, so 'Dagger' stays whole");
+            Assert.AreEqual(9, InventoryView.CaptionSize("Extraordinarilylongword", 38f), "the floor; the tooltip has the name");
+        }
+
+        /// <summary>P-4 fix 27: play time reads as a length of time, not a clock time.</summary>
+        [Test]
+        public void Fix27_PlayTime_IsInWords()
+        {
+            Assert.AreEqual("12 min", Crpg.UI.Menu.SaveLoadView.PlayTime(12 * 60 + 5));
+            Assert.AreEqual("1 min", Crpg.UI.Menu.SaveLoadView.PlayTime(3));
+            Assert.AreEqual("2 h 05 min", Crpg.UI.Menu.SaveLoadView.PlayTime((2 * 3600) + (5 * 60)));
+        }
+
         [UnityTest]
         public IEnumerator TheEditor_ShowsThem()
         {

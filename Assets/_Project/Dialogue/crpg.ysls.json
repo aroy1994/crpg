@@ -566,6 +566,19 @@
       "language": "csharp",
       "documentation": "T-6: Father Tobin's atonement: pays atonement_cost(), a day passes, anathema restored.",
       "parameters": []
+    },
+    {
+      "yarnName": "cast_spell",
+      "definitionName": "cast_spell",
+      "language": "csharp",
+      "documentation": "P-4: cast a spell for a story beat, spending its slot, focus point or nothing for a cantrip.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "spell.*"
+        }
+      ]
     }
   ],
   "functions": [
@@ -914,6 +927,22 @@
       "parameters": [],
       "return": {
         "type": "number"
+      }
+    },
+    {
+      "yarnName": "can_cast",
+      "definitionName": "can_cast",
+      "language": "csharp",
+      "documentation": "P-4: can someone in the party cast this spell now from their own magic?",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "spell.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
       }
     }
   ]

@@ -97,8 +97,16 @@ namespace Crpg.Game.Saves
         public SaveResult SaveManual(JObject save, string name, byte[] thumbnail = null, SaveSlotInfo overwrite = null)
         {
             var file = overwrite != null ? System.IO.Path.GetFileNameWithoutExtension(overwrite.Path) : ManualPrefix + _now().ToString("yyyyMMdd-HHmmss-fff");
-            var label = string.IsNullOrWhiteSpace(name) ? $"Save {_now().ToLocalTime():yyyy-MM-dd HH:mm}" : name.Trim();
+            var label = string.IsNullOrWhiteSpace(name) ? DefaultName(save) : name.Trim();
             return Write(save, file, SaveKind.Manual, label, thumbnail);
+        }
+
+        /// <summary>P-4 fix 27: an unnamed save is called by where and when it was made ("Silverdell, 2026-12-13 21:40").</summary>
+        public string DefaultName(JObject save)
+        {
+            var location = (string)save?["header"]?["location"];
+            var when = _now().ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+            return string.IsNullOrWhiteSpace(location) ? $"Save {when}" : $"{location}, {when}";
         }
 
         public SaveResult SaveQuick(JObject save, byte[] thumbnail = null) => Write(save, QuicksaveFile, SaveKind.Quick, "Quicksave", thumbnail);

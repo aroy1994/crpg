@@ -1087,7 +1087,23 @@ namespace Crpg.UI.Combat
             {
                 _banner.Add(UiKit.Label("<color=#ff6655>Defeat</color>", "combat-banner-title"));
                 _banner.Add(UiKit.Label("The whole party is down.", "combat-banner-text"));
-                _banner.Add(UiKit.Row(UiKit.Button("Restart", _controller.Restart, "crpg-button--primary")));
+                if (Crpg.Unity.Session.DeveloperMode.IsOn)
+                {
+                    // P-4 fix 21: restarting the fight at full health is a developer tool.
+                    _banner.Add(UiKit.Row(UiKit.Button("Restart (dev)", _controller.Restart, "crpg-button--primary")));
+                }
+                else
+                {
+                    var latest = Crpg.Unity.Session.SaveService.Instance.Slots.Latest();
+                    var row = UiKit.Row();
+                    if (latest != null)
+                    {
+                        row.Add(UiKit.Button("Load last save", () => Crpg.Unity.Session.SaveService.Instance.Load(latest), "crpg-button--primary"));
+                    }
+
+                    row.Add(UiKit.Button("Main menu", () => UnityEngine.SceneManagement.SceneManager.LoadScene(Crpg.Unity.Session.SceneNames.MainMenu)));
+                    _banner.Add(row);
+                }
             }
         }
 

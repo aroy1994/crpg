@@ -21,6 +21,7 @@ namespace Crpg.Editor
     {
         public const string OpeningTrackSpawn = "opening.track";
         public const string OpeningGallerySpawn = "opening.gallery";
+        public const string OpeningCoombsSpawn = "opening.coombs";
         public const string ChapelCotSpawn = "chapel.cot";
         public const string ChapelDoorSpawn = "chapel.door";
         public const string SilverdellChapelSpawn = "silverdell.chapel";
@@ -31,7 +32,8 @@ namespace Crpg.Editor
         {
             var scene = StartScene(SceneNames.Opening);
             // U-3 (owner): dusk keeps its mood through color (cool sky, warm sun and lamps), not darkness.
-            SetLighting(new Color(1f, 0.7f, 0.48f), 1.1f, new Vector3(28f, -60f, 0f),
+            // P-4 fix 24: a lower, redder, weaker sun: the last of the light, matching the narration and the 18:40 clock.
+            SetLighting(new Color(1f, 0.6f, 0.4f), 0.85f, new Vector3(16f, -60f, 0f),
                 new Color(0.52f, 0.54f, 0.66f), new Color(0.4f, 0.37f, 0.38f), new Color(0.2f, 0.18f, 0.16f), new Color(0.36f, 0.34f, 0.37f), 0.005f);
             var env = Root("Environment");
             var dressing = Root("Dressing");
@@ -89,6 +91,8 @@ namespace Crpg.Editor
             StandingFigure(people, "Miner by the Fire", false, CleanShaven, new Color(0.3f, 0.3f, 0.26f), new Vector3(-23.5f, 0f, 3.2f), 120f);
 
             var start = Spawn(spawns, OpeningTrackSpawn, new Vector3(-40f, 0f, -2f), 90f);
+            // P-4 fix 25: where the party stands for Coombs's scene (beside him, facing him, never inside him).
+            Spawn(spawns, OpeningCoombsSpawn, new Vector3(-18f, 0f, 1.2f), 65f);
             Trigger(story, "Opening_Start", new Vector3(-40f, 1f, -2f), new Vector3(6f, 4f, 8f), "flag.m1-start");
             Trigger(story, "Opening_Arrival", new Vector3(-19f, 1f, 1f), new Vector3(8f, 4f, 16f), "flag.m1-arrived", "flag.m1-start");
 
@@ -176,11 +180,13 @@ namespace Crpg.Editor
             Encounter("encounter.opening-rat-tunnel", new Vector3(27f, 0f, 0f), false, "creature.giant-rat");
 
             // The ladder room: the injured miner, and grey daylight down the shaft.
+            // P-4 fix 29: once he's saved, Dace leaves his spot (on the runner's back, or hobbling behind).
+            var daceGate = Gate(people, "Dace (until saved)", "flag.m1-miner-saved", false);
             var miner = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            TestMovementSceneBuilder.Place(miner, people, "Dace Hollin", new Vector3(20.5f, 0.35f, 3f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
+            TestMovementSceneBuilder.Place(miner, daceGate, "Dace Hollin", new Vector3(20.5f, 0.35f, 3f), new Vector3(0.7f, 0.9f, 0.7f), Mat("Person Dace", new Color(0.42f, 0.36f, 0.26f)));
             miner.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
             TestMovementSceneBuilder.Interactable(miner, InteractableKind.Talk, "Dace Hollin", new string[0], "Opening_InjuredMiner");
-            Label(people, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
+            Label(daceGate, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
             Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
             var ladder = Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);
             ClickableLadder(ladder, new Vector3(19f, 0f, -3.5f));

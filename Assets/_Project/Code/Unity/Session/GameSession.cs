@@ -71,7 +71,20 @@ namespace Crpg.Unity.Session
         public static void RaiseSceneLoading(string scene) => SceneLoading?.Invoke(scene);
 
         /// <summary>B-1: after NewGame, puts the new party on the road into Silverdell.</summary>
-        public static void BeginNewGame() => Travel(SceneNames.NewGameScene, SceneNames.NewGameSpawn);
+        public static void BeginNewGame()
+        {
+            // P-4 fix 24: the opening's narration has the party climbing "in the last of the light", so a fresh game's
+            // clock starts at dusk rather than midnight.
+            if (Party != null && Party.Clock.Seconds == 0)
+            {
+                Party.Clock.Advance(OpeningStartMinutes);
+            }
+
+            Travel(SceneNames.NewGameScene, SceneNames.NewGameSpawn);
+        }
+
+        /// <summary>P-4 fix 24: a new game begins at 18:40 on day 1 (dusk; see TimeOfDay.DuskStarts).</summary>
+        public const int OpeningStartMinutes = (18 * 60) + 40;
 
         /// <summary>Starts on the Ravensmoor road into Silverdell, skipping the opening (the smoke test).</summary>
         public static void BeginNewGameSkippingOpening() => Travel(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
@@ -121,6 +134,10 @@ namespace Crpg.Unity.Session
 
             // B-8: a new game starts at the difficulty chosen in Options (the stand-in test party stays Normal).
             Party.Difficulty = Crpg.Unity.Settings.OptionsService.Current.Gameplay.Difficulty;
+
+            // P-4 fix 28: tutorial hints start over with each new game.
+            Crpg.Unity.Settings.OptionsService.Hints.Reset();
+            Crpg.Unity.Settings.OptionsService.Save();
             IsTestParty = false;
             Loot = new LootPile();
             return Party;

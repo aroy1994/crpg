@@ -208,9 +208,17 @@ namespace Crpg.Unity.Story
             _party = null;
         }
 
+        private readonly Crpg.Game.Story.JournalNotices _journalNotices = new Crpg.Game.Story.JournalNotices();
+
         private void OnQuest(QuestEvent change)
         {
             var name = _party.Registry.Get<QuestData>(change.QuestId).Name;
+            var plain = change.Kind != QuestEventKind.Started && change.Kind != QuestEventKind.Completed && change.Kind != QuestEventKind.Failed;
+            if (!_journalNotices.ShouldShow(change.QuestId, plain, Time.unscaledTimeAsDouble))
+            {
+                return;
+            }
+
             switch (change.Kind)
             {
                 case QuestEventKind.Started:

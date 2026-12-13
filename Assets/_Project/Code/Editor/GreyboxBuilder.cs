@@ -223,6 +223,25 @@ namespace Crpg.Editor
 
             var camera = UnityEngine.Object.FindAnyObjectByType<IsometricCameraRig>().GetComponentInChildren<Camera>();
             camera.backgroundColor = fog ?? new Color(0.03f, 0.03f, 0.05f);
+            Backdrop(fog);
+        }
+
+        /// <summary>
+        /// P-4 fix 23: a wide dark ground under every level, so its edges fade into dark earth and fog instead of
+        /// showing the empty void. It has no collider, so it adds nothing to the NavMesh and can't be clicked.
+        /// </summary>
+        private static void Backdrop(Color? fog)
+        {
+            var tint = fog.HasValue ? Color.Lerp(fog.Value, Color.black, 0.7f) : new Color(0.02f, 0.02f, 0.03f);
+            var plane = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            plane.name = "Backdrop";
+            UnityEngine.Object.DestroyImmediate(plane.GetComponent<Collider>());
+            plane.transform.SetPositionAndRotation(new Vector3(0f, -0.35f, 0f), Quaternion.Euler(90f, 0f, 0f));
+            plane.transform.localScale = new Vector3(600f, 600f, 1f);
+            var renderer = plane.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = Mat("Backdrop " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, tint);
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
         }
 
         // ---- Building blocks ----
@@ -401,6 +420,15 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Interactable(figure, InteractableKind.Talk, name, new string[0], yarnNode);
             Label(figure, name, at + new Vector3(0f, 2.8f, 0f), 0.7f);
             DressPerson(figure, name, color);
+
+            // P-4 fix 25: the party walks round a person standing still instead of ending up inside them.
+            var obstacle = figure.AddComponent<NavMeshObstacle>();
+            obstacle.shape = NavMeshObstacleShape.Capsule;
+            obstacle.radius = 0.45f;
+            obstacle.height = 2f;
+            obstacle.center = Vector3.zero;
+            obstacle.carving = true;
+            obstacle.carveOnlyStationary = true;
             return figure;
         }
 

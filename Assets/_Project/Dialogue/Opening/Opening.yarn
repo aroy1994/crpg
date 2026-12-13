@@ -40,6 +40,7 @@ title: Opening_Arrival
 // Talking to Coombs first starts this too, so it marks itself as seen (the camp trigger then stays quiet).
 <<set_flag flag.m1-arrived true>>
 <<hint "">>
+<<move_party opening.coombs>>
 <<camera_to coombs 1.2 0>>
 Foreman Coombs: You're Thorne's runner? Good. Come to tell me how to dig, I expect.
 -> Lady Thorne's order. Stop work in the deep gallery. #line:op_arrival_order
@@ -121,6 +122,11 @@ Dace: Dace Hollin. Deep crew. Is it... is anyone else coming?
         You try to straighten the leg. Dace screams and nearly passes out. Nothing for it but to carry him.
         Dace: Sorry. Sorry. Just... get me up.
     <<endif>>
+    <<jump Opening_MinerSaved>>
+-> (Cast heal) Hold still. This will help. <<if can_cast("spell.heal")>> #line:op_miner_heal
+    <<cast_spell spell.heal>>
+    Warm light runs down the twisted leg. The bone grinds back into place, and the bleeding in his hair stops.
+    Dace: That... that doesn't hurt. Saints keep you. I can climb on that, if you're behind me.
     <<jump Opening_MinerSaved>>
 -> I'll carry you. Arm round my neck. #line:op_miner_carry
     You heave him up over your shoulders. He's heavier than he looks, and every step up the ladder burns.

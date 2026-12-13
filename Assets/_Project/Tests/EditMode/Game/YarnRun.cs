@@ -227,6 +227,7 @@ namespace Crpg.Tests.EditMode.Game
                 case "hide_mark": Api.HideMark(bool.Parse(a[0])); break;
                 case "give_item": Api.GiveItem(a[0]); break;
                 case "take_item": Api.TakeItem(a[0]); break;
+                case "cast_spell": Api.CastForStory(a[0]); break;
                 case "tend_wounds": Api.TendWounds(); break;
                 case "grant_feat": Api.GrantStoryFeat(a[0]); break;
                 case "give_copper": Api.GiveCopper(int.Parse(a[0])); break;
@@ -246,6 +247,7 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("has_feat", (Func<string, bool>)(id => Api.HasStoryFeat(id)));
             library.Fn("copper", (Func<float>)(() => Api.Copper));
             library.Fn("has_item", (Func<string, bool>)(id => Api.HasItem(id)));
+            library.Fn("can_cast", (Func<string, bool>)(id => Api.CanCast(id)));
             library.Fn("standing", (Func<string, float>)(id => Api.Standing(id)));
             library.Fn("quest_state", (Func<string, string>)(id => Api.QuestState(id)));
             library.Fn("quest_stage", (Func<string, string>)(id => Api.QuestStageOf(id)));

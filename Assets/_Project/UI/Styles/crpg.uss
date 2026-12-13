@@ -2270,3 +2270,16 @@
     margin: -4px 0 0 0;
     padding: 0;
 }
+
+/* ---- P-4 fix 25: the speaker's name over the speaker. ---- */
+
+.dialogue-world-name {
+    position: absolute;
+    translate: -50% -100%;
+    padding: 2px 10px;
+    font-size: 16px;
+    color: rgb(240, 214, 150);
+    background-color: rgba(18, 15, 12, 0.75);
+    border-radius: 4px;
+    -unity-font-style: bold;
+}

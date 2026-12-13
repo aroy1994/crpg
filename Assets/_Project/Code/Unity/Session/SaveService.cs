@@ -366,6 +366,17 @@ namespace Crpg.Unity.Session
 
             // Let menus that closed for the save disappear before the thumbnail is taken.
             yield return null;
+
+            // P-4 fix 27: an arrival autosave waits (up to 3 s) for the loading screen to go, so its picture shows the
+            // place. Only with a screen: without graphics there's no picture, and the loading screen may never finish.
+            if (kind == SaveKind.Auto && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                var waitUntil = Time.unscaledTime + 3f;
+                while (Interface.HudLayout.Loading && Time.unscaledTime < waitUntil)
+                {
+                    yield return null;
+                }
+            }
             byte[] thumbnail = null;
 
             // Without graphics (batch-mode tests) frames never finish rendering, so there's no picture to take.

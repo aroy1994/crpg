@@ -1798,8 +1798,62 @@ Spec section "P-3": fixes 16 to 20 (hide feats that don't work yet). **Result:**
 2. The random names are my own per-ancestry lists (8 to 12 each, in `Data/Ancestries`). Edit or replace them freely. Should names be split by gender? (Default: one shared list, so the player's gender isn't assumed.)
 3. The saint creed line is the saint's first edict, in quotes. Should each saint get a written creed instead? (Default: first edict.)
 
-## [ ] P-4 Playtest section D: screen and feel
-Spec section "P-4": fixes 21 (the developer switch) to 29. **Result:**
+## [x] P-4 Playtest section D: screen and feel
+Spec section "P-4": fixes 21 (the developer switch) to 29. **Result:** Section D is fixed except the conversation portraits, which come with X-2 as the spec says. There's no review document in the repo, so I worked from the spec's fix list.
+
+- **Fix 21, the developer switch (CLAUDE.md rule):**
+  - New `DeveloperMode.IsOn`. It's on in the editor and development builds. A release build turns it on only with the `-dev` launch flag. Tests can override it.
+  - Behind the switch now:
+    - the top-left "Selected / camera follow" box and the system-font control line (PartyController);
+    - the character sheet's Debug block (+1000 XP, Respec, Export to JSON);
+    - the Standing tab's Debug block;
+    - the main menu's "Test Fight";
+    - every floating build label: area names, encounter names, "Daylight above", exit "(click to go)" labels, NPC name labels. The scene builder marks each label with a new `DevOnly` component, which turns its renderer off.
+  - "Restart test" was already gone from the Victory box (P-2). The Defeat box's Restart, which brought everyone back at full health, is now developer-only ("Restart (dev)"). A release build offers "Load last save" and "Main menu" instead.
+  - New PlayMode test `ReleaseModeTests.AReleaseBuild_ShowsNoDeveloperTools`. With the switch off, it checks the main menu, the opening's world labels, the sheet and the Standing tab. X-6 repeats the check in the release build.
+- **Fix 22, the camera:**
+  - Follow is on when a scene starts. Panning still turns it off, and the Camera Follow key turns it back on.
+  - Zoom goes from 5 to 55 (it was 8 to 40).
+  - The view holds still while a conversation, a menu or a text box is open, or the pointer is over a panel. Edge-panning from a pointer resting on a panel caused the jumps.
+  - A small compass at the top left shows north. The camera never turns, so it's set once.
+- **Fix 23:**
+  - Every level now sits on a wide dark backdrop ground: the fog color darkened, no collider, so it adds nothing to the NavMesh. Edges fade to dark earth instead of grey void.
+  - I couldn't find "the camp tent under the exit platform" from the code. No tent sits under an exit in any scene's layout. The X-3 screenshots from the game camera look for it, and the summary lists it for a hand check if it's still there.
+- **Fix 24:**
+  - A game started from the menu begins at 18:40 on day 1 (dusk), not 00:00.
+  - The opening's sun is lower, redder and weaker (0.85, 16° up) to match "the last of the light".
+  - Saves from before keep their own clock.
+- **Fix 25, conversations:**
+  - The panel opens unseen and appears with the first line or choice, so there's no empty flash.
+  - Space always continues: a choice button left focused no longer takes the key.
+  - The speaker's name floats over the speaker in the world while they talk. A speaker is matched by name, so "Foreman Coombs" finds "Foreman Jory Coombs".
+  - Coombs's scene moves the party to a new spot beside him (`opening.coombs`) before he speaks.
+  - Standing NPCs now carve the NavMesh, so the party walks round them rather than into them.
+  - Portraits instead of letter tiles: X-2.
+- **Fix 26:** an inventory caption shrinks (13 px down to 9) until its longest word fits its box, so names break between words. The tooltip always has the full name.
+- **Fix 27, saves:**
+  - An unnamed save is called "<place>, <date> <time>". The name box says so, Enter saves, and Esc in the box closes the screen.
+  - Play time reads "1 h 05 min" or "12 min"; "0:12" looked like a clock time. It was already real play time, counted in play scenes.
+  - Every save already had a picture. An arrival autosave now waits for the loading screen to go, so its picture shows the place.
+- **Fix 28:**
+  - Tutorial hints start over with each new game made from the menu.
+  - "Journal updated" never shows twice in a row: an update right after another line about the same quest, or right after another "Journal updated", is dropped (3-second window; new rule `JournalNotices`).
+- **Fix 29:**
+  - A party member who can cast heal from their own magic (a slot, divine font, focus or cantrip) gets "(Cast heal) Hold still" with Dace. It spends the casting and saves him on his own feet. New Yarn function `can_cast` and command `cast_spell`.
+  - Once Dace is saved, carried or helped, he leaves his spot.
+- Tests:
+  - New EditMode `ScreenAndFeelFixTests`: journal notices, the default save name, a cleric healing Dace and spending the spell, no heal option without heal.
+  - New PlayMode: the release-mode test, caption sizes, play time.
+  - EditMode 1498 passed, 0 failed, 2 skipped. PlayMode (editor) 118 passed, 0 failed, 50 skipped: the full run had 6 save tests time out; the arrival-autosave wait was the cause, now limited to autosaves with a screen, and those 6 pass on a rerun.
+  - No ProjectSettings changes.
+- Scenes rebuilt (labels, backdrop, dusk, Coombs's spot, NPC obstacles, Dace).
+- Screenshots: with X-6's run.
+
+**Questions for the owner:**
+1. NPC name labels are hidden in release builds with the other build labels, so a release build shows a person's name only on hover and while they speak. Keep a name on hover only? (Default: as built.)
+2. The new-game clock starts at 18:40, so Silverdell is reached at night. Should the chapel scene move the clock to morning? (Default: no change.)
+3. Heal on Dace uses one of the cleric's heals before the first rest. Should it be free in this scene? (Default: it costs a casting, like any spell.)
+4. The compass is a small "N" dial at the top left. Would you rather have an objective marker? (Default: compass.)
 
 ## [ ] X-4 Storage
 Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md`, lean-art `.gitignore` rules, and the laptop-only list. No history rewrite, nothing committed deleted, no backup script. **Result:**

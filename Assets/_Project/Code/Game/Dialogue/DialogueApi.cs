@@ -629,5 +629,46 @@ namespace Crpg.Game.Dialogue
         }
 
         public bool HasItem(string itemId) => Party.Members.Any(m => m.Inventory.AllItems.Any(i => i.Item.Id == itemId));
+
+        /// <summary>
+        /// P-4 fix 29: can someone in the party cast this spell right now from their own magic (a cantrip, focus point,
+        /// unspent prepared slot or spell slot)? Items and scrolls don't count.
+        /// </summary>
+        public bool CanCast(string spellId) => CastOption(spellId).member != null;
+
+        /// <summary>P-4 fix 29: casts a spell outside a fight for a story beat, spending what it costs. False if no one can.</summary>
+        public bool CastForStory(string spellId)
+        {
+            var (member, option) = CastOption(spellId);
+            if (member == null)
+            {
+                return false;
+            }
+
+            member.Spells.Spend(option);
+            Report($"{member.Name} casts {option.Spell.Name}.");
+            return true;
+        }
+
+        private (Party.PartyMember member, Spells.SpellCastOption option) CastOption(string spellId)
+        {
+            foreach (var member in Party.Members)
+            {
+                var option = member.Spells?.CastOptions()
+                    .Where(o => o.Spell.Id == spellId && o.Usable && OwnMagic(o.Kind))
+                    .OrderBy(o => o.Rank)
+                    .FirstOrDefault();
+                if (option != null)
+                {
+                    return (member, option);
+                }
+            }
+
+            return (null, null);
+        }
+
+        private static bool OwnMagic(Spells.SpellSourceKind kind) =>
+            kind == Spells.SpellSourceKind.Cantrip || kind == Spells.SpellSourceKind.PreparedSlot
+            || kind == Spells.SpellSourceKind.SpontaneousSlot || kind == Spells.SpellSourceKind.Focus;
     }
 }
