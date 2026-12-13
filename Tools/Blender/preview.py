@@ -14,6 +14,7 @@ import numpy as np
 from mathutils import Vector
 
 SIZE = 640
+JPG_MAX = 1024
 
 
 def _scale_block(offset_x):
@@ -50,10 +51,11 @@ def _camera(name, direction, target, distance, ortho_scale):
     return cam
 
 
-def render(objects, path, color_type="VERTEX"):
+def render(objects, path, color_type="VERTEX", jpg_path=None):
     """Renders the objects (already placed, origin at their base) and saves the three-view PNG to path.
 
     color_type: "VERTEX" for our kit (colors in the mesh), "TEXTURE" for imported models with baked textures (W-1).
+    jpg_path: also save a copy scaled down to JPG_MAX px wide, for committing (Batch 7 X-4).
     """
     scene = bpy.context.scene
     lo, hi = _bounds(objects)
@@ -112,6 +114,14 @@ def render(objects, path, color_type="VERTEX"):
     out.filepath_raw = path
     out.file_format = "PNG"
     out.save()
+    if jpg_path:
+        # Batch 7 X-4: the copy that goes into Git is a JPG at most 1024 px wide; the full-size PNG is for checking.
+        width = min(SIZE * 3, JPG_MAX)
+        out.scale(width, round(SIZE * width / (SIZE * 3)))
+        out.filepath_raw = os.path.abspath(jpg_path)
+        out.file_format = "JPEG"
+        out.save()
+        print("PREVIEW", jpg_path)
     bpy.data.images.remove(out)
     bpy.data.objects.remove(block)
     print("PREVIEW", path)

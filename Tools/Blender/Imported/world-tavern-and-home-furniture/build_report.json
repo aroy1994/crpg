@@ -1,0 +1,404 @@
+{
+  "kit": "world-tavern-and-home-furniture",
+  "blender": "4.2.5 LTS",
+  "pieces": {
+    "tavern_bench": {
+      "file": "tavern-bench",
+      "blender_verts": 200,
+      "tris": 356,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 11,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.8,
+        -0.21,
+        0.0
+      ],
+      "bbox_max": [
+        0.8,
+        0.21,
+        0.46
+      ],
+      "size_m": [
+        1.6,
+        0.42,
+        0.46
+      ],
+      "materials": [
+        "M_Oak_Aged"
+      ]
+    },
+    "wooden_stool": {
+      "file": "wooden-stool",
+      "blender_verts": 248,
+      "tris": 456,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 10,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.18,
+        -0.181,
+        0.0
+      ],
+      "bbox_max": [
+        0.18,
+        0.181,
+        0.49
+      ],
+      "size_m": [
+        0.36,
+        0.362,
+        0.49
+      ],
+      "materials": [
+        "M_Oak_Aged",
+        "M_Oak_Dark"
+      ]
+    },
+    "rustic_bed": {
+      "file": "rustic-bed",
+      "blender_verts": 516,
+      "tris": 956,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 19,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -1.0,
+        -0.5,
+        0.0
+      ],
+      "bbox_max": [
+        1.0,
+        0.5,
+        0.89
+      ],
+      "size_m": [
+        2.0,
+        1.0,
+        0.89
+      ],
+      "materials": [
+        "M_Oak_Aged",
+        "M_Pine_Weathered",
+        "M_Straw_Ticking",
+        "M_Wool_GreyGreen"
+      ]
+    },
+    "wooden_cupboard": {
+      "file": "wooden-cupboard",
+      "blender_verts": 456,
+      "tris": 828,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 23,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.55,
+        -0.266,
+        0.0
+      ],
+      "bbox_max": [
+        0.55,
+        0.266,
+        1.85
+      ],
+      "size_m": [
+        1.1,
+        0.531,
+        1.85
+      ],
+      "materials": [
+        "M_Oak_Aged",
+        "M_Pine_Weathered",
+        "M_Iron_Dark"
+      ]
+    },
+    "shelf_with_clutter": {
+      "file": "shelf-with-clutter",
+      "blender_verts": 1660,
+      "tris": 3168,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 38,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.6,
+        -0.19,
+        0.0
+      ],
+      "bbox_max": [
+        0.6,
+        0.19,
+        1.65
+      ],
+      "size_m": [
+        1.2,
+        0.38,
+        1.65
+      ],
+      "materials": [
+        "M_Oak_Aged",
+        "M_Pine_Weathered",
+        "M_Earthenware",
+        "M_Book_Leather_Brown",
+        "M_Book_Leather_Rust",
+        "M_Book_Cloth_GreyGreen",
+        "M_Book_Cloth_Ochre",
+        "M_Bottle_DarkGlass"
+      ]
+    },
+    "wooden_barrel": {
+      "file": "wooden-barrel",
+      "blender_verts": 462,
+      "tris": 896,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 7,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.31,
+        -0.317,
+        0.0
+      ],
+      "bbox_max": [
+        0.31,
+        0.317,
+        0.85
+      ],
+      "size_m": [
+        0.62,
+        0.633,
+        0.85
+      ],
+      "materials": [
+        "M_Barrel_Staves",
+        "M_Iron_Dark",
+        "M_Oak_Dark"
+      ]
+    },
+    "wooden_crate": {
+      "file": "wooden-crate",
+      "blender_verts": 600,
+      "tris": 1044,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 39,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.381,
+        -0.381,
+        0.0
+      ],
+      "bbox_max": [
+        0.381,
+        0.381,
+        0.753
+      ],
+      "size_m": [
+        0.761,
+        0.761,
+        0.753
+      ],
+      "materials": [
+        "M_Pine_Weathered",
+        "M_Oak_Aged"
+      ]
+    },
+    "grain_sack_cluster": {
+      "file": "grain-sack-cluster",
+      "blender_verts": 564,
+      "tris": 1104,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 6,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.436,
+        -0.495,
+        0.0
+      ],
+      "bbox_max": [
+        0.436,
+        0.495,
+        0.781
+      ],
+      "size_m": [
+        0.872,
+        0.991,
+        0.781
+      ],
+      "materials": [
+        "M_Burlap",
+        "M_Rope"
+      ]
+    },
+    "wall_torch_sconce": {
+      "file": "wall-torch-sconce",
+      "blender_verts": 374,
+      "tris": 696,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 13,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.122,
+        -0.328,
+        0.0
+      ],
+      "bbox_max": [
+        0.122,
+        0.0,
+        0.725
+      ],
+      "size_m": [
+        0.244,
+        0.328,
+        0.725
+      ],
+      "materials": [
+        "M_Iron_Dark",
+        "M_Oak_Dark",
+        "M_Torch_Charred_Ember"
+      ]
+    },
+    "hanging_iron_lantern": {
+      "file": "hanging-iron-lantern",
+      "blender_verts": 476,
+      "tris": 868,
+      "degenerate_tris": 0,
+      "flip": {
+        "islands": 24,
+        "inverted_islands": 0,
+        "inconsistent_edges": 0
+      },
+      "bbox_min": [
+        -0.13,
+        -0.13,
+        0.0
+      ],
+      "bbox_max": [
+        0.13,
+        0.13,
+        0.695
+      ],
+      "size_m": [
+        0.26,
+        0.26,
+        0.695
+      ],
+      "materials": [
+        "M_Iron_Forged_Lantern",
+        "M_Amber_Glass_Ripple"
+      ]
+    }
+  },
+  "textures": {
+    "tavern_bench": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/tavern-bench_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/tavern-bench_normal.png"
+    ],
+    "wooden_stool": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-stool_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-stool_normal.png"
+    ],
+    "rustic_bed": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/rustic-bed_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/rustic-bed_normal.png"
+    ],
+    "wooden_cupboard": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-cupboard_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-cupboard_normal.png"
+    ],
+    "shelf_with_clutter": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/shelf-with-clutter_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/shelf-with-clutter_normal.png"
+    ],
+    "wooden_barrel": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-barrel_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-barrel_normal.png"
+    ],
+    "wooden_crate": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-crate_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wooden-crate_normal.png"
+    ],
+    "grain_sack_cluster": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/grain-sack-cluster_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/grain-sack-cluster_normal.png"
+    ],
+    "wall_torch_sconce": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wall-torch-sconce_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/wall-torch-sconce_normal.png"
+    ],
+    "hanging_iron_lantern": [
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/hanging-iron-lantern_color.png",
+      "/workspace/crpg/models/world-tavern-and-home-furniture/exports/textures/hanging-iron-lantern_normal.png"
+    ]
+  },
+  "exports": {
+    "tavern_bench": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/tavern-bench.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/tavern-bench.fbx"
+    },
+    "wooden_stool": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-stool.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-stool.fbx"
+    },
+    "rustic_bed": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/rustic-bed.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/rustic-bed.fbx"
+    },
+    "wooden_cupboard": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-cupboard.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-cupboard.fbx"
+    },
+    "shelf_with_clutter": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/shelf-with-clutter.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/shelf-with-clutter.fbx"
+    },
+    "wooden_barrel": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-barrel.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-barrel.fbx"
+    },
+    "wooden_crate": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-crate.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wooden-crate.fbx"
+    },
+    "grain_sack_cluster": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/grain-sack-cluster.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/grain-sack-cluster.fbx"
+    },
+    "wall_torch_sconce": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wall-torch-sconce.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/wall-torch-sconce.fbx"
+    },
+    "hanging_iron_lantern": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/hanging-iron-lantern.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/hanging-iron-lantern.fbx"
+    },
+    "showcase": {
+      "glb": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/world-tavern-and-home-furniture-showcase.glb",
+      "fbx": "/workspace/crpg/models/world-tavern-and-home-furniture/exports/world-tavern-and-home-furniture-showcase.fbx"
+    }
+  }
+}

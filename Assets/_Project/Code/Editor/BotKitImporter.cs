@@ -28,7 +28,7 @@ namespace Crpg.Editor
         public const string SceneFolder = "Assets/_Project/Scenes/ArtFuture";
         public const string ReportPath = "docs/art/bot-kits.md";
 
-        private static readonly Regex Duplicates = new Regex("showcase|combined|assembly|-set$", RegexOptions.IgnoreCase);
+        private static readonly Regex Duplicates = new Regex("showcase|combined|assembly", RegexOptions.IgnoreCase);
         private static readonly Regex TextureSuffix = new Regex("[_-](basecolor|color|normal|emissive|emission)$", RegexOptions.IgnoreCase);
 
         [MenuItem("CRPG/Art/Import Bot Kits")]
@@ -62,6 +62,18 @@ namespace Crpg.Editor
                 Debug.LogException(e);
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// True for files that only repeat a kit's pieces: showcases, combined and assembly files, and the whole kit put
+        /// together as "&lt;kit&gt;-set" or "&lt;kit&gt;-full". A piece that is itself a set (barrow-offerings-set,
+        /// earthenware-bowls-set) is kept, because it exists nowhere else.
+        /// </summary>
+        public static bool IsDuplicate(string kit, string stem)
+        {
+            return Duplicates.IsMatch(stem)
+                || string.Equals(stem, kit + "-set", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(stem, kit + "-full", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Ravenhold, Elder or World, from the "Scope:" line of the kit's NOTES.md.</summary>
@@ -108,7 +120,7 @@ namespace Crpg.Editor
             Directory.CreateDirectory(report.Folder + "/Materials/Baked");
             Directory.CreateDirectory(report.Folder + "/Materials/Painted");
 
-            var fbxs = Directory.GetFiles(source, "*.fbx").Where(f => !Duplicates.IsMatch(Path.GetFileNameWithoutExtension(f))).ToList();
+            var fbxs = Directory.GetFiles(source, "*.fbx").Where(f => !IsDuplicate(kit, Path.GetFileNameWithoutExtension(f))).ToList();
             foreach (var fbx in fbxs)
             {
                 File.Copy(fbx, Path.Combine(models, Path.GetFileName(fbx)), true);
@@ -530,7 +542,8 @@ namespace Crpg.Editor
             {
                 var args = Environment.GetCommandLineArgs();
                 var index = Array.IndexOf(args, "-rows");
-                Screenshots(args[index + 1].Split(';'));
+                var prefixIndex = Array.IndexOf(args, "-prefix");
+                Screenshots(args[index + 1].Split(';'), prefixIndex >= 0 ? args[prefixIndex + 1] : "W-1");
                 EditorApplication.Exit(0);
             }
             catch (Exception e)

@@ -1,0 +1,791 @@
+{
+ "files": {
+  "skarn-hall-building.fbx": [
+   {
+    "name": "skarn_hall_building",
+    "tris": 1468,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00445622,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -8.2,
+     -3.985,
+     0.0
+    ],
+    "bbox_max": [
+     8.2,
+     3.985,
+     7.216
+    ],
+    "dims_m": [
+     16.4,
+     7.97,
+     7.216
+    ],
+    "images": [
+     [
+      "T_skarn_hall_building_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_building_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-building.glb": [
+   {
+    "name": "skarn_hall_building",
+    "tris": 1468,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00445622,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -8.2,
+     -3.985,
+     0.0
+    ],
+    "bbox_max": [
+     8.2,
+     3.985,
+     7.216
+    ],
+    "dims_m": [
+     16.4,
+     7.97,
+     7.216
+    ],
+    "images": [
+     [
+      "T_skarn_hall_building_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_building_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-door.fbx": [
+   {
+    "name": "skarn_hall_door",
+    "tris": 116,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 8.089e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.04,
+     0.0,
+     0.0
+    ],
+    "bbox_max": [
+     0.176,
+     1.08,
+     1.93
+    ],
+    "dims_m": [
+     0.216,
+     1.08,
+     1.93
+    ],
+    "images": [
+     [
+      "T_skarn_hall_door_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_door_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-door.glb": [
+   {
+    "name": "skarn_hall_door",
+    "tris": 116,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 8.089e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.04,
+     0.0,
+     0.0
+    ],
+    "bbox_max": [
+     0.176,
+     1.08,
+     1.93
+    ],
+    "dims_m": [
+     0.216,
+     1.08,
+     1.93
+    ],
+    "images": [
+     [
+      "T_skarn_hall_door_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_door_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-full.fbx": [
+   {
+    "name": "skarn_hall_building_inst",
+    "tris": 1468,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00445622,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -8.2,
+     -3.985,
+     0.0
+    ],
+    "bbox_max": [
+     8.2,
+     3.985,
+     7.216
+    ],
+    "dims_m": [
+     16.4,
+     7.97,
+     7.216
+    ],
+    "images": [
+     [
+      "T_skarn_hall_building_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_building_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_hall_door_inst",
+    "tris": 116,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 8.089e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     7.14,
+     -0.54,
+     0.35
+    ],
+    "bbox_max": [
+     7.356,
+     0.54,
+     2.28
+    ],
+    "dims_m": [
+     0.216,
+     1.08,
+     1.93
+    ],
+    "images": [
+     [
+      "T_skarn_hall_door_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_door_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_hall_snowdrift_inst",
+    "tris": 920,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00782157,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -7.9,
+     -5.35,
+     -0.02
+    ],
+    "bbox_max": [
+     7.9,
+     -3.45,
+     0.89
+    ],
+    "dims_m": [
+     15.8,
+     1.9,
+     0.91
+    ],
+    "images": [
+     [
+      "T_skarn_hall_snowdrift_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_snowdrift_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-full.glb": [
+   {
+    "name": "skarn_hall_building_inst",
+    "tris": 1468,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00445622,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -8.2,
+     -3.985,
+     0.0
+    ],
+    "bbox_max": [
+     8.2,
+     3.985,
+     7.216
+    ],
+    "dims_m": [
+     16.4,
+     7.97,
+     7.216
+    ],
+    "images": [
+     [
+      "T_skarn_hall_building_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_building_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_hall_door_inst",
+    "tris": 116,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 8.089e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     7.14,
+     -0.54,
+     0.35
+    ],
+    "bbox_max": [
+     7.356,
+     0.54,
+     2.28
+    ],
+    "dims_m": [
+     0.216,
+     1.08,
+     1.93
+    ],
+    "images": [
+     [
+      "T_skarn_hall_door_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_door_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_hall_snowdrift_inst",
+    "tris": 920,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00782157,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -7.9,
+     -5.35,
+     -0.02
+    ],
+    "bbox_max": [
+     7.9,
+     -3.45,
+     0.89
+    ],
+    "dims_m": [
+     15.8,
+     1.9,
+     0.91
+    ],
+    "images": [
+     [
+      "T_skarn_hall_snowdrift_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_snowdrift_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-snowdrift-windward.fbx": [
+   {
+    "name": "skarn_hall_snowdrift",
+    "tris": 920,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00782157,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -7.9,
+     -5.35,
+     -0.02
+    ],
+    "bbox_max": [
+     7.9,
+     -3.45,
+     0.89
+    ],
+    "dims_m": [
+     15.8,
+     1.9,
+     0.91
+    ],
+    "images": [
+     [
+      "T_skarn_hall_snowdrift_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_snowdrift_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-hall-snowdrift-windward.glb": [
+   {
+    "name": "skarn_hall_snowdrift",
+    "tris": 920,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00782157,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -7.9,
+     -5.35,
+     -0.02
+    ],
+    "bbox_max": [
+     7.9,
+     -3.45,
+     0.89
+    ],
+    "dims_m": [
+     15.8,
+     1.9,
+     0.91
+    ],
+    "images": [
+     [
+      "T_skarn_hall_snowdrift_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_hall_snowdrift_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ]
+ },
+ "textures": {
+  "T_skarn_hall_building_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2119,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_hall_building_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.237,
+   "rg_std": 0.0688,
+   "pct_pixels_tilted_gt_0.02": 39.09,
+   "mean_b": 0.988,
+   "genuine": true
+  },
+  "T_skarn_hall_door_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1011,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_hall_door_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2358,
+   "rg_std": 0.0336,
+   "pct_pixels_tilted_gt_0.02": 16.51,
+   "mean_b": 0.998,
+   "genuine": true
+  },
+  "T_skarn_hall_snowdrift_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.4015,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_hall_snowdrift_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2359,
+   "rg_std": 0.044,
+   "pct_pixels_tilted_gt_0.02": 30.72,
+   "mean_b": 0.996,
+   "genuine": true
+  }
+ },
+ "fails": []
+}

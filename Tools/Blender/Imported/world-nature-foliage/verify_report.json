@@ -1,0 +1,857 @@
+{
+ "exports": {
+  "dead-branches-pile.glb": {
+   "objects": 1,
+   "glb_verts": 1488,
+   "glb_tris": 1116,
+   "reimport_tris": 1116,
+   "degenerate_tris": 0,
+   "shells": 18,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0077,
+    0.9923
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1654,
+   "normal_min_max_delta": 77,
+   "normal_min_mean_tilt_deg": 9.585,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.658,
+    -0.528,
+    0.0
+   ],
+   "bbox_max": [
+    0.581,
+    0.478,
+    0.285
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 1116,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.658,
+    -0.528,
+    0.0
+   ],
+   "fbx_bbox_max": [
+    0.581,
+    0.478,
+    0.285
+   ]
+  },
+  "fallen-mossy-log.glb": {
+   "objects": 1,
+   "glb_verts": 629,
+   "glb_tris": 544,
+   "reimport_tris": 544,
+   "degenerate_tris": 0,
+   "shells": 8,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0051,
+    0.9949
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1423,
+   "normal_min_max_delta": 97,
+   "normal_min_mean_tilt_deg": 14.76,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -1.2,
+    -0.202,
+    0.0
+   ],
+   "bbox_max": [
+    1.386,
+    0.204,
+    0.55
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 544,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -1.2,
+    -0.202,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    1.386,
+    0.204,
+    0.55
+   ]
+  },
+  "forest-fern-cluster.glb": {
+   "objects": 1,
+   "glb_verts": 3466,
+   "glb_tris": 2880,
+   "reimport_tris": 2880,
+   "degenerate_tris": 0,
+   "shells": 12,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0091,
+    0.9909
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1555,
+   "normal_min_max_delta": 25,
+   "normal_min_mean_tilt_deg": 1.398,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.469,
+    -0.449,
+    0.0
+   ],
+   "bbox_max": [
+    0.482,
+    0.483,
+    0.524
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 2880,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.469,
+    -0.449,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.482,
+    0.483,
+    0.524
+   ]
+  },
+  "leaf-litter-patch.glb": {
+   "objects": 1,
+   "glb_verts": 5942,
+   "glb_tris": 5400,
+   "reimport_tris": 5400,
+   "degenerate_tris": 0,
+   "shells": 96,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0092,
+    0.9908
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.163,
+   "normal_min_max_delta": 27,
+   "normal_min_mean_tilt_deg": 1.713,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.794,
+    -0.6,
+    0.0
+   ],
+   "bbox_max": [
+    0.666,
+    0.603,
+    0.059
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 5400,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.794,
+    -0.6,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.666,
+    0.603,
+    0.059
+   ]
+  },
+  "moor-heather-tuft.glb": {
+   "objects": 1,
+   "glb_verts": 4140,
+   "glb_tris": 2656,
+   "reimport_tris": 2656,
+   "degenerate_tris": 0,
+   "shells": 101,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.01,
+    0.99
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1635,
+   "normal_min_max_delta": 50,
+   "normal_min_mean_tilt_deg": 1.992,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.429,
+    -0.335,
+    0.0
+   ],
+   "bbox_max": [
+    0.363,
+    0.379,
+    0.466
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 2656,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.429,
+    -0.335,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.363,
+    0.379,
+    0.466
+   ]
+  },
+  "mossy-fieldstone-boulder.glb": {
+   "objects": 1,
+   "glb_verts": 452,
+   "glb_tris": 360,
+   "reimport_tris": 360,
+   "degenerate_tris": 0,
+   "shells": 3,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.005,
+    0.995
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.174,
+   "normal_min_max_delta": 59,
+   "normal_min_mean_tilt_deg": 6.868,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.568,
+    -0.487,
+    0.0
+   ],
+   "bbox_max": [
+    0.591,
+    0.491,
+    0.867
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 360,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.568,
+    -0.487,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.591,
+    0.491,
+    0.867
+   ]
+  },
+  "scrub-bush.glb": {
+   "objects": 1,
+   "glb_verts": 1787,
+   "glb_tris": 1472,
+   "reimport_tris": 1472,
+   "degenerate_tris": 0,
+   "shells": 25,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0097,
+    0.9903
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1426,
+   "normal_min_max_delta": 66,
+   "normal_min_mean_tilt_deg": 3.645,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.461,
+    -0.494,
+    0.0
+   ],
+   "bbox_max": [
+    0.47,
+    0.491,
+    0.945
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 1472,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.461,
+    -0.494,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.47,
+    0.491,
+    0.945
+   ]
+  },
+  "slate-rock-cluster.glb": {
+   "objects": 1,
+   "glb_verts": 1314,
+   "glb_tris": 752,
+   "reimport_tris": 752,
+   "degenerate_tris": 0,
+   "shells": 13,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.007,
+    0.993
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1292,
+   "normal_min_max_delta": 84,
+   "normal_min_mean_tilt_deg": 10.157,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.817,
+    -0.637,
+    0.0
+   ],
+   "bbox_max": [
+    0.825,
+    0.527,
+    0.922
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 752,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.817,
+    -0.637,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.825,
+    0.527,
+    0.922
+   ]
+  },
+  "stepping-stones.glb": {
+   "objects": 1,
+   "glb_verts": 779,
+   "glb_tris": 464,
+   "reimport_tris": 464,
+   "degenerate_tris": 0,
+   "shells": 9,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0059,
+    0.9941
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1847,
+   "normal_min_max_delta": 55,
+   "normal_min_mean_tilt_deg": 1.579,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.787,
+    -0.552,
+    0.0
+   ],
+   "bbox_max": [
+    0.727,
+    0.445,
+    0.12
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 464,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.787,
+    -0.552,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.727,
+    0.445,
+    0.12
+   ]
+  },
+  "tree-stump-with-mushrooms.glb": {
+   "objects": 1,
+   "glb_verts": 1188,
+   "glb_tris": 928,
+   "reimport_tris": 928,
+   "degenerate_tris": 0,
+   "shells": 21,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.0076,
+    0.9924
+   ],
+   "materials": 1,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 2,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1804,
+   "normal_min_max_delta": 97,
+   "normal_min_mean_tilt_deg": 13.529,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -0.332,
+    -0.387,
+    0.0
+   ],
+   "bbox_max": [
+    0.4,
+    0.395,
+    0.644
+   ],
+   "origin": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "fbx_tris": 928,
+   "fbx_images": 2,
+   "fbx_normalmap_mats": 1,
+   "fbx_bbox_min": [
+    -0.332,
+    -0.387,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    0.4,
+    0.395,
+    0.644
+   ]
+  },
+  "world-nature-foliage-showcase.glb": {
+   "objects": 10,
+   "glb_verts": 21185,
+   "glb_tris": 16572,
+   "reimport_tris": 16572,
+   "degenerate_tris": 0,
+   "shells": 306,
+   "flipped_shells": 0,
+   "uv0_present": true,
+   "tangents": true,
+   "uv_range": [
+    0.005,
+    0.995
+   ],
+   "materials": 10,
+   "basecolor_tex": true,
+   "normal_tex": true,
+   "images": 20,
+   "duplicate_tris": 0,
+   "duplicate_directed_edges": 0,
+   "image_sizes_ok": true,
+   "color_min_std": 0.1292,
+   "normal_min_max_delta": 25,
+   "normal_min_mean_tilt_deg": 1.398,
+   "normal_relief_ok": true,
+   "max_violet_frac": 0.0,
+   "bbox_min": [
+    -5.612,
+    -1.843,
+    0.0
+   ],
+   "bbox_max": [
+    5.612,
+    1.824,
+    0.945
+   ],
+   "origin": "multi",
+   "fbx_tris": 16572,
+   "fbx_images": 20,
+   "fbx_normalmap_mats": 10,
+   "fbx_bbox_min": [
+    -5.612,
+    -1.843,
+    -0.0
+   ],
+   "fbx_bbox_max": [
+    5.612,
+    1.824,
+    0.945
+   ]
+  }
+ },
+ "renders": {
+  "preview-alt-view.png": {
+   "size": [
+    1600,
+    900
+   ],
+   "violet_frac": 0.0
+  },
+  "preview-baked-export-check.png": {
+   "size": [
+    1600,
+    900
+   ],
+   "violet_frac": 0.0
+  },
+  "preview-closeup-detail.png": {
+   "size": [
+    1600,
+    900
+   ],
+   "violet_frac": 0.0
+  },
+  "preview-iso-overview.png": {
+   "size": [
+    1600,
+    900
+   ],
+   "violet_frac": 0.0
+  }
+ },
+ "textures": {
+  "dead-branches-pile_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1654,
+   "violet_frac": 0.0
+  },
+  "dead-branches-pile_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 77,
+   "pct_gt3": 46.18,
+   "pct_gt10": 43.54,
+   "mean_tilt_deg": 9.585,
+   "p99_tilt_deg": 34.283,
+   "relief_ok": true
+  },
+  "fallen-mossy-log_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1423,
+   "violet_frac": 0.0
+  },
+  "fallen-mossy-log_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 97,
+   "pct_gt3": 69.77,
+   "pct_gt10": 60.16,
+   "mean_tilt_deg": 14.76,
+   "p99_tilt_deg": 44.371,
+   "relief_ok": true
+  },
+  "forest-fern-cluster_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1555,
+   "violet_frac": 0.0
+  },
+  "forest-fern-cluster_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 25,
+   "pct_gt3": 33.41,
+   "pct_gt10": 1.76,
+   "mean_tilt_deg": 1.398,
+   "p99_tilt_deg": 5.648,
+   "relief_ok": true
+  },
+  "leaf-litter-patch_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.163,
+   "violet_frac": 0.0
+  },
+  "leaf-litter-patch_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 27,
+   "pct_gt3": 40.56,
+   "pct_gt10": 4.09,
+   "mean_tilt_deg": 1.713,
+   "p99_tilt_deg": 6.725,
+   "relief_ok": true
+  },
+  "moor-heather-tuft_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1635,
+   "violet_frac": 0.0
+  },
+  "moor-heather-tuft_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 50,
+   "pct_gt3": 33.15,
+   "pct_gt10": 12.91,
+   "mean_tilt_deg": 1.992,
+   "p99_tilt_deg": 11.629,
+   "relief_ok": true
+  },
+  "mossy-fieldstone-boulder_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.174,
+   "violet_frac": 0.0
+  },
+  "mossy-fieldstone-boulder_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 59,
+   "pct_gt3": 65.49,
+   "pct_gt10": 54.89,
+   "mean_tilt_deg": 6.868,
+   "p99_tilt_deg": 20.937,
+   "relief_ok": true
+  },
+  "scrub-bush_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1426,
+   "violet_frac": 0.0
+  },
+  "scrub-bush_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 66,
+   "pct_gt3": 45.72,
+   "pct_gt10": 19.35,
+   "mean_tilt_deg": 3.645,
+   "p99_tilt_deg": 24.166,
+   "relief_ok": true
+  },
+  "slate-rock-cluster_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1292,
+   "violet_frac": 0.0
+  },
+  "slate-rock-cluster_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 84,
+   "pct_gt3": 62.47,
+   "pct_gt10": 45.61,
+   "mean_tilt_deg": 10.157,
+   "p99_tilt_deg": 35.762,
+   "relief_ok": true
+  },
+  "stepping-stones_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1847,
+   "violet_frac": 0.0
+  },
+  "stepping-stones_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 55,
+   "pct_gt3": 18.26,
+   "pct_gt10": 7.65,
+   "mean_tilt_deg": 1.579,
+   "p99_tilt_deg": 13.831,
+   "relief_ok": true
+  },
+  "tree-stump-with-mushrooms_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1804,
+   "violet_frac": 0.0
+  },
+  "tree-stump-with-mushrooms_normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "max_delta": 97,
+   "pct_gt3": 55.43,
+   "pct_gt10": 45.93,
+   "mean_tilt_deg": 13.529,
+   "p99_tilt_deg": 44.888,
+   "relief_ok": true
+  }
+ }
+}

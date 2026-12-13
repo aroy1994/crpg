@@ -1,0 +1,2091 @@
+{
+ "files": {
+  "skarn-prop-boat-shed-doors.fbx": [
+   {
+    "name": "skarn_prop_boat_shed_doors",
+    "tris": 292,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 6.947e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.3,
+     -0.12,
+     0.0
+    ],
+    "bbox_max": [
+     1.3,
+     0.1,
+     2.3
+    ],
+    "dims_m": [
+     2.6,
+     0.22,
+     2.3
+    ],
+    "images": [
+     [
+      "T_skarn_prop_boat_shed_doors_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_boat_shed_doors_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-boat-shed-doors.glb": [
+   {
+    "name": "skarn_prop_boat_shed_doors",
+    "tris": 292,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 6.947e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.3,
+     -0.12,
+     0.0
+    ],
+    "bbox_max": [
+     1.3,
+     0.1,
+     2.3
+    ],
+    "dims_m": [
+     2.6,
+     0.22,
+     2.3
+    ],
+    "images": [
+     [
+      "T_skarn_prop_boat_shed_doors_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_boat_shed_doors_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-fire-basket.fbx": [
+   {
+    "name": "skarn_prop_fire_basket",
+    "tris": 436,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 4.322e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.42,
+     -0.409,
+     0.0
+    ],
+    "bbox_max": [
+     0.42,
+     0.409,
+     1.1
+    ],
+    "dims_m": [
+     0.84,
+     0.818,
+     1.1
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fire_basket_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fire_basket_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-fire-basket.glb": [
+   {
+    "name": "skarn_prop_fire_basket",
+    "tris": 436,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 4.322e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.42,
+     -0.409,
+     0.0
+    ],
+    "bbox_max": [
+     0.42,
+     0.409,
+     1.1
+    ],
+    "dims_m": [
+     0.84,
+     0.818,
+     1.1
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fire_basket_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fire_basket_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-fish-drying-rack.fbx": [
+   {
+    "name": "skarn_prop_fish_rack",
+    "tris": 396,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 5.888e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.1,
+     -0.538,
+     -0.014
+    ],
+    "bbox_max": [
+     1.1,
+     0.542,
+     1.911
+    ],
+    "dims_m": [
+     2.2,
+     1.08,
+     1.925
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fish_rack_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fish_rack_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-fish-drying-rack.glb": [
+   {
+    "name": "skarn_prop_fish_rack",
+    "tris": 396,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 5.888e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.1,
+     -0.538,
+     -0.014
+    ],
+    "bbox_max": [
+     1.1,
+     0.542,
+     1.911
+    ],
+    "dims_m": [
+     2.2,
+     1.08,
+     1.925
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fish_rack_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fish_rack_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-high-seat.fbx": [
+   {
+    "name": "skarn_prop_high_seat",
+    "tris": 152,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00177239,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.43,
+     -0.31,
+     0.0
+    ],
+    "bbox_max": [
+     0.43,
+     0.3,
+     1.55
+    ],
+    "dims_m": [
+     0.86,
+     0.61,
+     1.55
+    ],
+    "images": [
+     [
+      "T_skarn_prop_high_seat_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_high_seat_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-high-seat.glb": [
+   {
+    "name": "skarn_prop_high_seat",
+    "tris": 152,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00177239,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.43,
+     -0.31,
+     0.0
+    ],
+    "bbox_max": [
+     0.43,
+     0.3,
+     1.55
+    ],
+    "dims_m": [
+     0.86,
+     0.61,
+     1.55
+    ],
+    "images": [
+     [
+      "T_skarn_prop_high_seat_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_high_seat_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sail-rolled-on-yard.fbx": [
+   {
+    "name": "skarn_prop_sail_roll",
+    "tris": 500,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00016153,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.6,
+     -0.337,
+     -0.003
+    ],
+    "bbox_max": [
+     1.6,
+     0.273,
+     0.613
+    ],
+    "dims_m": [
+     3.2,
+     0.61,
+     0.616
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sail_roll_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sail_roll_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sail-rolled-on-yard.glb": [
+   {
+    "name": "skarn_prop_sail_roll",
+    "tris": 500,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00016153,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.6,
+     -0.337,
+     -0.003
+    ],
+    "bbox_max": [
+     1.6,
+     0.273,
+     0.613
+    ],
+    "dims_m": [
+     3.2,
+     0.61,
+     0.616
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sail_roll_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sail_roll_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sea-chest.fbx": [
+   {
+    "name": "skarn_prop_sea_chest",
+    "tris": 256,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 3.256e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.55,
+     -0.333,
+     0.0
+    ],
+    "bbox_max": [
+     0.55,
+     0.29,
+     0.565
+    ],
+    "dims_m": [
+     1.1,
+     0.623,
+     0.565
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sea_chest_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sea_chest_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sea-chest.glb": [
+   {
+    "name": "skarn_prop_sea_chest",
+    "tris": 256,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 3.256e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.55,
+     -0.333,
+     0.0
+    ],
+    "bbox_max": [
+     0.55,
+     0.29,
+     0.565
+    ],
+    "dims_m": [
+     1.1,
+     0.623,
+     0.565
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sea_chest_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sea_chest_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sledge.fbx": [
+   {
+    "name": "skarn_prop_sledge",
+    "tris": 350,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00014159,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.0,
+     -0.38,
+     0.0
+    ],
+    "bbox_max": [
+     1.315,
+     0.38,
+     0.56
+    ],
+    "dims_m": [
+     2.315,
+     0.76,
+     0.56
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sledge_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sledge_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-sledge.glb": [
+   {
+    "name": "skarn_prop_sledge",
+    "tris": 350,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00014159,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.0,
+     -0.38,
+     0.0
+    ],
+    "bbox_max": [
+     1.315,
+     0.38,
+     0.56
+    ],
+    "dims_m": [
+     2.315,
+     0.76,
+     0.56
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sledge_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sledge_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-standing-stone.fbx": [
+   {
+    "name": "skarn_prop_standing_stone",
+    "tris": 318,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00388527,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.482,
+     -0.28,
+     0.0
+    ],
+    "bbox_max": [
+     0.481,
+     0.28,
+     2.22
+    ],
+    "dims_m": [
+     0.963,
+     0.56,
+     2.22
+    ],
+    "images": [
+     [
+      "T_skarn_prop_standing_stone_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_standing_stone_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-prop-standing-stone.glb": [
+   {
+    "name": "skarn_prop_standing_stone",
+    "tris": 318,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00388527,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.482,
+     -0.28,
+     0.0
+    ],
+    "bbox_max": [
+     0.481,
+     0.28,
+     2.22
+    ],
+    "dims_m": [
+     0.963,
+     0.56,
+     2.22
+    ],
+    "images": [
+     [
+      "T_skarn_prop_standing_stone_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_standing_stone_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-props-showcase.fbx": [
+   {
+    "name": "skarn_prop_boat_shed_doors_inst",
+    "tris": 292,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 6.947e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.9,
+     -1.32,
+     0.0
+    ],
+    "bbox_max": [
+     1.7,
+     -1.1,
+     2.3
+    ],
+    "dims_m": [
+     2.6,
+     0.22,
+     2.3
+    ],
+    "images": [
+     [
+      "T_skarn_prop_boat_shed_doors_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_boat_shed_doors_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_fire_basket_inst",
+    "tris": 436,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 4.322e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -2.82,
+     -1.609,
+     0.0
+    ],
+    "bbox_max": [
+     -1.98,
+     -0.791,
+     1.1
+    ],
+    "dims_m": [
+     0.84,
+     0.818,
+     1.1
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fire_basket_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fire_basket_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_fish_rack_inst",
+    "tris": 396,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 5.888e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.7,
+     1.662,
+     -0.014
+    ],
+    "bbox_max": [
+     1.5,
+     2.742,
+     1.911
+    ],
+    "dims_m": [
+     2.2,
+     1.08,
+     1.925
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fish_rack_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fish_rack_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_high_seat_inst",
+    "tris": 152,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00177239,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -5.43,
+     1.89,
+     0.0
+    ],
+    "bbox_max": [
+     -4.57,
+     2.5,
+     1.55
+    ],
+    "dims_m": [
+     0.86,
+     0.61,
+     1.55
+    ],
+    "images": [
+     [
+      "T_skarn_prop_high_seat_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_high_seat_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sail_roll_inst",
+    "tris": 500,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00016153,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     2.4,
+     -1.537,
+     -0.003
+    ],
+    "bbox_max": [
+     5.6,
+     -0.927,
+     0.613
+    ],
+    "dims_m": [
+     3.2,
+     0.61,
+     0.616
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sail_roll_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sail_roll_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sea_chest_inst",
+    "tris": 256,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 3.256e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -3.15,
+     1.867,
+     0.0
+    ],
+    "bbox_max": [
+     -2.05,
+     2.49,
+     0.565
+    ],
+    "dims_m": [
+     1.1,
+     0.623,
+     0.565
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sea_chest_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sea_chest_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sledge_inst",
+    "tris": 350,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00014159,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -6.0,
+     -1.58,
+     0.0
+    ],
+    "bbox_max": [
+     -3.685,
+     -0.82,
+     0.56
+    ],
+    "dims_m": [
+     2.315,
+     0.76,
+     0.56
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sledge_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sledge_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_standing_stone_inst",
+    "tris": 318,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00388527,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     3.118,
+     1.92,
+     0.0
+    ],
+    "bbox_max": [
+     4.081,
+     2.48,
+     2.22
+    ],
+    "dims_m": [
+     0.963,
+     0.56,
+     2.22
+    ],
+    "images": [
+     [
+      "T_skarn_prop_standing_stone_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_standing_stone_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "skarn-props-showcase.glb": [
+   {
+    "name": "skarn_prop_boat_shed_doors_inst",
+    "tris": 292,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 6.947e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.9,
+     -1.32,
+     0.0
+    ],
+    "bbox_max": [
+     1.7,
+     -1.1,
+     2.3
+    ],
+    "dims_m": [
+     2.6,
+     0.22,
+     2.3
+    ],
+    "images": [
+     [
+      "T_skarn_prop_boat_shed_doors_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_boat_shed_doors_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_fire_basket_inst",
+    "tris": 436,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 4.322e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -2.82,
+     -1.609,
+     0.0
+    ],
+    "bbox_max": [
+     -1.98,
+     -0.791,
+     1.1
+    ],
+    "dims_m": [
+     0.84,
+     0.818,
+     1.1
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fire_basket_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fire_basket_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_fish_rack_inst",
+    "tris": 396,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 5.888e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.7,
+     1.662,
+     -0.014
+    ],
+    "bbox_max": [
+     1.5,
+     2.742,
+     1.911
+    ],
+    "dims_m": [
+     2.2,
+     1.08,
+     1.925
+    ],
+    "images": [
+     [
+      "T_skarn_prop_fish_rack_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_fish_rack_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_high_seat_inst",
+    "tris": 152,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00177239,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -5.43,
+     1.89,
+     0.0
+    ],
+    "bbox_max": [
+     -4.57,
+     2.5,
+     1.55
+    ],
+    "dims_m": [
+     0.86,
+     0.61,
+     1.55
+    ],
+    "images": [
+     [
+      "T_skarn_prop_high_seat_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_high_seat_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sail_roll_inst",
+    "tris": 500,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00016153,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     2.4,
+     -1.537,
+     -0.003
+    ],
+    "bbox_max": [
+     5.6,
+     -0.927,
+     0.613
+    ],
+    "dims_m": [
+     3.2,
+     0.61,
+     0.616
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sail_roll_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sail_roll_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sea_chest_inst",
+    "tris": 256,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 3.256e-05,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -3.15,
+     1.867,
+     0.0
+    ],
+    "bbox_max": [
+     -2.05,
+     2.49,
+     0.565
+    ],
+    "dims_m": [
+     1.1,
+     0.623,
+     0.565
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sea_chest_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sea_chest_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_sledge_inst",
+    "tris": 350,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00014159,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -6.0,
+     -1.58,
+     0.0
+    ],
+    "bbox_max": [
+     -3.685,
+     -0.82,
+     0.56
+    ],
+    "dims_m": [
+     2.315,
+     0.76,
+     0.56
+    ],
+    "images": [
+     [
+      "T_skarn_prop_sledge_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_sledge_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "skarn_prop_standing_stone_inst",
+    "tris": 318,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00388527,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     3.118,
+     1.92,
+     0.0
+    ],
+    "bbox_max": [
+     4.081,
+     2.48,
+     2.22
+    ],
+    "dims_m": [
+     0.963,
+     0.56,
+     2.22
+    ],
+    "images": [
+     [
+      "T_skarn_prop_standing_stone_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_skarn_prop_standing_stone_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ]
+ },
+ "textures": {
+  "T_skarn_prop_boat_shed_doors_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.0878,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_boat_shed_doors_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2355,
+   "rg_std": 0.0317,
+   "pct_pixels_tilted_gt_0.02": 17.38,
+   "mean_b": 0.998,
+   "genuine": true
+  },
+  "T_skarn_prop_fire_basket_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.0813,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_fire_basket_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2359,
+   "rg_std": 0.0408,
+   "pct_pixels_tilted_gt_0.02": 56.53,
+   "mean_b": 0.996,
+   "genuine": true
+  },
+  "T_skarn_prop_fish_rack_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1265,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_fish_rack_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2352,
+   "rg_std": 0.0094,
+   "pct_pixels_tilted_gt_0.02": 12.37,
+   "mean_b": 1.0,
+   "genuine": true
+  },
+  "T_skarn_prop_high_seat_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.0837,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_high_seat_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2362,
+   "rg_std": 0.0427,
+   "pct_pixels_tilted_gt_0.02": 25.07,
+   "mean_b": 0.996,
+   "genuine": true
+  },
+  "T_skarn_prop_sail_roll_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1538,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_sail_roll_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2353,
+   "rg_std": 0.0208,
+   "pct_pixels_tilted_gt_0.02": 13.55,
+   "mean_b": 0.999,
+   "genuine": true
+  },
+  "T_skarn_prop_sea_chest_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.0888,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_sea_chest_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2359,
+   "rg_std": 0.0337,
+   "pct_pixels_tilted_gt_0.02": 44.66,
+   "mean_b": 0.998,
+   "genuine": true
+  },
+  "T_skarn_prop_sledge_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1194,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_sledge_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2353,
+   "rg_std": 0.0096,
+   "pct_pixels_tilted_gt_0.02": 13.47,
+   "mean_b": 1.0,
+   "genuine": true
+  },
+  "T_skarn_prop_standing_stone_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2208,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_skarn_prop_standing_stone_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2423,
+   "rg_std": 0.1212,
+   "pct_pixels_tilted_gt_0.02": 44.54,
+   "mean_b": 0.965,
+   "genuine": true
+  }
+ },
+ "fails": []
+}

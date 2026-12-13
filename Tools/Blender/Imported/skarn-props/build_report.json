@@ -1,0 +1,377 @@
+{
+  "kit": "skarn-props",
+  "blender": "4.2.5 LTS",
+  "pieces": {
+    "skarn_prop_high_seat": {
+      "verts": 100,
+      "tris": 152,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00177239,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -0.43,
+        -0.31,
+        0.0
+      ],
+      "bbox_max": [
+        0.43,
+        0.3,
+        1.55
+      ],
+      "size_m": [
+        0.86,
+        0.61,
+        1.55
+      ],
+      "materials_render": [
+        "M_Wood_Weathered",
+        "M_Wood_Dark",
+        "M_Seat_Carved_Knotwork",
+        "M_Seat_Carved_Triskele",
+        "M_Seat_Carved_Knotwork_Band"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 12,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_sea_chest": {
+      "verts": 152,
+      "tris": 256,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 3.256e-05,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -0.55,
+        -0.333,
+        0.0
+      ],
+      "bbox_max": [
+        0.55,
+        0.29,
+        0.565
+      ],
+      "size_m": [
+        1.1,
+        0.623,
+        0.565
+      ],
+      "materials_render": [
+        "M_Wood_Weathered",
+        "M_Wood_Dark",
+        "M_Iron_Dark"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 12,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_fish_rack": {
+      "verts": 246,
+      "tris": 396,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 5.888e-05,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -1.1,
+        -0.538,
+        -0.014
+      ],
+      "bbox_max": [
+        1.1,
+        0.542,
+        1.911
+      ],
+      "size_m": [
+        2.2,
+        1.08,
+        1.925
+      ],
+      "materials_render": [
+        "M_Wood_Weathered",
+        "M_Rope",
+        "M_Dried_Fish"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 24,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_standing_stone": {
+      "verts": 161,
+      "tris": 318,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00388527,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -0.482,
+        -0.28,
+        0.0
+      ],
+      "bbox_max": [
+        0.481,
+        0.28,
+        2.22
+      ],
+      "size_m": [
+        0.963,
+        0.56,
+        2.22
+      ],
+      "materials_render": [
+        "M_Standing_Stone_Granite"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 1,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_sledge": {
+      "verts": 217,
+      "tris": 350,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00014159,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -1.0,
+        -0.38,
+        0.0
+      ],
+      "bbox_max": [
+        1.315,
+        0.38,
+        0.56
+      ],
+      "size_m": [
+        2.315,
+        0.76,
+        0.56
+      ],
+      "materials_render": [
+        "M_Wood_Dark",
+        "M_Wood_Weathered",
+        "M_Rope"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 21,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_fire_basket": {
+      "verts": 272,
+      "tris": 436,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 4.322e-05,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -0.42,
+        -0.409,
+        0.0
+      ],
+      "bbox_max": [
+        0.42,
+        0.409,
+        1.1
+      ],
+      "size_m": [
+        0.84,
+        0.818,
+        1.1
+      ],
+      "materials_render": [
+        "M_Iron_Dark",
+        "M_Coals_Ember",
+        "M_Ash"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 27,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_boat_shed_doors": {
+      "verts": 184,
+      "tris": 292,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 6.947e-05,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -1.3,
+        -0.12,
+        0.0
+      ],
+      "bbox_max": [
+        1.3,
+        0.1,
+        2.3
+      ],
+      "size_m": [
+        2.6,
+        0.22,
+        2.3
+      ],
+      "materials_render": [
+        "M_Wood_Dark",
+        "M_Door_Planks",
+        "M_Iron_Dark"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 19,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "skarn_prop_sail_roll": {
+      "verts": 266,
+      "tris": 500,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00016153,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -1.6,
+        -0.337,
+        -0.003
+      ],
+      "bbox_max": [
+        1.6,
+        0.273,
+        0.613
+      ],
+      "size_m": [
+        3.2,
+        0.61,
+        0.616
+      ],
+      "materials_render": [
+        "M_Sail_Roll",
+        "M_Wood_Weathered",
+        "M_Rope",
+        "M_Sail_Flap"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 8,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    }
+  },
+  "total_blender_verts": 1598,
+  "total_tris": 2700,
+  "textures": {
+    "skarn_prop_high_seat": {
+      "T_skarn_prop_high_seat_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_high_seat_BaseColor.png",
+      "T_skarn_prop_high_seat_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_high_seat_Normal.png",
+      "normal_rg_std": 0.0427
+    },
+    "skarn_prop_sea_chest": {
+      "T_skarn_prop_sea_chest_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sea_chest_BaseColor.png",
+      "T_skarn_prop_sea_chest_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sea_chest_Normal.png",
+      "normal_rg_std": 0.0337
+    },
+    "skarn_prop_fish_rack": {
+      "T_skarn_prop_fish_rack_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_fish_rack_BaseColor.png",
+      "T_skarn_prop_fish_rack_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_fish_rack_Normal.png",
+      "normal_rg_std": 0.0094
+    },
+    "skarn_prop_standing_stone": {
+      "T_skarn_prop_standing_stone_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_standing_stone_BaseColor.png",
+      "T_skarn_prop_standing_stone_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_standing_stone_Normal.png",
+      "normal_rg_std": 0.1212
+    },
+    "skarn_prop_sledge": {
+      "T_skarn_prop_sledge_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sledge_BaseColor.png",
+      "T_skarn_prop_sledge_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sledge_Normal.png",
+      "normal_rg_std": 0.0096
+    },
+    "skarn_prop_fire_basket": {
+      "T_skarn_prop_fire_basket_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_fire_basket_BaseColor.png",
+      "T_skarn_prop_fire_basket_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_fire_basket_Normal.png",
+      "normal_rg_std": 0.0408
+    },
+    "skarn_prop_boat_shed_doors": {
+      "T_skarn_prop_boat_shed_doors_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_boat_shed_doors_BaseColor.png",
+      "T_skarn_prop_boat_shed_doors_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_boat_shed_doors_Normal.png",
+      "normal_rg_std": 0.0317
+    },
+    "skarn_prop_sail_roll": {
+      "T_skarn_prop_sail_roll_BaseColor": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sail_roll_BaseColor.png",
+      "T_skarn_prop_sail_roll_Normal": "/workspace/crpg/models/skarn-props/exports/textures/T_skarn_prop_sail_roll_Normal.png",
+      "normal_rg_std": 0.0208
+    }
+  },
+  "exports": {
+    "skarn_prop_high_seat": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-high-seat.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-high-seat.fbx"
+    },
+    "skarn_prop_sea_chest": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sea-chest.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sea-chest.fbx"
+    },
+    "skarn_prop_fish_rack": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-fish-drying-rack.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-fish-drying-rack.fbx"
+    },
+    "skarn_prop_standing_stone": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-standing-stone.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-standing-stone.fbx"
+    },
+    "skarn_prop_sledge": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sledge.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sledge.fbx"
+    },
+    "skarn_prop_fire_basket": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-fire-basket.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-fire-basket.fbx"
+    },
+    "skarn_prop_boat_shed_doors": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-boat-shed-doors.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-boat-shed-doors.fbx"
+    },
+    "skarn_prop_sail_roll": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sail-rolled-on-yard.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-prop-sail-rolled-on-yard.fbx"
+    },
+    "skarn-props-showcase": {
+      "glb": "/workspace/crpg/models/skarn-props/exports/skarn-props-showcase.glb",
+      "fbx": "/workspace/crpg/models/skarn-props/exports/skarn-props-showcase.fbx"
+    }
+  }
+}

@@ -1,0 +1,1315 @@
+{
+ "files": {
+  "barrow-assembly-exterior.fbx": [
+   {
+    "name": "barrow_mound_closed_inst",
+    "tris": 7202,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_closed_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_closed_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_offerings_inst",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.38,
+     -10.918,
+     -0.004
+    ],
+    "bbox_max": [
+     1.288,
+     -9.873,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-assembly-exterior.glb": [
+   {
+    "name": "barrow_mound_closed_inst",
+    "tris": 7202,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_closed_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_closed_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_offerings_inst",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.38,
+     -10.918,
+     -0.004
+    ],
+    "bbox_max": [
+     1.288,
+     -9.873,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-assembly-interior-walkable.fbx": [
+   {
+    "name": "barrow_mound_open_inst",
+    "tris": 6900,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_open_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_open_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_offerings_inst.001",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.38,
+     -10.918,
+     -0.004
+    ],
+    "bbox_max": [
+     1.288,
+     -9.873,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_passage_chamber_inst",
+    "tris": 5612,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076836,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.75,
+     -5.3,
+     0.0
+    ],
+    "bbox_max": [
+     1.75,
+     1.5,
+     2.3
+    ],
+    "dims_m": [
+     3.5,
+     6.8,
+     2.3
+    ],
+    "images": [
+     [
+      "T_barrow_passage_chamber_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_passage_chamber_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-assembly-interior-walkable.glb": [
+   {
+    "name": "barrow_mound_open_inst",
+    "tris": 6900,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_open_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_open_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_offerings_inst.001",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.38,
+     -10.918,
+     -0.004
+    ],
+    "bbox_max": [
+     1.288,
+     -9.873,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   },
+   {
+    "name": "barrow_passage_chamber_inst",
+    "tris": 5612,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076836,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.75,
+     -5.3,
+     0.0
+    ],
+    "bbox_max": [
+     1.75,
+     1.5,
+     2.3
+    ],
+    "dims_m": [
+     3.5,
+     6.8,
+     2.3
+    ],
+    "images": [
+     [
+      "T_barrow_passage_chamber_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_passage_chamber_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-cutaway-section.fbx": [
+   {
+    "name": "barrow_cutaway_section",
+    "tris": 6572,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00037845,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     0.465,
+     9.26,
+     3.679
+    ],
+    "dims_m": [
+     9.509,
+     18.041,
+     3.729
+    ],
+    "images": [
+     [
+      "T_barrow_cutaway_section_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_cutaway_section_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-cutaway-section.glb": [
+   {
+    "name": "barrow_cutaway_section",
+    "tris": 6572,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00037845,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     0.465,
+     9.26,
+     3.679
+    ],
+    "dims_m": [
+     9.509,
+     18.041,
+     3.729
+    ],
+    "images": [
+     [
+      "T_barrow_cutaway_section_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_cutaway_section_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-mound-closed-exterior.fbx": [
+   {
+    "name": "barrow_mound_closed",
+    "tris": 7202,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_closed_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_closed_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-mound-closed-exterior.glb": [
+   {
+    "name": "barrow_mound_closed",
+    "tris": 7202,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_closed_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_closed_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-mound-open-walkable.fbx": [
+   {
+    "name": "barrow_mound_open",
+    "tris": 6900,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_open_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_open_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-mound-open-walkable.glb": [
+   {
+    "name": "barrow_mound_open",
+    "tris": 6900,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076837,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -9.044,
+     -8.781,
+     -0.05
+    ],
+    "bbox_max": [
+     9.485,
+     9.26,
+     3.732
+    ],
+    "dims_m": [
+     18.529,
+     18.041,
+     3.782
+    ],
+    "images": [
+     [
+      "T_barrow_mound_open_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_mound_open_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-offerings-set.fbx": [
+   {
+    "name": "barrow_offerings",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.78,
+     -0.518,
+     -0.004
+    ],
+    "bbox_max": [
+     1.888,
+     0.527,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-offerings-set.glb": [
+   {
+    "name": "barrow_offerings",
+    "tris": 676,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 7.19e-06,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -0.78,
+     -0.518,
+     -0.004
+    ],
+    "bbox_max": [
+     1.888,
+     0.527,
+     1.352
+    ],
+    "dims_m": [
+     2.668,
+     1.045,
+     1.356
+    ],
+    "images": [
+     [
+      "T_barrow_offerings_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_offerings_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-passage-chamber-lining.fbx": [
+   {
+    "name": "barrow_passage_chamber",
+    "tris": 5612,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076836,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.75,
+     -5.3,
+     0.0
+    ],
+    "bbox_max": [
+     1.75,
+     1.5,
+     2.3
+    ],
+    "dims_m": [
+     3.5,
+     6.8,
+     2.3
+    ],
+    "images": [
+     [
+      "T_barrow_passage_chamber_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_passage_chamber_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ],
+  "barrow-passage-chamber-lining.glb": [
+   {
+    "name": "barrow_passage_chamber",
+    "tris": 5612,
+    "deg_lt_1e-9": 0,
+    "sliver_lt_1e-6": 0,
+    "min_area": 0.00076836,
+    "nonmanifold_welded": 0,
+    "inward_shells_welded": 0,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "uv_in_0_1": true,
+    "uv_overlap_cells": 0,
+    "bbox_min": [
+     -1.75,
+     -5.3,
+     0.0
+    ],
+    "bbox_max": [
+     1.75,
+     1.5,
+     2.3
+    ],
+    "dims_m": [
+     3.5,
+     6.8,
+     2.3
+    ],
+    "images": [
+     [
+      "T_barrow_passage_chamber_BaseColor",
+      [
+       1024,
+       1024
+      ]
+     ],
+     [
+      "T_barrow_passage_chamber_Normal",
+      [
+       1024,
+       1024
+      ]
+     ]
+    ],
+    "normal_map_wired": true,
+    "embedded_violet_pct": 0.0,
+    "blue_white_emissive_materials": 0,
+    "emission": [
+     {
+      "strength": 0.0,
+      "color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "tex": false
+     }
+    ]
+   }
+  ]
+ },
+ "textures": {
+  "T_barrow_cutaway_section_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2774,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_barrow_cutaway_section_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.235,
+   "rg_std": 0.0536,
+   "pct_pixels_tilted_gt_0.02": 32.6,
+   "mean_b": 0.99,
+   "genuine": true
+  },
+  "T_barrow_mound_closed_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2948,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_barrow_mound_closed_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2356,
+   "rg_std": 0.0635,
+   "pct_pixels_tilted_gt_0.02": 32.4,
+   "mean_b": 0.987,
+   "genuine": true
+  },
+  "T_barrow_mound_open_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2975,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_barrow_mound_open_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2358,
+   "rg_std": 0.0616,
+   "pct_pixels_tilted_gt_0.02": 29.67,
+   "mean_b": 0.988,
+   "genuine": true
+  },
+  "T_barrow_offerings_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.1645,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_barrow_offerings_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2353,
+   "rg_std": 0.0201,
+   "pct_pixels_tilted_gt_0.02": 15.48,
+   "mean_b": 0.999,
+   "genuine": true
+  },
+  "T_barrow_passage_chamber_BaseColor.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2089,
+   "violet_pct": 0.0,
+   "non_blank": true
+  },
+  "T_barrow_passage_chamber_Normal.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "std": 0.2343,
+   "rg_std": 0.0618,
+   "pct_pixels_tilted_gt_0.02": 56.73,
+   "mean_b": 0.986,
+   "genuine": true
+  }
+ },
+ "fails": []
+}

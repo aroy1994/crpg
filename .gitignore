@@ -163,3 +163,38 @@ crashlytics-build.properties
 /Assets/FREE Adventure Music Pack.meta
 /Assets/Fantasy Tavern Music Pack/
 /Assets/Fantasy Tavern Music Pack.meta
+
+# --- Lean art storage (Batch 7 X-4, first applied in W-1b, 2026-12-13) ---
+# Bot kit drops in Tools/Blender/Imported/: commit the build scripts, NOTES/PROGRESS and the JSON reports.
+# Keep on disk only (back them up with Tools/Backup): .glb duplicates, the bot's .blend files, full-size renders,
+# and the bot's _old/ archives. Files committed before this rule (W-1) stay tracked.
+/Tools/Blender/Imported/**/*.glb
+/Tools/Blender/Imported/**/*.blend
+/Tools/Blender/Imported/**/*.blend1
+/Tools/Blender/Imported/*/renders/
+/Tools/Blender/Imported/*/_old/
+
+# W-1b Git LFS quota exception: LFS already holds about 926 MB of a 1 GB quota, and the FBX + textures of the nine
+# Batch 2 kits are about 660 MB, so they stay on this computer until the owner buys LFS space or chooses otherwise.
+# Their .meta files and materials are committed, so the GUIDs stay the same when the files are added later.
+/Tools/Blender/Imported/barrow-no-one-enters/exports/
+/Tools/Blender/Imported/skarn-hall/exports/
+/Tools/Blender/Imported/skarn-longship/exports/
+/Tools/Blender/Imported/skarn-props/exports/
+/Tools/Blender/Imported/world-biomes-expanded/exports/
+/Tools/Blender/Imported/world-camp-ruins-study/exports/
+/Tools/Blender/Imported/world-nature-foliage/exports/
+/Tools/Blender/Imported/world-tavern-and-home-furniture/exports/
+/Tools/Blender/Imported/world-town-tavern-craft/exports/
+/Assets/_Project/Art/Generated/Bot/Skarn/*/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/Skarn/*/Textures/*.png
+/Assets/_Project/Art/Generated/Bot/World/world-biomes-expanded/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/World/world-biomes-expanded/Textures/*.png
+/Assets/_Project/Art/Generated/Bot/World/world-camp-ruins-study/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/World/world-camp-ruins-study/Textures/*.png
+/Assets/_Project/Art/Generated/Bot/World/world-nature-foliage/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/World/world-nature-foliage/Textures/*.png
+/Assets/_Project/Art/Generated/Bot/World/world-tavern-and-home-furniture/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/World/world-tavern-and-home-furniture/Textures/*.png
+/Assets/_Project/Art/Generated/Bot/World/world-town-tavern-craft/Models/*.fbx
+/Assets/_Project/Art/Generated/Bot/World/world-town-tavern-craft/Textures/*.png

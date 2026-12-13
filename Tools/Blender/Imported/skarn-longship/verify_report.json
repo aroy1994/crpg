@@ -1,0 +1,282 @@
+{
+  "skarn-longship-full.fbx": {
+    "fbx_tris": 8616,
+    "fbx_objects": 2,
+    "fbx_normal_map_node": true,
+    "fbx_images": [
+      [
+        "T_skarn_longship_hull_BaseColor",
+        1024
+      ],
+      [
+        "T_skarn_longship_hull_Normal",
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_BaseColor",
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_Normal",
+        1024
+      ]
+    ],
+    "bytes": 2455676
+  },
+  "skarn-longship-full.glb": {
+    "glb_verts": 9114,
+    "glb_tris": 8616,
+    "nodes": [
+      {
+        "node": "skarn_longship_hull_inst",
+        "verts": 8418,
+        "tris": 7968,
+        "uv_sets": [
+          "TEXCOORD_0"
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "node": "skarn_longship_mast_sail_rig_inst",
+        "verts": 696,
+        "tris": 648,
+        "uv_sets": [
+          "TEXCOORD_0"
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "materials": 2,
+    "all_mats_basecolor_tex": true,
+    "all_mats_normal_tex": true,
+    "embedded_images": 4,
+    "bytes": 2477320,
+    "import_tris": 8616,
+    "degenerate_tris": 0,
+    "min_tri_area_m2": 0.00015154,
+    "ground_zmin_m": 0.0,
+    "uv_layers_per_mesh": [
+      1
+    ],
+    "uv_min": [
+      0.0017,
+      0.0017
+    ],
+    "uv_max": [
+      0.997,
+      0.9983
+    ],
+    "images": [
+      [
+        "T_skarn_longship_hull_BaseColor",
+        1024,
+        1024
+      ],
+      [
+        "T_skarn_longship_hull_Normal",
+        1024,
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_BaseColor",
+        1024,
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_Normal",
+        1024,
+        1024
+      ]
+    ],
+    "normal_map_wired": true,
+    "object_origins": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "skarn-longship-hull.fbx": {
+    "fbx_tris": 7968,
+    "fbx_objects": 1,
+    "fbx_normal_map_node": true,
+    "fbx_images": [
+      [
+        "T_skarn_longship_hull_BaseColor",
+        1024
+      ],
+      [
+        "T_skarn_longship_hull_Normal",
+        1024
+      ]
+    ],
+    "bytes": 1364252
+  },
+  "skarn-longship-hull.glb": {
+    "glb_verts": 8418,
+    "glb_tris": 7968,
+    "nodes": [
+      {
+        "node": "skarn_longship_hull",
+        "verts": 8418,
+        "tris": 7968,
+        "uv_sets": [
+          "TEXCOORD_0"
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "materials": 1,
+    "all_mats_basecolor_tex": true,
+    "all_mats_normal_tex": true,
+    "embedded_images": 2,
+    "bytes": 1387688,
+    "import_tris": 7968,
+    "degenerate_tris": 0,
+    "min_tri_area_m2": 0.00015154,
+    "ground_zmin_m": 0.0,
+    "uv_layers_per_mesh": [
+      1
+    ],
+    "uv_min": [
+      0.0052,
+      0.0052
+    ],
+    "uv_max": [
+      0.9948,
+      0.9948
+    ],
+    "images": [
+      [
+        "T_skarn_longship_hull_BaseColor",
+        1024,
+        1024
+      ],
+      [
+        "T_skarn_longship_hull_Normal",
+        1024,
+        1024
+      ]
+    ],
+    "normal_map_wired": true,
+    "object_origins": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "skarn-longship-mast-sail-rig.fbx": {
+    "fbx_tris": 648,
+    "fbx_objects": 1,
+    "fbx_normal_map_node": true,
+    "fbx_images": [
+      [
+        "T_skarn_longship_mast_sail_rig_BaseColor",
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_Normal",
+        1024
+      ]
+    ],
+    "bytes": 1105468
+  },
+  "skarn-longship-mast-sail-rig.glb": {
+    "glb_verts": 696,
+    "glb_tris": 648,
+    "nodes": [
+      {
+        "node": "skarn_longship_mast_sail_rig",
+        "verts": 696,
+        "tris": 648,
+        "uv_sets": [
+          "TEXCOORD_0"
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "materials": 1,
+    "all_mats_basecolor_tex": true,
+    "all_mats_normal_tex": true,
+    "embedded_images": 2,
+    "bytes": 1089928,
+    "import_tris": 648,
+    "degenerate_tris": 0,
+    "min_tri_area_m2": 0.00021292,
+    "ground_zmin_m": 0.56,
+    "uv_layers_per_mesh": [
+      1
+    ],
+    "uv_min": [
+      0.0017,
+      0.0017
+    ],
+    "uv_max": [
+      0.997,
+      0.9983
+    ],
+    "images": [
+      [
+        "T_skarn_longship_mast_sail_rig_BaseColor",
+        1024,
+        1024
+      ],
+      [
+        "T_skarn_longship_mast_sail_rig_Normal",
+        1024,
+        1024
+      ]
+    ],
+    "normal_map_wired": true,
+    "object_origins": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

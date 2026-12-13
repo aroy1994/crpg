@@ -1,0 +1,397 @@
+{
+  "kit": "world-nature-foliage",
+  "blender": "4.2.5 LTS",
+  "pieces": {
+    "mossy_fieldstone_boulder": {
+      "file": "mossy-fieldstone-boulder",
+      "blender_verts": 186,
+      "tris": 360,
+      "degenerate_tris": 0,
+      "shells": 3,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.568,
+        -0.487,
+        0.0
+      ],
+      "bbox_max": [
+        0.591,
+        0.491,
+        0.867
+      ],
+      "size_m": [
+        1.16,
+        0.978,
+        0.867
+      ],
+      "materials": [
+        "M_Fieldstone_Weathered"
+      ]
+    },
+    "slate_rock_cluster": {
+      "file": "slate-rock-cluster",
+      "blender_verts": 402,
+      "tris": 752,
+      "degenerate_tris": 0,
+      "shells": 13,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.817,
+        -0.637,
+        0.0
+      ],
+      "bbox_max": [
+        0.825,
+        0.527,
+        0.922
+      ],
+      "size_m": [
+        1.641,
+        1.164,
+        0.922
+      ],
+      "materials": [
+        "M_Slate_Layered",
+        "M_Humus_Earth",
+        "M_Moss"
+      ]
+    },
+    "fallen_mossy_log": {
+      "file": "fallen-mossy-log",
+      "blender_verts": 288,
+      "tris": 544,
+      "degenerate_tris": 0,
+      "shells": 8,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -1.2,
+        -0.202,
+        0.0
+      ],
+      "bbox_max": [
+        1.386,
+        0.204,
+        0.55
+      ],
+      "size_m": [
+        2.586,
+        0.407,
+        0.55
+      ],
+      "materials": [
+        "M_Log_Bark",
+        "M_EndGrain",
+        "M_Deadwood_Grey",
+        "M_Moss"
+      ]
+    },
+    "scrub_bush": {
+      "file": "scrub-bush",
+      "blender_verts": 786,
+      "tris": 1472,
+      "degenerate_tris": 0,
+      "shells": 25,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.461,
+        -0.494,
+        0.0
+      ],
+      "bbox_max": [
+        0.47,
+        0.491,
+        0.945
+      ],
+      "size_m": [
+        0.931,
+        0.984,
+        0.945
+      ],
+      "materials": [
+        "M_Thorn_Bark",
+        "M_Bush_Foliage"
+      ]
+    },
+    "tree_stump_with_mushrooms": {
+      "file": "tree-stump-with-mushrooms",
+      "blender_verts": 506,
+      "tris": 928,
+      "degenerate_tris": 0,
+      "shells": 21,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.332,
+        -0.387,
+        0.0
+      ],
+      "bbox_max": [
+        0.4,
+        0.395,
+        0.644
+      ],
+      "size_m": [
+        0.732,
+        0.781,
+        0.644
+      ],
+      "materials": [
+        "M_Log_Bark",
+        "M_EndGrain",
+        "M_Mushroom_Cap_Ochre",
+        "M_Mushroom_Cream"
+      ]
+    },
+    "stepping_stones": {
+      "file": "stepping-stones",
+      "blender_verts": 250,
+      "tris": 464,
+      "degenerate_tris": 0,
+      "shells": 9,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.787,
+        -0.552,
+        0.0
+      ],
+      "bbox_max": [
+        0.727,
+        0.445,
+        0.12
+      ],
+      "size_m": [
+        1.514,
+        0.997,
+        0.12
+      ],
+      "materials": [
+        "M_Flagstone_Mossy",
+        "M_Moss"
+      ]
+    },
+    "dead_branches_pile": {
+      "file": "dead-branches-pile",
+      "blender_verts": 594,
+      "tris": 1116,
+      "degenerate_tris": 0,
+      "shells": 18,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.658,
+        -0.528,
+        0.0
+      ],
+      "bbox_max": [
+        0.581,
+        0.478,
+        0.285
+      ],
+      "size_m": [
+        1.239,
+        1.006,
+        0.285
+      ],
+      "materials": [
+        "M_Deadwood_Grey"
+      ]
+    },
+    "leaf_litter_patch": {
+      "file": "leaf-litter-patch",
+      "blender_verts": 2892,
+      "tris": 5400,
+      "degenerate_tris": 0,
+      "shells": 96,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.794,
+        -0.6,
+        0.0
+      ],
+      "bbox_max": [
+        0.666,
+        0.603,
+        0.059
+      ],
+      "size_m": [
+        1.46,
+        1.203,
+        0.059
+      ],
+      "materials": [
+        "M_Humus_Earth",
+        "M_Leaf_Ochre",
+        "M_Leaf_Brown",
+        "M_Leaf_Russet"
+      ]
+    },
+    "moor_heather_tuft": {
+      "file": "moor-heather-tuft",
+      "blender_verts": 1530,
+      "tris": 2656,
+      "degenerate_tris": 0,
+      "shells": 101,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.429,
+        -0.335,
+        0.0
+      ],
+      "bbox_max": [
+        0.363,
+        0.379,
+        0.466
+      ],
+      "size_m": [
+        0.793,
+        0.714,
+        0.466
+      ],
+      "materials": [
+        "M_Humus_Earth",
+        "M_Heather_Stem_BrownGrey",
+        "M_Heather_SageGreen",
+        "M_Heather_DryBud_RustOchre"
+      ]
+    },
+    "forest_fern_cluster": {
+      "file": "forest-fern-cluster",
+      "blender_verts": 1464,
+      "tris": 2880,
+      "degenerate_tris": 0,
+      "shells": 12,
+      "flipped_shells": 0,
+      "open_edges": 0,
+      "shells_reversed_in_build": 0,
+      "bbox_min": [
+        -0.469,
+        -0.449,
+        0.0
+      ],
+      "bbox_max": [
+        0.482,
+        0.483,
+        0.524
+      ],
+      "size_m": [
+        0.951,
+        0.933,
+        0.524
+      ],
+      "materials": [
+        "M_Fern_Crown",
+        "M_Fern_Frond"
+      ]
+    }
+  },
+  "textures": {
+    "mossy_fieldstone_boulder": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/mossy-fieldstone-boulder_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/mossy-fieldstone-boulder_normal.png"
+    ],
+    "slate_rock_cluster": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/slate-rock-cluster_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/slate-rock-cluster_normal.png"
+    ],
+    "fallen_mossy_log": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/fallen-mossy-log_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/fallen-mossy-log_normal.png"
+    ],
+    "scrub_bush": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/scrub-bush_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/scrub-bush_normal.png"
+    ],
+    "tree_stump_with_mushrooms": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/tree-stump-with-mushrooms_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/tree-stump-with-mushrooms_normal.png"
+    ],
+    "stepping_stones": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/stepping-stones_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/stepping-stones_normal.png"
+    ],
+    "dead_branches_pile": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/dead-branches-pile_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/dead-branches-pile_normal.png"
+    ],
+    "leaf_litter_patch": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/leaf-litter-patch_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/leaf-litter-patch_normal.png"
+    ],
+    "moor_heather_tuft": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/moor-heather-tuft_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/moor-heather-tuft_normal.png"
+    ],
+    "forest_fern_cluster": [
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/forest-fern-cluster_color.png",
+      "/workspace/crpg/models/world-nature-foliage/exports/textures/forest-fern-cluster_normal.png"
+    ]
+  },
+  "exports": {
+    "mossy_fieldstone_boulder": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/mossy-fieldstone-boulder.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/mossy-fieldstone-boulder.fbx"
+    },
+    "slate_rock_cluster": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/slate-rock-cluster.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/slate-rock-cluster.fbx"
+    },
+    "fallen_mossy_log": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/fallen-mossy-log.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/fallen-mossy-log.fbx"
+    },
+    "scrub_bush": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/scrub-bush.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/scrub-bush.fbx"
+    },
+    "tree_stump_with_mushrooms": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/tree-stump-with-mushrooms.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/tree-stump-with-mushrooms.fbx"
+    },
+    "stepping_stones": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/stepping-stones.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/stepping-stones.fbx"
+    },
+    "dead_branches_pile": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/dead-branches-pile.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/dead-branches-pile.fbx"
+    },
+    "leaf_litter_patch": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/leaf-litter-patch.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/leaf-litter-patch.fbx"
+    },
+    "moor_heather_tuft": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/moor-heather-tuft.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/moor-heather-tuft.fbx"
+    },
+    "forest_fern_cluster": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/forest-fern-cluster.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/forest-fern-cluster.fbx"
+    },
+    "showcase": {
+      "glb": "/workspace/crpg/models/world-nature-foliage/exports/world-nature-foliage-showcase.glb",
+      "fbx": "/workspace/crpg/models/world-nature-foliage/exports/world-nature-foliage-showcase.fbx"
+    }
+  },
+  "partial_rebuild": {
+    "only": [
+      "mossy-fieldstone-boulder"
+    ],
+    "note": "other pieces' exports and maps untouched; their existing baked maps were reused for the showcase"
+  }
+}

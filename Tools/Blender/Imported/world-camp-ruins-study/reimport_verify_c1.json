@@ -1,0 +1,9332 @@
+{
+ "study-chest-open-empty.glb": [
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756597147410503e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "study_chest_open_empty"
+  }
+ ],
+ "study-chest-open-empty.fbx": [
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756597147410503e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "study_chest_open_empty"
+  }
+ ],
+ "world-camp-ruins-study-showcase-study-alchemy.glb": [
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.868610166246071e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_alembic_stand_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1888,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 65.698,
+     "bluewhite_pct": 11.2549
+    },
+    "T_alchemy_alembic_stand_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2363,
+     "normal": {
+      "pct_gt10": 52.67,
+      "mean_tilt_deg": 6.97,
+      "max_dev": 75
+     },
+     "violet_pct": 11.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.36,
+    0.16,
+    0.421
+   ],
+   "name": "SC_alchemy-alembic-stand"
+  },
+  {
+   "tris": 1540,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288800017908216e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_apothecary_cabinet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1285,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.25,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.592,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_apothecary_cabinet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 45.86,
+      "mean_tilt_deg": 8.5,
+      "max_dev": 99
+     },
+     "violet_pct": 10.6178,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.7902
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.522,
+    1.66
+   ],
+   "name": "SC_alchemy-apothecary-cabinet"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.5050017939065583e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_amber_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2274,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 127.06,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.901,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_amber_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 74.17,
+      "mean_tilt_deg": 11.86,
+      "max_dev": 94
+     },
+     "violet_pct": 20.0878,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9962
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.424,
+    0.342,
+    0.286
+   ],
+   "name": "SC_alchemy-bottles-amber"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.789731115626637e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_clear_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2096,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 100.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.256,
+     "bluewhite_pct": 0.0542
+    },
+    "T_alchemy_bottles_clear_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 73.89,
+      "mean_tilt_deg": 11.91,
+      "max_dev": 96
+     },
+     "violet_pct": 20.3148,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.418,
+    0.348,
+    0.252
+   ],
+   "name": "SC_alchemy-bottles-clear"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.328404636704363e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_green_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1668,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.9,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.617,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_green_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 72.39,
+      "mean_tilt_deg": 11.59,
+      "max_dev": 95
+     },
+     "violet_pct": 19.5118,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9947
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.39,
+    0.34,
+    0.311
+   ],
+   "name": "SC_alchemy-bottles-green"
+  },
+  {
+   "tris": 536,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.295732196624158e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_brass_scales_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2041,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 144.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 54.383,
+     "bluewhite_pct": 6.9977
+    },
+    "T_alchemy_brass_scales_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 41.84,
+      "mean_tilt_deg": 5.19,
+      "max_dev": 65
+     },
+     "violet_pct": 8.482,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.65,
+    0.24,
+    0.477
+   ],
+   "name": "SC_alchemy-brass-scales"
+  },
+  {
+   "tris": 1164,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.0722418412333354e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_flasks_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.4,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.429,
+     "bluewhite_pct": 0.0046
+    },
+    "T_alchemy_flasks_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 60.76,
+      "mean_tilt_deg": 9.89,
+      "max_dev": 94
+     },
+     "violet_pct": 14.1041,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.382,
+    0.11,
+    0.15
+   ],
+   "name": "SC_alchemy-flasks-rack"
+  },
+  {
+   "tris": 368,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.086890501435846e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_mortar_pestle_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2271,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.23,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 73.159,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_mortar_pestle_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2413,
+     "normal": {
+      "pct_gt10": 71.93,
+      "mean_tilt_deg": 18.34,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8166,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9142
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.25,
+    0.24,
+    0.261
+   ],
+   "name": "SC_alchemy-mortar-pestle"
+  },
+  {
+   "tris": 1080,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4736994671693537e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_worktable_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1118,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.72,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.751,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_worktable_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 48.69,
+      "mean_tilt_deg": 7.61,
+      "max_dev": 101
+     },
+     "violet_pct": 11.2217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.852,
+    0.91
+   ],
+   "name": "SC_alchemy-worktable"
+  },
+  {
+   "tris": 240,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00016774231335148215,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_books_stack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2213,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 112.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.95,
+     "bluewhite_pct": 3.0811
+    },
+    "T_study_books_stack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2362,
+     "normal": {
+      "pct_gt10": 64.91,
+      "mean_tilt_deg": 9.21,
+      "max_dev": 76
+     },
+     "violet_pct": 13.361,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.32,
+    0.262,
+    0.273
+   ],
+   "name": "SC_study-books-stack"
+  },
+  {
+   "tris": 984,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756164227932459e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1085,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.977,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_bookshelf_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2384,
+     "normal": {
+      "pct_gt10": 49.03,
+      "mean_tilt_deg": 8.23,
+      "max_dev": 101
+     },
+     "violet_pct": 11.5101,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.382,
+    2.004
+   ],
+   "name": "SC_study-bookshelf-empty"
+  },
+  {
+   "tris": 1836,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756084192398703e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_stocked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1257,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 130.67,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.932,
+     "bluewhite_pct": 1.0338
+    },
+    "T_study_bookshelf_stocked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2349,
+     "normal": {
+      "pct_gt10": 25.48,
+      "mean_tilt_deg": 5.13,
+      "max_dev": 95
+     },
+     "violet_pct": 3.9993,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9619
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.38,
+    2.004
+   ],
+   "name": "SC_study-bookshelf-stocked"
+  },
+  {
+   "tris": 1104,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.8795284631778486e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_candelabra_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.149,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.547,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_candelabra_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2633,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.13,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.519,
+     "bluewhite_pct": 12.7457
+    },
+    "T_study_candelabra_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2358,
+     "normal": {
+      "pct_gt10": 50.33,
+      "mean_tilt_deg": 6.33,
+      "max_dev": 71
+     },
+     "violet_pct": 8.8291,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.278,
+    0.276,
+    0.622
+   ],
+   "name": "SC_study-candelabra"
+  },
+  {
+   "tris": 348,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.289256584248506e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_ironbound_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1354,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.74,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.696,
+     "bluewhite_pct": 6.5838
+    },
+    "T_study_chest_ironbound_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 48.58,
+      "mean_tilt_deg": 6.91,
+      "max_dev": 105
+     },
+     "violet_pct": 9.5493,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9538
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.84,
+    0.52,
+    0.528
+   ],
+   "name": "SC_study-chest-ironbound"
+  },
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7563138398109e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "SC_study-chest-open-empty"
+  },
+  {
+   "tris": 336,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.4102720292139566e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_inkwell_tray_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.202,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 117.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.765,
+     "bluewhite_pct": 0.0011
+    },
+    "T_study_inkwell_tray_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 52.84,
+      "mean_tilt_deg": 8.2,
+      "max_dev": 115
+     },
+     "violet_pct": 10.1837,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8062
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.3,
+    0.18,
+    0.242
+   ],
+   "name": "SC_study-inkwell-tray"
+  },
+  {
+   "tris": 2296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.683829845613218e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_scroll_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2159,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 94.18,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_scroll_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2365,
+     "normal": {
+      "pct_gt10": 40.1,
+      "mean_tilt_deg": 7.11,
+      "max_dev": 92
+     },
+     "violet_pct": 7.3143,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.43,
+    1.022
+   ],
+   "name": "SC_study-scroll-rack"
+  },
+  {
+   "tris": 492,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.684173179863137e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_strongbox_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0882,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.766,
+     "bluewhite_pct": 13.7745
+    },
+    "T_study_strongbox_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 57.78,
+      "mean_tilt_deg": 8.12,
+      "max_dev": 94
+     },
+     "violet_pct": 11.3384,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.43,
+    0.324,
+    0.325
+   ],
+   "name": "SC_study-strongbox-small"
+  },
+  {
+   "tris": 1296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.755875918111997e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_wooden_chair_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.696,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_wooden_chair_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 48.49,
+      "mean_tilt_deg": 8.0,
+      "max_dev": 94
+     },
+     "violet_pct": 10.8688,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9973
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.452,
+    0.422,
+    1.053
+   ],
+   "name": "SC_study-wooden-chair"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756127393397037e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_writing_desk_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.106,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.379,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_writing_desk_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2379,
+     "normal": {
+      "pct_gt10": 47.65,
+      "mean_tilt_deg": 7.84,
+      "max_dev": 104
+     },
+     "violet_pct": 10.7426,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9893
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.656,
+    1.02
+   ],
+   "name": "SC_study-writing-desk"
+  }
+ ],
+ "world-camp-ruins-study-showcase-study-alchemy.fbx": [
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.868610166246071e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_alembic_stand_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1888,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 65.698,
+     "bluewhite_pct": 11.2549
+    },
+    "T_alchemy_alembic_stand_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2363,
+     "normal": {
+      "pct_gt10": 52.67,
+      "mean_tilt_deg": 6.97,
+      "max_dev": 75
+     },
+     "violet_pct": 11.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.36,
+    0.16,
+    0.421
+   ],
+   "name": "SC_alchemy-alembic-stand"
+  },
+  {
+   "tris": 1540,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.28888914838899e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_apothecary_cabinet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1285,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.25,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.592,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_apothecary_cabinet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 45.86,
+      "mean_tilt_deg": 8.5,
+      "max_dev": 99
+     },
+     "violet_pct": 10.6178,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.7902
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.522,
+    1.66
+   ],
+   "name": "SC_alchemy-apothecary-cabinet"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.5050017939065583e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_amber_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2274,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 127.06,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.901,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_amber_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 74.17,
+      "mean_tilt_deg": 11.86,
+      "max_dev": 94
+     },
+     "violet_pct": 20.0878,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9962
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.424,
+    0.342,
+    0.286
+   ],
+   "name": "SC_alchemy-bottles-amber"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.789731115626637e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_clear_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2096,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 100.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.256,
+     "bluewhite_pct": 0.0542
+    },
+    "T_alchemy_bottles_clear_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 73.89,
+      "mean_tilt_deg": 11.91,
+      "max_dev": 96
+     },
+     "violet_pct": 20.3148,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.418,
+    0.348,
+    0.252
+   ],
+   "name": "SC_alchemy-bottles-clear"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.328404636704363e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_green_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1668,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.9,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.617,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_green_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 72.39,
+      "mean_tilt_deg": 11.59,
+      "max_dev": 95
+     },
+     "violet_pct": 19.5118,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9947
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.39,
+    0.34,
+    0.311
+   ],
+   "name": "SC_alchemy-bottles-green"
+  },
+  {
+   "tris": 536,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.295732196624158e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_brass_scales_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2041,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 144.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 54.383,
+     "bluewhite_pct": 6.9977
+    },
+    "T_alchemy_brass_scales_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 41.84,
+      "mean_tilt_deg": 5.19,
+      "max_dev": 65
+     },
+     "violet_pct": 8.482,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.65,
+    0.24,
+    0.477
+   ],
+   "name": "SC_alchemy-brass-scales"
+  },
+  {
+   "tris": 1164,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.072239567496581e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_flasks_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.4,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.429,
+     "bluewhite_pct": 0.0046
+    },
+    "T_alchemy_flasks_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 60.76,
+      "mean_tilt_deg": 9.89,
+      "max_dev": 94
+     },
+     "violet_pct": 14.1041,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.382,
+    0.11,
+    0.15
+   ],
+   "name": "SC_alchemy-flasks-rack"
+  },
+  {
+   "tris": 368,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.086890865233727e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_mortar_pestle_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2271,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.23,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 73.159,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_mortar_pestle_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2413,
+     "normal": {
+      "pct_gt10": 71.93,
+      "mean_tilt_deg": 18.34,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8166,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9142
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.25,
+    0.24,
+    0.261
+   ],
+   "name": "SC_alchemy-mortar-pestle"
+  },
+  {
+   "tris": 1080,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4736763660039287e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_worktable_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1118,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.72,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.751,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_worktable_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 48.69,
+      "mean_tilt_deg": 7.61,
+      "max_dev": 101
+     },
+     "violet_pct": 11.2217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.852,
+    0.91
+   ],
+   "name": "SC_alchemy-worktable"
+  },
+  {
+   "tris": 240,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00016774231335148215,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_books_stack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2213,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 112.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.95,
+     "bluewhite_pct": 3.0811
+    },
+    "T_study_books_stack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2362,
+     "normal": {
+      "pct_gt10": 64.91,
+      "mean_tilt_deg": 9.21,
+      "max_dev": 76
+     },
+     "violet_pct": 13.361,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.32,
+    0.262,
+    0.273
+   ],
+   "name": "SC_study-books-stack"
+  },
+  {
+   "tris": 984,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7559450397093315e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1085,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.977,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_bookshelf_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2384,
+     "normal": {
+      "pct_gt10": 49.03,
+      "mean_tilt_deg": 8.23,
+      "max_dev": 101
+     },
+     "violet_pct": 11.5101,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.382,
+    2.004
+   ],
+   "name": "SC_study-bookshelf-empty"
+  },
+  {
+   "tris": 1836,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.755883194069611e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_stocked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1257,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 130.67,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.932,
+     "bluewhite_pct": 1.0338
+    },
+    "T_study_bookshelf_stocked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2349,
+     "normal": {
+      "pct_gt10": 25.48,
+      "mean_tilt_deg": 5.13,
+      "max_dev": 95
+     },
+     "violet_pct": 3.9993,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9619
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.38,
+    2.004
+   ],
+   "name": "SC_study-bookshelf-stocked"
+  },
+  {
+   "tris": 1104,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.8795284631778486e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_candelabra_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2633,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.13,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.519,
+     "bluewhite_pct": 12.7457
+    },
+    "T_study_candelabra_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.149,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.547,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_candelabra_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2358,
+     "normal": {
+      "pct_gt10": 50.33,
+      "mean_tilt_deg": 6.33,
+      "max_dev": 71
+     },
+     "violet_pct": 8.8291,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.278,
+    0.276,
+    0.622
+   ],
+   "name": "SC_study-candelabra"
+  },
+  {
+   "tris": 348,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.289256584248506e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_ironbound_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1354,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.74,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.696,
+     "bluewhite_pct": 6.5838
+    },
+    "T_study_chest_ironbound_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 48.58,
+      "mean_tilt_deg": 6.91,
+      "max_dev": 105
+     },
+     "violet_pct": 9.5493,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9538
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.84,
+    0.52,
+    0.528
+   ],
+   "name": "SC_study-chest-ironbound"
+  },
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7563138398109e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "SC_study-chest-open-empty"
+  },
+  {
+   "tris": 336,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.410268618608825e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_inkwell_tray_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.202,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 117.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.765,
+     "bluewhite_pct": 0.0011
+    },
+    "T_study_inkwell_tray_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 52.84,
+      "mean_tilt_deg": 8.2,
+      "max_dev": 115
+     },
+     "violet_pct": 10.1837,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8062
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.3,
+    0.18,
+    0.242
+   ],
+   "name": "SC_study-inkwell-tray"
+  },
+  {
+   "tris": 2296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.683829845613218e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_scroll_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2159,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 94.18,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_scroll_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2365,
+     "normal": {
+      "pct_gt10": 40.1,
+      "mean_tilt_deg": 7.11,
+      "max_dev": 92
+     },
+     "violet_pct": 7.3143,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.43,
+    1.022
+   ],
+   "name": "SC_study-scroll-rack"
+  },
+  {
+   "tris": 492,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.684173179863137e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_strongbox_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0882,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.766,
+     "bluewhite_pct": 13.7745
+    },
+    "T_study_strongbox_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 57.78,
+      "mean_tilt_deg": 8.12,
+      "max_dev": 94
+     },
+     "violet_pct": 11.3384,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.43,
+    0.324,
+    0.325
+   ],
+   "name": "SC_study-strongbox-small"
+  },
+  {
+   "tris": 1296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756270638812566e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_wooden_chair_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.696,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_wooden_chair_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 48.49,
+      "mean_tilt_deg": 8.0,
+      "max_dev": 94
+     },
+     "violet_pct": 10.8688,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9973
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.452,
+    0.422,
+    1.053
+   ],
+   "name": "SC_study-wooden-chair"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.756127393397037e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_writing_desk_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.106,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.379,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_writing_desk_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2379,
+     "normal": {
+      "pct_gt10": 47.65,
+      "mean_tilt_deg": 7.84,
+      "max_dev": 104
+     },
+     "violet_pct": 10.7426,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9893
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.656,
+    1.02
+   ],
+   "name": "SC_study-writing-desk"
+  }
+ ],
+ "world-camp-ruins-study-showcase.glb": [
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.865004019753542e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_alembic_stand_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1888,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 65.698,
+     "bluewhite_pct": 11.2549
+    },
+    "T_alchemy_alembic_stand_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2363,
+     "normal": {
+      "pct_gt10": 52.67,
+      "mean_tilt_deg": 6.97,
+      "max_dev": 75
+     },
+     "violet_pct": 11.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.36,
+    0.16,
+    0.421
+   ],
+   "name": "M_SC_alchemy-alembic-stand"
+  },
+  {
+   "tris": 1540,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287454875244293e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_apothecary_cabinet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1285,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.25,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.592,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_apothecary_cabinet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 45.86,
+      "mean_tilt_deg": 8.5,
+      "max_dev": 99
+     },
+     "violet_pct": 10.6178,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.7902
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.522,
+    1.66
+   ],
+   "name": "M_SC_alchemy-apothecary-cabinet"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.5046294467756525e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_amber_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2274,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 127.06,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.901,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_amber_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 74.17,
+      "mean_tilt_deg": 11.86,
+      "max_dev": 94
+     },
+     "violet_pct": 20.0878,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9962
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.424,
+    0.342,
+    0.286
+   ],
+   "name": "M_SC_alchemy-bottles-amber"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.7881687856279314e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_clear_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2096,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 100.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.256,
+     "bluewhite_pct": 0.0542
+    },
+    "T_alchemy_bottles_clear_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 73.89,
+      "mean_tilt_deg": 11.91,
+      "max_dev": 96
+     },
+     "violet_pct": 20.3148,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.418,
+    0.348,
+    0.252
+   ],
+   "name": "M_SC_alchemy-bottles-clear"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.327725062263198e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_green_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1668,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.9,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.617,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_green_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 72.39,
+      "mean_tilt_deg": 11.59,
+      "max_dev": 95
+     },
+     "violet_pct": 19.5118,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9947
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.39,
+    0.34,
+    0.311
+   ],
+   "name": "M_SC_alchemy-bottles-green"
+  },
+  {
+   "tris": 536,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.295084636396496e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_brass_scales_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2041,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 144.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 54.383,
+     "bluewhite_pct": 6.9977
+    },
+    "T_alchemy_brass_scales_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 41.84,
+      "mean_tilt_deg": 5.19,
+      "max_dev": 65
+     },
+     "violet_pct": 8.482,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.65,
+    0.24,
+    0.477
+   ],
+   "name": "M_SC_alchemy-brass-scales"
+  },
+  {
+   "tris": 1164,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.0717088773380965e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_flasks_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.4,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.429,
+     "bluewhite_pct": 0.0046
+    },
+    "T_alchemy_flasks_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 60.76,
+      "mean_tilt_deg": 9.89,
+      "max_dev": 94
+     },
+     "violet_pct": 14.1041,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.382,
+    0.11,
+    0.15
+   ],
+   "name": "M_SC_alchemy-flasks-rack"
+  },
+  {
+   "tris": 368,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.0866383895045146e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_mortar_pestle_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2271,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.23,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 73.159,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_mortar_pestle_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2413,
+     "normal": {
+      "pct_gt10": 71.93,
+      "mean_tilt_deg": 18.34,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8166,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9142
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.25,
+    0.24,
+    0.261
+   ],
+   "name": "M_SC_alchemy-mortar-pestle"
+  },
+  {
+   "tris": 1080,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4728241694683675e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_worktable_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1118,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.72,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.751,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_worktable_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 48.69,
+      "mean_tilt_deg": 7.61,
+      "max_dev": 101
+     },
+     "violet_pct": 11.2217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.852,
+    0.91
+   ],
+   "name": "M_SC_alchemy-worktable"
+  },
+  {
+   "tris": 716,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288953722512815e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_backpack_satchel_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1397,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 122.28,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.466,
+     "bluewhite_pct": 1.1875
+    },
+    "T_camp_backpack_satchel_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 74.67,
+      "mean_tilt_deg": 12.17,
+      "max_dev": 97
+     },
+     "violet_pct": 17.9031,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9554
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.45,
+    0.304,
+    0.6
+   ],
+   "name": "M_SC_camp-backpack-satchel"
+  },
+  {
+   "tris": 464,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.251466478104703e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_bedroll_rolled_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.32,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.804,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_bedroll_rolled_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2369,
+     "normal": {
+      "pct_gt10": 63.84,
+      "mean_tilt_deg": 9.06,
+      "max_dev": 77
+     },
+     "violet_pct": 15.6677,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.762,
+    0.274,
+    0.268
+   ],
+   "name": "M_SC_camp-bedroll-rolled"
+  },
+  {
+   "tris": 320,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288890967378393e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_bedroll_unrolled_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2145,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 119.34,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 76.171,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_bedroll_unrolled_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2389,
+     "normal": {
+      "pct_gt10": 60.44,
+      "mean_tilt_deg": 11.82,
+      "max_dev": 98
+     },
+     "violet_pct": 13.0669,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9744
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.782,
+    1.904,
+    0.145
+   ],
+   "name": "M_SC_camp-bedroll-unrolled"
+  },
+  {
+   "tris": 444,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.1056027587037534e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_canteen_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1625,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 149.46,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 52.133,
+     "bluewhite_pct": 1.0929
+    },
+    "T_camp_canteen_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 45.42,
+      "mean_tilt_deg": 7.42,
+      "max_dev": 96
+     },
+     "violet_pct": 12.0575,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.462,
+    0.324,
+    0.08
+   ],
+   "name": "M_SC_camp-canteen"
+  },
+  {
+   "tris": 956,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.78499774140073e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_cooking_pot_tripod_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1564,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 8.052,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_cooking_pot_tripod_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0959,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 128.92,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.761,
+     "bluewhite_pct": 6.9328
+    },
+    "T_camp_cooking_pot_tripod_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2356,
+     "normal": {
+      "pct_gt10": 63.59,
+      "mean_tilt_deg": 15.34,
+      "max_dev": 98
+     },
+     "violet_pct": 14.941,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9046
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.07,
+    1.05,
+    1.494
+   ],
+   "name": "M_SC_camp-cooking-pot-tripod"
+  },
+  {
+   "tris": 424,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00014062989794183522,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_lean_to_shelter_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1851,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.61,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.539,
+     "bluewhite_pct": 0.0004
+    },
+    "T_camp_lean_to_shelter_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2378,
+     "normal": {
+      "pct_gt10": 74.27,
+      "mean_tilt_deg": 21.24,
+      "max_dev": 93
+     },
+     "violet_pct": 24.4595,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9889
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.646,
+    2.514,
+    1.778
+   ],
+   "name": "M_SC_camp-lean-to-shelter"
+  },
+  {
+   "tris": 248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 6.250120350159705e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_stool_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1544,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.35,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 78.945,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_stool_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 45.76,
+      "mean_tilt_deg": 6.19,
+      "max_dev": 88
+     },
+     "violet_pct": 9.4501,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.44,
+    0.476,
+    0.453
+   ],
+   "name": "M_SC_camp-stool"
+  },
+  {
+   "tris": 328,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.565698767080903e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_tent_aframe_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2414,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.24,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 78.76,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_tent_aframe_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2412,
+     "normal": {
+      "pct_gt10": 64.78,
+      "mean_tilt_deg": 18.75,
+      "max_dev": 90
+     },
+     "violet_pct": 22.662,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.968,
+    1.786,
+    1.314
+   ],
+   "name": "M_SC_camp-tent-aframe"
+  },
+  {
+   "tris": 576,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6817464206251316e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_floor_grate_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1077,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.76,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.027,
+     "bluewhite_pct": 21.1639
+    },
+    "T_crypt_floor_grate_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2357,
+     "normal": {
+      "pct_gt10": 44.53,
+      "mean_tilt_deg": 5.81,
+      "max_dev": 57
+     },
+     "violet_pct": 6.9202,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.802,
+    0.8,
+    0.05
+   ],
+   "name": "M_SC_crypt-floor-grate"
+  },
+  {
+   "tris": 1152,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.5848089687060565e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_hanging_iron_cage_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1044,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 135.75,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.98,
+     "bluewhite_pct": 19.0098
+    },
+    "T_crypt_hanging_iron_cage_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2351,
+     "normal": {
+      "pct_gt10": 27.87,
+      "mean_tilt_deg": 4.69,
+      "max_dev": 51
+     },
+     "violet_pct": 2.9469,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.962,
+    0.962,
+    1.868
+   ],
+   "name": "M_SC_crypt-hanging-iron-cage"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.984329163766233e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_door_broken_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1101,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.45,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.014,
+     "bluewhite_pct": 2.5005
+    },
+    "T_crypt_iron_door_broken_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 49.25,
+      "mean_tilt_deg": 9.14,
+      "max_dev": 94
+     },
+     "violet_pct": 11.9137,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9992
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.5,
+    1.102,
+    1.847
+   ],
+   "name": "M_SC_crypt-iron-door-broken"
+  },
+  {
+   "tris": 1332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287229320558254e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_door_intact_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1414,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.39,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.033,
+     "bluewhite_pct": 1.9985
+    },
+    "T_crypt_iron_door_intact_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2364,
+     "normal": {
+      "pct_gt10": 40.18,
+      "mean_tilt_deg": 7.96,
+      "max_dev": 91
+     },
+     "violet_pct": 9.0431,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.204,
+    0.136,
+    2.306
+   ],
+   "name": "M_SC_crypt-iron-door-intact"
+  },
+  {
+   "tris": 660,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00021042801381554455,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_portcullis_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0806,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 128.69,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.91,
+     "bluewhite_pct": 21.7365
+    },
+    "T_crypt_iron_portcullis_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2352,
+     "normal": {
+      "pct_gt10": 28.85,
+      "mean_tilt_deg": 4.73,
+      "max_dev": 51
+     },
+     "violet_pct": 2.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.406,
+    0.152,
+    3.008
+   ],
+   "name": "M_SC_crypt-iron-portcullis"
+  },
+  {
+   "tris": 788,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.3387153709772974e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_standing_brazier_tall_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 172.78,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 15.092,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_standing_brazier_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1062,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 139.62,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.327,
+     "bluewhite_pct": 15.3774
+    },
+    "T_crypt_standing_brazier_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2353,
+     "normal": {
+      "pct_gt10": 44.57,
+      "mean_tilt_deg": 6.45,
+      "max_dev": 74
+     },
+     "violet_pct": 7.0217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.766,
+    0.754,
+    1.264
+   ],
+   "name": "M_SC_crypt-standing-brazier-tall"
+  },
+  {
+   "tris": 324,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.180568405194208e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_stone_altar_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1582,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 101.93,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.17,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_stone_altar_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2414,
+     "normal": {
+      "pct_gt10": 85.25,
+      "mean_tilt_deg": 18.09,
+      "max_dev": 98
+     },
+     "violet_pct": 29.2717,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9908
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    1.002,
+    1.04
+   ],
+   "name": "M_SC_crypt-stone-altar"
+  },
+  {
+   "tris": 324,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.3157946745632216e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_stone_bench_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1941,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.02,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.522,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_stone_bench_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2425,
+     "normal": {
+      "pct_gt10": 80.15,
+      "mean_tilt_deg": 18.63,
+      "max_dev": 100
+     },
+     "violet_pct": 29.1229,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9657
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.604,
+    0.462,
+    0.47
+   ],
+   "name": "M_SC_crypt-stone-bench"
+  },
+  {
+   "tris": 732,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.473375414207112e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_urn_stone_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2069,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 110.12,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 79.248,
+     "bluewhite_pct": 0.0011
+    },
+    "T_crypt_urn_stone_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2409,
+     "normal": {
+      "pct_gt10": 76.06,
+      "mean_tilt_deg": 18.31,
+      "max_dev": 98
+     },
+     "violet_pct": 26.9436,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9592
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.482,
+    0.482,
+    1.002
+   ],
+   "name": "M_SC_crypt-urn-stone"
+  },
+  {
+   "tris": 508,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.339826409704983e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_wall_brazier_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2029,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 173.15,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 14.291,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_wall_brazier_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0976,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 135.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 80.641,
+     "bluewhite_pct": 22.4365
+    },
+    "T_crypt_wall_brazier_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2361,
+     "normal": {
+      "pct_gt10": 59.66,
+      "mean_tilt_deg": 8.01,
+      "max_dev": 81
+     },
+     "violet_pct": 11.9255,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.442,
+    0.501,
+    0.351
+   ],
+   "name": "M_SC_crypt-wall-brazier"
+  },
+  {
+   "tris": 208,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 6.253280298551545e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_wall_torch_sconce_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2449,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 170.34,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 12.239,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_wall_torch_sconce_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2086,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.05,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.431,
+     "bluewhite_pct": 8.4549
+    },
+    "T_crypt_wall_torch_sconce_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.237,
+     "normal": {
+      "pct_gt10": 54.81,
+      "mean_tilt_deg": 7.85,
+      "max_dev": 92
+     },
+     "violet_pct": 12.9272,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.12,
+    0.248,
+    0.65
+   ],
+   "name": "M_SC_crypt-wall-torch-sconce"
+  },
+  {
+   "tris": 344,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.473669817642076e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_barricade_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1663,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.829,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_barricade_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.237,
+     "normal": {
+      "pct_gt10": 41.15,
+      "mean_tilt_deg": 5.96,
+      "max_dev": 89
+     },
+     "violet_pct": 9.8774,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.404,
+    0.962,
+    1.102
+   ],
+   "name": "M_SC_road-barricade"
+  },
+  {
+   "tris": 640,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00025213509798049927,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_cairn_stacked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.184,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 111.94,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 81.758,
+     "bluewhite_pct": 0.0008
+    },
+    "T_road_cairn_stacked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 74.63,
+      "mean_tilt_deg": 14.86,
+      "max_dev": 94
+     },
+     "violet_pct": 23.0644,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.73,
+    0.574,
+    0.933
+   ],
+   "name": "M_SC_road-cairn-stacked"
+  },
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.28858173917979e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_broken_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1741,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.1,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 72.218,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_broken_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2369,
+     "normal": {
+      "pct_gt10": 39.83,
+      "mean_tilt_deg": 6.04,
+      "max_dev": 89
+     },
+     "violet_pct": 9.4116,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.934,
+    1.222,
+    1.278
+   ],
+   "name": "M_SC_road-fence-broken"
+  },
+  {
+   "tris": 1936,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.139183602092089e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_picket_rough_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1166,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.32,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.832,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_picket_rough_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2359,
+     "normal": {
+      "pct_gt10": 45.57,
+      "mean_tilt_deg": 8.7,
+      "max_dev": 93
+     },
+     "violet_pct": 11.6638,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.52,
+    0.128,
+    1.31
+   ],
+   "name": "M_SC_road-fence-picket-rough"
+  },
+  {
+   "tris": 780,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4734211617906112e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_post_rail_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1619,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 123.12,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 79.445,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_post_rail_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 41.25,
+      "mean_tilt_deg": 6.15,
+      "max_dev": 88
+     },
+     "violet_pct": 9.5894,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.52,
+    0.176,
+    1.2
+   ],
+   "name": "M_SC_road-fence-post-rail"
+  },
+  {
+   "tris": 840,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.289314791909419e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_horse_trough_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.139,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.08,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.639,
+     "bluewhite_pct": 21.4882
+    },
+    "T_road_horse_trough_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 55.73,
+      "mean_tilt_deg": 8.98,
+      "max_dev": 105
+     },
+     "violet_pct": 13.2523,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9146
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.802,
+    0.702,
+    0.631
+   ],
+   "name": "M_SC_road-horse-trough"
+  },
+  {
+   "tris": 608,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288441676995717e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_lamp_post_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1561,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.339,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_lamp_post_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2138,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.19,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 72.319,
+     "bluewhite_pct": 4.3133
+    },
+    "T_road_lamp_post_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 44.97,
+      "mean_tilt_deg": 7.82,
+      "max_dev": 99
+     },
+     "violet_pct": 11.7363,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9912
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.876,
+    0.45,
+    2.69
+   ],
+   "name": "M_SC_road-lamp-post"
+  },
+  {
+   "tris": 332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.3025340851745568e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_milestone_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1799,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 110.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.639,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_milestone_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2403,
+     "normal": {
+      "pct_gt10": 78.64,
+      "mean_tilt_deg": 15.38,
+      "max_dev": 96
+     },
+     "violet_pct": 26.1528,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9981
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.502,
+    0.38,
+    1.511
+   ],
+   "name": "M_SC_road-milestone-tall"
+  },
+  {
+   "tris": 804,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287694981845561e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_noticeboard_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1553,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.92,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.783,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_noticeboard_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 46.64,
+      "mean_tilt_deg": 6.88,
+      "max_dev": 102
+     },
+     "violet_pct": 11.2846,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9275
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.636,
+    2.338
+   ],
+   "name": "M_SC_road-noticeboard"
+  },
+  {
+   "tris": 2064,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.315824142191559e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_stone_bridge_parapet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1746,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 103.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.604,
+     "bluewhite_pct": 0.0004
+    },
+    "T_road_stone_bridge_parapet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 76.51,
+      "mean_tilt_deg": 15.98,
+      "max_dev": 96
+     },
+     "violet_pct": 22.1825,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9981
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.398,
+    1.232,
+    0.9
+   ],
+   "name": "M_SC_road-stone-bridge-parapet"
+  },
+  {
+   "tris": 5180,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4735408512933645e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_wagon_body_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1351,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.85,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.899,
+     "bluewhite_pct": 2.5146
+    },
+    "T_road_wagon_body_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2354,
+     "normal": {
+      "pct_gt10": 30.78,
+      "mean_tilt_deg": 6.17,
+      "max_dev": 99
+     },
+     "violet_pct": 6.321,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9817
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    4.162,
+    1.76,
+    1.329
+   ],
+   "name": "M_SC_road-wagon-body"
+  },
+  {
+   "tris": 3932,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.28797601570841e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_wooden_footbridge_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1684,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.097,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_wooden_footbridge_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2355,
+     "normal": {
+      "pct_gt10": 31.33,
+      "mean_tilt_deg": 5.3,
+      "max_dev": 100
+     },
+     "violet_pct": 7.9136,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8817
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.59,
+    1.22,
+    1.5
+   ],
+   "name": "M_SC_road-wooden-footbridge"
+  },
+  {
+   "tris": 2300,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.4434573788312264e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_broken_stone_arch_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.165,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 102.58,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.412,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_broken_stone_arch_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2355,
+     "normal": {
+      "pct_gt10": 76.51,
+      "mean_tilt_deg": 16.23,
+      "max_dev": 98
+     },
+     "violet_pct": 21.8475,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9985
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.202,
+    1.394,
+    3.225
+   ],
+   "name": "M_SC_ruin-broken-stone-arch"
+  },
+  {
+   "tris": 1020,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0013035088777542114,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_cobblestone_cluster_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2116,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.42,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 67.129,
+     "bluewhite_pct": 0.0141
+    },
+    "T_ruin_cobblestone_cluster_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2313,
+     "normal": {
+      "pct_gt10": 70.47,
+      "mean_tilt_deg": 19.79,
+      "max_dev": 100
+     },
+     "violet_pct": 22.4499,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9519
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.72,
+    1.558,
+    0.069
+   ],
+   "name": "M_SC_ruin-cobblestone-cluster"
+  },
+  {
+   "tris": 224,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.742699482245371e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_short_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2326,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 118.83,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 69.469,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_column_drum_short_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2421,
+     "normal": {
+      "pct_gt10": 67.38,
+      "mean_tilt_deg": 15.84,
+      "max_dev": 100
+     },
+     "violet_pct": 24.5464,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9706
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.778,
+    0.816,
+    0.564
+   ],
+   "name": "M_SC_ruin-column-drum-short"
+  },
+  {
+   "tris": 300,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00015384357539005578,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_split_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1819,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 105.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.147,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_column_drum_split_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2422,
+     "normal": {
+      "pct_gt10": 83.16,
+      "mean_tilt_deg": 19.88,
+      "max_dev": 100
+     },
+     "violet_pct": 29.8492,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9615
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.934,
+    1.142,
+    0.381
+   ],
+   "name": "M_SC_ruin-column-drum-split"
+  },
+  {
+   "tris": 332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0002994749811477959,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 120.45,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 67.673,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_column_drum_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2405,
+     "normal": {
+      "pct_gt10": 66.06,
+      "mean_tilt_deg": 15.34,
+      "max_dev": 100
+     },
+     "violet_pct": 23.3601,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9702
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.012,
+    0.93,
+    0.721
+   ],
+   "name": "M_SC_ruin-column-drum-tall"
+  },
+  {
+   "tris": 376,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.0596885658742394e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_cracked_a_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2402,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 63.562,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_flagstone_cracked_a_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2396,
+     "normal": {
+      "pct_gt10": 63.36,
+      "mean_tilt_deg": 14.91,
+      "max_dev": 99
+     },
+     "violet_pct": 22.5513,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9687
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.992,
+    0.99,
+    0.099
+   ],
+   "name": "M_SC_ruin-flagstone-cracked-a"
+  },
+  {
+   "tris": 488,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.064498514504521e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_cracked_b_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2138,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.58,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 76.325,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_flagstone_cracked_b_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2407,
+     "normal": {
+      "pct_gt10": 75.66,
+      "mean_tilt_deg": 17.92,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8894,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.971
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.792,
+    1.192,
+    0.104
+   ],
+   "name": "M_SC_ruin-flagstone-cracked-b"
+  },
+  {
+   "tris": 148,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.663573129917495e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_mossy_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2217,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 133.19,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 58.463,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_flagstone_mossy_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2392,
+     "normal": {
+      "pct_gt10": 55.75,
+      "mean_tilt_deg": 10.84,
+      "max_dev": 92
+     },
+     "violet_pct": 18.8381,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9977
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.904,
+    0.113
+   ],
+   "name": "M_SC_ruin-flagstone-mossy"
+  },
+  {
+   "tris": 632,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.302187385794241e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_beams_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1583,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.27,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.283,
+     "bluewhite_pct": 0.005
+    },
+    "T_ruin_rubble_scatter_beams_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2361,
+     "normal": {
+      "pct_gt10": 63.33,
+      "mean_tilt_deg": 14.14,
+      "max_dev": 102
+     },
+     "violet_pct": 19.0113,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9626
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.438,
+    1.526,
+    0.645
+   ],
+   "name": "M_SC_ruin-rubble-scatter-beams"
+  },
+  {
+   "tris": 340,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0003730611642822623,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_medium_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1674,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 104.46,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.575,
+     "bluewhite_pct": 0.0023
+    },
+    "T_ruin_rubble_scatter_medium_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2389,
+     "normal": {
+      "pct_gt10": 86.67,
+      "mean_tilt_deg": 21.47,
+      "max_dev": 104
+     },
+     "violet_pct": 29.6978,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9321
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.592,
+    1.72,
+    0.383
+   ],
+   "name": "M_SC_ruin-rubble-scatter-medium"
+  },
+  {
+   "tris": 280,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0003343897988088429,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2047,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.3,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 69.477,
+     "bluewhite_pct": 0.0137
+    },
+    "T_ruin_rubble_scatter_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2382,
+     "normal": {
+      "pct_gt10": 73.29,
+      "mean_tilt_deg": 23.26,
+      "max_dev": 105
+     },
+     "violet_pct": 28.1937,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.5975
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.87,
+    0.922,
+    0.091
+   ],
+   "name": "M_SC_ruin-rubble-scatter-small"
+  },
+  {
+   "tris": 640,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.315325375297107e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_stone_steps_stub_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1671,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 102.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.79,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_stone_steps_stub_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2405,
+     "normal": {
+      "pct_gt10": 84.52,
+      "mean_tilt_deg": 18.81,
+      "max_dev": 98
+     },
+     "violet_pct": 28.8292,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9828
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.554,
+    1.84,
+    0.722
+   ],
+   "name": "M_SC_ruin-stone-steps-stub"
+  },
+  {
+   "tris": 5476,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.302031498402357e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_wall_corner_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1757,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 104.31,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.37,
+     "bluewhite_pct": 0.0019
+    },
+    "T_ruin_wall_corner_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2338,
+     "normal": {
+      "pct_gt10": 61.26,
+      "mean_tilt_deg": 12.73,
+      "max_dev": 87
+     },
+     "violet_pct": 14.0614,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.602,
+    3.268,
+    2.077
+   ],
+   "name": "M_SC_ruin-wall-corner"
+  },
+  {
+   "tris": 1956,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.30202786042355e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_wall_stub_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1587,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.42,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.621,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_wall_stub_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2364,
+     "normal": {
+      "pct_gt10": 75.67,
+      "mean_tilt_deg": 13.84,
+      "max_dev": 87
+     },
+     "violet_pct": 21.0052,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.798,
+    1.312,
+    1.037
+   ],
+   "name": "M_SC_ruin-wall-stub"
+  },
+  {
+   "tris": 240,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00016774170217104256,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_books_stack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2213,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 112.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.95,
+     "bluewhite_pct": 3.0811
+    },
+    "T_study_books_stack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2362,
+     "normal": {
+      "pct_gt10": 64.91,
+      "mean_tilt_deg": 9.21,
+      "max_dev": 76
+     },
+     "violet_pct": 13.361,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.32,
+    0.262,
+    0.273
+   ],
+   "name": "M_SC_study-books-stack"
+  },
+  {
+   "tris": 984,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751269327447517e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1085,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.977,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_bookshelf_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2384,
+     "normal": {
+      "pct_gt10": 49.03,
+      "mean_tilt_deg": 8.23,
+      "max_dev": 101
+     },
+     "violet_pct": 11.5101,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.382,
+    2.004
+   ],
+   "name": "M_SC_study-bookshelf-empty"
+  },
+  {
+   "tris": 1836,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751131084252847e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_stocked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1257,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 130.67,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.932,
+     "bluewhite_pct": 1.0338
+    },
+    "T_study_bookshelf_stocked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2349,
+     "normal": {
+      "pct_gt10": 25.48,
+      "mean_tilt_deg": 5.13,
+      "max_dev": 95
+     },
+     "violet_pct": 3.9993,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9619
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.38,
+    2.004
+   ],
+   "name": "M_SC_study-bookshelf-stocked"
+  },
+  {
+   "tris": 1104,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.8789938621921465e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_candelabra_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.149,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.547,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_candelabra_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2633,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.13,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.519,
+     "bluewhite_pct": 12.7457
+    },
+    "T_study_candelabra_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2358,
+     "normal": {
+      "pct_gt10": 50.33,
+      "mean_tilt_deg": 6.33,
+      "max_dev": 71
+     },
+     "violet_pct": 8.8291,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.278,
+    0.276,
+    0.622
+   ],
+   "name": "M_SC_study-candelabra"
+  },
+  {
+   "tris": 348,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287177479360253e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_ironbound_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1354,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.74,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.696,
+     "bluewhite_pct": 6.5838
+    },
+    "T_study_chest_ironbound_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 48.58,
+      "mean_tilt_deg": 6.91,
+      "max_dev": 105
+     },
+     "violet_pct": 9.5493,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9538
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.84,
+    0.52,
+    0.528
+   ],
+   "name": "M_SC_study-chest-ironbound"
+  },
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7515148910169955e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "M_SC_study-chest-open-empty"
+  },
+  {
+   "tris": 336,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.4106906241504475e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_inkwell_tray_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.202,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 117.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.765,
+     "bluewhite_pct": 0.0011
+    },
+    "T_study_inkwell_tray_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 52.84,
+      "mean_tilt_deg": 8.2,
+      "max_dev": 115
+     },
+     "violet_pct": 10.1837,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8062
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.3,
+    0.18,
+    0.242
+   ],
+   "name": "M_SC_study-inkwell-tray"
+  },
+  {
+   "tris": 2296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6819922115682857e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_scroll_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2159,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 94.18,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_scroll_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2365,
+     "normal": {
+      "pct_gt10": 40.1,
+      "mean_tilt_deg": 7.11,
+      "max_dev": 92
+     },
+     "violet_pct": 7.3143,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.43,
+    1.022
+   ],
+   "name": "M_SC_study-scroll-rack"
+  },
+  {
+   "tris": 492,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6820470086240675e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_strongbox_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0882,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.766,
+     "bluewhite_pct": 13.7745
+    },
+    "T_study_strongbox_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 57.78,
+      "mean_tilt_deg": 8.12,
+      "max_dev": 94
+     },
+     "violet_pct": 11.3384,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.43,
+    0.324,
+    0.325
+   ],
+   "name": "M_SC_study-strongbox-small"
+  },
+  {
+   "tris": 1296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751269327447517e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_wooden_chair_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.696,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_wooden_chair_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 48.49,
+      "mean_tilt_deg": 8.0,
+      "max_dev": 94
+     },
+     "violet_pct": 10.8688,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9973
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.452,
+    0.422,
+    1.053
+   ],
+   "name": "M_SC_study-wooden-chair"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7513507272233255e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_writing_desk_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.106,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.379,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_writing_desk_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2379,
+     "normal": {
+      "pct_gt10": 47.65,
+      "mean_tilt_deg": 7.84,
+      "max_dev": 104
+     },
+     "violet_pct": 10.7426,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9893
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.656,
+    1.02
+   ],
+   "name": "M_SC_study-writing-desk"
+  }
+ ],
+ "world-camp-ruins-study-showcase.fbx": [
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.865004019753542e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_alembic_stand_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1888,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 65.698,
+     "bluewhite_pct": 11.2549
+    },
+    "T_alchemy_alembic_stand_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2363,
+     "normal": {
+      "pct_gt10": 52.67,
+      "mean_tilt_deg": 6.97,
+      "max_dev": 75
+     },
+     "violet_pct": 11.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.36,
+    0.16,
+    0.421
+   ],
+   "name": "M_SC_alchemy-alembic-stand"
+  },
+  {
+   "tris": 1540,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287454875244293e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_apothecary_cabinet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1285,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.25,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.592,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_apothecary_cabinet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 45.86,
+      "mean_tilt_deg": 8.5,
+      "max_dev": 99
+     },
+     "violet_pct": 10.6178,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.7902
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.522,
+    1.66
+   ],
+   "name": "M_SC_alchemy-apothecary-cabinet"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.5046294467756525e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_amber_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2274,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 127.06,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.901,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_amber_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 74.17,
+      "mean_tilt_deg": 11.86,
+      "max_dev": 94
+     },
+     "violet_pct": 20.0878,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9962
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.424,
+    0.342,
+    0.286
+   ],
+   "name": "M_SC_alchemy-bottles-amber"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.7881687856279314e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_clear_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2096,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 100.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.256,
+     "bluewhite_pct": 0.0542
+    },
+    "T_alchemy_bottles_clear_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2373,
+     "normal": {
+      "pct_gt10": 73.89,
+      "mean_tilt_deg": 11.91,
+      "max_dev": 96
+     },
+     "violet_pct": 20.3148,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.418,
+    0.348,
+    0.252
+   ],
+   "name": "M_SC_alchemy-bottles-clear"
+  },
+  {
+   "tris": 872,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.327725062263198e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_bottles_green_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1668,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.9,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.617,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_bottles_green_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 72.39,
+      "mean_tilt_deg": 11.59,
+      "max_dev": 95
+     },
+     "violet_pct": 19.5118,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9947
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.39,
+    0.34,
+    0.311
+   ],
+   "name": "M_SC_alchemy-bottles-green"
+  },
+  {
+   "tris": 536,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.295084636396496e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_brass_scales_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2041,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 144.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 54.383,
+     "bluewhite_pct": 6.9977
+    },
+    "T_alchemy_brass_scales_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 41.84,
+      "mean_tilt_deg": 5.19,
+      "max_dev": 65
+     },
+     "violet_pct": 8.482,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.65,
+    0.24,
+    0.477
+   ],
+   "name": "M_SC_alchemy-brass-scales"
+  },
+  {
+   "tris": 1164,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.0717088773380965e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_flasks_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.4,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.429,
+     "bluewhite_pct": 0.0046
+    },
+    "T_alchemy_flasks_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 60.76,
+      "mean_tilt_deg": 9.89,
+      "max_dev": 94
+     },
+     "violet_pct": 14.1041,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.382,
+    0.11,
+    0.15
+   ],
+   "name": "M_SC_alchemy-flasks-rack"
+  },
+  {
+   "tris": 368,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.0866383895045146e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_mortar_pestle_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2271,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.23,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 73.159,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_mortar_pestle_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2413,
+     "normal": {
+      "pct_gt10": 71.93,
+      "mean_tilt_deg": 18.34,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8166,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9142
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.25,
+    0.24,
+    0.261
+   ],
+   "name": "M_SC_alchemy-mortar-pestle"
+  },
+  {
+   "tris": 1080,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4728241694683675e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_alchemy_worktable_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1118,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.72,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.751,
+     "bluewhite_pct": 0.0
+    },
+    "T_alchemy_worktable_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 48.69,
+      "mean_tilt_deg": 7.61,
+      "max_dev": 101
+     },
+     "violet_pct": 11.2217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9943
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.852,
+    0.91
+   ],
+   "name": "M_SC_alchemy-worktable"
+  },
+  {
+   "tris": 716,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288953722512815e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_backpack_satchel_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1397,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 122.28,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.466,
+     "bluewhite_pct": 1.1875
+    },
+    "T_camp_backpack_satchel_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 74.67,
+      "mean_tilt_deg": 12.17,
+      "max_dev": 97
+     },
+     "violet_pct": 17.9031,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9554
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.45,
+    0.304,
+    0.6
+   ],
+   "name": "M_SC_camp-backpack-satchel"
+  },
+  {
+   "tris": 464,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.2514661143068224e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_bedroll_rolled_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1635,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.32,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.804,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_bedroll_rolled_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2369,
+     "normal": {
+      "pct_gt10": 63.84,
+      "mean_tilt_deg": 9.06,
+      "max_dev": 77
+     },
+     "violet_pct": 15.6677,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.762,
+    0.274,
+    0.268
+   ],
+   "name": "M_SC_camp-bedroll-rolled"
+  },
+  {
+   "tris": 320,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288888238894287e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_bedroll_unrolled_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2145,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 119.34,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 76.171,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_bedroll_unrolled_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2389,
+     "normal": {
+      "pct_gt10": 60.44,
+      "mean_tilt_deg": 11.82,
+      "max_dev": 98
+     },
+     "violet_pct": 13.0669,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9744
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.782,
+    1.904,
+    0.145
+   ],
+   "name": "M_SC_camp-bedroll-unrolled"
+  },
+  {
+   "tris": 444,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.105602031107992e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_canteen_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1625,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 149.46,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 52.133,
+     "bluewhite_pct": 1.0929
+    },
+    "T_camp_canteen_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.236,
+     "normal": {
+      "pct_gt10": 45.42,
+      "mean_tilt_deg": 7.42,
+      "max_dev": 96
+     },
+     "violet_pct": 12.0575,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.462,
+    0.324,
+    0.08
+   ],
+   "name": "M_SC_camp-canteen"
+  },
+  {
+   "tris": 956,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.78499774140073e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_cooking_pot_tripod_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0959,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 128.92,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.761,
+     "bluewhite_pct": 6.9328
+    },
+    "T_camp_cooking_pot_tripod_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1564,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 8.052,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_cooking_pot_tripod_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2356,
+     "normal": {
+      "pct_gt10": 63.59,
+      "mean_tilt_deg": 15.34,
+      "max_dev": 98
+     },
+     "violet_pct": 14.941,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9046
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.07,
+    1.05,
+    1.494
+   ],
+   "name": "M_SC_camp-cooking-pot-tripod"
+  },
+  {
+   "tris": 424,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0001406260853400454,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_lean_to_shelter_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1851,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.61,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.539,
+     "bluewhite_pct": 0.0004
+    },
+    "T_camp_lean_to_shelter_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2378,
+     "normal": {
+      "pct_gt10": 74.27,
+      "mean_tilt_deg": 21.24,
+      "max_dev": 93
+     },
+     "violet_pct": 24.4595,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9889
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.646,
+    2.514,
+    1.778
+   ],
+   "name": "M_SC_camp-lean-to-shelter"
+  },
+  {
+   "tris": 248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 6.250120350159705e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_stool_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1544,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.35,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 78.945,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_stool_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 45.76,
+      "mean_tilt_deg": 6.19,
+      "max_dev": 88
+     },
+     "violet_pct": 9.4501,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.44,
+    0.476,
+    0.453
+   ],
+   "name": "M_SC_camp-stool"
+  },
+  {
+   "tris": 328,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.565698767080903e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_camp_tent_aframe_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2414,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.24,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 78.76,
+     "bluewhite_pct": 0.0
+    },
+    "T_camp_tent_aframe_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2412,
+     "normal": {
+      "pct_gt10": 64.78,
+      "mean_tilt_deg": 18.75,
+      "max_dev": 90
+     },
+     "violet_pct": 22.662,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.968,
+    1.786,
+    1.314
+   ],
+   "name": "M_SC_camp-tent-aframe"
+  },
+  {
+   "tris": 576,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6817459658777807e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_floor_grate_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1077,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.76,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.027,
+     "bluewhite_pct": 21.1639
+    },
+    "T_crypt_floor_grate_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2357,
+     "normal": {
+      "pct_gt10": 44.53,
+      "mean_tilt_deg": 5.81,
+      "max_dev": 57
+     },
+     "violet_pct": 6.9202,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.802,
+    0.8,
+    0.05
+   ],
+   "name": "M_SC_crypt-floor-grate"
+  },
+  {
+   "tris": 1152,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.5848089687060565e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_hanging_iron_cage_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1044,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 135.75,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.98,
+     "bluewhite_pct": 19.0098
+    },
+    "T_crypt_hanging_iron_cage_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2351,
+     "normal": {
+      "pct_gt10": 27.87,
+      "mean_tilt_deg": 4.69,
+      "max_dev": 51
+     },
+     "violet_pct": 2.9469,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.962,
+    0.962,
+    1.868
+   ],
+   "name": "M_SC_crypt-hanging-iron-cage"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.983925348118646e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_door_broken_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1101,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.45,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.014,
+     "bluewhite_pct": 2.5005
+    },
+    "T_crypt_iron_door_broken_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 49.25,
+      "mean_tilt_deg": 9.14,
+      "max_dev": 94
+     },
+     "violet_pct": 11.9137,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9992
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.5,
+    1.102,
+    1.847
+   ],
+   "name": "M_SC_crypt-iron-door-broken"
+  },
+  {
+   "tris": 1332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287229320558254e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_door_intact_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1414,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 136.39,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.033,
+     "bluewhite_pct": 1.9985
+    },
+    "T_crypt_iron_door_intact_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2364,
+     "normal": {
+      "pct_gt10": 40.18,
+      "mean_tilt_deg": 7.96,
+      "max_dev": 91
+     },
+     "violet_pct": 9.0431,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.204,
+    0.136,
+    2.306
+   ],
+   "name": "M_SC_crypt-iron-door-intact"
+  },
+  {
+   "tris": 660,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00021036119142081589,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_iron_portcullis_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0806,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 128.69,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.91,
+     "bluewhite_pct": 21.7365
+    },
+    "T_crypt_iron_portcullis_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2352,
+     "normal": {
+      "pct_gt10": 28.85,
+      "mean_tilt_deg": 4.73,
+      "max_dev": 51
+     },
+     "violet_pct": 2.7378,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.406,
+    0.152,
+    3.008
+   ],
+   "name": "M_SC_crypt-iron-portcullis"
+  },
+  {
+   "tris": 788,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.3387153709772974e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_standing_brazier_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1062,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 139.62,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 74.327,
+     "bluewhite_pct": 15.3774
+    },
+    "T_crypt_standing_brazier_tall_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 172.78,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 15.092,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_standing_brazier_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2353,
+     "normal": {
+      "pct_gt10": 44.57,
+      "mean_tilt_deg": 6.45,
+      "max_dev": 74
+     },
+     "violet_pct": 7.0217,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.766,
+    0.754,
+    1.264
+   ],
+   "name": "M_SC_crypt-standing-brazier-tall"
+  },
+  {
+   "tris": 324,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.180216612643562e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_stone_altar_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1582,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 101.93,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 89.17,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_stone_altar_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2414,
+     "normal": {
+      "pct_gt10": 85.25,
+      "mean_tilt_deg": 18.09,
+      "max_dev": 98
+     },
+     "violet_pct": 29.2717,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9908
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    1.002,
+    1.04
+   ],
+   "name": "M_SC_crypt-stone-altar"
+  },
+  {
+   "tris": 324,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.3155945857288316e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_stone_bench_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1941,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.02,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.522,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_stone_bench_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2425,
+     "normal": {
+      "pct_gt10": 80.15,
+      "mean_tilt_deg": 18.63,
+      "max_dev": 100
+     },
+     "violet_pct": 29.1229,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9657
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.604,
+    0.462,
+    0.47
+   ],
+   "name": "M_SC_crypt-stone-bench"
+  },
+  {
+   "tris": 732,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4733752323081717e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_urn_stone_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2069,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 110.12,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 79.248,
+     "bluewhite_pct": 0.0011
+    },
+    "T_crypt_urn_stone_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2409,
+     "normal": {
+      "pct_gt10": 76.06,
+      "mean_tilt_deg": 18.31,
+      "max_dev": 98
+     },
+     "violet_pct": 26.9436,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9592
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.482,
+    0.482,
+    1.002
+   ],
+   "name": "M_SC_crypt-urn-stone"
+  },
+  {
+   "tris": 508,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.339826409704983e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_wall_brazier_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0976,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 135.81,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 80.641,
+     "bluewhite_pct": 22.4365
+    },
+    "T_crypt_wall_brazier_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2029,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 173.15,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 14.291,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_wall_brazier_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2361,
+     "normal": {
+      "pct_gt10": 59.66,
+      "mean_tilt_deg": 8.01,
+      "max_dev": 81
+     },
+     "violet_pct": 11.9255,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.442,
+    0.501,
+    0.351
+   ],
+   "name": "M_SC_crypt-wall-brazier"
+  },
+  {
+   "tris": 208,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 6.253280298551545e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_crypt_wall_torch_sconce_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2086,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.05,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.431,
+     "bluewhite_pct": 8.4549
+    },
+    "T_crypt_wall_torch_sconce_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2449,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 170.34,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 12.239,
+     "bluewhite_pct": 0.0
+    },
+    "T_crypt_wall_torch_sconce_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.237,
+     "normal": {
+      "pct_gt10": 54.81,
+      "mean_tilt_deg": 7.85,
+      "max_dev": 92
+     },
+     "violet_pct": 12.9272,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.12,
+    0.248,
+    0.65
+   ],
+   "name": "M_SC_crypt-wall-torch-sconce"
+  },
+  {
+   "tris": 344,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.473669817642076e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_barricade_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1663,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.829,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_barricade_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.237,
+     "normal": {
+      "pct_gt10": 41.15,
+      "mean_tilt_deg": 5.96,
+      "max_dev": 89
+     },
+     "violet_pct": 9.8774,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.404,
+    0.962,
+    1.102
+   ],
+   "name": "M_SC_road-barricade"
+  },
+  {
+   "tris": 640,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00025213509798049927,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_cairn_stacked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.184,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 111.94,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 81.758,
+     "bluewhite_pct": 0.0008
+    },
+    "T_road_cairn_stacked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 74.63,
+      "mean_tilt_deg": 14.86,
+      "max_dev": 94
+     },
+     "violet_pct": 23.0644,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.73,
+    0.574,
+    0.933
+   ],
+   "name": "M_SC_road-cairn-stacked"
+  },
+  {
+   "tris": 764,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288582648674492e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_broken_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1741,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.1,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 72.218,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_broken_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2369,
+     "normal": {
+      "pct_gt10": 39.83,
+      "mean_tilt_deg": 6.04,
+      "max_dev": 89
+     },
+     "violet_pct": 9.4116,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.934,
+    1.222,
+    1.278
+   ],
+   "name": "M_SC_road-fence-broken"
+  },
+  {
+   "tris": 1936,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 4.139183602092089e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_picket_rough_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1166,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 115.32,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.832,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_picket_rough_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2359,
+     "normal": {
+      "pct_gt10": 45.57,
+      "mean_tilt_deg": 8.7,
+      "max_dev": 93
+     },
+     "violet_pct": 11.6638,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.52,
+    0.128,
+    1.31
+   ],
+   "name": "M_SC_road-fence-picket-rough"
+  },
+  {
+   "tris": 780,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4734209798916709e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_fence_post_rail_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1619,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 123.12,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 79.445,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_fence_post_rail_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 41.25,
+      "mean_tilt_deg": 6.15,
+      "max_dev": 88
+     },
+     "violet_pct": 9.5894,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.52,
+    0.176,
+    1.2
+   ],
+   "name": "M_SC_road-fence-post-rail"
+  },
+  {
+   "tris": 840,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.289314791909419e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_horse_trough_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.139,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.08,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.639,
+     "bluewhite_pct": 21.4882
+    },
+    "T_road_horse_trough_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 55.73,
+      "mean_tilt_deg": 8.98,
+      "max_dev": 105
+     },
+     "violet_pct": 13.2523,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9146
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.802,
+    0.702,
+    0.631
+   ],
+   "name": "M_SC_road-horse-trough"
+  },
+  {
+   "tris": 608,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288441676995717e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_lamp_post_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2138,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.19,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 72.319,
+     "bluewhite_pct": 4.3133
+    },
+    "T_road_lamp_post_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1561,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.33,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.339,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_lamp_post_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 44.97,
+      "mean_tilt_deg": 7.82,
+      "max_dev": 99
+     },
+     "violet_pct": 11.7363,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9912
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.876,
+    0.45,
+    2.69
+   ],
+   "name": "M_SC_road-lamp-post"
+  },
+  {
+   "tris": 332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.3025340851745568e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_milestone_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1799,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 110.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 82.639,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_milestone_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2403,
+     "normal": {
+      "pct_gt10": 78.64,
+      "mean_tilt_deg": 15.38,
+      "max_dev": 96
+     },
+     "violet_pct": 26.1528,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9981
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.502,
+    0.38,
+    1.511
+   ],
+   "name": "M_SC_road-milestone-tall"
+  },
+  {
+   "tris": 804,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.287737728096545e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_noticeboard_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1553,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.92,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.783,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_noticeboard_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2371,
+     "normal": {
+      "pct_gt10": 46.64,
+      "mean_tilt_deg": 6.88,
+      "max_dev": 102
+     },
+     "violet_pct": 11.2846,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9275
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.804,
+    0.636,
+    2.338
+   ],
+   "name": "M_SC_road-noticeboard"
+  },
+  {
+   "tris": 2064,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.315824142191559e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_stone_bridge_parapet_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1746,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 103.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.604,
+     "bluewhite_pct": 0.0004
+    },
+    "T_road_stone_bridge_parapet_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2368,
+     "normal": {
+      "pct_gt10": 76.51,
+      "mean_tilt_deg": 15.98,
+      "max_dev": 96
+     },
+     "violet_pct": 22.1825,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9981
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.398,
+    1.232,
+    0.9
+   ],
+   "name": "M_SC_road-stone-bridge-parapet"
+  },
+  {
+   "tris": 5180,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.4736278899363242e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_wagon_body_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1351,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 121.85,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.899,
+     "bluewhite_pct": 2.5146
+    },
+    "T_road_wagon_body_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2354,
+     "normal": {
+      "pct_gt10": 30.78,
+      "mean_tilt_deg": 6.17,
+      "max_dev": 99
+     },
+     "violet_pct": 6.321,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9817
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    4.162,
+    1.76,
+    1.329
+   ],
+   "name": "M_SC_road-wagon-body"
+  },
+  {
+   "tris": 3932,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.288170647574589e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_road_wooden_footbridge_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1684,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 129.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.097,
+     "bluewhite_pct": 0.0
+    },
+    "T_road_wooden_footbridge_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2355,
+     "normal": {
+      "pct_gt10": 31.33,
+      "mean_tilt_deg": 5.3,
+      "max_dev": 100
+     },
+     "violet_pct": 7.9136,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8817
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.59,
+    1.22,
+    1.5
+   ],
+   "name": "M_SC_road-wooden-footbridge"
+  },
+  {
+   "tris": 2300,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.443504308757838e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_broken_stone_arch_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.165,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 102.58,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.412,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_broken_stone_arch_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2355,
+     "normal": {
+      "pct_gt10": 76.51,
+      "mean_tilt_deg": 16.23,
+      "max_dev": 98
+     },
+     "violet_pct": 21.8475,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9985
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    3.202,
+    1.394,
+    3.225
+   ],
+   "name": "M_SC_ruin-broken-stone-arch"
+  },
+  {
+   "tris": 1020,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0013035088777542114,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_cobblestone_cluster_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2116,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.42,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 67.129,
+     "bluewhite_pct": 0.0141
+    },
+    "T_ruin_cobblestone_cluster_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2313,
+     "normal": {
+      "pct_gt10": 70.47,
+      "mean_tilt_deg": 19.79,
+      "max_dev": 100
+     },
+     "violet_pct": 22.4499,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9519
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.72,
+    1.558,
+    0.069
+   ],
+   "name": "M_SC_ruin-cobblestone-cluster"
+  },
+  {
+   "tris": 224,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.7426998460432515e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_short_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2326,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 118.83,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 69.469,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_column_drum_short_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2421,
+     "normal": {
+      "pct_gt10": 67.38,
+      "mean_tilt_deg": 15.84,
+      "max_dev": 100
+     },
+     "violet_pct": 24.5464,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9706
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.778,
+    0.816,
+    0.564
+   ],
+   "name": "M_SC_ruin-column-drum-short"
+  },
+  {
+   "tris": 300,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00015384357539005578,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_split_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1819,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 105.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.147,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_column_drum_split_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2422,
+     "normal": {
+      "pct_gt10": 83.16,
+      "mean_tilt_deg": 19.88,
+      "max_dev": 100
+     },
+     "violet_pct": 29.8492,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9615
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.934,
+    1.142,
+    0.381
+   ],
+   "name": "M_SC_ruin-column-drum-split"
+  },
+  {
+   "tris": 332,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.000299474922940135,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_column_drum_tall_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2367,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 120.45,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 67.673,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_column_drum_tall_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2405,
+     "normal": {
+      "pct_gt10": 66.06,
+      "mean_tilt_deg": 15.34,
+      "max_dev": 100
+     },
+     "violet_pct": 23.3601,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9702
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.012,
+    0.93,
+    0.721
+   ],
+   "name": "M_SC_ruin-column-drum-tall"
+  },
+  {
+   "tris": 376,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.0596885658742394e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_cracked_a_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2402,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 63.562,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_flagstone_cracked_a_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2396,
+     "normal": {
+      "pct_gt10": 63.36,
+      "mean_tilt_deg": 14.91,
+      "max_dev": 99
+     },
+     "violet_pct": 22.5513,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9687
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.992,
+    0.99,
+    0.099
+   ],
+   "name": "M_SC_ruin-flagstone-cracked-a"
+  },
+  {
+   "tris": 488,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.064498514504521e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_cracked_b_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2138,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.58,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 76.325,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_flagstone_cracked_b_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2407,
+     "normal": {
+      "pct_gt10": 75.66,
+      "mean_tilt_deg": 17.92,
+      "max_dev": 99
+     },
+     "violet_pct": 26.8894,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.971
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.792,
+    1.192,
+    0.104
+   ],
+   "name": "M_SC_ruin-flagstone-cracked-b"
+  },
+  {
+   "tris": 148,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.663573129917495e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_flagstone_mossy_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2217,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 133.19,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 58.463,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_flagstone_mossy_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2392,
+     "normal": {
+      "pct_gt10": 55.75,
+      "mean_tilt_deg": 10.84,
+      "max_dev": 92
+     },
+     "violet_pct": 18.8381,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9977
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.904,
+    0.113
+   ],
+   "name": "M_SC_ruin-flagstone-mossy"
+  },
+  {
+   "tris": 632,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.302187385794241e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_beams_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1583,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 113.27,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.283,
+     "bluewhite_pct": 0.005
+    },
+    "T_ruin_rubble_scatter_beams_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2361,
+     "normal": {
+      "pct_gt10": 63.33,
+      "mean_tilt_deg": 14.14,
+      "max_dev": 102
+     },
+     "violet_pct": 19.0113,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9626
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.438,
+    1.526,
+    0.645
+   ],
+   "name": "M_SC_ruin-rubble-scatter-beams"
+  },
+  {
+   "tris": 340,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.00037306113517843187,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_medium_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1674,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 104.46,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.575,
+     "bluewhite_pct": 0.0023
+    },
+    "T_ruin_rubble_scatter_medium_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2389,
+     "normal": {
+      "pct_gt10": 86.67,
+      "mean_tilt_deg": 21.47,
+      "max_dev": 104
+     },
+     "violet_pct": 29.6978,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9321
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.592,
+    1.72,
+    0.383
+   ],
+   "name": "M_SC_ruin-rubble-scatter-medium"
+  },
+  {
+   "tris": 280,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0003343897988088429,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_rubble_scatter_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2047,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.3,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 69.477,
+     "bluewhite_pct": 0.0137
+    },
+    "T_ruin_rubble_scatter_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2382,
+     "normal": {
+      "pct_gt10": 73.29,
+      "mean_tilt_deg": 23.26,
+      "max_dev": 105
+     },
+     "violet_pct": 28.1937,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.5975
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.87,
+    0.922,
+    0.091
+   ],
+   "name": "M_SC_ruin-rubble-scatter-small"
+  },
+  {
+   "tris": 640,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.315325375297107e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_stone_steps_stub_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1671,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 102.98,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.79,
+     "bluewhite_pct": 0.0004
+    },
+    "T_ruin_stone_steps_stub_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2405,
+     "normal": {
+      "pct_gt10": 84.52,
+      "mean_tilt_deg": 18.81,
+      "max_dev": 98
+     },
+     "violet_pct": 28.8292,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9828
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.554,
+    1.84,
+    0.722
+   ],
+   "name": "M_SC_ruin-stone-steps-stub"
+  },
+  {
+   "tris": 5476,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.302091525052674e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_wall_corner_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1757,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 104.31,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 86.37,
+     "bluewhite_pct": 0.0019
+    },
+    "T_ruin_wall_corner_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2338,
+     "normal": {
+      "pct_gt10": 61.26,
+      "mean_tilt_deg": 12.73,
+      "max_dev": 87
+     },
+     "violet_pct": 14.0614,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    2.602,
+    3.268,
+    2.077
+   ],
+   "name": "M_SC_ruin-wall-corner"
+  },
+  {
+   "tris": 1956,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 2.30220230150735e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_ruin_wall_stub_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1587,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.42,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 87.621,
+     "bluewhite_pct": 0.0
+    },
+    "T_ruin_wall_stub_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2364,
+     "normal": {
+      "pct_gt10": 75.67,
+      "mean_tilt_deg": 13.84,
+      "max_dev": 87
+     },
+     "violet_pct": 21.0052,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.798,
+    1.312,
+    1.037
+   ],
+   "name": "M_SC_ruin-wall-stub"
+  },
+  {
+   "tris": 240,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 0.0001677417167229578,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_books_stack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2213,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 112.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.95,
+     "bluewhite_pct": 3.0811
+    },
+    "T_study_books_stack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2362,
+     "normal": {
+      "pct_gt10": 64.91,
+      "mean_tilt_deg": 9.21,
+      "max_dev": 76
+     },
+     "violet_pct": 13.361,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.32,
+    0.262,
+    0.273
+   ],
+   "name": "M_SC_study-books-stack"
+  },
+  {
+   "tris": 984,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751269327447517e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1085,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.11,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 91.977,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_bookshelf_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2384,
+     "normal": {
+      "pct_gt10": 49.03,
+      "mean_tilt_deg": 8.23,
+      "max_dev": 101
+     },
+     "violet_pct": 11.5101,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.382,
+    2.004
+   ],
+   "name": "M_SC_study-bookshelf-empty"
+  },
+  {
+   "tris": 1836,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751131084252847e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_bookshelf_stocked_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1257,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 130.67,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 84.932,
+     "bluewhite_pct": 1.0338
+    },
+    "T_study_bookshelf_stocked_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2349,
+     "normal": {
+      "pct_gt10": 25.48,
+      "mean_tilt_deg": 5.13,
+      "max_dev": 95
+     },
+     "violet_pct": 3.9993,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9619
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.042,
+    0.38,
+    2.004
+   ],
+   "name": "M_SC_study-bookshelf-stocked"
+  },
+  {
+   "tris": 1104,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 1.8789938621921465e-05,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_candelabra_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2633,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.13,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 75.519,
+     "bluewhite_pct": 12.7457
+    },
+    "T_study_candelabra_Emissive": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.149,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 176.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 4.547,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_candelabra_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2358,
+     "normal": {
+      "pct_gt10": 50.33,
+      "mean_tilt_deg": 6.33,
+      "max_dev": 71
+     },
+     "violet_pct": 8.8291,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 100.0
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.278,
+    0.276,
+    0.622
+   ],
+   "name": "M_SC_study-candelabra"
+  },
+  {
+   "tris": 348,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 8.28826341603417e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_ironbound_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1354,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 125.74,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 85.696,
+     "bluewhite_pct": 6.5838
+    },
+    "T_study_chest_ironbound_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 48.58,
+      "mean_tilt_deg": 6.91,
+      "max_dev": 105
+     },
+     "violet_pct": 9.5493,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9538
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.84,
+    0.52,
+    0.528
+   ],
+   "name": "M_SC_study-chest-ironbound"
+  },
+  {
+   "tris": 1168,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7515148910169955e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_chest_open_empty_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.083,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 116.73,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 98.054,
+     "bluewhite_pct": 1.7853
+    },
+    "T_study_chest_open_empty_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2377,
+     "normal": {
+      "pct_gt10": 54.08,
+      "mean_tilt_deg": 8.45,
+      "max_dev": 105
+     },
+     "violet_pct": 13.3739,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9203
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.922,
+    0.682,
+    0.987
+   ],
+   "name": "M_SC_study-chest-open-empty"
+  },
+  {
+   "tris": 336,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.4106906241504475e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_inkwell_tray_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.202,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 117.99,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 88.765,
+     "bluewhite_pct": 0.0011
+    },
+    "T_study_inkwell_tray_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2374,
+     "normal": {
+      "pct_gt10": 52.84,
+      "mean_tilt_deg": 8.2,
+      "max_dev": 115
+     },
+     "violet_pct": 10.1837,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.8062
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.3,
+    0.18,
+    0.242
+   ],
+   "name": "M_SC_study-inkwell-tray"
+  },
+  {
+   "tris": 2296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6819922115682857e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_scroll_rack_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2159,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 107.55,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 94.18,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_scroll_rack_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2365,
+     "normal": {
+      "pct_gt10": 40.1,
+      "mean_tilt_deg": 7.11,
+      "max_dev": 92
+     },
+     "violet_pct": 7.3143,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9996
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.902,
+    0.43,
+    1.022
+   ],
+   "name": "M_SC_study-scroll-rack"
+  },
+  {
+   "tris": 492,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 3.6820470086240675e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_strongbox_small_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.0882,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.79,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 93.766,
+     "bluewhite_pct": 13.7745
+    },
+    "T_study_strongbox_small_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2372,
+     "normal": {
+      "pct_gt10": 57.78,
+      "mean_tilt_deg": 8.12,
+      "max_dev": 94
+     },
+     "violet_pct": 11.3384,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9954
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.43,
+    0.324,
+    0.325
+   ],
+   "name": "M_SC_study-strongbox-small"
+  },
+  {
+   "tris": 1296,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.751269327447517e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_wooden_chair_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.1075,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 126.8,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 90.696,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_wooden_chair_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.238,
+     "normal": {
+      "pct_gt10": 48.49,
+      "mean_tilt_deg": 8.0,
+      "max_dev": 94
+     },
+     "violet_pct": 10.8688,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9973
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    0.452,
+    0.422,
+    1.053
+   ],
+   "name": "M_SC_study-wooden-chair"
+  },
+  {
+   "tris": 1248,
+   "deg": 0,
+   "sliver": 0,
+   "min_area": 5.7513507272233255e-06,
+   "nonmanifold": 0,
+   "inward": 0,
+   "uv_layers": 1,
+   "uv_overlap_cells": 0,
+   "uv_ok": true,
+   "tex_ok": true,
+   "images": {
+    "T_study_writing_desk_BaseColor": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.106,
+     "normal": {
+      "pct_gt10": 100.0,
+      "mean_tilt_deg": 124.09,
+      "max_dev": 255
+     },
+     "violet_pct": 0.0,
+     "lit_pct": 92.379,
+     "bluewhite_pct": 0.0
+    },
+    "T_study_writing_desk_Normal": {
+     "size": [
+      512,
+      512
+     ],
+     "std": 0.2379,
+     "normal": {
+      "pct_gt10": 47.65,
+      "mean_tilt_deg": 7.84,
+      "max_dev": 104
+     },
+     "violet_pct": 10.7426,
+     "lit_pct": 100.0,
+     "bluewhite_pct": 99.9893
+    }
+   },
+   "violet": 0.0,
+   "bluewhite_emit": 0.0,
+   "dims_m": [
+    1.304,
+    0.656,
+    1.02
+   ],
+   "name": "M_SC_study-writing-desk"
+  }
+ ],
+ "_summary": {
+  "files": 6,
+  "meshes": 172,
+  "tris": 168976,
+  "deg": 0,
+  "sliver": 0,
+  "nonmanifold": 0,
+  "inward": 0,
+  "uv_fail": 0,
+  "tex_fail": 0,
+  "violet_px_pct_max": 0.0,
+  "bluewhite_emissive_px_pct_max": 0.0,
+  "showcase_bounds_m": {
+   "world-camp-ruins-study-showcase-study-alchemy.glb": {
+    "dims_xyz_blender": [
+     8.3,
+     4.39,
+     2.0
+    ]
+   },
+   "world-camp-ruins-study-showcase-study-alchemy.fbx": {
+    "dims_xyz_blender": [
+     8.3,
+     4.39,
+     2.0
+    ]
+   },
+   "world-camp-ruins-study-showcase.glb": {
+    "dims_xyz_blender": [
+     17.25,
+     47.17,
+     3.22
+    ]
+   },
+   "world-camp-ruins-study-showcase.fbx": {
+    "dims_xyz_blender": [
+     17.25,
+     47.17,
+     3.22
+    ]
+   }
+  },
+  "f1_f6_islands": {
+   "study-chest-open-empty.glb": {
+    "islands": 14,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": 0.0
+   },
+   "study-chest-open-empty.fbx": {
+    "islands": 14,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": -0.0
+   },
+   "world-camp-ruins-study-showcase-study-alchemy.glb:SC_study-chest-open-empty": {
+    "islands": 14,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": 0.0
+   },
+   "world-camp-ruins-study-showcase-study-alchemy.fbx:SC_study-chest-open-empty": {
+    "islands": 14,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": -0.0
+   },
+   "world-camp-ruins-study-showcase.glb:M_SC_study-chest-open-empty": {
+    "islands": 16,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": 0.0
+   },
+   "world-camp-ruins-study-showcase.fbx:M_SC_study-chest-open-empty": {
+    "islands": 14,
+    "floating_gt_1mm": 0,
+    "max_gap_mm": 0.0,
+    "min_z_m": -0.0
+   }
+  },
+  "coplanar": {
+   "study-chest-open-empty.glb": {
+    "tris": 1168,
+    "parts": 14,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 388,
+    "min_parallel_offset_mm_lt10": 0.501,
+    "first": []
+   },
+   "study-chest-open-empty.fbx": {
+    "tris": 1168,
+    "parts": 14,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 388,
+    "min_parallel_offset_mm_lt10": 0.501,
+    "first": []
+   },
+   "world-camp-ruins-study-showcase-study-alchemy.glb:SC_study-chest-open-empty": {
+    "tris": 1168,
+    "parts": 14,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 388,
+    "min_parallel_offset_mm_lt10": 0.501,
+    "first": []
+   },
+   "world-camp-ruins-study-showcase-study-alchemy.fbx:SC_study-chest-open-empty": {
+    "tris": 1168,
+    "parts": 14,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 388,
+    "min_parallel_offset_mm_lt10": 0.501,
+    "first": []
+   },
+   "world-camp-ruins-study-showcase.glb:M_SC_study-chest-open-empty": {
+    "tris": 1168,
+    "parts": 16,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 330,
+    "min_parallel_offset_mm_lt10": 0.501,
+    "first": []
+   },
+   "world-camp-ruins-study-showcase.fbx:M_SC_study-chest-open-empty": {
+    "tris": 1168,
+    "parts": 14,
+    "pairs": 0,
+    "overlap_cm2": 0.0,
+    "coplanar_candidates_checked": 334,
+    "min_parallel_offset_mm_lt10": 0.51,
+    "first": []
+   }
+  },
+  "normal_maps": {
+   "count": 1,
+   "pct_gt10": {
+    "min": 54.08,
+    "median": 54.08,
+    "max": 54.08
+   },
+   "mean_tilt_deg": {
+    "min": 8.45,
+    "median": 8.45,
+    "max": 8.45
+   },
+   "max_dev": {
+    "min": 105,
+    "median": 105,
+    "max": 105
+   },
+   "fail_lt_5pct_or_lt_3deg": [],
+   "per_piece": {
+    "study-chest-open-empty": {
+     "pct_gt10": 54.08,
+     "mean_tilt_deg": 8.45,
+     "max_dev": 105
+    }
+   }
+  },
+  "fails": []
+ }
+}

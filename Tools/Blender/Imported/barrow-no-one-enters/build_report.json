@@ -1,0 +1,265 @@
+{
+  "kit": "barrow-no-one-enters",
+  "blender": "4.2.5 LTS",
+  "pieces": {
+    "barrow_mound_closed": {
+      "verts": 3857,
+      "tris": 7202,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00076837,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -9.044,
+        -8.781,
+        -0.05
+      ],
+      "bbox_max": [
+        9.485,
+        9.26,
+        3.732
+      ],
+      "size_m": [
+        18.529,
+        18.041,
+        3.782
+      ],
+      "materials_render": [
+        "M_Mound_SnowGrass",
+        "M_Earth_Section",
+        "M_Snow",
+        "M_Kerb_Granite_Triskele",
+        "M_Kerb_Granite_Knotwork",
+        "M_Portal_Jamb_Knotwork",
+        "M_Portal_Lintel_Triskele_Knotwork",
+        "M_Doorway_Seal_Fieldstone",
+        "M_Lining_Hewn_Granite",
+        "M_Dry_Grass"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 129,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "barrow_mound_open": {
+      "verts": 3686,
+      "tris": 6900,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00076837,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -9.044,
+        -8.781,
+        -0.05
+      ],
+      "bbox_max": [
+        9.485,
+        9.26,
+        3.732
+      ],
+      "size_m": [
+        18.529,
+        18.041,
+        3.782
+      ],
+      "materials_render": [
+        "M_Mound_SnowGrass",
+        "M_Earth_Section",
+        "M_Snow",
+        "M_Kerb_Granite_Triskele",
+        "M_Kerb_Granite_Knotwork",
+        "M_Portal_Jamb_Knotwork",
+        "M_Portal_Lintel_Triskele_Knotwork",
+        "M_Lining_Hewn_Granite",
+        "M_Dry_Grass"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 119,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "barrow_passage_chamber": {
+      "verts": 3064,
+      "tris": 5612,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00076836,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -1.75,
+        -5.3,
+        0.0
+      ],
+      "bbox_max": [
+        1.75,
+        1.5,
+        2.3
+      ],
+      "size_m": [
+        3.5,
+        6.8,
+        2.3
+      ],
+      "materials_render": [
+        "M_Lining_Hewn_Granite",
+        "M_Floor_Flags_Granite"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 129,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "barrow_offerings": {
+      "verts": 376,
+      "tris": 676,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 7.19e-06,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -0.78,
+        -0.518,
+        -0.004
+      ],
+      "bbox_max": [
+        1.888,
+        0.527,
+        1.352
+      ],
+      "size_m": [
+        2.668,
+        1.045,
+        1.356
+      ],
+      "materials_render": [
+        "M_Clay",
+        "M_Wood_Weathered",
+        "M_Ribbon_Ochre",
+        "M_Iron_Dark"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 19,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    },
+    "barrow_cutaway_section": {
+      "verts": 3524,
+      "tris": 6572,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00037845,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -9.044,
+        -8.781,
+        -0.05
+      ],
+      "bbox_max": [
+        0.465,
+        9.26,
+        3.679
+      ],
+      "size_m": [
+        9.509,
+        18.041,
+        3.729
+      ],
+      "materials_render": [
+        "M_Mound_SnowGrass",
+        "M_Earth_Section",
+        "M_Snow",
+        "M_Kerb_Granite_Knotwork",
+        "M_Kerb_Granite_Triskele",
+        "M_Portal_Jamb_Knotwork",
+        "M_Portal_Lintel_Triskele_Knotwork",
+        "M_Lining_Hewn_Granite",
+        "M_Floor_Flags_Granite",
+        "M_Dry_Grass"
+      ],
+      "w17_checks": {
+        "degenerate_tris_lt_1e-9": 0,
+        "sliver_tris_lt_1e-6": 0,
+        "nonmanifold_edges": 0,
+        "shells": 119,
+        "inward_shells": 0,
+        "uv_in_0_1": true,
+        "uv_overlap_cells": 0
+      }
+    }
+  },
+  "total_blender_verts": 14507,
+  "total_tris": 26962,
+  "textures": {
+    "barrow_mound_closed": {
+      "T_barrow_mound_closed_BaseColor": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_mound_closed_BaseColor.png",
+      "T_barrow_mound_closed_Normal": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_mound_closed_Normal.png",
+      "normal_rg_std": 0.0635
+    },
+    "barrow_mound_open": {
+      "T_barrow_mound_open_BaseColor": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_mound_open_BaseColor.png",
+      "T_barrow_mound_open_Normal": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_mound_open_Normal.png",
+      "normal_rg_std": 0.0616
+    },
+    "barrow_passage_chamber": {
+      "T_barrow_passage_chamber_BaseColor": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_passage_chamber_BaseColor.png",
+      "T_barrow_passage_chamber_Normal": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_passage_chamber_Normal.png",
+      "normal_rg_std": 0.0618
+    },
+    "barrow_offerings": {
+      "T_barrow_offerings_BaseColor": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_offerings_BaseColor.png",
+      "T_barrow_offerings_Normal": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_offerings_Normal.png",
+      "normal_rg_std": 0.0201
+    },
+    "barrow_cutaway_section": {
+      "T_barrow_cutaway_section_BaseColor": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_cutaway_section_BaseColor.png",
+      "T_barrow_cutaway_section_Normal": "/workspace/crpg/models/barrow-no-one-enters/exports/textures/T_barrow_cutaway_section_Normal.png",
+      "normal_rg_std": 0.0536
+    }
+  },
+  "exports": {
+    "barrow_mound_closed": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-mound-closed-exterior.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-mound-closed-exterior.fbx"
+    },
+    "barrow_mound_open": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-mound-open-walkable.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-mound-open-walkable.fbx"
+    },
+    "barrow_passage_chamber": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-passage-chamber-lining.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-passage-chamber-lining.fbx"
+    },
+    "barrow_offerings": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-offerings-set.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-offerings-set.fbx"
+    },
+    "barrow_cutaway_section": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-cutaway-section.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-cutaway-section.fbx"
+    },
+    "barrow-assembly-exterior": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-assembly-exterior.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-assembly-exterior.fbx"
+    },
+    "barrow-assembly-interior-walkable": {
+      "glb": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-assembly-interior-walkable.glb",
+      "fbx": "/workspace/crpg/models/barrow-no-one-enters/exports/barrow-assembly-interior-walkable.fbx"
+    }
+  }
+}

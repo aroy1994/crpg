@@ -1,0 +1,95 @@
+{
+  "kit": "skarn-longship",
+  "blender": "4.2.5 LTS",
+  "pieces": {
+    "skarn_longship_hull": {
+      "verts": 4132,
+      "tris": 7968,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00015154,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -7.568,
+        -1.96,
+        0.0
+      ],
+      "bbox_max": [
+        7.568,
+        1.96,
+        3.69
+      ],
+      "size_m": [
+        15.136,
+        3.92,
+        3.69
+      ],
+      "materials_render": [
+        "M_Hull_Tarred",
+        "M_Wood_Dark",
+        "M_Prow_Carved",
+        "M_Deck_Planks",
+        "M_Wood_Weathered",
+        "M_Shield_RustRed",
+        "M_Iron_Dark",
+        "M_Shield_Wood",
+        "M_Void",
+        "M_Rope"
+      ]
+    },
+    "skarn_longship_mast_sail_rig": {
+      "verts": 348,
+      "tris": 648,
+      "degenerate_tris": 0,
+      "min_tri_area_m2": 0.00021292,
+      "non_tri_faces": 0,
+      "bbox_min": [
+        -7.262,
+        -3.5,
+        0.56
+      ],
+      "bbox_max": [
+        7.262,
+        3.5,
+        10.14
+      ],
+      "size_m": [
+        14.524,
+        7.0,
+        9.58
+      ],
+      "materials_render": [
+        "M_Wood_Weathered",
+        "M_Sail_RustRed",
+        "M_Rope"
+      ]
+    }
+  },
+  "total_blender_verts": 4480,
+  "total_tris": 8616,
+  "textures": {
+    "skarn_longship_hull": {
+      "T_skarn_longship_hull_BaseColor": "/workspace/crpg/models/skarn-longship/exports/textures/T_skarn_longship_hull_BaseColor.png",
+      "T_skarn_longship_hull_Normal": "/workspace/crpg/models/skarn-longship/exports/textures/T_skarn_longship_hull_Normal.png",
+      "normal_rg_std": 0.0163
+    },
+    "skarn_longship_mast_sail_rig": {
+      "T_skarn_longship_mast_sail_rig_BaseColor": "/workspace/crpg/models/skarn-longship/exports/textures/T_skarn_longship_mast_sail_rig_BaseColor.png",
+      "T_skarn_longship_mast_sail_rig_Normal": "/workspace/crpg/models/skarn-longship/exports/textures/T_skarn_longship_mast_sail_rig_Normal.png",
+      "normal_rg_std": 0.0123
+    }
+  },
+  "exports": {
+    "skarn_longship_hull": {
+      "glb": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-hull.glb",
+      "fbx": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-hull.fbx"
+    },
+    "skarn_longship_mast_sail_rig": {
+      "glb": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-mast-sail-rig.glb",
+      "fbx": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-mast-sail-rig.fbx"
+    },
+    "skarn-longship-full": {
+      "glb": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-full.glb",
+      "fbx": "/workspace/crpg/models/skarn-longship/exports/skarn-longship-full.fbx"
+    }
+  }
+}

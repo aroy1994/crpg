@@ -1,0 +1,3254 @@
+{
+  "kit": "world-camp-ruins-study",
+  "blender": "4.2.5 LTS",
+  "texsize": 512,
+  "errors": {},
+  "ground_shift_m": {
+    "camp-tent-aframe": 0.00081,
+    "camp-lean-to-shelter": -0.0,
+    "camp-bedroll-rolled": -0.0,
+    "camp-bedroll-unrolled": -0.0,
+    "camp-stool": 0.008,
+    "camp-cooking-pot-tripod": 0.01213,
+    "camp-backpack-satchel": -0.01,
+    "camp-canteen": -0.0,
+    "road-lamp-post": -0.0,
+    "road-noticeboard": -0.0,
+    "road-barricade": 0.02603,
+    "road-wooden-footbridge": 0.15906,
+    "road-stone-bridge-parapet": -0.0,
+    "road-horse-trough": -0.0,
+    "road-wagon-body": 0.003,
+    "road-fence-post-rail": -0.0,
+    "road-fence-picket-rough": 0.0028,
+    "road-fence-broken": -0.0,
+    "road-cairn-stacked": -0.0,
+    "road-milestone-tall": -0.0,
+    "ruin-broken-stone-arch": 0.00075,
+    "ruin-wall-corner": -0.0,
+    "ruin-wall-stub": -0.0,
+    "ruin-column-drum-tall": -0.0,
+    "ruin-column-drum-short": -0.00131,
+    "ruin-column-drum-split": -0.0,
+    "ruin-cobblestone-cluster": -0.0,
+    "ruin-flagstone-cracked-a": -4e-05,
+    "ruin-flagstone-cracked-b": -4e-05,
+    "ruin-flagstone-mossy": -0.00026,
+    "ruin-rubble-scatter-small": -0.0,
+    "ruin-rubble-scatter-medium": -0.0,
+    "ruin-rubble-scatter-beams": 0.00758,
+    "ruin-stone-steps-stub": -0.0,
+    "crypt-stone-altar": -0.0,
+    "crypt-iron-portcullis": -0.0,
+    "crypt-floor-grate": -0.0,
+    "crypt-standing-brazier-tall": 0.00385,
+    "crypt-iron-door-intact": -0.0,
+    "crypt-iron-door-broken": 0.0,
+    "crypt-stone-bench": -0.0,
+    "crypt-urn-stone": -0.0,
+    "study-bookshelf-empty": -0.0,
+    "study-bookshelf-stocked": -0.0,
+    "study-writing-desk": -0.0,
+    "study-scroll-rack": -0.0,
+    "alchemy-apothecary-cabinet": -0.0,
+    "alchemy-worktable": -0.0,
+    "alchemy-bottles-amber": -0.0,
+    "alchemy-bottles-green": -0.0,
+    "alchemy-bottles-clear": -0.0,
+    "alchemy-flasks-rack": -0.0,
+    "alchemy-mortar-pestle": -0.0,
+    "alchemy-brass-scales": -0.0,
+    "study-candelabra": -0.0,
+    "study-books-stack": -0.0,
+    "study-chest-ironbound": -0.0,
+    "study-strongbox-small": -0.0,
+    "study-chest-open-empty": -0.0,
+    "study-wooden-chair": -0.0,
+    "alchemy-alembic-stand": -0.0,
+    "study-inkwell-tray": -0.0
+  },
+  "pieces": {
+    "camp-tent-aframe": {
+      "verts": 194,
+      "polys": 328,
+      "tris": 328,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.5657535186619498e-05,
+      "nonmanifold_edges": 0,
+      "shells": 15,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 59.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.984,
+        -0.893,
+        0.0
+      ],
+      "bbox_max": [
+        1.984,
+        0.893,
+        1.314
+      ],
+      "dims_m": [
+        3.968,
+        1.786,
+        1.314
+      ],
+      "materials": [
+        "M_WornCanvas",
+        "M_Timber_H",
+        "M_Timber_V",
+        "M_Hemp"
+      ]
+    },
+    "camp-lean-to-shelter": {
+      "verts": 248,
+      "polys": 424,
+      "tris": 424,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.0001406289084115997,
+      "nonmanifold_edges": 0,
+      "shells": 18,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 58.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.323,
+        -1.257,
+        0.0
+      ],
+      "bbox_max": [
+        1.323,
+        1.257,
+        1.778
+      ],
+      "dims_m": [
+        2.646,
+        2.514,
+        1.778
+      ],
+      "materials": [
+        "M_Bark",
+        "M_WornCanvas",
+        "M_RubbleStone"
+      ]
+    },
+    "camp-bedroll-rolled": {
+      "verts": 234,
+      "polys": 464,
+      "tris": 464,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.251466478104703e-05,
+      "nonmanifold_edges": 0,
+      "shells": 3,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 61.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.381,
+        -0.137,
+        0.0
+      ],
+      "bbox_max": [
+        0.381,
+        0.137,
+        0.268
+      ],
+      "dims_m": [
+        0.762,
+        0.274,
+        0.268
+      ],
+      "materials": [
+        "M_WoolMuted",
+        "M_Leather"
+      ]
+    },
+    "camp-bedroll-unrolled": {
+      "verts": 168,
+      "polys": 320,
+      "tris": 320,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289571269415319e-06,
+      "nonmanifold_edges": 0,
+      "shells": 4,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 68.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.391,
+        -0.952,
+        0.0
+      ],
+      "bbox_max": [
+        0.391,
+        0.952,
+        0.145
+      ],
+      "dims_m": [
+        0.782,
+        1.904,
+        0.145
+      ],
+      "materials": [
+        "M_WoolMuted",
+        "M_WornCanvas"
+      ]
+    },
+    "camp-stool": {
+      "verts": 138,
+      "polys": 248,
+      "tris": 248,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 6.250120350159705e-05,
+      "nonmanifold_edges": 0,
+      "shells": 7,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 58.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.22,
+        -0.238,
+        0.0
+      ],
+      "bbox_max": [
+        0.22,
+        0.238,
+        0.453
+      ],
+      "dims_m": [
+        0.44,
+        0.476,
+        0.453
+      ],
+      "materials": [
+        "M_Timber_H",
+        "M_Timber_V"
+      ]
+    },
+    "camp-cooking-pot-tripod": {
+      "verts": 520,
+      "polys": 956,
+      "tris": 956,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.785204560495913e-05,
+      "nonmanifold_edges": 0,
+      "shells": 21,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 44.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.535,
+        -0.525,
+        0.0
+      ],
+      "bbox_max": [
+        0.535,
+        0.525,
+        1.494
+      ],
+      "dims_m": [
+        1.07,
+        1.05,
+        1.494
+      ],
+      "materials": [
+        "M_Bark",
+        "M_Hemp",
+        "M_ForgedIron",
+        "M_Charcoal",
+        "M_Embers"
+      ]
+    },
+    "camp-backpack-satchel": {
+      "verts": 382,
+      "polys": 716,
+      "tris": 716,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289680408779532e-06,
+      "nonmanifold_edges": 0,
+      "shells": 12,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 65.9,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.225,
+        -0.152,
+        0.0
+      ],
+      "bbox_max": [
+        0.225,
+        0.152,
+        0.6
+      ],
+      "dims_m": [
+        0.45,
+        0.304,
+        0.6
+      ],
+      "materials": [
+        "M_Leather",
+        "M_LeatherGreen",
+        "M_WornCanvas",
+        "M_MutedBrass",
+        "M_WoolMuted"
+      ]
+    },
+    "camp-canteen": {
+      "verts": 230,
+      "polys": 444,
+      "tris": 444,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.10561658302322e-05,
+      "nonmanifold_edges": 0,
+      "shells": 4,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 32.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.231,
+        -0.162,
+        0.0
+      ],
+      "bbox_max": [
+        0.231,
+        0.162,
+        0.08
+      ],
+      "dims_m": [
+        0.462,
+        0.324,
+        0.08
+      ],
+      "materials": [
+        "M_Leather",
+        "M_MutedBrass",
+        "M_Cork",
+        "M_LeatherGreen"
+      ]
+    },
+    "road-lamp-post": {
+      "verts": 330,
+      "polys": 608,
+      "tris": 608,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289357538160402e-06,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 55.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.438,
+        -0.225,
+        0.0
+      ],
+      "bbox_max": [
+        0.438,
+        0.225,
+        2.69
+      ],
+      "dims_m": [
+        0.876,
+        0.45,
+        2.69
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_Timber_V",
+        "M_ForgedIron",
+        "M_LanternGlass"
+      ]
+    },
+    "road-noticeboard": {
+      "verts": 424,
+      "polys": 804,
+      "tris": 804,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289449397125281e-06,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 66.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.902,
+        -0.318,
+        0.0
+      ],
+      "bbox_max": [
+        0.902,
+        0.318,
+        2.338
+      ],
+      "dims_m": [
+        1.804,
+        0.636,
+        2.338
+      ],
+      "materials": [
+        "M_Timber_V",
+        "M_Planks",
+        "M_Timber_H",
+        "M_Parchment"
+      ]
+    },
+    "road-barricade": {
+      "verts": 184,
+      "polys": 344,
+      "tris": 344,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.4737048331880942e-05,
+      "nonmanifold_edges": 0,
+      "shells": 6,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 56.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.202,
+        -0.481,
+        0.0
+      ],
+      "bbox_max": [
+        1.202,
+        0.481,
+        1.102
+      ],
+      "dims_m": [
+        2.404,
+        0.962,
+        1.102
+      ],
+      "materials": [
+        "M_Timber_V",
+        "M_Timber_H"
+      ]
+    },
+    "road-wooden-footbridge": {
+      "verts": 2032,
+      "polys": 3932,
+      "tris": 3932,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289333891298156e-06,
+      "nonmanifold_edges": 0,
+      "shells": 33,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 23.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.795,
+        -0.61,
+        0.0
+      ],
+      "bbox_max": [
+        1.795,
+        0.61,
+        1.5
+      ],
+      "dims_m": [
+        3.59,
+        1.22,
+        1.5
+      ],
+      "materials": [
+        "M_Timber_H",
+        "M_Planks",
+        "M_Timber_V"
+      ]
+    },
+    "road-stone-bridge-parapet": {
+      "verts": 1072,
+      "polys": 2064,
+      "tris": 2064,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.315835783723742e-05,
+      "nonmanifold_edges": 0,
+      "shells": 20,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 53.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.199,
+        -0.616,
+        0.0
+      ],
+      "bbox_max": [
+        1.199,
+        0.616,
+        0.9
+      ],
+      "dims_m": [
+        2.398,
+        1.232,
+        0.9
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "road-horse-trough": {
+      "verts": 448,
+      "polys": 840,
+      "tris": 840,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289528523164336e-06,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 66.9,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.901,
+        -0.351,
+        0.0
+      ],
+      "bbox_max": [
+        0.901,
+        0.351,
+        0.631
+      ],
+      "dims_m": [
+        1.802,
+        0.702,
+        0.631
+      ],
+      "materials": [
+        "M_Planks",
+        "M_CutStone",
+        "M_ForgedIron",
+        "M_Water"
+      ]
+    },
+    "road-wagon-body": {
+      "verts": 2720,
+      "polys": 5180,
+      "tris": 5180,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.4736374396306928e-05,
+      "nonmanifold_edges": 0,
+      "shells": 73,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 21.5,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -2.081,
+        -0.88,
+        0.0
+      ],
+      "bbox_max": [
+        2.081,
+        0.88,
+        1.329
+      ],
+      "dims_m": [
+        4.162,
+        1.76,
+        1.329
+      ],
+      "materials": [
+        "M_Planks",
+        "M_Timber_H",
+        "M_Timber_V",
+        "M_ForgedIron"
+      ]
+    },
+    "road-fence-post-rail": {
+      "verts": 410,
+      "polys": 780,
+      "tris": 780,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.4736796401848551e-05,
+      "nonmanifold_edges": 0,
+      "shells": 10,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 55.5,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.26,
+        -0.088,
+        0.0
+      ],
+      "bbox_max": [
+        1.26,
+        0.088,
+        1.2
+      ],
+      "dims_m": [
+        2.52,
+        0.176,
+        1.2
+      ],
+      "materials": [
+        "M_Timber_V",
+        "M_Timber_H"
+      ]
+    },
+    "road-fence-picket-rough": {
+      "verts": 1006,
+      "polys": 1936,
+      "tris": 1936,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 4.139285920246039e-06,
+      "nonmanifold_edges": 0,
+      "shells": 19,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 43.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.26,
+        -0.064,
+        0.0
+      ],
+      "bbox_max": [
+        1.26,
+        0.064,
+        1.31
+      ],
+      "dims_m": [
+        2.52,
+        0.128,
+        1.31
+      ],
+      "materials": [
+        "M_Bark",
+        "M_Timber_H",
+        "M_Timber_V"
+      ]
+    },
+    "road-fence-broken": {
+      "verts": 398,
+      "polys": 764,
+      "tris": 764,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289471224998124e-06,
+      "nonmanifold_edges": 0,
+      "shells": 8,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 53.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.467,
+        -0.611,
+        0.0
+      ],
+      "bbox_max": [
+        1.467,
+        0.611,
+        1.278
+      ],
+      "dims_m": [
+        2.934,
+        1.222,
+        1.278
+      ],
+      "materials": [
+        "M_Timber_V",
+        "M_Timber_H"
+      ]
+    },
+    "road-cairn-stacked": {
+      "verts": 342,
+      "polys": 640,
+      "tris": 640,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.0002521355345379561,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 48.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.365,
+        -0.287,
+        0.0
+      ],
+      "bbox_max": [
+        0.365,
+        0.287,
+        0.933
+      ],
+      "dims_m": [
+        0.73,
+        0.574,
+        0.933
+      ],
+      "materials": [
+        "M_MossyStone"
+      ]
+    },
+    "road-milestone-tall": {
+      "verts": 170,
+      "polys": 332,
+      "tris": 332,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.302708162460476e-05,
+      "nonmanifold_edges": 0,
+      "shells": 2,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 72.9,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.251,
+        -0.19,
+        0.0
+      ],
+      "bbox_max": [
+        0.251,
+        0.19,
+        1.511
+      ],
+      "dims_m": [
+        0.502,
+        0.38,
+        1.511
+      ],
+      "materials": [
+        "M_MossyStone"
+      ]
+    },
+    "ruin-broken-stone-arch": {
+      "verts": 1204,
+      "polys": 2300,
+      "tris": 2300,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.443592165946029e-05,
+      "nonmanifold_edges": 0,
+      "shells": 27,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 48.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.601,
+        -0.697,
+        0.0
+      ],
+      "bbox_max": [
+        1.601,
+        0.697,
+        3.225
+      ],
+      "dims_m": [
+        3.202,
+        1.394,
+        3.225
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-wall-corner": {
+      "verts": 2856,
+      "polys": 5476,
+      "tris": 5476,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.3026117560220882e-05,
+      "nonmanifold_edges": 0,
+      "shells": 59,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 28.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.301,
+        -1.634,
+        0.0
+      ],
+      "bbox_max": [
+        1.301,
+        1.634,
+        2.077
+      ],
+      "dims_m": [
+        2.602,
+        3.268,
+        2.077
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-wall-stub": {
+      "verts": 1016,
+      "polys": 1956,
+      "tris": 1956,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.302661414432805e-05,
+      "nonmanifold_edges": 0,
+      "shells": 19,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 54.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.899,
+        -0.656,
+        0.0
+      ],
+      "bbox_max": [
+        0.899,
+        0.656,
+        1.037
+      ],
+      "dims_m": [
+        1.798,
+        1.312,
+        1.037
+      ],
+      "materials": [
+        "M_MossyStone"
+      ]
+    },
+    "ruin-column-drum-tall": {
+      "verts": 176,
+      "polys": 332,
+      "tris": 332,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.00029952224576845765,
+      "nonmanifold_edges": 0,
+      "shells": 5,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 59.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.506,
+        -0.465,
+        0.0
+      ],
+      "bbox_max": [
+        0.506,
+        0.465,
+        0.721
+      ],
+      "dims_m": [
+        1.012,
+        0.93,
+        0.721
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-column-drum-short": {
+      "verts": 114,
+      "polys": 224,
+      "tris": 224,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.743343404494226e-05,
+      "nonmanifold_edges": 0,
+      "shells": 1,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 64.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.389,
+        -0.408,
+        0.0
+      ],
+      "bbox_max": [
+        0.389,
+        0.408,
+        0.564
+      ],
+      "dims_m": [
+        0.778,
+        0.816,
+        0.564
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "ruin-column-drum-split": {
+      "verts": 164,
+      "polys": 300,
+      "tris": 300,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.00015384590369649231,
+      "nonmanifold_edges": 0,
+      "shells": 7,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 73.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.467,
+        -0.571,
+        0.0
+      ],
+      "bbox_max": [
+        0.467,
+        0.571,
+        0.381
+      ],
+      "dims_m": [
+        0.934,
+        1.142,
+        0.381
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-cobblestone-cluster": {
+      "verts": 612,
+      "polys": 1020,
+      "tris": 1020,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.0013035042211413383,
+      "nonmanifold_edges": 0,
+      "shells": 51,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 15.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.86,
+        -0.779,
+        0.0
+      ],
+      "bbox_max": [
+        0.86,
+        0.779,
+        0.069
+      ],
+      "dims_m": [
+        1.72,
+        1.558,
+        0.069
+      ],
+      "materials": [
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-flagstone-cracked-a": {
+      "verts": 194,
+      "polys": 376,
+      "tris": 376,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.059721671481384e-05,
+      "nonmanifold_edges": 0,
+      "shells": 3,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 52.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.496,
+        -0.495,
+        0.0
+      ],
+      "bbox_max": [
+        0.496,
+        0.495,
+        0.099
+      ],
+      "dims_m": [
+        0.992,
+        0.99,
+        0.099
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "ruin-flagstone-cracked-b": {
+      "verts": 252,
+      "polys": 488,
+      "tris": 488,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.064194288526778e-06,
+      "nonmanifold_edges": 0,
+      "shells": 4,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 62.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.396,
+        -0.596,
+        0.0
+      ],
+      "bbox_max": [
+        0.396,
+        0.596,
+        0.104
+      ],
+      "dims_m": [
+        0.792,
+        1.192,
+        0.104
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "ruin-flagstone-mossy": {
+      "verts": 76,
+      "polys": 148,
+      "tris": 148,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.6637079170322977e-05,
+      "nonmanifold_edges": 0,
+      "shells": 1,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 55.0,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.451,
+        -0.452,
+        0.0
+      ],
+      "bbox_max": [
+        0.451,
+        0.452,
+        0.113
+      ],
+      "dims_m": [
+        0.902,
+        0.904,
+        0.113
+      ],
+      "materials": [
+        "M_MossyStone"
+      ]
+    },
+    "ruin-rubble-scatter-small": {
+      "verts": 168,
+      "polys": 280,
+      "tris": 280,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.000334391399519518,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 36.4,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.435,
+        -0.461,
+        0.0
+      ],
+      "bbox_max": [
+        0.435,
+        0.461,
+        0.091
+      ],
+      "dims_m": [
+        0.87,
+        0.922,
+        0.091
+      ],
+      "materials": [
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-rubble-scatter-medium": {
+      "verts": 208,
+      "polys": 340,
+      "tris": 340,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.000373058021068573,
+      "nonmanifold_edges": 0,
+      "shells": 19,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 58.5,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.796,
+        -0.86,
+        0.0
+      ],
+      "bbox_max": [
+        0.796,
+        0.86,
+        0.383
+      ],
+      "dims_m": [
+        1.592,
+        1.72,
+        0.383
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "ruin-rubble-scatter-beams": {
+      "verts": 344,
+      "polys": 632,
+      "tris": 632,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.302656321262475e-05,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 54.0,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.219,
+        -0.763,
+        0.0
+      ],
+      "bbox_max": [
+        1.219,
+        0.763,
+        0.645
+      ],
+      "dims_m": [
+        2.438,
+        1.526,
+        0.645
+      ],
+      "materials": [
+        "M_RubbleStone",
+        "M_Timber_H",
+        "M_CutStone"
+      ]
+    },
+    "ruin-stone-steps-stub": {
+      "verts": 340,
+      "polys": 640,
+      "tris": 640,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.315853246022016e-05,
+      "nonmanifold_edges": 0,
+      "shells": 10,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 71.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.777,
+        -0.92,
+        0.0
+      ],
+      "bbox_max": [
+        0.777,
+        0.92,
+        0.722
+      ],
+      "dims_m": [
+        1.554,
+        1.84,
+        0.722
+      ],
+      "materials": [
+        "M_CutStone",
+        "M_RubbleStone"
+      ]
+    },
+    "crypt-stone-altar": {
+      "verts": 168,
+      "polys": 324,
+      "tris": 324,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.181037340662442e-05,
+      "nonmanifold_edges": 0,
+      "shells": 3,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 79.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.902,
+        -0.501,
+        0.0
+      ],
+      "bbox_max": [
+        0.902,
+        0.501,
+        1.04
+      ],
+      "dims_m": [
+        1.804,
+        1.002,
+        1.04
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "crypt-iron-portcullis": {
+      "verts": 446,
+      "polys": 660,
+      "tris": 660,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.00021042083972133696,
+      "nonmanifold_edges": 0,
+      "shells": 58,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 31.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -1.203,
+        -0.076,
+        0.0
+      ],
+      "bbox_max": [
+        1.203,
+        0.076,
+        3.008
+      ],
+      "dims_m": [
+        2.406,
+        0.152,
+        3.008
+      ],
+      "materials": [
+        "M_ForgedIron"
+      ]
+    },
+    "crypt-hanging-iron-cage": {
+      "verts": 612,
+      "polys": 1152,
+      "tris": 1152,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.584681639447808e-05,
+      "nonmanifold_edges": 0,
+      "shells": 23,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 25.4,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.481,
+        -0.481,
+        -1.868
+      ],
+      "bbox_max": [
+        0.481,
+        0.481,
+        0.0
+      ],
+      "dims_m": [
+        0.962,
+        0.962,
+        1.868
+      ],
+      "materials": [
+        "M_ForgedIron"
+      ]
+    },
+    "crypt-floor-grate": {
+      "verts": 320,
+      "polys": 576,
+      "tris": 576,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.68426185559656e-06,
+      "nonmanifold_edges": 0,
+      "shells": 16,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 37.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.401,
+        -0.4,
+        0.0
+      ],
+      "bbox_max": [
+        0.401,
+        0.4,
+        0.05
+      ],
+      "dims_m": [
+        0.802,
+        0.8,
+        0.05
+      ],
+      "materials": [
+        "M_ForgedIron"
+      ]
+    },
+    "crypt-wall-torch-sconce": {
+      "verts": 116,
+      "polys": 208,
+      "tris": 208,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 6.253536412259564e-05,
+      "nonmanifold_edges": 0,
+      "shells": 6,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 65.5,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.06,
+        -0.248,
+        -0.12
+      ],
+      "bbox_max": [
+        0.06,
+        0.0,
+        0.53
+      ],
+      "dims_m": [
+        0.12,
+        0.248,
+        0.65
+      ],
+      "materials": [
+        "M_ForgedIron",
+        "M_Timber_V",
+        "M_Charcoal",
+        "M_Flame"
+      ]
+    },
+    "crypt-standing-brazier-tall": {
+      "verts": 446,
+      "polys": 788,
+      "tris": 788,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 4.33880377386231e-05,
+      "nonmanifold_edges": 0,
+      "shells": 26,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 33.4,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.383,
+        -0.377,
+        0.0
+      ],
+      "bbox_max": [
+        0.383,
+        0.377,
+        1.264
+      ],
+      "dims_m": [
+        0.766,
+        0.754,
+        1.264
+      ],
+      "materials": [
+        "M_ForgedIron",
+        "M_Embers"
+      ]
+    },
+    "crypt-wall-brazier": {
+      "verts": 286,
+      "polys": 508,
+      "tris": 508,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 4.340074156061746e-05,
+      "nonmanifold_edges": 0,
+      "shells": 16,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 51.0,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.221,
+        -0.501,
+        -0.175
+      ],
+      "bbox_max": [
+        0.221,
+        0.0,
+        0.176
+      ],
+      "dims_m": [
+        0.442,
+        0.501,
+        0.351
+      ],
+      "materials": [
+        "M_ForgedIron",
+        "M_Embers"
+      ]
+    },
+    "crypt-iron-door-intact": {
+      "verts": 720,
+      "polys": 1332,
+      "tris": 1332,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289352990686893e-06,
+      "nonmanifold_edges": 0,
+      "shells": 28,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 43.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.602,
+        -0.068,
+        0.0
+      ],
+      "bbox_max": [
+        0.602,
+        0.068,
+        2.306
+      ],
+      "dims_m": [
+        1.204,
+        0.136,
+        2.306
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_ForgedIron"
+      ]
+    },
+    "crypt-iron-door-broken": {
+      "verts": 662,
+      "polys": 1248,
+      "tris": 1248,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.985053576296195e-06,
+      "nonmanifold_edges": 0,
+      "shells": 19,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 57.4,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.75,
+        -0.551,
+        -0.0
+      ],
+      "bbox_max": [
+        0.75,
+        0.551,
+        1.847
+      ],
+      "dims_m": [
+        1.5,
+        1.102,
+        1.847
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_ForgedIron"
+      ]
+    },
+    "crypt-stone-bench": {
+      "verts": 168,
+      "polys": 324,
+      "tris": 324,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.3158787118736655e-05,
+      "nonmanifold_edges": 0,
+      "shells": 3,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 74.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.802,
+        -0.231,
+        0.0
+      ],
+      "bbox_max": [
+        0.802,
+        0.231,
+        0.47
+      ],
+      "dims_m": [
+        1.604,
+        0.462,
+        0.47
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "crypt-urn-stone": {
+      "verts": 370,
+      "polys": 732,
+      "tris": 732,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.4737333003722597e-05,
+      "nonmanifold_edges": 0,
+      "shells": 2,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 60.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.241,
+        -0.241,
+        0.0
+      ],
+      "bbox_max": [
+        0.241,
+        0.241,
+        1.002
+      ],
+      "dims_m": [
+        0.482,
+        0.482,
+        1.002
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "study-bookshelf-empty": {
+      "verts": 512,
+      "polys": 984,
+      "tris": 984,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.756543487223098e-06,
+      "nonmanifold_edges": 0,
+      "shells": 10,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 70.4,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.521,
+        -0.191,
+        0.0
+      ],
+      "bbox_max": [
+        0.521,
+        0.191,
+        2.004
+      ],
+      "dims_m": [
+        1.042,
+        0.382,
+        2.004
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Planks"
+      ]
+    },
+    "study-bookshelf-stocked": {
+      "verts": 1080,
+      "polys": 1836,
+      "tris": 1836,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.7565334827813786e-06,
+      "nonmanifold_edges": 0,
+      "shells": 81,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 22.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.521,
+        -0.19,
+        0.0
+      ],
+      "bbox_max": [
+        0.521,
+        0.19,
+        2.004
+      ],
+      "dims_m": [
+        1.042,
+        0.38,
+        2.004
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Planks",
+        "M_LeatherOxblood",
+        "M_Leather",
+        "M_LeatherGreen"
+      ]
+    },
+    "study-writing-desk": {
+      "verts": 652,
+      "polys": 1248,
+      "tris": 1248,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.75658032175852e-06,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 69.7,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.652,
+        -0.328,
+        0.0
+      ],
+      "bbox_max": [
+        0.652,
+        0.328,
+        1.02
+      ],
+      "dims_m": [
+        1.304,
+        0.656,
+        1.02
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Planks",
+        "M_MutedBrass"
+      ]
+    },
+    "study-scroll-rack": {
+      "verts": 1222,
+      "polys": 2296,
+      "tris": 2296,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.6841270230070222e-06,
+      "nonmanifold_edges": 0,
+      "shells": 37,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 44.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.451,
+        -0.215,
+        0.0
+      ],
+      "bbox_max": [
+        0.451,
+        0.215,
+        1.022
+      ],
+      "dims_m": [
+        0.902,
+        0.43,
+        1.022
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Parchment"
+      ]
+    },
+    "alchemy-apothecary-cabinet": {
+      "verts": 928,
+      "polys": 1540,
+      "tris": 1540,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289581273857038e-06,
+      "nonmanifold_edges": 0,
+      "shells": 79,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 42.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.652,
+        -0.261,
+        0.0
+      ],
+      "bbox_max": [
+        0.652,
+        0.261,
+        1.66
+      ],
+      "dims_m": [
+        1.304,
+        0.522,
+        1.66
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Planks",
+        "M_MutedBrass"
+      ]
+    },
+    "alchemy-worktable": {
+      "verts": 560,
+      "polys": 1080,
+      "tris": 1080,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.4737074707227293e-05,
+      "nonmanifold_edges": 0,
+      "shells": 10,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 68.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.902,
+        -0.426,
+        0.0
+      ],
+      "bbox_max": [
+        0.902,
+        0.426,
+        0.91
+      ],
+      "dims_m": [
+        1.804,
+        0.852,
+        0.91
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Planks"
+      ]
+    },
+    "alchemy-bottles-amber": {
+      "verts": 458,
+      "polys": 872,
+      "tris": 872,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.5050187105080113e-05,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 55.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.212,
+        -0.171,
+        0.0
+      ],
+      "bbox_max": [
+        0.212,
+        0.171,
+        0.286
+      ],
+      "dims_m": [
+        0.424,
+        0.342,
+        0.286
+      ],
+      "materials": [
+        "M_GlassAmber",
+        "M_Cork"
+      ]
+    },
+    "alchemy-bottles-green": {
+      "verts": 458,
+      "polys": 872,
+      "tris": 872,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.328429738758132e-05,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 52.9,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.195,
+        -0.17,
+        0.0
+      ],
+      "bbox_max": [
+        0.195,
+        0.17,
+        0.311
+      ],
+      "dims_m": [
+        0.39,
+        0.34,
+        0.311
+      ],
+      "materials": [
+        "M_GlassGreen",
+        "M_Cork"
+      ]
+    },
+    "alchemy-bottles-clear": {
+      "verts": 458,
+      "polys": 872,
+      "tris": 872,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.7897251129616052e-05,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 54.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.209,
+        -0.174,
+        0.0
+      ],
+      "bbox_max": [
+        0.209,
+        0.174,
+        0.252
+      ],
+      "dims_m": [
+        0.418,
+        0.348,
+        0.252
+      ],
+      "materials": [
+        "M_GlassSmoky",
+        "M_Cork"
+      ]
+    },
+    "alchemy-flasks-rack": {
+      "verts": 616,
+      "polys": 1164,
+      "tris": 1164,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 2.072424649668392e-06,
+      "nonmanifold_edges": 0,
+      "shells": 17,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 56.3,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.191,
+        -0.055,
+        0.0
+      ],
+      "bbox_max": [
+        0.191,
+        0.055,
+        0.15
+      ],
+      "dims_m": [
+        0.382,
+        0.11,
+        0.15
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_GlassAmber",
+        "M_Cork",
+        "M_GlassGreen",
+        "M_GlassSmoky"
+      ]
+    },
+    "alchemy-mortar-pestle": {
+      "verts": 188,
+      "polys": 368,
+      "tris": 368,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.086901779170148e-05,
+      "nonmanifold_edges": 0,
+      "shells": 2,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 54.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.125,
+        -0.12,
+        0.0
+      ],
+      "bbox_max": [
+        0.125,
+        0.12,
+        0.261
+      ],
+      "dims_m": [
+        0.25,
+        0.24,
+        0.261
+      ],
+      "materials": [
+        "M_CutStone"
+      ]
+    },
+    "alchemy-brass-scales": {
+      "verts": 292,
+      "polys": 536,
+      "tris": 536,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 4.295894541428424e-06,
+      "nonmanifold_edges": 0,
+      "shells": 12,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 36.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.325,
+        -0.12,
+        0.0
+      ],
+      "bbox_max": [
+        0.325,
+        0.12,
+        0.477
+      ],
+      "dims_m": [
+        0.65,
+        0.24,
+        0.477
+      ],
+      "materials": [
+        "M_MutedBrass",
+        "M_ForgedIron"
+      ]
+    },
+    "study-candelabra": {
+      "verts": 592,
+      "polys": 1104,
+      "tris": 1104,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 1.8795468349708244e-05,
+      "nonmanifold_edges": 0,
+      "shells": 20,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 37.0,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.139,
+        -0.138,
+        0.0
+      ],
+      "bbox_max": [
+        0.139,
+        0.138,
+        0.622
+      ],
+      "dims_m": [
+        0.278,
+        0.276,
+        0.622
+      ],
+      "materials": [
+        "M_ForgedIron",
+        "M_MutedBrass",
+        "M_CreamWax",
+        "M_Flame"
+      ]
+    },
+    "study-books-stack": {
+      "verts": 160,
+      "polys": 240,
+      "tris": 240,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 0.00016774231335148215,
+      "nonmanifold_edges": 0,
+      "shells": 20,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 56.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.16,
+        -0.131,
+        0.0
+      ],
+      "bbox_max": [
+        0.16,
+        0.131,
+        0.273
+      ],
+      "dims_m": [
+        0.32,
+        0.262,
+        0.273
+      ],
+      "materials": [
+        "M_Leather",
+        "M_Parchment",
+        "M_LeatherGreen"
+      ]
+    },
+    "study-chest-ironbound": {
+      "verts": 196,
+      "polys": 348,
+      "tris": 348,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.289563993457705e-06,
+      "nonmanifold_edges": 0,
+      "shells": 11,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 70.0,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.42,
+        -0.26,
+        0.0
+      ],
+      "bbox_max": [
+        0.42,
+        0.26,
+        0.528
+      ],
+      "dims_m": [
+        0.84,
+        0.52,
+        0.528
+      ],
+      "materials": [
+        "M_Planks",
+        "M_ForgedIron"
+      ]
+    },
+    "study-strongbox-small": {
+      "verts": 280,
+      "polys": 492,
+      "tris": 492,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.684260718728183e-06,
+      "nonmanifold_edges": 0,
+      "shells": 17,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 66.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.215,
+        -0.162,
+        0.0
+      ],
+      "bbox_max": [
+        0.215,
+        0.162,
+        0.325
+      ],
+      "dims_m": [
+        0.43,
+        0.324,
+        0.325
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_ForgedIron"
+      ]
+    },
+    "study-chest-open-empty": {
+      "verts": 612,
+      "polys": 1168,
+      "tris": 1168,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.7566817304177675e-06,
+      "nonmanifold_edges": 0,
+      "shells": 14,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 74.8,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.461,
+        -0.341,
+        0.0
+      ],
+      "bbox_max": [
+        0.461,
+        0.341,
+        0.987
+      ],
+      "dims_m": [
+        0.922,
+        0.682,
+        0.987
+      ],
+      "materials": [
+        "M_Planks",
+        "M_DarkOak",
+        "M_ForgedIron"
+      ]
+    },
+    "study-wooden-chair": {
+      "verts": 672,
+      "polys": 1296,
+      "tris": 1296,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 5.756542122981045e-06,
+      "nonmanifold_edges": 0,
+      "shells": 12,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 59.6,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.226,
+        -0.211,
+        0.0
+      ],
+      "bbox_max": [
+        0.226,
+        0.211,
+        1.053
+      ],
+      "dims_m": [
+        0.452,
+        0.422,
+        1.053
+      ],
+      "materials": [
+        "M_DarkOak"
+      ]
+    },
+    "alchemy-alembic-stand": {
+      "verts": 398,
+      "polys": 764,
+      "tris": 764,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 8.868541954143438e-06,
+      "nonmanifold_edges": 0,
+      "shells": 9,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 43.2,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.18,
+        -0.08,
+        0.0
+      ],
+      "bbox_max": [
+        0.18,
+        0.08,
+        0.421
+      ],
+      "dims_m": [
+        0.36,
+        0.16,
+        0.421
+      ],
+      "materials": [
+        "M_ForgedIron",
+        "M_MutedBrass",
+        "M_GlassGreen",
+        "M_GlassSmoky",
+        "M_GlassAmber"
+      ]
+    },
+    "study-inkwell-tray": {
+      "verts": 186,
+      "polys": 336,
+      "tris": 336,
+      "degenerate_tris_lt_1e-9": 0,
+      "sliver_tris_lt_1e-6": 0,
+      "min_tri_area": 3.410385033930652e-06,
+      "nonmanifold_edges": 0,
+      "shells": 9,
+      "inward_shells": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv_in_0_1": true,
+      "uv_coverage_pct": 66.1,
+      "uv_overlap_cells": 0,
+      "bbox_min": [
+        -0.15,
+        -0.09,
+        0.0
+      ],
+      "bbox_max": [
+        0.15,
+        0.09,
+        0.242
+      ],
+      "dims_m": [
+        0.3,
+        0.18,
+        0.242
+      ],
+      "materials": [
+        "M_DarkOak",
+        "M_Stoneware",
+        "M_Parchment",
+        "M_Feather"
+      ]
+    }
+  },
+  "build_qc_failures": {},
+  "f1_f6_gaps": {
+    "camp_tent_aframe": {
+      "before_settle": {
+        "parts": 15,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 15,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "camp_lean_to_shelter": {
+      "before_settle": {
+        "parts": 18,
+        "floating_gt_1mm": 1,
+        "max_gap_mm": 64.37
+      },
+      "after_settle": {
+        "parts": 18,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "camp_bedroll_rolled": {
+      "before_settle": {
+        "parts": 3,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 3,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "road_barricade": {
+      "before_settle": {
+        "parts": 6,
+        "floating_gt_1mm": 2,
+        "max_gap_mm": 274.86
+      },
+      "after_settle": {
+        "parts": 6,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "road_wooden_footbridge": {
+      "before_settle": {
+        "parts": 33,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 33,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "road_fence_broken": {
+      "before_settle": {
+        "parts": 8,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 8,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "ruin_broken_stone_arch": {
+      "before_settle": {
+        "parts": 27,
+        "floating_gt_1mm": 1,
+        "max_gap_mm": 128.85
+      },
+      "after_settle": {
+        "parts": 27,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "ruin_rubble_scatter_medium": {
+      "before_settle": {
+        "parts": 19,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 19,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "crypt_iron_door_broken": {
+      "before_settle": {
+        "parts": 19,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 19,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "study_scroll_rack": {
+      "before_settle": {
+        "parts": 37,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 37,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "alchemy_worktable": {
+      "before_settle": {
+        "parts": 10,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 10,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    },
+    "alchemy_brass_scales": {
+      "before_settle": {
+        "parts": 12,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      },
+      "after_settle": {
+        "parts": 12,
+        "floating_gt_1mm": 0,
+        "max_gap_mm": 0.0
+      }
+    }
+  },
+  "sheet_rows": {
+    "camp-road": 3,
+    "ruins-crypt-a": 3,
+    "ruins-crypt-b": 2,
+    "study-alchemy": 3
+  },
+  "bake": {
+    "camp-tent-aframe": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_tent_aframe_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_tent_aframe_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-lean-to-shelter": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_lean_to_shelter_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_lean_to_shelter_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-bedroll-rolled": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_bedroll_rolled_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_bedroll_rolled_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-bedroll-unrolled": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_bedroll_unrolled_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_bedroll_unrolled_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-stool": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_stool_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_stool_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-cooking-pot-tripod": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_cooking_pot_tripod_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_cooking_pot_tripod_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_cooking_pot_tripod_Emissive.png"
+      },
+      "emission_strength": 2.5,
+      "roughness": 0.8
+    },
+    "camp-backpack-satchel": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_backpack_satchel_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_backpack_satchel_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "camp-canteen": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_canteen_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_camp_canteen_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-lamp-post": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_lamp_post_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_lamp_post_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_lamp_post_Emissive.png"
+      },
+      "emission_strength": 2.5,
+      "roughness": 0.8
+    },
+    "road-noticeboard": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_noticeboard_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_noticeboard_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-barricade": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_barricade_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_barricade_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-wooden-footbridge": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_wooden_footbridge_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_wooden_footbridge_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-stone-bridge-parapet": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_stone_bridge_parapet_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_stone_bridge_parapet_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-horse-trough": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_horse_trough_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_horse_trough_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-wagon-body": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_wagon_body_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_wagon_body_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-fence-post-rail": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_post_rail_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_post_rail_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-fence-picket-rough": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_picket_rough_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_picket_rough_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-fence-broken": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_broken_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_fence_broken_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-cairn-stacked": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_cairn_stacked_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_cairn_stacked_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "road-milestone-tall": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_milestone_tall_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_road_milestone_tall_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-broken-stone-arch": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_broken_stone_arch_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_broken_stone_arch_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-wall-corner": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_wall_corner_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_wall_corner_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-wall-stub": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_wall_stub_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_wall_stub_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-column-drum-tall": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_tall_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_tall_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-column-drum-short": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_short_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_short_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-column-drum-split": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_split_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_column_drum_split_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-cobblestone-cluster": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_cobblestone_cluster_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_cobblestone_cluster_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-flagstone-cracked-a": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_cracked_a_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_cracked_a_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-flagstone-cracked-b": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_cracked_b_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_cracked_b_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-flagstone-mossy": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_mossy_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_flagstone_mossy_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-rubble-scatter-small": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_small_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_small_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-rubble-scatter-medium": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_medium_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_medium_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-rubble-scatter-beams": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_beams_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_rubble_scatter_beams_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "ruin-stone-steps-stub": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_stone_steps_stub_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_ruin_stone_steps_stub_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "crypt-stone-altar": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_stone_altar_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_stone_altar_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "crypt-iron-portcullis": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_portcullis_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_portcullis_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.6
+    },
+    "crypt-hanging-iron-cage": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_hanging_iron_cage_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_hanging_iron_cage_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.6
+    },
+    "crypt-floor-grate": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_floor_grate_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_floor_grate_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.6
+    },
+    "crypt-wall-torch-sconce": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_torch_sconce_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_torch_sconce_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_torch_sconce_Emissive.png"
+      },
+      "emission_strength": 5.0,
+      "roughness": 0.8
+    },
+    "crypt-standing-brazier-tall": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_standing_brazier_tall_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_standing_brazier_tall_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_standing_brazier_tall_Emissive.png"
+      },
+      "emission_strength": 2.5,
+      "roughness": 0.8
+    },
+    "crypt-wall-brazier": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_brazier_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_brazier_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_wall_brazier_Emissive.png"
+      },
+      "emission_strength": 2.5,
+      "roughness": 0.8
+    },
+    "crypt-iron-door-intact": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_door_intact_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_door_intact_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "crypt-iron-door-broken": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_door_broken_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_iron_door_broken_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "crypt-stone-bench": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_stone_bench_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_stone_bench_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "crypt-urn-stone": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_urn_stone_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_crypt_urn_stone_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-bookshelf-empty": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_bookshelf_empty_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_bookshelf_empty_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-bookshelf-stocked": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_bookshelf_stocked_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_bookshelf_stocked_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-writing-desk": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_writing_desk_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_writing_desk_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-scroll-rack": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_scroll_rack_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_scroll_rack_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "alchemy-apothecary-cabinet": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_apothecary_cabinet_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_apothecary_cabinet_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "alchemy-worktable": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_worktable_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_worktable_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "alchemy-bottles-amber": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_amber_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_amber_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.15
+    },
+    "alchemy-bottles-green": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_green_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_green_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.15
+    },
+    "alchemy-bottles-clear": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_clear_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_bottles_clear_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.15
+    },
+    "alchemy-flasks-rack": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_flasks_rack_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_flasks_rack_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.3
+    },
+    "alchemy-mortar-pestle": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_mortar_pestle_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_mortar_pestle_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "alchemy-brass-scales": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_brass_scales_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_brass_scales_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.5
+    },
+    "study-candelabra": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_candelabra_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_candelabra_Normal.png",
+        "Emissive": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_candelabra_Emissive.png"
+      },
+      "emission_strength": 5.0,
+      "roughness": 0.55
+    },
+    "study-books-stack": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_books_stack_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_books_stack_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-chest-ironbound": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_chest_ironbound_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_chest_ironbound_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-strongbox-small": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_strongbox_small_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_strongbox_small_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-chest-open-empty": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_chest_open_empty_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_chest_open_empty_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "study-wooden-chair": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_wooden_chair_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_wooden_chair_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    },
+    "alchemy-alembic-stand": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_alembic_stand_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_alchemy_alembic_stand_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.3
+    },
+    "study-inkwell-tray": {
+      "textures": {
+        "BaseColor": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_inkwell_tray_BaseColor.png",
+        "Normal": "/workspace/crpg/models/world-camp-ruins-study/exports/textures/T_study_inkwell_tray_Normal.png"
+      },
+      "emission_strength": 0.0,
+      "roughness": 0.8
+    }
+  },
+  "files": [
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-tent-aframe.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-tent-aframe.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-lean-to-shelter.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-lean-to-shelter.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-bedroll-rolled.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-bedroll-rolled.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-bedroll-unrolled.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-bedroll-unrolled.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-stool.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-stool.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-cooking-pot-tripod.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-cooking-pot-tripod.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-backpack-satchel.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-backpack-satchel.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-canteen.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/camp-canteen.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-lamp-post.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-lamp-post.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-noticeboard.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-noticeboard.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-barricade.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-barricade.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-wooden-footbridge.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-wooden-footbridge.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-stone-bridge-parapet.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-stone-bridge-parapet.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-horse-trough.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-horse-trough.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-wagon-body.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-wagon-body.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-post-rail.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-post-rail.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-picket-rough.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-picket-rough.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-broken.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-fence-broken.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-cairn-stacked.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-cairn-stacked.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-milestone-tall.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/road-milestone-tall.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-broken-stone-arch.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-broken-stone-arch.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-wall-corner.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-wall-corner.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-wall-stub.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-wall-stub.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-tall.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-tall.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-short.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-short.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-split.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-column-drum-split.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-cobblestone-cluster.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-cobblestone-cluster.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-cracked-a.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-cracked-a.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-cracked-b.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-cracked-b.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-mossy.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-flagstone-mossy.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-small.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-small.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-medium.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-medium.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-beams.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-rubble-scatter-beams.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-stone-steps-stub.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/ruin-stone-steps-stub.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-stone-altar.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-stone-altar.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-portcullis.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-portcullis.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-hanging-iron-cage.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-hanging-iron-cage.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-floor-grate.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-floor-grate.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-wall-torch-sconce.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-wall-torch-sconce.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-standing-brazier-tall.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-standing-brazier-tall.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-wall-brazier.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-wall-brazier.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-door-intact.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-door-intact.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-door-broken.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-iron-door-broken.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-stone-bench.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-stone-bench.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-urn-stone.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/crypt-urn-stone.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-bookshelf-empty.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-bookshelf-empty.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-bookshelf-stocked.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-bookshelf-stocked.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-writing-desk.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-writing-desk.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-scroll-rack.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-scroll-rack.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-apothecary-cabinet.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-apothecary-cabinet.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-worktable.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-worktable.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-amber.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-amber.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-green.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-green.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-clear.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-bottles-clear.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-flasks-rack.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-flasks-rack.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-mortar-pestle.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-mortar-pestle.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-brass-scales.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-brass-scales.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-candelabra.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-candelabra.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-books-stack.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-books-stack.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-chest-ironbound.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-chest-ironbound.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-strongbox-small.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-strongbox-small.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-chest-open-empty.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-chest-open-empty.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-wooden-chair.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-wooden-chair.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-alembic-stand.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/alchemy-alembic-stand.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-inkwell-tray.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/study-inkwell-tray.fbx",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase-camp-road.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase-ruins-crypt-a.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase-ruins-crypt-b.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase-study-alchemy.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase.glb",
+    "/workspace/crpg/models/world-camp-ruins-study/exports/world-camp-ruins-study-showcase.fbx"
+  ]
+}
