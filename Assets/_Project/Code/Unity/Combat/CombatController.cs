@@ -954,6 +954,9 @@ namespace Crpg.Unity.Combat
 
         private EncounterMarker _fighting;
 
+        /// <summary>U-6: the encounter being fought (for the music's threat), or null.</summary>
+        public string FightingEncounterId => _fighting?.EncounterId;
+
         /// <summary>T-5: a won encounter with a victoryFlag sets it, so the story can follow the fight.</summary>
         private void MarkVictory()
         {

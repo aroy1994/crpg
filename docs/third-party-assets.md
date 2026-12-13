@@ -12,6 +12,8 @@ What we *do* commit is our own work built on top of the packs: URP copies of the
 | Human Basic Motions FREE | Kevin Iglesias | 2.4.2 | 154271 | `Assets/Kevin Iglesias/` | A-1: idle, walk and talk clips, in our controllers `Art/ThirdParty/KevinIglesias/LookTest_*.controller`. |
 | Magic Effects FREE | Hovl Studio | 1.6 | 247933 | `Assets/Hovl Studio/` | A-1: the magic circle, sparks and hit for the test spell. URP materials are in `Art/ThirdParty/HovlStudio/`. |
 | Stylized Hand Painted Dungeon (Free) | L2S ARTS | 1.0 | 173934 | `Assets/StylizedHandPaintedDungeon(Free)/` | A-1: the mine corner (floor, walls, pillars, door, wall lamps). URP materials are in `Art/ThirdParty/L2SDungeon/`. |
+| Fantasy Tavern Music Pack | Chris Gruchacz | (see My Assets) | (see My Assets) | `Assets/Fantasy Tavern Music Pack/` | U-6 music: town by day (The Journey Home, Traveler's Tale), town at dusk and the chapel (Hymn of the Old War), the Lucky Strike (Reveler's Dance), the title menu (Song of Heroes). Wired through `Data/Audio/audio.music.*.json`. |
+| FREE Adventure Music Pack | (see My Assets) | (see My Assets) | (see My Assets) | `Assets/FREE Adventure Music Pack/` | U-6 music: the mine (dungeon forest unsettling loop), combat (heroic fight theme), a severe fight (dramatic fight situation), victory (heroic build up), the Lucky Strike (tavern loop). |
 
 Version numbers and IDs come from the packages' own Asset Store metadata.
 

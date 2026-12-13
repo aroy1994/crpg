@@ -31,6 +31,14 @@ namespace Crpg.Data
 
         public int? MaxLevel { get; set; }
 
+        /// <summary>U-6: the area's music by day (audio.music.*), and from dusk to dawn if different. Empty is silence.</summary>
+        public string Music { get; set; }
+
+        public string MusicDusk { get; set; }
+
+        /// <summary>U-6: the ambience loop under the music (audio.ambience.*).</summary>
+        public string Ambience { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (!Lights.All.Contains(Light))
@@ -64,6 +72,14 @@ namespace Crpg.Data
             foreach (var id in InterruptEncounters)
             {
                 yield return new ContentReference("interruptEncounters", id, typeof(EncounterData));
+            }
+
+            foreach (var (field, id) in new[] { ("music", Music), ("musicDusk", MusicDusk), ("ambience", Ambience) })
+            {
+                if (!string.IsNullOrEmpty(id))
+                {
+                    yield return new ContentReference(field, id, typeof(AudioCueData));
+                }
             }
         }
     }

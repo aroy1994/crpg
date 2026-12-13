@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5ed49c3594d3a14e81818d285876cf7, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Audio.AudioLibrary
+  entries:
+  - path: Assets/FREE Adventure Music Pack/dramatic fight situation.ogg
+    clip: {fileID: 8300000, guid: 50241a6c1c127d447ac74f21d628bf82, type: 3}
+  - path: Assets/FREE Adventure Music Pack/dungeon forest unsettling loop.ogg
+    clip: {fileID: 8300000, guid: 6cdb5381ed3ad7149a9f11d1303737c7, type: 3}
+  - path: Assets/FREE Adventure Music Pack/heroic build up.ogg
+    clip: {fileID: 8300000, guid: e230e9415077e82458d45aca9b6caeac, type: 3}
+  - path: Assets/FREE Adventure Music Pack/heroic fight theme.ogg
+    clip: {fileID: 8300000, guid: 31eed22611b965043abe9f7c5f201037, type: 3}
+  - path: Assets/FREE Adventure Music Pack/tavern loop.ogg
+    clip: {fileID: 8300000, guid: 0d0a6091476b3294e8b2c1352d95c41a, type: 3}
+  - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/Hymn_of_the_Old_War_90_second_loop.wav
+    clip: {fileID: 8300000, guid: ea249fed56bdccc40b910bdb09c2fb58, type: 3}
+  - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/Reveler's_Dance_60_second_loop.wav
+    clip: {fileID: 8300000, guid: 285b0842547bace47ad628070050b23b, type: 3}
+  - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/Song_of_Heroes_90_second_loop.wav
+    clip: {fileID: 8300000, guid: d9d17d7590ef4f54493eeaf9ebc33a3e, type: 3}
+  - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/The-Journey-Home_68_second_loop.wav
+    clip: {fileID: 8300000, guid: c13536f178e95f040b074d6a92735b6f, type: 3}
+  - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/Traveler's-Tale_82_second_loop.wav
+    clip: {fileID: 8300000, guid: 426eb698ad680a946b12f16e5f9d5da1, type: 3}

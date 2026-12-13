@@ -11,5 +11,8 @@
   "restInterruptChance": 0,
   "interruptEncounters": [],
   "minLevel": 1,
-  "maxLevel": 3
+  "maxLevel": 3,
+  "music": "audio.music.town-day",
+  "musicDusk": "audio.music.town-dusk",
+  "ambience": "audio.ambience.road"
 }

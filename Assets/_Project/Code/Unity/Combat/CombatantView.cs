@@ -186,6 +186,7 @@ namespace Crpg.Unity.Combat
             if (Combatant.Creature.IsDead && _deadSince < 0f)
             {
                 _deadSince = Time.time;
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Fall, transform.position);
             }
             else if (!Combatant.Creature.IsDead)
             {

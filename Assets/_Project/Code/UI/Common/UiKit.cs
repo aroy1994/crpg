@@ -25,7 +25,12 @@ namespace Crpg.UI.Common
 
         public static Button Button(string text, Action onClick, params string[] classes)
         {
-            var button = new Button(onClick) { text = text };
+            // U-6: every button clicks (silent until the cue has a clip).
+            var button = new Button(() =>
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClick);
+                onClick?.Invoke();
+            }) { text = text };
             button.AddToClassList("crpg-button");
             foreach (var c in classes)
             {

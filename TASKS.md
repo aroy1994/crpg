@@ -1400,8 +1400,23 @@ Spec "4c-5" (fixes 33–34): Vigil preparations, Bea as a proof source, reaction
 
 # Batch 5, continued
 
-## [ ] U-6 Audio
-Spec section "U-6": audio director, music by situation, ambience, effect hooks; wire imported packs. **Result:**
+## [x] U-6 Audio
+Spec section "U-6": audio director, music by situation, ambience, effect hooks; wire imported packs. **Result:** Done.
+- **Data:**
+  - 38 cues in `Data/Audio/audio.*.json` (new content type `AudioCueData`: kind, clips, volume, pitch variation, fade). IDs are in `Game/Audio/AudioIds`.
+  - Areas gain `music`, `musicDusk` and `ambience`. All story areas are filled: Silverdell and the roads have town day and dusk music; the Lucky Strike, chapel, mine and Breach have their own.
+- **Music:** `Game/Audio/MusicChooser` (plain C#, tested) picks, in this order: an override (the title on the menus), a dream, a severe or extreme fight, any fight, then the area's music (dusk music 18:00–06:00). Silence when nothing applies.
+- **The director:** `Unity/Audio/AudioDirector` (one per game, made on the first scene load). It crossfades between two music sources, loops ambience by the leader's area zone, and has ten pooled effect voices. Everything goes through the mixer groups (Master, Music, Effects, Voice, Ambient); the fallback volume path stays when the mixer is missing.
+- **Effect hooks:** weapon hit, critical, miss and bow shot, shield block, spell cast, spell impact by damage type (physical types use force's), heal, body fall, coins (purse changes), UI click (every `UiKit.Button`), door (scene change) and the Mark's whisper (when the Mark rises). Empty slots are silent, never errors.
+- **Packs wired** (the owner's imports): Fantasy Tavern Music Pack (town day and dusk, the chapel, the Lucky Strike, the title) and FREE Adventure Music Pack (mine, combat, severe fight, victory, tavern). **CRPG > Audio > Build Audio Library** makes `Audio/Resources/AudioLibrary.asset` (10 of 10 clips found). Both packs are added to `docs/third-party-assets.md` and stay git-ignored.
+- **Mixer:** `Assets/Resources/Audio/GameMixer.mixer` is now committed. The owner's mixer had only Master, so I added the child groups Music, Effects, Voice and Ambient, and exposed MasterVolume, MusicVolume, EffectsVolume, VoiceVolume and AmbientVolume, which the Options sliders already use. The owner's object IDs are kept.
+- **Gaps:** listed in `docs/audio/needs.md` (Breach and dream music, all ambience, all effects).
+- **Tests:** `AudioTests` (EditMode: music by clock and situation, every ID has a cue, areas, the mixer's groups and parameters) and `AudioSceneTests` (PlayMode: town music and ambience in Silverdell; an empty or unknown cue never throws). EditMode 1373 passed, 1 skipped. PlayMode 104 passed.
+- No screenshots: nothing visible changed.
+- **Questions for the owner:**
+  1. The Hymn plays at dusk and in the chapel. Do you want a different chapel piece?
+  2. The door sound plays on every scene change (including fades from the map). Is that OK?
+  3. Should a victory sting (`audio.music.victory`, wired but not yet played) play when a fight is won?
 
 ## [ ] U-7 Full playthrough, bugs and build
 Spec section "U-7": six playthroughs, bug fixes, text checks, Windows build, summary. **Result:**

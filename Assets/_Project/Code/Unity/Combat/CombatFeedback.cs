@@ -87,6 +87,7 @@ namespace Crpg.Unity.Combat
             }
 
             Played.Add(fx.Kind);
+            Sound(fx);
             switch (fx.Kind)
             {
                 case CombatFxKind.Strike:
@@ -125,6 +126,32 @@ namespace Crpg.Unity.Combat
         }
 
         // ---- Strikes ----
+
+        /// <summary>U-6: each beat's sound, at the creature it happens to. Empty cues are silent.</summary>
+        private void Sound(CombatFx fx)
+        {
+            var at = _controller.ViewOf(fx.Target)?.transform.position ?? _controller.ViewOf(fx.Source)?.transform.position;
+            switch (fx.Kind)
+            {
+                case CombatFxKind.Strike:
+                    if (fx.Ranged)
+                    {
+                        Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.BowShot, _controller.ViewOf(fx.Source)?.transform.position);
+                    }
+
+                    Crpg.Unity.Audio.AudioDirector.Play(!fx.IsHit ? Crpg.Game.Audio.AudioIds.WeaponMiss : fx.IsCritical ? Crpg.Game.Audio.AudioIds.WeaponCriticalHit : Crpg.Game.Audio.AudioIds.WeaponHit, at);
+                    break;
+                case CombatFxKind.ShieldBlock:
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.ShieldBlock, at);
+                    break;
+                case CombatFxKind.SpellCast:
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.SpellCast, _controller.ViewOf(fx.Source)?.transform.position);
+                    break;
+                case CombatFxKind.SpellHit:
+                    Crpg.Unity.Audio.AudioDirector.Play(fx.Healing ? Crpg.Game.Audio.AudioIds.Heal : Crpg.Game.Audio.AudioIds.SpellImpact(fx.DamageType), at);
+                    break;
+            }
+        }
 
         private void Strike(CombatFx fx)
         {
