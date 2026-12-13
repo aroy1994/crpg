@@ -1,5 +1,6 @@
-CRPG 0.1.0 (test build)
-=======================
+Chronicles of Tellune: The Unwritten Door
+=========================================
+Version {version} (test build)
 
 A turn-based party role-playing game, played from above. This is the first
 shareable build: the opening, the chapel, Silverdell, the Deepdelve mine

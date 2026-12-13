@@ -1884,8 +1884,27 @@ Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md
 1. LFS has about 60 MB left. Batch 7's re-rendered portraits, stall previews and JPG screenshots should fit, but the next bot kit won't. Pay for more GitHub LFS storage (check GitHub's current pricing), or keep new kit FBX laptop-only like W-1b? (Default: laptop-only.)
 2. The stray `Prefabs/Models` folder is safe to delete by hand (3 MB). The overnight rules don't let me delete it. Delete it? (Default: leave it, ignored.)
 
-## [ ] X-1 Title and release mode
-Spec section "X-1": Chronicles of Tellune, The Unwritten Door, on the menu, window, Credits, README and zip name; productName and company unchanged; release mode confirmed from P-4. **Result:**
+## [x] X-1 Title and release mode
+Spec section "X-1": Chronicles of Tellune, The Unwritten Door, on the menu, window, Credits, README and zip name; productName and company unchanged; release mode confirmed from P-4. **Result:** Done.
+
+- **The name** lives in one place, `GameTitle`: **Chronicles of Tellune**, and this release **The Unwritten Door**. It's used in:
+  - the main menu: the series title large, the release name in italics below, then the version;
+  - Credits: a first section with the title and version;
+  - `README.txt`: its first lines, with the version filled in at build time;
+  - the release zip: now `ChroniclesOfTellune-TheUnwrittenDoor-<version>-win64.zip`, unpacking to a folder of the same name (`docs/building.md` updated).
+- **Window title:** Unity titles the window with productName, which stays "CRPG". At start-up the Windows player now sets its own window's title to "Chronicles of Tellune: The Unwritten Door" with a system call. productName, company, the exe name (`Crpg.exe`) and the data folder (`LocalLow/Roy Games/CRPG`) are unchanged. X-6's build checks it.
+- "Test build: milestone 3" was no longer anywhere in the project (an earlier batch removed it); "Untitled CRPG" was the title and is gone.
+- **Release mode:** confirmed. P-4's developer switch hides every debug item in a release build. `ReleaseModeTests` checks it in the editor, and the screenshots below were taken with the switch off. X-6 checks the release build itself.
+- X-5's trademark answer, done here because it touched Credits: the Rules credits no longer name Pathfinder. They say the mechanics are used under the ORC License (`ORC-NOTICE.md` in the Licenses folder has the attribution) and that Paizo doesn't publish or endorse the game.
+- The compass moved right of the old exploration panel, which it covered.
+- Tests: `ReleaseSceneTests` (menu, version, every credit) and `ReleaseModeTests` pass; EditMode as in X-4. No ProjectSettings changes.
+- Screenshots (JPG, per X-4):
+  - `docs/screenshots/X-1-1.jpg`: the main menu;
+  - `X-1-2.jpg`: a Silverdell street at night with the switch off. No floating labels; the compass at top left. The capsules are the stand-in test party; the one capsule NPC is X-3's.
+
+**Questions for the owner:**
+1. Should the exe be renamed (`ChroniclesOfTellune.exe`)? It doesn't move saves, but the smoke-test scripts and docs name `Crpg.exe`. (Default: keep `Crpg.exe`.)
+2. The ORC notice file itself names the licensed works, as the license asks. Is that OK under "don't name Pathfinder in the game", since it's a license file beside the game, not in it? (Default: yes.)
 
 ## [ ] X-2 Characters that match the story
 Spec section "X-2": named NPCs and companions checked against `docs/world/` (proportions, age, colours), varied faces, portraits re-rendered, painted portrait override and `docs/art/portraits.md`. **Result:**

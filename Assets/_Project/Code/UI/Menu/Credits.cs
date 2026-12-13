@@ -10,6 +10,10 @@ namespace Crpg.UI.Menu
     {
         public static IReadOnlyList<(string Heading, string[] Lines)> Sections() => new[]
         {
+            (Crpg.Unity.Session.GameTitle.Series, new[]
+            {
+                Crpg.Unity.Session.GameTitle.Release + ", version " + UnityEngine.Application.version + ".",
+            }),
             ("Made by", new[]
             {
                 "Anthony Roy: design, story and direction.",
@@ -43,8 +47,8 @@ namespace Crpg.UI.Menu
             }),
             ("Rules", new[]
             {
-                "Game mechanics from Pathfinder Second Edition, used under the ORC License. See ORC-NOTICE.md in the Licenses folder.",
-                "Pathfinder and Paizo are trademarks of Paizo Inc. This game is not published, endorsed or approved by Paizo Inc.",
+                "Game mechanics used under the ORC License. ORC-NOTICE.md in the Licenses folder gives the attribution.",
+                "This game is not published, endorsed or approved by Paizo Inc.",
                 "The setting, characters, story and all written text are original to this game.",
             }),
         };

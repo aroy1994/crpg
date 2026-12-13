@@ -55,7 +55,7 @@ Last run (2026-12-06), both pack setups:
 | With the test DLC | pack.base 0.1.0, pack.test-dlc 0.1.0 | 2504 | Passed: fight won in round 3 |
 
 ## The build to share (V-7)
-**CRPG > Build > Release Zip** (batch mode: `-executeMethod Crpg.Editor.PlayerBuild.BuildReleaseFromCommandLine`) builds the player without the test DLC into `Builds/CRPG-<version>-win64/`, adds `README.txt` (from `docs/release/README.txt`) and a `Licenses` folder (`LICENSES/ORC-NOTICE.md` and the fonts' OFL texts), and zips it all to `Builds/CRPG-<version>-win64.zip`. Unity's "DoNotShip" and "DontShip" folders stay out of the zip. `Builds/` is git-ignored: never commit the zip.
+**CRPG > Build > Release Zip** (batch mode: `-executeMethod Crpg.Editor.PlayerBuild.BuildReleaseFromCommandLine`) builds the player without the test DLC into `Builds/ChroniclesOfTellune-TheUnwrittenDoor-<version>-win64/` (X-1), adds `README.txt` (from `docs/release/README.txt`, with `{version}` filled in) and a `Licenses` folder (`LICENSES/ORC-NOTICE.md` and the fonts' OFL texts), and zips it all to `Builds/ChroniclesOfTellune-TheUnwrittenDoor-<version>-win64.zip`. Unity's "DoNotShip" and "DontShip" folders stay out of the zip. `Builds/` is git-ignored: never commit the zip.
 
 The version is **Player Settings > Version** (`bundleVersion`, now 0.1.0). It shows on the main menu and is the first line of each log file.
 

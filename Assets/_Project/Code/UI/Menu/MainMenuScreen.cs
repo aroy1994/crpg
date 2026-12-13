@@ -42,7 +42,9 @@ namespace Crpg.UI.Menu
             _tip = new HoverTip(root);
 
             var screen = UiKit.Box("menu-screen");
-            screen.Add(UiKit.Label("Untitled CRPG", "game-title"));
+            // X-1: the series title large, this release below it.
+            screen.Add(UiKit.Label(GameTitle.Series, "game-title"));
+            screen.Add(UiKit.Label(GameTitle.Release, "game-subtitle"));
             screen.Add(UiKit.Label("Version " + Application.version, "muted", "menu-version"));
 
             _menu = UiKit.Box("menu-buttons");

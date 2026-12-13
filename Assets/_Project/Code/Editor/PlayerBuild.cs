@@ -60,14 +60,16 @@ namespace Crpg.Editor
         }
 
         /// <summary>
-        /// V-7: the build to share: the player (no test DLC) in Builds/CRPG-&lt;version&gt;-win64, with README.txt and a
-        /// Licenses folder (the ORC notice and the font licences) beside it, zipped to Builds/CRPG-&lt;version&gt;-win64.zip.
+        /// V-7: the build to share: the player (no test DLC) in Builds/ChroniclesOfTellune-TheUnwrittenDoor-&lt;version&gt;-win64
+        /// (X-1), with README.txt (its {version} filled in) and a Licenses folder (the ORC notice and the font licences)
+        /// beside it, zipped to the same name with .zip.
         /// Unity's "DoNotShip" debug folders stay out of the zip.
         /// </summary>
         [MenuItem("CRPG/Build/Release Zip")]
         public static string BuildRelease()
         {
-            var name = $"CRPG-{Application.version}-win64";
+            // X-1: the release zip carries the game's name (the exe and data folder keep theirs).
+            var name = $"{Crpg.Unity.Session.GameTitle.FileStem}-{Application.version}-win64";
             var folder = Path.Combine("Builds", name);
             if (Directory.Exists(folder))
             {
@@ -75,7 +77,8 @@ namespace Crpg.Editor
             }
 
             BuildWindows(folder, false);
-            File.Copy(Path.Combine("docs", "release", "README.txt"), Path.Combine(folder, "README.txt"), true);
+            var readme = File.ReadAllText(Path.Combine("docs", "release", "README.txt")).Replace("{version}", Application.version);
+            File.WriteAllText(Path.Combine(folder, "README.txt"), readme);
             var licences = Directory.CreateDirectory(Path.Combine(folder, "Licenses")).FullName;
             File.Copy(Path.Combine("LICENSES", "ORC-NOTICE.md"), Path.Combine(licences, "ORC-NOTICE.md"), true);
             foreach (var ofl in Directory.GetFiles(Path.Combine("Assets", "_Project", "UI", "Fonts"), "OFL-*.txt"))
