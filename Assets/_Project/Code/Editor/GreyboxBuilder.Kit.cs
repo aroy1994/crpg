@@ -53,6 +53,13 @@ namespace Crpg.Editor
                 Object.DestroyImmediate(collider);
             }
 
+            // P-2 fix 7: tall walk-through pieces (timber frames, ladders) fade like rocks and walls when they hide someone.
+            var renderers = go.GetComponentsInChildren<Renderer>();
+            if (go.GetComponent<Fadeable>() == null && renderers.Length > 0 && renderers.Max(r => r.bounds.max.y) - at.y >= FadeableHeight)
+            {
+                go.AddComponent<Fadeable>();
+            }
+
             return go;
         }
 

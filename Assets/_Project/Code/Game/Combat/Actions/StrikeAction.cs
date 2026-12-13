@@ -171,6 +171,12 @@ namespace Crpg.Game.Combat.Actions
                 return $"{foe.Name} is out of the fight.";
             }
 
+            // P-1: the fist is always listed; like a free-hand weapon it needs a hand that isn't holding anything.
+            if (Weapon.Id == CombatantFactory.FistId && !actor.HasFreeHand)
+            {
+                return "Both hands are full: a fist needs a free hand.";
+            }
+
             if (Weapon.IsRanged)
             {
                 if (!encounter.Terrain.HasLineOfSight(actor.Position, foe.Position))
@@ -417,14 +423,17 @@ namespace Crpg.Game.Combat.Actions
                 actor.Abilities.LastHit = (foe, Weapon.Name, encounter.Round, actor.Creature.Turn.ActionsRemaining);
             }
             var result = new StrikeResult(check, damage, deadly, taken);
+
+            // P-2 fix 14: the hit is logged before what it leads to (a disease save, a reaction).
+            var summary = Summarize(actor, foe, result);
+            encounter.Log.Add(summary, details.ToArray());
+            encounter.Log.Float(foe, FloatingFor(result), KindFor(result));
             StrikeAfflictions.AfterStrike(encounter, Weapon, foe, check.Degree, damage);
             if (taken != null && taken.Amount > 0 && !foe.IsRemoved)
             {
                 encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.DamagedBy, actor, foe));
             }
-            var summary = Summarize(actor, foe, result);
-            encounter.Log.Add(summary, details.ToArray());
-            encounter.Log.Float(foe, FloatingFor(result), KindFor(result));
+
             encounter.Log.Fx(new CombatFx(CombatFxKind.Strike, actor, foe)
             {
                 Degree = check.Degree,

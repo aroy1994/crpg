@@ -73,6 +73,12 @@ namespace Crpg.Unity.Movement
         /// <summary>Moves without recording a planned path (used to trail the leader).</summary>
         public void Trail(Vector3 destination)
         {
+            // P-1: a member not standing on the NavMesh yet (just placed, or hidden) can't take a destination.
+            if (!Agent.isActiveAndEnabled || !Agent.isOnNavMesh)
+            {
+                return;
+            }
+
             if (NavMesh.SamplePosition(destination, out var hit, 2f, NavMesh.AllAreas))
             {
                 Agent.SetDestination(hit.position);

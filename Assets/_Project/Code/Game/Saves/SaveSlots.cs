@@ -76,9 +76,16 @@ namespace Crpg.Game.Saves
             }
 
             RecoverInterruptedWrites();
-            return Directory.GetFiles(Folder, "*.json").Select(Info)
+            // P-1: only the game's own save files; anything else in the folder (an options file, a note) isn't a save.
+            return Directory.GetFiles(Folder, "*.json").Where(IsSaveFile).Select(Info)
                 .OrderByDescending(s => s.Header?.SavedAtUtc ?? File.GetLastWriteTimeUtc(s.Path))
                 .ToList();
+        }
+
+        public static bool IsSaveFile(string path)
+        {
+            var name = System.IO.Path.GetFileNameWithoutExtension(path);
+            return name.StartsWith(ManualPrefix) || name.StartsWith(AutosavePrefix) || name == QuicksaveFile;
         }
 
         /// <summary>The newest save the game can read (the main menu's Continue), or null.</summary>
@@ -171,7 +178,7 @@ namespace Crpg.Game.Saves
                 File.Delete(thumbnailPath);
             }
 
-            return new SaveResult { Saved = true, Path = path, Message = kind == SaveKind.Manual ? $"Saved \"{name}\"." : $"{name} done." };
+            return new SaveResult { Saved = true, Path = path, Message = kind == SaveKind.Manual ? $"Saved \"{name}\"." : $"Saved ({name.ToLowerInvariant()})." };
         }
 
         /// <summary>The suffix of a file being written; it only becomes the real file once it is complete.</summary>

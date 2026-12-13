@@ -35,7 +35,20 @@ namespace Crpg.Game.Text
         /// <summary>Ever shorter forms of a name, in the order they're tried.</summary>
         public static IEnumerable<string> Candidates(string name)
         {
-            var words = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).ToArray();
+            var words = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+            // P-2 fix 14: a number on the end ("Weak Tunnel Rat 1") belongs to the creature word, so "Rat 1" stays whole.
+            if (words.Count > 1 && words[words.Count - 1].All(char.IsDigit))
+            {
+                words[words.Count - 2] += " " + words[words.Count - 1];
+                words.RemoveAt(words.Count - 1);
+            }
+
+            return CandidatesOf(words.ToArray());
+        }
+
+        private static IEnumerable<string> CandidatesOf(string[] words)
+        {
             if (words.Length > 1)
             {
                 // The middle words become initials one at a time, from the right.

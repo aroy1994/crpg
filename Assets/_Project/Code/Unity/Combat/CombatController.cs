@@ -397,6 +397,8 @@ namespace Crpg.Unity.Combat
             PendingAction = null;
             CombatStarted?.Invoke();
             Crpg.Game.Story.HintEvents.Raise(HintData.CombatStarted);
+            // P-2 fix 13: a new game's first fight is the tutorial, so the player acts first (not for the test party).
+            Encounter.PartyActsFirst = surgeParty != null && !GameSession.IsTestParty && !surgeParty.Flags.GetBool(FirstFightDoneFlag);
             Encounter.Start(reason);
             if (EncounterWarning != null)
             {
@@ -630,7 +632,7 @@ namespace Crpg.Unity.Combat
                 PendingAction = null;
             }
 
-            if (!Physics.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, 500f))
+            if (!Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen), out var hit))
             {
                 HidePath();
                 return;
@@ -667,7 +669,9 @@ namespace Crpg.Unity.Combat
             }
             else if (actor.IsFoeOf(target))
             {
-                action = PendingAction is StrikeAction pending ? pending : DefaultStrike(actor, target);
+                // P-1 (playtest fix 9): any chosen action aimed at enemies (Demoralize, Feint, Grapple...) is the one used;
+                // only with nothing chosen does a click on an enemy mean a Strike. It used to keep only a chosen Strike.
+                action = PendingAction != null && PendingAction.TargetKind == ActionTargetKind.Enemy ? PendingAction : DefaultStrike(actor, target);
             }
             else
             {
@@ -691,6 +695,13 @@ namespace Crpg.Unity.Combat
             if (whyNot != null)
             {
                 HoverText = $"{action.Name}: {whyNot}";
+                if (clicked)
+                {
+                    // P-1 (fix 9): a click that can't be carried out says why in the log, not only in the hover text.
+                    Encounter.Log.Add($"{actor.Name} can't use {action.Name} on {target.Name}: {whyNot}");
+                    FlushFloatingText();
+                }
+
                 return;
             }
 
@@ -716,6 +727,15 @@ namespace Crpg.Unity.Combat
                 PendingAction = null;
             }
         }
+
+        /// <summary>Strides shorter than this are ignored.</summary>
+        public const float MinimumStrideFeet = 5f;
+
+        /// <summary>How near the first click the second one must land to confirm a Stride.</summary>
+        private const float StrideConfirmMeters = 0.6f;
+
+        /// <summary>Where the first click of a two-click Stride chose to go (P-2 fix 8), or null.</summary>
+        private Vector3? _armedStride;
 
         private void HoverGround(Combatant actor, Vector3 point, bool clicked)
         {
@@ -746,6 +766,32 @@ namespace Crpg.Unity.Combat
             ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));
             var terrain = extra > 0.5f ? $"  (difficult terrain +{Mathf.RoundToInt(extra)} ft)" : string.Empty;
             HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}{terrain}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)}{terrain})";
+            if (action is StrideAction && whyNot == null)
+            {
+                // P-2 fix 8 (owner choice 3): a Stride takes two clicks: the first shows where it goes, the second moves.
+                // Moves under 5 feet are ignored (a click on your own feet, a nudge).
+                var end = corners[corners.Count - 1];
+                if (feet < MinimumStrideFeet)
+                {
+                    HoverText = $"{action.Name}: too short to move (under {MinimumStrideFeet} ft)";
+                    return;
+                }
+
+                var armed = _armedStride.HasValue && Vector3.Distance(_armedStride.Value, end) <= StrideConfirmMeters;
+                HoverText += armed ? "\nClick again to move" : "\nClick to choose, click again to move";
+                if (clicked && !armed)
+                {
+                    _armedStride = end;
+                    HoverText = $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}{terrain}\nClick again to move";
+                    return;
+                }
+
+                if (clicked)
+                {
+                    _armedStride = null;
+                }
+            }
+
             if (clicked && whyNot == null)
             {
                 TryPerform(action, target, out _);
@@ -902,6 +948,7 @@ namespace Crpg.Unity.Combat
 
         private void OnTurnStarted(Combatant active)
         {
+            _armedStride = null;
             _aiStepsThisTurn = 0;
             _nextAiStep = Time.time + PacedStepDelay;
             PendingAction = null;
@@ -920,8 +967,16 @@ namespace Crpg.Unity.Combat
             RefreshVisuals();
         }
 
+        /// <summary>Set when a new game's first fight ends (until then the party acts first).</summary>
+        public const string FirstFightDoneFlag = "flag.first-fight-done";
+
         private void OnEnded(EncounterState state)
         {
+            if (GameSession.Party != null && !GameSession.IsTestParty)
+            {
+                GameSession.Party.Flags.Set(FirstFightDoneFlag, true);
+            }
+
             Crpg.Game.Combat.HeroPointDice.Detach(Encounter);
             foreach (var view in combatants.Where(v => v.Side == CombatSide.Party && v.Combatant != null))
             {
@@ -1000,12 +1055,28 @@ namespace Crpg.Unity.Combat
             var live = combatants.Where(v => v.gameObject.activeInHierarchy && v.Combatant != null).Select(v => v.Combatant).ToList();
             // T-5: enemies waiting to talk (a parley) don't start the fight by spotting the party.
             bool Talking(Crpg.Game.Combat.Combatant c) => _views.TryGetValue(c, out var v) && (v.GetComponentInParent<EncounterMarker>()?.Parley ?? false);
-            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies && !Talking(c)), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet, Notices);
+            var sighting = CombatTrigger.FindSighting(live.Where(c => c.Side == CombatSide.Enemies && !Talking(c) && (!InTutorial || OnScreen(c))), live.Where(c => c.Side == CombatSide.Party), Terrain, sightRangeFeet, Notices);
             if (sighting.HasValue)
             {
                 var marker = _views.TryGetValue(sighting.Value.enemy, out var seen) ? seen.GetComponentInParent<EncounterMarker>() : null;
                 StartCombat($"{sighting.Value.enemy.Name} spots {sighting.Value.spotted.Name}!", marker);
             }
+        }
+
+        /// <summary>A new game's first fight hasn't happened yet (the tutorial).</summary>
+        private static bool InTutorial => GameSession.Party != null && !GameSession.IsTestParty && !GameSession.Party.Flags.GetBool(FirstFightDoneFlag);
+
+        /// <summary>P-2 fix 13: in the tutorial a creature only starts the fight once the player can see it on screen.</summary>
+        private bool OnScreen(Crpg.Game.Combat.Combatant c)
+        {
+            var cam = Camera.main;
+            if (cam == null || !_views.TryGetValue(c, out var view))
+            {
+                return true;
+            }
+
+            var p = cam.WorldToViewportPoint(view.transform.position + (Vector3.up * 0.4f));
+            return p.z > 0f && p.x > 0.05f && p.x < 0.95f && p.y > 0.08f && p.y < 0.92f;
         }
 
         // ---- Helpers ----

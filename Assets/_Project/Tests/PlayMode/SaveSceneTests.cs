@@ -140,7 +140,7 @@ namespace Crpg.Tests.PlayMode
                 Assert.IsNotNull(slot.ThumbnailPath, "a thumbnail beside the save");
             }
 
-            Assert.AreEqual("Test grounds", slot.Header.Location);
+            Assert.AreEqual("Test Grounds", slot.Header.Location);
             screens.GameMenu.Close();
         }
     }

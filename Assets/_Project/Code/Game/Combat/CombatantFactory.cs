@@ -11,9 +11,23 @@ namespace Crpg.Game.Combat
     {
         public const string HealersToolkitId = "item.healers-toolkit";
 
+        /// <summary>P-1 (playtest fix 4): every character can punch, so the fist is always among their Strikes.</summary>
+        public const string FistId = "item.fist";
+
+        public static IEnumerable<WeaponData> WithFist(IEnumerable<WeaponData> weapons, ContentRegistry registry)
+        {
+            var list = weapons.ToList();
+            if (registry != null && list.All(w => w.Id != FistId) && registry.TryGet<WeaponData>(FistId, out var fist))
+            {
+                list.Add(fist);
+            }
+
+            return list;
+        }
+
         public static Combatant FromBuild(BuiltCharacter built, ContentRegistry registry, int order)
         {
-            var combatant = new Combatant(built.Build.Id, built.Character, CombatSide.Party, built.Weapons.Select(CombatWeapon.From), order)
+            var combatant = new Combatant(built.Build.Id, built.Character, CombatSide.Party, WithFist(built.Weapons, registry).Select(CombatWeapon.From), order)
             {
                 Shield = built.Shield != null ? new CombatShield(built.Shield.Id, built.Shield.Name, built.Shield.AcBonus, built.Shield.Hardness, built.Shield.HitPoints, built.Shield.BreakThreshold) : null,
                 HasHealersToolkit = built.HasGear(HealersToolkitId),
@@ -70,14 +84,17 @@ namespace Crpg.Game.Combat
         private static IList<string> DefaultHeld(Combatant combatant)
         {
             var held = new List<string>();
-            var first = combatant.Weapons.FirstOrDefault();
+
+            // The fist is never "held": it doesn't take up a hand (the unarmed trait).
+            var weapons = combatant.Weapons.Where(w => w.Id != FistId).ToList();
+            var first = weapons.FirstOrDefault();
             if (first == null)
             {
                 return held;
             }
 
             held.Add(first.Id);
-            var second = combatant.Weapons.Skip(1).FirstOrDefault();
+            var second = weapons.Skip(1).FirstOrDefault();
             if (combatant.Shield == null && first.Hands == 1 && !first.IsRanged && second != null && second.Hands == 1 && !second.IsRanged)
             {
                 held.Add(second.Id);

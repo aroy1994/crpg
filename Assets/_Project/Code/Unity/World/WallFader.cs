@@ -33,6 +33,7 @@ namespace Crpg.Unity.World
         private readonly List<Vector3> _targets = new List<Vector3>();
         private Camera _camera;
         private PartyController _party;
+        private float _nextOutline;
 
         public float FadedAmount
         {
@@ -92,6 +93,7 @@ namespace Crpg.Unity.World
             }
 
             CollectTargets();
+            OutlineFigures();
             var eye = _camera.transform.position;
             var step = fadeSpeed * Time.unscaledDeltaTime;
             var fadeables = Fadeable.All;
@@ -106,6 +108,32 @@ namespace Crpg.Unity.World
 
                 fadeable.TargetFade = hides ? fadedAmount : 0f;
                 fadeable.StepTowardsTarget(step);
+            }
+        }
+
+        /// <summary>P-2 fix 7: party members and creatures get their behind-a-prop outline (checked once a second, so new or swapped models get it too).</summary>
+        private void OutlineFigures()
+        {
+            if (Time.unscaledTime < _nextOutline)
+            {
+                return;
+            }
+
+            _nextOutline = Time.unscaledTime + 1f;
+            foreach (var view in FindObjectsByType<Combat.CombatantView>(FindObjectsSortMode.None))
+            {
+                BehindSilhouette.Apply(view.gameObject, view.Side == Crpg.Game.Combat.CombatSide.Enemies);
+            }
+
+            if (_party != null)
+            {
+                foreach (var member in _party.Members)
+                {
+                    if (member != null)
+                    {
+                        BehindSilhouette.Apply(member.gameObject, false);
+                    }
+                }
             }
         }
 

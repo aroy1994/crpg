@@ -1,3 +1,5 @@
+#if UNITY_EDITOR
+// Screenshot captures drive the editor's Game view, so they exist only in the editor (not in a test player build).
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -1079,3 +1081,5 @@ namespace Crpg.Tests.PlayMode
         }
     }
 }
+
+#endif

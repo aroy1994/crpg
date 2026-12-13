@@ -1,0 +1,72 @@
+using System.Linq;
+using Crpg.Unity.Combat;
+using UnityEngine;
+
+namespace Crpg.Unity.World
+{
+    /// <summary>
+    /// P-2 fix 7: a figure behind a prop or wall still shows as a soft outline (party members gold, enemies red). Adds
+    /// the silhouette material on top of each of the figure's renderers once.
+    /// </summary>
+    public static class BehindSilhouette
+    {
+        public static readonly Color PartyColor = new Color(0.95f, 0.82f, 0.45f, 0.6f);
+        public static readonly Color EnemyColor = new Color(0.95f, 0.35f, 0.3f, 0.6f);
+
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static Material _party;
+        private static Material _enemy;
+
+        /// <summary>Adds the outline to this figure (skipped when there's no material, or it already has one).</summary>
+        public static void Apply(GameObject figure, bool enemy)
+        {
+            var material = For(enemy);
+            if (figure == null || material == null)
+            {
+                return;
+            }
+
+            foreach (var renderer in figure.GetComponentsInChildren<Renderer>(true))
+            {
+                // Rings, labels and effects aren't the figure.
+                if (!(renderer is MeshRenderer || renderer is SkinnedMeshRenderer) || !renderer.gameObject.activeSelf || renderer.name.Contains("Ring"))
+                {
+                    continue;
+                }
+
+                var materials = renderer.sharedMaterials;
+                if (materials.Any(m => m != null && m.shader == material.shader))
+                {
+                    continue;
+                }
+
+                renderer.sharedMaterials = materials.Concat(new[] { material }).ToArray();
+            }
+        }
+
+        private static Material For(bool enemy)
+        {
+            if ((enemy ? _enemy : _party) != null)
+            {
+                return enemy ? _enemy : _party;
+            }
+
+            var library = CombatFxLibrary.Load();
+            var source = library != null ? library.behind : null;
+            if (source == null)
+            {
+                var shader = Shader.Find("Crpg/Effects/BehindSilhouette");
+                if (shader == null)
+                {
+                    return null;
+                }
+
+                source = new Material(shader);
+            }
+
+            var made = new Material(source) { name = enemy ? "Behind (enemy)" : "Behind (party)" };
+            made.SetColor(ColorId, enemy ? EnemyColor : PartyColor);
+            return enemy ? _enemy = made : _party = made;
+        }
+    }
+}

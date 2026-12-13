@@ -131,6 +131,11 @@ namespace Crpg.UI.Party
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
+            if (Mover != null)
+            {
+                Mover.MoveRefused += OnMoveRefused;
+            }
+
             Hints = new Crpg.UI.Story.HintPanel(_safe);
             Reading = new Crpg.UI.Story.ReadablePanel(_safe);
             Ending = new Crpg.UI.Story.EndPanel(_safe);
@@ -215,6 +220,11 @@ namespace Crpg.UI.Party
             {
                 Crpg.Unity.Session.SaveService.Current.Message -= OnSaveMessage;
             }
+
+            if (Mover != null)
+            {
+                Mover.MoveRefused -= OnMoveRefused;
+            }
             Party.Standing.Changed -= OnStandingChanged;
             foreach (var member in Party.Members)
             {
@@ -277,6 +287,13 @@ namespace Crpg.UI.Party
         }
 
         private void OnSaveMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
+
+        /// <summary>P-1 (fix 5): a click the party can't walk to says so, rather than vanishing.</summary>
+        public const string CantGoThere = "Can't go there.";
+
+        private void OnMoveRefused(Vector2 screen) => _notes?.ShowText(CantGoThere, Time.unscaledTime, 1.5f);
+
+        private Crpg.Unity.Movement.PartyController Mover => partyController != null ? partyController : (partyController = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>());
 
         // ---- M5: journal, camp and story toasts ----
 
@@ -393,6 +410,15 @@ namespace Crpg.UI.Party
             }
 
             var mouse = Mouse.current;
+            if (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
+            {
+                Hints.OnPlayerAction(Time.unscaledTime, mouse.position.ReadValue());
+            }
+            else if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+            {
+                Hints.OnPlayerAction(Time.unscaledTime);
+            }
+
             Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
             {
@@ -733,7 +759,7 @@ namespace Crpg.UI.Party
         private void Hover(Vector2? screen)
         {
             Interactable hovered = null;
-            if (screen.HasValue && viewCamera != null && Physics.Raycast(viewCamera.ScreenPointToRay(screen.Value), out var hit, 500f))
+            if (screen.HasValue && viewCamera != null && Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen.Value), out var hit))
             {
                 hovered = hit.collider.GetComponentInParent<Interactable>();
             }
@@ -759,7 +785,7 @@ namespace Crpg.UI.Party
 
         private void ClickWorld(Vector2 screen)
         {
-            if (viewCamera == null || !Physics.Raycast(viewCamera.ScreenPointToRay(screen), out var hit, 500f))
+            if (viewCamera == null || !Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen), out var hit))
             {
                 return;
             }
@@ -796,6 +822,15 @@ namespace Crpg.UI.Party
                 CloseAll();
                 Crpg.Unity.Session.GameSession.Travel(interactable.TargetScene, interactable.TargetSpawn);
             }
+            else if (interactable.Kind == InteractableKind.Walk)
+            {
+                Mover?.OrderMove(interactable.WalkTarget);
+            }
+            else if (interactable.Kind == InteractableKind.Talk && string.IsNullOrEmpty(interactable.YarnNode))
+            {
+                // P-1 (fix 5): someone with nothing to say: walk over beside them.
+                WalkBeside(interactable.transform.position);
+            }
             else if (interactable.Kind == InteractableKind.Talk)
             {
                 CloseAll();
@@ -804,6 +839,23 @@ namespace Crpg.UI.Party
             else
             {
                 OpenMerchant(interactable.DisplayName, interactable.StockItemIds, interactable.MerchantId);
+            }
+        }
+
+        private void WalkBeside(Vector3 person)
+        {
+            var leader = Mover?.Leader;
+            if (leader == null)
+            {
+                return;
+            }
+
+            var away = leader.transform.position - person;
+            away.y = 0f;
+            var spot = person + (away.sqrMagnitude > 0.01f ? away.normalized : Vector3.back) * 1.4f;
+            if (!Mover.OrderMove(spot))
+            {
+                OnMoveRefused(Vector2.zero);
             }
         }
 

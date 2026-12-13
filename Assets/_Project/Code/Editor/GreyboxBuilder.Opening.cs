@@ -170,6 +170,8 @@ namespace Crpg.Editor
             Kit(props, "barrel", "Barrel", new Vector3(33f, 0f, 6f));
             Kit(props, "crate", "Crate", new Vector3(42.8f, 0f, 6f), 20f);
             Decor(props, "rubble_small", "Loose Rock", new Vector3(40f, 0f, -5.6f));
+            // P-2 fix 13: the first rat sits in a little light, so the player sees it before the tutorial fight starts.
+            Lamp(lights, "Rat Nest Glow", new Vector3(37.5f, -1f, 4f), LampWarm, 5f);
             Encounter("encounter.opening-rat", new Vector3(36f, 0f, 3f), false, "creature.giant-rat");
             Encounter("encounter.opening-rat-tunnel", new Vector3(27f, 0f, 0f), false, "creature.giant-rat");
 
@@ -180,7 +182,8 @@ namespace Crpg.Editor
             TestMovementSceneBuilder.Interactable(miner, InteractableKind.Talk, "Dace Hollin", new string[0], "Opening_InjuredMiner");
             Label(people, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
             Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
-            Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);
+            var ladder = Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);
+            ClickableLadder(ladder, new Vector3(19f, 0f, -3.5f));
             Lamp(lights, "Daylight", new Vector3(19f, 2f, -3.5f), new Color(0.75f, 0.8f, 0.9f), 8f, "dim");
             Trigger(story, "Opening_InjuredMiner", new Vector3(23f, 1f, 0f), new Vector3(2f, 4f, 10f), "flag.m1-miner-found", "flag.m1-collapse");
             Trigger(story, "Opening_Daylight", new Vector3(19f, 1f, -3.5f), new Vector3(2.4f, 4f, 2.4f), "flag.m1-escaped", "flag.m1-miner-found");
@@ -290,6 +293,27 @@ namespace Crpg.Editor
             var panel = Box(parent, "Readable " + name, at, new Vector3(0.7f, 0.9f, 0.08f), Mat("Notice Paper", new Color(0.82f, 0.76f, 0.6f)));
             TestMovementSceneBuilder.Interactable(panel, InteractableKind.Talk, name, new string[0], yarnNode);
             Label(panel, name, at + new Vector3(0f, 1f, 0f), 0.5f);
+        }
+
+        /// <summary>
+        /// P-1 (playtest fix 1): the ladder up lights under the pointer and, clicked, walks the party to the foot of it,
+        /// where the daylight trigger waits. The collider is a trigger, so it adds nothing to the NavMesh.
+        /// </summary>
+        private static void ClickableLadder(GameObject ladder, Vector3 foot)
+        {
+            var bounds = new Bounds(ladder.transform.position + new Vector3(0f, 1.5f, 0f), new Vector3(1.2f, 3f, 1.2f));
+            foreach (var renderer in ladder.GetComponentsInChildren<Renderer>())
+            {
+                bounds.Encapsulate(renderer.bounds);
+            }
+
+            var box = ladder.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.center = ladder.transform.InverseTransformPoint(bounds.center);
+            box.size = Quaternion.Inverse(ladder.transform.rotation) * bounds.size;
+            box.size = new Vector3(Mathf.Abs(box.size.x), Mathf.Abs(box.size.y), Mathf.Abs(box.size.z));
+            ladder.AddComponent<Interactable>().MakeWalk("Ladder up", foot - ladder.transform.position);
+            EditorUtility.SetDirty(ladder);
         }
 
         private static void Trigger(GameObject parent, string node, Vector3 at, Vector3 size, string onceFlag, string requiresFlag = null)

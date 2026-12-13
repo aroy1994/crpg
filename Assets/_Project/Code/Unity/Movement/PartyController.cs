@@ -61,6 +61,9 @@ namespace Crpg.Unity.Movement
         /// <summary>Raised when the player clicks an enemy out of combat (an attack starts the fight).</summary>
         public event System.Action<Combat.CombatantView> EnemyClicked;
 
+        /// <summary>P-1 (fix 5): a move order nobody could carry out (the screen point of the click, for a "can't go there" cue).</summary>
+        public event System.Action<Vector2> MoveRefused;
+
         private void Start()
         {
             if (members.Length > 0 && members[0] != null && members[0].GetComponent<Story.MarkIndicator>() == null)
@@ -156,7 +159,7 @@ namespace Crpg.Unity.Movement
         /// Sends the selection to a point. The leader alone brings the rest along behind; a group spreads into a
         /// formation facing the way it's travelling. Public so tests (and later, scripted scenes) can give orders.
         /// </summary>
-        public void OrderMove(Vector3 point)
+        public bool OrderMove(Vector3 point)
         {
             _lastOrdered.Clear();
             var selected = Selection.Selected.Select(s => members[s]).ToList();
@@ -195,6 +198,8 @@ namespace Crpg.Unity.Movement
                 destinationMarker.transform.position = point + (Vector3.up * 0.03f);
                 destinationMarker.SetActive(true);
             }
+
+            return _lastOrdered.Count > 0;
         }
 
         private void HandleNumberKeys()
@@ -274,7 +279,13 @@ namespace Crpg.Unity.Movement
         private void Click(Vector2 screenPosition, bool moveIfGround, bool selectIfMember = true)
         {
             var ray = viewCamera.ScreenPointToRay(screenPosition);
-            if (!Physics.Raycast(ray, out var hit, 500f))
+            if (!World.WorldPick.Raycast(ray, out var hit))
+            {
+                return;
+            }
+
+            // Things to use (a door, a person, the ladder) answer the click themselves, from the party screens.
+            if (hit.collider.GetComponentInParent<World.Interactable>() != null)
             {
                 return;
             }
@@ -306,9 +317,9 @@ namespace Crpg.Unity.Movement
                 return;
             }
 
-            if (moveIfGround)
+            if (moveIfGround && !OrderMove(hit.point))
             {
-                OrderMove(hit.point);
+                MoveRefused?.Invoke(screenPosition);
             }
         }
 

@@ -35,6 +35,9 @@ namespace Crpg.Unity.Combat
         [Tooltip("Laid over a figure for a moment when it's hit.")]
         public Material flash;
 
+        [Tooltip("P-2: the soft outline a figure shows where a prop hides it.")]
+        public Material behind;
+
         private static CombatFxLibrary _loaded;
         private static bool _tried;
 

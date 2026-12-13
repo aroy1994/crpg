@@ -537,17 +537,23 @@ namespace Crpg.Game.Spells
             var prep = new SpellPreparation();
             for (var i = 0; i < CantripCount; i++)
             {
-                prep.Cantrips.Add(PreparableCantrips(i).Select(s => s.Id).FirstOrDefault(id => !prep.Cantrips.Contains(id)));
+                prep.Cantrips.Add(PreparableCantrips(i).OrderByDescending(WorksInCombat).Select(s => s.Id).FirstOrDefault(id => !prep.Cantrips.Contains(id)));
             }
 
             foreach (var slot in Prepared?.Slots ?? (IReadOnlyList<PreparedSlot>)Array.Empty<PreparedSlot>())
             {
-                var options = PreparableFor(slot).Where(s => s.Rank == slot.Rank || slot.OnlySpells != null).Select(s => s.Id).ToList();
+                var options = PreparableFor(slot).Where(s => s.Rank == slot.Rank || slot.OnlySpells != null).OrderByDescending(WorksInCombat).Select(s => s.Id).ToList();
                 prep.Slots.Add(options.FirstOrDefault(id => !prep.Slots.Contains(id)) ?? options.FirstOrDefault());
             }
 
             return prep;
         }
+
+        /// <summary>
+        /// P-2 fix 11: spells the combat code can cast (they have an effect and a casting time) come first in a new
+        /// caster's preparation, so a fresh character isn't handed spells that do nothing in a fight.
+        /// </summary>
+        public static bool WorksInCombat(SpellData spell) => spell.Effect != null && spell.CastActions.Count > 0;
 
         // ---------- building ----------
 

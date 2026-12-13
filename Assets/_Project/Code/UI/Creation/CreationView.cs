@@ -448,11 +448,19 @@ namespace Crpg.UI.Creation
             }
         }
 
+        /// <summary>P-2 fix 11: one line on what preparing spells means.</summary>
+        private const string PreparingLine = "Each day you prepare spells into your slots. You start with fight-ready spells; change them with Prepare Spells on the character sheet.";
+
         private void RenderSpells()
         {
             if (!Draft.ChoosesSpells)
             {
                 _options.Add(UiKit.Label(Draft.Class == null ? "Choose a class first." : $"{Draft.Class.Name}s don't choose spells at creation.", "muted"));
+                if (Draft.Class?.Spellcasting?.Type == CastingType.Prepared)
+                {
+                    _options.Add(UiKit.Label(PreparingLine, "muted"));
+                }
+
                 return;
             }
 
@@ -460,6 +468,10 @@ namespace Crpg.UI.Creation
             _options.Add(UiKit.Label(spellbook
                 ? $"Your spellbook ({Draft.Tradition} tradition): you prepare your spells each day from these."
                 : $"Your repertoire ({Draft.Tradition} tradition): the spells you know and can cast.", "muted"));
+            if (Draft.Class.Spellcasting.Type == CastingType.Prepared)
+            {
+                _options.Add(UiKit.Label(PreparingLine, "muted"));
+            }
             foreach (var cantrips in new[] { true, false })
             {
                 var count = Draft.SpellsToChoose(cantrips);

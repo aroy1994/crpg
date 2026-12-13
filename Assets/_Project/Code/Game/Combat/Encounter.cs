@@ -182,6 +182,14 @@ namespace Crpg.Game.Combat
             }
 
             _order.AddRange(Initiative.Roll(Combatants, Roller));
+            if (PartyActsFirst)
+            {
+                // The tutorial fight: the party goes first, in its own rolled order; everyone else follows in theirs.
+                var rolled = _order.ToList();
+                _order.Clear();
+                _order.AddRange(rolled.Where(c => c.Side == CombatSide.Party).Concat(rolled.Where(c => c.Side != CombatSide.Party)));
+            }
+
             foreach (var combatant in Combatants)
             {
                 // Allies' reactions get a chance before someone falls (Responsive Recovery).
@@ -191,7 +199,7 @@ namespace Crpg.Game.Combat
 
             State = EncounterState.Active;
             Round = 1;
-            Log.Add($"Combat! {reason}", _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} {InitiativeName(c)}").ToArray());
+            Log.Add($"Combat! {reason}" + (PartyActsFirst ? " (Your party acts first in this first fight.)" : string.Empty), _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} {InitiativeName(c)}").ToArray());
             foreach (var line in BeforeFirstTurn?.Invoke(this) ?? Enumerable.Empty<string>())
             {
                 Log.Add(line);
@@ -200,6 +208,9 @@ namespace Crpg.Game.Combat
             _turnIndex = -1;
             AdvanceToNextTurn();
         }
+
+        /// <summary>P-2 (owner choice): a new game's first fight is a tutorial, so the party acts first whatever it rolls.</summary>
+        public bool PartyActsFirst { get; set; }
 
         /// <summary>Runs after initiative and before the first turn (exploration: Defend raises shields). Returns log lines.</summary>
         public Func<Encounter, IEnumerable<string>> BeforeFirstTurn { get; set; }

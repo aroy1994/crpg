@@ -65,9 +65,39 @@ namespace Crpg.UI.Story
             }
         }
 
+        /// <summary>P-1 (fix 3): a hint stays at least this long before the player's next action closes it.</summary>
+        public const float MinimumSeconds = 1.5f;
+
+        private float _shownAt;
+
+        /// <summary>
+        /// P-1 (fix 3): the player did something (clicked elsewhere, pressed a key): a hint that has been up a moment
+        /// closes by itself, so it never has to be clicked away.
+        /// </summary>
+        public void OnPlayerAction(float now, UnityEngine.Vector2? pointer = null)
+        {
+            if (Showing == null || now - _shownAt < MinimumSeconds)
+            {
+                return;
+            }
+
+            if (pointer.HasValue && _panel.panel != null)
+            {
+                var size = _panel.panel.visualTree.layout.size;
+                var p = new UnityEngine.Vector2(pointer.Value.x / UnityEngine.Screen.width * size.x, (1f - (pointer.Value.y / UnityEngine.Screen.height)) * size.y);
+                if (_panel.worldBound.Contains(p))
+                {
+                    return;
+                }
+            }
+
+            Dismiss();
+        }
+
         public void Show(HintData hint)
         {
             Showing = hint;
+            _shownAt = UnityEngine.Time.unscaledTime;
             _panel.Clear();
             _panel.Add(UiKit.Label("Hint: " + hint.Name, "hint-title"));
             _panel.Add(UiKit.Label(hint.Text, "hint-text"));

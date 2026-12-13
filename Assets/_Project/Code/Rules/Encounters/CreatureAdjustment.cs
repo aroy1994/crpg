@@ -46,6 +46,22 @@ namespace Crpg.Rules.Encounters
             }
         }
 
+        /// <summary>
+        /// A creature's Hit Points after the adjustment. House rule (owner, playtest round 4): the weak adjustment never
+        /// takes a creature below half its Hit Points or 4, whichever is higher, so weak low-level creatures still last a hit.
+        /// </summary>
+        public static int AdjustedHitPoints(int level, int hitPoints, Adjustment adjustment)
+        {
+            var adjusted = hitPoints + HitPoints(level, adjustment);
+            if (adjustment == Adjustment.Weak)
+            {
+                var floor = Math.Min(hitPoints, Math.Max(hitPoints / 2, 4));
+                adjusted = Math.Max(adjusted, floor);
+            }
+
+            return Math.Max(1, adjusted);
+        }
+
         /// <summary>One step up or down, staying between weak and elite.</summary>
         public static Adjustment Step(Adjustment adjustment, int steps)
         {

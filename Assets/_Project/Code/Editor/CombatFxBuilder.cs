@@ -55,6 +55,7 @@ namespace Crpg.Editor
 
             library.glow = SaveMaterial("Fx_SoftGlow", "Crpg/Effects/SoftGlow", m => m.SetColor("_Color", Color.white));
             library.flash = SaveMaterial("Fx_HitFlash", "Crpg/Effects/HitFlash", m => m.SetFloat("_Intensity", 1f));
+            library.behind = SaveMaterial("Fx_BehindSilhouette", "Crpg/Effects/BehindSilhouette", m => m.SetFloat("_Margin", 0.4f));
 
             var havePack = AssetDatabase.IsValidFolder(HovlPack.TrimEnd('/'));
             if (!havePack)

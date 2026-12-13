@@ -1,3 +1,5 @@
+#if UNITY_EDITOR
+// Screenshot captures drive the editor's Game view, so they exist only in the editor (not in a test player build).
 using System.Collections;
 using Crpg.Data;
 using Crpg.Unity.Content;
@@ -60,3 +62,5 @@ namespace Crpg.Tests.PlayMode
         private static IEnumerator Shot7(string name) => CaptureWithUi(name);
     }
 }
+
+#endif

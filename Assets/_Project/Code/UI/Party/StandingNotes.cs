@@ -69,7 +69,7 @@ namespace Crpg.UI.Party
                 .Select(p => $"{standing.NoteName(p.id)} {(p.net > 0 ? "approves" : "disapproves")}");
         }
 
-        /// <summary>A plain message in the same stack ("Quicksave done.").</summary>
+        /// <summary>A plain message in the same stack ("Saved (quicksave).").</summary>
         public void ShowText(string line, float now, float seconds = ShowSeconds)
         {
             if (_holding || Crpg.Unity.Interface.HudLayout.HudHidden)

@@ -146,7 +146,7 @@ namespace Crpg.UI.Party
             summary.Root.Add(UiKit.Section("Carrying"));
             summary.Root.Add(UiKit.Label($"Bulk {bulk} (encumbered over {member.Character.EncumberedBulkLimit}, can't carry more than {member.Character.MaximumBulkLimit})", "muted"));
             summary.Root.Add(UiKit.Section("Strikes"));
-            foreach (var weapon in member.Built.Weapons)
+            foreach (var weapon in Crpg.Game.Combat.CombatantFactory.WithFist(member.Built.Weapons, _registry))
             {
                 var attack = member.Character.AttackRoll(weapon.ToWeaponProfile());
                 var line = UiKit.Label($"{weapon.Name} {UiKit.Signed(attack.Modifier)} · {weapon.Damage} {weapon.DamageType}", "feat-line");

@@ -15,6 +15,12 @@ namespace Crpg.Unity.World
 
         /// <summary>A way to another scene (M8a): travels to <see cref="Interactable.TargetScene"/> at its spawn point.</summary>
         Exit,
+
+        /// <summary>
+        /// P-1: a place to walk to, such as the opening's ladder up. Clicking it sends the party to <see cref="Interactable.WalkTarget"/>;
+        /// a story trigger standing there does the rest. Appended last so saved scenes keep their kinds.
+        /// </summary>
+        Walk,
     }
 
     /// <summary>
@@ -42,6 +48,8 @@ namespace Crpg.Unity.World
 
         [SerializeField, Tooltip("Exit only: the SpawnPoint id the party arrives at in that scene.")]
         private string targetSpawn = "";
+        [SerializeField, Tooltip("Walk only: where the party walks to, relative to this object (zero: the object itself).")]
+        private Vector3 walkOffset;
 
         public InteractableKind Kind => kind;
 
@@ -56,6 +64,15 @@ namespace Crpg.Unity.World
         public string MerchantId => merchantId;
 
         public string YarnNode => yarnNode;
+        /// <summary>Walk: the world point the party walks to.</summary>
+        public Vector3 WalkTarget => transform.position + walkOffset;
+        /// <summary>Set up a Walk interactable from builder code.</summary>
+        public void MakeWalk(string name, Vector3 offset)
+        {
+            kind = InteractableKind.Walk;
+            displayName = name;
+            walkOffset = offset;
+        }
 
         /// <summary>U-3: how much brighter it looks while the pointer is over it.</summary>
         public const float HoverBoost = 1.45f;

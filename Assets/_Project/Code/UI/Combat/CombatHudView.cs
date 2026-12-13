@@ -70,6 +70,9 @@ namespace Crpg.UI.Combat
         /// <summary>The spell rows, in key-slot order while the Spells panel is open.</summary>
         private List<CastSpellAction> _slotSpells = new List<CastSpellAction>();
 
+        /// <summary>Where the spell list was scrolled to, kept across rebuilds.</summary>
+        private float _spellScroll;
+
         public CombatHudView(VisualElement root, CombatController controller, Func<string> sceneHint, float floatingSeconds)
         {
             _controller = controller;
@@ -176,8 +179,10 @@ namespace Crpg.UI.Combat
             var active = encounter != null && encounter.IsActive;
             Show(_turnOrder.parent, active);
             Show(_bar, active);
-            Show(_logPanel, encounter != null);
-            UpdateHint(encounter);
+            // P-1: an encounter stays on the controller after it ends, so "is there a fight" means an active one: scene
+            // hints (the ladder after Dace) come back, and the log closes, once a fight is over.
+            Show(_logPanel, active);
+            UpdateHint(active ? encounter : null);
             if (encounter == null)
             {
                 Show(_warning, false);
@@ -281,13 +286,56 @@ namespace Crpg.UI.Combat
         private static string ConditionsText(Combatant c) =>
             string.Join(", ", c.Creature.Conditions.Active.Where(i => i.Id != ConditionCatalog.Dying).Select(i => i.DisplayName));
 
+        private static string SaveName(string saveId) => string.IsNullOrEmpty(saveId) ? string.Empty : Crpg.Rules.Statistics.StandardStatistics.Get(saveId).DisplayName;
+
+        /// <summary>"at the end of this round", "in 3 rounds", "in 10 minutes", "in 1 day".</summary>
+        internal static string Until(long seconds)
+        {
+            var round = Crpg.Rules.Actions.TurnState.SecondsPerRound;
+            if (seconds <= round)
+            {
+                return "at the end of this round";
+            }
+
+            if (seconds < 60 * 10)
+            {
+                var rounds = (int)((seconds + round - 1) / round);
+                return $"in {rounds} rounds";
+            }
+
+            if (seconds < 60 * 60 * 2)
+            {
+                return $"in {(seconds + 59) / 60} minutes";
+            }
+
+            if (seconds < 60 * 60 * 48)
+            {
+                return $"in {(seconds + 3599) / 3600} hours";
+            }
+
+            return $"in {(seconds + 86399) / 86400} days";
+        }
+
         private static string TileTip(Combatant c)
         {
             var lines = new List<string> { $"<b>{c.Name}</b>", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
             var conditions = ConditionsText(c);
             if (conditions.Length > 0)
             {
-                lines.Add("Conditions: " + conditions);
+                // P-2 fix 15: what each condition does, not just its name.
+                foreach (var condition in c.Creature.Conditions.Active.Where(i => i.Id != ConditionCatalog.Dying))
+                {
+                    var what = ContentSource.Registry.TryGet<Crpg.Data.ConditionData>(condition.Id, out var data) ? data.Description : null;
+                    lines.Add($"<b>{condition.DisplayName}</b>" + (string.IsNullOrEmpty(what) ? string.Empty : ": " + what));
+                }
+            }
+
+            foreach (var affliction in c.Creature.Afflictions.Active.Where(a => !a.Cleansed))
+            {
+                // P-2 fix 15: a disease or poison says its stage and when the next save comes.
+                var stage = affliction.InOnset ? "not yet showing" : $"stage {affliction.Stage}";
+                var left = affliction.InOnset ? affliction.OnsetRemainingSeconds : affliction.StageLengthSeconds - affliction.SecondsInStage;
+                lines.Add($"<b>{affliction.Definition.Name}</b> ({stage}): next {SaveName(affliction.Definition.SaveId)} save {Until(left)}, DC {affliction.Dc}.");
             }
 
             if (c.HeroPoints != null)
@@ -376,7 +424,12 @@ namespace Crpg.UI.Combat
             _slotActions = actions.ToList();
             if (!player)
             {
-                row.Add(UiKit.Label(_controller.IsBusy ? "Moving…" : (actor.Side == CombatSide.Allies ? "Watching your ally act…" : "Watching the enemy act…"), "combat-small"));
+                // P-2 fix 14: a party member busy moving shows nothing here (the prompt above says enough).
+                if (actor.Side != CombatSide.Party)
+                {
+                    row.Add(UiKit.Label(actor.Side == CombatSide.Allies ? "Watching your ally act…" : "Watching the enemy act…", "combat-small"));
+                }
+
                 Show(_more, false);
                 return;
             }
@@ -590,8 +643,10 @@ namespace Crpg.UI.Combat
         private void UpdateSpells(Encounter encounter)
         {
             var actor = encounter.Active;
+            // P-2 fix 10: the list steps aside while a spell is being aimed, and comes back after.
+            var aiming = _controller.PendingAction is CastSpellAction aimed && aimed.TargetKind != ActionTargetKind.None;
             var open = SpellListOpen && actor != null && _controller.IsPlayerTurn && actor.Caster != null;
-            Show(_spells, open);
+            Show(_spells, open && !aiming);
             if (!open)
             {
                 _spellKey = null;
@@ -648,27 +703,62 @@ namespace Crpg.UI.Combat
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("combat-spells-scroll");
             _spells.Add(scroll);
-            _slotSpells = states.Select(s => s.spell).ToList();
+
+            // P-2 fix 10: keep the list where the player had scrolled it.
+            var keepOffset = _spellScroll;
+            scroll.verticalScroller.valueChanged += v => _spellScroll = v;
+            scroll.schedule.Execute(() => scroll.scrollOffset = new Vector2(0f, keepOffset));
+
+            // P-2 fix 10: one row per spell. Copies of it (prepared twice, several slots) show as ×N, and a spell
+            // with several action counts (Heal) gets a small button for each.
+            _slotSpells = new List<CastSpellAction>();
             foreach (var group in states.GroupBy(s => GroupName(s.spell)))
             {
                 scroll.Add(UiKit.Label($"<color=#ffd77a><b>{group.Key}</b></color>", "combat-spell-group"));
-                foreach (var s in group)
+                foreach (var same in group.GroupBy(s => RowKey(s.spell)))
                 {
-                    var spell = s.spell;
-                    var index = _slotSpells.IndexOf(spell);
+                    var entries = same.ToList();
+                    var copies = entries.Where(e => e.spell.Option.Usable).Select(e => e.spell.Option.SlotIndex).Distinct().Count();
+                    var byCost = entries.GroupBy(e => e.spell.Actions).OrderBy(c => c.Key)
+                        .Select(c => c.Any(e => e.usable) ? c.First(e => e.usable) : c.First()).ToList();
+                    var main = byCost.Any(e => e.usable) ? byCost.First(e => e.usable) : byCost[0];
+                    var spell = main.spell;
+                    var index = _slotSpells.Count;
+                    _slotSpells.Add(spell);
                     var keyText = index < GameInput.ActionSlotCount ? GameInput.Keys(GameInput.ActionSlot(index)) : string.Empty;
-                    var row = UiKit.Button($"{CombatController.Pips(s.cost)}  {spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=13>{Describe(spell)}</size></color>"
+                    var times = copies > 1 ? $" <color=#ffd77a>×{copies}</color>" : string.Empty;
+                    var rowBox = Box("combat-spell-row");
+                    var row = UiKit.Button($"{CombatController.Pips(main.cost)}  {spell.Name}{times}{Heightened(spell)}   <color=#c8d2e6><size=13>{Describe(spell)}</size></color>"
                         + (keyText.Length > 0 ? $"  <size=13><color=#a9a49a>[{keyText}]</color></size>" : string.Empty),
                         () => ChooseSpell(spell), "combat-spell");
-                    row.SetEnabled(s.usable);
-                    row.EnableInClassList("combat-action--selected", pending == spell.Id);
-                    var why = s.why;
-                    var blocked = s.blocked;
+                    row.style.flexGrow = 1f;
+                    row.SetEnabled(main.usable);
+                    row.EnableInClassList("combat-action--selected", entries.Any(e => e.spell.Id == pending));
+                    var why = main.why;
+                    var blocked = main.blocked;
                     _tip.Attach(row, () => !spell.IsSupported ? $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md)." : blocked ? why : Tip(spell));
-                    scroll.Add(row);
+                    rowBox.Add(row);
+                    if (byCost.Count > 1)
+                    {
+                        foreach (var choice in byCost)
+                        {
+                            var pick = choice.spell;
+                            var costButton = UiKit.Button(CombatController.Pips(choice.cost), () => ChooseSpell(pick), "combat-spell-cost");
+                            costButton.SetEnabled(choice.usable);
+                            costButton.EnableInClassList("combat-action--selected", pending == pick.Id);
+                            _tip.Attach(costButton, () => Tip(pick));
+                            rowBox.Add(costButton);
+                        }
+                    }
+
+                    scroll.Add(rowBox);
                 }
             }
         }
+
+        /// <summary>Castings that are the same spell at the same rank from the same source share one row.</summary>
+        private static string RowKey(CastSpellAction spell) =>
+            $"{spell.Spell.Id}|{spell.Option.Kind}|{spell.Option.Rank}|{spell.Option.IsHeightened}|{spell.Option.Item?.GetHashCode()}|{string.Join("+", spell.Option.Spellshapes)}";
 
         private void ChooseSpell(CastSpellAction spell)
         {
@@ -990,9 +1080,8 @@ namespace Crpg.UI.Combat
             {
                 _banner.Add(UiKit.Label("Victory", "combat-banner-title"));
                 _banner.Add(UiKit.Label($"Each party member earns {encounter.ExperienceAwarded} XP.", "combat-banner-text"));
-                _banner.Add(UiKit.Row(
-                    UiKit.Button("Continue", () => { _bannerDismissed = true; _bannerKey = null; }, "crpg-button--primary"),
-                    UiKit.Button("Restart test", _controller.Restart)));
+                // P-2 fix 15: no "Restart test" here; a won fight just goes on.
+                _banner.Add(UiKit.Row(UiKit.Button("Continue", () => { _bannerDismissed = true; _bannerKey = null; }, "crpg-button--primary")));
             }
             else if (state == "defeat")
             {

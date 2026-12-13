@@ -23,7 +23,7 @@ namespace Crpg.Game.Combat
             var delta = CreatureAdjustment.Modifier(adjustment);
             copy.Name = $"{(adjustment == Adjustment.Elite ? "Elite" : "Weak")} {data.Name}";
             copy.Level = CreatureAdjustment.Level(data.Level, adjustment);
-            copy.HitPoints = System.Math.Max(1, data.HitPoints + CreatureAdjustment.HitPoints(data.Level, adjustment));
+            copy.HitPoints = CreatureAdjustment.AdjustedHitPoints(data.Level, data.HitPoints, adjustment);
             copy.ArmorClass += delta;
             copy.Perception += delta;
             copy.Saves.Fortitude += delta;

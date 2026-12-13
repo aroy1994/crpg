@@ -32,6 +32,10 @@ namespace Crpg.Unity.Session
         public static readonly IReadOnlyCollection<string> PlayScenes = new[]
         {
             SceneNames.TestMovement, SceneNames.Silverdell, SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks, SceneNames.MineBreach,
+
+            // P-1 (playtest fix 2): the story scenes were missing, so nothing could be saved in the opening, the chapel or
+            // at the Burnt Mill (and play time didn't count there).
+            SceneNames.Opening, SceneNames.Chapel, SceneNames.BurntMill,
         };
 
         private const int ThumbnailWidth = 320;
@@ -78,7 +82,7 @@ namespace Crpg.Unity.Session
             }
         }
 
-        /// <summary>Raised with a short line for the player ("Quicksave done.", "You can't save during combat.").</summary>
+        /// <summary>Raised with a short line for the player ("Saved (quicksave).", "You can't save during combat.").</summary>
         public event Action<string> Message;
 
         public string LastMessage { get; private set; }
@@ -124,6 +128,14 @@ namespace Crpg.Unity.Session
             }
 
             GameSession.Party.PlaySeconds += Time.unscaledDeltaTime;
+            WatchArea();
+            if (_pendingAutosave != null && !_saving && Time.unscaledTime >= _nextPendingTry && !InCombat && !Dialogue.DialogueController.IsAnyOpen)
+            {
+                var reason = _pendingAutosave;
+                _pendingAutosave = null;
+                _nextPendingTry = Time.unscaledTime + 5f;
+                RequestAutosave(reason);
+            }
             if (GameSession.Party != _watchedParty)
             {
                 Watch(GameSession.Party);
@@ -160,8 +172,17 @@ namespace Crpg.Unity.Session
         /// <summary>An autosave now (skipped in combat, for the stand-in test party, or if one was made moments ago).</summary>
         public void RequestAutosave(string reason)
         {
-            if (GameSession.Party == null || GameSession.IsTestParty || !InPlayScene || InCombat || !Crpg.Game.Settings.GameplayOptions.Autosave)
+            var skip = GameSession.Party == null ? "no game" : GameSession.IsTestParty ? "the test party" : !InPlayScene ? "not a play scene" : InCombat ? "in combat"
+                : !Crpg.Game.Settings.GameplayOptions.Autosave ? "autosave is off" : null;
+            if (skip != null)
             {
+                // P-1: Player.log says why an autosave didn't happen.
+                Debug.Log($"Autosave ({reason}) skipped: {skip}.");
+                if (InCombat)
+                {
+                    _pendingAutosave = reason;
+                }
+
                 return;
             }
 
@@ -203,7 +224,8 @@ namespace Crpg.Unity.Session
         public static SceneState CaptureScene()
         {
             var scene = SceneManager.GetActiveScene().name;
-            var state = new SceneState { Scene = scene, Location = LocationNames.TryGetValue(scene, out var name) ? name : scene };
+            var area = CurrentArea();
+            var state = new SceneState { Scene = scene, Location = area?.Name ?? (LocationNames.TryGetValue(scene, out var name) ? name : scene) };
             var party = GameSession.Party;
             var controller = FindAnyObjectByType<PartyController>();
             if (controller != null && party != null)
@@ -253,6 +275,10 @@ namespace Crpg.Unity.Session
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            // A new scene has its own autosave on arrival; area changes count from here.
+            _area = null;
+            _pendingAutosave = null;
+
             if (_combat != null)
             {
                 _combat.CombatEnded -= OnCombatEnded;
@@ -304,7 +330,7 @@ namespace Crpg.Unity.Session
         {
             if (GameSession.Party == null || !InPlayScene)
             {
-                var result = new SaveResult { Message = "There's no game to save here." };
+                var result = new SaveResult { Message = NothingToSave };
                 Say(result.Message);
                 done?.Invoke(result);
                 return;
@@ -356,6 +382,14 @@ namespace Crpg.Unity.Session
                 }
             }
 
+            // The game can end while the save waits for its picture (back to the menu, a test tearing down).
+            if (GameSession.Party == null)
+            {
+                _saving = false;
+                done?.Invoke(new SaveResult { Message = NothingToSave });
+                yield break;
+            }
+
             SaveResult result;
             try
             {
@@ -371,6 +405,16 @@ namespace Crpg.Unity.Session
             }
 
             _saving = false;
+            if (kind == SaveKind.Auto)
+            {
+                Debug.Log($"Autosave ({name}): {result.Message}");
+
+                // P-1: an autosave held back because one was made moments ago (a quick fight right after arriving) is
+                // made a little later, so every fight and area change ends up saved.
+                _pendingAutosave = result.Saved ? null : name;
+                _nextPendingTry = Time.unscaledTime + 5f;
+            }
+
             if (kind != SaveKind.Auto || result.Saved)
             {
                 Say(result.Message);
@@ -426,6 +470,45 @@ namespace Crpg.Unity.Session
             {
                 Destroy(screen);
             }
+        }
+
+        // ---- P-1: an autosave on walking into a new area ----
+
+        private const string NothingToSave = "There's no game to save here.";
+
+        private string _pendingAutosave;
+        private float _nextPendingTry;
+        private string _area;
+        private float _nextAreaCheck;
+
+        private void WatchArea()
+        {
+            if (Time.unscaledTime < _nextAreaCheck)
+            {
+                return;
+            }
+
+            _nextAreaCheck = Time.unscaledTime + 1f;
+            var area = CurrentArea();
+            if (area == null || area.Id == _area)
+            {
+                return;
+            }
+
+            var first = _area == null;
+            _area = area.Id;
+            if (!first && !GameSession.IsRestoringScene)
+            {
+                RequestAutosave("entered " + area.Name);
+            }
+        }
+
+        /// <summary>The area (data) the party's leader stands in, or null.</summary>
+        private static Crpg.Data.AreaData CurrentArea()
+        {
+            var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
+            var leader = FindAnyObjectByType<PartyController>()?.Leader;
+            return exploration != null && leader != null ? exploration.AreaAt(leader.transform.position) : null;
         }
 
         private void Say(string line)

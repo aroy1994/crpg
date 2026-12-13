@@ -35,7 +35,7 @@ namespace Crpg.Tests.PlayMode
             public int Roll(int sides) => sides;
         }
 
-        private sealed class PassiveBrain : IEnemyBrain
+        internal sealed class PassiveBrain : IEnemyBrain
         {
             public AiDecision Decide(Encounter encounter, Combatant self) => AiDecision.EndTurn("passive test enemy");
         }

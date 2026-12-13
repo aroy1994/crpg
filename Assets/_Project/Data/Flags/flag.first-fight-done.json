@@ -1,0 +1,10 @@
+{
+  "id": "flag.first-fight-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "First fight done",
+  "description": "P-2 fix 13: set when a new game's first fight ends. Until then the party acts first (the tutorial fight).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController when a fight ends."
+}

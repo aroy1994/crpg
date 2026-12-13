@@ -7,6 +7,7 @@
   "traits": [],
   "playerSelectableFrom": 1,
   "hitPoints": 10,
+  "startingKit": "build.quickstart-fighter",
   "keyAttributeOptions": [ "strength", "dexterity" ],
   "skillTraining": {
     "trainedOneOf": [ "skill.acrobatics", "skill.athletics" ],

@@ -103,6 +103,9 @@ namespace Crpg.Game.Combat
             return Offer(owner, null, result, reroll);
         }
 
+        /// <summary>P-2 fix 14: an attack roll is against an AC, every other check against a DC.</summary>
+        private static string Against(StatisticValue statistic) => statistic != null && statistic.Tags.Contains(StatTags.Attack) ? "AC" : "DC";
+
         private CheckResult Offer(Creature owner, StatisticValue statistic, CheckResult result, Func<CheckResult> reroll)
         {
             if (!Offers(result.Degree))
@@ -118,8 +121,8 @@ namespace Crpg.Game.Combat
                 who.DailyUses.Add(FeatRolls.HalflingLuckFeatId);
                 var lucky = reroll();
                 _encounter.Log.Add($"{who.Name} uses Halfling Luck to reroll: {CombatLog.DescribeDegree(lucky.Degree)}.",
-                    $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs DC {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
-                    $"Reroll: d20 ({lucky.NaturalRoll}) = {lucky.Total} vs DC {lucky.Dc}: {CombatLog.DescribeDegree(lucky.Degree)}");
+                    $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
+                    $"Reroll: d20 ({lucky.NaturalRoll}) = {lucky.Total} vs {Against(statistic)} {lucky.Dc}: {CombatLog.DescribeDegree(lucky.Degree)}");
                 _encounter.Log.Float(who, "Halfling Luck!");
                 return lucky;
             }
@@ -133,8 +136,8 @@ namespace Crpg.Game.Combat
             var second = reroll();
             _encounter.Log.Add(
                 $"{who.Name} spends a hero point to reroll: {CombatLog.DescribeDegree(second.Degree)}.",
-                $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs DC {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
-                $"Reroll: d20 ({second.NaturalRoll}) = {second.Total} vs DC {second.Dc}: {CombatLog.DescribeDegree(second.Degree)}",
+                $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
+                $"Reroll: d20 ({second.NaturalRoll}) = {second.Total} vs {Against(statistic)} {second.Dc}: {CombatLog.DescribeDegree(second.Degree)}",
                 $"Hero points left: {points.Current}");
             _encounter.Log.Float(who, "Hero point!");
             return second;

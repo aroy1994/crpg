@@ -30,6 +30,12 @@ namespace Crpg.Data
         /// <summary>Spell slots and how the class casts; null for classes that don't cast.</summary>
         public SpellcastingData Spellcasting { get; set; }
 
+        /// <summary>
+        /// P-1 (playtest fix 4): a build (build.*) whose weapons, armor, shield and gear a new character of this class
+        /// starts with; the Quick Start character's kit, so made and ready-made characters start alike. Optional.
+        /// </summary>
+        public string StartingKit { get; set; }
+
         [JsonProperty(Required = Required.Always)]
         public List<ClassLevelData> Levels { get; set; }
 
@@ -119,6 +125,11 @@ namespace Crpg.Data
             foreach (var r in Levels.SelectMany(l => l.References()))
             {
                 yield return r;
+            }
+
+            if (!string.IsNullOrEmpty(StartingKit))
+            {
+                yield return new ContentReference("startingKit", StartingKit, typeof(BuildData));
             }
         }
     }

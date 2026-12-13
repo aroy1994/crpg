@@ -797,8 +797,16 @@ namespace Crpg.Game.Characters
                 Spells = Spells.Concat(CurriculumSpells.Where(id => CurriculumOptions.Any(s => s.Id == id))).ToList(),
                 Appearance = Appearance,
                 Portrait = Portrait,
+                Weapons = Kit?.Weapons?.ToList() ?? new List<string>(),
+                Armor = Kit?.Armor,
+                Shield = Kit?.Shield,
+                Gear = Kit?.Gear?.ToList() ?? new List<string>(),
             };
         }
+
+        /// <summary>P-1 (playtest fix 4): the build whose kit this class starts with, or null.</summary>
+        private BuildData Kit =>
+            Class != null && !string.IsNullOrEmpty(Class.StartingKit) && _registry.TryGet<BuildData>(Class.StartingKit, out var kit) ? kit : null;
 
         /// <summary>
         /// A draft holding a level-1 build's choices, so ready-made builds (quick start) can be checked with the same
