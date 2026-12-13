@@ -17,3 +17,10 @@ The owner has imported the **Fantasy Tavern Music Pack** and the **FREE Adventur
 - Route everything through `Assets/Resources/Audio/GameMixer.mixer`; check the five Options sliders change what they should.
 - Third-party pack files stay out of the repo (as with the art packs): commit only our data and references.
 - **Done when:** music plays and changes by situation in a quick run of the opening, Silverdell and the mine; the Result lists which track sits in which slot.
+
+## W-3 The brood-mother (W17, owner-approved 2026-12-13)
+- `creature.breach-brood-horror`: display name **"the brood-mother"** (ID unchanged). Short names in the HUD as the brood-mother.
+- Display names of its abilities (IDs unchanged): keep "tentacle" → **"foreleg"**; "larval spit" → **"spit"**; "Revolting Stench" → **"Rank Musk"**; "Clinging Larvae" → **"Clinging Brood"**; "Brood Fever" stays. Check the Teen rule: no gore in any text.
+- Add a Bestiary Lore entry only if the world-building chat has written one in `docs/world/bestiary-lore.md`; otherwise none (it isn't placed in this release).
+- It isn't placed in any first-release encounter (the Breach's final fight uses `creature.touched-horror`); confirm that stays true.
+- **Done when:** tests and the text checks pass.
