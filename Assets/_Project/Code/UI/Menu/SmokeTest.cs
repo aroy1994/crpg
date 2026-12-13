@@ -25,6 +25,9 @@ namespace Crpg.UI.Menu
     public sealed class SmokeTest : MonoBehaviour
     {
         public const string Flag = "-smoketest";
+
+        /// <summary>The mine gate opens once M2's leads are done (T-4); the smoke test skips the story, so it sets it.</summary>
+        public const string MineOpenFlag = "flag.m2-leads-done";
         public const string PassLine = "SMOKE PASS";
 
         private const float StepTimeout = 60f;
@@ -162,7 +165,10 @@ namespace Crpg.UI.Menu
                 member.HeroPoints.Ask = false;
             }
 
-            // 3. Walk to the mine gate, then go in.
+            // 3. Walk to the mine gate, then go in. The story is skipped, so open the gate as M2 would.
+            GameSession.Party.Flags.Set(MineOpenFlag, true);
+            yield return null;
+            yield return null;
             var gate = FindObjectsByType<Interactable>(FindObjectsInactive.Exclude).FirstOrDefault(i => i.Kind == InteractableKind.Exit && i.TargetScene == SceneNames.MineUpperWorkings);
             if (gate == null)
             {
@@ -253,6 +259,17 @@ namespace Crpg.UI.Menu
             foreach (var wait in WaitFor(() => !combat.IsBusy, "the fight to settle"))
             {
                 yield return wait;
+            }
+
+            // Story scenes and banter can start on arrival or after the fight; a save waits for them, and nobody is
+            // here to click through, so end them.
+            Crpg.Unity.Story.StoryDirector.BanterOn = false;
+            if (Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
+            {
+                Write("Closed an open conversation before saving");
+                Crpg.Unity.Dialogue.DialogueController.Active.Runner.Stop();
+                yield return null;
+                yield return null;
             }
 
             service.QuickSave();

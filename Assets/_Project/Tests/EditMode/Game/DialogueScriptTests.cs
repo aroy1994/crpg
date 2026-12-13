@@ -331,6 +331,61 @@ namespace Crpg.Tests.EditMode.Game
             Assert.IsEmpty(problems, string.Join("\n", problems));
         }
 
+        /// <summary>
+        /// U-7 text check: before M6, townsfolk don't know the words "Vigil" or "ward stone" (only Father Tobin,
+        /// the companions, Vance and the Mark may say them, and anyone in the M6 and M7 scenes).
+        /// </summary>
+        [Test]
+        public void Townsfolk_NeverSayVigilOrWardStone_BeforeM6()
+        {
+            var allowed = new[] { "Father Tobin", "Wren", "Tobs", "Vance", "The Mark" };
+            var problems = new List<string>();
+            foreach (var path in Scripts)
+            {
+                var node = string.Empty;
+                foreach (var (line, number) in Lines(path))
+                {
+                    var text = line.Trim();
+                    if (text.StartsWith("title:"))
+                    {
+                        node = text.Substring(6).Trim();
+                        continue;
+                    }
+
+                    var colon = text.IndexOf(": ", StringComparison.Ordinal);
+                    if (colon <= 0 || text.StartsWith("->") || text.StartsWith("<<") || node.StartsWith("M6_") || node.StartsWith("M7_") || node.StartsWith("Tobin_"))
+                    {
+                        continue;
+                    }
+
+                    var speaker = text.Substring(0, colon);
+                    var said = text.Substring(colon + 2);
+                    if (!allowed.Contains(speaker) && Regex.IsMatch(said, @"\bVigil\b|ward stone", RegexOptions.IgnoreCase))
+                    {
+                        problems.Add($"{Path.GetFileName(path)}:{number} ({node}): {speaker}");
+                    }
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        /// <summary>U-7 text check: "Pyre" was an old name: no display name or dialogue line uses it.</summary>
+        [Test]
+        public void NoDisplayNameOrLine_SaysPyre()
+        {
+            var problems = Scripts.SelectMany(p => Lines(p).Where(l => Regex.IsMatch(l.line, @"\bPyre\b")).Select(l => $"{Path.GetFileName(p)}:{l.number}")).ToList();
+            foreach (var item in TestContent.Loaded.Registry.All)
+            {
+                if ((item.Name ?? string.Empty).Contains("Pyre"))
+                {
+                    problems.Add(item.Id);
+                }
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
         private static IEnumerable<(string line, int number)> Lines(string path)
         {
             var lines = File.ReadAllLines(path);

@@ -1418,5 +1418,25 @@ Spec section "U-6": audio director, music by situation, ambience, effect hooks; 
   2. The door sound plays on every scene change (including fades from the map). Is that OK?
   3. Should a victory sting (`audio.music.victory`, wired but not yet played) play when a fight is won?
 
-## [ ] U-7 Full playthrough, bugs and build
-Spec section "U-7": six playthroughs, bug fixes, text checks, Windows build, summary. **Result:**
+## [x] U-7 Full playthrough, bugs and build
+Spec section "U-7": playthroughs, bug fixes, text checks, Windows build with -smoketest, the batch summary. **Result:** Done. Details and before-and-after shots are in `docs/batch-5-summary.md`.
+- **Playthroughs:**
+  - The four Batch 4 runs (`PlaythroughSceneTests`) pass.
+  - The new `PlaythroughRunsTests` (EditMode, through the real Yarn scenes) adds two runs:
+    - **Always accepting the Mark:** it rises in all eight Mark scenes and ends Marked (50–69), not Claimed. The ward is broken, and the proof goes to Thorne.
+    - **A cleric of St. Hilde:** "[Anathema]" options, two warnings, broken at the third. Father Tobin's atonement restores the cleric, and the story finishes with the ward mended and the proof to the Church.
+- **Bugs fixed:**
+  - The `-smoketest` build run had been failing since T-4. The mine gate needs `flag.m2-leads-done`, and the run skips the story. Fix: the smoke test sets that flag (`SmokeTest.MineOpenFlag`).
+  - After the fight, an open conversation stopped the quicksave. Fix: the smoke test turns banter off and ends any open conversation before saving.
+  - Both were checked by the build run itself, which now passes. It runs outside the test runner, so there is no unit test.
+- **Text checks:**
+  - "Vaelthas" is already tested.
+  - New tests in `DialogueScriptTests`: no "Pyre" in any display name or line, and no townsfolk "Vigil" or "ward stone" outside M6, M7 and Tobin's scenes (Father Tobin, the companions, Vance and the Mark may say them).
+  - `choices-and-flags.md` is rebuilt.
+- **Checked, not a bug:** the test runner shows options as "\[The Mark\]". The game's dialogue panel uses the parsed line, so players see "[The Mark]".
+- **Build:** `Builds/Windows/Crpg.exe`, 184 MB, 11 scenes. SMOKE PASS (the vermin nest won in round 2, then quicksave and Continue). The log is in the summary.
+- **Tests:** EditMode 1377 passed, 1 skipped. PlayMode 104 passed, 36 skipped (screenshots).
+- **Screenshots:** `U-7-1` to `U-7-5` (Silverdell, a Deep Works fight, the Breach, the Burnt Mill, the end screen).
+- **Questions for the owner:**
+  1. Should the Mark-scene playthroughs also run as PlayMode scene tests (slower), or are the Yarn-level runs enough?
+  2. The "before" fight shot is from the Breach halls (U-3), and the "after" is from the Deep Works. Fine?
