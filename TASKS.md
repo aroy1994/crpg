@@ -1452,8 +1452,58 @@ Spec section "V-1": routines as data (`routine.*`), 25–35 extras at midday, am
 ## [x] V-2 Portraits
 Spec section "V-2": render the companions and 13 key NPCs from their in-game models via an editor menu item into `Art/Portraits/`. Use them in dialogue, the party bar, the sheet and the journal. Add player-appearance portraits. Contact sheet in `docs/screenshots/`. **Result:** Done. **Data:** a new content type `portrait.*` (Data/Portraits, 16 files): the speaker names each person uses in dialogue, their individual or companion ID, a background in their faction's color (heraldry-and-symbols.md: Thorne green, Fennimore purple, Blackwood red, the Ashen Order's red, Collegium blue, Church gold, Compact and Grey Company greys, Hollow Banner red-brown, woods-green for Elsa), and the figure (Polytope parts, cloth/trim/metal/hair/skin colors, scale). The three companions (Wren, Tobs, Vance) and the 13 named NPCs (Lady Thorne, Rook, Brunna, Father Tobin, Captain Hale, Osric Penn, Sir Garrick Vane, Ludo Brack, Mags Vettel, Elsa Reed, Bishop Anselm, Factor Teague, Edwin Harrow). **Rendering:** CRPG > Art > Render Portraits (`PortraitRenderer`, also `-executeMethod Crpg.Editor.PortraitRenderer.RenderFromCommandLine`) builds each figure with the painted shader in an empty scene, poses it in the idle, and `PortraitStudio` shoots head and shoulders from a three-quarter angle with a warm key light, a cool rim light and a low fill; the key color behind is replaced by a brushy painted background with a glow behind the head and a vignette. Output: `Art/Portraits/Resources/Portraits/<id>.png` (384×512) and the contact sheet V-2-1. The town builder now dresses these NPCs from the same data (`GreyboxBuilder.LookOf`), so they match their portraits; while doing this I found which Polytope color masks show where (shirt CLOTH3, armour sleeves CLOTH2, collars CLOTH1, the travelling tunic LEATHER1/2), so faction colors now land on the clothes. Three rounds: (1) colors on the wrong masks, everyone in the same face; (2) faces, hair and beards varied, shirts still wrong; (3) masks right. **In the game:** dialogue shows the speaker's portrait for party members and for anyone with portrait data (the initial letter stays for the rest); the party screens' member tabs, the character sheet, the main menu's Continue card and (new) the combat turn-order tiles show party members' portraits; the journal shows the quest giver's portrait beside "From …". **The player's appearance:** three new portrait options in character creation, "From your appearance" (Hearth, Dusk, Stone backgrounds), rendered in play from the chosen appearance and kept until it changes (`AppearancePortraits`, ID `appearance:*`); the 8 placeholders and the own-PNG option stay. Without a graphics device (batch runs) they fall back to a placeholder. **Tests:** EditMode 1411 pass, 1 skipped (new PortraitTests: all 16 have a rendered 384×512 portrait under their dialogue name, every portrait's speaker names are used in the Yarn files, companion builds name theirs, appearance options exist beside the 8 placeholders); PlayMode 107 pass, 40 skipped (screenshots and one graphics-only test), plus 1 failure in the full run, AllySceneTests.TheVeteran_FightsOnItsOwnTurns, which passes alone: it fails when the veteran happens to spend no actions on its turn, so it's random, and nothing in V-2 touches it (I'll watch it in V-5). New PortraitSceneTests: cast portraits load in play by speaker and for companions; an appearance portrait shows a figure and is re-painted when the appearance changes. Screenshots: V-2-1 (contact sheet), V-2-2 (Rook in dialogue), V-2-3 (Rook in the journal), V-2-4 (the three appearance portraits of the quickstart fighter), V-2-5 (companions on the combat turn order). **Limits:** the free Polytope pack has only two heads, three hair styles per body and two beards, so faces repeat (12 men share 2 faces; hair, beards, skin and colors tell them apart); the player's portrait is of the primitive placeholder figure until the player has a real model. **Questions for the owner:** (1) Is the painted look right, or should portraits be darker and more painterly (an outline-heavier shader, a canvas texture)? (2) A paid or AI-made face pack would fix the repeating faces; that's your call (no paid assets for now). (3) Reference pictures that would have helped: one portrait you like the style of (a game or painting), and any look notes for Brunna, Tobin, Anselm, Teague and Elsa (hair, age, build); I guessed red hair for Brunna and grey for Tobin, Anselm and Harrow. (4) Should NPCs without data (Hettie Larch, Gil Haddow, Sergeant Marsh…) get portraits too? Adding one is a data file plus a re-render. **For the Decisions Log:** portraits are data (`portrait.*`) rendered from the in-game figures; the town figures and portraits share one look.
 
-## [ ] V-3 UI art pass
-Spec section "V-3": a painted skin made by script, free fonts (body text at least 16 px at 1080p, tested at 1280×720 and 2560×1440), icons made by script, all styling in USS. Before-and-after shots: combat HUD, dialogue, inventory, main menu. **Result:**
+## [x] V-3 UI art pass
+Spec section "V-3": a painted skin made by script, free fonts (body text at least 16 px at 1080p, tested at 1280×720 and 2560×1440), icons made by script, all styling in USS. Before-and-after shots: combat HUD, dialogue, inventory, main menu. **Result:** Done. **Skin:** `Code/Editor/UiSkinBuilder.cs` (CRPG > Art > Build UI Skin, or `-executeMethod Crpg.Editor.UiSkinBuilder.BuildFromCommandLine`) paints every texture by script into `UI/Skin/`:
+- dark oiled wood with a brass frame and corner rivets, for windows, dialogue, and the save, options and end screens;
+- darker wood with an iron frame, for the combat HUD strips, cards, hover tips and hints;
+- parchment with an iron frame, for letters and books;
+- wood buttons with a thin brass edge, brighter on hover, and red-brown leather for the main choice;
+- sunken slots, and a dark warm menu backdrop.
+
+All are 9-sliced in the USS. Two rounds: the first brass was too bright and thick, so it is now darker and drawn thinner.
+
+**Fonts:** all three are free to ship under the SIL Open Font License, with their licence files beside them in `UI/Fonts/`.
+- Alegreya for all text. Regular, bold and italic are linked, so `<b>` and `<i>` use the real faces.
+- Cinzel for titles, speaker names and main-menu buttons.
+- Noto Sans Math as a fallback for the symbols the other two lack (→ ◆ ▸ ✓ ≤). The one ✕ became ×.
+
+They are recorded in `docs/third-party-assets.md`.
+
+**Text size:** body text is 16 px at 1080p. Nothing in the USS is under 13 px: captions are 14 and item-cell names 13. Rich-text `<size>` tags went from 9–11 to 13.
+
+**Icons:** 36 painted glyphs.
+- Actions: strike, move, step, shield, seek, hide, spell, item, maneuver, delay, end turn, stand, other.
+- Item types: weapon, armor, shield, consumable, ammunition, gear, treasure, scroll, magic.
+- Conditions: frightened, off-guard, prone, dying, wounded, unconscious, sickened, slowed, stunned, grabbed, hidden, burning, other.
+
+They show on the combat action bar, on the turn-order tiles beside conditions, and on inventory items and lists. `UiIcons` maps action, item and condition IDs to an icon class, so the USS picks the pictures.
+
+**All styling in USS:** the floating combat-text colors moved from code into classes. Every skin rule is in one marked section at the end of `crpg.uss`.
+
+**Overlaps fixed:**
+- The area panel hides while the inventory is open.
+- Toasts move to the strip under the windows while any window is open.
+- Combat buttons size to their names again. An icon inside a button stops it measuring its text, so the icon now sits over the button instead.
+
+**Tests:** EditMode 1411 pass, 1 skipped. PlayMode 108 pass, 42 skipped (screenshots), no failures.
+
+**Screenshots:**
+- Before: `V-3-before-1..4`. After: `V-3-1..4`. Each set shows the main menu, Rook in dialogue, the inventory and the combat HUD.
+- The menu and dialogue at 1280×720 (`V-3-5`, `V-3-6`) and 2560×1440 (`V-3-7`, `V-3-8`).
+
+**Not restyled:**
+- The older IMGUI panels (exploration modes, the area and rest panel, the selection read-out, the controls line) still use Unity's default font.
+- The area names floating in the scenes are greybox TextMesh labels.
+
+**Questions for the owner:**
+1. Should the IMGUI exploration panels be rebuilt in UI Toolkit so they share the skin? That's about half a day.
+2. At 1280×720 the UI scales to two-thirds, so 13 px captions show at about 9 px. Is that fine, or should small screens get a bigger UI scale option?
+3. Is brass right for the frames, or would plain dark iron everywhere be moodier?
+4. Reference pictures that would have helped: a game UI you like (Pillars of Eternity, Pathfinder: Kingmaker, Baldur's Gate 3…), and a picture of the kind of painted wood or leather you imagine.
+
+**For the Decisions Log:**
+- The UI skin and icons are made by script (`UiSkinBuilder`).
+- The fonts are Alegreya and Cinzel, with Noto Sans Math as a symbol fallback. All are OFL and committed with their licences.
 
 ## [ ] V-4 The first hour
 Spec section "V-4": tutorial hints at the right moments, a How to Play journal page, Story/Normal/Hard difficulty, loading-screen tips. A PlayMode test runs the opening to the chapel with every hint firing once. **Result:**

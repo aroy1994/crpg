@@ -154,7 +154,7 @@ namespace Crpg.UI.Combat
         {
             var label = new Label(text.Text) { pickingMode = PickingMode.Ignore };
             label.AddToClassList("combat-float");
-            label.style.color = ColorFor(text.Kind);
+            label.AddToClassList(FloatClass(text.Kind));
             _floatLayer.Add(label);
             _floating.Add((label, text, at, Time.time));
         }
@@ -258,6 +258,14 @@ namespace Crpg.UI.Combat
                 var conditions = ConditionsText(c);
                 if (conditions.Length > 0)
                 {
+                    // V-3: an icon for each condition, then the words.
+                    var icons = Box("combat-tile-icons");
+                    foreach (var condition in c.Creature.Conditions.Active.Where(i => i.Id != ConditionCatalog.Dying))
+                    {
+                        icons.Add(UiIcons.Icon("condition-icon", UiIcons.ForCondition(condition.Id)));
+                    }
+
+                    tile.Add(icons);
                     tile.Add(UiKit.Label(conditions, "combat-tile-conditions"));
                 }
 
@@ -299,7 +307,7 @@ namespace Crpg.UI.Combat
         /// <summary>A party member's hero points as gold pips after the name (nothing for creatures).</summary>
         public static string HeroPointPips(Combatant c)
         {
-            return c.HeroPoints == null || c.HeroPoints.Current == 0 ? string.Empty : $" <color=#f2c84b><size=10>{new string('◆', c.HeroPoints.Current)}</size></color>";
+            return c.HeroPoints == null || c.HeroPoints.Current == 0 ? string.Empty : $" <color=#f2c84b><size=13>{new string('◆', c.HeroPoints.Current)}</size></color>";
         }
 
         private void UpdateWarning(Encounter encounter)
@@ -377,7 +385,7 @@ namespace Crpg.UI.Combat
             row.Add(spacer);
             if (overflow.Count > 0)
             {
-                var more = UiKit.Button($"More\n<size=10>{overflow.Count} ▸</size>", () =>
+                var more = UiKit.Button($"More\n<size=13>{overflow.Count} ▸</size>", () =>
                 {
                     MoreOpen = !MoreOpen;
                     SpellListOpen &= !MoreOpen;
@@ -395,7 +403,7 @@ namespace Crpg.UI.Combat
             if (hasSpells)
             {
                 var castingNow = _controller.PendingAction is CastSpellAction;
-                var spells = UiKit.Button($"Spells\n<size=10>{FocusText(actor)}</size>", () =>
+                var spells = UiKit.Button($"Spells\n<size=13>{FocusText(actor)}</size>", () =>
                 {
                     SpellListOpen = !(SpellListOpen || castingNow);
                     MoreOpen &= !SpellListOpen;
@@ -413,14 +421,14 @@ namespace Crpg.UI.Combat
 
             // A-3: Delay, only before doing anything else this turn.
             var whyNoDelay = _controller.WhyCantDelay;
-            var delay = UiKit.Button("Delay\n<size=10>(free)</size>", _controller.DelayPlayerTurn, "combat-action", "combat-delay");
+            var delay = UiKit.Button("Delay\n<size=13>(free)</size>", _controller.DelayPlayerTurn, "combat-action", "combat-delay");
             delay.SetEnabled(whyNoDelay == null);
             _tip.Attach(delay, () => "<b>Delay</b> (free action, at the start of your turn)\nStep out of the turn order. Click this character's tile in the turn order to act again after the current turn ends; your place in the order moves there. You can't use reactions while delaying, persistent damage happens now, and if a whole round passes the delayed turn is lost."
                 + (whyNoDelay != null ? $"\n<color=#ff9a7a>{whyNoDelay}</color>" : string.Empty));
-            row.Add(delay);
+            row.Add(WithIcon(delay, "delay"));
 
-            var end = UiKit.Button($"End Turn\n<size=10>({GameInput.Keys(GameInput.EndTurn)})</size>", _controller.EndPlayerTurn, "combat-action", "combat-end-turn");
-            row.Add(end);
+            var end = UiKit.Button($"End Turn\n<size=13>({GameInput.Keys(GameInput.EndTurn)})</size>", _controller.EndPlayerTurn, "combat-action", "combat-end-turn");
+            row.Add(WithIcon(end, "end"));
         }
 
         private (int cost, bool usable) State(Encounter encounter, Combatant actor, ICombatAction action)
@@ -431,14 +439,28 @@ namespace Crpg.UI.Combat
             return (cost, usable);
         }
 
-        private Button ActionButton(ICombatAction action, (int cost, bool usable) state, int slot)
+        private VisualElement ActionButton(ICombatAction action, (int cost, bool usable) state, int slot)
         {
             var keyText = slot < GameInput.ActionSlotCount ? GameInput.Keys(GameInput.ActionSlot(slot)) : string.Empty;
-            var button = UiKit.Button($"{action.Name}\n{CombatController.Pips(state.cost)}{(keyText.Length > 0 ? $" <size=9><color=#a9a49a>[{keyText}]</color></size>" : string.Empty)}", () => Choose(action), "combat-action");
+            var button = UiKit.Button($"{action.Name}\n{CombatController.Pips(state.cost)}{(keyText.Length > 0 ? $" <size=13><color=#a9a49a>[{keyText}]</color></size>" : string.Empty)}", () => Choose(action), "combat-action");
             button.SetEnabled(state.usable);
             button.EnableInClassList("combat-action--selected", _controller.PendingAction == action);
             _tip.Attach(button, () => ActionTip(action, state.cost, keyText));
-            return button;
+            return WithIcon(button, UiIcons.ForAction(action.Id));
+        }
+
+        /// <summary>
+        /// V-3: a button with its painted icon laid over its left edge. The icon can't be a child of the button: a text
+        /// element with children stops sizing itself to its text, and long names would be clipped.
+        /// </summary>
+        private static VisualElement WithIcon(Button button, string key)
+        {
+            var wrap = Box("combat-action-wrap");
+            wrap.Add(button);
+            var icon = UiIcons.Icon("action-icon", key);
+            icon.EnableInClassList("action-icon--disabled", !button.enabledSelf);
+            wrap.Add(icon);
+            return wrap;
         }
 
         private void Choose(ICombatAction action)
@@ -480,7 +502,7 @@ namespace Crpg.UI.Combat
 
             if (key.Length > 0)
             {
-                lines.Add($"<size=10>Key: {key}</size>");
+                lines.Add($"<size=13>Key: {key}</size>");
             }
 
             return string.Join("\n", lines);
@@ -629,8 +651,8 @@ namespace Crpg.UI.Combat
                     var spell = s.spell;
                     var index = _slotSpells.IndexOf(spell);
                     var keyText = index < GameInput.ActionSlotCount ? GameInput.Keys(GameInput.ActionSlot(index)) : string.Empty;
-                    var row = UiKit.Button($"{CombatController.Pips(s.cost)}  {spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=11>{Describe(spell)}</size></color>"
-                        + (keyText.Length > 0 ? $"  <size=9><color=#a9a49a>[{keyText}]</color></size>" : string.Empty),
+                    var row = UiKit.Button($"{CombatController.Pips(s.cost)}  {spell.Name}{Heightened(spell)}   <color=#c8d2e6><size=13>{Describe(spell)}</size></color>"
+                        + (keyText.Length > 0 ? $"  <size=13><color=#a9a49a>[{keyText}]</color></size>" : string.Empty),
                         () => ChooseSpell(spell), "combat-spell");
                     row.SetEnabled(s.usable);
                     row.EnableInClassList("combat-action--selected", pending == spell.Id);
@@ -687,7 +709,7 @@ namespace Crpg.UI.Combat
             return string.Empty;
         }
 
-        private static string Heightened(CastSpellAction spell) => spell.Option.IsHeightened ? $" <size=10>(heightened to {spell.Option.Rank})</size>" : string.Empty;
+        private static string Heightened(CastSpellAction spell) => spell.Option.IsHeightened ? $" <size=13>(heightened to {spell.Option.Rank})</size>" : string.Empty;
 
         private static string Describe(CastSpellAction spell)
         {
@@ -785,7 +807,7 @@ namespace Crpg.UI.Combat
             var row = UiKit.Row(
                 UiKit.Button(prompt.Yes, () => _controller.AnswerHeroPoint(true), "crpg-button--primary"),
                 UiKit.Button(prompt.No, () => _controller.AnswerHeroPoint(false)),
-                UiKit.Label("<size=10>Turn off asking on the character sheet.</size>", "combat-small"));
+                UiKit.Label("<size=13>Turn off asking on the character sheet.</size>", "combat-small"));
             _prompt.Add(row);
         }
 
@@ -849,15 +871,16 @@ namespace Crpg.UI.Combat
             }
         }
 
-        private static Color ColorFor(FloatingTextKind kind)
+        /// <summary>V-3: the floating text's color lives in the USS (combat-float--hit and so on).</summary>
+        private static string FloatClass(FloatingTextKind kind)
         {
             switch (kind)
             {
-                case FloatingTextKind.CriticalHit: return new Color(1f, 0.55f, 0.15f);
-                case FloatingTextKind.Hit: return new Color(1f, 0.9f, 0.35f);
-                case FloatingTextKind.Miss: return new Color(0.75f, 0.8f, 0.9f);
-                case FloatingTextKind.Heal: return new Color(0.45f, 1f, 0.5f);
-                default: return Color.white;
+                case FloatingTextKind.CriticalHit: return "combat-float--critical";
+                case FloatingTextKind.Hit: return "combat-float--hit";
+                case FloatingTextKind.Miss: return "combat-float--miss";
+                case FloatingTextKind.Heal: return "combat-float--heal";
+                default: return "combat-float--plain";
             }
         }
 

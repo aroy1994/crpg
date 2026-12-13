@@ -58,10 +58,15 @@ namespace Crpg.UI.Exploration
             }
 
             MakeStyles();
-            DrawStatus();
             if (_screens == null)
             {
                 _screens = FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            }
+
+            // V-3: the area panel sits where the inventory's header is; hide it while the inventory is open.
+            if (_screens == null || !_screens.InventoryOpen)
+            {
+                DrawStatus();
             }
 
             if (_screens == null || !_screens.LeftWindowOpen)

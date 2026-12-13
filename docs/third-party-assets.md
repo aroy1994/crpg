@@ -22,3 +22,14 @@ Version numbers and IDs come from the packages' own Asset Store metadata.
 - Built-in-pipeline materials: `CRPG/Art/Build Art Look Test Scene` copies them to `Art/ThirdParty/<Pack>/` and converts the copies with URP's material upgrader. Scene instances point at the copies.
 - Polytope's characters use a built-in-pipeline shader with color masks. `Crpg/Art/MaskTint` (`Art/Shaders/CrpgMaskTint.shader`) is our own URP version: it reads the same mask textures and color properties.
 - Add a row here when a new pack goes into the project.
+
+## Fonts (V-3)
+Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us ship and redistribute them, as long as the licence text travels with them (it does: `OFL-*.txt` next to each font) and we don't sell the fonts on their own. All three come from the Google Fonts collection; the Alegreya and Cinzel files are Fontsource's Latin subsets.
+
+| Font | Designer | Licence | Files (in `Assets/_Project/UI/Fonts/`) | Where we use it |
+|---|---|---|---|---|
+| Alegreya (Regular, Bold, Italic) | Juan Pablo del Peral, Huerta Tipográfica | SIL OFL 1.1 (`OFL-Alegreya.txt`) | `Alegreya-*.ttf`, font assets `Alegreya*SDF.asset` | All body text (`.crpg-root` in `crpg.uss`). |
+| Cinzel (SemiBold, Bold) | Natanael Gama | SIL OFL 1.1 (`OFL-Cinzel.txt`) | `Cinzel-*.ttf`, `Cinzel*SDF.asset` | Titles, speaker names and main-menu buttons. |
+| Noto Sans Math | The Noto Project Authors | SIL OFL 1.1 (`OFL-NotoSansMath.txt`) | `NotoSansMath-Regular.ttf`, `Noto Sans Math SDF.asset` | Fallback for symbols the other two lack (→ ◆ ▸ ✓ ≤). |
+
+The font assets and the UI skin textures (`UI/Skin/`) are made by `CRPG/Art/Build UI Skin` (`Code/Editor/UiSkinBuilder.cs`).

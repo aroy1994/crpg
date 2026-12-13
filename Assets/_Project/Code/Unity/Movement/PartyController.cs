@@ -388,7 +388,7 @@ namespace Crpg.Unity.Movement
                 var planned = Feet.Describe(Feet.PathLengthFeet(primary.PlannedCorners));
                 var remaining = Feet.Describe(Feet.PathLengthFeet(primary.RemainingCorners()));
                 var text = $"<b>Selected:</b> {names}\n<b>{primary.DisplayName}</b>: last path {planned}, {remaining} to go\n" +
-                           $"<size=11>1 unit = {Feet.FeetPerUnit:0.#} ft · camera follow: {(cameraRig != null && cameraRig.IsFollowing ? "on" : "off")} (F)</size>";
+                           $"<size=13>1 unit = {Feet.FeetPerUnit:0.#} ft · camera follow: {(cameraRig != null && cameraRig.IsFollowing ? "on" : "off")} (F)</size>";
                 GUI.Box(new Rect(10, 10, 360, 64), text, _readoutStyle);
             }
 

@@ -213,6 +213,7 @@ namespace Crpg.UI.Party
         {
             var box = UiKit.Box("item");
             box.AddToClassList("item--" + item.Item.ItemType.ToString().ToLowerInvariant());
+            box.Add(UiIcons.Icon("item-icon", UiIcons.ForItem(item.Item)));
             var name = UiKit.Label(item.DisplayName, "item-name");
             name.pickingMode = PickingMode.Ignore;
             box.Add(name);
@@ -232,6 +233,7 @@ namespace Crpg.UI.Party
         {
             var row = UiKit.Box("item-row");
             row.AddToClassList("item--" + item.Item.ItemType.ToString().ToLowerInvariant());
+            row.Add(UiIcons.Icon("item-icon", UiIcons.ForItem(item.Item)));
             row.Add(UiKit.Label(item.ToString(), "item-name"));
             if (extra != null)
             {

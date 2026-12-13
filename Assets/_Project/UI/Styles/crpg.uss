@@ -3,7 +3,7 @@
 
 .crpg-root {
     flex-grow: 1;
-    font-size: 15px;
+    font-size: 16px;
     color: rgb(226, 214, 190);
 }
 
@@ -140,7 +140,7 @@
 
 .option-facts {
     color: rgb(170, 156, 132);
-    font-size: 13px;
+    font-size: 14px;
     white-space: normal;
 }
 
@@ -197,7 +197,7 @@
 }
 
 .portrait-label {
-    font-size: 12px;
+    font-size: 14px;
     -unity-text-align: middle-center;
     color: rgb(190, 176, 150);
 }
@@ -338,7 +338,7 @@
 }
 
 .stat-name {
-    font-size: 12px;
+    font-size: 14px;
     color: rgb(170, 156, 132);
 }
 
@@ -370,7 +370,7 @@
 }
 
 .attribute-name {
-    font-size: 12px;
+    font-size: 14px;
     color: rgb(170, 156, 132);
 }
 
@@ -618,7 +618,7 @@
 }
 
 .member-tab-name {
-    font-size: 12px;
+    font-size: 14px;
     margin-left: 4px;
     white-space: normal;
     flex-shrink: 1;
@@ -626,7 +626,7 @@
 
 .member-tab-hero {
     color: rgb(242, 200, 75);
-    font-size: 10px;
+    font-size: 14px;
     position: absolute;
     left: 3px;
     top: 1px;
@@ -712,7 +712,7 @@
 }
 
 .slot-title {
-    font-size: 12px;
+    font-size: 14px;
     color: rgb(170, 156, 132);
 }
 
@@ -755,7 +755,7 @@
 }
 
 .item-name {
-    font-size: 11px;
+    font-size: 14px;
     white-space: normal;
     color: rgb(240, 230, 210);
 }
@@ -764,7 +764,7 @@
     position: absolute;
     right: 3px;
     bottom: 1px;
-    font-size: 12px;
+    font-size: 14px;
     -unity-font-style: bold;
 }
 
@@ -792,7 +792,7 @@
 
 .item-row > .item-name {
     flex-grow: 1;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .item-extra {
@@ -931,7 +931,7 @@
 }
 
 .log-line {
-    font-size: 11px;
+    font-size: 14px;
     color: rgb(170, 160, 140);
 }
 
@@ -1005,7 +1005,7 @@
 }
 
 .save-badge {
-    font-size: 11px;
+    font-size: 14px;
     color: rgb(28, 24, 20);
     background-color: rgb(200, 164, 96);
     border-radius: 3px;
@@ -1109,7 +1109,7 @@
 }
 
 .dialogue-roll {
-    font-size: 13px;
+    font-size: 14px;
     color: rgb(170, 160, 140);
     margin-bottom: 4px;
 }
@@ -1156,7 +1156,7 @@
 }
 
 .dialogue-hint {
-    font-size: 12px;
+    font-size: 14px;
     color: rgb(130, 120, 104);
     -unity-text-align: middle-right;
 }
@@ -1382,7 +1382,7 @@
 }
 
 .combat-tile-name {
-    font-size: 12px;
+    font-size: 14px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1390,11 +1390,11 @@
 }
 
 .combat-tile-status {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .combat-tile-conditions {
-    font-size: 9px;
+    font-size: 14px;
     color: rgb(255, 214, 150);
     white-space: normal;
     -unity-text-align: middle-center;
@@ -1476,11 +1476,11 @@
     -unity-text-align: middle-left;
     height: 26px;
     margin: 1px 0;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .combat-spellshape {
-    font-size: 11px;
+    font-size: 14px;
     height: 22px;
 }
 
@@ -1495,7 +1495,7 @@
 }
 
 .combat-bar-header {
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 4px;
 }
 
@@ -1509,7 +1509,7 @@
     height: 52px;
     margin: 0 2px;
     padding: 2px 8px;
-    font-size: 12px;
+    font-size: 14px;
     -unity-text-align: middle-center;
     white-space: nowrap;
 }
@@ -1524,7 +1524,7 @@
 }
 
 .combat-small {
-    font-size: 12px;
+    font-size: 14px;
     white-space: normal;
 }
 
@@ -1550,7 +1550,7 @@
 .combat-log-toggle {
     width: 130px;
     height: 24px;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .combat-log-scroll {
@@ -1558,7 +1558,7 @@
 }
 
 .combat-log-entry {
-    font-size: 12px;
+    font-size: 14px;
     white-space: normal;
     margin: 2px 0;
 }
@@ -1568,7 +1568,7 @@
 }
 
 .combat-log-detail {
-    font-size: 11px;
+    font-size: 14px;
     white-space: normal;
     margin-left: 16px;
 }
@@ -1607,14 +1607,14 @@
     left: 10px;
     bottom: 30px;
     width: 700px;
-    font-size: 12px;
+    font-size: 14px;
     white-space: normal;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
 }
 
 .combat-hover {
     position: absolute;
-    font-size: 12px;
+    font-size: 14px;
     background-color: rgba(20, 17, 14, 0.94);
     border-width: 1px;
     border-color: rgb(110, 92, 64);
@@ -1666,7 +1666,7 @@
 .readable-text {
     white-space: normal;
     color: rgb(40, 30, 20);
-    font-size: 15px;
+    font-size: 16px;
     margin-bottom: 8px;
 }
 
@@ -1722,4 +1722,349 @@
     margin-bottom: 2px;
     border-width: 1px;
     border-color: rgb(150, 122, 78);
+}
+
+/* ==== V-3: the painted skin ====
+   Dark wood panels with brass frames, parchment with iron, OFL fonts (Alegreya for text, Cinzel for titles) and painted
+   icons. The textures are made by Code/Editor/UiSkinBuilder.cs (CRPG/Art/Build UI Skin); remake them there, not by hand.
+   These rules come last on purpose: they override the flat colors above without touching layout. */
+
+.crpg-root {
+    -unity-font-definition: url("../Fonts/Alegreya SDF.asset");
+    font-size: 16px;
+}
+
+.game-title,
+.window-title,
+.section-title,
+.screen-title,
+.dialogue-speaker,
+.readable-title,
+.end-title,
+.hint-title,
+.journal-title,
+.combat-banner-title,
+.step-title,
+.creation-header {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+}
+
+.game-title {
+    font-size: 54px;
+    color: rgb(232, 196, 124);
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+    letter-spacing: 4px;
+}
+
+/* Wood with a brass frame: the main windows and the dialogue box. */
+.window,
+.dialogue-panel,
+.save-screen,
+.options-screen,
+.end-panel {
+    background-image: url("../Skin/panel_wood.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 24;
+    -unity-slice-right: 24;
+    -unity-slice-top: 24;
+    -unity-slice-bottom: 24;
+    -unity-slice-scale: 0.75px;
+    border-width: 0;
+    border-radius: 0;
+}
+
+.window {
+    padding: 14px 20px;
+}
+
+.dialogue-panel {
+    padding: 20px 26px;
+}
+
+/* Darker wood, iron frame: the HUD strips, cards and hover tips. */
+.combat-turn-order,
+.combat-bar,
+.combat-more,
+.combat-spells,
+.combat-log,
+.combat-banner,
+.quick-card,
+.hover-tip,
+.hint-panel {
+    background-image: url("../Skin/panel_dark.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 0.7px;
+    border-width: 0;
+    border-radius: 0;
+}
+
+.combat-bar,
+.combat-more,
+.combat-spells {
+    padding: 8px 12px 10px 12px;
+}
+
+.quick-card:hover {
+    -unity-background-image-tint-color: rgb(255, 236, 200);
+}
+
+.hint-title {
+    color: rgb(226, 196, 132);
+}
+
+/* The prompt keeps its bright frame so it still reads as "waiting on you". */
+.combat-prompt {
+    background-image: url("../Skin/panel_dark.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 0.7px;
+    border-color: rgb(242, 200, 75);
+    border-radius: 0;
+}
+
+/* Parchment with an iron frame: books, letters and the ending pages. */
+.readable-panel {
+    background-image: url("../Skin/panel_parchment.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 0.75px;
+    border-width: 0;
+    border-radius: 0;
+    padding: 24px 28px;
+}
+
+/* Sunken slots and option cards. */
+.slot,
+.option {
+    background-image: url("../Skin/slot.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    border-width: 0;
+}
+
+.option:hover {
+    -unity-background-image-tint-color: rgb(255, 230, 190);
+}
+
+/* Buttons: wood with a thin brass edge; brighter on hover; leather for the main choice. */
+.crpg-button {
+    background-image: url("../Skin/button.png");
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 8;
+    -unity-slice-right: 8;
+    -unity-slice-top: 8;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 0.75px;
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(236, 224, 198);
+}
+
+.crpg-button:hover {
+    background-image: url("../Skin/button_hover.png");
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.crpg-button--primary {
+    background-image: url("../Skin/button_primary.png");
+    -unity-font-style: bold;
+}
+
+.crpg-button--primary:hover {
+    background-image: url("../Skin/button_primary.png");
+    -unity-background-image-tint-color: rgb(255, 225, 190);
+}
+
+.crpg-button--quiet,
+.crpg-button--quiet:hover {
+    background-image: none;
+}
+
+.combat-action--selected {
+    background-image: url("../Skin/button_hover.png");
+    -unity-background-image-tint-color: rgb(255, 214, 150);
+}
+
+.menu-screen {
+    background-image: url("../Skin/menu_backdrop.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.menu-button {
+    font-size: 20px;
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    letter-spacing: 1px;
+}
+
+/* ---- Icons (the picture comes from the --key class) ---- */
+
+.action-icon,
+.item-icon,
+.condition-icon {
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.combat-action {
+    min-width: 84px;
+    font-size: 14px;
+}
+
+.action-icon {
+    position: absolute;
+    left: 6px;
+    top: 13px;
+    width: 26px;
+    height: 26px;
+}
+
+.item-icon {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 1px;
+}
+
+.combat-tile-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.condition-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+}
+
+.action-icon--strike { background-image: url("../Skin/Icons/action-strike.png"); }
+.action-icon--move { background-image: url("../Skin/Icons/action-move.png"); }
+.action-icon--step { background-image: url("../Skin/Icons/action-step.png"); }
+.action-icon--shield { background-image: url("../Skin/Icons/action-shield.png"); }
+.action-icon--seek { background-image: url("../Skin/Icons/action-seek.png"); }
+.action-icon--hide { background-image: url("../Skin/Icons/action-hide.png"); }
+.action-icon--spell { background-image: url("../Skin/Icons/action-spell.png"); }
+.action-icon--item { background-image: url("../Skin/Icons/action-item.png"); }
+.action-icon--maneuver { background-image: url("../Skin/Icons/action-maneuver.png"); }
+.action-icon--delay { background-image: url("../Skin/Icons/action-delay.png"); }
+.action-icon--end { background-image: url("../Skin/Icons/action-end.png"); }
+.action-icon--stand { background-image: url("../Skin/Icons/action-stand.png"); }
+.action-icon--other { background-image: url("../Skin/Icons/action-other.png"); }
+
+.item-icon--weapon { background-image: url("../Skin/Icons/item-weapon.png"); }
+.item-icon--armor { background-image: url("../Skin/Icons/item-armor.png"); }
+.item-icon--shield { background-image: url("../Skin/Icons/item-shield.png"); }
+.item-icon--consumable { background-image: url("../Skin/Icons/item-consumable.png"); }
+.item-icon--ammo { background-image: url("../Skin/Icons/item-ammo.png"); }
+.item-icon--gear { background-image: url("../Skin/Icons/item-gear.png"); }
+.item-icon--treasure { background-image: url("../Skin/Icons/item-treasure.png"); }
+.item-icon--scroll { background-image: url("../Skin/Icons/item-scroll.png"); }
+.item-icon--magic { background-image: url("../Skin/Icons/item-magic.png"); }
+
+.condition-icon--frightened { background-image: url("../Skin/Icons/condition-frightened.png"); }
+.condition-icon--off-guard { background-image: url("../Skin/Icons/condition-off-guard.png"); }
+.condition-icon--prone { background-image: url("../Skin/Icons/condition-prone.png"); }
+.condition-icon--dying { background-image: url("../Skin/Icons/condition-dying.png"); }
+.condition-icon--wounded { background-image: url("../Skin/Icons/condition-wounded.png"); }
+.condition-icon--unconscious { background-image: url("../Skin/Icons/condition-unconscious.png"); }
+.condition-icon--sickened { background-image: url("../Skin/Icons/condition-sickened.png"); }
+.condition-icon--slowed { background-image: url("../Skin/Icons/condition-slowed.png"); }
+.condition-icon--stunned { background-image: url("../Skin/Icons/condition-stunned.png"); }
+.condition-icon--grabbed { background-image: url("../Skin/Icons/condition-grabbed.png"); }
+.condition-icon--hidden { background-image: url("../Skin/Icons/condition-hidden.png"); }
+.condition-icon--burning { background-image: url("../Skin/Icons/condition-burning.png"); }
+.condition-icon--other { background-image: url("../Skin/Icons/condition-other.png"); }
+
+/* Floating combat text (the colors used to be set in code). */
+.combat-float--critical { color: rgb(255, 140, 38); font-size: 22px; }
+.combat-float--hit { color: rgb(255, 230, 90); }
+.combat-float--miss { color: rgb(190, 204, 230); }
+.combat-float--heal { color: rgb(115, 255, 128); }
+.combat-float--plain { color: rgb(255, 255, 255); }
+
+/* Toasts drop to the strip under the windows while one is open (they used to cover the inventory header). */
+.toast-stack--windows {
+    top: auto;
+    bottom: 34px;
+    margin-left: -150px;
+    flex-direction: column-reverse;
+}
+
+/* Tight spots after the larger V-3 text: item cells keep a smaller caption and the icon goes in the corner;
+   member tabs get room for a full name; action buttons keep their width instead of clipping their names. */
+.item {
+    padding: 2px;
+}
+
+.item .item-icon {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+}
+
+.item-name {
+    font-size: 13px;
+}
+
+.member-tab {
+    width: 136px;
+}
+
+.combat-action {
+    flex-shrink: 0;
+}
+
+/* The icon sits over the button's left edge (see CombatHudView.WithIcon). */
+.combat-action-wrap {
+    flex-shrink: 0;
+}
+
+.combat-action-wrap > .combat-action {
+    flex-grow: 1;
+    padding-left: 30px;
+}
+
+.combat-action-wrap > .action-icon {
+    left: 7px;
+    top: 15px;
+    width: 22px;
+    height: 22px;
+}
+
+.action-icon--disabled {
+    opacity: 0.4;
+}
+
+.window,
+.dialogue-panel,
+.save-screen,
+.options-screen,
+.end-panel,
+.readable-panel {
+    -unity-slice-scale: 0.55px;
+}
+
+.crpg-button {
+    -unity-slice-scale: 0.6px;
+}
+
+.item-row .item-icon {
+    margin-right: 6px;
 }

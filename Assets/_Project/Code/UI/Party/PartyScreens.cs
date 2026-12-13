@@ -273,6 +273,7 @@ namespace Crpg.UI.Party
         private void LateUpdate()
         {
             _hadPendingAction = combat != null && combat.InCombat && combat.PendingAction != null;
+            _notes?.SetWindowsOpen(SheetOpen || InventoryOpen || JournalOpen || CampOpen || (_sideWindow != null && _sideWindow.style.display == DisplayStyle.Flex));
         }
 
         private void OnSaveMessage(string line) => _notes?.ShowText(line, Time.unscaledTime);
@@ -633,7 +634,7 @@ namespace Crpg.UI.Party
             var header = UiKit.Box("window-header");
             header.Add(UiKit.Label(title, "window-title"));
             header.Add(UiKit.Box("member-tabs"));
-            var close = UiKit.Button("✕", () => Show(window, false), "crpg-button--quiet");
+            var close = UiKit.Button("×", () => Show(window, false), "crpg-button--quiet");
             header.Add(close);
             window.Add(header);
             body = UiKit.Box("window-body");

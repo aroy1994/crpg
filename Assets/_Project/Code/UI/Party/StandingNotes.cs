@@ -36,6 +36,12 @@ namespace Crpg.UI.Party
             root.Add(_stack);
         }
 
+        /// <summary>V-3: while a window is open the toasts move to the strip under it, so they don't cover its header.</summary>
+        public void SetWindowsOpen(bool open)
+        {
+            _stack.EnableInClassList("toast-stack--windows", open);
+        }
+
         /// <summary>Lines of the toasts on screen, newest last (tests read these).</summary>
         public IReadOnlyList<string> Visible => _shown.SelectMany(s => s.toast.Query<Label>().ToList().Select(l => l.text)).ToList();
 
