@@ -235,6 +235,8 @@ namespace Crpg.Editor
             Fire,
             Dust,
             Embers,
+            Birds,
+            Leaves,
         }
 
         /// <summary>A simple particle effect (chimney smoke, campfire flames, drifting mine dust, ward sparks).</summary>
@@ -307,6 +309,45 @@ namespace Crpg.Editor
                     size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.3f));
                     color.color = Fade(new Color(0.8f, 0.55f, 1f), 1f);
                     renderer.sharedMaterial = ParticleMaterial("Kit Fire", additive: true);
+                    break;
+                case ParticleLook.Birds:
+                    // V-1: a few dark birds wheeling high over the town.
+                    main.startLifetime = 40f;
+                    main.startSpeed = 0f;
+                    main.startSize = new ParticleSystem.MinMaxCurve(0.28f, 0.4f);
+                    main.startColor = new Color(0.12f, 0.11f, 0.12f, 1f);
+                    main.maxParticles = 7;
+                    emission.rateOverTime = 0.2f;
+                    shape.shapeType = ParticleSystemShapeType.Circle;
+                    shape.radius = 14f;
+                    shape.rotation = new Vector3(-90f, 0f, 0f);
+                    var orbit = system.velocityOverLifetime;
+                    orbit.enabled = true;
+                    orbit.space = ParticleSystemSimulationSpace.Local;
+                    orbit.orbitalY = 0.25f;
+                    noise.strength = 0.6f;
+                    noise.frequency = 0.15f;
+                    main.simulationSpace = ParticleSystemSimulationSpace.Local;
+                    size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 1f));
+                    color.color = Fade(new Color(0.12f, 0.11f, 0.12f), 1f);
+                    renderer.sharedMaterial = ParticleMaterial("Kit Smoke", additive: false);
+                    break;
+                case ParticleLook.Leaves:
+                    // V-1: leaves drifting down from the trees.
+                    main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 8f);
+                    main.startSpeed = 0.1f;
+                    main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.14f);
+                    main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.55f, 0.42f, 0.18f, 1f), new Color(0.38f, 0.45f, 0.2f, 1f));
+                    main.gravityModifier = 0.015f;
+                    main.maxParticles = 60;
+                    emission.rateOverTime = 2f * scale;
+                    shape.shapeType = ParticleSystemShapeType.Box;
+                    shape.scale = new Vector3(10f, 1f, 8f) * scale;
+                    noise.strength = 0.8f;
+                    noise.frequency = 0.4f;
+                    size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 1f));
+                    color.color = Fade(new Color(0.6f, 0.5f, 0.25f), 1f);
+                    renderer.sharedMaterial = ParticleMaterial("Kit Smoke", additive: false);
                     break;
                 default:
                     main.startLifetime = 10f;

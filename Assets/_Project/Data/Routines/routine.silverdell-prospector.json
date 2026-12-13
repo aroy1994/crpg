@@ -1,0 +1,38 @@
+{
+  "id": "routine.silverdell-prospector",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prospector",
+  "description": "A newcomer chasing silver: around the Diggings and the assay house by day, the tavern late.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 19,
+      "activity": "wander",
+      "spots": [
+        "silverdell.diggings",
+        "silverdell.market",
+        "silverdell.main-street-east",
+        "silverdell.assay"
+      ]
+    },
+    {
+      "from": 19,
+      "to": 1,
+      "activity": "wander",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ]
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-tent",
+        "silverdell.home-diggings-2"
+      ]
+    }
+  ]
+}

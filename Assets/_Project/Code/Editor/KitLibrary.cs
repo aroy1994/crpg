@@ -29,6 +29,7 @@ namespace Crpg.Editor
             "grass_patch", "flower_patch", "mud_puddle", "rail_straight", "rail_end", "fuse_coil", "pickaxe", "lantern_hanging",
             "sealed_order", "ledger", "letters", "banner_badge", "candle_cluster", "mine_beam", "laundry_line",
             "mine_support_frame", "ladder",
+            "hanging_sign_board", "washing_posts", "washing_shirt", "washing_sheet", "washing_trousers", "washing_cloth_red",
         };
 
         public const string SmokePoint = "Smoke Point";

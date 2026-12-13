@@ -246,6 +246,7 @@ namespace Crpg.Unity.Exploration
         {
             UpdateLighting();
             UpdateAfflictions();
+            FlowClock();
             if (combat == null || combat.InCombat || Time.time < _nextTick)
             {
                 return;
@@ -637,6 +638,45 @@ namespace Crpg.Unity.Exploration
             }
 
             return Vision.Normal;
+        }
+
+        // ---- V-1: the clock moves while exploring ----
+
+        private double _clockCarry;
+
+        /// <summary>
+        /// While the party explores (no fight, conversation or menu, the game not paused), game time passes at the
+        /// settings' rate, so the town's day turns: routines, lit windows and the light follow the clock.
+        /// </summary>
+        private void FlowClock()
+        {
+            var party = Party;
+            var rate = Settings.ClockMinutesPerRealMinute;
+            if (party == null || rate <= 0 || Time.timeScale <= 0f || (combat != null && combat.InCombat)
+                || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen || Crpg.Unity.Interface.UiPointer.IsMenuOpen())
+            {
+                return;
+            }
+
+            _clockCarry += Time.deltaTime / 60.0 * rate;
+            if (_clockCarry >= 1)
+            {
+                var minutes = (int)_clockCarry;
+                _clockCarry -= minutes;
+                party.Clock.Advance(minutes);
+            }
+        }
+
+        /// <summary>
+        /// V-1: the scene's light before darkness dims it. Time-of-day lighting sets it as the day turns; without one,
+        /// it stays as the scene was built.
+        /// </summary>
+        public void SetBaseLighting(float sunIntensity, Color sky, Color equator, Color ground)
+        {
+            _sunIntensity = sunIntensity;
+            _sky = sky;
+            _equator = equator;
+            _ground = ground;
         }
 
         // ---- Light in the scene ----

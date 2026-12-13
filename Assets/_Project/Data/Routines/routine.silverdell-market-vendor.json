@@ -1,0 +1,38 @@
+{
+  "id": "routine.silverdell-market-vendor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Market vendor",
+  "description": "Keeps a market stall by day, then the Lucky Strike.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.stall-2",
+        "silverdell.stall-3",
+        "silverdell.stall-4"
+      ]
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ]
+    },
+    {
+      "from": 21,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-1",
+        "silverdell.home-diggings-2",
+        "silverdell.home-diggings-3"
+      ]
+    }
+  ]
+}

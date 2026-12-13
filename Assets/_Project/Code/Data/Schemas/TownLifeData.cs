@@ -1,0 +1,122 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Crpg.Data
+{
+    /// <summary>
+    /// V-1: a townsperson's day, on the party clock. Each slot runs from one hour to another (wrapping past midnight
+    /// is fine) and names an activity and the scene spots it happens at (<c>RoutineSpot</c> IDs). An hour no slot
+    /// covers means the person is at home, indoors and out of sight.
+    /// </summary>
+    public sealed class RoutineData : ContentItem
+    {
+        /// <summary>Stand and work at one spot (a stall, the gate), turning now and then.</summary>
+        public const string Work = "work";
+
+        /// <summary>Walk between the slot's spots, pausing at each.</summary>
+        public const string Wander = "wander";
+
+        /// <summary>Walk the spots in order with a lantern (the night watch).</summary>
+        public const string Patrol = "patrol";
+
+        /// <summary>Indoors: walks to the slot's spot (a door) and goes inside.</summary>
+        public const string Home = "home";
+
+        public static readonly IReadOnlyCollection<string> Activities = new[] { Work, Wander, Patrol, Home };
+
+        public List<RoutineSlotData> Slots { get; set; } = new List<RoutineSlotData>();
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Slots.Count == 0)
+            {
+                yield return "a routine needs at least one slot";
+            }
+
+            foreach (var slot in Slots)
+            {
+                if (slot.From < 0 || slot.From > 23 || slot.To < 0 || slot.To > 24 || slot.From == slot.To)
+                {
+                    yield return $"slot {slot.From}-{slot.To}: hours must be 0-24 and differ";
+                }
+
+                if (!Activities.Contains(slot.Activity))
+                {
+                    yield return $"slot {slot.From}-{slot.To}: activity \"{slot.Activity}\" must be work, wander, patrol or home";
+                }
+
+                if (slot.Spots.Count == 0 || slot.Spots.Any(string.IsNullOrWhiteSpace))
+                {
+                    yield return $"slot {slot.From}-{slot.To}: needs at least one spot";
+                }
+            }
+        }
+    }
+
+    public sealed class RoutineSlotData
+    {
+        /// <summary>The hour the slot starts (0–23).</summary>
+        public int From { get; set; }
+
+        /// <summary>The hour it ends (1–24); smaller than From for a slot that runs past midnight.</summary>
+        public int To { get; set; }
+
+        public string Activity { get; set; } = RoutineData.Wander;
+
+        /// <summary>Scene spot IDs (RoutineSpot markers), such as "silverdell.market".</summary>
+        public List<string> Spots { get; set; } = new List<string>();
+
+        /// <summary>Carries a lantern (lit from dusk to dawn).</summary>
+        public bool Lantern { get; set; }
+    }
+
+    /// <summary>
+    /// V-1: lines overheard in an area as the party passes (floating text over a townsperson, never a conversation).
+    /// The story flags choose which set is current: after the blast, after M5, after M7.
+    /// </summary>
+    public sealed class BarkData : ContentItem
+    {
+        /// <summary>Where it can be heard (an area ID); empty for anywhere in a town.</summary>
+        public string AreaId { get; set; }
+
+        public List<string> Lines { get; set; } = new List<string>();
+
+        public List<string> RequiresFlags { get; set; } = new List<string>();
+
+        public List<string> RequiresNotFlags { get; set; } = new List<string>();
+
+        /// <summary>Only while the Mark shows but is covered (gloves): "Gloves indoors?"</summary>
+        public bool MarkHidden { get; set; }
+
+        public override IEnumerable<string> CheckFields()
+        {
+            if (Lines.Count == 0 || Lines.Any(string.IsNullOrWhiteSpace))
+            {
+                yield return "a bark set needs lines, none blank";
+            }
+
+            foreach (var line in Lines.Where(l => l != null && l.Split(' ').Length > 20))
+            {
+                yield return $"\"{line}\" is too long for a bark (20 words at most)";
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var id in RequiresFlags.Concat(RequiresNotFlags))
+            {
+                yield return new ContentReference("requiresFlags", id, typeof(FlagData));
+            }
+
+            if (!string.IsNullOrEmpty(AreaId))
+            {
+                yield return new ContentReference("areaId", AreaId, typeof(AreaData));
+            }
+        }
+    }
+}

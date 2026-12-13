@@ -1,0 +1,19 @@
+{
+  "id": "bark.silverdell-lucky-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lucky Strike talk",
+  "description": "Lucky Strike talk (overheard in passing).",
+  "areaId": "area.lucky-strike",
+  "lines": [
+    "The Emperor's dying. When he does, the Duke means to be next.",
+    "Baron Harwick would sooner eat his own boots than bow to Blackwood.",
+    "Lady Thorne owes more than the whole vale is worth.",
+    "Put it on the tab, Barnaby. I'm good for it.",
+    "The old folk in the woods can cure the sleeping sickness."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

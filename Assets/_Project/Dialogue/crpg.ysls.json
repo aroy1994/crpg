@@ -71,6 +71,19 @@
       ]
     },
     {
+      "yarnName": "pass_until_hour",
+      "definitionName": "pass_until_hour",
+      "language": "csharp",
+      "documentation": "V-1: advance the party clock to the next time it's this hour (0-23).",
+      "parameters": [
+        {
+          "name": "hour",
+          "type": "number",
+          "documentation": "Hour of the day, 0-23."
+        }
+      ]
+    },
+    {
       "yarnName": "news",
       "definitionName": "news",
       "language": "csharp",

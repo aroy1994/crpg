@@ -191,6 +191,7 @@ catch the block form).
 |---|---|
 | `<<fight encounter.mine-banner-hideout>>` | Starts the fight with that encounter in this scene once the conversation closes. Pair it with a **parley** encounter (`EncounterMarker.Parley`): its creatures don't attack on sight, so a story trigger can open the talk first (clicking them still attacks). |
 | `<<pass_time 60>>` | Advances the party clock by some minutes (digging out the trapped miners). |
+| `<<pass_until_hour 9>>` | Advances the clock to the next time it's that hour (0–23): waking in the morning. Silverdell's routines and light follow the clock. |
 | `victoryFlag` on an encounter | Not Yarn: a flag set when the party wins that fight (`flag.m3-saboteurs-beaten`, `flag.m5-vettel-beaten`), for triggers and Yarn to follow it. |
 
 Mine scripts live in `Dialogue/Mine/` (M3 Upper Workings, M5 Deep Works). Things to search are Talk interactables,

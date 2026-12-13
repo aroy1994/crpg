@@ -1,0 +1,37 @@
+{
+  "id": "routine.silverdell-carter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Carter",
+  "description": "Brings carts up the Ravensmoor road and through the market; the Lucky Strike in the evening.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 17,
+      "activity": "wander",
+      "spots": [
+        "silverdell.road-south",
+        "silverdell.main-street-mid",
+        "silverdell.market",
+        "silverdell.main-street-east"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 22,
+      "activity": "wander",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ]
+    },
+    {
+      "from": 22,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-tent"
+      ]
+    }
+  ]
+}

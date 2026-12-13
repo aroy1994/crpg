@@ -241,6 +241,12 @@ namespace Crpg.Data
 
         /// <summary>How close (feet) a searching character must come to a hidden thing for the secret check.</summary>
         public int SearchRangeFeet { get; set; } = 30;
+
+        /// <summary>
+        /// V-1: game minutes that pass per real minute while exploring (not in fights, conversations or menus), so the
+        /// town's day goes round. 0 stops the clock between rests and story events.
+        /// </summary>
+        public double ClockMinutesPerRealMinute { get; set; } = 6;
     }
 
     public sealed class LockGradeData

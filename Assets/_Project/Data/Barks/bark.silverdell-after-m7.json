@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-after-m7",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the council",
+  "description": "After the council (overheard in passing).",
+  "lines": [
+    "Lords and bankers fighting over our silver. Same as ever.",
+    "The Lady's still here. I'll give her that.",
+    "They say the council near came to blows on the green.",
+    "Picks are back in the mine. Feels wrong, somehow."
+  ],
+  "requiresFlags": [
+    "flag.m7-done"
+  ],
+  "requiresNotFlags": []
+}

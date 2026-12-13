@@ -1,0 +1,38 @@
+{
+  "id": "routine.silverdell-laundress",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Washerwoman",
+  "description": "At the washing lines by day, the market and the well after.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 16,
+      "activity": "work",
+      "spots": [
+        "silverdell.laundry-old-dell",
+        "silverdell.laundry-diggings"
+      ]
+    },
+    {
+      "from": 16,
+      "to": 20,
+      "activity": "wander",
+      "spots": [
+        "silverdell.market",
+        "silverdell.well"
+      ]
+    },
+    {
+      "from": 20,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1",
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3",
+        "silverdell.home-old-dell-4"
+      ]
+    }
+  ]
+}

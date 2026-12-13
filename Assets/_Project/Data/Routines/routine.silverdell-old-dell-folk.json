@@ -1,0 +1,49 @@
+{
+  "id": "routine.silverdell-old-dell-folk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Dell villager",
+  "description": "Up early at the well, out to the fields and the mill, back to the green at evening.",
+  "slots": [
+    {
+      "from": 6,
+      "to": 9,
+      "activity": "wander",
+      "spots": [
+        "silverdell.well",
+        "silverdell.green",
+        "silverdell.chapel-steps"
+      ]
+    },
+    {
+      "from": 9,
+      "to": 17,
+      "activity": "work",
+      "spots": [
+        "silverdell.fields",
+        "silverdell.mill",
+        "silverdell.fields"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 21,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ]
+    },
+    {
+      "from": 21,
+      "to": 6,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1",
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3",
+        "silverdell.home-old-dell-4"
+      ]
+    }
+  ]
+}

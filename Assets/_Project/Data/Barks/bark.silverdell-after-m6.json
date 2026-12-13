@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-after-m6",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the deep halls",
+  "description": "After the deep halls (overheard in passing).",
+  "lines": [
+    "The ring-stones under the hill were put there by giants.",
+    "The old watchers never died. They walk the world in plain clothes, watching.",
+    "Whatever's under that hill, it was there before the Empire."
+  ],
+  "requiresFlags": [
+    "flag.m6-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

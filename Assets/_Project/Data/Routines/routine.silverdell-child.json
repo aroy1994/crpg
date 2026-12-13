@@ -1,0 +1,50 @@
+{
+  "id": "routine.silverdell-child",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Child",
+  "description": "Plays on the village green and runs about the market; home for dinner and before dark.",
+  "slots": [
+    {
+      "from": 8,
+      "to": 12,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ]
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1",
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3",
+        "silverdell.home-old-dell-4"
+      ]
+    },
+    {
+      "from": 13,
+      "to": 18,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.laundry-old-dell",
+        "silverdell.market"
+      ]
+    },
+    {
+      "from": 18,
+      "to": 8,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1",
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3",
+        "silverdell.home-old-dell-4"
+      ]
+    }
+  ]
+}

@@ -80,6 +80,9 @@ namespace Crpg.Game.Dialogue
         /// <summary>T-5: time passes in a conversation (digging out the trapped miners).</summary>
         public void PassTime(int minutes) => Party.Clock.Advance(minutes);
 
+        /// <summary>V-1: moves the clock on to the next time it's the given hour (0–23), such as waking in the morning.</summary>
+        public void PassUntilHour(int hour) => Party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(Party.Clock.Minutes, hour));
+
         /// <summary>T-4: news that reaches a recruited companion wherever they are (in the party or waiting at camp), such as
         /// Wren hearing that the player took Blackwood's silver. Companions never recruited don't hear it.</summary>
         public void News(string companionId, int amount)

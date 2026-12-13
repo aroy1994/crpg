@@ -1,0 +1,41 @@
+{
+  "id": "routine.silverdell-shopper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Townsperson shopping",
+  "description": "Old Dell folk at the market and the counting-house by day, the chapel at evening.",
+  "slots": [
+    {
+      "from": 8,
+      "to": 17,
+      "activity": "wander",
+      "spots": [
+        "silverdell.market",
+        "silverdell.main-street-mid",
+        "silverdell.assay",
+        "silverdell.counting-house"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 20,
+      "activity": "wander",
+      "spots": [
+        "silverdell.main-street-mid",
+        "silverdell.chapel-steps",
+        "silverdell.green"
+      ]
+    },
+    {
+      "from": 20,
+      "to": 8,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1",
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3",
+        "silverdell.home-old-dell-4"
+      ]
+    }
+  ]
+}

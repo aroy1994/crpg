@@ -208,6 +208,7 @@ namespace Crpg.Tests.EditMode.Game
                 case "meet": Api.Meet(a[0]); break;
                 case "mark": Api.Mark(a[0]); break;
                 case "pass_time": Api.PassTime(int.Parse(a[0])); break;
+                case "pass_until_hour": Api.PassUntilHour(int.Parse(a[0])); break;
                 case "news": Api.News(a[0], int.Parse(a[1])); break;
                 case "anathema": Api.AnathemaStrike(1); break;
                 case "anathema_gift": Api.AnathemaStrike(3); break;

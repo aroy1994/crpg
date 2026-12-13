@@ -1,0 +1,15 @@
+{
+  "id": "bark.silverdell-camp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company camp talk",
+  "description": "Grey Company camp talk (overheard in passing).",
+  "areaId": "area.grey-company-camp",
+  "lines": [
+    "Pay's late again. Captain says it's coming.",
+    "Quiet road today. I don't trust a quiet road.",
+    "Keep the fire low. No sense telling the hills where we sleep."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": []
+}

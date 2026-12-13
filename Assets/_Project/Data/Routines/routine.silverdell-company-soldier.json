@@ -1,0 +1,29 @@
+{
+  "id": "routine.silverdell-company-soldier",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company soldier",
+  "description": "Keeps to the Grey Company camp; walks its edge with a lantern at night.",
+  "slots": [
+    {
+      "from": 6,
+      "to": 20,
+      "activity": "wander",
+      "spots": [
+        "silverdell.camp"
+      ]
+    },
+    {
+      "from": 20,
+      "to": 6,
+      "activity": "patrol",
+      "spots": [
+        "silverdell.camp-north",
+        "silverdell.camp-east",
+        "silverdell.camp-south",
+        "silverdell.camp-west"
+      ],
+      "lantern": true
+    }
+  ]
+}

@@ -125,7 +125,6 @@ namespace Crpg.Editor
             }
 
             Kit(env, "firewood_stack", "Firewood", new Vector3(-25.5f, 0f, 9f), 90f);
-            Decor(env, "laundry_line", "Washing", new Vector3(-12f, 0f, 14f), 10f);
             Kit(env, "trough", "Trough", new Vector3(-17.5f, 0f, -5.4f));
             Person(people, "Hettie Larch", new Vector3(-20f, 0f, -5f), "Silverdell_HettieLarch", new Color(0.55f, 0.5f, 0.42f));
 
@@ -200,7 +199,6 @@ namespace Crpg.Editor
 
             Kit(env, "tent_canvas", "Prospector's Tent", new Vector3(18.5f, 0f, -14.5f), 5f);
             Kit(env, "tent_large", "Store Tent", new Vector3(47f, 0f, -12f), 90f);
-            Decor(env, "laundry_line", "Washing", new Vector3(36f, 0f, -16.5f), 0f);
             Kit(env, "firewood_stack", "Firewood", new Vector3(44.5f, 0f, -7.5f), 20f);
             Kit(env, "signboard", "Diggings Sign", new Vector3(-6.5f, 0f, -4.6f), 0f);
             ReadSpot(env, "Ashen Proclamation", new Vector3(-4.6f, 1.4f, -4.6f), "Read_AshenProclamation");
@@ -310,7 +308,7 @@ namespace Crpg.Editor
             Scatter(dressing, SilverdellBounds, 6f, 0.35f, new[] { "bush_a", "bush_b", "rock_a", "rock_c" }, OffThePaths, 2.2f);
             Scatter(dressing, SilverdellBounds, 2.6f, 0.4f, new[] { "grass_patch", "grass_patch", "flower_patch" }, OffThePaths, 1f);
             ChimneySmoke(env, life);
-            SilverdellTownsfolk(life);
+            SilverdellLife(env, life, lights);
 
             // T-4: the main quest's town beats. Rook's hearing is in the chapel (Chapel_StWendel); back from the Upper
             // Workings (M4), the news and Sir Garrick's visit come wherever the player is in town.
@@ -544,20 +542,6 @@ namespace Crpg.Editor
             }
 
             Object.DestroyImmediate(capsule.GetComponent<MeshRenderer>());
-        }
-
-        private static void SilverdellTownsfolk(GameObject life)
-        {
-            Color Muted(float r, float g, float b) => new Color(r, g, b);
-            var miner = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.33f, 0.29f, 0.24f), ["_CLOTH2COLOR"] = Muted(0.22f, 0.2f, 0.18f), ["_HAIRCOLOR"] = Muted(0.12f, 0.09f, 0.07f) };
-            var carter = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.42f, 0.3f, 0.2f), ["_CLOTH2COLOR"] = Muted(0.3f, 0.32f, 0.24f), ["_HAIRCOLOR"] = Muted(0.35f, 0.22f, 0.1f) };
-            var soldier = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.36f, 0.37f, 0.38f), ["_CLOTH2COLOR"] = Muted(0.25f, 0.25f, 0.26f), ["_METAL1COLOR"] = Muted(0.5f, 0.5f, 0.52f), ["_HAIRCOLOR"] = Muted(0.2f, 0.15f, 0.1f) };
-            var shopper = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Muted(0.45f, 0.32f, 0.3f), ["_CLOTH2COLOR"] = Muted(0.3f, 0.26f, 0.22f), ["_METAL1COLOR"] = Muted(0.45f, 0.4f, 0.32f), ["_HAIRCOLOR"] = Muted(0.3f, 0.18f, 0.08f) };
-            Townsfolk(life, "Townsfolk Miner", false, PlainClothes, miner, new Vector3(20f, 0f, 1f), new Vector3(43f, 0f, 9f), new Vector3(46f, 0f, 16f), new Vector3(30f, 0f, -1f));
-            Townsfolk(life, "Townsfolk Shopper", true, WomanTravelling, shopper, new Vector3(-2f, 0f, -7.5f), new Vector3(9f, 0f, -7.5f), new Vector3(10f, 0f, -12.5f), new Vector3(-7f, 0f, -12.5f));
-            Townsfolk(life, "Townsfolk Carter", false, CleanShaven, carter, new Vector3(0f, 0f, -20f), new Vector3(0f, 0f, -4f), new Vector3(-12f, 0f, 0f));
-            Townsfolk(life, "Townsfolk At The Well", false, PlainClothes, carter, new Vector3(-30f, 0f, -9f), new Vector3(-38f, 0f, -1f), new Vector3(-24f, 0f, 1f));
-            Townsfolk(life, "Grey Company Sentry", false, Armored, soldier, new Vector3(28f, 0f, -23.4f), new Vector3(34.6f, 0f, -30f), new Vector3(28f, 0f, -36.6f), new Vector3(21.4f, 0f, -30f));
         }
     }
 }

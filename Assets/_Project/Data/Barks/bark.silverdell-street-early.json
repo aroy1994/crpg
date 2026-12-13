@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-street-early",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Street talk after the blast",
+  "description": "Street talk after the blast (overheard in passing).",
+  "lines": [
+    "The Lady can't hold this town with four guards and a prayer.",
+    "The Ashen are in town. Keep your herbs out of sight.",
+    "There's a Raven man in town buying up paper debts.",
+    "The Ashen burned a witch in Saint's Ford last spring. Wrong woman, they say.",
+    "They say the Collegium sent a magister. Now we'll get answers, or bills."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m5-done"
+  ]
+}

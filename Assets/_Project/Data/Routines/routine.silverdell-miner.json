@@ -1,0 +1,47 @@
+{
+  "id": "routine.silverdell-miner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Idle miner",
+  "description": "A miner with no work while the mine is shut: crowds the gate at dawn, hangs about the Diggings, drinks at night.",
+  "slots": [
+    {
+      "from": 5,
+      "to": 8,
+      "activity": "work",
+      "spots": [
+        "silverdell.gate-yard"
+      ]
+    },
+    {
+      "from": 8,
+      "to": 17,
+      "activity": "wander",
+      "spots": [
+        "silverdell.diggings",
+        "silverdell.mine-track",
+        "silverdell.gate-yard",
+        "silverdell.assay"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 23,
+      "activity": "wander",
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ]
+    },
+    {
+      "from": 23,
+      "to": 5,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-1",
+        "silverdell.home-diggings-2",
+        "silverdell.home-diggings-3"
+      ]
+    }
+  ]
+}

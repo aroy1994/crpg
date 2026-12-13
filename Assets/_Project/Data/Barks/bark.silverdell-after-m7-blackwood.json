@@ -1,0 +1,16 @@
+{
+  "id": "bark.silverdell-after-m7-blackwood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the proof went to Blackwood",
+  "description": "After the proof went to Blackwood (overheard in passing).",
+  "lines": [
+    "Raven riders on the Ravensmoor road again. I don't like it.",
+    "Penn's counting-house is busy. Too busy."
+  ],
+  "requiresFlags": [
+    "flag.m7-done",
+    "flag.m7-proof-blackwood"
+  ],
+  "requiresNotFlags": []
+}

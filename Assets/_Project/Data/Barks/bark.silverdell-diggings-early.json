@@ -1,0 +1,20 @@
+{
+  "id": "bark.silverdell-diggings-early",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diggings after the blast",
+  "description": "Diggings after the blast (overheard in passing).",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    "Mind the mud, it's deeper than it looks.",
+    "No digging till the guild says so. Not one pick.",
+    "Another cart of strangers. Every one of them smells of money.",
+    "It wasn't gas that blew the mine. My cousin smelled black powder.",
+    "There's silver enough down there to buy a crown.",
+    "Raven silver spends the same as any other. Doesn't mean I'll take it."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m5-done"
+  ]
+}

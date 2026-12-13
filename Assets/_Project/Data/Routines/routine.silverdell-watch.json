@@ -1,0 +1,31 @@
+{
+  "id": "routine.silverdell-watch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Town watch",
+  "description": "Lady Thorne's guards: at the mine gate and the main street by day, walking the street with lanterns at night.",
+  "slots": [
+    {
+      "from": 6,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.gate-yard",
+        "silverdell.main-street-mid"
+      ]
+    },
+    {
+      "from": 18,
+      "to": 6,
+      "activity": "patrol",
+      "spots": [
+        "silverdell.main-street-west",
+        "silverdell.main-street-mid",
+        "silverdell.tavern-front",
+        "silverdell.main-street-east",
+        "silverdell.main-street-mid"
+      ],
+      "lantern": true
+    }
+  ]
+}

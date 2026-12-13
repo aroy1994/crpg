@@ -3,6 +3,9 @@
 title: Chapel_Waking
 ---
 <<tend_wounds>>
+// V-1: three days asleep; the hero wakes in the morning, so the town is busy when they first walk out.
+<<pass_time 4320>>
+<<pass_until_hour 9>>
 Candlelight. Rough wool. Someone nearby is praying under their breath, the same few words over and over.
 <<meet individual.father-tobin>>
 Father Tobin: Easy. Easy, now. You've been asleep three days. You're in the Chapel of St. Wendel.

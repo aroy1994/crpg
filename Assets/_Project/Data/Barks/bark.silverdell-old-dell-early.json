@@ -1,0 +1,19 @@
+{
+  "id": "bark.silverdell-old-dell-early",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Dell after the blast",
+  "description": "Old Dell after the blast (overheard in passing).",
+  "areaId": "area.silverdell-old-dell",
+  "lines": [
+    "Saints keep the men still under that hill.",
+    "Did you hear the bell? Another one gone in the infirmary.",
+    "Lock your door tonight. That's all I'm saying.",
+    "Grey stream again. My apples taste of tin.",
+    "Something walked out of the mine that night. Dogs wouldn't stop howling."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m5-done"
+  ]
+}

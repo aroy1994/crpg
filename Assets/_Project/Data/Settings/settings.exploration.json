@@ -19,6 +19,7 @@
     "repairMinutes": 10,
     "crowbarItems": [ "item.crowbar", "item.crowbar-levered" ],
     "useSupplies": false,
-    "searchRangeFeet": 30
+    "searchRangeFeet": 30,
+    "clockMinutesPerRealMinute": 6
   }
 }

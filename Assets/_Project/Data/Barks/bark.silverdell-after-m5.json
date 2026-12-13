@@ -1,0 +1,19 @@
+{
+  "id": "bark.silverdell-after-m5",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the hideout",
+  "description": "After the hideout (overheard in passing).",
+  "lines": [
+    "Hired swords set that blast. Not gas, not bad luck.",
+    "Hollow Banners in our own hills. Who paid them, that's what I want to know.",
+    "The gate's open again, and nobody wants the first shift down.",
+    "My brother won't go near the deep gallery. Says the stone hums."
+  ],
+  "requiresFlags": [
+    "flag.m5-done"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}
