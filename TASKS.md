@@ -1761,8 +1761,42 @@ Spec section "P-2": fixes 7, 8 (click twice to confirm a Stride), 10, 11, 12, 13
 3. The outline shows behind any prop for both sides, so it can reveal an enemy hiding behind a wall that the party hasn't seen. Hide enemy outlines unless the enemy has been seen? (Default: show them.)
 4. Fix 14's turn-card item: I read it as the shortened name losing the number, and kept the number with the creature word. If the playtester meant the card should show the full name, the card needs to be wider. Which was it?
 
-## [ ] P-3 Playtest section C: character creation
-Spec section "P-3": fixes 16 to 20 (hide feats that don't work yet). **Result:**
+## [x] P-3 Playtest section C: character creation
+Spec section "P-3": fixes 16 to 20 (hide feats that don't work yet). **Result:** Section C is fixed. There's no review document in the repo, so I worked from the spec's fix list.
+
+- **Fix 16, selection:** every chosen card, option and step tab now shows a painted "selected" look (the primary button frame), and chosen options start with "✓". Swatches and portraits get a bright border.
+- **Fix 17, doctrine and saint:** these are now named sections on the Class step. Next is blocked until each one is chosen: the page scrolls to the missing section and says what's needed. Each saint card shows:
+  - the divine font;
+  - domains;
+  - favored weapon;
+  - divine skill;
+  - a one-line creed in quotes (the saint's first edict).
+- **Fix 18 (owner choice 4):**
+  - Feats that need engine support the game doesn't have yet are hidden in creation. A test checks that every ancestry and class at level 1 still has feats to pick.
+  - The ancestry feat slot is headed by the ancestry ("Ancestry feat (Human)"), not the class.
+  - The live sheet lists each feat once, grouped under its type, so Healing Hands appears once and Battle Medicine sits under Skill feats.
+- **Fix 19, layout:**
+  - The footer has a fixed height and the step body no longer scrolls the whole page.
+  - Step titles wrap, and the Feats title and reminders fit.
+  - The live sheet scrolls on its own.
+  - Creation tooltips sit beside the card they describe, in the painted skin.
+  - The difficulty tooltip already followed the pointer, so I left it.
+  - Review lists every feat (domain picks included) and the cleric's domain.
+- **Fix 20:**
+  - the two-free-boosts toggle is hidden when an ancestry has only free boosts and no flaw (humans), because there it changes nothing;
+  - a class with one key attribute has it picked for you;
+  - a background's Lore uses its one content name ("Imperial Law Lore");
+  - Lores have their own group on the sheet;
+  - the Name box takes focus, with a "Random name" button drawing from new per-ancestry name lists (setting-style, no real-world or Paizo names);
+  - heritage cards show a one-line summary.
+- Tests: 3 new EditMode tests (hidden feats leave options everywhere, the ancestry slot's heading, sample names). EditMode 1494 passed, 0 failed. PlayMode `M3ScreensTests`, `FirstHourSceneTests` and `ReleaseModeTests` pass; the full editor PlayMode suite ran with these changes (114 passed, 0 failed, 50 skipped). No ProjectSettings changes.
+- Screenshots: creation shots come with X-6's run (listed there).
+- This commit also carries P-4 work in progress.
+
+**Questions for the owner:**
+1. 461 of the 1,064 feats are marked as needing engine support and are now hidden in creation. I didn't change the level-up screen. Should it hide them too? (Default: level-up unchanged.)
+2. The random names are my own per-ancestry lists (8 to 12 each, in `Data/Ancestries`). Edit or replace them freely. Should names be split by gender? (Default: one shared list, so the player's gender isn't assumed.)
+3. The saint creed line is the saint's first edict, in quotes. Should each saint get a written creed instead? (Default: first edict.)
 
 ## [ ] P-4 Playtest section D: screen and feel
 Spec section "P-4": fixes 21 (the developer switch) to 29. **Result:**
