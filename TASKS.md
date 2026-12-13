@@ -1699,3 +1699,37 @@ Owner request: import the 9 new kits in `Tools/Blender/Imported/` and the redraw
 2. **Skarn hall roof:** ask the bot for a lighter turf/shingle colour map? (Default: listed for the bot computer, as with the vault door.)
 3. **Brood-mother scale:** brood-horror-02 draws her about 10 m tall. Is that the intended size, or is the sheet just illustrative? (Default: illustrative, as the sheet's NOTES suggest.)
 4. Please delete the empty folder `C:\workspace` (made by my first biomes run; the safety check won't let me remove a folder at drive level).
+
+# Batch 7: playtest fixes and release polish (queued 2026-12-13)
+
+**Runs unattended like Batch 6.** Spec: `docs/systems/batch-7.md`. Follow the "Overnight rules" in `docs/systems/overnight-1.md`. Push after every task, and put "Questions for the owner" in each Result. Order (owner): P-1 to P-4 first, then X-4 before any new art, then X-1, X-2, X-3, X-5, X-6. Anything a P task already fixed is marked done in the later X task, not done twice. Finish with `docs/batch-7-summary.md`, the owner's to-do list at the top.
+
+## [ ] P-1 Playtest section A: fix before anyone else plays
+Spec section "P-1": fixes 1 (climb out of the mine), 2 (saving in the opening), 3 (buttons that ignore clicks), 4 (starting kit for home-made characters), 5 (world clicks), 6 (one copy only), 9 (Demoralize). Reproduce 1, 2, 3 and 9 in the built player first; "not reproduced" with steps if not. New PlayMode test against the built player: a home-made character from the Deep Gallery to the chapel, saving on the way, then loading. **Result:**
+
+## [ ] P-2 Playtest section B: combat
+Spec section "P-2": fixes 7, 8 (click twice to confirm a Stride), 10, 11, 12, 13 (player acts first in the first fight of a new game), 14, 15. **Result:**
+
+## [ ] P-3 Playtest section C: character creation
+Spec section "P-3": fixes 16 to 20 (hide feats that don't work yet). **Result:**
+
+## [ ] P-4 Playtest section D: screen and feel
+Spec section "P-4": fixes 21 (the developer switch) to 29. **Result:**
+
+## [ ] X-4 Storage
+Spec section "X-4": what W-1b left: the LFS report by folder in `docs/storage.md`, lean-art `.gitignore` rules, and the laptop-only list. No history rewrite, nothing committed deleted, no backup script. **Result:**
+
+## [ ] X-1 Title and release mode
+Spec section "X-1": Chronicles of Tellune, The Unwritten Door, on the menu, window, Credits, README and zip name; productName and company unchanged; release mode confirmed from P-4. **Result:**
+
+## [ ] X-2 Characters that match the story
+Spec section "X-2": named NPCs and companions checked against `docs/world/` (proportions, age, colours), varied faces, portraits re-rendered, painted portrait override and `docs/art/portraits.md`. **Result:**
+
+## [ ] X-3 A less bare world
+Spec section "X-3": Blender market stalls, no capsules, broken-up ground, the bot's world and clutter kits placed in Thornvale scenes with simple colliders, fps kept. **Result:**
+
+## [ ] X-5 Answers to Batch 6's questions
+Spec section "X-5": the owner-approved defaults for V-1, V-3 (UI Toolkit exploration panels, UI Scale), V-4, V-5, V-7, Batch 5 looks, W-1, W-2 and W-3. **Result:**
+
+## [ ] X-6 Build 0.1.1
+Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed release zip, smoke test and a scripted playthrough on the unzipped build, the release build hides every developer item. **Result:**
