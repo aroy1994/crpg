@@ -147,7 +147,13 @@ namespace Crpg.Data
         /// <summary>Legacy (pre-Remaster) heritage: kept so its ID stays valid, but not offered in character creation.</summary>
         public bool Legacy { get; set; }
 
-        public bool IsPlayerSelectable => !Legacy;
+        /// <summary>
+        /// U-2: the release from which players may pick it (as for ancestries). Most heritages leave it out and are
+        /// pickable now; null keeps a heritage as world data only (NPCs may have it).
+        /// </summary>
+        public int? PlayerSelectableFrom { get; set; } = GameRelease.Current;
+
+        public bool IsPlayerSelectable => !Legacy && GameRelease.IsSelectable(PlayerSelectableFrom);
 
         /// <summary>The ancestry this heritage belongs to; null for a versatile heritage any ancestry can take.</summary>
         [JsonProperty(Required = Required.AllowNull)]

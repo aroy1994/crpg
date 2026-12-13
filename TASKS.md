@@ -1197,8 +1197,28 @@ Spec section "U-1": coin names in the UI, a Talk action for companions, scrolls 
   5. **Fennick** is the "Collegium-friendly merchant": there wasn't one, so I gave him a Collegium past.
 
 
-## [ ] U-2 Ancestry and heritage data
-Spec section "U-2": confirm the Player Core 1 and 2 list on the Archives; reedfolk, dragonblood and duskwalker as data only. **Result:**
+## [x] U-2 Ancestry and heritage data
+Spec section "U-2": confirm the Player Core 1 and 2 list on the Archives; reedfolk, dragonblood and duskwalker as data only. **Result:** Done.
+- **The Archives' list** (Remaster):
+  - The common ancestries are dwarf, elf, gnome, goblin, halfling, human, leshy and orc (Player Core 1).
+  - Tripkee, dragonblood and duskwalker are all **Player Core 2**, as the world doc says.
+  - The Archives' ancestry list doesn't show each entry's book, and its table view didn't render, so I couldn't split the other 16 by book page by page. Player Core 2's eight (catfolk, hobgoblin, kholo, kobold, lizardfolk, ratfolk, tengu, tripkee) match the world doc's list.
+  - **Differences from `ancestries-and-cultures.md`:**
+    - The Archives' versatile-heritage list is longer than the doc's seven. The extra entries come from other Remaster books (ardande, talos, the elemental ones, hungerseed, fadrim, beastkin, reflection), not Player Core 1 and 2. Worth a line in the doc, but not changed here.
+    - The Archives say a duskwalker "can never become undead", where the doc says "can't become a haunt". I used the Archives' rule.
+- **New data (not player choices):**
+  - **`ancestry.reedfolk`** (Paizo's tripkee, renamed): 6 HP, Small, 25 ft, Dexterity, Wisdom and a free boost, a Strength flaw, low-light vision, Natural Climber (+2 circumstance to Climb), Common and Reedfolk. Our description is from the world doc. `playerSelectableFrom` is null, so character creation doesn't offer it.
+  - **`heritage.dragonblood`** and **`heritage.duskwalker`** (versatile, any ancestry), with our origins ("Corvin's lanterns"). Neither is tied to the Elder Age, and a test checks their text never mentions it. Rules: dragonblood turns a success on a save against fear into a critical success. Duskwalker gives low-light vision, or darkvision if the ancestry already has low-light vision, and can never become undead.
+  - Traits `trait.reedfolk`, `trait.dragonblood` and `trait.duskwalker`.
+- **Hiding them:** heritages now take an optional `playerSelectableFrom` like ancestries. Leaving it out keeps a heritage pickable, so nothing else changed. Null makes it world data only. Observant Halfling stays `legacy`; that flag means pre-Remaster, so I didn't reuse it for these.
+- **Engine gaps** (described in the text, not yet mechanical, since no NPC uses these yet): a heritage can't yet give a save rule (dragonblood's fear) or "darkvision if the ancestry has low-light" (duskwalker; the data gives low-light vision).
+- **Tests:** `WorldAncestryTests` covers the stats, that creation doesn't offer them, that half-orc is still offered, and that the text never mentions the Elder Age.
+- No screenshots: data only.
+- **Questions for the owner:**
+  1. **The Reedfolk language** is "reedfolk". Paizo's tripkee also know several Paizo-setting languages, which I left out.
+  2. Should `ancestries-and-cultures.md` mention the versatile heritages from outside Player Core (elemental, ardande, talos, and others) as "exist in the world", or leave them out?
+
+
 ## [ ] U-3 Lighting and readability
 Spec section "U-3": every story scene readable; the Breach and the Burnt Mill brighter. **Result:**
 

@@ -1,0 +1,13 @@
+{
+  "id": "heritage.duskwalker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Duskwalker",
+  "description": "A versatile heritage. Folk call you one of \"Corvin's lanterns\": ash-grey eyes, a stillness, a cold sense of where a spirit lingers, and the dying seem calmer with you near. Belief says a soul St. Corvin was guiding to the Gate turned back to keep watch and was born again as you; no one can prove it. You gain the duskwalker trait and can take duskwalker feats as well as your ancestry's. You gain low-light vision, or darkvision if your ancestry already has low-light vision. You can never become undead, in body or in spirit. (World data: not a player choice yet; NPCs may have it.)",
+  "traits": [
+    "trait.duskwalker"
+  ],
+  "ancestryId": null,
+  "playerSelectableFrom": null,
+  "vision": "low-light"
+}
