@@ -2294,28 +2294,54 @@ Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player 
 
 **Done when:** see the spec. **Result:**
 
+
 ---
 
-# Batch 9b Audio (PM, 2026-12-14): run after Batch 9 (AA-4 `[x]` or `[!]`), before Batch 10
+# Batch 10 (PM, 2026-12-14): run straight after Batch 9 (AA-4 `[x]` or `[!]`)
 
-**Spec:** `docs/systems/batch-9b-audio.md`. Overnight rules; Batch 9's playtest rules still apply (never touch `C:\Users\antho\CRPG-Playtest\` or the owner's saves, options or logs).
+**Spec:** `docs/systems/batch-10.md`. Read all of it first. Overnight rules; Batch 9's playtest rules still apply (never touch `C:\Users\antho\CRPG-Playtest\` or the owner's saves, options or logs). **Owner: don't wait for the playtest; push forward.** About 25–35 hours; run straight through. The former Batch 9b (audio) is BB-3 here. Keep the current art look (the new style is Batch 11). Texts: `docs/world/readables.md` R19–R22.
 
-## [ ] AB-1 Import the free audio and fill the 30 silent cues
-Spec section "AB-1": the CC0 packs in `C:\Users\antho\CRPG-audio-incoming\`, the two free Asset Store packs, licences in `docs/third-party-assets.md` and Credits, loudness normalised, effect variants.
-
-**Done when:** see the spec. **Result:**
-
-## [ ] AB-2 New cues for an immersive world
-Spec section "AB-2": footsteps by surface, 3D place sounds, creatures, game events, UI.
+## [ ] BB-1 Story fixes for release 1
+Spec section "BB-1": Blackwood's letters (R19–R21), the Lowmere grant and the debts lines on the end screen, the Crowned Circle note (R22 A), the point-of-no-return dialog, "Return to Silverdell" after the end, small W19 fixes.
 
 **Done when:** see the spec. **Result:**
 
-## [ ] AB-3 The Kokoro voice test (opt-in)
-Spec section "AB-3": five lines voiced behind an Options toggle, off by default; `Tools/Voice/README.md`.
+## [ ] BB-2 "The Night Before" set piece
+Spec section "BB-2".
 
 **Done when:** see the spec. **Result:**
 
-## [ ] AB-4 Build 0.1.3-audio and summary
-Spec section "AB-4".
+## [ ] BB-3 Audio
+Spec section "BB-3": fill the 30 silent cues from the CC0 downloads and the two free Asset Store packs, new cues (footsteps, 3D places, creatures, events, UI), the opt-in Kokoro voice test.
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-4 Creatures and effects
+Spec section "BB-4".
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-5 Characters: elf herbalist, hero models in creation, portraits
+Spec section "BB-5".
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-6 Town map and objective marker
+Spec section "BB-6".
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-7 Rules content for levels 1–3 (cut short if time runs out)
+Spec section "BB-7".
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-8 Small owner items
+Spec section "BB-8".
+
+**Done when:** see the spec. **Result:**
+
+## [ ] BB-9 Build 0.1.4 and summary
+Spec section "BB-9".
 
 **Done when:** see the spec. **Result:**
