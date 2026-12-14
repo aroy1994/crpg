@@ -2089,3 +2089,20 @@ Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed 
 **Questions for the owner:**
 1. The window title reads "CRPG" for the first two seconds, until the game renames its window. Changing productName would fix it, but it would also move the saves folder (`LocalLow/Roy Games/CRPG`). Leave it? (Default: leave it.)
 2. Should the old `CRPG-0.1.0-win64.zip` in `Builds/` be deleted? (Default: keep it; delete by hand if you like.)
+
+---
+
+## [ ] Y-1 Bring the overnight Blender models into Unity, check them, merge (owner, 2026-12-14)
+
+The overnight Blender run (B1–B7 kits, C1–C9b props and weapons) is on `art/blender-models`, along with the Meshy character pipeline commit. None of it is in `Assets/` or checked in Unity yet. The owner approved bringing it in.
+
+1. **Merge first.** Merge `art/meshy-rook-pipeline` and then `art/blender-models` into `main`. Resolve conflicts in favour of keeping both sides' work; list any you hit. Don't delete either branch.
+2. **Import.** Put every finished model from `Tools/Blender/Models/<item>/` into `Assets/_Project/Art/Generated/<Category>/`, using the settings in `Tools/Blender/Models/UNITY-NOTES.md` (scale, axes, pivots, LOD1, materials on the project's painted-look shader). Reuse or extend `BotKitImporter.cs` if that's quicker than a new importer. Large binaries go through LFS, following X-4's lean-storage rules.
+3. **Check each kit and prop set in Unity** under the game camera (pitch 50°, yaw 45°, zoom 8 and 20) in Silverdell's lighting. Look for wrong scale, wrong facing, pivots off the floor, missing or black textures, seams between snapped kit pieces, and z-fighting. Fix what you can; list what you can't.
+4. **Shopping list check.** Confirm whether these exist anywhere in C1–C9: smith's hammer and tongs, dwarf miner's pick and lamp, the man-at-arms' spear, the archer's bow. Build any that are missing, with the same render-and-fix rounds as the rest.
+5. **Don't place the models in the story scenes yet** (that's a later task), except one test layout scene, `Assets/_Project/Scenes/Dev/BlenderModelsReview.unity`, showing every set side by side. It's a developer scene and stays out of the release build.
+6. Tests: EditMode and PlayMode suites still pass; the release build test still shows no developer items.
+
+**Done when:** both branches are merged into `main` and pushed, every model is imported and checked, the review scene exists, tests pass, and 3 screenshots of the review scene are saved as `docs/screenshots/Y-1-<n>.jpg`.
+
+**Result:**
