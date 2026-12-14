@@ -123,3 +123,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** B6, Scope: world. 8 pieces in [bridges/](bridges/README.md): footbridge deck, rail, pier and abutment; log bridge; trestle bridge; stone arch bridge and its approach ramp.
 - **Review rounds:** two. Round 1 found the arch bridge failing to build (a bad LOD option) and the footbridge abutment open at the back; both fixed. Checked assembled over a sunk demo ground.
 - **Decision for the owner:** pivots are at walking-surface height, not the underside (see the README).
+
+## 2026-12-13: B7 docks — built
+
+- **Item:** B7, Scope: world. 8 pieces in [docks/](docks/README.md): deck section, tall and short piles, steps, mooring bollard, small crane, boat berth, rowing boat.
+- **Review rounds:** two. Round 1 found the boat hull baking black (faces wound the wrong way) and the bollard rope reading as cloth; both fixed. Checked assembled as a 6 m pier with steps, crane and bollards beside the berth and boat.
+- **Track B is complete** (B1 to B7). Next: Track C, starting with C1 weapons by tier.

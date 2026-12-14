@@ -1,0 +1,29 @@
+{
+ "name": "dock_berth",
+ "tris": [
+  2144,
+  1072
+ ],
+ "verts": 1210,
+ "texture": 2048,
+ "size_m": [
+  4.022,
+  3.46,
+  2.806
+ ],
+ "min_m": [
+  -2.022,
+  -1.743,
+  -1.801
+ ],
+ "area_m2": 48.12,
+ "texel_px_per_m": 232,
+ "high_tris": 1024280,
+ "textures": [
+  "T_dock_berth_BaseColor.png",
+  "T_dock_berth_Mask.png",
+  "T_dock_berth_Normal.png",
+  "T_dock_berth_ORM.png"
+ ],
+ "seconds": 73
+}
