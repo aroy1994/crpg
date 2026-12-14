@@ -1,0 +1,29 @@
+{
+ "name": "chapel_wall_plain_low",
+ "tris": [
+  12,
+  6
+ ],
+ "verts": 16,
+ "texture": 1024,
+ "size_m": [
+  4.0,
+  0.6,
+  0.9
+ ],
+ "min_m": [
+  -2.0,
+  -0.3,
+  0.0
+ ],
+ "area_m2": 11.6,
+ "texel_px_per_m": 237,
+ "high_tris": 324000,
+ "textures": [
+  "T_chapel_wall_plain_low_BaseColor.png",
+  "T_chapel_wall_plain_low_Mask.png",
+  "T_chapel_wall_plain_low_Normal.png",
+  "T_chapel_wall_plain_low_ORM.png"
+ ],
+ "seconds": 20
+}

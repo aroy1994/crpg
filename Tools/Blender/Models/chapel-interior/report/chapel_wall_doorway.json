@@ -1,0 +1,29 @@
+{
+ "name": "chapel_wall_doorway",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 228,
+ "texture": 2048,
+ "size_m": [
+  2.003,
+  1.25,
+  4.498
+ ],
+ "min_m": [
+  -1.001,
+  -0.95,
+  0.0
+ ],
+ "area_m2": 28.0,
+ "texel_px_per_m": 305,
+ "high_tris": 526442,
+ "textures": [
+  "T_chapel_wall_doorway_BaseColor.png",
+  "T_chapel_wall_doorway_Mask.png",
+  "T_chapel_wall_doorway_Normal.png",
+  "T_chapel_wall_doorway_ORM.png"
+ ],
+ "seconds": 66
+}

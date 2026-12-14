@@ -1,0 +1,29 @@
+{
+ "name": "chapel_wall_plain_2m",
+ "tris": [
+  54,
+  26
+ ],
+ "verts": 40,
+ "texture": 2048,
+ "size_m": [
+  2.002,
+  0.6,
+  4.507
+ ],
+ "min_m": [
+  -1.001,
+  -0.3,
+  0.0
+ ],
+ "area_m2": 21.7,
+ "texel_px_per_m": 346,
+ "high_tris": 445426,
+ "textures": [
+  "T_chapel_wall_plain_2m_BaseColor.png",
+  "T_chapel_wall_plain_2m_Mask.png",
+  "T_chapel_wall_plain_2m_Normal.png",
+  "T_chapel_wall_plain_2m_ORM.png"
+ ],
+ "seconds": 69
+}

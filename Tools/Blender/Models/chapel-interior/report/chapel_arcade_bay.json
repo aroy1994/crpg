@@ -1,0 +1,29 @@
+{
+ "name": "chapel_arcade_bay",
+ "tris": [
+  364,
+  182
+ ],
+ "verts": 234,
+ "texture": 2048,
+ "size_m": [
+  4.002,
+  0.68,
+  4.502
+ ],
+ "min_m": [
+  -2.001,
+  -0.34,
+  0.0
+ ],
+ "area_m2": 47.42,
+ "texel_px_per_m": 234,
+ "high_tris": 952116,
+ "textures": [
+  "T_chapel_arcade_bay_BaseColor.png",
+  "T_chapel_arcade_bay_Mask.png",
+  "T_chapel_arcade_bay_Normal.png",
+  "T_chapel_arcade_bay_ORM.png"
+ ],
+ "seconds": 55
+}

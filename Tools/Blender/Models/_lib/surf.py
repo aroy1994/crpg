@@ -163,7 +163,7 @@ def plaster(seed, chips=0.5):
     def pat(u, v):
         q = np.stack([u, v, np.zeros_like(u)], 1) + seed * 1.7
         d = fbm(q / 0.5, seed, 3) * 0.005 + facets(q / np.array([0.3, 0.13, 1.0]), seed + 1, concave=True) * 0.004
-        d = d + fbm(q / 0.03, seed + 2, 3) * 0.001
+        d = d + fbm(q / 0.07, seed + 2, 2) * 0.0006
         c = fbm(q / 0.55, seed + 4, 3) + 0.2 * fbm(q / 0.06, seed + 5, 2)
         cm = smooth(c, 0.52 - 0.16 * chips, 0.55 - 0.16 * chips)
         d = d - cm * 0.012 + cm * fbm(q / 0.02, seed + 6, 2) * 0.003
@@ -260,3 +260,31 @@ def mat_pane(name, glass="#56685a", lead="#34383a"):
     col = nt.mix(a[1], col, hexc(lead))
     r = nt.math("ADD", 0.22, nt.math("MULTIPLY", a[1], 0.4))
     return mk._finish(name, m, nt, col, r, 0.0, nt.math("MULTIPLY", nt.noise(g, 25.0, 2, 0.5), 0.2), bump_dist=0.001)
+
+
+def cloth(seed):
+    """Plain woven cloth lying on something: soft folds and a fine weave."""
+    def pat(u, v):
+        q = np.stack([u, v, np.zeros_like(u)], 1) + seed * 2.3
+        d = fbm(q / 0.22, seed, 3) * 0.005 + fbm(q / 0.04, seed + 2, 2) * 0.0008
+        return dict(d=d, id=0.5 + 0.35 * fbm(q / 0.5, seed + 1, 3), joint=np.zeros_like(u))
+    return pat
+
+
+def prism(mat, prof, sides, pat, a0=0.0, a1=2 * math.pi, res=0.01, uvscale=1.0):
+    """A many-sided solid of flat faces: the (radius, z) profile, bottom to top, turned in 'sides' steps from a0 to a1."""
+    parts = []
+    P = lambda a, r, z: (r * math.cos(a), r * math.sin(a), z)
+    for k in range(sides):
+        ak, ak1 = a0 + (a1 - a0) * k / sides, a0 + (a1 - a0) * (k + 1) / sides
+        run = 0.0
+        for (r0, z0), (r1, z1) in zip(prof[:-1], prof[1:]):
+            pts = [P(ak, r0, z0), P(ak1, r0, z0), P(ak1, r1, z1), P(ak, r1, z1)]
+            if r0 < 1e-6:
+                pts = [pts[0], pts[2], pts[3]]
+            elif r1 < 1e-6:
+                pts = pts[:3]
+            u = (-math.sin((ak + ak1) / 2), math.cos((ak + ak1) / 2), 0)
+            parts.append(poly_panel(mat, pts, u, pat, res, uv0=(k * 1.7, run), uvscale=uvscale))
+            run += math.hypot(r1 - r0, z1 - z0)
+    return parts

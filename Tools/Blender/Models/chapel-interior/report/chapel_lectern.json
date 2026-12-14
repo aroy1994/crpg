@@ -1,0 +1,29 @@
+{
+ "name": "chapel_lectern",
+ "tris": [
+  168,
+  84
+ ],
+ "verts": 96,
+ "texture": 2048,
+ "size_m": [
+  0.6,
+  0.511,
+  1.193
+ ],
+ "min_m": [
+  -0.3,
+  -0.255,
+  -0.001
+ ],
+ "area_m2": 2.41,
+ "texel_px_per_m": 1039,
+ "high_tris": 31802,
+ "textures": [
+  "T_chapel_lectern_BaseColor.png",
+  "T_chapel_lectern_Mask.png",
+  "T_chapel_lectern_Normal.png",
+  "T_chapel_lectern_ORM.png"
+ ],
+ "seconds": 50
+}

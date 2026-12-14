@@ -870,7 +870,7 @@ def build_high(name, parts):
             if p.mat != mat or p.hv is None:
                 continue
             vs.append(p.hv); gs.append(p.hg)
-            xs.append(getattr(p, 'aux', None) if getattr(p, 'aux', None) is not None else np.zeros_like(p.hv))
+            xs.append(getattr(p, 'aux', None) if getattr(p, 'aux', None) is not None else np.tile([0.5, 0.0, 0.0], (len(p.hv), 1)))
             for f in p.hf:
                 fs.append(f + off)
             off += len(p.hv)

@@ -1,0 +1,29 @@
+{
+ "name": "chapel_font",
+ "tris": [
+  166,
+  83
+ ],
+ "verts": 96,
+ "texture": 2048,
+ "size_m": [
+  0.831,
+  0.831,
+  0.93
+ ],
+ "min_m": [
+  -0.416,
+  -0.416,
+  0.0
+ ],
+ "area_m2": 2.77,
+ "texel_px_per_m": 969,
+ "high_tris": 97378,
+ "textures": [
+  "T_chapel_font_BaseColor.png",
+  "T_chapel_font_Mask.png",
+  "T_chapel_font_Normal.png",
+  "T_chapel_font_ORM.png"
+ ],
+ "seconds": 64
+}

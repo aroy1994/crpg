@@ -1,0 +1,29 @@
+{
+ "name": "chapel_buttress",
+ "tris": [
+  28,
+  14
+ ],
+ "verts": 34,
+ "texture": 2048,
+ "size_m": [
+  0.9,
+  0.9,
+  3.8
+ ],
+ "min_m": [
+  -0.45,
+  -0.9,
+  0.0
+ ],
+ "area_m2": 9.23,
+ "texel_px_per_m": 531,
+ "high_tris": 290646,
+ "textures": [
+  "T_chapel_buttress_BaseColor.png",
+  "T_chapel_buttress_Mask.png",
+  "T_chapel_buttress_Normal.png",
+  "T_chapel_buttress_ORM.png"
+ ],
+ "seconds": 79
+}

@@ -1,0 +1,29 @@
+{
+ "name": "chapel_apse",
+ "tris": [
+  1200,
+  600
+ ],
+ "verts": 792,
+ "texture": 2048,
+ "size_m": [
+  4.621,
+  2.392,
+  4.506
+ ],
+ "min_m": [
+  -2.31,
+  -2.222,
+  0.0
+ ],
+ "area_m2": 95.8,
+ "texel_px_per_m": 165,
+ "high_tris": 2088444,
+ "textures": [
+  "T_chapel_apse_BaseColor.png",
+  "T_chapel_apse_Mask.png",
+  "T_chapel_apse_Normal.png",
+  "T_chapel_apse_ORM.png"
+ ],
+ "seconds": 111
+}

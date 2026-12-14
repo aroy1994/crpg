@@ -99,3 +99,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **New in the library:** `_lib/surf.py` (flat surfaces with baked patterns: coursed stone, slates, planks, plaster, wattle, leaded panes, and their materials) and `_lib/assemble.py` (kit blend + demo render from a `demo.py`).
 - **Review rounds:** two. Round 1: stone too regular and one tone, plaster flat, slates too pale. Round 2: slates and flagstones too large; hearth had an open gap. Fixed, then checked assembled as a room and a roofed house.
 - **Departures:** listed in the README (flags not crazy-paving, no hearth arch, opaque glass, no trim sheets).
+
+## 2026-12-13: B3 chapel interior — built
+
+- **Item:** B3, Scope: world. 22 pieces in [chapel-interior/](chapel-interior/README.md): plain walls (4 m, 2 m, low), lancet wall, arcade bay, doorway (and low), pointed door, apse and its roof, buttress, floor, roof truss bay, bell turret, pew, font, offering table, altar, lectern, candle stand, Sun relief.
+- **New in the library:** pointed-arch wall faces and dressed stone surrounds (in the kit's `common.py`), `surf.prism` (many-sided solids of flat faces) and `surf.cloth`.
+- **Review rounds:** two. Round 1 found the font lid's boards forming concentric rings (against the W17 guardrail) and a moiré on plaster and linen; both fixed. Then checked assembled as a nave with apse and a roofed bay.
+- **Guardrails checked:** Sun relief is a solid disc with exactly 7 rays, no ring; no rose window, no crosses; candles unlit; no text on the book.

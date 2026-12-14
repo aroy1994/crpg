@@ -1,0 +1,29 @@
+{
+ "name": "chapel_candle_stand",
+ "tris": [
+  472,
+  236
+ ],
+ "verts": 245,
+ "texture": 1024,
+ "size_m": [
+  0.456,
+  0.397,
+  1.524
+ ],
+ "min_m": [
+  -0.228,
+  -0.138,
+  0.006
+ ],
+ "area_m2": 0.34,
+ "texel_px_per_m": 1392,
+ "high_tris": 94172,
+ "textures": [
+  "T_chapel_candle_stand_BaseColor.png",
+  "T_chapel_candle_stand_Mask.png",
+  "T_chapel_candle_stand_Normal.png",
+  "T_chapel_candle_stand_ORM.png"
+ ],
+ "seconds": 23
+}

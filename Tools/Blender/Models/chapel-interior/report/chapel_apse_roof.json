@@ -1,0 +1,29 @@
+{
+ "name": "chapel_apse_roof",
+ "tris": [
+  5,
+  2
+ ],
+ "verts": 7,
+ "texture": 2048,
+ "size_m": [
+  5.5,
+  2.615,
+  2.15
+ ],
+ "min_m": [
+  -2.75,
+  -2.615,
+  -0.25
+ ],
+ "area_m2": 14.39,
+ "texel_px_per_m": 425,
+ "high_tris": 284680,
+ "textures": [
+  "T_chapel_apse_roof_BaseColor.png",
+  "T_chapel_apse_roof_Mask.png",
+  "T_chapel_apse_roof_Normal.png",
+  "T_chapel_apse_roof_ORM.png"
+ ],
+ "seconds": 67
+}
