@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_corner",
+ "tris": [
+  1839,
+  919
+ ],
+ "verts": 1026,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.045
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 66.33,
+ "texel_px_per_m": 198,
+ "high_tris": 338988,
+ "textures": [
+  "T_mine_tunnel_corner_BaseColor.png",
+  "T_mine_tunnel_corner_Mask.png",
+  "T_mine_tunnel_corner_Normal.png",
+  "T_mine_tunnel_corner_ORM.png"
+ ],
+ "seconds": 64
+}

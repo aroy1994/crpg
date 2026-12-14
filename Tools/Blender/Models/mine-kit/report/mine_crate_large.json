@@ -1,0 +1,29 @@
+{
+ "name": "mine_crate_large",
+ "tris": [
+  672,
+  336
+ ],
+ "verts": 384,
+ "texture": 1024,
+ "size_m": [
+  0.939,
+  0.612,
+  0.6
+ ],
+ "min_m": [
+  -0.469,
+  -0.306,
+  0.0
+ ],
+ "area_m2": 5.48,
+ "texel_px_per_m": 344,
+ "high_tris": 224606,
+ "textures": [
+  "T_mine_crate_large_BaseColor.png",
+  "T_mine_crate_large_Mask.png",
+  "T_mine_crate_large_Normal.png",
+  "T_mine_crate_large_ORM.png"
+ ],
+ "seconds": 41
+}

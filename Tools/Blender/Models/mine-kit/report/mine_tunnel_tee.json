@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_tee",
+ "tris": [
+  1450,
+  724
+ ],
+ "verts": 835,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.047
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 48.67,
+ "texel_px_per_m": 231,
+ "high_tris": 264352,
+ "textures": [
+  "T_mine_tunnel_tee_BaseColor.png",
+  "T_mine_tunnel_tee_Mask.png",
+  "T_mine_tunnel_tee_Normal.png",
+  "T_mine_tunnel_tee_ORM.png"
+ ],
+ "seconds": 47
+}

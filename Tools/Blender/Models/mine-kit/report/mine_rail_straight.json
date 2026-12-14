@@ -1,0 +1,29 @@
+{
+ "name": "mine_rail_straight",
+ "tris": [
+  212,
+  106
+ ],
+ "verts": 129,
+ "texture": 1024,
+ "size_m": [
+  1.2,
+  2.0,
+  0.155
+ ],
+ "min_m": [
+  -0.6,
+  -1.0,
+  -0.035
+ ],
+ "area_m2": 5.52,
+ "texel_px_per_m": 343,
+ "high_tris": 106536,
+ "textures": [
+  "T_mine_rail_straight_BaseColor.png",
+  "T_mine_rail_straight_Mask.png",
+  "T_mine_rail_straight_Normal.png",
+  "T_mine_rail_straight_ORM.png"
+ ],
+ "seconds": 33
+}

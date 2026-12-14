@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_roof_junction",
+ "tris": [
+  320,
+  160
+ ],
+ "verts": 194,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  0.938
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  2.8
+ ],
+ "area_m2": 33.16,
+ "texel_px_per_m": 280,
+ "high_tris": 100000,
+ "textures": [
+  "T_mine_tunnel_roof_junction_BaseColor.png",
+  "T_mine_tunnel_roof_junction_Mask.png",
+  "T_mine_tunnel_roof_junction_Normal.png",
+  "T_mine_tunnel_roof_junction_ORM.png"
+ ],
+ "seconds": 40
+}

@@ -1,0 +1,29 @@
+{
+ "name": "mine_crate_small",
+ "tris": [
+  672,
+  336
+ ],
+ "verts": 384,
+ "texture": 1024,
+ "size_m": [
+  0.539,
+  0.512,
+  0.5
+ ],
+ "min_m": [
+  -0.269,
+  -0.256,
+  -0.0
+ ],
+ "area_m2": 3.42,
+ "texel_px_per_m": 436,
+ "high_tris": 131894,
+ "textures": [
+  "T_mine_crate_small_BaseColor.png",
+  "T_mine_crate_small_Mask.png",
+  "T_mine_crate_small_Normal.png",
+  "T_mine_crate_small_ORM.png"
+ ],
+ "seconds": 40
+}

@@ -1,0 +1,29 @@
+{
+ "name": "mine_rail_switch",
+ "tris": [
+  916,
+  457
+ ],
+ "verts": 528,
+ "texture": 2048,
+ "size_m": [
+  2.997,
+  4.067,
+  0.705
+ ],
+ "min_m": [
+  -0.93,
+  -2.067,
+  -0.035
+ ],
+ "area_m2": 18.89,
+ "texel_px_per_m": 371,
+ "high_tris": 373078,
+ "textures": [
+  "T_mine_rail_switch_BaseColor.png",
+  "T_mine_rail_switch_Mask.png",
+  "T_mine_rail_switch_Normal.png",
+  "T_mine_rail_switch_ORM.png"
+ ],
+ "seconds": 77
+}

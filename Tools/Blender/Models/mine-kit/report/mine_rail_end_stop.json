@@ -1,0 +1,29 @@
+{
+ "name": "mine_rail_end_stop",
+ "tris": [
+  280,
+  140
+ ],
+ "verts": 167,
+ "texture": 1024,
+ "size_m": [
+  1.2,
+  1.034,
+  0.442
+ ],
+ "min_m": [
+  -0.6,
+  -0.5,
+  -0.035
+ ],
+ "area_m2": 4.3,
+ "texel_px_per_m": 389,
+ "high_tris": 77530,
+ "textures": [
+  "T_mine_rail_end_stop_BaseColor.png",
+  "T_mine_rail_end_stop_Mask.png",
+  "T_mine_rail_end_stop_Normal.png",
+  "T_mine_rail_end_stop_ORM.png"
+ ],
+ "seconds": 42
+}

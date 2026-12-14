@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_dead_end",
+ "tris": [
+  2372,
+  1186
+ ],
+ "verts": 1304,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.083
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 84.62,
+ "texel_px_per_m": 175,
+ "high_tris": 460312,
+ "textures": [
+  "T_mine_tunnel_dead_end_BaseColor.png",
+  "T_mine_tunnel_dead_end_Mask.png",
+  "T_mine_tunnel_dead_end_Normal.png",
+  "T_mine_tunnel_dead_end_ORM.png"
+ ],
+ "seconds": 63
+}

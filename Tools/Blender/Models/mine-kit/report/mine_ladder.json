@@ -1,0 +1,29 @@
+{
+ "name": "mine_ladder",
+ "tris": [
+  340,
+  170
+ ],
+ "verts": 196,
+ "texture": 1024,
+ "size_m": [
+  0.401,
+  0.074,
+  3.0
+ ],
+ "min_m": [
+  -0.201,
+  -0.036,
+  -0.0
+ ],
+ "area_m2": 1.85,
+ "texel_px_per_m": 593,
+ "high_tris": 35552,
+ "textures": [
+  "T_mine_ladder_BaseColor.png",
+  "T_mine_ladder_Mask.png",
+  "T_mine_ladder_Normal.png",
+  "T_mine_ladder_ORM.png"
+ ],
+ "seconds": 23
+}

@@ -1,0 +1,94 @@
+# Blender models: progress
+
+Shared settings are in [UNITY-NOTES.md](UNITY-NOTES.md).
+
+## 2026-12-13: setup
+
+- Wrote UNITY-NOTES.md.
+- Added `Tools/Blender/Models/` binary rules to `.gitignore`.
+- Branch: `art/blender-models`.
+
+**The inputs don't match the brief yet:**
+- There's no `docs/art/concepts/<scope>/blender/<item>/` folder, so there are no per-item NOTES.md files with dimensions, colour hexes, grid, pivot or triangle budget.
+- There's no `docs/art-direction.md` and no `docs/art/concepts/blender-queue.md`.
+
+**What exists:**
+- One multi-view PNG sheet per set (no text, so no dimensions on them).
+- NOTES.md only for `skarn/` and `creatures/`.
+- Snapping and size specs in the old kits' NOTES under `Tools/Blender/Imported/` (size guides only).
+- Closest art-direction docs: `docs/world/elder-age-look.md` and `docs/world/heraldry-and-symbols.md`.
+
+## Concept sets found
+
+| Set | Sheet | Scope | NOTES.md |
+|---|---|---|---|
+| ravenhold-wall-kit | ravenhold/ravenhold-wall-kit-01.png | Ravenhold | none (old kit NOTES has the 4 m snap spec) |
+| ravenhold-gatehouse | ravenhold/ravenhold-gatehouse-01.png | Ravenhold | none |
+| raven-tower-top | ravenhold/raven-tower-top-01.png | Ravenhold | none |
+| moor-farmstead | ravenhold/moor-farmstead-01.png | Ravenhold | none |
+| blackwood-hall-furniture | ravenhold/blackwood-hall-furniture-01.png | Ravenhold | none |
+| moor-and-slate-props | ravenhold/moor-and-slate-props-01.png | Ravenhold | none |
+| elder-stair-and-bridge | elder-age/elder-stair-and-bridge-01.png | Elder | none |
+| elder-vault-door | elder-age/elder-vault-door-01.png | Elder | none |
+| elder-reliquary-plinth | elder-age/elder-reliquary-plinth-01.png | Elder | none |
+| regalia-crown-of-rings | elder-age/regalia-crown-of-rings-01.png | Elder | none |
+| regalia-hand-of-ash-and-shadow-glass | elder-age/regalia-hand-of-ash-and-shadow-glass-01.png | Elder | none |
+| regalia-voice-stone | elder-age/regalia-voice-stone-01.png | Elder | none |
+| skarn-hall | skarn/skarn-hall-01.png | Skarn | skarn/NOTES.md (QA notes only) |
+| skarn-longship | skarn/skarn-longship-01.png | Skarn | skarn/NOTES.md |
+| skarn-props | skarn/skarn-props-02.png (the -01 sheet failed the W17 audit) | Skarn | skarn/NOTES.md |
+| barrow-no-one-enters | skarn/barrow-no-one-enters-02.png (the -01 sheet failed the W17 audit) | Skarn | skarn/NOTES.md |
+| Weapons: wren-longsword, wren-shield, hollow-banner-archer-bow, hollow-banner-cutthroat-knife, blackwood-man-at-arms-spear | world/meshy-refs/<item>/ (front, side, back and 3/4 PNGs) | World | none |
+| Props: barrel, crate, handcart, market-stall, old-dell-house | world/meshy-refs/<item>/ | World | none |
+
+**Left out:** `creatures/` and the character refs in `world/meshy-refs/`. CLAUDE.md keeps Blender off faces, bodies and character animation; they go through the Meshy pipeline.
+
+## Proposed order
+
+The brief's order is kit pieces, then weapons, then props.
+
+1. **Kit pieces:**
+   1. ravenhold-wall-kit
+   2. ravenhold-gatehouse
+   3. raven-tower-top
+   4. elder-stair-and-bridge
+   5. elder-vault-door
+   6. skarn-hall
+   7. moor-farmstead
+   8. barrow-no-one-enters
+2. **Weapons:**
+   1. wren-longsword
+   2. wren-shield
+   3. blackwood-man-at-arms-spear
+   4. hollow-banner-archer-bow
+   5. hollow-banner-cutthroat-knife
+3. **Props and clutter:**
+   1. elder-reliquary-plinth
+   2. regalia-voice-stone
+   3. regalia-crown-of-rings
+   4. regalia-hand-of-ash-and-shadow-glass
+   5. blackwood-hall-furniture
+   6. moor-and-slate-props
+   7. skarn-props
+   8. skarn-longship
+   9. old-dell-house
+   10. market-stall
+   11. handcart
+   12. barrel
+   13. crate
+
+## Log
+
+| Date | Item | State | Notes |
+|---|---|---|---|
+| 2026-12-13 | (setup) | done | UNITY-NOTES.md, .gitignore, this file. Modelling waits on the owner's answer about the missing specs. |
+
+## 2026-12-13: B1 mine kit — built
+
+The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed concept folder arrived, so the notes above about missing inputs no longer apply to B1.
+
+- **Item:** B1 mine kit, Scope: world. 29 pieces in [mine-kit/](mine-kit/README.md): 7 tunnel cells, 2 roof caps, 6 timber pieces, 5 rail pieces, 4 carts, ladder, 3 crate props, windlass.
+- **Pipeline:** shared library `_lib/mk.py` (low mesh + scripted high mesh, Cycles bakes for normal, AO, curvature, colour, roughness, metal; BaseColor, Normal, Mask, ORM out; LOD1; FBX + GLB; three preview renders). `kit3.py` was not used.
+- **Review rounds:** three. Round 1 (six test pieces): plain timber, floating ore, striped rope, dark crate ends. Round 2 (all 29): the walls read as laid masonry and the roof as crazy paving, both against the NOTES, so the rock was rebuilt as continuous broken facets with pick scallops, and the closed-cell cracks became open wandering lines. Round 3: softened the edge highlights on rock, fixed the crate ends, assembled the demo level.
+- **Still weak:** rock texel density (175–300 px per m), no shared trim sheets, switch over its triangle budget. All listed in the README.
+- **Not done:** nothing imported into `Assets/`; not checked in Unity (needs the owner's say-so).

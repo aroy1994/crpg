@@ -216,3 +216,18 @@ crashlytics-build.properties
 # materials). The tool skips bot kits now; the files stay on disk.
 /Assets/_Project/Art/Generated/Prefabs/Models/
 /Assets/_Project/Art/Generated/Prefabs/Models.meta
+
+# Hand-built Blender models (owner, 2026-12-13): the .blend, FBX, GLB and texture files stay on this laptop only.
+# No Git LFS. Commit only the build scripts, README.md, PROGRESS.md and UNITY-NOTES.md.
+/Tools/Blender/Models/**/*.blend
+/Tools/Blender/Models/**/*.blend1
+/Tools/Blender/Models/**/*.fbx
+/Tools/Blender/Models/**/*.glb
+/Tools/Blender/Models/**/*.png
+/Tools/Blender/Models/**/*.tga
+/Tools/Blender/Models/**/*.exr
+/Tools/Blender/Models/**/*.jpg
+/Tools/Blender/Models/**/textures/
+/Tools/Blender/Models/**/renders/
+/Tools/Blender/Models/**/log/
+/Tools/Blender/Models/**/__pycache__/
