@@ -2106,3 +2106,49 @@ The overnight Blender run (B1–B7 kits, C1–C9b props and weapons) is on `art/
 **Done when:** both branches are merged into `main` and pushed, every model is imported and checked, the review scene exists, tests pass, and 3 screenshots of the review scene are saved as `docs/screenshots/Y-1-<n>.jpg`.
 
 **Result:**
+
+---
+
+# Batch 8 (PM, 2026-12-14): run after Y-1 is [x]
+
+**Spec:** `docs/systems/batch-8.md`. Read all of it first. Overnight rules (`docs/systems/overnight-1.md`) apply: no waiting for an OK, questions in each Result, push after every task, `[!]` and move on if blocked. **Don't start Z-1 until Y-1 is marked [x]**; if Y-1 is still `[ ]` or `[!]`, stop and say so.
+
+## [ ] Z-1 Section A: fix before anyone else plays
+Spec section "Z-1": single-press buttons, dead right-side clicks, beaten-fight autosave, finding places in town, darkness, the enemy behind the hero, the mine gate warning and no autosave on defeat, five autosaves per character, click feedback. **Done when:** see the spec, including the new built-player tests and two screenshots.
+
+**Result:**
+
+## [ ] Z-2 Combat
+Spec section "Z-2": fight-start banner, the hero-point prompt rule, one display name per creature, AI minimum Stride, partial Stride, menu habits, the two-click Stride option. **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-3 Character creation and level-up
+Spec section "Z-3": hide unbuilt spells and level-up feats, the saint's favored weapon and warpriest armor, creation leftovers. **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-4 Screen, town and dialogue
+Spec section "Z-4": stale hints, readable night and a rest fade, waking in the morning, outdoor lines and locked doors, Brunna's gate lines, question lists, dialogue, scene and screen points, the two-row market. **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-5 Lore books and the Library
+Spec section "Z-5" and `docs/world/lore-books.md`: 17 texts placed in the world, the Journal's Library tab (Books, Letters, Inscriptions, Notices, plus the Readables), Elder script checks, one-time rewards. **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-6 Animation: Mixamo clips and controllers
+Spec section "Z-6": check and commit the Mixamo clips, one shared humanoid Animator Controller, no foot slide. **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-7 Housekeeping and backup
+Spec section "Z-7": the owner-approved deletes, `Tools/Backup/backup-art.ps1` (dry-run tested, never run against a drive). **Done when:** see the spec.
+
+**Result:**
+
+## [ ] Z-8 Build 0.1.2
+Spec section "Z-8": version 0.1.2, the release zip, all built-player checks on a fresh unzip, `docs/batch-8-summary.md`. **Done when:** see the spec.
+
+**Result:**
