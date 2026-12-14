@@ -1,0 +1,29 @@
+{
+ "name": "house_door_leaf",
+ "tris": [
+  264,
+  132
+ ],
+ "verts": 152,
+ "texture": 2048,
+ "size_m": [
+  1.0,
+  0.092,
+  1.95
+ ],
+ "min_m": [
+  0.0,
+  -0.07,
+  0.0
+ ],
+ "area_m2": 5.73,
+ "texel_px_per_m": 674,
+ "high_tris": 174118,
+ "textures": [
+  "T_house_door_leaf_BaseColor.png",
+  "T_house_door_leaf_Mask.png",
+  "T_house_door_leaf_Normal.png",
+  "T_house_door_leaf_ORM.png"
+ ],
+ "seconds": 67
+}

@@ -1,0 +1,29 @@
+{
+ "name": "house_stairs_straight",
+ "tris": [
+  266,
+  132
+ ],
+ "verts": 186,
+ "texture": 2048,
+ "size_m": [
+  1.132,
+  5.043,
+  4.272
+ ],
+ "min_m": [
+  -0.561,
+  -2.573,
+  -0.123
+ ],
+ "area_m2": 24.74,
+ "texel_px_per_m": 324,
+ "high_tris": 431408,
+ "textures": [
+  "T_house_stairs_straight_BaseColor.png",
+  "T_house_stairs_straight_Mask.png",
+  "T_house_stairs_straight_Normal.png",
+  "T_house_stairs_straight_ORM.png"
+ ],
+ "seconds": 56
+}

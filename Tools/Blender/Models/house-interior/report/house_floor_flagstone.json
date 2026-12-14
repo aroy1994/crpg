@@ -1,0 +1,29 @@
+{
+ "name": "house_floor_flagstone",
+ "tris": [
+  10,
+  4
+ ],
+ "verts": 8,
+ "texture": 1024,
+ "size_m": [
+  2.0,
+  2.0,
+  0.08
+ ],
+ "min_m": [
+  -1.0,
+  -1.0,
+  0.0
+ ],
+ "area_m2": 4.64,
+ "texel_px_per_m": 374,
+ "high_tris": 145000,
+ "textures": [
+  "T_house_floor_flagstone_BaseColor.png",
+  "T_house_floor_flagstone_Mask.png",
+  "T_house_floor_flagstone_Normal.png",
+  "T_house_floor_flagstone_ORM.png"
+ ],
+ "seconds": 25
+}

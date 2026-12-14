@@ -1,0 +1,29 @@
+{
+ "name": "house_wall_window",
+ "tris": [
+  246,
+  122
+ ],
+ "verts": 168,
+ "texture": 2048,
+ "size_m": [
+  2.001,
+  0.391,
+  2.998
+ ],
+ "min_m": [
+  -1.001,
+  -0.195,
+  0.0
+ ],
+ "area_m2": 19.6,
+ "texel_px_per_m": 364,
+ "high_tris": 350302,
+ "textures": [
+  "T_house_wall_window_BaseColor.png",
+  "T_house_wall_window_Mask.png",
+  "T_house_wall_window_Normal.png",
+  "T_house_wall_window_ORM.png"
+ ],
+ "seconds": 78
+}

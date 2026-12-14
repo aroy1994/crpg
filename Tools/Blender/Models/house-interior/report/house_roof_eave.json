@@ -1,0 +1,29 @@
+{
+ "name": "house_roof_eave",
+ "tris": [
+  116,
+  58
+ ],
+ "verts": 72,
+ "texture": 2048,
+ "size_m": [
+  2.0,
+  1.431,
+  1.442
+ ],
+ "min_m": [
+  -1.0,
+  -1.318,
+  -0.442
+ ],
+ "area_m2": 10.47,
+ "texel_px_per_m": 498,
+ "high_tris": 154120,
+ "textures": [
+  "T_house_roof_eave_BaseColor.png",
+  "T_house_roof_eave_Mask.png",
+  "T_house_roof_eave_Normal.png",
+  "T_house_roof_eave_ORM.png"
+ ],
+ "seconds": 65
+}

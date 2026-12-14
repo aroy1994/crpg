@@ -92,3 +92,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** three. Round 1 (six test pieces): plain timber, floating ore, striped rope, dark crate ends. Round 2 (all 29): the walls read as laid masonry and the roof as crazy paving, both against the NOTES, so the rock was rebuilt as continuous broken facets with pick scallops, and the closed-cell cracks became open wandering lines. Round 3: softened the edge highlights on rock, fixed the crate ends, assembled the demo level.
 - **Still weak:** rock texel density (175–300 px per m), no shared trim sheets, switch over its triangle budget. All listed in the README.
 - **Not done:** nothing imported into `Assets/`; not checked in Unity (needs the owner's say-so).
+
+## 2026-12-13: B2 Silverdell house interior — built
+
+- **Item:** B2, Scope: world. 27 pieces in [house-interior/](house-interior/README.md): walls (plain 2 m and 4 m, doorway, window, brick and wattle infill, low cutaways), corner post, floors, ceiling, two stairs, five roof pieces, gable end, chimney, door leaf, shutters, casement window, hearth.
+- **New in the library:** `_lib/surf.py` (flat surfaces with baked patterns: coursed stone, slates, planks, plaster, wattle, leaded panes, and their materials) and `_lib/assemble.py` (kit blend + demo render from a `demo.py`).
+- **Review rounds:** two. Round 1: stone too regular and one tone, plaster flat, slates too pale. Round 2: slates and flagstones too large; hearth had an open gap. Fixed, then checked assembled as a room and a roofed house.
+- **Departures:** listed in the README (flags not crazy-paving, no hearth arch, opaque glass, no trim sheets).

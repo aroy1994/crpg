@@ -1,0 +1,29 @@
+{
+ "name": "house_roof_gable",
+ "tris": [
+  304,
+  152
+ ],
+ "verts": 182,
+ "texture": 2048,
+ "size_m": [
+  4.636,
+  2.0,
+  2.572
+ ],
+ "min_m": [
+  -2.319,
+  -1.0,
+  -0.443
+ ],
+ "area_m2": 37.98,
+ "texel_px_per_m": 262,
+ "high_tris": 559090,
+ "textures": [
+  "T_house_roof_gable_BaseColor.png",
+  "T_house_roof_gable_Mask.png",
+  "T_house_roof_gable_Normal.png",
+  "T_house_roof_gable_ORM.png"
+ ],
+ "seconds": 49
+}

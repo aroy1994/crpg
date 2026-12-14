@@ -1,0 +1,29 @@
+{
+ "name": "house_gable_end",
+ "tris": [
+  170,
+  84
+ ],
+ "verts": 102,
+ "texture": 2048,
+ "size_m": [
+  4.01,
+  0.309,
+  1.991
+ ],
+ "min_m": [
+  -2.005,
+  -0.154,
+  -0.003
+ ],
+ "area_m2": 18.9,
+ "texel_px_per_m": 371,
+ "high_tris": 302584,
+ "textures": [
+  "T_house_gable_end_BaseColor.png",
+  "T_house_gable_end_Mask.png",
+  "T_house_gable_end_Normal.png",
+  "T_house_gable_end_ORM.png"
+ ],
+ "seconds": 63
+}

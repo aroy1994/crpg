@@ -1,0 +1,29 @@
+{
+ "name": "house_roof_valley",
+ "tris": [
+  172,
+  86
+ ],
+ "verts": 109,
+ "texture": 2048,
+ "size_m": [
+  4.469,
+  4.463,
+  2.471
+ ],
+ "min_m": [
+  -2.363,
+  -2.106,
+  -0.342
+ ],
+ "area_m2": 58.81,
+ "texel_px_per_m": 210,
+ "high_tris": 880538,
+ "textures": [
+  "T_house_roof_valley_BaseColor.png",
+  "T_house_roof_valley_Mask.png",
+  "T_house_roof_valley_Normal.png",
+  "T_house_roof_valley_ORM.png"
+ ],
+ "seconds": 122
+}

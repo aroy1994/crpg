@@ -864,12 +864,13 @@ def build_low(name, parts, margin=0.004):
 def build_high(name, parts):
     obs = []
     for mat in sorted({p.mat for p in parts if p.hv is not None}):
-        vs, fs, gs = [], [], []
+        vs, fs, gs, xs = [], [], [], []
         off = 0
         for p in parts:
             if p.mat != mat or p.hv is None:
                 continue
             vs.append(p.hv); gs.append(p.hg)
+            xs.append(getattr(p, 'aux', None) if getattr(p, 'aux', None) is not None else np.zeros_like(p.hv))
             for f in p.hf:
                 fs.append(f + off)
             off += len(p.hv)
@@ -878,6 +879,7 @@ def build_high(name, parts):
         a = me.attributes.new("gco", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", g.ravel().astype(np.float32))
         zmin, zmax = v[:, 2].min(), v[:, 2].max()
         hr = np.zeros_like(v); hr[:, 0] = (v[:, 2] - zmin) / max(zmax - zmin, 1e-6)
+        a = me.attributes.new("aux", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", np.vstack(xs).ravel().astype(np.float32))
         a = me.attributes.new("hrel", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", hr.ravel().astype(np.float32))
         me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
         me.materials.append(MATS[mat]["mat"])
