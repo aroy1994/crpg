@@ -106,3 +106,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **New in the library:** pointed-arch wall faces and dressed stone surrounds (in the kit's `common.py`), `surf.prism` (many-sided solids of flat faces) and `surf.cloth`.
 - **Review rounds:** two. Round 1 found the font lid's boards forming concentric rings (against the W17 guardrail) and a moiré on plaster and linen; both fixed. Then checked assembled as a nave with apse and a roofed bay.
 - **Guardrails checked:** Sun relief is a solid disc with exactly 7 rays, no ring; no rose window, no crosses; candles unlit; no text on the book.
+
+## 2026-12-13: B4 guild hall interior — built
+
+- **Item:** B4, Scope: world. 19 pieces in [guild-interior/](guild-interior/README.md): plain walls (4 m, 2 m, low), long-window wall, door wall (and low), door leaf, column with brackets, king-post truss, roof bay, plank floor, gallery, dais, stairs, long hearth, trestle table, bench, master chair.
+- **Review rounds:** two. Round 1 found the window glass and wall braces buried under the plaster, and the column and gallery brackets bowing the wrong way so that they read as circles; all fixed. Checked assembled as a 6 x 12 m hall and a roofed bay.
+- **Also fixed in B3:** the chapel truss's arch braces bowed sideways out of the truss plane; they now curve in it.

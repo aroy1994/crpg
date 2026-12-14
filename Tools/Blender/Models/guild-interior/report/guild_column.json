@@ -1,0 +1,29 @@
+{
+ "name": "guild_column",
+ "tris": [
+  552,
+  276
+ ],
+ "verts": 296,
+ "texture": 2048,
+ "size_m": [
+  1.23,
+  1.227,
+  4.002
+ ],
+ "min_m": [
+  -0.614,
+  -0.613,
+  0.0
+ ],
+ "area_m2": 11.95,
+ "texel_px_per_m": 466,
+ "high_tris": 185302,
+ "textures": [
+  "T_guild_column_BaseColor.png",
+  "T_guild_column_Mask.png",
+  "T_guild_column_Normal.png",
+  "T_guild_column_ORM.png"
+ ],
+ "seconds": 69
+}

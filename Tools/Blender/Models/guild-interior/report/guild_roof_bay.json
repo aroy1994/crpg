@@ -1,0 +1,29 @@
+{
+ "name": "guild_roof_bay",
+ "tris": [
+  416,
+  208
+ ],
+ "verts": 246,
+ "texture": 2048,
+ "size_m": [
+  6.9,
+  4.0,
+  3.626
+ ],
+ "min_m": [
+  -3.45,
+  -2.0,
+  -0.192
+ ],
+ "area_m2": 104.56,
+ "texel_px_per_m": 158,
+ "high_tris": 1548152,
+ "textures": [
+  "T_guild_roof_bay_BaseColor.png",
+  "T_guild_roof_bay_Mask.png",
+  "T_guild_roof_bay_Normal.png",
+  "T_guild_roof_bay_ORM.png"
+ ],
+ "seconds": 73
+}

@@ -158,7 +158,7 @@ def roof_truss_bay(seed=81):
         px = 1.25
         parts.append(beam_between(OAK, (sx * (px - 0.22), -2, 2.3 - px - 0.22), (sx * (px - 0.22), 2, 2.3 - px - 0.22), 0.14, 0.14, up=(sx, 0, 1), seed=seed + 10 + k, **tb)); k += 1
         parts.append(beam_between(OAK, (sx * 1.66, 0, -1.0), (sx * 1.66, 0, 0.35), 0.16, 0.16, up=(0, 1, 0), seed=seed + 10 + k, **tb)); k += 1
-        parts.append(beam_between(OAK, (sx * 1.62, 0, -0.75), (sx * 0.42, 0, 1.22), 0.16, 0.12, up=(0, 1, 0), seed=seed + 10 + k, chamfer=0.015, stations=7, wander=0, bow=-0.22 * 1)); k += 1
+        parts.append(beam_between(OAK, (sx * 1.62, 0, -0.75), (sx * 0.42, 0, 1.22), 0.12, 0.16, up=(sx, 0, 0.6), seed=seed + 10 + k, chamfer=0.015, stations=7, wander=0, bow=0.2)); k += 1
     parts.append(beam_between(OAK, (-1.05, 0, 1.3), (1.05, 0, 1.3), 0.18, 0.16, up=(0, 1, 0), seed=seed + 30, **tb))
     return parts
 

@@ -1,0 +1,29 @@
+{
+ "name": "guild_master_chair",
+ "tris": [
+  306,
+  152
+ ],
+ "verts": 184,
+ "texture": 2048,
+ "size_m": [
+  0.611,
+  0.611,
+  1.222
+ ],
+ "min_m": [
+  -0.305,
+  -0.3,
+  -0.001
+ ],
+ "area_m2": 3.47,
+ "texel_px_per_m": 866,
+ "high_tris": 89298,
+ "textures": [
+  "T_guild_master_chair_BaseColor.png",
+  "T_guild_master_chair_Mask.png",
+  "T_guild_master_chair_Normal.png",
+  "T_guild_master_chair_ORM.png"
+ ],
+ "seconds": 85
+}

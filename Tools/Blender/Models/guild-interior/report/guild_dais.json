@@ -1,0 +1,29 @@
+{
+ "name": "guild_dais",
+ "tris": [
+  50,
+  25
+ ],
+ "verts": 40,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  2.0,
+  0.306
+ ],
+ "min_m": [
+  -2.0,
+  -1.0,
+  0.0
+ ],
+ "area_m2": 16.46,
+ "texel_px_per_m": 398,
+ "high_tris": 502760,
+ "textures": [
+  "T_guild_dais_BaseColor.png",
+  "T_guild_dais_Mask.png",
+  "T_guild_dais_Normal.png",
+  "T_guild_dais_ORM.png"
+ ],
+ "seconds": 65
+}

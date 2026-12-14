@@ -1,0 +1,29 @@
+{
+ "name": "guild_wall_window",
+ "tris": [
+  390,
+  194
+ ],
+ "verts": 248,
+ "texture": 2048,
+ "size_m": [
+  4.002,
+  0.515,
+  4.002
+ ],
+ "min_m": [
+  -2.0,
+  -0.258,
+  0.0
+ ],
+ "area_m2": 59.99,
+ "texel_px_per_m": 208,
+ "high_tris": 1537134,
+ "textures": [
+  "T_guild_wall_window_BaseColor.png",
+  "T_guild_wall_window_Mask.png",
+  "T_guild_wall_window_Normal.png",
+  "T_guild_wall_window_ORM.png"
+ ],
+ "seconds": 103
+}
