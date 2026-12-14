@@ -2175,7 +2175,7 @@ Spec section "Z-6": check and commit the Mixamo clips, one shared humanoid Anima
 **Result:**
 
 ## [ ] Z-7 Housekeeping and backup
-Spec section "Z-7": the owner-approved deletes, `Tools/Backup/backup-art.ps1` (dry-run tested, never run against a drive). **Done when:** see the spec.
+Spec section "Z-7": the owner-approved deletes (**keep `Assets/_Project/Art/Generated/Prefabs/Models/`**, owner 2026-12-14; say what writes to it), `Tools/Backup/backup-art.ps1` (dry-run tested, never run against a drive). **Done when:** see the spec.
 
 **Result:**
 
