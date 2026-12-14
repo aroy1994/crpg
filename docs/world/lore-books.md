@@ -21,7 +21,7 @@
 
 ### 1. A Little Primer of the Seven Saints — `book.saints-primer`
 - **Category:** Book · **Found:** Chapel of St. Wendel (lectern shelf) · **Written by:** the clergy of Saint's Ford, printed under Church licence
-- **Reward:** +1 to Recall Knowledge about undead and the restless dead, once.
+- **Reward:** +1 to Recall Knowledge about ward-wraiths, once.
 
 > The Most High has no name that we may speak, so He gave us Saints to stand nearer.
 >
@@ -278,7 +278,7 @@
 ## Placement summary
 | # | ID | Category | Where | Reward |
 |---|---|---|---|---|
-| 1 | `book.saints-primer` | Book | Chapel | +1 RK: undead and the restless dead |
+| 1 | `book.saints-primer` | Book | Chapel | +1 RK: ward-wraiths |
 | 2 | `book.founding-and-electors` | Book | Thorne Manor | — |
 | 3 | `book.soldiers-memoir` | Book | Grey Company camp | Dialogue line: Wren |
 | 4 | `book.compact-handbook` | Book | Upper Workings | +1 RK: tunnel rats and rubble crawlers |
