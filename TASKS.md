@@ -2269,10 +2269,15 @@ Spec section "Z-8": version 0.1.2, the release zip, all built-player checks on a
 
 **Spec:** `docs/systems/batch-9.md`. Read all of it first. Overnight rules apply. **The owner is playtesting on this laptop while Batch 9 runs:** follow the spec's run rules (never touch `C:\Users\antho\CRPG-Playtest\` after AA-0, or the owner's saves, portraits, options or logs; built-player tests use their own data folder; close only processes you started). Owner playtest findings go to Batch 10, not here.
 
-## [ ] AA-0 Playtest copy of build 0.1.2 (do first)
+## [x] AA-0 Playtest copy of build 0.1.2 (do first)
 Spec section "AA-0": copy 0.1.2 to `C:\Users\antho\CRPG-Playtest\0.1.2\`, a desktop shortcut, a smoke start, and `PLAYTEST.txt`.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done (2026-12-14). **The copy is build 0.1.2** (Z-8's rebuilt zip, made 17:03).
+- **Where:** `C:\Users\antho\CRPG-Playtest\0.1.2\Crpg.exe` (unzipped from the release zip, so it's the same files a tester gets); the zip itself is beside the folder. Desktop shortcut **"CRPG 0.1.2 playtest"** points at it. `PLAYTEST.txt` is in the folder (which build, where saves and logs go, the two mouse checks, "send your notes to the PM chat").
+- **Start check:** run once with `-smoketest` (its saves go to a temp folder, as always). It reached the main menu, Quick Start, Silverdell, the mine and the first fight. **It then stopped moving in round 1 and I closed it after about seven minutes** (only my own process, by its id). I believe the window had lost focus: 0.1.2 pauses when it isn't in front (`runInBackground` is off in the committed settings), and the same zip passed the whole smoke test twice an hour earlier. I did not prove that.
+- **One file written to your data folder:** that run left a log, `crpg-20261214-173800.log`, in `LocalLow\Roy Games\CRPG\Logs`. 0.1.2 has no launch argument to send logs elsewhere. Nothing else there or in Documents was touched; from here on my test runs use their own data folder (added at the start of AA-2).
+- Nothing in `C:\Users\antho\CRPG-Playtest\` will be touched again.
+**Questions for the owner:** (a) The game pausing whenever its window isn't in front: keep that for players, or let it run in the background? (b) If the game ever freezes for you in a fight while its window is in front, that's a real bug and not what I saw: please send that run's log.
 
 ## [ ] AA-1 Meshy characters into the game
 Spec section "AA-1": 31 rigged FBX from `Tools\Meshy\_incoming\`, the Blender step with FBX input and per-character height, Unity avatars, prefabs and the Z-6 controller, replacing stand-ins, skirt and coat fixes, portraits re-rendered. If `_incoming` is empty, do AA-2 first.
