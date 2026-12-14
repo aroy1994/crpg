@@ -1,0 +1,29 @@
+{
+ "name": "shield_heater_common",
+ "tris": [
+  932,
+  465
+ ],
+ "verts": 546,
+ "texture": 1024,
+ "size_m": [
+  0.578,
+  0.069,
+  0.722
+ ],
+ "min_m": [
+  -0.289,
+  -0.017,
+  -0.359
+ ],
+ "area_m2": 0.82,
+ "texel_px_per_m": 891,
+ "high_tris": 97694,
+ "textures": [
+  "T_shield_heater_common_BaseColor.png",
+  "T_shield_heater_common_Mask.png",
+  "T_shield_heater_common_Normal.png",
+  "T_shield_heater_common_ORM.png"
+ ],
+ "seconds": 74
+}

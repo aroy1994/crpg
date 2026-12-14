@@ -1,0 +1,29 @@
+{
+ "name": "shield_kite_crude",
+ "tris": [
+  1040,
+  520
+ ],
+ "verts": 602,
+ "texture": 1024,
+ "size_m": [
+  0.531,
+  0.097,
+  1.011
+ ],
+ "min_m": [
+  -0.265,
+  -0.044,
+  -0.498
+ ],
+ "area_m2": 1.0,
+ "texel_px_per_m": 805,
+ "high_tris": 113190,
+ "textures": [
+  "T_shield_kite_crude_BaseColor.png",
+  "T_shield_kite_crude_Mask.png",
+  "T_shield_kite_crude_Normal.png",
+  "T_shield_kite_crude_ORM.png"
+ ],
+ "seconds": 41
+}

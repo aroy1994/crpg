@@ -136,3 +136,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** three. Found and fixed: axe blades straddling the haft (mirrored sweep), a faceted scabbard, leather reading as wood grain, quiver arrows leaning out sideways, a zig-zag crude dagger.
 - **Library:** `mk.sweep` can now scale a profile's width and thickness apart; previews gained top, side and facing views.
 - **For the owner:** the sheets are still "Draft, not approved"; the faction-mark ("no logos") question is open; triangle counts are under the NOTES' ranges.
+
+## 2026-12-14: C2 shields — built
+
+- **Item:** C2, Scope: world. 22 pieces in [shields/](shields/README.md): round, heater, kite and buckler in four tiers; Blackwood and Hollow Banner versions of round, heater and kite.
+- **Review rounds:** two. Round 1 found rims and the red border baking black (tubes built inside out), the Hollow Banner patch facing backwards, an oversized blocky raven, and a tangled shoulder strap; all fixed.
+- **For the owner:** round shields use upright boards, not radial (see the README); faction marks wait on the "no logos" question.

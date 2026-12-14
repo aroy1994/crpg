@@ -1,0 +1,29 @@
+{
+ "name": "shield_heater_masterwork",
+ "tris": [
+  980,
+  489
+ ],
+ "verts": 561,
+ "texture": 1024,
+ "size_m": [
+  0.578,
+  0.069,
+  0.722
+ ],
+ "min_m": [
+  -0.289,
+  -0.017,
+  -0.359
+ ],
+ "area_m2": 0.82,
+ "texel_px_per_m": 891,
+ "high_tris": 104776,
+ "textures": [
+  "T_shield_heater_masterwork_BaseColor.png",
+  "T_shield_heater_masterwork_Mask.png",
+  "T_shield_heater_masterwork_Normal.png",
+  "T_shield_heater_masterwork_ORM.png"
+ ],
+ "seconds": 54
+}

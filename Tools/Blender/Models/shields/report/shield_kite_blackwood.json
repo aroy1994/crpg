@@ -1,0 +1,29 @@
+{
+ "name": "shield_kite_blackwood",
+ "tris": [
+  1064,
+  531
+ ],
+ "verts": 632,
+ "texture": 1024,
+ "size_m": [
+  0.528,
+  0.098,
+  1.011
+ ],
+ "min_m": [
+  -0.264,
+  -0.044,
+  -0.499
+ ],
+ "area_m2": 1.0,
+ "texel_px_per_m": 806,
+ "high_tris": 149282,
+ "textures": [
+  "T_shield_kite_blackwood_BaseColor.png",
+  "T_shield_kite_blackwood_Mask.png",
+  "T_shield_kite_blackwood_Normal.png",
+  "T_shield_kite_blackwood_ORM.png"
+ ],
+ "seconds": 61
+}

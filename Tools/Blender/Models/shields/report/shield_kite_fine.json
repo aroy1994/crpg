@@ -1,0 +1,29 @@
+{
+ "name": "shield_kite_fine",
+ "tris": [
+  1040,
+  519
+ ],
+ "verts": 592,
+ "texture": 1024,
+ "size_m": [
+  0.528,
+  0.096,
+  1.011
+ ],
+ "min_m": [
+  -0.264,
+  -0.044,
+  -0.5
+ ],
+ "area_m2": 0.98,
+ "texel_px_per_m": 813,
+ "high_tris": 125230,
+ "textures": [
+  "T_shield_kite_fine_BaseColor.png",
+  "T_shield_kite_fine_Mask.png",
+  "T_shield_kite_fine_Normal.png",
+  "T_shield_kite_fine_ORM.png"
+ ],
+ "seconds": 77
+}

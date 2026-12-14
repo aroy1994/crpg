@@ -1,0 +1,29 @@
+{
+ "name": "shield_heater_crude",
+ "tris": [
+  932,
+  466
+ ],
+ "verts": 546,
+ "texture": 1024,
+ "size_m": [
+  0.581,
+  0.07,
+  0.725
+ ],
+ "min_m": [
+  -0.29,
+  -0.017,
+  -0.361
+ ],
+ "area_m2": 0.84,
+ "texel_px_per_m": 881,
+ "high_tris": 94284,
+ "textures": [
+  "T_shield_heater_crude_BaseColor.png",
+  "T_shield_heater_crude_Mask.png",
+  "T_shield_heater_crude_Normal.png",
+  "T_shield_heater_crude_ORM.png"
+ ],
+ "seconds": 78
+}

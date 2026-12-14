@@ -1,10 +1,10 @@
 {
  "name": "crossbow_blackwood",
  "tris": [
-  546,
-  272
+  658,
+  328
  ],
- "verts": 320,
+ "verts": 384,
  "texture": 2048,
  "size_m": [
   0.803,
@@ -16,8 +16,8 @@
   -0.476,
   -0.021
  ],
- "area_m2": 0.27,
- "texel_px_per_m": 3127,
+ "area_m2": 0.28,
+ "texel_px_per_m": 3022,
  "high_tris": 56530,
  "textures": [
   "T_crossbow_blackwood_BaseColor.png",
@@ -25,5 +25,5 @@
   "T_crossbow_blackwood_Normal.png",
   "T_crossbow_blackwood_ORM.png"
  ],
- "seconds": 99
+ "seconds": 117
 }

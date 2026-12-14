@@ -1,0 +1,29 @@
+{
+ "name": "shield_round_hollow_banner",
+ "tris": [
+  988,
+  494
+ ],
+ "verts": 604,
+ "texture": 1024,
+ "size_m": [
+  0.784,
+  0.122,
+  0.782
+ ],
+ "min_m": [
+  -0.392,
+  -0.013,
+  -0.391
+ ],
+ "area_m2": 1.25,
+ "texel_px_per_m": 722,
+ "high_tris": 140962,
+ "textures": [
+  "T_shield_round_hollow_banner_BaseColor.png",
+  "T_shield_round_hollow_banner_Mask.png",
+  "T_shield_round_hollow_banner_Normal.png",
+  "T_shield_round_hollow_banner_ORM.png"
+ ],
+ "seconds": 58
+}

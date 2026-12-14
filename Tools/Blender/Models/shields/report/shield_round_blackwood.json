@@ -1,0 +1,29 @@
+{
+ "name": "shield_round_blackwood",
+ "tris": [
+  1040,
+  520
+ ],
+ "verts": 649,
+ "texture": 1024,
+ "size_m": [
+  0.784,
+  0.117,
+  0.782
+ ],
+ "min_m": [
+  -0.392,
+  -0.009,
+  -0.391
+ ],
+ "area_m2": 1.24,
+ "texel_px_per_m": 725,
+ "high_tris": 183522,
+ "textures": [
+  "T_shield_round_blackwood_BaseColor.png",
+  "T_shield_round_blackwood_Mask.png",
+  "T_shield_round_blackwood_Normal.png",
+  "T_shield_round_blackwood_ORM.png"
+ ],
+ "seconds": 55
+}

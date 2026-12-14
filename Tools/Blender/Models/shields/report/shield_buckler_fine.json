@@ -1,0 +1,29 @@
+{
+ "name": "shield_buckler_fine",
+ "tris": [
+  736,
+  368
+ ],
+ "verts": 423,
+ "texture": 1024,
+ "size_m": [
+  0.324,
+  0.106,
+  0.323
+ ],
+ "min_m": [
+  -0.162,
+  -0.008,
+  -0.162
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 1648,
+ "high_tris": 89684,
+ "textures": [
+  "T_shield_buckler_fine_BaseColor.png",
+  "T_shield_buckler_fine_Mask.png",
+  "T_shield_buckler_fine_Normal.png",
+  "T_shield_buckler_fine_ORM.png"
+ ],
+ "seconds": 62
+}

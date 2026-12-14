@@ -1,0 +1,29 @@
+{
+ "name": "shield_round_masterwork",
+ "tris": [
+  1016,
+  508
+ ],
+ "verts": 609,
+ "texture": 1024,
+ "size_m": [
+  0.784,
+  0.118,
+  0.782
+ ],
+ "min_m": [
+  -0.392,
+  -0.01,
+  -0.391
+ ],
+ "area_m2": 1.22,
+ "texel_px_per_m": 730,
+ "high_tris": 159610,
+ "textures": [
+  "T_shield_round_masterwork_BaseColor.png",
+  "T_shield_round_masterwork_Mask.png",
+  "T_shield_round_masterwork_Normal.png",
+  "T_shield_round_masterwork_ORM.png"
+ ],
+ "seconds": 85
+}

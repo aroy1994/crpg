@@ -1,0 +1,29 @@
+{
+ "name": "shield_buckler_crude",
+ "tris": [
+  708,
+  354
+ ],
+ "verts": 412,
+ "texture": 1024,
+ "size_m": [
+  0.326,
+  0.104,
+  0.325
+ ],
+ "min_m": [
+  -0.163,
+  -0.008,
+  -0.163
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 1574,
+ "high_tris": 76234,
+ "textures": [
+  "T_shield_buckler_crude_BaseColor.png",
+  "T_shield_buckler_crude_Mask.png",
+  "T_shield_buckler_crude_Normal.png",
+  "T_shield_buckler_crude_ORM.png"
+ ],
+ "seconds": 73
+}
