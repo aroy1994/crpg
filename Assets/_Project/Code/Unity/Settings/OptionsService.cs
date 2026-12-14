@@ -21,7 +21,7 @@ namespace Crpg.Unity.Settings
         /// <summary>Tests point this elsewhere so they never touch the player's real options.</summary>
         public static string PathOverride { get; set; }
 
-        public static string FilePath => PathOverride ?? Path.Combine(Application.persistentDataPath, PlayerOptions.FileName);
+        public static string FilePath => PathOverride ?? Path.Combine(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath), PlayerOptions.FileName);
 
         public static PlayerOptions Current => _current ?? (_current = PlayerOptions.Load(FilePath));
 
@@ -33,7 +33,8 @@ namespace Crpg.Unity.Settings
             // A-2: the company name moved Unity's data folder; bring the old options file across before reading it.
             try
             {
-                var copied = Crpg.Game.Saves.DataFolderMigration.CopyAcross(
+                // AA-2: with a test folder, nothing of the player's is read, copied or moved.
+                var copied = Crpg.Game.Saves.DataFolder.Override != null ? 0 : Crpg.Game.Saves.DataFolderMigration.CopyAcross(
                     Crpg.Game.Saves.DataFolderMigration.OldFolderFor(Application.persistentDataPath), Application.persistentDataPath);
                 if (copied > 0)
                 {

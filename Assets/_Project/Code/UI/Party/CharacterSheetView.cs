@@ -523,7 +523,7 @@ namespace Crpg.UI.Party
         /// <summary>Writes the build (every choice, as content IDs) to Documents/CRPG/Exports.</summary>
         public string Export(PartyMember member)
         {
-            var folder = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "CRPG", "Exports");
+            var folder = Path.Combine(Crpg.Game.Saves.DataFolder.Documents, "Exports");
             Directory.CreateDirectory(folder);
             var safeName = string.Concat((member.Name ?? "character").Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch));
             LastExportPath = Path.Combine(folder, $"{safeName}.json");

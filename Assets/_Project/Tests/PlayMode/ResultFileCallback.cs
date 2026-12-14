@@ -17,7 +17,7 @@ namespace Crpg.Tests.PlayMode
     {
         public const string FileName = "test-run-results.txt";
 
-        private static string FilePath => Path.Combine(Application.persistentDataPath, FileName);
+        private static string FilePath => Path.Combine(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath), FileName);
 
         public void RunStarted(ITest testsToRun)
         {

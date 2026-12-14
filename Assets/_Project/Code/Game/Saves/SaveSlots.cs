@@ -60,7 +60,7 @@ namespace Crpg.Game.Saves
         }
 
         /// <summary>The standard folder: Documents/CRPG/Saves (next to Portraits and Exports).</summary>
-        public static string DefaultFolder => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "CRPG", "Saves");
+        public static string DefaultFolder => System.IO.Path.Combine(DataFolder.Documents, "Saves");
 
         public string Folder { get; }
 

@@ -34,7 +34,7 @@ namespace Crpg.Unity.Characters
         };
 
         /// <summary>Where the picker opens: Documents/CRPG/Portraits (created on first use).</summary>
-        public static string DefaultFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "CRPG", "Portraits");
+        public static string DefaultFolder => Path.Combine(Crpg.Game.Saves.DataFolder.Documents, "Portraits");
 
         /// <summary>PNG and JPG files in a folder, newest first. Empty if the folder doesn't exist.</summary>
         public static IReadOnlyList<string> ImageFiles(string folder)

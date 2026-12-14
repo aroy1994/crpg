@@ -65,9 +65,19 @@ namespace Crpg.Editor
         /// beside it, zipped to the same name with .zip.
         /// Unity's "DoNotShip" debug folders stay out of the zip.
         /// </summary>
+        /// <summary>Unity's product name for the real game: it names the player's data folder, so it never changes.</summary>
+        public const string ReleaseProductName = "CRPG";
+
         [MenuItem("CRPG/Build/Release Zip")]
         public static string BuildRelease()
         {
+            // AA-2: the test player is built under another product name; a release must never carry it, or players'
+            // options and logs would go to the wrong folder.
+            if (PlayerSettings.productName != ReleaseProductName)
+            {
+                throw new InvalidOperationException($"The product name is \"{PlayerSettings.productName}\", not \"{ReleaseProductName}\": a test build left it changed. Put ProjectSettings back first.");
+            }
+
             // X-1: the release zip carries the game's name (the exe and data folder keep theirs).
             var name = $"{Crpg.Unity.Session.GameTitle.FileStem}-{Application.version}-win64";
             var folder = Path.Combine("Builds", name);

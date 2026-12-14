@@ -3,6 +3,7 @@
     "rootNamespace": "Crpg.Tests.PlayMode",
     "references": [
         "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
         "Crpg.Rules",
         "Crpg.Game",
         "Crpg.Unity",

@@ -26,7 +26,7 @@ namespace Crpg.Unity.Session
                 return;
             }
 
-            Open(Application.persistentDataPath);
+            Open(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath));
         }
 
         /// <summary>Opens the log in <paramref name="dataFolder"/>/Logs and starts writing to it (the built game does this itself).</summary>

@@ -49,7 +49,7 @@ namespace Crpg.UI.Menu
                 return;
             }
 
-            var path = index + 1 < args.Length && !args[index + 1].StartsWith("-") ? args[index + 1] : Path.Combine(Application.persistentDataPath, "perftest.md");
+            var path = index + 1 < args.Length && !args[index + 1].StartsWith("-") ? args[index + 1] : Path.Combine(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath), "perftest.md");
             var host = new GameObject("Perf Probe");
             DontDestroyOnLoad(host);
             host.AddComponent<PerfProbe>()._path = path;
@@ -58,6 +58,7 @@ namespace Crpg.UI.Menu
         private IEnumerator Start()
         {
             SaveService.FolderOverride = Path.Combine(Application.temporaryCachePath, "perftest-saves");
+            Application.runInBackground = true; // AA-2: keep measuring when the window isn't in front
             Application.logMessageReceived += (message, stack, type) =>
             {
                 if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)

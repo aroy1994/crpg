@@ -46,7 +46,7 @@ namespace Crpg.UI.Menu
                 return;
             }
 
-            var logPath = index + 1 < args.Length && !args[index + 1].StartsWith("-") ? args[index + 1] : Path.Combine(Application.persistentDataPath, "smoketest.log");
+            var logPath = index + 1 < args.Length && !args[index + 1].StartsWith("-") ? args[index + 1] : Path.Combine(Crpg.Game.Saves.DataFolder.Persistent(Application.persistentDataPath), "smoketest.log");
             var host = new GameObject("Smoke Test");
             DontDestroyOnLoad(host);
             host.AddComponent<SmokeTest>().Begin(logPath);
@@ -56,6 +56,9 @@ namespace Crpg.UI.Menu
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(logPath)));
             _log = new StreamWriter(logPath, false) { AutoFlush = true };
+
+            // AA-2: a scripted run must not stop when its window isn't in front (someone may be using the computer).
+            Application.runInBackground = true;
             Application.logMessageReceived += OnLog;
             SaveService.FolderOverride = Path.Combine(Application.temporaryCachePath, "smoketest-saves");
             if (Directory.Exists(SaveService.FolderOverride))
