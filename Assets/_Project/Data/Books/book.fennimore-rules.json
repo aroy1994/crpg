@@ -1,0 +1,20 @@
+{
+  "id": "book.fennimore-rules",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Seven Rules of the House",
+  "description": "A bound card, given to every agent of House Fennimore.",
+  "traits": [],
+  "category": "book",
+  "place": "House Fennimore counting-house",
+  "areaId": "area.silverdell-diggings",
+  "writtenBy": "House Fennimore",
+  "text": "<b>All debts come due.</b>\n\n1. We lend to anyone who can pay, and to no one who cannot.\n2. A loan is written, witnessed and sealed. A promise is not a loan.\n3. Interest is reckoned at the last Saints' Day of each year, and not one day later.\n4. A debt may be sold. The debtor owes the paper, not the lender.\n5. Every coin an agent takes, in fee, gift or commission, is entered in the House books. <b>An agent who keeps his own books keeps them for the last time.</b>\n6. We take no side in any quarrel of lords. We lend to both.\n7. We do not forgive debts. We sometimes forget them, when it pays.\n\nDame Constance Fennimore, for the House, at Avonmere",
+  "reward": {
+    "text": "Something new to say to Osric Penn.",
+    "setFlag": "flag.book-fennimore-rules-read",
+    "recallKnowledgeBonus": 0,
+    "recallCreatures": [],
+    "recallTraits": []
+  }
+}

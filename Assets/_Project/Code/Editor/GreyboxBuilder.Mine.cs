@@ -177,6 +177,7 @@ namespace Crpg.Editor
 
             UpperWorkingsClutter(env, props);
             Area(Root("Areas"), "area.mine-upper-workings", Vector3.zero, Vector3.zero);
+            UpperWorkingsBooks();
             FinishScene(scene, SceneNames.MineUpperWorkings, env, new Rect(-5f, -40f, 90f, 82f), start);
         }
 
@@ -285,6 +286,7 @@ namespace Crpg.Editor
             Spawn(spawns, DeepFromBreachSpawn, new Vector3(74f, 0f, -27f), 0f);
 
             Area(Root("Areas"), "area.mine-deep-works", Vector3.zero, Vector3.zero);
+            DeepWorksBooks();
             FinishScene(scene, SceneNames.MineDeepWorks, env, new Rect(-5f, -38f, 92f, 64f), start);
         }
 
@@ -432,6 +434,7 @@ namespace Crpg.Editor
             }
 
             Area(Root("Areas"), "area.mine-breach", Vector3.zero, Vector3.zero);
+            BreachBooks();
             FinishScene(scene, SceneNames.MineBreach, env, new Rect(-5f, -20f, 90f, 40f), start);
         }
     }

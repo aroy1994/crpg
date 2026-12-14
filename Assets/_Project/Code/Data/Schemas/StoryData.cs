@@ -311,11 +311,19 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string Text { get; set; }
 
+        /// <summary>Z-5: the Library section it is kept in (one of <see cref="LibraryCategories.All"/>; a letter unless it says).</summary>
+        public string Category { get; set; } = LibraryCategories.Letter;
+
         public override IEnumerable<string> CheckFields()
         {
             if (Checks.IsBlank(Text))
             {
                 yield return "a readable needs its text";
+            }
+
+            if (!LibraryCategories.All.Contains(Category))
+            {
+                yield return $"category \"{Category}\" must be one of {string.Join(", ", LibraryCategories.All)}";
             }
         }
     }

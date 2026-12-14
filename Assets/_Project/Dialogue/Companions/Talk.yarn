@@ -37,6 +37,9 @@ title: Talk_Wren
     <<endif>>
 -> What do you make of Silverdell? #line:talk_wren_town
     Wren: Good people, bad landlords. Same as everywhere the war touched.
+// Z-5: opens once the party has read Joss Haddon's memoir (book.soldiers-memoir). Whether the girl was Wren is never said.
+-> I read Joss Haddon's book, at the Grey Company camp. <<if flag("flag.book-soldiers-memoir-read")>> #line:talk_wren_haddon
+    Wren: Joss Haddon. We shared a fire the last two winters, when nobody fought for a crown any more, only for supper. He never told me he'd passed through Lowmere. A girl on a well wall. There were a lot of wells that year.
 -> Nothing. Let's keep moving. #line:talk_wren_bye
     Wren: Lead on.
 ===

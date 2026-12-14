@@ -279,6 +279,7 @@ namespace Crpg.Editor
             Label(labels, "Chapel of St. Wendel", new Vector3(0f, 6f, 0f), 1.1f);
 
             Area(Root("Areas"), "area.chapel-st-wendel", Vector3.zero, Vector3.zero);
+            ChapelBooks();
             FinishScene(scene, SceneNames.Chapel, env, new Rect(-6f, -11f, 12f, 22f), start);
         }
 

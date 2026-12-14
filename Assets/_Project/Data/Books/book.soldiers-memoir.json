@@ -1,0 +1,20 @@
+{
+  "id": "book.soldiers-memoir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twelve Winters in the Foot",
+  "description": "A hand-stitched memoir, its cover stained by weather and campfire smoke.",
+  "traits": [],
+  "category": "book",
+  "place": "Grey Company camp",
+  "areaId": "area.grey-company-camp",
+  "writtenBy": "Joss Haddon, once a pikeman, now Grey Company",
+  "text": "I took the shilling in 780 because my father said a man should see the world. I saw mud.\n\nWe marched for whoever paid. In twelve winters I carried four lords' colours and cannot tell you now what any of them wanted, except the crown, which none of them got.\n\nThe worst was the Ravensmoor campaign, near the end, up and down the fells in sleet. We ate the boots of the dead. Afterward the Duke's own Second Foot were sent home without a penny. I watched good sergeants walk off into the hills, and I knew what they would be by spring.\n\nIn 783 we passed a village called Lowmere, three days after. I will not write what we saw. There was a girl sitting on the well wall, not crying. One of ours gave her his bread. I have thought of her since.\n\nWe of the Grey Company swore we would never again burn what we were paid to guard. It is a small oath. It is the only one I have kept.",
+  "reward": {
+    "text": "Something new to ask Wren about.",
+    "setFlag": "flag.book-soldiers-memoir-read",
+    "recallKnowledgeBonus": 0,
+    "recallCreatures": [],
+    "recallTraits": []
+  }
+}

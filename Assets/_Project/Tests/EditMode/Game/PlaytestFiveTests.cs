@@ -83,5 +83,36 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         private static bool IsOpen(EncounterData encounter) => encounter.RequiresFlags.Count == 0 && encounter.RequiresNotFlags.Count == 0;
+
+        /// <summary>
+        /// One unclosed brace in the stylesheet leaves every rule after it (in practice the whole interface) unstyled,
+        /// and nothing else fails. It happened once while merging two branches' rules.
+        /// </summary>
+        [Test]
+        public void TheStylesheet_HasBalancedBraces_AndNoNestedRules()
+        {
+            var path = System.IO.Path.Combine(UnityEngine.Application.dataPath, "_Project", "UI", "Styles", "crpg.uss");
+            var depth = 0;
+            var line = 1;
+            foreach (var c in System.IO.File.ReadAllText(path))
+            {
+                if (c == '\n')
+                {
+                    line++;
+                }
+                else if (c == '{')
+                {
+                    depth++;
+                    Assert.LessOrEqual(depth, 1, $"crpg.uss line {line}: a rule opens inside another (a missing closing brace above?)");
+                }
+                else if (c == '}')
+                {
+                    depth--;
+                    Assert.GreaterOrEqual(depth, 0, $"crpg.uss line {line}: a closing brace with nothing open");
+                }
+            }
+
+            Assert.AreEqual(0, depth, "crpg.uss ends with a rule still open");
+        }
     }
 }

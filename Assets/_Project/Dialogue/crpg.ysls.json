@@ -112,12 +112,12 @@
       "yarnName": "read",
       "definitionName": "read",
       "language": "csharp",
-      "documentation": "T-4: show a readable (readable.x) and wait until the player puts it down.",
+      "documentation": "T-4: show a readable (readable.x) or, from Z-5, a lore book (book.x), and wait until the player puts it down. Either goes into the Journal's Library.",
       "parameters": [
         {
           "name": "readable",
           "type": "string",
-          "documentation": "The readable ID."
+          "documentation": "The readable or book ID."
         }
       ]
     },

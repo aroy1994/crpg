@@ -104,6 +104,7 @@ namespace Crpg.Game.Saves
             party.Flags.Import(file.Flags);
             party.BeatenEncounters.Clear();
             party.BeatenEncounters.UnionWith(file.BeatenEncounters ?? new List<string>());
+            party.Library.Import(file.Library);
             missing.UnionWith(party.Flags.Undeclared.Keys);
             var missingQuests = new List<string>();
             party.Quests.Import(file.Quests, missingQuests);

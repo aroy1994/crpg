@@ -1,0 +1,10 @@
+{
+  "id": "flag.book-soldiers-memoir-read",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Twelve Winters in the Foot",
+  "description": "Z-5: the party has read Joss Haddon's memoir (book.soldiers-memoir). Opens one line with Wren.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The Library, the first time book.soldiers-memoir is read (its reward)."
+}

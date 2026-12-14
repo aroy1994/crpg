@@ -180,6 +180,7 @@ catch the block form).
 ## Readables, who the player is, news and anathema (T-4 review fixes)
 | Yarn | Does |
 |---|---|
+| `<<read book.saints-primer>>` | Z-5: the same command shows a lore book (`Data/Books/`, from `docs/world/lore-books.md`). Books and readables both go into the Journal's Library when read, and a book gives its reward the first time its words are read. World objects use the `Book_*` nodes in `Town/Library.yarn`; Elder script needs its rendered flag first (see that file). |
 | `<<read readable.notice-board>>` | Shows a readable (`Data/Readables/`, R1–R18 from `docs/world/readables.md`) in the reading panel and waits until the player puts it down. A world object to read is a Talk interactable whose node is just this command (`Read_*` nodes). Items with `readable` open it on double-click. |
 | `pc_background()`, `pc_class()`, `pc_saint()`, `pc_tradition()` | The main character's background, class and saint IDs, and magic tradition (arcane, divine, occult, primal or empty): for lines that depend on who the player is. |
 | `mark_forbidden()`, `<<anathema>>` | A cleric whose saint forbids the Mark's bargains (`forbidsMarkBargains` on the saint: Hilde, Corvin) sees a second version of every Mark offer tagged `\[Anathema\]`; accepting it runs `<<anathema>>` (sets `flag.anathema-broken`). Write offers as a pair: `<<if not mark_forbidden()>>` and `<<if mark_forbidden()>>`. |

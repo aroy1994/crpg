@@ -1,0 +1,24 @@
+{
+  "id": "book.compact-handbook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rules of the Deep",
+  "description": "A small handbook bound in oilcloth and stamped with the Compact's mark.",
+  "traits": [],
+  "category": "book",
+  "place": "The Upper Workings, by the foreman's things",
+  "areaId": "area.mine-upper-workings",
+  "writtenBy": "The hold-elders of the Deepdelve Compact",
+  "text": "Every miner who works under the Compact keeps these rules, dwarf or human, and is kept by them.\n\n1. Wear your brass tag. If the deep takes you, it is how we bring your name home.\n2. Never go below alone. Never go below without telling the tally-man.\n3. Blasting powder is bought only under Compact licence, set only by a licensed shot-firer, and fired only when the gallery is cleared and the horn blown three times.\n4. When your lamp burns low and blue, the air is bad. Leave. Don't argue with the lamp.\n5. Rats leaving a gallery are telling you something. Listen.\n6. Pale crawlers come up from cracks after a fall. Strike them underneath; their backs turn a pick. They hunt by the shaking of the floor, so walk soft.\n7. A miner's dispute is settled by the Compact, not by a lord.\n8. Wages are paid on Wendelsday, in good coin, to the miner's own hand.\n\nThe deep keeps its own. Do not give it more than it takes.",
+  "reward": {
+    "text": "+1 to Recall Knowledge about tunnel rats and rubble crawlers.",
+    "recallKnowledgeBonus": 1,
+    "recallCreatures": [
+      "creature.giant-rat",
+      "creature.touched-rat",
+      "creature.giant-centipede",
+      "creature.touched-crawler"
+    ],
+    "recallTraits": []
+  }
+}

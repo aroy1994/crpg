@@ -182,8 +182,23 @@ namespace Crpg.Game.Dialogue
 
         public void Mark(string amountName) => Party.Standing.ChangeMark(amountName, "dialogue");
 
-        /// <summary>T-4: shows a readable (a letter, a notice). Unknown IDs are a content error.</summary>
-        public void Read(string readableId) => Crpg.Game.Story.Readables.Open(Party.Registry.Get<Crpg.Data.ReadableData>(readableId));
+        /// <summary>
+        /// T-4: shows a readable (a letter, a notice) or, from Z-5, a lore book. Either goes into the Journal's Library,
+        /// and a book gives its reward the first time its words are read. Unknown IDs are a content error.
+        /// </summary>
+        public void Read(string readableId)
+        {
+            var result = Party.Library.Open(readableId);
+            if (result.FirstFound)
+            {
+                Report($"Added to the Library: {result.Entry.Name}.");
+            }
+
+            if (result.Reward != null)
+            {
+                Report("Reward: " + result.Reward.Text);
+            }
+        }
 
         // ---- Flags ----
 

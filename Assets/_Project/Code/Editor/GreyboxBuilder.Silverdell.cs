@@ -408,6 +408,7 @@ namespace Crpg.Editor
                 Lamp(lamps, "Corvin's Night Lamp", at, new Color(1f, 0.75f, 0.42f), 7f);
             }
 
+            SilverdellBooks();
             FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
         }
 
