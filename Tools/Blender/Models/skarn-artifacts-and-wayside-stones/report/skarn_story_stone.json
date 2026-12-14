@@ -1,0 +1,29 @@
+{
+ "name": "skarn_story_stone",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 178,
+ "texture": 1024,
+ "size_m": [
+  0.414,
+  0.29,
+  0.061
+ ],
+ "min_m": [
+  -0.201,
+  -0.142,
+  0.0
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 1785,
+ "high_tris": 166332,
+ "textures": [
+  "T_skarn_story_stone_BaseColor.png",
+  "T_skarn_story_stone_Mask.png",
+  "T_skarn_story_stone_Normal.png",
+  "T_skarn_story_stone_ORM.png"
+ ],
+ "seconds": 21
+}

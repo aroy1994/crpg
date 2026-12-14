@@ -174,3 +174,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** three. Fixed pocked gold (new pit-free gold), emblems invisible on gold (brighter emblem gold), and ragged or black-tipped rays (rays rebuilt as exact shapes, larger maps).
 - **Library:** `mat_iron` has a `pitting` option; older kits are unaffected.
 - **For the owner:** pendant chain links and collar engraving were left off; see the README list.
+
+## 2026-12-14: C7 Skarn artifacts and wayside stones — built
+
+- **Item:** C7, Scope: Skarn. 8 pieces in [skarn-artifacts-and-wayside-stones/](skarn-artifacts-and-wayside-stones/README.md): wayside stones A (open spiral, plait band) and B (open triskele, twist band), drinking horn, knotwork axe head, bone comb, carved stave head, triskele amulet, story-stone.
+- **Review rounds:** four on the stones (cobbled surface, stepped carving, holes at the broken top, too much moss), three on the artifacts (faint plait, flat-looking stave strands, horn rim baking as horn). Stone B's triskele reads as three open arms in the front render.
+- **Library:** no `_lib` change. Found that `mk.sweep` can leave side faces and end caps facing opposite ways; this kit wraps it with an outward-facing fix (`pieces_skarn.py`). Sweeps with unit-sized profiles waste the texture on the end caps; use real-size profiles.
+- **For the owner:** the amulet has a small hidden brace behind the hub; the stave head is slimmer than drawn; see the README list.

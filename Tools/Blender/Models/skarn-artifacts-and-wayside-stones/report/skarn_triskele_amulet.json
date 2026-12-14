@@ -1,0 +1,29 @@
+{
+ "name": "skarn_triskele_amulet",
+ "tris": [
+  1068,
+  534
+ ],
+ "verts": 550,
+ "texture": 1024,
+ "size_m": [
+  0.047,
+  0.007,
+  0.169
+ ],
+ "min_m": [
+  -0.024,
+  -0.001,
+  -0.169
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 13699,
+ "high_tris": 23456,
+ "textures": [
+  "T_skarn_triskele_amulet_BaseColor.png",
+  "T_skarn_triskele_amulet_Mask.png",
+  "T_skarn_triskele_amulet_Normal.png",
+  "T_skarn_triskele_amulet_ORM.png"
+ ],
+ "seconds": 24
+}
