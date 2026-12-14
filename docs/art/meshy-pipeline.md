@@ -1,29 +1,60 @@
 # Meshy character pipeline
 
-How a character made in the Meshy web app becomes a rigged, animated Humanoid in Unity. Rook ("The Grey Sentinel",
-slug `matthias-rook`) is the first. Written 2026-12-13 (overnight run).
+How a Meshy character becomes a rigged, animated Humanoid in Unity. Rook (slug `matthias-rook`) is the first.
+Written 2026-12-13 (overnight run); Rook made 2026-12-14.
 
-**Status for Rook: blocked at the first step.** The Meshy API can't reach models made in the web app, and there is
-no downloaded GLB yet. Everything after that point is built and was tested end to end on a stand-in skinned
-character (Mixamo's X Bot): the Meshy script, the Blender cleanup, the Unity import, the controller, the test scene
-and the screenshots. Once the GLB is in place, the commands below should run without changes. **Credits used so far: 0**
-(balance 2,510: 2,345 monthly and 165 permanent).
+**Status for Rook: done.** Generated through the API from his reference pictures (route B below), rigged, cleaned up
+in Blender, and built in Unity: `Assets/_Project/Art/Generated/Characters/matthias-rook/` holds the FBX (3 LODs:
+20k, 10k, 5k triangles), his 2K painted texture, the material, the prefab and the controller; the Art_RookTest scene
+shows him next to his old Polytope stand-in, and `docs/screenshots/rook-1..4.png` are of him. **Credits used: 35**
+(balance 1,595 -> 1,560 on 2026-12-14). The web-app model ("The Grey Sentinel") was not used: the API can't reach
+it.
 
 ## What the owner does first (once per character)
 
-1. On meshy.ai, open **The Grey Sentinel** and **Download > GLB** (textured; any face count; the API takes a data URI
-   of at most 100 MB, so the GLB can be up to about 75 MB).
-2. Save it as **`Tools/Meshy/_incoming/matthias-rook.glb`** (`C:\Users\antho\CRPG\Tools\Meshy\_incoming\`; the
-   folder exists and is git-ignored).
-3. Run the four commands below, or ask Claude to.
+- **New character (route B):** have the art bot make the Meshy reference set (front, side, back, 3/4; A-pose, empty
+  hands, plain light background), then ask Claude to run the steps below.
+- **A model already made in the web app (route A):** on meshy.ai, **Download > GLB** (textured), save it as
+  `Tools/Meshy/_incoming/<slug>.glb` on the laptop, then ask Claude. Over 75 MB, decimate it in Blender to about 300k
+  faces first.
 
-If the file is over 75 MB, decimate it in Blender to about 300k faces first and export GLB with its textures embedded.
+Run Unity from the Terminal panel with Unity Hub open (a batch run from Claude's own shell gets "No valid Unity
+Editor license found").
 
 ## The steps
 
 All four run from the repo root. Times are for one character on the laptop.
 
-### 1. Meshy API: Remesh, Resize, Rigging (about 11 credits)
+### 1. Meshy API
+
+There are two routes. **Route B (pictures) is the default for new characters**; route A is for models already made
+in the web app.
+
+#### Route B: from reference pictures (35 credits, about 2 minutes): how Rook was made
+
+Put the reference set (front, side, back; the same set the art bot makes for Meshy, 2048 px PNG) in
+`Tools/Meshy/npc/<slug>/refs/`, then:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook -Images refs/matthias-rook-front.png,refs/matthias-rook-side.png,refs/matthias-rook-back.png -DryRun
+powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook -Images refs/matthias-rook-front.png,refs/matthias-rook-side.png,refs/matthias-rook-back.png
+```
+
+| Call (API v2) | What it sends | Credits |
+|---|---|---|
+| `POST /openapi/v2/multi-image-to-3d` | the pictures as data URIs (front first), `ai_model: latest`, `should_remesh: true`, `topology: triangle`, `target_polycount: 20000`, `pose_mode: t-pose`, `texture_model: meshy-n1` (2K base color painted from the pictures) | 30 |
+| `POST /openapi/v2/rigging` | that task's ID, as in route A | 5 |
+
+Results go to `Tools/Meshy/npc/<slug>/` as `01-generate.glb` (plus a thumbnail) and the same `03-rigged.*` files as
+route A, so the Blender step is identical. Rook's run, 2026-12-14: 84 s to generate (exactly 20,000 triangles),
+21 s to rig, 35 credits. The 3/4 picture isn't sent: Meshy's multi-image takes a front view, then side, back, top or
+bottom views. `-Pose a-pose` is available; T-pose is what Meshy recommends for rigging.
+
+Meshy's rigged GLB also holds a stray 2 m icosphere (80 triangles, no skin, no material); the Blender script removes
+unskinned meshes when a skinned one exists. Meshy's mesh also arrives split along its texture seams, so the debris
+check treats vertices at the same spot as joined (before that fix it deleted 654 vertices of real cloth).
+
+#### Route A: a GLB downloaded from the web app: Remesh, Resize, Rigging (about 11 credits)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook -DryRun
@@ -162,20 +193,22 @@ drift" is how far the hips end from where they start, because the importer bakes
 | Death_FallBack | 0.04 / 0.17 | 1.04 | 52° | ends about 1 m behind |
 
 The sliding comes from the clips, not the character: every hit, dodge and stab moves the feet a little, and the
-importer pins the root, so those steps become slides. Rook's own numbers will be close to these. **Stretched cloth and
-a clipping coat can only be judged on Rook himself**: his long coat will be skinned to the legs by Meshy's auto-rig,
-so expect it to fold through the legs in Kneel_Down, Kneel_Idle, Pray_Kneeling and both deaths. Check those first.
+importer pins the root, so those steps become slides. Rook's own numbers (2026-12-14) are close to these: the walk's feet match about 1.7 m/s, Attack_Stab bends his
+wrist 85° and the in-place slash 105°, and Death_FallBack ends 1.07 m back. **His robe** is skinned to the legs by
+Meshy's auto-rig; at game distance it reads cleanly in the kneels, the pray and both deaths (review sheets). A close
+look in Play mode is still worth doing before cutscenes use him up close.
 
 ## Credits and time per character
 
 | | Credits | Time |
 |---|---|---|
-| Meshy API (Remesh 5 + Resize 1 + Rigging 5) | **11** (from the price list; not yet charged) | unknown until the first run; the script logs it |
+| Meshy API, route B (Multi-Image to 3D 30 + Rigging 5) | **35** (charged for Rook) | about 2 min (Rook: 84 s + 21 s) |
+| Meshy API, route A (Remesh 5 + Resize 1 + Rigging 5) | 11 (price list) | not yet run |
 | Blender script | 0 | about 10 s |
 | Unity batch build, screenshots and review sheets | 0 | about 3 min (most of it Unity starting) |
-| Owner: download one GLB from meshy.ai | 0 | a few minutes |
+| Owner: reference pictures (route B) or one GLB download (route A) | 0 | a few minutes |
 
-The ten other Wave 1 characters would cost about **110 credits** in all, 4 % of the current balance.
+Ten more characters by route B would cost about **350 credits**, about 22 % of the balance on 2026-12-14 (1,560); by route A, about 110.
 
 ## Before doing the other 10
 
@@ -183,11 +216,8 @@ The ten other Wave 1 characters would cost about **110 credits** in all, 4 % of 
    a Meshy model: the facing check, the debris threshold and the outline width may need a tweak for Meshy's output.
 2. **Batch downloads.** Every character needs a manual GLB download until Meshy's API can list web-made models. Ask
    for all 10 GLBs at once, named `<slug>.glb` in `Tools/Meshy/_incoming/`, and run the script in a loop.
-3. **Decision (owner, 2026-12-13): new characters are made through the API** (Image to 3D with `meshy-t2.5`, `target_polycount`, a T-pose,
-   `texture_model: meshy-n1`, as Meshy's docs recommend for rigged game characters): then Remesh isn't needed and
-   no download is. The 11 Wave 1 characters already made in the web app still go through the download route above.
-   The script for API-made characters (Image to 3D, then Rigging on the task ID) is still to write: do it with the
-   first new character.
+3. **Decision (owner, 2026-12-13): new characters are made through the API**, from reference pictures (route B in
+   step 1). Rook was the first, on 2026-12-14. The web-made Wave 1 characters can still use the download route.
 4. **Pick a slug per character** (Rook's is `matthias-rook`) and put the list in this doc.
 5. Done since the first run: the stand-up and the in-place great sword slash, made from the clips we have (above).
    An earlier version of this doc said the walk would skate at game speed; that was a measuring mistake (distance

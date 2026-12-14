@@ -137,7 +137,16 @@ def join_meshes(armature):
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     if not meshes:
         raise SystemExit("No mesh in the file.")
-    # Meshes that the skeleton doesn't deform (a loose prop) would float after joining: refuse instead of guessing.
+    # Meshy's rigged GLB carries a stray helper (an unskinned 80-triangle icosphere, no material). A mesh with no
+    # skin at all is never part of the character when a skinned one exists, so drop it rather than join it.
+    skinned = [o for o in meshes if o.vertex_groups and any(m.type == "ARMATURE" for m in o.modifiers)]
+    if skinned:
+        helpers = [o for o in meshes if o not in skinned and not o.vertex_groups]
+        meshes = [o for o in meshes if o not in helpers]
+        for mesh in helpers:
+            check(f"removed unskinned helper mesh {mesh.name} ({triangles(mesh)} triangles)")
+            bpy.data.objects.remove(mesh)
+    # Meshes that the skeleton doesn't deform (a loose prop) would float after joining: warn so it gets checked.
     for mesh in meshes:
         if not any(m.type == "ARMATURE" for m in mesh.modifiers) and mesh.parent_type != "ARMATURE":
             warn(f"mesh {mesh.name} has no Armature modifier; it is joined but will only follow its vertex groups")
@@ -298,26 +307,34 @@ def fix_weights(armature, body):
 # ---- 7. Loose parts ----
 
 def islands(mesh):
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bm.verts.ensure_lookup_table()
-    seen, result = set(), []
-    for start in bm.verts:
-        if start.index in seen:
-            continue
-        stack, island = [start], []
-        seen.add(start.index)
-        while stack:
-            v = stack.pop()
-            island.append(v.index)
-            for e in v.link_edges:
-                other = e.other_vert(v)
-                if other.index not in seen:
-                    seen.add(other.index)
-                    stack.append(other)
-        result.append(island)
-    bm.free()
-    return result
+    # glTF splits vertices along UV seams, so a cloth panel arrives as many patches that touch but share no edge.
+    # Vertices at the same spot (within 0.01 mm) count as joined, or every small texture patch looks like debris.
+    parent = list(range(len(mesh.vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    for e in mesh.edges:
+        union(e.vertices[0], e.vertices[1])
+    first_at = {}
+    for v in mesh.vertices:
+        key = (round(v.co.x * 1e5), round(v.co.y * 1e5), round(v.co.z * 1e5))
+        if key in first_at:
+            union(v.index, first_at[key])
+        else:
+            first_at[key] = v.index
+    groups = {}
+    for i in range(len(parent)):
+        groups.setdefault(find(i), []).append(i)
+    return list(groups.values())
 
 
 def remove_debris(body):

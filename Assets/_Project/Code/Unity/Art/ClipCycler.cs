@@ -37,6 +37,32 @@ namespace Crpg.Unity.Art
         /// <summary>The state playing now (for the on-screen label).</summary>
         public string Current { get; private set; }
 
+        /// <summary>
+        /// The kneel states are held by the Kneel and Pray bools: with them false the controller leaves at once (to
+        /// Idle or the stand-up), so set them to match the state about to be shown.
+        /// </summary>
+        public static void HoldBools(Animator animator, string state)
+        {
+            bool pray = state == "Pray_Kneeling";
+            bool kneel = pray || state == "Kneel_Down" || state == "Kneel_Idle";
+            foreach (var parameter in animator.parameters)
+            {
+                if (parameter.type != AnimatorControllerParameterType.Bool)
+                {
+                    continue;
+                }
+
+                if (parameter.name == "Kneel")
+                {
+                    animator.SetBool("Kneel", kneel);
+                }
+                else if (parameter.name == "Pray")
+                {
+                    animator.SetBool("Pray", pray);
+                }
+            }
+        }
+
         public void ApplyPreset(int index)
         {
             preset = index;
@@ -76,6 +102,7 @@ namespace Crpg.Unity.Art
                             continue;
                         }
 
+                        HoldBools(animator, states[i]);
                         animator.CrossFadeInFixedTime(states[i], 0.15f, 0);
                     }
 

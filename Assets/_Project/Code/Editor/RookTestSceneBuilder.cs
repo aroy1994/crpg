@@ -262,6 +262,7 @@ namespace Crpg.Editor
 
         private static void Pose(Animator animator, string state, float normalized)
         {
+            ClipCycler.HoldBools(animator, state);
             animator.Play(state, 0, normalized);
             animator.Update(0f);
         }

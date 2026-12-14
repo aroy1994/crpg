@@ -1,6 +1,8 @@
 <#
 .SYNOPSIS
-  Meshy API v2 steps for one character (docs/art/meshy-pipeline.md, step 2): Remesh -> Resize -> Rigging.
+  Meshy API v2 steps for one character (docs/art/meshy-pipeline.md, step 2).
+  Two routes: a downloaded GLB (Remesh -> Resize -> Rigging), or reference pictures (-Images: Multi-Image to 3D ->
+  Rigging). New characters use the pictures route (owner decision, 2026-12-13).
 
 .DESCRIPTION
   Web-made Meshy models are not API tasks (GET /openapi/v2/tasks lists none of them, and Remesh/Resize/Rigging only
@@ -9,6 +11,11 @@
     1. Remesh   (5 credits): model_url = the GLB as a data URI, triangles, -Polycount faces, GLB out.
     2. Resize   (1 credit):  the Remesh task, -Height metres tall, origin at the bottom (the feet).
     3. Rigging  (5 credits): the Resize task, biped, -Skeleton bone names (mixamo), fingers on, -Height metres.
+
+  With -Images (1 to 4 pictures, front first, then side/back; PNG, JPG or WebP, at most 20 MB each):
+    1. Multi-Image to 3D (30 credits): latest model, remeshed to -Polycount triangles, -Pose (t-pose), textured
+       from the pictures with texture_model meshy-n1 (2K base color), GLB out.
+    2. Rigging (5 credits) on that task. Exact height and feet at the origin are set by the Blender step.
 
   Everything is saved to Tools/Meshy/npc/<Slug>/ (git-ignored): the three GLBs, the rigged FBX, Meshy's walk and run
   clips, and tasks.json (task IDs, credits per call, balance before and after, times). Meshy deletes API results
@@ -19,10 +26,15 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook -DryRun
   powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook
+  powershell -ExecutionPolicy Bypass -File Tools/MeshyPipeline/MeshyCharacter.ps1 -Slug matthias-rook `
+      -Images refs/matthias-rook-front.png,refs/matthias-rook-side.png,refs/matthias-rook-back.png
+  (relative -Images paths are read from Tools/Meshy/npc/<Slug>/)
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Slug,
     [string]$Source,                     # default: Tools/Meshy/_incoming/<Slug>.glb
+    [string[]]$Images,                   # reference pictures instead of a GLB (generate through the API)
+    [ValidateSet("t-pose", "a-pose")][string]$Pose = "t-pose",
     [int]$Polycount = 20000,
     [double]$Height = 1.8,
     [string]$Skeleton = "mixamo",
@@ -102,6 +114,28 @@ function Step([string]$name, [string]$endpoint, [hashtable]$body) {
 }
 
 # ---- Checks before spending anything ----
+# "-File" passes a comma list as one string, so split it here.
+$Images = @($Images | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$generate = $Images.Count -gt 0
+$imageUris = @()
+$bytes = $null
+if ($generate) {
+    if ($Images.Count -gt 4) { throw "At most 4 pictures (front first)." }
+    $mimes = @{ ".png" = "image/png"; ".jpg" = "image/jpeg"; ".jpeg" = "image/jpeg"; ".webp" = "image/webp" }
+    foreach ($img in $Images) {
+        $path = if ([IO.Path]::IsPathRooted($img)) { $img } else { Join-Path $Out $img }
+        if (-not (Test-Path $path)) { throw "No picture at $path." }
+        $mime = $mimes[[IO.Path]::GetExtension($path).ToLowerInvariant()]
+        if (-not $mime) { throw "$path must be PNG, JPG or WebP." }
+        $imgBytes = [IO.File]::ReadAllBytes((Resolve-Path $path))
+        if ($imgBytes.Length -gt 20MB) { throw "$path is over 20 MB." }
+        $imageUris += "data:$mime;base64," + [Convert]::ToBase64String($imgBytes)
+        Write-Host ("Picture: {0} ({1:N1} MB)" -f $path, ($imgBytes.Length / 1MB))
+    }
+    $Source = ($Images -join ", ")
+    $need = 35
+    $plan = "Multi-Image to 3D 30, Rigging 5"
+} else {
 if (-not (Test-Path $Source)) {
     throw "No source GLB at $Source. Download the model from meshy.ai (GLB, with textures) and save it there."
 }
@@ -113,17 +147,34 @@ Write-Host ("Source: {0} ({1:N1} MB; data URI {2:N1} MB)" -f $Source, ($bytes.Le
 if ($dataUriLength -gt 100MB) {
     throw "The GLB is too big to send as a data URI (100 MB). Reduce it first: blender --background --python Tools/Blender/build_meshy_character.py is for rigged files; for a raw one, decimate to about 300k faces in Blender and export GLB with textures."
 }
+$need = 11
+$plan = "Remesh 5, Resize 1, Rigging 5"
+}
 $balance = Get-Balance
-Write-Host "Balance: $balance credits (this run needs about 11: Remesh 5, Resize 1, Rigging 5)"
-if ($balance -lt 11) { throw "Not enough credits." }
+Write-Host "Balance: $balance credits (this run needs about ${need}: $plan)"
+if ($balance -lt $need) { throw "Not enough credits." }
 if ($DryRun) { Write-Host "Dry run: nothing sent."; exit 0 }
 
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
-$log = [ordered]@{ slug = $Slug; source = $Source; source_mb = [math]::Round($bytes.Length / 1MB, 2); started = (Get-Date).ToString("s")
+$log = [ordered]@{ slug = $Slug; source = $Source; source_mb = $(if ($bytes) { [math]::Round($bytes.Length / 1MB, 2) } else { $null })
+    route = $(if ($generate) { "multi-image" } else { "glb" }); pose = $Pose; started = (Get-Date).ToString("s")
     polycount = $Polycount; height_m = $Height; skeleton = $Skeleton; balance_start = $balance; steps = @() }
 $logPath = Join-Path $Out "tasks.json"
 $total = [Diagnostics.Stopwatch]::StartNew()
 try {
+  if ($generate) {
+    $gen = Step "generate" "multi-image-to-3d" @{
+        image_urls = $imageUris; ai_model = "latest"; should_texture = $true; texture_model = "meshy-n1"
+        should_remesh = $true; topology = "triangle"; target_polycount = $Polycount; pose_mode = $Pose
+        target_formats = @("glb")
+    }
+    $imageUris = $null
+    $gen.record.face_count = $gen.task.output.face_count
+    $log.steps += $gen.record
+    $gen.record.file = Save-Url $gen.task.output.model_urls.glb "01-generate.glb"
+    Save-Url $gen.task.output.thumbnail_url "01-generate-thumb.png" | Out-Null
+    $rigInput = $gen.task.id
+  } else {
     $dataUri = "data:model/gltf-binary;base64," + [Convert]::ToBase64String($bytes)
     $bytes = $null
 
@@ -135,8 +186,10 @@ try {
     $resize = Step "resize" "resize" @{ input_task_id = $remesh.task.id; resize_height = $Height; origin_at = "bottom" }
     $log.steps += $resize.record
     $resize.record.file = Save-Url $resize.task.output.model_urls.glb "02-resize.glb"
+    $rigInput = $resize.task.id
+  }
 
-    $rigBody = @{ input_task_id = $resize.task.id; animation_type = "biped"; height_meters = $Height; skeleton_template = $Skeleton; include_fingers = (-not $NoFingers) }
+    $rigBody = @{ input_task_id = $rigInput; animation_type = "biped"; height_meters = $Height; skeleton_template = $Skeleton; include_fingers = (-not $NoFingers) }
     try {
         $rig = Step "rig" "rigging" $rigBody
     } catch {
