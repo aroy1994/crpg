@@ -161,3 +161,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** C4, Scope: world. 11 pieces in [staves-and-wands/](staves-and-wands/README.md): walking, shod, forked, wrapped, carved and ornate staves; bone, wood, brass-capped, gem-tipped and ornate wands.
 - **Review rounds:** four. Fixed carving too fine to read, leather wraps sunk into the shaft, dark bake patches on the gems, and prongs that baked black (rebuilt as bent tubes). Removed small gold marks on the ornate staff that read like a letter.
 - **For the owner:** the ornate staff and wand fittings are plainer than the sheet; gem glow is optional.
+
+## 2026-12-14: C5 sun shrine and guild sign — built
+
+- **Item:** C5, Scope: world. 9 pieces in [sun-shrine-and-guild-sign/](sun-shrine-and-guild-sign/README.md): small and large Sun shrines, Sun-plaque post, Sun emblem, wall and post guild signs (with emblem and blank), emblem plate.
+- **Review rounds:** three. Fixed a dark ridge block, iron that read as wood, and added the large shrine's side walls. From the game camera the large shrine's roof hid the emblem, so the roof is shorter at the front and a small emblem plaque sits on the truss.
+- **For the owner:** check the extra truss emblem and the shortened roof; guild emblem is still the placeholder.

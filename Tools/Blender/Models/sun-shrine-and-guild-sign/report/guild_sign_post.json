@@ -1,0 +1,29 @@
+{
+ "name": "guild_sign_post",
+ "tris": [
+  1062,
+  530
+ ],
+ "verts": 622,
+ "texture": 2048,
+ "size_m": [
+  1.351,
+  0.6,
+  2.6
+ ],
+ "min_m": [
+  -0.3,
+  -0.3,
+  0.0
+ ],
+ "area_m2": 5.65,
+ "texel_px_per_m": 678,
+ "high_tris": 181508,
+ "textures": [
+  "T_guild_sign_post_BaseColor.png",
+  "T_guild_sign_post_Mask.png",
+  "T_guild_sign_post_Normal.png",
+  "T_guild_sign_post_ORM.png"
+ ],
+ "seconds": 84
+}

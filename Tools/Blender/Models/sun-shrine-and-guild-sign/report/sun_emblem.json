@@ -1,0 +1,29 @@
+{
+ "name": "sun_emblem",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 101,
+ "texture": 512,
+ "size_m": [
+  1.024,
+  0.035,
+  0.998
+ ],
+ "min_m": [
+  -0.512,
+  -0.034,
+  -0.473
+ ],
+ "area_m2": 0.52,
+ "texel_px_per_m": 558,
+ "high_tris": 99700,
+ "textures": [
+  "T_sun_emblem_BaseColor.png",
+  "T_sun_emblem_Mask.png",
+  "T_sun_emblem_Normal.png",
+  "T_sun_emblem_ORM.png"
+ ],
+ "seconds": 14
+}

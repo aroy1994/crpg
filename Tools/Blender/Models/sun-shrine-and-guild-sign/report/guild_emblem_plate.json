@@ -1,0 +1,29 @@
+{
+ "name": "guild_emblem_plate",
+ "tris": [
+  35,
+  17
+ ],
+ "verts": 45,
+ "texture": 512,
+ "size_m": [
+  0.74,
+  0.018,
+  0.56
+ ],
+ "min_m": [
+  -0.37,
+  -0.018,
+  -0.28
+ ],
+ "area_m2": 0.51,
+ "texel_px_per_m": 562,
+ "high_tris": 33888,
+ "textures": [
+  "T_guild_emblem_plate_BaseColor.png",
+  "T_guild_emblem_plate_Mask.png",
+  "T_guild_emblem_plate_Normal.png",
+  "T_guild_emblem_plate_ORM.png"
+ ],
+ "seconds": 25
+}

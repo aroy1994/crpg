@@ -1,0 +1,29 @@
+{
+ "name": "sun_plaque_post",
+ "tris": [
+  666,
+  332
+ ],
+ "verts": 405,
+ "texture": 1024,
+ "size_m": [
+  0.601,
+  0.45,
+  2.323
+ ],
+ "min_m": [
+  -0.301,
+  -0.225,
+  0.0
+ ],
+ "area_m2": 3.76,
+ "texel_px_per_m": 416,
+ "high_tris": 108362,
+ "textures": [
+  "T_sun_plaque_post_BaseColor.png",
+  "T_sun_plaque_post_Mask.png",
+  "T_sun_plaque_post_Normal.png",
+  "T_sun_plaque_post_ORM.png"
+ ],
+ "seconds": 26
+}
