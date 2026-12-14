@@ -1,0 +1,30 @@
+{
+ "name": "halberd_magic_green",
+ "tris": [
+  874,
+  436
+ ],
+ "verts": 514,
+ "texture": 2048,
+ "size_m": [
+  0.298,
+  2.109,
+  0.052
+ ],
+ "min_m": [
+  -0.115,
+  -0.809,
+  -0.026
+ ],
+ "area_m2": 0.31,
+ "texel_px_per_m": 2892,
+ "high_tris": 240892,
+ "textures": [
+  "T_halberd_magic_green_BaseColor.png",
+  "T_halberd_magic_green_Emission.png",
+  "T_halberd_magic_green_Mask.png",
+  "T_halberd_magic_green_Normal.png",
+  "T_halberd_magic_green_ORM.png"
+ ],
+ "seconds": 93
+}

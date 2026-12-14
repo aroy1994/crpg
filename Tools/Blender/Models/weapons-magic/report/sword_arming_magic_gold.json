@@ -1,0 +1,30 @@
+{
+ "name": "sword_arming_magic_gold",
+ "tris": [
+  808,
+  404
+ ],
+ "verts": 478,
+ "texture": 1024,
+ "size_m": [
+  0.188,
+  0.948,
+  0.057
+ ],
+ "min_m": [
+  -0.094,
+  -0.098,
+  -0.029
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 2474,
+ "high_tris": 109224,
+ "textures": [
+  "T_sword_arming_magic_gold_BaseColor.png",
+  "T_sword_arming_magic_gold_Emission.png",
+  "T_sword_arming_magic_gold_Mask.png",
+  "T_sword_arming_magic_gold_Normal.png",
+  "T_sword_arming_magic_gold_ORM.png"
+ ],
+ "seconds": 46
+}

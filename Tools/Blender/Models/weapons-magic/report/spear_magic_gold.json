@@ -1,0 +1,30 @@
+{
+ "name": "spear_magic_gold",
+ "tris": [
+  706,
+  352
+ ],
+ "verts": 426,
+ "texture": 2048,
+ "size_m": [
+  0.054,
+  1.909,
+  0.048
+ ],
+ "min_m": [
+  -0.027,
+  -0.759,
+  -0.024
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 3606,
+ "high_tris": 125702,
+ "textures": [
+  "T_spear_magic_gold_BaseColor.png",
+  "T_spear_magic_gold_Emission.png",
+  "T_spear_magic_gold_Mask.png",
+  "T_spear_magic_gold_Normal.png",
+  "T_spear_magic_gold_ORM.png"
+ ],
+ "seconds": 71
+}

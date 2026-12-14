@@ -148,3 +148,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** C2b, Scope: Skarn. 2 pieces in [barrow-guardian-arms/](barrow-guardian-arms/README.md): notched bronze sword (1.15 m) and round plank shield (0.95 m). No carving on either, as the NOTES require.
 - **Review rounds:** three. The first sword read as a saw with wood-grain bronze; chips now bite only the edge and the bronze is evenly pitted. The boss was too orange and its shading banded; both fixed.
 - **For the owner:** no moss or peat staining yet; upright boards, not radial.
+
+## 2026-12-14: C3 magic weapons — built
+
+- **Item:** C3, Scope: world. 12 pieces in [weapons-magic/](weapons-magic/README.md): two arming swords, great sword, dagger, battle axe, mace, warhammer, maul, spear, halberd, long bow, crossbow, each with one accent colour (gold, ember, green, amber or red) as an inlaid line and a gem.
+- **Review rounds:** two. Round 1 found the warhammer's gem and line merging into arrow-like shapes; the line now stops either side of the gem.
+- **Library:** the bake can write a coloured Emission map (each glowing part keeps its own colour); strength is 1.0 for this kit.
+- **For the owner:** emissive on or off is still an open question in the NOTES; the mask is there either way.

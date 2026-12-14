@@ -984,8 +984,11 @@ def bake_textures(name, low, highs, tex_dir, size, cage=0.03, ray=0.08, ao_sampl
     out("ORM", np.dstack([ao, rough, metal, one]))
     if has_glow:
         e = res["emis"][:, :, 0]
-        amber = np.array(hexc("#B97122")[:3])
-        out("Emission", np.dstack([lin_to_srgb(e[:, :, None] * amber * 1.6), one]))
+        if GLOW_TINT == "color":      # each glowing part keeps its own colour (magic inlays and gems)
+            out("Emission", np.dstack([lin_to_srgb(np.clip(e[:, :, None] * col * 1.6, 0, 1)), one]))
+        else:
+            amber = np.array(hexc("#B97122")[:3])
+            out("Emission", np.dstack([lin_to_srgb(e[:, :, None] * amber * 1.6), one]))
     bake_dir = os.path.join(tex_dir, "bake"); os.makedirs(bake_dir, exist_ok=True)
     save_png(os.path.join(bake_dir, "T_%s_bake_AO.png" % name), np.dstack([ao, ao, ao, one]), "ao")
     save_png(os.path.join(bake_dir, "T_%s_bake_Curvature.png" % name), np.dstack([curv, curv, curv, one]), "cv")
@@ -993,7 +996,11 @@ def bake_textures(name, low, highs, tex_dir, size, cage=0.03, ray=0.08, ao_sampl
     return files
 
 
-def final_material(name, files, glow_strength=3.0):
+GLOW_TINT = "amber"
+GLOW_STRENGTH = 3.0
+
+
+def final_material(name, files, glow_strength=None):
     """The low poly's material: Principled, reading the PNGs (ORM layout, which the GLB also uses)."""
     m = bpy.data.materials.new("M_" + name); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
@@ -1018,7 +1025,7 @@ def final_material(name, files, glow_strength=3.0):
     nt.links.new(sp.outputs[0], gn.inputs[0])
     if "Emission" in files:
         e = tex("Emission", "sRGB"); nt.links.new(e.outputs[0], b.inputs["Emission Color"])
-        b.inputs["Emission Strength"].default_value = glow_strength
+        b.inputs["Emission Strength"].default_value = GLOW_STRENGTH if glow_strength is None else glow_strength
     return m
 
 # ----------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,30 @@
+{
+ "name": "maul_magic_amber",
+ "tris": [
+  678,
+  338
+ ],
+ "verts": 416,
+ "texture": 2048,
+ "size_m": [
+  0.25,
+  1.215,
+  0.122
+ ],
+ "min_m": [
+  -0.125,
+  -0.309,
+  -0.061
+ ],
+ "area_m2": 0.39,
+ "texel_px_per_m": 2594,
+ "high_tris": 130688,
+ "textures": [
+  "T_maul_magic_amber_BaseColor.png",
+  "T_maul_magic_amber_Emission.png",
+  "T_maul_magic_amber_Mask.png",
+  "T_maul_magic_amber_Normal.png",
+  "T_maul_magic_amber_ORM.png"
+ ],
+ "seconds": 59
+}

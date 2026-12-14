@@ -1,0 +1,30 @@
+{
+ "name": "dagger_magic_green",
+ "tris": [
+  808,
+  404
+ ],
+ "verts": 478,
+ "texture": 1024,
+ "size_m": [
+  0.085,
+  0.298,
+  0.037
+ ],
+ "min_m": [
+  -0.042,
+  -0.07,
+  -0.018
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 4570,
+ "high_tris": 79894,
+ "textures": [
+  "T_dagger_magic_green_BaseColor.png",
+  "T_dagger_magic_green_Emission.png",
+  "T_dagger_magic_green_Mask.png",
+  "T_dagger_magic_green_Normal.png",
+  "T_dagger_magic_green_ORM.png"
+ ],
+ "seconds": 40
+}

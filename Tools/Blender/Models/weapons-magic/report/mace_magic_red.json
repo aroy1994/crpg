@@ -1,0 +1,30 @@
+{
+ "name": "mace_magic_red",
+ "tris": [
+  750,
+  374
+ ],
+ "verts": 472,
+ "texture": 1024,
+ "size_m": [
+  0.156,
+  0.701,
+  0.119
+ ],
+ "min_m": [
+  -0.078,
+  -0.109,
+  -0.06
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2257,
+ "high_tris": 97324,
+ "textures": [
+  "T_mace_magic_red_BaseColor.png",
+  "T_mace_magic_red_Emission.png",
+  "T_mace_magic_red_Mask.png",
+  "T_mace_magic_red_Normal.png",
+  "T_mace_magic_red_ORM.png"
+ ],
+ "seconds": 44
+}
