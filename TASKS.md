@@ -2251,10 +2251,17 @@ Spec section "Z-7": the owner-approved deletes (**keep `Assets/_Project/Art/Gene
 - **`docs/storage.md`:** LFS is at **941 MB in 1,049 files** (about 60 MB left of the 1 GB quota), new rows for the Blender models' binaries and the Meshy/Mixamo downloads, the corrected prefabs row, and a "Backup" section.
 **Questions for the owner:** (a) LFS has about 60 MB left; each batch's screenshots use 1–2 MB. Worth planning for (a paid LFS pack, or moving old screenshots out) before the art passes. (b) The backup doesn't remove files from the backup when they're deleted on the laptop; say if you'd rather have a true mirror.
 
-## [ ] Z-8 Build 0.1.2
+## [x] Z-8 Build 0.1.2
 Spec section "Z-8": version 0.1.2, the release zip, all built-player checks on a fresh unzip, `docs/batch-8-summary.md`. **Done when:** see the spec.
 
-**Result:**
+**Result:** Done (2026-12-14). Summary: `docs/batch-8-summary.md`.
+- **Version 0.1.2:** one ProjectSettings line (`bundleVersion`); `ReleaseSceneTests` expects 0.1.2. No other ProjectSettings change committed.
+- **The zip:** `C:\Users\antho\CRPG\Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.2-win64.zip` (125 MB, git-ignored). The 0.1.1 zip is left beside it.
+- **Built twice.** The first zip was made while `ProjectSettings.asset` held leftover test-runner settings (windowed, resizable, no splash, run in background). I put the committed settings back with only the version changed and rebuilt; every check below ran on the second zip.
+- **On a fresh unzip:** smoke test SMOKE PASS (it also checks release mode: developer switch off, no Test Fight button, no world labels); `-perftest` tour at 1920×1080: averages 230–340 fps, lowest 1% low 76, worst single frame 43 (the Deepdelve Gate on Medium), 0 errors: within the V-5 bar.
+- **Built-player tests** (Unity's test player, same code and content, not the zip): `HomeMadeJourneyTests`, `PlaytestFiveSceneTests` (4), `PlaytestReproTests` (5), `PlaytestSixSceneTests` (5): 15 of 15 passed.
+- **Full runs at the end:** EditMode 1647 passed / 2 skipped / 0 failed; PlayMode (no screen) 135 passed / 61 skipped (need a screen) / 0 failed.
+**Questions for the owner:** should the release build refuse to run when `ProjectSettings.asset` has uncommitted changes? I can't tell whether 0.1.1 was built with the same leftovers.
 
 ---
 

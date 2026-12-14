@@ -41,8 +41,8 @@ namespace Crpg.Tests.PlayMode
 
             var version = root.Q<Label>(className: "menu-version");
             Assert.AreEqual("Version " + Application.version, version.text);
-            Assert.AreEqual("0.1.1", Application.version, "X-6: Batch 7's build is 0.1.1");
-            StringAssert.Contains("0.1.1", GameLog.VersionLine);
+            Assert.AreEqual("0.1.2", Application.version, "Z-8: Batch 8's build is 0.1.2");
+            StringAssert.Contains("0.1.2", GameLog.VersionLine);
 
             Assert.IsTrue(root.Query<Button>().ToList().Any(b => b.text == "Credits"), "a Credits button");
             Assert.IsFalse(menu.CreditsOpen);
