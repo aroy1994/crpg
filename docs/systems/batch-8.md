@@ -1,6 +1,6 @@
 # Batch 8: Round 5 playtest fixes, the Library, animation wiring, build 0.1.2
 
-**Written by the PM, 2026-12-14.** Runs **after Y-1 has merged** both art branches into `main`. Source: "Docs Review (Fable) - Round 5 (Playtest 2)" (the 0.1.1 playtest). Its finding numbers are quoted below as **R5-n**, and every fix you need is written out here, so you don't need the review itself. The owner's answers are the PM's recommendations from the 2026-12-14 decision list, numbered **D1–D34**. If the owner changes any of them before the batch starts, the PM edits this spec.
+**Written by the PM, 2026-12-14.** Runs **after Y-1 has merged** both art branches into `main`. Source: "Docs Review (Fable) - Round 5 (Playtest 2)" (the 0.1.1 playtest). Its finding numbers are quoted below as **R5-n**, and every fix you need is written out here, so you don't need the review itself. The owner approved all of the PM's recommendations on 2026-12-14 ("approve all"); they are numbered **D1–D34** (list at the end).
 
 **Run rules:** the "Overnight rules" in `docs/systems/overnight-1.md`: no waiting for an OK, no stopping to ask, "Questions for the owner" in each Result, push after every task, `[!]` and move on if blocked. Finish with `docs/batch-8-summary.md`.
 
@@ -215,5 +215,5 @@
 
 ---
 
-## Owner answers this batch is built on (PM recommendations, D1–D34, 2026-12-14)
+## Owner answers this batch is built on (approved 2026-12-14, D1–D34)
 D1 hover names, signposts and "where" lines now, a map later · D2 outlines only on noticed or seen enemies, plus a light hint · D3 one-time warning at the mine gate · D4 hero points only on saves, skills and attacks with no penalty · D5 lighter night, true light label · D6 five autosaves per character · D7 wake in the morning · D8 option to turn off two-click Stride · D9 one short display name per creature · D10 tutorial initiative as built · D11 hide unbuilt feats and spells everywhere · D12 the saint's favored weapon; warpriest armor · D13 the fist needs a free hand · D14 one shared name list · D15 creed = first edict · D16 Heal on Dace costs a casting · D17 NPC names on hover · D18 compass now · D19 Demoralize languages later · D20 the Diggings stays mud · D21 two market rows · D22 NavMesh build warnings left · D23 a lay sister at the chapel stores; Fennick stays · D24 Marsh and Brann need no portrait · D25 no head pack (Meshy characters and painted portraits instead) · D26 keep `Crpg.exe` · D27 leave the window title · D28 the ORC file may name the licensed works · D29 new big art stays laptop-only · D30 the deletes in Z-7 · D31–D33 draft docs (Art Direction, Lore Books, Meshy Asset Plan) · D34 a backup drive with a script.

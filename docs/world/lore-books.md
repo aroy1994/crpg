@@ -1,6 +1,6 @@
 # Lore Books
 
-**Status: written by the world-building chat (2026-12-13) for the Decisions Log entry "Lore books and a Library" (owner, 2026-12-13). Repo copy made by the PM on 2026-12-14 for Batch 8 (Z-5); owner approval is decision D32.** These texts go in the Journal's **Library** tab.
+**Status: written by the world-building chat (2026-12-13) for the Decisions Log entry "Lore books and a Library" (owner, 2026-12-13). Repo copy made by the PM on 2026-12-14 for Batch 8 (Z-5); approved by the owner 2026-12-14 (D32).** These texts go in the Journal's **Library** tab.
 
 **How to use these texts**
 - 17 short in-world texts. **IDs use `book.*`.** They sit alongside the approved Readables (`readable.*`, R1–R18) and don't replace them.
