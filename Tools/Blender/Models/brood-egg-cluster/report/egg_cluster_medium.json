@@ -1,0 +1,29 @@
+{
+ "name": "egg_cluster_medium",
+ "tris": [
+  2544,
+  1272
+ ],
+ "verts": 1322,
+ "texture": 1024,
+ "size_m": [
+  0.94,
+  0.89,
+  0.573
+ ],
+ "min_m": [
+  -0.485,
+  -0.453,
+  0.0
+ ],
+ "area_m2": 4.01,
+ "texel_px_per_m": 402,
+ "high_tris": 755404,
+ "textures": [
+  "T_egg_cluster_medium_BaseColor.png",
+  "T_egg_cluster_medium_Mask.png",
+  "T_egg_cluster_medium_Normal.png",
+  "T_egg_cluster_medium_ORM.png"
+ ],
+ "seconds": 77
+}

@@ -1,0 +1,29 @@
+{
+ "name": "egg_cluster_large",
+ "tris": [
+  4152,
+  2076
+ ],
+ "verts": 2176,
+ "texture": 2048,
+ "size_m": [
+  1.549,
+  1.139,
+  1.014
+ ],
+ "min_m": [
+  -0.823,
+  -0.579,
+  0.0
+ ],
+ "area_m2": 10.6,
+ "texel_px_per_m": 495,
+ "high_tris": 1424028,
+ "textures": [
+  "T_egg_cluster_large_BaseColor.png",
+  "T_egg_cluster_large_Mask.png",
+  "T_egg_cluster_large_Normal.png",
+  "T_egg_cluster_large_ORM.png"
+ ],
+ "seconds": 105
+}
