@@ -1,0 +1,29 @@
+{
+ "name": "amulet_crescent_pearl",
+ "tris": [
+  636,
+  318
+ ],
+ "verts": 328,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.009,
+  0.236
+ ],
+ "min_m": [
+  -0.042,
+  -0.005,
+  -0.235
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 13070,
+ "high_tris": 50526,
+ "textures": [
+  "T_amulet_crescent_pearl_BaseColor.png",
+  "T_amulet_crescent_pearl_Mask.png",
+  "T_amulet_crescent_pearl_Normal.png",
+  "T_amulet_crescent_pearl_ORM.png"
+ ],
+ "seconds": 37
+}

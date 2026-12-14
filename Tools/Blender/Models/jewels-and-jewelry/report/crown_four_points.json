@@ -1,0 +1,29 @@
+{
+ "name": "crown_four_points",
+ "tris": [
+  704,
+  352
+ ],
+ "verts": 368,
+ "texture": 1024,
+ "size_m": [
+  0.185,
+  0.185,
+  0.08
+ ],
+ "min_m": [
+  -0.093,
+  -0.093,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3655,
+ "high_tris": 255368,
+ "textures": [
+  "T_crown_four_points_BaseColor.png",
+  "T_crown_four_points_Mask.png",
+  "T_crown_four_points_Normal.png",
+  "T_crown_four_points_ORM.png"
+ ],
+ "seconds": 17
+}

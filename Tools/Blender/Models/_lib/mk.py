@@ -1099,8 +1099,8 @@ def render_views(name, low, out_dir, res=1024, samples=48, dark=False, views=("3
     cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
     extra.append(cam)
     paths = []
-    def shoot(tag, pitch, yaw, targets, fill=1.12):
-        lo, hi = _bounds(targets)
+    def shoot(tag, pitch, yaw, targets, fill=1.12, box=None):
+        lo, hi = box if box is not None else _bounds(targets)
         c = (lo + hi) / 2; r = float(np.linalg.norm(hi - lo)) / 2
         fov = cam_d.angle
         dist = r / math.sin(fov / 2) * fill
@@ -1109,12 +1109,16 @@ def render_views(name, low, out_dir, res=1024, samples=48, dark=False, views=("3
         cam.location = Vector(c) + d * dist
         cam.rotation_euler = (Vector(c) - cam.location).to_track_quat("-Z", "Y").to_euler()
         cam_d.clip_end = dist * 4 + 100
+        cam_d.clip_start = min(0.1, dist * 0.05)   # jewelry is millimetres across; the default 0.1 m would clip it
         p = os.path.join(out_dir, "%s_%s.png" % (name, tag))
         sc.render.filepath = p
         bpy.ops.render.render(write_still=True)
         paths.append(p)
     if "34" in views:
         shoot("34", 50, 45, [low])
+    if "drop" in views:      # close on whatever hangs at the bottom (a pendant under its cord)
+        blo, bhi = _bounds([low]); m = (blo + bhi) / 2; h = 0.03
+        shoot("drop", 12, 25, [low], box=(np.array([m[0] - h, m[1] - h, blo[2]]), np.array([m[0] + h, m[1] + h, blo[2] + 2 * h])))
     if "top" in views:
         shoot("top", 84, 90, [low])
     if "front" in views:

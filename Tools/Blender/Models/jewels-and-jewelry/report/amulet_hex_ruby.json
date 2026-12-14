@@ -1,0 +1,29 @@
+{
+ "name": "amulet_hex_ruby",
+ "tris": [
+  712,
+  356
+ ],
+ "verts": 383,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.012,
+  0.233
+ ],
+ "min_m": [
+  -0.042,
+  -0.008,
+  -0.232
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 11913,
+ "high_tris": 116376,
+ "textures": [
+  "T_amulet_hex_ruby_BaseColor.png",
+  "T_amulet_hex_ruby_Mask.png",
+  "T_amulet_hex_ruby_Normal.png",
+  "T_amulet_hex_ruby_ORM.png"
+ ],
+ "seconds": 40
+}

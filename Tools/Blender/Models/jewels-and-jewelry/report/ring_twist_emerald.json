@@ -1,0 +1,29 @@
+{
+ "name": "ring_twist_emerald",
+ "tris": [
+  904,
+  452
+ ],
+ "verts": 478,
+ "texture": 512,
+ "size_m": [
+  0.024,
+  0.004,
+  0.025
+ ],
+ "min_m": [
+  -0.012,
+  -0.002,
+  -0.012
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 14978,
+ "high_tris": 20680,
+ "textures": [
+  "T_ring_twist_emerald_BaseColor.png",
+  "T_ring_twist_emerald_Mask.png",
+  "T_ring_twist_emerald_Normal.png",
+  "T_ring_twist_emerald_ORM.png"
+ ],
+ "seconds": 40
+}

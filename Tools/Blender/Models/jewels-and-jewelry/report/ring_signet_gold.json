@@ -1,0 +1,29 @@
+{
+ "name": "ring_signet_gold",
+ "tris": [
+  512,
+  256
+ ],
+ "verts": 266,
+ "texture": 512,
+ "size_m": [
+  0.021,
+  0.011,
+  0.024
+ ],
+ "min_m": [
+  -0.011,
+  -0.006,
+  -0.011
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 12306,
+ "high_tris": 50400,
+ "textures": [
+  "T_ring_signet_gold_BaseColor.png",
+  "T_ring_signet_gold_Mask.png",
+  "T_ring_signet_gold_Normal.png",
+  "T_ring_signet_gold_ORM.png"
+ ],
+ "seconds": 28
+}

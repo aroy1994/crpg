@@ -1,0 +1,29 @@
+{
+ "name": "crown_filigree_garnet",
+ "tris": [
+  2772,
+  1386
+ ],
+ "verts": 1481,
+ "texture": 1024,
+ "size_m": [
+  0.185,
+  0.191,
+  0.13
+ ],
+ "min_m": [
+  -0.092,
+  -0.098,
+  0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 4138,
+ "high_tris": 775728,
+ "textures": [
+  "T_crown_filigree_garnet_BaseColor.png",
+  "T_crown_filigree_garnet_Mask.png",
+  "T_crown_filigree_garnet_Normal.png",
+  "T_crown_filigree_garnet_ORM.png"
+ ],
+ "seconds": 22
+}

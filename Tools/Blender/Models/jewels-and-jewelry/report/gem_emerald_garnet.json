@@ -1,0 +1,29 @@
+{
+ "name": "gem_emerald_garnet",
+ "tris": [
+  92,
+  46
+ ],
+ "verts": 48,
+ "texture": 256,
+ "size_m": [
+  0.007,
+  0.01,
+  0.004
+ ],
+ "min_m": [
+  -0.004,
+  -0.005,
+  -0.002
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 15894,
+ "high_tris": 92,
+ "textures": [
+  "T_gem_emerald_garnet_BaseColor.png",
+  "T_gem_emerald_garnet_Mask.png",
+  "T_gem_emerald_garnet_Normal.png",
+  "T_gem_emerald_garnet_ORM.png"
+ ],
+ "seconds": 42
+}

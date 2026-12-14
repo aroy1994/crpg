@@ -1,0 +1,29 @@
+{
+ "name": "brooch_bar_emerald",
+ "tris": [
+  1032,
+  516
+ ],
+ "verts": 603,
+ "texture": 512,
+ "size_m": [
+  0.055,
+  0.009,
+  0.014
+ ],
+ "min_m": [
+  -0.027,
+  -0.008,
+  -0.007
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 7590,
+ "high_tris": 54208,
+ "textures": [
+  "T_brooch_bar_emerald_BaseColor.png",
+  "T_brooch_bar_emerald_Mask.png",
+  "T_brooch_bar_emerald_Normal.png",
+  "T_brooch_bar_emerald_ORM.png"
+ ],
+ "seconds": 49
+}

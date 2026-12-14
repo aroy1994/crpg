@@ -1,0 +1,29 @@
+{
+ "name": "ring_plain_gold",
+ "tris": [
+  384,
+  192
+ ],
+ "verts": 200,
+ "texture": 512,
+ "size_m": [
+  0.022,
+  0.006,
+  0.022
+ ],
+ "min_m": [
+  -0.011,
+  -0.003,
+  -0.011
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 13385,
+ "high_tris": 45600,
+ "textures": [
+  "T_ring_plain_gold_BaseColor.png",
+  "T_ring_plain_gold_Mask.png",
+  "T_ring_plain_gold_Normal.png",
+  "T_ring_plain_gold_ORM.png"
+ ],
+ "seconds": 34
+}

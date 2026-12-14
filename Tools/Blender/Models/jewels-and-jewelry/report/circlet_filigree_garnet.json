@@ -1,0 +1,29 @@
+{
+ "name": "circlet_filigree_garnet",
+ "tris": [
+  2016,
+  1008
+ ],
+ "verts": 1126,
+ "texture": 1024,
+ "size_m": [
+  0.174,
+  0.178,
+  0.02
+ ],
+ "min_m": [
+  -0.087,
+  -0.089,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 8130,
+ "high_tris": 149160,
+ "textures": [
+  "T_circlet_filigree_garnet_BaseColor.png",
+  "T_circlet_filigree_garnet_Mask.png",
+  "T_circlet_filigree_garnet_Normal.png",
+  "T_circlet_filigree_garnet_ORM.png"
+ ],
+ "seconds": 35
+}

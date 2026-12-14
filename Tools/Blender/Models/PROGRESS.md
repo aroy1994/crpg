@@ -181,3 +181,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** four on the stones (cobbled surface, stepped carving, holes at the broken top, too much moss), three on the artifacts (faint plait, flat-looking stave strands, horn rim baking as horn). Stone B's triskele reads as three open arms in the front render.
 - **Library:** no `_lib` change. Found that `mk.sweep` can leave side faces and end caps facing opposite ways; this kit wraps it with an outward-facing fix (`pieces_skarn.py`). Sweeps with unit-sized profiles waste the texture on the end caps; use real-size profiles.
 - **For the owner:** the amulet has a small hidden brace behind the hub; the stave head is slimmer than drawn; see the README list.
+
+## 2026-12-14: C8 jewels and jewelry — built
+
+- **Item:** C8, Scope: world. 82 pieces in [jewels-and-jewelry/](jewels-and-jewelry/README.md): 56 loose stones (seven cuts in eight colours), 6 rings, 6 amulets, 5 brooches, 4 circlets, 5 crowns.
+- **Review rounds:** three on the stones (too pale and flat, faceted cabochon domes, a sunburst baked onto the loose cabochons from overlapping UVs), two on rings and amulets (needle-like claws, pearl too small, teardrop too round), three on circlets and crowns (angular scrolls, stubby leaves, the arched crown rebuilt so the arches meet under the knob).
+- **Library:** `_lib/mk.py` preview camera now focuses on millimetre-sized objects and has a `drop` close-up view for pendants. No change to older kits' output.
+- **For the owner:** stones are painted and opaque by design; the silver chain is a plain strand; the filigree is simpler than the sheet. See the README list.

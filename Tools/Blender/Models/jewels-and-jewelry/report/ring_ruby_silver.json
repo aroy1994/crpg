@@ -1,0 +1,29 @@
+{
+ "name": "ring_ruby_silver",
+ "tris": [
+  644,
+  322
+ ],
+ "verts": 352,
+ "texture": 512,
+ "size_m": [
+  0.021,
+  0.006,
+  0.023
+ ],
+ "min_m": [
+  -0.011,
+  -0.003,
+  -0.011
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 14411,
+ "high_tris": 41140,
+ "textures": [
+  "T_ring_ruby_silver_BaseColor.png",
+  "T_ring_ruby_silver_Mask.png",
+  "T_ring_ruby_silver_Normal.png",
+  "T_ring_ruby_silver_ORM.png"
+ ],
+ "seconds": 40
+}
