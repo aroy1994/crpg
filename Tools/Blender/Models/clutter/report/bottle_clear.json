@@ -1,0 +1,29 @@
+{
+ "name": "bottle_clear",
+ "tris": [
+  282,
+  140
+ ],
+ "verts": 145,
+ "texture": 512,
+ "size_m": [
+  0.078,
+  0.078,
+  0.294
+ ],
+ "min_m": [
+  -0.039,
+  -0.039,
+  0.0
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 1619,
+ "high_tris": 200892,
+ "textures": [
+  "T_bottle_clear_BaseColor.png",
+  "T_bottle_clear_Mask.png",
+  "T_bottle_clear_Normal.png",
+  "T_bottle_clear_ORM.png"
+ ],
+ "seconds": 16
+}

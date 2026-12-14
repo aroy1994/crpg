@@ -1,0 +1,29 @@
+{
+ "name": "parchment_sheet",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 72,
+ "texture": 512,
+ "size_m": [
+  0.3,
+  0.22,
+  0.014
+ ],
+ "min_m": [
+  -0.15,
+  -0.11,
+  0.001
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 1116,
+ "high_tris": 1310610,
+ "textures": [
+  "T_parchment_sheet_BaseColor.png",
+  "T_parchment_sheet_Mask.png",
+  "T_parchment_sheet_Normal.png",
+  "T_parchment_sheet_ORM.png"
+ ],
+ "seconds": 22
+}

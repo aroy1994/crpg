@@ -1,0 +1,29 @@
+{
+ "name": "flask_on_stand",
+ "tris": [
+  400,
+  200
+ ],
+ "verts": 214,
+ "texture": 512,
+ "size_m": [
+  0.221,
+  0.16,
+  0.3
+ ],
+ "min_m": [
+  -0.08,
+  -0.08,
+  0.0
+ ],
+ "area_m2": 0.15,
+ "texel_px_per_m": 1037,
+ "high_tris": 112920,
+ "textures": [
+  "T_flask_on_stand_BaseColor.png",
+  "T_flask_on_stand_Mask.png",
+  "T_flask_on_stand_Normal.png",
+  "T_flask_on_stand_ORM.png"
+ ],
+ "seconds": 21
+}

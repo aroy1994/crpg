@@ -1,0 +1,29 @@
+{
+ "name": "sausages_string",
+ "tris": [
+  480,
+  240
+ ],
+ "verts": 255,
+ "texture": 512,
+ "size_m": [
+  0.174,
+  0.294,
+  0.029
+ ],
+ "min_m": [
+  -0.087,
+  -0.147,
+  0.002
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 1666,
+ "high_tris": 6504,
+ "textures": [
+  "T_sausages_string_BaseColor.png",
+  "T_sausages_string_Mask.png",
+  "T_sausages_string_Normal.png",
+  "T_sausages_string_ORM.png"
+ ],
+ "seconds": 17
+}

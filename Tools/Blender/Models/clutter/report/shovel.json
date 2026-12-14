@@ -1,0 +1,29 @@
+{
+ "name": "shovel",
+ "tris": [
+  226,
+  112
+ ],
+ "verts": 121,
+ "texture": 512,
+ "size_m": [
+  0.2,
+  1.1,
+  0.041
+ ],
+ "min_m": [
+  -0.1,
+  -0.55,
+  -0.0
+ ],
+ "area_m2": 0.21,
+ "texel_px_per_m": 887,
+ "high_tris": 1223156,
+ "textures": [
+  "T_shovel_BaseColor.png",
+  "T_shovel_Mask.png",
+  "T_shovel_Normal.png",
+  "T_shovel_ORM.png"
+ ],
+ "seconds": 42
+}

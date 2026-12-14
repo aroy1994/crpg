@@ -1,0 +1,29 @@
+{
+ "name": "bellows",
+ "tris": [
+  568,
+  284
+ ],
+ "verts": 308,
+ "texture": 1024,
+ "size_m": [
+  0.825,
+  0.461,
+  0.844
+ ],
+ "min_m": [
+  -0.364,
+  -0.231,
+  0.0
+ ],
+ "area_m2": 2.51,
+ "texel_px_per_m": 509,
+ "high_tris": 64832,
+ "textures": [
+  "T_bellows_BaseColor.png",
+  "T_bellows_Mask.png",
+  "T_bellows_Normal.png",
+  "T_bellows_ORM.png"
+ ],
+ "seconds": 35
+}

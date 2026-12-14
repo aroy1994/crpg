@@ -1,0 +1,29 @@
+{
+ "name": "jar_powder",
+ "tris": [
+  348,
+  174
+ ],
+ "verts": 178,
+ "texture": 512,
+ "size_m": [
+  0.164,
+  0.164,
+  0.16
+ ],
+ "min_m": [
+  -0.082,
+  -0.082,
+  0.0
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 1109,
+ "high_tris": 102886,
+ "textures": [
+  "T_jar_powder_BaseColor.png",
+  "T_jar_powder_Mask.png",
+  "T_jar_powder_Normal.png",
+  "T_jar_powder_ORM.png"
+ ],
+ "seconds": 14
+}

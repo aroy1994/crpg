@@ -1,0 +1,29 @@
+{
+ "name": "potion_vial_empty",
+ "tris": [
+  258,
+  128
+ ],
+ "verts": 133,
+ "texture": 256,
+ "size_m": [
+  0.025,
+  0.025,
+  0.091
+ ],
+ "min_m": [
+  -0.013,
+  -0.013,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2302,
+ "high_tris": 196824,
+ "textures": [
+  "T_potion_vial_empty_BaseColor.png",
+  "T_potion_vial_empty_Mask.png",
+  "T_potion_vial_empty_Normal.png",
+  "T_potion_vial_empty_ORM.png"
+ ],
+ "seconds": 17
+}

@@ -1,0 +1,29 @@
+{
+ "name": "pouch_cloth",
+ "tris": [
+  202,
+  100
+ ],
+ "verts": 110,
+ "texture": 512,
+ "size_m": [
+  0.116,
+  0.11,
+  0.12
+ ],
+ "min_m": [
+  -0.058,
+  -0.055,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1880,
+ "high_tris": 62666,
+ "textures": [
+  "T_pouch_cloth_BaseColor.png",
+  "T_pouch_cloth_Mask.png",
+  "T_pouch_cloth_Normal.png",
+  "T_pouch_cloth_ORM.png"
+ ],
+ "seconds": 14
+}

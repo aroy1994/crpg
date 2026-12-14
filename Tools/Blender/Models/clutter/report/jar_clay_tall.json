@@ -1,0 +1,29 @@
+{
+ "name": "jar_clay_tall",
+ "tris": [
+  776,
+  388
+ ],
+ "verts": 394,
+ "texture": 512,
+ "size_m": [
+  0.336,
+  0.273,
+  0.404
+ ],
+ "min_m": [
+  -0.168,
+  -0.136,
+  0.0
+ ],
+ "area_m2": 0.62,
+ "texel_px_per_m": 513,
+ "high_tris": 121742,
+ "textures": [
+  "T_jar_clay_tall_BaseColor.png",
+  "T_jar_clay_tall_Mask.png",
+  "T_jar_clay_tall_Normal.png",
+  "T_jar_clay_tall_ORM.png"
+ ],
+ "seconds": 29
+}

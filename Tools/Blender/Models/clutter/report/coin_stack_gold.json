@@ -1,0 +1,29 @@
+{
+ "name": "coin_stack_gold",
+ "tris": [
+  500,
+  250
+ ],
+ "verts": 260,
+ "texture": 256,
+ "size_m": [
+  0.026,
+  0.026,
+  0.01
+ ],
+ "min_m": [
+  -0.013,
+  -0.013,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2820,
+ "high_tris": 171760,
+ "textures": [
+  "T_coin_stack_gold_BaseColor.png",
+  "T_coin_stack_gold_Mask.png",
+  "T_coin_stack_gold_Normal.png",
+  "T_coin_stack_gold_ORM.png"
+ ],
+ "seconds": 14
+}

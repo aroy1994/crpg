@@ -1,0 +1,29 @@
+{
+ "name": "bar_stock",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 80,
+ "texture": 512,
+ "size_m": [
+  0.941,
+  0.113,
+  0.057
+ ],
+ "min_m": [
+  -0.463,
+  -0.058,
+  -0.0
+ ],
+ "area_m2": 0.48,
+ "texel_px_per_m": 582,
+ "high_tris": 7020,
+ "textures": [
+  "T_bar_stock_BaseColor.png",
+  "T_bar_stock_Mask.png",
+  "T_bar_stock_Normal.png",
+  "T_bar_stock_ORM.png"
+ ],
+ "seconds": 11
+}

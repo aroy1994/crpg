@@ -1,0 +1,29 @@
+{
+ "name": "funnel_glass",
+ "tris": [
+  144,
+  72
+ ],
+ "verts": 74,
+ "texture": 256,
+ "size_m": [
+  0.124,
+  0.124,
+  0.14
+ ],
+ "min_m": [
+  -0.062,
+  -0.062,
+  0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 1063,
+ "high_tris": 58688,
+ "textures": [
+  "T_funnel_glass_BaseColor.png",
+  "T_funnel_glass_Mask.png",
+  "T_funnel_glass_Normal.png",
+  "T_funnel_glass_ORM.png"
+ ],
+ "seconds": 15
+}

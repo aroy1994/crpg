@@ -1,0 +1,29 @@
+{
+ "name": "pot_clay_lidded",
+ "tris": [
+  572,
+  286
+ ],
+ "verts": 292,
+ "texture": 512,
+ "size_m": [
+  0.329,
+  0.244,
+  0.227
+ ],
+ "min_m": [
+  -0.164,
+  -0.122,
+  0.0
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 897,
+ "high_tris": 58090,
+ "textures": [
+  "T_pot_clay_lidded_BaseColor.png",
+  "T_pot_clay_lidded_Mask.png",
+  "T_pot_clay_lidded_Normal.png",
+  "T_pot_clay_lidded_ORM.png"
+ ],
+ "seconds": 14
+}

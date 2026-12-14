@@ -1,0 +1,29 @@
+{
+ "name": "bowl_powder",
+ "tris": [
+  300,
+  150
+ ],
+ "verts": 153,
+ "texture": 512,
+ "size_m": [
+  0.16,
+  0.16,
+  0.07
+ ],
+ "min_m": [
+  -0.08,
+  -0.08,
+  0.0
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 1321,
+ "high_tris": 82388,
+ "textures": [
+  "T_bowl_powder_BaseColor.png",
+  "T_bowl_powder_Mask.png",
+  "T_bowl_powder_Normal.png",
+  "T_bowl_powder_ORM.png"
+ ],
+ "seconds": 18
+}

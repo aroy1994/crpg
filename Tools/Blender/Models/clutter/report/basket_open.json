@@ -1,0 +1,29 @@
+{
+ "name": "basket_open",
+ "tris": [
+  364,
+  182
+ ],
+ "verts": 184,
+ "texture": 512,
+ "size_m": [
+  0.41,
+  0.4,
+  0.254
+ ],
+ "min_m": [
+  -0.205,
+  -0.2,
+  0.0
+ ],
+ "area_m2": 0.68,
+ "texel_px_per_m": 489,
+ "high_tris": 63000,
+ "textures": [
+  "T_basket_open_BaseColor.png",
+  "T_basket_open_Mask.png",
+  "T_basket_open_Normal.png",
+  "T_basket_open_ORM.png"
+ ],
+ "seconds": 22
+}

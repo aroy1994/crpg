@@ -1,0 +1,29 @@
+{
+ "name": "padlock_key",
+ "tris": [
+  252,
+  126
+ ],
+ "verts": 142,
+ "texture": 512,
+ "size_m": [
+  0.126,
+  0.107,
+  0.025
+ ],
+ "min_m": [
+  -0.035,
+  -0.031,
+  -0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2763,
+ "high_tris": 2174,
+ "textures": [
+  "T_padlock_key_BaseColor.png",
+  "T_padlock_key_Mask.png",
+  "T_padlock_key_Normal.png",
+  "T_padlock_key_ORM.png"
+ ],
+ "seconds": 19
+}

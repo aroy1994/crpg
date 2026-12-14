@@ -1,0 +1,29 @@
+{
+ "name": "anvil_on_stump",
+ "tris": [
+  340,
+  170
+ ],
+ "verts": 194,
+ "texture": 1024,
+ "size_m": [
+  0.791,
+  0.56,
+  0.751
+ ],
+ "min_m": [
+  -0.29,
+  -0.28,
+  0.0
+ ],
+ "area_m2": 2.23,
+ "texel_px_per_m": 540,
+ "high_tris": 70184,
+ "textures": [
+  "T_anvil_on_stump_BaseColor.png",
+  "T_anvil_on_stump_Mask.png",
+  "T_anvil_on_stump_Normal.png",
+  "T_anvil_on_stump_ORM.png"
+ ],
+ "seconds": 23
+}

@@ -188,3 +188,16 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** three on the stones (too pale and flat, faceted cabochon domes, a sunburst baked onto the loose cabochons from overlapping UVs), two on rings and amulets (needle-like claws, pearl too small, teardrop too round), three on circlets and crowns (angular scrolls, stubby leaves, the arched crown rebuilt so the arches meet under the knob).
 - **Library:** `_lib/mk.py` preview camera now focuses on millimetre-sized objects and has a `drop` close-up view for pendants. No change to older kits' output.
 - **For the owner:** stones are painted and opaque by design; the silver chain is a plain strand; the filigree is simpler than the sheet. See the README list.
+
+## 2026-12-14: C9 clutter — built
+
+- **Item:** C9, Scope: world. 151 pieces in [clutter/](clutter/README.md) from six sheets: tableware, food and cookware (27); books, scrolls and lights (22); tools, sacks and containers (27); coins, potions and bottles (27); alchemy gear, ingredients and workshop furniture (24); smithy props, tools, stock and goods (24). All lights, coals and liquids are unlit; nothing carries text or marks.
+- **Review rounds:** two to three per sheet. Fixed soft lumps that baked black (low and high meshes disagreed), a black ring inside shallow dishes, a flat cut-out fish, thin box ends and book covers that baked black, black specks on wide boards (the face-orientation fix was misjudging tilted faces), blue-white glass (now grey-green), herb bundles that read as green lumps, cone-shaped punches and a scattered coal heap.
+- **Library:** no `_lib` change. `clutter/common.py` adds `mat_paint`, `vessel`, `solid`, `blob`, `strap`, `slab` and an `outward` fix for `mk.box_part` and `mk.sweep` parts whose faces come out inside out.
+- **For the owner:** each piece has its own small texture set rather than shared atlases; glass and potion liquid are painted, not see-through; the horn lantern was dropped; herb bundles and the bellows are the weakest pieces. See the README list.
+
+## 2026-12-14: C9b brood-mother egg cluster — built
+
+- **Item:** C9b, Scope: world. 4 pieces in [brood-egg-cluster/](brood-egg-cluster/README.md): a loose sac and clusters of 5, 12 (default) and 30 sacs on cave rock. Opaque, smooth, unlit; nothing inside.
+- **Review rounds:** three. Fixed a smooth blob of a rock (now faceted, with the low and high meshes sharing one shape), pointed sacs (now plump ovoids), dark crescents where sacs overlapped, sacs too small on the large cluster, and trimmed the small and medium clusters to budget.
+- **For the owner:** sacs on the 5 and 12 clusters are a little smaller than the single-sac size in the notes so that twelve fit on a 0.95 m rock; the large cluster uses a 2K map.

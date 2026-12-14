@@ -1,0 +1,29 @@
+{
+ "name": "handles_pair",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 188,
+ "texture": 512,
+ "size_m": [
+  0.102,
+  0.162,
+  0.037
+ ],
+ "min_m": [
+  -0.051,
+  -0.081,
+  -0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2818,
+ "high_tris": 153888,
+ "textures": [
+  "T_handles_pair_BaseColor.png",
+  "T_handles_pair_Mask.png",
+  "T_handles_pair_Normal.png",
+  "T_handles_pair_ORM.png"
+ ],
+ "seconds": 15
+}

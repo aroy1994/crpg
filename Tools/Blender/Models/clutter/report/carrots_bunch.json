@@ -1,0 +1,29 @@
+{
+ "name": "carrots_bunch",
+ "tris": [
+  368,
+  184
+ ],
+ "verts": 217,
+ "texture": 512,
+ "size_m": [
+  0.062,
+  0.289,
+  0.04
+ ],
+ "min_m": [
+  -0.03,
+  -0.17,
+  -0.002
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1760,
+ "high_tris": 8616,
+ "textures": [
+  "T_carrots_bunch_BaseColor.png",
+  "T_carrots_bunch_Mask.png",
+  "T_carrots_bunch_Normal.png",
+  "T_carrots_bunch_ORM.png"
+ ],
+ "seconds": 34
+}

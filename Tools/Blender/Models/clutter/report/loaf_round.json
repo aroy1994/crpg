@@ -1,0 +1,29 @@
+{
+ "name": "loaf_round",
+ "tris": [
+  144,
+  72
+ ],
+ "verts": 74,
+ "texture": 512,
+ "size_m": [
+  0.214,
+  0.205,
+  0.11
+ ],
+ "min_m": [
+  -0.107,
+  -0.102,
+  0.0
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1302,
+ "high_tris": 24648,
+ "textures": [
+  "T_loaf_round_BaseColor.png",
+  "T_loaf_round_Mask.png",
+  "T_loaf_round_Normal.png",
+  "T_loaf_round_ORM.png"
+ ],
+ "seconds": 19
+}

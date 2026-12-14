@@ -1,0 +1,29 @@
+{
+ "name": "basket_lidded",
+ "tris": [
+  364,
+  182
+ ],
+ "verts": 184,
+ "texture": 512,
+ "size_m": [
+  0.36,
+  0.351,
+  0.338
+ ],
+ "min_m": [
+  -0.18,
+  -0.175,
+  0.0
+ ],
+ "area_m2": 0.44,
+ "texel_px_per_m": 611,
+ "high_tris": 56700,
+ "textures": [
+  "T_basket_lidded_BaseColor.png",
+  "T_basket_lidded_Mask.png",
+  "T_basket_lidded_Normal.png",
+  "T_basket_lidded_ORM.png"
+ ],
+ "seconds": 22
+}

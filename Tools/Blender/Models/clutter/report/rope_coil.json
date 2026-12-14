@@ -1,0 +1,29 @@
+{
+ "name": "rope_coil",
+ "tris": [
+  752,
+  376
+ ],
+ "verts": 380,
+ "texture": 512,
+ "size_m": [
+  0.424,
+  0.382,
+  0.152
+ ],
+ "min_m": [
+  -0.173,
+  -0.208,
+  -0.002
+ ],
+ "area_m2": 0.43,
+ "texel_px_per_m": 616,
+ "high_tris": 13056,
+ "textures": [
+  "T_rope_coil_BaseColor.png",
+  "T_rope_coil_Mask.png",
+  "T_rope_coil_Normal.png",
+  "T_rope_coil_ORM.png"
+ ],
+ "seconds": 15
+}

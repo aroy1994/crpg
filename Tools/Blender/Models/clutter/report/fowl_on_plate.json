@@ -1,0 +1,29 @@
+{
+ "name": "fowl_on_plate",
+ "tris": [
+  1032,
+  516
+ ],
+ "verts": 531,
+ "texture": 512,
+ "size_m": [
+  0.28,
+  0.28,
+  0.128
+ ],
+ "min_m": [
+  -0.14,
+  -0.14,
+  0.0
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 826,
+ "high_tris": 157768,
+ "textures": [
+  "T_fowl_on_plate_BaseColor.png",
+  "T_fowl_on_plate_Mask.png",
+  "T_fowl_on_plate_Normal.png",
+  "T_fowl_on_plate_ORM.png"
+ ],
+ "seconds": 27
+}

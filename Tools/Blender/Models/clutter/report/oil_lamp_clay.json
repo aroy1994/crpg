@@ -1,0 +1,29 @@
+{
+ "name": "oil_lamp_clay",
+ "tris": [
+  252,
+  126
+ ],
+ "verts": 128,
+ "texture": 256,
+ "size_m": [
+  0.141,
+  0.117,
+  0.044
+ ],
+ "min_m": [
+  -0.06,
+  -0.058,
+  0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 1020,
+ "high_tris": 45900,
+ "textures": [
+  "T_oil_lamp_clay_BaseColor.png",
+  "T_oil_lamp_clay_Mask.png",
+  "T_oil_lamp_clay_Normal.png",
+  "T_oil_lamp_clay_ORM.png"
+ ],
+ "seconds": 19
+}

@@ -1,0 +1,29 @@
+{
+ "name": "sack_tied",
+ "tris": [
+  264,
+  132
+ ],
+ "verts": 142,
+ "texture": 512,
+ "size_m": [
+  0.4,
+  0.34,
+  0.55
+ ],
+ "min_m": [
+  -0.2,
+  -0.17,
+  0.0
+ ],
+ "area_m2": 0.59,
+ "texel_px_per_m": 525,
+ "high_tris": 70886,
+ "textures": [
+  "T_sack_tied_BaseColor.png",
+  "T_sack_tied_Mask.png",
+  "T_sack_tied_Normal.png",
+  "T_sack_tied_ORM.png"
+ ],
+ "seconds": 21
+}

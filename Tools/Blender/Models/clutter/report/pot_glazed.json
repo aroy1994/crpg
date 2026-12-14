@@ -1,0 +1,29 @@
+{
+ "name": "pot_glazed",
+ "tris": [
+  360,
+  180
+ ],
+ "verts": 182,
+ "texture": 512,
+ "size_m": [
+  0.15,
+  0.15,
+  0.142
+ ],
+ "min_m": [
+  -0.075,
+  -0.075,
+  0.0
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 1136,
+ "high_tris": 84600,
+ "textures": [
+  "T_pot_glazed_BaseColor.png",
+  "T_pot_glazed_Mask.png",
+  "T_pot_glazed_Normal.png",
+  "T_pot_glazed_ORM.png"
+ ],
+ "seconds": 13
+}

@@ -1,0 +1,29 @@
+{
+ "name": "mug_pewter",
+ "tris": [
+  412,
+  206
+ ],
+ "verts": 210,
+ "texture": 512,
+ "size_m": [
+  0.124,
+  0.09,
+  0.111
+ ],
+ "min_m": [
+  -0.045,
+  -0.045,
+  0.0
+ ],
+ "area_m2": 0.07,
+ "texel_px_per_m": 1571,
+ "high_tris": 112428,
+ "textures": [
+  "T_mug_pewter_BaseColor.png",
+  "T_mug_pewter_Mask.png",
+  "T_mug_pewter_Normal.png",
+  "T_mug_pewter_ORM.png"
+ ],
+ "seconds": 18
+}

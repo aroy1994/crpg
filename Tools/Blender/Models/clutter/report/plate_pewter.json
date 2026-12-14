@@ -1,0 +1,29 @@
+{
+ "name": "plate_pewter",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 178,
+ "texture": 512,
+ "size_m": [
+  0.26,
+  0.26,
+  0.023
+ ],
+ "min_m": [
+  -0.13,
+  -0.13,
+  0.0
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 1200,
+ "high_tris": 34496,
+ "textures": [
+  "T_plate_pewter_BaseColor.png",
+  "T_plate_pewter_Mask.png",
+  "T_plate_pewter_Normal.png",
+  "T_plate_pewter_ORM.png"
+ ],
+ "seconds": 21
+}

@@ -1,0 +1,29 @@
+{
+ "name": "slate_tablet",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 80,
+ "texture": 512,
+ "size_m": [
+  0.18,
+  0.25,
+  0.012
+ ],
+ "min_m": [
+  -0.09,
+  -0.125,
+  -0.0
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 1137,
+ "high_tris": 57526,
+ "textures": [
+  "T_slate_tablet_BaseColor.png",
+  "T_slate_tablet_Mask.png",
+  "T_slate_tablet_Normal.png",
+  "T_slate_tablet_ORM.png"
+ ],
+ "seconds": 15
+}

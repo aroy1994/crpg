@@ -1,0 +1,29 @@
+{
+ "name": "sack_slumped",
+ "tris": [
+  324,
+  162
+ ],
+ "verts": 166,
+ "texture": 512,
+ "size_m": [
+  0.534,
+  0.351,
+  0.24
+ ],
+ "min_m": [
+  -0.244,
+  -0.175,
+  0.0
+ ],
+ "area_m2": 0.53,
+ "texel_px_per_m": 554,
+ "high_tris": 75948,
+ "textures": [
+  "T_sack_slumped_BaseColor.png",
+  "T_sack_slumped_Mask.png",
+  "T_sack_slumped_Normal.png",
+  "T_sack_slumped_ORM.png"
+ ],
+ "seconds": 23
+}

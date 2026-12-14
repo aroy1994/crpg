@@ -1,0 +1,29 @@
+{
+ "name": "retort_glass",
+ "tris": [
+  332,
+  166
+ ],
+ "verts": 170,
+ "texture": 512,
+ "size_m": [
+  0.217,
+  0.166,
+  0.239
+ ],
+ "min_m": [
+  -0.083,
+  -0.083,
+  0.0
+ ],
+ "area_m2": 0.12,
+ "texel_px_per_m": 1143,
+ "high_tris": 29240,
+ "textures": [
+  "T_retort_glass_BaseColor.png",
+  "T_retort_glass_Mask.png",
+  "T_retort_glass_Normal.png",
+  "T_retort_glass_ORM.png"
+ ],
+ "seconds": 16
+}

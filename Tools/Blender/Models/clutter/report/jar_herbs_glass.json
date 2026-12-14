@@ -1,0 +1,29 @@
+{
+ "name": "jar_herbs_glass",
+ "tris": [
+  258,
+  128
+ ],
+ "verts": 133,
+ "texture": 512,
+ "size_m": [
+  0.104,
+  0.104,
+  0.197
+ ],
+ "min_m": [
+  -0.052,
+  -0.052,
+  0.0
+ ],
+ "area_m2": 0.08,
+ "texel_px_per_m": 1411,
+ "high_tris": 141228,
+ "textures": [
+  "T_jar_herbs_glass_BaseColor.png",
+  "T_jar_herbs_glass_Mask.png",
+  "T_jar_herbs_glass_Normal.png",
+  "T_jar_herbs_glass_ORM.png"
+ ],
+ "seconds": 19
+}

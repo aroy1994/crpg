@@ -1,0 +1,29 @@
+{
+ "name": "plane_wood",
+ "tris": [
+  372,
+  186
+ ],
+ "verts": 196,
+ "texture": 512,
+ "size_m": [
+  0.067,
+  0.25,
+  0.104
+ ],
+ "min_m": [
+  -0.034,
+  -0.125,
+  -0.0
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 1319,
+ "high_tris": 60458,
+ "textures": [
+  "T_plane_wood_BaseColor.png",
+  "T_plane_wood_Mask.png",
+  "T_plane_wood_Normal.png",
+  "T_plane_wood_ORM.png"
+ ],
+ "seconds": 22
+}

@@ -1,0 +1,29 @@
+{
+ "name": "shelf_unit",
+ "tris": [
+  244,
+  122
+ ],
+ "verts": 136,
+ "texture": 1024,
+ "size_m": [
+  0.904,
+  0.308,
+  1.602
+ ],
+ "min_m": [
+  -0.454,
+  -0.156,
+  -0.001
+ ],
+ "area_m2": 6.85,
+ "texel_px_per_m": 308,
+ "high_tris": 94788,
+ "textures": [
+  "T_shelf_unit_BaseColor.png",
+  "T_shelf_unit_Mask.png",
+  "T_shelf_unit_Normal.png",
+  "T_shelf_unit_ORM.png"
+ ],
+ "seconds": 35
+}

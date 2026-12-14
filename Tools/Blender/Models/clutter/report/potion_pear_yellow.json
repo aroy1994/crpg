@@ -1,0 +1,29 @@
+{
+ "name": "potion_pear_yellow",
+ "tris": [
+  282,
+  140
+ ],
+ "verts": 145,
+ "texture": 256,
+ "size_m": [
+  0.046,
+  0.046,
+  0.089
+ ],
+ "min_m": [
+  -0.023,
+  -0.023,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2026,
+ "high_tris": 137250,
+ "textures": [
+  "T_potion_pear_yellow_BaseColor.png",
+  "T_potion_pear_yellow_Mask.png",
+  "T_potion_pear_yellow_Normal.png",
+  "T_potion_pear_yellow_ORM.png"
+ ],
+ "seconds": 14
+}

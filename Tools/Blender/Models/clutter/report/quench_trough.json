@@ -1,0 +1,29 @@
+{
+ "name": "quench_trough",
+ "tris": [
+  280,
+  140
+ ],
+ "verts": 160,
+ "texture": 1024,
+ "size_m": [
+  1.0,
+  0.401,
+  0.504
+ ],
+ "min_m": [
+  -0.5,
+  -0.2,
+  0.0
+ ],
+ "area_m2": 4.17,
+ "texel_px_per_m": 395,
+ "high_tris": 58148,
+ "textures": [
+  "T_quench_trough_BaseColor.png",
+  "T_quench_trough_Mask.png",
+  "T_quench_trough_Normal.png",
+  "T_quench_trough_ORM.png"
+ ],
+ "seconds": 63
+}

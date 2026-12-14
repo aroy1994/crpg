@@ -1,0 +1,29 @@
+{
+ "name": "hoe",
+ "tris": [
+  122,
+  60
+ ],
+ "verts": 67,
+ "texture": 512,
+ "size_m": [
+  0.17,
+  1.4,
+  0.133
+ ],
+ "min_m": [
+  -0.085,
+  -0.7,
+  0.001
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 923,
+ "high_tris": 1482364,
+ "textures": [
+  "T_hoe_BaseColor.png",
+  "T_hoe_Mask.png",
+  "T_hoe_Normal.png",
+  "T_hoe_ORM.png"
+ ],
+ "seconds": 38
+}

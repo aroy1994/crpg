@@ -1,0 +1,29 @@
+{
+ "name": "spoon_wood",
+ "tris": [
+  220,
+  110
+ ],
+ "verts": 112,
+ "texture": 256,
+ "size_m": [
+  0.043,
+  0.18,
+  0.007
+ ],
+ "min_m": [
+  -0.021,
+  -0.09,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2129,
+ "high_tris": 3400,
+ "textures": [
+  "T_spoon_wood_BaseColor.png",
+  "T_spoon_wood_Mask.png",
+  "T_spoon_wood_Normal.png",
+  "T_spoon_wood_ORM.png"
+ ],
+ "seconds": 17
+}

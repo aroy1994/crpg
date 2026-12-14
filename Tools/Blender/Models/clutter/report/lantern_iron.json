@@ -1,0 +1,29 @@
+{
+ "name": "lantern_iron",
+ "tris": [
+  296,
+  148
+ ],
+ "verts": 166,
+ "texture": 512,
+ "size_m": [
+  0.13,
+  0.133,
+  0.281
+ ],
+ "min_m": [
+  -0.065,
+  -0.067,
+  -0.0
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 828,
+ "high_tris": 65852,
+ "textures": [
+  "T_lantern_iron_BaseColor.png",
+  "T_lantern_iron_Mask.png",
+  "T_lantern_iron_Normal.png",
+  "T_lantern_iron_ORM.png"
+ ],
+ "seconds": 31
+}

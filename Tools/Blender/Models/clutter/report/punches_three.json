@@ -1,0 +1,29 @@
+{
+ "name": "punches_three",
+ "tris": [
+  204,
+  102
+ ],
+ "verts": 108,
+ "texture": 512,
+ "size_m": [
+  0.091,
+  0.18,
+  0.018
+ ],
+ "min_m": [
+  -0.045,
+  -0.09,
+  0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2566,
+ "high_tris": 2304,
+ "textures": [
+  "T_punches_three_BaseColor.png",
+  "T_punches_three_Mask.png",
+  "T_punches_three_Normal.png",
+  "T_punches_three_ORM.png"
+ ],
+ "seconds": 10
+}

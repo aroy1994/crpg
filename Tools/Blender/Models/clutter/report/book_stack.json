@@ -1,0 +1,29 @@
+{
+ "name": "book_stack",
+ "tris": [
+  336,
+  168
+ ],
+ "verts": 192,
+ "texture": 512,
+ "size_m": [
+  0.184,
+  0.241,
+  0.12
+ ],
+ "min_m": [
+  -0.09,
+  -0.12,
+  0.0
+ ],
+ "area_m2": 0.67,
+ "texel_px_per_m": 492,
+ "high_tris": 247386,
+ "textures": [
+  "T_book_stack_BaseColor.png",
+  "T_book_stack_Mask.png",
+  "T_book_stack_Normal.png",
+  "T_book_stack_ORM.png"
+ ],
+ "seconds": 57
+}

@@ -1,0 +1,29 @@
+{
+ "name": "fish_on_board",
+ "tris": [
+  244,
+  122
+ ],
+ "verts": 128,
+ "texture": 512,
+ "size_m": [
+  0.42,
+  0.198,
+  0.065
+ ],
+ "min_m": [
+  -0.21,
+  -0.099,
+  0.0
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 823,
+ "high_tris": 46560,
+ "textures": [
+  "T_fish_on_board_BaseColor.png",
+  "T_fish_on_board_Mask.png",
+  "T_fish_on_board_Normal.png",
+  "T_fish_on_board_ORM.png"
+ ],
+ "seconds": 32
+}

@@ -1,0 +1,29 @@
+{
+ "name": "herb_bundle",
+ "tris": [
+  1152,
+  576
+ ],
+ "verts": 604,
+ "texture": 512,
+ "size_m": [
+  0.116,
+  0.255,
+  0.11
+ ],
+ "min_m": [
+  -0.058,
+  -0.13,
+  -0.004
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1295,
+ "high_tris": 256868,
+ "textures": [
+  "T_herb_bundle_BaseColor.png",
+  "T_herb_bundle_Mask.png",
+  "T_herb_bundle_Normal.png",
+  "T_herb_bundle_ORM.png"
+ ],
+ "seconds": 26
+}

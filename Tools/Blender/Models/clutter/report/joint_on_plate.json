@@ -1,0 +1,29 @@
+{
+ "name": "joint_on_plate",
+ "tris": [
+  476,
+  238
+ ],
+ "verts": 244,
+ "texture": 512,
+ "size_m": [
+  0.288,
+  0.28,
+  0.108
+ ],
+ "min_m": [
+  -0.14,
+  -0.14,
+  0.0
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 919,
+ "high_tris": 59320,
+ "textures": [
+  "T_joint_on_plate_BaseColor.png",
+  "T_joint_on_plate_Mask.png",
+  "T_joint_on_plate_Normal.png",
+  "T_joint_on_plate_ORM.png"
+ ],
+ "seconds": 32
+}

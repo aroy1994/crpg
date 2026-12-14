@@ -1,0 +1,29 @@
+{
+ "name": "balance_scale",
+ "tris": [
+  612,
+  306
+ ],
+ "verts": 326,
+ "texture": 512,
+ "size_m": [
+  0.4,
+  0.12,
+  0.3
+ ],
+ "min_m": [
+  -0.2,
+  -0.06,
+  0.0
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1274,
+ "high_tris": 181392,
+ "textures": [
+  "T_balance_scale_BaseColor.png",
+  "T_balance_scale_Mask.png",
+  "T_balance_scale_Normal.png",
+  "T_balance_scale_ORM.png"
+ ],
+ "seconds": 21
+}

@@ -1,0 +1,29 @@
+{
+ "name": "potion_stout_dark",
+ "tris": [
+  258,
+  128
+ ],
+ "verts": 133,
+ "texture": 256,
+ "size_m": [
+  0.068,
+  0.068,
+  0.14
+ ],
+ "min_m": [
+  -0.034,
+  -0.034,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 1089,
+ "high_tris": 148008,
+ "textures": [
+  "T_potion_stout_dark_BaseColor.png",
+  "T_potion_stout_dark_Mask.png",
+  "T_potion_stout_dark_Normal.png",
+  "T_potion_stout_dark_ORM.png"
+ ],
+ "seconds": 18
+}

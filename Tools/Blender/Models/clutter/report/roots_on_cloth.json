@@ -1,0 +1,29 @@
+{
+ "name": "roots_on_cloth",
+ "tris": [
+  166,
+  82
+ ],
+ "verts": 91,
+ "texture": 512,
+ "size_m": [
+  0.26,
+  0.24,
+  0.032
+ ],
+ "min_m": [
+  -0.13,
+  -0.12,
+  0.0
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 974,
+ "high_tris": 93972,
+ "textures": [
+  "T_roots_on_cloth_BaseColor.png",
+  "T_roots_on_cloth_Mask.png",
+  "T_roots_on_cloth_Normal.png",
+  "T_roots_on_cloth_ORM.png"
+ ],
+ "seconds": 18
+}

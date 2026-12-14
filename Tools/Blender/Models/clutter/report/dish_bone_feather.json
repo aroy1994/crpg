@@ -1,0 +1,29 @@
+{
+ "name": "dish_bone_feather",
+ "tris": [
+  374,
+  186
+ ],
+ "verts": 193,
+ "texture": 512,
+ "size_m": [
+  0.24,
+  0.234,
+  0.036
+ ],
+ "min_m": [
+  -0.12,
+  -0.117,
+  0.0
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 1202,
+ "high_tris": 85638,
+ "textures": [
+  "T_dish_bone_feather_BaseColor.png",
+  "T_dish_bone_feather_Mask.png",
+  "T_dish_bone_feather_Normal.png",
+  "T_dish_bone_feather_ORM.png"
+ ],
+ "seconds": 21
+}

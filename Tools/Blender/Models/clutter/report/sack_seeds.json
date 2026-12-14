@@ -1,0 +1,29 @@
+{
+ "name": "sack_seeds",
+ "tris": [
+  324,
+  162
+ ],
+ "verts": 166,
+ "texture": 512,
+ "size_m": [
+  0.22,
+  0.22,
+  0.164
+ ],
+ "min_m": [
+  -0.11,
+  -0.11,
+  0.0
+ ],
+ "area_m2": 0.23,
+ "texel_px_per_m": 842,
+ "high_tris": 94348,
+ "textures": [
+  "T_sack_seeds_BaseColor.png",
+  "T_sack_seeds_Mask.png",
+  "T_sack_seeds_Normal.png",
+  "T_sack_seeds_ORM.png"
+ ],
+ "seconds": 18
+}

@@ -1,0 +1,29 @@
+{
+ "name": "bucket",
+ "tris": [
+  460,
+  230
+ ],
+ "verts": 262,
+ "texture": 512,
+ "size_m": [
+  0.303,
+  0.348,
+  0.304
+ ],
+ "min_m": [
+  -0.152,
+  -0.207,
+  0.0
+ ],
+ "area_m2": 0.62,
+ "texel_px_per_m": 511,
+ "high_tris": 95264,
+ "textures": [
+  "T_bucket_BaseColor.png",
+  "T_bucket_Mask.png",
+  "T_bucket_Normal.png",
+  "T_bucket_ORM.png"
+ ],
+ "seconds": 34
+}

@@ -1,0 +1,29 @@
+{
+ "name": "hook_s",
+ "tris": [
+  166,
+  82
+ ],
+ "verts": 85,
+ "texture": 256,
+ "size_m": [
+  0.069,
+  0.144,
+  0.011
+ ],
+ "min_m": [
+  -0.035,
+  -0.072,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 1942,
+ "high_tris": 1728,
+ "textures": [
+  "T_hook_s_BaseColor.png",
+  "T_hook_s_Mask.png",
+  "T_hook_s_Normal.png",
+  "T_hook_s_ORM.png"
+ ],
+ "seconds": 15
+}

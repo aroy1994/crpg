@@ -1,0 +1,29 @@
+{
+ "name": "ladle_iron",
+ "tris": [
+  340,
+  170
+ ],
+ "verts": 174,
+ "texture": 256,
+ "size_m": [
+  0.359,
+  0.092,
+  0.149
+ ],
+ "min_m": [
+  -0.046,
+  -0.046,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 1168,
+ "high_tris": 54612,
+ "textures": [
+  "T_ladle_iron_BaseColor.png",
+  "T_ladle_iron_Mask.png",
+  "T_ladle_iron_Normal.png",
+  "T_ladle_iron_ORM.png"
+ ],
+ "seconds": 16
+}

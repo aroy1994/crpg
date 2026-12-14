@@ -1,0 +1,29 @@
+{
+ "name": "work_bench_vise",
+ "tris": [
+  396,
+  198
+ ],
+ "verts": 224,
+ "texture": 1024,
+ "size_m": [
+  1.402,
+  0.76,
+  0.93
+ ],
+ "min_m": [
+  -0.701,
+  -0.45,
+  0.0
+ ],
+ "area_m2": 4.23,
+ "texel_px_per_m": 392,
+ "high_tris": 58648,
+ "textures": [
+  "T_work_bench_vise_BaseColor.png",
+  "T_work_bench_vise_Mask.png",
+  "T_work_bench_vise_Normal.png",
+  "T_work_bench_vise_ORM.png"
+ ],
+ "seconds": 42
+}

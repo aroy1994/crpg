@@ -1,0 +1,29 @@
+{
+ "name": "mortar_pestle",
+ "tris": [
+  358,
+  178
+ ],
+ "verts": 183,
+ "texture": 512,
+ "size_m": [
+  0.163,
+  0.15,
+  0.151
+ ],
+ "min_m": [
+  -0.075,
+  -0.075,
+  0.0
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1299,
+ "high_tris": 201872,
+ "textures": [
+  "T_mortar_pestle_BaseColor.png",
+  "T_mortar_pestle_Mask.png",
+  "T_mortar_pestle_Normal.png",
+  "T_mortar_pestle_ORM.png"
+ ],
+ "seconds": 12
+}

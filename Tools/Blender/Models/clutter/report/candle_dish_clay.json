@@ -1,0 +1,29 @@
+{
+ "name": "candle_dish_clay",
+ "tris": [
+  450,
+  224
+ ],
+ "verts": 232,
+ "texture": 256,
+ "size_m": [
+  0.16,
+  0.16,
+  0.106
+ ],
+ "min_m": [
+  -0.08,
+  -0.08,
+  0.0
+ ],
+ "area_m2": 0.08,
+ "texel_px_per_m": 701,
+ "high_tris": 239348,
+ "textures": [
+  "T_candle_dish_clay_BaseColor.png",
+  "T_candle_dish_clay_Mask.png",
+  "T_candle_dish_clay_Normal.png",
+  "T_candle_dish_clay_ORM.png"
+ ],
+ "seconds": 20
+}

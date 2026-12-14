@@ -1,0 +1,29 @@
+{
+ "name": "coal_heap",
+ "tris": [
+  654,
+  326
+ ],
+ "verts": 389,
+ "texture": 512,
+ "size_m": [
+  0.291,
+  0.287,
+  0.179
+ ],
+ "min_m": [
+  -0.141,
+  -0.138,
+  0.0
+ ],
+ "area_m2": 0.43,
+ "texel_px_per_m": 617,
+ "high_tris": 764088,
+ "textures": [
+  "T_coal_heap_BaseColor.png",
+  "T_coal_heap_Mask.png",
+  "T_coal_heap_Normal.png",
+  "T_coal_heap_ORM.png"
+ ],
+ "seconds": 28
+}

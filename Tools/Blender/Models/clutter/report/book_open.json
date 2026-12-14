@@ -1,0 +1,29 @@
+{
+ "name": "book_open",
+ "tris": [
+  160,
+  80
+ ],
+ "verts": 88,
+ "texture": 512,
+ "size_m": [
+  0.4,
+  0.332,
+  0.034
+ ],
+ "min_m": [
+  -0.2,
+  -0.191,
+  -0.0
+ ],
+ "area_m2": 0.46,
+ "texel_px_per_m": 591,
+ "high_tris": 216660,
+ "textures": [
+  "T_book_open_BaseColor.png",
+  "T_book_open_Mask.png",
+  "T_book_open_Normal.png",
+  "T_book_open_ORM.png"
+ ],
+ "seconds": 70
+}

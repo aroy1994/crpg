@@ -1,0 +1,29 @@
+{
+ "name": "scrolls_bundle",
+ "tris": [
+  640,
+  319
+ ],
+ "verts": 336,
+ "texture": 512,
+ "size_m": [
+  0.098,
+  0.38,
+  0.091
+ ],
+ "min_m": [
+  -0.049,
+  -0.19,
+  -0.009
+ ],
+ "area_m2": 0.15,
+ "texel_px_per_m": 1037,
+ "high_tris": 1078984,
+ "textures": [
+  "T_scrolls_bundle_BaseColor.png",
+  "T_scrolls_bundle_Mask.png",
+  "T_scrolls_bundle_Normal.png",
+  "T_scrolls_bundle_ORM.png"
+ ],
+ "seconds": 35
+}

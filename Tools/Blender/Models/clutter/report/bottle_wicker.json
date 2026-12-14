@@ -1,0 +1,29 @@
+{
+ "name": "bottle_wicker",
+ "tris": [
+  426,
+  212
+ ],
+ "verts": 206,
+ "texture": 512,
+ "size_m": [
+  0.146,
+  0.146,
+  0.278
+ ],
+ "min_m": [
+  -0.073,
+  -0.073,
+  0.0
+ ],
+ "area_m2": 0.18,
+ "texel_px_per_m": 950,
+ "high_tris": 207220,
+ "textures": [
+  "T_bottle_wicker_BaseColor.png",
+  "T_bottle_wicker_Mask.png",
+  "T_bottle_wicker_Normal.png",
+  "T_bottle_wicker_ORM.png"
+ ],
+ "seconds": 23
+}

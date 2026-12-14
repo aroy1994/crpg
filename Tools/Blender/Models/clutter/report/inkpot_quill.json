@@ -1,0 +1,29 @@
+{
+ "name": "inkpot_quill",
+ "tris": [
+  420,
+  210
+ ],
+ "verts": 214,
+ "texture": 512,
+ "size_m": [
+  0.141,
+  0.061,
+  0.242
+ ],
+ "min_m": [
+  -0.032,
+  -0.03,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 2206,
+ "high_tris": 192600,
+ "textures": [
+  "T_inkpot_quill_BaseColor.png",
+  "T_inkpot_quill_Mask.png",
+  "T_inkpot_quill_Normal.png",
+  "T_inkpot_quill_ORM.png"
+ ],
+ "seconds": 19
+}

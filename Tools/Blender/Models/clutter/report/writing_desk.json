@@ -1,0 +1,29 @@
+{
+ "name": "writing_desk",
+ "tris": [
+  224,
+  112
+ ],
+ "verts": 128,
+ "texture": 1024,
+ "size_m": [
+  0.901,
+  0.533,
+  1.033
+ ],
+ "min_m": [
+  -0.45,
+  -0.273,
+  0.0
+ ],
+ "area_m2": 6.84,
+ "texel_px_per_m": 308,
+ "high_tris": 139860,
+ "textures": [
+  "T_writing_desk_BaseColor.png",
+  "T_writing_desk_Mask.png",
+  "T_writing_desk_Normal.png",
+  "T_writing_desk_ORM.png"
+ ],
+ "seconds": 67
+}

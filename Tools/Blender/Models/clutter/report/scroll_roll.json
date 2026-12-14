@@ -1,0 +1,29 @@
+{
+ "name": "scroll_roll",
+ "tris": [
+  224,
+  112
+ ],
+ "verts": 118,
+ "texture": 512,
+ "size_m": [
+  0.046,
+  0.37,
+  0.046
+ ],
+ "min_m": [
+  -0.023,
+  -0.185,
+  -0.003
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1762,
+ "high_tris": 389624,
+ "textures": [
+  "T_scroll_roll_BaseColor.png",
+  "T_scroll_roll_Mask.png",
+  "T_scroll_roll_Normal.png",
+  "T_scroll_roll_ORM.png"
+ ],
+ "seconds": 21
+}
