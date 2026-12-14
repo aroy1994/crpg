@@ -20,6 +20,7 @@
     "crowbarItems": [ "item.crowbar", "item.crowbar-levered" ],
     "useSupplies": false,
     "searchRangeFeet": 30,
-    "clockMinutesPerRealMinute": 6
+    "clockMinutesPerRealMinute": 6,
+    "nightIsDim": true
   }
 }

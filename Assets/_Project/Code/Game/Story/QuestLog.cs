@@ -304,6 +304,24 @@ namespace Crpg.Game.Story
             return Registry.TryGet<QuestData>(questId, out var quest) ? quest : throw new ArgumentException($"Unknown quest \"{questId}\".", nameof(questId));
         }
 
+        /// <summary>
+        /// Z-4 (R5-24): adds a line to an active quest's journal without moving its stage (what someone told the party:
+        /// "Brack says…"). Written once: the same line again changes nothing. Returns true if it was written.
+        /// </summary>
+        public bool Note(string questId, string text)
+        {
+            var quest = Quest(questId);
+            var progress = Progress(questId);
+            if (progress == null || progress.Status != QuestStatus.Active || string.IsNullOrWhiteSpace(text) || progress.Entries.Any(e => e.Text == text))
+            {
+                return false;
+            }
+
+            Write(progress, text);
+            Changed?.Invoke(new QuestEvent(questId, QuestEventKind.Updated, $"Quest updated: {quest.Name}"));
+            return true;
+        }
+
         private void Write(QuestProgress progress, string text)
         {
             progress.Entries.Add(new QuestEntry { Text = text, GameSeconds = _party.Clock.Seconds });

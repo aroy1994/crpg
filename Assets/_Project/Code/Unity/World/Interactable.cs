@@ -144,10 +144,16 @@ namespace Crpg.Unity.World
 
                 var color = material.GetColor(id);
                 renderer.GetPropertyBlock(_block);
-                _block.SetColor(id, new UnityEngine.Color(Mathf.Min(1f, color.r * HoverBoost + 0.08f), Mathf.Min(1f, color.g * HoverBoost + 0.08f), Mathf.Min(1f, color.b * HoverBoost + 0.08f), color.a));
+                // Z-4 (R5-25): not capped at 1. A textured model's base color is white already, so the cap left it
+                // exactly as it was (the ladder out of the mine never lit up); above 1 it brightens the texture.
+                _block.SetColor(id, HoverColor(color));
                 renderer.SetPropertyBlock(_block);
             }
         }
+
+        /// <summary>The base color while hovered: brighter by <see cref="HoverBoost"/>, and never capped (see SetHovered).</summary>
+        public static UnityEngine.Color HoverColor(UnityEngine.Color color) =>
+            new UnityEngine.Color((color.r * HoverBoost) + 0.08f, (color.g * HoverBoost) + 0.08f, (color.b * HoverBoost) + 0.08f, color.a);
 
         private void OnDisable() => SetHovered(false);
     }

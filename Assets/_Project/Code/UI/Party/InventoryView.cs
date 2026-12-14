@@ -249,13 +249,40 @@ namespace Crpg.UI.Party
             return smallest;
         }
 
+        /// <summary>
+        /// Z-4 (R5-26): a caption that only ever wraps between words. A word wider than the box even at this size is
+        /// cut short with "…" (UI Toolkit would otherwise break it mid-word); the tooltip always has the full name.
+        /// </summary>
+        public static string WrapByWord(string name, float width, int size)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return name;
+            }
+
+            var most = Mathf.Max(3, Mathf.FloorToInt(width / (size * 0.56f)));
+            var words = name.Split(' ');
+            for (var i = 0; i < words.Length; i++)
+            {
+                if (words[i].Length > most)
+                {
+                    words[i] = words[i].Substring(0, most - 1) + "…";
+                }
+            }
+
+            return string.Join(" ", words);
+        }
+
         private static void FitCaption(VisualElement box, float width)
         {
             var name = box.Q<Label>(className: "item-name");
             if (name != null)
             {
-                name.style.fontSize = CaptionSize(name.text, width);
+                var size = CaptionSize(name.text, width);
+                name.style.fontSize = size;
                 name.style.overflow = Overflow.Hidden;
+                // Z-4 (R5-26): a word still too long at the smallest size was broken in the middle by the wrap.
+                name.text = WrapByWord(name.text, width, size);
             }
         }
 

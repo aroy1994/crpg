@@ -28,6 +28,14 @@ namespace Crpg.UI.Exploration
         private VisualElement _recent;
         private string _shown;
 
+        // Z-4 (R5-20): a rest fades to black, shows "Eight hours pass." and fades back in.
+        private readonly RestFade _fade = new RestFade();
+        private VisualElement _veil;
+        private Label _veilLine;
+
+        /// <summary>The rest's fade (tests look at it).</summary>
+        public RestFade Fade => _fade;
+
         /// <summary>The panels' root (tests look inside it).</summary>
         public VisualElement Root { get; private set; }
 
@@ -41,6 +49,8 @@ namespace Crpg.UI.Exploration
 
         private void OnDisable()
         {
+            _veil?.RemoveFromHierarchy();
+            _veil = null;
             Root?.RemoveFromHierarchy();
             Root = null;
             _shown = null;
@@ -53,6 +63,7 @@ namespace Crpg.UI.Exploration
                 return;
             }
 
+            TickFade();
             var hidden = UiPointer.IsMenuOpen() || HudLayout.HudHidden || controller == null || controller.Combat == null || controller.Combat.InCombat;
             Root.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
             if (controller == null)
@@ -151,11 +162,83 @@ namespace Crpg.UI.Exploration
             var lightLabel = UiKit.Label(lightLine, "explore-text");
             lightLabel.enableRichText = true;
             _status.Add(lightLabel);
-            var rest = UiKit.Button("Rest 8 hours", () => controller.Rest(), "explore-button");
+            var rest = UiKit.Button("Rest 8 hours", BeginRest, "explore-button");
             rest.SetEnabled(why == null);
             _status.Add(rest);
             var note = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
             _status.Add(UiKit.Label(note, "explore-text"));
+        }
+
+        /// <summary>
+        /// Z-4 (R5-20): the Rest button. The screen goes black first, the party rests while nothing can be seen (the
+        /// clock jumps, the light changes), then the line holds and the screen comes back.
+        /// </summary>
+        public void BeginRest()
+        {
+            if (controller == null)
+            {
+                return;
+            }
+
+            // Not allowed here: say why at once, with no fade.
+            if (controller.WhyCantRest != null || Root == null)
+            {
+                controller.Rest();
+                return;
+            }
+
+            if (!_fade.Begin())
+            {
+                return;
+            }
+
+            _veil = new VisualElement { name = "rest-veil" };
+            // Only a picture: it never takes a click (the menus and the world behind it keep working).
+            _veil.pickingMode = PickingMode.Ignore;
+            _veil.style.position = Position.Absolute;
+            _veil.style.left = 0;
+            _veil.style.top = 0;
+            _veil.style.right = 0;
+            _veil.style.bottom = 0;
+            _veil.style.alignItems = Align.Center;
+            _veil.style.justifyContent = Justify.Center;
+            _veilLine = UiKit.Label(string.Empty, "screen-title");
+            _veilLine.pickingMode = PickingMode.Ignore;
+            _veilLine.style.flexGrow = 0;
+            _veilLine.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _veil.Add(_veilLine);
+            Root.parent.Add(_veil);
+            DrawFade();
+        }
+
+        private void TickFade()
+        {
+            if (!_fade.IsRunning)
+            {
+                return;
+            }
+
+            if (_fade.Tick(Time.unscaledDeltaTime))
+            {
+                var outcome = controller != null ? controller.Rest() : null;
+                _fade.Rested(Resting.PassedMessage(outcome));
+            }
+
+            DrawFade();
+            if (!_fade.IsRunning)
+            {
+                _veil?.RemoveFromHierarchy();
+                _veil = null;
+            }
+        }
+
+        private void DrawFade()
+        {
+            if (_veil != null)
+            {
+                _veil.style.backgroundColor = new Color(0f, 0f, 0f, _fade.Darkness);
+                _veilLine.text = _fade.Message;
+            }
         }
 
         private void BuildActivities()

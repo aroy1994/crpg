@@ -175,7 +175,7 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 
 | Node | Choice | Effects |
 |---|---|---|
-| Chapel_Waking | Something cold came out of the carvings. It spoke to me. | sets flag.m1-told-tobin-mark, individual.father-tobin +5 |
+| Chapel_WakingNews | Something cold came out of the carvings. It spoke to me. | sets flag.m1-told-tobin-mark, individual.father-tobin +5 |
 
 ### Opening/Opening.yarn
 
@@ -183,7 +183,8 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 |---|---|---|
 | Opening_Arrival | Why does the camp smell of fresh blasting powder? | sets flag.m1-smelled-powder |
 | Opening_InjuredMiner | Hold still. Let me see that leg. | then Opening_MinerSaved (sets flag.m1-miner-saved, faction.deepdelve-compact +5, standing.good-evil +5) |
-| Opening_InjuredMiner | I'll carry you. Arm round my neck. | then Opening_MinerSaved (sets flag.m1-miner-saved, faction.deepdelve-compact +5, standing.good-evil +5) |
+| Opening_InjuredMiner | (Cast heal) Hold still. This will help. (if can_cast("spell.heal")) | then Opening_MinerSaved (sets flag.m1-miner-saved, faction.deepdelve-compact +5, standing.good-evil +5) |
+| Opening_InjuredMiner | I'll carry you. Arm round my neck. | sets flag.m1-miner-saved; then Opening_MinerSaved (sets flag.m1-miner-saved, faction.deepdelve-compact +5, standing.good-evil +5) |
 | Opening_InjuredMiner | I'll send help back for you. | sets flag.m1-miner-left, standing.good-evil -5 |
 
 ### Side/S1_PowderAndLies.yarn
@@ -264,9 +265,7 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | Node | Choice | Effects |
 |---|---|---|
 | M2_ThorneFirst | Your order, my lady. The seal cracked in the fall. It never reached him. (if has_item("item.sealed-order")) | take_item item.sealed-order, sets flag.m2-gave-order, individual.elinor-thorne +5 |
-| M2_ThorneFirst | I'll find them. | individual.elinor-thorne +5, standing.law-chaos +5 |
-| M2_ThorneFirst | Why did you want the digging stopped? | individual.elinor-thorne +5 |
-| M2_ThorneFirst | I'll do it. | individual.elinor-thorne +5 |
+| M2_ThorneAsk | I'll find them. | individual.elinor-thorne +5, standing.law-chaos +5; then M2_ThorneHired (sets flag.rook-arrived, sets flag.m2-thorne-met) |
 | M2_RookQuestions | Hold them out. Tell him about the cold that went through you. | sets flag.m2-rook-truth, suspicion +20, individual.matthias-rook +5 |
 | M2_RookQuestions | Show them, but keep the marked palm turned from the lamp. | sets flag.m2-rook-evaded, suspicion +15 |
 | M2_RookQuestions | A burn from the blast. That's all it is. | sets flag.m2-rook-lied, suspicion +5, suspicion +15 |
@@ -279,6 +278,7 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | Silverdell_CaptainHale | Fifteen crowns. Here. (if copper() >= 1500) | sets flag.m2-paid-company, individual.captain-hale +5 |
 | Silverdell_CaptainHale | Ten, and I'll put in a good word with Lady Thorne. | sets flag.m2-paid-company; then M2_HaleNoDeal (sets flag.m2-wren-volunteered, individual.captain-hale -5) |
 | Silverdell_CaptainHale | I can't pay that. | then M2_HaleNoDeal (sets flag.m2-wren-volunteered, individual.captain-hale -5) |
+| M2_BrackAsk | Has anyone been asking about Lady Thorne? | then M2_BrackDebts (sets flag.m2-lead-penn) |
 | Silverdell_OsricPenn | Five crowns says you could tell me more. (if copper() >= 500) | sets flag.m2-paid-penn, individual.osric-penn +5, standing.law-chaos -5; then M2_PennTalks (sets flag.m2-penn-admitted, sets flag.m2-lead-penn) |
 | Silverdell_OsricPenn | House Fennimore holds her notes. Nothing moves without your hand on it. | sets flag.m2-penn-refused; then M2_PennTalks (sets flag.m2-penn-admitted, sets flag.m2-lead-penn) |
 | Silverdell_OsricPenn | Nine people died. Tell me, or I'll tell the whole town you wouldn't. | individual.osric-penn -5, sets flag.m2-penn-refused; then M2_PennTalks (sets flag.m2-penn-admitted, sets flag.m2-lead-penn) |
@@ -329,6 +329,11 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | `flag.anathema-strikes` | int | T-6: strikes against a cleric's saint for accepting Mark offers (a favor is 1, a gift 3); at 3, flag.anathema-broken. | <<anathema>>, <<anathema_gift>> (DialogueApi.AnathemaStrike); cleared by <<atone>>. | Code/Game/Party/PartyState.cs |
 | `flag.atoned` | bool | T-6: the player has atoned with Father Tobin at least once. | Tobin_Atonement (<<atone>>). | Code/Game/Dialogue/DialogueApi.cs |
 | `flag.bandits-killed` | int | How many road bandits the party has killed. | Bandit fights on the vale's roads (M5+), one per bandit killed. | (later releases) |
+| `flag.book-elder-floor-ring-rendered` | bool | Z-5: the Elder script on book.elder-floor-ring has been rendered roughly (a check, Vance or Father Tobin's rite). | Town/Library.yarn, Book_ElderFloorRing. | Town/Library.yarn |
+| `flag.book-elder-tablet-rendered` | bool | Z-5: the Elder script on book.elder-tablet has been rendered roughly (a check, Vance or Father Tobin's rite). | Town/Library.yarn, Book_ElderTablet. | Town/Library.yarn |
+| `flag.book-elder-watchers-rendered` | bool | Z-5: the Elder script on book.elder-watchers has been rendered roughly (a check, Vance or Father Tobin's rite). | Town/Library.yarn, Book_ElderWatchers. | Town/Library.yarn |
+| `flag.book-fennimore-rules-read` | bool | Z-5: the party has read House Fennimore's rules (book.fennimore-rules). Opens one line with Osric Penn in S2. | The Library, the first time book.fennimore-rules is read (its reward). | Side/S2_PaperDebts.yarn |
+| `flag.book-soldiers-memoir-read` | bool | Z-5: the party has read Joss Haddon's memoir (book.soldiers-memoir). Opens one line with Wren. | The Library, the first time book.soldiers-memoir is read (its reward). | Companions/Talk.yarn |
 | `flag.c1-after-m7-seen` | bool | Wren has learned where Harrow went after the proof was given. | C1_AfterM7. | Companions/C1_Wren.yarn |
 | `flag.c1-done` | bool | Wren's quest is over. | C1_Done. | Companions/C1_Wren.yarn, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.c1-duel` | bool | Wren beat Harrow and let him live; he left the vale. M7 reads it. | C1_DuelAfter. | Town/M7.yarn |
@@ -362,32 +367,34 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | `flag.closed-ring-sign` | bool | S5: Elsa Reed's notes taught the Vigil's closed-ring sign; it lets the player be understood in M6. | S5 (T-8). | Mine/M6.yarn |
 | `flag.end-mark-score` | int | T-9: the hidden Mark score when the end screen showed (M7). Later releases read it. | StoryEnding.Show | Code/Game/Story/StoryEnding.cs |
 | `flag.end-mark-stage` | int | T-9: the Mark stage (0 faint, 1 spreading at 20, 2 marked at 45, 3 claimed at 70) when the end screen showed (M7). | StoryEnding.Show | Code/Game/Story/StoryEnding.cs |
+| `flag.first-fight-done` | bool | P-2 fix 13: set when a new game's first fight ends. Until then the party acts first (the tutorial fight). | CombatController when a fight ends. | Code/Unity/Combat/CombatController.cs |
 | `flag.harwick-spared` | bool | Whether Baron Harwick was spared. | The Harwick quest (M5+), when the player lets Baron Harwick live. | (later releases) |
 | `flag.kell-ashen` | bool | Brother Kell went with Rook to join the Ashen Order (he stands with Rook at the M7 council). | Silverdell_Kell (T-9). | Town/Kell.yarn, Town/M7.yarn |
 | `flag.kell-saw-mark` | bool | The player showed Kell the Mark; he stayed with Tobin and kept the secret. | Silverdell_Kell (T-9). | (later releases) |
 | `flag.kell-stays` | bool | Brother Kell stayed as Father Tobin's assistant. | Silverdell_Kell (T-9). | Town/Kell.yarn |
-| `flag.m1-arrived` | bool | M1: the player reached Foreman Coombs's camp at the mine gate (the opening's first scene). | The opening's arrival trigger (Opening_Arrival). | Opening/Opening.yarn, Code/Editor/GreyboxBuilder.Opening.cs |
-| `flag.m1-blast` | bool | M1: the blast at the mine; the player was thrown into the deep gallery. | Opening_Arrival, at the blast. | (later releases) |
+| `flag.m1-arrived` | bool | M1: the player reached Foreman Coombs's camp at the mine gate (the opening's first scene). | The opening's arrival trigger (Opening_Arrival). | Opening/Opening.yarn, Code/Editor/GreyboxBuilder.Opening.cs, Code/UI/Menu/PerfProbe.cs |
+| `flag.m1-blast` | bool | M1: the blast at the mine; the player was thrown into the deep gallery. | Opening_Arrival, at the blast. | Code/UI/Menu/PerfProbe.cs |
 | `flag.m1-collapse` | bool | M1: the escape tunnel collapsed behind the player (no way back to the deep gallery). | The opening's collapse trigger (Opening_Collapse). | Code/Editor/GreyboxBuilder.Opening.cs |
-| `flag.m1-escaped` | bool | M1: the player climbed out of the mine and collapsed (the opening ends). | The opening's daylight trigger (Opening_Daylight). | Code/Editor/GreyboxBuilder.Opening.cs |
-| `flag.m1-marked` | bool | M1: the carvings split and something cold marked the player (the Prisoner; his name is never shown). The Mark score starts at 10 here (mark marking). | Opening_DeepGallery. | Code/Editor/GreyboxBuilder.Opening.cs |
+| `flag.m1-escaped` | bool | M1: the player climbed out of the mine and collapsed (the opening ends). | The opening's daylight trigger (Opening_Daylight). | Code/Editor/GreyboxBuilder.Opening.cs, Code/UI/Menu/PerfProbe.cs |
+| `flag.m1-marked` | bool | M1: the carvings split and something cold marked the player (the Prisoner; his name is never shown). The Mark score starts at 10 here (mark marking). | Opening_DeepGallery. | Code/Editor/GreyboxBuilder.Opening.cs, Code/UI/Menu/PerfProbe.cs |
 | `flag.m1-miner-found` | bool | M1: the player found Dace Hollin, the injured miner, near the surface. | The opening's miner trigger (Opening_InjuredMiner). | Code/Editor/GreyboxBuilder.Opening.cs |
 | `flag.m1-miner-left` | bool | M1: the player went on without the injured miner. He didn't come out. | Opening_InjuredMiner. | Opening/Chapel.yarn, Silverdell/Placeholders.yarn, Town/M2.yarn |
-| `flag.m1-miner-saved` | bool | M1: the player brought the injured miner out alive (treated him or carried him). Brunna and the Compact remember. | Opening_InjuredMiner. | Opening/Chapel.yarn, Opening/Opening.yarn, Silverdell/Placeholders.yarn, Town/M2.yarn |
+| `flag.m1-miner-saved` | bool | M1: the player brought the injured miner out alive (treated him or carried him). Brunna and the Compact remember. | Opening_InjuredMiner. | Opening/Chapel.yarn, Opening/Opening.yarn, Silverdell/Placeholders.yarn, Town/M2.yarn, Code/Editor/GreyboxBuilder.Opening.cs |
 | `flag.m1-smelled-powder` | bool | M1: before the blast, the player noticed fresh blasting powder where nobody should have been blasting (a clue that it was no accident; Brunna's lead in M2 can use it). | Opening_Arrival (a Perception check). | Town/M2.yarn |
-| `flag.m1-start` | bool | M1: the opening's first lines played (the player was given the sealed order and the main quest began). | The opening's start trigger (Opening_Start). | Code/Editor/GreyboxBuilder.Opening.cs |
+| `flag.m1-start` | bool | M1: the opening's first lines played (the player was given the sealed order and the main quest began). | The opening's start trigger (Opening_Start). | Code/Editor/GreyboxBuilder.Opening.cs, Code/UI/Menu/PerfProbe.cs |
 | `flag.m1-told-tobin-mark` | bool | M1: the player told Father Tobin what happened in the deep gallery (the cold, the voice). He keeps it to himself. | Chapel_Waking. | Opening/Chapel.yarn |
 | `flag.m1-vermin-warned` | bool | M1: the escape's warning before the vermin (the combat tutorial). | Opening_Collapse (the warning follows the collapse). | (later releases) |
-| `flag.m1-woke` | bool | M1: the player woke in the Chapel of St. Wendel and spoke with Father Tobin. | The chapel's waking trigger (Chapel_Waking). | Code/Editor/GreyboxBuilder.Opening.cs |
+| `flag.m1-woke` | bool | M1: the player woke in the Chapel of St. Wendel and spoke with Father Tobin. | The chapel's waking trigger (Chapel_Waking). | Code/Editor/GreyboxBuilder.Opening.cs, Code/UI/Menu/PerfProbe.cs |
 | `flag.m2-brunna-blamed-thorne` | bool | M2: the player agreed with Brunna that Lady Thorne owes the miners an answer. | Silverdell_Brunna. | (later releases) |
 | `flag.m2-brunna-defended-thorne` | bool | M2: the player told Brunna that Lady Thorne tried to stop the digging. | Silverdell_Brunna. | (later releases) |
 | `flag.m2-entered-mine` | bool | M2 ends: the party entered the Upper Workings with two leads in hand. | M2_EnterMine (a story trigger in Mine_UpperWorkings). | Code/Editor/GreyboxBuilder.Mine.cs |
+| `flag.m2-gate-from-brunna` | bool | M2: Brunna was the second lead, so she gives the gate in person and no Compact runner comes. | Silverdell_Brunna. | Town/M2.yarn |
 | `flag.m2-gave-order` | bool | M2: the player handed Lady Thorne her unopened order. | Silverdell_LadyThorne. | (later releases) |
 | `flag.m2-lead-brunna` | bool | M2 lead: Brunna's miners smelled blasting powder, not mine gas. | Silverdell_Brunna. | Town/M2.yarn |
 | `flag.m2-lead-hale` | bool | M2 lead: Captain Hale's scouts saw armed riders (Hollow Banners) near the mine the night before the blast. Wren joins here. | Silverdell_CaptainHale. | Town/M2.yarn |
 | `flag.m2-lead-penn` | bool | M2 lead (the debts): Master Ludo Brack or Hettie Larch let slip that someone is buying up Lady Thorne's debts, or Osric Penn admitted it to a check. | Silverdell_LudoBrack, Silverdell_HettieLarch, M2_PennTalks. | Town/M2.yarn |
 | `flag.m2-leads` | int | M2: how many of the three leads the player has followed. Any two move the quest on. | M2_LeadFound (inc_flag). | Town/M2.yarn |
-| `flag.m2-leads-done` | bool | M2: two leads agree it was sabotage; the quest moves on to the mine. | M2_LeadFound. | Silverdell/Placeholders.yarn, Town/M2.yarn, Code/Editor/GreyboxBuilder.Mine.cs, Code/Editor/GreyboxBuilder.Silverdell.cs, Code/UI/Menu/SmokeTest.cs |
+| `flag.m2-leads-done` | bool | M2: two leads agree it was sabotage; the quest moves on to the mine. | M2_LeadFound. | Silverdell/Placeholders.yarn, Town/M2.yarn, Code/Editor/GreyboxBuilder.Mine.cs, Code/Editor/GreyboxBuilder.Silverdell.cs, Code/UI/Menu/PerfProbe.cs, Code/UI/Menu/SmokeTest.cs |
 | `flag.m2-paid-company` | bool | M2: the player paid Captain Hale for Wren's sword (full price or haggled). | Silverdell_CaptainHale. | Town/M2.yarn |
 | `flag.m2-paid-penn` | bool | M2: the player paid Osric Penn five crowns to get past his discretion (one of the ways through his check). He then admits the offer (flag.m2-penn-admitted). | Silverdell_OsricPenn. | (later releases) |
 | `flag.m2-penn-admitted` | bool | M2: a check (or the Mark) forced Osric Penn to admit he passed on an offer for Lady Thorne's notes. Read by S2 and M7 (proof against Penn). | M2_PennTalks. | Town/M2.yarn |
@@ -445,7 +452,7 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | `flag.m5-vettel-met` | bool | M5: the party reached the Hollow Banner hideout and Vettel spoke. | M5_Vettel. | Town/M7.yarn, Code/Editor/GreyboxBuilder.Mine.cs |
 | `flag.m5-vettel-peaceful` | bool | M5: Vettel surrendered or took the bribe; her crew leaves the hideout without a fight. | M5_Vettel. | Mine/M5.yarn, Code/Editor/GreyboxBuilder.Mine.cs |
 | `flag.m5-vettel-surrendered` | bool | M5: talked into surrendering. She goes into custody. | M5_Vettel. | (later releases) |
-| `flag.m6-corvin-rite` | bool | M6: Father Tobin gave the player St. Corvin's rite before the Breach; it helps the Vigil understand them and renders inscriptions. | Tobin_CorvinRite. | Mine/M6.yarn, Town/M4.yarn |
+| `flag.m6-corvin-rite` | bool | M6: Father Tobin gave the player St. Corvin's rite before the Breach; it helps the Vigil understand them and renders inscriptions. | Tobin_CorvinRite. | Mine/M6.yarn, Town/Library.yarn, Town/M4.yarn |
 | `flag.m6-done` | bool | The Breach is done; M7 (the proof) begins in Silverdell. | M6_Done. | Companions/Talk.yarn, Town/M4.yarn, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.m6-entered` | bool | M6: the party went down the crack into the Breach (set in T-6). | M6 (T-6). | Code/Editor/GreyboxBuilder.Mine.cs |
 | `flag.m6-fragment-hidden` | bool | 4c-2: the fragment was taken with the Mark's help, so the Vigil doesn't sense it (it doesn't count against reasoning with them). | M6_Fragment ([The Mark] options). | Mine/M6.yarn |
@@ -492,8 +499,9 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | `flag.m7-wren-turns` | bool | M7: Wren draws on the player; shows her as a foe in Silverdell. | M7_Wren. | Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.m7-wren-yielded` | bool | M7: after Wren's fight, she yielded and left (M7_AfterWren ran). | StoryTrigger M7_AfterWren (once flag). | Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.mark-boon-offers` | int | 4c-2: how many times the Mark has offered Second Chance (reroll a failed main-quest check) or Cold Surge (in a fight). At most 3 in the release, shared. | DialogueApi.MarkBoonOffered (dialogue panel, Cold Surge prompt). | Code/Game/Dialogue/DialogueApi.cs |
+| `flag.mine-alone-warned` | bool | Z-1: the one-time warning at the mine gate has been shown to this party. | The mine gate, the first time a hero with no companion clicks it. | Code/UI/Party/PartyScreens.cs |
 | `flag.proof-given-to` | int | Who received the proof, if anyone. | The main quest (M5+), when the player hands over the proof. 0 none, 1 Lady Thorne, 2 Bishop Anselm, 3 House Fennimore, 4 House Blackwood. | (later releases) |
-| `flag.rook-arrived` | bool | Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox). | Story content once the inquisitor reaches Silverdell after the escape (not written yet). | Town/Kell.yarn, Code/Editor/GreyboxBuilder.Opening.cs, Code/Editor/GreyboxBuilder.Silverdell.cs |
+| `flag.rook-arrived` | bool | Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox). | Story content once the inquisitor reaches Silverdell after the escape (not written yet). | Town/Kell.yarn, Code/Editor/GreyboxBuilder.Books.cs, Code/Editor/GreyboxBuilder.Opening.cs, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.s1-bill-found` | bool | S1: Pratt gave up the bill of sale (R11) naming Jem Tarrow. | S1_PrattCheck | Side/S1_PowderAndLies.yarn |
 | `flag.s1-done` | bool | S1: Powder and Lies is finished (Tarrow is gone from his shop). | S1_Hand | Side/S1_PowderAndLies.yarn, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.s1-offered` | bool | S1: Brunna offered Powder and Lies (false again if the player said not now). | S1_Offer | (later releases) |
@@ -536,7 +544,7 @@ One row per dialogue option that changes standing, the Mark or suspicion, sets a
 | `flag.s6-mediated` | bool | S6: the grant's own terms split it: the Church keeps the barn, the village keeps the mill. | S6_Mediate | (later releases) |
 | `flag.tobs-left` | bool | Tobs left the party after his confrontation. | Tobs_Leaves. | (later releases) |
 | `flag.tobs-secret-revealed` | bool | Whether the player knows what Tobs did before he left the Hollow Banners. | Tobs's personal quest (M5+), when he tells the player the truth or it comes out. | (later releases) |
-| `flag.vance-arrived` | bool | Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox). | Story content once the Collegium wizard reaches Silverdell days after the blast (not written yet). | Code/Editor/GreyboxBuilder.Silverdell.cs |
+| `flag.vance-arrived` | bool | Story gate for a person placed in Silverdell ahead of their arrival (M8a greybox). | Story content once the Collegium wizard reaches Silverdell days after the blast (not written yet). | Code/Editor/GreyboxBuilder.Books.cs, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.vance-left` | bool | Vance left the party after his confrontation. | Vance_Leaves. | (later releases) |
 | `flag.vance-refused` | bool | M4: refused, Vance goes into the mine on Lady Thorne's leave, is met again in M6, and reports the mark to the Collegium (not to Rook). Read by M6, C3 and M7. | M4_VanceRefused. | Mine/M6.yarn, Code/Editor/GreyboxBuilder.Mine.cs, Code/Editor/GreyboxBuilder.Silverdell.cs |
 | `flag.ward-fragment-taken` | bool | M6: the player took (or let Vance take) a fragment of an Elder ward stone. Starts C3; makes reasoning with the Vigil harder. | M6_FragmentTaken. | Companions/C3_Vance.yarn, Companions/Talk.yarn, Mine/M6.yarn, Code/Game/Story/StoryEnding.cs |

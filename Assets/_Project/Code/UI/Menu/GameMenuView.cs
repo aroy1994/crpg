@@ -54,7 +54,7 @@ namespace Crpg.UI.Menu
             _buttons.Add(UiKit.Button("Load", () => OpenScreen(SaveLoadMode.Load), "menu-button"));
             _buttons.Add(UiKit.Button("Options", OpenOptions, "menu-button"));
             _buttons.Add(UiKit.Button("Main Menu", ConfirmMainMenu, "menu-button"));
-            _buttons.Add(UiKit.Button("Quit", Quit, "menu-button"));
+            _buttons.Add(UiKit.Button("Quit", AskQuit, "menu-button"));
             _status = UiKit.Label(string.Empty, "muted");
             _buttons.Add(_status);
             if (_inCombat())
@@ -136,6 +136,39 @@ namespace Crpg.UI.Menu
         {
             _status.text = "Unsaved progress will be lost.";
             _buttons.Add(UiKit.Button("Leave to the main menu", () => SceneManager.LoadScene(SceneNames.MainMenu), "crpg-button--primary"));
+        }
+
+        /// <summary>The "Are you sure?" row while it's up (tests look at it).</summary>
+        public VisualElement QuitConfirm { get; private set; }
+
+        /// <summary>
+        /// Z-4 (R5-26): Quit asks first when something would be lost: a fight is on (it can't be saved), or the game
+        /// has been played since its last save. With nothing to lose it quits at once, as before.
+        /// </summary>
+        public void AskQuit()
+        {
+            var service = SaveService.Current;
+            if (service == null || !service.QuitNeedsConfirm)
+            {
+                Quit();
+                return;
+            }
+
+            if (QuitConfirm != null && QuitConfirm.parent != null)
+            {
+                return;
+            }
+
+            _status.text = _inCombat() ? PlayTime.QuitInFightQuestion : PlayTime.QuitQuestion;
+            QuitConfirm = UiKit.Row(
+                UiKit.Button("Quit the game", Quit, "crpg-button--primary"),
+                UiKit.Button("Cancel", () =>
+                {
+                    QuitConfirm?.RemoveFromHierarchy();
+                    QuitConfirm = null;
+                    _status.text = _inCombat() ? SaveSlots.CombatMessage : string.Empty;
+                }, "crpg-button--quiet"));
+            _buttons.Add(QuitConfirm);
         }
 
         private static void Quit()

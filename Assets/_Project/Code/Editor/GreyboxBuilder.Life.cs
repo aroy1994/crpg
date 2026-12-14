@@ -16,10 +16,14 @@ namespace Crpg.Editor
         /// <summary>Where routines send people (IDs are what routine data names).</summary>
         private static readonly (string id, Vector3 at, float radius)[] SilverdellSpots =
         {
-            ("silverdell.market", new Vector3(1f, 0f, -7.5f), 4f),
-            ("silverdell.stall-2", new Vector3(-0.5f, 0f, -11.8f), 0.3f),
-            ("silverdell.stall-3", new Vector3(3f, 0f, -11.8f), 0.3f),
-            ("silverdell.stall-4", new Vector3(6.5f, 0f, -11.8f), 0.3f),
+            // Z-4 (D21): the market is two rows along the Ravensmoor road. Shoppers gather in the lane; the keepers'
+            // spots are behind the counters that have no named keeper (Nell, Pratt and Agna Pike have the other three).
+            ("silverdell.market", MarketLane, 3f),
+            ("silverdell.stall-2", new Vector3(-MarketKeeperX, 0f, MarketRowZ(1)), 0.3f),
+            ("silverdell.stall-3", new Vector3(-MarketKeeperX, 0f, MarketRowZ(2)), 0.3f),
+            ("silverdell.stall-4", new Vector3(MarketKeeperX, 0f, MarketRowZ(2)), 0.3f),
+            ("silverdell.stall-5", new Vector3(-MarketKeeperX, 0f, MarketRowZ(3)), 0.3f),
+            ("silverdell.stall-6", new Vector3(MarketKeeperX, 0f, MarketRowZ(3)), 0.3f),
             ("silverdell.main-street-west", new Vector3(-34f, 0f, 0f), 2f),
             ("silverdell.main-street-mid", new Vector3(0f, 0f, 0f), 3f),
             ("silverdell.main-street-east", new Vector3(32f, 0f, 0f), 2.5f),
@@ -204,7 +208,7 @@ namespace Crpg.Editor
             return made;
         }
 
-        /// <summary>The town's 32 extras: role outfits in faction colors, each on a routine.</summary>
+        /// <summary>The town's 35 extras (32 before Z-4): role outfits in faction colors, each on a routine.</summary>
         private static void SilverdellExtras(GameObject life)
         {
             Color C(float r, float g, float b) => new Color(r, g, b);
@@ -269,6 +273,12 @@ namespace Crpg.Editor
                 ("Prospector", false, PlainClothes, prospector, "routine.silverdell-prospector", 1f, false),
                 ("Prospector", false, CleanShaven, prospector, "routine.silverdell-prospector", 1f, false),
                 ("Prospector", true, WomanTravelling, prospector, "routine.silverdell-prospector", 1f, false),
+                // Z-4: added at the end, so nobody already in town changes place (a person's spot comes from their number).
+                // R5-24: a second washerwoman, whose number puts her at the Diggings' washing line by day (the first is at
+                // Old Dell's). D21: two more stallholders, so each of the five stalls without a named keeper has one.
+                ("Washerwoman", true, WomanTravelling, laundress, "routine.silverdell-laundress", 0.98f, false),
+                ("Stallholder", false, PlainClothes, villagerB, "routine.silverdell-market-vendor", 1f, false),
+                ("Stallholder", true, WomanTravelling, vendor, "routine.silverdell-market-vendor", 0.99f, false),
             };
 
             var lanternGlass = Mat("Lantern Glow", new Color(0.4f, 0.3f, 0.15f), 0.1f, new Color(2f, 1.2f, 0.5f));

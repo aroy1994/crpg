@@ -137,6 +137,29 @@ namespace Crpg.Tests.PlayMode
             yield return null;
         }
 
+        private static readonly string[] ScenesWithBooks =
+        {
+            SceneNames.Silverdell, SceneNames.Chapel, SceneNames.MineUpperWorkings, SceneNames.MineDeepWorks, SceneNames.MineBreach,
+        };
+
+        /// <summary>Z-5: every lore text placed in a scene stands where the party can walk up to it.</summary>
+        [UnityTest]
+        public IEnumerator EveryLoreText_CanBeWalkedTo([ValueSource(nameof(ScenesWithBooks))] string scene)
+        {
+            yield return Open(scene);
+            var party = GameSession.PartyForScene();
+            party.Flags.Set("flag.rook-arrived", true);
+            party.Flags.Set("flag.vance-arrived", true);
+            yield return null;
+            var texts = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude)
+                .Where(i => i.Kind == InteractableKind.Talk && i.YarnNode != null && i.YarnNode.StartsWith("Book_")).ToList();
+            Assert.IsNotEmpty(texts, $"{scene} has lore texts");
+            foreach (var text in texts)
+            {
+                AssertWalkable(text.transform.position, $"{text.DisplayName} ({text.YarnNode}) in {scene}");
+            }
+        }
+
         [UnityTest]
         public IEnumerator EveryKeyPerson_CanBeTalkedTo_AndLateArrivalsWaitForTheirFlag()
         {

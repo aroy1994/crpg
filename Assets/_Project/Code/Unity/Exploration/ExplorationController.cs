@@ -108,7 +108,8 @@ namespace Crpg.Unity.Exploration
         public LightLevel LightAt(Vector3 point, bool withHeldLights)
         {
             var zone = FindObjectsByType<LightZone>(FindObjectsInactive.Exclude).Where(z => z.Contains(point)).OrderBy(z => z.Volume).FirstOrDefault();
-            var ambient = Lighting.Parse(zone != null ? zone.Light : AreaAt(point)?.Light ?? Lights.Bright);
+            // Z-4 (D5): outdoors, a bright area is dim by night; a lamp's or fire's light zone still says its own.
+            var ambient = zone != null ? Lighting.Parse(zone.Light) : Lighting.Ambient(AreaAt(point), ClockMinutes, Settings.NightIsDim);
             var sources = new List<LightSource>();
             foreach (var view in withHeldLights ? PartyViews : Enumerable.Empty<CombatantView>())
             {
@@ -128,7 +129,15 @@ namespace Crpg.Unity.Exploration
         public IEnumerable<string> LightBearers => PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => m.Name);
 
         /// <summary>B-1: the readout line, the place's own light and the carried lights separately ("Darkness · Wren carries a torch").</summary>
-        public string LightReadout => Lighting.Describe(PlaceLight, PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => (m.Name, Lighting.HeldLight(m).Name)));
+        public string LightReadout => Lighting.Describe(PlaceLight, PartyViews.Select(MemberOf).Where(m => m != null && Lighting.HeldLight(m) != null).Select(m => (m.Name, Lighting.HeldLight(m).Name)), NightLight);
+
+        /// <summary>
+        /// Z-4 (D5): true while the place's light is the open night sky's (dim, outdoors, after nightfall). The look of
+        /// night comes from TimeOfDayLighting, so the scene isn't darkened a second time for this dim light.
+        /// </summary>
+        public bool NightLight { get; private set; }
+
+        private long ClockMinutes => Party != null ? Party.Clock.Minutes : World.RoutineWalker.NoClockMinutes;
 
         public bool HostilesAware()
         {
@@ -269,6 +278,7 @@ namespace Crpg.Unity.Exploration
             CurrentArea = AreaAt(leader);
             PartyLight = LightAt(leader);
             PlaceLight = LightAt(leader, false);
+            NightLight = PlaceLight == LightLevel.Dim && Settings.NightIsDim && Lighting.IsNightOutdoors(CurrentArea, ClockMinutes);
             if (PlaceLight == LightLevel.Darkness && PartyLight == LightLevel.Darkness)
             {
                 // Z-1 (R5-5): the first time the party stands in the dark with no light of its own.
@@ -725,7 +735,7 @@ namespace Crpg.Unity.Exploration
 
             // U-3: how far the scene's own light falls in dim places and darkness. It's for mood only (the rules' light
             // levels come from the light zones), so it stops where characters, exits and enemies still read clearly.
-            var target = PlaceLight == LightLevel.Darkness ? DarknessBrightness : PlaceLight == LightLevel.Dim ? DimBrightness : 1f;
+            var target = PlaceLight == LightLevel.Darkness ? DarknessBrightness : PlaceLight == LightLevel.Dim && !NightLight ? DimBrightness : 1f;
             _brightness = Mathf.MoveTowards(_brightness, target, Time.deltaTime * 1.5f);
             if (_sun != null)
             {

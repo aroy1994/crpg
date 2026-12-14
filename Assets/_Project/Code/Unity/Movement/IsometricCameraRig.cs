@@ -116,9 +116,10 @@ namespace Crpg.Unity.Movement
         }
 
         /// <summary>P-4 fix 22: the zoom range every scene gets (closer and further than the old 8 to 40).</summary>
-        public const float WideMinDistance = 5f;
+        /// <remarks>Z-4 (R5-26): wider again, 4 to 70: close enough to see a face, far enough to see a whole street.</remarks>
+        public const float WideMinDistance = 4f;
 
-        public const float WideMaxDistance = 55f;
+        public const float WideMaxDistance = 70f;
 
         private void Awake()
         {

@@ -67,6 +67,9 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "has_feat", (Func<string, bool>)(id => api().HasStoryFeat(id)));
             Function(runner, "copper", (Func<float>)(() => api().Copper));
             Command(runner, "hint", (Action<string>)Story.Stage.SetHint);
+            Command(runner, "hint_enemy", (Action<string>)Story.Stage.SetEnemyHint);
+            Command(runner, "recover", (Action<int, int>)((days, hour) => api().Recover(days, hour)));
+            Command(runner, "journal", (Action<string, string>)((quest, text) => api().JournalNote(quest, text)));
             Command(runner, "camera_to", (Func<string, float, float, System.Collections.IEnumerator>)Story.Stage.CameraTo);
             Command(runner, "camera_to_party", (Func<float, System.Collections.IEnumerator>)Story.Stage.CameraToParty);
             Command(runner, "shake", (Action<float, float>)Story.Stage.Shake);

@@ -244,6 +244,25 @@ namespace Crpg.Editor
             renderer.receiveShadows = false;
         }
 
+        /// <summary>
+        /// Z-4: solid dark ground under part of a level (a mine under a lit yard), just above the backdrop and below
+        /// the floors. No collider, so it adds nothing to the NavMesh and can't be clicked.
+        /// </summary>
+        private static GameObject DarkGround(GameObject parent, string name, Rect area)
+        {
+            var plane = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            plane.name = name;
+            UnityEngine.Object.DestroyImmediate(plane.GetComponent<Collider>());
+            plane.transform.SetParent(parent.transform, false);
+            plane.transform.SetPositionAndRotation(new Vector3(area.center.x, -0.3f, area.center.y), Quaternion.Euler(90f, 0f, 0f));
+            plane.transform.localScale = new Vector3(area.width, area.height, 1f);
+            var renderer = plane.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = Mat("Dark Ground", new Color(0.02f, 0.02f, 0.03f));
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            return plane;
+        }
+
         // ---- Building blocks ----
 
         private static GameObject Root(string name) => new GameObject(name);
@@ -391,7 +410,7 @@ namespace Crpg.Editor
         /// Z-1 (R5-4, D17): a developer label over a place, plus the name players see when they point at the place: a
         /// trigger box on the ground under the label (text in brackets is left off the player's name).
         /// </summary>
-        private static void PlaceLabel(GameObject parent, string text, Vector3 at, float size = 1f, float footprint = 8f)
+        private static void PlaceLabel(GameObject parent, string text, Vector3 at, float size = 1f, float footprint = 8f, bool lockedDoor = false)
         {
             Label(parent, text, at, size);
             var cut = text.IndexOf(" (", StringComparison.Ordinal);
@@ -400,7 +419,13 @@ namespace Crpg.Editor
             box.transform.SetParent(parent.transform, false);
             box.transform.position = new Vector3(at.x, 2.5f, at.z);
             box.AddComponent<BoxCollider>().size = new Vector3(footprint, 5f, footprint);
-            box.AddComponent<PlaceName>().Set(name);
+            var place = box.AddComponent<PlaceName>();
+            place.Set(name);
+            if (lockedDoor)
+            {
+                // Z-4 (R5-21): no interior yet: a click on the building says its door is locked.
+                place.SetClosed(PlaceName.LockedDoor(name));
+            }
         }
 
         /// <summary>Z-1 (R5-4): makes a signpost readable: pointing at it or clicking it shows <paramref name="text"/>.</summary>
@@ -436,6 +461,14 @@ namespace Crpg.Editor
         {
             var exit = Box(parent, "Exit " + label, at, size, material);
             exit.GetComponent<Collider>().isTrigger = true;
+            // Z-4 (R5-25): a way out never fades with the cut-away wall it stands in: a faded door couldn't be seen, and
+            // a click went straight through it (the chapel's door, in the wall nearest the camera).
+            var fadeable = exit.GetComponent<Fadeable>();
+            if (fadeable != null)
+            {
+                UnityEngine.Object.DestroyImmediate(fadeable);
+            }
+
             var interactable = exit.AddComponent<Interactable>();
             var data = new SerializedObject(interactable);
             data.FindProperty("kind").enumValueIndex = (int)InteractableKind.Exit;

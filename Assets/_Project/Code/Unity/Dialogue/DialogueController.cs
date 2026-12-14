@@ -23,6 +23,9 @@ namespace Crpg.Unity.Dialogue
 
         public static bool IsAnyOpen => Active != null && Active.IsRunning;
 
+        /// <summary>Z-4: counts conversations as they start, so a hint knows which conversation set it.</summary>
+        public static int ConversationNumber { get; private set; }
+
         public DialogueRunner Runner => _runner;
 
         public DialogueApi Api { get; private set; }
@@ -108,6 +111,7 @@ namespace Crpg.Unity.Dialogue
 
             Partner = partner;
             Active = this;
+            ConversationNumber++;
             DialogueBindings.Current = Api;
             Api.ForgetLastCheck();
             _runner.StartDialogue(node);

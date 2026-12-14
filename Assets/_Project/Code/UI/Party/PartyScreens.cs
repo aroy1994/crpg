@@ -296,7 +296,16 @@ namespace Crpg.UI.Party
         /// <summary>P-1 (fix 5): a click the party can't walk to says so, rather than vanishing.</summary>
         public const string CantGoThere = "Can't go there.";
 
-        private void OnMoveRefused(Vector2 screen) => _notes?.ShowText(CantGoThere, Time.unscaledTime, 1.5f);
+        private void OnMoveRefused(Vector2 screen)
+        {
+            // Z-4: the same click already said "the door is locked"; that line stays.
+            if (Time.frameCount != _doorNoteFrame)
+            {
+                _notes?.ShowText(CantGoThere, Time.unscaledTime, 1.5f);
+            }
+        }
+
+        private int _doorNoteFrame = -1;
 
         private Crpg.Unity.Movement.PartyController Mover => partyController != null ? partyController : (partyController = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>());
 
@@ -997,6 +1006,14 @@ namespace Crpg.UI.Party
             var interactable = hit.collider.GetComponentInParent<Interactable>();
             if (interactable == null)
             {
+                // Z-4 (R5-21): a click on a building that can't be entered says so in one line.
+                var place = Crpg.Unity.World.WorldPick.PlaceUnder(viewCamera.ScreenPointToRay(screen));
+                if (place != null && !string.IsNullOrEmpty(place.ClosedText) && !Crpg.Unity.World.WorldPick.NearGround(hit.point))
+                {
+                    _doorNoteFrame = Time.frameCount;
+                    _notes?.ShowText(place.ClosedText, Time.unscaledTime, 3f);
+                }
+
                 return;
             }
 

@@ -521,6 +521,27 @@ namespace Crpg.Game.Dialogue
             }
         }
 
+        /// <summary>
+        /// Z-4 (D7): days in a sickbed. The care is <see cref="TendWounds"/>; then the clock moves on so the hero wakes
+        /// at <paramref name="hour"/> o'clock exactly <paramref name="days"/> days after the day they went under. A new
+        /// game starts on day 1, so "asleep three days" wakes on day 4 (the old count rested first, then added three
+        /// whole days, then waited for morning: day 5).
+        /// </summary>
+        public void Recover(int days, int hour)
+        {
+            var clock = Party.Clock;
+            var startDay = clock.Day;
+            TendWounds();
+            var wake = ((long)(startDay - 1 + Math.Max(1, days)) * PartyClock.MinutesPerDay) + (hour * 60);
+            if (wake > clock.Minutes)
+            {
+                clock.Advance((int)(wake - clock.Minutes));
+            }
+        }
+
+        /// <summary>Z-4 (R5-24): a line for an active quest's journal (what someone said), written once.</summary>
+        public void JournalNote(string questId, string text) => Party.Quests.Note(questId, text);
+
         // ---- T-4: story feats and coin ----
 
         /// <summary>

@@ -24,12 +24,15 @@ namespace Crpg.Unity.World
 
         [Header("Night")]
         [SerializeField] private Color nightSun = new Color(0.55f, 0.65f, 0.95f);
-        [SerializeField] private float nightSunIntensity = 0.38f;
+        // Z-4 (R5-20, owner D5): night stays night (blue, moonlit), but its darkest level is lifted so buildings, people
+        // and the ground stay readable: a stronger moon and about half again as much sky fill (was 0.38 and
+        // sky 0.2/0.24/0.38, equator 0.14/0.15/0.22, ground 0.07/0.07/0.1, fog 0.1/0.12/0.2).
+        [SerializeField] private float nightSunIntensity = 0.62f;
         [SerializeField] private float nightSunPitch = 40f;
-        [SerializeField] private Color nightSky = new Color(0.2f, 0.24f, 0.38f);
-        [SerializeField] private Color nightEquator = new Color(0.14f, 0.15f, 0.22f);
-        [SerializeField] private Color nightGround = new Color(0.07f, 0.07f, 0.1f);
-        [SerializeField] private Color nightFog = new Color(0.1f, 0.12f, 0.2f);
+        [SerializeField] private Color nightSky = new Color(0.31f, 0.37f, 0.54f);
+        [SerializeField] private Color nightEquator = new Color(0.25f, 0.27f, 0.37f);
+        [SerializeField] private Color nightGround = new Color(0.15f, 0.15f, 0.2f);
+        [SerializeField] private Color nightFog = new Color(0.14f, 0.17f, 0.26f);
 
         [SerializeField, Tooltip("Turned on from dusk to dawn: window glows, night-only lamps.")]
         private GameObject[] lampsLit = new GameObject[0];

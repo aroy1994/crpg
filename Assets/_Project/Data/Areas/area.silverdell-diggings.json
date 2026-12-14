@@ -6,6 +6,7 @@
   "description": "Silverdell's boomtown of tents and timber shacks around the mine gate. A town: rest at the Lucky Strike.",
   "scene": "Silverdell",
   "light": "bright",
+  "outdoors": true,
   "restAllowed": false,
   "town": true,
   "restInterruptChance": 0,

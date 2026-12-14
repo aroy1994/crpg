@@ -340,6 +340,55 @@
       ]
     },
     {
+      "yarnName": "hint_enemy",
+      "definitionName": "hint_enemy",
+      "language": "csharp",
+      "documentation": "Z-4: a hint about an enemy: shown only while a living enemy is in view, cleared when a fight starts.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "documentation": "The hint, in quotes."
+        }
+      ]
+    },
+    {
+      "yarnName": "recover",
+      "definitionName": "recover",
+      "language": "csharp",
+      "documentation": "Z-4: days in a sickbed: tend_wounds, then the clock moves to this hour, this many days after the day it began.",
+      "parameters": [
+        {
+          "name": "days",
+          "type": "number",
+          "documentation": "Days asleep (3 = wake on day 4 after going under on day 1)."
+        },
+        {
+          "name": "hour",
+          "type": "number",
+          "documentation": "Hour of the day to wake, 0-23."
+        }
+      ]
+    },
+    {
+      "yarnName": "journal",
+      "definitionName": "journal",
+      "language": "csharp",
+      "documentation": "Z-4: add a line to an active quest's journal (what someone said), once, without moving its stage.",
+      "parameters": [
+        {
+          "name": "quest",
+          "type": "string",
+          "documentation": "quest.*"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "documentation": "The journal line, in quotes (no double quotes inside)."
+        }
+      ]
+    },
+    {
       "yarnName": "camera_to",
       "definitionName": "camera_to",
       "language": "csharp",

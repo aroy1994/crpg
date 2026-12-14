@@ -229,6 +229,8 @@ namespace Crpg.Tests.EditMode.Game
                 case "take_item": Api.TakeItem(a[0]); break;
                 case "cast_spell": Api.CastForStory(a[0]); break;
                 case "tend_wounds": Api.TendWounds(); break;
+                case "recover": Api.Recover(int.Parse(a[0]), int.Parse(a[1])); break;
+                case "journal": Api.JournalNote(a[0], a[1]); break;
                 case "grant_feat": Api.GrantStoryFeat(a[0]); break;
                 case "give_copper": Api.GiveCopper(int.Parse(a[0])); break;
                 case "pay_copper": Api.PayCopper(int.Parse(a[0])); break;
