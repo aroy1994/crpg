@@ -172,11 +172,13 @@ namespace Crpg.Editor
         /// <summary>
         /// Idle and walk (Kevin Iglesias, "Speed" above 0.1 walks), plus triggers for the Mixamo clips: Hit (A),
         /// HitHeavy (B), Dodge, Stab, Block, Die (Dying), DieBack (FallBack); bools Kneel (kneel down, then hold) and
-        /// Pray (from the kneel). One-shot clips return to Idle; the deaths stay down. Attack_GreatSwordSlash is left
-        /// out: it travels 3.2 m (README). State names are the clip names, so tests and the cycler can play them.
+        /// Pray (from the kneel); trigger HeavySlash for the great sword slash made in place (<see cref="MixamoClipVariants"/>;
+        /// the original travels 3.2 m). Clearing Kneel stands up with Kneel_Down played backwards. One-shot clips return
+        /// to Idle; the deaths stay down. State names are the clip names, so tests and the cycler can play them.
         /// </summary>
         public static AnimatorController BuildController(string path)
         {
+            MixamoClipVariants.MakeAll();
             // Rebuilt in place each time, so anything pointing at the controller (the GUID) keeps working.
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
             if (controller == null)
@@ -201,7 +203,7 @@ namespace Crpg.Editor
             }
 
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
-            foreach (var trigger in new[] { "Hit", "HitHeavy", "Dodge", "Stab", "Block", "Die", "DieBack" })
+            foreach (var trigger in new[] { "Hit", "HitHeavy", "Dodge", "Stab", "Block", "HeavySlash", "Die", "DieBack" })
             {
                 controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
             }
@@ -230,6 +232,14 @@ namespace Crpg.Editor
                 Transition(state, idle, true, 0.2f, exitTime: 0.92f);
             }
 
+            var slash = MixamoClipVariants.Load(MixamoClipVariants.GreatSwordInPlace);
+            if (slash != null)
+            {
+                var state = Add(MixamoClipVariants.GreatSwordInPlace, slash, new Vector2(650, row++ * 60));
+                Condition(AnyState(machine, state, 0.1f), AnimatorConditionMode.If, "HeavySlash", 0f);
+                Transition(state, idle, true, 0.2f, exitTime: 0.94f);
+            }
+
             foreach (var (name, trigger) in new[] { ("Death_Dying", "Die"), ("Death_FallBack", "DieBack") })
             {
                 var state = Add(name, MixamoClip(name), new Vector2(650, row++ * 60));
@@ -243,8 +253,19 @@ namespace Crpg.Editor
             Transition(kneelDown, kneel, true, 0.15f, exitTime: 0.95f);
             Condition(Transition(kneel, pray, false, 0.3f), AnimatorConditionMode.If, "Pray", 0f);
             Condition(Transition(pray, kneel, false, 0.3f), AnimatorConditionMode.IfNot, "Pray", 0f);
-            // No stand-up clip yet: blend back to the idle (a Mixamo "Kneeling Down" played backwards would do).
-            Condition(Transition(kneel, idle, false, 0.45f), AnimatorConditionMode.IfNot, "Kneel", 0f);
+            var standUpClip = MixamoClipVariants.Load(MixamoClipVariants.StandUp);
+            if (standUpClip != null)
+            {
+                var standUp = Add(MixamoClipVariants.StandUp, standUpClip, new Vector2(0, 460));
+                Condition(Transition(kneel, standUp, false, 0.2f), AnimatorConditionMode.IfNot, "Kneel", 0f);
+                Transition(standUp, idle, true, 0.2f, exitTime: 0.92f);
+            }
+            else
+            {
+                // The stand-up clip couldn't be made: blend straight back to the idle.
+                Condition(Transition(kneel, idle, false, 0.45f), AnimatorConditionMode.IfNot, "Kneel", 0f);
+            }
+
             Condition(Transition(kneelDown, idle, false, 0.45f), AnimatorConditionMode.IfNot, "Kneel", 0f);
 
             EditorUtility.SetDirty(controller);

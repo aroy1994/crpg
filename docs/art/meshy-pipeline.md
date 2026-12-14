@@ -101,14 +101,18 @@ project that is already open. Then search the log for `MESHY`, `MIXAMO` and `CLI
 | State | Clip | How it plays |
 |---|---|---|
 | Idle (default) | Kevin Iglesias HumanM@Idle01 | |
-| Walk | Kevin Iglesias HumanM@Walk01_Forward | `Speed` > 0.1 |
+| Walk | Kevin Iglesias HumanM@Walk01_Forward | `Speed` > 0.1 (the figure's walker script also scales the clip's playback to the agent's speed) |
 | Hit_Reaction_A / Hit_Reaction_B | Mixamo | triggers `Hit` / `HitHeavy`, back to Idle |
 | Combat_Dodge, Attack_Stab, Shield_Block | Mixamo | triggers `Dodge`, `Stab`, `Block`, back to Idle |
+| Attack_GreatSwordSlash_InPlace | made from the Mixamo slash | trigger `HeavySlash`, back to Idle |
 | Death_Dying / Death_FallBack | Mixamo | triggers `Die` / `DieBack`; stays down |
 | Kneel_Down → Kneel_Idle → Pray_Kneeling | Mixamo | bool `Kneel` (kneels, then holds), bool `Pray` from the kneel |
+| Kneel_StandUp | Kneel_Down played backwards | clearing `Kneel` from the held kneel, then Idle |
 
-  Attack_GreatSwordSlash is left out (it travels 3.2 m). There is no stand-up clip, so clearing `Kneel` blends back
-  to Idle over 0.45 s.
+  The two made clips come from `Code/Editor/MixamoClipVariants.cs`, which writes them as `.anim` files next to the
+  Mixamo sources (git-ignored: they're Mixamo data) and remakes them when missing. The in-place slash keeps the
+  swing but flattens the body's forward travel (Humanoid `RootT.x/z`), so its feet slide on the steps; it's still
+  3.5 s long, long for one Strike. The original travelling slash stays out of the controller.
 
 - **Test scene** `Assets/_Project/Scenes/Art_RookTest.unity` (not in the build list): Rook beside his Polytope
   stand-in (the "armored" kit in the Ashen Order's grey and red, as in Silverdell), both on Rook's controller, on a
@@ -146,7 +150,7 @@ drift" is how far the hips end from where they start, because the importer bakes
 | Clip | Slide L / R (m) | Hips drift (m) | Wrist max | Notes |
 |---|---|---|---|---|
 | Idle | 0.02 / 0.03 | 0 | 26° | fine |
-| Walk | 0.56 / 0.56 | 0 | 25° | in place: the feet move at about **0.7 m/s**. The look test's NavMeshAgent walks at 2.2 m/s, so walking characters will skate unless the walk is sped up (Animator speed about 3×) or the agent slowed. |
+| Walk | 0.56 / 0.56 | 0 | 25° | in place, so the feet slide by design; in the game the walker scripts move the figure and scale the clip to the agent's speed (`walkClipSpeed` 1.35 m/s), so they don't skate. The batch log prints the speed the feet match: about 1.9 m/s by its rough count (planted-foot distance over planted time), against the scripts' 1.35. Not precise enough to change code on: if walkers' feet visibly slip forward in play, raise `walkClipSpeed` toward 1.6-1.9. |
 | Hit_Reaction_A | 0.10 / 0.36 | 0 | 22° | the right foot steps back and slides |
 | Hit_Reaction_B | 0.06 / 0.26 | 0 | 35° | |
 | Combat_Dodge | 0.13 / 0.06 | 0 | 60° | a sharp wrist at the peak |
@@ -179,14 +183,16 @@ The ten other Wave 1 characters would cost about **110 credits** in all, 4 % of 
    a Meshy model: the facing check, the debris threshold and the outline width may need a tweak for Meshy's output.
 2. **Batch downloads.** Every character needs a manual GLB download until Meshy's API can list web-made models. Ask
    for all 10 GLBs at once, named `<slug>.glb` in `Tools/Meshy/_incoming/`, and run the script in a loop.
-3. **Consider making new characters through the API** (Image to 3D with `meshy-t2.5`, `target_polycount`, a T-pose,
+3. **Decision (owner, 2026-12-13): new characters are made through the API** (Image to 3D with `meshy-t2.5`, `target_polycount`, a T-pose,
    `texture_model: meshy-n1`, as Meshy's docs recommend for rigged game characters): then Remesh isn't needed and
-   no download is.
+   no download is. The 11 Wave 1 characters already made in the web app still go through the download route above.
+   The script for API-made characters (Image to 3D, then Rigging on the task ID) is still to write: do it with the
+   first new character.
 4. **Pick a slug per character** (Rook's is `matthias-rook`) and put the list in this doc.
-5. **Fix the walk speed mismatch** (above) once, in the shared controllers, before more characters use them.
-6. **A stand-up clip** (Mixamo "Kneeling Down" reversed, or "Standing Up") and an **in-place Great Sword Slash**
-   would round out the set.
-7. If Meshy's coats clip badly, the fix is in Blender (weight the coat's lower panels to the hips instead of the
+5. Done since the first run: the stand-up and the in-place great sword slash, made from the clips we have (above).
+   An earlier version of this doc said the walk would skate at game speed; that was a measuring mistake (distance
+   divided by the whole clip instead of the time the foot is planted). The game already scales the walk.
+6. If Meshy's coats clip badly, the fix is in Blender (weight the coat's lower panels to the hips instead of the
    thighs): add that as an option to `build_meshy_character.py` rather than doing it by hand.
 
 ## Files

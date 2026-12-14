@@ -32,3 +32,7 @@ To add a clip: put the download in `Animations/`, copy it to the Assets folder u
 Rook's controller (`Art/Generated/Characters/matthias-rook/matthias-rook.controller`, built by
 `MeshyCharacterBuilder`) uses the hits, dodge, stab, block, both deaths, kneel and pray. How far each clip's feet slide
 on a real figure, and the wrists it bends: docs/art/meshy-pipeline.md, "Clips on a real figure".
+
+Two clips are made from these by `Code/Editor/MixamoClipVariants.cs` instead of downloaded, saved as `.anim` beside
+them (also not in git): **Kneel_StandUp** (Kneel_Down backwards) and **Attack_GreatSwordSlash_InPlace** (the slash with
+its forward travel removed; the feet slide on its steps, and it's still 3.5 s long).

@@ -38,7 +38,8 @@ namespace Crpg.Editor
         private static readonly string[] States =
         {
             "Idle", "Walk", "Hit_Reaction_A", "Hit_Reaction_B", "Combat_Dodge", "Attack_Stab", "Shield_Block",
-            "Kneel_Down", "Kneel_Idle", "Pray_Kneeling", "Death_Dying", "Death_FallBack",
+            MixamoClipVariants.GreatSwordInPlace, "Kneel_Down", "Kneel_Idle", "Pray_Kneeling", MixamoClipVariants.StandUp,
+            "Death_Dying", "Death_FallBack",
         };
 
         [MenuItem("CRPG/Art/Meshy/Build Rook Test Scene")]
@@ -121,10 +122,11 @@ namespace Crpg.Editor
             var data = new SerializedObject(cycler);
             SetArray(data.FindProperty("animators"), figures.Cast<Object>().ToList());
             var states = data.FindProperty("states");
-            states.arraySize = States.Length;
-            for (var i = 0; i < States.Length; i++)
+            var present = Present(controller);
+            states.arraySize = present.Length;
+            for (var i = 0; i < present.Length; i++)
             {
-                states.GetArrayElementAtIndex(i).stringValue = States[i];
+                states.GetArrayElementAtIndex(i).stringValue = present[i];
             }
 
             data.FindProperty("viewCamera").objectReferenceValue = camera;
@@ -273,9 +275,9 @@ namespace Crpg.Editor
             animator.Rebind();
             var root = animator.transform;
             var report = new StringBuilder($"CLIPS on {animator.transform.root.name}:\n");
-            foreach (var state in States)
+            foreach (var state in Present(controller))
             {
-                var clip = controller.layers[0].stateMachine.states.First(s => s.state.name == state).state.motion as AnimationClip;
+                var clip = controller.layers[0].stateMachine.states.FirstOrDefault(s => s.state.name == state).state?.motion as AnimationClip;
                 if (clip == null)
                 {
                     continue;
@@ -315,7 +317,8 @@ namespace Crpg.Editor
                 if (state == "Walk")
                 {
                     // In place, a planted foot moves back at the speed the body should move forward.
-                    flags.Add($"walks at about {slide.Average() / clip.length:0.00} m/s");
+                    var speed = track.Select(t => Slide(t) / Mathf.Max(0.001f, Planted(t) * clip.length / samples)).Average();
+                    flags.Add($"feet match the ground at about {speed:0.00} m/s");
                 }
 
                 report.AppendLine($"CLIP {state,-16} {clip.length,5:0.00} s  slide L {slide[0]:0.00} m R {slide[1]:0.00} m  hips drift {drift:0.00} m  wrist max {wrist:0} deg  {string.Join(", ", flags)}");
@@ -323,6 +326,22 @@ namespace Crpg.Editor
 
             Pose(animator, "Idle", 0f);
             Debug.Log(report.ToString());
+        }
+
+        /// <summary>How many sample steps the foot stays planted (both ends within 3 cm of its lowest point).</summary>
+        private static int Planted(List<Vector3> track)
+        {
+            var lowest = track.Min(p => p.y);
+            var count = 0;
+            for (var i = 1; i < track.Count; i++)
+            {
+                if (track[i].y < lowest + 0.03f && track[i - 1].y < lowest + 0.03f)
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         private static float Slide(List<Vector3> track)
@@ -389,9 +408,10 @@ namespace Crpg.Editor
             for (var preset = 0; preset < 2; preset++)
             {
                 cycler.ApplyPreset(preset);
-                for (var start = 0; start < States.Length; start += 6)
+                var present = Present((AnimatorController)figures[0].runtimeAnimatorController);
+                for (var start = 0; start < present.Length; start += 6)
                 {
-                    var rows = States.Skip(start).Take(6).ToList();
+                    var rows = present.Skip(start).Take(6).ToList();
                     var sheet = new Texture2D(w * times.Length, h * rows.Count, TextureFormat.RGB24, false);
                     for (var r = 0; r < rows.Count; r++)
                     {
@@ -441,6 +461,10 @@ namespace Crpg.Editor
         }
 
         // ---- Helpers ----
+
+        /// <summary>The cycle's states that the controller has (the made clips are left out when their source is missing).</summary>
+        private static string[] Present(AnimatorController controller) =>
+            States.Where(s => controller.layers[0].stateMachine.states.Any(c => c.state.name == s)).ToArray();
 
         private static void SetPreset(SerializedProperty preset, string name, GameObject root, Color sky, Color equator, Color ground, Color background)
         {
