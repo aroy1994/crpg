@@ -10,7 +10,7 @@ Colors (hex guides for texturing), the main charge, mottos, and where each symbo
 - **House Blackwood (Ravensmoor):** a silver raven, wings spread, on black, thin red border. Black #151515, silver #C0C4C8, red #8B1E1E. Motto: *"What I hold, I keep."* On Sir Garrick Vane's men, Blackwood tabards, the wax seal on Blackwood's orders, and the Raven silver coins paid to the Hollow Banners.
 - **House Thorne (Silverdell):** three white thorns, points up, on deep green. Green #2F5233, white #E8E4D8. Motto: *"Rooted."* On Thorne Manor's gate, Lady Thorne's seal on the sealed order, her guards' armbands.
 - **Baron Harwick:** a brown boar on yellow. Ochre #C89B3C, brown #5A3A22. Motto: *"Hard to move."*
-- **Other electors (later releases):** Halloway, a white tower on blue; Merriven, gold coins on purple; Ashcombe, a red stag's head on white.
+- **Other electors (later releases):** Lyndhurst, a white tower on blue; Merriven, gold coins on purple; Ashcombe, a red stag's head on white.
 
 ## The Church and the saints
 - **Church of the Most High:** the Sevenfold Ray, a gold ring with seven short rays on white. White #F2EFE6, gold #C9A227. On chapel doors, priests' stoles, Bishop Anselm's seal, the tithe claim.
