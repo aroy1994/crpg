@@ -1,0 +1,29 @@
+{
+ "name": "fence_wattle_panel",
+ "tris": [
+  184,
+  92
+ ],
+ "verts": 116,
+ "texture": 2048,
+ "size_m": [
+  2.04,
+  0.064,
+  1.459
+ ],
+ "min_m": [
+  -1.02,
+  -0.032,
+  -0.3
+ ],
+ "area_m2": 5.89,
+ "texel_px_per_m": 665,
+ "high_tris": 527132,
+ "textures": [
+  "T_fence_wattle_panel_BaseColor.png",
+  "T_fence_wattle_panel_Mask.png",
+  "T_fence_wattle_panel_Normal.png",
+  "T_fence_wattle_panel_ORM.png"
+ ],
+ "seconds": 38
+}

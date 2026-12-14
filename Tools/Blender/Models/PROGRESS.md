@@ -112,3 +112,8 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** B4, Scope: world. 19 pieces in [guild-interior/](guild-interior/README.md): plain walls (4 m, 2 m, low), long-window wall, door wall (and low), door leaf, column with brackets, king-post truss, roof bay, plank floor, gallery, dais, stairs, long hearth, trestle table, bench, master chair.
 - **Review rounds:** two. Round 1 found the window glass and wall braces buried under the plaster, and the column and gallery brackets bowing the wrong way so that they read as circles; all fixed. Checked assembled as a 6 x 12 m hall and a roofed bay.
 - **Also fixed in B3:** the chapel truss's arch braces bowed sideways out of the truss plane; they now curve in it.
+
+## 2026-12-13: B5 fences — built
+
+- **Item:** B5, Scope: world. 10 pieces in [fences/](fences/README.md): picket, rail and wattle panels; single and double gates; line, round, corner, end and gate posts.
+- **Review rounds:** two. Round 1 found the wattle reading as flat reeds; the weave was rebuilt so rods pass in front of and behind the stakes on alternate rows. Checked assembled as two runs with a corner and both gates.

@@ -1,0 +1,29 @@
+{
+ "name": "fence_post_end",
+ "tris": [
+  304,
+  152
+ ],
+ "verts": 170,
+ "texture": 1024,
+ "size_m": [
+  0.682,
+  0.553,
+  1.615
+ ],
+ "min_m": [
+  -0.383,
+  -0.288,
+  -0.3
+ ],
+ "area_m2": 1.75,
+ "texel_px_per_m": 610,
+ "high_tris": 52268,
+ "textures": [
+  "T_fence_post_end_BaseColor.png",
+  "T_fence_post_end_Mask.png",
+  "T_fence_post_end_Normal.png",
+  "T_fence_post_end_ORM.png"
+ ],
+ "seconds": 33
+}

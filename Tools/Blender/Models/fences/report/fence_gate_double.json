@@ -1,0 +1,29 @@
+{
+ "name": "fence_gate_double",
+ "tris": [
+  620,
+  310
+ ],
+ "verts": 368,
+ "texture": 2048,
+ "size_m": [
+  3.04,
+  0.19,
+  1.0
+ ],
+ "min_m": [
+  -1.52,
+  -0.114,
+  0.1
+ ],
+ "area_m2": 5.56,
+ "texel_px_per_m": 684,
+ "high_tris": 142852,
+ "textures": [
+  "T_fence_gate_double_BaseColor.png",
+  "T_fence_gate_double_Mask.png",
+  "T_fence_gate_double_Normal.png",
+  "T_fence_gate_double_ORM.png"
+ ],
+ "seconds": 78
+}

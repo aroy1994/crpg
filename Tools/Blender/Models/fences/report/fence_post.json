@@ -1,0 +1,29 @@
+{
+ "name": "fence_post",
+ "tris": [
+  60,
+  30
+ ],
+ "verts": 34,
+ "texture": 1024,
+ "size_m": [
+  0.17,
+  0.17,
+  1.516
+ ],
+ "min_m": [
+  -0.085,
+  -0.085,
+  -0.301
+ ],
+ "area_m2": 0.81,
+ "texel_px_per_m": 897,
+ "high_tris": 14564,
+ "textures": [
+  "T_fence_post_BaseColor.png",
+  "T_fence_post_Mask.png",
+  "T_fence_post_Normal.png",
+  "T_fence_post_ORM.png"
+ ],
+ "seconds": 24
+}

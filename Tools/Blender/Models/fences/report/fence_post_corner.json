@@ -1,0 +1,29 @@
+{
+ "name": "fence_post_corner",
+ "tris": [
+  312,
+  156
+ ],
+ "verts": 178,
+ "texture": 1024,
+ "size_m": [
+  0.721,
+  0.19,
+  1.616
+ ],
+ "min_m": [
+  -0.095,
+  -0.095,
+  -0.301
+ ],
+ "area_m2": 1.44,
+ "texel_px_per_m": 672,
+ "high_tris": 33338,
+ "textures": [
+  "T_fence_post_corner_BaseColor.png",
+  "T_fence_post_corner_Mask.png",
+  "T_fence_post_corner_Normal.png",
+  "T_fence_post_corner_ORM.png"
+ ],
+ "seconds": 29
+}
