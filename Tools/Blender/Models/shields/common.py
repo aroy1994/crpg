@@ -142,12 +142,12 @@ def studs(ol, mat, seed, y, inset=0.08, r=0.008, spacing=0.085):
     return out
 
 
-def boss(mat, r, h, y, seed, lumpy=False):
+def boss(mat, r, h, y, seed, lumpy=False, sharp=50.0):
     """One plain low dome: no flange, steps or rings."""
     if lumpy:
         return [lump(mat, r, seed, squash=(1, h / r * 0.95, 1), sub_lo=2, sub_hi=4, angular=0.12).move(0, y, 0)]
     prof = [(r, 0.0), (r * 0.97, h * 0.22), (r * 0.84, h * 0.55), (r * 0.58, h * 0.84), (r * 0.3, h * 0.96), (0.0, h)]
-    return [along_y(lathe(mat, prof, segs=12, res=0.003, seed=seed, rough=0.0005), 0, y, 0)]
+    return [along_y(lathe(mat, prof, segs=12, res=0.003, seed=seed, rough=0.0005, sharp=sharp), 0, y, 0)]
 
 
 def strap(mat, p0, p1, seed, w=0.035, lift=0.02, rivets="iron"):

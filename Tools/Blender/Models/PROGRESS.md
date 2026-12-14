@@ -142,3 +142,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** C2, Scope: world. 22 pieces in [shields/](shields/README.md): round, heater, kite and buckler in four tiers; Blackwood and Hollow Banner versions of round, heater and kite.
 - **Review rounds:** two. Round 1 found rims and the red border baking black (tubes built inside out), the Hollow Banner patch facing backwards, an oversized blocky raven, and a tangled shoulder strap; all fixed.
 - **For the owner:** round shields use upright boards, not radial (see the README); faction marks wait on the "no logos" question.
+
+## 2026-12-14: C2b barrow guardian arms — built
+
+- **Item:** C2b, Scope: Skarn. 2 pieces in [barrow-guardian-arms/](barrow-guardian-arms/README.md): notched bronze sword (1.15 m) and round plank shield (0.95 m). No carving on either, as the NOTES require.
+- **Review rounds:** three. The first sword read as a saw with wood-grain bronze; chips now bite only the edge and the bronze is evenly pitted. The boss was too orange and its shading banded; both fixed.
+- **For the owner:** no moss or peat staining yet; upright boards, not radial.
