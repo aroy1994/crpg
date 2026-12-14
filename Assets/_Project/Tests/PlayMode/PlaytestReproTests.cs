@@ -167,8 +167,10 @@ namespace Crpg.Tests.PlayMode
             Screens.GameMenu.OpenScreen(Crpg.UI.Menu.SaveLoadMode.Save);
             yield return null;
             yield return null;
+            // Counted from here: tests that ran earlier in the same run leave their manual saves in the shared folder.
+            var manualBefore = ManualSaves;
             yield return VirtualInput.ClickButton(VirtualInput.FindButton(Screens.GameMenu.Screen.Root, "Save as new"), "Save as new");
-            yield return Within(() => ManualSaves == 1, 10f);
+            yield return Within(() => ManualSaves == manualBefore + 1, 10f);
             Debug.Log("P1 fix 2: Save as new says " + service.LastMessage);
             if (!_met)
             {
@@ -273,6 +275,8 @@ namespace Crpg.Tests.PlayMode
 
             combat.Brain = new OpeningSceneTests.PassiveBrain();
             yield return OpeningSceneTests.WaitFor(() => combat.IsPlayerTurn && !combat.IsBusy, "the player's turn", 30f);
+            // Z-2: world clicks are ignored for the first second of a fight.
+            yield return OpeningSceneTests.WaitFor(() => !combat.IgnoringWorldClicks, "the start-of-fight click hold", 5f);
             var actor = combat.ActiveCombatant;
             var rat = combat.Views.First(v => v.Side == Crpg.Game.Combat.CombatSide.Enemies && v.Combatant != null && v.Combatant.CanFight);
             Assert.IsNull(Crpg.Game.Combat.Actions.CombatActions.Demoralize.WhyNot(combat.Encounter, actor, Crpg.Game.Combat.Actions.ActionTarget.For(rat.Combatant)), "Demoralize can be used on the rat");
@@ -309,6 +313,7 @@ namespace Crpg.Tests.PlayMode
             OpeningSceneTests.Warp(marker.transform.position + new Vector3(6f, 0f, 0f));
             yield return OpeningSceneTests.WaitFor(() => combat.InCombat, "the rat spotting the party", 10f);
             combat.Brain = new OpeningSceneTests.PassiveBrain();
+            combat.StartClickHoldSeconds = 0f; // Z-2: this test clicks at once; the start-of-fight hold has its own check
             Assert.AreEqual(Crpg.Game.Combat.CombatSide.Party, combat.Encounter.Active.Side, "the party acts first in the first fight");
             StringAssert.Contains("acts first", combat.Encounter.Log.Entries.First().Summary);
             yield return OpeningSceneTests.WaitFor(() => combat.IsPlayerTurn && !combat.IsBusy, "the player's turn", 30f);

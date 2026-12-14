@@ -197,7 +197,8 @@ namespace Crpg.Tests.EditMode.Game
         [TestCase("Hollow Banner Cutthroat", 2, "Cutthroat 2")]
         [TestCase("Blackwood Man-at-Arms", 1, "Man-at-Arms 1")]
         [TestCase("Giant Rat", 3, "Giant Rat 3")]
-        [TestCase("Bone Sentry", 1, "Sentry 1")]
+        [TestCase("Bone Sentry", 1, "Bone Sentry 1")] // Z-2: names up to 14 letters are kept whole
+        [TestCase("Tunnel Rat", 1, "Tunnel Rat 1")]
         public void SeveralOfOneKind_GetShortNumberedTileNames(string name, int number, string expected)
         {
             Assert.AreEqual(expected, TurnOrderNames.Numbered(name, number));

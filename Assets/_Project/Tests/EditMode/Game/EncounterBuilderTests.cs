@@ -100,7 +100,8 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual(normal.Strikes[0].AttackBonus + 2, elite.Strikes[0].AttackBonus);
             Assert.AreEqual("1d6+4", elite.Strikes[0].Damage);
             Assert.AreEqual("1d6+2", elite.Strikes[1].Damage);
-            StringAssert.StartsWith("Elite ", elite.Name);
+            Assert.AreEqual(normal.Name, elite.Name, "Z-2: elite is a tag beside the name, not part of it");
+            Assert.AreEqual("Elite", CreatureAdjuster.Tag(Adjustment.Elite));
             Assert.AreEqual(1, normal.Level, "the content itself is untouched");
         }
 

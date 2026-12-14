@@ -113,7 +113,7 @@ namespace Crpg.Tests.PlayMode
             yield return PlayUntilOver(null, 170f);
 
             Assert.AreNotEqual(EncounterState.Active, _combat.Encounter.State, "the fight ended in victory or defeat");
-            Assert.IsTrue(_combat.Encounter.Log.Entries.Any(e => e.Summary.Contains("Hollow Banner Cutthroat") && e.Summary.Contains("strikes at")), "the enemies attacked");
+            Assert.IsTrue(_combat.Encounter.Log.Entries.Any(e => e.Summary.Contains("Cutthroat") && e.Summary.Contains("strikes at")), "the enemies attacked");
 
             _combat.Restart();
             yield return null;

@@ -34,6 +34,7 @@ namespace Crpg.UI.Combat
 
         private readonly VisualElement _turnOrder;
         private readonly Label _warning;
+        private readonly Label _startBanner;
         private readonly VisualElement _bar;
         private readonly VisualElement _more;
         private readonly VisualElement _spells;
@@ -64,6 +65,23 @@ namespace Crpg.UI.Combat
         private bool _bannerDismissed;
         private bool _logOpen = true;
 
+        /// <summary>Z-2 (R5-10): how long the "Combat!" banner stays up when a fight starts, in real seconds.</summary>
+        public const float StartBannerSeconds = 1.5f;
+
+        private float _startBannerUntil = float.NegativeInfinity;
+
+        /// <summary>Z-2 (R5-15): the Victory or Defeat box is on screen: clicks on it never reach the world.</summary>
+        private bool _resultBoxOpen;
+
+        /// <summary>Z-2 (R5-15): the box was just closed by a press; the world still ignores the mouse until that press is let go.</summary>
+        private bool _holdWorldUntilRelease;
+
+        private int _resultBoxClosedFrame = -1;
+        private bool _hidden;
+
+        /// <summary>Whose actions the bar last showed (the spell list closes when the turn passes on).</summary>
+        private Combatant _barActor;
+
         /// <summary>The actions on the bar and More row, in key-slot order (slot 1 first).</summary>
         private List<ICombatAction> _slotActions = new List<ICombatAction>();
 
@@ -90,6 +108,10 @@ namespace Crpg.UI.Combat
             _warning = UiKit.Label(string.Empty, "combat-warning");
             _warning.pickingMode = PickingMode.Ignore;
             _container.Add(Centered("combat-warning-row", _warning));
+            _startBanner = UiKit.Label("Combat!", "combat-banner-title", "combat-start-banner");
+            _startBanner.pickingMode = PickingMode.Ignore;
+            _container.Add(Centered("combat-start-row", _startBanner));
+            Show(_startBanner.parent, false);
 
             _logPanel = Box("combat-log");
             _logToggle = UiKit.Button("Combat log ▾", ToggleLog, "combat-log-toggle");
@@ -124,6 +146,9 @@ namespace Crpg.UI.Combat
 
             controller.FloatingTextShown += OnFloatingText;
             controller.CombatStarted += OnCombatStarted;
+            controller.ActionPerformed += OnActionPerformed;
+            controller.HudMenuOpen = () => SpellListOpen || MoreOpen;
+            Crpg.Unity.Interface.UiPointer.Register(BlocksWorldClicks);
         }
 
         public bool SpellListOpen { get; set; }
@@ -139,11 +164,54 @@ namespace Crpg.UI.Combat
         {
             _controller.FloatingTextShown -= OnFloatingText;
             _controller.CombatStarted -= OnCombatStarted;
+            _controller.ActionPerformed -= OnActionPerformed;
+            _controller.HudMenuOpen = null;
+            Crpg.Unity.Interface.UiPointer.Unregister(BlocksWorldClicks);
             _container.RemoveFromHierarchy();
+        }
+
+        /// <summary>
+        /// Z-2 (R5-15): a click on the Victory or Defeat box never reaches the world behind it, and the press that closes
+        /// the box isn't also a walking order (the world waits for that press to be let go). The box's own rectangle is
+        /// checked here as well as by the panel's picking, so it holds however the press arrives. The rest of the screen
+        /// stays live: the box doesn't have to be closed to walk on.
+        /// </summary>
+        private bool BlocksWorldClicks(Vector2 screen)
+        {
+            if (_hidden)
+            {
+                return false;
+            }
+
+            if (_holdWorldUntilRelease)
+            {
+                return true;
+            }
+
+            if (!_resultBoxOpen || _container.panel == null)
+            {
+                return false;
+            }
+
+            var at = RuntimePanelUtils.ScreenToPanel(_container.panel, new Vector2(screen.x, Screen.height - screen.y));
+            return _banner.worldBound.Contains(at);
+        }
+
+        /// <summary>Z-2 (R5-15): the spell list closes once a spell is cast; it doesn't come back after every cast.</summary>
+        private void OnActionPerformed(ICombatAction action)
+        {
+            if (action is CastSpellAction && SpellListOpen)
+            {
+                SpellListOpen = false;
+                _spellKey = null;
+                _barKey = null;
+            }
         }
 
         private void OnCombatStarted()
         {
+            _startBannerUntil = Time.unscaledTime + StartBannerSeconds;
+            _barActor = null;
             _bannerDismissed = false;
             SpellListOpen = false;
             MoreOpen = false;
@@ -167,7 +235,9 @@ namespace Crpg.UI.Combat
         public void Tick()
         {
             var hidden = Crpg.Unity.Interface.UiPointer.IsMenuOpen() || Crpg.Unity.Interface.HudLayout.HudHidden;
+            _hidden = hidden;
             _container.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
+            ReleaseWorldHold();
             if (hidden)
             {
                 _tip.Hide();
@@ -177,6 +247,7 @@ namespace Crpg.UI.Combat
             UpdateFloatingText();
             var encounter = _controller.Encounter;
             var active = encounter != null && encounter.IsActive;
+            Show(_startBanner.parent, active && Time.unscaledTime < _startBannerUntil);
             Show(_turnOrder.parent, active);
             Show(_bar, active);
             // P-1: an encounter stays on the controller after it ends, so "is there a fight" means an active one: scene
@@ -185,6 +256,7 @@ namespace Crpg.UI.Combat
             UpdateHint(active ? encounter : null);
             if (encounter == null)
             {
+                _resultBoxOpen = false;
                 Show(_warning, false);
                 Show(_more, false);
                 Show(_spells, false);
@@ -222,7 +294,7 @@ namespace Crpg.UI.Combat
         private void UpdateTurnOrder(Encounter encounter)
         {
             var order = encounter.OrderForDisplay.ToList();
-            var key = string.Join("|", order.Select(c => $"{c.Name}:{c.Creature.HitPoints}/{c.Creature.MaxHitPoints}:{c.CanFight}:{c.IsDying}:{c == encounter.Active}:{c.HeroPoints?.Current}:{c.Initiative}:{ConditionsText(c)}:{c.KnownFacts.Count}:{c.IsDelaying}:{encounter.ReturningAfterThisTurn.Contains(c)}"));
+            var key = string.Join("|", order.Select(c => $"{c.Name}:{c.Creature.HitPoints}/{c.Creature.MaxHitPoints}:{c.CanFight}:{c.IsDying}:{c == encounter.Active}:{c.HeroPoints?.Current}:{c.Initiative}:{ConditionsText(c)}:{c.KnownFacts.Count}:{c.IsDelaying}:{encounter.ReturningAfterThisTurn.Contains(c)}:{c.AdjustmentTag}"));
             if (key == _turnKey)
             {
                 return;
@@ -250,6 +322,14 @@ namespace Crpg.UI.Combat
 
                 var pips = HeroPointPips(c);
                 tile.Add(UiKit.Label($"<b>{c.TileName}</b>{pips}", "combat-tile-name"));
+                if (!string.IsNullOrEmpty(c.AdjustmentTag))
+                {
+                    // Z-2 (R5-12): weak or elite is a small tag under the name, never part of it.
+                    var tag = UiKit.Label(c.AdjustmentTag, "combat-tile-tag");
+                    tag.pickingMode = PickingMode.Ignore;
+                    tile.Add(tag);
+                }
+
                 var status = c.IsDying ? $"DYING {c.Creature.Conditions.ValueOf(ConditionCatalog.Dying)}" : !c.CanFight ? "down" : $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP";
                 tile.Add(UiKit.Label($"{status}  ({c.Initiative})", "combat-tile-status"));
                 if (c.IsDelaying)
@@ -318,7 +398,8 @@ namespace Crpg.UI.Combat
 
         private static string TileTip(Combatant c)
         {
-            var lines = new List<string> { $"<b>{Crpg.Game.Text.Sentences.Start(c.Name)}</b>", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
+            var tagged = string.IsNullOrEmpty(c.AdjustmentTag) ? string.Empty : $"  <size=13><color=#d6b262>{c.AdjustmentTag}</color></size>";
+            var lines = new List<string> { $"<b>{Crpg.Game.Text.Sentences.Start(c.Name)}</b>{tagged}", $"{c.Creature.HitPoints}/{c.Creature.MaxHitPoints} HP · AC {c.Creature.GetStatistic(Crpg.Rules.Statistics.StandardStatistics.ArmorClass).Dc}" };
             var conditions = ConditionsText(c);
             if (conditions.Length > 0)
             {
@@ -380,6 +461,13 @@ namespace Crpg.UI.Combat
                 return;
             }
 
+            if (_barActor != null && _barActor != actor)
+            {
+                // Z-2 (R5-15): a spell list left open doesn't follow the turn to the next caster.
+                SpellListOpen = false;
+            }
+
+            _barActor = actor;
             var turn = actor.Creature.Turn;
             var player = _controller.IsPlayerTurn;
             var actions = player ? ActionsFor(actor) : new List<ICombatAction>();
@@ -397,7 +485,7 @@ namespace Crpg.UI.Combat
             }
 
             var pendingInMore = overflow.Contains(_controller.PendingAction);
-            var key = $"{actor.Name}|{turn.ActionsRemaining}|{turn.ReactionsRemaining}|{MapText(turn)}|{player}|{_controller.IsBusy}|{_controller.PendingAction?.Id}|{MoreOpen}|{SpellListOpen}|{hasSpells}|{FocusText(actor)}|"
+            var key = $"{actor.Name}|{turn.ActionsRemaining}|{turn.ReactionsRemaining}|{MapText(actor)}|{player}|{_controller.IsBusy}|{_controller.PendingAction?.Id}|{MoreOpen}|{SpellListOpen}|{hasSpells}|{FocusText(actor)}|"
                 + string.Join(",", actions.Select((a, i) => $"{a.Id}:{states[i].cost}:{states[i].usable}")) + "|" + GameInput.Keys(GameInput.Spells);
             if (key == _barKey)
             {
@@ -417,7 +505,7 @@ namespace Crpg.UI.Combat
                 Crpg.Game.Story.HintEvents.Raise(Crpg.Data.HintData.PlayerTurn);
             }
 
-            var header = UiKit.Label($"<b>{who}: {actor.Name}</b>  ·  Actions <size=18>{pips}</size>  ·  Reaction {reaction}  ·  MAP next: {MapText(turn)}", "combat-bar-header");
+            var header = UiKit.Label($"<b>{who}: {actor.Name}</b>  ·  Actions <size=18>{pips}</size>  ·  Reaction {reaction}  ·  MAP next: {MapText(actor)}", "combat-bar-header");
             _bar.Add(header);
             var row = Box("combat-bar-row");
             _bar.Add(row);
@@ -586,12 +674,8 @@ namespace Crpg.UI.Combat
             return focus != null && focus.Max > 0 ? $"Focus {focus.Current}/{focus.Max}" : string.Empty;
         }
 
-        private static string MapText(Crpg.Rules.Actions.TurnState turn)
-        {
-            var penalty = turn.NextAttackPenalty(false);
-            var agile = turn.NextAttackPenalty(true);
-            return penalty == null ? "0" : $"{penalty.Value} ({agile.Value} agile)";
-        }
+        /// <summary>Z-2 (R5-15): the real penalty for the weapon in hand: "−5", or "−4 agile" only with an agile weapon.</summary>
+        private static string MapText(Combatant actor) => AttackPenaltyText.Next(actor);
 
         // ---- Keys ----
 
@@ -599,6 +683,17 @@ namespace Crpg.UI.Combat
         {
             if (!_controller.IsPlayerTurn || Crpg.Unity.Interface.UiPointer.IsTyping())
             {
+                return;
+            }
+
+            if (GameInput.Pressed(GameInput.Menu) && (SpellListOpen || MoreOpen))
+            {
+                // Z-2 (R5-15): Esc closes the spell list (or the More row) first; the game menu waits for the next Esc
+                // (PartyScreens asks the controller's HasOpenHudMenu).
+                SpellListOpen = false;
+                MoreOpen = false;
+                _spellKey = null;
+                _barKey = null;
                 return;
             }
 
@@ -923,8 +1018,56 @@ namespace Crpg.UI.Combat
             var at = RuntimePanelUtils.ScreenToPanel(_container.panel, new Vector2(screen.x, Screen.height - screen.y));
             _hover.text = text;
             _hover.style.display = DisplayStyle.Flex;
-            _hover.style.left = at.x + 18f;
-            _hover.style.top = at.y + 14f;
+
+            // Z-2 (R5-15): the text sits below and right of the pointer, but never over the action bar's header (the
+            // "MAP next" readout) or off the screen: near the bottom it goes above the pointer, near the right edge
+            // to its left. Its size is last frame's (a guess the first time it shows), which is close enough.
+            var width = Measured(_hover.resolvedStyle.width, HoverGuessWidth);
+            var height = Measured(_hover.resolvedStyle.height, HoverGuessHeight);
+            var left = at.x + HoverOffsetX;
+            var top = at.y + HoverOffsetY;
+            if (top + height > BottomPanelsTop() - HoverGap)
+            {
+                top = at.y - height - HoverGap;
+            }
+
+            var panelWidth = _container.resolvedStyle.width;
+            if (!float.IsNaN(panelWidth) && panelWidth > 0f && left + width > panelWidth)
+            {
+                left = at.x - width - HoverGap;
+            }
+
+            _hover.style.left = Mathf.Max(0f, left);
+            _hover.style.top = Mathf.Max(0f, top);
+        }
+
+        private const float HoverOffsetX = 18f;
+        private const float HoverOffsetY = 14f;
+        private const float HoverGap = 8f;
+        private const float HoverGuessWidth = 260f;
+        private const float HoverGuessHeight = 64f;
+
+        private static float Measured(float value, float guess) => float.IsNaN(value) || value <= 0f ? guess : value;
+
+        /// <summary>The top edge of the panels at the bottom of the screen that are showing (bar, More row, spells, prompt).</summary>
+        private float BottomPanelsTop()
+        {
+            var top = float.PositiveInfinity;
+            foreach (var panel in new[] { _bar, _more, _spells, _prompt })
+            {
+                if (panel.resolvedStyle.display == DisplayStyle.None)
+                {
+                    continue;
+                }
+
+                var edge = panel.worldBound.yMin;
+                if (!float.IsNaN(edge) && panel.worldBound.height > 0f)
+                {
+                    top = Mathf.Min(top, edge);
+                }
+            }
+
+            return top;
         }
 
         // ---- Floating text ----
@@ -1083,6 +1226,14 @@ namespace Crpg.UI.Combat
             }
 
             Show(_banner.parent, state != null);
+            if (_resultBoxOpen && state == null)
+            {
+                // Closed by a press on Continue: that same press mustn't reach the world (see BlocksWorldClicks).
+                _holdWorldUntilRelease = true;
+                _resultBoxClosedFrame = Time.frameCount;
+            }
+
+            _resultBoxOpen = state != null;
             var key = state == null ? null : $"{state}|{encounter.ExperienceAwarded}";
             if (key == _bannerKey)
             {
@@ -1144,6 +1295,21 @@ namespace Crpg.UI.Combat
 
             var dying = member.Creature.Conditions.ValueOf(ConditionCatalog.Dying);
             return dying > 0 ? $"{member.Name} is dying {dying}." : $"{member.Name} is unconscious.";
+        }
+
+        /// <summary>Z-2 (R5-15): lets the world have the mouse back once the press that closed the result box is over.</summary>
+        private void ReleaseWorldHold()
+        {
+            if (!_holdWorldUntilRelease || Time.frameCount <= _resultBoxClosedFrame)
+            {
+                return;
+            }
+
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (mouse == null || (!mouse.leftButton.isPressed && !mouse.leftButton.wasReleasedThisFrame))
+            {
+                _holdWorldUntilRelease = false;
+            }
         }
 
         // ---- Scene hint ----

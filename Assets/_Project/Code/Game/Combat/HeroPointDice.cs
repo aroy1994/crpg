@@ -23,6 +23,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>Take Assurance's fixed result (shown with its degree) instead of rolling?</summary>
         bool UseAssurance(Combatant who, StatisticValue statistic, CheckResult assured) => true;
+
+        /// <summary>
+        /// Z-2: the same question as <see cref="Reroll"/> for a flat check, with a few words for what it was
+        /// ("the flat check to target") so the prompt can say so. Asks <see cref="Reroll"/> unless overridden.
+        /// </summary>
+        bool RerollFlat(Combatant who, string what, CheckResult result) => Reroll(who, null, result);
     }
 
     /// <summary>
@@ -32,6 +38,9 @@ namespace Crpg.Game.Combat
     /// fortune effects exist in the engine yet, so nothing else needs to be checked. Flat checks (the recovery check,
     /// targeting a hidden foe) are offered too: the Remaster says "reroll a check" and a flat check is a check. With
     /// <see cref="GameplayOptions.HeroPointRerollOnSuccess"/> on, a plain success is offered as well (never a critical).
+    /// Z-2 (R5-11, owner decision D4): a roll that carries a multiple attack penalty (a second or third attack) is never
+    /// offered; a hero point is too dear for a swing at long odds. That is this game's choice about when to ask, not a
+    /// Pathfinder rule.
     /// </summary>
     public sealed class HeroPointDice : IDiceRoller, ICheckReviewer, IFlatCheckReviewer
     {
@@ -93,20 +102,77 @@ namespace Crpg.Game.Combat
             return !degree.IsSuccess() || (degree == DegreeOfSuccess.Success && GameplayOptions.HeroPointRerollOnSuccess);
         }
 
+        /// <summary>
+        /// Z-2 (R5-11): whether a hero point reroll is offered for this roll: the degree is worth it (<see cref="Offers(DegreeOfSuccess)"/>)
+        /// and the roll took no multiple attack penalty. So saving throws, skill checks, flat checks and a turn's
+        /// first attack are offered; an attack at −5 or −10 (−4 or −8 agile) never is.
+        /// </summary>
+        public static bool OffersHeroPoint(CheckResult result)
+        {
+            return result != null && Offers(result.Degree) && !HasMultipleAttackPenalty(result);
+        }
+
+        /// <summary>True when the roll's modifiers include a multiple attack penalty (it was a second or later attack).</summary>
+        public static bool HasMultipleAttackPenalty(CheckResult result)
+        {
+            return result != null && result.Breakdown.Entries.Any(e => e.Modifier.Source == Rules.Actions.MultipleAttackPenalty.Source && e.Modifier.Value < 0);
+        }
+
         public CheckResult Review(StatisticValue statistic, CheckResult result, Func<CheckResult> reroll)
         {
-            return statistic.Owner == null ? result : Offer(statistic.Owner, statistic, result, reroll);
+            return statistic.Owner == null ? result : Offer(statistic.Owner, statistic, null, result, reroll);
         }
 
         public CheckResult ReviewFlat(Creature owner, string what, CheckResult result, Func<CheckResult> reroll)
         {
-            return Offer(owner, null, result, reroll);
+            return Offer(owner, null, what ?? "a flat check", result, reroll);
         }
 
         /// <summary>P-2 fix 14: an attack roll is against an AC, every other check against a DC.</summary>
-        private static string Against(StatisticValue statistic) => statistic != null && statistic.Tags.Contains(StatTags.Attack) ? "AC" : "DC";
+        public static string Against(StatisticValue statistic) => statistic != null && statistic.Tags.Contains(StatTags.Attack) ? "AC" : "DC";
 
-        private CheckResult Offer(Creature owner, StatisticValue statistic, CheckResult result, Func<CheckResult> reroll)
+        /// <summary>
+        /// Z-2 (R5-11): how a roll's result reads in a prompt or the log. A flat check either passes or fails, so a low
+        /// roll reads "failure", never "critical failure". The recovery check is the one flat check whose critical
+        /// results do something (dying moves by 2), so it keeps all four.
+        /// </summary>
+        public static string DescribeOutcome(string flatCheck, DegreeOfSuccess degree)
+        {
+            return flatCheck != null && flatCheck != Creature.RecoveryCheckName ? CombatLog.DescribeFlatDegree(degree) : CombatLog.DescribeDegree(degree);
+        }
+
+        /// <summary>"skill.athletics" → "Athletics", "attack.Longsword" → "the Longsword attack", "fortitude" → "Fortitude".</summary>
+        public static string CheckName(string statisticId)
+        {
+            if (string.IsNullOrEmpty(statisticId))
+            {
+                return "the check";
+            }
+
+            const string attack = "attack.";
+            if (statisticId.StartsWith(attack, StringComparison.Ordinal))
+            {
+                return $"the {statisticId.Substring(attack.Length)} attack";
+            }
+
+            const string skill = "skill.";
+            var name = statisticId.StartsWith(skill, StringComparison.Ordinal) ? statisticId.Substring(skill.Length) : statisticId;
+            return System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(name.Replace('-', ' '));
+        }
+
+        /// <summary>
+        /// The first line of a reroll question: "Kira rolled 4 on the Longsword attack: 11 vs AC 16, failure." An attack
+        /// names AC, everything else DC; a flat check (no statistic) is named by <paramref name="flatCheck"/>.
+        /// </summary>
+        public static string RollLine(string who, StatisticValue statistic, string flatCheck, CheckResult result)
+        {
+            var isFlat = statistic == null && flatCheck != null;
+            var what = isFlat ? flatCheck : CheckName(statistic?.Id);
+            return $"{who} rolled {result.NaturalRoll} on {what}: {result.Total} vs {Against(statistic)} {result.Dc}, {DescribeOutcome(isFlat ? flatCheck : null, result.Degree)}.";
+        }
+
+        /// <param name="flatCheck">What the flat check was for ("the flat check to target"); null for a check with a statistic.</param>
+        private CheckResult Offer(Creature owner, StatisticValue statistic, string flatCheck, CheckResult result, Func<CheckResult> reroll)
         {
             if (!Offers(result.Degree))
             {
@@ -114,30 +180,38 @@ namespace Crpg.Game.Combat
             }
 
             var who = _encounter.Combatants.FirstOrDefault(c => c.Creature == owner);
+            string Outcome(CheckResult roll) => DescribeOutcome(flatCheck, roll.Degree);
 
             // Halfling Luck first: it's free once a day, and as a fortune effect it rules out a hero point on the same check.
             if (FeatRolls.CanUseLuck(who, statistic, result) && _choices.FeatReroll(who, "Halfling Luck", statistic, result))
             {
                 who.DailyUses.Add(FeatRolls.HalflingLuckFeatId);
                 var lucky = reroll();
-                _encounter.Log.Add($"{who.Name} uses Halfling Luck to reroll: {CombatLog.DescribeDegree(lucky.Degree)}.",
-                    $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
-                    $"Reroll: d20 ({lucky.NaturalRoll}) = {lucky.Total} vs {Against(statistic)} {lucky.Dc}: {CombatLog.DescribeDegree(lucky.Degree)}");
+                _encounter.Log.Add($"{who.Name} uses Halfling Luck to reroll: {Outcome(lucky)}.",
+                    $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {Outcome(result)}",
+                    $"Reroll: d20 ({lucky.NaturalRoll}) = {lucky.Total} vs {Against(statistic)} {lucky.Dc}: {Outcome(lucky)}");
                 _encounter.Log.Float(who, "Halfling Luck!");
                 return lucky;
             }
 
+            // Z-2 (R5-11): never ask about an attack made at a multiple attack penalty.
             var points = who?.HeroPoints;
-            if (points == null || !points.CanOffer || !_choices.Reroll(who, statistic, result) || !points.SpendOne())
+            if (points == null || !points.CanOffer || !OffersHeroPoint(result))
+            {
+                return result;
+            }
+
+            var spend = statistic == null && flatCheck != null ? _choices.RerollFlat(who, flatCheck, result) : _choices.Reroll(who, statistic, result);
+            if (!spend || !points.SpendOne())
             {
                 return result;
             }
 
             var second = reroll();
             _encounter.Log.Add(
-                $"{who.Name} spends a hero point to reroll: {CombatLog.DescribeDegree(second.Degree)}.",
-                $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {CombatLog.DescribeDegree(result.Degree)}",
-                $"Reroll: d20 ({second.NaturalRoll}) = {second.Total} vs {Against(statistic)} {second.Dc}: {CombatLog.DescribeDegree(second.Degree)}",
+                $"{who.Name} spends a hero point to reroll: {Outcome(second)}.",
+                $"First roll: d20 ({result.NaturalRoll}) = {result.Total} vs {Against(statistic)} {result.Dc}: {Outcome(result)}",
+                $"Reroll: d20 ({second.NaturalRoll}) = {second.Total} vs {Against(statistic)} {second.Dc}: {Outcome(second)}",
                 $"Hero points left: {points.Current}");
             _encounter.Log.Float(who, "Hero point!");
             return second;

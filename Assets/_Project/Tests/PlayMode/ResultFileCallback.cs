@@ -46,6 +46,12 @@ namespace Crpg.Tests.PlayMode
 
         private static void Write(string text, bool append)
         {
+            // Only the built player needs the file; editor runs have their own results and would overwrite it.
+            if (Application.isEditor)
+            {
+                return;
+            }
+
             try
             {
                 if (append)

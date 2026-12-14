@@ -59,7 +59,8 @@ namespace Crpg.Editor
             {
                 var data = CreatureAdjuster.Adjusted(_registry.Get<CreatureData>(creature.CreatureId), creature.Final);
                 var cost = creature.IsEnemy ? EncounterBudget.CreatureCost(plan.ExperienceLevel(creature, _registry), plan.BalancedForLevel) : 0;
-                EditorGUILayout.LabelField($"{data.Name} (level {data.Level})", $"{(creature.IsEnemy ? $"{cost} XP" : creature.Side)} · AC {data.ArmorClass} · HP {data.HitPoints}{(creature.Removable ? " · removable" : string.Empty)}");
+                var tag = CreatureAdjuster.Tag(creature.Final); // Z-2: weak and elite are a tag, not part of the name
+                EditorGUILayout.LabelField($"{data.Name}{(tag != null ? $" [{tag}]" : string.Empty)} (level {data.Level})", $"{(creature.IsEnemy ? $"{cost} XP" : creature.Side)} · AC {data.ArmorClass} · HP {data.HitPoints}{(creature.Removable ? " · removable" : string.Empty)}");
             }
 
             EditorGUILayout.EndScrollView();

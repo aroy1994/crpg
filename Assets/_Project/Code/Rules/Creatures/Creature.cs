@@ -437,11 +437,14 @@ namespace Crpg.Rules.Creatures
             Conditions.SetValue(ConditionCatalog.Wounded, Conditions.ValueOf(ConditionCatalog.Wounded) + 1);
         }
 
+        /// <summary>What a recovery check is called when a reviewer (a hero point prompt) is told about it.</summary>
+        public const string RecoveryCheckName = "the recovery check";
+
         /// <summary>Flat check against 10 + dying: crit success -2, success -1, failure +1, crit failure +2.</summary>
         public CheckResult RecoveryCheck(IDiceRoller roller)
         {
             var dying = Conditions.ValueOf(ConditionCatalog.Dying);
-            var result = Check.Flat(roller, RecoveryCheckDc, this, "the recovery check");
+            var result = Check.Flat(roller, RecoveryCheckDc, this, RecoveryCheckName);
             SetDying(dying + DyingRules.RecoveryChange(result.Degree));
             return result;
         }

@@ -27,6 +27,9 @@ namespace Crpg.Game.Settings
         /// <summary>U-5: the camera shakes a little on a critical hit.</summary>
         public static bool CameraShake { get; set; } = true;
 
+        /// <summary>Z-2 (D8): "Confirm moves with a second click": a Stride in combat needs a second click. Off = one click moves.</summary>
+        public static bool ConfirmMoves { get; set; } = true;
+
         /// <summary>Copies the gameplay part of the options into effect.</summary>
         public static void Apply(GameplayOptionsData data)
         {
@@ -37,6 +40,7 @@ namespace Crpg.Game.Settings
             Autosave = data.Autosave;
             Hints = data.Hints;
             CameraShake = data.CameraShake;
+            ConfirmMoves = data.ConfirmMoves;
         }
     }
 }

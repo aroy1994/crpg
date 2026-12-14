@@ -172,7 +172,7 @@ namespace Crpg.Unity.Session
         /// <summary>An autosave now (skipped in combat, for the stand-in test party, or if one was made moments ago).</summary>
         public void RequestAutosave(string reason)
         {
-            var skip = GameSession.Party == null ? "no game" : GameSession.IsTestParty ? "the test party" : !InPlayScene ? "not a play scene" : InCombat ? "in combat"
+            var skip = GameSession.Party == null ? "no game" : GameSession.IsTestParty ? "the test party" : !InPlayScene ? "not a play scene" : InCombat ? "in combat" : _defeated ? "the party is defeated"
                 : !Crpg.Game.Settings.GameplayOptions.Autosave ? "autosave is off" : null;
             if (skip != null)
             {
@@ -278,6 +278,7 @@ namespace Crpg.Unity.Session
             // A new scene has its own autosave on arrival; area changes count from here.
             _area = null;
             _pendingAutosave = null;
+            _defeated = false;
 
             if (_combat != null)
             {
@@ -307,6 +308,13 @@ namespace Crpg.Unity.Session
         private void OnCombatEnded(Crpg.Game.Combat.EncounterState state)
         {
             // Z-1 (R5-7): a lost fight is never autosaved: "Load last save" must lead back to before it.
+            if (state == Crpg.Game.Combat.EncounterState.Defeat)
+            {
+                // An autosave held back earlier (one was made moments before) must not be written now either.
+                _defeated = true;
+                _pendingAutosave = null;
+            }
+
             if (ShouldAutosaveAfter(state))
             {
                 StartCoroutine(AutosaveAfterFight());
@@ -367,6 +375,27 @@ namespace Crpg.Unity.Session
             {
                 StartCoroutine(SaveRoutine(kind, name, overwrite, done));
             }
+            else if (kind != SaveKind.Auto)
+            {
+                // Z-1: a save the player asked for waits its turn (an autosave may be waiting for its picture); it is
+                // never dropped without a word. An autosave asked for during another save isn't needed.
+                StartCoroutine(SaveAfterTheCurrentOne(kind, name, overwrite, done));
+            }
+            else
+            {
+                done?.Invoke(new SaveResult { Message = "Autosave skipped: a save is being written." });
+            }
+        }
+
+        private IEnumerator SaveAfterTheCurrentOne(SaveKind kind, string name, SaveSlotInfo overwrite, Action<SaveResult> done)
+        {
+            while (_saving)
+            {
+                yield return null;
+            }
+
+            // Through the front door again: the party may have started a fight or a conversation meanwhile.
+            StartSave(kind, name, overwrite, done);
         }
 
         private IEnumerator SaveRoutine(SaveKind kind, string name, SaveSlotInfo overwrite, Action<SaveResult> done)
@@ -502,6 +531,9 @@ namespace Crpg.Unity.Session
         private const string NothingToSave = "There's no game to save here.";
 
         private string _pendingAutosave;
+
+        // Z-1: set when a fight is lost, until another scene (or a loaded save) replaces this one.
+        private bool _defeated;
         private float _nextPendingTry;
         private string _area;
         private float _nextAreaCheck;

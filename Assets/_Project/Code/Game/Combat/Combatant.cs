@@ -38,16 +38,19 @@ namespace Crpg.Game.Combat
 
         public string Id { get; }
 
-        /// <summary>Name shown in the log and panels; numbered when several of one creature fight ("Cutthroat 2").</summary>
+        /// <summary>
+        /// Z-2 (R5-12): the one short name shown everywhere (turn-order tile, log, tooltips); numbered when several of
+        /// one creature fight ("Tunnel Rat 1"). See <see cref="TurnOrderNames.Display"/>.
+        /// </summary>
         public string DisplayName { get; set; }
 
         public string Name => DisplayName ?? Creature.Name;
 
-        /// <summary>A-2: the turn-order tile's name ("Cutthroat 2"); null means the tile shows <see cref="Name"/>.</summary>
-        public string ShortName { get; set; }
-
         /// <summary>X-5 (W-3): "Brood-mother", not "the brood-mother": a tile's name stands alone, so it starts with a capital.</summary>
-        public string TileName => Crpg.Game.Text.Sentences.Label(ShortName ?? Name);
+        public string TileName => Crpg.Game.Text.Sentences.Label(Name);
+
+        /// <summary>Z-2 (R5-12): "Elite" or "Weak" for an adjusted creature, shown as a small tag beside the name; null for none.</summary>
+        public string AdjustmentTag { get; set; }
 
         public Creature Creature { get; }
 

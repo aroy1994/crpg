@@ -41,6 +41,8 @@ namespace Crpg.Game.Combat.Ai
     /// off-guard and the wounded), moves in (to a flanking spot if an ally is already there), and Strikes while the
     /// odds are decent. It won't swing at long odds (a third attack at −10) when a Step into flanking or taking cover
     /// is available instead. Sneak attack happens on its own when the target is off-guard.
+    /// Z-2 (R5-13): it never Strides less than 5 feet (<see cref="StrideAction.MinimumFeet"/>): a shorter move is a
+    /// Step where a Step is allowed, and otherwise isn't made.
     /// </summary>
     public sealed class SimpleEnemyBrain : IEnemyBrain
     {
@@ -139,9 +141,10 @@ namespace Crpg.Game.Combat.Ai
             if (!flanking && turn.AttacksThisTurn == 0 && turn.ActionsRemaining >= 2)
             {
                 var spot = FlankingSpotFor(encounter, self, target, self.Creature.MoveSpeed);
-                if (spot.HasValue)
+                var around = spot.HasValue ? Move(encounter, self, spot.Value, $"moves to flank {target.Name}") : null;
+                if (around != null)
                 {
-                    return AiDecision.Use(CombatActions.Stride, ActionTarget.At(spot.Value), $"moves to flank {target.Name}");
+                    return around;
                 }
             }
 
@@ -211,7 +214,22 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("blocked");
             }
 
-            return AiDecision.Use(CombatActions.Stride, ActionTarget.At(step), $"closes in on {target.Name}");
+            return Move(encounter, self, step, $"closes in on {target.Name}") ?? AiDecision.EndTurn("too close to bother moving");
+        }
+
+        /// <summary>
+        /// Z-2 (R5-13): walks to a spot with a Stride, unless the walk is under 5 feet: then it's a Step if a Step is
+        /// allowed there, and null (no move) if not.
+        /// </summary>
+        public static AiDecision Move(Encounter encounter, Combatant self, GroundPoint to, string reason)
+        {
+            var at = ActionTarget.At(to);
+            if (!StrideAction.IsTooShort(StrideAction.PathFeet(encounter, self, to)))
+            {
+                return AiDecision.Use(CombatActions.Stride, at, reason);
+            }
+
+            return CombatActions.Step.WhyNot(encounter, self, at) == null ? AiDecision.Use(CombatActions.Step, at, reason) : null;
         }
 
         /// <summary>
@@ -246,7 +264,9 @@ namespace Crpg.Game.Combat.Ai
 
             var away = CombatGeometry.Away(self.Position, threat.Position, self.Creature.MoveSpeed);
             var spot = encounter.Terrain.PointAlongPath(self.Position, away, self.Creature.MoveSpeed);
-            if (GroundPoint.Distance(spot, self.Position) < 1f)
+
+            // Z-2 (R5-13): with under 5 feet of room to run there's nowhere to go.
+            if (GroundPoint.Distance(spot, self.Position) < 1f || StrideAction.IsTooShort(StrideAction.PathFeet(encounter, self, spot)))
             {
                 return AiDecision.EndTurn("cornered");
             }

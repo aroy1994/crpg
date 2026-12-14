@@ -286,7 +286,8 @@ namespace Crpg.UI.Party
 
         private void LateUpdate()
         {
-            _hadPendingAction = combat != null && combat.InCombat && combat.PendingAction != null;
+            // Z-2 (R5-15): an open spell list or More row counts too: Esc closes that first (the combat HUD does it).
+            _hadPendingAction = combat != null && combat.InCombat && (combat.PendingAction != null || combat.HasOpenHudMenu);
             _notes?.SetWindowsOpen(SheetOpen || InventoryOpen || JournalOpen || CampOpen || (_sideWindow != null && _sideWindow.style.display == DisplayStyle.Flex));
         }
 

@@ -116,10 +116,30 @@ namespace Crpg.Tests.PlayMode
             var autosave = service.Slots.List().Where(s => s.Kind == SaveKind.Auto).OrderByDescending(s => s.Header?.SavedAtUtc ?? System.DateTime.MinValue).First();
             Debug.Log($"P1 journey: autosave \"{autosave.Label}\" at {autosave.Header?.Location}, {autosave.Header?.SavedAtUtc}");
 
+            // Z-2: clicks no longer pass through the Victory box, so close it as a player would.
+            var screens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+            var goOn = VirtualInput.FindButton(screens.Root, "Continue");
+            if (goOn != null && goOn.worldBound.width > 1f)
+            {
+                yield return VirtualInput.ClickButton(goOn, "Continue");
+                yield return new WaitForSeconds(0.3f);
+            }
+
             // Out by the ladder, with a real click.
             var ladder = Object.FindObjectsByType<Crpg.Unity.World.Interactable>(FindObjectsSortMode.None).Single(i => i.Kind == Crpg.Unity.World.InteractableKind.Walk);
-            yield return VirtualInput.Point(VirtualInput.ScreenPointOf(ladder.GetComponent<Collider>().bounds.center));
-            yield return VirtualInput.Click(VirtualInput.ScreenPointOf(ladder.GetComponent<Collider>().bounds.center));
+            // The pointer was left wherever the last button was; at a screen edge it pans the camera away while the
+            // test waits. Park it mid-screen and look at the hero again, as a player would before clicking the ladder.
+            yield return VirtualInput.Point(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f));
+            Object.FindAnyObjectByType<Crpg.Unity.Movement.IsometricCameraRig>().LookAt(Object.FindAnyObjectByType<PartyController>().Leader.transform.position);
+            yield return new WaitForSeconds(0.5f);
+            var ladderPoint = VirtualInput.ScreenPointOf(ladder.GetComponent<Collider>().bounds.center);
+            yield return VirtualInput.Point(ladderPoint);
+            var ladderHits = Physics.RaycastAll(Camera.main.ScreenPointToRay(ladderPoint), 500f).OrderBy(h => h.distance).Select(h => $"{h.collider.name}{(h.collider.isTrigger ? " (trigger)" : "")}");
+            var fight = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            Debug.Log($"P1 journey: the ladder click at {ladderPoint} hits {string.Join(", ", ladderHits)}; UI over it {Crpg.Unity.Interface.UiPointer.IsOver(ladderPoint)}; menu open {Crpg.Unity.Interface.UiPointer.IsMenuOpen()}; in combat {fight.InCombat}; hint showing {screens.Hints.Showing?.Id}; hover name '{screens.HoverName}'; leader at {Object.FindAnyObjectByType<PartyController>().Leader.transform.position}; dialogue open {Crpg.Unity.Dialogue.DialogueController.IsAnyOpen}");
+            yield return VirtualInput.Click(ladderPoint);
+            yield return new WaitForSeconds(3f);
+            Debug.Log($"P1 journey: 3 s after the ladder click the leader is at {Object.FindAnyObjectByType<PartyController>().Leader.transform.position}; UI over it {Crpg.Unity.Interface.UiPointer.IsOver(ladderPoint)}");
             yield return OpeningSceneTests.WaitFor(() => party.Flags.GetBool("flag.m1-escaped"), "climbing the ladder", 20f);
             yield return OpeningSceneTests.Talk("daylight", OpeningSceneTests.Prefer());
             yield return OpeningSceneTests.WaitFor(() => SceneManager.GetActiveScene().name == SceneNames.Chapel && Party != null, "the chapel");
