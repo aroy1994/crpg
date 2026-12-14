@@ -1,0 +1,29 @@
+{
+ "name": "wand_brass",
+ "tris": [
+  316,
+  158
+ ],
+ "verts": 170,
+ "texture": 512,
+ "size_m": [
+  0.02,
+  0.3,
+  0.02
+ ],
+ "min_m": [
+  -0.01,
+  -0.07,
+  -0.01
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 3355,
+ "high_tris": 27794,
+ "textures": [
+  "T_wand_brass_BaseColor.png",
+  "T_wand_brass_Mask.png",
+  "T_wand_brass_Normal.png",
+  "T_wand_brass_ORM.png"
+ ],
+ "seconds": 17
+}

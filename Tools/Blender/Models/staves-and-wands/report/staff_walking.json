@@ -1,0 +1,29 @@
+{
+ "name": "staff_walking",
+ "tris": [
+  188,
+  94
+ ],
+ "verts": 96,
+ "texture": 2048,
+ "size_m": [
+  0.051,
+  1.601,
+  0.048
+ ],
+ "min_m": [
+  -0.023,
+  -0.533,
+  -0.024
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 3941,
+ "high_tris": 17760,
+ "textures": [
+  "T_staff_walking_BaseColor.png",
+  "T_staff_walking_Mask.png",
+  "T_staff_walking_Normal.png",
+  "T_staff_walking_ORM.png"
+ ],
+ "seconds": 27
+}

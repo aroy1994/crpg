@@ -1,0 +1,29 @@
+{
+ "name": "staff_forked",
+ "tris": [
+  508,
+  254
+ ],
+ "verts": 270,
+ "texture": 2048,
+ "size_m": [
+  0.178,
+  1.55,
+  0.062
+ ],
+ "min_m": [
+  -0.079,
+  -0.517,
+  -0.029
+ ],
+ "area_m2": 0.23,
+ "texel_px_per_m": 3372,
+ "high_tris": 64674,
+ "textures": [
+  "T_staff_forked_BaseColor.png",
+  "T_staff_forked_Mask.png",
+  "T_staff_forked_Normal.png",
+  "T_staff_forked_ORM.png"
+ ],
+ "seconds": 36
+}

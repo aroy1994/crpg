@@ -155,3 +155,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Review rounds:** two. Round 1 found the warhammer's gem and line merging into arrow-like shapes; the line now stops either side of the gem.
 - **Library:** the bake can write a coloured Emission map (each glowing part keeps its own colour); strength is 1.0 for this kit.
 - **For the owner:** emissive on or off is still an open question in the NOTES; the mask is there either way.
+
+## 2026-12-14: C4 staves and wands — built
+
+- **Item:** C4, Scope: world. 11 pieces in [staves-and-wands/](staves-and-wands/README.md): walking, shod, forked, wrapped, carved and ornate staves; bone, wood, brass-capped, gem-tipped and ornate wands.
+- **Review rounds:** four. Fixed carving too fine to read, leather wraps sunk into the shaft, dark bake patches on the gems, and prongs that baked black (rebuilt as bent tubes). Removed small gold marks on the ornate staff that read like a letter.
+- **For the owner:** the ornate staff and wand fittings are plainer than the sheet; gem glow is optional.

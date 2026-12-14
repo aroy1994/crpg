@@ -1,0 +1,29 @@
+{
+ "name": "staff_carved",
+ "tris": [
+  252,
+  126
+ ],
+ "verts": 128,
+ "texture": 2048,
+ "size_m": [
+  0.042,
+  1.751,
+  0.043
+ ],
+ "min_m": [
+  -0.021,
+  -0.583,
+  -0.021
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 3642,
+ "high_tris": 360480,
+ "textures": [
+  "T_staff_carved_BaseColor.png",
+  "T_staff_carved_Mask.png",
+  "T_staff_carved_Normal.png",
+  "T_staff_carved_ORM.png"
+ ],
+ "seconds": 23
+}
