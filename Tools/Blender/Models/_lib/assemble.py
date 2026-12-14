@@ -65,7 +65,7 @@ def light(kind, loc, energy, color, size=0.3, rot=None):
 light("SUN", (0, 0, 20), getattr(demo_mod, "SUN", 1.1), (0.78, 0.86, 1.0), rot=(48, 0, 150))
 for x, y, z, e, c in demo_mod.LIGHTS:
     light("POINT", (x, y, z), e, c, size=0.5)
-bpy.ops.mesh.primitive_plane_add(size=120, location=OFF + Vector((0, 0, -0.09)))
+bpy.ops.mesh.primitive_plane_add(size=120, location=OFF + Vector((0, 0, getattr(demo_mod, "GROUND_Z", -0.09))))
 g = bpy.context.active_object; g.name = "demo_ground"
 gm = bpy.data.materials.new("demo_ground"); gm.use_nodes = True
 gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = getattr(demo_mod, "GROUND", (0.02, 0.02, 0.022, 1))

@@ -1,0 +1,29 @@
+{
+ "name": "bridge_trestle",
+ "tris": [
+  1604,
+  802
+ ],
+ "verts": 904,
+ "texture": 2048,
+ "size_m": [
+  4.001,
+  3.2,
+  3.79
+ ],
+ "min_m": [
+  -2.0,
+  -1.6,
+  -2.75
+ ],
+ "area_m2": 66.11,
+ "texel_px_per_m": 198,
+ "high_tris": 1080584,
+ "textures": [
+  "T_bridge_trestle_BaseColor.png",
+  "T_bridge_trestle_Mask.png",
+  "T_bridge_trestle_Normal.png",
+  "T_bridge_trestle_ORM.png"
+ ],
+ "seconds": 84
+}

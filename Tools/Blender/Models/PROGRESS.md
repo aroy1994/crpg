@@ -117,3 +117,9 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 
 - **Item:** B5, Scope: world. 10 pieces in [fences/](fences/README.md): picket, rail and wattle panels; single and double gates; line, round, corner, end and gate posts.
 - **Review rounds:** two. Round 1 found the wattle reading as flat reeds; the weave was rebuilt so rods pass in front of and behind the stakes on alternate rows. Checked assembled as two runs with a corner and both gates.
+
+## 2026-12-13: B6 bridges — built
+
+- **Item:** B6, Scope: world. 8 pieces in [bridges/](bridges/README.md): footbridge deck, rail, pier and abutment; log bridge; trestle bridge; stone arch bridge and its approach ramp.
+- **Review rounds:** two. Round 1 found the arch bridge failing to build (a bad LOD option) and the footbridge abutment open at the back; both fixed. Checked assembled over a sunk demo ground.
+- **Decision for the owner:** pivots are at walking-surface height, not the underside (see the README).

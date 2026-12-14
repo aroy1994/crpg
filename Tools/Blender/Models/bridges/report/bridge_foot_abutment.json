@@ -1,0 +1,29 @@
+{
+ "name": "bridge_foot_abutment",
+ "tris": [
+  60,
+  30
+ ],
+ "verts": 44,
+ "texture": 2048,
+ "size_m": [
+  1.5,
+  2.36,
+  1.7
+ ],
+ "min_m": [
+  -0.3,
+  -1.18,
+  -1.3
+ ],
+ "area_m2": 23.49,
+ "texel_px_per_m": 333,
+ "high_tris": 791172,
+ "textures": [
+  "T_bridge_foot_abutment_BaseColor.png",
+  "T_bridge_foot_abutment_Mask.png",
+  "T_bridge_foot_abutment_Normal.png",
+  "T_bridge_foot_abutment_ORM.png"
+ ],
+ "seconds": 75
+}

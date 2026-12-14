@@ -1,0 +1,29 @@
+{
+ "name": "bridge_stone_arch",
+ "tris": [
+  684,
+  342
+ ],
+ "verts": 432,
+ "texture": 2048,
+ "size_m": [
+  6.0,
+  3.08,
+  3.26
+ ],
+ "min_m": [
+  -3.0,
+  -1.54,
+  -1.9
+ ],
+ "area_m2": 109.18,
+ "texel_px_per_m": 154,
+ "high_tris": 2409438,
+ "textures": [
+  "T_bridge_stone_arch_BaseColor.png",
+  "T_bridge_stone_arch_Mask.png",
+  "T_bridge_stone_arch_Normal.png",
+  "T_bridge_stone_arch_ORM.png"
+ ],
+ "seconds": 60
+}
