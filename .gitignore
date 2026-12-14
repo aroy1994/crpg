@@ -156,6 +156,11 @@ crashlytics-build.properties
 # U-5: animation clips the owner downloads (Mixamo and free packs): their licenses don't allow sharing the raw files.
 /Assets/ThirdParty/
 /Assets/ThirdParty.meta
+/Tools/Mixamo/Animations/
+# Meshy pipeline (docs/art/meshy-pipeline.md): the owner's downloads and every API result (source GLBs, remeshed and rigged
+# files, task logs, review renders). Only the cleaned FBX and its textures under Assets/_Project/Art/Generated/Characters/
+# are committed.
+/Tools/Meshy/
 /Assets/StylizedHandPaintedDungeon(Free)/
 /Assets/StylizedHandPaintedDungeon(Free).meta
 # U-6: the free music packs (Audio Plan picks), imported by the owner on 2026-12-12.
