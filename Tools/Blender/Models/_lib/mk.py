@@ -650,7 +650,7 @@ def mat_wood(name, base, dark=0.42, light=1.5, grain=1.0, rough=0.82, new=False)
     return _finish(name, m, nt, col, r, 0.0, h, bump_dist=0.007)
 
 
-def mat_iron(name, base, rust=0.5, rough=0.62, metal=0.85):
+def mat_iron(name, base, rust=0.5, rough=0.62, metal=0.85, pitting=1.0):
     """Forged iron with rust patches and pitting; never shiny."""
     m, nt = _new_mat(name)
     g = nt.attr()
@@ -662,9 +662,9 @@ def mat_iron(name, base, rust=0.5, rough=0.62, metal=0.85):
     c0 = hexc(base)
     col = nt.ramp(nt.noise(g, 3.0, 3, 0.5), [(0.3, tuple(x * 0.75 for x in c0[:3]) + (1,)), (0.7, tuple(x * 1.2 for x in c0[:3]) + (1,))])
     col = nt.mix(rmask, col, nt.ramp(nt.noise(g, 30.0, 4, 0.6), [(0.3, hexc("#4a3226")), (0.7, hexc("#6a4630"))]))
-    col = nt.mix(nt.math("MULTIPLY", pit, 0.5), col, tuple(x * 0.4 for x in c0[:3]) + (1,))
+    col = nt.mix(nt.math("MULTIPLY", pit, 0.5 * pitting), col, tuple(x * 0.4 for x in c0[:3]) + (1,))
     h = nt.math("ADD", nt.math("MULTIPLY", ham, 0.5), nt.math("MULTIPLY", rmask, 0.25))
-    h = nt.math("SUBTRACT", h, nt.math("MULTIPLY", pit, 0.5))
+    h = nt.math("SUBTRACT", h, nt.math("MULTIPLY", pit, 0.5 * pitting))
     r = nt.math("ADD", rough, nt.math("MULTIPLY", rmask, 0.25))
     mt = nt.math("SUBTRACT", metal, nt.math("MULTIPLY", rmask, metal * 0.75))
     return _finish(name, m, nt, col, r, mt, h, bump_dist=0.0018)

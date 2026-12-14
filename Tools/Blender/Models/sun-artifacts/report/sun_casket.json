@@ -1,0 +1,29 @@
+{
+ "name": "sun_casket",
+ "tris": [
+  789,
+  393
+ ],
+ "verts": 477,
+ "texture": 2048,
+ "size_m": [
+  0.306,
+  0.195,
+  0.195
+ ],
+ "min_m": [
+  -0.153,
+  -0.101,
+  -0.0
+ ],
+ "area_m2": 0.38,
+ "texel_px_per_m": 2618,
+ "high_tris": 123533,
+ "textures": [
+  "T_sun_casket_BaseColor.png",
+  "T_sun_casket_Mask.png",
+  "T_sun_casket_Normal.png",
+  "T_sun_casket_ORM.png"
+ ],
+ "seconds": 79
+}

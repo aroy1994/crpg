@@ -167,3 +167,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** C5, Scope: world. 9 pieces in [sun-shrine-and-guild-sign/](sun-shrine-and-guild-sign/README.md): small and large Sun shrines, Sun-plaque post, Sun emblem, wall and post guild signs (with emblem and blank), emblem plate.
 - **Review rounds:** three. Fixed a dark ridge block, iron that read as wood, and added the large shrine's side walls. From the game camera the large shrine's roof hid the emblem, so the roof is shorter at the front and a small emblem plaque sits on the truss.
 - **For the owner:** check the extra truss emblem and the shortened roof; guild emblem is still the placeholder.
+
+## 2026-12-14: C6 sun artifacts — built
+
+- **Item:** C6, Scope: world. 6 pieces in [sun-artifacts/](sun-artifacts/README.md): pendant, reliquary casket, hand censer, chalice, staff finial, standing plaque, each with the seven-ray Sun.
+- **Review rounds:** three. Fixed pocked gold (new pit-free gold), emblems invisible on gold (brighter emblem gold), and ragged or black-tipped rays (rays rebuilt as exact shapes, larger maps).
+- **Library:** `mat_iron` has a `pitting` option; older kits are unaffected.
+- **For the owner:** pendant chain links and collar engraving were left off; see the README list.

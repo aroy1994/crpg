@@ -1,0 +1,29 @@
+{
+ "name": "sun_chalice",
+ "tris": [
+  679,
+  338
+ ],
+ "verts": 367,
+ "texture": 1024,
+ "size_m": [
+  0.11,
+  0.111,
+  0.22
+ ],
+ "min_m": [
+  -0.055,
+  -0.058,
+  0.0
+ ],
+ "area_m2": 0.08,
+ "texel_px_per_m": 2791,
+ "high_tris": 73499,
+ "textures": [
+  "T_sun_chalice_BaseColor.png",
+  "T_sun_chalice_Mask.png",
+  "T_sun_chalice_Normal.png",
+  "T_sun_chalice_ORM.png"
+ ],
+ "seconds": 27
+}
