@@ -54,6 +54,9 @@ namespace Crpg.Game.Saves
         /// <summary>Story flags that differ from their default: true/false or a whole number.</summary>
         public Dictionary<string, object> Flags { get; set; } = new Dictionary<string, object>();
 
+        /// <summary>Z-1: the IDs of encounters already won (they stay beaten after a load).</summary>
+        public List<string> BeatenEncounters { get; set; } = new List<string>();
+
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();
 
@@ -83,6 +86,12 @@ namespace Crpg.Game.Saves
         public string Location { get; set; }
 
         public int PartyLevel { get; set; }
+
+        /// <summary>
+        /// Z-1 (D6): which game (one character's playthrough) the save belongs to. Each playthrough has its own autosave
+        /// slots, so one game never rolls over another's. Saves from before format 2 get one from their hero's name.
+        /// </summary>
+        public string Playthrough { get; set; }
     }
 
     public sealed class SceneState

@@ -98,6 +98,20 @@
     color: rgb(232, 222, 200);
 }
 
+/* Z-1 (D17): the name of the person, door or place under the pointer. */
+.hover-name {
+    position: absolute;
+    max-width: 320px;
+    padding: 3px 9px;
+    background-color: rgba(20, 17, 14, 0.88);
+    border-color: rgb(150, 122, 78);
+    border-width: 1px;
+    border-radius: 3px;
+    white-space: normal;
+    font-size: 15px;
+    color: rgb(240, 228, 196);
+}
+
 .wide-field {
     min-width: 420px;
     margin: 4px 0;
@@ -1222,6 +1236,16 @@
 
 .journal-objective--done {
     color: rgb(140, 160, 120);
+}
+
+/* Z-1: where to go for an objective, under it. */
+.journal-where {
+    white-space: normal;
+    margin-left: 18px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    -unity-font-style: italic;
+    color: rgb(176, 166, 140);
 }
 
 .journal-entry {

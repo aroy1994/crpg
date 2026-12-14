@@ -15,11 +15,13 @@
         {
           "id": "elsa",
           "text": "Find Elsa Reed at Reed's Hollow",
+          "where": "Reed's Hollow, in the south-west corner of the Outskirts, at the edge of the deep woods.",
           "completeOnFlag": "flag.s5-elsa-met"
         },
         {
           "id": "decide",
           "text": "Bring her to Rook, or don't",
+          "where": "Inquisitor Rook stands outside the chapel, north side of Old Dell.",
           "completeOnFlag": "flag.s5-done"
         }
       ]

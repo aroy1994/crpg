@@ -140,6 +140,11 @@ namespace Crpg.Unity.Movement
             {
                 destinationMarker.SetActive(false);
             }
+
+            if (_refusedMarker != null)
+            {
+                _refusedMarker.SetActive(false);
+            }
         }
 
         private void Update()
@@ -319,8 +324,52 @@ namespace Crpg.Unity.Movement
 
             if (moveIfGround && !OrderMove(hit.point))
             {
+                ShowRefused(hit.point);
                 MoveRefused?.Invoke(screenPosition);
             }
+        }
+
+        // ---- Z-1 (R5-9): the "can't reach" marker ----
+
+        /// <summary>Seconds the red marker stays where a refused click landed.</summary>
+        public const float RefusedSeconds = 1.2f;
+
+        public static readonly Color RefusedColor = new Color(0.9f, 0.25f, 0.2f, 1f);
+
+        private GameObject _refusedMarker;
+        private float _refusedUntil;
+
+        /// <summary>The red marker, while it's showing (null otherwise). For tests.</summary>
+        public GameObject RefusedMarker => _refusedMarker != null && _refusedMarker.activeSelf ? _refusedMarker : null;
+
+        /// <summary>The marker where the party was sent, while it's showing (null otherwise). For tests.</summary>
+        public GameObject MoveMarker => destinationMarker != null && destinationMarker.activeSelf ? destinationMarker : null;
+
+        private void ShowRefused(Vector3 point)
+        {
+            if (destinationMarker == null)
+            {
+                return;
+            }
+
+            if (_refusedMarker == null)
+            {
+                // A red, smaller copy of the move marker, so it uses a material the build already has.
+                _refusedMarker = Instantiate(destinationMarker, destinationMarker.transform.parent);
+                _refusedMarker.name = "Can't Reach Marker";
+                _refusedMarker.transform.localScale = destinationMarker.transform.localScale * 0.7f;
+                var block = new MaterialPropertyBlock();
+                block.SetColor("_BaseColor", RefusedColor);
+                block.SetColor("_Color", RefusedColor);
+                foreach (var renderer in _refusedMarker.GetComponentsInChildren<Renderer>(true))
+                {
+                    renderer.SetPropertyBlock(block);
+                }
+            }
+
+            _refusedMarker.transform.position = point + (Vector3.up * 0.04f);
+            _refusedMarker.SetActive(true);
+            _refusedUntil = Time.unscaledTime + RefusedSeconds;
         }
 
         private void SelectInBox(Rect box)
@@ -362,6 +411,11 @@ namespace Crpg.Unity.Movement
 
         private void UpdateMarker()
         {
+            if (_refusedMarker != null && _refusedMarker.activeSelf && Time.unscaledTime >= _refusedUntil)
+            {
+                _refusedMarker.SetActive(false);
+            }
+
             if (destinationMarker != null && destinationMarker.activeSelf && _lastOrdered.All(m => !m.IsMoving))
             {
                 destinationMarker.SetActive(false);

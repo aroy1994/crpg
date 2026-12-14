@@ -93,7 +93,7 @@ namespace Crpg.Editor
             Kit(env, "bench", "Bench", new Vector3(-37.5f, 0f, -7.5f), 80f);
             Kit(env, "bench", "Bench", new Vector3(-25f, 0f, -14.5f), 10f);
             Decor(env, "banner_pole", "Green Banner", new Vector3(-23.5f, 0f, -5f), 200f);
-            Label(labels, "Village green", new Vector3(-32f, 7f, -10f));
+            PlaceLabel(labels, "Village green", new Vector3(-32f, 7f, -10f));
             // T-4 review: Rook holds his hearings in Father Tobin's chapel; between them he stands at its door.
             // 4c fix 10: a Cleared verdict sends Rook home after the ending.
             LatePerson(Gate(people, "Rook (unless cleared)", "flag.m7-rook-cleared", false), "Inquisitor Rook", new Vector3(-18.5f, 0f, 20.5f), "Silverdell_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
@@ -101,12 +101,12 @@ namespace Crpg.Editor
             Kit(env, "thorne_manor", "Thorne Manor", new Vector3(-46f, 0f, 24.5f), 180f);
             StoneWall(env, "Manor Wall West", new Vector3(-54f, 0f, 14f), 12f, stone);
             StoneWall(env, "Manor Wall East", new Vector3(-36f, 0f, 12f), 8f, stone);
-            Label(labels, "Thorne Manor", new Vector3(-46f, 14f, 24f), 1.3f);
+            PlaceLabel(labels, "Thorne Manor", new Vector3(-46f, 14f, 24f), 1.3f);
             Person(people, "Lady Elinor Thorne", new Vector3(-46f, 0f, 16.5f), "Silverdell_LadyThorne", new Color(0.35f, 0.18f, 0.32f));
 
             Kit(env, "chapel_st_wendel", "Chapel of St. Wendel", new Vector3(-22f, 0f, 26f), 90f);
             Decor(env, "candle_cluster", "Chapel Candles", new Vector3(-20.6f, 0f, 19.6f));
-            Label(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
+            PlaceLabel(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
             Person(people, "Father Tobin", new Vector3(-22f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
             Spawn(spawns, SilverdellChapelSpawn, new Vector3(-24.5f, 0f, 17.5f), 180f);
             Exit(env, "Chapel door", new Vector3(-24.5f, 1.2f, 20.2f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
@@ -116,7 +116,7 @@ namespace Crpg.Editor
             Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
             Strip(env, "Mill Race", new Rect(-60f, 4f, 16f, 2f), water, 0.04f);
             Kit(env, "sack_pile", "Flour Sacks", new Vector3(-47.2f, 0f, -4.2f), 30f);
-            Label(labels, "Mill", new Vector3(-52f, 10f, 0f));
+            PlaceLabel(labels, "Mill", new Vector3(-52f, 10f, 0f));
             Label(labels, "OLD DELL", new Vector3(-36f, 16f, 6f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // Cottages around Old Dell, with a little yard each.
@@ -148,7 +148,7 @@ namespace Crpg.Editor
             }
 
             Kit(env, "hitching_rail", "Hitching Rail", new Vector3(11f, 0f, 4.2f));
-            Label(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
+            PlaceLabel(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
             Area(areas, "area.lucky-strike", new Vector3(17f, 1f, 10f), new Vector3(10f, 6f, 8f));
             Lamp(lights, "Lucky Strike Lamp", new Vector3(17f, 0f, 6.5f), new Color(1f, 0.7f, 0.4f), 10f, "bright");
             // Refused (M4), he goes down into the mine on his own: gone from town until M6.
@@ -160,14 +160,14 @@ namespace Crpg.Editor
             Person(people, "Master Ludo Brack", new Vector3(29.5f, 0f, 3.8f), "Silverdell_LudoBrack", new Color(0.4f, 0.36f, 0.3f));
             Kit(env, "barrel", "Barrel", new Vector3(36.2f, 0f, 5.4f));
             Kit(env, "barrel", "Barrel", new Vector3(36.9f, 0f, 6.3f));
-            Label(labels, "Assay house", new Vector3(32f, 8f, 9f));
+            PlaceLabel(labels, "Assay house", new Vector3(32f, 8f, 9f));
 
             Kit(env, "counting_house", "Fennimore Counting-House", new Vector3(6f, 0f, 26f), 180f);
-            Label(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f);
+            PlaceLabel(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f);
             Person(Gate(people, "Penn (until exposed in S2)", "flag.s2-penn-exposed", false), "Master Osric Penn", new Vector3(6f, 0f, 19.5f), "Silverdell_OsricPenn", new Color(0.55f, 0.45f, 0.2f));
 
             Kit(env, "guildhall", "Compact Guildhall", new Vector3(26f, 0f, 28.5f), 180f);
-            Label(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
+            PlaceLabel(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
             Person(people, "Brunna Ironvein", new Vector3(26f, 0f, 21.5f), "Silverdell_Brunna", new Color(0.45f, 0.3f, 0.2f));
             // T-5: a miner saved in M3 back in town, by the Compact hall.
             Person(Gate(people, "Gil Haddow (if saved)", "flag.m3-gil-saved", true), "Gil Haddow", new Vector3(28.5f, 0f, 19.5f), "Silverdell_GilHaddow", new Color(0.4f, 0.33f, 0.25f));
@@ -183,7 +183,7 @@ namespace Crpg.Editor
             Kit(env, "sack_pile", "Market Sacks", new Vector3(9.6f, 0f, -9.6f));
             Kit(env, "cart", "Handcart", new Vector3(12.5f, 0f, -13.5f), 30f);
             Decor(env, "banner_pole", "Market Banner", new Vector3(1f, 0f, -6.6f), 170f);
-            Label(labels, "Market", new Vector3(1f, 5f, -10f));
+            PlaceLabel(labels, "Market", new Vector3(1f, 5f, -10f));
 
             // B-7: an outfitter at the first stall sells clothes that hide the Mark and replacement picks (merchant data).
             var outfitter = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -256,9 +256,10 @@ namespace Crpg.Editor
             Person(vane, "Sir Garrick Vane", new Vector3(43f, 0f, 24f), "Silverdell_GarrickVane", new Color(0.12f, 0.12f, 0.16f));
 
             // ---- The outskirts ----
-            Label(labels, "Road to Ravensmoor", new Vector3(0f, 4f, -37f), 1.1f);
+            PlaceLabel(labels, "Road to Ravensmoor", new Vector3(0f, 4f, -37f), 1.1f);
             var signpost = Box(env, "Signpost", new Vector3(4f, 1.2f, -34f), new Vector3(0.25f, 2.4f, 0.25f), timber);
             Dress(signpost, "signboard", new Vector3(4.9f, 0f, -34f), 0f, Vector3.one * 0.8f);
+            Sign(signpost, "Signpost", "South: the Ravensmoor road. East: the Grey Company camp. North: the market and the Diggings. West: Reed's Hollow and the deep woods.");
             HideRenderer(Box(env, "Signpost Arm", new Vector3(4f, 2.1f, -34.6f), new Vector3(0.15f, 0.4f, 1.4f), timber));
             Decor(env, "cart", "Broken Cart", new Vector3(-6.5f, 0f, -24f), 70f);
             var start = Spawn(spawns, SilverdellRoadSpawn, new Vector3(0f, 0f, -30f), 0f);
@@ -276,7 +277,7 @@ namespace Crpg.Editor
                 Kit(env, trees[(int)(Hash(x, z) * 3f) % 3], "Tree", new Vector3(x, 0f, z), Hash(z, x) * 360f, 0.9f + (Hash(x * 2f, z) * 0.5f));
             }
 
-            Label(labels, "Edge of the deep woods", new Vector3(-46f, 11f, -28f), 1.2f);
+            PlaceLabel(labels, "Edge of the deep woods", new Vector3(-46f, 11f, -28f), 1.2f);
 
             for (var i = 0; i < 4; i++)
             {
@@ -307,7 +308,7 @@ namespace Crpg.Editor
             Kit(env, "firewood_stack", "Firewood", new Vector3(31f, 0f, -27.6f), 45f);
             Kit(env, "wagon", "Company Wagon", new Vector3(37f, 0f, -24f), 90f);
             Decor(env, "banner_pole", "Company Banner", new Vector3(23.6f, 0f, -24.6f), 220f);
-            Label(labels, "Grey Company camp (campfire: rest, swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
+            PlaceLabel(labels, "Grey Company camp (campfire: rest, swap companions)", new Vector3(28f, 6f, -30f), 1.1f);
             Person(people, "Captain Hale", new Vector3(23f, 0f, -20.5f), "Silverdell_CaptainHale", new Color(0.4f, 0.4f, 0.42f));
 
             // T-5: Tobs waits by the camp fire if the party left him pinned in M3 (Brunna's crew dug him out).
@@ -390,7 +391,7 @@ namespace Crpg.Editor
             Person(Gate(people, "Tarrow (until S1 ends)", "flag.s1-done", false), "Jem Tarrow", new Vector3(24.5f, 0f, -9f), "S1_Tarrow", new Color(0.5f, 0.42f, 0.32f));
             ReadSpot(env, "Penn's Back Room", new Vector3(10.5f, 1.4f, 21f), "S2_Desk");
             Kit(env, "house_long", "Tithe Barn", new Vector3(-34f, 0f, -12f));
-            Label(labels, "Tithe barn", new Vector3(-34f, 8f, -12f));
+            PlaceLabel(labels, "Tithe barn", new Vector3(-34f, 8f, -12f));
             ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim");
             Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
             Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
@@ -398,7 +399,7 @@ namespace Crpg.Editor
             LatePerson(elsa, "Elsa Reed", new Vector3(-30f, 0f, -31f), "S5_Elsa", new Color(0.36f, 0.4f, 0.3f), "flag.s5-offered");
             Kit(env, "lean_to", "Elsa's Hut", new Vector3(-31f, 0f, -35f), 10f);
             Kit(env, "sack_pile", "Herb Sacks", new Vector3(-27.5f, 0f, -33.5f), 60f);
-            Label(labels, "Reed's Hollow", new Vector3(-30f, 6f, -34f), 1f);
+            PlaceLabel(labels, "Reed's Hollow", new Vector3(-30f, 6f, -34f), 1f);
             Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", new Vector3(8f, 1f, -39f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber);
 
             var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);

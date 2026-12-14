@@ -14,21 +14,25 @@
         {
           "id": "coombs",
           "text": "Return Jory Coombs's tag to Hester and Pip in Old Dell",
+          "where": "Old Dell, on the south side of the street just west of the market.",
           "completeOnFlag": "flag.c2-coombs"
         },
         {
           "id": "stone",
           "text": "Return the Stone tag to Gerta Stone",
+          "where": "The far west end of Old Dell, near the mill.",
           "completeOnFlag": "flag.c2-stone"
         },
         {
           "id": "hamm",
           "text": "Return Hobb Merriweather's tag to his uncle, Old Hamm, on the chapel steps",
+          "where": "The chapel steps, on the north side of Old Dell.",
           "completeOnFlag": "flag.c2-hamm"
         },
         {
           "id": "fletch",
           "text": "Find Nab Fletch at the Lucky Strike",
+          "where": "The Lucky Strike, the big inn in the Diggings, north-east of the market.",
           "completeOnFlag": "flag.c2-fletch-found"
         }
       ]

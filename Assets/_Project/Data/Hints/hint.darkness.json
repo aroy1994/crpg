@@ -1,0 +1,10 @@
+{
+  "id": "hint.darkness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Darkness",
+  "description": "Tutorial hint.",
+  "trigger": "darkness",
+  "text": "It's dark. Light a torch or cast Light. Without light, you miss half your attacks, and enemies you haven't found stay unseen. Enemies you have noticed show a red ring on the ground.",
+  "order": 13
+}

@@ -1029,8 +1029,19 @@ namespace Crpg.Unity.Combat
         private void MarkVictory()
         {
             var party = GameSession.PartyForScene();
-            if (_fighting == null || party == null || !ContentSource.Registry.TryGet<Crpg.Data.EncounterData>(_fighting.EncounterId, out var data)
-                || string.IsNullOrEmpty(data.VictoryFlag))
+            if (_fighting == null || party == null)
+            {
+                return;
+            }
+
+            // Z-1 (R5-3): marked as won before CombatEnded fires, so the after-fight autosave already knows. Test
+            // parties replay their fights, so they are left alone.
+            if (!GameSession.IsTestParty && !string.IsNullOrEmpty(_fighting.EncounterId))
+            {
+                party.BeatenEncounters.Add(_fighting.EncounterId);
+            }
+
+            if (!ContentSource.Registry.TryGet<Crpg.Data.EncounterData>(_fighting.EncounterId, out var data) || string.IsNullOrEmpty(data.VictoryFlag))
             {
                 return;
             }
@@ -1202,7 +1213,7 @@ namespace Crpg.Unity.Combat
                     continue;
                 }
 
-                if (!EncounterPlanner.IsAvailable(encounter, party.Flags))
+                if (!EncounterPlanner.IsAvailable(encounter, party.Flags, party.BeatenEncounters))
                 {
                     marker.Plan = null;
                     figures.ForEach(f => f.gameObject.SetActive(false));

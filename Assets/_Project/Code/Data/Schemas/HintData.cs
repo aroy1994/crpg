@@ -28,10 +28,14 @@ namespace Crpg.Data
         public const string CompanionJoined = "companion-joined";
         public const string MarkWhisper = "mark-whisper";
 
+        // Z-1: the first time in the dark, and the mine gate with no companion.
+        public const string Darkness = "darkness";
+        public const string MineAlone = "mine-alone";
+
         public static readonly IReadOnlyCollection<string> Triggers = new[]
         {
             CombatStarted, LowHp, LockedDoor, TrapFound, DialogueCheck, QuestStarted, LevelUp, MarkShows,
-            Exploring, PlayerTurn, FightWon, CompanionJoined, MarkWhisper,
+            Exploring, PlayerTurn, FightWon, CompanionJoined, MarkWhisper, Darkness, MineAlone,
         };
 
         /// <summary>What sets it off (one of <see cref="Triggers"/>).</summary>

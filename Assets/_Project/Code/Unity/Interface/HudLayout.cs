@@ -37,6 +37,10 @@ namespace Crpg.Unity.Interface
         /// <summary>V-4: the loading screen is up; the IMGUI panels would otherwise draw over it.</summary>
         public static bool Loading { get; set; }
 
+        /// <summary>Z-1: the loading card is still on screen (it stays through its fade, after <see cref="Loading"/> clears).
+        /// A picture of the screen taken now would be dark.</summary>
+        public static bool LoadingCardShown { get; set; }
+
         /// <summary>Call at the top of OnGUI: IMGUI then draws in reference units (and Event.mousePosition is in them too).</summary>
         public static void BeginGui()
         {

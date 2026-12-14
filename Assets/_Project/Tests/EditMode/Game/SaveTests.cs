@@ -189,7 +189,7 @@ namespace Crpg.Tests.EditMode.Game
             var (party, loot) = RichGame();
             var text = SaveFormat.Text(Save(party, loot));
 
-            StringAssert.Contains("\"saveVersion\": 1", text);
+            StringAssert.Contains($"\"saveVersion\": {SaveMigrations.CurrentVersion}", text);
             StringAssert.Contains("\"item\": \"item.staff-of-fire\"", text);
             StringAssert.DoesNotContain("Staff of Fire", text, "names aren't saved, only IDs");
             StringAssert.DoesNotContain("sourceFile", text);
@@ -210,6 +210,8 @@ namespace Crpg.Tests.EditMode.Game
             Assert.AreEqual("item.staff-of-fire", loaded.Party.Members[2].Spells.PreparedStaff?.ItemId);
             Assert.AreEqual("Before the gate", loaded.Header.Name);
             Assert.IsTrue(loaded.Party.Members.All(m => m.HeroPoints.Current == 1 && m.HeroPoints.Ask), "v1 saves have no hero points: everyone keeps the starting 1, asking on");
+            Assert.AreEqual(PlaythroughMigration.LegacyId("Hero"), loaded.Party.PlaythroughId, "a format 1 save gets its playthrough from the hero's name");
+            Assert.AreEqual(loaded.Party.PlaythroughId, loaded.Header.Playthrough);
         }
 
         [Test]
@@ -249,11 +251,30 @@ namespace Crpg.Tests.EditMode.Game
         {
             var (party, loot) = RichGame();
             var save = Save(party, loot);
+            save["saveVersion"] = 1;
 
             SaveMigrations.Upgrade(save, 2, new ISaveMigration[] { new AddFieldMigration() });
 
             Assert.AreEqual(2, save.Value<int>("saveVersion"));
             Assert.AreEqual("Before the gate (upgraded)", save["header"].Value<string>("name"));
+        }
+
+        [Test]
+        public void Playthrough_IsNewForANewParty_AndKeptBySaveAndLoad()
+        {
+            var (party, loot) = RichGame();
+            var other = new PartyState(Registry);
+            Assert.AreNotEqual(party.PlaythroughId, other.PlaythroughId, "every new game is its own playthrough");
+
+            var (_, loaded, _) = RoundTrip(party, loot);
+            Assert.AreEqual(party.PlaythroughId, loaded.Party.PlaythroughId);
+        }
+
+        [Test]
+        public void LegacyPlaythrough_IsTheSameForTheSameHero_AndDiffersBetweenHeroes()
+        {
+            Assert.AreEqual(PlaythroughMigration.LegacyId("Hero"), PlaythroughMigration.LegacyId(" hero "));
+            Assert.AreNotEqual(PlaythroughMigration.LegacyId("Hero"), PlaythroughMigration.LegacyId("Wren Ashby"));
         }
 
         [Test]

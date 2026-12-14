@@ -307,7 +307,8 @@ namespace Crpg.Editor
 
             // Old Dell: the well's bucket, a signpost where the Ravensmoor road leaves the street, lamp posts, firewood.
             Bot(dressing, Village, "wooden-bucket", new Vector3(-28.4f, 0f, -11.6f), 30f);
-            Bot(env, Village, "road-signpost", new Vector3(-4.4f, 0f, 3.6f), 200f, 1f, true);
+            Sign(Bot(env, Village, "road-signpost", new Vector3(-4.4f, 0f, 3.6f), 200f, 1f, true), "Signpost",
+                "West: Old Dell, the chapel and Thorne Manor. East: the Diggings and the mine gate. South: the market, then the Outskirts and the Ravensmoor road.");
             foreach (var x in new[] { -44f, -26f, -8f, 9f, 30f })
             {
                 Bot(env, Craft, "lantern-post-standing", new Vector3(x, 0f, 3.4f), 180f, 1f, true);

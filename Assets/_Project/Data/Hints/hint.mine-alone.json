@@ -1,0 +1,10 @@
+{
+  "id": "hint.mine-alone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Going in alone?",
+  "description": "Z-1: shown once at the mine gate when the hero has no companion.",
+  "trigger": "mine-alone",
+  "text": "The mine is dangerous for one person. The Grey Company camp hires out escorts: south of the market, down the Ravensmoor road, on the east side of the Outskirts. Click the gate again to go in anyway.",
+  "order": 14
+}

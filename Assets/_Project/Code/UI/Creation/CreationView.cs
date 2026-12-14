@@ -664,7 +664,8 @@ namespace Crpg.UI.Creation
 
         private VisualElement PortraitButton(string id, string label)
         {
-            var button = new Button(() => Change(() => Draft.Portrait = id));
+            var button = new Button();
+            UiKit.ActOnPress(button, () => Change(() => Draft.Portrait = id));
             button.AddToClassList("portrait");
             button.EnableInClassList("portrait--selected", Draft.Portrait == id);
             _registry.TryGet<AncestryData>(Draft.AncestryId, out var ancestry);

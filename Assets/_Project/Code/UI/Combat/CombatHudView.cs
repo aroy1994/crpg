@@ -1067,6 +1067,21 @@ namespace Crpg.UI.Combat
         private void UpdateBanner(Encounter encounter)
         {
             var state = encounter.State == EncounterState.Victory && !_bannerDismissed ? "victory" : encounter.State == EncounterState.Defeat ? "defeat" : null;
+            if (state != "defeat")
+            {
+                _defeatSeenAt = -1f;
+            }
+            else if (_defeatSeenAt < 0f)
+            {
+                _defeatSeenAt = Time.unscaledTime;
+            }
+
+            // Z-1 (R5-7): the party going down is shown first (who fell, and how close to death), then the Defeat box.
+            if (state == "defeat" && Time.unscaledTime - _defeatSeenAt < FallenSeconds)
+            {
+                state = "fallen";
+            }
+
             Show(_banner.parent, state != null);
             var key = state == null ? null : $"{state}|{encounter.ExperienceAwarded}";
             if (key == _bannerKey)
@@ -1082,6 +1097,14 @@ namespace Crpg.UI.Combat
                 _banner.Add(UiKit.Label($"Each party member earns {encounter.ExperienceAwarded} XP.", "combat-banner-text"));
                 // P-2 fix 15: no "Restart test" here; a won fight just goes on.
                 _banner.Add(UiKit.Row(UiKit.Button("Continue", () => { _bannerDismissed = true; _bannerKey = null; }, "crpg-button--primary")));
+            }
+            else if (state == "fallen")
+            {
+                _banner.Add(UiKit.Label("<color=#ff6655>Knocked out</color>", "combat-banner-title"));
+                foreach (var member in encounter.Party)
+                {
+                    _banner.Add(UiKit.Label(FallenLine(member), "combat-banner-text"));
+                }
             }
             else if (state == "defeat")
             {
@@ -1105,6 +1128,22 @@ namespace Crpg.UI.Combat
                     _banner.Add(row);
                 }
             }
+        }
+
+        /// <summary>How long the "Knocked out" box stays up before the Defeat box replaces it.</summary>
+        public const float FallenSeconds = 2.5f;
+
+        private float _defeatSeenAt = -1f;
+
+        private static string FallenLine(Combatant member)
+        {
+            if (member.Creature.IsDead)
+            {
+                return $"{member.Name} is dead.";
+            }
+
+            var dying = member.Creature.Conditions.ValueOf(ConditionCatalog.Dying);
+            return dying > 0 ? $"{member.Name} is dying {dying}." : $"{member.Name} is unconscious.";
         }
 
         // ---- Scene hint ----

@@ -105,6 +105,9 @@ namespace Crpg.Unity.Combat
 
         public Renderer BodyRenderer => bodyRenderer;
 
+        /// <summary>Z-1: the ring under the figure (the darkness ring is a copy of it).</summary>
+        public GameObject TurnRing => turnRing;
+
         /// <summary>Changes the base tint (party members wear their clothing color).</summary>
         public void SetColor(Color value)
         {

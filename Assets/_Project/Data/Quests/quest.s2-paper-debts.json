@@ -14,6 +14,7 @@
         {
           "id": "take",
           "text": "Steal or copy Penn's ledger",
+          "where": "House Fennimore's counting-house, on the north side of the Diggings.",
           "completeOnFlag": "flag.s2-ledger-taken"
         }
       ],
@@ -26,6 +27,7 @@
         {
           "id": "decide",
           "text": "Decide what to do about Penn",
+          "where": "Penn works at the counting-house, on the north side of the Diggings.",
           "completeOnFlag": "flag.s2-done"
         }
       ]

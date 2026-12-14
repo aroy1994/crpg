@@ -13,6 +13,42 @@ namespace Crpg.Game.Saves
         void Upgrade(JObject save);
     }
 
+    /// <summary>
+    /// Format 1 to 2 (Z-1, D6): saves say which playthrough they belong to, so each one keeps its own autosave slots.
+    /// An old save has no such ID; it gets one made from its hero's name, so the old saves of one character land in
+    /// the same playthrough and those of another character in a different one.
+    /// </summary>
+    public sealed class PlaythroughMigration : ISaveMigration
+    {
+        public int From => 1;
+
+        public void Upgrade(JObject save)
+        {
+            var header = save["header"] as JObject;
+            if (header == null)
+            {
+                save["header"] = header = new JObject();
+            }
+
+            if (string.IsNullOrEmpty((string)header["playthrough"]))
+            {
+                header["playthrough"] = LegacyId((string)(save["party"] as JArray)?.FirstOrDefault()?["build"]?["name"]);
+            }
+        }
+
+        /// <summary>"legacy" plus a number that is always the same for the same hero name (FNV-1a, so it never changes between runs).</summary>
+        public static string LegacyId(string heroName)
+        {
+            var hash = 2166136261u;
+            foreach (var c in (heroName ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                hash = (hash ^ c) * 16777619u;
+            }
+
+            return "legacy" + hash.ToString("x8");
+        }
+    }
+
     /// <summary>Raised when a save comes from a newer version of the game than this one.</summary>
     public sealed class SaveTooNewException : Exception
     {
@@ -28,10 +64,10 @@ namespace Crpg.Game.Saves
     /// </summary>
     public static class SaveMigrations
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         /// <summary>Version N to N+1 steps, in order.</summary>
-        public static readonly IReadOnlyList<ISaveMigration> Steps = new ISaveMigration[0];
+        public static readonly IReadOnlyList<ISaveMigration> Steps = new ISaveMigration[] { new PlaythroughMigration() };
 
         public static int VersionOf(JObject save) => save.Value<int?>("saveVersion") ?? throw new InvalidOperationException("Not a save file: it has no saveVersion.");
 

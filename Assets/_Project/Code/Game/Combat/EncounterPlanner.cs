@@ -125,6 +125,12 @@ namespace Crpg.Game.Combat
             return encounter.RequiresFlags.All(flags.GetBool) && !encounter.RequiresNotFlags.Any(flags.GetBool);
         }
 
+        /// <summary>Z-1 (R5-3): as above, and the party hasn't already won it (<paramref name="beaten"/> holds the won IDs).</summary>
+        public static bool IsAvailable(EncounterData encounter, Story.StoryFlags flags, ICollection<string> beaten)
+        {
+            return IsAvailable(encounter, flags) && (beaten == null || string.IsNullOrEmpty(encounter.Id) || !beaten.Contains(encounter.Id));
+        }
+
         public static int Step(Difficulty difficulty) => difficulty == Difficulty.Story ? -1 : difficulty == Difficulty.Hard ? 1 : 0;
 
         public static int Cost(IEnumerable<PlannedCreature> roster, ContentRegistry registry, int partyLevel)

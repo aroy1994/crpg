@@ -45,25 +45,71 @@ namespace Crpg.Tests.EditMode.Game
         public void Settings_ComeFromData()
         {
             var settings = TestContent.Loaded.Registry.Get<SettingsData>("settings.saves").Saves;
-            Assert.AreEqual(3, settings.AutosaveSlots);
+            Assert.AreEqual(5, settings.AutosaveSlots);
             Assert.AreEqual(30, settings.AutosaveMinSeconds);
         }
 
         [Test]
-        public void Autosaves_RotateThroughThreeFiles_ReplacingTheOldest()
+        public void Autosaves_RotateThroughFiveFiles_ReplacingTheOldest()
         {
             var save = AnySave();
-            for (var i = 0; i < 5; i++)
+            for (var i = 0; i < 7; i++)
             {
                 Assert.IsTrue(_slots.SaveAuto(save).Saved, "autosave " + i);
                 Later(40);
             }
 
             var autos = _slots.List().Where(s => s.Kind == SaveKind.Auto).ToList();
-            Assert.AreEqual(3, autos.Count);
+            Assert.AreEqual(5, autos.Count);
             var times = autos.Select(s => s.Header.SavedAtUtc).OrderBy(t => t).ToList();
             Assert.AreEqual(new DateTime(2026, 12, 5, 12, 1, 20, DateTimeKind.Utc), times[0], "the two oldest were replaced");
             Assert.AreEqual("Autosave", autos[0].Label);
+        }
+
+        [Test]
+        public void Autosaves_OfTwoPlaythroughs_NeverReplaceEachOther()
+        {
+            var first = AnySave();
+            var second = AnySave();
+            Assert.AreNotEqual((string)first["header"]["playthrough"], (string)second["header"]["playthrough"]);
+            for (var i = 0; i < 7; i++)
+            {
+                Assert.IsTrue(_slots.SaveAuto(first).Saved);
+                Later(40);
+            }
+
+            for (var i = 0; i < 2; i++)
+            {
+                Assert.IsTrue(_slots.SaveAuto(second).Saved);
+                Later(40);
+            }
+
+            var autos = _slots.List().Where(s => s.Kind == SaveKind.Auto).ToList();
+            Assert.AreEqual(5, autos.Count(s => s.Header.Playthrough == (string)first["header"]["playthrough"]), "the first game keeps its five");
+            Assert.AreEqual(2, autos.Count(s => s.Header.Playthrough == (string)second["header"]["playthrough"]));
+        }
+
+        [Test]
+        public void OldSharedAutosaves_AreKept_WhenANewGameAutosaves()
+        {
+            // A format 1 autosave from before playthroughs, in one of the old shared slots.
+            var old = AnySave();
+            old["saveVersion"] = 1;
+            ((JObject)old["header"]).Remove("playthrough");
+            old["header"]["kind"] = "auto";
+            old["header"]["name"] = "Autosave";
+            Directory.CreateDirectory(_folder);
+            File.WriteAllText(Path.Combine(_folder, SaveSlots.AutosavePrefix + "1.json"), SaveFormat.Text(old));
+
+            var save = AnySave();
+            for (var i = 0; i < 7; i++)
+            {
+                Assert.IsTrue(_slots.SaveAuto(save).Saved);
+                Later(40);
+            }
+
+            Assert.IsTrue(File.Exists(Path.Combine(_folder, SaveSlots.AutosavePrefix + "1.json")), "the old shared autosave is still there");
+            Assert.AreEqual(6, _slots.List().Count(s => s.Kind == SaveKind.Auto && s.Problem == null), "and it still reads, beside the new game's five");
         }
 
         [Test]

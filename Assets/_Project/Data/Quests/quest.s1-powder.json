@@ -15,6 +15,7 @@
         {
           "id": "pratt",
           "text": "Find out what Pratt knows",
+          "where": "The market, in the middle of town.",
           "completeOnFlag": "flag.s1-bill-found"
         }
       ],
@@ -27,12 +28,14 @@
         {
           "id": "name",
           "text": "Get a name out of Jem Tarrow",
+          "where": "South-east of the market, on the way down to the Grey Company camp.",
           "completeOnFlag": "flag.s1-tarrow-confessed",
           "optional": true
         },
         {
           "id": "hand",
           "text": "Hand Tarrow over to someone who will judge him",
+          "where": "Tarrow is south-east of the market. The town's judges are at the guildhall, the manor and the chapel.",
           "completeOnFlag": "flag.s1-done"
         }
       ]

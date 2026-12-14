@@ -269,6 +269,11 @@ namespace Crpg.Unity.Exploration
             CurrentArea = AreaAt(leader);
             PartyLight = LightAt(leader);
             PlaceLight = LightAt(leader, false);
+            if (PlaceLight == LightLevel.Darkness && PartyLight == LightLevel.Darkness)
+            {
+                // Z-1 (R5-5): the first time the party stands in the dark with no light of its own.
+                Crpg.Game.Story.HintEvents.Raise(Crpg.Data.HintData.Darkness);
+            }
             foreach (var spot in FindObjectsByType<HiddenSpot>(FindObjectsInactive.Exclude))
             {
                 Look(spot.Prepare(Registry), spot, views);

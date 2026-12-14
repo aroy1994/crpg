@@ -33,6 +33,18 @@ namespace Crpg.Game.Party
             };
         }
 
+        /// <summary>
+        /// Z-1 (D6): names this game among the saves (a new party is a new playthrough; a loaded one keeps its own). The
+        /// autosave slots are kept per playthrough.
+        /// </summary>
+        public string PlaythroughId { get; set; } = System.Guid.NewGuid().ToString("N").Substring(0, 12);
+
+        /// <summary>
+        /// Z-1 (R5-3): the IDs of the encounters this party has won. Saves don't record who is dead in a scene, so without
+        /// this a save made after a fight brought the enemies back (and their XP with them).
+        /// </summary>
+        public HashSet<string> BeatenEncounters { get; } = new HashSet<string>();
+
         /// <summary>Real time played, in seconds (the save slot list shows it). The Unity side adds to it each frame.</summary>
         public double PlaySeconds { get; set; }
 

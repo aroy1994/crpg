@@ -103,13 +103,18 @@ namespace Crpg.UI.Common
             _card.style.display = DisplayStyle.Flex;
             _card.style.opacity = 1f;
             Crpg.Unity.Interface.HudLayout.Loading = true;
+            Crpg.Unity.Interface.HudLayout.LoadingCardShown = true;
             _shownAt = Time.unscaledTime;
             _loaded = false;
             SceneManager.sceneLoaded -= OnLoaded;
             SceneManager.sceneLoaded += OnLoaded;
         }
 
-        private void OnDestroy() => Crpg.Unity.Interface.HudLayout.Loading = false;
+        private void OnDestroy()
+        {
+            Crpg.Unity.Interface.HudLayout.Loading = false;
+            Crpg.Unity.Interface.HudLayout.LoadingCardShown = false;
+        }
 
         private void OnLoaded(Scene scene, LoadSceneMode mode)
         {
@@ -138,6 +143,7 @@ namespace Crpg.UI.Common
             {
                 _card.style.display = DisplayStyle.None;
                 ShowingTip = null;
+                Crpg.Unity.Interface.HudLayout.LoadingCardShown = false;
             }
         }
     }

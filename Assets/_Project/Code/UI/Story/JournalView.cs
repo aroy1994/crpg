@@ -179,6 +179,12 @@ namespace Crpg.UI.Story
                     var line = UiKit.Label(text, "journal-objective");
                     line.EnableInClassList("journal-objective--done", done);
                     detail.Add(line);
+
+                    // Z-1 (D1): where to go for it. Done objectives don't need the directions any more.
+                    if (!done && !string.IsNullOrWhiteSpace(objective.Where))
+                    {
+                        detail.Add(UiKit.Label(objective.Where, "journal-where"));
+                    }
                 }
             }
 

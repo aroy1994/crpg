@@ -304,7 +304,16 @@ namespace Crpg.Unity.Session
             RequestAutosave("arrived");
         }
 
-        private void OnCombatEnded(Crpg.Game.Combat.EncounterState state) => StartCoroutine(AutosaveAfterFight());
+        private void OnCombatEnded(Crpg.Game.Combat.EncounterState state)
+        {
+            // Z-1 (R5-7): a lost fight is never autosaved: "Load last save" must lead back to before it.
+            if (ShouldAutosaveAfter(state))
+            {
+                StartCoroutine(AutosaveAfterFight());
+            }
+        }
+
+        public static bool ShouldAutosaveAfter(Crpg.Game.Combat.EncounterState state) => state == Crpg.Game.Combat.EncounterState.Victory;
 
         private IEnumerator AutosaveAfterFight()
         {
@@ -371,11 +380,16 @@ namespace Crpg.Unity.Session
             // place. Only with a screen: without graphics there's no picture, and the loading screen may never finish.
             if (kind == SaveKind.Auto && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
             {
-                var waitUntil = Time.unscaledTime + 3f;
-                while (Interface.HudLayout.Loading && Time.unscaledTime < waitUntil)
+                // Z-1: wait for the card to finish fading too (the old wait ended as the fade began: a black picture),
+                // then two more frames so the area itself has been drawn.
+                var waitUntil = Time.unscaledTime + 6f;
+                while ((Interface.HudLayout.Loading || Interface.HudLayout.LoadingCardShown) && Time.unscaledTime < waitUntil)
                 {
                     yield return null;
                 }
+
+                yield return null;
+                yield return null;
             }
             byte[] thumbnail = null;
 

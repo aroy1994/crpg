@@ -14,6 +14,7 @@
         {
           "id": "reach-coombs",
           "text": "Bring the order to Foreman Coombs at the mine gate",
+          "where": "East along the main tunnel, to the gate.",
           "completeOnFlag": "flag.m1-arrived"
         }
       ]
@@ -25,11 +26,13 @@
         {
           "id": "reach-surface",
           "text": "Climb out of the mine",
+          "where": "Back west along the tunnel to the ladder, where daylight shows.",
           "completeOnFlag": "flag.m1-escaped"
         },
         {
           "id": "save-miner",
           "text": "Help the injured miner",
+          "where": "In the tunnel, on the way back to the ladder.",
           "completeOnFlag": "flag.m1-miner-saved",
           "optional": true
         }
@@ -43,6 +46,7 @@
         {
           "id": "see-thorne",
           "text": "Go to Lady Thorne at Thorne Manor",
+          "where": "Thorne Manor, in the north-west corner of Old Dell, past the chapel.",
           "completeOnFlag": "flag.m2-thorne-met"
         }
       ],
@@ -55,30 +59,35 @@
         {
           "id": "ask-brunna",
           "text": "Ask Brunna Ironvein what her miners saw",
+          "where": "The Deepdelve Compact guildhall, on the north side of the Diggings.",
           "completeOnFlag": "flag.m2-lead-brunna",
           "optional": true
         },
         {
           "id": "ask-hale",
           "text": "Hire an escort at the Grey Company camp and ask what Captain Hale's scouts saw",
+          "where": "South of the market, down the Ravensmoor road; the camp is on the east side of the Outskirts.",
           "completeOnFlag": "flag.m2-lead-hale",
           "optional": true
         },
         {
           "id": "ask-penn",
           "text": "Find out who is asking about Lady Thorne's debts (the Assay House, the laundry, the counting-house)",
+          "where": "All in the Diggings: the Assay House east of the Lucky Strike, the laundry by the market, the counting-house on the north side.",
           "completeOnFlag": "flag.m2-lead-penn",
           "optional": true
         },
         {
           "id": "rook-hearing",
           "text": "Go before Inquisitor Rook in the Chapel of St. Wendel",
+          "where": "The chapel door, on the north side of Old Dell.",
           "completeOnFlag": "flag.m2-rook-questioned",
           "optional": true
         },
         {
           "id": "two-leads",
           "text": "Follow any two of the leads",
+          "where": "Any two of the places above.",
           "completeOnFlag": "flag.m2-leads-done"
         }
       ],
@@ -91,6 +100,7 @@
         {
           "id": "enter",
           "text": "Enter the Upper Workings of the Deepdelve mine",
+          "where": "The mine gate, at the east end of the Diggings.",
           "completeOnFlag": "flag.m2-entered-mine"
         }
       ],
@@ -103,23 +113,27 @@
         {
           "id": "rescue-miners",
           "text": "Reach the trapped miners marked on Brunna's map",
+          "where": "The north-east tunnels of the Upper Workings, past the collapse.",
           "completeOnFlag": "flag.m3-miners-found",
           "optional": true
         },
         {
           "id": "find-tobs",
           "text": "Find out who's calling for help in the south tunnel",
+          "where": "The south tunnel of the Upper Workings.",
           "completeOnFlag": "flag.m3-tobs-found",
           "optional": true
         },
         {
           "id": "saboteurs",
           "text": "Find out who set the blast",
+          "where": "The far east end of the Upper Workings.",
           "completeOnFlag": "flag.m3-clues-found"
         },
         {
           "id": "clear-upper",
           "text": "Find the way down",
+          "where": "The shaft at the far east end of the Upper Workings.",
           "completeOnFlag": "flag.m3-done"
         }
       ],
@@ -132,16 +146,19 @@
         {
           "id": "meet-vance",
           "text": "Speak with Magister Aurelian Vance",
+          "where": "Outside the Lucky Strike, in the Diggings.",
           "completeOnFlag": "flag.m4-vance-met"
         },
         {
           "id": "hear-vane",
           "text": "Hear what Sir Garrick Vane wants",
+          "where": "Near the mine gate, at the east end of the Diggings.",
           "completeOnFlag": "flag.m4-vane-visited"
         },
         {
           "id": "rest",
           "text": "Rest before going deeper",
+          "where": "The Lucky Strike in the Diggings, or the Grey Company campfire in the Outskirts.",
           "completeOnFlag": "flag.m4-dreamt"
         }
       ],
@@ -154,16 +171,19 @@
         {
           "id": "find-hideout",
           "text": "Find the Hollow Banners' hideout in the Deep Works",
+          "where": "The far east end of the Deep Works, past the flooded galleries.",
           "completeOnFlag": "flag.m5-vettel-met"
         },
         {
           "id": "vettel",
           "text": "Deal with Sergeant Mags Vettel",
+          "where": "The Hollow Banners' hideout, at the east end of the Deep Works.",
           "completeOnFlag": "flag.m5-evidence-found"
         },
         {
           "id": "tobs-secret",
           "text": "Decide what to do about Tobs",
+          "where": "Tobs waits at the Grey Company camp, in the Outskirts.",
           "completeOnFlag": "flag.m5-tobs-resolved",
           "optional": true
         }
@@ -177,21 +197,25 @@
         {
           "id": "enter-breach",
           "text": "Go down into the Breach",
+          "where": "The crack in the south-east corner of the Deep Works.",
           "completeOnFlag": "flag.m6-entered"
         },
         {
           "id": "wardens",
           "text": "Get past the ward passage",
+          "where": "East through the Elder Age stone halls.",
           "completeOnFlag": "flag.m6-vigil-passed"
         },
         {
           "id": "horror",
           "text": "Find what is feeding on the broken ward",
+          "where": "The final chamber, at the east end of the Breach.",
           "completeOnFlag": "flag.m6-horror-beaten"
         },
         {
           "id": "ward",
           "text": "Decide the broken ward stone's fate",
+          "where": "The final chamber, at the east end of the Breach.",
           "completeOnFlag": "flag.m6-ward-chosen"
         }
       ],
@@ -204,6 +228,7 @@
         {
           "id": "choose",
           "text": "Decide who gets the proof",
+          "where": "Back in Silverdell: the manor, the chapel and the guildhall each want it.",
           "completeOnFlag": "flag.m7-proof-given"
         }
       ]

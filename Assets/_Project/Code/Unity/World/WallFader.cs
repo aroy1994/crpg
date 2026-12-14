@@ -112,6 +112,8 @@ namespace Crpg.Unity.World
         }
 
         /// <summary>P-2 fix 7: party members and creatures get their behind-a-prop outline (checked once a second, so new or swapped models get it too).</summary>
+        private Combat.CombatController _combat;
+
         private void OutlineFigures()
         {
             if (Time.unscaledTime < _nextOutline)
@@ -120,9 +122,29 @@ namespace Crpg.Unity.World
             }
 
             _nextOutline = Time.unscaledTime + 1f;
+            // Z-1 (D2): enemies get the outline only once the party has seen them; in darkness those also get a ring.
+            var exploration = Exploration.ExplorationController.Instance;
+            var dark = exploration != null && exploration.PlaceLight == Crpg.Game.Exploration.LightLevel.Darkness;
+            if (_combat == null)
+            {
+                _combat = FindAnyObjectByType<Combat.CombatController>();
+            }
+
+            var fighting = _combat != null && _combat.InCombat;
             foreach (var view in FindObjectsByType<Combat.CombatantView>(FindObjectsSortMode.None))
             {
-                BehindSilhouette.Apply(view.gameObject, view.Side == Crpg.Game.Combat.CombatSide.Enemies);
+                var enemy = view.Side == Crpg.Game.Combat.CombatSide.Enemies;
+                if (enemy)
+                {
+                    var seen = SeenEnemies.Look(view, _party != null ? _party.Members : null, dark, fighting);
+                    SeenEnemies.ShowRing(view, dark);
+                    if (!seen)
+                    {
+                        continue;
+                    }
+                }
+
+                BehindSilhouette.Apply(view.gameObject, enemy);
             }
 
             if (_party != null)

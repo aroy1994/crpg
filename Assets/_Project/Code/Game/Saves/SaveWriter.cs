@@ -25,6 +25,7 @@ namespace Crpg.Game.Saves
             header.PlaySeconds = party.PlaySeconds;
             header.PartyLevel = party.Members.Select(m => m.Level).DefaultIfEmpty(1).Max();
             header.Location = header.Location ?? scene?.Location;
+            header.Playthrough = party.PlaythroughId;
             var file = new SaveFile
             {
                 SaveVersion = SaveMigrations.CurrentVersion,
@@ -51,6 +52,7 @@ namespace Crpg.Game.Saves
                 },
                 Standing = party.Standing.Export(),
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
+                BeatenEncounters = party.BeatenEncounters.OrderBy(id => id, System.StringComparer.Ordinal).ToList(),
                 Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };

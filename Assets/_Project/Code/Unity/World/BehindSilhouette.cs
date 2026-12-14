@@ -44,6 +44,32 @@ namespace Crpg.Unity.World
             }
         }
 
+        private static Material _darkRing;
+
+        /// <summary>
+        /// Z-1 (R5-5): an unlit material in <paramref name="color"/> that always draws, for the ring under a seen enemy
+        /// in darkness (a lit ring is as black as the floor there). It's the silhouette shader with its depth test
+        /// turned inside out, so the build needs no new shader. Null when the shader is missing.
+        /// </summary>
+        public static Material DarkRing(Color color)
+        {
+            if (_darkRing != null)
+            {
+                return _darkRing;
+            }
+
+            var source = For(true);
+            if (source == null)
+            {
+                return null;
+            }
+
+            _darkRing = new Material(source) { name = "Dark Ring" };
+            _darkRing.SetColor(ColorId, color);
+            _darkRing.SetFloat("_Margin", -10000f);
+            return _darkRing;
+        }
+
         private static Material For(bool enemy)
         {
             if ((enemy ? _enemy : _party) != null)

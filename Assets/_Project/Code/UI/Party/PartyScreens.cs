@@ -446,6 +446,12 @@ namespace Crpg.UI.Party
                 Hints.OnPlayerAction(Time.unscaledTime);
             }
 
+            if (mouse != null && mouse.rightButton.wasPressedThisFrame)
+            {
+                _talkTarget = null;
+            }
+
+            TickTalk();
             Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
             {
@@ -711,7 +717,8 @@ namespace Crpg.UI.Party
             {
                 var index = i;
                 var member = Party.Members[i];
-                var tab = new Button(() => Select(index));
+                var tab = new Button();
+                UiKit.ActOnPress(tab, () => Select(index));
                 tab.AddToClassList("member-tab");
                 tab.EnableInClassList("member-tab--selected", index == Selected);
                 var image = new Image { image = PortraitLibrary.For(member.Build), scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
@@ -782,14 +789,26 @@ namespace Crpg.UI.Party
             _tip.Hide();
         }
 
-        /// <summary>U-3: the interactable under the pointer brightens (null: nothing is hovered).</summary>
+        /// <summary>
+        /// U-3: the interactable under the pointer brightens (null: nothing is hovered). Z-1 (D17): its name shows
+        /// beside the pointer too, in release builds as well; a building or camp with a <see cref="PlaceName"/> shows its.
+        /// </summary>
         private void Hover(Vector2? screen)
         {
             Interactable hovered = null;
-            if (screen.HasValue && viewCamera != null && Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen.Value), out var hit))
+            string name = null;
+            if (screen.HasValue && viewCamera != null)
             {
-                hovered = hit.collider.GetComponentInParent<Interactable>();
+                var ray = viewCamera.ScreenPointToRay(screen.Value);
+                if (Crpg.Unity.World.WorldPick.Raycast(ray, out var hit))
+                {
+                    hovered = hit.collider.GetComponentInParent<Interactable>();
+                }
+
+                name = hovered != null ? hovered.HoverText : Crpg.Unity.World.WorldPick.PlaceUnder(ray)?.DisplayName;
             }
+
+            ShowHoverName(name, screen);
 
             if (hovered == _hovered)
             {
@@ -809,9 +828,153 @@ namespace Crpg.UI.Party
         }
 
         private Interactable _hovered;
+        private Label _hoverName;
+
+        /// <summary>The name showing beside the pointer (null: none). For tests.</summary>
+        public string HoverName => _hoverName != null && _hoverName.style.display == DisplayStyle.Flex ? _hoverName.text : null;
+
+        private void ShowHoverName(string name, Vector2? screen)
+        {
+            if (string.IsNullOrEmpty(name) || !screen.HasValue || _root?.panel == null)
+            {
+                if (_hoverName != null)
+                {
+                    _hoverName.style.display = DisplayStyle.None;
+                }
+
+                return;
+            }
+
+            if (_hoverName == null)
+            {
+                _hoverName = new Label { pickingMode = PickingMode.Ignore };
+                _hoverName.AddToClassList("hover-name");
+                _root.Add(_hoverName);
+            }
+
+            var panel = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(screen.Value.x, Screen.height - screen.Value.y));
+            var local = _root.WorldToLocal(panel);
+            var width = _root.layout.width;
+            _hoverName.text = name;
+            _hoverName.style.left = !float.IsNaN(width) && local.x + 340f > width ? Mathf.Max(0f, local.x - 330f) : local.x + 18f;
+            _hoverName.style.top = Mathf.Max(0f, local.y - 34f);
+            _hoverName.style.display = DisplayStyle.Flex;
+        }
+
+        // ---- Z-1 (R5-9): walking up to someone before talking ----
+
+        /// <summary>The hero talks from this close (meters; 15 feet).</summary>
+        public const float TalkReach = 3f;
+
+        private Interactable _talkTarget;
+        private float _talkStarted;
+
+        /// <summary>The person the hero is walking over to talk to (null: nobody). For tests.</summary>
+        public Interactable WalkingToTalkTo => _talkTarget;
+
+        private void Talk(Interactable person)
+        {
+            var leader = Mover?.Leader;
+            if (leader == null || FlatDistance(leader.transform.position, person.transform.position) <= TalkReach)
+            {
+                StartTalk(person);
+                return;
+            }
+
+            // Walk over first: nobody starts a conversation from across the street.
+            Mover.Selection.SelectOnly(Crpg.Game.Movement.PartySelection.LeaderSlot);
+            Mover.RefreshSelection();
+            var away = leader.transform.position - person.transform.position;
+            away.y = 0f;
+            if (!Mover.OrderMove(person.transform.position + (away.normalized * 1.4f)))
+            {
+                // Nowhere to stand beside them (behind a counter): talk from here rather than not at all.
+                StartTalk(person);
+                return;
+            }
+
+            _talkTarget = person;
+            _talkStarted = Time.unscaledTime;
+        }
+
+        private void StartTalk(Interactable person)
+        {
+            _talkTarget = null;
+            CloseAll();
+            FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(person.YarnNode, person.DisplayName);
+        }
+
+        private void TickTalk()
+        {
+            if (_talkTarget == null)
+            {
+                return;
+            }
+
+            var leader = Mover?.Leader;
+            if (leader == null || !_talkTarget.isActiveAndEnabled || InCombat)
+            {
+                _talkTarget = null;
+                return;
+            }
+
+            var distance = FlatDistance(leader.transform.position, _talkTarget.transform.position);
+            if (distance <= TalkReach)
+            {
+                var person = _talkTarget;
+                leader.Agent.ResetPath();
+                StartTalk(person);
+            }
+            else if (Time.unscaledTime - _talkStarted > 0.5f && !leader.IsMoving)
+            {
+                // The walk ended as near as the ground allows: close enough to call across, or give up.
+                var person = _talkTarget;
+                _talkTarget = null;
+                if (distance <= TalkReach * 2.5f)
+                {
+                    StartTalk(person);
+                }
+            }
+        }
+
+        private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
+
+        // ---- Z-1 (R5-7, D3): the mine gate with no companion ----
+
+        /// <summary>The flag that says this party has had the going-in-alone warning.</summary>
+        public const string MineAloneWarnedFlag = "flag.mine-alone-warned";
+
+        /// <summary>True when the click on this exit was answered with the one-time warning instead of travelling.</summary>
+        private bool WarnedAboutGoingAlone(Interactable exit)
+        {
+            // Test parties walk through gates in scripted runs; the warning is for a real game.
+            if (GameSession.IsTestParty || exit.TargetScene != SceneNames.MineUpperWorkings || !ShouldWarnAboutGoingAlone(Party))
+            {
+                return false;
+            }
+
+            Party.Flags.Set(MineAloneWarnedFlag, true);
+            var hint = ContentSource.Registry.OfType<Crpg.Data.HintData>().FirstOrDefault(h => h.Trigger == Crpg.Data.HintData.MineAlone);
+            if (hint == null)
+            {
+                return false;
+            }
+
+            // Recorded as shown (so the Journal lists it), but shown even with hints turned off: it's a warning.
+            Crpg.Unity.Settings.OptionsService.Hints.Fire(Crpg.Data.HintData.MineAlone);
+            Crpg.Unity.Settings.OptionsService.Save();
+            Hints.Show(hint);
+            return true;
+        }
+
+        /// <summary>A hero with nobody else in the party, who hasn't been warned yet.</summary>
+        public static bool ShouldWarnAboutGoingAlone(PartyState party) =>
+            party != null && party.Members.Count <= 1 && party.Flags.IsDeclared(MineAloneWarnedFlag) && !party.Flags.GetBool(MineAloneWarnedFlag);
 
         private void ClickWorld(Vector2 screen)
         {
+            // Any new click in the world replaces "walk over and talk".
+            _talkTarget = null;
             if (viewCamera == null || !Crpg.Unity.World.WorldPick.Raycast(viewCamera.ScreenPointToRay(screen), out var hit))
             {
                 return;
@@ -844,6 +1007,15 @@ namespace Crpg.UI.Party
             {
                 OpenCamp();
             }
+            else if (interactable.Kind == InteractableKind.Sign)
+            {
+                // Z-1 (R5-4): the words stay up a while, for reading without holding the pointer still.
+                _notes?.ShowText(interactable.DisplayName + ": " + interactable.SignText, Time.unscaledTime, 8f);
+            }
+            else if (interactable.Kind == InteractableKind.Exit && WarnedAboutGoingAlone(interactable))
+            {
+                // The warning is up; the next click goes in.
+            }
             else if (interactable.Kind == InteractableKind.Exit)
             {
                 CloseAll();
@@ -860,8 +1032,7 @@ namespace Crpg.UI.Party
             }
             else if (interactable.Kind == InteractableKind.Talk)
             {
-                CloseAll();
-                FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(interactable.YarnNode, interactable.DisplayName);
+                Talk(interactable);
             }
             else
             {
@@ -896,7 +1067,34 @@ namespace Crpg.UI.Party
 
             var position = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
             var picked = panel.Pick(position);
-            return (picked != null && picked != _root) || (Drag != null && Drag.IsDragging);
+            return IsVisibleControl(picked, _root) || (Drag != null && Drag.IsDragging);
+        }
+
+        /// <summary>
+        /// Z-1 (R5-2): only something the player can see takes a click. Layout boxes with nothing drawn in them (the
+        /// right-hand column that holds the area box, the hints and the combat log) used to count as "over the UI", so
+        /// world clicks on that side of the screen were thrown away. A picked element counts when it, or a box it sits
+        /// in, draws something: a control, text, a background or a picture.
+        /// </summary>
+        internal static bool IsVisibleControl(VisualElement picked, VisualElement root)
+        {
+            for (var element = picked; element != null && element != root; element = element.parent)
+            {
+                if (element is Button || element is TextField || element is Toggle || element is Slider || element is Scroller || element is Image
+                    || (element is TextElement text && !string.IsNullOrEmpty(text.text)))
+                {
+                    return true;
+                }
+
+                var style = element.resolvedStyle;
+                if (style.backgroundColor.a > 0.02f || style.backgroundImage.texture != null || style.backgroundImage.sprite != null
+                    || style.backgroundImage.vectorImage != null || style.backgroundImage.renderTexture != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private bool IsTyping()

@@ -21,6 +21,12 @@ namespace Crpg.Unity.World
         /// a story trigger standing there does the rest. Appended last so saved scenes keep their kinds.
         /// </summary>
         Walk,
+
+        /// <summary>
+        /// Z-1 (R5-4): a signpost or notice. Pointing at it shows what it says; clicking it keeps the words on screen a
+        /// little longer. Appended last so saved scenes keep their kinds.
+        /// </summary>
+        Sign,
     }
 
     /// <summary>
@@ -51,7 +57,27 @@ namespace Crpg.Unity.World
         [SerializeField, Tooltip("Walk only: where the party walks to, relative to this object (zero: the object itself).")]
         private Vector3 walkOffset;
 
+        [SerializeField, Tooltip("Sign only: what it says.")]
+        private string signText = "";
+
         public InteractableKind Kind => kind;
+
+        /// <summary>Sign: the words on it.</summary>
+        public string SignText => signText;
+
+        /// <summary>Set up a Sign interactable from builder code.</summary>
+        public void MakeSign(string name, string text)
+        {
+            kind = InteractableKind.Sign;
+            displayName = name;
+            signText = text;
+        }
+
+        /// <summary>
+        /// Z-1 (D17): what shows beside the pointer over this: its name, and for a sign the words on it too. In release
+        /// builds as well; the floating world labels are the developer-only ones.
+        /// </summary>
+        public string HoverText => kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText : displayName;
 
         public string TargetScene => targetScene;
 

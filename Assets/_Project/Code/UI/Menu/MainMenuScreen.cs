@@ -116,7 +116,8 @@ namespace Crpg.UI.Menu
             foreach (var id in QuickStartBuildIds.Where(registry.Contains))
             {
                 var build = registry.Get<BuildData>(id);
-                var card = new Button(() => StartWith(build));
+                var card = new Button();
+                UiKit.ActOnPress(card, () => StartWith(build));
                 card.AddToClassList("quick-card");
                 var image = new Image { image = PortraitLibrary.For(build), scaleMode = ScaleMode.ScaleAndCrop };
                 image.AddToClassList("portrait-image");

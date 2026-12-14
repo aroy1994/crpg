@@ -26,11 +26,12 @@ namespace Crpg.UI.Common
         public static Button Button(string text, Action onClick, params string[] classes)
         {
             // U-6: every button clicks (silent until the cue has a clip).
-            var button = new Button(() =>
+            var button = new Button { text = text };
+            ActOnPress(button, () =>
             {
                 Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClick);
                 onClick?.Invoke();
-            }) { text = text };
+            });
             button.AddToClassList("crpg-button");
             foreach (var c in classes)
             {
@@ -38,6 +39,45 @@ namespace Crpg.UI.Common
             }
 
             return button;
+        }
+
+        /// <summary>
+        /// Z-1 (R5-1): the button acts on the press itself, not on the release. UI Toolkit's own click needs the press
+        /// and the release to land on the same live button, so a button that is rebuilt between the two (a HUD that
+        /// redraws, a text box giving up focus) or a press that arrives with no pointer movement before it (touchpads,
+        /// tablets, remote tools) could lose the first click. Keyboard and gamepad "submit" still go through clicked.
+        /// </summary>
+        public static void ActOnPress(Button button, Action act)
+        {
+            var pressHandled = false;
+            button.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (e.button != 0 || !button.enabledInHierarchy)
+                {
+                    return;
+                }
+
+                pressHandled = true;
+                Crpg.Unity.Interface.UiPointer.PressTaken();
+                act?.Invoke();
+            }, TrickleDown.TrickleDown);
+            button.clicked += () =>
+            {
+                // The release of a press that already acted: nothing more to do.
+                if (pressHandled)
+                {
+                    pressHandled = false;
+                    return;
+                }
+
+                act?.Invoke();
+            };
+
+            // The press is over once the button is let go (or the pointer is taken away): forget it after the click
+            // had its turn, so a later keyboard submit is never swallowed.
+            void Forget() => button.schedule.Execute(() => pressHandled = false);
+            button.RegisterCallback<PointerUpEvent>(_ => Forget(), TrickleDown.TrickleDown);
+            button.RegisterCallback<PointerCaptureOutEvent>(_ => Forget());
         }
 
         public static VisualElement Row(params VisualElement[] children)
@@ -64,7 +104,8 @@ namespace Crpg.UI.Common
         /// <summary>A selectable card: title, one line of facts, and the description shown on hover.</summary>
         public static Button Option(string title, string facts, string description, bool selected, Action onClick, HoverTip tip)
         {
-            var button = new Button(onClick);
+            var button = new Button();
+            ActOnPress(button, onClick);
             button.AddToClassList("option");
             button.EnableInClassList("option--selected", selected);
             // P-3 fix 16: a chosen card says so in words too, not only in colour.

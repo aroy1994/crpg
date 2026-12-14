@@ -58,6 +58,11 @@ namespace Crpg.Game.Saves
 
             var party = new PartyState(registry, Math.Max(0, file.Copper));
             party.PlaySeconds = file.Header?.PlaySeconds ?? 0;
+            if (!string.IsNullOrEmpty(file.Header?.Playthrough))
+            {
+                party.PlaythroughId = file.Header.Playthrough;
+            }
+
             party.Difficulty = System.Enum.TryParse<Combat.Difficulty>(file.Difficulty ?? "normal", true, out var difficulty) ? difficulty : Combat.Difficulty.Normal;
             party.Clock.Restore(file.Clock.Seconds, file.Clock.LastRestStarted, file.Clock.Immunities);
             foreach (var raw0 in file.Party)
@@ -97,6 +102,8 @@ namespace Crpg.Game.Saves
             party.Standing.Import(file.Standing, missingStanding);
             missing.UnionWith(missingStanding);
             party.Flags.Import(file.Flags);
+            party.BeatenEncounters.Clear();
+            party.BeatenEncounters.UnionWith(file.BeatenEncounters ?? new List<string>());
             missing.UnionWith(party.Flags.Undeclared.Keys);
             var missingQuests = new List<string>();
             party.Quests.Import(file.Quests, missingQuests);

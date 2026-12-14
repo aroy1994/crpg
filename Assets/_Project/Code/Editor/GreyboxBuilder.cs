@@ -387,6 +387,40 @@ namespace Crpg.Editor
             label.AddComponent<DevOnly>();
         }
 
+        /// <summary>
+        /// Z-1 (R5-4, D17): a developer label over a place, plus the name players see when they point at the place: a
+        /// trigger box on the ground under the label (text in brackets is left off the player's name).
+        /// </summary>
+        private static void PlaceLabel(GameObject parent, string text, Vector3 at, float size = 1f, float footprint = 8f)
+        {
+            Label(parent, text, at, size);
+            var cut = text.IndexOf(" (", StringComparison.Ordinal);
+            var name = cut > 0 ? text.Substring(0, cut) : text;
+            var box = new GameObject("Place " + name);
+            box.transform.SetParent(parent.transform, false);
+            box.transform.position = new Vector3(at.x, 2.5f, at.z);
+            box.AddComponent<BoxCollider>().size = new Vector3(footprint, 5f, footprint);
+            box.AddComponent<PlaceName>().Set(name);
+        }
+
+        /// <summary>Z-1 (R5-4): makes a signpost readable: pointing at it or clicking it shows <paramref name="text"/>.</summary>
+        private static void Sign(GameObject post, string name, string text)
+        {
+            if (post == null)
+            {
+                return;
+            }
+
+            if (post.GetComponent<Collider>() == null)
+            {
+                var box = post.AddComponent<BoxCollider>();
+                box.center = new Vector3(0f, 1.2f, 0f);
+                box.size = new Vector3(1.2f, 2.4f, 1.2f);
+            }
+
+            post.AddComponent<Interactable>().MakeSign(name, text);
+        }
+
         private static SpawnPoint Spawn(GameObject parent, string id, Vector3 at, float yaw)
         {
             var spawn = new GameObject("Spawn " + id).AddComponent<SpawnPoint>();

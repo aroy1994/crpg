@@ -1,0 +1,10 @@
+{
+  "id": "flag.mine-alone-warned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine gate: warned about going alone",
+  "description": "Z-1: the one-time warning at the mine gate has been shown to this party.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The mine gate, the first time a hero with no companion clicks it."
+}

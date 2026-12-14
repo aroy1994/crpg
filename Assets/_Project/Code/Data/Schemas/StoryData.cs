@@ -132,6 +132,9 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string Text { get; set; }
 
+        /// <summary>Z-1 (D1): one line saying where to go for it, shown under the objective in the Journal (optional).</summary>
+        public string Where { get; set; }
+
         /// <summary>Nice to do, but the stage can move on without it.</summary>
         public bool Optional { get; set; }
 

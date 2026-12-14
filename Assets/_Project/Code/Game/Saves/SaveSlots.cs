@@ -123,17 +123,21 @@ namespace Crpg.Game.Saves
                 return new SaveResult { Message = "Autosave skipped: one was made moments ago." };
             }
 
-            var existing = List().Where(s => System.IO.Path.GetFileName(s.Path).StartsWith(AutosavePrefix)).ToList();
+            // Z-1 (D6): each playthrough rotates through its own slots ("autosave-<playthrough>-1" and so on), so two
+            // characters' games never write over each other. The shared "autosave-1..3" files from before stay where
+            // they are, readable, until the player deletes them.
+            var prefix = AutosavePrefixFor((string)save?["header"]?["playthrough"]);
+            var existing = List().Where(s => IsAutosaveSlot(s.Path, prefix)).ToList();
             string file = null;
             for (var i = 1; i <= _settings.AutosaveSlots && file == null; i++)
             {
-                if (existing.All(s => System.IO.Path.GetFileNameWithoutExtension(s.Path) != AutosavePrefix + i))
+                if (existing.All(s => System.IO.Path.GetFileNameWithoutExtension(s.Path) != prefix + i))
                 {
-                    file = AutosavePrefix + i;
+                    file = prefix + i;
                 }
             }
 
-            file = file ?? System.IO.Path.GetFileNameWithoutExtension(existing.Where(s => IsAutosaveSlot(s.Path)).OrderBy(s => s.Header?.SavedAtUtc ?? DateTime.MinValue).First().Path);
+            file = file ?? System.IO.Path.GetFileNameWithoutExtension(existing.OrderBy(s => s.Header?.SavedAtUtc ?? DateTime.MinValue).First().Path);
             var result = Write(save, file, SaveKind.Auto, "Autosave", thumbnail);
             if (result.Saved)
             {
@@ -155,10 +159,17 @@ namespace Crpg.Game.Saves
 
         public JObject Read(SaveSlotInfo slot) => SaveFormat.Parse(File.ReadAllText(slot.Path));
 
-        private bool IsAutosaveSlot(string path)
+        /// <summary>"autosave-<playthrough>-" (or the old shared "autosave-" when the save names no playthrough).</summary>
+        public static string AutosavePrefixFor(string playthrough)
+        {
+            var safe = new string((playthrough ?? string.Empty).Where(c => char.IsLetterOrDigit(c) || c == '_').ToArray());
+            return safe.Length == 0 ? AutosavePrefix : AutosavePrefix + safe + "-";
+        }
+
+        private bool IsAutosaveSlot(string path, string prefix)
         {
             var name = System.IO.Path.GetFileNameWithoutExtension(path);
-            return name.StartsWith(AutosavePrefix) && int.TryParse(name.Substring(AutosavePrefix.Length), out var n) && n >= 1 && n <= _settings.AutosaveSlots;
+            return name.StartsWith(prefix) && int.TryParse(name.Substring(prefix.Length), out var n) && n >= 1 && n <= _settings.AutosaveSlots;
         }
 
         private SaveResult Write(JObject save, string file, SaveKind kind, string name, byte[] thumbnail)

@@ -78,6 +78,25 @@ namespace Crpg.Tests.PlayMode
             yield return null;
         }
 
+        /// <summary>
+        /// Z-1 (R5-1): a press that arrives with no pointer movement before it, as a touch screen or a remote desktop
+        /// sends it: the pointer jumps to the point and the button goes down in the same input event, so nothing was
+        /// hovered or focused first. Park the pointer somewhere else before calling this.
+        /// </summary>
+        public static IEnumerator PressWithoutMoving(Vector2 screen, int heldFrames = 2)
+        {
+            var mouse = Mouse;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = screen }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left, true));
+            for (var i = 0; i < heldFrames; i++)
+            {
+                yield return null;
+            }
+
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = screen }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left, false));
+            yield return null;
+            yield return null;
+        }
+
         /// <summary>Moves the pointer without clicking (for hover).</summary>
         public static IEnumerator Point(Vector2 screen)
         {
