@@ -19,7 +19,7 @@ namespace Crpg.Tests.PlayMode
             var combat = (CombatController)null;
             yield return VanceTurnNearEnemies(c => combat = c);
             var hud = Object.FindAnyObjectByType<Crpg.UI.Combat.CombatHud>();
-            var numbered = combat.Encounter.Combatants.Where(c => c.ShortName != null).ToList();
+            var numbered = combat.Encounter.Combatants.Where(c => c.Side == Crpg.Game.Combat.CombatSide.Enemies && c.Name.Any(char.IsDigit)).ToList();
             Assert.IsNotEmpty(numbered, "several Hollow Banner cutthroats: numbered short names");
             hud.MoreOpen = true;
             yield return new WaitForSeconds(0.4f);

@@ -276,6 +276,7 @@ namespace Crpg.UI.Menu
             var pace = Math.Max(0, paces.ToList().FindIndex(x => Math.Abs(x.Pace - p.EnemyTurnPace) < 0.01f));
             body.Add(Choice("Enemy turn speed", paces.Select(x => x.Name).ToList(), pace, i => { p.EnemyTurnPace = paces[i].Pace; ChangedGameplay(); }));
 
+            body.Add(Check("Confirm moves with a second click", p.ConfirmMoves, on => { p.ConfirmMoves = on; ChangedGameplay(); }));
             body.Add(Check("Open each new roll's breakdown in the combat log", p.ShowRollBreakdowns, on => { p.ShowRollBreakdowns = on; ChangedGameplay(); }));
             body.Add(Check("Autosave", p.Autosave, on => { p.Autosave = on; ChangedGameplay(); }));
             body.Add(Check("Tutorial hints", p.Hints, on => { p.Hints = on; ChangedGameplay(); }));

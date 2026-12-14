@@ -12,6 +12,20 @@ namespace Crpg.Game.Combat
     {
         private static readonly Regex TrailingModifier = new Regex(@"^(?<dice>.*?)(?<mod>[+-]\d+)?$");
 
+        public const string EliteTag = "Elite";
+        public const string WeakTag = "Weak";
+
+        /// <summary>The small tag shown beside an adjusted creature's name ("Elite", "Weak"), or null for a normal one.</summary>
+        public static string Tag(Adjustment adjustment)
+        {
+            switch (adjustment)
+            {
+                case Adjustment.Elite: return EliteTag;
+                case Adjustment.Weak: return WeakTag;
+                default: return null;
+            }
+        }
+
         public static CreatureData Adjusted(CreatureData data, Adjustment adjustment)
         {
             if (adjustment == Adjustment.Normal)
@@ -21,7 +35,7 @@ namespace Crpg.Game.Combat
 
             var copy = JsonConvert.DeserializeObject<CreatureData>(JsonConvert.SerializeObject(data));
             var delta = CreatureAdjustment.Modifier(adjustment);
-            copy.Name = $"{(adjustment == Adjustment.Elite ? "Elite" : "Weak")} {data.Name}";
+            // Z-2 (R5-12): the name stays the creature's own; the adjustment shows as a small tag (see Tag).
             copy.Level = CreatureAdjustment.Level(data.Level, adjustment);
             copy.HitPoints = CreatureAdjustment.AdjustedHitPoints(data.Level, data.HitPoints, adjustment);
             copy.ArmorClass += delta;

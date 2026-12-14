@@ -14,6 +14,21 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>Rogue feat: a Stride of half your Speed or less doesn't trigger reactions.</summary>
         public const string MobilityFeatId = "feat.mobility";
 
+        /// <summary>
+        /// Z-2 (R5-13): nobody Strides less than this many feet. A shorter move isn't worth an action: the player's click
+        /// is ignored, and the enemy AI Steps or does something else (see <see cref="IsTooShort"/>).
+        /// </summary>
+        public const float MinimumFeet = 5f;
+
+        /// <summary>True when a walk of this many feet is too short to be a Stride (a hair under 5 feet still counts as 5).</summary>
+        public static bool IsTooShort(float pathFeet) => pathFeet < MinimumFeet - CombatGeometry.ToleranceFeet;
+
+        /// <summary>
+        /// Z-2 (R5-14): how far the actor can still walk this turn if every action left goes to Striding, in feet of path
+        /// (difficult terrain already counted by whoever measures the path).
+        /// </summary>
+        public static float ReachFeet(Combatant actor) => actor.Creature.Turn.ActionsRemaining * (float)Math.Max(0, actor.Creature.MoveSpeed);
+
         public string Id => "action.stride";
 
         public string Name => "Stride";
@@ -64,7 +79,43 @@ namespace Crpg.Game.Combat.Actions
                 return "No path there.";
             }
 
-            return StridesFor(path, actor.Creature.MoveSpeed) > actor.Creature.Turn.ActionsRemaining ? "Too far for the actions left." : null;
+            return StridesFor(path, actor.Creature.MoveSpeed) > actor.Creature.Turn.ActionsRemaining ? TooFar : null;
+        }
+
+        /// <summary>Why a Stride to a spot that needs more actions than are left is refused.</summary>
+        public const string TooFar = "Too far for the actions left.";
+
+        /// <summary>
+        /// Z-2 (R5-14): the farthest spot along the walk toward <paramref name="to"/> that the actor can reach with the
+        /// actions left, or null when it can't usefully move that way (no actions, no path, or under 5 feet). Difficult
+        /// terrain on the way shortens it.
+        /// </summary>
+        public static GroundPoint? FarthestReachable(Encounter encounter, Combatant actor, GroundPoint to)
+        {
+            var reach = ReachFeet(actor);
+            var actions = actor.Creature.Turn.ActionsRemaining;
+            var budget = reach;
+
+            // Difficult terrain makes a stretch cost more than its length, so the first guess can overshoot: pull it
+            // back by the overshoot and try again. A handful of tries is plenty; without such terrain the first fits.
+            for (var attempt = 0; attempt < 6 && budget > 0f; attempt++)
+            {
+                var spot = encounter.Terrain.PointAlongPath(actor.Position, to, budget);
+                var feet = PathFeet(encounter, actor, spot);
+                if (float.IsInfinity(feet) || float.IsNaN(feet))
+                {
+                    return null;
+                }
+
+                if (StridesFor(feet, actor.Creature.MoveSpeed) <= actions)
+                {
+                    return IsTooShort(feet) ? (GroundPoint?)null : spot;
+                }
+
+                budget -= Math.Max(1f, feet - reach);
+            }
+
+            return null;
         }
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)

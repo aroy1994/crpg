@@ -425,7 +425,7 @@ namespace Crpg.Game.Combat
 
             if (flat != null)
             {
-                Log.Add(summary, $"Flat check: d20 ({flat.NaturalRoll}) vs DC {flat.Dc}: {CombatLog.DescribeDegree(flat.Degree)}");
+                Log.Add(summary, $"Flat check: d20 ({flat.NaturalRoll}) vs DC {flat.Dc}: {CombatLog.DescribeFlatDegree(flat.Degree)}");
             }
             else
             {

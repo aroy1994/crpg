@@ -170,6 +170,12 @@ namespace Crpg.Game.Settings
         /// <summary>U-5: shake the camera on critical hits.</summary>
         public bool CameraShake { get; set; } = true;
 
+        /// <summary>
+        /// Z-2 (D8): a Stride in combat takes two clicks (the first shows where it goes, the second moves). On by
+        /// default, and on for an options file written before this existed.
+        /// </summary>
+        public bool ConfirmMoves { get; set; } = true;
+
         public void Clamp()
         {
             EnemyTurnPace = float.IsNaN(EnemyTurnPace) ? 1f : Math.Max(0f, Math.Min(3f, EnemyTurnPace));

@@ -62,12 +62,14 @@ namespace Crpg.Tests.PlayMode
             screens.GameMenu.OpenOptions();
             screens.GameMenu.SetDifficulty(Difficulty.Hard);
             yield return null;
-            Assert.IsTrue(EnemyFigures().All(v => v.Combatant.Creature.Name.StartsWith("Elite ")));
+            Assert.IsTrue(EnemyFigures().All(v => v.Combatant.AdjustmentTag == CreatureAdjuster.EliteTag), "Z-2: elite is a tag, not in the name");
+            Assert.IsFalse(EnemyFigures().Any(v => v.Combatant.Name.Contains("Elite")));
             Assert.IsTrue(EnemyFigures().All(v => v.Combatant.ExperienceLevel == 1), "XP still counts them at level 1");
 
             screens.GameMenu.SetDifficulty(Difficulty.Story);
             yield return null;
-            Assert.IsTrue(EnemyFigures().All(v => v.Combatant.Creature.Name.StartsWith("Weak ")));
+            Assert.IsTrue(EnemyFigures().All(v => v.Combatant.AdjustmentTag == CreatureAdjuster.WeakTag));
+            Assert.IsFalse(EnemyFigures().Any(v => v.Combatant.Name.Contains("Weak")));
             Assert.IsTrue(Bandits().Plan.Creatures.All(c => c.Final == Adjustment.Weak));
             screens.GameMenu.Close();
         }

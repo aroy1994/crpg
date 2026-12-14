@@ -153,6 +153,12 @@ namespace Crpg.Game.Combat
             }
         }
 
+        /// <summary>
+        /// Z-2 (R5-11): a flat check with only two outcomes (targeting a concealed foe, acting while grabbed, ending
+        /// persistent damage) passes or fails: a low roll is a "failure", never a "critical failure".
+        /// </summary>
+        public static string DescribeFlatDegree(DegreeOfSuccess degree) => degree.IsSuccess() ? "success" : "failure";
+
         private static string DescribeType(DamageTypeOutcome outcome)
         {
             var text = $"{outcome.Final} {outcome.Type}";

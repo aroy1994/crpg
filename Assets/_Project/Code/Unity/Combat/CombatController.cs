@@ -213,6 +213,31 @@ namespace Crpg.Unity.Combat
 
         public event Action CombatStarted;
 
+        /// <summary>Z-2 (R5-15): an action got under way (the HUD closes its spell list after a cast).</summary>
+        public event Action<ICombatAction> ActionPerformed;
+
+        /// <summary>
+        /// Z-2 (R5-10): how long world clicks are ignored after a fight starts, in real seconds, so a walking click made
+        /// as the fight began doesn't spend an action.
+        /// </summary>
+        public const float DefaultStartClickHoldSeconds = 1f;
+
+        /// <summary>See <see cref="DefaultStartClickHoldSeconds"/> (tests that click at once set it to 0).</summary>
+        public float StartClickHoldSeconds { get; set; } = DefaultStartClickHoldSeconds;
+
+        private float _combatStartedAt = float.NegativeInfinity;
+
+        /// <summary>Z-2 (R5-10): true for the first moment of a fight, while clicks on the world are ignored.</summary>
+        public bool IgnoringWorldClicks => InCombat && Time.unscaledTime - _combatStartedAt < StartClickHoldSeconds;
+
+        /// <summary>
+        /// Z-2 (R5-15): set by the HUD: true while one of its menus (the spell list, the More row) is open, so Esc
+        /// closes that first instead of opening the game menu.
+        /// </summary>
+        public Func<bool> HudMenuOpen { get; set; }
+
+        public bool HasOpenHudMenu => HudMenuOpen != null && HudMenuOpen();
+
         public event Action<EncounterState> CombatEnded;
 
         public CombatantView ViewOf(Combatant combatant) => combatant != null && _views.TryGetValue(combatant, out var view) ? view : null;
@@ -395,6 +420,8 @@ namespace Crpg.Unity.Combat
                 });
             }
             PendingAction = null;
+            _armedStride = null;
+            _combatStartedAt = Time.unscaledTime;
             CombatStarted?.Invoke();
             Crpg.Game.Story.HintEvents.Raise(HintData.CombatStarted);
             // P-2 fix 13: a new game's first fight is the tutorial, so the player acts first (not for the test party).
@@ -516,7 +543,13 @@ namespace Crpg.Unity.Combat
             whyNot = why;
 
             // Paused on a hero point question: the action is under way (its actions are spent).
-            return !finished || outcome != null;
+            var underWay = !finished || outcome != null;
+            if (underWay)
+            {
+                ActionPerformed?.Invoke(action);
+            }
+
+            return underWay;
         }
 
         /// <summary>Walks whoever the action moved, keeps the target in view, shows the floating text.</summary>
@@ -639,7 +672,9 @@ namespace Crpg.Unity.Combat
             }
 
             var clickedView = hit.collider.GetComponentInParent<CombatantView>();
-            var clicked = mouse.leftButton.wasPressedThisFrame;
+
+            // Z-2 (R5-10): for the first second of a fight the world shows previews but takes no clicks.
+            var clicked = mouse.leftButton.wasPressedThisFrame && !IgnoringWorldClicks;
             if (PendingAction is CastSpellAction aimed && aimed.TargetKind == ActionTargetKind.Ground)
             {
                 // Area spells aim at the ground; a creature under the mouse just marks the spot.
@@ -728,8 +763,13 @@ namespace Crpg.Unity.Combat
             }
         }
 
-        /// <summary>Strides shorter than this are ignored.</summary>
-        public const float MinimumStrideFeet = 5f;
+        /// <summary>Strides shorter than this are ignored (the enemy AI keeps to the same rule).</summary>
+        public const float MinimumStrideFeet = StrideAction.MinimumFeet;
+
+        private static readonly Color BlockedPathColor = new Color(0.9f, 0.25f, 0.2f);
+
+        /// <summary>Z-2 (R5-14): the part of an out-of-reach path the hero can still walk this turn.</summary>
+        private LineRenderer _reachLine;
 
         /// <summary>How near the first click the second one must land to confirm a Stride.</summary>
         private const float StrideConfirmMeters = 0.6f;
@@ -761,40 +801,99 @@ namespace Crpg.Unity.Combat
             // A-3: difficult terrain costs 5 extra feet per 5 feet, greater difficult terrain 10 (the level's areas and spell zones).
             var extra = DifficultTerrain.ExtraFeet(Encounter, actor, actor.Position, target.Point.Value);
             var feet = Feet.ToFeet(UnityCombatTerrain.GroundLength(corners)) + extra;
-            var whyNot = action.WhyNot(Encounter, actor, target) ?? Encounter.ConditionBlock(action, actor);
+            var blocked = Encounter.ConditionBlock(action, actor);
+            var whyNot = action.WhyNot(Encounter, actor, target) ?? blocked;
             var cost = action is StrideAction ? StrideAction.StridesFor(feet, actor.Creature.MoveSpeed) : action.Cost(Encounter, actor, target);
-            ShowPath(corners, whyNot == null ? CostColor(cost) : new Color(0.9f, 0.25f, 0.2f));
             var terrain = extra > 0.5f ? $"  (difficult terrain +{Mathf.RoundToInt(extra)} ft)" : string.Empty;
+            ShowPath(corners, whyNot == null ? CostColor(cost) : BlockedPathColor);
             HoverText = whyNot == null ? $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}{terrain}" : $"{action.Name}: {whyNot} ({Feet.Describe(feet)}{terrain})";
+            if (action is StrideAction && whyNot == StrideAction.TooFar && blocked == null)
+            {
+                // Z-2 (R5-14): too far for the actions left: offer the part of the way the hero can still go.
+                HoverPartWay(actor, action, from, target, clicked);
+                return;
+            }
+
             if (action is StrideAction && whyNot == null)
             {
-                // P-2 fix 8 (owner choice 3): a Stride takes two clicks: the first shows where it goes, the second moves.
                 // Moves under 5 feet are ignored (a click on your own feet, a nudge).
-                var end = corners[corners.Count - 1];
                 if (feet < MinimumStrideFeet)
                 {
                     HoverText = $"{action.Name}: too short to move (under {MinimumStrideFeet} ft)";
                     return;
                 }
 
-                var armed = _armedStride.HasValue && Vector3.Distance(_armedStride.Value, end) <= StrideConfirmMeters;
-                HoverText += armed ? "\nClick again to move" : "\nClick to choose, click again to move";
-                if (clicked && !armed)
+                if (!ConfirmStride(corners[corners.Count - 1], clicked))
                 {
-                    _armedStride = end;
-                    HoverText = $"{action.Name}: {Pips(cost)}  {Feet.Describe(feet)}{terrain}\nClick again to move";
                     return;
-                }
-
-                if (clicked)
-                {
-                    _armedStride = null;
                 }
             }
 
             if (clicked && whyNot == null)
             {
                 TryPerform(action, target, out _);
+                PendingAction = null;
+            }
+        }
+
+        /// <summary>
+        /// The Stride's click rule, adding its hint to the hover text. With "Confirm moves with a second click" on (P-2
+        /// fix 8; an option since Z-2, D8) the first click chooses the spot and a second one near it moves; with it off
+        /// one click moves. Returns true when this click should move.
+        /// </summary>
+        private bool ConfirmStride(Vector3 end, bool clicked)
+        {
+            if (!Crpg.Game.Settings.GameplayOptions.ConfirmMoves)
+            {
+                _armedStride = null;
+                HoverText += "\nClick to move";
+                return clicked;
+            }
+
+            var armed = _armedStride.HasValue && Vector3.Distance(_armedStride.Value, end) <= StrideConfirmMeters;
+            if (clicked && !armed)
+            {
+                _armedStride = end;
+                HoverText += "\nClick again to move";
+                return false;
+            }
+
+            HoverText += armed ? "\nClick again to move" : "\nClick to choose, click again to move";
+            if (clicked)
+            {
+                _armedStride = null;
+            }
+
+            return clicked;
+        }
+
+        /// <summary>
+        /// Z-2 (R5-14): the spot is too far for the actions left. The whole path stays red; the stretch the hero can
+        /// still walk is drawn over it in the usual colors, the hover text says how far that is, and a click (two with
+        /// the confirm option) Strides to the end of that stretch.
+        /// </summary>
+        private void HoverPartWay(Combatant actor, ICombatAction action, Vector3 from, ActionTarget wanted, bool clicked)
+        {
+            var spot = StrideAction.FarthestReachable(Encounter, actor, wanted.Point.Value);
+            var corners = spot.HasValue ? Terrain.Corners(from, Terrain.ToWorld(spot.Value)) : null;
+            if (corners == null)
+            {
+                return;
+            }
+
+            var partWay = ActionTarget.At(Terrain.ToFeet(corners[corners.Count - 1]));
+            var feet = StrideAction.PathFeet(Encounter, actor, partWay.Point.Value);
+            if (action.WhyNot(Encounter, actor, partWay) != null || StrideAction.IsTooShort(feet))
+            {
+                return;
+            }
+
+            var cost = StrideAction.StridesFor(feet, actor.Creature.MoveSpeed);
+            ShowReach(corners, CostColor(cost));
+            HoverText += $"\nYou can get {Feet.Describe(feet)} of the way: {Pips(cost)}";
+            if (ConfirmStride(corners[corners.Count - 1], clicked))
+            {
+                TryPerform(action, partWay, out _);
                 PendingAction = null;
             }
         }
@@ -1105,6 +1204,7 @@ namespace Crpg.Unity.Combat
                 var data = hasPlan ? plan.data : registry.Get<CreatureData>(view.ContentId);
                 view.Combatant = CombatantFactory.FromCreature(data, $"{view.ContentId}#{enemyOrder}", enemyOrder++, view.Side, registry);
                 view.Combatant.ExperienceLevel = hasPlan ? plan.experienceLevel : (int?)null;
+                view.Combatant.AdjustmentTag = hasPlan ? plan.tag : null;
                 view.Combatant.Position = Terrain.ToFeet(view.transform.position);
             }
 
@@ -1190,9 +1290,9 @@ namespace Crpg.Unity.Combat
         /// 4-8: plans each encounter in the scene for the party and fits the figures to it: reuses figures of the same
         /// creature, copies one for each extra, hides the rest. Returns the stat block (elite/weak applied) for each figure.
         /// </summary>
-        private Dictionary<CombatantView, (CreatureData data, int experienceLevel)> PlanEncounters(ContentRegistry registry)
+        private Dictionary<CombatantView, (CreatureData data, int experienceLevel, string tag)> PlanEncounters(ContentRegistry registry)
         {
-            var result = new Dictionary<CombatantView, (CreatureData, int)>();
+            var result = new Dictionary<CombatantView, (CreatureData, int, string)>();
             var party = Party;
             foreach (var marker in FindObjectsByType<EncounterMarker>(FindObjectsInactive.Exclude))
             {
@@ -1220,7 +1320,7 @@ namespace Crpg.Unity.Combat
                     figure.gameObject.SetActive(true);
                     figure.SetSide(SideOf(creature));
                     var data = CreatureAdjuster.Adjusted(registry.Get<CreatureData>(creature.CreatureId), creature.Final);
-                    result[figure] = (data, plan.ExperienceLevel(creature, registry));
+                    result[figure] = (data, plan.ExperienceLevel(creature, registry), CreatureAdjuster.Tag(creature.Final));
                 }
 
                 foreach (var spare in figures.Except(used))
@@ -1284,16 +1384,20 @@ namespace Crpg.Unity.Combat
             }
         }
 
-        /// <summary>Several of the same creature get numbers so the log can tell them apart.</summary>
+        /// <summary>
+        /// Z-2 (R5-12): every stat-block creature gets its one short display name (<see cref="TurnOrderNames.Display"/>),
+        /// used on its turn-order tile, in the log and in tooltips. Several of the same creature on a side get numbers
+        /// so they can be told apart. Weak and elite never show in the name (see <see cref="Combatant.AdjustmentTag"/>).
+        /// </summary>
         private void NameEnemies()
         {
-            foreach (var group in combatants.Where(v => v.Side == CombatSide.Enemies && v.gameObject.activeSelf).GroupBy(v => v.ContentId).Where(g => g.Count() > 1))
+            foreach (var group in combatants.Where(v => v.Side != CombatSide.Party && v.Combatant != null && v.gameObject.activeSelf).GroupBy(v => (v.Side, v.ContentId)))
             {
+                var several = group.Count() > 1;
                 var number = 1;
                 foreach (var view in group)
                 {
-                    view.Combatant.ShortName = TurnOrderNames.Numbered(view.Combatant.Creature.Name, number);
-                    view.Combatant.DisplayName = $"{view.Combatant.Creature.Name} {number++}";
+                    view.Combatant.DisplayName = TurnOrderNames.Display(view.Combatant.Creature.Name, several ? number++ : 0);
                 }
             }
         }
@@ -1422,24 +1526,52 @@ namespace Crpg.Unity.Combat
 
         private void ShowPath(IReadOnlyList<Vector3> corners, Color color)
         {
-            if (pathLine == null)
+            // Each new path starts without a part-way stretch; HoverPartWay draws one after this when it applies.
+            HideReach();
+            DrawLine(pathLine, corners, color, 0.08f);
+        }
+
+        /// <summary>Z-2 (R5-14): draws the reachable stretch just above the (red) full path, on a copy of the path line.</summary>
+        private void ShowReach(IReadOnlyList<Vector3> corners, Color color)
+        {
+            if (_reachLine == null && pathLine != null)
+            {
+                _reachLine = Instantiate(pathLine, pathLine.transform.parent);
+                _reachLine.name = "Reachable Path";
+            }
+
+            DrawLine(_reachLine, corners, color, 0.11f);
+        }
+
+        private static void DrawLine(LineRenderer line, IReadOnlyList<Vector3> corners, Color color, float lift)
+        {
+            if (line == null)
             {
                 return;
             }
 
-            pathLine.enabled = true;
-            pathLine.positionCount = corners.Count;
+            line.enabled = true;
+            line.positionCount = corners.Count;
             for (var i = 0; i < corners.Count; i++)
             {
-                pathLine.SetPosition(i, corners[i] + (Vector3.up * 0.08f));
+                line.SetPosition(i, corners[i] + (Vector3.up * lift));
             }
 
-            pathLine.startColor = color;
-            pathLine.endColor = color;
+            line.startColor = color;
+            line.endColor = color;
+        }
+
+        private void HideReach()
+        {
+            if (_reachLine != null)
+            {
+                _reachLine.enabled = false;
+            }
         }
 
         private void HidePath()
         {
+            HideReach();
             if (pathLine != null)
             {
                 pathLine.enabled = false;

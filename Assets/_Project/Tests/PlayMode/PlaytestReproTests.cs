@@ -309,6 +309,7 @@ namespace Crpg.Tests.PlayMode
             OpeningSceneTests.Warp(marker.transform.position + new Vector3(6f, 0f, 0f));
             yield return OpeningSceneTests.WaitFor(() => combat.InCombat, "the rat spotting the party", 10f);
             combat.Brain = new OpeningSceneTests.PassiveBrain();
+            combat.StartClickHoldSeconds = 0f; // Z-2: this test clicks at once; the start-of-fight hold has its own check
             Assert.AreEqual(Crpg.Game.Combat.CombatSide.Party, combat.Encounter.Active.Side, "the party acts first in the first fight");
             StringAssert.Contains("acts first", combat.Encounter.Log.Entries.First().Summary);
             yield return OpeningSceneTests.WaitFor(() => combat.IsPlayerTurn && !combat.IsBusy, "the player's turn", 30f);

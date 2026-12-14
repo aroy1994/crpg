@@ -1,4 +1,3 @@
-using System.Globalization;
 using Crpg.Game.Combat;
 using Crpg.Rules.Checks;
 using Crpg.Rules.Statistics;
@@ -27,18 +26,23 @@ namespace Crpg.Unity.Combat
 
         public string No { get; }
 
-        public static HeroPointPrompt ForReroll(Combatant who, StatisticValue statistic, CheckResult result)
+        public static HeroPointPrompt ForReroll(Combatant who, StatisticValue statistic, CheckResult result) =>
+            ForReroll(who, statistic, statistic == null ? "a flat check" : null, result);
+
+        /// <summary>Z-2 (R5-11): a flat check's question names the check and reads "failure", never "critical failure".</summary>
+        public static HeroPointPrompt ForFlatReroll(Combatant who, string what, CheckResult result) => ForReroll(who, null, what ?? "a flat check", result);
+
+        private static HeroPointPrompt ForReroll(Combatant who, StatisticValue statistic, string flatCheck, CheckResult result)
         {
-            var what = statistic == null ? "a flat check" : Describe(statistic.Id);
-            var outcome = CombatLog.DescribeDegree(result.Degree);
-            var text = $"{who.Name} rolled {result.NaturalRoll} on {what}: {result.Total} vs DC {result.Dc}, {outcome}.\n"
+            // Z-2 (R5-11): the line says AC for an attack and DC for everything else (HeroPointDice.RollLine).
+            var text = HeroPointDice.RollLine(who.Name, statistic, flatCheck, result) + "\n"
                 + $"Spend 1 of {who.HeroPoints.Current} hero point{Plural(who.HeroPoints.Current)} to reroll? The second roll stands.";
             return new HeroPointPrompt(who, false, text, "Reroll (1 Hero Point)", "Keep");
         }
 
         public static HeroPointPrompt ForFeatReroll(Combatant who, string feat, StatisticValue statistic, CheckResult result)
         {
-            var text = $"{who.Name} rolled {result.NaturalRoll} on {Describe(statistic?.Id)}: {result.Total} vs DC {result.Dc}, {CombatLog.DescribeDegree(result.Degree)}.\n"
+            var text = HeroPointDice.RollLine(who.Name, statistic, statistic == null ? "a flat check" : null, result) + "\n"
                 + $"Use {feat} (once a day) to reroll? The second roll stands.";
             return new HeroPointPrompt(who, false, text, $"Reroll ({feat})", "Keep");
         }
@@ -68,21 +72,7 @@ namespace Crpg.Unity.Combat
         }
 
         /// <summary>"skill.athletics" → "Athletics", "attack.Longsword" → "the Longsword attack", "fortitude" → "Fortitude".</summary>
-        private static string Describe(string id)
-        {
-            if (string.IsNullOrEmpty(id))
-            {
-                return "the check";
-            }
-
-            if (id.StartsWith("attack.", System.StringComparison.Ordinal))
-            {
-                return $"the {id.Substring(7)} attack";
-            }
-
-            var name = id.StartsWith("skill.", System.StringComparison.Ordinal) ? id.Substring(6) : id;
-            return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(name.Replace('-', ' '));
-        }
+        private static string Describe(string id) => HeroPointDice.CheckName(id);
 
         private static string Plural(int n) => n == 1 ? string.Empty : "s";
     }
@@ -104,5 +94,7 @@ namespace Crpg.Unity.Combat
         public bool FeatReroll(Combatant who, string feat, StatisticValue statistic, CheckResult result) => _stepper.Ask(HeroPointPrompt.ForFeatReroll(who, feat, statistic, result));
 
         public bool UseAssurance(Combatant who, StatisticValue statistic, CheckResult assured) => _stepper.Ask(HeroPointPrompt.ForAssurance(who, statistic, assured));
+
+        public bool RerollFlat(Combatant who, string what, CheckResult result) => _stepper.Ask(HeroPointPrompt.ForFlatReroll(who, what, result));
     }
 }
