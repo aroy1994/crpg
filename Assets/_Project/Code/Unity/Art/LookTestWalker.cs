@@ -14,10 +14,11 @@ namespace Crpg.Unity.Art
         public static readonly int TalkParameter = Animator.StringToHash("Talk");
 
         [SerializeField, Tooltip("Ground speed (m/s) at which the walk clip's feet match the ground at scale 1.")]
-        private float walkClipSpeed = 1.35f;
+        private float walkClipSpeed = 1.9f;
 
         private NavMeshAgent _agent;
         private Animator _animator;
+        private FigureLocomotion _locomotion;
 
         public NavMeshAgent Agent => _agent != null ? _agent : _agent = GetComponent<NavMeshAgent>();
 
@@ -37,12 +38,12 @@ namespace Crpg.Unity.Art
             }
 
             var speed = Agent.velocity.magnitude;
-            _animator.SetFloat(SpeedParameter, speed);
-            _animator.SetBool(TalkParameter, Talking && speed < 0.1f);
 
-            // Small characters (Tobs at 0.6) take quicker steps so their feet don't slide.
-            var scale = transform.lossyScale.y;
-            _animator.speed = speed > 0.1f ? Mathf.Clamp(speed / (walkClipSpeed * scale), 0.5f, 2.5f) : 1f;
+            // Z-6: the planner picks walk or run and the playback speed, so the feet keep pace with the ground (small
+            // characters, Tobs at 0.6, take quicker steps). Made here, not in Awake: the Animator must be awake first.
+            _locomotion ??= new FigureLocomotion(_animator, new Crpg.Game.Animation.LocomotionProfile { WalkClipSpeed = walkClipSpeed });
+            _locomotion.Apply(speed, transform.lossyScale.y, Time.deltaTime);
+            _animator.SetBool(TalkParameter, Talking && speed < 0.1f);
         }
 
         public void TurnToward(Vector3 point)

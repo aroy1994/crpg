@@ -50,6 +50,9 @@ namespace Crpg.Game.Combat
 
         public bool Ranged { get; set; }
 
+        /// <summary>Z-6: the weapon a Strike was made with, so the figure can swing, thrust or shoot to match; null for spells.</summary>
+        public CombatWeapon Weapon { get; set; }
+
         /// <summary>A spell attack roll (the degree is the caster's), not a save (the degree is the target's).</summary>
         public bool IsAttack { get; set; }
 

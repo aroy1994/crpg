@@ -37,6 +37,12 @@ namespace Crpg.Unity.Combat
         private float _deadSince = -1f;
         private Vector3 _nudge;
 
+        /// <summary>
+        /// Z-6: the figure on this combatant falls and lies down with its own death animation (set by its
+        /// FigureAnimator), so the body isn't also tipped onto its side or sunk into the ground here.
+        /// </summary>
+        public bool FigureFalls { get; set; }
+
         /// <summary>Where a standing body's center sits above the feet, unless the scene placed it otherwise (small creatures).</summary>
         public const float StandingHeight = 0.75f;
 
@@ -68,7 +74,7 @@ namespace Crpg.Unity.Combat
         /// <summary>The body has reached where its state puts it (standing, down or dead and settled).</summary>
         public bool Settled => body == null || (Quaternion.Angle(body.localRotation, _bodyRotation) < 1f && (body.localPosition - TargetBodyPosition).sqrMagnitude < 0.0004f);
 
-        private Vector3 TargetBodyPosition => _bodyPosition - (_deadSince >= 0f ? new Vector3(0f, DeadSink * Mathf.Clamp01((Time.time - _deadSince - SlumpSeconds) / 1.2f), 0f) : Vector3.zero);
+        private Vector3 TargetBodyPosition => _bodyPosition - (_deadSince >= 0f && !FigureFalls ? new Vector3(0f, DeadSink * Mathf.Clamp01((Time.time - _deadSince - SlumpSeconds) / 1.2f), 0f) : Vector3.zero);
 
         private void Update()
         {
@@ -184,8 +190,9 @@ namespace Crpg.Unity.Combat
             }
 
             var down = Combatant.Creature.IsDead || !Combatant.Creature.CanAct;
-            _bodyRotation = down ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity;
-            _bodyPosition = down ? new Vector3(0f, Mathf.Min(0.5f, Standing.y), 0f) : Standing;
+            var lying = down && !FigureFalls;
+            _bodyRotation = lying ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity;
+            _bodyPosition = lying ? new Vector3(0f, Mathf.Min(0.5f, Standing.y), 0f) : Standing;
             if (Combatant.Creature.IsDead && _deadSince < 0f)
             {
                 _deadSince = Time.time;
