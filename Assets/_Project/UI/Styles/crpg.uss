@@ -2420,3 +2420,43 @@
     min-height: 24px;
     margin: 0;
 }
+
+/* ---- Z-5: the Journal's Library tab ---- */
+.library-section {
+    margin-top: 6px;
+}
+
+.library-row {
+    white-space: normal;
+}
+
+.library-look {
+    -unity-font-style: italic;
+    white-space: normal;
+    color: rgb(170, 158, 136);
+    margin-bottom: 10px;
+}
+
+.library-text {
+    white-space: normal;
+    color: rgb(226, 216, 196);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.library-note {
+    white-space: normal;
+    color: rgb(176, 166, 140);
+    font-size: 14px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left-width: 2px;
+    border-left-color: rgb(120, 96, 52);
+}
+
+.library-reward {
+    white-space: normal;
+    color: rgb(214, 178, 98);
+    margin-top: 4px;
+}

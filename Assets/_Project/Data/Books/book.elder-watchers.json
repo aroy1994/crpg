@@ -1,0 +1,25 @@
+{
+  "id": "book.elder-watchers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Words at the Warden's Alcove",
+  "description": "Smaller and plainer than the other carvings, almost hidden. A shallow hollow beside it holds the faint print of a hand, worn smooth, as though many hands rested there over a long time.",
+  "traits": [],
+  "category": "inscription",
+  "place": "The Breach, an empty warden's alcove",
+  "areaId": "area.mine-breach",
+  "writtenBy": "Unknown (Elder Age)",
+  "elderScript": true,
+  "renderedFlag": "flag.book-elder-watchers-rendered",
+  "text": "\"Do not mourn the watchers. We chose the dark so that others' lamps might burn. Show us the closed ring, and we will know you. Show us his favour, and we will not.\"",
+  "note": "\"His favour\" may mean the mark. The writing doesn't say whether the watchers are all gone, or whether any were left to come back to this alcove.",
+  "reward": {
+    "text": "+1 to Recall Knowledge about the Vigil wardens.",
+    "recallKnowledgeBonus": 1,
+    "recallCreatures": [
+      "creature.vigil-warden",
+      "creature.vigil-phantom-knight"
+    ],
+    "recallTraits": []
+  }
+}

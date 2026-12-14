@@ -5,6 +5,7 @@
 title: S2_Offer
 ---
 <<declare $s2_pressed = false>>
+<<declare $s2_rule5 = false>>
 <<set_flag flag.s2-offered true>>
 Master Brack: You again. I've been thinking about that man with the Raven silver. I can't stop.
 Master Brack: I saw the numbers on Master Penn's desk. The Lady's notes, all of them, and a price beside each.
@@ -90,6 +91,11 @@ Osric Penn: Let me guess. You found a little red book. And now you'd like someth
     <<jump S2_Blackmail>>
 -> Blackwood pays you a hundred and twenty. Give me a share and I'll forget this. #line:s2_cut
     <<jump S2_Cut>>
+// Z-5: opens once the party has read the House's rules (book.fennimore-rules). Said once.
+-> Rule 5 of your House. "An agent who keeps his own books keeps them for the last time." <<if flag("flag.book-fennimore-rules-read") and not $s2_rule5>> #line:s2_penn_rule5
+    <<set $s2_rule5 to true>>
+    Osric Penn: You've read the card. Most people stop at the motto. Shall we agree that Avonmere needn't hear of one small red book, and discuss what that's worth to you? Quietly, please.
+    <<jump S2_Penn>>
 -> Not yet. #line:s2_penn_later
     Osric Penn: Of course. Take your time. Everything's for sale eventually.
 ===

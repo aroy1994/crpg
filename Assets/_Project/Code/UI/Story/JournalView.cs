@@ -39,7 +39,26 @@ namespace Crpg.UI.Story
         {
             _hintsTab = true;
             _howToTab = false;
+            _libraryTab = false;
         }
+
+        private bool _libraryTab;
+        private string _selectedText;
+
+        /// <summary>Z-5: the Library tab lists every text found, to reread.</summary>
+        public bool LibraryTab => _libraryTab;
+
+        /// <summary>Z-5: the text the Library tab shows (tests read it).</summary>
+        public string SelectedText => _selectedText;
+
+        public void ShowLibrary()
+        {
+            _libraryTab = true;
+            _hintsTab = false;
+            _howToTab = false;
+        }
+
+        public void SelectText(string id) => _selectedText = id;
 
         private bool _howToTab;
 
@@ -50,12 +69,14 @@ namespace Crpg.UI.Story
         {
             _howToTab = true;
             _hintsTab = false;
+            _libraryTab = false;
         }
 
         public void ShowTab(QuestStatus tab)
         {
             _hintsTab = false;
             _howToTab = false;
+            _libraryTab = false;
             _tab = tab;
             _selected = null;
         }
@@ -70,9 +91,14 @@ namespace Crpg.UI.Story
             {
                 var count = party.Quests.WithStatus(tab).Count();
                 var button = UiKit.Button($"{tab} ({count})", () => { ShowTab(tab); Refresh(party); }, "journal-tab");
-                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab);
+                button.EnableInClassList("journal-tab--selected", tab == _tab && !_hintsTab && !_howToTab && !_libraryTab);
                 tabs.Add(button);
             }
+
+            // Z-5: the Library, after the quest tabs.
+            var library = UiKit.Button($"Library ({party.Library.Count})", () => { ShowLibrary(); Refresh(party); }, "journal-tab");
+            library.EnableInClassList("journal-tab--selected", _libraryTab);
+            tabs.Add(library);
 
             var seen = Crpg.Unity.Settings.OptionsService.Hints.Seen();
             var hints = UiKit.Button($"Hints ({seen.Count})", () => { ShowHints(); Refresh(party); }, "journal-tab");
@@ -82,6 +108,12 @@ namespace Crpg.UI.Story
             howTo.EnableInClassList("journal-tab--selected", _howToTab);
             tabs.Add(howTo);
             _body.Add(tabs);
+            if (_libraryTab)
+            {
+                _selectedText = LibraryPage.Build(_body, party, _selectedText, id => { _selectedText = id; Refresh(party); });
+                return;
+            }
+
             if (_howToTab)
             {
                 var scroll = new ScrollView();

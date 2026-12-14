@@ -57,6 +57,9 @@ namespace Crpg.Game.Saves
         /// <summary>Z-1: the IDs of encounters already won (they stay beaten after a load).</summary>
         public List<string> BeatenEncounters { get; set; } = new List<string>();
 
+        /// <summary>Z-5: the texts found and the book rewards given (missing in older saves: an empty Library).</summary>
+        public LibraryState Library { get; set; } = new LibraryState();
+
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();
 

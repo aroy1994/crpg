@@ -1,0 +1,10 @@
+{
+  "id": "flag.book-elder-tablet-rendered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Broken tablet rendered",
+  "description": "Z-5: the Elder script on book.elder-tablet has been rendered roughly (a check, Vance or Father Tobin's rite).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Town/Library.yarn, Book_ElderTablet."
+}

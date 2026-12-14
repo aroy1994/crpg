@@ -157,7 +157,8 @@ namespace Crpg.UI.Party
             if (!string.IsNullOrEmpty(item.Item.Readable))
             {
                 // T-4: letters and orders are read, not equipped.
-                Crpg.Game.Story.Readables.Open(_screens.Party.Registry.Get<ReadableData>(item.Item.Readable));
+                // Z-5: and kept in the Journal's Library.
+                _screens.Party.Library.Open(item.Item.Readable);
                 return;
             }
 

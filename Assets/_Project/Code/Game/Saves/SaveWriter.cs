@@ -53,6 +53,7 @@ namespace Crpg.Game.Saves
                 Standing = party.Standing.Export(),
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
                 BeatenEncounters = party.BeatenEncounters.OrderBy(id => id, System.StringComparer.Ordinal).ToList(),
+                Library = party.Library.Export(),
                 Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };

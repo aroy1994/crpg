@@ -1,0 +1,207 @@
+// Z-5: the lore books (docs/world/lore-books.md, book.*). Each text in the world is a Talk interactable whose node
+// is here (placed by GreyboxBuilder.Books.cs). <<read>> shows it, puts it in the Journal's Library and gives its
+// reward the first time its words are read (Crpg.Game.Story.Library).
+// Elder script (the last three) shows only its description until it is rendered: Vance in the party, Father Tobin's
+// rite (flag.m6-corvin-rite), or an Occultism, Religion or Society check, as the Vigil inscriptions in M6 (R15).
+// A failed check reopens when someone gets better at the skill. Nothing here names who built the place or why.
+
+title: Book_SaintsPrimer
+---
+// Chapel of St. Wendel, the lectern shelf.
+<<read book.saints-primer>>
+===
+
+title: Book_FoundingAndElectors
+---
+// Thorne Manor (a table by the door until the manor has an inside).
+<<read book.founding-and-electors>>
+===
+
+title: Book_SoldiersMemoir
+---
+// Grey Company camp, by Captain Hale (his tent has no inside yet). Reward: a line with Wren (Talk_Wren).
+<<read book.soldiers-memoir>>
+===
+
+title: Book_CompactHandbook
+---
+// Upper Workings, by the foreman's satchel.
+<<read book.compact-handbook>>
+===
+
+title: Book_AshenSermon
+---
+// Chapel of St. Wendel, on the bench; in the world only after flag.rook-arrived.
+<<read book.ashen-sermon>>
+===
+
+title: Book_SilverdellFounding
+---
+// the Lucky Strike (by the door until the tavern has a bar to pin it behind).
+<<read book.silverdell-founding>>
+===
+
+title: Book_RingPeopleRhyme
+---
+// Chapel of St. Wendel, Father Tobin's desk.
+<<read book.ring-people-rhyme>>
+===
+
+title: Book_FennimoreRules
+---
+// the counting-house (a stand by the door). Reward: a line with Osric Penn (S2_Penn).
+<<read book.fennimore-rules>>
+===
+
+title: Book_BannerGrievance
+---
+// Deep Works, a bedroll in the hideout.
+<<read book.banner-grievance>>
+===
+
+title: Book_MinersNote
+---
+// Upper Workings, beside the trapped miners.
+<<read book.miners-note>>
+===
+
+title: Book_CollegiumLicence
+---
+// the Lucky Strike notice board; in the world only after flag.vance-arrived.
+<<read book.collegium-licence>>
+===
+
+title: Book_WendelDayNotice
+---
+// Silverdell, the chapel gate.
+<<read book.wendel-day-notice>>
+===
+
+title: Book_GreyCompanyArticles
+---
+// Grey Company camp, the gate.
+<<read book.grey-company-articles>>
+===
+
+title: Book_HedgeRhyme
+---
+// Silverdell, the door-post of Pike's Remedies.
+<<read book.hedge-rhyme>>
+===
+
+title: Book_ElderTablet
+---
+// Deep Works, in a miner's sack.
+<<if flag("flag.book-elder-tablet-rendered")>>
+    <<read book.elder-tablet>>
+    <<stop>>
+<<endif>>
+<<read book.elder-tablet>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Hand it over. Arcs inside arcs, and a clean break. A piece of something larger. Roughly, then.
+    <<jump Book_ElderTablet_Rendered>>
+<<elseif flag("flag.m6-corvin-rite")>>
+    Father Tobin's rite is still with you. The carving settles, almost into sense.
+    <<jump Book_ElderTablet_Rendered>>
+<<endif>>
+Arcs locked inside arcs, cut by no chisel you know. Not an alphabet you can read.
+-> Work out the shape of it. #check:occultism:18 #retry_on_improve #line:z5_tablet_occultism
+    <<jump Book_ElderTablet_Check>>
+-> Read it as a prayer. #check:religion:18 #retry_on_improve #line:z5_tablet_religion
+    <<jump Book_ElderTablet_Check>>
+-> Read it as a law. #check:society:18 #retry_on_improve #line:z5_tablet_society
+    <<jump Book_ElderTablet_Check>>
+-> Leave it. #line:z5_tablet_leave
+===
+
+title: Book_ElderTablet_Check
+---
+<<if check_passed()>>
+    <<jump Book_ElderTablet_Rendered>>
+<<endif>>
+The arcs slide away from your eye. Whatever the shard says, it does not say it to you.
+===
+
+title: Book_ElderTablet_Rendered
+---
+<<set_flag flag.book-elder-tablet-rendered true>>
+<<read book.elder-tablet>>
+===
+
+title: Book_ElderFloorRing
+---
+// the Breach, the ring in the floor of the first hall.
+<<if flag("flag.book-elder-floor-ring-rendered")>>
+    <<read book.elder-floor-ring>>
+    <<stop>>
+<<endif>>
+<<read book.elder-floor-ring>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Stay off it. Let me walk it round, it reads in a circle. Roughly, then.
+    <<jump Book_ElderFloorRing_Rendered>>
+<<elseif flag("flag.m6-corvin-rite")>>
+    Father Tobin's rite is still with you. The carving settles, almost into sense.
+    <<jump Book_ElderFloorRing_Rendered>>
+<<endif>>
+The script runs round the ring with no beginning. Not an alphabet you can read.
+-> Work out the shape of it. #check:occultism:18 #retry_on_improve #line:z5_floor_ring_occultism
+    <<jump Book_ElderFloorRing_Check>>
+-> Read it as a prayer. #check:religion:18 #retry_on_improve #line:z5_floor_ring_religion
+    <<jump Book_ElderFloorRing_Check>>
+-> Read it as a law. #check:society:18 #retry_on_improve #line:z5_floor_ring_society
+    <<jump Book_ElderFloorRing_Check>>
+-> Leave it. #line:z5_floor_ring_leave
+===
+
+title: Book_ElderFloorRing_Check
+---
+<<if check_passed()>>
+    <<jump Book_ElderFloorRing_Rendered>>
+<<endif>>
+You walk the ring twice and lose your place both times. Whatever it says, it does not say it to you.
+===
+
+title: Book_ElderFloorRing_Rendered
+---
+<<set_flag flag.book-elder-floor-ring-rendered true>>
+<<read book.elder-floor-ring>>
+===
+
+title: Book_ElderWatchers
+---
+// the Breach, low on the wall of the empty warden's alcove.
+<<if flag("flag.book-elder-watchers-rendered")>>
+    <<read book.elder-watchers>>
+    <<stop>>
+<<endif>>
+<<read book.elder-watchers>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Small. Plain. Not meant for show, this one. Roughly, then.
+    <<jump Book_ElderWatchers_Rendered>>
+<<elseif flag("flag.m6-corvin-rite")>>
+    Father Tobin's rite is still with you. The carving settles, almost into sense.
+    <<jump Book_ElderWatchers_Rendered>>
+<<endif>>
+A few plain rings, cut low and small. Not an alphabet you can read.
+-> Work out the shape of it. #check:occultism:18 #retry_on_improve #line:z5_watchers_occultism
+    <<jump Book_ElderWatchers_Check>>
+-> Read it as a prayer. #check:religion:18 #retry_on_improve #line:z5_watchers_religion
+    <<jump Book_ElderWatchers_Check>>
+-> Read it as a law. #check:society:18 #retry_on_improve #line:z5_watchers_society
+    <<jump Book_ElderWatchers_Check>>
+-> Leave it. #line:z5_watchers_leave
+===
+
+title: Book_ElderWatchers_Check
+---
+<<if check_passed()>>
+    <<jump Book_ElderWatchers_Rendered>>
+<<endif>>
+The small rings will not hold still. Whatever they say, they do not say it to you.
+===
+
+title: Book_ElderWatchers_Rendered
+---
+<<set_flag flag.book-elder-watchers-rendered true>>
+<<read book.elder-watchers>>
+===

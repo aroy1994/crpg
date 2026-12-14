@@ -1,0 +1,21 @@
+{
+  "id": "book.saints-primer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Little Primer of the Seven Saints",
+  "description": "A thin primer printed under Church licence, its corners soft from many hands.",
+  "traits": [],
+  "category": "book",
+  "place": "Chapel of St. Wendel",
+  "areaId": "area.chapel-st-wendel",
+  "writtenBy": "The clergy of Saint's Ford",
+  "text": "The Most High has no name that we may speak, so He gave us Saints to stand nearer.\n\n<b>St. Aldric the Shield</b> keeps oaths. Swear by the Shield only what you will die to keep.\n<b>St. Mara of the Wells</b> keeps the sick, the mothers and the newborn. Her day, Marasday, every healer's door stands open.\n<b>St. Corvin the Gatekeeper</b> keeps the Gate between the living and the dead. He bars the way back. What returns without his leave is no soul, only hunger wearing a shape. Iron and holy water hinder it; his rites send it on.\n<b>St. Wendel the Delver</b> went down into the earth and came up again. He keeps all who work with their hands.\n<b>St. Isolde the Lantern</b> keeps truth. Courts sit on her day.\n<b>St. Gerard the Pilgrim</b> keeps travellers and the poor. Give alms on Gerardsday.\n<b>St. Hilde the Burning</b> keeps the zealous. Her fire is for wickedness, not for neighbours.\n\nThere is an eighth who calls herself a saint and wears a crown upside down. We do not speak of her. If someone speaks of her to you, tell your priest.",
+  "reward": {
+    "text": "+1 to Recall Knowledge about ward-wraiths.",
+    "recallKnowledgeBonus": 1,
+    "recallCreatures": [
+      "creature.ward-wraith"
+    ],
+    "recallTraits": []
+  }
+}

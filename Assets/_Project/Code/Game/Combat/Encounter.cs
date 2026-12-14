@@ -78,6 +78,12 @@ namespace Crpg.Game.Combat
 
         public IDiceRoller Roller { get; set; }
 
+        /// <summary>
+        /// Z-5: a bonus to Recall Knowledge about a creature from what the party has read (the actor, then the creature
+        /// asked about), or null. Set by whoever knows the party; the rules here don't.
+        /// </summary>
+        public Func<Combatant, Combatant, Crpg.Rules.Modifiers.Modifier> RecallKnowledgeBonus { get; set; }
+
         /// <summary>4c-2: the Mark's Cold Surge, when the story offers it in this fight (null otherwise).</summary>
         public ColdSurge ColdSurge { get; set; }
 

@@ -1,0 +1,16 @@
+{
+  "id": "book.elder-floor-ring",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Floor Ring of the Outer Hall",
+  "description": "A ring of carved script as wide as a cart, set flush into the floor. Seven short channels run outward from it like spokes. Six are dark and filled with frost. One is cracked open along its whole length, and cold light leaks from it.",
+  "traits": [],
+  "category": "inscription",
+  "place": "The Breach, the first hall",
+  "areaId": "area.mine-breach",
+  "writtenBy": "Unknown (Elder Age)",
+  "elderScript": true,
+  "renderedFlag": "flag.book-elder-floor-ring-rendered",
+  "text": "\"Seven roads, seven rings. Close them in their order. Open none. If one opens, close the others twice.\"",
+  "note": "Where the other six roads lead, or whether they lead anywhere, the inscription does not say."
+}

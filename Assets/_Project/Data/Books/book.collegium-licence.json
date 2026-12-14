@@ -1,0 +1,14 @@
+{
+  "id": "book.collegium-licence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collegium Licence Notice",
+  "description": "A printed notice under the Collegium's seal. Someone has been at it with chalk.",
+  "traits": [],
+  "category": "notice",
+  "place": "The Lucky Strike notice board",
+  "areaId": "area.lucky-strike",
+  "writtenBy": "The Collegium of Kingsbridge",
+  "requiresFlag": "flag.vance-arrived",
+  "text": "<b>BY AUTHORITY OF THE SEVEN CHAIRS OF THE COLLEGIUM</b>\n\nEvery person in the Holy Crown who works arcane magic, by book, by blood or by any other means, must hold a Collegium licence.\n\nA licence is granted after examination, costs <b>two crowns a year</b>, and must be shown on request to any Magister of the Collegium.\n\nLicensed practitioners enjoy the Collegium's protection before the courts of lords and Church.\nUnlicensed practitioners enjoy no protection whatever.\n\nPersons who know of unlicensed arcane working are asked to report it to the Collegium, <b>and not to any other body</b>, so that the matter is handled by scholars and not by fire.\n\nMagister Aurelian Vance holds the Collegium's commission in the Thornvale and will hear applications.\n\n<i>Knowledge licensed is knowledge kept.</i>\n\n<i>(Under it, in chalk:)</i> knowledge LEASHED"
+}

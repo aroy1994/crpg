@@ -91,7 +91,10 @@ namespace Crpg.Game.Combat.Actions
         {
             foe.RecalledBy.Add(actor.Id);
             var skill = SkillsFor(foe).OrderByDescending(s => actor.Creature.GetStatistic(s).Modifier).First();
-            var statistic = actor.Creature.GetStatistic(skill, extra != null ? new[] { extra } : null);
+            // Z-5: what the party has read about this creature counts too (a circumstance bonus, so it doesn't add to
+            // Combat Assessment's: the higher of the two applies).
+            var bonuses = new[] { extra, encounter.RecallKnowledgeBonus?.Invoke(actor, foe) }.Where(m => m != null).ToList();
+            var statistic = actor.Creature.GetStatistic(skill, bonuses.Count > 0 ? bonuses : null);
             var modifiers = statistic.Breakdown.Applied.ToList();
             var check = Check.Resolve(encounter.Roller.Roll(20), modifiers, DcFor(foe));
 

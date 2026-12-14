@@ -1,0 +1,10 @@
+{
+  "id": "flag.book-fennimore-rules-read",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read The Seven Rules of the House",
+  "description": "Z-5: the party has read House Fennimore's rules (book.fennimore-rules). Opens one line with Osric Penn in S2.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The Library, the first time book.fennimore-rules is read (its reward)."
+}

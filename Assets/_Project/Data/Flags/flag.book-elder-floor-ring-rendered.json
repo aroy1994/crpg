@@ -1,0 +1,10 @@
+{
+  "id": "flag.book-elder-floor-ring-rendered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Floor ring rendered",
+  "description": "Z-5: the Elder script on book.elder-floor-ring has been rendered roughly (a check, Vance or Father Tobin's rite).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Town/Library.yarn, Book_ElderFloorRing."
+}

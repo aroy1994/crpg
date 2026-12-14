@@ -1,0 +1,16 @@
+{
+  "id": "book.elder-tablet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A Broken Tablet from the Deep Gallery",
+  "description": "A hand-sized shard of seamless green-black stone, cold to the touch, carved with interlocking arcs. One edge is cleanly broken. Someone has scratched \"BAD LUCK\" on the back with a nail.",
+  "traits": [],
+  "category": "inscription",
+  "place": "The Deep Works, in a miner's sack",
+  "areaId": "area.mine-deep-works",
+  "writtenBy": "Unknown (Elder Age)",
+  "elderScript": true,
+  "renderedFlag": "flag.book-elder-tablet-rendered",
+  "text": "\"...and the name was given to the water, and the water to the stone, and the stone to no one. Who seeks it will find the water dry, and the stone silent, and no one at all...\"",
+  "note": "The arcs read as a closing ring, as in the Breach. The shard's other half is not in the mine."
+}

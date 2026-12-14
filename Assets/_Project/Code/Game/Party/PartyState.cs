@@ -23,6 +23,7 @@ namespace Crpg.Game.Party
             Standing = new PlayerStanding(registry, () => Clock.Seconds);
             Flags = new StoryFlags(registry);
             Quests = new QuestLog(this);
+            Library = new Library(registry, Flags);
             Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
             Standing.Changed += change =>
             {
@@ -44,6 +45,12 @@ namespace Crpg.Game.Party
         /// this a save made after a fight brought the enemies back (and their XP with them).
         /// </summary>
         public HashSet<string> BeatenEncounters { get; } = new HashSet<string>();
+
+        /// <summary>
+        /// Z-5: the Journal's Library: every lore book and readable the party has found, to reread, and which books have
+        /// given their first-read reward. Saved (an additive list: older saves load with it empty).
+        /// </summary>
+        public Library Library { get; }
 
         /// <summary>Real time played, in seconds (the save slot list shows it). The Unity side adds to it each frame.</summary>
         public double PlaySeconds { get; set; }
