@@ -39,7 +39,9 @@ namespace Crpg.UI.Menu
             var root = GetComponent<UIDocument>().rootVisualElement;
             root.Clear();
             root.AddToClassList("crpg-root");
-            _tip = new HoverTip(root);
+            // Z-3 (R5-18): as in character creation, a tip sits beside the card it describes (the difficulty cards and
+            // the Quick Start cards) instead of trailing the pointer.
+            _tip = new HoverTip(root) { BesideElement = true };
 
             var screen = UiKit.Box("menu-screen");
             // X-1: the series title large, this release below it.

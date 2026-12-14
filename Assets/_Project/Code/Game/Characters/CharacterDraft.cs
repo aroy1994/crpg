@@ -432,7 +432,7 @@ namespace Crpg.Game.Characters
             var feat = ChoiceFeat(slot, forGranted);
             var context = Context(exceptSlot: slot);
             required = feat == null || context == null ? 0 : FeatChoiceRules.Required(feat, context);
-            return required == 0 ? new List<string>() : FeatChoiceRules.Options(feat, context, _registry).ToList();
+            return required == 0 ? new List<string>() : EngineSupport.OfferedPicks(feat, FeatChoiceRules.Options(feat, context, _registry).ToList(), _registry, HideUnsupportedFeats);
         }
 
         /// <summary>Feats the character has without picking them (background skill feat, class-granted feats).</summary>
@@ -479,14 +479,21 @@ namespace Crpg.Game.Characters
         public List<string> CurriculumSpells { get; } = new List<string>();
 
         /// <summary>Rank 1 spells from the chosen school's curriculum.</summary>
-        public IEnumerable<SpellData> CurriculumOptions => SubclassData.SelectMany(s => s.Curriculum).Where(c => c.Rank == 1).SelectMany(c => c.Spells)
-            .Distinct().Select(id => _registry.TryGet<SpellData>(id, out var s) ? s : null).Where(s => s != null).OrderBy(s => s.Name);
+        public IEnumerable<SpellData> CurriculumOptions => EngineSupport.Offered(
+            SubclassData.SelectMany(s => s.Curriculum).Where(c => c.Rank == 1).SelectMany(c => c.Spells)
+                .Distinct().Select(id => _registry.TryGet<SpellData>(id, out var s) ? s : null).Where(s => s != null),
+            HideUnsupportedSpells).OrderBy(s => s.Name);
+
+        /// <summary>Z-3 (R5-17): leave out spells marked needsEngineSupport, as feats are (they couldn't be cast in play).</summary>
+        public bool HideUnsupportedSpells { get; set; } = true;
 
         public int CurriculumToChoose => Math.Min(Class?.Spellcasting?.SpellbookStart?.CurriculumSpells ?? 0, CurriculumOptions.Count());
 
         public IEnumerable<SpellData> SpellOptions(bool cantrips) => Tradition == null
             ? Enumerable.Empty<SpellData>()
-            : _registry.OfType<SpellData>().Where(s => !s.IsFocus && s.Traditions.Contains(Tradition) && (cantrips ? s.IsCantrip : s.Rank == 1)).OrderBy(s => s.Name);
+            : EngineSupport.Offered(
+                _registry.OfType<SpellData>().Where(s => !s.IsFocus && s.Traditions.Contains(Tradition) && (cantrips ? s.IsCantrip : s.Rank == 1)),
+                HideUnsupportedSpells).OrderBy(s => s.Name);
 
         /// <summary>How many spells to pick (the repertoire), capped by what the spell data has so far.</summary>
         public int SpellsToChoose(bool cantrips)
@@ -802,12 +809,40 @@ namespace Crpg.Game.Characters
                 Spells = Spells.Concat(CurriculumSpells.Where(id => CurriculumOptions.Any(s => s.Id == id))).ToList(),
                 Appearance = Appearance,
                 Portrait = Portrait,
-                Weapons = Kit?.Weapons?.ToList() ?? new List<string>(),
-                Armor = Kit?.Armor,
-                Shield = Kit?.Shield,
+                Weapons = KitWeapons(),
+                Armor = SubclassData.Select(s => s.StartingArmor).FirstOrDefault(id => Exists<ArmorData>(id)) ?? Kit?.Armor,
+                Shield = SubclassData.Select(s => s.StartingShield).FirstOrDefault(id => Exists<ShieldData>(id)) ?? Kit?.Shield,
                 Gear = Kit?.Gear?.ToList() ?? new List<string>(),
             };
         }
+
+        /// <summary>
+        /// Z-3 (D12): the kit's weapons. Where the class says so (a cleric), the saint's favored weapon takes the place
+        /// of the kit's first weapon, if that weapon is in the item data; otherwise the kit's own weapon stays.
+        /// </summary>
+        private List<string> KitWeapons()
+        {
+            var weapons = Kit?.Weapons?.ToList() ?? new List<string>();
+            var favored = Class != null && Class.StartingKitUsesFavoredWeapon ? Saint?.FavoredWeapon : null;
+            if (!Exists<WeaponData>(favored))
+            {
+                return weapons;
+            }
+
+            weapons.Remove(favored);
+            if (weapons.Count > 0)
+            {
+                weapons[0] = favored;
+            }
+            else
+            {
+                weapons.Add(favored);
+            }
+
+            return weapons;
+        }
+
+        private bool Exists<T>(string id) where T : ContentItem => !string.IsNullOrEmpty(id) && _registry.TryGet<T>(id, out _);
 
         /// <summary>P-1 (playtest fix 4): the build whose kit this class starts with, or null.</summary>
         private BuildData Kit =>

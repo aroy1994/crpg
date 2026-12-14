@@ -102,8 +102,15 @@ namespace Crpg.Game.Characters
             }
 
             var context = Context(exceptSlot: slot);
-            return context == null ? Enumerable.Empty<FeatData>() : FeatRules.Options(_registry, FeatSlots[slot], context);
+            return context == null ? Enumerable.Empty<FeatData>() : EngineSupport.Offered(FeatRules.Options(_registry, FeatSlots[slot], context), HideUnsupported);
         }
+
+        /// <summary>
+        /// Z-3 (R5-17): leave out feats and spells marked needsEngineSupport, as creation does (on for this release:
+        /// they would do nothing in play). A feat slot with nothing else to offer still shows them, so a level can
+        /// always be finished.
+        /// </summary>
+        public bool HideUnsupported { get; set; } = true;
 
         /// <summary>The feat whose choice is shown for a slot: the slot's feat, or the feat it grants.</summary>
         public FeatData ChoiceFeat(int slot, bool forGranted)
@@ -123,7 +130,7 @@ namespace Crpg.Game.Characters
             var feat = ChoiceFeat(slot, forGranted);
             var context = Context(exceptSlot: slot);
             required = feat == null || context == null ? 0 : FeatChoiceRules.Required(feat, context);
-            return required == 0 ? new List<string>() : FeatChoiceRules.Options(feat, context, _registry).ToList();
+            return required == 0 ? new List<string>() : EngineSupport.OfferedPicks(feat, FeatChoiceRules.Options(feat, context, _registry).ToList(), _registry, HideUnsupported);
         }
 
         public IEnumerable<string> Problems()

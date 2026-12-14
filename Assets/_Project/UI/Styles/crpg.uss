@@ -2451,3 +2451,20 @@
     min-height: 24px;
     margin: 0;
 }
+
+/* ---- Z-3 (R5-18): creation leftovers. ---- */
+
+/* Hover tips: room inside the painted iron frame, so the text never sits on the frame's edge. */
+.hover-tip {
+    padding: 12px 16px;
+    color: rgb(236, 224, 200);
+}
+
+/* Lines in the options column keep their own height when the list is long: a wrapped line can't slide under the step
+   title, and the column leaves room for the always-shown scroll bar. */
+.options .step-title,
+.options .section-title,
+.options .muted,
+.options .option {
+    flex-shrink: 0;
+}

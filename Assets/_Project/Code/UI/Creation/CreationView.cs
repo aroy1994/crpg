@@ -75,6 +75,11 @@ namespace Crpg.UI.Creation
             _steps = UiKit.Box("steps");
             _options = new ScrollView(ScrollViewMode.Vertical);
             _options.AddToClassList("options");
+
+            // Z-3 (R5-18): the scroll bar is always there, so a long step (Spells) doesn't narrow the column when the
+            // bar appears, which re-wrapped the lines under the step title and nudged the page sideways.
+            _options.verticalScrollerVisibility = ScrollerVisibility.AlwaysVisible;
+            _options.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             var stage = UiKit.Box("stage");
             stage.pickingMode = PickingMode.Ignore;
             _sheet = new CharacterSummaryView(registry, tip);
@@ -189,9 +194,13 @@ namespace Crpg.UI.Creation
         /// <summary>Records a change and redraws everything, keeping the options list where it was scrolled.</summary>
         private void Change(Action change)
         {
-            change();
             var scroll = _options.scrollOffset;
+            change();
             Render();
+
+            // Z-3 (R5-18): put the list back at once (the rebuilt list is as long as the old one in nearly every case),
+            // and again after the next layout in case its length changed. Waiting a frame alone made the page jump.
+            _options.scrollOffset = scroll;
             _options.schedule.Execute(() => _options.scrollOffset = scroll);
         }
 
@@ -225,6 +234,12 @@ namespace Crpg.UI.Creation
                 case CreationStep.Review: RenderReview(); break;
             }
 
+            RefreshSummary();
+        }
+
+        /// <summary>The parts outside the options list: the live sheet, the step's problems and the Back/Next buttons.</summary>
+        private void RefreshSummary()
+        {
             var preview = SafePreview();
             var shown = preview?.Build;
             if (shown != null)
@@ -341,7 +356,8 @@ namespace Crpg.UI.Creation
                 {
                     var s = subclass;
                     var selected = Draft.Subclasses.TryGetValue(key, out var current) && current == s.Id;
-                    _options.Add(UiKit.Option(s.Name, null, s.Description, selected, () => Change(() => Draft.Subclasses[key] = s.Id), _tip));
+                    // Z-3 (R5-18): every subclass card (a bloodline, a doctrine…) carries a one-line summary.
+                    _options.Add(UiKit.Option(s.Name, FirstSentence(s.Description), s.Description, selected, () => Change(() => Draft.Subclasses[key] = s.Id), _tip));
                 }
             }
 
@@ -444,8 +460,24 @@ namespace Crpg.UI.Creation
 
             _options.Add(UiKit.Section($"Choose {Draft.FreeSkillCount} more ({Draft.FreeSkills.Count} chosen)"));
             _options.Add(UiKit.Label("Class skills plus your Intelligence modifier; a skill trained twice gives another pick.", "muted"));
+
+            // Z-3 (R5-18): Lore skills sit in their own group under the ordinary skills.
+            var standard = new HashSet<string>(StandardStatistics.Skills.Select(s => s.Id));
+            var options = Draft.FreeSkillOptions.ToList();
+            AddFreeSkillButtons(options.Where(standard.Contains));
+            var lores = options.Where(id => !standard.Contains(id)).ToList();
+            if (lores.Count > 0)
+            {
+                _options.Add(UiKit.Section("Lore"));
+                _options.Add(UiKit.Label("A Lore is a narrow field of knowledge. It counts as one of your skill picks.", "muted"));
+                AddFreeSkillButtons(lores);
+            }
+        }
+
+        private void AddFreeSkillButtons(IEnumerable<string> skills)
+        {
             var grid = UiKit.Box("choice-grid");
-            foreach (var skill in Draft.FreeSkillOptions)
+            foreach (var skill in skills)
             {
                 var id = skill;
                 var chosen = Draft.FreeSkills.Contains(id);
@@ -687,7 +719,14 @@ namespace Crpg.UI.Creation
                 _problems.text = string.Join("\n", Draft.Problems(CreationStep.Name));
                 RenderSteps();
             });
-            field.RegisterCallback<FocusOutEvent>(_ => Change(() => { }));
+
+            // Z-3: leaving the box updates the sheet and the step list but doesn't rebuild this page. Rebuilding it
+            // replaced the "Random name" button in the middle of a click, so its first press was lost (R5-16).
+            field.RegisterCallback<FocusOutEvent>(_ =>
+            {
+                RenderSteps();
+                RefreshSummary();
+            });
             _options.Add(field);
 
             // P-3 fix 20: the box is ready to type in, and a button offers a name that fits the setting.
@@ -713,6 +752,16 @@ namespace Crpg.UI.Creation
             if (Draft.Saint != null)
             {
                 lines.Add(("Saint", Draft.Saint.Name));
+            }
+
+            // Z-3 (R5-18): the spells picked on the Spells step (a spellbook's curriculum picks included).
+            if (Draft.ChoosesSpells)
+            {
+                var spells = Draft.Spells.Concat(Draft.CurriculumSpells).Distinct()
+                    .Select(id => _registry.TryGet<SpellData>(id, out var spell) ? spell : null)
+                    .Where(s => s != null).OrderBy(s => s.Name).ToList();
+                lines.Add(("Cantrips", SpellNames(spells.Where(s => s.IsCantrip))));
+                lines.Add(("Spells", SpellNames(spells.Where(s => !s.IsCantrip))));
             }
 
             // P-3 fix 19: what granted feats asked for (a cleric's domain).
@@ -746,6 +795,12 @@ namespace Crpg.UI.Creation
         }
 
         // ---- Pieces ----
+
+        private static string SpellNames(IEnumerable<SpellData> spells)
+        {
+            var names = spells.Select(s => s.Name).ToList();
+            return names.Count == 0 ? "—" : string.Join(", ", names);
+        }
 
         private void AddChoiceButtons(IEnumerable<string> ids, Func<string, bool> isChosen, Action<string> choose)
         {

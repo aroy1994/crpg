@@ -19,6 +19,9 @@ namespace Crpg.Tests.EditMode.Game
         /// <summary>Fills a plan with the first legal choice for everything.</summary>
         internal static LevelUpPlan AutoFill(LevelUpPlan plan)
         {
+            // Z-3: these tests walk every level to 20 to check the engine, so they pick from everything in the data,
+            // including the feats and spells the release hides because their rules aren't automated yet.
+            plan.HideUnsupported = false;
             var attributes = new[] { CoreAttribute.Strength, CoreAttribute.Dexterity, CoreAttribute.Constitution, CoreAttribute.Wisdom, CoreAttribute.Intelligence, CoreAttribute.Charisma };
             plan.AttributeBoosts.AddRange(attributes.Take(plan.AttributeBoostCount));
             for (var i = 0; i < plan.SkillIncreaseCount; i++)

@@ -32,9 +32,11 @@ namespace Crpg.Game.Characters
                 case FeatureChoiceData.ClassFeat:
                     var context = Context(exceptSlot: -1);
                     var otherPicks = FeatureChoices.Where(p => p.Key != feature.Id).Select(p => p.Value);
-                    return _registry.OfType<FeatData>()
-                        .Where(f => f.Level <= feature.Choice.MaxFeatLevel && FeatRules.FitsSlot(f, FeatRules.ClassSlot, context)
-                            && !FeatRules.UnmetPrerequisites(f, context).Any() && !context.Feats.Contains(f.Id) && !otherPicks.Contains(f.Id))
+                    return EngineSupport.Offered(
+                            _registry.OfType<FeatData>()
+                                .Where(f => f.Level <= feature.Choice.MaxFeatLevel && FeatRules.FitsSlot(f, FeatRules.ClassSlot, context)
+                                    && !FeatRules.UnmetPrerequisites(f, context).Any() && !context.Feats.Contains(f.Id) && !otherPicks.Contains(f.Id)),
+                            HideUnsupported)
                         .OrderBy(f => f.Level).ThenBy(f => f.Name)
                         .Select(f => f.Id)
                         .ToList();
@@ -139,9 +141,11 @@ namespace Crpg.Game.Characters
 
                     if (newRank > 0 && book.CurriculumSpellsPerNewRank > 0)
                     {
-                        var curriculum = _build.SubclassIds.Select(_registry.Get<SubclassData>).SelectMany(s => s.Curriculum).Where(c => c.Rank == newRank).SelectMany(c => c.Spells)
-                            .Distinct().Where(id => !known.Contains(id))
-                            .Select(id => _registry.TryGet<SpellData>(id, out var s) ? s : null).Where(s => s != null)
+                        var curriculum = EngineSupport.Offered(
+                                _build.SubclassIds.Select(_registry.Get<SubclassData>).SelectMany(s => s.Curriculum).Where(c => c.Rank == newRank).SelectMany(c => c.Spells)
+                                    .Distinct().Where(id => !known.Contains(id))
+                                    .Select(id => _registry.TryGet<SpellData>(id, out var s) ? s : null).Where(s => s != null),
+                                HideUnsupported)
                             .OrderBy(s => s.Name).ToList();
                         groups.Add(new SpellPickGroup("curriculum", $"Curriculum spell (rank {newRank})", book.CurriculumSpellsPerNewRank, curriculum, false));
                     }
@@ -161,8 +165,10 @@ namespace Crpg.Game.Characters
                 return Array.Empty<SpellData>();
             }
 
-            return _registry.OfType<SpellData>()
-                .Where(s => !s.IsFocus && s.Traditions.Contains(tradition) && s.Rank >= minRank && s.Rank <= maxRank && !known.Contains(s.Id))
+            return EngineSupport.Offered(
+                    _registry.OfType<SpellData>()
+                        .Where(s => !s.IsFocus && s.Traditions.Contains(tradition) && s.Rank >= minRank && s.Rank <= maxRank && !known.Contains(s.Id)),
+                    HideUnsupported)
                 .OrderBy(s => s.Rank).ThenBy(s => s.Name)
                 .ToList();
         }

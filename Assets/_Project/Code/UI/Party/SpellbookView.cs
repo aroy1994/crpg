@@ -69,8 +69,9 @@ namespace Crpg.UI.Party
             if (caster.IsPrepared)
             {
                 // Everything that fits any of today's slots, plus every preparable cantrip.
-                var slots = caster.Prepared.Slots.SelectMany(caster.PreparableFor);
-                var cantrips = Enumerable.Range(0, caster.CantripCount).SelectMany(caster.PreparableCantrips);
+                // Z-3 (R5-17): the same list Prepare Spells offers, so nothing shows here that can't be picked there.
+                var slots = caster.Prepared.Slots.SelectMany(caster.OfferedFor);
+                var cantrips = Enumerable.Range(0, caster.CantripCount).SelectMany(caster.OfferedCantrips);
                 return slots.Concat(cantrips).GroupBy(s => s.Id).Select(g => g.First());
             }
 

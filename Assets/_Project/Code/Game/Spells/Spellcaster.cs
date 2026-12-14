@@ -329,6 +329,16 @@ namespace Crpg.Game.Spells
         }
 
         /// <summary>
+        /// Z-3 (R5-17): the spells the Prepare Spells screen offers for a slot: what may go there, without the spells
+        /// the engine can't cast yet. <see cref="PreparableFor"/> stays the rule for what is allowed, so a preparation
+        /// from an older save still loads.
+        /// </summary>
+        public IEnumerable<SpellData> OfferedFor(PreparedSlot slot) => Characters.EngineSupport.Offered(PreparableFor(slot));
+
+        /// <summary>Z-3 (R5-17): the cantrips the Prepare Spells screen offers for a cantrip slot (see <see cref="OfferedFor"/>).</summary>
+        public IEnumerable<SpellData> OfferedCantrips(int index) => Characters.EngineSupport.Offered(PreparableCantrips(index));
+
+        /// <summary>
         /// Daily preparations: slots and the focus pool refill, and the given spells go into the slots (with any
         /// Spell Blending trades). Returns what couldn't be prepared, in words; the rest is still applied.
         /// </summary>

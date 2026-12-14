@@ -151,7 +151,7 @@ namespace Crpg.Tests.EditMode.Game
             var build = Registry.Get<BuildData>("build.quickstart-rogue").Clone();
             build.Level = 2;
             build.LevelUps.Add(new BuildLevelUpData { Level = 2, Feats = { "feat.mobility", "feat.quick-jump" }, SkillIncreases = { "skill.acrobatics" } });
-            var plan = new LevelUpPlan(build, Registry);
+            var plan = new LevelUpPlan(build, Registry) { HideUnsupported = false };
             var generalSlot = plan.FeatSlots.ToList().IndexOf(FeatRules.GeneralSlot);
             Assert.GreaterOrEqual(generalSlot, 0, "level 3 has a general feat");
             plan.SkillIncreases.Add(plan.SkillIncreaseOptions.First());
