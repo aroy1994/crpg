@@ -29,6 +29,13 @@ Still missing: plain idle, walk, run (the Kevin Iglesias pack covers these for n
 To add a clip: put the download in `Animations/`, copy it to the Assets folder under a clean name, add it to the
 `Looping` list in the importer if it should repeat, and add a row here.
 
+The shared controller for every humanoid figure (`Art/Generated/Characters/Humanoid.controller`, built by
+`Code/Editor/HumanoidControllerBuilder.cs`, menu CRPG > Art > Build Humanoid Controller) uses the slash, stab, in-place
+great sword slash, bow draw, throw (also the stand-in for spellcasting), both hits, block, dodge, both deaths, kneel,
+pray and Kneel_StandUp; idle, walk, run and talk are the Kevin Iglesias pack's. A clip that isn't in the project is
+skipped or replaced, and the build log lists which. To give a state a better clip later, add its name at the front of
+that state's list in the builder (it already looks for `Cast_Spell`).
+
 Rook's controller (`Art/Generated/Characters/matthias-rook/matthias-rook.controller`, built by
 `MeshyCharacterBuilder`) uses the hits, dodge, stab, block, both deaths, kneel and pray. How far each clip's feet slide
 on a real figure, and the wrists it bends: docs/art/meshy-pipeline.md, "Clips on a real figure".

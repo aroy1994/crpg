@@ -15,6 +15,7 @@ namespace Crpg.Unity.Art
 
         private NavMeshAgent _agent;
         private Animator _animator;
+        private FigureLocomotion _locomotion;
 
         private void Awake()
         {
@@ -30,9 +31,10 @@ namespace Crpg.Unity.Art
             }
 
             var speed = _agent.enabled ? _agent.velocity.magnitude : 0f;
-            _animator.SetFloat(LookTestWalker.SpeedParameter, speed);
-            var scale = transform.lossyScale.y;
-            _animator.speed = speed > 0.1f ? Mathf.Clamp(speed / (walkClipSpeed * Mathf.Max(0.1f, scale)), 0.5f, 2.5f) : 1f;
+            // Z-6: the same planner as FigureAnimator (which replaces this on newly built figures), so a scene built
+            // before Z-6 still walks properly once its figures use the shared humanoid controller.
+            _locomotion ??= new FigureLocomotion(_animator, new Crpg.Game.Animation.LocomotionProfile { WalkClipSpeed = walkClipSpeed });
+            _locomotion.Apply(speed, transform.lossyScale.y, Time.deltaTime);
         }
     }
 }

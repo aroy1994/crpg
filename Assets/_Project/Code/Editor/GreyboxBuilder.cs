@@ -53,6 +53,9 @@ namespace Crpg.Editor
 
             // T-2: the scenes are dressed with the Blender kit, so its prefabs must be current.
             KitLibrary.Build();
+
+            // Z-6: figures are given the shared humanoid controller as they're built, so it must exist first.
+            HumanoidControllerBuilder.EnsureBuilt();
             BuildSilverdell();
             BuildOpening();
             BuildChapel();

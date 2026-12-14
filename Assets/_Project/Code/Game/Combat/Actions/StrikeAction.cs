@@ -440,6 +440,7 @@ namespace Crpg.Game.Combat.Actions
                 DamageType = damage?.Amounts.OrderByDescending(a => a.Amount).Select(a => a.Type).FirstOrDefault() ?? Weapon.Profile.DamageType,
                 Amount = taken?.Amount ?? 0,
                 Ranged = Weapon.IsRanged,
+                Weapon = Weapon,
             });
             CriticalFeats(encounter, actor, foe, result);
             AfterStrike(encounter, actor, foe, result);

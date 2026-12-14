@@ -130,7 +130,7 @@ namespace Crpg.Editor
                 Object.DestroyImmediate(body.GetComponent<LookTestWalker>());
                 Object.DestroyImmediate(body.GetComponent<NavMeshAgent>());
                 body.name = "Figure";
-                body.AddComponent<FigureMotion>();
+                body.AddComponent<FigureAnimator>(); // Z-6: walks, runs, strikes, flinches and falls with its creature
                 if (key.Contains("hollow-banner-sergeant") || key == "mags-vettel")
                 {
                     BackBanner(body);

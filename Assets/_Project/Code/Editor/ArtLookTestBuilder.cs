@@ -563,7 +563,9 @@ namespace Crpg.Editor
                     .OfType<Avatar>().FirstOrDefault();
             }
 
-            animator.runtimeAnimatorController = Controller(kit.Female);
+            // Z-6: the shared humanoid controller (walk, run, fight, fall, kneel) once it's built; else idle-walk-talk.
+            var shared = HumanoidControllerBuilder.SharedFor(kit.Female);
+            animator.runtimeAnimatorController = shared != null ? shared : Controller(kit.Female);
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
