@@ -4,11 +4,13 @@ Batch 7, X-4 (2026-12-13). Measured on the laptop the same day.
 
 ## Git LFS use
 
-GitHub's free LFS quota is 1 GB of storage. **LFS holds 940 MB in 1,002 files**, so about 60 MB is left. Every new
+GitHub's free LFS quota is 1 GB of storage. **LFS holds 941 MB in 1,049 files** (measured 2026-12-14, after Y-1 and
+the first Batch 8 screenshots; it was 940 MB in 1,002 files on 2026-12-13), so about 60 MB is left. Y-1 added almost
+nothing because the Blender models' binaries stay out of Git. Every new
 or changed image, model or font counts in full, including a re-render that overwrites an old file (the old version
 stays in LFS).
 
-`git lfs ls-files -s`, grouped by folder:
+`git lfs ls-files -s`, grouped by folder (as measured on 2026-12-13):
 
 | MB | Files | Folder |
 |---:|---:|---|
@@ -42,8 +44,8 @@ nothing already committed is deleted and history isn't rewritten.
 
 ## Laptop-only files
 
-These are on the laptop and nowhere else. **No backup target yet (owner, 2026-12-13)**, so nothing copies them; this
-list is for setting one up later. "Re-downloadable" means a lost copy can be fetched again; the rest can't.
+These are on the laptop and nowhere else. `Tools/Backup/backup-art.ps1` copies them to a backup folder (see "Backup"
+below); the owner runs it against the backup drive. "Re-downloadable" means a lost copy can be fetched again; the rest can't.
 
 | What | Where | Types | Size | If lost |
 |---|---|---|---:|---|
@@ -53,8 +55,10 @@ list is for setting one up later. "Re-downloadable" means a lost copy can be fet
 | Bot kit exports over the LFS quota (W-1b) | `Tools/Blender/Imported/<kit>/exports/` for barrow-no-one-enters, skarn-hall, skarn-longship, skarn-props, world-biomes-expanded, world-camp-ruins-study, world-nature-foliage, world-tavern-and-home-furniture, world-town-tavern-craft | `.fbx`, `.png` | 1.15 GB | **Unique** |
 | The same kits inside Unity | `Assets/_Project/Art/Generated/Bot/Skarn/*/Models/`, `.../Skarn/*/Textures/`, and `.../Bot/World/<the five world kits>/Models/` and `/Textures/` | `.fbx`, `.png` | about 600 MB | **Unique** (copies of the exports above; either set rebuilds the other with CRPG > Art > Import Bot Kits) |
 | Bot working files | `Tools/Blender/Imported/**/` | `.blend`, `.blend1`, `.glb`, `renders/`, `_old/`, `*.log` | part of the 2.0 GB folder | **Unique** (`.blend` sources); the rest can be rebuilt |
-| Stray kit prefabs | `Assets/_Project/Art/Generated/Prefabs/Models/` (291 prefabs) | `.prefab` | 3 MB | Not needed: made by mistake in W-1 (bot kits with our paint). Safe to delete by hand |
-| Release builds and zips | `Builds/` (`CRPG-0.1.0-win64.zip`, `Windows/`, `Windows-TestDlc/`) | everything | 558 MB | Rebuildable from Git plus the files above |
+| Kit prefabs under `Models` | `Assets/_Project/Art/Generated/Prefabs/Models/` (772 prefabs on 2026-12-14) | `.prefab` | small | Rebuilt: `KitLibrary` (CRPG > Art > Build Kit Prefabs, also run by the scene builder) makes one prefab per model under `Art/Generated`, in a folder named after the model's own folder. Y-1's Blender models sit in folders called `Models`, so their prefabs land here. **Kept (owner, 2026-12-14)**; git-ignored |
+| Blender models' binaries (Y-1) | `Tools/Blender/Models/<item>/` | models, textures, renders | 7.5 GB | **Unique** (rebuildable from the committed scripts, slowly) |
+| Meshy and Mixamo downloads | `Tools/Meshy/`, `Tools/Mixamo/` | `.glb`, `.fbx` | small | Re-downloadable |
+| Release builds and zips | `Builds/` (the 0.1.1 zip and folder, `Windows/`, `Windows-TestDlc/`; the 0.1.0 zip and folder were deleted on 2026-12-14, D30) | everything | about 470 MB | Rebuildable from Git plus the files above |
 | Addressables build output | `Assets/_Project/Generated/` | `.bundle`, catalogs | small | Rebuilt on every build |
 | Unity caches | `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` | everything | large | Rebuilt by Unity |
 | Player data | `%USERPROFILE%\AppData\LocalLow\Roy Games\CRPG\` | saves (`save-*.json`, `autosave-*`, `quicksave*` and their `.png`), `options.json`, `Player.log` | small | **Unique** (playtest saves) |
@@ -62,3 +66,25 @@ list is for setting one up later. "Re-downloadable" means a lost copy can be fet
 **A backup would need, in order of importance:** the bot kits' `exports/` folders and `.blend` files, the
 `Generated/Bot` FBX and textures, the player data folder, then the release zips. The Asset Store and music packs can
 be fetched again.
+
+## Backup (Batch 8, Z-7)
+
+`Tools/Backup/backup-art.ps1` copies every laptop-only folder in the table above (except Unity's caches and the
+Addressables output, which rebuild themselves), plus the player data folder and the saves in `Documents\CRPG\Saves`.
+
+```powershell
+.\Tools\Backup\backup-art.ps1 -Target E:\CRPG-Backup -DryRun
+```
+
+```powershell
+.\Tools\Backup\backup-art.ps1 -Target E:\CRPG-Backup
+```
+
+- **Dry run first:** `-DryRun` lists what would be copied and copies nothing.
+- **Copy and update only:** it uses robocopy without the mirror or purge switches, so it never deletes anything from
+  the laptop, and never deletes from the backup either. A file removed on the laptop stays in the backup.
+- A newer file already in the backup is not replaced by an older one.
+- It writes a log to `<Target>\backup-logs\` and prints the number of files and gigabytes copied.
+- Folders that aren't on the laptop are skipped and named at the end.
+- A dry run on 2026-12-14 listed 12,978 files, 10.8 GB (7.5 GB of it the Blender models' binaries).
+- To add a folder, add a line to the `$items` list at the top of the script and a row to the table above.

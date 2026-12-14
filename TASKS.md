@@ -2217,10 +2217,16 @@ Spec section "Z-6": check and commit the Mixamo clips, one shared humanoid Anima
 
 **Result:**
 
-## [ ] Z-7 Housekeeping and backup
+## [x] Z-7 Housekeeping and backup
 Spec section "Z-7": the owner-approved deletes (**keep `Assets/_Project/Art/Generated/Prefabs/Models/`**, owner 2026-12-14; say what writes to it), `Tools/Backup/backup-art.ps1` (dry-run tested, never run against a drive). **Done when:** see the spec.
 
-**Result:**
+**Result:** Done, with one delete left for the owner (2026-12-14).
+- **Deleted by hand (D30):** `Builds/CRPG-0.1.0-win64.zip` (90 MB) and `Builds/CRPG-0.1.0-win64/` (201 MB). Both were git-ignored; no saves were in them. Testers' saves (LocalLow and Documents) untouched.
+- **Not deleted:** `_to_delete\meshy-leftovers\` (4.4 MB). The session that started this run told me to leave everything under `_to_delete\` alone because another session's files are there, so I didn't check its references or remove it. It's safe to delete by hand once the 3D Models chat is finished with it.
+- **`Art/Generated/Prefabs/Models/` (kept):** it's written by `KitLibrary` (CRPG > Art > Build Kit Prefabs, which the scene builder also runs). It makes one prefab per model under `Art/Generated`, in a folder named after the model's own folder; Y-1's Blender models sit in folders called `Models`, so their prefabs land there (772 prefabs now). Git-ignored and rebuilt on demand.
+- **Backup script:** `Tools/Backup/backup-art.ps1 -Target <folder> [-DryRun]`. Robocopy in copy-and-update mode (no mirror or purge switch: nothing is ever deleted from the laptop or from the backup; a newer file in the backup isn't overwritten by an older one). Covers every laptop-only folder in `docs/storage.md`, the player data folder and `Documents\CRPG\Saves`; writes a log under `<Target>\backup-logs`; prints files and gigabytes. **Dry run against a temp folder: 12,978 files, 10.81 GB, exit 0** (7.5 GB is the Blender models' binaries). Not run against any drive.
+- **`docs/storage.md`:** LFS is at **941 MB in 1,049 files** (about 60 MB left of the 1 GB quota), new rows for the Blender models' binaries and the Meshy/Mixamo downloads, the corrected prefabs row, and a "Backup" section.
+**Questions for the owner:** (a) LFS has about 60 MB left; each batch's screenshots use 1–2 MB. Worth planning for (a paid LFS pack, or moving old screenshots out) before the art passes. (b) The backup doesn't remove files from the backup when they're deleted on the laptop; say if you'd rather have a true mirror.
 
 ## [ ] Z-8 Build 0.1.2
 Spec section "Z-8": version 0.1.2, the release zip, all built-player checks on a fresh unzip, `docs/batch-8-summary.md`. **Done when:** see the spec.
