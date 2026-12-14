@@ -6,6 +6,8 @@
   "description": "You carry your saint's cause into battle. You're trained in light and medium armor, become an expert in Fortitude, and start with the Shield Block feat; if your saint's favored weapon is simple or unarmed, you also gain the Deadly Simplicity cleric feat (added with the cleric feats in 4-3d). Martial weapons come at 3rd level; expert weapons and your favored weapon's critical specialization effect at 7th; expert spellcasting at 11th; expert light and medium armor at 13th, alongside Divine Defense; master Fortitude (a success counts as a critical success) at 15th; master spellcasting and master favored weapon at 19th.",
   "classId": "class.cleric",
   "choice": "doctrine",
+  "startingArmor": "item.scale-mail",
+  "startingShield": "item.steel-shield",
   "levels": [
     { "level": 1, "proficiencies": [ { "key": "armor.light", "rank": "trained" }, { "key": "armor.medium", "rank": "trained" }, { "key": "fortitude", "rank": "expert" } ], "grantedFeats": [ "feat.shield-block" ] },
     { "level": 3, "proficiencies": [ { "key": "weapon.martial", "rank": "trained" } ] },

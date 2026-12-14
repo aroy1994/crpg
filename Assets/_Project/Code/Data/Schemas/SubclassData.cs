@@ -53,6 +53,15 @@ namespace Crpg.Data
 
         public List<ClassLevelData> Levels { get; set; } = new List<ClassLevelData>();
 
+        /// <summary>
+        /// Z-3 (D12): armor a new character with this subclass starts in, instead of the class kit's (a warpriest is
+        /// trained in armor the class kit doesn't include). Null keeps the class kit's armor.
+        /// </summary>
+        public string StartingArmor { get; set; }
+
+        /// <summary>Z-3 (D12): a shield a new character with this subclass starts with, instead of the class kit's. Null keeps the kit's.</summary>
+        public string StartingShield { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Tradition != null && !Known.Traditions.Contains(Tradition))
@@ -84,6 +93,16 @@ namespace Crpg.Data
             }
 
             yield return new ContentReference("classId", ClassId, typeof(ClassData));
+            if (StartingArmor != null)
+            {
+                yield return new ContentReference("startingArmor", StartingArmor, typeof(ArmorData));
+            }
+
+            if (StartingShield != null)
+            {
+                yield return new ContentReference("startingShield", StartingShield, typeof(ShieldData));
+            }
+
             foreach (var r in Levels.SelectMany(l => l.References()))
             {
                 yield return r;

@@ -87,7 +87,7 @@ namespace Crpg.UI.Party
             for (var i = 0; i < cantripCount; i++)
             {
                 var index = i;
-                var options = _caster.PreparableCantrips(i).ToList();
+                var options = WithCurrent(_caster.OfferedCantrips(i), _caster.PreparableCantrips(i), Draft.Cantrips[i]);
                 _slots.Add(Row($"Cantrip {i + 1}", options, Draft.Cantrips[i], id => Draft.Cantrips[index] = id));
             }
 
@@ -104,7 +104,8 @@ namespace Crpg.UI.Party
 
                     var index = i;
                     var title = slots[i].Label != null ? $"Rank {rank} ({slots[i].Label})" : $"Rank {rank}";
-                    _slots.Add(Row(title, _caster.PreparableFor(slots[i]).ToList(), Draft.Slots[i], id => Draft.Slots[index] = id));
+                    var options = WithCurrent(_caster.OfferedFor(slots[i]), _caster.PreparableFor(slots[i]), Draft.Slots[i]);
+                    _slots.Add(Row(title, options, Draft.Slots[i], id => Draft.Slots[index] = id));
                 }
             }
 
@@ -147,6 +148,25 @@ namespace Crpg.UI.Party
                 }
             });
             _slots.Add(add);
+        }
+
+        /// <summary>
+        /// Z-3 (R5-17): the spells to list for a slot. Spells the engine can't cast yet are left out; one that is
+        /// already in the slot (prepared before this change) stays listed, so the row shows what is really there.
+        /// </summary>
+        private static List<SpellData> WithCurrent(IEnumerable<SpellData> offered, IEnumerable<SpellData> allowed, string current)
+        {
+            var options = offered.ToList();
+            if (current != null && options.All(o => o.Id != current))
+            {
+                var kept = allowed.FirstOrDefault(s => s.Id == current);
+                if (kept != null)
+                {
+                    options.Add(kept);
+                }
+            }
+
+            return options;
         }
 
         private VisualElement Row(string title, List<SpellData> options, string current, System.Action<string> set)

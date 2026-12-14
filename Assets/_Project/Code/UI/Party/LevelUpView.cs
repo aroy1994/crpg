@@ -190,7 +190,7 @@ namespace Crpg.UI.Party
                 _choices.Add(UiKit.Section($"{group.Label} ({picks.Count}/{group.Count})"));
                 if (group.Options.Count == 0)
                 {
-                    _choices.Add(UiKit.Label("No spells of this rank in the game yet.", "muted"));
+                    _choices.Add(UiKit.Label(group.Signature ? "No spells of this rank known yet." : "No spells of this rank can be cast in the game yet.", "muted"));
                 }
 
                 foreach (var spell in group.Options)

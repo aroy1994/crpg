@@ -71,7 +71,8 @@ namespace Crpg.Game.Characters
                         ? saint.Domains.Where(d => registry.TryGet<DomainData>(d, out _)).OrderBy(d => registry.Get<DomainData>(d).Name)
                         : Enumerable.Empty<string>();
                 case FeatChoiceKind.Cantrip:
-                    return registry.OfType<SpellData>().Where(s => s.IsCantrip && !s.IsFocus && context.SpellTradition != null && s.Traditions.Contains(context.SpellTradition))
+                    // Z-3 (R5-17): a cantrip the engine can't cast yet is never offered.
+                    return EngineSupport.Offered(registry.OfType<SpellData>().Where(s => s.IsCantrip && !s.IsFocus && context.SpellTradition != null && s.Traditions.Contains(context.SpellTradition)))
                         .OrderBy(s => s.Name).Select(s => s.Id);
                 case FeatChoiceKind.Ancestry:
                     return registry.OfType<AncestryData>().Where(a => !a.Traits.Any(context.AncestryTraits.Contains)).OrderBy(a => a.Name).Select(a => a.Id);

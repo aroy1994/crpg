@@ -36,6 +36,12 @@ namespace Crpg.Data
         /// </summary>
         public string StartingKit { get; set; }
 
+        /// <summary>
+        /// Z-3 (D12): a new character of this class swaps the kit's first weapon for their saint's favored weapon (a
+        /// cleric), when that weapon is in the item data. The kit's own weapon is the fallback.
+        /// </summary>
+        public bool StartingKitUsesFavoredWeapon { get; set; }
+
         [JsonProperty(Required = Required.Always)]
         public List<ClassLevelData> Levels { get; set; }
 
