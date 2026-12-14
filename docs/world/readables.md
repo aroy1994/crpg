@@ -161,3 +161,108 @@ The player can't read Elder script. A successful check (Occultism, Religion or S
 > Lowmere. 783.
 > Forty-one names follow.
 > *(Below the rubbing, in Wren's hand:)* Not forgotten.
+
+## Duke Blackwood's letters (Story review decision 1; added 2026-12-14)
+**Voice:** warm, reasonable and fatherly, a man who explains himself. He never admits to anything, never threatens outright, and always sounds as if any sensible person would agree. The menace is in how kind it sounds. He knows nothing about the Prisoner or the mark, and never mentions either. Same hand, same seal (black wax, the silver raven) on every letter.
+
+### R19. A letter with the purse — `readable.blackwood-purse-letter` (M4, comes with Sir Garrick Vane's coin, addressed to the player)
+*Thick cream paper, a generous, steady hand. Sealed with the raven, but folded around the purse like a gift, not a payment.*
+> To {player}, in Silverdell.
+>
+> Forgive an old soldier for writing to a stranger. Sir Garrick tells me you were at the mine when it fell, and that you have been carrying other people's burdens ever since. I know what that costs. I also know that no one ever pays it.
+>
+> So I will. The purse is not a bribe; I have nothing to ask of you. Keep it, or give it to the widows if you would rather. I shall think well of you either way.
+>
+> Lady Thorne is a brave woman with too little money and too much pride, and the vale is full of her kind. You will learn, as I did, that good intentions do not hold up a roof. When you are tired of running other people's errands, there is a place at my table in Ravenhold.
+>
+> Your servant,
+> Roderick Blackwood, Ravensmoor
+>
+> *(In the margin, smaller:)* I write this myself. My clerks would make it sound like a contract.
+
+### R20. A letter to the council — `readable.blackwood-council-*` (M7, read aloud at the council; one version per proof choice)
+*Delivered under the raven seal the morning of the council. Whoever reads it aloud, it sounds like him.*
+
+**If the proof was thin** (proof strength 0–1), add this line after the first paragraph of versions a, b and c: *"I am also told the papers are forgeries. I am too old to be angry about such things."*
+
+#### R20a. To Lady Thorne — `readable.blackwood-council-thorne`
+> To the Lady of Silverdell, and to the lords gathered with her.
+>
+> I am told that men who wore my colours, or once did, are accused of a terrible thing at your mine. If any of them acted in my name, they acted without my leave, and I will not shelter them. Do with them what your law requires.
+>
+> I had hoped to be a friend to the Thornvale. I see that I must wait to be asked. I am patient, Elinor. I have had to be.
+>
+> I wish your miners rest, and your vale a quiet winter.
+>
+> Roderick Blackwood, Ravensmoor
+
+#### R20b. To the Bishop — `readable.blackwood-council-church`
+> To His Excellency the Bishop of Saint's Ford.
+>
+> A sorrowful business, and rightly in the Church's hands; I can think of none better. Let the guilty answer to a Church court, and let no quarrel of lords trouble the dead.
+>
+> I write also as a son of the Church. The miners of Silverdell deserve a proper chapel, with lamps lit for them for a hundred years, and I would count it an honour to pay for it. I have written to His Grace of Stonehaven, who knows my devotion, to say the same.
+>
+> Your obedient son in the Most High,
+> Roderick Blackwood, Ravensmoor
+
+#### R20c. To the bank — `readable.blackwood-council-bank`
+> To Factor Teague, for the House of Fennimore.
+>
+> My thanks to Dame Constance for her plain dealing. A debt clearly named is a debt that can be settled, and I settle mine. I withdraw my offer for the Lady's paper, and I will not trouble the House's agent in Silverdell again.
+>
+> As for the men accused, I am sure the House will find, as I do, that the quietest end is also the cheapest.
+>
+> With respect, and with my account enclosed,
+> Roderick Blackwood, Ravensmoor
+
+#### R20d. If the proof was sold to him — `readable.blackwood-council-sold`
+*Read aloud by Sir Garrick Vane, smiling.*
+> To my friend {player}, and to the vale.
+>
+> Let it be known that {player} has done the Thornvale a kindness: they brought a dangerous quarrel to me before it could become a war. What was done at the mine was done by desperate men, and I will see them judged in Ravensmoor, where I can be sure of it.
+>
+> Lady Thorne's debts are in my keeping now. She need not fear me. None of you need fear me. I ask only that you let me help.
+>
+> {player}, come to Ravenhold when the roads clear. A son of mine should know you.
+>
+> Roderick Blackwood, Ravensmoor
+
+### R21. The last card — `readable.blackwood-last-card` (the end screen's last card, before the Prisoner's dream; the same text for every ending)
+*A short note in the same warm hand. It reaches the player the morning after the council, wherever they are.*
+> You did well, whatever you think of what you did. Most people never choose anything. You chose.
+>
+> The winter will be long, and the vale will need someone to hold it. I would rather it were someone I can talk to.
+>
+> We shall meet. I look forward to it.
+>
+> R. B.
+
+## The Crowned Circle (Story review decision 12; added 2026-12-14)
+**One note only, unsigned. Build version A (PM default, owner may switch to B).** Neither names the cult, St. Morwen or the Prisoner. Neither says how the cult knew anything. The sign is the upside-down crown inside a circle ("Heraldry and Symbols"). A Religion check, or Father Tobin, can name the sign as St. Morwen's; nothing else about the cult is revealed in release 1.
+
+### R22, version A (build this). An unsigned note in the pack — `readable.circle-note`
+*Found in the player's pack after the first rest in Silverdell once M6 is done. No one saw who put it there.*
+> You were nearest when the hill opened. He touched you first. Do not be afraid of that.
+>
+> They struck her from the rolls, as they struck him from the stone. What is struck out is not gone. It waits for someone to write it again.
+>
+> The inquisitor will call you a witch. The priest will pray over you. The magister will measure you. Not one of them will ask what you want.
+>
+> We will. When the crown turns, look for us.
+>
+> Burn this, or don't. We will know which.
+>
+> *(Below the writing, scratched small: a crown, upside down, inside a circle.)*
+
+### R22, version B (not built unless the owner switches). A note in a Banner's boot — `readable.circle-note`
+*Found among the Deep Works evidence (M5), folded small inside a dead or captured Hollow Banner's boot.*
+> They used you and turned you off. They will do it again.
+>
+> Those who are struck out are not finished. Ask her, who was struck from their rolls and still wears her crown.
+>
+> When you are done being any lord's soldier, turn the crown, and we will find you.
+>
+> *(Scratched below: a crown, upside down, inside a circle.)*
+
+*Notes for the build (either version):* no reply, contact or quest follows in release 1; release 2 picks it up. Carrying it doesn't change Rook's suspicion in release 1 (it could in release 2). If `book.unsigned-note` exists in the lore books data, it was an earlier draft of version A: remove it from placement; this is the only copy.
