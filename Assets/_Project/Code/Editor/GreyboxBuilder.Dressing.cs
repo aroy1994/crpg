@@ -319,9 +319,9 @@ namespace Crpg.Editor
             Bot(env, Craft, "wood-fence-gate", new Vector3(-36f, 0f, 13f), 0f, 1f, true);
 
             // The market: produce crates, sacks and a barrow beside the stalls.
-            Bot(env, Craft, "crate-slatted-produce", new Vector3(-6.8f, 0f, -11.2f), 12f, 1f, true);
+            Bot(env, Craft, "crate-slatted-produce", new Vector3(-8.4f, 0f, -11.6f), 12f, 1f, true);
             Bot(env, Craft, "sack-leaning-pair", new Vector3(10.6f, 0f, -11.4f), 200f, 1f, true);
-            Bot(env, Craft, "crate-stack-pair", new Vector3(-7f, 0f, -12.8f), 80f, 1f, true);
+            Bot(env, Craft, "crate-stack-pair", new Vector3(-8.5f, 0f, -13.2f), 80f, 1f, true);
             Bot(env, Craft, "wooden-wheelbarrow", new Vector3(13.8f, 0f, -11f), 120f, 1f, true);
             Bot(dressing, Village, "wooden-cartwheel", new Vector3(11.4f, 0f, -14.6f), 70f);
 

@@ -101,22 +101,25 @@ namespace Crpg.Editor
             Kit(env, "thorne_manor", "Thorne Manor", new Vector3(-46f, 0f, 24.5f), 180f);
             StoneWall(env, "Manor Wall West", new Vector3(-54f, 0f, 14f), 12f, stone);
             StoneWall(env, "Manor Wall East", new Vector3(-36f, 0f, 12f), 8f, stone);
-            PlaceLabel(labels, "Thorne Manor", new Vector3(-46f, 14f, 24f), 1.3f);
+            PlaceLabel(labels, "Thorne Manor", new Vector3(-46f, 14f, 24f), 1.3f, lockedDoor: true);
             Person(people, "Lady Elinor Thorne", new Vector3(-46f, 0f, 16.5f), "Silverdell_LadyThorne", new Color(0.35f, 0.18f, 0.32f));
 
             Kit(env, "chapel_st_wendel", "Chapel of St. Wendel", new Vector3(-22f, 0f, 26f), 90f);
             Decor(env, "candle_cluster", "Chapel Candles", new Vector3(-20.6f, 0f, 19.6f));
             PlaceLabel(labels, "Chapel of St. Wendel", new Vector3(-22f, 16f, 26f), 1.2f);
-            Person(people, "Father Tobin", new Vector3(-22f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
-            Spawn(spawns, SilverdellChapelSpawn, new Vector3(-24.5f, 0f, 17.5f), 180f);
-            Exit(env, "Chapel door", new Vector3(-24.5f, 1.2f, 20.2f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
+            // Z-4 (R5-25): one door. The way in used to be a second slab beside the chapel's own door (which did
+            // nothing, with Father Tobin standing in front of it); now the way in is the chapel's own door, in the
+            // middle of the south gable, and Father Tobin stands to one side of it.
+            Person(people, "Father Tobin", new Vector3(-20.2f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
+            Spawn(spawns, SilverdellChapelSpawn, new Vector3(-22f, 0f, 17.2f), 180f);
+            Exit(env, "Chapel door", new Vector3(-22f, 1.4f, 20.1f), new Vector3(1.8f, 2.8f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
             ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList");
 
             Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
             Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
             Strip(env, "Mill Race", new Rect(-60f, 4f, 16f, 2f), water, 0.04f);
             Kit(env, "sack_pile", "Flour Sacks", new Vector3(-47.2f, 0f, -4.2f), 30f);
-            PlaceLabel(labels, "Mill", new Vector3(-52f, 10f, 0f));
+            PlaceLabel(labels, "Mill", new Vector3(-52f, 10f, 0f), lockedDoor: true);
             Label(labels, "OLD DELL", new Vector3(-36f, 16f, 6f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // Cottages around Old Dell, with a little yard each.
@@ -160,36 +163,41 @@ namespace Crpg.Editor
             Person(people, "Master Ludo Brack", new Vector3(29.5f, 0f, 3.8f), "Silverdell_LudoBrack", new Color(0.4f, 0.36f, 0.3f));
             Kit(env, "barrel", "Barrel", new Vector3(36.2f, 0f, 5.4f));
             Kit(env, "barrel", "Barrel", new Vector3(36.9f, 0f, 6.3f));
-            PlaceLabel(labels, "Assay house", new Vector3(32f, 8f, 9f));
+            PlaceLabel(labels, "Assay house", new Vector3(32f, 8f, 9f), lockedDoor: true);
 
             Kit(env, "counting_house", "Fennimore Counting-House", new Vector3(6f, 0f, 26f), 180f);
-            PlaceLabel(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f);
+            PlaceLabel(labels, "House Fennimore counting-house", new Vector3(6f, 13f, 25f), 1.1f, lockedDoor: true);
             Person(Gate(people, "Penn (until exposed in S2)", "flag.s2-penn-exposed", false), "Master Osric Penn", new Vector3(6f, 0f, 19.5f), "Silverdell_OsricPenn", new Color(0.55f, 0.45f, 0.2f));
 
             Kit(env, "guildhall", "Compact Guildhall", new Vector3(26f, 0f, 28.5f), 180f);
-            PlaceLabel(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f);
+            PlaceLabel(labels, "Deepdelve Compact guildhall", new Vector3(26f, 13f, 27f), 1.1f, lockedDoor: true);
             Person(people, "Brunna Ironvein", new Vector3(26f, 0f, 21.5f), "Silverdell_Brunna", new Color(0.45f, 0.3f, 0.2f));
             // T-5: a miner saved in M3 back in town, by the Compact hall.
             Person(Gate(people, "Gil Haddow (if saved)", "flag.m3-gil-saved", true), "Gil Haddow", new Vector3(28.5f, 0f, 19.5f), "Silverdell_GilHaddow", new Color(0.4f, 0.33f, 0.25f));
 
             // X-3: proper stalls (Tools/Blender/build_market_stalls.py) in place of the kit's box stalls.
-            var stalls = new[] { "stall_cloth", "stall_produce", "stall_pottery", "stall_tools" };
-            for (var i = 0; i < 4; i++)
+            // Z-4 (D21): two facing rows of four stalls with the Ravensmoor road as the lane between them, so the way
+            // into town from the south runs through the market. A stall's counter faces the lane; its keeper stands
+            // behind it. (At yaw 180 a stall faces +z, so 270 faces east and 90 faces west.)
+            var westRow = new[] { "stall_cloth", "stall_produce", "stall_pottery", "stall_cloth" };
+            var eastRow = new[] { "stall_tools", "stall_produce", "stall_pottery", "stall_tools" };
+            for (var i = 0; i < MarketRowLength; i++)
             {
-                Kit(env, stalls[i], $"Market Stall {i + 1}", new Vector3(-5f + (i * 4f), 0f, -10f), 180f);
+                Kit(env, westRow[i], $"Market Stall {i + 1}", new Vector3(-MarketRowX, 0f, MarketRowZ(i)), 270f);
+                Kit(env, eastRow[i], $"Market Stall {i + 1 + MarketRowLength}", new Vector3(MarketRowX, 0f, MarketRowZ(i)), 90f);
             }
 
             Decor(env, "market_goods", "Market Goods", new Vector3(-8f, 0f, -9.2f), 90f);
             Kit(env, "sack_pile", "Market Sacks", new Vector3(9.6f, 0f, -9.6f));
             Kit(env, "cart", "Handcart", new Vector3(12.5f, 0f, -13.5f), 30f);
-            Decor(env, "banner_pole", "Market Banner", new Vector3(1f, 0f, -6.6f), 170f);
-            PlaceLabel(labels, "Market", new Vector3(1f, 5f, -10f));
+            Decor(env, "banner_pole", "Market Banner", new Vector3(3.7f, 0f, -5.2f), 170f);
+            PlaceLabel(labels, "Market", new Vector3(0f, 5f, MarketLane.z), 1f, 12f);
 
             // B-7: an outfitter at the first stall sells clothes that hide the Mark and replacement picks (merchant data).
             var outfitter = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            TestMovementSceneBuilder.Place(outfitter, people, "Nell Hesketh (Hesketh's Wares)", new Vector3(-4f, 1f, -11.4f), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
+            TestMovementSceneBuilder.Place(outfitter, people, "Nell Hesketh (Hesketh's Wares)", new Vector3(-MarketKeeperX, 1f, MarketRowZ(0)), new Vector3(0.8f, 1f, 0.8f), Mat("Person Maren", new Color(0.5f, 0.35f, 0.45f)));
             TestMovementSceneBuilder.Interactable(outfitter, InteractableKind.Merchant, "Hesketh's Wares", new string[0], merchantId: OutfitterId);
-            Label(outfitter, "Hesketh's Wares", new Vector3(-4f, 2.8f, -11.4f), 0.7f);
+            Label(outfitter, "Hesketh's Wares", new Vector3(-MarketKeeperX, 2.8f, MarketRowZ(0)), 0.7f);
             DressPerson(outfitter, "Nell Hesketh (Hesketh's Wares)", new Color(0.32f, 0.3f, 0.3f));
 
             // T-9: three more shops for levels 1-3: a smith in the Diggings, the chapel's stores and an alchemist.
@@ -197,7 +205,7 @@ namespace Crpg.Editor
             Shop(people, "St. Wendel's Stores", new Vector3(-28f, 0f, 16.5f), "merchant.chapel-stores", new Color(0.4f, 0.4f, 0.42f));
             Shop(people, "Fennick's Alchemicals", new Vector3(12f, 0f, -7f), "merchant.diggings-alchemist", new Color(0.3f, 0.45f, 0.35f));
             // 4c fix 5: Goodwife Agna Pike, herbalist (Pike's Remedies): S3's last resort, wakeroot for sale.
-            Person(people, "Goodwife Agna Pike", new Vector3(8.5f, 0f, -8.5f), "Silverdell_AgnaPike", new Color(0.4f, 0.42f, 0.3f));
+            Person(people, "Goodwife Agna Pike", new Vector3(MarketKeeperX, 0f, MarketRowZ(1)), "Silverdell_AgnaPike", new Color(0.4f, 0.42f, 0.3f));
 
             var shacks = new[] { "shack_a", "shack_b", "lean_to" };
             for (var i = 0; i < 6; i++)
@@ -207,8 +215,8 @@ namespace Crpg.Editor
                 Kit(env, shacks[i % 3], $"Shack {i + 1}", new Vector3(x, 0f, z), i * 17f);
             }
 
-            Kit(env, "tent_canvas", "Prospector's Tent", new Vector3(18.5f, 0f, -14.5f), 5f);
-            Kit(env, "tent_large", "Store Tent", new Vector3(47f, 0f, -12f), 90f);
+            KeepOut(Kit(env, "tent_canvas", "Prospector's Tent", new Vector3(18.5f, 0f, -14.5f), 5f));
+            KeepOut(Kit(env, "tent_large", "Store Tent", new Vector3(47f, 0f, -12f), 90f));
             Kit(env, "firewood_stack", "Firewood", new Vector3(44.5f, 0f, -7.5f), 20f);
             Kit(env, "signboard", "Diggings Sign", new Vector3(-6.5f, 0f, -4.6f), 0f);
             ReadSpot(env, "Ashen Proclamation", new Vector3(-4.6f, 1.4f, -4.6f), "Read_AshenProclamation");
@@ -283,7 +291,7 @@ namespace Crpg.Editor
             {
                 var angle = (i * 90f) + 45f;
                 var at = new Vector3(28f, 0f, -30f) + (Quaternion.Euler(0f, angle, 0f) * new Vector3(0f, 0f, 6f));
-                Kit(env, "tent_canvas", $"Company Tent {i + 1}", at, angle);
+                KeepOut(Kit(env, "tent_canvas", $"Company Tent {i + 1}", at, angle));
             }
 
             var fire = Cylinder(env, "Campfire", new Vector3(28f, 0.15f, -30f), new Vector3(1.4f, 0.15f, 1.4f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
@@ -322,6 +330,7 @@ namespace Crpg.Editor
             Area(areas, "area.grey-company-camp", new Vector3(28f, 1f, -30f), new Vector3(18f, 6f, 18f));
             Area(areas, "area.silverdell-outskirts", Vector3.zero, Vector3.zero);
 
+            SilverdellEdges(env);
             SilverdellClutter(env, dressing);
 
             // Last, once everything that blocks is placed: grass, flowers, bushes and stones on the open ground.
@@ -386,12 +395,12 @@ namespace Crpg.Editor
             // southern cottages, with its claim nailed up, the steward and the farmers' man. S4: the road south to the Burnt Mill.
             // T-9: Brother Kell by the chapel (his path: the Ashen or Father Tobin).
             Person(people, "Brother Kell", new Vector3(-20f, 0f, 15.5f), "Silverdell_Kell", new Color(0.42f, 0.33f, 0.24f));
-            Person(people, "Pratt", new Vector3(3f, 0f, -11.6f), "S1_Pratt", new Color(0.4f, 0.37f, 0.3f));
+            Person(people, "Pratt", new Vector3(MarketKeeperX, 0f, MarketRowZ(0)), "S1_Pratt", new Color(0.4f, 0.37f, 0.3f));
             Kit(env, "lean_to", "Pawnshop", new Vector3(24f, 0f, -12.5f), 200f);
             Person(Gate(people, "Tarrow (until S1 ends)", "flag.s1-done", false), "Jem Tarrow", new Vector3(24.5f, 0f, -9f), "S1_Tarrow", new Color(0.5f, 0.42f, 0.32f));
             ReadSpot(env, "Penn's Back Room", new Vector3(10.5f, 1.4f, 21f), "S2_Desk");
             Kit(env, "house_long", "Tithe Barn", new Vector3(-34f, 0f, -12f));
-            PlaceLabel(labels, "Tithe barn", new Vector3(-34f, 8f, -12f));
+            PlaceLabel(labels, "Tithe barn", new Vector3(-34f, 8f, -12f), lockedDoor: true);
             ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim");
             Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
             Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
@@ -464,6 +473,73 @@ namespace Crpg.Editor
         }
 
         /// <summary>A low stone wall: the greybox box still blocks, kit wall sections show along it.</summary>
+        // ---- Z-4 (D21): the market ----
+
+        /// <summary>Stalls in each market row.</summary>
+        public const int MarketRowLength = 4;
+
+        /// <summary>How far each row stands from the middle of the lane (the Ravensmoor road, x = 0).</summary>
+        public const float MarketRowX = 4.2f;
+
+        /// <summary>Where a stall's keeper stands, behind the counter.</summary>
+        public const float MarketKeeperX = 5.8f;
+
+        /// <summary>
+        /// The stalls of a row, north to south, 3.2 m apart (a stall is 2.6 m wide): from just south of the main street
+        /// to the edge of the Diggings' trodden mud, all inside the Diggings district.
+        /// </summary>
+        public static float MarketRowZ(int index) => -7f - (index * 3.2f);
+
+        /// <summary>The middle of the market lane, for cameras and the shoppers' spot.</summary>
+        public static readonly Vector3 MarketLane = new Vector3(0f, 0f, -11.8f);
+
+        // ---- Z-4: the edge of the walkable town ----
+
+        /// <summary>
+        /// Z-4 (from Z-1): the painted ground runs on past the level's edge and up into the hills, so open ground at the
+        /// edge looked walkable when it wasn't. A visible edge a metre inside the walkable ground: split-rail fences along
+        /// the fields to the south and north, brush and rocks along the wood to the west and the hill to the east. Left
+        /// open where a road or the mine hill is, and skipped where something already stands (a tree, a building).
+        /// </summary>
+        private static void SilverdellEdges(GameObject env)
+        {
+            Physics.SyncTransforms();
+            var edges = new GameObject("Edges");
+            edges.transform.SetParent(env.transform, false);
+            bool Taken(Vector3 at) => Physics.CheckBox(at + new Vector3(0f, 0.9f, 0f), new Vector3(1.2f, 0.5f, 1.2f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+
+            // South (z = -39): fence, open for the Ravensmoor road and the Burnt Mill road beside it. North (z = 39): fence.
+            for (var x = SilverdellBounds.xMin + 2.5f; x < SilverdellBounds.xMax - 1f; x += 3f)
+            {
+                foreach (var z in new[] { SilverdellBounds.yMin + 1f, SilverdellBounds.yMax - 1f })
+                {
+                    var at = new Vector3(x, 0f, z);
+                    var road = z < 0f && x > -5f && x < 11.5f;
+                    if (!road && !Taken(at))
+                    {
+                        Kit(edges, "fence_section", "Edge Fence", at, Hash(x, z) * 6f - 3f);
+                    }
+                }
+            }
+
+            // West (x = -59) and east (x = 59): brush and rocks, open for the main street; the mine hill is its own edge.
+            var brush = new[] { "bush_b", "bush_a", "bush_b", "rock_b", "bush_b", "boulder" };
+            for (var z = SilverdellBounds.yMin + 3f; z < SilverdellBounds.yMax - 2f; z += 2.2f)
+            {
+                foreach (var x in new[] { SilverdellBounds.xMin + 1f, SilverdellBounds.xMax - 1f })
+                {
+                    var at = new Vector3(x + ((Hash(z, x) - 0.5f) * 0.8f), 0f, z);
+                    var street = x < 0f && Mathf.Abs(z) < 3.5f;
+                    var hill = x > 0f && z > 1f && z < 35f;
+                    if (!street && !hill && !Taken(at))
+                    {
+                        var piece = brush[(int)(Hash(x, z) * brush.Length) % brush.Length];
+                        Kit(edges, piece, "Edge Brush", at, Hash(z, x) * 360f, piece == "boulder" ? 0.8f : 1.2f + (Hash(x * 3f, z) * 0.5f));
+                    }
+                }
+            }
+        }
+
         private static void StoneWall(GameObject parent, string name, Vector3 center, float length, Material material)
         {
             HideRenderer(Box(parent, name, center + new Vector3(0f, 0.8f, 0f), new Vector3(0.6f, 1.6f, length), material));

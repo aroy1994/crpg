@@ -135,6 +135,29 @@ namespace Crpg.Game.Exploration
             return elixir > vision ? elixir : vision;
         }
 
+        /// <summary>
+        /// Z-4 (D5): the light an area has of its own at this time. An outdoor area that is bright by day is dim by
+        /// night (Player Core: a moonlit night is dim light), so the area box says what the screen shows. Lamps and
+        /// fires (light zones) and carried lights still raise it. <paramref name="nightIsDim"/> is the exploration
+        /// settings' switch; off, night changes nothing in the rules (as before Z-4).
+        /// </summary>
+        public static LightLevel Ambient(AreaData area, long clockMinutes, bool nightIsDim = true)
+        {
+            var light = Parse(area?.Light ?? Lights.Bright);
+            return nightIsDim && IsNightOutdoors(area, clockMinutes) && light == LightLevel.Bright ? LightLevel.Dim : light;
+        }
+
+        /// <summary>True in an outdoor area between nightfall and dawn.</summary>
+        public static bool IsNightOutdoors(AreaData area, long clockMinutes) =>
+            area != null && area.Outdoors && TimeOfDay.Phase(clockMinutes) == DayPhase.Night;
+
+        /// <summary>The readout with the reason for an outdoor night's light: "Dim light (night) · no light carried".</summary>
+        public static string Describe(LightLevel place, IEnumerable<(string who, string what)> carried, bool night)
+        {
+            var line = Describe(place, carried);
+            return night ? line.Replace(Name(place) + " ·", Name(place) + " (night) ·") : line;
+        }
+
         public static string Name(LightLevel light) => light == LightLevel.Bright ? "Bright light" : light == LightLevel.Dim ? "Dim light" : "Darkness";
 
         /// <summary>

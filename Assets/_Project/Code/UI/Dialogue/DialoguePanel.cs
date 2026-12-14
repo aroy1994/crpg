@@ -42,7 +42,8 @@ namespace Crpg.UI.Dialogue
     public sealed class DialoguePanel : DialoguePresenterBase
     {
         public const string MarkTag = "mark";
-        public const string MarkSpeaker = "[The Mark]";
+        /// <remarks>Z-4 (R5-24): the name shows without brackets ("[The Mark]" stays the tag on the Mark's options).</remarks>
+        public const string MarkSpeaker = "The Mark";
 
         private VisualElement _panel;
         private VisualElement _portrait;
@@ -257,6 +258,20 @@ namespace Crpg.UI.Dialogue
             }
         }
 
+        /// <summary>
+        /// Z-4 (R5-24): the number of the only choice on screen that can be picked, or null when there are none or
+        /// several (or the panel is asking who rolls, or about a hero point: those are real decisions).
+        /// </summary>
+        public int? LoneChoice()
+        {
+            if (!IsWaitingOnOptions || _shown.Count != 1 || !_shown[0].Enabled)
+            {
+                return null;
+            }
+
+            return 1;
+        }
+
         public void ChooseRoller(PartyMember member)
         {
             if (_rollers != null && _rollers.Contains(member))
@@ -273,9 +288,17 @@ namespace Crpg.UI.Dialogue
                 return;
             }
 
-            if (IsWaitingOnLine && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
+            var advance = keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
+            if (IsWaitingOnLine && advance)
             {
                 Continue();
+                return;
+            }
+
+            // Z-4 (R5-24): with one choice on screen (a lone "Go on."), Space or Enter takes it, like a line.
+            if (advance && LoneChoice() is int only)
+            {
+                Choose(only);
                 return;
             }
 
@@ -551,8 +574,14 @@ namespace Crpg.UI.Dialogue
             }
 
             _portrait.style.display = string.IsNullOrEmpty(speaker) || dream ? DisplayStyle.None : DisplayStyle.Flex;
-            var member = PartyMemberNamed(speaker);
-            if (member != null)
+            var member = speaker == MarkSpeaker ? null : PartyMemberNamed(speaker);
+            if (speaker == MarkSpeaker)
+            {
+                // Z-4 (R5-24): the Mark has a portrait of its own: the opened ring, never a face.
+                _portrait.style.backgroundImage = new StyleBackground(MarkPortrait.Texture);
+                _portraitLetter.text = string.Empty;
+            }
+            else if (member != null)
             {
                 _portrait.style.backgroundImage = new StyleBackground(PortraitLibrary.For(member.Build));
                 _portraitLetter.text = string.Empty;

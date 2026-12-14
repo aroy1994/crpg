@@ -60,16 +60,17 @@ namespace Crpg.Tests.EditMode.Game
         [Test]
         public void TheTown_IsBusyAtMidday_AndQuietAtNight()
         {
-            // The builder's 32 extras, by routine (GreyboxBuilder.Life.cs).
+            // The builder's 35 extras, by routine (GreyboxBuilder.Life.cs). Z-4: two more stallholders for the two-row
+            // market, and a second washerwoman so each washing line has someone at it by day.
             var people = new (string routine, int count)[]
             {
-                ("routine.silverdell-miner", 5), ("routine.silverdell-market-vendor", 3), ("routine.silverdell-shopper", 4),
-                ("routine.silverdell-old-dell-folk", 3), ("routine.silverdell-child", 4), ("routine.silverdell-laundress", 1),
+                ("routine.silverdell-miner", 5), ("routine.silverdell-market-vendor", 5), ("routine.silverdell-shopper", 4),
+                ("routine.silverdell-old-dell-folk", 3), ("routine.silverdell-child", 4), ("routine.silverdell-laundress", 2),
                 ("routine.silverdell-watch", 2), ("routine.silverdell-carter", 2), ("routine.silverdell-tavern-regular", 2),
                 ("routine.silverdell-company-soldier", 3), ("routine.silverdell-prospector", 3),
             };
             int Out(long when) => people.Sum(p => Routines.IsOut(Registry.Get<RoutineData>(p.routine), when) ? p.count : 0);
-            Assert.AreEqual(32, people.Sum(p => p.count));
+            Assert.AreEqual(35, people.Sum(p => p.count));
             Assert.That(Out(At(2, 12)), Is.InRange(25, 35), "midday");
             Assert.That(Out(At(2, 2)), Is.LessThan(12), "the small hours: the watch, the camp and a few late drinkers");
         }

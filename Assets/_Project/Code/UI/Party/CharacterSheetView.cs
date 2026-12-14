@@ -256,15 +256,37 @@ namespace Crpg.UI.Party
             var healer = PartyCare.BestHealer(party);
             if (healer != null)
             {
-                parent.Add(UiKit.Button($"Treat Wounds, 10 min ({healer.Name})", () => Care(PartyCare.TreatWounds(party, healer, Roller))));
-                parent.Add(UiKit.Button("Treat Wounds, 1 hour (double)", () => Care(PartyCare.TreatWounds(party, healer, Roller, fullHour: true))));
+                // Z-4 (R5-26): the healer's name used to be inside the button and ran past its edge in the narrow column.
+                parent.Add(UiKit.Label($"Healer: {healer.Name}", "muted"));
+                parent.Add(CareButton("Treat Wounds (10 min)", () => Care(PartyCare.TreatWounds(party, healer, Roller))));
+                parent.Add(CareButton("Treat Wounds (1 hour, double)", () => Care(PartyCare.TreatWounds(party, healer, Roller, fullHour: true))));
             }
             else
             {
                 parent.Add(UiKit.Label("Nobody can Treat Wounds (needs Medicine and a healer's toolkit).", "muted"));
             }
 
-            parent.Add(UiKit.Button("Rest 8 hours", () => Care(PartyCare.Rest(party))));
+            parent.Add(CareButton("Rest 8 hours", () =>
+            {
+                // Z-4 (R5-20): the sheet covers the view, so no fade here: the line says the time went by.
+                var lines = PartyCare.Rest(party).ToList();
+                if (lines.Count > 0 && !lines.Any(l => l.StartsWith(PartyCare.TooSoonPrefix)))
+                {
+                    lines.Insert(0, Crpg.Game.Exploration.Resting.PassedMessage());
+                }
+
+                Care(lines);
+            }));
+        }
+
+        /// <summary>A camp button that keeps to the column's width: its words wrap instead of running over the edge.</summary>
+        private static Button CareButton(string text, System.Action act)
+        {
+            var button = UiKit.Button(text, act);
+            button.style.whiteSpace = WhiteSpace.Normal;
+            button.style.flexShrink = 1;
+            button.style.alignSelf = Align.Stretch;
+            return button;
         }
 
         private static readonly Rules.Dice.IDiceRoller Roller = new Rules.Dice.RandomDiceRoller();

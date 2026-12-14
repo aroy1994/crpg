@@ -2,20 +2,44 @@
 
 title: Chapel_Waking
 ---
-<<tend_wounds>>
+<<declare $wake_mine = false>>
+<<declare $wake_dead = false>>
+<<declare $wake_things = false>>
 // V-1: three days asleep; the hero wakes in the morning, so the town is busy when they first walk out.
-<<pass_time 4320>>
-<<pass_until_hour 9>>
+// Z-4 (D7): the care and the clock in one step, so the journal's day matches Father Tobin's count: the blast was the
+// evening of day 1, and the hero wakes at nine on day 4 (the old three commands made it day 5).
+<<recover 3 9>>
 Candlelight. Rough wool. Someone nearby is praying under their breath, the same few words over and over.
 <<meet individual.father-tobin>>
 Father Tobin: Easy. Easy, now. You've been asleep three days. You're in the Chapel of St. Wendel.
 Father Tobin: They brought you up with the others. Fewer than went down.
--> What happened at the mine? #line:chapel_wake_mine
+<<jump Chapel_WakingAsk>>
+===
+
+title: Chapel_WakingAsk
+---
+// Z-4 (R5-23): every question can be asked; the list comes back until "That's all." (or nothing is left to ask).
+<<if $wake_mine and $wake_dead and $wake_things>>
+    <<jump Chapel_WakingNews>>
+<<endif>>
+-> What happened at the mine? <<if not $wake_mine>> #line:chapel_wake_mine
+    <<set $wake_mine to true>>
     Father Tobin: A blast in the deep gallery. They're calling it gas. The ones who work there aren't.
--> How many are dead? #line:chapel_wake_dead
+    <<jump Chapel_WakingAsk>>
+-> How many are dead? <<if not $wake_dead>> #line:chapel_wake_dead
+    <<set $wake_dead to true>>
     Father Tobin: Seven we've brought up. Two are still under the hill. The diggers haven't stopped.
--> Where are my things? #line:chapel_wake_things
+    <<jump Chapel_WakingAsk>>
+-> Where are my things? <<if not $wake_things>> #line:chapel_wake_things
+    <<set $wake_things to true>>
     Father Tobin: Under the cot. Nobody's touched them. Not even the letter.
+    <<jump Chapel_WakingAsk>>
+-> That's all. #line:chapel_wake_done
+    <<jump Chapel_WakingNews>>
+===
+
+title: Chapel_WakingNews
+---
 Father Tobin: Foreman Coombs didn't come up. They found him at the gate.
 <<if has_item("item.sealed-order")>>
     Lady Thorne's order is still in your coat. The green wax cracked when you fell. It never reached him.

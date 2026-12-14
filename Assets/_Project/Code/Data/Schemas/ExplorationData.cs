@@ -17,6 +17,15 @@ namespace Crpg.Data
 
         public bool RestAllowed { get; set; } = true;
 
+        /// <summary>
+        /// Z-4: what the player is told when resting isn't allowed here, for a place where "it isn't safe" would read
+        /// oddly (an infirmary full of the wounded). Empty: the usual line.
+        /// </summary>
+        public string RestRefusal { get; set; }
+
+        /// <summary>Z-4 (D5): under the open sky, so its light follows the time of day (bright by day is dim by night).</summary>
+        public bool Outdoors { get; set; }
+
         /// <summary>A town: the inquisitor's people notice a visible Mark here (M5 suspicion).</summary>
         public bool Town { get; set; }
 
@@ -247,6 +256,12 @@ namespace Crpg.Data
         /// town's day goes round. 0 stops the clock between rests and story events.
         /// </summary>
         public double ClockMinutesPerRealMinute { get; set; } = 6;
+
+        /// <summary>
+        /// Z-4 (D5): an outdoor area that is bright by day counts as dim light at night (a moonlit night, Player Core),
+        /// so the area box shows the true light. Off: night is only a look, and the rules' light never changes.
+        /// </summary>
+        public bool NightIsDim { get; set; } = true;
     }
 
     public sealed class LockGradeData

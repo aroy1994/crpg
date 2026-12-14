@@ -45,6 +45,10 @@ namespace Crpg.UI.Menu
             {
                 _name = new TextField("Name") { value = string.Empty };
                 _name.AddToClassList("wide-field");
+                // Z-4 (R5-26): the box selected "everything" a moment after it got the focus, which by then was the
+                // first letter typed; the second letter replaced it. Nothing to select in an empty box anyway.
+                _name.selectAllOnFocus = false;
+                _name.selectAllOnMouseUp = false;
                 // P-4 fix 27: a hint for an empty name, and Esc in the box closes the screen (the box would keep it).
                 _name.textEdition.placeholder = "Leave empty for the place and time";
                 _name.RegisterCallback<KeyDownEvent>(e =>

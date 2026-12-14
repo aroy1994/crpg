@@ -64,8 +64,8 @@ namespace Crpg.Editor
                 Decor(env, kitName, "Hill Rock", new Vector3(x, 0f, z), x * z, scale);
             }
 
-            Kit(env, "tent_canvas", "Camp Tent", new Vector3(-24f, 0f, 8f), 170f);
-            Kit(env, "tent_large", "Mess Tent", new Vector3(-30f, 0f, 9f), 180f);
+            KeepOut(Kit(env, "tent_canvas", "Camp Tent", new Vector3(-24f, 0f, 8f), 170f));
+            KeepOut(Kit(env, "tent_large", "Mess Tent", new Vector3(-30f, 0f, 9f), 180f));
             Kit(env, "wagon", "Ore Wagon", new Vector3(-27f, 0f, -9f), 80f);
             Kit(env, "powder_kegs_stack", "Powder", new Vector3(-14f, 0f, -6f), 20f);
             Kit(env, "crate", "Crate", new Vector3(-16f, 0f, -7.5f), 10f);
@@ -128,6 +128,9 @@ namespace Crpg.Editor
             }
 
             WallsAround(env, rooms, rock, MineRock);
+            // Z-4 (R5-25): the mine's first level sat on the yard's dusk-grey backdrop, which showed pale past its rock
+            // walls. Solid dark under and around the tunnels instead (it starts under the yard's painted ground).
+            DarkGround(env, "Mine Dark", new Rect(14f, -48f, 110f, 96f));
             Spawn(spawns, OpeningGallerySpawn, new Vector3(67f, 0f, -3f), 0f);
             Label(labels, "The deep gallery", new Vector3(68f, 6f, -2f), 1.2f, new Color(0.85f, 0.8f, 1f));
 
@@ -267,7 +270,9 @@ namespace Crpg.Editor
             Person(people, "Father Tobin", new Vector3(-1.2f, 0f, -3.2f), "Chapel_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
             StandingFigure(people, "A Miner's Wife", true, WomanTravelling, new Color(0.42f, 0.32f, 0.3f), new Vector3(1.6f, 0f, 2.6f), 260f);
 
-            var start = Spawn(spawns, ChapelCotSpawn, new Vector3(-1.4f, 0f, -6f), 90f);
+            // Z-4 (R5-25): the hero wakes standing in the aisle, turned to Father Tobin, clear of the cots and the wall
+            // (was beside the first cot, with the party pressed against the west wall).
+            var start = Spawn(spawns, ChapelCotSpawn, new Vector3(0.3f, 0f, -5.4f), 325f);
             Spawn(spawns, ChapelDoorSpawn, new Vector3(0f, 0f, -7.6f), 0f);
             Trigger(story, "Chapel_Waking", new Vector3(0f, 1f, -5f), new Vector3(8f, 4f, 8f), "flag.m1-woke");
 

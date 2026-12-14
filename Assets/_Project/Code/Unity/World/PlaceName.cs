@@ -17,6 +17,18 @@ namespace Crpg.Unity.World
 
         public string DisplayName => displayName;
 
+        [SerializeField, Tooltip("Z-4: the line a click on this building gives when it can't be entered. Empty: nothing.")]
+        private string closedText = "";
+
+        /// <summary>Z-4 (R5-21): what the player is told on clicking a building they can't enter ("The door is locked.").</summary>
+        public string ClosedText => closedText;
+
+        /// <summary>The default line for a building with no interior yet.</summary>
+        public static string LockedDoor(string place) => $"{place}: the door is locked.";
+
+        /// <summary>Set up from builder code: a building whose door stays shut.</summary>
+        public void SetClosed(string text) => closedText = text ?? string.Empty;
+
         /// <summary>Set up from builder code.</summary>
         public void Set(string name)
         {

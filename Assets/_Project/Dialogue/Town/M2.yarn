@@ -36,6 +36,25 @@ title: Silverdell_LadyThorne
 <<else>>
     Lady Thorne: Brunna, the Grey Company, and whoever's been whispering about my debts. Two of those will tell you something.
 <<endif>>
+// Z-4 (R5-23): her questions stay open on every visit (the pay question too), until "That's all".
+<<set $thorne_pay to false>>
+<<set $thorne_why to false>>
+<<jump M2_ThorneQuestions>>
+===
+
+title: M2_ThorneQuestions
+---
+-> What does it pay? <<if not $thorne_pay>> #line:m2_thorne_pay_again
+    <<set $thorne_pay to true>>
+    Lady Thorne: Fifteen crowns you've had. The rest when you bring me a name. I haven't forgotten it, and I don't expect you to.
+    <<jump M2_ThorneQuestions>>
+-> Why did you want the digging stopped? <<if not $thorne_why>> #line:m2_thorne_why_again
+    <<set $thorne_why to true>>
+    Lady Thorne: Because my grandmother called the old marks under these hills warnings, and I laughed at her.
+    Lady Thorne: I stopped laughing the night I wrote that order. A day too late, as it turned out.
+    <<jump M2_ThorneQuestions>>
+-> That's all, my lady. #line:m2_thorne_done
+    Lady Thorne: Then go. Carefully.
 ===
 
 title: M2_ThorneFirst
@@ -43,7 +62,10 @@ title: M2_ThorneFirst
 <<meet individual.elinor-thorne>>
 <<meet faction.free-lords>>
 Lady Thorne: You walked out of that hole. Nine of my people didn't.
-Lady Thorne: Sit, if you need to. I won't keep you long. I can't afford to keep anyone long.
+<<declare $thorne_pay = false>>
+<<declare $thorne_why = false>>
+// Z-4 (R5-21): she meets the player outside her manor, so nobody is asked to sit.
+Lady Thorne: You look fit to drop, so I won't keep you long. I can't afford to keep anyone long.
 -> Your order, my lady. The seal cracked in the fall. It never reached him. <<if has_item("item.sealed-order")>> #line:m2_thorne_order
     <<take_item item.sealed-order>>
     <<set_flag flag.m2-gave-order true>>
@@ -54,17 +76,36 @@ Lady Thorne: Sit, if you need to. I won't keep you long. I can't afford to keep 
     Lady Thorne: You were on time. The mine was early.
 Lady Thorne: The guild says gas. Fennimore's man says bad luck. I don't believe in luck that convenient.
 Lady Thorne: Someone did this to my mine and my people. I want to know who. I'd like you to find out.
+<<set $thorne_pay to false>>
+<<set $thorne_why to false>>
+<<jump M2_ThorneAsk>>
+===
+
+title: M2_ThorneAsk
+---
+// Z-4 (R5-23): both questions can be asked before taking the work; the list comes back after each answer.
 -> I'll find them. #line:m2_thorne_accept
     <<standing individual.elinor-thorne 5>>
     <<standing standing.law-chaos 5>>
-    Lady Thorne: Good. You'll be paid, whatever you think of the work.
--> What does it pay? #line:m2_thorne_pay
+    <<if $thorne_pay>>
+        Lady Thorne: Good. Then we understand each other.
+    <<else>>
+        Lady Thorne: Good. You'll be paid, whatever you think of the work.
+    <<endif>>
+    <<jump M2_ThorneHired>>
+-> What does it pay? <<if not $thorne_pay>> #line:m2_thorne_pay
+    <<set $thorne_pay to true>>
     Lady Thorne: Fifteen crowns now, to hire an escort. More when you bring me a name. I count every coin twice, so don't waste it.
--> Why did you want the digging stopped? #line:m2_thorne_why
+    <<jump M2_ThorneAsk>>
+-> Why did you want the digging stopped? <<if not $thorne_why>> #line:m2_thorne_why
+    <<set $thorne_why to true>>
     Lady Thorne: My grandmother said the old marks under these hills were warnings, not ornaments. I thought she was being dramatic.
     Lady Thorne: I've since found I'd rather be dramatic than buried. Will you do it?
-    -> I'll do it. #line:m2_thorne_accept_after
-        <<standing individual.elinor-thorne 5>>
+    <<jump M2_ThorneAsk>>
+===
+
+title: M2_ThorneHired
+---
 <<give_copper 1500>>
 Lady Thorne: And you'll need to be quick. My debts come due on the last Saints' Day. A shut mine pays nothing.
 Lady Thorne: Go to the Grey Company's camp, south of town, and hire someone who can hold a tunnel. Captain Hale's scouts ride the Ravensmoor road; ask what they've seen.
@@ -86,7 +127,13 @@ title: M2_RookQuestions
 // The first suspicion check: the Mark is Faint, which only a close look finds.
 <<meet individual.matthias-rook>>
 <<meet faction.order-of-the-pyre>>
-Inquisitor Rook: Sit. I am Matthias Rook, of the Ashen Order. You came up out of the deep gallery. The only one who did.
+// Z-4 (R5-21, R5-24): he may hold the hearing in the street, so nobody is told to sit; and with Dace Hollin carried
+// up the ladder the player is not the only one who came up, only the one who came from deepest.
+<<if flag("flag.m1-miner-saved")>>
+    Inquisitor Rook: Stand where I can see you. I am Matthias Rook, of the Ashen Order. You came up out of the deep gallery, with a man on your back. Nobody else came up from so far down.
+<<else>>
+    Inquisitor Rook: Stand where I can see you. I am Matthias Rook, of the Ashen Order. You came up out of the deep gallery. The only one who did.
+<<endif>>
 <<if pc_tradition() == "divine">>
     Inquisitor Rook: A priest. Good. Then you know I don't enjoy this, and that I'll do it properly anyway.
 <<elseif pc_tradition() == "arcane">>
@@ -132,6 +179,9 @@ Inquisitor Rook: What did you see, in the deep gallery?
 You tell him. Dust, dark, a sound like the hill breathing in.
 Inquisitor Rook: What did you see?
 <<set_flag flag.m2-rook-questioned true>>
+// Z-4 (R5-23): the hearing ends on a plain dismissal, so the player knows it is over.
+He waits a little longer than is comfortable, then closes his book on one finger.
+Inquisitor Rook: That will do for today. You may go. Don't leave the vale.
 <<if in_party("companion.wren-ashby")>>
     <<if flag("flag.m2-rook-lied") or flag("flag.m2-rook-evaded")>>
         Wren: I didn't see that. I'd rather not have to not see it again.
@@ -225,7 +275,7 @@ title: Silverdell_Brunna
 <<endif>>
 Brunna: If you're here to tell me it was gas, save your breath. I've heard it from Fennimore's man and I'll hear it from nobody else.
 <<if flag("flag.m1-miner-saved")>>
-    Brunna: ...You're the one who carried Dace Hollin up. Sit down. The Compact owes you a drink.
+    Brunna: ...You're the one who carried Dace Hollin up. The Compact owes you a drink. More than the one.
     <<standing individual.brunna-ironvein 5>>
 <<elseif flag("flag.m1-miner-left")>>
     Brunna: You were down there with Dace Hollin. He didn't come up. You did.
@@ -265,7 +315,21 @@ Brunna: Lady Thorne's grand order came a day late. Does she get to wash her hand
 Brunna: Some of my people are still down there. Alive, maybe. Here's where they were working.
 <<give_item item.compact-map>>
 Brunna: That map's Compact property. Bring it back with names on it, one way or the other.
-Brunna: My crews are clearing the gate now. Bring me one more reason to open it and it's yours.
+// Z-4 (R5-22): she only asks for "one more reason" when she is the first lead. With one already found she opens
+// the gate herself (no runner comes); with two, her crews have already cleared it.
+<<if flag("flag.m2-leads-done")>>
+    Brunna: My crews have the gate clear already. You'd earned that before you ever walked in here.
+<<elseif flag_int("flag.m2-leads") >= 1>>
+    <<if flag("flag.m2-lead-hale")>>
+        Brunna: Kegs on the Ravensmoor road in the dark, and powder in my lads' noses.
+    <<else>>
+        Brunna: Somebody buying up Thorne's debts, and powder in my lads' noses.
+    <<endif>>
+    Brunna: You've brought me two reasons. The gate's yours.
+    <<set_flag flag.m2-gate-from-brunna true>>
+<<else>>
+    Brunna: My crews are clearing the gate now. Bring me one more reason to open it and it's yours.
+<<endif>>
 <<set_flag flag.m2-lead-brunna true>>
 <<jump M2_LeadFound>>
 ===
@@ -349,17 +413,36 @@ title: Silverdell_LudoBrack
     Master Brack: I've said too much already. Please. I value ore, not people.
     <<stop>>
 <<endif>>
+<<declare $brack_vein = false>>
 Master Brack: The Assay House is closed. Well, open. But there's nothing to assay, is there, with the gate shut.
--> How rich is the vein? #line:m2_brack_vein
+<<set $brack_vein to false>>
+<<jump M2_BrackAsk>>
+===
+
+title: M2_BrackAsk
+---
+// Z-4 (R5-23): his questions come back until "That's all" (or until he lets the debts slip).
+-> How rich is the vein? <<if not $brack_vein>> #line:m2_brack_vein
+    <<set $brack_vein to true>>
     Master Brack: Richer than anything in the vale. Richer than the Lady knows, I think. That's the trouble with good numbers.
     Master Brack: People start asking about them. The wrong people.
+    <<jump M2_BrackAsk>>
 -> Has anyone been asking about Lady Thorne? #line:m2_brack_asking
     Master Brack: Asking? No. Well. One man. Raven silver in his purse, Diggings boots on his feet.
+    <<jump M2_BrackDebts>>
+-> That's all. #line:m2_brack_done
+    Master Brack: Yes. Good. I mean, good day.
+===
+
+title: M2_BrackDebts
+---
 <<if in_party("companion.wren-ashby")>>
     Wren: Raven silver. Say that again, slowly.
 <<endif>>
 Master Brack: He didn't ask about the ore. He asked what Lady Thorne's notes would fetch if the mine stayed shut past the Saints' Days.
 Master Brack: Somebody's buying up her debts. Cheap. I shouldn't have told you that. Saints keep me, I shouldn't have.
+// Z-4 (R5-24): what he said goes in the journal.
+<<journal quest.unwritten-door "Master Brack, the assayer, let it slip. A man with Raven silver asked what Lady Thorne's notes would fetch if the mine stayed shut past the Saints' Days. Someone is buying up her debts, cheap.">>
 <<set_flag flag.m2-lead-penn true>>
 <<jump M2_LeadFound>>
 ===
@@ -386,6 +469,7 @@ Hettie Larch: Sheets, shirts and secrets, love. A penny for the first two. The t
 Hettie Larch: I do Master Penn's shirts. Fennimore's man. Beautiful linen. Ink on every cuff.
 Hettie Larch: Last week, letters with a little raven on the seal, burned in his grate. Didn't all catch.
 Hettie Larch: "Thorne notes, all of them, at the price agreed." That's what the bit I saw said. Somebody's buying up the Lady.
+<<journal quest.unwritten-door "Hettie Larch does Master Penn's washing. She saw a half-burned letter in his grate, sealed with a raven, about buying all of Lady Thorne's notes at a price agreed.">>
 <<set_flag flag.m2-lead-penn true>>
 <<jump M2_LeadFound>>
 ===
@@ -470,6 +554,7 @@ Osric Penn: To whom, and from whom, is a matter for the House. A bank that talks
 <<if in_party("companion.wren-ashby")>>
     Wren: Long memory for the war. There's only one lord around here who fits that.
 <<endif>>
+<<journal quest.unwritten-door "Master Penn of House Fennimore admitted it. An offer was made for Lady Thorne's notes, by someone with a great deal of silver and a long memory for the war.">>
 <<if not flag("flag.m2-lead-penn")>>
     <<set_flag flag.m2-lead-penn true>>
     <<jump M2_LeadFound>>
@@ -493,7 +578,9 @@ title: M2_LeadFound
         Lady Thorne's debts, bought up cheap.
     <<endif>>
     It wasn't an accident, and whoever did it came through the mine.
-    A Compact runner finds you. Brunna's crews have cleared the mine gate.
+    <<if not flag("flag.m2-gate-from-brunna")>>
+        A Compact runner finds you. Brunna's crews have cleared the mine gate.
+    <<endif>>
     <<hint "The mine gate is at the north-east end of the Diggings.">>
 <<endif>>
 ===

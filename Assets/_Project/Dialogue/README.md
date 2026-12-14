@@ -74,7 +74,7 @@ He wants to say yes. Let me give him a reason. #mark
     <<mark gift>>
 -> Ignore the whisper. #line:test_gate_mark_refuse
 ```
-A line tagged `#mark` is spoken by **[The Mark]**, in violet italics. Offers are ordinary options that call
+A line tagged `#mark` is spoken by **The Mark** (Z-4: the name shows without brackets, beside its own portrait, a broken violet ring), in violet italics. Offers are ordinary options that call
 `<<mark ...>>`; refusing is just another option. `<<autosave>>` just before an offer is a good habit.
 
 ## Companion interjections (D-4)
@@ -100,6 +100,7 @@ Quests are `quest.*` data: stages with journal text and objectives, plus rewards
 |---|---|
 | `<<quest_start quest.test-missing-patrol>>` | Starts the quest at its first stage, with a journal entry and a toast. |
 | `<<quest_stage quest.test-missing-patrol report>>` | Moves to a stage, starting the quest if needed. The stage's objectives start fresh. |
+| `<<journal quest.unwritten-door "Brack says someone is buying her debts.">>` | Z-4: adds a line to an active quest's journal (what someone said), once, without moving its stage. No double quotes inside the text. |
 | `<<quest_objective quest.test-missing-patrol find-box>>` | Ticks off an objective of the current stage. An objective with `completeOnFlag` also ticks itself off when that flag turns true. |
 | `<<quest_complete quest.test-missing-patrol>>` | Completes it and pays the rewards: XP for everyone (camp included), coins, items, standing and hero points. |
 | `<<quest_fail quest.test-missing-patrol>>` | Fails it. |
@@ -118,7 +119,7 @@ Quests are `quest.*` data: stages with journal text and objectives, plus rewards
 ## Dreams (M5)
 `dream.*` data names a Yarn node, a Mark stage range, the flags and quests needed, and a priority. After a completed rest, the
 highest-priority eligible dream plays once, in the dream presentation (dark violet, no portraits). Lines tagged
-`#mark` show as [The Mark]; offers use `<<mark ...>>`.
+`#mark` show as The Mark; offers use `<<mark ...>>`.
 
 ## The inquisitor's suspicion (M5)
 - `<<suspicion 10>>`: changes the hidden suspicion (0 to 100). It also rises each day the party spends in a town
@@ -160,7 +161,8 @@ is being said and no fight is on. Props the script moves are **StageMarker**s (a
 | `<<burst blast>>` | Plays the marker's particle effects once. |
 | `<<move_party opening.gallery>>` | Moves the party to a spawn point in this scene. |
 | `<<travel Chapel_StWendel chapel.cot>>` | Goes to another scene when the conversation ends. |
-| `<<hint "Head west.">>`, `<<hint "">>` | Shows (or clears) a hint line on the HUD. |
+| `<<hint "Head west.">>`, `<<hint "">>` | Shows (or clears) a hint line on the HUD. Z-4: a hint also clears itself when the party enters another area, or when a quest moves on (an objective, a stage, the end) outside the conversation that set it. |
+| `<<hint_enemy "A giant rat. Click it.">>` | Z-4: a hint about an enemy: shown only while a living enemy is in view, and cleared when a fight starts. |
 | `<<give_item item.sealed-order>>`, `<<take_item item.x>>`, `has_item("item.x")` | Story items: into the first pack with room (the main character's first), out of whoever carries it, and a check. |
 | `<<tend_wounds>>` | Days of care: a full rest, then everyone alive back to full HP (waking in the chapel). |
 
@@ -191,6 +193,7 @@ catch the block form).
 |---|---|
 | `<<fight encounter.mine-banner-hideout>>` | Starts the fight with that encounter in this scene once the conversation closes. Pair it with a **parley** encounter (`EncounterMarker.Parley`): its creatures don't attack on sight, so a story trigger can open the talk first (clicking them still attacks). |
 | `<<pass_time 60>>` | Advances the party clock by some minutes (digging out the trapped miners). |
+| `<<recover 3 9>>` | Z-4: days in a sickbed: `tend_wounds`, then the clock moves to that hour, that many days after the day it began (day 1 evening + 3 days = day 4, 09:00). |
 | `<<pass_until_hour 9>>` | Advances the clock to the next time it's that hour (0–23): waking in the morning. Silverdell's routines and light follow the clock. |
 | `victoryFlag` on an encounter | Not Yarn: a flag set when the party wins that fight (`flag.m3-saboteurs-beaten`, `flag.m5-vettel-beaten`), for triggers and Yarn to follow it. |
 

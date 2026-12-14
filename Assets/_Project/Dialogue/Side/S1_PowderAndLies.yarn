@@ -82,6 +82,8 @@ title: S1_Tarrow
 <<endif>>
 <<if not flag("flag.s1-bill-found")>>
     Jem Tarrow: Buying or selling? I do both. Quietly.
+    // Z-4 (R5-24): he has no shop screen, so he says so instead of leaving the question hanging.
+    Jem Tarrow: Not today, though. With the gate shut, nobody's pawning and nobody's buying. I've nothing for you.
     <<stop>>
 <<endif>>
 A round, soft-handed man in a shop full of other people's things. He sees the bill and sighs.

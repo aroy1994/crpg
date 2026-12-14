@@ -104,6 +104,56 @@ namespace Crpg.Unity.Session
 
         public bool InCombat => _combat != null && _combat.InCombat;
 
+        private readonly PlayTime _playTime = new PlayTime();
+        private Crpg.Game.Party.PartyState _savedParty;
+        private double? _savedAtPlaySeconds;
+        private Vector2 _lastPointer;
+
+        /// <summary>
+        /// Z-4 (R5-26): true when quitting now would lose something: a fight is on, or there's been play since this
+        /// game was last saved or loaded. The Esc menu's Quit asks first.
+        /// </summary>
+        public bool QuitNeedsConfirm
+        {
+            get
+            {
+                var party = GameSession.Party;
+                if (party == null || !InPlayScene)
+                {
+                    return false;
+                }
+
+                return PlayTime.QuitNeedsConfirm(InCombat, party.PlaySeconds, party == _savedParty ? _savedAtPlaySeconds : null);
+            }
+        }
+
+        private void MarkSaved()
+        {
+            _savedParty = GameSession.Party;
+            _savedAtPlaySeconds = _savedParty?.PlaySeconds;
+        }
+
+        /// <summary>Any key held, any mouse button, wheel or movement this frame (for the idle rule).</summary>
+        private bool AnyInput()
+        {
+            var keyboard = Keyboard.current;
+            var mouse = Mouse.current;
+            if (keyboard != null && keyboard.anyKey.isPressed)
+            {
+                return true;
+            }
+
+            if (mouse == null)
+            {
+                return false;
+            }
+
+            var pointer = mouse.position.ReadValue();
+            var moved = (pointer - _lastPointer).sqrMagnitude > 1f;
+            _lastPointer = pointer;
+            return moved || mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.middleButton.isPressed || mouse.scroll.ReadValue().sqrMagnitude > 0f;
+        }
+
         public static bool InPlayScene => PlayScenes.Contains(SceneManager.GetActiveScene().name);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -127,7 +177,9 @@ namespace Crpg.Unity.Session
                 return;
             }
 
-            GameSession.Party.PlaySeconds += Time.unscaledDeltaTime;
+            // Z-4 (R5-26): time in the Esc menu, in the background, or idle for over five minutes isn't time played.
+            var paused = UiPointer.IsMenuOpen() || !Application.isFocused || Time.timeScale == 0f;
+            GameSession.Party.PlaySeconds += _playTime.Tick(Time.unscaledDeltaTime, paused, AnyInput());
             WatchArea();
             if (_pendingAutosave != null && !_saving && Time.unscaledTime >= _nextPendingTry && !InCombat && !Dialogue.DialogueController.IsAnyOpen)
             {
@@ -212,6 +264,7 @@ namespace Crpg.Unity.Session
 
             LastMissing = loaded.Missing;
             GameSession.LoadGame(loaded);
+            MarkSaved();
             var scene = string.IsNullOrEmpty(loaded.Scene?.Scene) ? SceneNames.TestMovement : loaded.Scene.Scene;
             GameSession.RaiseSceneLoading(scene);
             SceneManager.LoadScene(scene);
@@ -430,6 +483,11 @@ namespace Crpg.Unity.Session
             }
 
             _saving = false;
+            if (result.Saved)
+            {
+                MarkSaved();
+            }
+
             if (kind == SaveKind.Auto)
             {
                 Debug.Log($"Autosave ({name}): {result.Message}");

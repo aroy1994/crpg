@@ -39,6 +39,28 @@ namespace Crpg.Editor
             return go;
         }
 
+        /// <summary>
+        /// Z-4 (R5-25): makes sure nobody walks into a kit piece (a tent). Its collider already keeps the baked NavMesh
+        /// off it; this adds a carving obstacle a little wider than the piece, so the walkable ground stops short of the
+        /// canvas whatever the bake made of it, and characters don't brush through the sloping sides.
+        /// </summary>
+        private static GameObject KeepOut(GameObject piece, float margin = 0.3f)
+        {
+            var box = piece.GetComponent<BoxCollider>();
+            if (box == null || piece.GetComponent<UnityEngine.AI.NavMeshObstacle>() != null)
+            {
+                return piece;
+            }
+
+            var obstacle = piece.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+            obstacle.shape = UnityEngine.AI.NavMeshObstacleShape.Box;
+            obstacle.center = box.center;
+            obstacle.size = box.size + new Vector3(margin * 2f, 0f, margin * 2f);
+            obstacle.carving = true;
+            obstacle.carveOnlyStationary = true;
+            return piece;
+        }
+
         /// <summary>Places a kit prefab as pure decoration: no collider, so it never changes where anyone can walk.</summary>
         private static GameObject Decor(GameObject parent, string kitName, string name, Vector3 at, float yaw = 0f, float scale = 1f)
         {

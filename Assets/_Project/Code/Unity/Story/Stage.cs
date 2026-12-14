@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Crpg.Game.Story;
 using Crpg.Unity.Dialogue;
 using Crpg.Unity.Movement;
 using Crpg.Unity.Session;
@@ -30,8 +31,19 @@ namespace Crpg.Unity.Story
         private Camera _shaken;
         private (string scene, string spawn)? _travel;
 
-        /// <summary>The hint line the HUD shows while it isn't empty (a tutorial step: "Left-click the ground to walk.").</summary>
-        public static string Hint { get; private set; } = string.Empty;
+        /// <summary>
+        /// The hint line the HUD shows while it isn't empty (a tutorial step: "Left-click the ground to walk.").
+        /// Z-4: it clears itself when its goal is done or the party changes area (see <see cref="HintLine"/>).
+        /// </summary>
+        public static string Hint => Line.Shown(_enemyInView);
+
+        /// <summary>The hint and its clearing rules (tests look at it).</summary>
+        public static HintLine Line { get; } = new HintLine();
+
+        private static bool _enemyInView;
+        private Crpg.Game.Party.PartyState _watchedParty;
+        private Crpg.Unity.Combat.CombatController _combat;
+        private float _nextEnemyLook;
 
         /// <summary>How dark the fade is now, 0 (clear) to 1 (black). Tests look at it.</summary>
         public static float FadeAmount => _instance == null ? 0f : _instance._fade;
@@ -57,7 +69,7 @@ namespace Crpg.Unity.Story
         private void Awake()
         {
             _instance = this;
-            Hint = string.Empty;
+            Line.Clear();
             RenderPipelineManager.beginCameraRendering += BeginCamera;
             RenderPipelineManager.endCameraRendering += EndCamera;
         }
@@ -66,16 +78,103 @@ namespace Crpg.Unity.Story
         {
             RenderPipelineManager.beginCameraRendering -= BeginCamera;
             RenderPipelineManager.endCameraRendering -= EndCamera;
+            Watch(null);
             if (_instance == this)
             {
                 _instance = null;
-                Hint = string.Empty;
+                Line.Clear();
             }
         }
 
         // ---- Commands (registered in DialogueBindings) ----
 
-        public static void SetHint(string text) => Hint = text ?? string.Empty;
+        public static void SetHint(string text) => SetHint(text, false);
+
+        /// <summary>Z-4: a hint about an enemy; it shows only while one is in view and goes when the fight starts.</summary>
+        public static void SetEnemyHint(string text) => SetHint(text, true);
+
+        private static void SetHint(string text, bool needsEnemy)
+        {
+            // The stage must exist: its Update is what takes the hint down again.
+            _ = Instance;
+            var explore = Crpg.Unity.Exploration.ExplorationController.Instance;
+            var area = explore != null && explore.CurrentArea != null ? explore.CurrentArea.Id : null;
+            Line.Set(text, area, DialogueController.IsAnyOpen ? DialogueController.ConversationNumber : 0, needsEnemy);
+            _enemyInView = false;
+            Instance._nextEnemyLook = 0f;
+        }
+
+        /// <summary>The journal moved: whatever the hint pointed at is done (unless this conversation just set it).</summary>
+        private static void OnQuestChanged(QuestEvent change) =>
+            Line.GoalDone(DialogueController.IsAnyOpen ? DialogueController.ConversationNumber : 0);
+
+        private void Watch(Crpg.Game.Party.PartyState party)
+        {
+            if (_watchedParty != null)
+            {
+                _watchedParty.Quests.Changed -= OnQuestChanged;
+            }
+
+            _watchedParty = party;
+            if (_watchedParty != null)
+            {
+                _watchedParty.Quests.Changed += OnQuestChanged;
+            }
+        }
+
+        /// <summary>Z-4 (R5-19): feeds the hint line what it needs to know to take itself down.</summary>
+        private void WatchHint()
+        {
+            if (GameSession.Party != _watchedParty)
+            {
+                Watch(GameSession.Party);
+            }
+
+            if (Line.IsEmpty)
+            {
+                return;
+            }
+
+            var explore = Crpg.Unity.Exploration.ExplorationController.Instance;
+            if (explore != null && explore.CurrentArea != null)
+            {
+                Line.AreaIs(explore.CurrentArea.Id);
+            }
+
+            if (!Line.NeedsEnemy)
+            {
+                return;
+            }
+
+            if (_combat == null)
+            {
+                _combat = FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            }
+
+            if (_combat != null && _combat.InCombat)
+            {
+                Line.FightStarted();
+                return;
+            }
+
+            // A look a few times a second is plenty for a line of text.
+            if (Time.unscaledTime < _nextEnemyLook)
+            {
+                return;
+            }
+
+            _nextEnemyLook = Time.unscaledTime + 0.25f;
+            _enemyInView = false;
+            foreach (var view in FindObjectsByType<Crpg.Unity.Combat.CombatantView>(FindObjectsInactive.Exclude))
+            {
+                if (view.Side == Crpg.Game.Combat.CombatSide.Enemies && view.Combatant != null && !view.Combatant.Creature.IsDead
+                    && Crpg.Unity.World.SeenEnemies.IsSeen(view))
+                {
+                    _enemyInView = true;
+                    break;
+                }
+            }
+        }
 
         public static IEnumerator CameraTo(string markerId, float seconds, float distance)
         {
@@ -205,6 +304,7 @@ namespace Crpg.Unity.Story
 
         private void Update()
         {
+            WatchHint();
             if (_flash > 0f)
             {
                 _flash = Mathf.Max(0f, _flash - (_flashSpeed * Time.deltaTime));

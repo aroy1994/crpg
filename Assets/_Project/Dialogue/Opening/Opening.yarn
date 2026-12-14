@@ -104,7 +104,8 @@ title: Opening_Collapse
 The tunnel roof comes down behind you in a roar of timber and stone. No going back for the gallery now.
 <<set_flag flag.m1-vermin-warned true>>
 As the dust settles, something big scrabbles in the dark ahead. The blast drove the vermin out of their holes, and they're frightened and hungry.
-<<hint "A giant rat. Click it to start the fight. Each turn you get three actions: step, strike, strike again.">>
+// Z-4 (R5-19): shown only while a rat is in view, and gone once the fight starts.
+<<hint_enemy "A giant rat. Click it to start the fight. Each turn you get three actions: step, strike, strike again.">>
 ===
 
 title: Opening_InjuredMiner
@@ -129,6 +130,8 @@ Dace: Dace Hollin. Deep crew. Is it... is anyone else coming?
     Dace: That... that doesn't hurt. Saints keep you. I can climb on that, if you're behind me.
     <<jump Opening_MinerSaved>>
 -> I'll carry you. Arm round my neck. #line:op_miner_carry
+    // Z-4 (R5-25): he's off the floor from the moment he's lifted, not left lying there while the line is read.
+    <<set_flag flag.m1-miner-saved true>>
     You heave him up over your shoulders. He's heavier than he looks, and every step up the ladder burns.
     Dace: Wendel keep you. I'll buy you a drink. Ten drinks.
     <<jump Opening_MinerSaved>>
