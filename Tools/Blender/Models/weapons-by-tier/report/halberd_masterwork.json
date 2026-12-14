@@ -1,0 +1,29 @@
+{
+ "name": "halberd_masterwork",
+ "tris": [
+  718,
+  358
+ ],
+ "verts": 412,
+ "texture": 2048,
+ "size_m": [
+  0.298,
+  2.109,
+  0.046
+ ],
+ "min_m": [
+  -0.115,
+  -0.809,
+  -0.023
+ ],
+ "area_m2": 0.31,
+ "texel_px_per_m": 2898,
+ "high_tris": 233664,
+ "textures": [
+  "T_halberd_masterwork_BaseColor.png",
+  "T_halberd_masterwork_Mask.png",
+  "T_halberd_masterwork_Normal.png",
+  "T_halberd_masterwork_ORM.png"
+ ],
+ "seconds": 124
+}

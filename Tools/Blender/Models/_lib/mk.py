@@ -226,8 +226,10 @@ def _sweep_grid(path, prof, up, scale=None):
     t, s, u = _frames(path, up)
     pc = np.vstack([prof, prof[:1]])
     pn = _pnormals(prof); pn = np.vstack([pn, pn[:1]])
-    sc = np.ones(len(path)) if scale is None else np.asarray(scale)
-    v = (path[:, None, :] + sc[:, None, None] * (pc[None, :, 0, None] * s[:, None, :] + pc[None, :, 1, None] * u[:, None, :]))
+    sc = np.ones(len(path)) if scale is None else np.asarray(scale, float)
+    if sc.ndim == 1:
+        sc = np.stack([sc, sc], 1)          # one number per station scales both ways; (n, 2) scales side and up apart
+    v = (path[:, None, :] + sc[:, 0, None, None] * pc[None, :, 0, None] * s[:, None, :] + sc[:, 1, None, None] * pc[None, :, 1, None] * u[:, None, :])
     nrm = pn[None, :, 0, None] * s[:, None, :] + pn[None, :, 1, None] * u[:, None, :]
     sl = _plen(path); tl = _plen(pc)
     return v, nrm, sl, tl, (t, s, u), pc
@@ -1106,6 +1108,8 @@ def render_views(name, low, out_dir, res=1024, samples=48, dark=False, views=("3
         paths.append(p)
     if "34" in views:
         shoot("34", 50, 45, [low])
+    if "top" in views:
+        shoot("top", 84, 90, [low])
     if "front" in views:
         shoot("front", 8, 0, [low])
     if "scale" in views:
@@ -1117,6 +1121,12 @@ def render_views(name, low, out_dir, res=1024, samples=48, dark=False, views=("3
             fig.location = (hi[0] + 0.55, lo[1] + 0.2, 0)
         bpy.context.view_layer.update()
         shoot("scale", 28, 28, [low, fig], fill=1.05)
+    if "xside" in views:
+        shoot("side", 10, 90, [low])
+    if "yfront" in views:
+        shoot("front", 8, 180, [low])
+    if "yback" in views:
+        shoot("back", 8, 0, [low])
     if "under" in views:
         ground.hide_render = True
         shoot("under", -38, 35, [low])

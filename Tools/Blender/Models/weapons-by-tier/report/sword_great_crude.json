@@ -1,0 +1,29 @@
+{
+ "name": "sword_great_crude",
+ "tris": [
+  296,
+  148
+ ],
+ "verts": 166,
+ "texture": 2048,
+ "size_m": [
+  0.302,
+  1.442,
+  0.066
+ ],
+ "min_m": [
+  -0.15,
+  -0.182,
+  -0.034
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 3950,
+ "high_tris": 94988,
+ "textures": [
+  "T_sword_great_crude_BaseColor.png",
+  "T_sword_great_crude_Mask.png",
+  "T_sword_great_crude_Normal.png",
+  "T_sword_great_crude_ORM.png"
+ ],
+ "seconds": 65
+}

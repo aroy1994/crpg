@@ -1,0 +1,29 @@
+{
+ "name": "warhammer",
+ "tris": [
+  394,
+  196
+ ],
+ "verts": 226,
+ "texture": 1024,
+ "size_m": [
+  0.212,
+  0.709,
+  0.05
+ ],
+ "min_m": [
+  -0.137,
+  -0.119,
+  -0.025
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2272,
+ "high_tris": 55104,
+ "textures": [
+  "T_warhammer_BaseColor.png",
+  "T_warhammer_Mask.png",
+  "T_warhammer_Normal.png",
+  "T_warhammer_ORM.png"
+ ],
+ "seconds": 56
+}

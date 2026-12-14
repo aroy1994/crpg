@@ -1,0 +1,29 @@
+{
+ "name": "glaive_common",
+ "tris": [
+  372,
+  186
+ ],
+ "verts": 211,
+ "texture": 2048,
+ "size_m": [
+  0.175,
+  2.01,
+  0.043
+ ],
+ "min_m": [
+  -0.122,
+  -0.809,
+  -0.021
+ ],
+ "area_m2": 0.22,
+ "texel_px_per_m": 3401,
+ "high_tris": 103922,
+ "textures": [
+  "T_glaive_common_BaseColor.png",
+  "T_glaive_common_Mask.png",
+  "T_glaive_common_Normal.png",
+  "T_glaive_common_ORM.png"
+ ],
+ "seconds": 80
+}

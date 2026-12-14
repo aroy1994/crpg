@@ -1,0 +1,29 @@
+{
+ "name": "spear_common",
+ "tris": [
+  390,
+  194
+ ],
+ "verts": 228,
+ "texture": 2048,
+ "size_m": [
+  0.054,
+  1.909,
+  0.039
+ ],
+ "min_m": [
+  -0.027,
+  -0.759,
+  -0.02
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 3693,
+ "high_tris": 105306,
+ "textures": [
+  "T_spear_common_BaseColor.png",
+  "T_spear_common_Mask.png",
+  "T_spear_common_Normal.png",
+  "T_spear_common_ORM.png"
+ ],
+ "seconds": 101
+}

@@ -1,0 +1,29 @@
+{
+ "name": "halberd_common",
+ "tris": [
+  526,
+  262
+ ],
+ "verts": 292,
+ "texture": 2048,
+ "size_m": [
+  0.298,
+  2.109,
+  0.043
+ ],
+ "min_m": [
+  -0.115,
+  -0.809,
+  -0.021
+ ],
+ "area_m2": 0.28,
+ "texel_px_per_m": 3068,
+ "high_tris": 182936,
+ "textures": [
+  "T_halberd_common_BaseColor.png",
+  "T_halberd_common_Mask.png",
+  "T_halberd_common_Normal.png",
+  "T_halberd_common_ORM.png"
+ ],
+ "seconds": 102
+}

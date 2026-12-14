@@ -1,0 +1,29 @@
+{
+ "name": "mace_hollow_banner",
+ "tris": [
+  694,
+  346
+ ],
+ "verts": 403,
+ "texture": 1024,
+ "size_m": [
+  0.122,
+  0.667,
+  0.109
+ ],
+ "min_m": [
+  -0.061,
+  -0.109,
+  -0.054
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 1865,
+ "high_tris": 96344,
+ "textures": [
+  "T_mace_hollow_banner_BaseColor.png",
+  "T_mace_hollow_banner_Mask.png",
+  "T_mace_hollow_banner_Normal.png",
+  "T_mace_hollow_banner_ORM.png"
+ ],
+ "seconds": 58
+}

@@ -1,0 +1,29 @@
+{
+ "name": "sword_short_fine",
+ "tris": [
+  540,
+  270
+ ],
+ "verts": 306,
+ "texture": 1024,
+ "size_m": [
+  0.142,
+  0.598,
+  0.036
+ ],
+ "min_m": [
+  -0.071,
+  -0.087,
+  -0.018
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 3262,
+ "high_tris": 78516,
+ "textures": [
+  "T_sword_short_fine_BaseColor.png",
+  "T_sword_short_fine_Mask.png",
+  "T_sword_short_fine_Normal.png",
+  "T_sword_short_fine_ORM.png"
+ ],
+ "seconds": 41
+}

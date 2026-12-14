@@ -1,0 +1,29 @@
+{
+ "name": "sword_short_crude",
+ "tris": [
+  296,
+  148
+ ],
+ "verts": 166,
+ "texture": 1024,
+ "size_m": [
+  0.158,
+  0.595,
+  0.039
+ ],
+ "min_m": [
+  -0.079,
+  -0.085,
+  -0.019
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 3387,
+ "high_tris": 66924,
+ "textures": [
+  "T_sword_short_crude_BaseColor.png",
+  "T_sword_short_crude_Mask.png",
+  "T_sword_short_crude_Normal.png",
+  "T_sword_short_crude_ORM.png"
+ ],
+ "seconds": 58
+}

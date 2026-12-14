@@ -1,0 +1,29 @@
+{
+ "name": "dagger_common",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 158,
+ "texture": 1024,
+ "size_m": [
+  0.08,
+  0.294,
+  0.029
+ ],
+ "min_m": [
+  -0.04,
+  -0.066,
+  -0.015
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 5488,
+ "high_tris": 64860,
+ "textures": [
+  "T_dagger_common_BaseColor.png",
+  "T_dagger_common_Mask.png",
+  "T_dagger_common_Normal.png",
+  "T_dagger_common_ORM.png"
+ ],
+ "seconds": 48
+}

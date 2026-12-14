@@ -1,0 +1,29 @@
+{
+ "name": "sword_great_fine",
+ "tris": [
+  540,
+  270
+ ],
+ "verts": 306,
+ "texture": 2048,
+ "size_m": [
+  0.281,
+  1.448,
+  0.052
+ ],
+ "min_m": [
+  -0.141,
+  -0.188,
+  -0.026
+ ],
+ "area_m2": 0.18,
+ "texel_px_per_m": 3813,
+ "high_tris": 115914,
+ "textures": [
+  "T_sword_great_fine_BaseColor.png",
+  "T_sword_great_fine_Mask.png",
+  "T_sword_great_fine_Normal.png",
+  "T_sword_great_fine_ORM.png"
+ ],
+ "seconds": 56
+}

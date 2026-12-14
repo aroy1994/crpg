@@ -1,0 +1,29 @@
+{
+ "name": "mace_war_masterwork",
+ "tris": [
+  846,
+  422
+ ],
+ "verts": 491,
+ "texture": 1024,
+ "size_m": [
+  0.107,
+  0.667,
+  0.106
+ ],
+ "min_m": [
+  -0.053,
+  -0.109,
+  -0.053
+ ],
+ "area_m2": 0.18,
+ "texel_px_per_m": 1905,
+ "high_tris": 80664,
+ "textures": [
+  "T_mace_war_masterwork_BaseColor.png",
+  "T_mace_war_masterwork_Mask.png",
+  "T_mace_war_masterwork_Normal.png",
+  "T_mace_war_masterwork_ORM.png"
+ ],
+ "seconds": 63
+}

@@ -1,0 +1,29 @@
+{
+ "name": "mace_war_fine",
+ "tris": [
+  802,
+  400
+ ],
+ "verts": 467,
+ "texture": 1024,
+ "size_m": [
+  0.103,
+  0.667,
+  0.105
+ ],
+ "min_m": [
+  -0.049,
+  -0.109,
+  -0.052
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 1954,
+ "high_tris": 78558,
+ "textures": [
+  "T_mace_war_fine_BaseColor.png",
+  "T_mace_war_fine_Mask.png",
+  "T_mace_war_fine_Normal.png",
+  "T_mace_war_fine_ORM.png"
+ ],
+ "seconds": 54
+}

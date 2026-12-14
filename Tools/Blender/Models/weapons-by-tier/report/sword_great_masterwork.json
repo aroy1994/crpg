@@ -1,0 +1,29 @@
+{
+ "name": "sword_great_masterwork",
+ "tris": [
+  652,
+  326
+ ],
+ "verts": 376,
+ "texture": 2048,
+ "size_m": [
+  0.281,
+  1.448,
+  0.054
+ ],
+ "min_m": [
+  -0.141,
+  -0.188,
+  -0.027
+ ],
+ "area_m2": 0.18,
+ "texel_px_per_m": 3784,
+ "high_tris": 120210,
+ "textures": [
+  "T_sword_great_masterwork_BaseColor.png",
+  "T_sword_great_masterwork_Mask.png",
+  "T_sword_great_masterwork_Normal.png",
+  "T_sword_great_masterwork_ORM.png"
+ ],
+ "seconds": 56
+}

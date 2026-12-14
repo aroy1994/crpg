@@ -1,0 +1,29 @@
+{
+ "name": "quiver_empty",
+ "tris": [
+  336,
+  168
+ ],
+ "verts": 192,
+ "texture": 1024,
+ "size_m": [
+  0.124,
+  0.134,
+  0.55
+ ],
+ "min_m": [
+  -0.062,
+  -0.075,
+  0.0
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 1586,
+ "high_tris": 44780,
+ "textures": [
+  "T_quiver_empty_BaseColor.png",
+  "T_quiver_empty_Mask.png",
+  "T_quiver_empty_Normal.png",
+  "T_quiver_empty_ORM.png"
+ ],
+ "seconds": 56
+}

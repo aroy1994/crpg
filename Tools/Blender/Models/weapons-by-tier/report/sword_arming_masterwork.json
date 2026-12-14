@@ -1,0 +1,29 @@
+{
+ "name": "sword_arming_masterwork",
+ "tris": [
+  652,
+  326
+ ],
+ "verts": 376,
+ "texture": 1024,
+ "size_m": [
+  0.188,
+  0.948,
+  0.043
+ ],
+ "min_m": [
+  -0.094,
+  -0.098,
+  -0.022
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 2512,
+ "high_tris": 87348,
+ "textures": [
+  "T_sword_arming_masterwork_BaseColor.png",
+  "T_sword_arming_masterwork_Mask.png",
+  "T_sword_arming_masterwork_Normal.png",
+  "T_sword_arming_masterwork_ORM.png"
+ ],
+ "seconds": 35
+}

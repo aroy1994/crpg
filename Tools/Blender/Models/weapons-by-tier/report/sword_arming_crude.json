@@ -1,0 +1,29 @@
+{
+ "name": "sword_arming_crude",
+ "tris": [
+  296,
+  148
+ ],
+ "verts": 166,
+ "texture": 1024,
+ "size_m": [
+  0.206,
+  0.943,
+  0.055
+ ],
+ "min_m": [
+  -0.102,
+  -0.093,
+  -0.027
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 2604,
+ "high_tris": 69598,
+ "textures": [
+  "T_sword_arming_crude_BaseColor.png",
+  "T_sword_arming_crude_Mask.png",
+  "T_sword_arming_crude_Normal.png",
+  "T_sword_arming_crude_ORM.png"
+ ],
+ "seconds": 57
+}

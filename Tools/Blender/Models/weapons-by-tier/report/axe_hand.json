@@ -1,0 +1,29 @@
+{
+ "name": "axe_hand",
+ "tris": [
+  338,
+  168
+ ],
+ "verts": 194,
+ "texture": 1024,
+ "size_m": [
+  0.135,
+  0.469,
+  0.047
+ ],
+ "min_m": [
+  -0.023,
+  -0.099,
+  -0.023
+ ],
+ "area_m2": 0.08,
+ "texel_px_per_m": 2793,
+ "high_tris": 98148,
+ "textures": [
+  "T_axe_hand_BaseColor.png",
+  "T_axe_hand_Mask.png",
+  "T_axe_hand_Normal.png",
+  "T_axe_hand_ORM.png"
+ ],
+ "seconds": 53
+}

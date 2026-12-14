@@ -1,0 +1,29 @@
+{
+ "name": "sword_short_common",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 158,
+ "texture": 1024,
+ "size_m": [
+  0.136,
+  0.593,
+  0.04
+ ],
+ "min_m": [
+  -0.068,
+  -0.082,
+  -0.02
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3537,
+ "high_tris": 71602,
+ "textures": [
+  "T_sword_short_common_BaseColor.png",
+  "T_sword_short_common_Mask.png",
+  "T_sword_short_common_Normal.png",
+  "T_sword_short_common_ORM.png"
+ ],
+ "seconds": 28
+}

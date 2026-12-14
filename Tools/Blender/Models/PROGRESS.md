@@ -129,3 +129,10 @@ The queue (`docs/art/concepts/blender-queue.md`) and the first NOTES-backed conc
 - **Item:** B7, Scope: world. 8 pieces in [docks/](docks/README.md): deck section, tall and short piles, steps, mooring bollard, small crane, boat berth, rowing boat.
 - **Review rounds:** two. Round 1 found the boat hull baking black (faces wound the wrong way) and the bollard rope reading as cloth; both fixed. Checked assembled as a 6 m pier with steps, crane and bollards beside the berth and boat.
 - **Track B is complete** (B1 to B7). Next: Track C, starting with C1 weapons by tier.
+
+## 2026-12-13: C1 weapons by tier — built
+
+- **Item:** C1, Scope: world. 51 pieces in [weapons-by-tier/](weapons-by-tier/README.md): dagger, short sword, arming sword, great sword, battle axe, war mace and spear in four tiers; halberd and glaive (common, masterwork); hand axe, great axe, warhammer, maul, two bows, two crossbows; Blackwood crossbow, Hollow Banner mace; scabbard, three arrows, bolt, quiver in four fill states.
+- **Review rounds:** three. Found and fixed: axe blades straddling the haft (mirrored sweep), a faceted scabbard, leather reading as wood grain, quiver arrows leaning out sideways, a zig-zag crude dagger.
+- **Library:** `mk.sweep` can now scale a profile's width and thickness apart; previews gained top, side and facing views.
+- **For the owner:** the sheets are still "Draft, not approved"; the faction-mark ("no logos") question is open; triangle counts are under the NOTES' ranges.

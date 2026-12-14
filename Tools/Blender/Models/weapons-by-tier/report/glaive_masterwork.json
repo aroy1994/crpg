@@ -1,0 +1,29 @@
+{
+ "name": "glaive_masterwork",
+ "tris": [
+  564,
+  282
+ ],
+ "verts": 331,
+ "texture": 2048,
+ "size_m": [
+  0.175,
+  2.01,
+  0.046
+ ],
+ "min_m": [
+  -0.122,
+  -0.809,
+  -0.023
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 3174,
+ "high_tris": 154650,
+ "textures": [
+  "T_glaive_masterwork_BaseColor.png",
+  "T_glaive_masterwork_Mask.png",
+  "T_glaive_masterwork_Normal.png",
+  "T_glaive_masterwork_ORM.png"
+ ],
+ "seconds": 109
+}

@@ -1,0 +1,29 @@
+{
+ "name": "bow_short",
+ "tris": [
+  344,
+  172
+ ],
+ "verts": 196,
+ "texture": 1024,
+ "size_m": [
+  0.169,
+  1.104,
+  0.03
+ ],
+ "min_m": [
+  -0.154,
+  -0.552,
+  -0.015
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 2647,
+ "high_tris": 35848,
+ "textures": [
+  "T_bow_short_BaseColor.png",
+  "T_bow_short_Mask.png",
+  "T_bow_short_Normal.png",
+  "T_bow_short_ORM.png"
+ ],
+ "seconds": 63
+}

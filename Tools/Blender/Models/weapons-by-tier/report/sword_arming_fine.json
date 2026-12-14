@@ -1,0 +1,29 @@
+{
+ "name": "sword_arming_fine",
+ "tris": [
+  540,
+  270
+ ],
+ "verts": 306,
+ "texture": 1024,
+ "size_m": [
+  0.188,
+  0.948,
+  0.042
+ ],
+ "min_m": [
+  -0.094,
+  -0.098,
+  -0.021
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 2536,
+ "high_tris": 83992,
+ "textures": [
+  "T_sword_arming_fine_BaseColor.png",
+  "T_sword_arming_fine_Mask.png",
+  "T_sword_arming_fine_Normal.png",
+  "T_sword_arming_fine_ORM.png"
+ ],
+ "seconds": 39
+}

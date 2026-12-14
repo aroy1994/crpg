@@ -1,0 +1,29 @@
+{
+ "name": "crossbow_light",
+ "tris": [
+  496,
+  248
+ ],
+ "verts": 270,
+ "texture": 2048,
+ "size_m": [
+  0.604,
+  0.704,
+  0.085
+ ],
+ "min_m": [
+  -0.302,
+  -0.364,
+  -0.021
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 3896,
+ "high_tris": 30620,
+ "textures": [
+  "T_crossbow_light_BaseColor.png",
+  "T_crossbow_light_Mask.png",
+  "T_crossbow_light_Normal.png",
+  "T_crossbow_light_ORM.png"
+ ],
+ "seconds": 65
+}

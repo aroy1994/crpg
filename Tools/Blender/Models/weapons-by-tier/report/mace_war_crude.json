@@ -1,0 +1,29 @@
+{
+ "name": "mace_war_crude",
+ "tris": [
+  238,
+  119
+ ],
+ "verts": 139,
+ "texture": 1024,
+ "size_m": [
+  0.118,
+  0.677,
+  0.112
+ ],
+ "min_m": [
+  -0.066,
+  -0.1,
+  -0.057
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2270,
+ "high_tris": 43890,
+ "textures": [
+  "T_mace_war_crude_BaseColor.png",
+  "T_mace_war_crude_Mask.png",
+  "T_mace_war_crude_Normal.png",
+  "T_mace_war_crude_ORM.png"
+ ],
+ "seconds": 62
+}

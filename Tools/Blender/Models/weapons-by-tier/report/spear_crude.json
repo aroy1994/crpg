@@ -1,0 +1,29 @@
+{
+ "name": "spear_crude",
+ "tris": [
+  286,
+  142
+ ],
+ "verts": 163,
+ "texture": 2048,
+ "size_m": [
+  0.069,
+  1.9,
+  0.041
+ ],
+ "min_m": [
+  -0.034,
+  -0.75,
+  -0.02
+ ],
+ "area_m2": 0.21,
+ "texel_px_per_m": 3558,
+ "high_tris": 117400,
+ "textures": [
+  "T_spear_crude_BaseColor.png",
+  "T_spear_crude_Mask.png",
+  "T_spear_crude_Normal.png",
+  "T_spear_crude_ORM.png"
+ ],
+ "seconds": 92
+}

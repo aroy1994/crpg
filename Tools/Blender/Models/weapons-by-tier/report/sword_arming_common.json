@@ -1,0 +1,29 @@
+{
+ "name": "sword_arming_common",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 158,
+ "texture": 1024,
+ "size_m": [
+  0.18,
+  0.942,
+  0.046
+ ],
+ "min_m": [
+  -0.09,
+  -0.093,
+  -0.023
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 2699,
+ "high_tris": 76116,
+ "textures": [
+  "T_sword_arming_common_BaseColor.png",
+  "T_sword_arming_common_Mask.png",
+  "T_sword_arming_common_Normal.png",
+  "T_sword_arming_common_ORM.png"
+ ],
+ "seconds": 36
+}

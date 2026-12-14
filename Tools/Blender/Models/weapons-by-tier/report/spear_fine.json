@@ -1,0 +1,29 @@
+{
+ "name": "spear_fine",
+ "tris": [
+  550,
+  274
+ ],
+ "verts": 324,
+ "texture": 2048,
+ "size_m": [
+  0.054,
+  1.909,
+  0.045
+ ],
+ "min_m": [
+  -0.027,
+  -0.759,
+  -0.023
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 3617,
+ "high_tris": 120342,
+ "textures": [
+  "T_spear_fine_BaseColor.png",
+  "T_spear_fine_Mask.png",
+  "T_spear_fine_Normal.png",
+  "T_spear_fine_ORM.png"
+ ],
+ "seconds": 95
+}
