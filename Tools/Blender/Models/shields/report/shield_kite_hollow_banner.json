@@ -1,0 +1,29 @@
+{
+ "name": "shield_kite_hollow_banner",
+ "tris": [
+  1040,
+  520
+ ],
+ "verts": 602,
+ "texture": 1024,
+ "size_m": [
+  0.528,
+  0.096,
+  1.009
+ ],
+ "min_m": [
+  -0.264,
+  -0.044,
+  -0.498
+ ],
+ "area_m2": 0.98,
+ "texel_px_per_m": 813,
+ "high_tris": 123008,
+ "textures": [
+  "T_shield_kite_hollow_banner_BaseColor.png",
+  "T_shield_kite_hollow_banner_Mask.png",
+  "T_shield_kite_hollow_banner_Normal.png",
+  "T_shield_kite_hollow_banner_ORM.png"
+ ],
+ "seconds": 37
+}

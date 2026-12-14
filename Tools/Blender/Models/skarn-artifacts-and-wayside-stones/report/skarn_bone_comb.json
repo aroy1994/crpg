@@ -1,0 +1,29 @@
+{
+ "name": "skarn_bone_comb",
+ "tris": [
+  504,
+  252
+ ],
+ "verts": 288,
+ "texture": 1024,
+ "size_m": [
+  0.14,
+  0.008,
+  0.11
+ ],
+ "min_m": [
+  -0.07,
+  -0.004,
+  -0.11
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 4418,
+ "high_tris": 145092,
+ "textures": [
+  "T_skarn_bone_comb_BaseColor.png",
+  "T_skarn_bone_comb_Mask.png",
+  "T_skarn_bone_comb_Normal.png",
+  "T_skarn_bone_comb_ORM.png"
+ ],
+ "seconds": 37
+}

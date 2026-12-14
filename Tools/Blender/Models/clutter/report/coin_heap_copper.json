@@ -1,0 +1,29 @@
+{
+ "name": "coin_heap_copper",
+ "tris": [
+  1960,
+  980
+ ],
+ "verts": 1036,
+ "texture": 512,
+ "size_m": [
+  0.093,
+  0.093,
+  0.022
+ ],
+ "min_m": [
+  -0.041,
+  -0.053,
+  -0.001
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 2461,
+ "high_tris": 961856,
+ "textures": [
+  "T_coin_heap_copper_BaseColor.png",
+  "T_coin_heap_copper_Mask.png",
+  "T_coin_heap_copper_Normal.png",
+  "T_coin_heap_copper_ORM.png"
+ ],
+ "seconds": 29
+}

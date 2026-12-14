@@ -1,0 +1,29 @@
+{
+ "name": "sledge",
+ "tris": [
+  48,
+  24
+ ],
+ "verts": 28,
+ "texture": 512,
+ "size_m": [
+  0.8,
+  0.18,
+  0.071
+ ],
+ "min_m": [
+  -0.762,
+  -0.09,
+  -0.0
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 1003,
+ "high_tris": 1452,
+ "textures": [
+  "T_sledge_BaseColor.png",
+  "T_sledge_Mask.png",
+  "T_sledge_Normal.png",
+  "T_sledge_ORM.png"
+ ],
+ "seconds": 17
+}

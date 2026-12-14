@@ -1,0 +1,30 @@
+{
+ "name": "axe_battle_magic_green",
+ "tris": [
+  814,
+  406
+ ],
+ "verts": 496,
+ "texture": 1024,
+ "size_m": [
+  0.202,
+  0.832,
+  0.06
+ ],
+ "min_m": [
+  -0.025,
+  -0.119,
+  -0.03
+ ],
+ "area_m2": 0.15,
+ "texel_px_per_m": 2053,
+ "high_tris": 141694,
+ "textures": [
+  "T_axe_battle_magic_green_BaseColor.png",
+  "T_axe_battle_magic_green_Emission.png",
+  "T_axe_battle_magic_green_Mask.png",
+  "T_axe_battle_magic_green_Normal.png",
+  "T_axe_battle_magic_green_ORM.png"
+ ],
+ "seconds": 44
+}

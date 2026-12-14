@@ -1,0 +1,29 @@
+{
+ "name": "scroll_case",
+ "tris": [
+  308,
+  154
+ ],
+ "verts": 162,
+ "texture": 512,
+ "size_m": [
+  0.096,
+  0.4,
+  0.098
+ ],
+ "min_m": [
+  -0.048,
+  -0.2,
+  -0.004
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 991,
+ "high_tris": 246840,
+ "textures": [
+  "T_scroll_case_BaseColor.png",
+  "T_scroll_case_Mask.png",
+  "T_scroll_case_Normal.png",
+  "T_scroll_case_ORM.png"
+ ],
+ "seconds": 22
+}

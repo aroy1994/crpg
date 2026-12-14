@@ -1,0 +1,29 @@
+{
+ "name": "bridge_foot_deck",
+ "tris": [
+  424,
+  212
+ ],
+ "verts": 240,
+ "texture": 2048,
+ "size_m": [
+  2.001,
+  1.296,
+  0.286
+ ],
+ "min_m": [
+  -1.0,
+  -0.648,
+  -0.282
+ ],
+ "area_m2": 9.14,
+ "texel_px_per_m": 533,
+ "high_tris": 139396,
+ "textures": [
+  "T_bridge_foot_deck_BaseColor.png",
+  "T_bridge_foot_deck_Mask.png",
+  "T_bridge_foot_deck_Normal.png",
+  "T_bridge_foot_deck_ORM.png"
+ ],
+ "seconds": 72
+}

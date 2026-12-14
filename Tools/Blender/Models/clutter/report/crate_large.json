@@ -1,0 +1,29 @@
+{
+ "name": "crate_large",
+ "tris": [
+  448,
+  224
+ ],
+ "verts": 256,
+ "texture": 1024,
+ "size_m": [
+  0.602,
+  0.451,
+  0.412
+ ],
+ "min_m": [
+  -0.301,
+  -0.226,
+  -0.004
+ ],
+ "area_m2": 2.33,
+ "texel_px_per_m": 529,
+ "high_tris": 147440,
+ "textures": [
+  "T_crate_large_BaseColor.png",
+  "T_crate_large_Mask.png",
+  "T_crate_large_Normal.png",
+  "T_crate_large_ORM.png"
+ ],
+ "seconds": 35
+}

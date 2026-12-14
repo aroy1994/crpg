@@ -1,0 +1,29 @@
+{
+ "name": "hammer_smith",
+ "tris": [
+  48,
+  24
+ ],
+ "verts": 28,
+ "texture": 512,
+ "size_m": [
+  0.351,
+  0.12,
+  0.046
+ ],
+ "min_m": [
+  -0.325,
+  -0.06,
+  -0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1727,
+ "high_tris": 1014,
+ "textures": [
+  "T_hammer_smith_BaseColor.png",
+  "T_hammer_smith_Mask.png",
+  "T_hammer_smith_Normal.png",
+  "T_hammer_smith_ORM.png"
+ ],
+ "seconds": 18
+}

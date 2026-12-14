@@ -1,0 +1,29 @@
+{
+ "name": "pitchfork",
+ "tris": [
+  190,
+  94
+ ],
+ "verts": 107,
+ "texture": 512,
+ "size_m": [
+  0.184,
+  1.5,
+  0.035
+ ],
+ "min_m": [
+  -0.092,
+  -0.75,
+  0.003
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 1020,
+ "high_tris": 1254660,
+ "textures": [
+  "T_pitchfork_BaseColor.png",
+  "T_pitchfork_Mask.png",
+  "T_pitchfork_Normal.png",
+  "T_pitchfork_ORM.png"
+ ],
+ "seconds": 39
+}

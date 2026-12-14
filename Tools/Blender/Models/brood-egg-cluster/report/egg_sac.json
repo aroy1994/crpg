@@ -1,0 +1,29 @@
+{
+ "name": "egg_sac",
+ "tris": [
+  216,
+  108
+ ],
+ "verts": 112,
+ "texture": 512,
+ "size_m": [
+  0.253,
+  0.25,
+  0.311
+ ],
+ "min_m": [
+  -0.128,
+  -0.125,
+  0.0
+ ],
+ "area_m2": 0.3,
+ "texel_px_per_m": 736,
+ "high_tris": 58696,
+ "textures": [
+  "T_egg_sac_BaseColor.png",
+  "T_egg_sac_Mask.png",
+  "T_egg_sac_Normal.png",
+  "T_egg_sac_ORM.png"
+ ],
+ "seconds": 37
+}

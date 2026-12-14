@@ -1,0 +1,29 @@
+{
+ "name": "amulet_bone_tooth",
+ "tris": [
+  524,
+  262
+ ],
+ "verts": 272,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.014,
+  0.243
+ ],
+ "min_m": [
+  -0.042,
+  -0.007,
+  -0.242
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 12231,
+ "high_tris": 23736,
+ "textures": [
+  "T_amulet_bone_tooth_BaseColor.png",
+  "T_amulet_bone_tooth_Mask.png",
+  "T_amulet_bone_tooth_Normal.png",
+  "T_amulet_bone_tooth_ORM.png"
+ ],
+ "seconds": 36
+}

@@ -1,0 +1,29 @@
+{
+ "name": "potion_round_red_large",
+ "tris": [
+  282,
+  140
+ ],
+ "verts": 145,
+ "texture": 256,
+ "size_m": [
+  0.096,
+  0.096,
+  0.136
+ ],
+ "min_m": [
+  -0.048,
+  -0.048,
+  0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 1069,
+ "high_tris": 122696,
+ "textures": [
+  "T_potion_round_red_large_BaseColor.png",
+  "T_potion_round_red_large_Mask.png",
+  "T_potion_round_red_large_Normal.png",
+  "T_potion_round_red_large_ORM.png"
+ ],
+ "seconds": 19
+}

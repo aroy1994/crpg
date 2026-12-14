@@ -1,0 +1,29 @@
+{
+ "name": "hinge_strap",
+ "tris": [
+  208,
+  104
+ ],
+ "verts": 116,
+ "texture": 512,
+ "size_m": [
+  0.216,
+  0.08,
+  0.015
+ ],
+ "min_m": [
+  -0.116,
+  -0.04,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 2385,
+ "high_tris": 199944,
+ "textures": [
+  "T_hinge_strap_BaseColor.png",
+  "T_hinge_strap_Mask.png",
+  "T_hinge_strap_Normal.png",
+  "T_hinge_strap_ORM.png"
+ ],
+ "seconds": 14
+}

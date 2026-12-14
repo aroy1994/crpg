@@ -1,0 +1,29 @@
+{
+ "name": "house_corner_post_low",
+ "tris": [
+  38,
+  18
+ ],
+ "verts": 24,
+ "texture": 1024,
+ "size_m": [
+  0.42,
+  0.42,
+  0.9
+ ],
+ "min_m": [
+  -0.21,
+  -0.21,
+  0.0
+ ],
+ "area_m2": 1.78,
+ "texel_px_per_m": 605,
+ "high_tris": 40250,
+ "textures": [
+  "T_house_corner_post_low_BaseColor.png",
+  "T_house_corner_post_low_Mask.png",
+  "T_house_corner_post_low_Normal.png",
+  "T_house_corner_post_low_ORM.png"
+ ],
+ "seconds": 37
+}

@@ -1,0 +1,29 @@
+{
+ "name": "sword_short_masterwork",
+ "tris": [
+  652,
+  326
+ ],
+ "verts": 376,
+ "texture": 1024,
+ "size_m": [
+  0.142,
+  0.598,
+  0.038
+ ],
+ "min_m": [
+  -0.071,
+  -0.087,
+  -0.019
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 3217,
+ "high_tris": 81472,
+ "textures": [
+  "T_sword_short_masterwork_BaseColor.png",
+  "T_sword_short_masterwork_Mask.png",
+  "T_sword_short_masterwork_Normal.png",
+  "T_sword_short_masterwork_ORM.png"
+ ],
+ "seconds": 58
+}

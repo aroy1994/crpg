@@ -1,0 +1,29 @@
+{
+ "name": "staff_wrapped",
+ "tris": [
+  348,
+  174
+ ],
+ "verts": 200,
+ "texture": 2048,
+ "size_m": [
+  0.049,
+  1.652,
+  0.049
+ ],
+ "min_m": [
+  -0.025,
+  -0.55,
+  -0.025
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 3270,
+ "high_tris": 114900,
+ "textures": [
+  "T_staff_wrapped_BaseColor.png",
+  "T_staff_wrapped_Mask.png",
+  "T_staff_wrapped_Normal.png",
+  "T_staff_wrapped_ORM.png"
+ ],
+ "seconds": 41
+}

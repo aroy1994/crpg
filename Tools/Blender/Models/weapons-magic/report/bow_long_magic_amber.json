@@ -1,0 +1,30 @@
+{
+ "name": "bow_long_magic_amber",
+ "tris": [
+  678,
+  338
+ ],
+ "verts": 407,
+ "texture": 2048,
+ "size_m": [
+  0.229,
+  1.804,
+  0.036
+ ],
+ "min_m": [
+  -0.205,
+  -0.902,
+  -0.018
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 3856,
+ "high_tris": 55628,
+ "textures": [
+  "T_bow_long_magic_amber_BaseColor.png",
+  "T_bow_long_magic_amber_Emission.png",
+  "T_bow_long_magic_amber_Mask.png",
+  "T_bow_long_magic_amber_Normal.png",
+  "T_bow_long_magic_amber_ORM.png"
+ ],
+ "seconds": 72
+}

@@ -1,0 +1,29 @@
+{
+ "name": "book_plain",
+ "tris": [
+  112,
+  56
+ ],
+ "verts": 64,
+ "texture": 512,
+ "size_m": [
+  0.152,
+  0.22,
+  0.036
+ ],
+ "min_m": [
+  -0.077,
+  -0.11,
+  -0.0
+ ],
+ "area_m2": 0.23,
+ "texel_px_per_m": 837,
+ "high_tris": 87280,
+ "textures": [
+  "T_book_plain_BaseColor.png",
+  "T_book_plain_Mask.png",
+  "T_book_plain_Normal.png",
+  "T_book_plain_ORM.png"
+ ],
+ "seconds": 57
+}

@@ -1,0 +1,29 @@
+{
+ "name": "sun_shrine_large",
+ "tris": [
+  1270,
+  634
+ ],
+ "verts": 780,
+ "texture": 2048,
+ "size_m": [
+  2.851,
+  2.01,
+  2.991
+ ],
+ "min_m": [
+  -1.425,
+  -1.0,
+  0.0
+ ],
+ "area_m2": 54.37,
+ "texel_px_per_m": 219,
+ "high_tris": 1349538,
+ "textures": [
+  "T_sun_shrine_large_BaseColor.png",
+  "T_sun_shrine_large_Mask.png",
+  "T_sun_shrine_large_Normal.png",
+  "T_sun_shrine_large_ORM.png"
+ ],
+ "seconds": 85
+}

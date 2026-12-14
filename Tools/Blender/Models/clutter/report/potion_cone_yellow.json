@@ -1,0 +1,29 @@
+{
+ "name": "potion_cone_yellow",
+ "tris": [
+  258,
+  128
+ ],
+ "verts": 133,
+ "texture": 256,
+ "size_m": [
+  0.074,
+  0.074,
+  0.116
+ ],
+ "min_m": [
+  -0.037,
+  -0.037,
+  0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 1336,
+ "high_tris": 127800,
+ "textures": [
+  "T_potion_cone_yellow_BaseColor.png",
+  "T_potion_cone_yellow_Mask.png",
+  "T_potion_cone_yellow_Normal.png",
+  "T_potion_cone_yellow_ORM.png"
+ ],
+ "seconds": 18
+}

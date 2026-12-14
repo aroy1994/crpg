@@ -1,0 +1,29 @@
+{
+ "name": "guild_sign_wall_blank",
+ "tris": [
+  984,
+  492
+ ],
+ "verts": 524,
+ "texture": 1024,
+ "size_m": [
+  1.22,
+  0.098,
+  1.06
+ ],
+ "min_m": [
+  0.0,
+  -0.049,
+  -0.7
+ ],
+ "area_m2": 2.24,
+ "texel_px_per_m": 539,
+ "high_tris": 129846,
+ "textures": [
+  "T_guild_sign_wall_blank_BaseColor.png",
+  "T_guild_sign_wall_blank_Mask.png",
+  "T_guild_sign_wall_blank_Normal.png",
+  "T_guild_sign_wall_blank_ORM.png"
+ ],
+ "seconds": 32
+}

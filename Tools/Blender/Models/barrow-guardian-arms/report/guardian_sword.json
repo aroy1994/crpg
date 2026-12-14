@@ -1,0 +1,29 @@
+{
+ "name": "guardian_sword",
+ "tris": [
+  956,
+  478
+ ],
+ "verts": 492,
+ "texture": 1024,
+ "size_m": [
+  0.19,
+  1.138,
+  0.118
+ ],
+ "min_m": [
+  -0.095,
+  -0.153,
+  -0.059
+ ],
+ "area_m2": 0.29,
+ "texel_px_per_m": 1507,
+ "high_tris": 160014,
+ "textures": [
+  "T_guardian_sword_BaseColor.png",
+  "T_guardian_sword_Mask.png",
+  "T_guardian_sword_Normal.png",
+  "T_guardian_sword_ORM.png"
+ ],
+ "seconds": 28
+}

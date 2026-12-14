@@ -1,0 +1,29 @@
+{
+ "name": "house_wall_wattle",
+ "tris": [
+  234,
+  116
+ ],
+ "verts": 144,
+ "texture": 2048,
+ "size_m": [
+  2.001,
+  0.36,
+  2.998
+ ],
+ "min_m": [
+  -1.0,
+  -0.18,
+  0.0
+ ],
+ "area_m2": 24.76,
+ "texel_px_per_m": 324,
+ "high_tris": 440800,
+ "textures": [
+  "T_house_wall_wattle_BaseColor.png",
+  "T_house_wall_wattle_Mask.png",
+  "T_house_wall_wattle_Normal.png",
+  "T_house_wall_wattle_ORM.png"
+ ],
+ "seconds": 124
+}

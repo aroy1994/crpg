@@ -1,0 +1,29 @@
+{
+ "name": "pan_iron",
+ "tris": [
+  412,
+  206
+ ],
+ "verts": 210,
+ "texture": 512,
+ "size_m": [
+  0.483,
+  0.28,
+  0.06
+ ],
+ "min_m": [
+  -0.14,
+  -0.14,
+  0.0
+ ],
+ "area_m2": 0.17,
+ "texel_px_per_m": 975,
+ "high_tris": 45100,
+ "textures": [
+  "T_pan_iron_BaseColor.png",
+  "T_pan_iron_Mask.png",
+  "T_pan_iron_Normal.png",
+  "T_pan_iron_ORM.png"
+ ],
+ "seconds": 14
+}

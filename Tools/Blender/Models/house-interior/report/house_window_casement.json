@@ -1,0 +1,29 @@
+{
+ "name": "house_window_casement",
+ "tris": [
+  172,
+  86
+ ],
+ "verts": 104,
+ "texture": 1024,
+ "size_m": [
+  1.001,
+  0.102,
+  1.201
+ ],
+ "min_m": [
+  -0.5,
+  -0.051,
+  -0.001
+ ],
+ "area_m2": 3.63,
+ "texel_px_per_m": 423,
+ "high_tris": 252956,
+ "textures": [
+  "T_house_window_casement_BaseColor.png",
+  "T_house_window_casement_Mask.png",
+  "T_house_window_casement_Normal.png",
+  "T_house_window_casement_ORM.png"
+ ],
+ "seconds": 150
+}

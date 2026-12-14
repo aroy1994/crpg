@@ -1,0 +1,29 @@
+{
+ "name": "guild_roof_truss",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 200,
+ "texture": 2048,
+ "size_m": [
+  6.3,
+  0.245,
+  3.061
+ ],
+ "min_m": [
+  -3.15,
+  -0.124,
+  0.016
+ ],
+ "area_m2": 20.46,
+ "texel_px_per_m": 357,
+ "high_tris": 294928,
+ "textures": [
+  "T_guild_roof_truss_BaseColor.png",
+  "T_guild_roof_truss_Mask.png",
+  "T_guild_roof_truss_Normal.png",
+  "T_guild_roof_truss_ORM.png"
+ ],
+ "seconds": 49
+}

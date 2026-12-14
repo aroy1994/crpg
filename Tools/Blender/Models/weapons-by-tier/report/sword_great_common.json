@@ -1,0 +1,29 @@
+{
+ "name": "sword_great_common",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 158,
+ "texture": 2048,
+ "size_m": [
+  0.27,
+  1.441,
+  0.057
+ ],
+ "min_m": [
+  -0.135,
+  -0.181,
+  -0.029
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 4017,
+ "high_tris": 105770,
+ "textures": [
+  "T_sword_great_common_BaseColor.png",
+  "T_sword_great_common_Mask.png",
+  "T_sword_great_common_Normal.png",
+  "T_sword_great_common_ORM.png"
+ ],
+ "seconds": 44
+}

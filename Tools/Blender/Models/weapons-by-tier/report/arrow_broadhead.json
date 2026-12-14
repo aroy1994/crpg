@@ -1,0 +1,28 @@
+{
+ "name": "arrow_broadhead",
+ "tris": [
+  96
+ ],
+ "verts": 70,
+ "texture": 512,
+ "size_m": [
+  0.028,
+  0.75,
+  0.025
+ ],
+ "min_m": [
+  -0.014,
+  0.0,
+  -0.016
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2598,
+ "high_tris": 58352,
+ "textures": [
+  "T_arrow_broadhead_BaseColor.png",
+  "T_arrow_broadhead_Mask.png",
+  "T_arrow_broadhead_Normal.png",
+  "T_arrow_broadhead_ORM.png"
+ ],
+ "seconds": 32
+}

@@ -1,0 +1,29 @@
+{
+ "name": "forge_hearth",
+ "tris": [
+  410,
+  204
+ ],
+ "verts": 250,
+ "texture": 2048,
+ "size_m": [
+  1.36,
+  1.06,
+  1.9
+ ],
+ "min_m": [
+  -0.68,
+  -0.53,
+  0.0
+ ],
+ "area_m2": 12.06,
+ "texel_px_per_m": 464,
+ "high_tris": 639398,
+ "textures": [
+  "T_forge_hearth_BaseColor.png",
+  "T_forge_hearth_Mask.png",
+  "T_forge_hearth_Normal.png",
+  "T_forge_hearth_ORM.png"
+ ],
+ "seconds": 75
+}

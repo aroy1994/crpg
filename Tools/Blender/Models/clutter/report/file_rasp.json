@@ -1,0 +1,29 @@
+{
+ "name": "file_rasp",
+ "tris": [
+  76,
+  38
+ ],
+ "verts": 42,
+ "texture": 512,
+ "size_m": [
+  0.25,
+  0.024,
+  0.02
+ ],
+ "min_m": [
+  -0.11,
+  -0.012,
+  -0.001
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 3539,
+ "high_tris": 9072,
+ "textures": [
+  "T_file_rasp_BaseColor.png",
+  "T_file_rasp_Mask.png",
+  "T_file_rasp_Normal.png",
+  "T_file_rasp_ORM.png"
+ ],
+ "seconds": 18
+}

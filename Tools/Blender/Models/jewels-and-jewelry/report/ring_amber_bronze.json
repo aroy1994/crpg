@@ -1,0 +1,29 @@
+{
+ "name": "ring_amber_bronze",
+ "tris": [
+  588,
+  294
+ ],
+ "verts": 321,
+ "texture": 512,
+ "size_m": [
+  0.022,
+  0.009,
+  0.027
+ ],
+ "min_m": [
+  -0.011,
+  -0.005,
+  -0.011
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 12175,
+ "high_tris": 46096,
+ "textures": [
+  "T_ring_amber_bronze_BaseColor.png",
+  "T_ring_amber_bronze_Mask.png",
+  "T_ring_amber_bronze_Normal.png",
+  "T_ring_amber_bronze_ORM.png"
+ ],
+ "seconds": 27
+}

@@ -1,0 +1,28 @@
+{
+ "name": "bolt",
+ "tris": [
+  40
+ ],
+ "verts": 38,
+ "texture": 512,
+ "size_m": [
+  0.03,
+  0.4,
+  0.018
+ ],
+ "min_m": [
+  -0.015,
+  0.0,
+  -0.009
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 3150,
+ "high_tris": 5036,
+ "textures": [
+  "T_bolt_BaseColor.png",
+  "T_bolt_Mask.png",
+  "T_bolt_Normal.png",
+  "T_bolt_ORM.png"
+ ],
+ "seconds": 48
+}

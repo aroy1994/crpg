@@ -1,0 +1,29 @@
+{
+ "name": "house_stairs_l",
+ "tris": [
+  526,
+  262
+ ],
+ "verts": 338,
+ "texture": 2048,
+ "size_m": [
+  3.683,
+  3.215,
+  4.134
+ ],
+ "min_m": [
+  -1.83,
+  -1.674,
+  -0.124
+ ],
+ "area_m2": 29.05,
+ "texel_px_per_m": 299,
+ "high_tris": 498264,
+ "textures": [
+  "T_house_stairs_l_BaseColor.png",
+  "T_house_stairs_l_Mask.png",
+  "T_house_stairs_l_Normal.png",
+  "T_house_stairs_l_ORM.png"
+ ],
+ "seconds": 72
+}

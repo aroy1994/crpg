@@ -1,0 +1,30 @@
+{
+ "name": "warhammer_magic_green",
+ "tris": [
+  742,
+  370
+ ],
+ "verts": 448,
+ "texture": 1024,
+ "size_m": [
+  0.212,
+  0.709,
+  0.052
+ ],
+ "min_m": [
+  -0.137,
+  -0.119,
+  -0.026
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2205,
+ "high_tris": 69860,
+ "textures": [
+  "T_warhammer_magic_green_BaseColor.png",
+  "T_warhammer_magic_green_Emission.png",
+  "T_warhammer_magic_green_Mask.png",
+  "T_warhammer_magic_green_Normal.png",
+  "T_warhammer_magic_green_ORM.png"
+ ],
+ "seconds": 26
+}

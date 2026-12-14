@@ -1,0 +1,29 @@
+{
+ "name": "amulet_teardrop_emerald",
+ "tris": [
+  880,
+  440
+ ],
+ "verts": 467,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.012,
+  0.236
+ ],
+ "min_m": [
+  -0.042,
+  -0.008,
+  -0.235
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 12168,
+ "high_tris": 112164,
+ "textures": [
+  "T_amulet_teardrop_emerald_BaseColor.png",
+  "T_amulet_teardrop_emerald_Mask.png",
+  "T_amulet_teardrop_emerald_Normal.png",
+  "T_amulet_teardrop_emerald_ORM.png"
+ ],
+ "seconds": 39
+}

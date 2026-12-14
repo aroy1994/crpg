@@ -1,0 +1,29 @@
+{
+ "name": "pot_iron",
+ "tris": [
+  578,
+  288
+ ],
+ "verts": 297,
+ "texture": 512,
+ "size_m": [
+  0.328,
+  0.312,
+  0.306
+ ],
+ "min_m": [
+  -0.164,
+  -0.156,
+  0.0
+ ],
+ "area_m2": 0.43,
+ "texel_px_per_m": 614,
+ "high_tris": 64416,
+ "textures": [
+  "T_pot_iron_BaseColor.png",
+  "T_pot_iron_Mask.png",
+  "T_pot_iron_Normal.png",
+  "T_pot_iron_ORM.png"
+ ],
+ "seconds": 16
+}

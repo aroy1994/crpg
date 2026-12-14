@@ -1,0 +1,30 @@
+{
+ "name": "mine_lantern_post",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 161,
+ "texture": 1024,
+ "size_m": [
+  0.84,
+  0.203,
+  2.402
+ ],
+ "min_m": [
+  -0.1,
+  -0.101,
+  -0.001
+ ],
+ "area_m2": 2.73,
+ "texel_px_per_m": 488,
+ "high_tris": 60386,
+ "textures": [
+  "T_mine_lantern_post_BaseColor.png",
+  "T_mine_lantern_post_Emission.png",
+  "T_mine_lantern_post_Mask.png",
+  "T_mine_lantern_post_Normal.png",
+  "T_mine_lantern_post_ORM.png"
+ ],
+ "seconds": 41
+}

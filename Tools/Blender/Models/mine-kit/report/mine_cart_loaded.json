@@ -1,0 +1,29 @@
+{
+ "name": "mine_cart_loaded",
+ "tris": [
+  1240,
+  620
+ ],
+ "verts": 674,
+ "texture": 2048,
+ "size_m": [
+  0.754,
+  1.274,
+  0.982
+ ],
+ "min_m": [
+  -0.377,
+  -0.637,
+  -0.014
+ ],
+ "area_m2": 8.96,
+ "texel_px_per_m": 539,
+ "high_tris": 505450,
+ "textures": [
+  "T_mine_cart_loaded_BaseColor.png",
+  "T_mine_cart_loaded_Mask.png",
+  "T_mine_cart_loaded_Normal.png",
+  "T_mine_cart_loaded_ORM.png"
+ ],
+ "seconds": 74
+}

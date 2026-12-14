@@ -1,0 +1,29 @@
+{
+ "name": "tankard_wood",
+ "tris": [
+  444,
+  222
+ ],
+ "verts": 250,
+ "texture": 512,
+ "size_m": [
+  0.148,
+  0.107,
+  0.132
+ ],
+ "min_m": [
+  -0.054,
+  -0.054,
+  0.0
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1260,
+ "high_tris": 113852,
+ "textures": [
+  "T_tankard_wood_BaseColor.png",
+  "T_tankard_wood_Mask.png",
+  "T_tankard_wood_Normal.png",
+  "T_tankard_wood_ORM.png"
+ ],
+ "seconds": 20
+}

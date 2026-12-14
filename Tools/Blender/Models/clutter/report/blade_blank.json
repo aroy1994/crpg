@@ -1,0 +1,29 @@
+{
+ "name": "blade_blank",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 72,
+ "texture": 512,
+ "size_m": [
+  0.28,
+  0.045,
+  0.005
+ ],
+ "min_m": [
+  -0.14,
+  -0.022,
+  0.001
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2981,
+ "high_tris": 28080,
+ "textures": [
+  "T_blade_blank_BaseColor.png",
+  "T_blade_blank_Mask.png",
+  "T_blade_blank_Normal.png",
+  "T_blade_blank_ORM.png"
+ ],
+ "seconds": 9
+}

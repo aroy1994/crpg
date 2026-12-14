@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_straight_timbered",
+ "tris": [
+  2292,
+  1146
+ ],
+ "verts": 1275,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.079
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 83.59,
+ "texel_px_per_m": 176,
+ "high_tris": 674760,
+ "textures": [
+  "T_mine_tunnel_straight_timbered_BaseColor.png",
+  "T_mine_tunnel_straight_timbered_Mask.png",
+  "T_mine_tunnel_straight_timbered_Normal.png",
+  "T_mine_tunnel_straight_timbered_ORM.png"
+ ],
+ "seconds": 74
+}

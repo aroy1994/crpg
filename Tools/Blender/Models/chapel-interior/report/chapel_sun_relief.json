@@ -1,0 +1,29 @@
+{
+ "name": "chapel_sun_relief",
+ "tris": [
+  25,
+  12
+ ],
+ "verts": 41,
+ "texture": 1024,
+ "size_m": [
+  0.624,
+  0.0,
+  0.608
+ ],
+ "min_m": [
+  -0.312,
+  -0.006,
+  -0.288
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 2479,
+ "high_tris": 12290,
+ "textures": [
+  "T_chapel_sun_relief_BaseColor.png",
+  "T_chapel_sun_relief_Mask.png",
+  "T_chapel_sun_relief_Normal.png",
+  "T_chapel_sun_relief_ORM.png"
+ ],
+ "seconds": 40
+}

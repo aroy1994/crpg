@@ -1,0 +1,29 @@
+{
+ "name": "chapel_door",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 78,
+ "texture": 2048,
+ "size_m": [
+  1.16,
+  0.078,
+  2.826
+ ],
+ "min_m": [
+  0.0,
+  -0.048,
+  0.0
+ ],
+ "area_m2": 6.6,
+ "texel_px_per_m": 627,
+ "high_tris": 213778,
+ "textures": [
+  "T_chapel_door_BaseColor.png",
+  "T_chapel_door_Mask.png",
+  "T_chapel_door_Normal.png",
+  "T_chapel_door_ORM.png"
+ ],
+ "seconds": 50
+}

@@ -1,0 +1,29 @@
+{
+ "name": "purse_open",
+ "tris": [
+  756,
+  378
+ ],
+ "verts": 398,
+ "texture": 512,
+ "size_m": [
+  0.15,
+  0.15,
+  0.082
+ ],
+ "min_m": [
+  -0.075,
+  -0.075,
+  0.0
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 1376,
+ "high_tris": 366120,
+ "textures": [
+  "T_purse_open_BaseColor.png",
+  "T_purse_open_Mask.png",
+  "T_purse_open_Normal.png",
+  "T_purse_open_ORM.png"
+ ],
+ "seconds": 27
+}

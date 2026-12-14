@@ -1,0 +1,29 @@
+{
+ "name": "guild_wall_door_low",
+ "tris": [
+  38,
+  19
+ ],
+ "verts": 40,
+ "texture": 1024,
+ "size_m": [
+  4.0,
+  0.56,
+  1.0
+ ],
+ "min_m": [
+  -2.0,
+  -0.28,
+  0.0
+ ],
+ "area_m2": 8.18,
+ "texel_px_per_m": 282,
+ "high_tris": 257360,
+ "textures": [
+  "T_guild_wall_door_low_BaseColor.png",
+  "T_guild_wall_door_low_Mask.png",
+  "T_guild_wall_door_low_Normal.png",
+  "T_guild_wall_door_low_ORM.png"
+ ],
+ "seconds": 73
+}

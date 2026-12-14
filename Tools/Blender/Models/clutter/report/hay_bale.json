@@ -1,0 +1,29 @@
+{
+ "name": "hay_bale",
+ "tris": [
+  84,
+  42
+ ],
+ "verts": 48,
+ "texture": 512,
+ "size_m": [
+  0.8,
+  0.462,
+  0.373
+ ],
+ "min_m": [
+  -0.4,
+  -0.231,
+  -0.01
+ ],
+ "area_m2": 2.21,
+ "texel_px_per_m": 271,
+ "high_tris": 196140,
+ "textures": [
+  "T_hay_bale_BaseColor.png",
+  "T_hay_bale_Mask.png",
+  "T_hay_bale_Normal.png",
+  "T_hay_bale_ORM.png"
+ ],
+ "seconds": 27
+}

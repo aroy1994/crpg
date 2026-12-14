@@ -1,0 +1,29 @@
+{
+ "name": "mine_timber_double_frame",
+ "tris": [
+  696,
+  348
+ ],
+ "verts": 368,
+ "texture": 2048,
+ "size_m": [
+  3.005,
+  2.401,
+  2.804
+ ],
+ "min_m": [
+  -1.503,
+  -1.2,
+  -0.001
+ ],
+ "area_m2": 20.73,
+ "texel_px_per_m": 354,
+ "high_tris": 399616,
+ "textures": [
+  "T_mine_timber_double_frame_BaseColor.png",
+  "T_mine_timber_double_frame_Mask.png",
+  "T_mine_timber_double_frame_Normal.png",
+  "T_mine_timber_double_frame_ORM.png"
+ ],
+ "seconds": 53
+}

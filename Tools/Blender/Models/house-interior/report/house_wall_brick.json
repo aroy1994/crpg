@@ -1,0 +1,29 @@
+{
+ "name": "house_wall_brick",
+ "tris": [
+  234,
+  116
+ ],
+ "verts": 144,
+ "texture": 2048,
+ "size_m": [
+  2.002,
+  0.36,
+  3.0
+ ],
+ "min_m": [
+  -1.002,
+  -0.18,
+  0.0
+ ],
+ "area_m2": 24.81,
+ "texel_px_per_m": 324,
+ "high_tris": 440800,
+ "textures": [
+  "T_house_wall_brick_BaseColor.png",
+  "T_house_wall_brick_Mask.png",
+  "T_house_wall_brick_Normal.png",
+  "T_house_wall_brick_ORM.png"
+ ],
+ "seconds": 122
+}

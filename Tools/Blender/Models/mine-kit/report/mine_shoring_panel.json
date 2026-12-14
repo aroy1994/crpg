@@ -1,0 +1,29 @@
+{
+ "name": "mine_shoring_panel",
+ "tris": [
+  560,
+  280
+ ],
+ "verts": 304,
+ "texture": 2048,
+ "size_m": [
+  2.061,
+  0.15,
+  2.0
+ ],
+ "min_m": [
+  -1.031,
+  -0.121,
+  -0.001
+ ],
+ "area_m2": 10.99,
+ "texel_px_per_m": 486,
+ "high_tris": 184112,
+ "textures": [
+  "T_mine_shoring_panel_BaseColor.png",
+  "T_mine_shoring_panel_Mask.png",
+  "T_mine_shoring_panel_Normal.png",
+  "T_mine_shoring_panel_ORM.png"
+ ],
+ "seconds": 67
+}

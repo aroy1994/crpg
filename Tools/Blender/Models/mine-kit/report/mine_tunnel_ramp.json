@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_ramp",
+ "tris": [
+  1664,
+  831
+ ],
+ "verts": 935,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.94
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 65.44,
+ "texel_px_per_m": 199,
+ "high_tris": 287280,
+ "textures": [
+  "T_mine_tunnel_ramp_BaseColor.png",
+  "T_mine_tunnel_ramp_Mask.png",
+  "T_mine_tunnel_ramp_Normal.png",
+  "T_mine_tunnel_ramp_ORM.png"
+ ],
+ "seconds": 44
+}

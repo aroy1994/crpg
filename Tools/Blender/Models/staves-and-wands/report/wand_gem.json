@@ -1,0 +1,30 @@
+{
+ "name": "wand_gem",
+ "tris": [
+  380,
+  190
+ ],
+ "verts": 210,
+ "texture": 512,
+ "size_m": [
+  0.022,
+  0.332,
+  0.022
+ ],
+ "min_m": [
+  -0.011,
+  -0.07,
+  -0.011
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 3253,
+ "high_tris": 23190,
+ "textures": [
+  "T_wand_gem_BaseColor.png",
+  "T_wand_gem_Emission.png",
+  "T_wand_gem_Mask.png",
+  "T_wand_gem_Normal.png",
+  "T_wand_gem_ORM.png"
+ ],
+ "seconds": 29
+}

@@ -1,0 +1,30 @@
+{
+ "name": "wand_ornate",
+ "tris": [
+  612,
+  306
+ ],
+ "verts": 347,
+ "texture": 512,
+ "size_m": [
+  0.023,
+  0.354,
+  0.023
+ ],
+ "min_m": [
+  -0.011,
+  -0.07,
+  -0.011
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2815,
+ "high_tris": 32814,
+ "textures": [
+  "T_wand_ornate_BaseColor.png",
+  "T_wand_ornate_Emission.png",
+  "T_wand_ornate_Mask.png",
+  "T_wand_ornate_Normal.png",
+  "T_wand_ornate_ORM.png"
+ ],
+ "seconds": 30
+}

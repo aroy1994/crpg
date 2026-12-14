@@ -1,0 +1,29 @@
+{
+ "name": "bottle_wine_green",
+ "tris": [
+  240,
+  120
+ ],
+ "verts": 122,
+ "texture": 512,
+ "size_m": [
+  0.074,
+  0.074,
+  0.3
+ ],
+ "min_m": [
+  -0.037,
+  -0.037,
+  0.0
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 1650,
+ "high_tris": 159556,
+ "textures": [
+  "T_bottle_wine_green_BaseColor.png",
+  "T_bottle_wine_green_Mask.png",
+  "T_bottle_wine_green_Normal.png",
+  "T_bottle_wine_green_ORM.png"
+ ],
+ "seconds": 16
+}

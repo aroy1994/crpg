@@ -1,0 +1,29 @@
+{
+ "name": "horseshoe",
+ "tris": [
+  204,
+  102
+ ],
+ "verts": 104,
+ "texture": 256,
+ "size_m": [
+  0.129,
+  0.136,
+  0.008
+ ],
+ "min_m": [
+  -0.064,
+  -0.062,
+  0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 1527,
+ "high_tris": 7000,
+ "textures": [
+  "T_horseshoe_BaseColor.png",
+  "T_horseshoe_Mask.png",
+  "T_horseshoe_Normal.png",
+  "T_horseshoe_ORM.png"
+ ],
+ "seconds": 11
+}

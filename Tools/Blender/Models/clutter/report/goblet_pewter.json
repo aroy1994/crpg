@@ -1,0 +1,29 @@
+{
+ "name": "goblet_pewter",
+ "tris": [
+  312,
+  156
+ ],
+ "verts": 158,
+ "texture": 512,
+ "size_m": [
+  0.086,
+  0.086,
+  0.171
+ ],
+ "min_m": [
+  -0.043,
+  -0.043,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1732,
+ "high_tris": 128700,
+ "textures": [
+  "T_goblet_pewter_BaseColor.png",
+  "T_goblet_pewter_Mask.png",
+  "T_goblet_pewter_Normal.png",
+  "T_goblet_pewter_ORM.png"
+ ],
+ "seconds": 19
+}

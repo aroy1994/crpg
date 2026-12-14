@@ -1,0 +1,29 @@
+{
+ "name": "axe_felling",
+ "tris": [
+  146,
+  72
+ ],
+ "verts": 77,
+ "texture": 512,
+ "size_m": [
+  0.201,
+  0.75,
+  0.043
+ ],
+ "min_m": [
+  -0.035,
+  -0.375,
+  -0.002
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 1123,
+ "high_tris": 576060,
+ "textures": [
+  "T_axe_felling_BaseColor.png",
+  "T_axe_felling_Mask.png",
+  "T_axe_felling_Normal.png",
+  "T_axe_felling_ORM.png"
+ ],
+ "seconds": 33
+}

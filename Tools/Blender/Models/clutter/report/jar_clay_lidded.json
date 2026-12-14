@@ -1,0 +1,29 @@
+{
+ "name": "jar_clay_lidded",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 146,
+ "texture": 512,
+ "size_m": [
+  0.14,
+  0.14,
+  0.153
+ ],
+ "min_m": [
+  -0.07,
+  -0.07,
+  0.0
+ ],
+ "area_m2": 0.07,
+ "texel_px_per_m": 1554,
+ "high_tris": 59850,
+ "textures": [
+  "T_jar_clay_lidded_BaseColor.png",
+  "T_jar_clay_lidded_Mask.png",
+  "T_jar_clay_lidded_Normal.png",
+  "T_jar_clay_lidded_ORM.png"
+ ],
+ "seconds": 18
+}

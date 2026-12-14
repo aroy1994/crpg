@@ -1,0 +1,29 @@
+{
+ "name": "axe_battle_crude",
+ "tris": [
+  250,
+  124
+ ],
+ "verts": 145,
+ "texture": 1024,
+ "size_m": [
+  0.198,
+  0.822,
+  0.043
+ ],
+ "min_m": [
+  -0.021,
+  -0.111,
+  -0.021
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2205,
+ "high_tris": 96638,
+ "textures": [
+  "T_axe_battle_crude_BaseColor.png",
+  "T_axe_battle_crude_Mask.png",
+  "T_axe_battle_crude_Normal.png",
+  "T_axe_battle_crude_ORM.png"
+ ],
+ "seconds": 25
+}

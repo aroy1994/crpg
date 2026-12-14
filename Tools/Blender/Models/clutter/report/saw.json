@@ -1,0 +1,29 @@
+{
+ "name": "saw",
+ "tris": [
+  88,
+  44
+ ],
+ "verts": 48,
+ "texture": 512,
+ "size_m": [
+  0.108,
+  0.601,
+  0.024
+ ],
+ "min_m": [
+  -0.042,
+  -0.301,
+  0.0
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 1225,
+ "high_tris": 405850,
+ "textures": [
+  "T_saw_BaseColor.png",
+  "T_saw_Mask.png",
+  "T_saw_Normal.png",
+  "T_saw_ORM.png"
+ ],
+ "seconds": 31
+}

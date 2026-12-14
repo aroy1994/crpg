@@ -1,0 +1,29 @@
+{
+ "name": "house_hearth",
+ "tris": [
+  278,
+  138
+ ],
+ "verts": 168,
+ "texture": 2048,
+ "size_m": [
+  1.682,
+  0.9,
+  1.2
+ ],
+ "min_m": [
+  -0.841,
+  -0.45,
+  0.0
+ ],
+ "area_m2": 11.51,
+ "texel_px_per_m": 475,
+ "high_tris": 350400,
+ "textures": [
+  "T_house_hearth_BaseColor.png",
+  "T_house_hearth_Mask.png",
+  "T_house_hearth_Normal.png",
+  "T_house_hearth_ORM.png"
+ ],
+ "seconds": 71
+}

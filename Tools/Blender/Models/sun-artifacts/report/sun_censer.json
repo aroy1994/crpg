@@ -1,0 +1,29 @@
+{
+ "name": "sun_censer",
+ "tris": [
+  2519,
+  1259
+ ],
+ "verts": 1353,
+ "texture": 1024,
+ "size_m": [
+  0.212,
+  0.214,
+  0.454
+ ],
+ "min_m": [
+  -0.106,
+  -0.103,
+  -0.45
+ ],
+ "area_m2": 0.18,
+ "texel_px_per_m": 1893,
+ "high_tris": 118021,
+ "textures": [
+  "T_sun_censer_BaseColor.png",
+  "T_sun_censer_Mask.png",
+  "T_sun_censer_Normal.png",
+  "T_sun_censer_ORM.png"
+ ],
+ "seconds": 23
+}

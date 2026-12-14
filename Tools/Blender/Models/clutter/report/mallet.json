@@ -1,0 +1,29 @@
+{
+ "name": "mallet",
+ "tris": [
+  134,
+  66
+ ],
+ "verts": 71,
+ "texture": 256,
+ "size_m": [
+  0.12,
+  0.3,
+  0.08
+ ],
+ "min_m": [
+  -0.06,
+  -0.15,
+  0.0
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 806,
+ "high_tris": 437988,
+ "textures": [
+  "T_mallet_BaseColor.png",
+  "T_mallet_Mask.png",
+  "T_mallet_Normal.png",
+  "T_mallet_ORM.png"
+ ],
+ "seconds": 21
+}

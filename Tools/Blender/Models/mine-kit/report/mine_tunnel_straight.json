@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_straight",
+ "tris": [
+  1724,
+  862
+ ],
+ "verts": 971,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  3.088
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 65.74,
+ "texel_px_per_m": 199,
+ "high_tris": 302640,
+ "textures": [
+  "T_mine_tunnel_straight_BaseColor.png",
+  "T_mine_tunnel_straight_Mask.png",
+  "T_mine_tunnel_straight_Normal.png",
+  "T_mine_tunnel_straight_ORM.png"
+ ],
+ "seconds": 46
+}

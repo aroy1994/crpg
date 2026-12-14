@@ -1,0 +1,29 @@
+{
+ "name": "herbs_hanging",
+ "tris": [
+  1166,
+  582
+ ],
+ "verts": 613,
+ "texture": 512,
+ "size_m": [
+  0.121,
+  0.12,
+  0.279
+ ],
+ "min_m": [
+  -0.058,
+  -0.069,
+  -0.278
+ ],
+ "area_m2": 0.09,
+ "texel_px_per_m": 1346,
+ "high_tris": 235826,
+ "textures": [
+  "T_herbs_hanging_BaseColor.png",
+  "T_herbs_hanging_Mask.png",
+  "T_herbs_hanging_Normal.png",
+  "T_herbs_hanging_ORM.png"
+ ],
+ "seconds": 28
+}

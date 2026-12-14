@@ -1,0 +1,29 @@
+{
+ "name": "brazier_iron",
+ "tris": [
+  790,
+  394
+ ],
+ "verts": 421,
+ "texture": 512,
+ "size_m": [
+  0.396,
+  0.304,
+  0.187
+ ],
+ "min_m": [
+  -0.198,
+  -0.152,
+  -0.001
+ ],
+ "area_m2": 0.36,
+ "texel_px_per_m": 672,
+ "high_tris": 228048,
+ "textures": [
+  "T_brazier_iron_BaseColor.png",
+  "T_brazier_iron_Mask.png",
+  "T_brazier_iron_Normal.png",
+  "T_brazier_iron_ORM.png"
+ ],
+ "seconds": 22
+}

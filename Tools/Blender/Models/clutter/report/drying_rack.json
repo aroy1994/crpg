@@ -1,0 +1,29 @@
+{
+ "name": "drying_rack",
+ "tris": [
+  3180,
+  1590
+ ],
+ "verts": 1690,
+ "texture": 1024,
+ "size_m": [
+  0.66,
+  0.144,
+  0.684
+ ],
+ "min_m": [
+  -0.33,
+  -0.09,
+  -0.68
+ ],
+ "area_m2": 0.49,
+ "texel_px_per_m": 1148,
+ "high_tris": 1407326,
+ "textures": [
+  "T_drying_rack_BaseColor.png",
+  "T_drying_rack_Mask.png",
+  "T_drying_rack_Normal.png",
+  "T_drying_rack_ORM.png"
+ ],
+ "seconds": 47
+}

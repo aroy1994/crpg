@@ -1,0 +1,29 @@
+{
+ "name": "pickaxe",
+ "tris": [
+  184,
+  92
+ ],
+ "verts": 98,
+ "texture": 512,
+ "size_m": [
+  0.523,
+  0.9,
+  0.05
+ ],
+ "min_m": [
+  -0.261,
+  -0.45,
+  0.0
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 998,
+ "high_tris": 734070,
+ "textures": [
+  "T_pickaxe_BaseColor.png",
+  "T_pickaxe_Mask.png",
+  "T_pickaxe_Normal.png",
+  "T_pickaxe_ORM.png"
+ ],
+ "seconds": 44
+}

@@ -1,0 +1,29 @@
+{
+ "name": "candlestick_iron",
+ "tris": [
+  354,
+  176
+ ],
+ "verts": 182,
+ "texture": 512,
+ "size_m": [
+  0.096,
+  0.091,
+  0.21
+ ],
+ "min_m": [
+  -0.048,
+  -0.046,
+  0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 2027,
+ "high_tris": 206858,
+ "textures": [
+  "T_candlestick_iron_BaseColor.png",
+  "T_candlestick_iron_Mask.png",
+  "T_candlestick_iron_Normal.png",
+  "T_candlestick_iron_ORM.png"
+ ],
+ "seconds": 24
+}

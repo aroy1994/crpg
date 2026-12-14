@@ -1,0 +1,29 @@
+{
+ "name": "house_roof_ridge",
+ "tris": [
+  100,
+  50
+ ],
+ "verts": 56,
+ "texture": 1024,
+ "size_m": [
+  0.483,
+  2.001,
+  0.362
+ ],
+ "min_m": [
+  -0.241,
+  -1.0,
+  -0.232
+ ],
+ "area_m2": 3.03,
+ "texel_px_per_m": 463,
+ "high_tris": 42588,
+ "textures": [
+  "T_house_roof_ridge_BaseColor.png",
+  "T_house_roof_ridge_Mask.png",
+  "T_house_roof_ridge_Normal.png",
+  "T_house_roof_ridge_ORM.png"
+ ],
+ "seconds": 23
+}

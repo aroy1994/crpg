@@ -1,0 +1,29 @@
+{
+ "name": "crown_six_points_ruby",
+ "tris": [
+  3240,
+  1620
+ ],
+ "verts": 1922,
+ "texture": 1024,
+ "size_m": [
+  0.196,
+  0.191,
+  0.098
+ ],
+ "min_m": [
+  -0.098,
+  -0.096,
+  0.0
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 3165,
+ "high_tris": 460920,
+ "textures": [
+  "T_crown_six_points_ruby_BaseColor.png",
+  "T_crown_six_points_ruby_Mask.png",
+  "T_crown_six_points_ruby_Normal.png",
+  "T_crown_six_points_ruby_ORM.png"
+ ],
+ "seconds": 43
+}

@@ -1,0 +1,29 @@
+{
+ "name": "scroll_tied",
+ "tris": [
+  220,
+  110
+ ],
+ "verts": 116,
+ "texture": 512,
+ "size_m": [
+  0.101,
+  0.3,
+  0.047
+ ],
+ "min_m": [
+  -0.023,
+  -0.15,
+  -0.002
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1834,
+ "high_tris": 323402,
+ "textures": [
+  "T_scroll_tied_BaseColor.png",
+  "T_scroll_tied_Mask.png",
+  "T_scroll_tied_Normal.png",
+  "T_scroll_tied_ORM.png"
+ ],
+ "seconds": 19
+}

@@ -1,0 +1,29 @@
+{
+ "name": "mine_rail_curve",
+ "tris": [
+  524,
+  262
+ ],
+ "verts": 294,
+ "texture": 2048,
+ "size_m": [
+  2.664,
+  2.664,
+  0.155
+ ],
+ "min_m": [
+  -0.596,
+  -2.067,
+  -0.035
+ ],
+ "area_m2": 8.67,
+ "texel_px_per_m": 548,
+ "high_tris": 167924,
+ "textures": [
+  "T_mine_rail_curve_BaseColor.png",
+  "T_mine_rail_curve_Mask.png",
+  "T_mine_rail_curve_Normal.png",
+  "T_mine_rail_curve_ORM.png"
+ ],
+ "seconds": 54
+}

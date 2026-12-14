@@ -1,0 +1,28 @@
+{
+ "name": "arrow_blunt",
+ "tris": [
+  70
+ ],
+ "verts": 59,
+ "texture": 512,
+ "size_m": [
+  0.028,
+  0.75,
+  0.025
+ ],
+ "min_m": [
+  -0.014,
+  0.0,
+  -0.016
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 2535,
+ "high_tris": 8694,
+ "textures": [
+  "T_arrow_blunt_BaseColor.png",
+  "T_arrow_blunt_Mask.png",
+  "T_arrow_blunt_Normal.png",
+  "T_arrow_blunt_ORM.png"
+ ],
+ "seconds": 47
+}

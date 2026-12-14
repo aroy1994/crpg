@@ -1,0 +1,29 @@
+{
+ "name": "bowl_wood",
+ "tris": [
+  308,
+  154
+ ],
+ "verts": 156,
+ "texture": 512,
+ "size_m": [
+  0.2,
+  0.195,
+  0.088
+ ],
+ "min_m": [
+  -0.1,
+  -0.097,
+  0.0
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 1195,
+ "high_tris": 48600,
+ "textures": [
+  "T_bowl_wood_BaseColor.png",
+  "T_bowl_wood_Mask.png",
+  "T_bowl_wood_Normal.png",
+  "T_bowl_wood_ORM.png"
+ ],
+ "seconds": 14
+}

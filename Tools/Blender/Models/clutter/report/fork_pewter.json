@@ -1,0 +1,29 @@
+{
+ "name": "fork_pewter",
+ "tris": [
+  352,
+  176
+ ],
+ "verts": 184,
+ "texture": 256,
+ "size_m": [
+  0.02,
+  0.18,
+  0.003
+ ],
+ "min_m": [
+  -0.01,
+  -0.09,
+  0.0
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 3090,
+ "high_tris": 12396,
+ "textures": [
+  "T_fork_pewter_BaseColor.png",
+  "T_fork_pewter_Mask.png",
+  "T_fork_pewter_Normal.png",
+  "T_fork_pewter_ORM.png"
+ ],
+ "seconds": 19
+}

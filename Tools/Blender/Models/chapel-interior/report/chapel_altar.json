@@ -1,0 +1,29 @@
+{
+ "name": "chapel_altar",
+ "tris": [
+  398,
+  198
+ ],
+ "verts": 218,
+ "texture": 2048,
+ "size_m": [
+  1.8,
+  0.83,
+  1.332
+ ],
+ "min_m": [
+  -0.9,
+  -0.415,
+  0.0
+ ],
+ "area_m2": 10.38,
+ "texel_px_per_m": 500,
+ "high_tris": 427130,
+ "textures": [
+  "T_chapel_altar_BaseColor.png",
+  "T_chapel_altar_Mask.png",
+  "T_chapel_altar_Normal.png",
+  "T_chapel_altar_ORM.png"
+ ],
+ "seconds": 79
+}

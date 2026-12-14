@@ -1,0 +1,29 @@
+{
+ "name": "guardian_shield",
+ "tris": [
+  1128,
+  564
+ ],
+ "verts": 689,
+ "texture": 2048,
+ "size_m": [
+  0.998,
+  0.163,
+  0.996
+ ],
+ "min_m": [
+  -0.499,
+  -0.018,
+  -0.498
+ ],
+ "area_m2": 2.01,
+ "texel_px_per_m": 1138,
+ "high_tris": 237592,
+ "textures": [
+  "T_guardian_shield_BaseColor.png",
+  "T_guardian_shield_Mask.png",
+  "T_guardian_shield_Normal.png",
+  "T_guardian_shield_ORM.png"
+ ],
+ "seconds": 55
+}

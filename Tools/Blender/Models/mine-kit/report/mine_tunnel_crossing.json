@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_crossing",
+ "tris": [
+  1052,
+  526
+ ],
+ "verts": 629,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  2.975
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.08
+ ],
+ "area_m2": 28.91,
+ "texel_px_per_m": 300,
+ "high_tris": 200704,
+ "textures": [
+  "T_mine_tunnel_crossing_BaseColor.png",
+  "T_mine_tunnel_crossing_Mask.png",
+  "T_mine_tunnel_crossing_Normal.png",
+  "T_mine_tunnel_crossing_ORM.png"
+ ],
+ "seconds": 44
+}

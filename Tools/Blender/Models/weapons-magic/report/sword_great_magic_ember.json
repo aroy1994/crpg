@@ -1,0 +1,30 @@
+{
+ "name": "sword_great_magic_ember",
+ "tris": [
+  808,
+  404
+ ],
+ "verts": 478,
+ "texture": 2048,
+ "size_m": [
+  0.281,
+  1.448,
+  0.071
+ ],
+ "min_m": [
+  -0.141,
+  -0.188,
+  -0.036
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 3733,
+ "high_tris": 155302,
+ "textures": [
+  "T_sword_great_magic_ember_BaseColor.png",
+  "T_sword_great_magic_ember_Emission.png",
+  "T_sword_great_magic_ember_Mask.png",
+  "T_sword_great_magic_ember_Normal.png",
+  "T_sword_great_magic_ember_ORM.png"
+ ],
+ "seconds": 67
+}

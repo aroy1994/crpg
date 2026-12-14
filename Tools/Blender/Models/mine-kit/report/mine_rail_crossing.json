@@ -1,0 +1,29 @@
+{
+ "name": "mine_rail_crossing",
+ "tris": [
+  684,
+  341
+ ],
+ "verts": 410,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  0.155
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  -0.035
+ ],
+ "area_m2": 22.62,
+ "texel_px_per_m": 339,
+ "high_tris": 425306,
+ "textures": [
+  "T_mine_rail_crossing_BaseColor.png",
+  "T_mine_rail_crossing_Mask.png",
+  "T_mine_rail_crossing_Normal.png",
+  "T_mine_rail_crossing_ORM.png"
+ ],
+ "seconds": 92
+}

@@ -1,0 +1,29 @@
+{
+ "name": "spikes_bundle",
+ "tris": [
+  60,
+  30
+ ],
+ "verts": 40,
+ "texture": 512,
+ "size_m": [
+  0.201,
+  0.071,
+  0.026
+ ],
+ "min_m": [
+  -0.101,
+  -0.035,
+  -0.005
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 2147,
+ "high_tris": 3120,
+ "textures": [
+  "T_spikes_bundle_BaseColor.png",
+  "T_spikes_bundle_Mask.png",
+  "T_spikes_bundle_Normal.png",
+  "T_spikes_bundle_ORM.png"
+ ],
+ "seconds": 11
+}

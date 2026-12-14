@@ -1,0 +1,29 @@
+{
+ "name": "house_chimney",
+ "tris": [
+  56,
+  27
+ ],
+ "verts": 52,
+ "texture": 2048,
+ "size_m": [
+  0.9,
+  0.9,
+  1.6
+ ],
+ "min_m": [
+  -0.45,
+  -0.45,
+  0.0
+ ],
+ "area_m2": 6.93,
+ "texel_px_per_m": 612,
+ "high_tris": 216676,
+ "textures": [
+  "T_house_chimney_BaseColor.png",
+  "T_house_chimney_Mask.png",
+  "T_house_chimney_Normal.png",
+  "T_house_chimney_ORM.png"
+ ],
+ "seconds": 137
+}

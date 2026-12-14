@@ -1,0 +1,29 @@
+{
+ "name": "guild_floor_plank",
+ "tris": [
+  10,
+  4
+ ],
+ "verts": 8,
+ "texture": 1024,
+ "size_m": [
+  2.0,
+  2.0,
+  0.06
+ ],
+ "min_m": [
+  -1.0,
+  -1.0,
+  0.0
+ ],
+ "area_m2": 4.48,
+ "texel_px_per_m": 381,
+ "high_tris": 141000,
+ "textures": [
+  "T_guild_floor_plank_BaseColor.png",
+  "T_guild_floor_plank_Mask.png",
+  "T_guild_floor_plank_Normal.png",
+  "T_guild_floor_plank_ORM.png"
+ ],
+ "seconds": 22
+}

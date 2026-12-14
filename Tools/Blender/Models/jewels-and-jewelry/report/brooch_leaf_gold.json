@@ -1,0 +1,29 @@
+{
+ "name": "brooch_leaf_gold",
+ "tris": [
+  260,
+  130
+ ],
+ "verts": 134,
+ "texture": 512,
+ "size_m": [
+  0.053,
+  0.004,
+  0.045
+ ],
+ "min_m": [
+  -0.03,
+  -0.004,
+  -0.025
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 8496,
+ "high_tris": 93024,
+ "textures": [
+  "T_brooch_leaf_gold_BaseColor.png",
+  "T_brooch_leaf_gold_Mask.png",
+  "T_brooch_leaf_gold_Normal.png",
+  "T_brooch_leaf_gold_ORM.png"
+ ],
+ "seconds": 21
+}

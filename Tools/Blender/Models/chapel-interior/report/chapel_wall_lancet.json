@@ -1,0 +1,29 @@
+{
+ "name": "chapel_wall_lancet",
+ "tris": [
+  364,
+  182
+ ],
+ "verts": 240,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  0.64,
+  4.501
+ ],
+ "min_m": [
+  -2.0,
+  -0.32,
+  0.0
+ ],
+ "area_m2": 53.38,
+ "texel_px_per_m": 221,
+ "high_tris": 1278988,
+ "textures": [
+  "T_chapel_wall_lancet_BaseColor.png",
+  "T_chapel_wall_lancet_Mask.png",
+  "T_chapel_wall_lancet_Normal.png",
+  "T_chapel_wall_lancet_ORM.png"
+ ],
+ "seconds": 106
+}

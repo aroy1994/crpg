@@ -1,0 +1,29 @@
+{
+ "name": "dock_rowboat",
+ "tris": [
+  600,
+  300
+ ],
+ "verts": 342,
+ "texture": 2048,
+ "size_m": [
+  3.615,
+  1.2,
+  0.71
+ ],
+ "min_m": [
+  -1.792,
+  -0.6,
+  -0.191
+ ],
+ "area_m2": 12.95,
+ "texel_px_per_m": 448,
+ "high_tris": 139234,
+ "textures": [
+  "T_dock_rowboat_BaseColor.png",
+  "T_dock_rowboat_Mask.png",
+  "T_dock_rowboat_Normal.png",
+  "T_dock_rowboat_ORM.png"
+ ],
+ "seconds": 51
+}

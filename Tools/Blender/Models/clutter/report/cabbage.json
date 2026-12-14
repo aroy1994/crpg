@@ -1,0 +1,29 @@
+{
+ "name": "cabbage",
+ "tris": [
+  604,
+  302
+ ],
+ "verts": 314,
+ "texture": 512,
+ "size_m": [
+  0.233,
+  0.226,
+  0.142
+ ],
+ "min_m": [
+  -0.117,
+  -0.118,
+  0.003
+ ],
+ "area_m2": 0.22,
+ "texel_px_per_m": 860,
+ "high_tris": 159348,
+ "textures": [
+  "T_cabbage_BaseColor.png",
+  "T_cabbage_Mask.png",
+  "T_cabbage_Normal.png",
+  "T_cabbage_ORM.png"
+ ],
+ "seconds": 28
+}

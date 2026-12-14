@@ -1,0 +1,29 @@
+{
+ "name": "coin_box",
+ "tris": [
+  84,
+  42
+ ],
+ "verts": 48,
+ "texture": 512,
+ "size_m": [
+  0.204,
+  0.128,
+  0.101
+ ],
+ "min_m": [
+  -0.102,
+  -0.066,
+  -0.001
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 1012,
+ "high_tris": 5380,
+ "textures": [
+  "T_coin_box_BaseColor.png",
+  "T_coin_box_Mask.png",
+  "T_coin_box_Normal.png",
+  "T_coin_box_ORM.png"
+ ],
+ "seconds": 26
+}

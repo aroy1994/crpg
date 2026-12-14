@@ -1,0 +1,29 @@
+{
+ "name": "guild_stairs",
+ "tris": [
+  596,
+  298
+ ],
+ "verts": 360,
+ "texture": 2048,
+ "size_m": [
+  1.421,
+  5.044,
+  4.324
+ ],
+ "min_m": [
+  -0.709,
+  -2.582,
+  -0.185
+ ],
+ "area_m2": 32.66,
+ "texel_px_per_m": 282,
+ "high_tris": 555552,
+ "textures": [
+  "T_guild_stairs_BaseColor.png",
+  "T_guild_stairs_Mask.png",
+  "T_guild_stairs_Normal.png",
+  "T_guild_stairs_ORM.png"
+ ],
+ "seconds": 61
+}

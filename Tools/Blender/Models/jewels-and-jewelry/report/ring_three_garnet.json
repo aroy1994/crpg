@@ -1,0 +1,29 @@
+{
+ "name": "ring_three_garnet",
+ "tris": [
+  1032,
+  516
+ ],
+ "verts": 578,
+ "texture": 512,
+ "size_m": [
+  0.022,
+  0.008,
+  0.023
+ ],
+ "min_m": [
+  -0.011,
+  -0.004,
+  -0.011
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 11020,
+ "high_tris": 82528,
+ "textures": [
+  "T_ring_three_garnet_BaseColor.png",
+  "T_ring_three_garnet_Mask.png",
+  "T_ring_three_garnet_Normal.png",
+  "T_ring_three_garnet_ORM.png"
+ ],
+ "seconds": 31
+}

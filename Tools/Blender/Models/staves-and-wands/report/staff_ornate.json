@@ -1,0 +1,30 @@
+{
+ "name": "staff_ornate",
+ "tris": [
+  784,
+  392
+ ],
+ "verts": 454,
+ "texture": 2048,
+ "size_m": [
+  0.054,
+  1.808,
+  0.054
+ ],
+ "min_m": [
+  -0.027,
+  -0.75,
+  -0.027
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 3154,
+ "high_tris": 114340,
+ "textures": [
+  "T_staff_ornate_BaseColor.png",
+  "T_staff_ornate_Emission.png",
+  "T_staff_ornate_Mask.png",
+  "T_staff_ornate_Normal.png",
+  "T_staff_ornate_ORM.png"
+ ],
+ "seconds": 37
+}

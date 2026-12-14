@@ -1,0 +1,29 @@
+{
+ "name": "potion_tall_amber",
+ "tris": [
+  258,
+  128
+ ],
+ "verts": 133,
+ "texture": 256,
+ "size_m": [
+  0.034,
+  0.034,
+  0.121
+ ],
+ "min_m": [
+  -0.017,
+  -0.017,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 1727,
+ "high_tris": 196824,
+ "textures": [
+  "T_potion_tall_amber_BaseColor.png",
+  "T_potion_tall_amber_Mask.png",
+  "T_potion_tall_amber_Normal.png",
+  "T_potion_tall_amber_ORM.png"
+ ],
+ "seconds": 15
+}

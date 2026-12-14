@@ -1,0 +1,29 @@
+{
+ "name": "house_ceiling",
+ "tris": [
+  68,
+  34
+ ],
+ "verts": 40,
+ "texture": 2048,
+ "size_m": [
+  2.0,
+  2.0,
+  0.241
+ ],
+ "min_m": [
+  -1.0,
+  -1.0,
+  -0.001
+ ],
+ "area_m2": 10.89,
+ "texel_px_per_m": 489,
+ "high_tris": 202228,
+ "textures": [
+  "T_house_ceiling_BaseColor.png",
+  "T_house_ceiling_Mask.png",
+  "T_house_ceiling_Normal.png",
+  "T_house_ceiling_ORM.png"
+ ],
+ "seconds": 59
+}

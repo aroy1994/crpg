@@ -1,0 +1,29 @@
+{
+ "name": "circlet_emerald_silver",
+ "tris": [
+  964,
+  482
+ ],
+ "verts": 520,
+ "texture": 1024,
+ "size_m": [
+  0.174,
+  0.177,
+  0.015
+ ],
+ "min_m": [
+  -0.087,
+  -0.09,
+  -0.0
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 6118,
+ "high_tris": 153440,
+ "textures": [
+  "T_circlet_emerald_silver_BaseColor.png",
+  "T_circlet_emerald_silver_Mask.png",
+  "T_circlet_emerald_silver_Normal.png",
+  "T_circlet_emerald_silver_ORM.png"
+ ],
+ "seconds": 36
+}

@@ -1,0 +1,29 @@
+{
+ "name": "circlet_plain_gold",
+ "tris": [
+  576,
+  288
+ ],
+ "verts": 296,
+ "texture": 1024,
+ "size_m": [
+  0.174,
+  0.174,
+  0.012
+ ],
+ "min_m": [
+  -0.087,
+  -0.087,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 6648,
+ "high_tris": 104400,
+ "textures": [
+  "T_circlet_plain_gold_BaseColor.png",
+  "T_circlet_plain_gold_Mask.png",
+  "T_circlet_plain_gold_Normal.png",
+  "T_circlet_plain_gold_ORM.png"
+ ],
+ "seconds": 24
+}

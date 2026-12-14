@@ -1,0 +1,29 @@
+{
+ "name": "work_table",
+ "tris": [
+  296,
+  148
+ ],
+ "verts": 168,
+ "texture": 1024,
+ "size_m": [
+  1.203,
+  0.605,
+  0.85
+ ],
+ "min_m": [
+  -0.602,
+  -0.3,
+  0.0
+ ],
+ "area_m2": 4.24,
+ "texel_px_per_m": 392,
+ "high_tris": 59186,
+ "textures": [
+  "T_work_table_BaseColor.png",
+  "T_work_table_Mask.png",
+  "T_work_table_Normal.png",
+  "T_work_table_ORM.png"
+ ],
+ "seconds": 41
+}

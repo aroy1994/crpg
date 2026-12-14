@@ -1,0 +1,29 @@
+{
+ "name": "skarn_stave_head",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 146,
+ "texture": 1024,
+ "size_m": [
+  0.132,
+  0.132,
+  0.45
+ ],
+ "min_m": [
+  -0.066,
+  -0.066,
+  0.0
+ ],
+ "area_m2": 0.14,
+ "texel_px_per_m": 2166,
+ "high_tris": 172920,
+ "textures": [
+  "T_skarn_stave_head_BaseColor.png",
+  "T_skarn_stave_head_Mask.png",
+  "T_skarn_stave_head_Normal.png",
+  "T_skarn_stave_head_ORM.png"
+ ],
+ "seconds": 31
+}

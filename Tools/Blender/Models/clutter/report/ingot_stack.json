@@ -1,0 +1,29 @@
+{
+ "name": "ingot_stack",
+ "tris": [
+  168,
+  84
+ ],
+ "verts": 96,
+ "texture": 512,
+ "size_m": [
+  0.216,
+  0.207,
+  0.12
+ ],
+ "min_m": [
+  -0.107,
+  -0.105,
+  -0.001
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 793,
+ "high_tris": 3876,
+ "textures": [
+  "T_ingot_stack_BaseColor.png",
+  "T_ingot_stack_Mask.png",
+  "T_ingot_stack_Normal.png",
+  "T_ingot_stack_ORM.png"
+ ],
+ "seconds": 34
+}

@@ -1,0 +1,29 @@
+{
+ "name": "brooch_round_garnet",
+ "tris": [
+  556,
+  278
+ ],
+ "verts": 307,
+ "texture": 512,
+ "size_m": [
+  0.04,
+  0.011,
+  0.04
+ ],
+ "min_m": [
+  -0.02,
+  -0.011,
+  -0.02
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 6915,
+ "high_tris": 105320,
+ "textures": [
+  "T_brooch_round_garnet_BaseColor.png",
+  "T_brooch_round_garnet_Mask.png",
+  "T_brooch_round_garnet_Normal.png",
+  "T_brooch_round_garnet_ORM.png"
+ ],
+ "seconds": 18
+}

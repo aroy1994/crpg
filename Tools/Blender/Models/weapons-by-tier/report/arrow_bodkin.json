@@ -1,0 +1,28 @@
+{
+ "name": "arrow_bodkin",
+ "tris": [
+  44
+ ],
+ "verts": 46,
+ "texture": 512,
+ "size_m": [
+  0.028,
+  0.75,
+  0.025
+ ],
+ "min_m": [
+  -0.014,
+  0.0,
+  -0.016
+ ],
+ "area_m2": 0.02,
+ "texel_px_per_m": 2619,
+ "high_tris": 8364,
+ "textures": [
+  "T_arrow_bodkin_BaseColor.png",
+  "T_arrow_bodkin_Mask.png",
+  "T_arrow_bodkin_Normal.png",
+  "T_arrow_bodkin_ORM.png"
+ ],
+ "seconds": 36
+}

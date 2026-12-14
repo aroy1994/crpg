@@ -1,0 +1,29 @@
+{
+ "name": "dock_steps",
+ "tris": [
+  280,
+  140
+ ],
+ "verts": 160,
+ "texture": 2048,
+ "size_m": [
+  1.26,
+  1.655,
+  1.615
+ ],
+ "min_m": [
+  -0.63,
+  -0.861,
+  -0.6
+ ],
+ "area_m2": 8.23,
+ "texel_px_per_m": 562,
+ "high_tris": 120196,
+ "textures": [
+  "T_dock_steps_BaseColor.png",
+  "T_dock_steps_Mask.png",
+  "T_dock_steps_Normal.png",
+  "T_dock_steps_ORM.png"
+ ],
+ "seconds": 66
+}

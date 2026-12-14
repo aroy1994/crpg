@@ -1,0 +1,29 @@
+{
+ "name": "guild_gallery",
+ "tris": [
+  1414,
+  706
+ ],
+ "verts": 784,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  2.002,
+  4.04
+ ],
+ "min_m": [
+  -2.0,
+  -1.002,
+  -0.0
+ ],
+ "area_m2": 41.46,
+ "texel_px_per_m": 250,
+ "high_tris": 673022,
+ "textures": [
+  "T_guild_gallery_BaseColor.png",
+  "T_guild_gallery_Mask.png",
+  "T_guild_gallery_Normal.png",
+  "T_guild_gallery_ORM.png"
+ ],
+ "seconds": 61
+}

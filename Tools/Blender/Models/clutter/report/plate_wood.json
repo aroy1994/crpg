@@ -1,0 +1,29 @@
+{
+ "name": "plate_wood",
+ "tris": [
+  288,
+  144
+ ],
+ "verts": 146,
+ "texture": 512,
+ "size_m": [
+  0.24,
+  0.24,
+  0.03
+ ],
+ "min_m": [
+  -0.12,
+  -0.12,
+  0.0
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 1291,
+ "high_tris": 34650,
+ "textures": [
+  "T_plate_wood_BaseColor.png",
+  "T_plate_wood_Mask.png",
+  "T_plate_wood_Normal.png",
+  "T_plate_wood_ORM.png"
+ ],
+ "seconds": 20
+}

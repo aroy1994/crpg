@@ -1,0 +1,29 @@
+{
+ "name": "hook_wall",
+ "tris": [
+  166,
+  82
+ ],
+ "verts": 85,
+ "texture": 256,
+ "size_m": [
+  0.068,
+  0.144,
+  0.011
+ ],
+ "min_m": [
+  -0.019,
+  -0.064,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2406,
+ "high_tris": 1488,
+ "textures": [
+  "T_hook_wall_BaseColor.png",
+  "T_hook_wall_Mask.png",
+  "T_hook_wall_Normal.png",
+  "T_hook_wall_ORM.png"
+ ],
+ "seconds": 15
+}

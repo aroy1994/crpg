@@ -1,0 +1,29 @@
+{
+ "name": "strongbox_iron",
+ "tris": [
+  140,
+  70
+ ],
+ "verts": 80,
+ "texture": 512,
+ "size_m": [
+  0.512,
+  0.377,
+  0.309
+ ],
+ "min_m": [
+  -0.256,
+  -0.192,
+  -0.001
+ ],
+ "area_m2": 1.82,
+ "texel_px_per_m": 299,
+ "high_tris": 43516,
+ "textures": [
+  "T_strongbox_iron_BaseColor.png",
+  "T_strongbox_iron_Mask.png",
+  "T_strongbox_iron_Normal.png",
+  "T_strongbox_iron_ORM.png"
+ ],
+ "seconds": 23
+}

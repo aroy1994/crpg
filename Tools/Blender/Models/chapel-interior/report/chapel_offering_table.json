@@ -1,0 +1,29 @@
+{
+ "name": "chapel_offering_table",
+ "tris": [
+  830,
+  414
+ ],
+ "verts": 438,
+ "texture": 2048,
+ "size_m": [
+  1.2,
+  0.62,
+  0.983
+ ],
+ "min_m": [
+  -0.6,
+  -0.31,
+  0.0
+ ],
+ "area_m2": 3.97,
+ "texel_px_per_m": 809,
+ "high_tris": 177056,
+ "textures": [
+  "T_chapel_offering_table_BaseColor.png",
+  "T_chapel_offering_table_Mask.png",
+  "T_chapel_offering_table_Normal.png",
+  "T_chapel_offering_table_ORM.png"
+ ],
+ "seconds": 64
+}

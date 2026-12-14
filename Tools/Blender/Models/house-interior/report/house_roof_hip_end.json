@@ -1,0 +1,29 @@
+{
+ "name": "house_roof_hip_end",
+ "tris": [
+  142,
+  70
+ ],
+ "verts": 89,
+ "texture": 2048,
+ "size_m": [
+  4.726,
+  4.368,
+  2.472
+ ],
+ "min_m": [
+  -2.368,
+  -2.367,
+  -0.342
+ ],
+ "area_m2": 61.1,
+ "texel_px_per_m": 206,
+ "high_tris": 916236,
+ "textures": [
+  "T_house_roof_hip_end_BaseColor.png",
+  "T_house_roof_hip_end_Mask.png",
+  "T_house_roof_hip_end_Normal.png",
+  "T_house_roof_hip_end_ORM.png"
+ ],
+ "seconds": 81
+}

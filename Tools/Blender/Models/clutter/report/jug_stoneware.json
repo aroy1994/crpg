@@ -1,0 +1,29 @@
+{
+ "name": "jug_stoneware",
+ "tris": [
+  640,
+  320
+ ],
+ "verts": 324,
+ "texture": 512,
+ "size_m": [
+  0.208,
+  0.175,
+  0.253
+ ],
+ "min_m": [
+  -0.09,
+  -0.088,
+  0.0
+ ],
+ "area_m2": 0.25,
+ "texel_px_per_m": 807,
+ "high_tris": 120992,
+ "textures": [
+  "T_jug_stoneware_BaseColor.png",
+  "T_jug_stoneware_Mask.png",
+  "T_jug_stoneware_Normal.png",
+  "T_jug_stoneware_ORM.png"
+ ],
+ "seconds": 18
+}

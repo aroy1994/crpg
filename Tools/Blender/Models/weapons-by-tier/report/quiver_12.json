@@ -1,0 +1,29 @@
+{
+ "name": "quiver_12",
+ "tris": [
+  576,
+  288
+ ],
+ "verts": 552,
+ "texture": 1024,
+ "size_m": [
+  0.124,
+  0.133,
+  0.738
+ ],
+ "min_m": [
+  -0.062,
+  -0.074,
+  0.0
+ ],
+ "area_m2": 0.4,
+ "texel_px_per_m": 1279,
+ "high_tris": 81500,
+ "textures": [
+  "T_quiver_12_BaseColor.png",
+  "T_quiver_12_Mask.png",
+  "T_quiver_12_Normal.png",
+  "T_quiver_12_ORM.png"
+ ],
+ "seconds": 82
+}

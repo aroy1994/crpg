@@ -1,0 +1,29 @@
+{
+ "name": "kettle_copper",
+ "tris": [
+  592,
+  296
+ ],
+ "verts": 302,
+ "texture": 512,
+ "size_m": [
+  0.273,
+  0.195,
+  0.257
+ ],
+ "min_m": [
+  -0.1,
+  -0.097,
+  0.0
+ ],
+ "area_m2": 0.14,
+ "texel_px_per_m": 1076,
+ "high_tris": 64716,
+ "textures": [
+  "T_kettle_copper_BaseColor.png",
+  "T_kettle_copper_Mask.png",
+  "T_kettle_copper_Normal.png",
+  "T_kettle_copper_ORM.png"
+ ],
+ "seconds": 17
+}

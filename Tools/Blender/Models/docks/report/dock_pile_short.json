@@ -1,0 +1,29 @@
+{
+ "name": "dock_pile_short",
+ "tris": [
+  36,
+  18
+ ],
+ "verts": 20,
+ "texture": 1024,
+ "size_m": [
+  0.304,
+  0.299,
+  2.001
+ ],
+ "min_m": [
+  -0.15,
+  -0.146,
+  -1.001
+ ],
+ "area_m2": 1.99,
+ "texel_px_per_m": 572,
+ "high_tris": 59202,
+ "textures": [
+  "T_dock_pile_short_BaseColor.png",
+  "T_dock_pile_short_Mask.png",
+  "T_dock_pile_short_Normal.png",
+  "T_dock_pile_short_ORM.png"
+ ],
+ "seconds": 23
+}

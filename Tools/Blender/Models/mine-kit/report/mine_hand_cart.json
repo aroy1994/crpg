@@ -1,0 +1,29 @@
+{
+ "name": "mine_hand_cart",
+ "tris": [
+  1132,
+  566
+ ],
+ "verts": 624,
+ "texture": 2048,
+ "size_m": [
+  0.9,
+  1.756,
+  0.548
+ ],
+ "min_m": [
+  -0.45,
+  -1.252,
+  -0.008
+ ],
+ "area_m2": 4.58,
+ "texel_px_per_m": 753,
+ "high_tris": 185820,
+ "textures": [
+  "T_mine_hand_cart_BaseColor.png",
+  "T_mine_hand_cart_Mask.png",
+  "T_mine_hand_cart_Normal.png",
+  "T_mine_hand_cart_ORM.png"
+ ],
+ "seconds": 57
+}

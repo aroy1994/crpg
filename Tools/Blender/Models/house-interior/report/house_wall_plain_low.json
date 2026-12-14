@@ -1,0 +1,29 @@
+{
+ "name": "house_wall_plain_low",
+ "tris": [
+  178,
+  88
+ ],
+ "verts": 112,
+ "texture": 1024,
+ "size_m": [
+  2.002,
+  0.36,
+  0.901
+ ],
+ "min_m": [
+  -1.0,
+  -0.18,
+  0.0
+ ],
+ "area_m2": 7.5,
+ "texel_px_per_m": 294,
+ "high_tris": 150842,
+ "textures": [
+  "T_house_wall_plain_low_BaseColor.png",
+  "T_house_wall_plain_low_Mask.png",
+  "T_house_wall_plain_low_Normal.png",
+  "T_house_wall_plain_low_ORM.png"
+ ],
+ "seconds": 30
+}

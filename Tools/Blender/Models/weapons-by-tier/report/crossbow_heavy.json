@@ -1,0 +1,29 @@
+{
+ "name": "crossbow_heavy",
+ "tris": [
+  524,
+  262
+ ],
+ "verts": 286,
+ "texture": 2048,
+ "size_m": [
+  0.803,
+  0.896,
+  0.093
+ ],
+ "min_m": [
+  -0.402,
+  -0.476,
+  -0.021
+ ],
+ "area_m2": 0.26,
+ "texel_px_per_m": 3172,
+ "high_tris": 46160,
+ "textures": [
+  "T_crossbow_heavy_BaseColor.png",
+  "T_crossbow_heavy_Mask.png",
+  "T_crossbow_heavy_Normal.png",
+  "T_crossbow_heavy_ORM.png"
+ ],
+ "seconds": 51
+}

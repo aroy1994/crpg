@@ -1,0 +1,29 @@
+{
+ "name": "barrel",
+ "tris": [
+  588,
+  294
+ ],
+ "verts": 338,
+ "texture": 512,
+ "size_m": [
+  0.4,
+  0.39,
+  0.55
+ ],
+ "min_m": [
+  -0.2,
+  -0.195,
+  0.0
+ ],
+ "area_m2": 1.03,
+ "texel_px_per_m": 396,
+ "high_tris": 78010,
+ "textures": [
+  "T_barrel_BaseColor.png",
+  "T_barrel_Mask.png",
+  "T_barrel_Normal.png",
+  "T_barrel_ORM.png"
+ ],
+ "seconds": 31
+}

@@ -1,0 +1,29 @@
+{
+ "name": "guild_trestle_table",
+ "tris": [
+  264,
+  132
+ ],
+ "verts": 152,
+ "texture": 2048,
+ "size_m": [
+  3.0,
+  0.928,
+  0.814
+ ],
+ "min_m": [
+  -1.5,
+  -0.463,
+  -0.014
+ ],
+ "area_m2": 8.75,
+ "texel_px_per_m": 545,
+ "high_tris": 227996,
+ "textures": [
+  "T_guild_trestle_table_BaseColor.png",
+  "T_guild_trestle_table_Mask.png",
+  "T_guild_trestle_table_Normal.png",
+  "T_guild_trestle_table_ORM.png"
+ ],
+ "seconds": 61
+}

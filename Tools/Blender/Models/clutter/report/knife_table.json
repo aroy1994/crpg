@@ -1,0 +1,29 @@
+{
+ "name": "knife_table",
+ "tris": [
+  220,
+  110
+ ],
+ "verts": 112,
+ "texture": 256,
+ "size_m": [
+  0.018,
+  0.21,
+  0.004
+ ],
+ "min_m": [
+  -0.009,
+  -0.105,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2371,
+ "high_tris": 11390,
+ "textures": [
+  "T_knife_table_BaseColor.png",
+  "T_knife_table_Mask.png",
+  "T_knife_table_Normal.png",
+  "T_knife_table_ORM.png"
+ ],
+ "seconds": 19
+}

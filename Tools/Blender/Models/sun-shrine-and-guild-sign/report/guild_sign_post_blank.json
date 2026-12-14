@@ -1,0 +1,29 @@
+{
+ "name": "guild_sign_post_blank",
+ "tris": [
+  1012,
+  506
+ ],
+ "verts": 548,
+ "texture": 2048,
+ "size_m": [
+  1.351,
+  0.6,
+  2.6
+ ],
+ "min_m": [
+  -0.3,
+  -0.3,
+  0.0
+ ],
+ "area_m2": 5.51,
+ "texel_px_per_m": 687,
+ "high_tris": 166112,
+ "textures": [
+  "T_guild_sign_post_blank_BaseColor.png",
+  "T_guild_sign_post_blank_Mask.png",
+  "T_guild_sign_post_blank_Normal.png",
+  "T_guild_sign_post_blank_ORM.png"
+ ],
+ "seconds": 85
+}

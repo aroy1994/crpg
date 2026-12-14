@@ -1,0 +1,29 @@
+{
+ "name": "grindstone",
+ "tris": [
+  344,
+  172
+ ],
+ "verts": 194,
+ "texture": 1024,
+ "size_m": [
+  0.532,
+  0.44,
+  0.705
+ ],
+ "min_m": [
+  -0.266,
+  -0.27,
+  -0.01
+ ],
+ "area_m2": 1.0,
+ "texel_px_per_m": 808,
+ "high_tris": 44944,
+ "textures": [
+  "T_grindstone_BaseColor.png",
+  "T_grindstone_Mask.png",
+  "T_grindstone_Normal.png",
+  "T_grindstone_ORM.png"
+ ],
+ "seconds": 23
+}

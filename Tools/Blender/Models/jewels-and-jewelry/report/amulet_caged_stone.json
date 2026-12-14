@@ -1,0 +1,29 @@
+{
+ "name": "amulet_caged_stone",
+ "tris": [
+  1148,
+  574
+ ],
+ "verts": 596,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.021,
+  0.236
+ ],
+ "min_m": [
+  -0.042,
+  -0.01,
+  -0.235
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 11310,
+ "high_tris": 64564,
+ "textures": [
+  "T_amulet_caged_stone_BaseColor.png",
+  "T_amulet_caged_stone_Mask.png",
+  "T_amulet_caged_stone_Normal.png",
+  "T_amulet_caged_stone_ORM.png"
+ ],
+ "seconds": 38
+}

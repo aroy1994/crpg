@@ -1,0 +1,29 @@
+{
+ "name": "guild_wall_plain",
+ "tris": [
+  450,
+  224
+ ],
+ "verts": 256,
+ "texture": 2048,
+ "size_m": [
+  4.002,
+  0.48,
+  4.002
+ ],
+ "min_m": [
+  -2.002,
+  -0.24,
+  0.0
+ ],
+ "area_m2": 58.09,
+ "texel_px_per_m": 212,
+ "high_tris": 1093852,
+ "textures": [
+  "T_guild_wall_plain_BaseColor.png",
+  "T_guild_wall_plain_Mask.png",
+  "T_guild_wall_plain_Normal.png",
+  "T_guild_wall_plain_ORM.png"
+ ],
+ "seconds": 86
+}

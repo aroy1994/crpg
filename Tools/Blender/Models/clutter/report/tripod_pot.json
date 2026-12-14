@@ -1,0 +1,29 @@
+{
+ "name": "tripod_pot",
+ "tris": [
+  510,
+  254
+ ],
+ "verts": 275,
+ "texture": 512,
+ "size_m": [
+  0.206,
+  0.209,
+  0.254
+ ],
+ "min_m": [
+  -0.101,
+  -0.119,
+  -0.002
+ ],
+ "area_m2": 0.22,
+ "texel_px_per_m": 865,
+ "high_tris": 86642,
+ "textures": [
+  "T_tripod_pot_BaseColor.png",
+  "T_tripod_pot_Mask.png",
+  "T_tripod_pot_Normal.png",
+  "T_tripod_pot_ORM.png"
+ ],
+ "seconds": 19
+}

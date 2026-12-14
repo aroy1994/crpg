@@ -1,0 +1,29 @@
+{
+ "name": "mace_war_common",
+ "tris": [
+  566,
+  282
+ ],
+ "verts": 323,
+ "texture": 1024,
+ "size_m": [
+  0.106,
+  0.667,
+  0.094
+ ],
+ "min_m": [
+  -0.053,
+  -0.109,
+  -0.047
+ ],
+ "area_m2": 0.16,
+ "texel_px_per_m": 2047,
+ "high_tris": 67056,
+ "textures": [
+  "T_mace_war_common_BaseColor.png",
+  "T_mace_war_common_Mask.png",
+  "T_mace_war_common_Normal.png",
+  "T_mace_war_common_ORM.png"
+ ],
+ "seconds": 54
+}

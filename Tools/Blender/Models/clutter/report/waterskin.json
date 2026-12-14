@@ -1,0 +1,29 @@
+{
+ "name": "waterskin",
+ "tris": [
+  236,
+  118
+ ],
+ "verts": 128,
+ "texture": 512,
+ "size_m": [
+  0.338,
+  0.195,
+  0.12
+ ],
+ "min_m": [
+  -0.146,
+  -0.097,
+  0.0
+ ],
+ "area_m2": 0.14,
+ "texel_px_per_m": 1073,
+ "high_tris": 90908,
+ "textures": [
+  "T_waterskin_BaseColor.png",
+  "T_waterskin_Mask.png",
+  "T_waterskin_Normal.png",
+  "T_waterskin_ORM.png"
+ ],
+ "seconds": 11
+}

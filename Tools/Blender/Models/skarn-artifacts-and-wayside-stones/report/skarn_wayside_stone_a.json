@@ -1,0 +1,29 @@
+{
+ "name": "skarn_wayside_stone_a",
+ "tris": [
+  2850,
+  1424
+ ],
+ "verts": 1488,
+ "texture": 2048,
+ "size_m": [
+  1.107,
+  0.451,
+  1.766
+ ],
+ "min_m": [
+  -0.53,
+  -0.227,
+  -0.06
+ ],
+ "area_m2": 3.42,
+ "texel_px_per_m": 873,
+ "high_tris": 551032,
+ "textures": [
+  "T_skarn_wayside_stone_a_BaseColor.png",
+  "T_skarn_wayside_stone_a_Mask.png",
+  "T_skarn_wayside_stone_a_Normal.png",
+  "T_skarn_wayside_stone_a_ORM.png"
+ ],
+ "seconds": 52
+}

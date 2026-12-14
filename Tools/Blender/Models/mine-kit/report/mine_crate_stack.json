@@ -1,0 +1,29 @@
+{
+ "name": "mine_crate_stack",
+ "tris": [
+  2688,
+  1344
+ ],
+ "verts": 1536,
+ "texture": 2048,
+ "size_m": [
+  1.578,
+  0.77,
+  1.6
+ ],
+ "min_m": [
+  -0.484,
+  -0.435,
+  -0.0
+ ],
+ "area_m2": 15.78,
+ "texel_px_per_m": 406,
+ "high_tris": 620516,
+ "textures": [
+  "T_mine_crate_stack_BaseColor.png",
+  "T_mine_crate_stack_Mask.png",
+  "T_mine_crate_stack_Normal.png",
+  "T_mine_crate_stack_ORM.png"
+ ],
+ "seconds": 57
+}

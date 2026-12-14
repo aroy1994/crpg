@@ -1,0 +1,29 @@
+{
+ "name": "backpack",
+ "tris": [
+  440,
+  220
+ ],
+ "verts": 240,
+ "texture": 512,
+ "size_m": [
+  0.37,
+  0.327,
+  0.475
+ ],
+ "min_m": [
+  -0.185,
+  -0.14,
+  0.0
+ ],
+ "area_m2": 1.13,
+ "texel_px_per_m": 380,
+ "high_tris": 93440,
+ "textures": [
+  "T_backpack_BaseColor.png",
+  "T_backpack_Mask.png",
+  "T_backpack_Normal.png",
+  "T_backpack_ORM.png"
+ ],
+ "seconds": 29
+}

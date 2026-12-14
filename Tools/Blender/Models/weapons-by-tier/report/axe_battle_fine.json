@@ -1,0 +1,29 @@
+{
+ "name": "axe_battle_fine",
+ "tris": [
+  530,
+  264
+ ],
+ "verts": 314,
+ "texture": 1024,
+ "size_m": [
+  0.202,
+  0.832,
+  0.05
+ ],
+ "min_m": [
+  -0.025,
+  -0.119,
+  -0.025
+ ],
+ "area_m2": 0.15,
+ "texel_px_per_m": 2090,
+ "high_tris": 117562,
+ "textures": [
+  "T_axe_battle_fine_BaseColor.png",
+  "T_axe_battle_fine_Mask.png",
+  "T_axe_battle_fine_Normal.png",
+  "T_axe_battle_fine_ORM.png"
+ ],
+ "seconds": 37
+}

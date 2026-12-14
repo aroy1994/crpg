@@ -1,0 +1,29 @@
+{
+ "name": "coin_copper",
+ "tris": [
+  100,
+  50
+ ],
+ "verts": 52,
+ "texture": 128,
+ "size_m": [
+  0.025,
+  0.024,
+  0.002
+ ],
+ "min_m": [
+  -0.013,
+  -0.012,
+  0.0
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 3153,
+ "high_tris": 34352,
+ "textures": [
+  "T_coin_copper_BaseColor.png",
+  "T_coin_copper_Mask.png",
+  "T_coin_copper_Normal.png",
+  "T_coin_copper_ORM.png"
+ ],
+ "seconds": 10
+}

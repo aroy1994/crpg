@@ -1,0 +1,29 @@
+{
+ "name": "apples_three",
+ "tris": [
+  474,
+  236
+ ],
+ "verts": 249,
+ "texture": 512,
+ "size_m": [
+  0.164,
+  0.098,
+  0.147
+ ],
+ "min_m": [
+  -0.082,
+  -0.039,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 1731,
+ "high_tris": 74808,
+ "textures": [
+  "T_apples_three_BaseColor.png",
+  "T_apples_three_Mask.png",
+  "T_apples_three_Normal.png",
+  "T_apples_three_ORM.png"
+ ],
+ "seconds": 22
+}

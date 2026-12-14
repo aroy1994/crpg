@@ -1,0 +1,29 @@
+{
+ "name": "guild_bench",
+ "tris": [
+  96,
+  48
+ ],
+ "verts": 56,
+ "texture": 1024,
+ "size_m": [
+  2.0,
+  0.32,
+  0.45
+ ],
+ "min_m": [
+  -1.0,
+  -0.16,
+  0.0
+ ],
+ "area_m2": 2.53,
+ "texel_px_per_m": 506,
+ "high_tris": 61848,
+ "textures": [
+  "T_guild_bench_BaseColor.png",
+  "T_guild_bench_Mask.png",
+  "T_guild_bench_Normal.png",
+  "T_guild_bench_ORM.png"
+ ],
+ "seconds": 23
+}

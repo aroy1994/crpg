@@ -1,0 +1,29 @@
+{
+ "name": "axe_great",
+ "tris": [
+  338,
+  168
+ ],
+ "verts": 194,
+ "texture": 2048,
+ "size_m": [
+  0.281,
+  1.566,
+  0.057
+ ],
+ "min_m": [
+  -0.029,
+  -0.409,
+  -0.029
+ ],
+ "area_m2": 0.29,
+ "texel_px_per_m": 2988,
+ "high_tris": 133174,
+ "textures": [
+  "T_axe_great_BaseColor.png",
+  "T_axe_great_Mask.png",
+  "T_axe_great_Normal.png",
+  "T_axe_great_ORM.png"
+ ],
+ "seconds": 134
+}

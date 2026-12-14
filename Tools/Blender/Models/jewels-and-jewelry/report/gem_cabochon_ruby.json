@@ -1,0 +1,29 @@
+{
+ "name": "gem_cabochon_ruby",
+ "tris": [
+  214,
+  106
+ ],
+ "verts": 109,
+ "texture": 256,
+ "size_m": [
+  0.008,
+  0.008,
+  0.004
+ ],
+ "min_m": [
+  -0.004,
+  -0.004,
+  0.0
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 16584,
+ "high_tris": 1342,
+ "textures": [
+  "T_gem_cabochon_ruby_BaseColor.png",
+  "T_gem_cabochon_ruby_Mask.png",
+  "T_gem_cabochon_ruby_Normal.png",
+  "T_gem_cabochon_ruby_ORM.png"
+ ],
+ "seconds": 27
+}

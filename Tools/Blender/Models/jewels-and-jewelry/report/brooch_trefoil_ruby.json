@@ -1,0 +1,29 @@
+{
+ "name": "brooch_trefoil_ruby",
+ "tris": [
+  804,
+  402
+ ],
+ "verts": 429,
+ "texture": 512,
+ "size_m": [
+  0.043,
+  0.01,
+  0.041
+ ],
+ "min_m": [
+  -0.022,
+  -0.01,
+  -0.017
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 6656,
+ "high_tris": 426608,
+ "textures": [
+  "T_brooch_trefoil_ruby_BaseColor.png",
+  "T_brooch_trefoil_ruby_Mask.png",
+  "T_brooch_trefoil_ruby_Normal.png",
+  "T_brooch_trefoil_ruby_ORM.png"
+ ],
+ "seconds": 26
+}

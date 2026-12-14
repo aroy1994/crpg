@@ -1,0 +1,29 @@
+{
+ "name": "alembic",
+ "tris": [
+  542,
+  270
+ ],
+ "verts": 295,
+ "texture": 512,
+ "size_m": [
+  0.301,
+  0.229,
+  0.404
+ ],
+ "min_m": [
+  -0.11,
+  -0.119,
+  -0.002
+ ],
+ "area_m2": 0.27,
+ "texel_px_per_m": 781,
+ "high_tris": 110840,
+ "textures": [
+  "T_alembic_BaseColor.png",
+  "T_alembic_Mask.png",
+  "T_alembic_Normal.png",
+  "T_alembic_ORM.png"
+ ],
+ "seconds": 20
+}

@@ -1,0 +1,29 @@
+{
+ "name": "spoon_pewter",
+ "tris": [
+  220,
+  110
+ ],
+ "verts": 112,
+ "texture": 256,
+ "size_m": [
+  0.032,
+  0.17,
+  0.003
+ ],
+ "min_m": [
+  -0.016,
+  -0.085,
+  0.0
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 2842,
+ "high_tris": 8928,
+ "textures": [
+  "T_spoon_pewter_BaseColor.png",
+  "T_spoon_pewter_Mask.png",
+  "T_spoon_pewter_Normal.png",
+  "T_spoon_pewter_ORM.png"
+ ],
+ "seconds": 17
+}

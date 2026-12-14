@@ -1,0 +1,29 @@
+{
+ "name": "cauldron_small",
+ "tris": [
+  816,
+  408
+ ],
+ "verts": 422,
+ "texture": 512,
+ "size_m": [
+  0.35,
+  0.35,
+  0.413
+ ],
+ "min_m": [
+  -0.175,
+  -0.175,
+  -0.002
+ ],
+ "area_m2": 0.57,
+ "texel_px_per_m": 535,
+ "high_tris": 67990,
+ "textures": [
+  "T_cauldron_small_BaseColor.png",
+  "T_cauldron_small_Mask.png",
+  "T_cauldron_small_Normal.png",
+  "T_cauldron_small_ORM.png"
+ ],
+ "seconds": 17
+}

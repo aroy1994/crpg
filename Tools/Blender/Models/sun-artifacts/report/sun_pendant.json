@@ -1,0 +1,29 @@
+{
+ "name": "sun_pendant",
+ "tris": [
+  650,
+  324
+ ],
+ "verts": 384,
+ "texture": 1024,
+ "size_m": [
+  0.076,
+  0.014,
+  0.318
+ ],
+ "min_m": [
+  -0.038,
+  -0.007,
+  -0.317
+ ],
+ "area_m2": 0.01,
+ "texel_px_per_m": 6955,
+ "high_tris": 17924,
+ "textures": [
+  "T_sun_pendant_BaseColor.png",
+  "T_sun_pendant_Mask.png",
+  "T_sun_pendant_Normal.png",
+  "T_sun_pendant_ORM.png"
+ ],
+ "seconds": 26
+}

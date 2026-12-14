@@ -1,0 +1,30 @@
+{
+ "name": "sword_arming_magic_amber",
+ "tris": [
+  652,
+  326
+ ],
+ "verts": 376,
+ "texture": 1024,
+ "size_m": [
+  0.188,
+  0.948,
+  0.043
+ ],
+ "min_m": [
+  -0.094,
+  -0.098,
+  -0.022
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 2513,
+ "high_tris": 102132,
+ "textures": [
+  "T_sword_arming_magic_amber_BaseColor.png",
+  "T_sword_arming_magic_amber_Emission.png",
+  "T_sword_arming_magic_amber_Mask.png",
+  "T_sword_arming_magic_amber_Normal.png",
+  "T_sword_arming_magic_amber_ORM.png"
+ ],
+ "seconds": 42
+}

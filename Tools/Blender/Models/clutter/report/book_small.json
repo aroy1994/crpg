@@ -1,0 +1,29 @@
+{
+ "name": "book_small",
+ "tris": [
+  112,
+  56
+ ],
+ "verts": 64,
+ "texture": 256,
+ "size_m": [
+  0.102,
+  0.15,
+  0.03
+ ],
+ "min_m": [
+  -0.052,
+  -0.075,
+  -0.0
+ ],
+ "area_m2": 0.11,
+ "texel_px_per_m": 612,
+ "high_tris": 43616,
+ "textures": [
+  "T_book_small_BaseColor.png",
+  "T_book_small_Mask.png",
+  "T_book_small_Normal.png",
+  "T_book_small_ORM.png"
+ ],
+ "seconds": 62
+}

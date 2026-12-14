@@ -1,0 +1,29 @@
+{
+ "name": "jug_clay",
+ "tris": [
+  656,
+  328
+ ],
+ "verts": 332,
+ "texture": 512,
+ "size_m": [
+  0.194,
+  0.156,
+  0.223
+ ],
+ "min_m": [
+  -0.08,
+  -0.078,
+  0.0
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 916,
+ "high_tris": 118384,
+ "textures": [
+  "T_jug_clay_BaseColor.png",
+  "T_jug_clay_Mask.png",
+  "T_jug_clay_Normal.png",
+  "T_jug_clay_ORM.png"
+ ],
+ "seconds": 18
+}

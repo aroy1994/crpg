@@ -1,0 +1,29 @@
+{
+ "name": "crucible_tongs",
+ "tris": [
+  248,
+  124
+ ],
+ "verts": 130,
+ "texture": 512,
+ "size_m": [
+  0.278,
+  0.089,
+  0.093
+ ],
+ "min_m": [
+  -0.101,
+  -0.045,
+  0.0
+ ],
+ "area_m2": 0.06,
+ "texel_px_per_m": 1706,
+ "high_tris": 76596,
+ "textures": [
+  "T_crucible_tongs_BaseColor.png",
+  "T_crucible_tongs_Mask.png",
+  "T_crucible_tongs_Normal.png",
+  "T_crucible_tongs_ORM.png"
+ ],
+ "seconds": 17
+}

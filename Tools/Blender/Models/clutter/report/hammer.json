@@ -1,0 +1,29 @@
+{
+ "name": "hammer",
+ "tris": [
+  146,
+  72
+ ],
+ "verts": 77,
+ "texture": 512,
+ "size_m": [
+  0.11,
+  0.3,
+  0.03
+ ],
+ "min_m": [
+  -0.055,
+  -0.15,
+  -0.0
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 2105,
+ "high_tris": 337776,
+ "textures": [
+  "T_hammer_BaseColor.png",
+  "T_hammer_Mask.png",
+  "T_hammer_Normal.png",
+  "T_hammer_ORM.png"
+ ],
+ "seconds": 21
+}

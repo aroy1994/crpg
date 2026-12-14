@@ -1,0 +1,29 @@
+{
+ "name": "shield_round_crude",
+ "tris": [
+  988,
+  494
+ ],
+ "verts": 604,
+ "texture": 1024,
+ "size_m": [
+  0.787,
+  0.116,
+  0.785
+ ],
+ "min_m": [
+  -0.394,
+  -0.01,
+  -0.393
+ ],
+ "area_m2": 1.27,
+ "texel_px_per_m": 715,
+ "high_tris": 137756,
+ "textures": [
+  "T_shield_round_crude_BaseColor.png",
+  "T_shield_round_crude_Mask.png",
+  "T_shield_round_crude_Normal.png",
+  "T_shield_round_crude_ORM.png"
+ ],
+ "seconds": 88
+}

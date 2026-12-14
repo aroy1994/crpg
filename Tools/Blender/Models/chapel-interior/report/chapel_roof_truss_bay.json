@@ -1,0 +1,29 @@
+{
+ "name": "chapel_roof_truss_bay",
+ "tris": [
+  576,
+  288
+ ],
+ "verts": 326,
+ "texture": 2048,
+ "size_m": [
+  5.2,
+  4.0,
+  3.434
+ ],
+ "min_m": [
+  -2.6,
+  -2.0,
+  -1.0
+ ],
+ "area_m2": 81.3,
+ "texel_px_per_m": 179,
+ "high_tris": 1200808,
+ "textures": [
+  "T_chapel_roof_truss_bay_BaseColor.png",
+  "T_chapel_roof_truss_bay_Mask.png",
+  "T_chapel_roof_truss_bay_Normal.png",
+  "T_chapel_roof_truss_bay_ORM.png"
+ ],
+ "seconds": 71
+}

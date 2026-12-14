@@ -1,0 +1,29 @@
+{
+ "name": "amulet_shield_bronze",
+ "tris": [
+  676,
+  338
+ ],
+ "verts": 346,
+ "texture": 1024,
+ "size_m": [
+  0.084,
+  0.008,
+  0.242
+ ],
+ "min_m": [
+  -0.042,
+  -0.004,
+  -0.241
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 11466,
+ "high_tris": 103216,
+ "textures": [
+  "T_amulet_shield_bronze_BaseColor.png",
+  "T_amulet_shield_bronze_Mask.png",
+  "T_amulet_shield_bronze_Normal.png",
+  "T_amulet_shield_bronze_ORM.png"
+ ],
+ "seconds": 34
+}

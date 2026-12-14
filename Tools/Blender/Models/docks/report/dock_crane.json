@@ -1,0 +1,29 @@
+{
+ "name": "dock_crane",
+ "tris": [
+  548,
+  274
+ ],
+ "verts": 304,
+ "texture": 2048,
+ "size_m": [
+  2.808,
+  1.601,
+  2.812
+ ],
+ "min_m": [
+  -0.8,
+  -0.801,
+  -0.001
+ ],
+ "area_m2": 8.3,
+ "texel_px_per_m": 560,
+ "high_tris": 126232,
+ "textures": [
+  "T_dock_crane_BaseColor.png",
+  "T_dock_crane_Mask.png",
+  "T_dock_crane_Normal.png",
+  "T_dock_crane_ORM.png"
+ ],
+ "seconds": 82
+}

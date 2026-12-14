@@ -1,0 +1,29 @@
+{
+ "name": "dock_bollard",
+ "tris": [
+  236,
+  118
+ ],
+ "verts": 142,
+ "texture": 1024,
+ "size_m": [
+  0.391,
+  0.372,
+  1.107
+ ],
+ "min_m": [
+  -0.196,
+  -0.186,
+  -0.302
+ ],
+ "area_m2": 1.76,
+ "texel_px_per_m": 608,
+ "high_tris": 85908,
+ "textures": [
+  "T_dock_bollard_BaseColor.png",
+  "T_dock_bollard_Mask.png",
+  "T_dock_bollard_Normal.png",
+  "T_dock_bollard_ORM.png"
+ ],
+ "seconds": 27
+}

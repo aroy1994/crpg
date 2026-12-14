@@ -1,0 +1,29 @@
+{
+ "name": "horseshoes_pair",
+ "tris": [
+  408,
+  204
+ ],
+ "verts": 208,
+ "texture": 512,
+ "size_m": [
+  0.178,
+  0.165,
+  0.028
+ ],
+ "min_m": [
+  -0.064,
+  -0.09,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 2160,
+ "high_tris": 14000,
+ "textures": [
+  "T_horseshoes_pair_BaseColor.png",
+  "T_horseshoes_pair_Mask.png",
+  "T_horseshoes_pair_Normal.png",
+  "T_horseshoes_pair_ORM.png"
+ ],
+ "seconds": 17
+}

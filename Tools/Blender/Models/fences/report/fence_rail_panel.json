@@ -1,0 +1,29 @@
+{
+ "name": "fence_rail_panel",
+ "tris": [
+  228,
+  114
+ ],
+ "verts": 120,
+ "texture": 1024,
+ "size_m": [
+  2.244,
+  0.093,
+  0.896
+ ],
+ "min_m": [
+  -1.122,
+  -0.044,
+  0.219
+ ],
+ "area_m2": 2.19,
+ "texel_px_per_m": 544,
+ "high_tris": 30618,
+ "textures": [
+  "T_fence_rail_panel_BaseColor.png",
+  "T_fence_rail_panel_Mask.png",
+  "T_fence_rail_panel_Normal.png",
+  "T_fence_rail_panel_ORM.png"
+ ],
+ "seconds": 18
+}

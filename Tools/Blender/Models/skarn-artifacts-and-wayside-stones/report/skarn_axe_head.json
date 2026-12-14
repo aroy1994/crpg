@@ -1,0 +1,29 @@
+{
+ "name": "skarn_axe_head",
+ "tris": [
+  324,
+  162
+ ],
+ "verts": 166,
+ "texture": 1024,
+ "size_m": [
+  0.221,
+  0.038,
+  0.131
+ ],
+ "min_m": [
+  -0.03,
+  -0.019,
+  -0.089
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3641,
+ "high_tris": 128988,
+ "textures": [
+  "T_skarn_axe_head_BaseColor.png",
+  "T_skarn_axe_head_Mask.png",
+  "T_skarn_axe_head_Normal.png",
+  "T_skarn_axe_head_ORM.png"
+ ],
+ "seconds": 19
+}

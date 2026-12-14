@@ -1,0 +1,29 @@
+{
+ "name": "cheese_wheel",
+ "tris": [
+  160,
+  80
+ ],
+ "verts": 82,
+ "texture": 512,
+ "size_m": [
+  0.28,
+  0.28,
+  0.1
+ ],
+ "min_m": [
+  -0.14,
+  -0.14,
+  0.0
+ ],
+ "area_m2": 0.19,
+ "texel_px_per_m": 924,
+ "high_tris": 42036,
+ "textures": [
+  "T_cheese_wheel_BaseColor.png",
+  "T_cheese_wheel_Mask.png",
+  "T_cheese_wheel_Normal.png",
+  "T_cheese_wheel_ORM.png"
+ ],
+ "seconds": 15
+}

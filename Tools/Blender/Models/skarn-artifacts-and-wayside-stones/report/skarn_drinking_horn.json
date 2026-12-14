@@ -1,0 +1,29 @@
+{
+ "name": "skarn_drinking_horn",
+ "tris": [
+  796,
+  397
+ ],
+ "verts": 420,
+ "texture": 1024,
+ "size_m": [
+  0.131,
+  0.436,
+  0.106
+ ],
+ "min_m": [
+  -0.081,
+  -0.211,
+  -0.053
+ ],
+ "area_m2": 0.13,
+ "texel_px_per_m": 2246,
+ "high_tris": 87120,
+ "textures": [
+  "T_skarn_drinking_horn_BaseColor.png",
+  "T_skarn_drinking_horn_Mask.png",
+  "T_skarn_drinking_horn_Normal.png",
+  "T_skarn_drinking_horn_ORM.png"
+ ],
+ "seconds": 26
+}

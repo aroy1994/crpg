@@ -1,0 +1,29 @@
+{
+ "name": "mushroom_box",
+ "tris": [
+  696,
+  348
+ ],
+ "verts": 382,
+ "texture": 512,
+ "size_m": [
+  0.26,
+  0.207,
+  0.081
+ ],
+ "min_m": [
+  -0.13,
+  -0.103,
+  -0.001
+ ],
+ "area_m2": 0.42,
+ "texel_px_per_m": 620,
+ "high_tris": 595118,
+ "textures": [
+  "T_mushroom_box_BaseColor.png",
+  "T_mushroom_box_Mask.png",
+  "T_mushroom_box_Normal.png",
+  "T_mushroom_box_ORM.png"
+ ],
+ "seconds": 30
+}

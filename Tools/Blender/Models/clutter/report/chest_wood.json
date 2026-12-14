@@ -1,0 +1,29 @@
+{
+ "name": "chest_wood",
+ "tris": [
+  280,
+  140
+ ],
+ "verts": 160,
+ "texture": 1024,
+ "size_m": [
+  0.708,
+  0.421,
+  0.406
+ ],
+ "min_m": [
+  -0.354,
+  -0.214,
+  -0.004
+ ],
+ "area_m2": 3.76,
+ "texel_px_per_m": 416,
+ "high_tris": 62352,
+ "textures": [
+  "T_chest_wood_BaseColor.png",
+  "T_chest_wood_Mask.png",
+  "T_chest_wood_Normal.png",
+  "T_chest_wood_ORM.png"
+ ],
+ "seconds": 57
+}

@@ -1,0 +1,29 @@
+{
+ "name": "sun_staff_finial",
+ "tris": [
+  558,
+  278
+ ],
+ "verts": 332,
+ "texture": 1024,
+ "size_m": [
+  0.136,
+  0.277,
+  0.067
+ ],
+ "min_m": [
+  -0.068,
+  -0.0,
+  -0.033
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3657,
+ "high_tris": 29502,
+ "textures": [
+  "T_sun_staff_finial_BaseColor.png",
+  "T_sun_staff_finial_Mask.png",
+  "T_sun_staff_finial_Normal.png",
+  "T_sun_staff_finial_ORM.png"
+ ],
+ "seconds": 29
+}

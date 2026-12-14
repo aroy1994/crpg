@@ -1,0 +1,29 @@
+{
+ "name": "egg_cluster_small",
+ "tris": [
+  972,
+  486
+ ],
+ "verts": 506,
+ "texture": 512,
+ "size_m": [
+  0.571,
+  0.461,
+  0.543
+ ],
+ "min_m": [
+  -0.281,
+  -0.222,
+  0.0
+ ],
+ "area_m2": 1.53,
+ "texel_px_per_m": 326,
+ "high_tris": 298734,
+ "textures": [
+  "T_egg_cluster_small_BaseColor.png",
+  "T_egg_cluster_small_Mask.png",
+  "T_egg_cluster_small_Normal.png",
+  "T_egg_cluster_small_ORM.png"
+ ],
+ "seconds": 55
+}

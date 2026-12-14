@@ -1,0 +1,29 @@
+{
+ "name": "house_wall_doorway",
+ "tris": [
+  286,
+  142
+ ],
+ "verts": 188,
+ "texture": 2048,
+ "size_m": [
+  2.002,
+  0.38,
+  3.003
+ ],
+ "min_m": [
+  -1.002,
+  -0.19,
+  0.0
+ ],
+ "area_m2": 17.05,
+ "texel_px_per_m": 391,
+ "high_tris": 288504,
+ "textures": [
+  "T_house_wall_doorway_BaseColor.png",
+  "T_house_wall_doorway_Mask.png",
+  "T_house_wall_doorway_Normal.png",
+  "T_house_wall_doorway_ORM.png"
+ ],
+ "seconds": 56
+}

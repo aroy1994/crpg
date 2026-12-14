@@ -1,0 +1,29 @@
+{
+ "name": "circlet_leaf_bronze",
+ "tris": [
+  1792,
+  896
+ ],
+ "verts": 936,
+ "texture": 1024,
+ "size_m": [
+  0.174,
+  0.174,
+  0.03
+ ],
+ "min_m": [
+  -0.087,
+  -0.087,
+  0.0
+ ],
+ "area_m2": 0.03,
+ "texel_px_per_m": 4765,
+ "high_tris": 240456,
+ "textures": [
+  "T_circlet_leaf_bronze_BaseColor.png",
+  "T_circlet_leaf_bronze_Mask.png",
+  "T_circlet_leaf_bronze_Normal.png",
+  "T_circlet_leaf_bronze_ORM.png"
+ ],
+ "seconds": 28
+}

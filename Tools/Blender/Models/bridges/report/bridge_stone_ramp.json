@@ -1,0 +1,29 @@
+{
+ "name": "bridge_stone_ramp",
+ "tris": [
+  84,
+  41
+ ],
+ "verts": 66,
+ "texture": 2048,
+ "size_m": [
+  2.04,
+  3.08,
+  1.27
+ ],
+ "min_m": [
+  -0.02,
+  -1.54,
+  -0.6
+ ],
+ "area_m2": 20.9,
+ "texel_px_per_m": 353,
+ "high_tris": 797048,
+ "textures": [
+  "T_bridge_stone_ramp_BaseColor.png",
+  "T_bridge_stone_ramp_Mask.png",
+  "T_bridge_stone_ramp_Normal.png",
+  "T_bridge_stone_ramp_ORM.png"
+ ],
+ "seconds": 59
+}

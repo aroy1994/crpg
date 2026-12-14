@@ -1,0 +1,29 @@
+{
+ "name": "crown_tall_point_silver",
+ "tris": [
+  2248,
+  1124
+ ],
+ "verts": 1275,
+ "texture": 1024,
+ "size_m": [
+  0.194,
+  0.191,
+  0.155
+ ],
+ "min_m": [
+  -0.097,
+  -0.098,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3785,
+ "high_tris": 299124,
+ "textures": [
+  "T_crown_tall_point_silver_BaseColor.png",
+  "T_crown_tall_point_silver_Mask.png",
+  "T_crown_tall_point_silver_Normal.png",
+  "T_crown_tall_point_silver_ORM.png"
+ ],
+ "seconds": 24
+}

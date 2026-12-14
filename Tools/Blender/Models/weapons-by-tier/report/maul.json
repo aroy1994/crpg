@@ -1,0 +1,29 @@
+{
+ "name": "maul",
+ "tris": [
+  330,
+  164
+ ],
+ "verts": 194,
+ "texture": 2048,
+ "size_m": [
+  0.25,
+  1.214,
+  0.121
+ ],
+ "min_m": [
+  -0.125,
+  -0.309,
+  -0.06
+ ],
+ "area_m2": 0.38,
+ "texel_px_per_m": 2625,
+ "high_tris": 97924,
+ "textures": [
+  "T_maul_BaseColor.png",
+  "T_maul_Mask.png",
+  "T_maul_Normal.png",
+  "T_maul_ORM.png"
+ ],
+ "seconds": 88
+}

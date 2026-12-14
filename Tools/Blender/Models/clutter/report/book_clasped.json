@@ -1,0 +1,29 @@
+{
+ "name": "book_clasped",
+ "tris": [
+  168,
+  84
+ ],
+ "verts": 96,
+ "texture": 512,
+ "size_m": [
+  0.155,
+  0.22,
+  0.043
+ ],
+ "min_m": [
+  -0.077,
+  -0.11,
+  -0.0
+ ],
+ "area_m2": 0.24,
+ "texel_px_per_m": 822,
+ "high_tris": 92264,
+ "textures": [
+  "T_book_clasped_BaseColor.png",
+  "T_book_clasped_Mask.png",
+  "T_book_clasped_Normal.png",
+  "T_book_clasped_ORM.png"
+ ],
+ "seconds": 63
+}

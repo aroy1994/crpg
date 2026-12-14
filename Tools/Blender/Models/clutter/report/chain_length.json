@@ -1,0 +1,29 @@
+{
+ "name": "chain_length",
+ "tris": [
+  840,
+  420
+ ],
+ "verts": 440,
+ "texture": 512,
+ "size_m": [
+  0.519,
+  0.037,
+  0.038
+ ],
+ "min_m": [
+  -0.26,
+  -0.019,
+  -0.002
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 2125,
+ "high_tris": 10080,
+ "textures": [
+  "T_chain_length_BaseColor.png",
+  "T_chain_length_Mask.png",
+  "T_chain_length_Normal.png",
+  "T_chain_length_ORM.png"
+ ],
+ "seconds": 19
+}

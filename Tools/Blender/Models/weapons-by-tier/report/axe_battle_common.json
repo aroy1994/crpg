@@ -1,0 +1,29 @@
+{
+ "name": "axe_battle_common",
+ "tris": [
+  338,
+  168
+ ],
+ "verts": 194,
+ "texture": 1024,
+ "size_m": [
+  0.202,
+  0.832,
+  0.05
+ ],
+ "min_m": [
+  -0.025,
+  -0.119,
+  -0.025
+ ],
+ "area_m2": 0.14,
+ "texel_px_per_m": 2135,
+ "high_tris": 106996,
+ "textures": [
+  "T_axe_battle_common_BaseColor.png",
+  "T_axe_battle_common_Mask.png",
+  "T_axe_battle_common_Normal.png",
+  "T_axe_battle_common_ORM.png"
+ ],
+ "seconds": 32
+}

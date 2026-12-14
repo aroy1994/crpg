@@ -1,0 +1,29 @@
+{
+ "name": "scabbard_short",
+ "tris": [
+  416,
+  208
+ ],
+ "verts": 220,
+ "texture": 1024,
+ "size_m": [
+  0.062,
+  0.532,
+  0.032
+ ],
+ "min_m": [
+  -0.031,
+  -0.002,
+  -0.02
+ ],
+ "area_m2": 0.1,
+ "texel_px_per_m": 2603,
+ "high_tris": 92206,
+ "textures": [
+  "T_scabbard_short_BaseColor.png",
+  "T_scabbard_short_Mask.png",
+  "T_scabbard_short_Normal.png",
+  "T_scabbard_short_ORM.png"
+ ],
+ "seconds": 32
+}

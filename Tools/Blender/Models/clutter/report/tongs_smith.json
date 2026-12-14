@@ -1,0 +1,29 @@
+{
+ "name": "tongs_smith",
+ "tris": [
+  176,
+  88
+ ],
+ "verts": 94,
+ "texture": 512,
+ "size_m": [
+  0.503,
+  0.08,
+  0.026
+ ],
+ "min_m": [
+  -0.25,
+  -0.04,
+  -0.004
+ ],
+ "area_m2": 0.04,
+ "texel_px_per_m": 1903,
+ "high_tris": 62612,
+ "textures": [
+  "T_tongs_smith_BaseColor.png",
+  "T_tongs_smith_Mask.png",
+  "T_tongs_smith_Normal.png",
+  "T_tongs_smith_ORM.png"
+ ],
+ "seconds": 16
+}

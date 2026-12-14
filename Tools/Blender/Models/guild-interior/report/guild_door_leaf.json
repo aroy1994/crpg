@@ -1,0 +1,29 @@
+{
+ "name": "guild_door_leaf",
+ "tris": [
+  236,
+  118
+ ],
+ "verts": 136,
+ "texture": 2048,
+ "size_m": [
+  1.0,
+  0.167,
+  2.6
+ ],
+ "min_m": [
+  0.0,
+  -0.091,
+  0.0
+ ],
+ "area_m2": 7.02,
+ "texel_px_per_m": 609,
+ "high_tris": 215424,
+ "textures": [
+  "T_guild_door_leaf_BaseColor.png",
+  "T_guild_door_leaf_Mask.png",
+  "T_guild_door_leaf_Normal.png",
+  "T_guild_door_leaf_ORM.png"
+ ],
+ "seconds": 49
+}

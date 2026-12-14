@@ -1,0 +1,29 @@
+{
+ "name": "mine_timber_box",
+ "tris": [
+  832,
+  416
+ ],
+ "verts": 448,
+ "texture": 2048,
+ "size_m": [
+  2.08,
+  2.088,
+  2.394
+ ],
+ "min_m": [
+  -1.04,
+  -1.045,
+  -0.001
+ ],
+ "area_m2": 17.2,
+ "texel_px_per_m": 389,
+ "high_tris": 240520,
+ "textures": [
+  "T_mine_timber_box_BaseColor.png",
+  "T_mine_timber_box_Mask.png",
+  "T_mine_timber_box_Normal.png",
+  "T_mine_timber_box_ORM.png"
+ ],
+ "seconds": 64
+}

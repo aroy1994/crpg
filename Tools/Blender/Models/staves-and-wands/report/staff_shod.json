@@ -1,0 +1,29 @@
+{
+ "name": "staff_shod",
+ "tris": [
+  276,
+  138
+ ],
+ "verts": 145,
+ "texture": 2048,
+ "size_m": [
+  0.05,
+  1.703,
+  0.05
+ ],
+ "min_m": [
+  -0.025,
+  -0.567,
+  -0.025
+ ],
+ "area_m2": 0.2,
+ "texel_px_per_m": 3639,
+ "high_tris": 23584,
+ "textures": [
+  "T_staff_shod_BaseColor.png",
+  "T_staff_shod_Mask.png",
+  "T_staff_shod_Normal.png",
+  "T_staff_shod_ORM.png"
+ ],
+ "seconds": 40
+}

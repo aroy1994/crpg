@@ -1,0 +1,29 @@
+{
+ "name": "gem_rose_onyx",
+ "tris": [
+  34,
+  16
+ ],
+ "verts": 19,
+ "texture": 256,
+ "size_m": [
+  0.008,
+  0.008,
+  0.003
+ ],
+ "min_m": [
+  -0.004,
+  -0.004,
+  0.0
+ ],
+ "area_m2": 0.0,
+ "texel_px_per_m": 18797,
+ "high_tris": 34,
+ "textures": [
+  "T_gem_rose_onyx_BaseColor.png",
+  "T_gem_rose_onyx_Mask.png",
+  "T_gem_rose_onyx_Normal.png",
+  "T_gem_rose_onyx_ORM.png"
+ ],
+ "seconds": 31
+}

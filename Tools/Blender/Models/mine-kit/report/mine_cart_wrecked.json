@@ -1,0 +1,29 @@
+{
+ "name": "mine_cart_wrecked",
+ "tris": [
+  1392,
+  696
+ ],
+ "verts": 758,
+ "texture": 2048,
+ "size_m": [
+  2.378,
+  1.963,
+  0.938
+ ],
+ "min_m": [
+  -0.963,
+  -0.953,
+  -0.051
+ ],
+ "area_m2": 8.6,
+ "texel_px_per_m": 550,
+ "high_tris": 536172,
+ "textures": [
+  "T_mine_cart_wrecked_BaseColor.png",
+  "T_mine_cart_wrecked_Mask.png",
+  "T_mine_cart_wrecked_Normal.png",
+  "T_mine_cart_wrecked_ORM.png"
+ ],
+ "seconds": 59
+}

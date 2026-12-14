@@ -1,0 +1,29 @@
+{
+ "name": "stool",
+ "tris": [
+  240,
+  120
+ ],
+ "verts": 138,
+ "texture": 512,
+ "size_m": [
+  0.34,
+  0.34,
+  0.453
+ ],
+ "min_m": [
+  -0.17,
+  -0.17,
+  -0.003
+ ],
+ "area_m2": 0.49,
+ "texel_px_per_m": 579,
+ "high_tris": 38712,
+ "textures": [
+  "T_stool_BaseColor.png",
+  "T_stool_Mask.png",
+  "T_stool_Normal.png",
+  "T_stool_ORM.png"
+ ],
+ "seconds": 17
+}

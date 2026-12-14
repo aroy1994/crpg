@@ -1,0 +1,29 @@
+{
+ "name": "bedroll",
+ "tris": [
+  200,
+  100
+ ],
+ "verts": 122,
+ "texture": 512,
+ "size_m": [
+  0.55,
+  0.198,
+  0.208
+ ],
+ "min_m": [
+  -0.275,
+  -0.099,
+  -0.004
+ ],
+ "area_m2": 0.45,
+ "texel_px_per_m": 601,
+ "high_tris": 119996,
+ "textures": [
+  "T_bedroll_BaseColor.png",
+  "T_bedroll_Mask.png",
+  "T_bedroll_Normal.png",
+  "T_bedroll_ORM.png"
+ ],
+ "seconds": 16
+}

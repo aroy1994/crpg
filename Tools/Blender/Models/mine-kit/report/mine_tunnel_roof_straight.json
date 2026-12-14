@@ -1,0 +1,29 @@
+{
+ "name": "mine_tunnel_roof_straight",
+ "tris": [
+  320,
+  160
+ ],
+ "verts": 194,
+ "texture": 2048,
+ "size_m": [
+  4.0,
+  4.0,
+  0.975
+ ],
+ "min_m": [
+  -2.0,
+  -2.0,
+  2.787
+ ],
+ "area_m2": 33.48,
+ "texel_px_per_m": 279,
+ "high_tris": 100000,
+ "textures": [
+  "T_mine_tunnel_roof_straight_BaseColor.png",
+  "T_mine_tunnel_roof_straight_Mask.png",
+  "T_mine_tunnel_roof_straight_Normal.png",
+  "T_mine_tunnel_roof_straight_ORM.png"
+ ],
+ "seconds": 40
+}

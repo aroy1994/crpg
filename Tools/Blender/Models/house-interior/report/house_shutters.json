@@ -1,0 +1,29 @@
+{
+ "name": "house_shutters",
+ "tris": [
+  248,
+  124
+ ],
+ "verts": 144,
+ "texture": 2048,
+ "size_m": [
+  1.0,
+  0.092,
+  1.2
+ ],
+ "min_m": [
+  -0.5,
+  -0.07,
+  0.0
+ ],
+ "area_m2": 3.47,
+ "texel_px_per_m": 866,
+ "high_tris": 111736,
+ "textures": [
+  "T_house_shutters_BaseColor.png",
+  "T_house_shutters_Mask.png",
+  "T_house_shutters_Normal.png",
+  "T_house_shutters_ORM.png"
+ ],
+ "seconds": 60
+}

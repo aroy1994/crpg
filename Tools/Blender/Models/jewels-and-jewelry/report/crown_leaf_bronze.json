@@ -1,0 +1,29 @@
+{
+ "name": "crown_leaf_bronze",
+ "tris": [
+  2704,
+  1352
+ ],
+ "verts": 1485,
+ "texture": 1024,
+ "size_m": [
+  0.188,
+  0.188,
+  0.061
+ ],
+ "min_m": [
+  -0.094,
+  -0.098,
+  0.0
+ ],
+ "area_m2": 0.05,
+ "texel_px_per_m": 3481,
+ "high_tris": 235776,
+ "textures": [
+  "T_crown_leaf_bronze_BaseColor.png",
+  "T_crown_leaf_bronze_Mask.png",
+  "T_crown_leaf_bronze_Normal.png",
+  "T_crown_leaf_bronze_ORM.png"
+ ],
+ "seconds": 43
+}
