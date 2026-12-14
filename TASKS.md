@@ -2183,3 +2183,34 @@ Spec section "Z-7": the owner-approved deletes (**keep `Assets/_Project/Art/Gene
 Spec section "Z-8": version 0.1.2, the release zip, all built-player checks on a fresh unzip, `docs/batch-8-summary.md`. **Done when:** see the spec.
 
 **Result:**
+
+---
+
+# Batch 9 (PM, 2026-12-14): run straight after Batch 8 (Z-8 `[x]` or `[!]`)
+
+**Spec:** `docs/systems/batch-9.md`. Read all of it first. Overnight rules apply. **The owner is playtesting on this laptop while Batch 9 runs:** follow the spec's run rules (never touch `C:\Users\antho\CRPG-Playtest\` after AA-0, or the owner's saves, portraits, options or logs; built-player tests use their own data folder; close only processes you started). Owner playtest findings go to Batch 10, not here.
+
+## [ ] AA-0 Playtest copy of build 0.1.2 (do first)
+Spec section "AA-0": copy 0.1.2 to `C:\Users\antho\CRPG-Playtest\0.1.2\`, a desktop shortcut, a smoke start, and `PLAYTEST.txt`.
+
+**Done when:** see the spec. **Result:**
+
+## [ ] AA-1 Meshy characters into the game
+Spec section "AA-1": 31 rigged FBX from `Tools\Meshy\_incoming\`, the Blender step with FBX input and per-character height, Unity avatars, prefabs and the Z-6 controller, replacing stand-ins, skirt and coat fixes, portraits re-rendered. If `_incoming` is empty, do AA-2 first.
+
+**Done when:** see the spec. **Result:**
+
+## [ ] AA-2 Place the Blender models in the story scenes
+Spec section "AA-2": all seven story scenes, colliders, NavMesh, fading walls, 60 fps, the warm-orange light fix, the Breach Elder-kit-only rule.
+
+**Done when:** see the spec. **Result:**
+
+## [ ] AA-3 First look test (small)
+Spec section "AA-3": `LookTest_A` (current) and `LookTest_B` (semi-realistic target) dev scenes, 12 shots plus a comparison sheet, fps. Don't switch the game's look.
+
+**Done when:** see the spec. **Result:**
+
+## [ ] AA-4 Build 0.1.3 and summary
+Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player tests on a test data folder, `docs/batch-9-summary.md`.
+
+**Done when:** see the spec. **Result:**
