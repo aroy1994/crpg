@@ -2092,7 +2092,7 @@ Spec section "X-6": version 0.1.1, the P-1 built-player test again, the renamed 
 
 ---
 
-## [ ] Y-1 Bring the overnight Blender models into Unity, check them, merge (owner, 2026-12-14)
+## [x] Y-1 Bring the overnight Blender models into Unity, check them, merge (owner, 2026-12-14)
 
 The overnight Blender run (B1–B7 kits, C1–C9b props and weapons) is on `art/blender-models`, along with the Meshy character pipeline commit. None of it is in `Assets/` or checked in Unity yet. The owner approved bringing it in.
 
@@ -2105,7 +2105,38 @@ The overnight Blender run (B1–B7 kits, C1–C9b props and weapons) is on `art/
 
 **Done when:** both branches are merged into `main` and pushed, every model is imported and checked, the review scene exists, tests pass, and 3 screenshots of the review scene are saved as `docs/screenshots/Y-1-<n>.jpg`.
 
-**Result:**
+**Result:** Done. Both branches are in `main`, all 481 models are in Unity and checked, and the review scene exists.
+
+- **Merge:** `art/meshy-rook-pipeline`, then `art/blender-models`, each as a merge commit. **No conflicts.** Neither branch was deleted.
+- **Import:** **CRPG > Art > Import Blender Models** (`Code/Editor/BlenderModelsImporter.cs`, new; BotKitImporter's layout was the model). 18 sets, **481 pieces, 235,671 triangles** at full detail, into `Assets/_Project/Art/Generated/Blender/<set>/` (Models, Textures, Materials). The report of every piece is `docs/art/blender-models.md`.
+  - Settings follow `UNITY-NOTES.md` (scale 1, the FBX's own Y-up, normals imported, MikkTSpace tangents, no colliders) and are set by a postprocessor while Unity imports each file, so a file added later gets them too.
+  - **Painted shader:** `Crpg/World/Painted` gained three optional inputs (normal map, mask map, glow map), all **off by default**, so every older material looks the same. Each piece has one painted material with its baked colour, normal and mask (16 pieces also have a glow map). This answers the "open point" in UNITY-NOTES with option (a): the models keep the light bands and the wall fade.
+  - **Storage:** the FBX and PNG files (about 2.5 GB) are **git-ignored and stay on the laptop** (LFS has about 60 MB left; X-4's default and D29). Their `.meta` files and the 481 materials are committed, so GUIDs hold when the files are added later. A fresh clone shows the review scene with missing meshes until the files are copied in.
+- **Checked in Unity** from the game camera (pitch 50°, yaw 45°, 40° lens, distances 8 and 20, and one framing each whole set) under Silverdell's saved sun and ambient light:
+  - Scale: right everywhere against the 1.8 m block. Facing: kit fronts point down Unity +Z.
+  - Pivots: 293 pieces sit with their lowest point exactly at the pivot. The rest are the kinds the READMEs describe: fence posts and dock piles sunk 0.3–1 m into the ground, bridge decks and roofs with the pivot at deck or wall-top height, hanging and wall-mounted things, and hand-held items with the pivot at the grip. I found no stray offset, but I compared kinds, not every number.
+  - Textures: none missing, none black.
+  - Kit seams: three of each module-sized piece are snapped side by side by pivot (mine, house, chapel, guild, fences, docks, bridges). Walls and floors meet with no gaps and no z-fighting.
+  - **Fixed:** LOD distances. UNITY-NOTES' 50 % / 20 % / cull at 2 % would show LOD1 almost always and hide coins, rings and gems at game distance; the importer uses full detail above 3 % of screen height and never culls what the camera can see.
+  - **Can't fix here (need a Blender rebuild or a decision):**
+    1. **Weapons lie along Unity's Z axis**, not Y-up as UNITY-NOTES says: their README builds them with the long axis on Blender +Y. Pivots are at the grip, so a hand socket only needs a fixed rotation. Staves, wands, shields and magic weapons follow the same rule.
+    2. **Mine floor tiles show a thin dark line where two cells meet** (the edge darkening baked into each tile). Visible at distance 8, faint at 20.
+    3. The four arrows and the bolt have **no LOD1** (40–96 triangles each; they don't need one).
+    4. Everything reads **warm and orange** under Silverdell's sun; the ochre plaster and gold are close in hue. Worth a look by the owner before these go into scenes.
+- **Shopping list:** all four exist in C9 or C1, nothing built: `hammer_smith` and `tongs_smith` (clutter), `pickaxe` and `lantern_iron` (clutter; also `oil_lamp_clay` and the mine kit's `mine_lantern_post`), `spear_common` / `_crude` / `_fine` / `_masterwork` and `bow_long` / `bow_short` (weapons-by-tier).
+- **Review scene:** `Assets/_Project/Scenes/Dev/BlenderModelsReview.unity`: every set as a block beside a 1.8 m figure block, with the snap tests. Not in the Build Settings; a new EditMode test fails if any `Scenes/Dev` scene is added to the build. Nothing was placed in a story scene.
+- **Tests:** EditMode 1507 passed, 0 failed, 2 skipped. PlayMode 121 passed, 0 failed, 54 skipped (the screen tests, which run in the built player). Three new EditMode tests (dev scene out of the build, every model material on the painted shader, the shader compiles with the new maps).
+- **Screenshots:** `docs/screenshots/Y-1-1.jpg` (mine kit and its snap test), `Y-1-2.jpg` (clutter at distance 8), `Y-1-3.jpg` (house kit and its snap test).
+- **ProjectSettings:** no changes committed. Unity adds `SENTIS_ANALYTICS_ENABLED` to the scripting defines on this laptop each time it opens; that edit was left out.
+- **How it was run:** Unity batch mode now needs **Unity Hub open** (the Hub is the Store version, and the license sits inside it); a run started without it exits with "No valid Unity Editor license".
+
+**Questions for the owner:**
+1. Weapons: keep the long axis on Z (and rotate in the hand socket), or re-export them Y-up as UNITY-NOTES says? (Default: keep, rotate in the socket.)
+2. The folder is `Art/Generated/Blender/<set>/` rather than one folder per category beside `Mine`, `Market` and the others, so one ignore rule covers the laptop-only files. Move them? (Default: leave.)
+3. The dark line between mine floor tiles: rebake the floor edges in the next Blender session? (Default: yes, low priority.)
+
+**Decisions Log:** the Painted shader takes optional normal, mask and glow maps; Blender models are laptop-only binaries with committed `.meta` and materials; LOD steps are 3 % and "never cull" for these models; Unity Hub must be open for batch runs.
+
 
 ---
 

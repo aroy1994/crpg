@@ -231,3 +231,9 @@ crashlytics-build.properties
 /Tools/Blender/Models/**/renders/
 /Tools/Blender/Models/**/log/
 /Tools/Blender/Models/**/__pycache__/
+
+# Y-1: the hand-built Blender models (Tools/Blender/Models) imported into Assets. LFS has about 60 MB left and these
+# are about 2.5 GB, so the FBX and PNG files stay on this computer (X-4's default, as in W-1b). Their .meta files and
+# materials are committed, so the GUIDs stay the same when the files are added later.
+/Assets/_Project/Art/Generated/Blender/**/*.fbx
+/Assets/_Project/Art/Generated/Blender/**/*.png

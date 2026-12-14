@@ -19,6 +19,14 @@ Shader "Crpg/World/Painted"
         _Saturation("Saturation", Range(0, 1.5)) = 0.9
         _Smoothness("Sheen (water, polished stone)", Range(0, 1)) = 0
         _Fade("Fade", Range(0, 1)) = 0
+        // Y-1: optional baked maps for the Blender models. All off by default, so older materials look the same.
+        [Toggle(_NORMALMAP)] _UseNormalMap("Use normal map", Float) = 0
+        [Normal] _BumpMap("Normal map", 2D) = "bump" {}
+        [Toggle(_MASKMAP)] _UseMaskMap("Use mask map", Float) = 0
+        _MaskMap("Mask (R metal, G occlusion, A smoothness)", 2D) = "white" {}
+        _MaskSheen("Mask sheen strength", Range(0, 1)) = 0.35
+        [Toggle(_EMISSIONMAP)] _UseEmissionMap("Use glow map", Float) = 0
+        _EmissionMap("Glow map", 2D) = "white" {}
     }
 
     SubShader
@@ -30,7 +38,7 @@ Shader "Crpg/World/Painted"
 
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseColor, _BaseMap_ST, _EmissionColor, _ShadowTint;
-            float _RampSoftness, _RampMid, _Saturation, _Smoothness, _Fade;
+            float _RampSoftness, _RampMid, _Saturation, _Smoothness, _Fade, _MaskSheen;
         CBUFFER_END
 
         // A 4x4 ordered-dither threshold: a pixel is dropped when the fade is above its cell's threshold.
@@ -55,6 +63,9 @@ Shader "Crpg/World/Painted"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local _VERTEX_COLORS
+            #pragma shader_feature_local _NORMALMAP
+            #pragma shader_feature_local_fragment _MASKMAP
+            #pragma shader_feature_local_fragment _EMISSIONMAP
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
@@ -68,11 +79,15 @@ Shader "Crpg/World/Painted"
 
             TEXTURE2D(_BaseMap);
             SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_BumpMap);
+            TEXTURE2D(_MaskMap);
+            TEXTURE2D(_EmissionMap);
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
                 float4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -85,6 +100,9 @@ Shader "Crpg/World/Painted"
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 float fogFactor : TEXCOORD3;
+            #if defined(_NORMALMAP)
+                float4 tangentWS : TEXCOORD4;
+            #endif
                 float4 color : COLOR;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -99,6 +117,9 @@ Shader "Crpg/World/Painted"
                 output.positionWS = positions.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+            #if defined(_NORMALMAP)
+                output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
+            #endif
                 output.fogFactor = ComputeFogFactor(positions.positionCS.z);
             #if defined(_VERTEX_COLORS)
                 output.color = input.color;
@@ -128,6 +149,18 @@ Shader "Crpg/World/Painted"
                 albedo = lerp(grey.xxx, albedo, _Saturation);
 
                 float3 normalWS = normalize(input.normalWS);
+            #if defined(_NORMALMAP)
+                // The baked detail bends the normal, so the light bands follow carved and worn edges.
+                float3 normalTS = UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap, sampler_BaseMap, input.uv));
+                float3 tangentWS = normalize(input.tangentWS.xyz);
+                float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
+                normalWS = normalize(normalTS.x * tangentWS + normalTS.y * bitangentWS + normalTS.z * normalWS);
+            #endif
+            #if defined(_MASKMAP)
+                float4 mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_BaseMap, input.uv);
+            #else
+                float4 mask = float4(0, 1, 0, 0);
+            #endif
                 float3 viewWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
                 float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
                 half4 shadowMask = half4(1, 1, 1, 1);
@@ -144,13 +177,18 @@ Shader "Crpg/World/Painted"
                     light += PaintedLight(extra, normalWS);
                 LIGHT_LOOP_END
             #endif
-                float3 ambient = SampleSH(normalWS) * lerp(_ShadowTint.rgb, 1.0, 0.5);
+                float3 ambient = SampleSH(normalWS) * lerp(_ShadowTint.rgb, 1.0, 0.5) * lerp(1.0, mask.g, 0.85);
 
                 // A soft sheen for wet or polished surfaces: a broad highlight, not a sharp specular dot.
                 float3 halfDir = normalize(mainLight.direction + viewWS);
-                float sheen = pow(saturate(dot(normalWS, halfDir)), 24.0) * _Smoothness * mainLight.shadowAttenuation;
+                float sheenAmount = _Smoothness + mask.a * lerp(0.4, 1.0, mask.r) * _MaskSheen;
+                float sheen = pow(saturate(dot(normalWS, halfDir)), 24.0) * sheenAmount * mainLight.shadowAttenuation;
 
-                float3 color = albedo * (light + ambient) + sheen * mainLight.color + _EmissionColor.rgb;
+                float3 glow = _EmissionColor.rgb;
+            #if defined(_EMISSIONMAP)
+                glow *= SAMPLE_TEXTURE2D(_EmissionMap, sampler_BaseMap, input.uv).rgb;
+            #endif
+                float3 color = albedo * (light + ambient) + sheen * mainLight.color + glow;
                 color = MixFog(color, input.fogFactor);
                 return half4(color, 1);
             }
