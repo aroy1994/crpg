@@ -5,11 +5,15 @@
 //
 // _PAINTED switches the lighting from URP's standard PBR to a cheap "hand-painted" look: soft two-tone light bands,
 // warm-cool shadow tint, a gentle rim and a thin ink outline (inverted hull pass).
+// _BASE_ONLY skips the masks and uses the base texture (_Texture2) as it is, for characters whose colors are painted
+// into one texture (the Meshy characters, docs/art/meshy-pipeline.md).
 Shader "Crpg/Art/MaskTint"
 {
     Properties
     {
         [Toggle(_PAINTED)] _Painted("Painted look", Float) = 0
+        [Toggle(_BASE_ONLY)] _BaseOnly("Base texture only (no masks: Meshy characters)", Float) = 0
+        _BaseSmoothness("Base only: smoothness", Range(0, 1)) = 0.15
         _RampSoftness("Painted: band softness", Range(0.01, 0.5)) = 0.12
         _RampMid("Painted: band position", Range(-0.5, 0.8)) = 0.1
         _ShadowTint("Painted: shadow tint", Color) = (0.52, 0.5, 0.62, 1)
@@ -86,7 +90,7 @@ Shader "Crpg/Art/MaskTint"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
-            float _RampSoftness, _RampMid, _RimStrength, _Saturation, _OutlineWidth, _OCCLUSION;
+            float _RampSoftness, _RampMid, _RimStrength, _Saturation, _OutlineWidth, _OCCLUSION, _BaseSmoothness;
             float4 _ShadowTint, _OutlineColor;
             float4 _SKINCOLOR, _EYESCOLOR, _HAIRCOLOR, _SCLERACOLOR, _LIPSCOLOR, _SCARSCOLOR;
             float4 _METAL1COLOR, _METAL2COLOR, _METAL3COLOR, _LEATHER1COLOR, _LEATHER2COLOR, _LEATHER3COLOR;
@@ -111,6 +115,7 @@ Shader "Crpg/Art/MaskTint"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local_fragment _PAINTED
+            #pragma shader_feature_local_fragment _BASE_ONLY
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
@@ -171,6 +176,13 @@ Shader "Crpg/Art/MaskTint"
             void Surface(float2 uv, out float3 albedo, out float metallic, out float smoothness)
             {
                 float3 baseColor = SAMPLE_TEXTURE2D(_Texture2, sampler_Texture2, uv).rgb;
+                #if defined(_BASE_ONLY)
+                // An AI-made character (Meshy) has its colors painted into one base texture and no region masks.
+                albedo = baseColor;
+                metallic = 0;
+                smoothness = _BaseSmoothness;
+                return;
+                #endif
                 float4 gems = SAMPLE_TEXTURE2D(_Texture7, sampler_Texture2, uv);
                 float4 feathers = SAMPLE_TEXTURE2D(_Texture4, sampler_Texture2, uv);
                 float4 cloth = SAMPLE_TEXTURE2D(_Texture5, sampler_Texture2, uv);

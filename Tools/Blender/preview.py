@@ -17,12 +17,12 @@ SIZE = 640
 JPG_MAX = 1024
 
 
-def _scale_block(offset_x):
+def _scale_block(offset_x, offset_y=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1)
     block = bpy.context.active_object
     block.name = "ScaleFigure_1.8m"
     block.scale = (0.45, 0.3, 1.8)
-    block.location = (offset_x, 0, 0.9)
+    block.location = (offset_x, offset_y, 0.9)
     mat = bpy.data.materials.get("PreviewBlock") or bpy.data.materials.new("PreviewBlock")
     mat.diffuse_color = (0.55, 0.6, 0.7, 1)
     block.data.materials.append(mat)
@@ -51,15 +51,17 @@ def _camera(name, direction, target, distance, ortho_scale):
     return cam
 
 
-def render(objects, path, color_type="VERTEX", jpg_path=None):
+def render(objects, path, color_type="VERTEX", jpg_path=None, block_offset=None):
     """Renders the objects (already placed, origin at their base) and saves the three-view PNG to path.
 
     color_type: "VERTEX" for our kit (colors in the mesh), "TEXTURE" for imported models with baked textures (W-1).
     jpg_path: also save a copy scaled down to JPG_MAX px wide, for committing (Batch 7 X-4).
+    block_offset: (x, y) for the scale block; default beside the model on +X. Characters in a T- or A-pose pass a spot
+    behind them too, so the block doesn't hide them in the side view.
     """
     scene = bpy.context.scene
     lo, hi = _bounds(objects)
-    block = _scale_block(hi.x + 0.6)
+    block = _scale_block(hi.x + 0.6) if block_offset is None else _scale_block(block_offset[0], block_offset[1])
     lo2, hi2 = _bounds(list(objects) + [block])
     center = (lo2 + hi2) / 2
     extent = max(hi2.x - lo2.x, hi2.y - lo2.y, hi2.z - lo2.z, 1.0)

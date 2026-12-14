@@ -14,6 +14,7 @@ What we *do* commit is our own work built on top of the packs: URP copies of the
 | Stylized Hand Painted Dungeon (Free) | L2S ARTS | 1.0 | 173934 | `Assets/StylizedHandPaintedDungeon(Free)/` | A-1: the mine corner (floor, walls, pillars, door, wall lamps). URP materials are in `Art/ThirdParty/L2SDungeon/`. |
 | Fantasy Tavern Music Pack | Chris Gruchacz | (see My Assets) | (see My Assets) | `Assets/Fantasy Tavern Music Pack/` | U-6 music: town by day (The Journey Home, Traveler's Tale), town at dusk and the chapel (Hymn of the Old War), the Lucky Strike (Reveler's Dance), the title menu (Song of Heroes). Wired through `Data/Audio/audio.music.*.json`. |
 | FREE Adventure Music Pack | (see My Assets) | (see My Assets) | (see My Assets) | `Assets/FREE Adventure Music Pack/` | U-6 music: the mine (dungeon forest unsettling loop), combat (heroic fight theme), a severe fight (dramatic fight situation), victory (heroic build up), the Lucky Strike (tavern loop). |
+| Mixamo animations (15 clips, on X Bot) | Adobe Mixamo | downloaded 2026-12-13 by the owner | n/a (mixamo.com, free Adobe account) | `Assets/ThirdParty/Animations/Mixamo/` (sources in `Tools/Mixamo/Animations/`, also ignored) | Humanoid combat and story clips (attacks, block, dodge, hit, death, kneel, pray, injured idle), set up by `Code/Editor/MixamoAnimationImporter.cs`. List and notes: `Tools/Mixamo/README.md`. Used by Rook's controller (`Art/Generated/Characters/matthias-rook/`, docs/art/meshy-pipeline.md). |
 
 Version numbers and IDs come from the packages' own Asset Store metadata.
 
