@@ -163,6 +163,7 @@ namespace Crpg.Editor
 
             PartyFigureLibrary(); // AA-1: the companions' own models, for when they walk in the party
             PlaceSounds(name); // BB-3: the forge, fires and torches, running water, the market, ward stones
+            AreaLookSetup.Attach(name); // CC-2: the area looks (key light, fill, fog, grade) by area and time of day
 
             // T-3: every story scene runs the story director (story triggers, quest toasts, dreams after rests).
             if (UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Story.StoryDirector>() == null)

@@ -45,6 +45,15 @@ namespace Crpg.Unity.World
 
         public GameObject[] LampsLit { get => lampsLit; set => lampsLit = value; }
 
+        /// <summary>
+        /// CC-2: true while an area look lights the scene (AreaLookDirector). This component then only lights the
+        /// windows and night lamps by the clock and reports the daylight; the sun, sky and fog are the look's.
+        /// </summary>
+        public bool LookDriven { get; set; }
+
+        /// <summary>CC-2: an hour to show instead of the party clock's (screenshots); null follows the clock.</summary>
+        public long? ClockOverride { get; set; }
+
         /// <summary>The blend now (0 night, 1 midday), for tests and screenshots.</summary>
         public float Daylight { get; private set; }
 
@@ -81,7 +90,7 @@ namespace Crpg.Unity.World
             _exploration = FindAnyObjectByType<ExplorationController>();
         }
 
-        private void Update() => Apply(GameSession.PartyForScene()?.Clock.Minutes ?? RoutineWalker.NoClockMinutes);
+        private void Update() => Apply(ClockOverride ?? GameSession.PartyForScene()?.Clock.Minutes ?? RoutineWalker.NoClockMinutes);
 
         /// <summary>Lights the scene for a time of day (public for screenshots and tests).</summary>
         public void Apply(long clockMinutes)
@@ -89,6 +98,11 @@ namespace Crpg.Unity.World
             var daylight = (float)TimeOfDay.Daylight(clockMinutes);
             var twilight = (float)TimeOfDay.Twilight(clockMinutes);
             Daylight = daylight;
+            if (LookDriven)
+            {
+                LightLamps(clockMinutes);
+                return;
+            }
 
             Color Blend(Color night, Color day, Color dusk) => Color.Lerp(Color.Lerp(night, day, daylight), dusk, twilight);
             float Mix(float night, float day, float dusk) => Mathf.Lerp(Mathf.Lerp(night, day, daylight), dusk, twilight);
@@ -120,6 +134,11 @@ namespace Crpg.Unity.World
                 RenderSettings.ambientGroundColor = ground;
             }
 
+            LightLamps(clockMinutes);
+        }
+
+        private void LightLamps(long clockMinutes)
+        {
             var lit = TimeOfDay.LampsLit(clockMinutes);
             if (_lit != lit)
             {

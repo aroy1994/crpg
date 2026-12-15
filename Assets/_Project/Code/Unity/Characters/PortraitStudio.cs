@@ -43,11 +43,13 @@ namespace Crpg.Unity.Characters
                 camera.transform.position = aim + (toCamera * ((1.75f * scale) + 0.15f));
                 camera.transform.LookAt(aim);
 
-                Light(rig, "Key", new Color(1f, 0.86f, 0.68f), 1.5f, Quaternion.Euler(35f, 215f, 0f));
-                Light(rig, "Rim", new Color(0.55f, 0.66f, 1f), 1.1f, Quaternion.Euler(20f, 30f, 0f));
-                Light(rig, "Fill", new Color(0.5f, 0.42f, 0.4f), 0.25f, Quaternion.Euler(10f, 135f, 0f));
+                // CC-2: the studio's lights and fill are one fixed set (Art/StudioLook), the same in every scene.
+                Crpg.Unity.Art.StudioLook.AddLights(rig);
+                using (Crpg.Unity.Art.StudioLook.Begin())
+                {
+                    camera.Render();
+                }
 
-                camera.Render();
                 RenderTexture.active = target;
                 var shot = new Texture2D(ShotWidth, ShotHeight, TextureFormat.RGBA32, false);
                 shot.ReadPixels(new Rect(0, 0, ShotWidth, ShotHeight), 0, 0);
@@ -110,17 +112,5 @@ namespace Crpg.Unity.Characters
         }
 
         private static bool IsKey(Color p) => p.r > 0.85f && p.b > 0.85f && p.g < 0.15f;
-
-        private static void Light(GameObject rig, string name, Color color, float intensity, Quaternion rotation)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(rig.transform, false);
-            go.transform.rotation = rotation;
-            var light = go.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.color = color;
-            light.intensity = intensity;
-            light.shadows = LightShadows.None;
-        }
     }
 }

@@ -40,7 +40,7 @@ namespace Crpg.Unity.Settings
         {
             switch (level)
             {
-                case Low: return "Low: shorter, softer-edged shadows and a slightly lower render resolution. For older or small laptops.";
+                case Low: return "Low: shorter, softer-edged shadows, no contact shading and a slightly lower render resolution. For older or small laptops.";
                 case Medium: return "Medium: shadows reach less far and with less detail. Most laptops.";
                 default: return "High: the full look. Gaming laptops and desktops.";
             }
@@ -95,6 +95,9 @@ namespace Crpg.Unity.Settings
                     QualitySettings.lodBias = o.LodBias;
                     break;
             }
+
+            // CC-2: ambient occlusion is the new look's one costly part: half resolution on Medium, off on Low.
+            Art.AreaLookQuality.Apply(urp, Current);
         }
     }
 }
