@@ -22,7 +22,7 @@ namespace Crpg.UI.Story
                     $"Move the camera with {First(GameInput.Keys(GameInput.PanUp))}{First(GameInput.Keys(GameInput.PanLeft))}{First(GameInput.Keys(GameInput.PanDown))}{First(GameInput.Keys(GameInput.PanRight))}, the arrow keys or the screen edges, and zoom with the mouse wheel. " +
                     $"{GameInput.Keys(GameInput.CameraFollow)} makes the camera follow the party."),
                 ("Screens",
-                    $"Character sheet {GameInput.Keys(GameInput.CharacterSheet)}, inventory {GameInput.Keys(GameInput.Inventory)}, journal {GameInput.Keys(GameInput.Journal)}, menu {GameInput.Keys(GameInput.Menu)}. " +
+                    $"Character sheet {GameInput.Keys(GameInput.CharacterSheet)}, inventory {GameInput.Keys(GameInput.Inventory)}, journal {GameInput.Keys(GameInput.Journal)}, map {GameInput.Keys(GameInput.AreaMap)}, menu {GameInput.Keys(GameInput.Menu)}. " +
                     $"Quicksave with {GameInput.Keys(GameInput.QuickSave)} and quickload with {GameInput.Keys(GameInput.QuickLoad)}. The game also saves by itself when you arrive somewhere new, after fights and after resting."),
                 ("A turn in a fight",
                     "Everyone acts in turn order, shown at the top. On your turn you have three actions and one reaction. " +

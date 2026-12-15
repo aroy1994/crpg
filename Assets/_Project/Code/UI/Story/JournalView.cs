@@ -181,7 +181,7 @@ namespace Crpg.UI.Story
             ShowDetail(party, detail, _selected);
         }
 
-        private static void ShowDetail(PartyState party, VisualElement detail, string questId)
+        private void ShowDetail(PartyState party, VisualElement detail, string questId)
         {
             var data = party.Registry.Get<QuestData>(questId);
             var progress = party.Quests.Progress(questId);
@@ -204,6 +204,16 @@ namespace Crpg.UI.Story
 
             if (progress.Status == QuestStatus.Active)
             {
+                // BB-6: follow this quest on the map (M), the compass and the edge marker.
+                var followed = QuestTracker.Current(party.Quests, party.Registry)?.Quest.Id == questId;
+                var follow = UiKit.Button(followed ? "◆ Following on the map" : "Follow on the map", () =>
+                {
+                    party.Quests.Track(questId);
+                    Refresh(party);
+                }, "journal-follow");
+                follow.SetEnabled(!followed);
+                detail.Add(follow);
+
                 detail.Add(UiKit.Section("Objectives"));
                 foreach (var (objective, done) in party.Quests.Objectives(questId))
                 {

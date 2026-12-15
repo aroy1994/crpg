@@ -1,0 +1,162 @@
+{
+  "id": "map.opening-deepdelve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deepdelve Gate",
+  "description": "A floor plan of the track up to the Deepdelve mine, its gate and the gallery behind it.",
+  "scene": "Opening_Deepdelve",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "reach-coombs",
+      "target": "trigger.opening-arrival"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "save-miner",
+      "target": "trigger.opening-injuredminer"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "reach-surface",
+      "target": "trigger.opening-daylight"
+    }
+  ],
+  "bounds": {
+    "xMin": -46.3,
+    "zMin": -22.3,
+    "xMax": 78.5,
+    "zMax": 22.5
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "trigger.opening-start",
+      "name": "Opening_Start",
+      "x": -40.0,
+      "z": -2.0
+    },
+    {
+      "id": "spawn.opening-track",
+      "name": "opening.track",
+      "x": -40.0,
+      "z": -2.0
+    },
+    {
+      "id": "trigger.opening-arrival",
+      "name": "Opening_Arrival",
+      "x": -19.0,
+      "z": 1.0
+    },
+    {
+      "id": "spawn.opening-coombs",
+      "name": "opening.coombs",
+      "x": -18.0,
+      "z": 1.2
+    },
+    {
+      "id": "person.foreman-jory-coombs",
+      "name": "Foreman Jory Coombs",
+      "x": -15.5,
+      "z": 2.5
+    },
+    {
+      "id": "marker.coombs",
+      "name": "coombs",
+      "x": -15.5,
+      "z": 2.5
+    },
+    {
+      "id": "marker.blast",
+      "name": "blast",
+      "x": -11.5,
+      "z": 0.0
+    },
+    {
+      "id": "marker.gate-collapse",
+      "name": "gate-collapse",
+      "x": -11.5,
+      "z": 0.0
+    },
+    {
+      "id": "walk.ladder-up",
+      "name": "Ladder up",
+      "x": 18.4,
+      "z": -3.5
+    },
+    {
+      "id": "trigger.opening-daylight",
+      "name": "Opening_Daylight",
+      "x": 19.0,
+      "z": -3.5
+    },
+    {
+      "id": "person.dace-hollin",
+      "name": "Dace Hollin",
+      "x": 20.5,
+      "z": 3.0
+    },
+    {
+      "id": "trigger.opening-injuredminer",
+      "name": "Opening_InjuredMiner",
+      "x": 23.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.opening-rat-tunnel",
+      "name": "encounter.opening-rat-tunnel",
+      "x": 27.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.opening-rat",
+      "name": "encounter.opening-rat",
+      "x": 36.0,
+      "z": 3.0
+    },
+    {
+      "id": "trigger.opening-collapse",
+      "name": "Opening_Collapse",
+      "x": 51.0,
+      "z": 0.0
+    },
+    {
+      "id": "marker.collapse-dust",
+      "name": "collapse-dust",
+      "x": 56.0,
+      "z": 0.0
+    },
+    {
+      "id": "marker.collapse",
+      "name": "collapse",
+      "x": 57.5,
+      "z": 0.0
+    },
+    {
+      "id": "spawn.opening-gallery",
+      "name": "opening.gallery",
+      "x": 67.0,
+      "z": -3.0
+    },
+    {
+      "id": "marker.cold-rush",
+      "name": "cold-rush",
+      "x": 68.0,
+      "z": 5.0
+    },
+    {
+      "id": "marker.carvings",
+      "name": "carvings",
+      "x": 68.0,
+      "z": 7.4
+    },
+    {
+      "id": "marker.carvings-split",
+      "name": "carvings-split",
+      "x": 68.0,
+      "z": 7.6
+    }
+  ],
+  "exits": []
+}

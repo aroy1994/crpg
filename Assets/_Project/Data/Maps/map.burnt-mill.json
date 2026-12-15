@@ -1,0 +1,58 @@
+{
+  "id": "map.burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Burnt Mill",
+  "description": "The Ravensmoor road south of Silverdell, where it passes the Burnt Mill.",
+  "scene": "Road_BurntMill",
+  "style": "render",
+  "objectives": [
+    {
+      "quest": "quest.s4-old-soldiers",
+      "objective": "road",
+      "target": "person.sergeant-bea-holloway"
+    }
+  ],
+  "bounds": {
+    "xMin": -23.0,
+    "zMin": -19.0,
+    "xMax": 23.0,
+    "zMax": 19.0
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "spawn.burntmill-road",
+      "name": "burntmill.road",
+      "x": 0.0,
+      "z": -12.0
+    },
+    {
+      "id": "trigger.s4-afterfight",
+      "name": "S4_AfterFight",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.s4-burnt-mill",
+      "name": "encounter.s4-burnt-mill",
+      "x": 5.0,
+      "z": -1.0
+    },
+    {
+      "id": "person.sergeant-bea-holloway",
+      "name": "Sergeant Bea Holloway",
+      "x": 5.0,
+      "z": -0.6
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Silverdell",
+      "id": "exit.road-north-to-silverdell",
+      "name": "Road north to Silverdell",
+      "x": 0.0,
+      "z": -15.4
+    }
+  ]
+}

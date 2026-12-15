@@ -2508,3 +2508,246 @@
     color: rgb(214, 178, 98);
     margin-top: 4px;
 }
+
+/* ---- BB-6: the map screen (M). A parchment sheet over the dimmed world; the picture is baked (CRPG > Bake Maps). ---- */
+
+.map-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(8, 7, 6, 0.82);
+    align-items: center;
+    justify-content: center;
+}
+
+.map-panel {
+    width: 94%;
+    height: 96%;
+    background-color: rgb(226, 212, 182);
+    border-width: 2px;
+    border-color: rgb(110, 84, 52);
+    border-radius: 3px;
+    padding: 10px 16px 14px 16px;
+}
+
+.map-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.map-title {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+    font-size: 24px;
+    color: rgb(60, 40, 22);
+    flex-grow: 1;
+}
+
+.map-hint {
+    font-size: 13px;
+    color: rgb(96, 76, 54);
+    margin-right: 10px;
+}
+
+.map-close {
+    color: rgb(60, 40, 22);
+    font-size: 20px;
+}
+
+.map-body {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.map-frame {
+    flex-grow: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.map-sheet {
+    border-width: 1px;
+    border-color: rgb(110, 84, 52);
+    background-color: rgb(214, 198, 166);
+}
+
+.map-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.map-message {
+    font-size: 18px;
+    -unity-font-style: italic;
+    color: rgb(96, 76, 54);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin: 24px;
+}
+
+/* Names and pins are placed by their centre: left/top are set in code as a share of the sheet. */
+.map-place,
+.map-exit,
+.map-pin,
+.map-party {
+    position: absolute;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0;
+}
+
+.map-place {
+    font-size: 14px;
+    -unity-font-style: bold-and-italic;
+    color: rgb(52, 34, 18);
+    white-space: nowrap;
+    text-shadow: 0 0 4px rgb(232, 220, 192);
+}
+
+.map-exit {
+    font-size: 12px;
+    -unity-font-style: italic;
+    color: rgb(44, 66, 96);
+    white-space: nowrap;
+    text-shadow: 0 0 4px rgb(232, 220, 192);
+}
+
+.map-pin {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    color: rgb(150, 44, 30);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    border-width: 0;
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 3px rgb(240, 230, 204);
+}
+
+.map-pin:hover {
+    color: rgb(196, 60, 40);
+    background-color: rgba(0, 0, 0, 0);
+    scale: 1.2 1.2;
+}
+
+.map-pin--tracked {
+    font-size: 28px;
+    color: rgb(184, 126, 20);
+    text-shadow: 0 0 3px rgb(40, 26, 12);
+}
+
+.map-pin--way {
+    font-size: 22px;
+}
+
+.map-party {
+    font-size: 20px;
+    color: rgb(26, 70, 120);
+    text-shadow: 0 0 3px rgb(240, 230, 204);
+}
+
+.map-legend {
+    width: 290px;
+    flex-shrink: 0;
+    margin-left: 14px;
+    padding-left: 12px;
+    border-left-width: 1px;
+    border-left-color: rgb(150, 126, 92);
+}
+
+.map-legend-title {
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+    font-size: 17px;
+    color: rgb(60, 40, 22);
+    margin-bottom: 6px;
+}
+
+.map-legend-empty {
+    -unity-font-style: italic;
+    color: rgb(96, 76, 54);
+    white-space: normal;
+}
+
+.map-legend-row {
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 3px;
+    margin: 0 0 4px 0;
+    padding: 4px 6px;
+    font-size: 14px;
+    color: rgb(52, 34, 18);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.map-legend-row:hover {
+    background-color: rgba(150, 126, 92, 0.3);
+}
+
+.map-legend-row--tracked {
+    border-color: rgb(150, 110, 40);
+    background-color: rgba(190, 150, 70, 0.3);
+}
+
+.journal-follow {
+    align-self: flex-start;
+    margin-bottom: 6px;
+}
+
+/* ---- BB-6: the followed objective on the compass and at the screen edge. ---- */
+
+.compass-objective {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.compass-objective-mark {
+    font-size: 12px;
+    color: rgb(240, 190, 70);
+    margin: -9px 0 0 0;
+    padding: 0;
+    text-shadow: 0 0 2px rgb(0, 0, 0);
+}
+
+.objective-edge {
+    position: absolute;
+    translate: -50% -50%;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    background-color: rgba(18, 15, 12, 0.72);
+    border-width: 2px;
+    border-color: rgb(214, 178, 98);
+    align-items: center;
+    justify-content: center;
+}
+
+.objective-edge--way {
+    border-color: rgb(120, 160, 210);
+}
+
+.objective-edge-arrow {
+    width: 12px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+}

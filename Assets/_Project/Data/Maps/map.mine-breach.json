@@ -1,0 +1,170 @@
+{
+  "id": "map.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Breach",
+  "description": "A floor plan of the Elder Age halls under the Deepdelve mine.",
+  "scene": "Mine_Breach",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "wardens",
+      "target": "trigger.m6-vigil"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "horror",
+      "target": "encounter.breach-touched-horror"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ward",
+      "target": "trigger.m6-wardchoice"
+    }
+  ],
+  "bounds": {
+    "xMin": -2.3,
+    "zMin": -16.3,
+    "xMax": 82.5,
+    "zMax": 16.5
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "spawn.breach-from-deep",
+      "name": "breach.from-deep",
+      "x": 4.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m6-arrive",
+      "name": "M6_Arrive",
+      "x": 9.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.scratched-rings",
+      "name": "Scratched Rings",
+      "x": 10.6,
+      "z": 2.4
+    },
+    {
+      "id": "person.words-at-the-wardens-alcove",
+      "name": "Words at the Warden's Alcove",
+      "x": 15.6,
+      "z": -12.6
+    },
+    {
+      "id": "person.wardens-mask",
+      "name": "Warden's Mask",
+      "x": 16.0,
+      "z": 12.4
+    },
+    {
+      "id": "encounter.breach-wandering-touched",
+      "name": "encounter.breach-wandering-touched",
+      "x": 20.0,
+      "z": -9.0
+    },
+    {
+      "id": "person.the-floor-ring",
+      "name": "The Floor Ring",
+      "x": 20.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.scraped-panel",
+      "name": "Scraped Panel",
+      "x": 22.2,
+      "z": 13.1
+    },
+    {
+      "id": "person.magister-aurelian-vance",
+      "name": "Magister Aurelian Vance",
+      "x": 28.4,
+      "z": 10.2
+    },
+    {
+      "id": "encounter.breach-touched",
+      "name": "encounter.breach-touched",
+      "x": 30.0,
+      "z": 4.0
+    },
+    {
+      "id": "trigger.m6-fragment",
+      "name": "M6_Fragment",
+      "x": 30.0,
+      "z": 9.0
+    },
+    {
+      "id": "person.ward-stone-rings",
+      "name": "Ward Stone Rings",
+      "x": 31.6,
+      "z": 11.2
+    },
+    {
+      "id": "trigger.m6-vigil",
+      "name": "M6_Vigil",
+      "x": 42.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m6-vigilafter",
+      "name": "M6_VigilAfter",
+      "x": 48.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.breach-vigil-final",
+      "name": "encounter.breach-vigil-final",
+      "x": 49.0,
+      "z": 0.0
+    },
+    {
+      "id": "marker.wardens",
+      "name": "wardens",
+      "x": 49.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m6-horror",
+      "name": "M6_Horror",
+      "x": 55.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m6-wardchoice",
+      "name": "M6_WardChoice",
+      "x": 66.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.breach-touched-horror",
+      "name": "encounter.breach-touched-horror",
+      "x": 66.0,
+      "z": 0.0
+    },
+    {
+      "id": "marker.horror",
+      "name": "horror",
+      "x": 68.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.rings-over-the-door",
+      "name": "Rings over the Door",
+      "x": 77.6,
+      "z": 3.6
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Mine_DeepWorks",
+      "id": "exit.crack-up-to-the-deep-works",
+      "name": "Crack up to the Deep Works",
+      "x": 1.2,
+      "z": 0.0
+    }
+  ]
+}

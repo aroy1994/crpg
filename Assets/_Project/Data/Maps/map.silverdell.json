@@ -1,0 +1,833 @@
+{
+  "id": "map.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell",
+  "description": "The town and its edges: Old Dell, the Diggings, the Outskirts, the road south, the Grey Company camp and Reed's Hollow at the woods' edge.",
+  "scene": "Silverdell",
+  "style": "render",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "see-thorne",
+      "target": "person.lady-elinor-thorne"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-brunna",
+      "target": "person.brunna-ironvein"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-hale",
+      "target": "person.captain-hale"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-penn",
+      "target": "place.assay-house"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-penn",
+      "target": "place.house-fennimore-counting-house"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "meet-vance",
+      "target": "person.magister-aurelian-vance"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "hear-vane",
+      "target": "person.sir-garrick-vane"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rest",
+      "target": "place.the-lucky-strike"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rest",
+      "target": "place.grey-company-camp"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "tobs-secret",
+      "target": "person.tobs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "choose",
+      "target": "trigger.m7-council"
+    },
+    {
+      "quest": "quest.c1-burned-village",
+      "objective": "face",
+      "target": "person.captain-edwin-harrow"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "coombs",
+      "target": "person.hester-coombs"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "stone",
+      "target": "person.gerta-stone"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "hamm",
+      "target": "person.old-hamm"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "fletch",
+      "target": "person.nab-fletch"
+    },
+    {
+      "quest": "quest.c3-locked-margin",
+      "objective": "read",
+      "target": "place.the-lucky-strike"
+    },
+    {
+      "quest": "quest.c3-locked-margin",
+      "objective": "read",
+      "target": "place.grey-company-camp"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "pratt",
+      "target": "person.pratt"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "name",
+      "target": "person.jem-tarrow"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "hand",
+      "target": "person.jem-tarrow"
+    },
+    {
+      "quest": "quest.s2-paper-debts",
+      "objective": "take",
+      "target": "place.house-fennimore-counting-house"
+    },
+    {
+      "quest": "quest.s2-paper-debts",
+      "objective": "decide",
+      "target": "person.master-osric-penn"
+    },
+    {
+      "quest": "quest.s3-quiet-sleep",
+      "objective": "wake",
+      "target": "person.father-tobin"
+    },
+    {
+      "quest": "quest.s5-witch",
+      "objective": "elsa",
+      "target": "person.elsa-reed"
+    },
+    {
+      "quest": "quest.s5-witch",
+      "objective": "decide",
+      "target": "person.inquisitor-rook"
+    },
+    {
+      "quest": "quest.s6-tithe-barn",
+      "objective": "settle",
+      "target": "place.tithe-barn"
+    }
+  ],
+  "bounds": {
+    "xMin": -63.0,
+    "zMin": -43.0,
+    "xMax": 63.0,
+    "zMax": 43.0
+  },
+  "places": [
+    {
+      "id": "place.mill",
+      "name": "Mill",
+      "x": -52.0,
+      "z": 0.0
+    },
+    {
+      "id": "place.edge-of-the-deep-woods",
+      "name": "Edge of the deep woods",
+      "x": -46.0,
+      "z": -28.0
+    },
+    {
+      "id": "place.thorne-manor",
+      "name": "Thorne Manor",
+      "x": -46.0,
+      "z": 24.0
+    },
+    {
+      "id": "place.tithe-barn",
+      "name": "Tithe barn",
+      "x": -34.0,
+      "z": -12.0
+    },
+    {
+      "id": "place.village-green",
+      "name": "Village green",
+      "x": -32.0,
+      "z": -10.0
+    },
+    {
+      "id": "place.reeds-hollow",
+      "name": "Reed's Hollow",
+      "x": -30.0,
+      "z": -34.0
+    },
+    {
+      "id": "place.chapel-of-st-wendel",
+      "name": "Chapel of St. Wendel",
+      "x": -22.0,
+      "z": 26.0
+    },
+    {
+      "id": "place.road-to-ravensmoor",
+      "name": "Road to Ravensmoor",
+      "x": 0.0,
+      "z": -37.0
+    },
+    {
+      "id": "place.market",
+      "name": "Market",
+      "x": 0.0,
+      "z": -11.8
+    },
+    {
+      "id": "place.house-fennimore-counting-house",
+      "name": "House Fennimore counting-house",
+      "x": 6.0,
+      "z": 25.0
+    },
+    {
+      "id": "place.the-lucky-strike",
+      "name": "The Lucky Strike",
+      "x": 17.0,
+      "z": 10.0
+    },
+    {
+      "id": "place.deepdelve-compact-guildhall",
+      "name": "Deepdelve Compact guildhall",
+      "x": 26.0,
+      "z": 27.0
+    },
+    {
+      "id": "place.grey-company-camp",
+      "name": "Grey Company camp",
+      "x": 28.0,
+      "z": -30.0
+    },
+    {
+      "id": "place.assay-house",
+      "name": "Assay house",
+      "x": 32.0,
+      "z": 9.0
+    }
+  ],
+  "points": [
+    {
+      "id": "person.lady-elinor-thorne",
+      "name": "Lady Elinor Thorne",
+      "x": -46.0,
+      "z": 16.5
+    },
+    {
+      "id": "person.gerta-stone",
+      "name": "Gerta Stone",
+      "x": -44.5,
+      "z": -1.5
+    },
+    {
+      "id": "person.of-the-crowning-and-the-seven-who-choose",
+      "name": "Of the Crowning and the Seven Who Choose",
+      "x": -43.4,
+      "z": 16.2
+    },
+    {
+      "id": "person.brother-osgood",
+      "name": "Brother Osgood",
+      "x": -37.5,
+      "z": -6.0
+    },
+    {
+      "id": "person.tithe-claim",
+      "name": "Tithe Claim",
+      "x": -32.0,
+      "z": -4.5
+    },
+    {
+      "id": "person.elsa-reed",
+      "name": "Elsa Reed",
+      "x": -30.0,
+      "z": -31.0
+    },
+    {
+      "id": "person.old-hamm",
+      "name": "Old Hamm",
+      "x": -28.6,
+      "z": 18.0
+    },
+    {
+      "id": "person.will-thatcher",
+      "name": "Will Thatcher",
+      "x": -28.0,
+      "z": -6.5
+    },
+    {
+      "id": "person.bishop-anselm",
+      "name": "Bishop Anselm",
+      "x": -28.0,
+      "z": 13.0
+    },
+    {
+      "id": "merchant.st-wendels-stores",
+      "name": "St. Wendel's Stores",
+      "x": -28.0,
+      "z": 16.5
+    },
+    {
+      "id": "person.list-of-the-dead",
+      "name": "List of the Dead",
+      "x": -27.0,
+      "z": 19.9
+    },
+    {
+      "id": "encounter.m7-wren",
+      "name": "encounter.m7-wren",
+      "x": -24.0,
+      "z": 7.0
+    },
+    {
+      "id": "trigger.m7-council",
+      "name": "M7_Council",
+      "x": -24.0,
+      "z": 11.0
+    },
+    {
+      "id": "marker.council",
+      "name": "council",
+      "x": -24.0,
+      "z": 12.0
+    },
+    {
+      "id": "person.wendels-day-notice",
+      "name": "Wendel's Day Notice",
+      "x": -22.6,
+      "z": 19.9
+    },
+    {
+      "id": "spawn.silverdell-chapel",
+      "name": "silverdell.chapel",
+      "x": -22.0,
+      "z": 17.2
+    },
+    {
+      "id": "person.father-tobin",
+      "name": "Father Tobin",
+      "x": -20.2,
+      "z": 18.5
+    },
+    {
+      "id": "person.hettie-larch",
+      "name": "Hettie Larch",
+      "x": -20.0,
+      "z": -5.0
+    },
+    {
+      "id": "person.factor-lucan-teague",
+      "name": "Factor Lucan Teague",
+      "x": -20.0,
+      "z": 13.0
+    },
+    {
+      "id": "person.brother-kell",
+      "name": "Brother Kell",
+      "x": -20.0,
+      "z": 15.5
+    },
+    {
+      "id": "person.inquisitor-rook",
+      "name": "Inquisitor Rook",
+      "x": -18.5,
+      "z": 20.5
+    },
+    {
+      "id": "person.hester-coombs",
+      "name": "Hester Coombs",
+      "x": -12.0,
+      "z": -5.0
+    },
+    {
+      "id": "trigger.c1-duelafter",
+      "name": "C1_DuelAfter",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "trigger.m4-return",
+      "name": "M4_Return",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "trigger.m4-vanevisit",
+      "name": "M4_VaneVisit",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "trigger.m7-afterwren",
+      "name": "M7_AfterWren",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "trigger.m7-dream",
+      "name": "M7_Dream",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "trigger.m7-return",
+      "name": "M7_Return",
+      "x": -6.0,
+      "z": 6.0
+    },
+    {
+      "id": "merchant.heskeths-wares",
+      "name": "Hesketh's Wares",
+      "x": -5.8,
+      "z": -7.0
+    },
+    {
+      "id": "person.ashen-proclamation",
+      "name": "Ashen Proclamation",
+      "x": -4.6,
+      "z": -4.6
+    },
+    {
+      "id": "sign.signpost",
+      "name": "Signpost",
+      "x": -4.4,
+      "z": 3.6
+    },
+    {
+      "id": "person.townsperson",
+      "name": "Townsperson",
+      "x": 0.0,
+      "z": -30.0
+    },
+    {
+      "id": "spawn.silverdell-road",
+      "name": "silverdell.road",
+      "x": 0.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-2",
+      "name": "Townsperson",
+      "x": 1.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-3",
+      "name": "Townsperson",
+      "x": 2.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-4",
+      "name": "Townsperson",
+      "x": 3.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.the-seven-rules-of-the-house",
+      "name": "The Seven Rules of the House",
+      "x": 3.2,
+      "z": 20.4
+    },
+    {
+      "id": "sign.signpost-2",
+      "name": "Signpost",
+      "x": 4.0,
+      "z": -34.0
+    },
+    {
+      "id": "person.townsperson-5",
+      "name": "Townsperson",
+      "x": 4.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-6",
+      "name": "Townsperson",
+      "x": 5.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.goodwife-agna-pike",
+      "name": "Goodwife Agna Pike",
+      "x": 5.8,
+      "z": -10.2
+    },
+    {
+      "id": "person.pratt",
+      "name": "Pratt",
+      "x": 5.8,
+      "z": -7.0
+    },
+    {
+      "id": "person.townsperson-7",
+      "name": "Townsperson",
+      "x": 6.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.master-osric-penn",
+      "name": "Master Osric Penn",
+      "x": 6.0,
+      "z": 19.5
+    },
+    {
+      "id": "person.townsperson-8",
+      "name": "Townsperson",
+      "x": 7.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.the-hedge-rhyme",
+      "name": "The Hedge-Rhyme",
+      "x": 7.1,
+      "z": -8.9
+    },
+    {
+      "id": "person.townsperson-9",
+      "name": "Townsperson",
+      "x": 8.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-10",
+      "name": "Townsperson",
+      "x": 9.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-11",
+      "name": "Townsperson",
+      "x": 10.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.penns-back-room",
+      "name": "Penn's Back Room",
+      "x": 10.5,
+      "z": 21.0
+    },
+    {
+      "id": "person.townsperson-12",
+      "name": "Townsperson",
+      "x": 11.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-13",
+      "name": "Townsperson",
+      "x": 12.0,
+      "z": -30.0
+    },
+    {
+      "id": "merchant.fennicks-alchemicals",
+      "name": "Fennick's Alchemicals",
+      "x": 12.0,
+      "z": -7.0
+    },
+    {
+      "id": "person.townsperson-14",
+      "name": "Townsperson",
+      "x": 13.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.how-the-dell-became-silverdell",
+      "name": "How the Dell Became Silverdell",
+      "x": 13.6,
+      "z": 4.4
+    },
+    {
+      "id": "person.townsperson-15",
+      "name": "Townsperson",
+      "x": 14.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.nab-fletch",
+      "name": "Nab Fletch",
+      "x": 14.5,
+      "z": 8.0
+    },
+    {
+      "id": "person.townsperson-16",
+      "name": "Townsperson",
+      "x": 15.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-17",
+      "name": "Townsperson",
+      "x": 16.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-18",
+      "name": "Townsperson",
+      "x": 17.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-19",
+      "name": "Townsperson",
+      "x": 18.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-20",
+      "name": "Townsperson",
+      "x": 19.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-21",
+      "name": "Townsperson",
+      "x": 20.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.collegium-licence-notice",
+      "name": "Collegium Licence Notice",
+      "x": 20.3,
+      "z": 4.4
+    },
+    {
+      "id": "person.townsperson-22",
+      "name": "Townsperson",
+      "x": 21.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.articles-of-the-grey-company",
+      "name": "Articles of the Grey Company",
+      "x": 21.4,
+      "z": -22.6
+    },
+    {
+      "id": "person.notice-board",
+      "name": "Notice Board",
+      "x": 21.5,
+      "z": 4.4
+    },
+    {
+      "id": "person.townsperson-23",
+      "name": "Townsperson",
+      "x": 22.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-24",
+      "name": "Townsperson",
+      "x": 23.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.captain-hale",
+      "name": "Captain Hale",
+      "x": 23.0,
+      "z": -20.5
+    },
+    {
+      "id": "person.townsperson-25",
+      "name": "Townsperson",
+      "x": 24.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.magister-aurelian-vance",
+      "name": "Magister Aurelian Vance",
+      "x": 24.0,
+      "z": 5.0
+    },
+    {
+      "id": "person.jem-tarrow",
+      "name": "Jem Tarrow",
+      "x": 24.5,
+      "z": -9.0
+    },
+    {
+      "id": "person.twelve-winters-in-the-foot",
+      "name": "Twelve Winters in the Foot",
+      "x": 24.7,
+      "z": -20.1
+    },
+    {
+      "id": "person.townsperson-26",
+      "name": "Townsperson",
+      "x": 25.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.tobs",
+      "name": "Tobs",
+      "x": 25.5,
+      "z": -27.0
+    },
+    {
+      "id": "person.townsperson-27",
+      "name": "Townsperson",
+      "x": 26.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.brunna-ironvein",
+      "name": "Brunna Ironvein",
+      "x": 26.0,
+      "z": 21.5
+    },
+    {
+      "id": "person.townsperson-28",
+      "name": "Townsperson",
+      "x": 27.0,
+      "z": -30.0
+    },
+    {
+      "id": "camp.campfire",
+      "name": "Campfire",
+      "x": 28.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-29",
+      "name": "Townsperson",
+      "x": 28.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.gil-haddow",
+      "name": "Gil Haddow",
+      "x": 28.5,
+      "z": 19.5
+    },
+    {
+      "id": "person.townsperson-30",
+      "name": "Townsperson",
+      "x": 29.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.master-ludo-brack",
+      "name": "Master Ludo Brack",
+      "x": 29.5,
+      "z": 3.8
+    },
+    {
+      "id": "person.townsperson-31",
+      "name": "Townsperson",
+      "x": 30.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-32",
+      "name": "Townsperson",
+      "x": 31.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-33",
+      "name": "Townsperson",
+      "x": 32.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-34",
+      "name": "Townsperson",
+      "x": 33.0,
+      "z": -30.0
+    },
+    {
+      "id": "person.townsperson-35",
+      "name": "Townsperson",
+      "x": 34.0,
+      "z": -30.0
+    },
+    {
+      "id": "merchant.ironvein-smithy",
+      "name": "Ironvein Smithy",
+      "x": 38.0,
+      "z": -3.0
+    },
+    {
+      "id": "person.sir-garrick-vane",
+      "name": "Sir Garrick Vane",
+      "x": 43.0,
+      "z": 24.0
+    },
+    {
+      "id": "encounter.c1-harrow",
+      "name": "encounter.c1-harrow",
+      "x": 45.0,
+      "z": 19.0
+    },
+    {
+      "id": "person.captain-edwin-harrow",
+      "name": "Captain Edwin Harrow",
+      "x": 45.5,
+      "z": 24.0
+    },
+    {
+      "id": "spawn.silverdell-mine-gate",
+      "name": "silverdell.mine-gate",
+      "x": 46.0,
+      "z": 18.0
+    },
+    {
+      "id": "person.compact-digger",
+      "name": "Compact Digger",
+      "x": 49.5,
+      "z": 16.0
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Chapel_StWendel",
+      "id": "exit.chapel-door",
+      "name": "Chapel door",
+      "x": -22.0,
+      "z": 20.1
+    },
+    {
+      "toScene": "Road_BurntMill",
+      "id": "exit.ravensmoor-road-south-to-the-burnt-mill",
+      "name": "Ravensmoor road south to the Burnt Mill",
+      "x": 8.0,
+      "z": -39.0
+    },
+    {
+      "toScene": "Mine_UpperWorkings",
+      "id": "exit.mine-gate-to-the-upper-workings",
+      "name": "Mine gate to the Upper Workings",
+      "x": 51.5,
+      "z": 18.0
+    }
+  ]
+}

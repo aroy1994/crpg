@@ -1,0 +1,56 @@
+{
+  "id": "map.test-movement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test Grounds",
+  "description": "The developers' test scene. It has no map.",
+  "scene": "Test_Movement",
+  "style": "none",
+  "objectives": [],
+  "bounds": {
+    "xMin": -22.2,
+    "zMin": -22.2,
+    "xMax": 36.2,
+    "zMax": 22.2
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "merchant.heskeths-wares",
+      "name": "Hesketh's Wares",
+      "x": -13.0,
+      "z": -13.3
+    },
+    {
+      "id": "stash.party-stash",
+      "name": "Party Stash",
+      "x": -8.5,
+      "z": -11.0
+    },
+    {
+      "id": "camp.campfire",
+      "name": "Campfire",
+      "x": -6.0,
+      "z": -15.0
+    },
+    {
+      "id": "encounter.test-bandits",
+      "name": "encounter.test-bandits",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.test-cellar-rats",
+      "name": "encounter.test-cellar-rats",
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.sergeant-marsh",
+      "name": "Sergeant Marsh",
+      "x": 3.5,
+      "z": -14.0
+    }
+  ],
+  "exits": []
+}

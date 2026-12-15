@@ -1,0 +1,163 @@
+{
+  "id": "map.mine-upper-workings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Upper Workings",
+  "description": "A floor plan of the first level of the Deepdelve mine.",
+  "scene": "Mine_UpperWorkings",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "enter",
+      "target": "trigger.m2-entermine"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rescue-miners",
+      "target": "trigger.m3-trappedminers"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "find-tobs",
+      "target": "trigger.m3-tobs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "saboteurs",
+      "target": "encounter.mine-saboteurs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "clear-upper",
+      "target": "exit.shaft-down-to-the-deep-works"
+    }
+  ],
+  "bounds": {
+    "xMin": -2.3,
+    "zMin": -36.3,
+    "xMax": 82.5,
+    "zMax": 38.5
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "person.foremans-satchel",
+      "name": "Foreman's Satchel",
+      "x": 4.0,
+      "z": -5.2
+    },
+    {
+      "id": "spawn.upper-from-town",
+      "name": "upper.from-town",
+      "x": 4.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m2-entermine",
+      "name": "M2_EnterMine",
+      "x": 6.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.rules-of-the-deep",
+      "name": "Rules of the Deep",
+      "x": 6.6,
+      "z": -5.2
+    },
+    {
+      "id": "trigger.m3-tobs",
+      "name": "M3_Tobs",
+      "x": 42.0,
+      "z": -32.0
+    },
+    {
+      "id": "person.tobs",
+      "name": "Tobs",
+      "x": 42.0,
+      "z": -32.0
+    },
+    {
+      "id": "marker.tobs",
+      "name": "tobs",
+      "x": 42.0,
+      "z": -32.0
+    },
+    {
+      "id": "encounter.mine-vermin-nest",
+      "name": "encounter.mine-vermin-nest",
+      "x": 44.0,
+      "z": -5.0
+    },
+    {
+      "id": "trigger.m3-trappedminers",
+      "name": "M3_TrappedMiners",
+      "x": 44.0,
+      "z": 30.0
+    },
+    {
+      "id": "marker.trapped-miners",
+      "name": "trapped-miners",
+      "x": 44.0,
+      "z": 31.0
+    },
+    {
+      "id": "encounter.mine-wandering-vermin",
+      "name": "encounter.mine-wandering-vermin",
+      "x": 46.0,
+      "z": 6.0
+    },
+    {
+      "id": "person.a-note-in-a-pasty-tin",
+      "name": "A Note in a Pasty Tin",
+      "x": 47.6,
+      "z": 33.4
+    },
+    {
+      "id": "encounter.mine-saboteurs",
+      "name": "encounter.mine-saboteurs",
+      "x": 72.0,
+      "z": -2.0
+    },
+    {
+      "id": "spawn.upper-from-deep",
+      "name": "upper.from-deep",
+      "x": 74.0,
+      "z": 4.0
+    },
+    {
+      "id": "trigger.m3-shaftdown",
+      "name": "M3_ShaftDown",
+      "x": 75.0,
+      "z": 3.0
+    },
+    {
+      "id": "person.saboteurs-things",
+      "name": "Saboteurs' Things",
+      "x": 75.5,
+      "z": -3.2
+    },
+    {
+      "id": "person.cracked-shaft",
+      "name": "Cracked Shaft",
+      "x": 78.0,
+      "z": 3.4
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Silverdell",
+      "id": "exit.way-out-to-silverdell",
+      "name": "Way out to Silverdell",
+      "x": 0.8,
+      "z": 0.0
+    },
+    {
+      "toScene": "Mine_DeepWorks",
+      "id": "exit.shaft-down-to-the-deep-works",
+      "name": "Shaft down to the Deep Works",
+      "x": 78.0,
+      "z": 5.0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "map.chapel-st-wendel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Chapel of St. Wendel",
+  "description": "The chapel's infirmary: one room, so it has no map. Its points still guide the objective marker.",
+  "scene": "Chapel_StWendel",
+  "style": "none",
+  "noMapText": "One room and its cots: there is no map of the chapel.",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rook-hearing",
+      "target": "trigger.m2-rookquestions"
+    }
+  ],
+  "bounds": {
+    "xMin": -6.3,
+    "zMin": -11.3,
+    "xMax": 6.5,
+    "zMax": 10.8
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "person.miners-prayer",
+      "name": "Miners' Prayer",
+      "x": -3.9,
+      "z": 6.6
+    },
+    {
+      "id": "person.father-tobin",
+      "name": "Father Tobin",
+      "x": -1.2,
+      "z": -3.2
+    },
+    {
+      "id": "spawn.chapel-door",
+      "name": "chapel.door",
+      "x": 0.0,
+      "z": -7.6
+    },
+    {
+      "id": "trigger.chapel-waking",
+      "name": "Chapel_Waking",
+      "x": 0.0,
+      "z": -5.0
+    },
+    {
+      "id": "trigger.m2-rookquestions",
+      "name": "M2_RookQuestions",
+      "x": 0.0,
+      "z": -4.0
+    },
+    {
+      "id": "spawn.chapel-cot",
+      "name": "chapel.cot",
+      "x": 0.3,
+      "z": -5.4
+    },
+    {
+      "id": "person.sermon-on-honest-ash",
+      "name": "Sermon on Honest Ash",
+      "x": 0.7,
+      "z": 4.6
+    },
+    {
+      "id": "person.a-little-primer-of-the-seven-saints",
+      "name": "A Little Primer of the Seven Saints",
+      "x": 1.9,
+      "z": 7.2
+    },
+    {
+      "id": "person.inquisitor-rook",
+      "name": "Inquisitor Rook",
+      "x": 2.0,
+      "z": -0.6
+    },
+    {
+      "id": "person.father-tobins-commonplace-book",
+      "name": "Father Tobin's Commonplace Book",
+      "x": 3.3,
+      "z": 6.4
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Silverdell",
+      "id": "exit.door-to-old-dell",
+      "name": "Door to Old Dell",
+      "x": 0.0,
+      "z": -9.3
+    }
+  ]
+}

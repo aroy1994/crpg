@@ -176,6 +176,12 @@ namespace Crpg.Game.Settings
         /// </summary>
         public bool ConfirmMoves { get; set; } = true;
 
+        /// <summary>
+        /// BB-6: show the followed objective on the compass and at the screen edge. On by default, and on for an
+        /// options file written before this existed.
+        /// </summary>
+        public bool ObjectiveMarkers { get; set; } = true;
+
         public void Clamp()
         {
             EnemyTurnPace = float.IsNaN(EnemyTurnPace) ? 1f : Math.Max(0f, Math.Min(3f, EnemyTurnPace));

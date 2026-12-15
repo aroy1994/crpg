@@ -129,6 +129,10 @@ namespace Crpg.UI.Party
 
             Dialogue.Attach(_safe);
             AddCompass();
+
+            // BB-6: the map screen (M), and the followed objective on the compass and at the screen edge.
+            AreaMap = new Crpg.UI.Exploration.MapView(this, _safe);
+            Objective = new Crpg.UI.Exploration.ObjectiveMarker(this, _root);
             _notes = new StandingNotes(_root);
             _notes.Watch(Party.Standing);
             Crpg.Unity.Session.SaveService.Instance.Message += OnSaveMessage;
@@ -144,7 +148,8 @@ namespace Crpg.UI.Party
             Ending = new Crpg.UI.Story.EndPanel(_safe);
             _gameMenu = new Crpg.UI.Menu.GameMenuView(_safe, () => InCombat);
             // The Esc menu and conversations both stop the game taking clicks and keys.
-            UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
+            UiPointer.IsMenuOpen = () => (_gameMenu != null && _gameMenu.IsOpen) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen
+                || (AreaMap != null && AreaMap.IsOpen); // BB-6: the map covers the world, so it holds clicks and keys too
             var loadMessage = Crpg.Unity.Session.SaveService.Instance.TakeLoadMessage();
             if (loadMessage != null)
             {
@@ -200,6 +205,12 @@ namespace Crpg.UI.Party
 
         /// <summary>B-9: the document's root, where the combat HUD sits behind the windows.</summary>
         public VisualElement Root => _root;
+
+        /// <summary>BB-6: the map screen (M).</summary>
+        public Crpg.UI.Exploration.MapView AreaMap { get; private set; }
+
+        /// <summary>BB-6: the followed objective on the compass and at the screen edge.</summary>
+        public Crpg.UI.Exploration.ObjectiveMarker Objective { get; private set; }
 
         /// <summary>B-8: the tutorial hint panel.</summary>
         public Crpg.UI.Story.HintPanel Hints { get; private set; }
@@ -259,6 +270,13 @@ namespace Crpg.UI.Party
         /// </summary>
         private void OnEscape()
         {
+            // BB-6: the map is the top layer when it is open.
+            if (AreaMap.IsOpen)
+            {
+                AreaMap.Close();
+                return;
+            }
+
             if (_gameMenu.IsOpen)
             {
                 if (_gameMenu.Screen != null)
@@ -416,9 +434,16 @@ namespace Crpg.UI.Party
                 _sheet.Refresh();
             }
 
+            Objective?.Tick();
+
             // A conversation owns the keyboard and mouse until it ends (its panel handles Space, 1-9 and clicks).
             if (Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
             {
+                if (AreaMap != null && AreaMap.IsOpen)
+                {
+                    AreaMap.Close();
+                }
+
                 Hover(null);
                 return;
             }
@@ -439,6 +464,15 @@ namespace Crpg.UI.Party
                 if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Journal) && !_gameMenu.IsOpen)
                 {
                     ToggleJournal();
+                }
+
+                // BB-6: M opens and closes the map (not over the Esc menu, nor over a level-up or respec in progress,
+                // which opening the map would throw away).
+                if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.AreaMap) && !_gameMenu.IsOpen
+                    && _modal.style.display != DisplayStyle.Flex)
+                {
+                    AreaMap.Toggle();
+                    Objective.Refresh();
                 }
 
                 if (Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Menu))
@@ -462,6 +496,7 @@ namespace Crpg.UI.Party
                 _talkTarget = null;
             }
 
+            AreaMap.Tick();
             TickTalk();
             Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
@@ -787,6 +822,12 @@ namespace Crpg.UI.Party
             window.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (visible)
             {
+                // BB-6: a window opened by its key would sit hidden under the map.
+                if (AreaMap != null && AreaMap.IsOpen)
+                {
+                    AreaMap.Close();
+                }
+
                 // The sheet and the side window share the left side of the screen.
                 if (window == _sheetWindow)
                 {

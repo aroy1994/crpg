@@ -1,0 +1,117 @@
+{
+  "id": "map.mine-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deep Works",
+  "description": "A floor plan of the second level of the Deepdelve mine.",
+  "scene": "Mine_DeepWorks",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "find-hideout",
+      "target": "encounter.mine-banner-hideout"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "vettel",
+      "target": "trigger.m5-vettel"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "enter-breach",
+      "target": "exit.crack-down-to-the-breach"
+    }
+  ],
+  "bounds": {
+    "xMin": -2.3,
+    "zMin": -34.3,
+    "xMax": 84.5,
+    "zMax": 22.5
+  },
+  "places": [],
+  "points": [
+    {
+      "id": "spawn.deep-from-upper",
+      "name": "deep.from-upper",
+      "x": 4.0,
+      "z": 0.0
+    },
+    {
+      "id": "encounter.mine-flooded-gallery",
+      "name": "encounter.mine-flooded-gallery",
+      "x": 36.0,
+      "z": -6.0
+    },
+    {
+      "id": "encounter.mine-banner-patrol",
+      "name": "encounter.mine-banner-patrol",
+      "x": 36.0,
+      "z": 7.0
+    },
+    {
+      "id": "person.a-broken-tablet",
+      "name": "A Broken Tablet",
+      "x": 66.9,
+      "z": 4.2
+    },
+    {
+      "id": "person.a-letter-in-a-bedroll",
+      "name": "A Letter in a Bedroll",
+      "x": 68.5,
+      "z": -7.3
+    },
+    {
+      "id": "trigger.m5-vettel",
+      "name": "M5_Vettel",
+      "x": 70.0,
+      "z": 0.0
+    },
+    {
+      "id": "trigger.m5-vettelafter",
+      "name": "M5_VettelAfter",
+      "x": 72.0,
+      "z": 0.0
+    },
+    {
+      "id": "person.evidence-table",
+      "name": "Evidence Table",
+      "x": 73.2,
+      "z": 16.9
+    },
+    {
+      "id": "spawn.deep-from-breach",
+      "name": "deep.from-breach",
+      "x": 74.0,
+      "z": -27.0
+    },
+    {
+      "id": "encounter.mine-banner-hideout",
+      "name": "encounter.mine-banner-hideout",
+      "x": 74.0,
+      "z": 2.0
+    },
+    {
+      "id": "marker.vettel",
+      "name": "vettel",
+      "x": 74.0,
+      "z": 2.0
+    }
+  ],
+  "exits": [
+    {
+      "toScene": "Mine_UpperWorkings",
+      "id": "exit.shaft-up-to-the-upper-workings",
+      "name": "Shaft up to the Upper Workings",
+      "x": 1.2,
+      "z": 0.0
+    },
+    {
+      "toScene": "Mine_Breach",
+      "id": "exit.crack-down-to-the-breach",
+      "name": "Crack down to the Breach",
+      "x": 78.0,
+      "z": -30.0
+    }
+  ]
+}

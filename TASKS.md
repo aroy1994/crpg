@@ -2471,10 +2471,30 @@ Spec section "BB-5". The elf herbalist is Goodwife Agna Pike (W20).
 
 **Done when:** see the spec. **Result:**
 
-## [ ] BB-6 Town map and objective marker
+## [x] BB-6 Town map and objective marker
 Spec section "BB-6".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Screenshots `docs/screenshots/BB-6-1.jpg` (Silverdell's map with a followed objective) and `BB-6-2.jpg` (the Upper Workings floor plan).
+
+- **Map (M).** Opens in every story area; M or Esc closes it; it counts as a menu. It shows the area's picture, place names (from the hover names), the ways out, the party as an arrow, and a pin for each open objective; click a pin or a line in the list on the right to follow that quest. The key can be rebound (Options > Controls) and is named in How to Play. The Journal has a "Follow on the map" button on active quests.
+- **Pictures.** `CRPG > Bake Maps` (batch: `Crpg.Editor.MapBaker.BakeAllFromCommandLine`, needs graphics) photographs Silverdell and the Burnt Mill road from straight above with people, creatures, effects and developer labels hidden, and draws the picture as ink and wash on parchment in code (`MapInkStyle` holds every number). The three mine levels and the opening are floor plans drawn from the NavMesh. The chapel and the test scene have no map and say so. Six pictures, 872 KB together (budget 4 MB), in Git LFS under `Assets/_Project/Art/Maps/`. The bake report is `Logs/map-bake.txt`.
+- **Map data** is one file per scene in `Data/Maps` (`map.*`, 8 files): bounds, places, points and exits are written by the bake from the scene; only the list "this objective is at this spot" is written by hand. Every objective link found its spot on the first bake.
+- **Objective marker.** The followed objective shows as a diamond on the compass and as an arrow in a ring at the screen edge when it is off-screen; if it is in another scene the arrow points at the way out that leads there (blue ring). Hidden in dialogue, menus, combat and dreams. Options > Gameplay > "Objective markers", on by default. With nothing chosen the main quest is followed, then the newest quest.
+- **Save format:** unchanged. The followed quest is stored with the quest log only when set; old saves load as before.
+- **Fixed after seeing it in Unity:** the edge arrow was an equal-sided triangle, so once turned it was impossible to tell which way it pointed; it is now a narrow arrowhead drawn in code.
+- **Tests:** `MapTests` (EditMode, 25) and `MapSceneTests` (PlayMode, 3, all pass). Two more, `PlaytestMapKeyTests` (the real M and Esc keys, a real click on a pin), run only in the built player: simulated key presses never arrive in the editor's batch runs. They are in the built-player set and run at BB-9. EditMode after the bake: 1716 passed, 2 skipped, 0 failed.
+- **Seen in the screenshots, not changed:** "Village green" and "Tithe barn" overlap on the town map, as do one or two exit labels with the frame; the town picture shows building outlines but roofs and ground read alike. The mine and road maps have no place names (those scenes have no hover-name places), only exits.
+- **Maps must be baked again** whenever a scene builder moves things; BB-9 bakes once more after the last scene rebuild.
+- **For the Decisions Log:** the map is north-up with the party arrow showing facing; the main quest is followed by default; the marker is hidden in combat; the chapel has no map.
+- **Questions for the owner (default built):**
+  1. North up, or turned to match the camera's view? (North up.)
+  2. Should the marker show in combat? (No.)
+  3. Follow the main quest when the player has chosen nothing? (Yes, then the newest quest.)
+  4. Is "no map" right for the chapel? (Yes, with a one-line reason.)
+  5. Should the opening have a map? (Yes, a floor plan.)
+  6. Add named places to the mine levels and the Burnt Mill road? (None yet; that means adding hover names in the scene builders.)
+  7. Should people or stalls show on the town map? (People hidden; buildings and stalls kept.)
+  8. Fog of war or "discovered" places? (None; the whole map shows from the start.)
 
 ## [ ] BB-7 Rules content for levels 1–3 (cut short if time runs out)
 Spec section "BB-7".
