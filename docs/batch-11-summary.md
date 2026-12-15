@@ -8,7 +8,7 @@ Written 2026-12-15, end of Batch 11 (CC-0 to CC-5). Every CC task is `[x]`.
 - **Build 0.1.5** is in `C:\Users\antho\CRPG\Builds\` (folder and zip; the zip is 1,017 MB, up from 805 MB, because of the new textures).
 - **Playtest copy:** `C:\Users\antho\CRPG-Playtest\0.1.5\`, with a new desktop shortcut **"CRPG 0.1.5 playtest"**. The 0.1.2, 0.1.3 and 0.1.4 folders and shortcuts were not touched.
 - **Tests:** EditMode 2,056: 2,054 passed, 0 failed, 2 skipped. PlayMode in the editor 237: 160 passed, 75 skipped, 2 failed and then fixed (both were tests, not the game; they pass now). Built player: smoke test passed; 23 of 23 built-player tests passed.
-- **fps was not measured.** Your 0.1.3 playtest window has been open since 21:01 on the 14th, and the rule is to measure only when no other copy runs. This is the batch where fps matters most (new textures, SSAO, fog, real lighting), so it is question 1 below.
+- **fps** (measured 2026-12-15 morning, after the batch): every scene averages 164 to 309 fps at 1080p, and Medium's 1% low stays above 60 everywhere. Silverdell on High dips to a 1% low of 25, and a few scenes show single slow frames. Table under "fps per scene".
 - **Nobody has watched the new look in motion.** It was checked with still pictures from the game camera, two measuring tools and the tests.
 
 ## What changed, by task
@@ -50,7 +50,35 @@ The opening, the chapel, the Burnt Mill and the three mine scenes have one pictu
 
 ## fps per scene
 
-Not measured (see "In short"). What could cost frames compared with 0.1.4:
+Measured 2026-12-15 07:43 with the line below, on a test data folder (`-saveRoot` in a scratch folder) with no other game window open. RTX 4050 Laptop GPU, Core Ultra 9 185H, 32 GB, 1920×1080, vsync off. Errors logged during the tour: 0.
+
+| Scene | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |
+|---|---|---|---|---|---|
+| The Deepdelve Gate | High | 241 | 60 | 5 | 323 |
+| The Deepdelve Gate | Medium | 272 | 111 | 68 | 192 |
+| The Deepdelve Gate | Low | 301 | 69 | 57 | 108 |
+| The Chapel of St. Wendel | High | 236 | 97 | 61 | 849 |
+| The Chapel of St. Wendel | Medium | 243 | 66 | 21 | 657 |
+| The Chapel of St. Wendel | Low | 309 | 87 | 63 | 461 |
+| Silverdell | High | 164 | 25 | 4 | 755 |
+| Silverdell | Medium | 205 | 67 | 48 | 405 |
+| Silverdell | Low | 236 | 67 | 8 | 211 |
+| The Upper Workings | High | 229 | 118 | 69 | 549 |
+| The Upper Workings | Medium | 247 | 130 | 74 | 324 |
+| The Upper Workings | Low | 305 | 104 | 96 | 207 |
+| The Deep Works | High | 240 | 118 | 30 | 524 |
+| The Deep Works | Medium | 268 | 120 | 72 | 311 |
+| The Deep Works | Low | 306 | 97 | 69 | 193 |
+| The Breach | High | 228 | 99 | 51 | 740 |
+| The Breach | Medium | 257 | 135 | 104 | 441 |
+| The Breach | Low | 299 | 95 | 69 | 275 |
+| The Burnt Mill | High | 216 | 69 | 10 | 577 |
+| The Burnt Mill | Medium | 232 | 115 | 71 | 404 |
+| The Burnt Mill | Low | 293 | 96 | 16 | 249 |
+
+Every scene averages well over 60 fps on every level, and Medium's 1% low stays above 60 everywhere. The weak spot is Silverdell on High (1% low 25). Some single worst frames are very slow (4 to 16 fps): Silverdell on High and Low, the gate on High, the Burnt Mill on High and Low. These are one-off hitches, not a low frame rate, but they would show as stutters.
+
+What could cost frames compared with 0.1.4:
 
 - Real lighting on every surface instead of the flat painted shader, with normal and mask maps.
 - About 290 new textures (ground and walls at 512 to 1024, trim sheets and the leaf atlas at 2048).
@@ -60,7 +88,7 @@ Not measured (see "In short"). What could cost frames compared with 0.1.4:
 
 Shadow distances and cascades are unchanged (High 50 m and 4, Medium 35 m and 2, Low 25 m and 1). Low, Medium and High all start and render (the smoke test and the built-player tests ran on the default level); they were not compared by eye.
 
-To measure when no game window is open (about three minutes; it writes to a test data folder, not yours):
+To measure again when no game window is open (about five minutes; it writes to a test data folder, not yours):
 
 ```
 Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.5-win64\Crpg.exe -perftest Logs\cc5-perf.txt -screen-width 1920 -screen-height 1080
@@ -104,12 +132,12 @@ None had to be modelled in this batch: every surface on the spec's list was alre
 
 - **New binaries are git-ignored.** The rebuilt FBX and textures live in `Art/Generated/Blender/b2-*` on this laptop only, beside the old sets rather than over them: the old sets' files are in Git LFS and there is no room there to replace them (about 20 MB of LFS is left). Materials, prefabs, `.meta` files and build scripts are committed. A fresh clone builds the scenes from the old pieces.
 - **No lighting was baked** (the key light moves with the clock), so there was nothing to re-bake.
-- **fps not measured** (above).
+- **fps was measured after the batch** (2026-12-15), not during it, because the 0.1.3 window was open all night.
 - The **dev review scenes** were converted with everything else but not rebuilt or looked at.
 
 ## Questions for the owner
 
-1. **fps:** please close the 0.1.3 window some time and run the line above (or tell me to), so we know whether Medium holds 60 at 1080p. If it doesn't, the first levers are SSAO on Medium and texture sizes.
+1. **fps:** answered. Medium holds 60 at 1080p in every scene (table above). Open point: Silverdell on High (1% low 25) and the single slow frames. Look into those, or leave them for now?
 2. **Greybox walls:** texture the mine and Breach walls from the library next (mine rock, elder stone), or wait for proper wall pieces from Blender?
 3. **The "Daylight" slab:** let it glow again, or replace it with a real doorway piece?
 4. **Rim light** instead of the outline: right idea, and is 0.3 the right strength?
