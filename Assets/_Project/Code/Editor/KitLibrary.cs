@@ -96,7 +96,9 @@ namespace Crpg.Editor
                 // X-4: the bot's kits keep their own baked materials and are placed from their models (BotKitImporter);
                 // kit prefabs with our paint material would look wrong. (A W-1 run made these by mistake, in
                 // Prefabs/Models; that folder is git-ignored and left on disk.)
-                if (path.Replace('\\', '/').Contains("/Generated/Bot/"))
+                // AA-2: the same goes for Y-1's Blender sets (placed from their models, with their baked materials).
+                // Some of their pieces share a name with an older kit piece (barrel, crate_small, pickaxe).
+                if (path.Replace('\\', '/').Contains("/Generated/Bot/") || path.Replace('\\', '/').Contains("/Generated/Blender/"))
                 {
                     continue;
                 }
@@ -135,10 +137,14 @@ namespace Crpg.Editor
             }
 
             var guid = AssetDatabase.FindAssets($"{name} t:Prefab", new[] { PrefabFolder })
+                .Where(g => !AssetDatabase.GUIDToAssetPath(g).Replace('\\', '/').Contains(StrayFolder)) // leftovers made by mistake, same names
                 .FirstOrDefault(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)) == name);
             return guid == null ? throw new InvalidOperationException($"No kit prefab '{name}': run CRPG > Art > Build Kit Prefabs.")
                 : Cache[name] = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
         }
+
+        /// <summary>Prefabs once made here for models that are placed straight from their files (git-ignored, left on disk).</summary>
+        private const string StrayFolder = "/Prefabs/Models/";
 
         private static readonly Dictionary<string, GameObject> Cache = new Dictionary<string, GameObject>();
 

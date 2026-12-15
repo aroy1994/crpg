@@ -92,24 +92,18 @@ namespace Crpg.Editor
             {
                 var north = Box(props, "Prop Post North", new Vector3(x, 1.5f, x < 14f ? 5.5f : 1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
                 var south = Box(props, "Prop Post South", new Vector3(x, 1.5f, x < 14f ? -5.5f : -1.7f), new Vector3(0.4f, 3f, 0.4f), timber);
-                if (x >= 14f)
+                if (x >= 14f || MineKitReady)
                 {
-                    // T-2: in the tunnel the two posts become one timber frame across it (the posts still block).
-                    Dress(north, "mine_support_frame", new Vector3(x, 0f, 0f), 90f, new Vector3(1.15f, 1.05f, 1f));
+                    // AA-2: the boxes stay as they were; the timber you see (posts in the gallery, a frame across the
+                    // tunnel) is the mine kit's, placed in MineKitUpperWorkings.
+                    HideRenderer(north);
                     HideRenderer(south);
                 }
             }
 
-            // T-2: the gallery and tunnel dressed as a working mine: track, an ore cart, tools, stores, drifting dust.
-            for (var x = 15f; x < 34f; x += 2f)
-            {
-                Decor(props, "rail_straight", "Track", new Vector3(x, 0f, -0.6f), 90f);
-            }
-
-            Kit(props, "ore_cart", "Ore Cart", new Vector3(10.5f, 0f, -4.6f), 90f);
+            // T-2: the gallery and tunnel dressed as a working mine: tools, stores, drifting dust.
+            // AA-2: the track, the ore cart and the crates are the mine kit's now (MineKitUpperWorkings).
             Kit(props, "barrel", "Barrel", new Vector3(1.6f, 0f, 5f));
-            Kit(props, "crate", "Crate", new Vector3(12.8f, 0f, 4.8f), 15f);
-            Kit(props, "crate_small", "Crate", new Vector3(11.7f, 0f, 5.2f), 40f);
             Kit(props, "tools_rack", "Tool Rack", new Vector3(7f, 0f, 5.6f), 180f);
             Decor(props, "pickaxe", "Pickaxe", new Vector3(3f, 0f, -5f), 30f);
             Decor(props, "collapse_beams", "Fallen Timbers", new Vector3(38.5f, 0f, -4f), 20f);
@@ -145,8 +139,8 @@ namespace Crpg.Editor
 
             Label(labels, "Trapped miners", new Vector3(44f, 5f, 30f), 1.2f);
 
-            Dress(Box(props, "Crate 1", new Vector3(38f, 0.5f, -32f), new Vector3(1f, 1f, 1f), timber), "crate", new Vector3(38f, 0f, -32f), 0f, Vector3.one * 1.08f);
-            Dress(Box(props, "Crate 2", new Vector3(39.2f, 0.4f, -32.4f), new Vector3(0.8f, 0.8f, 0.8f), timber, 20f), "crate_small", new Vector3(39.2f, 0f, -32.4f), 20f, Vector3.one * 1.4f);
+            MineKitDress(Box(props, "Crate 1", new Vector3(38f, 0.5f, -32f), new Vector3(1f, 1f, 1f), timber), "mine_crate_large", "crate", new Vector3(38f, 0f, -32f), 0f, Vector3.one * 1.08f);
+            MineKitDress(Box(props, "Crate 2", new Vector3(39.2f, 0.4f, -32.4f), new Vector3(0.8f, 0.8f, 0.8f), timber, 20f), "mine_crate_small", "crate_small", new Vector3(39.2f, 0f, -32.4f), 20f, Vector3.one * 1.4f);
             Decor(props, "candle_cluster", "Tobs's Candles", new Vector3(45.5f, 0f, -32.6f));
             Box(props, "Bedroll", new Vector3(44f, 0.08f, -31f), new Vector3(1f, 0.15f, 2f), Mat("Bedroll", new Color(0.4f, 0.32f, 0.22f)));
             Label(labels, "Tobs's hiding place", new Vector3(42f, 5f, -29f), 1.2f);
@@ -162,8 +156,7 @@ namespace Crpg.Editor
             var kegs = Box(props, "Powder Kegs", new Vector3(77f, 0.5f, -6f), new Vector3(1.2f, 1f, 1.2f), Mat("Powder Keg", new Color(0.3f, 0.2f, 0.12f)));
             Dress(kegs, "powder_kegs_stack", new Vector3(77f, 0f, -6f), 0f, Vector3.one);
             Decor(props, "fuse_coil", "Fuse", new Vector3(75.2f, 0f, -5.4f), 160f);
-            Kit(props, "crate", "Crate", new Vector3(78.6f, 0f, -3.6f), 10f);
-            Decor(props, "winch", "Shaft Winch", new Vector3(78f, 0f, 5f), 90f);
+            // AA-2: their crates and the shaft's winch are the mine kit's now (MineKitUpperWorkings).
             Label(labels, "Saboteurs' working", new Vector3(73f, 6f, -4f), 1.2f);
             // T-5: if digging out every miner took hours, the saboteurs are gone down the shaft before the party arrives.
             var saboteurs = Encounter("encounter.mine-saboteurs", new Vector3(72f, 0f, -2f), false, "creature.hollow-banner-cutthroat", "creature.hollow-banner-cutthroat");
@@ -175,6 +168,7 @@ namespace Crpg.Editor
             ReadSpot(Gate(env, "Shaft (cracked)", "flag.m4-done", false), "Cracked Shaft", new Vector3(78f, 1.4f, 3.4f), "M3_ShaftShut");
             Spawn(spawns, UpperFromDeepSpawn, new Vector3(74f, 0f, 4f), 270f);
 
+            MineKitUpperWorkings(props, lights);
             UpperWorkingsClutter(env, props);
             Area(Root("Areas"), "area.mine-upper-workings", Vector3.zero, Vector3.zero);
             UpperWorkingsBooks();
@@ -254,10 +248,10 @@ namespace Crpg.Editor
                 Box(props, $"Hideout Bedroll {i + 1}", new Vector3(66.5f + (i * 2f), 0.08f, -8f), new Vector3(1f, 0.15f, 2f), Mat("Bedroll", new Color(0.4f, 0.32f, 0.22f)));
             }
 
-            Dress(Box(props, "Hideout Crates", new Vector3(80f, 0.6f, -8f), new Vector3(1.2f, 1.2f, 1.2f), timber), "crate", new Vector3(80f, 0f, -8f), 0f, Vector3.one * 1.3f);
+            MineKitDress(Box(props, "Hideout Crates", new Vector3(80f, 0.6f, -8f), new Vector3(1.2f, 1.2f, 1.2f), timber), "mine_crate_stack", "crate", new Vector3(80f, 0f, -8f), 0f, Vector3.one * 1.3f);
             Kit(props, "barrel", "Barrel", new Vector3(81f, 0f, -5.6f));
             Kit(props, "sack_pile", "Stores", new Vector3(65.6f, 0f, 5f), 90f);
-            Decor(props, "ladder", "Ladder Up", new Vector3(0.7f, 0f, 2.6f), 90f);
+            // AA-2: the ladder up is the mine kit's now, in the shaft's timbers (MineKitDeepWorks).
             Particles(props, "Dust", new Vector3(20f, 1.5f, 0f), ParticleLook.Dust, 0.7f);
             Label(labels, "Hollow Banner hideout", new Vector3(73f, 6f, -4f), 1.2f);
             // T-5 (M5): Vettel's crew waits to talk (a parley): the story trigger opens it; a peaceful end hides them.
@@ -285,6 +279,7 @@ namespace Crpg.Editor
             Exit(Gate(env, "Crack (open)", "flag.m5-done", true), "Crack down to the Breach", new Vector3(78f, 0.6f, -30f), new Vector3(2f, 1.2f, 2.5f), SceneNames.MineBreach, BreachFromDeepSpawn, Mat("Breach Glow", new Color(0.2f, 0.1f, 0.3f), 0.2f, new Color(0.3f, 0.1f, 0.5f)));
             Spawn(spawns, DeepFromBreachSpawn, new Vector3(74f, 0f, -27f), 0f);
 
+            MineKitDeepWorks(props, lights);
             Area(Root("Areas"), "area.mine-deep-works", Vector3.zero, Vector3.zero);
             DeepWorksBooks();
             FinishScene(scene, SceneNames.MineDeepWorks, env, new Rect(-5f, -38f, 92f, 64f), start);
@@ -433,6 +428,7 @@ namespace Crpg.Editor
                 Glow(lights, "Violet Trace", new Vector3(x, 0.8f, z), WardViolet, 7f, 1.3f);
             }
 
+            MineKitBreach(props);
             Area(Root("Areas"), "area.mine-breach", Vector3.zero, Vector3.zero);
             BreachBooks();
             FinishScene(scene, SceneNames.MineBreach, env, new Rect(-5f, -20f, 90f, 40f), start);

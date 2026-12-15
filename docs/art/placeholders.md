@@ -42,6 +42,28 @@ Scenes: Opening_Deepdelve, Chapel_StWendel, Silverdell, Mine_UpperWorkings, Mine
 | The sump | Deep Works | ✅ An animated slime skin on the water (it heaves, crawls and catches the light). |
 | Greybox boxes for walls, floors and buildings | all | Most are dressed with the Blender kit (T-2 to T-6). The rest are listed in `docs/art/prop-kit.md`. |
 
+## The mine scenes: the Blender mine kit (AA-2)
+
+Placed by `GreyboxBuilder.BlenderMine.cs` from `Art/Generated/Blender/mine-kit` and `clutter`. Layout, routes, exits, quest objects, lore books and encounters are unchanged. Where a model file is missing (they are laptop-only), the old prop is used instead.
+
+| What | Where | Was | Now |
+|---|---|---|---|
+| Timber frames across the 4 m tunnels | Opening, Upper Workings, Deep Works (south tunnel) | T-2 `mine_support_frame` (Upper Workings tunnel, Opening tunnel); nothing in the other tunnels | ✅ `mine_timber_frame`, stretched to 3.75 m wide and 3 m tall |
+| Posts in the entrance gallery | Upper Workings | greybox timber boxes | ✅ `mine_timber_post` (the boxes stay, unseen) |
+| The mine gate | Opening | T-2 `mine_support_frame`, scaled up | ✅ `mine_timber_double_frame`, scaled to the 5 m mouth |
+| Track | Opening (yard and deep gallery), Upper Workings, Deep Works | T-2 `rail_straight` (yard, Upper Workings tunnel) | ✅ `mine_rail_straight`, a `mine_rail_curve` siding in the Upper Workings, `mine_rail_end_stop` at each line's end |
+| Ore carts | Opening, Upper Workings, Deep Works | T-2 `ore_cart` (two) | ✅ `mine_cart_loaded`, `mine_cart_empty`, `mine_cart_wrecked`, `mine_hand_cart` |
+| Crates | Opening, Upper Workings, Deep Works | T-2 `crate`, `crate_small` | ✅ `mine_crate_stack`, `mine_crate_large`, `mine_crate_small` |
+| Lantern posts under the lamps | all three | T-2 `lantern_post` | ✅ `mine_lantern_post`; the lamp's own light now sits in the lantern (no light added) |
+| The shaft winch | Upper Workings | T-2 `winch` | ✅ `mine_windlass` inside a `mine_timber_box` |
+| Ladders | Opening (the way out), Deep Works, the Breach's crack | T-2 `ladder` | ✅ `mine_ladder` |
+| Shoring on the walls | all three | nothing | ✅ `mine_shoring_panel` on north and east walls (the ones the camera faces) |
+| Tools and camp things | all three, and the Breach's crack | T-2 `pickaxe` (one) | ✅ clutter set: picks, shovels, buckets, bottles, packs, bedrolls, a crate table |
+| Rock walls | all three | T-2 rock chunks on greybox blocks | Kept. The kit's tunnel modules are one mesh each (floor and both walls), so a wall can't fade on its own; see the AA-2 Result. |
+| Bedrolls | Upper Workings (Tobs), Deep Works (hideout) | greybox boxes | Kept: the clutter set only has a rolled bedroll (two of those lie beside them). |
+| Barrels, sacks, tool rack, powder kegs, rubble | all three | T-2 kit | Kept: the mine kit has no piece for them. |
+| The Breach past the breach line | Mine_Breach | Elder kit only | Unchanged: nothing of the mine is placed there. |
+
 ## How it's built
 
 - Figures: `Tools/Blender/build_figures.py` writes `Assets/_Project/Art/Generated/Figures/*.fbx` and `Tools/Blender/Sources/figures.blend`.

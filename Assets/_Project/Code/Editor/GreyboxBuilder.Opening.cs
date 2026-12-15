@@ -57,7 +57,8 @@ namespace Crpg.Editor
             PaintedGround(dressing, "Ground-Opening", OpeningYard, 26f, OpeningGround, MineFaceLift);
             HideRenderer(Box(env, "Hill", new Vector3(-7f, 5f, 0f), new Vector3(6f, 10f, 40f), rock));
             Box(env, "Mine Mouth", new Vector3(-10.2f, 2f, 0f), new Vector3(0.6f, 4f, 5f), dark);
-            Kit(env, "mine_support_frame", "Mine Gate", new Vector3(-10.8f, 0f, 0f), 90f, new Vector3(2f, 1.7f, 1.4f));
+            // AA-2: the gate's timbers, the track, the crates by the powder and (inside) the tunnel frames, the carts,
+            // the dropped pick and the ladder are the mine kit's now: all placed in MineKitOpening.
             Kit(env, "headframe", "Headframe", new Vector3(-14f, 0f, 9f), 0f);
             foreach (var (kitName, x, z, scale) in new[] { ("rock_wall_c", -9f, -5f, 1.7f), ("rock_wall_a", -9f, 5.5f, 1.6f), ("rock_wall_b", -8.5f, -11f, 1.6f), ("boulder", -9f, 12.5f, 1.1f) })
             {
@@ -68,15 +69,8 @@ namespace Crpg.Editor
             KeepOut(Kit(env, "tent_large", "Mess Tent", new Vector3(-30f, 0f, 9f), 180f));
             Kit(env, "wagon", "Ore Wagon", new Vector3(-27f, 0f, -9f), 80f);
             Kit(env, "powder_kegs_stack", "Powder", new Vector3(-14f, 0f, -6f), 20f);
-            Kit(env, "crate", "Crate", new Vector3(-16f, 0f, -7.5f), 10f);
-            Kit(env, "crate_small", "Crate", new Vector3(-17.2f, 0f, -7.2f), 40f);
             Kit(env, "barrel", "Water Barrel", new Vector3(-20.5f, 0f, 6.5f));
             Kit(env, "tools_rack", "Tool Rack", new Vector3(-18f, 0f, 9.5f), 180f);
-            for (var x = -20f; x < -11f; x += 2f)
-            {
-                Decor(env, "rail_straight", "Track", new Vector3(x, 0f, 0f), 90f);
-            }
-
             var fire = Cylinder(env, "Camp Fire", new Vector3(-22f, 0.15f, 2f), new Vector3(1.2f, 0.15f, 1.2f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
             UnityEngine.Object.DestroyImmediate(fire.GetComponent<Collider>());
             Particles(props, "Camp Fire Flames", new Vector3(-22f, 0.2f, 2f), ParticleLook.Fire, 0.8f);
@@ -153,8 +147,6 @@ namespace Crpg.Editor
             rush.AddComponent<StageMarker>().Id = "cold-rush";
             OneShot(Particles(rush, "Cold Rush Sparks", new Vector3(68f, 2f, 5f), ParticleLook.Embers, 1.2f), 50);
             Lamp(lights, "Gallery Lamp (guttering)", new Vector3(63f, 0f, -6f), LampWarm, 8f);
-            Kit(props, "pickaxe", "Dropped Pick", new Vector3(65f, 0f, 2f), 40f);
-            Kit(props, "ore_cart", "Overturned Cart", new Vector3(72.5f, 0f, -5f), 30f);
             Decor(props, "collapse_beams", "Fallen Timbers", new Vector3(73f, 0f, 3f), 200f);
             Particles(props, "Dust", new Vector3(66f, 1.5f, 0f), ParticleLook.Dust, 0.8f);
             Trigger(story, "Opening_Collapse", new Vector3(51f, 1f, 0f), new Vector3(3f, 4f, 4f), "flag.m1-collapse", "flag.m1-marked");
@@ -168,14 +160,8 @@ namespace Crpg.Editor
             OneShot(Particles(fallDust, "Collapse Smoke", new Vector3(56f, 1.5f, 0f), ParticleLook.Smoke, 1.6f), 30);
 
             Lamp(lights, "Tunnel Lantern", new Vector3(48f, 0f, 1.4f), LampWarm, 8f);
-            for (var x = 47f; x < 60f; x += 5f)
-            {
-                Decor(props, "mine_support_frame", "Tunnel Frame", new Vector3(x, 0f, 0f), 90f, new Vector3(1.15f, 1.05f, 1f));
-            }
-
             Lamp(lights, "Old Working Lamp", new Vector3(34f, 0f, -5.5f), LampWarm, 9f);
             Kit(props, "barrel", "Barrel", new Vector3(33f, 0f, 6f));
-            Kit(props, "crate", "Crate", new Vector3(42.8f, 0f, 6f), 20f);
             Decor(props, "rubble_small", "Loose Rock", new Vector3(40f, 0f, -5.6f));
             // P-2 fix 13: the first rat sits in a little light, so the player sees it before the tutorial fight starts.
             Lamp(lights, "Rat Nest Glow", new Vector3(37.5f, -1f, 4f), LampWarm, 5f);
@@ -193,13 +179,12 @@ namespace Crpg.Editor
             DressLying(miner, "Dace Hollin", new Vector3(21.4f, 0f, 3f), 90f);
             Label(daceGate, "Dace Hollin", new Vector3(20.5f, 1.8f, 3f), 0.7f);
             Decor(props, "collapse_beams", "Fallen Prop", new Vector3(21f, 0f, 3.2f), 10f, 0.6f);
-            var ladder = Decor(props, "ladder", "Ladder Up", new Vector3(18.7f, 0f, -3.5f), 90f);
-            ClickableLadder(ladder, new Vector3(19f, 0f, -3.5f));
             Lamp(lights, "Daylight", new Vector3(19f, 2f, -3.5f), new Color(0.75f, 0.8f, 0.9f), 8f, "dim");
             Trigger(story, "Opening_InjuredMiner", new Vector3(23f, 1f, 0f), new Vector3(2f, 4f, 10f), "flag.m1-miner-found", "flag.m1-collapse");
             Trigger(story, "Opening_Daylight", new Vector3(19f, 1f, -3.5f), new Vector3(2.4f, 4f, 2.4f), "flag.m1-escaped", "flag.m1-miner-found");
             Label(labels, "Daylight above", new Vector3(19f, 4.5f, -3.5f), 0.9f, new Color(0.9f, 0.9f, 0.85f));
 
+            MineKitOpening(env, props, lights);
             Area(areas, "area.deepdelve-deep-gallery", new Vector3(47f, 1f, 0f), new Vector3(64f, 10f, 24f));
             Area(areas, "area.deepdelve-approach", Vector3.zero, Vector3.zero);
             FinishScene(scene, SceneNames.Opening, env, new Rect(-46f, -16f, 126f, 32f), start);
