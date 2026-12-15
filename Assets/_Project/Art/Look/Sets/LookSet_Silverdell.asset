@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee8cdda296fd9a589ae3c89b156af346, type: 3}
+  m_Name: LookSet_Silverdell
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Art.AreaLookSet
+  entries:
+  - Look: {fileID: 11400000, guid: 53233ab98fa95d74f896e464f2ece1ec, type: 2}
+    AreaIds:
+    - area.silverdell-old-dell
+  - Look: {fileID: 11400000, guid: 78cab03c37401e140b906831bb5a7d86, type: 2}
+    AreaIds:
+    - area.silverdell-diggings
+    - area.lucky-strike
+    - area.grey-company-camp
+  blendSeconds: 2.5

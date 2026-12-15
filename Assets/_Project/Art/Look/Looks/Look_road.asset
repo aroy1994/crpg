@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd50bfdd69fada9f504d2f424bf6e9cf, type: 3}
+  m_Name: Look_road
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Art.AreaLook
+  lookId: road
+  followsClock: 0
+  fixedTime: 1
+  day:
+    KeyColor: {r: 0.92, g: 0.93, b: 0.95, a: 1}
+    KeyIntensity: 1
+    KeyPitch: 55
+    KeyYaw: -40
+    ShadowStrength: 0.55
+    Sky: {r: 0.62, g: 0.65, b: 0.7, a: 1}
+    Equator: {r: 0.52, g: 0.52, b: 0.5, a: 1}
+    Ground: {r: 0.3, g: 0.28, b: 0.24, a: 1}
+    Reflections: 0.4
+    FogColor: {r: 0.66, g: 0.68, b: 0.68, a: 1}
+    FogStart: 22
+    FogEnd: 170
+    Exposure: 0.2
+    WarmLights: 1
+    CoolLights: 1
+    FigureRim: 0.25
+    Profile: {fileID: 11400000, guid: 538fd945317c1444e80d39266fafc477, type: 2}
+  dusk:
+    KeyColor: {r: 1, g: 0.68, b: 0.46, a: 1}
+    KeyIntensity: 1.15
+    KeyPitch: 26
+    KeyYaw: -40
+    ShadowStrength: 0.85
+    Sky: {r: 0.46, g: 0.46, b: 0.58, a: 1}
+    Equator: {r: 0.4, g: 0.35, b: 0.33, a: 1}
+    Ground: {r: 0.21, g: 0.18, b: 0.16, a: 1}
+    Reflections: 0.35
+    FogColor: {r: 0.46, g: 0.38, b: 0.36, a: 1}
+    FogStart: 20
+    FogEnd: 140
+    Exposure: 0.25
+    WarmLights: 1.2
+    CoolLights: 1
+    FigureRim: 0.35
+    Profile: {fileID: 11400000, guid: 5d15a2b5ad501c34889bfaaaf4ebc526, type: 2}
+  night:
+    KeyColor: {r: 0.56, g: 0.67, b: 0.96, a: 1}
+    KeyIntensity: 0.7
+    KeyPitch: 42
+    KeyYaw: -40
+    ShadowStrength: 0.65
+    Sky: {r: 0.33, g: 0.41, b: 0.6, a: 1}
+    Equator: {r: 0.26, g: 0.29, b: 0.4, a: 1}
+    Ground: {r: 0.16, g: 0.17, b: 0.23, a: 1}
+    Reflections: 0.2
+    FogColor: {r: 0.14, g: 0.18, b: 0.27, a: 1}
+    FogStart: 18
+    FogEnd: 120
+    Exposure: 0.3
+    WarmLights: 1.5
+    CoolLights: 1
+    FigureRim: 0.5
+    Profile: {fileID: 11400000, guid: 1c624ce5f587b4a4ebb706fce8cd3dc4, type: 2}
