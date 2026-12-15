@@ -137,6 +137,7 @@ highest-priority eligible dream plays once, in the dream presentation (dark viol
 
 ## Saving
 - `<<autosave>>` makes an autosave (before big choices). It's skipped in combat and within 30 seconds of the last.
+- `<<autosave_now>>` (BB-1) is the same without the 30-second rule. Only for the few places where the story must be on disk (the end of the chapter).
 - The player can't save during a conversation. Loading an autosave made mid-conversation puts the party back where
   they stood, before talking. Yarn variables, visit counts and check attempts are all in the save.
 
@@ -213,6 +214,9 @@ penny, shilling, crown and sovereign (cp, sp, gp, pp). Townsfolk say "the ring-p
 - Banter is two to four lines between companions (`Dialogue/Companions/Banter.yarn`). A companion quest's opening scene uses the
   same data with one companion (`banter.c1-start`, `c2-start`, `c3-request`, `c3-margin`).
 - The scripted PlayMode tests switch banter off (`StoryDirector.BanterOn`); `CompanionQuestSceneTests` switches it on.
-- `<<end_screen>>` (T-6) shows the end-of-chapter summary and waits until the player closes it.
+- `<<end_screen>>` (T-6) shows the end-of-chapter summary and waits until the player closes it. BB-1: the summary gains the grant of Lowmere and Lady Thorne's debts (worded in `Data/Settings/settings.ending.json`), and its last card is the readable named there (`lastCard`).
+- `<<before_council>>` (BB-1) shows the point-of-no-return card and waits until the player closes it: every side and companion quest still unfinished, with what it would add. The list is built from the quests' own data (`beforeNoReturn` in `Data/Quests/`); follow it with the "Go to the council." / "Not yet." options.
+- `#check:religion:level` (BB-1): write `level` in place of the number and the DC comes from the level table (GM Core's DC by level), by the main character's level.
+- A readable's text may say `{player}` for the player character's name, and may carry `alternates` (another wording while a flag is set). A paper that turns up in the pack after a rest is listed in `Data/Settings/settings.rest-notes.json`.
 - A narration line must never have a colon after its first few words: Yarn reads "The far wall is carved: rings" as a
   speaker called "The far wall is carved". A lint test checks every script.

@@ -41,5 +41,11 @@
     "items": [],
     "standing": {},
     "heroPoints": 0
+  },
+  "beforeNoReturn": {
+    "adds": "Proof: +1 for Penn's private ledger.",
+    "doneFlag": "flag.s2-ledger-taken",
+    "addsWhenDone": "Proof: already counted. Penn's fate if finished.",
+    "listBeforeStarted": true
   }
 }

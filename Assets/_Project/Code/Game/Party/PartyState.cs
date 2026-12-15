@@ -23,7 +23,7 @@ namespace Crpg.Game.Party
             Standing = new PlayerStanding(registry, () => Clock.Seconds);
             Flags = new StoryFlags(registry);
             Quests = new QuestLog(this);
-            Library = new Library(registry, Flags);
+            Library = new Library(registry, Flags) { PlayerName = () => MainCharacter?.Name };
             Standing.PartyCompanions = () => _members.Where(m => m.IsCompanion).Select(m => m.Build.CompanionId);
             Standing.Changed += change =>
             {

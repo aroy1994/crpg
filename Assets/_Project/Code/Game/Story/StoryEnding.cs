@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
 using Crpg.Game.Party;
 
 namespace Crpg.Game.Story
@@ -24,15 +26,46 @@ namespace Crpg.Game.Story
 
         public const string EndMarkStageFlag = "flag.end-mark-stage";
 
+        /// <summary>
+        /// BB-1: the end screen's last card (Blackwood's note, the same for every ending), ready for the panel; null when
+        /// the content names none. Set by <see cref="Show"/> before <see cref="Shown"/> is raised.
+        /// </summary>
+        public static ReadableData LastCard { get; private set; }
+
         public static void Show(PartyState party)
         {
             party.Flags.Set(EndMarkScoreFlag, party.Standing.Get(StandingIds.Mark));
             party.Flags.Set(EndMarkStageFlag, party.Standing.GetMarkStage());
+            LastCard = TakeLastCard(party);
             Showing = Summarize(party);
             Shown?.Invoke(Showing);
         }
 
-        public static void Close() => Showing = null;
+        public static void Close()
+        {
+            Showing = null;
+            LastCard = null;
+        }
+
+        /// <summary>BB-1: the ending's data (settings.ending), or null in content without one.</summary>
+        public static EndingSettingsData Settings(PartyState party) =>
+            party.Registry.OfType<SettingsData>().Select(s => s.Ending).FirstOrDefault(e => e != null);
+
+        /// <summary>BB-1: the holder of the proof, by the ending's data, or null before the proof is given.</summary>
+        public static EndingPatronData Patron(PartyState party) =>
+            Settings(party)?.Patrons.FirstOrDefault(p => party.Flags.GetBool(p.ProofFlag));
+
+        /// <summary>The last card as the reading panel shows it. The note goes into the Library, to reread later.</summary>
+        private static ReadableData TakeLastCard(PartyState party)
+        {
+            var id = Settings(party)?.LastCard;
+            if (string.IsNullOrEmpty(id) || !party.Library.IsText(id))
+            {
+                return null;
+            }
+
+            return Library.View(party.Library.Read(id).Entry);
+        }
 
         /// <summary>One line per big choice, in story order. Lines for choices the player never met are left out.</summary>
         public static IReadOnlyList<string> Summarize(PartyState party)
@@ -105,6 +138,14 @@ namespace Crpg.Game.Story
             else if (F("flag.m7-proof-blackwood"))
             {
                 lines.Add("You sold the proof to Blackwood. The Free Lords won't forget it.");
+            }
+
+            // BB-1: the grant of Lowmere and Lady Thorne's debts, by who holds the proof. The words are data.
+            var patron = Patron(party);
+            if (patron != null)
+            {
+                lines.Add(patron.Lowmere);
+                lines.Add(patron.Debts);
             }
 
             if (F("flag.m7-vane-arrested"))

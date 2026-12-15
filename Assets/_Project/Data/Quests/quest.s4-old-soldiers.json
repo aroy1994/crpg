@@ -29,5 +29,11 @@
     "items": [],
     "standing": {},
     "heroPoints": 0
+  },
+  "beforeNoReturn": {
+    "adds": "Proof: +1 if Bea Holloway stands with you.",
+    "doneFlag": "flag.s4-recruited",
+    "addsWhenDone": "Proof: already counted. The road's reward if finished.",
+    "listBeforeStarted": true
   }
 }

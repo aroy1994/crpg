@@ -40,9 +40,11 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "atonement_cost", (Func<float>)(() => api().AtonementCost()));
             Command(runner, "read", (Func<string, System.Collections.IEnumerator>)(id => Read(api(), id)));
             Command(runner, "end_screen", (Func<System.Collections.IEnumerator>)(() => EndScreen(api())));
+            Command(runner, "before_council", (Func<System.Collections.IEnumerator>)(() => BeforeCouncil(api())));
             Command(runner, "set_flag", (Action<string, string>)((id, value) => api().SetFlag(id, value)));
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
+            Command(runner, "autosave_now", (Action)(() => api().RequestAutosaveNow()));
             Command(runner, "hero_point", (Action)(() => api().AwardHeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(api().Party.Registry).Milestone)));
 
             Command(runner, "quest_start", (Action<string>)(id => api().QuestStart(id)));
@@ -116,6 +118,16 @@ namespace Crpg.Unity.Dialogue
         private static System.Collections.IEnumerator Read(Crpg.Game.Dialogue.DialogueApi api, string id)
         {
             api.Read(id);
+            while (Crpg.Game.Story.Readables.HasViewer && Crpg.Game.Story.Readables.Showing != null)
+            {
+                yield return null;
+            }
+        }
+
+        /// <summary>BB-1: the point-of-no-return card; the conversation waits while the player reads the list.</summary>
+        private static System.Collections.IEnumerator BeforeCouncil(Crpg.Game.Dialogue.DialogueApi api)
+        {
+            api.ShowUnfinishedQuests();
             while (Crpg.Game.Story.Readables.HasViewer && Crpg.Game.Story.Readables.Showing != null)
             {
                 yield return null;

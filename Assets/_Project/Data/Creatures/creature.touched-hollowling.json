@@ -120,7 +120,7 @@
         "trait.fortune",
         "trait.unholy"
       ],
-      "description": "Once a day offers a deal: for an hour the target may roll one attack or save twice and take the better. If the target dies within that hour, its soul is forfeit.",
+      "description": "Once a day offers a deal: for an hour the target may roll one attack or save twice and take the better.",
       "needsEngineSupport": true,
       "engineSupportReason": "a story hook, not modelled"
     }
@@ -152,8 +152,8 @@
     }
   ],
   "loreFacts": [
-    "its sting carries a numbing venom",
-    "it can vanish from sight; listen for the murmur",
-    "it repeats what the voice offers; it doesn't understand the words"
+    "Holy power hurts it; poison barely does.",
+    "It can turn invisible; listen for the murmur.",
+    "It is only a cave bat. What it murmurs is not its own, and it has no idea what it is saying."
   ]
 }

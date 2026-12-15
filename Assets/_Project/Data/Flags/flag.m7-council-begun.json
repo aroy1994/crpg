@@ -1,0 +1,10 @@
+{
+  "id": "flag.m7-council-begun",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The council has begun",
+  "description": "BB-1: the player chose \"Go to the council\" at the point of no return on the chapel green.",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_BeforeCouncil."
+}

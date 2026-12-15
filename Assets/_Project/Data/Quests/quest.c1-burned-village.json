@@ -20,5 +20,10 @@
       ]
     }
   ],
-  "failedText": "Wren is gone. Whatever happens to Edwin Harrow now, she won't be there to see it."
+  "failedText": "Wren is gone. Whatever happens to Edwin Harrow now, she won't be there to see it.",
+  "beforeNoReturn": {
+    "adds": "No proof. Captain Harrow answers for Lowmere. It can wait until after the council, unless the proof is sold to Blackwood.",
+    "listBeforeStarted": true,
+    "requiresCompanion": "companion.wren-ashby"
+  }
 }

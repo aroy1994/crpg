@@ -364,6 +364,10 @@ namespace Crpg.Editor
             Trigger(story, "M7_Return", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m7-started", "flag.m6-done");
             Trigger(story, "M7_Council", new Vector3(-24f, 1f, 11f), new Vector3(14f, 4f, 9f), "flag.m7-council", "flag.m7-started");
             Trigger(story, "M7_AfterWren", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m7-wren-yielded", "flag.m7-wren-fought");
+
+            // BB-1: the end screen now comes before the epilogue dream. A game loaded from the autosave made at the end
+            // screen (or left to the main menu from it) has the story done but the dream unseen: it plays here.
+            Trigger(story, "M7_Dream", new Vector3(-6f, 1f, 6f), new Vector3(140f, 10f, 110f), "flag.m7-dream-seen", "flag.m7-done");
             var council = Root("M7 Council");
             council.transform.position = new Vector3(-24f, 0f, 12f);
             council.AddComponent<StageMarker>().Id = "council";

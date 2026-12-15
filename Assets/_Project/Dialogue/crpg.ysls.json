@@ -125,7 +125,14 @@
       "yarnName": "end_screen",
       "definitionName": "end_screen",
       "language": "csharp",
-      "documentation": "T-6: show the end screen (a summary of the player's choices) and wait until the player closes it.",
+      "documentation": "T-6: show the end screen (a summary of the player's choices, then Blackwood's note as its last card) and wait until the player closes it.",
+      "parameters": []
+    },
+    {
+      "yarnName": "before_council",
+      "definitionName": "before_council",
+      "language": "csharp",
+      "documentation": "BB-1: show the point-of-no-return card (the side and companion quests still unfinished, and what each would add) and wait until the player closes it.",
       "parameters": []
     },
     {
@@ -164,6 +171,13 @@
       "definitionName": "autosave",
       "language": "csharp",
       "documentation": "Autosave now (before a big choice).",
+      "parameters": []
+    },
+    {
+      "yarnName": "autosave_now",
+      "definitionName": "autosave_now",
+      "language": "csharp",
+      "documentation": "BB-1: an autosave that isn't skipped for coming within 30 seconds of the last one (the end of the chapter).",
       "parameters": []
     },
     {

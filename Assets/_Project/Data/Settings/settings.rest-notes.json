@@ -1,0 +1,25 @@
+{
+  "id": "settings.rest-notes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rest notes",
+  "description": "BB-1: papers that turn up in the pack after a completed rest. The unsigned note (R22, version A) comes after the first rest in Silverdell once the Breach is done.",
+  "restNotes": {
+    "notes": [
+      {
+        "readable": "readable.circle-note",
+        "item": "item.circle-note",
+        "requiresFlags": [
+          "flag.m6-done"
+        ],
+        "areas": [
+          "area.lucky-strike",
+          "area.grey-company-camp"
+        ],
+        "onceFlag": "flag.circle-note-found",
+        "toast": "Something has been left in your pack.",
+        "node": "CircleNote_Found"
+      }
+    ]
+  }
+}
