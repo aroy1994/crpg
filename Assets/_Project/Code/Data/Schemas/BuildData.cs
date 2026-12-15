@@ -284,6 +284,12 @@ namespace Crpg.Data
         public string EyeColor { get; set; }
 
         public string ClothingColor { get; set; }
+
+        /// <summary>
+        /// BB-5: for a model body ("body.model.*", <see cref="HeroBodyData"/>): which of its clothes tints is worn, by
+        /// the tint's ID; null or empty is the model's own colors. Builds and saves from before BB-5 have none.
+        /// </summary>
+        public string ClothingTint { get; set; }
     }
 
     /// <summary>The attribute boosts chosen at creation (all at once, as the rules do it).</summary>

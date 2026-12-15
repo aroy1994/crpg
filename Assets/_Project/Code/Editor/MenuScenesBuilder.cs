@@ -111,6 +111,11 @@ namespace Crpg.Editor
             figure.Body = body.transform;
             figure.BodyRenderer = body.GetComponent<Renderer>();
 
+            // BB-5: the bodies a new character can pick, as real models (none on a computer without the model files:
+            // the screen then offers the stand-in presets on the capsule above).
+            var library = new GameObject("Party Figures").AddComponent<Crpg.Unity.Art.PartyFigures>();
+            GreyboxBuilder.HeroBodyLibrary(library);
+
             var pedestal = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             pedestal.name = "Pedestal";
             UnityEngine.Object.DestroyImmediate(pedestal.GetComponent<Collider>());

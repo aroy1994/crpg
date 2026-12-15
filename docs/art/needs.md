@@ -77,3 +77,24 @@ A rigged model replaces a stand-in by being added to `FigureLooks` in `GreyboxBu
 ### Spell effects (BB-4)
 
 Every damage type has its own look in four shapes (bolt, ray, cone, burst), chosen from the spell's data. The Hovl *Magic Effects FREE* pack has impacts and area bursts but **no projectiles, beams or cones**, so those three shapes are our own particle systems in each element's color and behavior. A free pack with bolts and beams (search "projectiles free" on the Asset Store) would make them richer.
+
+## The hero's bodies (BB-5)
+
+Character creation now offers the imported Meshy models as the hero's body, by ancestry (`Assets/_Project/Data/Bodies/`, one file per body). Only generic models are offered, never a model that plays someone the story names. What there is today, and what is missing:
+
+| Ancestry | Bodies offered | Gap |
+|---|---|---|
+| Human | 7: carter, stable-hand, courier, farmhand (men); laborer, weaver, market-trader (women) | All are townsfolk in working clothes. **No adventurer-looking human** (armor, robes, a traveller's cloak), and none that reads as a caster or a priest. |
+| Dwarf | 2: dwarf-miner, dwarf-smith (both men) | **No dwarf woman** (Brunna Ironvein's model is hers alone). The smith is also the smith standing in the Ironvein Smithy. |
+| Elf | 1: elf-scribe (a man) | **Only one elf, and no elf woman.** The elf herbalist from BB-5 item 1 is Agna Pike's, so she doesn't count. |
+| Halfling | 2: halfling-cook, innkeeper (both men) | **No halfling woman.** The innkeeper model is also Barnaby Crook at the Lucky Strike, so a hero in that body meets his double; a second generic halfling would let us drop it. |
+| Reedfolk and later ancestries | none | They keep the stand-in capsule figure until a model exists. |
+
+Wanted, in order: an elf woman and a second elf man; a dwarf woman; a halfling woman and a halfling who isn't the innkeeper; two or three humans dressed for adventure (one in armor, one in robes), men and women.
+
+Other limits the models set:
+
+- **Clothes tint only.** Each model is one painted texture with no hair or skin masks, so hair, skin and eye color can't be changed, and creation hides those rows for a model body. The clothes tint recolors every pixel that isn't skin-colored, so grey or white hair and beards stay, but strongly colored hair shifts with the clothes, and brown leather and red hair (close to skin's hue) keep their color. Masks from Meshy (or painted by hand) for hair and skin would allow real hair color choices.
+- **Empty hands.** The companions' weapons are put in their hands when the scenes are built, from their fixed builds. The hero's weapons aren't known then, so a hero in a model body carries nothing in the hand yet. This needs a small runtime library of the weapon props (a code task, no new art).
+- **Everyday clothes whatever the class.** A fighter in plate looks like a carter. Armor and robe variants per body would be new models.
+- A painted portrait for a body goes in `Assets/_Project/Art/Portraits/Painted/` as `portrait.body.model.<name>.png` (for example `portrait.body.model.carter.png`) and replaces the rendered "from your appearance" portrait for every hero in that body.

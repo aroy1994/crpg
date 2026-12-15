@@ -2539,10 +2539,29 @@ Reference pictures that would help: a rat and a crawler beside a person for size
 
 **For the Decisions Log:** unrigged creatures are animated by code from a `motion` style; spell effects are chosen from data (shape and damage type), never per spell; violet stays reserved for the Mark.
 
-## [ ] BB-5 Characters: elf herbalist, hero models in creation, portraits
+## [x] BB-5 Characters: elf herbalist, hero models in creation, portraits
 Spec section "BB-5". The elf herbalist is Goodwife Agna Pike (W20).
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14 for the hero's look and portraits; **the elf herbalist was skipped** (see below). Screenshots `docs/screenshots/BB-5-1.jpg` (character creation with a model body) and `BB-5-2.jpg` (a hero of each ancestry in Silverdell).
+
+- **Elf herbalist (Agna Pike): skipped.** No unrigged `elf-herbalist*` or "Elven Village Elder" file is in `Tools\Meshy\_incoming\`. The only near names there are already-animated files that other characters use ("The Herbalist Matriarch" is Elsa Reed, "The Humble Elder" a townsman, "Elder in Rust Armor" the dwarf miner). Agna Pike keeps her current figure and portrait. Barnaby Crook already uses the halfling innkeeper model: nothing changed.
+- **The hero's body.** Character creation's Appearance step now offers the imported Meshy models that fit the ancestry, and shows the real model on the turntable. Bodies are data (`Data/Bodies`, IDs `body.model.<slug>`): **human 7** (carter, stable hand, courier, farmhand; laborer, weaver, market trader), **dwarf 2** (miner, smith), **elf 1** (scribe), **halfling 2** (cook, innkeeper). An ancestry with no models, or a computer without the model files, keeps the old Slender/Average/Broad figure.
+- **Tints.** Five clothes tints (blue, green, plum, slate, ochre) plus "Own colors". **Hair cannot be tinted:** each model is one painted texture with no hair mask, so with a model body the head, hair, skin and eye rows are hidden and a line says so.
+- **In the game.** The chosen body is the hero's model in every story scene, the same way companions get theirs (animations, ring, behind-wall outline), and after save and load.
+- **Portraits.** "From your appearance" portraits are now taken from the model; a painted `portrait.body.model.<slug>.png` in the override folder wins; custom picture files are unchanged. No cast character changed model in this batch, so no cast portrait needed re-rendering.
+- **Saves.** No version change. The body is a new text value in the existing field, plus an optional `clothingTint`. Old saves and the Quick Start heroes load unchanged and keep the old figure.
+- **Tests.** EditMode 1,933 passed, 2 skipped, 0 failed. PlayMode (no graphics) 232: 158 passed, 74 skipped (need a screen or the built player), 0 failed; `HeroBodySceneTests` 3 of 3. Menu and story scenes rebuilt, maps re-baked.
+- **Gaps** (also in `docs/art/needs.md`): no dwarf, elf or halfling women; only one elf; no human dressed for adventure (all are townsfolk in working clothes); **the hero's hands are empty** (companions' weapons are attached when scenes are built; the hero's aren't known then); the tint swatches have no text labels. In the creation picture the blue tint barely shows on the smith (white shirt, leather apron): tints only recolour coloured cloth.
+
+**Questions for the owner** (what is built in brackets):
+1. The halfling "innkeeper" body is also Barnaby Crook, and the dwarf "smith" is the man in the Ironvein Smithy: a hero can meet their double. [Offered, or halflings and dwarves would have one body each.]
+2. Should the four Quick Start heroes get model bodies? [No.]
+3. With models available, should the old Slender/Average/Broad figure still be offered? [No.]
+4. Should choosing a model body switch the portrait to "from your appearance" by itself? [No.]
+5. Weapons in the hero's hands need a small prop system at run time. Build it? [Not built.]
+6. Send an elf herbalist model for Agna Pike, and women for dwarf, elf and halfling heroes?
+
+**For the Decisions Log:** new content type `Bodies`; body IDs `body.model.<slug>` are permanent; `appearance.clothingTint` added to builds and saves; painted hero portraits are named `portrait.body.model.<slug>`.
 
 ## [x] BB-6 Town map and objective marker
 Spec section "BB-6".
