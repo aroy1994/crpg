@@ -2339,7 +2339,7 @@ Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player 
 **Spec:** `docs/systems/batch-10.md`. Read all of it first. Overnight rules; Batch 9's playtest rules still apply (never touch `C:\Users\antho\CRPG-Playtest\` or the owner's saves, options or logs). **Owner: don't wait for the playtest; push forward.** About 25–35 hours; run straight through. The former Batch 9b (audio) is BB-3 here. Keep the current art look (the new style is Batch 11). Texts: `docs/world/readables.md` R19–R22.
 
 ## [ ] BB-1 Story fixes for release 1
-Spec section "BB-1": Blackwood's letters (R19–R21), the Lowmere grant and the debts lines on the end screen, the Crowned Circle note (R22 A), the point-of-no-return dialog, "Return to Silverdell" after the end, small W19 fixes.
+Spec section "BB-1": Blackwood's letters (R19–R21), the Lowmere grant and the debts lines on the end screen, the Crowned Circle note (R22 A), the point-of-no-return dialog, "Return to Silverdell" after the end, small W19 fixes, W20 fixes (hollowling text, Bestiary facts).
 
 **Done when:** see the spec. **Result:**
 
@@ -2359,7 +2359,7 @@ Spec section "BB-4".
 **Done when:** see the spec. **Result:**
 
 ## [ ] BB-5 Characters: elf herbalist, hero models in creation, portraits
-Spec section "BB-5".
+Spec section "BB-5". The elf herbalist is Goodwife Agna Pike (W20).
 
 **Done when:** see the spec. **Result:**
 
