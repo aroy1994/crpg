@@ -41,9 +41,15 @@ Scenes: Opening_Deepdelve, Chapel_StWendel, Silverdell, Mine_UpperWorkings, Mine
 |---|---|---|
 | The sump | Deep Works | ✅ An animated slime skin on the water (it heaves, crawls and catches the light). |
 | Greybox boxes for walls, floors and buildings | all | Most are dressed with the Blender kit (T-2 to T-6). The rest are listed in `docs/art/prop-kit.md`. |
+| Kit split-rail fence sections (6) | Silverdell, Old Dell | AA-2: replaced by picket runs from the Blender `fences` set on the same lines (plus a wattle garden fence and rail fences at the mine gate). |
+| Kit track pieces (8) and two kit crates | Silverdell, mine gate | AA-2: replaced by `mine-kit` rails with a buffer, two ore carts on the rails, a hand cart, a crate stack and a lantern post. |
+| Bot stand-ins for the forge (hearth, anvil, quench trough, bellows) | Silverdell, Durgan's forge | AA-2: replaced by the `clutter` smithy pieces (forge hearth, anvil on a stump, trough, bellows, grindstone, bar stock, tools). |
+| Greybox boxes for the mill's walls | Road_BurntMill | AA-2: hidden (they still block); soot-tinted `house-interior` walls, corner posts, a hearth and chimney stand on the footing as a burnt shell. |
+| Timber-framed houses | Silverdell, Old Dell | AA-2: three shells built from the `house-interior` kit were **added** on empty lots. The T-2 kit cottages stay. |
 
 ## How it's built
 
 - Figures: `Tools/Blender/build_figures.py` writes `Assets/_Project/Art/Generated/Figures/*.fbx` and `Tools/Blender/Sources/figures.blend`.
 - Shaders: `Crpg/Effects/Ghost`, `Crpg/Effects/FrostOverlay` and `Crpg/Effects/SumpSlime` in `Art/Shaders/`.
 - The greybox builder (`GreyboxBuilder.Figures.cs`) puts the right body on each combatant. The capsule stays, invisible, for clicks and highlights. When it's hidden, spell-area highlights show on the ring under the figure instead.
+- AA-2: `GreyboxBuilder.BlenderTown.cs` and `GreyboxBuilder.BlenderRoad.cs` place the Blender sets (`Art/Generated/Blender/<set>`) in Silverdell and at the Burnt Mill, straight from the FBX models. Every such piece is named "BM ..."; `BlenderTownSceneTests` checks they block nothing.

@@ -73,6 +73,7 @@ namespace Crpg.Editor
                 Kit(env, (int)(Hash(x, z) * 3f) % 2 == 0 ? "tree_a" : "tree_b", "Tree", new Vector3(x, 0f, z), Hash(z, x) * 360f, 1f);
             }
 
+            BurntMillBlenderRoad(env, dressing, mill, camp); // AA-2: the Blender sets (GreyboxBuilder.BlenderRoad.cs)
             BurntMillClutter(env, dressing, mill, camp);
             var start = Spawn(spawns, BurntMillRoadSpawn, new Vector3(0f, 0f, -12f), 0f);
             Exit(env, "Road north to Silverdell", new Vector3(0f, 1f, -15.4f), new Vector3(5f, 2f, 0.6f), SceneNames.Silverdell, SilverdellRoadSpawn, road);
