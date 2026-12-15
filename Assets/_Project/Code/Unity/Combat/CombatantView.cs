@@ -37,6 +37,25 @@ namespace Crpg.Unity.Combat
         private float _deadSince = -1f;
         private Vector3 _nudge;
 
+        // BB-4: where the body rests (its state, eased) is kept apart from what's drawn, so a creature's code-driven
+        // motion (CreatureMotion) can be laid over it without the two fighting.
+        private Vector3 _restPosition = new Vector3(0f, StandingHeight, 0f);
+        private Quaternion _restRotation = Quaternion.identity;
+        private Vector3 _baseScale = Vector3.one;
+        private bool _motionScaled;
+
+        /// <summary>BB-4: motion laid over the resting body: meters in this creature's own space.</summary>
+        public Vector3 MotionOffset { get; set; }
+
+        /// <summary>BB-4: motion laid over the resting body: a turn about the body's center.</summary>
+        public Quaternion MotionRotation { get; set; } = Quaternion.identity;
+
+        /// <summary>BB-4: motion laid over the resting body: squash and stretch (1 leaves it alone).</summary>
+        public Vector3 MotionScale { get; set; } = Vector3.one;
+
+        /// <summary>BB-4: the body's standing height above the feet (small creatures sit lower).</summary>
+        public float StandingBodyHeight => Standing.y;
+
         /// <summary>
         /// Z-6: the figure on this combatant falls and lies down with its own death animation (set by its
         /// FigureAnimator), so the body isn't also tipped onto its side or sunk into the ground here.
@@ -55,6 +74,8 @@ namespace Crpg.Unity.Combat
                 {
                     _standing = body.localPosition;
                     _bodyPosition = _standing;
+                    _restPosition = _standing;
+                    _restRotation = body.localRotation;
                     _standingKnown = true;
                 }
 
@@ -72,7 +93,7 @@ namespace Crpg.Unity.Combat
         public void Nudge(Vector3 push) => _nudge += push;
 
         /// <summary>The body has reached where its state puts it (standing, down or dead and settled).</summary>
-        public bool Settled => body == null || (Quaternion.Angle(body.localRotation, _bodyRotation) < 1f && (body.localPosition - TargetBodyPosition).sqrMagnitude < 0.0004f);
+        public bool Settled => body == null || (Quaternion.Angle(_restRotation, _bodyRotation) < 1f && (_restPosition - TargetBodyPosition).sqrMagnitude < 0.0004f);
 
         private Vector3 TargetBodyPosition => _bodyPosition - (_deadSince >= 0f && !FigureFalls ? new Vector3(0f, DeadSink * Mathf.Clamp01((Time.time - _deadSince - SlumpSeconds) / 1.2f), 0f) : Vector3.zero);
 
@@ -86,10 +107,34 @@ namespace Crpg.Unity.Combat
             _ = Standing;
 
             var step = Time.deltaTime / SlumpSeconds;
-            body.localRotation = Quaternion.Slerp(body.localRotation, _bodyRotation, 1f - Mathf.Exp(-6f * step * SlumpSeconds * 2f));
+            _restRotation = Quaternion.Slerp(_restRotation, _bodyRotation, 1f - Mathf.Exp(-6f * step * SlumpSeconds * 2f));
             _nudge = Vector3.Lerp(_nudge, Vector3.zero, 1f - Mathf.Exp(-12f * Time.deltaTime));
             var local = TargetBodyPosition + transform.InverseTransformVector(_nudge);
-            body.localPosition = Vector3.Lerp(body.localPosition, local, 1f - Mathf.Exp(-14f * Time.deltaTime));
+            _restPosition = Vector3.Lerp(_restPosition, local, 1f - Mathf.Exp(-14f * Time.deltaTime));
+            Pose();
+        }
+
+        /// <summary>Puts the body where it rests, with any code-driven motion on top.</summary>
+        private void Pose()
+        {
+            body.localRotation = _restRotation * MotionRotation;
+            body.localPosition = _restPosition + MotionOffset;
+            if (MotionScale != Vector3.one)
+            {
+                if (!_motionScaled)
+                {
+                    // Taken when motion starts, not at Awake: a party member's body is resized by its appearance.
+                    _baseScale = body.localScale;
+                    _motionScaled = true;
+                }
+
+                body.localScale = Vector3.Scale(_baseScale, MotionScale);
+            }
+            else if (_motionScaled)
+            {
+                body.localScale = _baseScale;
+                _motionScaled = false;
+            }
         }
 
         /// <summary>U-4: the capsule is hidden under a real figure, so tints show on the ring under it instead.</summary>
@@ -130,6 +175,11 @@ namespace Crpg.Unity.Combat
         private void Awake()
         {
             RecordStart();
+            if (GetComponent<CreatureMotion>() == null)
+            {
+                // BB-4: every combatant can move by code; the component stands down for figures with their own clips.
+                gameObject.AddComponent<CreatureMotion>();
+            }
         }
 
         public void RecordStart()
@@ -205,8 +255,10 @@ namespace Crpg.Unity.Combat
 
             if (body != null && !isActiveAndEnabled)
             {
-                body.localRotation = _bodyRotation;
-                body.localPosition = _bodyPosition;
+                _ = Standing;
+                _restRotation = _bodyRotation;
+                _restPosition = _bodyPosition;
+                Pose();
             }
 
             Tint(Combatant.Creature.IsDead ? color * 0.35f : down ? color * 0.6f : color);
@@ -234,8 +286,12 @@ namespace Crpg.Unity.Combat
             _nudge = Vector3.zero;
             if (body != null)
             {
-                body.localRotation = _bodyRotation;
-                body.localPosition = _bodyPosition;
+                _restRotation = _bodyRotation;
+                _restPosition = _bodyPosition;
+                MotionOffset = Vector3.zero;
+                MotionRotation = Quaternion.identity;
+                MotionScale = Vector3.one;
+                Pose();
             }
 
             Tint(color);

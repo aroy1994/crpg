@@ -34,6 +34,12 @@ namespace Crpg.Editor
             public bool Drift;
             public float Spin;
             public float Scale = 1f;
+
+            /// <summary>BB-4: meters of frost, shadow and stolen ward-light knotted around it (0 for none).</summary>
+            public float Knot;
+
+            /// <summary>BB-4: loose bands of ward-light that turn about it and drop when it falls apart.</summary>
+            public bool Bands;
         }
 
         /// <summary>Creature ID (without "creature.") to its Blender figure.</summary>
@@ -41,10 +47,10 @@ namespace Crpg.Editor
         {
             ["vigil-warden"] = new FigureLook { Model = "vigil_warden", Skin = FigureSkin.Ghost, Drift = true },
             ["vigil-phantom-knight"] = new FigureLook { Model = "vigil_sentinel", Skin = FigureSkin.Ghost, Drift = true },
-            ["vigil-armor"] = new FigureLook { Model = "ward_frame", Spin = 12f },
+            ["vigil-armor"] = new FigureLook { Model = "ward_frame", Spin = 12f, Bands = true },
             ["vigil-stone-guardian"] = new FigureLook { Model = "vigil_hands", Scale = 0.9f },
             ["touched-wretch"] = new FigureLook { Model = "stood_up", Frost = true },
-            ["touched-horror"] = new FigureLook { Model = "touched_horror", Frost = true },
+            ["touched-horror"] = new FigureLook { Model = "touched_horror", Frost = true, Knot = 1.5f },
             ["ward-wraith"] = new FigureLook { Model = "ward_wraith", Skin = FigureSkin.Ghost, Drift = true, Scale = 1.2f },
             ["sump-ooze"] = new FigureLook { Model = "sump_slime", Skin = FigureSkin.Slime, Scale = 0.75f },
         };
@@ -69,7 +75,10 @@ namespace Crpg.Editor
                 ["edwin-harrow"] = (false, Armored, Hex("5e6166"), Hex("2f5233"), Hex("8a8c90")),
             };
 
-        /// <summary>Creatures that are Touched but keep a capsule for now (no animal bodies yet): frosted only.</summary>
+        /// <summary>
+        /// Creatures that are Touched but keep a capsule: frosted only. BB-4 gave all three a stand-in body
+        /// (GreyboxBuilder.Vermin.cs), so this is now only the fallback if one of those is taken out.
+        /// </summary>
         private static readonly HashSet<string> FrostedPlaceholders = new HashSet<string> { "touched-rat", "touched-hollowling", "touched-sluggard" };
 
         private static Color Hex(string hex) => ColorUtility.TryParseHtmlString("#" + hex, out var c) ? c : Color.magenta;
@@ -110,6 +119,22 @@ namespace Crpg.Editor
                     data.ApplyModifiedPropertiesWithoutUndo();
                 }
 
+                if (look.Knot > 0f)
+                {
+                    body.AddComponent<Crpg.Unity.Combat.TouchedKnot>().Radius = look.Knot;
+                }
+
+                if (look.Bands)
+                {
+                    AddBands(body);
+                }
+
+                return;
+            }
+
+            // BB-4: the animals and vermin wear stand-in bodies whose legs, wings and segments move by code.
+            if (DressVermin(capsule, key))
+            {
                 return;
             }
 

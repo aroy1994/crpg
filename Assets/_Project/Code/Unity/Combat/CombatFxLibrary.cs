@@ -38,6 +38,9 @@ namespace Crpg.Unity.Combat
         [Tooltip("P-2: the soft outline a figure shows where a prop hides it.")]
         public Material behind;
 
+        [Tooltip("BB-4: blended dark soft dot, for shadow (void spells, the dark around the Touched horror).")]
+        public Material shade;
+
         private static CombatFxLibrary _loaded;
         private static bool _tried;
 
@@ -53,15 +56,21 @@ namespace Crpg.Unity.Combat
         }
 
         public Entry For(string damageType) => entries.FirstOrDefault(e => e.damageType == damageType)
-            ?? entries.FirstOrDefault(e => e.damageType == CombatFxColors.Group(damageType));
+            ?? entries.FirstOrDefault(e => e.damageType == CombatFxColors.Group(damageType))
+            ?? (CombatFxColors.Group(damageType) == "sonic" ? entries.FirstOrDefault(e => e.damageType == "sound") : null); // a library built before BB-4
     }
 
     /// <summary>U-5: the color each damage type shows in (bolts, bursts, impacts).</summary>
     public static class CombatFxColors
     {
-        /// <summary>Slashing, piercing and bludgeoning share one look ("physical"); everything else is its own.</summary>
-        public static string Group(string damageType) =>
-            damageType == "slashing" || damageType == "piercing" || damageType == "bludgeoning" || string.IsNullOrEmpty(damageType) ? "physical" : damageType;
+        /// <summary>
+        /// Slashing, piercing and bludgeoning share one look ("physical"); everything else is its own. BB-4: the names
+        /// come from <see cref="Crpg.Game.Combat.SpellEffectPlanner"/>, so "sound" and "sonic" are one element.
+        /// </summary>
+        public static string Group(string damageType) => Crpg.Game.Combat.SpellEffectPlanner.Element(damageType);
+
+        /// <summary>BB-4: an element's color as the planner gives it.</summary>
+        public static Color Of(Crpg.Game.Combat.ElementLook look) => new Color(look.R, look.G, look.B);
 
         public static Color For(string damageType, bool healing = false)
         {
@@ -70,22 +79,8 @@ namespace Crpg.Unity.Combat
                 return new Color(1f, 0.86f, 0.5f);
             }
 
-            switch (Group(damageType))
-            {
-                case "fire": return new Color(1f, 0.48f, 0.15f);
-                case "cold": return new Color(0.6f, 0.85f, 1f);
-                case "void": return new Color(0.42f, 0.2f, 0.62f);
-                case "vitality": return new Color(1f, 0.9f, 0.55f);
-                case "mental": return new Color(0.95f, 0.45f, 0.85f);
-                case "force": return new Color(0.7f, 0.75f, 1f);
-                case "electricity": return new Color(0.55f, 0.85f, 1f);
-                case "sound": return new Color(1f, 0.95f, 0.75f);
-                case "acid": return new Color(0.55f, 0.95f, 0.3f);
-                case "poison": return new Color(0.6f, 0.8f, 0.25f);
-                case "spirit": return new Color(0.5f, 0.95f, 0.9f);
-                case "bleed": return new Color(0.75f, 0.12f, 0.12f);
-                default: return new Color(0.95f, 0.92f, 0.85f);
-            }
+            // BB-4: one table for every element's look (W17: no spell is violet; that's the Touched and the Mark).
+            return Of(Crpg.Game.Combat.SpellEffectPlanner.LookFor(damageType));
         }
     }
 }
