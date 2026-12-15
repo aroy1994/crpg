@@ -24,6 +24,9 @@ namespace Crpg.Unity.Art
         [SerializeField, Tooltip("Ground speed (m/s) at which the run clip's feet match the ground at scale 1.")]
         private float runClipSpeed = 3.8f;
 
+        [SerializeField, Tooltip("AA-1: the figure's own size against the 1.8 m figure the clips were measured on (a model made 1 m tall at scale 1 is 0.56), so short legs take quicker steps.")]
+        private float strideScale = 1f;
+
         private readonly List<(float at, AnimationCue cue)> _pending = new List<(float, AnimationCue)>();
         private readonly HashSet<string> _parameters = new HashSet<string>();
         private NavMeshAgent _agent;
@@ -58,6 +61,13 @@ namespace Crpg.Unity.Art
         public Animator Animator => _animator;
 
         public Gait Gait => _locomotion?.Gait ?? Gait.Idle;
+
+        /// <summary>AA-1: see the field; set by whoever puts a true-size model (a Meshy character) under this driver.</summary>
+        public float StrideScale
+        {
+            get => strideScale;
+            set => strideScale = Mathf.Max(0.1f, value);
+        }
 
         /// <summary>The conversation loop, while standing still (the same switch the townsfolk use).</summary>
         public bool Talking { get; set; }
@@ -145,7 +155,7 @@ namespace Crpg.Unity.Art
             }
 
             var speed = _agent != null && _agent.enabled ? _agent.velocity.magnitude : 0f;
-            _locomotion.Apply(speed, transform.lossyScale.y, Time.deltaTime);
+            _locomotion.Apply(speed, transform.lossyScale.y * strideScale, Time.deltaTime);
 
             var combatant = _view != null ? _view.Combatant : null;
             FollowState(combatant);

@@ -16,6 +16,9 @@ namespace Crpg.Unity.Art
         [SerializeField, Tooltip("Ground speed (m/s) at which the walk clip's feet match the ground at scale 1.")]
         private float walkClipSpeed = 1.9f;
 
+        [SerializeField, Tooltip("AA-1: the figure's own size against the 1.8 m figure the clips were measured on (see FigureAnimator).")]
+        private float strideScale = 1f;
+
         private NavMeshAgent _agent;
         private Animator _animator;
         private FigureLocomotion _locomotion;
@@ -23,6 +26,12 @@ namespace Crpg.Unity.Art
         public NavMeshAgent Agent => _agent != null ? _agent : _agent = GetComponent<NavMeshAgent>();
 
         public bool Talking { get; set; }
+
+        public float StrideScale
+        {
+            get => strideScale;
+            set => strideScale = Mathf.Max(0.1f, value);
+        }
 
         private void Awake()
         {
@@ -42,7 +51,7 @@ namespace Crpg.Unity.Art
             // Z-6: the planner picks walk or run and the playback speed, so the feet keep pace with the ground (small
             // characters, Tobs at 0.6, take quicker steps). Made here, not in Awake: the Animator must be awake first.
             _locomotion ??= new FigureLocomotion(_animator, new Crpg.Game.Animation.LocomotionProfile { WalkClipSpeed = walkClipSpeed });
-            _locomotion.Apply(speed, transform.lossyScale.y, Time.deltaTime);
+            _locomotion.Apply(speed, transform.lossyScale.y * strideScale, Time.deltaTime);
             _animator.SetBool(TalkParameter, Talking && speed < 0.1f);
         }
 

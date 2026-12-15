@@ -150,64 +150,57 @@ Source file is `Meshy_AI_<name>_20261214_animate.fbx`. Triangles are LOD0 / LOD1
 | market-trader | Medieval_Market_Woman | 1.65 | 20,125 / 10,061 / 5,030 | skirt |
 | howe-guard | Mossbound_Knight | 2.50 | 20,000 / 10,000 / 5,000 | **46 bones, no pinky fingers** |
 
-### 3. Unity: import, avatar, material, prefab, controller, test scene (about 3 minutes)
+### 3. Unity: import, build, place (AA-1: every character, from one table)
+
+Since AA-1 the Unity stage is two commands that work through every character in the cast table
+(`Assets/_Project/Art/Generated/Characters/meshy-characters.json`), then a rebuild of the story scenes. Close the
+editor first: batch mode can't open a project that is already open. Search the logs for `MESHY`.
 
 ```powershell
-& "C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe" -batchmode -projectPath C:\Users\antho\CRPG -executeMethod Crpg.Editor.RookTestSceneBuilder.BuildFromCommandLine -slug matthias-rook -review Tools/Meshy/npc/matthias-rook/review -logFile Tools/Meshy/npc/matthias-rook/unity.log
+$unity = "C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe"
+& $unity -batchmode -projectPath C:\Users\antho\CRPG -executeMethod Crpg.Editor.MeshyCharacterPipeline.ImportBuiltFromCommandLine -logFile Logs/meshy-import.log
+& $unity -batchmode -projectPath C:\Users\antho\CRPG -executeMethod Crpg.Editor.MeshyCharacterPipeline.BuildAllFromCommandLine -logFile Logs/meshy-build.log
 ```
 
-(Or in the editor: **CRPG > Art > Meshy > Build Rook Test Scene**.) Close the editor first: batch mode can't open a
-project that is already open. Then search the log for `MESHY`, `MIXAMO` and `CLIP` lines.
+(Or in the editor: **CRPG > Art > Meshy > Import Built Characters**, then **Build All Characters**, then
+**CRPG > Build Greybox (Silverdell and the Mine)**.)
 
-- **Import** (`Code/Editor/MeshyCharacterImporter.cs`, first import only): Humanoid, avatar created from this model,
-  no animation, no imported materials, axis conversion baked in, textures at most 2048 px (the normal map as a normal
-  map, metal/roughness linear).
-- **Avatar** (`MeshyCharacterBuilder.CheckAvatar`): logs whether the avatar is valid, how many bones are mapped and
-  any missing ones. If Unity's automatic mapping fails, it maps by Mixamo bone names (with or without the
-  `mixamorig:` prefix) and re-imports. On the dry run Unity's own mapping was already right: 52 bones, 30 of them
-  fingers, nothing missing.
-- **Material** `matthias-rook_Painted.mat`: our `Crpg/Art/MaskTint` shader with **Painted look** on and the new
-  **Base texture only** option (`_BASE_ONLY`): the same soft light bands, shadow tint, rim and thin ink outline as the
-  party, but colored straight from Meshy's base texture instead of Polytope's region masks. Outline 0.0025 (the
-  Polytope portraits use 0.0035; thick lines scribble at game distance). The shader has no normal map, so Meshy's
-  normal map is imported but unused.
-- **Prefab** `matthias-rook.prefab`: the model with its LOD Group (Unity makes it from the `_LOD0..2` names), the
-  Animator (controller, avatar, no root motion) and a capsule collider (1.8 m tall, 0.3 m radius, centre 0.9 m).
-- **Controller** `matthias-rook.controller` (already built and committed; it doesn't need the model):
-
-| State | Clip | How it plays |
-|---|---|---|
-| Idle (default) | Kevin Iglesias HumanM@Idle01 | |
-| Walk | Kevin Iglesias HumanM@Walk01_Forward | `Speed` > 0.1 (the figure's walker script also scales the clip's playback to the agent's speed) |
-| Hit_Reaction_A / Hit_Reaction_B | Mixamo | triggers `Hit` / `HitHeavy`, back to Idle |
-| Combat_Dodge, Attack_Stab, Shield_Block | Mixamo | triggers `Dodge`, `Stab`, `Block`, back to Idle |
-| Attack_GreatSwordSlash_InPlace | made from the Mixamo slash | trigger `HeavySlash`, back to Idle |
-| Death_Dying / Death_FallBack | Mixamo | triggers `Die` / `DieBack`; stays down |
-| Kneel_Down → Kneel_Idle → Pray_Kneeling | Mixamo | bool `Kneel` (kneels, then holds), bool `Pray` from the kneel |
-| Kneel_StandUp | Kneel_Down played backwards | clearing `Kneel` from the held kneel, then Idle |
-
-  The two made clips come from `Code/Editor/MixamoClipVariants.cs`, which writes them as `.anim` files next to the
-  Mixamo sources (git-ignored: they're Mixamo data) and remakes them when missing. The in-place slash keeps the
-  swing but flattens the body's forward travel (Humanoid `RootT.x/z`), so its feet slide on the steps; it's still
-  3.5 s long, long for one Strike. The original travelling slash stays out of the controller.
-
-- **Test scene** `Assets/_Project/Scenes/Art_RookTest.unity` (not in the build list): Rook beside his Polytope
-  stand-in (the "armored" kit in the Ashen Order's grey and red, as in Silverdell), both on Rook's controller, on a
-  flagstone-colored floor. Two presets with the look test's Volume profiles and lights: **Dungeon** (two torches, the
-  cold glow, the party fill light) and **Town at dusk** (the low orange sun). In Play mode `ClipCycler` plays every
-  state in turn on both figures and switches preset after each round; **1** / **2** pick a preset, **Space** skips to
-  the next clip.
-- **Screenshots**: the batch run poses the figures and renders from the game camera (pitch 50°, yaw 45°, FOV 35,
-  the rig's closest zoom of 8 m): `docs/screenshots/rook-1.png` idle (dungeon), `rook-2` walk (dusk), `rook-3` Hit A
-  (dungeon), `rook-4` the end of Death_Dying (dusk). **They are only written to `docs/` when Rook's model is in the
-  scene**; with only the stand-in they go to the review folder, so docs never shows the wrong character. `-review`
-  also renders sheets of every state at 15, 50 and 95 % under both presets.
+- **Import built characters** (`Code/Editor/MeshyCharacterPipeline.cs`): copies `<slug>.fbx` and
+  `Textures/<slug>_BaseColor.png` from the Blender stage's `Tools/Meshy/_built/<slug>/` into
+  `Assets/_Project/Art/Generated/Characters/<slug>/` (the howe-guard into `Art/Generated/Future/Skarn/howe-guard/`;
+  the web-made Rook into `Characters/matthias-rook-web/`, never over the API-built `Characters/matthias-rook/` unless
+  `-overwriteRook` is given). Unchanged files are skipped; characters not built yet are listed and skipped.
+  `-allTextures` also copies the normal, metallic and roughness maps (unused by our shader).
+- **Import settings** (`Code/Editor/MeshyCharacterImporter.cs`, first import only, for both folders): Humanoid, avatar
+  created from this model, no animation, no imported materials, axis conversion baked in, textures at most 2048 px
+  (the normal map as a normal map, metallic and roughness linear).
+- **Build all characters**, for each one with a model here:
+  - **Avatar** (`MeshyCharacterBuilder.CheckAvatar`): logs whether it is valid and what is missing. If Unity's
+    automatic mapping fails, it maps by Mixamo bone names (with or without the `mixamorig:` prefix) and re-imports.
+  - **Material** `<slug>_Painted.mat`: our `Crpg/Art/MaskTint` shader with **Painted look** and **Base texture only**
+    (`_BASE_ONLY`): the same light bands, shadow tint, rim and thin ink outline as the party, colored straight from
+    Meshy's base texture. One more material per clothes tint (`<slug>_Tint_<name>.mat`, `_CLOTH_TINT`).
+  - **Controller**: the shared `Humanoid.controller` of Z-6 (`HumanoidControllerBuilder`), its
+    `Humanoid_Female.overrideController` for women, or an idle-only `<slug>_Idle.controller` (the howe-guard).
+    Rook's own `matthias-rook.controller` from the first run is still there for the Rook test scene only.
+  - **Prefab** `<slug>.prefab`: the model with its LOD Group (from the `_LOD0..2` names), the Animator (controller,
+    avatar, no root motion), a capsule collider of the character's height, and three sockets for props: `Hand_R`,
+    `Hand_L` (on the hands) and `Back` (on the upper spine), each turned to the character's own axes.
+  - **Report**: height measured against the table, triangles, LODs, avatar and controller, per character, at the end
+    of `meshy-characters.md`.
+  - **Portraits** are rendered again from the Meshy models (`PortraitRenderer`), unless `-noPortraits`.
+- **Place**: the scene builder (`GreyboxBuilder.Meshy.cs`) puts the models on named people, foes, miners, town extras
+  and the companions in the party, and falls back to the old figure wherever a model isn't built. Who gets what, the
+  tints, the props and the fallbacks: `meshy-characters.md`.
+- **Rook's test scene** (`RookTestSceneBuilder`, **CRPG > Art > Meshy > Build Rook Test Scene**) still works as
+  before for looking at one character beside its Polytope stand-in and for the clip review sheets.
 
 ### 4. Check and commit
 
-Look at the previews, the four screenshots and the review sheets; read the `CLIP` lines (below); then commit the
-script output that Unity uses: the FBX, `Textures/`, the material, the prefab, the controller, the scene, the
-preview JPG and the screenshots. `Tools/Meshy/` stays out of git.
+Run the edit-mode tests (`MeshyCharacterTests`) and the AA-1 screenshots, look at the build report and the check
+shots in `Logs/aa1/`, then commit what Unity made **except the FBX and PNG files** (D29: they stay on the laptop,
+see `.gitignore`): the `.meta` files, materials, prefabs, controllers, the cast table, the rebuilt scenes and the
+screenshots. `Tools/Meshy/` stays out of git.
 
 ## Can the API reach web-made models?
 
@@ -281,6 +274,10 @@ The ten other Wave 1 characters would cost about **110 credits** in all, 4 % of 
 | `Tools/Blender/preview.py` | gained an optional `block_offset` (default unchanged) |
 | `Assets/_Project/Code/Editor/MeshyCharacterImporter.cs` | first-import settings |
 | `Assets/_Project/Code/Editor/MeshyCharacterBuilder.cs` | Mixamo check, controller, avatar check and fix, material, prefab |
+| `Assets/_Project/Code/Editor/MeshyCharacterPipeline.cs` | AA-1: import and build for every character in the cast table, tint materials, the build report |
+| `Assets/_Project/Code/Editor/MeshyCast.cs`, `Art/Generated/Characters/meshy-characters.json` | AA-1: the cast table (who wears which model and tint) |
+| `Assets/_Project/Code/Editor/MeshyHandProps.cs` | AA-1: which prop model stands for a weapon or shield, and in which socket |
+| `Assets/_Project/Code/Editor/GreyboxBuilder.Meshy.cs` | AA-1: the models in the story scenes, with fallbacks |
 | `Assets/_Project/Code/Editor/RookTestSceneBuilder.cs` | Art_RookTest, clip measurements, screenshots, review sheets |
 | `Assets/_Project/Code/Unity/Art/ClipCycler.cs` | plays every state in turn in the test scene |
 | `Assets/_Project/Art/Shaders/CrpgMaskTint.shader` | new `_BASE_ONLY` option (off by default: the Polytope materials don't change) |

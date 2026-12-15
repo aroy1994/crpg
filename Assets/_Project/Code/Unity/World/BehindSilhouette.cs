@@ -34,6 +34,13 @@ namespace Crpg.Unity.World
                     continue;
                 }
 
+                // AA-1: a thing in the figure's hand or on its back isn't outlined. It is often behind its owner's own body
+                // from the camera, so it showed as a bright blob on every armed figure.
+                if (IsHeld(renderer.transform, figure.transform))
+                {
+                    continue;
+                }
+
                 var materials = renderer.sharedMaterials;
                 if (materials.Any(m => m != null && m.shader == material.shader))
                 {
@@ -42,6 +49,22 @@ namespace Crpg.Unity.World
 
                 renderer.sharedMaterials = materials.Concat(new[] { material }).ToArray();
             }
+        }
+
+        /// <summary>The names of the sockets a character model carries things in (set where the models are built).</summary>
+        private static readonly string[] HeldSockets = { "Hand_R", "Hand_L", "Back" };
+
+        private static bool IsHeld(Transform part, Transform figure)
+        {
+            for (var at = part; at != null && at != figure; at = at.parent)
+            {
+                if (System.Array.IndexOf(HeldSockets, at.name) >= 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static Material _darkRing;

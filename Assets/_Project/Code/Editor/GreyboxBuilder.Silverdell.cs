@@ -154,6 +154,7 @@ namespace Crpg.Editor
             PlaceLabel(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
             Area(areas, "area.lucky-strike", new Vector3(17f, 1f, 10f), new Vector3(10f, 6f, 8f));
             Lamp(lights, "Lucky Strike Lamp", new Vector3(17f, 0f, 6.5f), new Color(1f, 0.7f, 0.4f), 10f, "bright");
+            TavernStaff(people); // AA-1: the keeper and the cook behind the bar (only when their models are here)
             // Refused (M4), he goes down into the mine on his own: gone from town until M6.
             var vanceGate = Gate(people, "Vance (until refused)", "flag.vance-refused", false);
             LatePerson(vanceGate, "Magister Aurelian Vance", new Vector3(24f, 0f, 5f), "Silverdell_Vance", new Color(0.2f, 0.22f, 0.45f), "flag.vance-arrived");
@@ -649,6 +650,12 @@ namespace Crpg.Editor
 
         private static void DressPerson(GameObject capsule, string name, Color color)
         {
+            // AA-1: a person with a Meshy model wears it (when it's built on this computer); the rest as before.
+            if (DressPersonMeshy(capsule, name))
+            {
+                return;
+            }
+
             // V-2: people with a portrait are dressed from its data, so they match it. X-2: a portrait is enough on its
             // own, so no named person with one is left a capsule.
             var portrait = PortraitFor(name);

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-2902667627861571806
+--- !u!114 &-4979177923858241398
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,9 +41,9 @@ MonoBehaviour:
   m_Name: Preset_SilverdellAA2
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
   components:
-  - {fileID: -2902667627861571806}
-  - {fileID: 586570142220829489}
---- !u!114 &586570142220829489
+  - {fileID: -4979177923858241398}
+  - {fileID: 8653604998311989281}
+--- !u!114 &8653604998311989281
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}

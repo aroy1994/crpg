@@ -22,6 +22,14 @@ Shader "Crpg/Effects/BehindSilhouette"
             ZTest Always
             Cull Back
 
+            // AA-1: never over a pixel where a figure is already seen (Crpg/Art/MaskTint marks those).
+            Stencil
+            {
+                Ref 2
+                ReadMask 2
+                Comp NotEqual
+            }
+
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex Vert

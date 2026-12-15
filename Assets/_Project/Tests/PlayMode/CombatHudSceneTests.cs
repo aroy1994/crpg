@@ -43,6 +43,17 @@ namespace Crpg.Tests.PlayMode
 #endif
             yield return null;
             yield return null;
+
+            // AA-1: a loading card from the test before this one (it outlives its scene for a moment) keeps the whole
+            // HUD hidden. Wait for it to clear before looking at the HUD.
+            var waitedForCard = 0f;
+            while (Crpg.Unity.Interface.HudLayout.Loading && waitedForCard < 10f)
+            {
+                waitedForCard += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            yield return null;
             HeroPointQuiet.ForSceneParty();
             _combat = Object.FindAnyObjectByType<CombatController>();
             _hud = Object.FindAnyObjectByType<CombatHud>();

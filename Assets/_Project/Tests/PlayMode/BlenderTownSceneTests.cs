@@ -44,12 +44,15 @@ namespace Crpg.Tests.PlayMode
             yield return null;
         }
 
-        private static IEnumerator Open(string scene)
+        /// <summary>
+        /// Arrives the way the other town tests do: a game past the opening, at midday. (Opening the scene file with no
+        /// game running left the scene's stand-in party behind, and the fight-HUD tests after this one failed.)
+        /// </summary>
+        private static IEnumerator Open(string scene, string spawn)
         {
 #if UNITY_EDITOR
-            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode($"Assets/_Project/Scenes/{scene}.unity", new LoadSceneParameters(LoadSceneMode.Single));
-            yield return null;
-            HeroPointQuiet.ForSceneParty();
+            TownLifeSceneTests.TownAt(12);
+            yield return MainQuestTownSceneTests.Go(scene, spawn);
             yield return null;
 #else
             Assert.Ignore("Runs in the editor only.");
@@ -60,7 +63,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator Silverdell_HasTheBlenderPieces_AndTheyBlockNothing()
         {
-            yield return Open(SceneNames.Silverdell);
+            yield return Open(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             // Three houses (about 77 parts), eight fence runs (about 51) and some 190 props and small things.
             CheckScene(250);
         }
@@ -68,7 +71,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator BurntMill_HasTheBlenderPieces_AndTheyBlockNothing()
         {
-            yield return Open(SceneNames.BurntMill);
+            yield return Open(SceneNames.BurntMill, "burntmill.road");
             // The burnt shell (15 parts), two fence runs (12), the bridge, boat and shrine, and some 20 small things.
             CheckScene(45);
         }

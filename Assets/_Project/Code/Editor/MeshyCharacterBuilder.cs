@@ -37,7 +37,8 @@ namespace Crpg.Editor
         /// <summary>Unity's Humanoid bone names (HumanTrait.BoneName) to Mixamo's, used only when automatic mapping fails.</summary>
         private static readonly Dictionary<string, string> MixamoBones = BuildMixamoMap();
 
-        public static string FolderOf(string slug) => MeshyCharacterImporter.Folder + slug;
+        /// <summary>Characters/&lt;slug&gt;, unless the cast table (AA-1) puts this character somewhere else (the howe-guard).</summary>
+        public static string FolderOf(string slug) => MeshyCast.FolderOfAsset(slug) ?? MeshyCharacterImporter.Folder + slug;
 
         public static string ModelPath(string slug) => $"{FolderOf(slug)}/{slug}.fbx";
 
@@ -410,7 +411,18 @@ namespace Crpg.Editor
             return material;
         }
 
-        public static GameObject BuildPrefab(string slug, RuntimeAnimatorController controller, Avatar avatar, Material material)
+        public const string RightHandSocket = "Hand_R";
+        public const string LeftHandSocket = "Hand_L";
+        public const string BackSocket = "Back";
+
+        public static GameObject BuildPrefab(string slug, RuntimeAnimatorController controller, Avatar avatar, Material material) =>
+            BuildPrefab(slug, controller, avatar, material, 1.8f);
+
+        /// <summary>
+        /// AA-1: <paramref name="height"/> is the character's own (the model is made that tall in Blender), for the
+        /// click capsule and the sockets' offsets. The prefab also gets three named sockets for hand props.
+        /// </summary>
+        public static GameObject BuildPrefab(string slug, RuntimeAnimatorController controller, Avatar avatar, Material material, float height)
         {
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(slug));
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
@@ -438,10 +450,12 @@ namespace Crpg.Editor
                     capsule = instance.AddComponent<CapsuleCollider>();
                 }
 
-                capsule.center = new Vector3(0f, 0.9f, 0f);
-                capsule.height = 1.8f;
-                capsule.radius = 0.3f;
+                capsule.center = new Vector3(0f, height * 0.5f, 0f);
+                capsule.height = height;
+                capsule.radius = Mathf.Min(0.3f, height * 0.25f);
                 capsule.direction = 1;
+                AddSockets(instance, animator, height);
+                EnsureLodGroup(instance);
                 var lods = instance.GetComponent<LODGroup>();
                 Debug.Log($"MESHY prefab: {instance.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length} skinned renderers, LOD group {(lods != null ? lods.lodCount + " levels" : "none")}");
                 return PrefabUtility.SaveAsPrefabAsset(instance, PrefabPath(slug));
@@ -450,6 +464,93 @@ namespace Crpg.Editor
             {
                 Object.DestroyImmediate(instance);
             }
+        }
+
+        /// <summary>
+        /// Hand_R and Hand_L on the hand bones, Back on the upper spine. Each socket is turned to the character's own
+        /// axes as it stands in its rest pose (+Z ahead, +Y up), whatever way the bone itself points, so a prop's
+        /// rotation in a socket means the same on every character. In the rest pose the arms are out to the sides,
+        /// palms down: the grip of a closed fist then runs front to back, which is the axis that stays put when the
+        /// arm drops to the side.
+        /// </summary>
+        private static void AddSockets(GameObject instance, Animator animator, float height)
+        {
+            var reach = height / 1.8f;
+            Socket(instance, animator, RightHandSocket, HumanBodyBones.RightHand, new[] { "RightHand" }, true, 0.07f * reach, Vector3.zero);
+            Socket(instance, animator, LeftHandSocket, HumanBodyBones.LeftHand, new[] { "LeftHand" }, true, 0.07f * reach, Vector3.zero);
+            Socket(instance, animator, BackSocket, HumanBodyBones.UpperChest, new[] { "Spine2", "Spine1" }, false, 0f, new Vector3(0f, 0.04f, -0.14f) * reach);
+        }
+
+        private static void Socket(GameObject instance, Animator animator, string name, HumanBodyBones bone, string[] boneNames, bool pastParentBone, float along, Vector3 offset)
+        {
+            var parent = Bone(instance, animator, bone, boneNames);
+            if (parent == null)
+            {
+                Debug.LogWarning($"MESHY {instance.name}: no bone for the {name} socket ({string.Join(", ", boneNames)}); props for it are skipped.");
+                return;
+            }
+
+            var socket = parent.Find(name);
+            if (socket == null)
+            {
+                socket = new GameObject(name).transform;
+                socket.SetParent(parent, false);
+            }
+
+            // The palm sits a little past the wrist, along the forearm.
+            var position = parent.position + (instance.transform.rotation * offset);
+            var before = pastParentBone ? parent.parent : null;
+            if (before != null && along > 0f)
+            {
+                position += (parent.position - before.position).normalized * along;
+            }
+
+            socket.SetPositionAndRotation(position, instance.transform.rotation);
+        }
+
+        /// <summary>Unity makes the LOD group itself from the _LOD0.._LODn mesh names; this is only for a model where it didn't.</summary>
+        private static void EnsureLodGroup(GameObject instance)
+        {
+            if (instance.GetComponent<LODGroup>() != null)
+            {
+                return;
+            }
+
+            var levels = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                .Select(r => (renderer: (Renderer)r, level: LodLevel(r.name)))
+                .Where(p => p.level >= 0).GroupBy(p => p.level).OrderBy(g => g.Key).ToList();
+            if (levels.Count < 2)
+            {
+                return;
+            }
+
+            // Share of the screen's height below which the next level takes over; the last number is where it stops drawing.
+            var cuts = new[] { 0.5f, 0.2f, 0.05f };
+            var lods = levels.Select((g, i) => new LOD(i == levels.Count - 1 ? 0.01f : cuts[Mathf.Min(i, cuts.Length - 1)], g.Select(p => p.renderer).ToArray())).ToArray();
+            var group = instance.AddComponent<LODGroup>();
+            group.SetLODs(lods);
+            group.RecalculateBounds();
+        }
+
+        private static int LodLevel(string name)
+        {
+            var at = name.LastIndexOf("_LOD", StringComparison.OrdinalIgnoreCase);
+            return at >= 0 && int.TryParse(name.Substring(at + 4), out var level) ? level : -1;
+        }
+
+        private static Transform Bone(GameObject instance, Animator animator, HumanBodyBones bone, string[] names)
+        {
+            // By the Mixamo names first (with or without their prefix): they need no initialised Animator, which a
+            // figure standing in the editor may not have. Then by the Humanoid mapping.
+            var all = instance.GetComponentsInChildren<Transform>(true);
+            var named = names.Select(n => all.FirstOrDefault(t => t.name == n || t.name.EndsWith(":" + n))).FirstOrDefault(t => t != null);
+            if (named != null)
+            {
+                return named;
+            }
+
+            var human = animator != null && animator.avatar != null && animator.avatar.isHuman && animator.avatar.isValid;
+            return human ? animator.GetBoneTransform(bone) : null;
         }
 
         // ---- Helpers ----

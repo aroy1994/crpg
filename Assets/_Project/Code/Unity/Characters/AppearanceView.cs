@@ -36,11 +36,7 @@ namespace Crpg.Unity.Characters
                 return;
             }
 
-            if (_rig != null)
-            {
-                Destroy(_rig.gameObject);
-            }
-
+            Clear();
             _rig = new GameObject("Appearance").transform;
             _rig.SetParent(transform, false);
 
@@ -62,6 +58,16 @@ namespace Crpg.Unity.Characters
             }
 
             AddHair(appearance.Hair, head.localPosition, headRadius, hair);
+        }
+
+        /// <summary>AA-1: takes the head and hair off again (a companion with a model of their own takes this slot).</summary>
+        public void Clear()
+        {
+            if (_rig != null)
+            {
+                Destroy(_rig.gameObject);
+                _rig = null;
+            }
         }
 
         private void AddHair(string style, Vector3 head, float radius, Color color)

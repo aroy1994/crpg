@@ -2281,10 +2281,51 @@ Spec section "AA-0": copy 0.1.2 to `C:\Users\antho\CRPG-Playtest\0.1.2\`, a desk
 - Nothing in `C:\Users\antho\CRPG-Playtest\` will be touched again.
 **Questions for the owner:** (a) The game pausing whenever its window isn't in front: keep that for players, or let it run in the background? (b) If the game ever freezes for you in a fight while its window is in front, that's a real bug and not what I saw: please send that run's log.
 
-## [ ] AA-1 Meshy characters into the game
+## [x] AA-1 Meshy characters into the game
 Spec section "AA-1": 31 rigged FBX from `Tools\Meshy\_incoming\`, the Blender step with FBX input and per-character height, Unity avatars, prefabs and the Z-6 controller, replacing stand-ins, skirt and coat fixes, portraits re-rendered. If `_incoming` is empty, do AA-2 first.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. All 31 characters are built and in the game. Started once all 31 files were in `_incoming` (AA-2 was merged and pushed first).
+
+- **Blender stage:** `build_meshy_character.py` now takes the website's rigged FBX and a `--height`; `build_meshy_batch.py` runs all 31. Each file was one 20,000-triangle mesh on a Mixamo-named skeleton, already in metres. Output: cleaned FBX with three detail levels (20k / 10k / 5k triangles), feet on the ground, at the table's height (five needed a small rescale). 0 failures. No height was changed from the table; the line-up (`Tools/Blender/Previews/meshy-lineup.jpg`) reads right against the 1.8 m block.
+- **Skirt and coat fix (`--skirt`):** the cloth is cut loose from the leg bones and hung from the hips with a 70% leg swing, with a plain shin modelled inside. Asked for: Lady Thorne, the market trader, Rook. Also applied to six more that showed the same webbing in a stride (Vance, Father Tobin, Elsa Reed, the halfling cook, the laborer, the weaver). Left over: a small ragged gap in Rook's red hem and slight fraying at Lady Thorne's back hem, mid-stride. Before/after renders are in `Tools/Blender/Previews/meshy-<slug>-skirt-before/after.jpg`.
+- **Unity stage:** two commands (CRPG > Art > Meshy > Import Built Characters, then Build All Characters) give every character a Humanoid avatar, the painted material, the Z-6 shared controller (the women's override for women), a prefab with detail levels and hand and back sockets, and its clothes tints. **31 of 31 avatars valid.** Who wears what is one data file, `Art/Generated/Characters/meshy-characters.json`; the tables are in `docs/art/meshy-characters.md`.
+- **Who uses them:**
+  - Named people: Rook, Tobs, Magister Vance, Lady Thorne, Captain Hale, Osric Penn, Sir Garrick Vane, Father Tobin, Brunna Ironvein, Elsa Reed, and the smith at the Ironvein Smithy.
+  - Companions in the party: Wren, Tobs and Vance wear their models (the main character is unchanged).
+  - Enemies and allies: Hollow Banner thug and cutthroat (one model, two tints), archer, sergeant (Mags Vettel's model, brown), Mags Vettel, Blackwood man-at-arms and knight (one model, black tint for the knight), Grey Company veteran (the town guard, grey), Wren and Rook when they fight as creatures.
+  - Miners: four looks from the town miner and dwarf miner. Barnaby Crook and a cook now stand at the Lucky Strike bar (silent).
+  - **Townsfolk (extra number: model / tint; no two share both):** 1 town-miner; 2 dwarf-miner; 3 town-miner/ochre; 4 town-miner/slate; 5 dwarf-miner/green; 6 market-trader; 7 farmhand; 8 halfling-cook/blue; 9 weaver; 10 elf-scribe; 11 laborer; 12 courier; 13 elder; 14 weaver/plum; 15 farmhand/blue; 16–19 children (no child model: unchanged); 20 laborer/blue; 21 town-guard; 22 town-guard/Thorne green; 23 carter; 24 stable-hand; 25 innkeeper/green; 26 weaver/green; 27 town-guard/company grey; 28 town-guard/company steel; 29 hb-archer/company grey; 30 stable-hand/slate; 31 carter/blue; 32 courier/slate; 33 laborer/green; 34 dwarf-smith/blue; 35 market-trader/plum.
+  - The howe-guard (2.5 m) is built in `Art/Generated/Future/Skarn/` and placed nowhere.
+- **Tints** change clothes only: a second material repaints every pixel that isn't skin-coloured. Tan, orange and brown cloth, leather and fair or red hair don't take the tint. I checked the tints in the market screenshot only, not each one up close.
+- **Weapons in hand** come from each creature's or companion's data, using Y-1's Blender weapons, in hand and back sockets. Missing models: flail, sling, dart, plain club (the crude mace stands in). Guards and soldier extras carry nothing. Companions show their starting weapons, not what is equipped now. **I did not check each grip up close**; in the fight screenshot the weapons sit in the hands.
+- **Portraits** re-rendered from the new models for the 12 named characters that have one (painted portraits still win in the game).
+- **Fix found on the way:** every armed figure showed a bright blob, because the "behind a wall" outline lit up its own far arm and weapon. The figure shader now marks where a figure is seen and the outline skips those pixels. Side effect: a figure hidden behind another figure no longer gets an outline; behind walls and props it still does.
+- **Files not in Git:** the character FBX and texture files stay on the laptop (git-ignored, as agreed for model binaries); their settings, materials, prefabs and the cast table are committed. On a computer without them every character falls back to what it was before. Only the base-colour texture is copied into the project (about 6 MB a character, not 24). The big PNG previews (117 MB) are git-ignored too; small JPG copies are committed.
+- **Tests:** new `MeshyCharacterTests` (each built character has a valid avatar, its height, detail levels, sockets and tints; nothing breaks when a model is absent). EditMode 1654 passed, 2 skipped, 0 failed. Built player 15 of 15, including new game to the chapel and the town, mine and save tests.
+- **Screenshots:** `AA-1-1` the party in the Upper Workings, `AA-1-2` the market with the new townsfolk, `AA-1-3` a line-up of twelve, `AA-1-4` a fight with two Hollow Banner cutthroats.
+- **Not done / weak spots:**
+  - **The Rook comparison could not be made:** there is no API-built Rook model on disk, only its animator. The web-made Rook is the one in the game.
+  - There is no elf-herbalist file (the "Herbalist Matriarch" is Elsa Reed).
+  - Walking was checked in stills only (about 150 check pictures in `Logs/aa1`, poorly framed); I did not watch motion. The stride is scaled by height, untested by eye for the halflings and dwarves.
+  - Three models have fewer bones: the man-at-arms has only thumb and middle fingers, the howe-guard no little fingers, the archer no second spine bone. All still map as Humanoid.
+- **Where the models differ from the docs:**
+  - Wren reads about 30; the docs say about 40.
+  - Lady Thorne's gown reads near black, not House Thorne green. Her three-thorn brooch is right.
+  - Osric Penn wears purple and gold, which the heraldry doc gives to Merriven.
+  - Father Tobin wears a seven-point gold star; not checked against St. Wendel's sign.
+  - Elsa Reed is a white-haired old woman (as the batch table says); the town doc calls her an apprentice.
+  - The man-at-arms's tabard bird is spread-winged ("Eagle Guard" in Meshy); it passes for the raven.
+  - The two dwarves have human proportions; the miner is beardless and reads as a small human. The innkeeper reads as a tiny man, not a halfling.
+  - The archer has a quiver but no bow modelled; no model has a weapon in hand.
+- **Questions for the owner (default built):**
+  1. Six extra characters got the skirt fix without being asked for. Keep?
+  2. Hollow Banner sergeants reuse Mags Vettel's model in brown, and the Raven Knight reuses the man-at-arms in black. Fine until they get their own models?
+  3. Barnaby Crook and the cook stand silent at the Lucky Strike bar. Keep?
+  4. Should town guards and soldier extras carry a spear or sword? (Now unarmed.)
+  5. Should the Meshy sergeants and Mags carry the Hollow Banner back-banner? (Now no.)
+  6. Children stay as the old figures until there is a child model. OK?
+  7. Which of the doc mismatches above should be regenerated in Meshy, and which should the docs follow?
+- **PlayMode:** 142 passed, 66 skipped, 0 failed on the full run. Two fight-HUD tests had been failing only in the full run: the new, quick chapel test left its loading card up for a moment, which hid the HUD in the next test's first frames. Those tests now wait for the card.
 
 ## [x] AA-2 Place the Blender models in the story scenes
 Spec section "AA-2": all seven story scenes, colliders, NavMesh, fading walls, 60 fps, the warm-orange light fix, the Breach Elder-kit-only rule.

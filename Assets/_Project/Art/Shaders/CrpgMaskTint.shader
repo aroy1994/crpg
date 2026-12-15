@@ -14,6 +14,12 @@ Shader "Crpg/Art/MaskTint"
         [Toggle(_PAINTED)] _Painted("Painted look", Float) = 0
         [Toggle(_BASE_ONLY)] _BaseOnly("Base texture only (no masks: Meshy characters)", Float) = 0
         _BaseSmoothness("Base only: smoothness", Range(0, 1)) = 0.15
+        // AA-1: optional clothes-only tint for base-only characters (off by default; see docs/art/meshy-characters.md).
+        [Toggle(_CLOTH_TINT)] _ClothTintOn("Base only: tint the clothes", Float) = 0
+        _ClothTint("Cloth tint (alpha = strength)", Color) = (0.5, 0.5, 0.5, 0)
+        _ClothTintGreyKeep("Cloth tint: keep greys (metal, linen)", Range(0, 1)) = 0.6
+        _SkinHue("Cloth tint: skin hue centre (0-1)", Range(0, 1)) = 0.065
+        _SkinHueRange("Cloth tint: skin hue half-width", Range(0, 0.25)) = 0.05
         _RampSoftness("Painted: band softness", Range(0.01, 0.5)) = 0.12
         _RampMid("Painted: band position", Range(-0.5, 0.8)) = 0.1
         _ShadowTint("Painted: shadow tint", Color) = (0.52, 0.5, 0.62, 1)
@@ -84,13 +90,17 @@ Shader "Crpg/Art/MaskTint"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+        // AA-1: figures draw after the walls and props (still with the opaque things), so the mark they leave in the
+        // stencil buffer below is only where they can really be seen.
+        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "AlphaTest+10" }
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
             float _RampSoftness, _RampMid, _RimStrength, _Saturation, _OutlineWidth, _OCCLUSION, _BaseSmoothness;
+            float _ClothTintGreyKeep, _SkinHue, _SkinHueRange;
+            float4 _ClothTint;
             float4 _ShadowTint, _OutlineColor;
             float4 _SKINCOLOR, _EYESCOLOR, _HAIRCOLOR, _SCLERACOLOR, _LIPSCOLOR, _SCARSCOLOR;
             float4 _METAL1COLOR, _METAL2COLOR, _METAL3COLOR, _LEATHER1COLOR, _LEATHER2COLOR, _LEATHER3COLOR;
@@ -110,12 +120,23 @@ Shader "Crpg/Art/MaskTint"
             Tags { "LightMode" = "UniversalForward" }
             Cull Back
 
+            // AA-1: marks every pixel where a figure is seen. The "behind a wall" outline (CrpgBehindSilhouette) skips
+            // those pixels: without this a figure's far arm and its weapon, hidden by its own body, lit up as a blob.
+            Stencil
+            {
+                Ref 2
+                WriteMask 2
+                Comp Always
+                Pass Replace
+            }
+
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local_fragment _PAINTED
             #pragma shader_feature_local_fragment _BASE_ONLY
+            #pragma shader_feature_local_fragment _CLOTH_TINT
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
@@ -167,6 +188,27 @@ Shader "Crpg/Art/MaskTint"
             // The pack's masks are white, with black where a region is: a channel under 0.1 selects the region.
             float Region(float channel) { return step(channel, 0.1); }
 
+            // AA-1: recolors clothes and leaves skin alone, without a mask. A pixel counts as skin by its own color: a
+            // hue near _SkinHue (orange-pink) that is neither grey nor fully saturated. Everything else is repainted in the
+            // tint at the pixel's own brightness, so folds and painted shading stay. _ClothTintGreyKeep holds back
+            // near-grey pixels (steel, white linen). Limits: brown, tan and orange cloth, leather, wood and fair or
+            // red hair share skin's hue, so they keep their color too.
+            float3 ClothTinted(float3 c)
+            {
+                float4 k = float4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+                float4 p = lerp(float4(c.bg, k.wz), float4(c.gb, k.xy), step(c.b, c.g));
+                float4 q = lerp(float4(p.xyw, c.r), float4(c.r, p.yzx), step(p.x, c.r));
+                float chroma = q.x - min(q.w, q.y);
+                float hue = abs(q.z + (q.w - q.y) / (6.0 * chroma + 1e-5));
+                float sat = chroma / (q.x + 1e-5);
+                float away = abs(frac(hue - _SkinHue + 0.5) - 0.5);
+                float skin = (1.0 - smoothstep(_SkinHueRange, _SkinHueRange + 0.025, away)) * smoothstep(0.1, 0.2, sat) * (1.0 - smoothstep(0.9, 0.98, sat));
+                float colored = lerp(1.0, smoothstep(0.08, 0.22, sat), _ClothTintGreyKeep);
+                float grey = dot(c, float3(0.299, 0.587, 0.114));
+                float3 tinted = saturate(grey * _ClothTint.rgb * 2.2);
+                return lerp(c, tinted, _ClothTint.a * (1.0 - skin) * colored);
+            }
+
             void Layer(inout float3 albedo, inout float smoothness, float3 baseColor, float4 tint, float mask, float regionSmoothness)
             {
                 albedo = lerp(albedo, baseColor * tint.rgb, mask);
@@ -179,6 +221,9 @@ Shader "Crpg/Art/MaskTint"
                 #if defined(_BASE_ONLY)
                 // An AI-made character (Meshy) has its colors painted into one base texture and no region masks.
                 albedo = baseColor;
+                #if defined(_CLOTH_TINT)
+                albedo = ClothTinted(baseColor);
+                #endif
                 metallic = 0;
                 smoothness = _BaseSmoothness;
                 return;
