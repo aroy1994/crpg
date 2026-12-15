@@ -161,6 +161,8 @@ namespace Crpg.Editor
             AssetDatabase.DeleteAsset(navPath);
             AssetDatabase.CreateAsset(surface.navMeshData, navPath);
 
+            PartyFigureLibrary(); // AA-1: the companions' own models, for when they walk in the party
+
             // T-3: every story scene runs the story director (story triggers, quest toasts, dreams after rests).
             if (UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Story.StoryDirector>() == null)
             {

@@ -113,6 +113,12 @@ namespace Crpg.Editor
                 return;
             }
 
+            // AA-1: a human foe with a Meshy model wears it (when it's built on this computer).
+            if (DressCreatureMeshy(capsule, creatureId))
+            {
+                return;
+            }
+
             if (PeopleLooks.TryGetValue(key, out var person))
             {
                 var colors = new Dictionary<string, Color>
@@ -185,6 +191,11 @@ namespace Crpg.Editor
         /// <summary>U-4: an unnamed miner (the trapped miners): a Polytope figure in work clothes in place of the capsule.</summary>
         private static void DressMiner(GameObject capsule, bool female, float yaw)
         {
+            if (DressMinerMeshy(capsule, yaw))
+            {
+                return; // AA-1
+            }
+
             var colors = new Dictionary<string, Color> { ["_CLOTH1COLOR"] = Hex("54493c"), ["_CLOTH2COLOR"] = Hex("38332d"), ["_HAIRCOLOR"] = Hex("1f1812"), ["_LEATHER1COLOR"] = Hex("4a3424") };
             var bottom = capsule.transform.position - new Vector3(0f, capsule.transform.localScale.y, 0f);
             var person = ArtLookTestBuilder.BuildTownsperson("Miner", female, female ? WomanTravelling : PlainClothes, colors, bottom, yaw);

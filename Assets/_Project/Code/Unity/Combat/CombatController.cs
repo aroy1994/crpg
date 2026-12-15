@@ -1252,7 +1252,11 @@ namespace Crpg.Unity.Combat
                     figure.SetDisplayName(member.IsCompanion ? member.Name : $"{member.Name} (main character)");
                 }
 
-                ShowAppearance(view, member.Build);
+                // AA-1: a companion with a model of their own wears it; everyone else keeps the creation figure.
+                if (!Crpg.Unity.Art.PartyFigures.Dress(view, member.Build))
+                {
+                    ShowAppearance(view, member.Build);
+                }
             }
         }
 

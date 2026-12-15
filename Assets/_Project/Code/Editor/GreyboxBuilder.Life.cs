@@ -285,18 +285,24 @@ namespace Crpg.Editor
             for (var i = 0; i < extras.Length; i++)
             {
                 var (name, female, parts, colors, routine, scale, carriesLantern) = extras[i];
-                var person = ArtLookTestBuilder.BuildTownsperson($"{name} {i + 1}", female, parts, colors, new Vector3(i, 0f, -30f), 0f);
+                // AA-1: the extra's Meshy model and clothes tint from the cast table; the Polytope outfit above stays
+                // for the children (no child model) and for a computer where the models aren't built.
+                var person = MeshyExtra(i + 1, $"{name} {i + 1}", new Vector3(i, 0f, -30f), out var modelHeight)
+                    ?? ArtLookTestBuilder.BuildTownsperson($"{name} {i + 1}", female, parts, colors, new Vector3(i, 0f, -30f), 0f);
                 if (person == null)
                 {
-                    return;
+                    continue; // neither a model nor the free character pack
                 }
 
+                // A model is already its own height: only the small person-to-person variation is kept.
+                var meshy = modelHeight > 0f;
+                var tall = meshy ? modelHeight : 1.8f;
                 person.transform.SetParent(life.transform, true);
-                person.transform.localScale = Vector3.one * scale;
+                person.transform.localScale = Vector3.one * (meshy ? Mathf.Clamp(scale, 0.96f, 1.04f) : scale);
                 var body = person.AddComponent<CapsuleCollider>();
                 body.isTrigger = true;
-                body.center = new Vector3(0f, 0.9f, 0f);
-                body.height = 1.8f;
+                body.center = new Vector3(0f, tall * 0.5f, 0f);
+                body.height = tall;
                 body.radius = 0.4f;
                 TestMovementSceneBuilder.Interactable(person, Crpg.Unity.World.InteractableKind.Talk, "Townsperson", new string[0], "Silverdell_Townsfolk");
                 var walker = person.AddComponent<RoutineWalker>();
@@ -308,7 +314,7 @@ namespace Crpg.Editor
                     Object.DestroyImmediate(lantern.GetComponent<Collider>());
                     lantern.name = "Lantern";
                     lantern.transform.SetParent(person.transform, false);
-                    lantern.transform.localPosition = new Vector3(0.32f, 0.85f, 0.18f);
+                    lantern.transform.localPosition = new Vector3(0.32f, 0.85f * (tall / 1.8f), 0.18f);
                     lantern.transform.localScale = new Vector3(0.12f, 0.18f, 0.12f);
                     lantern.GetComponent<MeshRenderer>().sharedMaterial = lanternGlass;
                     var light = new GameObject("Lantern Light").AddComponent<Light>();

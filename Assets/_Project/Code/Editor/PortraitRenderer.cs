@@ -93,8 +93,52 @@ namespace Crpg.Editor
             }
         }
 
+        /// <summary>
+        /// AA-1: a person whose figure in the game is now a Meshy model is photographed as that model (when it's built on
+        /// this computer), so the portrait still matches who the player sees. Null for everyone else.
+        /// </summary>
+        private static Texture2D RenderMeshy(PortraitData portrait)
+        {
+            var character = MeshyCast.ForPortrait(portrait.Id);
+            var figure = character != null ? MeshyCast.Spawn(character.slug) : null;
+            if (figure == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                figure.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                var animator = figure.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.Rebind();
+                animator.Update(0.6f); // the idle pose, as for the Polytope figures below
+                var head = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+                if (head == null)
+                {
+                    head = figure.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Head");
+                }
+
+                // The studio frames by size: 1 is a grown human, so a halfling fills the frame the same way.
+                var scale = character.height / 1.75f;
+                var at = head != null ? head.position + (Vector3.up * 0.08f * scale) : new Vector3(0f, character.height * 0.92f, 0f);
+                ColorUtility.TryParseHtmlString(portrait.Background, out var background);
+                return PortraitStudio.Shoot(at, scale, background, Math.Abs(portrait.Id.GetHashCode() % 97));
+            }
+            finally
+            {
+                Object.DestroyImmediate(figure);
+            }
+        }
+
         private static Texture2D Render(PortraitData portrait)
         {
+            var meshy = RenderMeshy(portrait);
+            if (meshy != null)
+            {
+                return meshy;
+            }
+
             var look = portrait.Figure;
             var (female, parts, colors, _) = GreyboxBuilder.LookOf(look);
             var figure = ArtLookTestBuilder.BuildTownsperson("Portrait " + portrait.Id.Replace("portrait.", string.Empty), female, parts, colors, Vector3.zero, 0f, painted: true);

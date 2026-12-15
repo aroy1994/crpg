@@ -2,6 +2,8 @@
 
 Everything still drawn as a capsule, a primitive or greybox in the story scenes, and what replaces it. ✅ means done in U-4. The other entries are either waiting on a download (see `needs.md`) or on an owner decision.
 
+**AA-1 (2026-12-14): Meshy characters.** Where a person below has a Meshy model built on this computer, that model replaces the Polytope figure; the Polytope figure (or capsule) described here is what a computer without the models still shows. Who has a model, the town extras' models and tints, and every fallback are in `meshy-characters.md`. In short: Rook, Lady Thorne, Hale, Penn, Sir Garrick, Father Tobin, Brunna, Elsa Reed, Tobs, Vance and the Ironvein smith as people; Wren, Tobs and Vance in the party; the Hollow Banner thug, cutthroat, archer and sergeant, Mags Vettel, the Blackwood man-at-arms and Raven Knight, the Grey Company veteran, and Wren and Rook as allies in fights; the four trapped miners; and 31 of the 35 town extras (the four children have no model). Still Polytope: Bishop Anselm, Edwin Harrow, Bea Holloway and the other named people without a model. Still the creation figure: the main character.
+
 Scenes: Opening_Deepdelve, Chapel_StWendel, Silverdell, Mine_UpperWorkings, Mine_DeepWorks, Mine_Breach, Road_BurntMill.
 
 ## People
@@ -33,7 +35,7 @@ Scenes: Opening_Deepdelve, Chapel_StWendel, Silverdell, Mine_UpperWorkings, Mine
 | Sump slime | Deep Works | capsule | ✅ Blender `sump_slime`: a low lumpy skin with the animated sump-slime shader. |
 | Touched rat, hollowling (bat), sluggard (crawler) | Mine, Breach | capsule | Capsule **with the violet frost overlay**. Animal bodies are in `needs.md`. |
 | Giant rat, giant centipede | Opening, Mine | capsule | Capsule kept. Animal bodies are in `needs.md`. |
-| Wren (as an ally in Silverdell's fight) | Silverdell | capsule | Capsule kept in that fight. Party members' bodies come from the party, not the scene (see "main character" above). |
+| Wren (as an ally in Silverdell's fight) | Silverdell | capsule | AA-1: her Meshy model when it's built here; otherwise the capsule is kept in that fight. Party members' bodies come from the party, not the scene: companions wear their Meshy models there too (`PartyFigures`); see "main character" above. |
 
 ## Surfaces and props
 

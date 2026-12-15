@@ -158,8 +158,7 @@ crashlytics-build.properties
 /Assets/ThirdParty.meta
 /Tools/Mixamo/Animations/
 # Meshy pipeline (docs/art/meshy-pipeline.md): the owner's downloads and every API result (source GLBs, remeshed and rigged
-# files, task logs, review renders). Only the cleaned FBX and its textures under Assets/_Project/Art/Generated/Characters/
-# are committed.
+# files, task logs, review renders, and the Blender stage's output in Tools/Meshy/_built). Nothing in it is committed.
 /Tools/Meshy/
 /Assets/StylizedHandPaintedDungeon(Free)/
 /Assets/StylizedHandPaintedDungeon(Free).meta
@@ -237,3 +236,11 @@ crashlytics-build.properties
 # materials are committed, so the GUIDs stay the same when the files are added later.
 /Assets/_Project/Art/Generated/Blender/**/*.fbx
 /Assets/_Project/Art/Generated/Blender/**/*.png
+
+# AA-1: the Meshy characters imported into Assets (CRPG > Art > Meshy > Import Built Characters). Same storage rule as
+# the Blender models (D29): the FBX and texture files stay on this computer; their .meta files, materials, prefabs,
+# controllers and the cast table (meshy-characters.json) are committed, so the GUIDs hold when the files are added later.
+/Assets/_Project/Art/Generated/Characters/**/*.fbx
+/Assets/_Project/Art/Generated/Characters/**/*.png
+/Assets/_Project/Art/Generated/Future/**/*.fbx
+/Assets/_Project/Art/Generated/Future/**/*.png
