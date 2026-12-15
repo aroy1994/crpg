@@ -9,6 +9,9 @@ namespace Crpg.Unity.World
         [SerializeField, Range(0f, 0.6f)] private float amount = 0.18f;
         [SerializeField] private float speed = 7f;
 
+        /// <summary>CC-2: an area look makes lamps burn stronger or weaker by the hour; the flicker rides on top.</summary>
+        public float Scale { get; set; } = 1f;
+
         private Light _light;
         private float _base;
         private float _seed;
@@ -23,7 +26,7 @@ namespace Crpg.Unity.World
         private void Update()
         {
             var noise = Mathf.PerlinNoise(_seed, Time.time * speed) - 0.5f;
-            _light.intensity = _base * (1f + (noise * 2f * amount));
+            _light.intensity = _base * Scale * (1f + (noise * 2f * amount));
         }
     }
 }

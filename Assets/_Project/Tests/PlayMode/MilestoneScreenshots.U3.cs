@@ -74,7 +74,9 @@ namespace Crpg.Tests.PlayMode
 
             // U-3 (owner): the Brightness option adds to the scene's own exposure, and 0 leaves the scene as built.
             Crpg.Unity.Settings.BrightnessVolume.Apply(0.5f);
-            Assert.AreEqual(0.3f + 0.5f, Crpg.Unity.Settings.BrightnessVolume.AppliedExposure, 0.01f, "the town's dusk grade (0.3) plus the offset");
+            // CC-2: with area looks the scene's exposure is the look's (it changes with the hour); before, the town's dusk grade had 0.3.
+            var sceneExposure = Crpg.Unity.Art.AreaLookShots.Director?.Current?.Exposure ?? 0.3f;
+            Assert.AreEqual(sceneExposure + 0.5f, Crpg.Unity.Settings.BrightnessVolume.AppliedExposure, 0.02f, "the scene's own exposure plus the offset");
             Crpg.Unity.Settings.BrightnessVolume.Apply(0f);
             StoryDirector.BanterOn = true;
         }

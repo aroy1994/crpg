@@ -74,6 +74,7 @@ namespace Crpg.Editor
             var ui = new GameObject("Main Menu");
             AddDocument(ui, panelSettings);
             ui.AddComponent<MainMenuScreen>();
+            AreaLookSetup.Attach(Crpg.Unity.Session.SceneNames.MainMenu); // CC-2: the title look (grade and backdrop light)
             EditorSceneManager.SaveScene(scene, MainMenuPath);
         }
 
@@ -129,6 +130,7 @@ namespace Crpg.Editor
             var data = new SerializedObject(screen);
             data.FindProperty("previewFigure").objectReferenceValue = figure;
             data.ApplyModifiedPropertiesWithoutUndo();
+            AreaLookSetup.Attach(Crpg.Unity.Session.SceneNames.CharacterCreation); // CC-2: the studio look on the preview figure
             EditorSceneManager.SaveScene(scene, CreationPath);
         }
 
