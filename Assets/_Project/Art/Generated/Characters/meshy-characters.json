@@ -55,7 +55,12 @@
     {"creature": "creature.blackwood-knight", "model": "blackwood-man-at-arms", "tint": "blackwood-black"},
     {"creature": "creature.grey-company-veteran", "model": "town-guard", "tint": "company-grey"},
     {"creature": "creature.wren-ashby", "model": "wren-ashby", "tint": ""},
-    {"creature": "creature.rook", "model": "matthias-rook", "tint": ""}
+    {"creature": "creature.rook", "model": "matthias-rook", "tint": ""},
+    {"creature": "creature.hired-sword", "model": "hb-cutthroat", "tint": "hb-brown"},
+    {"creature": "creature.hired-captain", "model": "hb-cutthroat", "tint": "slate"},
+    {"creature": "creature.town-watchman", "model": "town-guard", "tint": ""},
+    {"creature": "creature.ada-moss", "model": "town-guard", "tint": "thorne-green"},
+    {"creature": "creature.compact-miner", "model": "town-miner", "tint": ""}
   ],
   "miners": [
     {"model": "town-miner", "tint": ""},

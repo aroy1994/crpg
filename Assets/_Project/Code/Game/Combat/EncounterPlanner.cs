@@ -87,7 +87,7 @@ namespace Crpg.Game.Combat
             var roster = encounter.Creatures
                 .Where(c => c.IsEnemy)
                 .SelectMany(c => Enumerable.Repeat(c, c.Count))
-                .Select(c => new PlannedCreature(c.CreatureId, Adjustment.Normal, c.Placement, encounter.AllowedExtras.Contains(c.CreatureId)))
+                .Select(c => new PlannedCreature(c.CreatureId, Written(c), c.Placement, encounter.AllowedExtras.Contains(c.CreatureId)))
                 .ToList();
             var others = encounter.Creatures
                 .Where(c => !c.IsEnemy)
@@ -117,6 +117,14 @@ namespace Crpg.Game.Combat
                 Xp = Cost(roster, registry, balancedFor),
                 Warning = partyLevel < encounter.MinLevel ? EncounterPlan.DangerWarning : null,
             };
+        }
+
+        /// <summary>BB-2: the adjustment a creature is written into the encounter with (weak, elite or none).</summary>
+        public static Adjustment Written(EncounterCreatureData creature)
+        {
+            return creature.Adjustment == EncounterCreatureData.Weak ? Adjustment.Weak
+                : creature.Adjustment == EncounterCreatureData.Elite ? Adjustment.Elite
+                : Adjustment.Normal;
         }
 
         /// <summary>True if the encounter's story flag conditions hold.</summary>

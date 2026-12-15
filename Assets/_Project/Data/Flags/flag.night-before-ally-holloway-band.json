@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-ally-holloway-band",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: Bea Holloway's band came",
+  "description": "BB-2: Bea Holloway's band stood with the party against Harrow's raid (earned before the night).",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Begin."
+}

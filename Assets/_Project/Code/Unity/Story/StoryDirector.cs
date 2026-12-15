@@ -245,11 +245,28 @@ namespace Crpg.Unity.Story
 
         private void OnRested()
         {
-            QueueRestScene();
-
-            // BB-1: a paper left in the pack while the party slept (the unsigned note). After the night's own scene.
             var exploration = FindAnyObjectByType<ExplorationController>();
             var area = exploration != null && exploration.CurrentArea != null ? exploration.CurrentArea.Id : null;
+
+            // BB-2: the night before the council belongs to Harrow's riders. The dream waits for another night; a paper
+            // for the pack is left once the night is settled (NightBeforeDirector calls LeaveRestNotes).
+            if (NightBeforeDirector.TryStart(_party, area))
+            {
+                return;
+            }
+
+            QueueRestScene();
+            LeaveRestNotes(area);
+        }
+
+        /// <summary>BB-1: a paper left in the pack while the party slept (the unsigned note). After the night's own scene.</summary>
+        public void LeaveRestNotes(string area)
+        {
+            if (_party == null)
+            {
+                return;
+            }
+
             foreach (var note in RestNotes.AfterRest(_party, area))
             {
                 StoryMessages.Post(note.Toast);

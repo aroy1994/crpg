@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-fought",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: fought",
+  "description": "BB-2: the party fought off Harrow's raid on the witnesses (encounter.night-before victoryFlag).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CombatController (victory)."
+}

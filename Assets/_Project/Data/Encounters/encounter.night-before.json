@@ -1,0 +1,70 @@
+{
+  "id": "encounter.night-before",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before",
+  "description": "BB-2: Harrow's unbadged raid on Lady Thorne's yard the night before the council. Captain Harrow (level 4, 60 XP) with a hired sword, a Hollow Banner thug and an archer, each written weak (level 1, 20 XP each): 120 XP, severe for four level 3 characters. Only one captain ever fights: the hired captain (written elite, level 4, 60 XP) leads only when C1 has already dealt with Harrow, so the roster listed here is 60 XP over what is fought. One raider stays away for each of the party's first two ally groups (settings.night-before): 100, then 80 XP. The allies fight only if earned and give no XP.",
+  "creatures": [
+    {
+      "creatureId": "creature.edwin-harrow",
+      "count": 1,
+      "placement": "back"
+    },
+    {
+      "creatureId": "creature.hired-captain",
+      "count": 1,
+      "placement": "back",
+      "adjustment": "elite"
+    },
+    {
+      "creatureId": "creature.hired-sword",
+      "count": 1,
+      "placement": "front",
+      "adjustment": "weak"
+    },
+    {
+      "creatureId": "creature.hollow-banner-thug",
+      "count": 1,
+      "placement": "flank",
+      "adjustment": "weak"
+    },
+    {
+      "creatureId": "creature.hollow-banner-archer",
+      "count": 1,
+      "placement": "back",
+      "adjustment": "weak"
+    },
+    {
+      "creatureId": "creature.grey-company-veteran",
+      "count": 1,
+      "side": "ally"
+    },
+    {
+      "creatureId": "creature.compact-miner",
+      "count": 2,
+      "side": "ally"
+    },
+    {
+      "creatureId": "creature.ada-moss",
+      "count": 1,
+      "side": "ally"
+    },
+    {
+      "creatureId": "creature.town-watchman",
+      "count": 1,
+      "side": "ally"
+    },
+    {
+      "creatureId": "creature.hollow-banner-cutthroat",
+      "count": 2,
+      "side": "ally"
+    }
+  ],
+  "allowedExtras": [],
+  "levelType": "fixed",
+  "minLevel": 3,
+  "maxLevel": 3,
+  "threat": "severe",
+  "kind": "story",
+  "victoryFlag": "flag.night-before-fought"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-sale-off",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: changed their mind",
+  "description": "BB-2: the player went to the door to sell, and changed their mind there. The fight ran.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore_Door."
+}

@@ -33,5 +33,10 @@ First-release creature roster. Numbers come from the Remaster stat blocks named 
 | `creature.vigil-phantom-knight` | Phantom Knight, Monster Core, 3135 | 4 | phantom sword, phantom bow Strikes; Incorporeal; Spirit Immunities; Phantom Touch | Walk Between |
 | `creature.vigil-stone-guardian` | Animated Statue, Monster Core, 2820 | 3 | fist Strikes; Construct Immunities; Construct Armor; Grab | none |
 | `creature.vigil-warden` | Ghost Commoner, Monster Core, 3007 | 4 | ghostly hand Strikes; Incorporeal; Spirit Immunities; Frightful Moan | Bound to the Vigil |
+| `creature.hired-sword` | BB-2: the same numbers as `creature.blackwood-man-at-arms` (Infantry Soldier, NPC Core, 3522) under a plain name, no faction | 2 | as the man-at-arms | Guardian Shield |
+| `creature.town-watchman` | BB-2: the same numbers as `creature.blackwood-man-at-arms` (Infantry Soldier, NPC Core, 3522); an ally on the night before the council | 2 | as the man-at-arms | Guardian Shield |
+| `creature.hired-captain` | BB-2: the same numbers as `creature.hollow-banner-sergeant` (Watch Officer, NPC Core, 3556) under a plain name; leads the night raid only if C1 already dealt with Harrow | 3 | as the sergeant | Air of Authority |
+| `creature.ada-moss` | BB-2: the same numbers as `creature.hollow-banner-sergeant` (Watch Officer, NPC Core, 3556); an ally on the night before the council | 3 | as the sergeant | Air of Authority |
+| `creature.compact-miner` | BB-2: original, on the numbers of `creature.hollow-banner-cutthroat` (level 1) without Sneak Attack; pick handle and thrown stone in place of the blades; an ally on the night before the council | 1 | pick handle, thrown stone Strikes | none |
 
 **Not built:** the rat swarm (Monster Core 3163): it has no Strikes, only a swarm area attack, so it can't act until swarms are supported.

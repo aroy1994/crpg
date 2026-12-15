@@ -114,6 +114,11 @@ namespace Crpg.Data
                     yield return $"creature \"{c.CreatureId}\": placement \"{c.Placement}\" must be front, back, flank or any";
                 }
 
+                if (c.Adjustment != null && c.Adjustment != EncounterCreatureData.Weak && c.Adjustment != EncounterCreatureData.Elite)
+                {
+                    yield return $"creature \"{c.CreatureId}\": adjustment \"{c.Adjustment}\" must be weak or elite";
+                }
+
                 if (c.Side != null && !EncounterSides.All.Contains(c.Side))
                 {
                     yield return $"creature \"{c.CreatureId}\": side \"{c.Side}\" must be enemy, ally or neutral";
@@ -165,6 +170,15 @@ namespace Crpg.Data
         /// fight). Only enemies count toward the XP budget and give XP.
         /// </summary>
         public string Side { get; set; } = EncounterSides.Enemy;
+
+        /// <summary>
+        /// BB-2: "weak" or "elite" (Monster Core adjustments) for a creature written into the fight that way; empty
+        /// for the stat block as it is. Scaling and the difficulty setting still move it from there.
+        /// </summary>
+        public string Adjustment { get; set; }
+
+        public const string Weak = "weak";
+        public const string Elite = "elite";
 
         [JsonIgnore]
         public bool IsEnemy => Side == null || Side == EncounterSides.Enemy;

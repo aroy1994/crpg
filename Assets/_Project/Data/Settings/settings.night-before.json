@@ -1,0 +1,186 @@
+{
+  "id": "settings.night-before",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before",
+  "description": "BB-2: Captain Harrow's raid on the evidence and the witnesses, the night before the council: when it comes, who stands with the party, who can be taken and what each loss costs.",
+  "nightBefore": {
+    "encounterId": "encounter.night-before",
+    "startNode": "NightBefore_Start",
+    "requiresFlags": [
+      "flag.m6-done"
+    ],
+    "requiresNotFlags": [
+      "flag.m7-council-begun",
+      "flag.m7-proof-given"
+    ],
+    "areas": [
+      "area.lucky-strike",
+      "area.grey-company-camp"
+    ],
+    "nightHour": 1,
+    "leaderId": "creature.edwin-harrow",
+    "leaderGoneIfAny": [
+      {
+        "flag": "flag.c1-justice"
+      },
+      {
+        "flag": "flag.c1-duel"
+      },
+      {
+        "flag": "flag.c1-harrow-escaped"
+      }
+    ],
+    "standInId": "creature.hired-captain",
+    "snatcherIds": [
+      "creature.hired-sword",
+      "creature.hollow-banner-thug"
+    ],
+    "withdrawnPerAllyGroup": [
+      "creature.hollow-banner-archer",
+      "creature.hollow-banner-thug"
+    ],
+    "allyGroups": [
+      {
+        "id": "grey-company",
+        "name": "The Grey Company",
+        "creatures": [
+          "creature.grey-company-veteran"
+        ],
+        "earnedByAny": [
+          {
+            "flag": "flag.s4-recruited"
+          },
+          {
+            "flag": "flag.s4-scattered"
+          },
+          {
+            "standing": "individual.captain-hale",
+            "word": "Friendly"
+          }
+        ],
+        "presentFlag": "flag.night-before-ally-grey-company"
+      },
+      {
+        "id": "compact-miners",
+        "name": "Compact miners",
+        "creatures": [
+          "creature.compact-miner",
+          "creature.compact-miner"
+        ],
+        "earnedByAny": [
+          {
+            "intFlag": "flag.m3-miners-saved",
+            "atLeast": 1
+          }
+        ],
+        "presentFlag": "flag.night-before-ally-compact-miners"
+      },
+      {
+        "id": "town-watch",
+        "name": "The town watch",
+        "creatures": [
+          "creature.ada-moss",
+          "creature.town-watchman"
+        ],
+        "earnedByAny": [
+          {
+            "standing": "individual.elinor-thorne",
+            "word": "Friendly"
+          }
+        ],
+        "presentFlag": "flag.night-before-ally-town-watch"
+      },
+      {
+        "id": "holloway-band",
+        "name": "Bea Holloway's band",
+        "creatures": [
+          "creature.hollow-banner-cutthroat",
+          "creature.hollow-banner-cutthroat"
+        ],
+        "earnedByAny": [
+          {
+            "flag": "flag.s4-recruited"
+          }
+        ],
+        "presentFlag": "flag.night-before-ally-holloway-band"
+      }
+    ],
+    "targets": [
+      {
+        "id": "vettel",
+        "name": "Mags Vettel",
+        "kind": "witness",
+        "presentIfAny": [
+          {
+            "flag": "flag.m5-vettel-custody"
+          }
+        ],
+        "lostFlag": "flag.night-before-lost-vettel"
+      },
+      {
+        "id": "tobs",
+        "name": "Tobs",
+        "kind": "witness",
+        "presentIfAny": [
+          {
+            "flag": "flag.m5-tobs-witness"
+          }
+        ],
+        "waitingCompanionId": "companion.tobias-underhill",
+        "lostFlag": "flag.night-before-lost-tobs"
+      },
+      {
+        "id": "miner",
+        "name": "the rescued miner",
+        "kind": "witness",
+        "presentIfAny": [
+          {
+            "intFlag": "flag.m3-miners-saved",
+            "atLeast": 1
+          }
+        ],
+        "lostFlag": "flag.night-before-lost-miner"
+      },
+      {
+        "id": "tarrow",
+        "name": "Jem Tarrow",
+        "kind": "witness",
+        "presentIfAny": [
+          {
+            "flag": "flag.s1-tarrow-confessed"
+          }
+        ],
+        "lostFlag": "flag.night-before-lost-tarrow"
+      },
+      {
+        "id": "holloway",
+        "name": "Bea Holloway",
+        "kind": "witness",
+        "presentIfAny": [
+          {
+            "flag": "flag.s4-recruited"
+          }
+        ],
+        "lostFlag": "flag.night-before-lost-holloway"
+      },
+      {
+        "id": "chest",
+        "name": "the evidence chest",
+        "kind": "chest",
+        "presentIfAny": [],
+        "proofIfAny": [
+          {
+            "flag": "flag.s2-ledger-taken"
+          }
+        ],
+        "lostFlag": "flag.night-before-chest-lost"
+      }
+    ],
+    "takeFeet": 8,
+    "guardFeet": 10,
+    "barkCompanionId": "companion.wren-ashby",
+    "barkLine": "Wren: \"Harrow. Plain coat or not, I know how that man stands.\"",
+    "ruleLine": "The raiders are here for the witnesses and the chest. One who ends a turn beside a witness with none of your side within 10 feet drags them off. Stand close, or stop them first."
+  }
+}

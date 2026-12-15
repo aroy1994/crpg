@@ -642,6 +642,27 @@
           "documentation": "spell.*"
         }
       ]
+    },
+    {
+      "yarnName": "night_before_begin",
+      "definitionName": "night_before_begin",
+      "language": "csharp",
+      "documentation": "BB-2: the night before the council begins: the clock moves on to night, the ally groups the player earned come (flag.night-before-ally-*), and the yard is set with them and the witnesses.",
+      "parameters": []
+    },
+    {
+      "yarnName": "night_before_fight",
+      "definitionName": "night_before_fight",
+      "language": "csharp",
+      "documentation": "BB-2: Harrow's raid starts once the conversation closes (encounter.night-before, with only the raiders, allies and witnesses this game has).",
+      "parameters": []
+    },
+    {
+      "yarnName": "night_before_open_door",
+      "definitionName": "night_before_open_door",
+      "language": "csharp",
+      "documentation": "BB-2: the door is opened to Harrow's men: no fight, every witness and the chest are taken, flag.night-before-sold is set.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -1002,6 +1023,32 @@
           "name": "id",
           "type": "string",
           "documentation": "spell.*"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "proof_lost",
+      "definitionName": "proof_lost",
+      "language": "csharp",
+      "documentation": "BB-2: points of proof strength lost on the night before the council (taken witnesses, Penn's ledger if the chest went). 0 if the proof was sold at the door.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "night_taken",
+      "definitionName": "night_taken",
+      "language": "csharp",
+      "documentation": "BB-2: was this witness taken on the night before the council?",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "documentation": "vettel, tobs, miner, tarrow, holloway or chest"
         }
       ],
       "return": {

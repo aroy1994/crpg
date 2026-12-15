@@ -75,6 +75,12 @@ namespace Crpg.Rules.Creatures
         /// <summary>Called when damage is about to drop it to 0 HP, before it falls or dies (it may heal it).</summary>
         public Action<Creature> BeforeFalling { get; set; }
 
+        /// <summary>
+        /// BB-2: a creature the story needs alive isn't killed outright by massive damage: the hit drops it to 0 like
+        /// any other, so <see cref="BeforeFalling"/> still gets its say.
+        /// </summary>
+        public bool NeverKilledOutright { get; set; }
+
         /// <summary>Damage taken is reduced by this much (a construct's armor, like an object's Hardness).</summary>
         public int Hardness { get; set; }
 
@@ -221,7 +227,7 @@ namespace Crpg.Rules.Creatures
                 return result;
             }
 
-            if (amount >= DyingRules.MassiveDamageMultiplier * MaxHitPoints)
+            if (!NeverKilledOutright && amount >= DyingRules.MassiveDamageMultiplier * MaxHitPoints)
             {
                 HitPoints = 0;
                 Die();

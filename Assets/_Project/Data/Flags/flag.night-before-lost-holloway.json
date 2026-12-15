@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-lost-holloway",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: Bea Holloway taken",
+  "description": "BB-2: Harrow's men took Bea Holloway in the night. That witness doesn't stand at the council.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Record."
+}

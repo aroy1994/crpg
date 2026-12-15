@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before is over",
+  "description": "BB-2: the night before the council is settled: the fight won, or the door opened. It never comes twice.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Record (victory), NightBefore.OpenTheDoor."
+}

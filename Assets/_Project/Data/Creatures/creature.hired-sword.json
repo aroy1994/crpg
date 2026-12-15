@@ -1,0 +1,124 @@
+{
+  "id": "creature.hired-sword",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hired Sword",
+  "description": "A soldier for hire in a plain brown coat, with no badge, no colours and no name he'll give. He is drilled far too well for a man nobody admits to paying.",
+  "traits": [
+    "trait.human",
+    "trait.humanoid"
+  ],
+  "level": 2,
+  "size": "medium",
+  "perception": 8,
+  "senses": [],
+  "languages": [
+    "common"
+  ],
+  "attributes": {
+    "strength": 4,
+    "dexterity": 0,
+    "constitution": 3,
+    "intelligence": 0,
+    "wisdom": 2,
+    "charisma": 1
+  },
+  "skills": {
+    "skill.athletics": 10,
+    "skill.intimidation": 7
+  },
+  "armorClass": 18,
+  "saves": {
+    "fortitude": 9,
+    "reflex": 6,
+    "will": 6
+  },
+  "hitPoints": 28,
+  "speed": 25,
+  "strikes": [
+    {
+      "name": "shortsword",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d6+6",
+      "damageType": "piercing",
+      "traits": [
+        "trait.agile",
+        "trait.versatile-s"
+      ]
+    },
+    {
+      "name": "fist",
+      "ranged": false,
+      "attackBonus": 10,
+      "damage": "1d4+6",
+      "damageType": "bludgeoning",
+      "traits": [
+        "trait.agile",
+        "trait.nonlethal",
+        "trait.unarmed"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "ranged": true,
+      "attackBonus": 6,
+      "damage": "1d8+2",
+      "damageType": "piercing",
+      "traits": [],
+      "rangeFeet": 120
+    }
+  ],
+  "abilities": [
+    {
+      "name": "Reactive Strike",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Strikes a foe in reach that moves away or uses a manipulate action next to it.",
+      "grants": [
+        "feature.fighter.reactive-strike"
+      ]
+    },
+    {
+      "name": "Shield Block",
+      "actions": "reaction",
+      "traits": [],
+      "description": "Uses its shield to soak damage from a hit.",
+      "grants": [
+        "feat.shield-block"
+      ]
+    },
+    {
+      "name": "Guardian Shield",
+      "actions": "1",
+      "traits": [],
+      "description": "Raises its shield to protect an adjacent ally instead of itself, and can Shield Block for them.",
+      "needsEngineSupport": true,
+      "engineSupportReason": "raising a shield for an adjacent ally isn't modelled; it raises its own instead"
+    },
+    {
+      "name": "Shield",
+      "traits": [],
+      "description": "Carries a wooden shield: AC 20 with it raised (Hardness 3, 12 HP)."
+    }
+  ],
+  "loot": [
+    "item.shortsword",
+    "item.crossbow",
+    "item.bolts",
+    "item.chain-mail",
+    "item.wooden-shield"
+  ],
+  "lootCopper": 200,
+  "shield": {
+    "name": "wooden shield",
+    "acBonus": 2,
+    "hardness": 3,
+    "hitPoints": 12,
+    "breakThreshold": 6
+  },
+  "loreFacts": [
+    "Drilled like a lord's household soldier: he holds a line and uses his shield.",
+    "He wears no badge on purpose. Somebody paid for that too."
+  ]
+}

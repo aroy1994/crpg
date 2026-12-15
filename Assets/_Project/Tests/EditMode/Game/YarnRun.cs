@@ -215,6 +215,8 @@ namespace Crpg.Tests.EditMode.Game
                 case "atone": Api.Atone(); break;
                 case "read": Api.Read(a[0]); break;
                 case "before_council": Api.ShowUnfinishedQuests(); break;
+                case "night_before_begin": Api.BeginNightBefore(); break;
+                case "night_before_open_door": Api.OpenNightBeforeDoor(); break;
                 case "set_flag": Api.SetFlag(a[0], a[1]); break;
                 case "inc_flag": Api.IncrementFlag(a[0]); break;
                 case "quest_start": Api.QuestStart(a[0]); break;
@@ -267,6 +269,8 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("morality_label", (Func<string>)(() => Api.MoralityLabel()));
             library.Fn("mark_stage", (Func<float>)(() => Api.MarkStage()));
             library.Fn("flag", (Func<string, bool>)(id => Api.Flag(id)));
+            library.Fn("proof_lost", (Func<float>)(() => Api.ProofLost()));
+            library.Fn("night_taken", (Func<string, bool>)(id => Api.NightTaken(id)));
             library.Fn("flag_int", (Func<string, float>)(id => Api.FlagInt(id)));
             library.Fn("in_party", (Func<string, bool>)(id => Api.InParty(id)));
             library.Fn("recruited", (Func<string, bool>)(id => Api.Recruited(id)));

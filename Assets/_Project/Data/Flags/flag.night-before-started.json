@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-started",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The riders have come",
+  "description": "BB-2: the first rest in Silverdell with the council called brought Harrow's riders. Until flag.night-before-done the scene is owed (it plays again after a load).",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Start (the rest), NightBefore.Begin."
+}
