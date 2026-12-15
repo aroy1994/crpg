@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.footstep-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep on stone",
+  "description": "A boot on stone: the mine, the chapel, the Vigil's halls.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/footstep-stone_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-stone_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-stone_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-stone_04.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-stone_05.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

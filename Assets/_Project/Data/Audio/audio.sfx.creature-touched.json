@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-touched",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touched",
+  "description": "Frost cracking: one of the Touched struck.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/creature-touched_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-touched_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-touched_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.tavern-door",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tavern door",
+  "description": "The Lucky Strike heard from outside its door: the fire and the crockery, muffled.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/tavern-door_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 1
+}

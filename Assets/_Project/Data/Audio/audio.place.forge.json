@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.forge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forge",
+  "description": "The smithy: the hearth and a hammer on the anvil.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/forge_01.ogg"
+  ],
+  "volume": 0.7,
+  "fade": 1
+}

@@ -24,6 +24,36 @@ Version numbers and IDs come from the packages' own Asset Store metadata.
 - Polytope's characters use a built-in-pipeline shader with color masks. `Crpg/Art/MaskTint` (`Art/Shaders/CrpgMaskTint.shader`) is our own URP version: it reads the same mask textures and color properties.
 - Add a row here when a new pack goes into the project.
 
+## Sound sources (BB-3): CC0, kept outside the repository
+All of these are **CC0 1.0** (public domain dedication): no credit is required, but the Credits screen names them anyway. The licence was checked on each pack's page on 2026-12-14 (and in the pack's own licence file where it has one).
+
+**The original files are not in the repository.** `Assets/ThirdParty/` is git-ignored, and the long originals would not fit the Git LFS budget anyway, so only our **processed copies** are committed (`Assets/_Project/Audio/Processed/`, 6.2 MB, cut, layered and levelled by `Tools/Audio/process_audio.py`). The originals stay on the owner's laptop in the two folders below, each pack with a `SOURCE.txt`; `Tools/Audio/manifest.json` names the exact file behind every processed clip.
+
+| Pack | Author | Page | Original files at | Used for |
+|---|---|---|---|---|
+| RPG Audio | Kenney | https://kenney.nl/assets/rpg-audio | `C:\Users\antho\CRPG-audio-incoming\kenney-rpg-audio\` | Books and pages, cloth, coins, doors, latches, creaks, chops: loot, Library, chest, lock, panels, market, mine timbers. |
+| Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | `C:\Users\antho\CRPG-audio-extra\kenney-impact-sounds\` | Footsteps (stone, wood, dirt), weapon and shield impacts, the forge hammer, glass for frost and chimes, the interface click. |
+| Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | `C:\Users\antho\CRPG-audio-extra\kenney-interface-sounds\` | Hover tick, error buzz, the bow-shot stand-in. |
+| RPG Sound Pack | artisticdude | https://opengameart.org/content/rpg-sound-pack | `C:\Users\antho\CRPG-audio-incoming\artisticdude-rpg-sound-pack\` | Sword swings, spells, coins, the scene-change door, slime, beetle bites. |
+| 100 CC0 SFX | rubberduck | https://opengameart.org/content/100-cc0-sfx | `C:\Users\antho\CRPG-audio-extra\rubberduck-100-sfx\` | Bells and chimes (heal, quest, level up, hero point), dishes, drips, metal. |
+| 80 CC0 creature SFX | rubberduck | https://opengameart.org/content/80-cc0-creature-sfx | `C:\Users\antho\CRPG-audio-extra\rubberduck-creature-sfx\` | Grunts when a person is hit, breaths (ghosts, the Mark's whisper), an insect chirp. |
+| Dark Cavern Ambient | Paul Wortmann | https://opengameart.org/content/dark-cavern-ambient | `C:\Users\antho\CRPG-audio-incoming\paul-wortmann-dark-cavern-ambient\` | The Breach's music (both tracks, with the tomb ambience under them). |
+| Forgoten tomb ambience (the page's spelling) | kindland | https://opengameart.org/node/22230 | `C:\Users\antho\CRPG-audio-incoming\kindland-forgotten-tomb-ambience\` | The Breach's music; the dream music (slowed, filtered, with reverb). |
+| Dungeon Ambience | yd | https://opengameart.org/content/dungeon-ambience | `C:\Users\antho\CRPG-audio-incoming\yd-dungeon-ambience\` | Mine and chapel ambience. |
+| Forest Ambience | TinyWorlds | https://opengameart.org/content/forest-ambience | `C:\Users\antho\CRPG-audio-extra\tinyworlds-forest-ambience\` | Birds in the town and road ambience; the morning sound. |
+| River | pro-sensory | https://opengameart.org/content/river | `C:\Users\antho\CRPG-audio-extra\pro-sensory-river\` | Running water (place sound), the stream in the road ambience. |
+| Fireplace Sound loop | PagDev | https://opengameart.org/content/fireplace-sound-loop | `C:\Users\antho\CRPG-audio-extra\pagdev-fireplace\` | Fires, torches, the forge hearth, the tavern. |
+| Ghost breath | qubodup | https://opengameart.org/content/ghost-breath | `C:\Users\antho\CRPG-audio-extra\qubodup-ghost-breath\` | Ghosts and ward-wraiths; the Mark's whisper (reversed, low-passed, long reverb). |
+| 30 CC0 SFX loops | rubberduck | https://opengameart.org/content/30-cc0-sfx-loops | `C:\Users\antho\CRPG-audio-extra\rubberduck-sfx-loops\` | Downloaded, **not used**. |
+
+Wind, the Breach's hum and the ward stones' tone are made by the script itself (filtered noise and sine tones), so they have no source.
+
+Looked at and **rejected because they are not CC0** (OpenGameArt): "Bow & Arrow Shot" (CC-BY-SA 3.0), "Fire Loop" (CC-BY 3.0), "Wind Loop" (CC-BY 3.0), and three spell packs whose pages list other licences ("3 Heal Spells", "Magic SFX Sample", "Spell Sounds Starter Pack").
+
+**Voice test:** five lines spoken by **Kokoro-82M** (hexgrad, Apache License 2.0, https://github.com/hexgrad/kokoro). The model and its Python environment live at `C:\Users\antho\CRPG-audio-incoming\kokoro\`, outside the repository; only the five levelled recordings are committed (`Audio/Processed/voice/`). See `Tools/Voice/README.md`.
+
+**Still wanted from the Asset Store (the owner must import them; the EULA rules above apply):** "FREE Fantasy Medieval Combat" and "Medieval Archery Combat", for weapon, shield and bow sounds.
+
 ## Fonts (V-3)
 Unlike the packs, these **are** committed: the SIL Open Font License 1.1 lets us ship and redistribute them, as long as the licence text travels with them (it does: `OFL-*.txt` next to each font) and we don't sell the fonts on their own. All three come from the Google Fonts collection; the Alegreya and Cinzel files are Fontsource's Latin subsets.
 

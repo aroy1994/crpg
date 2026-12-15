@@ -10,5 +10,6 @@
   "restInterruptChance": 0.3,
   "interruptEncounters": [ "encounter.test-cellar-rats" ],
   "minLevel": 1,
-  "maxLevel": 2
+  "maxLevel": 2,
+  "surface": "stone"
 }

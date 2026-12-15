@@ -48,8 +48,21 @@ namespace Crpg.Data
         /// <summary>U-6: the ambience loop under the music (audio.ambience.*).</summary>
         public string Ambience { get; set; }
 
+        /// <summary>
+        /// BB-3: what the ground is, for footsteps: "stone", "wood" or "dirt" (dirt covers mud and grass). Empty:
+        /// dirt under the open sky, stone under a roof.
+        /// </summary>
+        public string Surface { get; set; }
+
+        public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt" };
+
         public override IEnumerable<string> CheckFields()
         {
+            if (!string.IsNullOrEmpty(Surface) && !Surfaces.Contains(Surface))
+            {
+                yield return $"surface \"{Surface}\" must be stone, wood or dirt";
+            }
+
             if (!Lights.All.Contains(Light))
             {
                 yield return $"light \"{Light}\" must be bright, dim or darkness";

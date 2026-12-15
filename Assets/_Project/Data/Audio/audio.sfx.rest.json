@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.rest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rest",
+  "description": "The party settles down to rest.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/rest_01.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0,
+  "fade": 0
+}

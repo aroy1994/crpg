@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.door-open",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Door opens",
+  "description": "A real door swinging open (a found or unlocked door, not a scene change).",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/door-open_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/door-open_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/door-open_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

@@ -135,6 +135,12 @@ namespace Crpg.Game.Settings
         public float Voice { get; set; } = 1f;
         public float Ambient { get; set; } = 0.8f;
 
+        /// <summary>
+        /// BB-3: "Voiced lines (experimental)": the few lines that have a test voice play it as they appear. Off by
+        /// default, and off for an options file written before this existed.
+        /// </summary>
+        public bool VoicedLines { get; set; }
+
         public void Clamp()
         {
             Master = Clamp01(Master);

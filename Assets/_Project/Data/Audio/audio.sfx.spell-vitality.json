@@ -5,8 +5,11 @@
   "name": "Spell vitality",
   "description": "A vitality spell landing on the undead.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-vitality_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-vitality_02.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

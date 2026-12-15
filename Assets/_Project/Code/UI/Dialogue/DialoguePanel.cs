@@ -368,10 +368,18 @@ namespace Crpg.UI.Dialogue
             _options.Clear();
             _hint.style.display = DisplayStyle.Flex;
 
+            // BB-3, the voice test: a line that has a voice plays it, if the player turned "Voiced lines" on. Never the
+            // Mark's whisper (its speaker is hidden), and never anything but the few lines that have a cue.
+            if (!IsMarkLine)
+            {
+                Crpg.Unity.Audio.VoicedLines.OnLine(line.TextID, line.CharacterName, line.TextWithoutCharacterName.Text);
+            }
+
             LineCount++;
             IsWaitingOnLine = true;
             await YarnTask.WaitUntilCanceled(token.NextContentToken).SuppressCancellationThrow();
             IsWaitingOnLine = false;
+            Crpg.Unity.Audio.VoicedLines.OnLineEnded();
 
             // A roll's note stays up for the line that answers it, then goes.
             if (_clearRollAfterLine)

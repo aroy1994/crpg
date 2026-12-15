@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.quest-done",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quest done",
+  "description": "A quest is finished.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/quest-done_01.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0,
+  "fade": 0
+}

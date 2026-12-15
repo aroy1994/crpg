@@ -321,6 +321,8 @@ namespace Crpg.UI.Party
             {
                 _notes?.ShowText(CantGoThere, Time.unscaledTime, 1.5f);
             }
+
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiError); // BB-3
         }
 
         private int _doorNoteFrame = -1;
@@ -817,6 +819,12 @@ namespace Crpg.UI.Party
             if (window == null)
             {
                 return;
+            }
+
+            // BB-3: a window that really opens or shuts says so (asking for the state it already has is silent).
+            if ((window.style.display == DisplayStyle.Flex) != visible)
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(visible ? Crpg.Game.Audio.AudioIds.UiOpen : Crpg.Game.Audio.AudioIds.UiClose);
             }
 
             window.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;

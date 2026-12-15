@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.ui-close",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Panel closes",
+  "description": "A window or menu closes.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/ui-close_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-close_02.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

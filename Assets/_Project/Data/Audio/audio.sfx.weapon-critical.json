@@ -5,8 +5,12 @@
   "name": "Weapon critical",
   "description": "A critical hit: heavier than a normal hit.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/weapon-critical_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-critical_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-critical_03.ogg"
+  ],
   "volume": 0.9,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

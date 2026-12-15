@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.morning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Morning",
+  "description": "Six in the morning: birds, briefly.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/morning_01.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0,
+  "fade": 0
+}

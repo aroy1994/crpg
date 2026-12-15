@@ -5,8 +5,11 @@
   "name": "Heal",
   "description": "Healing (a warm swell).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/heal_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/heal_02.ogg"
+  ],
   "volume": 0.7,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

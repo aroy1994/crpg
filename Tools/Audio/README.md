@@ -1,0 +1,32 @@
+# Audio processing (BB-3)
+
+Every sound file under `Assets/_Project/Audio/Processed/` is built by one script from one list:
+
+- `process_audio.py`: the processor. It runs inside **Blender's Python** (Blender's `aud` module reads and writes the files, numpy does the arithmetic). Nothing else is installed: no ffmpeg, no pip packages.
+- `manifest.json`: one entry per output file: which source files, which cuts, filters and layers, and the loudness target.
+- `last-run.json`: what the last run measured for every file (length, loudness, peak, size).
+
+## Run it
+```
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --python Tools/Audio/process_audio.py -- --manifest Tools/Audio/manifest.json --out Assets/_Project/Audio/Processed --report Tools/Audio/last-run.json
+```
+Add `--only sfx/coins` to rebuild only the outputs whose path starts with that text.
+
+The sources are **not in the repository** (see `docs/third-party-assets.md`). The manifest's `roots` say where they are on the owner's laptop: `in` = `C:\Users\antho\CRPG-audio-incoming`, `x` = `C:\Users\antho\CRPG-audio-extra`. Override one with `--root-in <folder>` or `--root-x <folder>`.
+
+## Loudness: what the script really does
+- It measures **integrated loudness the way ITU-R BS.1770-4 describes it**: K-weighting (the two standard filters, worked out for the file's sample rate), 400 ms blocks overlapping by 75 %, an absolute gate at -70 LUFS and a relative gate 10 LU under the ungated level. Clips shorter than 400 ms are measured as one block, without gates.
+- It then applies **one gain for the whole clip** to reach the target, and if that would push the peaks past -1 dBFS it runs its own small look-ahead limiter, up to a set amount per kind (music and ambience 4 dB, place sounds 6 dB, effects 8 dB, voice 4 dB). If the target still can't be reached under the peak ceiling, the clip is left quieter than the target rather than squashed.
+- Peaks are checked as an estimated **true peak** (4 times oversampled).
+- The numbers in `last-run.json` are **measured again from the written .ogg file**, not taken from the plan.
+- **This is not ffmpeg's `loudnorm`** and not a certified meter. It follows the same standard, so the numbers should be close to what such a meter shows, but nobody has compared them side by side.
+
+Targets: music -18 LUFS, ambience -24, place sounds -24, effects -16 (quiet kinds lower on purpose: footsteps -22, interface -20, hover -26, breaths and grunts -20), voice -18. Short clicks with a long quiet tail often can't reach their target under the peak ceiling; the cue's `volume` in its data file is the place to balance those by ear.
+
+## Adding or changing a sound
+1. Put the source in one of the two source folders with a `SOURCE.txt` (title, author, page, licence, date). **CC0 only.**
+2. Add or edit the entry in `manifest.json` and run the script.
+3. List the new file in the cue's `clips` (`Assets/_Project/Data/Audio/audio.*.json`), let Unity import it, and run **CRPG > Audio > Build Audio Library**.
+4. Add the source to `docs/third-party-assets.md` and to the Credits (`Code/UI/Menu/Credits.cs`).
+
+`SoundTests` (EditMode) fails if a cue has no clips and isn't listed with a reason in `Assets/_Project/Audio/silent-cues.json`, if a cue names a processed file that isn't there, or if a processed file is used by no cue.

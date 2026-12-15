@@ -5,7 +5,9 @@
   "name": "Town",
   "description": "Silverdell: distant voices, a dog, wind in the eaves, a forge now and then.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/town_01.ogg"
+  ],
   "volume": 0.5,
   "fade": 3
 }

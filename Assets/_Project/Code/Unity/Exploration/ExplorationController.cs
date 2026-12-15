@@ -519,6 +519,8 @@ namespace Crpg.Unity.Exploration
             }
 
             Log(attempt());
+            // BB-3: the lock answers either way: it rattles while it holds and clicks as it gives.
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Lock, box.transform.position);
             if (box.Lock.IsOpen)
             {
                 if (box.Lid != null)
@@ -532,6 +534,7 @@ namespace Crpg.Unity.Exploration
 
         private void TakeContents(LockedContainer box)
         {
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Chest, box.transform.position); // BB-3
             Give(box.ItemIds, box.Copper, box.DisplayName);
             box.Emptied = true;
         }
@@ -547,6 +550,7 @@ namespace Crpg.Unity.Exploration
         {
             spot.Opened = true;
             spot.Show();
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.DoorOpen, spot.transform.position); // BB-3
             Log($"The {spot.DisplayName} swings open.");
         }
 
@@ -567,6 +571,7 @@ namespace Crpg.Unity.Exploration
             }
 
             Log($"The party finds something in the {from}.");
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Loot); // BB-3
             LootReady?.Invoke();
         }
 

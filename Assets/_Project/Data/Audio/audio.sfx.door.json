@@ -5,8 +5,12 @@
   "name": "Door",
   "description": "Going through a door or down a shaft to another area.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/door_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/door_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/door_03.ogg"
+  ],
   "volume": 0.7,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

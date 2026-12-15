@@ -3,9 +3,12 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Breach",
-  "description": "The Breach and the Vigil's halls. Cold and old, with something wrong underneath. No pick yet: silent until one is imported.",
+  "description": "The Breach and the Vigil's halls. Cold and old, with something wrong underneath.",
   "kind": "music",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/music/breach_01.ogg",
+    "Assets/_Project/Audio/Processed/music/breach_02.ogg"
+  ],
   "volume": 0.5,
   "fade": 3
 }

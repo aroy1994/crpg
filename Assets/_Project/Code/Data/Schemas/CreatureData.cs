@@ -93,6 +93,9 @@ namespace Crpg.Data
         /// <summary>Faction the creature belongs to, if any.</summary>
         public string FactionId { get; set; }
 
+        /// <summary>BB-3: the sound it makes when it is hit (an audio cue: a squeal, a hiss, a grunt). Empty: none.</summary>
+        public string Sound { get; set; }
+
         public const string UndeadTrait = "trait.undead";
 
         public StatBlockCreature ToStatBlockCreature()
@@ -296,6 +299,11 @@ namespace Crpg.Data
             foreach (var r in base.References())
             {
                 yield return r;
+            }
+
+            if (!string.IsNullOrEmpty(Sound))
+            {
+                yield return new ContentReference("sound", Sound, typeof(AudioCueData));
             }
 
             foreach (var spec in Loot)

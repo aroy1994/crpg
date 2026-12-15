@@ -29,6 +29,48 @@ namespace Crpg.Game.Audio
         public const string Door = "audio.sfx.door";
         public const string MarkWhisper = "audio.sfx.mark-whisper";
 
+        // BB-3: footsteps by the ground underfoot (see Footsteps).
+        public const string FootstepStone = "audio.sfx.footstep-stone";
+        public const string FootstepWood = "audio.sfx.footstep-wood";
+        public const string FootstepDirt = "audio.sfx.footstep-dirt";
+
+        // BB-3: what a creature sounds like when it is hit (creature data names its own; people use the grunt).
+        public const string CreatureRat = "audio.sfx.creature-rat";
+        public const string CreatureCrawler = "audio.sfx.creature-crawler";
+        public const string CreatureOoze = "audio.sfx.creature-ooze";
+        public const string CreatureGhost = "audio.sfx.creature-ghost";
+        public const string CreatureTouched = "audio.sfx.creature-touched";
+        public const string CreatureHuman = "audio.sfx.creature-human";
+
+        // BB-3: things that happen in the game.
+        public const string QuestUpdated = "audio.sfx.quest-updated";
+        public const string QuestDone = "audio.sfx.quest-done";
+        public const string LevelUp = "audio.sfx.level-up";
+        public const string HeroPoint = "audio.sfx.hero-point";
+        public const string Loot = "audio.sfx.loot";
+        public const string LibraryAdd = "audio.sfx.library-add";
+        public const string Chest = "audio.sfx.chest";
+        public const string Lock = "audio.sfx.lock";
+        public const string TrapFound = "audio.sfx.trap-found";
+        public const string Rest = "audio.sfx.rest";
+        public const string Morning = "audio.sfx.morning";
+        public const string DoorOpen = "audio.sfx.door-open";
+
+        // BB-3: the interface.
+        public const string UiHover = "audio.sfx.ui-hover";
+        public const string UiOpen = "audio.sfx.ui-open";
+        public const string UiClose = "audio.sfx.ui-close";
+        public const string UiError = "audio.sfx.ui-error";
+
+        // BB-3: loops that sit at a spot in the world (the scene builders place them).
+        public const string PlaceForge = "audio.place.forge";
+        public const string PlaceFire = "audio.place.fire";
+        public const string PlaceTorch = "audio.place.torch";
+        public const string PlaceRiver = "audio.place.river";
+        public const string PlaceMarket = "audio.place.market";
+        public const string PlaceTavernDoor = "audio.place.tavern-door";
+        public const string PlaceWardStone = "audio.place.ward-stone";
+
         /// <summary>A spell's impact sound by damage type: "audio.sfx.spell-fire", "audio.sfx.spell-cold"…</summary>
         /// Types without a cue of their own (physical damage, bleed) use force's.
         public static string SpellImpact(string damageType) => "audio.sfx.spell-" + (damageType != null && SpellImpactTypes.Contains(damageType) ? damageType : "force");

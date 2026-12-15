@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire",
+  "description": "A campfire or hearth crackling.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/fire_01.ogg"
+  ],
+  "volume": 0.6,
+  "fade": 1
+}

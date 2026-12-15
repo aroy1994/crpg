@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock",
+  "description": "A lock worked at: picks and a latch.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/lock_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/lock_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/lock_03.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

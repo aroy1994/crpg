@@ -1,0 +1,4283 @@
+{
+ "about": "BB-3: every processed sound, with its sources and steps. Rebuild with Tools/Audio/process_audio.py (see Tools/Audio/README.md). Roots: \"in\" is the owner's download folder of 2026-12-14; \"x\" holds the extra CC0 downloads BB-3 made. Every source is CC0 except the five Kokoro voice samples (generated; model Apache 2.0).",
+ "roots": {
+  "in": "C:/Users/antho/CRPG-audio-incoming",
+  "x": "C:/Users/antho/CRPG-audio-extra"
+ },
+ "targets": {
+  "music": -18,
+  "ambience": -24,
+  "place": -24,
+  "effect": -16,
+  "voice": -18
+ },
+ "peak": -1,
+ "maxLimit": {
+  "music": 4,
+  "ambience": 4,
+  "place": 6,
+  "effect": 8,
+  "voice": 4
+ },
+ "clips": [
+  {
+   "out": "music/breach_01.ogg",
+   "kind": "music",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 64,
+   "loop": 6,
+   "layers": [
+    {
+     "src": "in:paul-wortmann-dark-cavern-ambient/dark_cavern_ambient_001.ogg",
+     "trim": [
+      8,
+      80
+     ],
+     "level": -20
+    },
+    {
+     "src": "in:kindland-forgotten-tomb-ambience/Forgoten_tombs_1.mp3",
+     "trim": [
+      20,
+      92
+     ],
+     "level": -26,
+     "steps": [
+      [
+       "lowpass",
+       3000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "music/breach_02.ogg",
+   "kind": "music",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 64,
+   "loop": 6,
+   "layers": [
+    {
+     "src": "in:paul-wortmann-dark-cavern-ambient/dark_cavern_ambient_002.ogg",
+     "trim": [
+      30,
+      102
+     ],
+     "level": -20
+    },
+    {
+     "src": "in:kindland-forgotten-tomb-ambience/Forgoten_tombs_1.mp3",
+     "trim": [
+      110,
+      182
+     ],
+     "level": -26,
+     "steps": [
+      [
+       "lowpass",
+       3000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "music/dream_01.ogg",
+   "kind": "music",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 56,
+   "loop": 6,
+   "layers": [
+    {
+     "src": "in:kindland-forgotten-tomb-ambience/Forgoten_tombs_1.mp3",
+     "trim": [
+      40,
+      92
+     ],
+     "level": -22,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "lowpass",
+       2200
+      ],
+      [
+       "reverb",
+       {
+        "decay": 5,
+        "mix": 0.55,
+        "tone": 2000,
+        "seed": 3
+       }
+      ]
+     ]
+    },
+    {
+     "src": "in:kindland-forgotten-tomb-ambience/Forgoten_tombs_1.mp3",
+     "trim": [
+      120,
+      172
+     ],
+     "level": -27,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "lowpass",
+       1800
+      ],
+      [
+       "reverb",
+       {
+        "decay": 4,
+        "mix": 0.6,
+        "tone": 1800,
+        "seed": 4
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_000.ogg",
+     "peak": -24,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "reverb",
+       {
+        "decay": 4,
+        "mix": 0.8,
+        "tone": 5000,
+        "seed": 5
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 7,
+      "over": 60,
+      "seed": 11,
+      "speed": [
+       0.5,
+       1
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "ambience/town_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 38,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "trim": [
+      0,
+      44
+     ],
+     "level": -26
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 44,
+      "band": [
+       150,
+       900
+      ],
+      "seed": 21,
+      "swells": 4,
+      "swell_hz": 0.09,
+      "depth": 0.75
+     },
+     "level": -37
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+     "peak": -20,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.5,
+        "seed": 6
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 9,
+      "over": 42,
+      "seed": 31,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak2.ogg",
+     "peak": -24,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ]
+     ],
+     "scatter": {
+      "count": 4,
+      "over": 42,
+      "seed": 32,
+      "gain": [
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/chop.ogg",
+     "peak": -24,
+     "steps": [
+      [
+       "lowpass",
+       3000
+      ]
+     ],
+     "scatter": {
+      "count": 6,
+      "over": 42,
+      "seed": 33,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "ambience/tavern_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 22,
+   "loop": 4,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "trim": [
+      1,
+      28
+     ],
+     "level": -27
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_01.ogg",
+     "peak": -18,
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 41,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_03.ogg",
+     "peak": -18,
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 42,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_04.ogg",
+     "peak": -19,
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 43,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalPot2.ogg",
+     "peak": -24,
+     "steps": [
+      [
+       "lowpass",
+       3000
+      ]
+     ],
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 44,
+      "gain": [
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/wooden_02.ogg",
+     "peak": -20,
+     "scatter": {
+      "count": 3,
+      "over": 25,
+      "seed": 45,
+      "speed": [
+       0.85,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak1.ogg",
+     "peak": -26,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ],
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 46
+     }
+    }
+   ],
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 0.6,
+      "mix": 0.15,
+      "seed": 7,
+      "tail": 0
+     }
+    ]
+   ]
+  },
+  {
+   "out": "ambience/chapel_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 36,
+   "loop": 6,
+   "layers": [
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 44,
+      "band": [
+       80,
+       500
+      ],
+      "seed": 22,
+      "swells": 4,
+      "swell_hz": 0.06,
+      "depth": 0.85
+     },
+     "level": -30
+    },
+    {
+     "src": "in:yd-dungeon-ambience/dungeon002_0.ogg",
+     "trim": [
+      20,
+      64
+     ],
+     "level": -35,
+     "steps": [
+      [
+       "lowpass",
+       1500
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 3.5,
+      "mix": 0.5,
+      "tone": 2500,
+      "seed": 8,
+      "tail": 0
+     }
+    ]
+   ]
+  },
+  {
+   "out": "ambience/mine_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "in:yd-dungeon-ambience/dungeon002_0.ogg",
+     "trim": [
+      60,
+      106
+     ],
+     "level": -30
+    },
+    {
+     "src": "x:rubberduck-100-sfx/plop_01.ogg",
+     "peak": -14,
+     "steps": [
+      [
+       "reverb",
+       {
+        "decay": 1.8,
+        "mix": 0.5,
+        "seed": 9
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 14,
+      "over": 44,
+      "seed": 51,
+      "speed": [
+       0.8,
+       1.4
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/plop_02.ogg",
+     "peak": -16,
+     "steps": [
+      [
+       "reverb",
+       {
+        "decay": 1.8,
+        "mix": 0.5,
+        "seed": 10
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 8,
+      "over": 44,
+      "seed": 52,
+      "speed": [
+       0.8,
+       1.3
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak2.ogg",
+     "peak": -20,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.5,
+        "mix": 0.4,
+        "seed": 11
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 4,
+      "over": 44,
+      "seed": 53,
+      "gain": [
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_000.ogg",
+     "peak": -26,
+     "steps": [
+      [
+       "lowpass",
+       1200
+      ],
+      [
+       "reverb",
+       {
+        "decay": 2.5,
+        "mix": 0.7,
+        "seed": 12
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 6,
+      "over": 44,
+      "seed": 54,
+      "speed": [
+       0.9,
+       1.05
+      ],
+      "gain": [
+       -4,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "ambience/breach_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 6,
+   "layers": [
+    {
+     "synth": {
+      "type": "tones",
+      "seconds": 46,
+      "seed": 23,
+      "partials": [
+       [
+        55,
+        -6
+       ],
+       [
+        82.4,
+        -12
+       ],
+       [
+        110.3,
+        -14
+       ],
+       [
+        54.6,
+        -8
+       ]
+      ]
+     },
+     "level": -30
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       120,
+       700
+      ],
+      "seed": 24,
+      "swells": 4,
+      "swell_hz": 0.06,
+      "depth": 0.9
+     },
+     "level": -30
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       900,
+       2500
+      ],
+      "seed": 25,
+      "swells": 4,
+      "swell_hz": 0.05,
+      "depth": 0.95
+     },
+     "level": -43
+    }
+   ],
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 4,
+      "mix": 0.4,
+      "tone": 1500,
+      "seed": 13,
+      "tail": 0
+     }
+    ]
+   ]
+  },
+  {
+   "out": "ambience/road_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 38,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "trim": [
+      0,
+      44
+     ],
+     "level": -27
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 44,
+      "band": [
+       200,
+       1400
+      ],
+      "seed": 26,
+      "swells": 4,
+      "swell_hz": 0.09,
+      "depth": 0.8
+     },
+     "level": -31
+    },
+    {
+     "src": "x:pro-sensory-river/river_mastered_0.mp3",
+     "trim": [
+      30,
+      74
+     ],
+     "level": -38,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "place/forge_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 16,
+   "loop": 2,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "trim": [
+      2,
+      22
+     ],
+     "level": -28
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+     "peak": -8,
+     "repeat": {
+      "every": 4,
+      "hits": [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        -3
+       ],
+       [
+        1.5,
+        -1
+       ],
+       [
+        2.3,
+        -7
+       ],
+       [
+        2.45,
+        -11
+       ]
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+     "peak": -12,
+     "repeat": {
+      "every": 8,
+      "hits": [
+       [
+        5.5,
+        0
+       ],
+       [
+        6,
+        -2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "place/fire_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 18,
+   "loop": 3,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "trim": [
+      3,
+      26
+     ],
+     "level": -24
+    }
+   ]
+  },
+  {
+   "out": "place/torch_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 7,
+   "loop": 1.5,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "trim": [
+      10,
+      22
+     ],
+     "level": -24,
+     "steps": [
+      [
+       "speed",
+       1.2
+      ],
+      [
+       "highpass",
+       400
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "place/river_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 20,
+   "loop": 4,
+   "layers": [
+    {
+     "src": "x:pro-sensory-river/river_mastered_0.mp3",
+     "trim": [
+      20,
+      46
+     ],
+     "level": -24
+    }
+   ]
+  },
+  {
+   "out": "place/market_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 24,
+   "loop": 2,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/handleCoins.ogg",
+     "peak": -14,
+     "scatter": {
+      "count": 4,
+      "over": 25,
+      "seed": 61,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookPlace1.ogg",
+     "peak": -14,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "over": 25,
+      "seed": 62,
+      "speed": [
+       0.8,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/cloth1.ogg",
+     "peak": -14,
+     "scatter": {
+      "count": 5,
+      "over": 25,
+      "seed": 63,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/wooden_02.ogg",
+     "peak": -12,
+     "scatter": {
+      "count": 4,
+      "over": 25,
+      "seed": 64,
+      "speed": [
+       0.85,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/dropLeather.ogg",
+     "peak": -14,
+     "scatter": {
+      "count": 4,
+      "over": 25,
+      "seed": 65,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_03.ogg",
+     "peak": -18,
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 66
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak1.ogg",
+     "peak": -18,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ],
+     "scatter": {
+      "count": 2,
+      "over": 25,
+      "seed": 67
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/chop.ogg",
+     "peak": -14,
+     "scatter": {
+      "count": 3,
+      "over": 25,
+      "seed": 68,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_001.ogg",
+     "peak": -20,
+     "scatter": {
+      "count": 10,
+      "over": 25,
+      "seed": 69,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "place/tavern-door_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 18,
+   "loop": 3,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "trim": [
+      1,
+      24
+     ],
+     "level": -27
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_01.ogg",
+     "peak": -16,
+     "scatter": {
+      "count": 3,
+      "over": 20,
+      "seed": 71,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_04.ogg",
+     "peak": -16,
+     "scatter": {
+      "count": 3,
+      "over": 20,
+      "seed": 72,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/wooden_02.ogg",
+     "peak": -16,
+     "scatter": {
+      "count": 4,
+      "over": 20,
+      "seed": 73,
+      "speed": [
+       0.85,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalPot2.ogg",
+     "peak": -20,
+     "scatter": {
+      "count": 2,
+      "over": 20,
+      "seed": 74
+     }
+    }
+   ],
+   "steps": [
+    [
+     "lowpass",
+     700
+    ]
+   ]
+  },
+  {
+   "out": "place/ward-stone_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 14,
+   "loop": 2,
+   "layers": [
+    {
+     "synth": {
+      "type": "tones",
+      "seconds": 16,
+      "seed": 27,
+      "partials": [
+       [
+        110,
+        -6
+       ],
+       [
+        164.8,
+        -10
+       ],
+       [
+        220.4,
+        -12
+       ],
+       [
+        329.2,
+        -18
+       ],
+       [
+        110.7,
+        -9
+       ]
+      ]
+     },
+     "level": -26,
+     "steps": [
+      [
+       "tremolo",
+       0.3,
+       0.3
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_002.ogg",
+     "peak": -22,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "reverb",
+       {
+        "decay": 3,
+        "mix": 0.7,
+        "seed": 14
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 4,
+      "over": 15,
+      "seed": 75,
+      "speed": [
+       0.7,
+       1.2
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    }
+   ],
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 2.5,
+      "mix": 0.3,
+      "seed": 15,
+      "tail": 0
+     }
+    ]
+   ]
+  },
+  {
+   "out": "sfx/weapon-hit_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0,
+     "gain": -8
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_medium_000.ogg",
+     "peak": 0,
+     "at": 0.07,
+     "gain": -2
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_medium_000.ogg",
+     "peak": 0,
+     "at": 0.075,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-hit_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0,
+     "gain": -8
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_medium_001.ogg",
+     "peak": 0,
+     "at": 0.07,
+     "gain": -2
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_medium_001.ogg",
+     "peak": 0,
+     "at": 0.075,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-hit_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing3.wav",
+     "peak": 0,
+     "gain": -8
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_medium_002.ogg",
+     "peak": 0,
+     "at": 0.07,
+     "gain": -2
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_medium_002.ogg",
+     "peak": 0,
+     "at": 0.075,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-hit_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0,
+     "gain": -8
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_medium_003.ogg",
+     "peak": 0,
+     "at": 0.07,
+     "gain": -2
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_medium_003.ogg",
+     "peak": 0,
+     "at": 0.075,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-critical_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_001.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "gain": -1,
+     "steps": [
+      [
+       "speed",
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_heavy_000.ogg",
+     "peak": 0,
+     "at": 0.085,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPlate_heavy_000.ogg",
+     "peak": 0,
+     "at": 0.1,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-critical_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing3.wav",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "gain": -1,
+     "steps": [
+      [
+       "speed",
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_heavy_001.ogg",
+     "peak": 0,
+     "at": 0.085,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPlate_heavy_001.ogg",
+     "peak": 0,
+     "at": 0.1,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-critical_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_heavy_003.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "gain": -1,
+     "steps": [
+      [
+       "speed",
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_heavy_002.ogg",
+     "peak": 0,
+     "at": 0.085,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPlate_heavy_002.ogg",
+     "peak": 0,
+     "at": 0.1,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/weapon-miss_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing3.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/shield-block_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_heavy_000.ogg",
+     "peak": 0,
+     "gain": -1
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_light_000.ogg",
+     "peak": 0,
+     "at": 0.005,
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "out": "sfx/shield-block_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_heavy_001.ogg",
+     "peak": 0,
+     "gain": -1
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_light_001.ogg",
+     "peak": 0,
+     "at": 0.005,
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "out": "sfx/shield-block_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_heavy_002.ogg",
+     "peak": 0,
+     "gain": -1
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMetal_light_002.ogg",
+     "peak": 0,
+     "at": 0.005,
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "out": "sfx/bow-shot_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/pluck_001.ogg",
+     "peak": 0,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.45
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing3.wav",
+     "peak": 0,
+     "at": 0.03,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.3
+      ],
+      [
+       "highpass",
+       700
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/bow-shot_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/pluck_002.ogg",
+     "peak": 0,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0,
+     "at": 0.03,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.3
+      ],
+      [
+       "highpass",
+       700
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/bow-shot_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/pluck_001.ogg",
+     "peak": 0,
+     "gain": -2,
+     "steps": [
+      [
+       "speed",
+       0.56
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0,
+     "at": 0.03,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.3
+      ],
+      [
+       "highpass",
+       700
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-cast_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/magic1.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-cast_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/spell.wav",
+     "peak": 0,
+     "trim": [
+      0,
+      1.7
+     ],
+     "steps": [
+      [
+       "fade_out",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-acid_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/bubble.wav",
+     "peak": 0
+    },
+    {
+     "src": "x:rubberduck-creature-sfx/spit_01.ogg",
+     "peak": 0,
+     "gain": -5,
+     "steps": [
+      [
+       "highpass",
+       1500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-acid_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/bubble3.wav",
+     "peak": 0
+    },
+    {
+     "src": "x:rubberduck-creature-sfx/spit_02.ogg",
+     "peak": 0,
+     "at": 0.05,
+     "gain": -6,
+     "steps": [
+      [
+       "highpass",
+       1500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-cold_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_medium_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.2
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.8,
+        "mix": 0.35,
+        "tone": 7000,
+        "seed": 16
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_001.ogg",
+     "peak": 0,
+     "at": 0.06,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-cold_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_medium_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.25
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.8,
+        "mix": 0.35,
+        "tone": 7000,
+        "seed": 17
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_003.ogg",
+     "peak": 0,
+     "at": 0.05,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-electricity_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/noise_01.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ],
+      [
+       "highpass",
+       1800
+      ],
+      [
+       "tremolo",
+       55,
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactTin_medium_000.ogg",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       1.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-electricity_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/noise_02.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.6
+      ],
+      [
+       "highpass",
+       1800
+      ],
+      [
+       "tremolo",
+       70,
+       0.9
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactTin_medium_002.ogg",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-fire_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "peak": 0,
+     "trim": [
+      11.3,
+      12.4
+     ],
+     "steps": [
+      [
+       "envelope",
+       {
+        "attack": 0.03,
+        "decay": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0,
+     "gain": -3,
+     "steps": [
+      [
+       "speed",
+       0.45
+      ],
+      [
+       "lowpass",
+       1800
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-fire_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "peak": 0,
+     "trim": [
+      5,
+      6.1
+     ],
+     "steps": [
+      [
+       "envelope",
+       {
+        "attack": 0.03,
+        "decay": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing3.wav",
+     "peak": 0,
+     "gain": -3,
+     "steps": [
+      [
+       "speed",
+       0.4
+      ],
+      [
+       "lowpass",
+       1800
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-force_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_heavy_003.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "lowpass",
+       2200
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing2.wav",
+     "peak": 0,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-force_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactPunch_heavy_004.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.75
+      ],
+      [
+       "lowpass",
+       2200
+      ]
+     ]
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/swing.wav",
+     "peak": 0,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-mental_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/magic1.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.4,
+        "seed": 18
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-mental_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactBell_heavy_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.6
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.45,
+        "seed": 19
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-poison_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/bubble3.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-creature-sfx/burble_01.ogg",
+     "peak": 0,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-poison_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/bubble2.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.65
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-creature-sfx/burble_02.ogg",
+     "peak": 0,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-sonic_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactBell_heavy_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.3
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/gong_02.ogg",
+     "peak": 0,
+     "gain": -6,
+     "trim": [
+      0,
+      0.7
+     ],
+     "steps": [
+      [
+       "fade_out",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-sonic_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactBell_heavy_003.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.2
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/gong_01.ogg",
+     "peak": 0,
+     "gain": -8,
+     "trim": [
+      0,
+      0.7
+     ],
+     "steps": [
+      [
+       "fade_out",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-vitality_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.3,
+        "tone": 8000,
+        "seed": 20
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-vitality_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_03.ogg",
+     "peak": 0,
+     "trim": [
+      0.05,
+      1.3
+     ],
+     "steps": [
+      [
+       "speed",
+       1.6
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.2,
+        "mix": 0.3,
+        "tone": 8000,
+        "seed": 21
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-void_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/magic1.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.4
+      ],
+      [
+       "lowpass",
+       900
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.5,
+        "mix": 0.4,
+        "tone": 1500,
+        "seed": 22
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/spell-void_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/battle/spell.wav",
+     "peak": 0,
+     "trim": [
+      0.1,
+      1.2
+     ],
+     "steps": [
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "lowpass",
+       900
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.5,
+        "mix": 0.4,
+        "tone": 1500,
+        "seed": 23
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/heal_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_02.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "lowpass",
+       5000
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.4,
+        "mix": 0.35,
+        "tone": 5000,
+        "seed": 24
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "at": 0.12,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ],
+      [
+       "lowpass",
+       5000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/heal_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.2
+      ],
+      [
+       "lowpass",
+       5000
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.4,
+        "mix": 0.35,
+        "tone": 5000,
+        "seed": 25
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/body-fall_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactSoft_heavy_000.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/chainmail1.wav",
+     "peak": 0,
+     "at": 0.06,
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "out": "sfx/body-fall_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactSoft_heavy_001.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/chainmail2.wav",
+     "peak": 0,
+     "at": 0.06,
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "out": "sfx/body-fall_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactSoft_heavy_002.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/armor-light.wav",
+     "peak": 0,
+     "at": 0.06,
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "out": "sfx/coins_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/coin.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/coins_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/coin2.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/coins_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/coin3.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/coins_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/handleCoins.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/ui-click_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_light_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "envelope",
+       {
+        "attack": 0.001,
+        "decay": 0.12
+       }
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-click_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_light_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "envelope",
+       {
+        "attack": 0.001,
+        "decay": 0.12
+       }
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-click_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactWood_light_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "envelope",
+       {
+        "attack": 0.001,
+        "decay": 0.12
+       }
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/door_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/world/door.wav",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/door_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/doorClose_1.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/door_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/doorOpen_1.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.85
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/mark-whisper_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:qubodup-ghost-breath/ghostbreath.flac",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "lowpass",
+       1800
+      ],
+      [
+       "reverb",
+       {
+        "decay": 4,
+        "mix": 0.6,
+        "tone": 1800,
+        "seed": 26
+       }
+      ],
+      [
+       "fade_in",
+       0.4
+      ],
+      [
+       "fade_out",
+       1.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/mark-whisper_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/breath.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "speed",
+       0.45
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "lowpass",
+       1600
+      ],
+      [
+       "reverb",
+       {
+        "decay": 4.5,
+        "mix": 0.65,
+        "tone": 1600,
+        "seed": 27
+       }
+      ],
+      [
+       "fade_in",
+       0.3
+      ],
+      [
+       "fade_out",
+       1.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/footstep-stone_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_concrete_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-wood_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_wood_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-dirt_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_000.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-stone_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_concrete_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-wood_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_wood_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-dirt_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-stone_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_concrete_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-wood_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_wood_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-dirt_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-stone_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_concrete_003.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-wood_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_wood_003.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-dirt_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_003.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-stone_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_concrete_004.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-wood_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_wood_004.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/footstep-dirt_05.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/footstep_grass_004.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "lowpass",
+       3500
+      ]
+     ]
+    }
+   ],
+   "lufs": -22
+  },
+  {
+   "out": "sfx/creature-rat_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak3.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       2.6
+      ],
+      [
+       "highpass",
+       1500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-rat_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak1.ogg",
+     "peak": 0,
+     "trim": [
+      0.3,
+      0.6
+     ],
+     "steps": [
+      [
+       "speed",
+       2.8
+      ],
+      [
+       "highpass",
+       1500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-rat_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/bug_03.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-crawler_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/beetle/bite-small.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_001.ogg",
+     "peak": 0,
+     "at": 0.04,
+     "gain": -10,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-crawler_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/beetle/bite-small2.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_002.ogg",
+     "peak": 0,
+     "at": 0.04,
+     "gain": -10,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-crawler_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/beetle/bite-small3.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_003.ogg",
+     "peak": 0,
+     "at": 0.04,
+     "gain": -10,
+     "steps": [
+      [
+       "lowpass",
+       2500
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-ooze_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/slime/slime5.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-ooze_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/slime/slime6.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-ooze_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/slime/slime8.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-ooze_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/NPC/slime/slime9.wav",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-ghost_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/breath.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "speed",
+       0.6
+      ],
+      [
+       "highpass",
+       300
+      ],
+      [
+       "reverb",
+       {
+        "decay": 2.5,
+        "mix": 0.5,
+        "tone": 3000,
+        "seed": 28
+       }
+      ],
+      [
+       "fade_out",
+       0.8
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-ghost_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:qubodup-ghost-breath/ghostbreath.flac",
+     "peak": 0,
+     "trim": [
+      0,
+      1.8
+     ],
+     "steps": [
+      [
+       "highpass",
+       300
+      ],
+      [
+       "reverb",
+       {
+        "decay": 2.5,
+        "mix": 0.5,
+        "tone": 3000,
+        "seed": 29
+       }
+      ],
+      [
+       "fade_in",
+       0.1
+      ],
+      [
+       "fade_out",
+       0.8
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-ghost_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/breath.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ],
+      [
+       "speed",
+       0.5
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       300
+      ],
+      [
+       "reverb",
+       {
+        "decay": 2.5,
+        "mix": 0.55,
+        "tone": 3000,
+        "seed": 30
+       }
+      ],
+      [
+       "fade_out",
+       0.8
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-touched_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_000.ogg",
+     "peak": -3,
+     "trim": [
+      0,
+      0.05
+     ],
+     "steps": [
+      [
+       "speed",
+       1.6
+      ]
+     ],
+     "scatter": {
+      "count": 14,
+      "over": 0.5,
+      "seed": 81,
+      "speed": [
+       0.8,
+       1.6
+      ],
+      "gain": [
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_medium_001.ogg",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       1.4
+      ],
+      [
+       "highpass",
+       1200
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-touched_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_001.ogg",
+     "peak": -3,
+     "trim": [
+      0,
+      0.05
+     ],
+     "steps": [
+      [
+       "speed",
+       1.6
+      ]
+     ],
+     "scatter": {
+      "count": 14,
+      "over": 0.5,
+      "seed": 82,
+      "speed": [
+       0.8,
+       1.6
+      ],
+      "gain": [
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_medium_002.ogg",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       1.4
+      ],
+      [
+       "highpass",
+       1200
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-touched_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_light_002.ogg",
+     "peak": -3,
+     "trim": [
+      0,
+      0.05
+     ],
+     "steps": [
+      [
+       "speed",
+       1.6
+      ]
+     ],
+     "scatter": {
+      "count": 14,
+      "over": 0.5,
+      "seed": 83,
+      "speed": [
+       0.8,
+       1.6
+      ],
+      "gain": [
+       -12,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactGlass_medium_003.ogg",
+     "peak": 0,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       1.4
+      ],
+      [
+       "highpass",
+       1200
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/creature-human_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/grunt_02.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-human_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/grunt_03.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-human_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/hurt_03.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/creature-human_04.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-creature-sfx/hurt_05.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/quest-updated_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip1.ogg",
+     "peak": 0
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_02.ogg",
+     "peak": 0,
+     "at": 0.1,
+     "gain": -12,
+     "steps": [
+      [
+       "lowpass",
+       5000
+      ]
+     ]
+    }
+   ],
+   "lufs": -19
+  },
+  {
+   "out": "sfx/quest-updated_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip3.ogg",
+     "peak": 0
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_02.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "gain": -12,
+     "steps": [
+      [
+       "speed",
+       1.12
+      ],
+      [
+       "lowpass",
+       5000
+      ]
+     ]
+    }
+   ],
+   "lufs": -19
+  },
+  {
+   "out": "sfx/quest-done_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookClose.ogg",
+     "peak": 0,
+     "gain": -4
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_03.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "steps": [
+      [
+       "reverb",
+       {
+        "decay": 1.6,
+        "mix": 0.3,
+        "tone": 6000,
+        "seed": 31
+       }
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "at": 0.3,
+     "gain": -6,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -18
+  },
+  {
+   "out": "sfx/level-up_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "at": 0.14,
+     "gain": -1,
+     "steps": [
+      [
+       "speed",
+       1.26
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "at": 0.28,
+     "gain": -1,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_01.ogg",
+     "peak": 0,
+     "at": 0.42,
+     "steps": [
+      [
+       "speed",
+       2
+      ]
+     ]
+    }
+   ],
+   "lufs": -18,
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 1.8,
+      "mix": 0.3,
+      "tone": 7000,
+      "seed": 32
+     }
+    ]
+   ]
+  },
+  {
+   "out": "sfx/hero-point_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/bell_02.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "speed",
+       1.5
+      ]
+     ]
+    },
+    {
+     "src": "x:rubberduck-100-sfx/bell_02.ogg",
+     "peak": 0,
+     "at": 0.09,
+     "gain": -3,
+     "steps": [
+      [
+       "speed",
+       2
+      ]
+     ]
+    }
+   ],
+   "lufs": -18,
+   "steps": [
+    [
+     "reverb",
+     {
+      "decay": 1.2,
+      "mix": 0.3,
+      "tone": 8000,
+      "seed": 33
+     }
+    ]
+   ]
+  },
+  {
+   "out": "sfx/loot_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/handleSmallLeather.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/clothBelt.ogg",
+     "peak": 0,
+     "at": 0.12,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "out": "sfx/loot_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/dropLeather.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/loot_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/cloth.wav",
+     "peak": 0
+    },
+    {
+     "src": "in:artisticdude-rpg-sound-pack/RPG Sound Pack/inventory/metal-small2.wav",
+     "peak": 0,
+     "at": 0.15,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/library-add_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookOpen.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip1.ogg",
+     "peak": 0,
+     "at": 0.12,
+     "gain": -2
+    }
+   ]
+  },
+  {
+   "out": "sfx/library-add_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip2.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookPlace1.ogg",
+     "peak": 0,
+     "at": 0.4,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/library-add_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip3.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookClose.ogg",
+     "peak": 0,
+     "at": 0.25,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/chest_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/wooded_box_open.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak3.ogg",
+     "peak": 0,
+     "at": 0.1,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "out": "sfx/chest_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalLatch.ogg",
+     "peak": 0,
+     "gain": -4
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak1.ogg",
+     "peak": 0,
+     "at": 0.12,
+     "gain": -3,
+     "steps": [
+      [
+       "speed",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "sfx/lock_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalLatch.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/lock_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalClick.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/lock_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/key_open_01.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/trap-found_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/metal_02.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalClick.ogg",
+     "peak": 0,
+     "at": 0.02,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/trap-found_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/metal_06.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalLatch.ogg",
+     "peak": 0,
+     "at": 0.02,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/rest_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/cloth1.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/cloth3.ogg",
+     "peak": 0,
+     "at": 0.5,
+     "gain": -2
+    },
+    {
+     "src": "x:pagdev-fireplace/fire.wav",
+     "peak": 0,
+     "trim": [
+      14,
+      16.5
+     ],
+     "gain": -8,
+     "steps": [
+      [
+       "fade_in",
+       0.4
+      ],
+      [
+       "fade_out",
+       1.2
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/morning_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "peak": 0,
+     "trim": [
+      26,
+      30.5
+     ],
+     "steps": [
+      [
+       "fade_in",
+       0.5
+      ],
+      [
+       "fade_out",
+       1.5
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/door-open_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/doorOpen_1.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/door-open_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/doorOpen_2.ogg",
+     "peak": 0
+    }
+   ]
+  },
+  {
+   "out": "sfx/door-open_03.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:rubberduck-100-sfx/door_open.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak2.ogg",
+     "peak": 0,
+     "at": 0.2,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "out": "sfx/ui-hover_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/tick_001.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "lowpass",
+       6000
+      ]
+     ]
+    }
+   ],
+   "lufs": -26
+  },
+  {
+   "out": "sfx/ui-hover_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/tick_002.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "lowpass",
+       6000
+      ]
+     ]
+    }
+   ],
+   "lufs": -26
+  },
+  {
+   "out": "sfx/ui-open_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookOpen.ogg",
+     "peak": 0
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookFlip3.ogg",
+     "peak": 0,
+     "at": 0.08,
+     "gain": -4
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-open_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/cloth2.ogg",
+     "peak": 0
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-close_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookClose.ogg",
+     "peak": 0
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-close_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "in:kenney-rpg-audio/Audio/bookPlace2.ogg",
+     "peak": 0
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-error_01.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/error_005.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "sfx/ui-error_02.ogg",
+   "kind": "effect",
+   "channels": 1,
+   "bitrate": 80000,
+   "layers": [
+    {
+     "src": "x:kenney-interface-sounds/Audio/error_006.ogg",
+     "peak": 0,
+     "steps": [
+      [
+       "trim_silence"
+      ]
+     ]
+    }
+   ],
+   "lufs": -20
+  },
+  {
+   "out": "voice/opening-track.ogg",
+   "kind": "voice",
+   "channels": 1,
+   "rate": 24000,
+   "bitrate": 48000,
+   "layers": [
+    {
+     "src": "in:kokoro/samples/01_narrator.wav"
+    }
+   ]
+  },
+  {
+   "out": "voice/wren-forty-one-names.ogg",
+   "kind": "voice",
+   "channels": 1,
+   "rate": 24000,
+   "bitrate": 48000,
+   "layers": [
+    {
+     "src": "in:kokoro/samples/02_wren.wav"
+    }
+   ]
+  },
+  {
+   "out": "voice/tobs-wall-that-sang.ogg",
+   "kind": "voice",
+   "channels": 1,
+   "rate": 24000,
+   "bitrate": 48000,
+   "layers": [
+    {
+     "src": "in:kokoro/samples/03_tobs.wav"
+    }
+   ]
+  },
+  {
+   "out": "voice/vance-touching-things.ogg",
+   "kind": "voice",
+   "channels": 1,
+   "rate": 24000,
+   "bitrate": 48000,
+   "layers": [
+    {
+     "src": "in:kokoro/samples/04_vance.wav"
+    }
+   ]
+  },
+  {
+   "out": "voice/rook-cold-burns.ogg",
+   "kind": "voice",
+   "channels": 1,
+   "rate": 24000,
+   "bitrate": 48000,
+   "layers": [
+    {
+     "src": "in:kokoro/samples/05_rook.wav"
+    }
+   ]
+  }
+ ]
+}

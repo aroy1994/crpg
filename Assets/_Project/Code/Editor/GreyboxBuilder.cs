@@ -162,6 +162,7 @@ namespace Crpg.Editor
             AssetDatabase.CreateAsset(surface.navMeshData, navPath);
 
             PartyFigureLibrary(); // AA-1: the companions' own models, for when they walk in the party
+            PlaceSounds(name); // BB-3: the forge, fires and torches, running water, the market, ward stones
 
             // T-3: every story scene runs the story director (story triggers, quest toasts, dreams after rests).
             if (UnityEngine.Object.FindAnyObjectByType<Crpg.Unity.Story.StoryDirector>() == null)

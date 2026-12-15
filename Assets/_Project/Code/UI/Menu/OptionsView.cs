@@ -174,6 +174,8 @@ namespace Crpg.UI.Menu
 
         // ---- Audio ----
 
+        public const string VoicedLinesLabel = "Voiced lines (experimental)";
+
         private void DrawAudio(VisualElement body)
         {
             var a = Options.Audio;
@@ -182,6 +184,18 @@ namespace Crpg.UI.Menu
             body.Add(Volume("Effects", a.Effects, v => a.Effects = v));
             body.Add(Volume("Voice", a.Voice, v => a.Voice = v));
             body.Add(Volume("Ambient", a.Ambient, v => a.Ambient = v));
+            // BB-3: the voice test. Off unless the player turns it on; only a handful of lines have a voice.
+            body.Add(Check(VoicedLinesLabel, a.VoicedLines, v =>
+            {
+                a.VoicedLines = v;
+                if (!v)
+                {
+                    Crpg.Unity.Audio.AudioDirector.StopVoice();
+                }
+
+                OptionsService.Save();
+            }));
+            body.Add(UiKit.Label("A test of computer-made voices on five lines. Everything else stays unvoiced.", "muted"));
             if (AudioVolumes.Mixer == null)
             {
                 body.Add(UiKit.Label("There's no game audio yet; these settings are kept for when there is.", "muted"));

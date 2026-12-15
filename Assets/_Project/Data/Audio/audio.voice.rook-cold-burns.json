@@ -1,0 +1,16 @@
+{
+  "id": "audio.voice.rook-cold-burns",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rook: cold burns",
+  "description": "Voice test (BB-3). Inquisitor Rook (M2.yarn, M2_RookQuestions). Kokoro voice bm_lewis.",
+  "kind": "voice",
+  "clips": [
+    "Assets/_Project/Audio/Processed/voice/rook-cold-burns.ogg"
+  ],
+  "volume": 1,
+  "fade": 0,
+  "yarnLine": "",
+  "speaker": "Inquisitor Rook",
+  "text": "I've seen a great many burns. None of them were cold."
+}

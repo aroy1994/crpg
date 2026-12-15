@@ -5,8 +5,13 @@
   "name": "Weapon hit",
   "description": "A weapon landing (steel on armor or hide).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/weapon-hit_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-hit_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-hit_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-hit_04.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

@@ -44,6 +44,7 @@ namespace Crpg.UI.Menu
 
         public void Open()
         {
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiOpen); // BB-3
             _overlay.Clear();
             Screen = null;
             _buttons = UiKit.Box("game-menu-buttons");
@@ -69,6 +70,11 @@ namespace Crpg.UI.Menu
 
         public void Close()
         {
+            if (IsOpen)
+            {
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClose); // BB-3
+            }
+
             Screen?.Close();
             OptionsScreen?.Close();
             OptionsScreen = null;

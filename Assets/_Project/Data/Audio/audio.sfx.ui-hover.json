@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.ui-hover",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interface hover",
+  "description": "The pointer comes onto a button: a very quiet tick.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/ui-hover_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-hover_02.ogg"
+  ],
+  "volume": 0.35,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.creature-human",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Person hit",
+  "description": "A short grunt when a person takes a blow. No scream.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/creature-human_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-human_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-human_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-human_04.ogg"
+  ],
+  "volume": 0.65,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

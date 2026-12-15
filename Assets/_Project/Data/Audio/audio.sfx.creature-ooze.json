@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.creature-ooze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ooze",
+  "description": "A wet squelch when a slime is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/creature-ooze_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-ooze_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-ooze_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-ooze_04.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}
