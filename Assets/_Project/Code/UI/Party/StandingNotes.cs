@@ -78,6 +78,11 @@ namespace Crpg.UI.Party
                 return;
             }
 
+            AddText(line, now, seconds);
+        }
+
+        private void AddText(string line, float now, float seconds)
+        {
             var toast = UiKit.Box("toast");
             toast.Add(UiKit.Label(line, "toast-line"));
             _stack.Add(toast);
@@ -114,12 +119,14 @@ namespace Crpg.UI.Party
                     _shown[i] = (_shown[i].toast, _shown[i].until + paused);
                 }
 
-                foreach (var (line, seconds) in _heldText)
-                {
-                    ShowText(line, now, seconds);
-                }
-
+                // BB-1: show the held lines directly. Going back through ShowText could put them on hold again (the HUD
+                // can still count as hidden in the frame a dream ends), and they were then lost.
+                var held = _heldText.ToList();
                 _heldText.Clear();
+                foreach (var (line, seconds) in held)
+                {
+                    AddText(line, now, seconds);
+                }
             }
 
             if (_pending.Count > 0)

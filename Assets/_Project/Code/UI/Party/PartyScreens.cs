@@ -403,7 +403,8 @@ namespace Crpg.UI.Party
                 Toolbar.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
-            _notes?.Tick(Time.unscaledTime, hidden);
+            // BB-1: toasts also wait while the end screen is up; they were drawn across its title.
+            _notes?.Tick(Time.unscaledTime, hidden || (Ending != null && Ending.IsOpen));
             if (!hidden)
             {
                 Hints?.Tick(Party, Time.unscaledTime, !InCombat && !Crpg.Unity.Dialogue.DialogueController.IsAnyOpen);

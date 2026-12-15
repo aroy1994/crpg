@@ -36,6 +36,18 @@ namespace Crpg.Tests.PlayMode
 
         private readonly List<string> _toasts = new List<string>();
 
+        /// <summary>Set by the screenshot run (MilestoneScreenshots.BB1) to photograph the cards on the way; null in a normal run.</summary>
+        internal static System.Func<string, IEnumerator> Shot;
+
+        private static IEnumerator Photo(string name)
+        {
+            if (Shot != null)
+            {
+                yield return new WaitForSecondsRealtime(0.4f);
+                yield return Shot(name);
+            }
+        }
+
         [UnitySetUp]
         public IEnumerator SetUp()
         {
@@ -82,6 +94,8 @@ namespace Crpg.Tests.PlayMode
         public IEnumerator TheCouncil_Warns_ReadsBlackwoodsLetter_EndsOnHisCard_ThenMorningInSilverdell()
         {
             var party = BackWithTheProof("flag.m5-vettel-custody");
+            // Vettel and a saved miner: proof solid enough for the arrest the last line of this test looks for.
+            party.Flags.Set("flag.m3-miners-saved", 2);
             party.Quests.Start("quest.s1-powder");
             yield return Go(SceneNames.Silverdell, "silverdell.chapel");
             yield return StepInto(new Vector3(-6f, 0f, 0f));
@@ -91,9 +105,19 @@ namespace Crpg.Tests.PlayMode
             // The green: the warning comes first, as a card listing what is unfinished. "Not yet" leaves it all open.
             yield return StepInto(new Vector3(-24f, 0f, 10f));
             var screens = Object.FindAnyObjectByType<PartyScreens>();
-            yield return WaitFor(() => screens.Reading.IsOpen, "the list of unfinished quests");
+            // One line of narration comes before the card.
+            yield return WaitFor(() =>
+            {
+                if (!screens.Reading.IsOpen && screens.Dialogue.IsWaitingOnLine)
+                {
+                    screens.Dialogue.Continue();
+                }
+
+                return screens.Reading.IsOpen;
+            }, "the list of unfinished quests");
             StringAssert.Contains("Powder and Lies", screens.Reading.Text);
             StringAssert.Contains("Proof: +1", screens.Reading.Text);
+            yield return Photo("BB-1-1");
             yield return Talk("the warning", Prefer("Not yet"));
             Assert.IsFalse(party.Flags.GetBool("flag.m7-council-begun"));
             Assert.IsFalse(party.Flags.GetBool("flag.m7-proof-given"));
@@ -137,10 +161,12 @@ namespace Crpg.Tests.PlayMode
             CollectionAssert.Contains(screens.Ending.Lines.ToList(), patron.Debts);
             Assert.IsFalse(screens.Ending.OnLastCard);
             yield return null;
+            yield return Photo("BB-1-2");
             screens.Ending.ShowLastCard();
             yield return null;
             Assert.IsTrue(screens.Ending.IsOpen);
             Assert.IsTrue(screens.Ending.OnLastCard);
+            yield return Photo("BB-1-3");
             StringAssert.StartsWith("You did well, whatever you think of what you did.", screens.Ending.LastCardText);
             Assert.IsTrue(party.Library.HasFound("readable.blackwood-last-card"));
             Assert.IsFalse(party.Flags.GetBool("flag.m7-dream-seen"), "the card comes before the epilogue dream");

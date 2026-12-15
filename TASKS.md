@@ -2420,10 +2420,36 @@ Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player 
 
 **Spec:** `docs/systems/batch-10.md`. Read all of it first. Overnight rules; Batch 9's playtest rules still apply (never touch `C:\Users\antho\CRPG-Playtest\` or the owner's saves, options or logs). **Owner: don't wait for the playtest; push forward.** About 25–35 hours; run straight through. The former Batch 9b (audio) is BB-3 here. Keep the current art look (the new style is Batch 11). Texts: `docs/world/readables.md` R19–R22.
 
-## [ ] BB-1 Story fixes for release 1
+## [x] BB-1 Story fixes for release 1
 Spec section "BB-1": Blackwood's letters (R19–R21), the Lowmere grant and the debts lines on the end screen, the Crowned Circle note (R22 A), the point-of-no-return dialog, "Return to Silverdell" after the end, small W19 fixes, W20 fixes (hollowling text, Bestiary facts).
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14, all seven items. Screenshots `docs/screenshots/BB-1-1.jpg` (the warning before the council), `BB-1-2.jpg` (the end screen with the two new lines), `BB-1-3.jpg` (Blackwood's last card).
+
+- **1. Blackwood's letters.** R19 is read in the Vane visit (M4) before the take-or-refuse choice, so it lands in the Library either way. R20a–d are read as a card at the council, the version matching who gets the proof; with thin proof (0–1) versions a, b and c gain the "forgeries" line as its own paragraph after the first. R21 is the end screen's last card, before the dream, in every ending. Letters fill in the hero's name for `{player}`. A test compares all eight texts with `docs/world/readables.md` word for word.
+- **2. End screen.** Two new lines after the proof line: the grant of Lowmere and Lady Thorne's debts, one each per patron, all eight in one data file (`Data/Settings/settings.ending.json`). `flag.lowmere-granted` is set; `flag.proof-given-to` is now really set (1 Thorne, 2 Church, 3 bank, 4 Blackwood; nothing set it before). The wording is mine, in the end screen's voice.
+- **3. The unsigned note (R22 A).** After the first completed rest in Silverdell once M6 is done (the Lucky Strike or the Grey Company camp), the note is in the hero's pack, with the toast "Something has been left in your pack." and a short scene. A Religion check (DC by level: 15 at level 1, 18 at level 3) or asking Father Tobin names the sign as St. Morwen's, nothing more. `book.unsigned-note` did not exist anywhere, so there was nothing to remove.
+- **4. Point of no return.** Stepping onto the green now autosaves and opens a card listing each unfinished side and companion quest with what it would add ("Proof: +1 …" or "No proof. …"), then "Go to the council." or "Not yet.". The list is built from quest data (a new `beforeNoReturn` note on each of the nine quest files). Companion quests show only while that companion is in the party.
+- **5. After the end.** Play could already continue ("Keep exploring the vale"). Now: every result is set, a forced autosave, the summary card, "Continue", Blackwood's card with "Return to Silverdell" and "Leave to the main menu", the epilogue dream, then the next morning at 07:00 with another autosave. The party wakes where it stood on the green. Tests finish S1 and C1 after the end with every ending flag unchanged, and save and load after the end.
+- **6. Small fixes.** One Yarn line in M4 contradicted R11 and now reads "Ask who sold army kegs off the books."; `readable.powder-bill` already matched. Chapel stores: "an unnamed lay sister". The shop item shows as "Rubble Crawler Venom" (ID kept). The Saints' Primer reward was already +1 Recall Knowledge on ward-wraiths only.
+- **7. W20.** The last sentence of the hollowling's Whispered Bargain is cut. Lore facts now match the synced `docs/world/bestiary-lore.md` for the sump slime, Mags Vettel, Edwin Harrow, the hollowling, the sluggard, the Stood-Up and the Ward-Frame; the Touched rat's facts 1 and 2 are the round-2 wording from the spec. Stats and display names unchanged.
+- **Also fixed on the way:** toasts were drawn across the end screen's title (they now wait until it closes); a toast held back during a dream could be lost (it is now shown directly when the dream ends).
+- **Save format:** unchanged (new flags, Library entries and one item only). An old save made mid-council sees the warning and the council's opening once more.
+- **Scenes:** Silverdell rebuilt (one new trigger replays the dream and the morning for a game loaded from the autosave made just before the end screen).
+- **Tests:** `StoryFixesBB1Tests` (EditMode, 37 cases) and `StoryFixesBB1SceneTests` (PlayMode, 2: the council from the warning to the morning after; the note after a rest). EditMode 1691 passed, 2 skipped, 0 failed. PlayMode 144 passed, 68 skipped, 0 failed. Built player 15 of 15.
+- **Checked:** the level-based DCs against the GM Core table on the Archives of Nethys (15 at level 1, 18 at level 3, 40 at level 20).
+- **Seen in the screenshots, not changed:** the last line of dialogue stays open under the end screen (it did before too); the party stands on the green at night in the test, because the test jumps there.
+- **For the Decisions Log:** readables can take `{player}` and an alternate text on a flag; Yarn options can carry `#check:<skill>:level`; "left in your pack after a rest" notes are data (`settings.rest-notes.json`); quests carry a `beforeNoReturn` note; Yarn commands `before_council` and `autosave_now`.
+- **Questions for the owner (default built):**
+  1. Where does the "forgeries" line sit in R20a–c? (Its own paragraph after the first.)
+  2. Which places count as "a rest in Silverdell"? (The Lucky Strike and the Grey Company camp.)
+  3. Should the note open by itself after the rest, or only sit in the pack with the toast? (Opens by itself, once.)
+  4. Should Father Tobin raise the note on each visit until the sign is named? (Yes.)
+  5. Religion DC: the plain level DC with no rarity adjustment? (Yes.)
+  6. The affliction is still called "Giant Centipede Venom" where a creature's bite shows it; only the shop item was renamed, as the spec said. Rename that too?
+  7. Should "Return to Silverdell" move the party, for example to the inn? (No: they wake on the green.)
+  8. The eight end lines, the nine "what it adds" notes, the warning's wording and the morning hint are mine. Change any?
+  9. The dream now plays after the end screen, not before it, as the spec says. OK?
+  10. A player with autosave switched off who leaves to the menu from the end screen has no save of the ending. Force a save there anyway? (No: with autosave off nothing is saved there.)
 
 ## [ ] BB-2 "The Night Before" set piece
 Spec section "BB-2".

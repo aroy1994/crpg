@@ -149,7 +149,8 @@ namespace Crpg.Tests.PlayMode
             yield return Line(Panel, string.Empty, "gasp");
             yield return WaitFor(() => !DialogueController.IsAnyOpen, "the dream to end");
             Assert.IsFalse(Panel.ShowingDream);
-            yield return null;
+            // The HUD can stay hidden for a frame or two after the dream's last line; the toast follows it.
+            yield return WaitFor(() => _screens.Notes.Visible.Contains("A quest note"), "the held toast");
             CollectionAssert.Contains(_screens.Notes.Visible, "A quest note", "the held toast shows once the dream ends");
             Assert.IsTrue(party.Quests.DreamsSeen.Contains("dream.test-whispers"));
         }
