@@ -1,0 +1,10 @@
+{
+  "id": "flag.mark-offers-refused",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark's offers refused",
+  "description": "BB-8: how many of the Mark's offers the player has turned down: another choice picked while a [The Mark] choice was on offer (once per offer in a conversation), a Second Chance or a Cold Surge declined. Counted from Batch 10 on; older saves start at 0.",
+  "type": "int",
+  "default": 0,
+  "setBy": "MarkOffers.Record (dialogue panel, Second Chance and Cold Surge prompts)."
+}

@@ -27,9 +27,10 @@ namespace Crpg.Editor
         {
             ("creature.edwin-harrow", new Vector3(-45.5f, 0f, -0.5f), false),
             ("creature.hired-captain", new Vector3(-45.5f, 0f, -0.5f), false), // leads only if C1 dealt with Harrow: never both
-            ("creature.hired-sword", new Vector3(-48.5f, 0f, -1f), false),
-            ("creature.hollow-banner-thug", new Vector3(-42.5f, 0f, -1f), false),
-            ("creature.hollow-banner-archer", new Vector3(-46f, 0f, -2f), false),
+            // Close round Harrow: a first try at x -48.5 put the hired sword by the mill, cut off from the yard.
+            ("creature.hired-sword", new Vector3(-44.2f, 0f, -1f), false),
+            ("creature.hollow-banner-thug", new Vector3(-46.8f, 0f, -1f), false),
+            ("creature.hollow-banner-archer", new Vector3(-45.5f, 0f, -2.2f), false),
             ("creature.grey-company-veteran", new Vector3(-50f, 0f, 9f), true),
             ("creature.compact-miner", new Vector3(-52f, 0f, 12f), true),
             ("creature.compact-miner", new Vector3(-51f, 0f, 13.5f), true),

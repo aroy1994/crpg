@@ -2451,20 +2451,93 @@ Spec section "BB-1": Blackwood's letters (R19–R21), the Lowmere grant and the 
   9. The dream now plays after the end screen, not before it, as the spec says. OK?
   10. A player with autosave switched off who leaves to the menu from the end screen has no save of the ending. Force a save there anyway? (No: with autosave off nothing is saved there.)
 
-## [ ] BB-2 "The Night Before" set piece
+## [x] BB-2 "The Night Before" set piece
 Spec section "BB-2".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Screenshot `docs/screenshots/BB-2-1.jpg` (the raid as it starts, every ally and witness earned).
 
-## [ ] BB-3 Audio
+- **When.** The first full rest at the Lucky Strike or the Grey Company camp after the Breach (`flag.m6-done`) and before the council begins. The game autosaves, the clock goes to 01:00, and a short scene ("Riders on the Ravensmoor road. No lanterns.") leads into the fight. That night's dream waits for another night. If the fight is lost or the game reloaded, the night is still owed and plays again.
+- **Where.** Lady Thorne's manor yard. The witnesses and the evidence chest stand at the manor door, the party in the yard, the raiders come from the street.
+- **Raiders.** Captain Edwin Harrow (level 4) with a hired sword, a Hollow Banner thug and an archer (each "weak"): Severe for four level-3 heroes (120 XP). One group of allies sends the archer away (100 XP), two or more send the thug away too (80 XP, Moderate). If Wren's quest already dealt with Harrow, a hired captain leads instead. Harrow flees at a quarter of his Hit Points and cannot die here; he is at the council.
+- **Allies, only if earned.** Grey Company veteran (S4 recruited or scattered, or Captain Hale Friendly); two Compact miners (miners saved in M3); Ada Moss and a watchman (Lady Thorne Friendly); two of Holloway's band (S4 recruited). They fight on your side by themselves and earn no XP.
+- **Witnesses.** Vettel, Tobs, a rescued miner, Jem Tarrow and Bea Holloway stand there only if the story earned them; the chest always. Raiders never attack them. A raider who ends a turn within 8 ft of one, with none of your side within 10 ft of it, drags it off and leaves the fight. Each lost witness costs one point of proof at the council; the chest costs Penn's ledger point if you had it. The numbers are in `Data/Settings/settings.night-before.json`.
+- **The tell.** After the fight a dropped raven badge is in the pack (item and readable); Wren remarks on it, or Lady Thorne if Wren isn't there.
+- **Selling it.** "Go down to the yard door alone" is offered to anyone (one more line if Vane's bribe was taken). Open the door: no fight, everything is taken, and the council skips the choice and goes straight to Blackwood. You can change your mind at the door and fight.
+- **Rules data.** Encounter creatures can now be marked `weak` or `elite` in data. Checked on the Archives of Nethys (Remaster): encounter budgets, XP by level difference, the weak and elite adjustments. No new stat blocks: the new creature IDs reuse blocks already in the game.
+- **Found and fixed in Unity.** The hired sword stood on ground cut off from the yard (by the mill), so he could never reach the witnesses and the fight could not end; the raiders now stand together and a new test checks every raider can walk to the manor door. One C3 test needed the raid marked as over, since the first rest after the Breach now belongs to the raid.
+- **Tests.** EditMode 1,919 passed, 0 failed (44 new for the night's rules). PlayMode `NightBeforeSceneTests` 4 and the full PlayMode run: 4 of 4 pass; full-run counts are under BB-8. Saves: format unchanged.
+- **Not checked.** Nobody has played the fight by hand; the test wins it with loaded dice. The witnesses are plain figures dressed by name; Harrow has no model of his own (grey stand-in). `docs/story/choices-and-flags.md` was not regenerated.
+
+**Questions for the owner** (what is built in brackets):
+1. Does "S4 done well" mean recruited or scattered? [Either brings the Grey Company.]
+2. Should the raid wait for the Breach to be finished? [Yes.]
+3. Allies make the fight easier by sending raiders away, 120/100/80 XP. [Built.] Or should the raid stay Severe and the allies just help?
+4. Wren's reaction: one line that night, her full reaction at the council. [Built.]
+5. After changing your mind at the door you can still sell at the council. [Built.]
+6. The door sale pays for the proof as it stood; the penalties come at the council. [Built.]
+7. A hired captain leads if Harrow is already gone. [Built.]
+8. Tobs is a witness only if he waits at the camp; if taken he is found at dawn and won't testify. [Built.]
+9. Ada Moss uses the Watch Officer block (level 3). [Built.]
+10. The unsigned note (BB-1) is now left after the raid, not on the raid night. [Built.]
+11. Harrow needs a model (plain coat, no colours).
+
+**For the Decisions Log:** encounter creatures can be weak or elite in data; witnesses are taken, never attacked; Harrow cannot die in this fight; the unsigned note follows the raid.
+
+## [x] BB-3 Audio
 Spec section "BB-3": fill the 30 silent cues from the CC0 downloads and the two free Asset Store packs, new cues (footsteps, 3D places, creatures, events, UI), the opt-in Kokoro voice test.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14, with one large caveat: **nobody has listened to any of it.** The clips were chosen and levelled by measurement, not by ear. Please play ten minutes with sound on and say what is wrong.
 
-## [ ] BB-4 Creatures and effects
+- **What fills each cue** is the table in `docs/audio/needs.md`. 30 cues that were silent are filled and 37 are new (25 effects, 7 place sounds, 5 voice lines): 142 clips, 6.2 MB in Git LFS. Music for the title, town, Lucky Strike, mine, combat and victory is unchanged (the owner's Asset Store packs); the Breach and the dream have new mixes.
+- **Sources.** CC0 only (Kenney's RPG, Impact and Interface packs; OpenGameArt authors listed in Credits and `LICENSES/`), plus Kokoro-82M (Apache 2.0) for the voice test. The original downloads are in a new folder outside the repo, `C:\Users\antho\CRPG-audio-extra\` (about 37 MB, a SOURCE.txt in each pack), not committed.
+- **Levels.** `Tools/Audio/process_audio.py` (run in Blender's Python) trims, fades and levels every clip: music -18, ambience -24, effects -16 LUFS, peaks at or under -1 dBFS. 44 very short effects sit below target because the peak limit wins. The measure is our own (BS.1770 style), not ffmpeg's.
+- **Footsteps** follow anything that walks, by the area's new `surface` field (stone, wood, dirt): party full volume, enemy people 0.8, townsfolk 0.4, animals none.
+- **Place sounds** fade with distance from where the camera looks: forge and market (06:00 to 19:00 only), the Lucky Strike door, campfires, the mill race, the Burnt Mill stream, a torch on every flickering lamp, a hum on ward stones.
+- **Creatures** have a new optional `sound` field: rat, crawler, ooze, ghost (wraith and Vigil), Touched frost crackle, human grunt. 13 creatures have none yet.
+- **Events:** quest updated and done, level up, hero point, book added to the library, rest, morning (06:00), trap found, lock, chest, loot, hidden door; a soft tick on button hover, open and close, error.
+- **Voice test.** Options > Audio > "Voiced lines (experimental)", off by default. Five lines: the opening narration ("The track to the Deepdelve climbs…"), Wren in C1 ("Forty-one names…"), Tobs and Vance in banter, Inquisitor Rook in M2 ("I've seen a great many burns…"). They are matched by speaker and exact words, so a reworded line goes silent.
+- **Stand-ins to replace:** bow shot (a pitched pluck), rat (a pitched creak). No crowd murmur: no CC0 one was found.
+- **Tests.** EditMode `SoundTests` 22 and PlayMode `AudioSceneTests`, `MusicSceneTests` pass in the full runs (counts under BB-8). The release test still finds no debug UI.
+- Git LFS: about 38 MB of the free 1 GB was left after this task.
+
+**Questions for the owner** (what is built in brackets):
+1. Import "FREE Fantasy Medieval Combat" and "Medieval Archery Combat" from the Asset Store for sword and bow sounds? [CC0 stand-ins for now.]
+2. Add `#line` tags to voiced lines so rewording doesn't silence them? [No.]
+3. Is a market with no crowd voices all right for now? [Yes.]
+4. Touched rats and crawlers use the frost crackle, not the animal sound. [Built.]
+5. Forge and market are silent at night. [Built.]
+6. Enemy footsteps at 0.8, animals silent. [Built.]
+7. A hover tick on every button, quiet (0.35). [Built.] Too busy?
+8. Keep `CRPG-audio-extra` as a separate folder, or move it into `CRPG-audio-incoming`? [Separate.]
+
+**For the Decisions Log:** audio sources are CC0 or the owner's packs only; loudness targets -18/-24/-16 LUFS; voiced lines are an off-by-default experiment.
+
+## [x] BB-4 Creatures and effects
 Spec section "BB-4".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Screenshots `docs/screenshots/BB-4-1.jpg` (mine fight: rats and a crawler), `BB-4-2.jpg` (the Vigil and its ward-frames in the Breach), `BB-4-3.jpg` (a fire cone among the Touched).
+
+- **Creatures move by code.** None of the monsters has a rig, so each gets a movement style from its kind (new optional `motion` field in creature data overrides it): scuttle (rats, crawlers, spider, the Horror), flutter (bat, Hollowling), lurch (Stood-Up, Touched wretch), ooze (slime), drift (Vigil, sentinel, wraith), rigid (Ward-Frame, The Hands). Each style has its own idle, attack lunge, hit flinch and death (folds flat, drops, tips over, melts, fades, falls apart). People keep the humanoid animations.
+- **Stand-in bodies.** Rats, crawlers, bats and the spider were capsules; they now have simple bodies built from primitives (head, body segments, legs, tail, wings) so the motion reads. They are stand-ins, not final art.
+- **Creature list.** Rigged with real animation: every human (Meshy cast). Code-driven on an existing Blender figure: Stood-Up, Touched Horror, Sump Slime, Vigil Warden, Sentinel, Ward-Wraith, Ward-Frame, The Hands. Code-driven on a stand-in body: Tunnel Rat, Touched Rat, Rubble Crawler, Touched Crawler, Sluggard, Gallery Bat, Hollowling, Shaft Spider. No rat model was in `Tools/Meshy/_incoming`.
+- **Touched and wards.** Touched creatures keep the frost look and gain cold motes; the Horror has a dark knot at its heart; ward creatures have pale motes and the Ward-Frame three turning bands.
+- **Spell effects by element and shape.** The shape comes from the spell's data: cone, line (ray), burst or emanation (with a ring at the true radius), single-target bolt (spell attacks and healing) or thin beam (saves). The look comes from the damage type: fire orange embers, cold ice-blue flecks, electricity jagged lines, acid green drops, force silver pulse, mental rose spiral, poison yellow-green haze, sonic pale-gold rings, vitality warm-gold motes, void shadow smoke. A test checks no element is violet (kept for the Mark).
+- **Already there, unchanged:** hit flash, knockback nudge, shield spark, miss whiff, camera shake (Options > Gameplay).
+- **Tests.** EditMode `CreatureMotionTests` and `SpellEffectPlannerTests` (40 new), PlayMode `CreatureMotionSceneTests` and the combat regressions pass in the full runs (counts under BB-8). The effects library was rebuilt (`CombatFxBuilder`).
+- **Not checked.** I looked at stills only: nobody has watched the motion or the effects play. The Vigil picture catches a smoke puff over the hero, which may be too large in play.
+
+**Questions for the owner** (what is built in brackets):
+1. Stand-in bodies for vermin instead of capsules until real models come? [Yes.]
+2. The Sluggard as a fat crawler, the Hollowling as a small bat with a sting? [Built that way from the lore lines.]
+3. Colours: void = shadow, mental = rose, force = silver; cold and electricity are both icy blue. Is blue also reserved for wards?
+4. Spirits that are not Touched get ward motes. [Built.]
+5. Single-target spells with a save show a thin beam. [Built.]
+6. Ward-Frame and The Hands are single meshes, so "falls apart" is faked; real parts need a Blender re-export. Worth doing?
+7. No rigged rat: make one with Meshy's four-legged rig?
+
+Reference pictures that would help: a rat and a crawler beside a person for size, the Sluggard, the Hollowling, a Ward-Frame coming apart.
+
+**For the Decisions Log:** unrigged creatures are animated by code from a `motion` style; spell effects are chosen from data (shape and damage type), never per spell; violet stays reserved for the Mark.
 
 ## [ ] BB-5 Characters: elf herbalist, hero models in creation, portraits
 Spec section "BB-5". The elf herbalist is Goodwife Agna Pike (W20).
@@ -2496,15 +2569,52 @@ Spec section "BB-6".
   7. Should people or stalls show on the town map? (People hidden; buildings and stalls kept.)
   8. Fog of war or "discovered" places? (None; the whole map shows from the start.)
 
-## [ ] BB-7 Rules content for levels 1–3 (cut short if time runs out)
+## [x] BB-7 Rules content for levels 1–3 (cut short if time runs out)
 Spec section "BB-7".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14 (cut short as the task allows: 18 items).
 
-## [ ] BB-8 Small owner items
+**Counts** (data files marked "needs engine support"):
+
+| | Before | After | Of |
+|---|---|---|---|
+| Spells | 316 | 312 | 495 |
+| Feats | 461 | 447 | 532 |
+| Items | 718 | 718 | 1,010 |
+
+Within the level 1 to 3 scope: spells "not modelled yet" 34 -> 30 of 210; feats working 62 -> 76 of 188.
+
+- **Now working (4 spells, 14 feats).** Spells: Protector's Sacrifice, Blood Vendetta, Schadenfreude, Concordant Choir (1, 2 and 3 actions). Feats: Cooperative Nature, Dwarven Lore, Elven Lore, Halfling Lore, Healing Hands, Harming Hands, Sap Life, Communal Healing, Panic the Dead, Untrained Improvisation, Combat Grab, Brutish Shove, Intimidating Prowess, Warpriest's Armor (not its Bulk part).
+- **New in the engine, all driven by data:** reaction spells (triggers: taking damage, critically failing a save); feats that change spell rules; feats that add a special Strike; an **Aid** action; a feat requirement field.
+- **Two bugs fixed.** Heal against undead had no save on its 1- and 2-action versions (now a basic Fortitude save, a change players will notice). Harm against the living dealt its damage twice, and the 2-action +8 was wrongly added to damage.
+- **Checked on the Archives of Nethys (Remaster):** every number in the 18 items, the Aid action's DC and bonuses, heal and harm. Nothing left unconfirmed. Descriptions are in our own words.
+- **Still hidden** (listed so nobody thinks they work): Cat Fall (no falling), Adapted Cantrip, seven background skill feats (Student of the Canon, Quick Coercion, Survey Wildlife, Bargain Hunter, Terrain Expertise, Courtly Graces, Pickpocket), spells such as Death's Call, Ancestral Memories, Hand of the Apprentice, Undeath's Blessing, Air Bubble, Jump and the polymorph, mind-control and illusion spells (30 in scope), and 112 feats in scope. No merchant sells a flagged item.
+- **Tests.** `RulesContentBB7Tests`, 83 cases at level 1 and level 20, pass in the EditMode run (1,919 passed, 0 failed). Save format unchanged.
+
+**Questions for the owner** (what is built in brackets):
+1. Reaction spells cast themselves, no prompt. Protector's Sacrifice fires only when the hit is at least as big as what it would move, or would drop the ally, and the cleric can afford it; it spends a Focus Point. [Built.] Or ask each time?
+2. Aid is a one-action button: ally within 30 ft, rolled at once against DC 15, uses your reaction, helps that ally's next attack roll only. [Built.] The tabletop rule has you prepare, then react.
+3. Heal now gives undead a save on every version. [Built: the rule.]
+4. Communal Healing picks the most wounded ally by itself. [Built.]
+5. The three Lore feats give their two skills and the Lore; no replacement if already trained. [Built.]
+6. Intimidating Prowess applies to every Intimidation check. [Built.]
+7. Blood Vendetta's weakness lasts one minute (the rule ties it to the bleed). [Simplified.]
+
+**For the Decisions Log:** reaction spells are automatic; Aid is a combat action; heal-versus-undead save fix; harm double-damage fix.
+
+## [x] BB-8 Small owner items
 Spec section "BB-8".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14.
+
+- **Mark counters.** New flags `flag.mark-offers-accepted` and `flag.mark-offers-refused` (numbers, start at 0, so old saves start at 0 with no migration). They count at every Mark offer: any dialogue choice labelled "[The Mark]" or "[Accept the Mark's gift]" (taking it counts as accepted; choosing anything else when one was on offer counts as refused, once per offer in a conversation), the Second Chance prompt, and the Cold Surge prompt in combat. The rule is in `Code/Game/Story/MarkOffers.cs`; a test reads every Yarn file and fails if a Mark choice has no offer label.
+- **Not counted:** the marking in the opening (not a choice), and the rite choices in S3 and M6, which have no offer label. Say if those should count.
+- **Batch 8 and 9 question defaults** are unchanged: nothing new was in the Decisions Log copies in this repo.
+- **Tests for the whole merged batch so far (BB-2, 3, 4, 7, 8):** EditMode 1,919 passed, 2 skipped, 0 failed. PlayMode (no graphics) full run of 226: 152 passed, 72 skipped (they need a screen or the built player), 2 failed; both were fixed (the raid placement and one C3 test) and the two fixtures then passed 10 of 10 with the new reachability test. The full PlayMode run is repeated at BB-9. Scenes rebuilt, maps re-baked (0 unresolved objective links, 894 KB), effects and audio libraries rebuilt.
+
+**Question for the owner:** should the two rite choices (S3, M6) and Kell's "[The Mark]" line count as offers? [Kell's does, the rites don't.]
+
+**For the Decisions Log:** Mark offers are counted in two global flags; a Mark choice in Yarn must carry the "[The Mark]" label to be counted.
 
 ## [ ] BB-9 Build 0.1.4 and summary
 Spec section "BB-9".

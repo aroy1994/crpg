@@ -56,7 +56,9 @@ namespace Crpg.Game.Story
                 }
 
                 api.MarkBoonOffered();
-                return ask(who, target);
+                var taken = ask(who, target);
+                MarkOffers.Record(party.Flags, taken);
+                return taken;
             });
             surge.Surged += (_, target, harmless) =>
             {

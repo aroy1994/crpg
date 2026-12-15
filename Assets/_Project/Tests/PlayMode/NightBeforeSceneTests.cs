@@ -43,7 +43,7 @@ namespace Crpg.Tests.PlayMode
         }
 
         /// <summary>Back in Silverdell with the proof, the council called (as StoryFixesBB1SceneTests).</summary>
-        private static PartyState BeforeTheCouncil(params string[] extraFlags)
+        internal static PartyState BeforeTheCouncil(params string[] extraFlags)
         {
             var party = BreachStorySceneTests.IntoTheBreach();
             foreach (var flag in new[] { "flag.m4-vane-visited", "flag.m4-vane-refused", "flag.m6-entered", "flag.m6-vigil-passed", "flag.m6-horror-beaten", "flag.m6-ward-chosen", "flag.m6-ward-mended", "flag.m6-done", "flag.m7-started", "flag.m7-council" }.Concat(extraFlags))
@@ -55,7 +55,7 @@ namespace Crpg.Tests.PlayMode
             return party;
         }
 
-        private static IEnumerator RestAtTheLuckyStrike()
+        internal static IEnumerator RestAtTheLuckyStrike()
         {
             yield return Go(SceneNames.Silverdell, "silverdell.chapel");
             var exploration = Object.FindAnyObjectByType<ExplorationController>();
@@ -124,6 +124,26 @@ namespace Crpg.Tests.PlayMode
 
             yield return Talk("the morning after", Prefer());
             Assert.IsTrue(party.Members.Any(m => m.Inventory.AllItems.Any(i => i.Item.Id == "item.dropped-raven-badge")), "the badge is in the pack");
+        }
+
+        /// <summary>With no allies all four raiders come: each must stand on walkable ground with a way to the door.</summary>
+        [UnityTest]
+        public IEnumerator EveryRaider_CanWalkToTheWitnesses()
+        {
+            BeforeTheCouncil("flag.m5-vettel-custody");
+            yield return RestAtTheLuckyStrike();
+            yield return Talk("the riders", Prefer("Hold the yard"));
+            var combat = Object.FindAnyObjectByType<CombatController>();
+            yield return WaitFor(() => combat.InCombat, "the raid to start");
+            Assert.AreEqual(4, combat.Encounter.Enemies.Count(), "nobody earned: all four raiders");
+            Assert.IsTrue(UnityEngine.AI.NavMesh.SamplePosition(new Vector3(-44.6f, 0f, 15.2f), out var door, 3f, UnityEngine.AI.NavMesh.AllAreas), "the door is on walkable ground");
+            foreach (var view in Object.FindObjectsByType<CombatantView>(FindObjectsInactive.Exclude))
+            {
+                Assert.IsTrue(UnityEngine.AI.NavMesh.SamplePosition(view.transform.position, out var foot, 1f, UnityEngine.AI.NavMesh.AllAreas), view.name + " stands on walkable ground");
+                var path = new UnityEngine.AI.NavMeshPath();
+                Assert.IsTrue(UnityEngine.AI.NavMesh.CalculatePath(foot.position, door.position, UnityEngine.AI.NavMesh.AllAreas, path), view.name + " has a path");
+                Assert.AreEqual(UnityEngine.AI.NavMeshPathStatus.PathComplete, path.status, view.name + " can walk to the manor door");
+            }
         }
 
         [UnityTest]

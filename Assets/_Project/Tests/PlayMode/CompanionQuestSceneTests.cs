@@ -136,7 +136,8 @@ namespace Crpg.Tests.PlayMode
         {
             var party = AfterM5(("build.vance", 10));
             // M7's return and council are the M7 tests' job.
-            foreach (var flag in new[] { "flag.m6-done", "flag.ward-fragment-taken", "flag.c3-started", "flag.m7-started", "flag.m7-council" })
+            // BB-2: the first rest after M6 belongs to the night raid; this is a later night.
+            foreach (var flag in new[] { "flag.m6-done", "flag.ward-fragment-taken", "flag.c3-started", "flag.m7-started", "flag.m7-council", "flag.night-before-started", "flag.night-before-done" })
             {
                 party.Flags.Set(flag, true);
             }

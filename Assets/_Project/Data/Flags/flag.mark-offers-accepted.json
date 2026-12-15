@@ -1,0 +1,10 @@
+{
+  "id": "flag.mark-offers-accepted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mark's offers accepted",
+  "description": "BB-8: how many of the Mark's offers the player has taken: a [The Mark] or [Accept the Mark's gift] choice in dialogue, a Second Chance, a Cold Surge. Counted from Batch 10 on; older saves start at 0.",
+  "type": "int",
+  "default": 0,
+  "setBy": "MarkOffers.Record (dialogue panel, Second Chance and Cold Surge prompts)."
+}

@@ -395,6 +395,7 @@ namespace Crpg.UI.Dialogue
             _panel.style.visibility = Visibility.Visible;
             _speakerFigure = null;
             _shown = dialogueOptions.Where(o => o.IsAvailable).Select(Describe).Where(o => o != null).ToList();
+            var offered = _shown.Where(o => o.Enabled).Select(RawText).ToList();
             _picked = null;
             OptionsCount++;
             ShowOptions();
@@ -424,7 +425,9 @@ namespace Crpg.UI.Dialogue
                 if (marked != null)
                 {
                     Api.MarkBoonOffered();
-                    if (await OfferSecondChance(marked, token))
+                    var taken = await OfferSecondChance(marked, token);
+                    Crpg.Game.Story.MarkOffers.Record(Api.Party.Flags, taken);
+                    if (taken)
                     {
                         attempt = Api.RerollWithSecondChance(picked.Check);
                         ShowAttempt(picked.Check, attempt);
@@ -434,10 +437,36 @@ namespace Crpg.UI.Dialogue
                 _clearRollAfterLine = true;
             }
 
+            CountMarkOffer(offered, picked);
             _shown = new List<ShownOption>();
             _options.Clear();
             return picked.Option;
         }
+
+        private static string RawText(ShownOption option) => option.Option.Line.TextWithoutCharacterName.Text;
+
+        /// <summary>
+        /// BB-8: one of the Mark's offers taken, or turned down by picking something else. A choice the conversation
+        /// comes back to (a list of questions) counts its refusal once, not every time another question is asked.
+        /// </summary>
+        private void CountMarkOffer(List<string> offered, ShownOption picked)
+        {
+            var answer = Crpg.Game.Story.MarkOffers.Answer(offered, RawText(picked));
+            if (answer == null)
+            {
+                return;
+            }
+
+            var offerLines = string.Join("|", _shown.Where(o => o.Enabled && Crpg.Game.Story.MarkOffers.IsOffer(RawText(o))).Select(o => o.Option.TextID));
+            if (answer == false && !_markOffersRefused.Add(offerLines))
+            {
+                return;
+            }
+
+            Crpg.Game.Story.MarkOffers.Record(Api.Party.Flags, answer.Value);
+        }
+
+        private readonly HashSet<string> _markOffersRefused = new HashSet<string>();
 
         // ---- Building the view ----
 

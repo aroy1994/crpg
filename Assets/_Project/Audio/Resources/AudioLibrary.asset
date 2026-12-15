@@ -33,3 +33,287 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: c13536f178e95f040b074d6a92735b6f, type: 3}
   - path: Assets/Fantasy Tavern Music Pack/ChrisGruchacz_Fantasy_Tavern_Music_Pack/Music/Traveler's-Tale_82_second_loop.wav
     clip: {fileID: 8300000, guid: 426eb698ad680a946b12f16e5f9d5da1, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/breach_01.ogg
+    clip: {fileID: 8300000, guid: 07963df41ab883d2eb7f467d2990b738, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/chapel_01.ogg
+    clip: {fileID: 8300000, guid: 67c034d59d367cf6454b64c07eb6800a, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/mine_01.ogg
+    clip: {fileID: 8300000, guid: d524a6fa261a8638e3f3c4f1d0bad20a, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/road_01.ogg
+    clip: {fileID: 8300000, guid: 831647014d4cb0cb1a18fd0ba4f98824, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/tavern_01.ogg
+    clip: {fileID: 8300000, guid: d47b58abb3d89d1402e574bf71971e5e, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/town_01.ogg
+    clip: {fileID: 8300000, guid: 7b0c9fbf44a6db49489a6b2b28615d93, type: 3}
+  - path: Assets/_Project/Audio/Processed/music/breach_01.ogg
+    clip: {fileID: 8300000, guid: 7c34ae6c1837a4d7a613fe9da032f263, type: 3}
+  - path: Assets/_Project/Audio/Processed/music/breach_02.ogg
+    clip: {fileID: 8300000, guid: 79c61bb4e1183f7d88aa3cfb35f2def9, type: 3}
+  - path: Assets/_Project/Audio/Processed/music/dream_01.ogg
+    clip: {fileID: 8300000, guid: 8f8fa2f801a631657cde3b694ee32007, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/fire_01.ogg
+    clip: {fileID: 8300000, guid: 7cc900c8b871880cfba589cbf215cd20, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/forge_01.ogg
+    clip: {fileID: 8300000, guid: eb7176c338e570c73b452c7366d71407, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/market_01.ogg
+    clip: {fileID: 8300000, guid: fc7e0a2cfb69bb9b392e2831b33c6305, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/river_01.ogg
+    clip: {fileID: 8300000, guid: 26354e24ec9be0e0392471bb8b48a194, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/tavern-door_01.ogg
+    clip: {fileID: 8300000, guid: f3971c308a5fbc918b3d80ff91fd4934, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/torch_01.ogg
+    clip: {fileID: 8300000, guid: 3b080d1c8c3759b81a265fff65ab5ecc, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/ward-stone_01.ogg
+    clip: {fileID: 8300000, guid: 99bb303b7058f865c72aa91d3d920106, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/body-fall_01.ogg
+    clip: {fileID: 8300000, guid: d58d9ec7a6314fc4e75115a3163104fb, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/body-fall_02.ogg
+    clip: {fileID: 8300000, guid: 070f05318496b68ca45073a9a26fc7b3, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/body-fall_03.ogg
+    clip: {fileID: 8300000, guid: eed924fc527472732b28f1acefa1774f, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/bow-shot_01.ogg
+    clip: {fileID: 8300000, guid: 43e3869f72994832b4435e299d828dbe, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/bow-shot_02.ogg
+    clip: {fileID: 8300000, guid: f04988b605106864961cd83535b2eff3, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/bow-shot_03.ogg
+    clip: {fileID: 8300000, guid: 3fb414d29e75d51abd512e3d5aa3c8a6, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/chest_01.ogg
+    clip: {fileID: 8300000, guid: 6ec1632f03cf03bb7d8d951d826f89ac, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/chest_02.ogg
+    clip: {fileID: 8300000, guid: 1f9f4d445326799ae4589d2c5822fdc1, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/coins_01.ogg
+    clip: {fileID: 8300000, guid: 5e51429ad8ef5d7ad84685c2386824ba, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/coins_02.ogg
+    clip: {fileID: 8300000, guid: a06298ec57d1ff43a5cc0f5c1453cf61, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/coins_03.ogg
+    clip: {fileID: 8300000, guid: 7fe86d761bc2a6bf985587300bf38da4, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/coins_04.ogg
+    clip: {fileID: 8300000, guid: 907597460ed4465705b9e334d01fb251, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-crawler_01.ogg
+    clip: {fileID: 8300000, guid: 81f96d16085602a1c6aa3c318e4de9c0, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-crawler_02.ogg
+    clip: {fileID: 8300000, guid: e486b04613f73f0e1a2f8f580cb68855, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-crawler_03.ogg
+    clip: {fileID: 8300000, guid: 265470c4d615c40ef6ffeb59fcf25c6e, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ghost_01.ogg
+    clip: {fileID: 8300000, guid: 495b6fd0d24e070faede67c9c3dd1d3b, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ghost_02.ogg
+    clip: {fileID: 8300000, guid: 45a697d59274b7e3f12c8988f51a0309, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ghost_03.ogg
+    clip: {fileID: 8300000, guid: 8c4522a3e0d4ab9272c013abd2ebaeb1, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-human_01.ogg
+    clip: {fileID: 8300000, guid: 8efd4b0a9c98f3ddc87713b3e47ee745, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-human_02.ogg
+    clip: {fileID: 8300000, guid: fbc727b2a6f18fadafd74f0af838fafc, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-human_03.ogg
+    clip: {fileID: 8300000, guid: 46e5eec18d2feac3a66fb6bedd37c395, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-human_04.ogg
+    clip: {fileID: 8300000, guid: 714df3b5b1ac16162a775e1ea94657d1, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ooze_01.ogg
+    clip: {fileID: 8300000, guid: 78c9854d18fff9c0afabaaefd60ff73c, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ooze_02.ogg
+    clip: {fileID: 8300000, guid: 4251fcb5164d4904ecd20d183aedae5c, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ooze_03.ogg
+    clip: {fileID: 8300000, guid: 17a074da30e693c39a7d3af7f9f4fdbd, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-ooze_04.ogg
+    clip: {fileID: 8300000, guid: fb2bd154770710ccf59d5b50bbf6691e, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-rat_01.ogg
+    clip: {fileID: 8300000, guid: 12474b0df1a6c52ffc91c66ce0b48f93, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-rat_02.ogg
+    clip: {fileID: 8300000, guid: 7557194ff1acb1c64e8d95697643d5fd, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-rat_03.ogg
+    clip: {fileID: 8300000, guid: 1d1f098e6ff5ba7dd094f183f71e83cc, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-touched_01.ogg
+    clip: {fileID: 8300000, guid: 99b4754412d51bf3f73bed6b52072c6f, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-touched_02.ogg
+    clip: {fileID: 8300000, guid: a00562a3b59bc82bf7bcc0900cb52484, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/creature-touched_03.ogg
+    clip: {fileID: 8300000, guid: e2ed924bf6e994cbb570d11c615b820a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door-open_01.ogg
+    clip: {fileID: 8300000, guid: a935a4ce51dc59fa607495385de93a3c, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door-open_02.ogg
+    clip: {fileID: 8300000, guid: 102278ca171fc0f55492d537812686b2, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door-open_03.ogg
+    clip: {fileID: 8300000, guid: 718e78f75832038015fb2d331b8a7a48, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door_01.ogg
+    clip: {fileID: 8300000, guid: 4994c1de0690fd04642190fd4efdb90c, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door_02.ogg
+    clip: {fileID: 8300000, guid: dc367eda079c790b5a56c8527551fc07, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/door_03.ogg
+    clip: {fileID: 8300000, guid: 6a7d6054cbd49564db7df90e646a6b17, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-dirt_01.ogg
+    clip: {fileID: 8300000, guid: 3da7fc3093288ee4291126827ed25962, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-dirt_02.ogg
+    clip: {fileID: 8300000, guid: 2294066399d09cc44e125deb6a7ea8ae, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-dirt_03.ogg
+    clip: {fileID: 8300000, guid: b04160d418de645c2122b3714b51ebf3, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-dirt_04.ogg
+    clip: {fileID: 8300000, guid: 9ee0bf6607d3331e45a60d5aa239b38d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-dirt_05.ogg
+    clip: {fileID: 8300000, guid: 12edb7dbbec2cf24f6b65e7145f96366, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-stone_01.ogg
+    clip: {fileID: 8300000, guid: 32c957db7182e2a08db328d73dae4ac6, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-stone_02.ogg
+    clip: {fileID: 8300000, guid: 0ac4ef28af3581212667e76e5e803ceb, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-stone_03.ogg
+    clip: {fileID: 8300000, guid: 578dd781f329eba677173a2a087097c6, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-stone_04.ogg
+    clip: {fileID: 8300000, guid: 80ee057326389f0c3cac1c35fe5af3e3, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-stone_05.ogg
+    clip: {fileID: 8300000, guid: b57fc301c3f2ab326226f12163821ec6, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-wood_01.ogg
+    clip: {fileID: 8300000, guid: b748843ef15499c5882ce35abba01a21, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-wood_02.ogg
+    clip: {fileID: 8300000, guid: 84eb12b1c48c2eb7d51123f8cbb7a98a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-wood_03.ogg
+    clip: {fileID: 8300000, guid: bfc59a4e39b69759803cc57f5184ab2a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-wood_04.ogg
+    clip: {fileID: 8300000, guid: 86cc7047d0a22278d39c0fd0984c25fd, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/footstep-wood_05.ogg
+    clip: {fileID: 8300000, guid: 0452b4056161c774c67505a743169374, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/heal_01.ogg
+    clip: {fileID: 8300000, guid: 09883088f60e77aeb5c9e5ba32b702eb, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/heal_02.ogg
+    clip: {fileID: 8300000, guid: c3c7b31b51eb61635ee34892c7bd8a05, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/hero-point_01.ogg
+    clip: {fileID: 8300000, guid: 97e57958d72bf66b7670e74381b59c1a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/level-up_01.ogg
+    clip: {fileID: 8300000, guid: c141e698329a104991b4a3f67ff9eef4, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/library-add_01.ogg
+    clip: {fileID: 8300000, guid: c4a528fa9bf3c5e7789b552d2b3de91d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/library-add_02.ogg
+    clip: {fileID: 8300000, guid: 1ff5903c6d144e7d5a4a895bd575bfc0, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/library-add_03.ogg
+    clip: {fileID: 8300000, guid: cceba3e1d4a45ac3c5b5c132bba44628, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/lock_01.ogg
+    clip: {fileID: 8300000, guid: 4eec68825c99b1ac4824b2db70ffc8c4, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/lock_02.ogg
+    clip: {fileID: 8300000, guid: d2c10d88f619556466c7eb4eadab4a8a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/lock_03.ogg
+    clip: {fileID: 8300000, guid: 7568aaa68b645af781ccb82011a024cf, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/loot_01.ogg
+    clip: {fileID: 8300000, guid: bb01acd1ad71626b84f868660fc50290, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/loot_02.ogg
+    clip: {fileID: 8300000, guid: 6cb21a911882bb8f16324cc9ba3ea70f, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/loot_03.ogg
+    clip: {fileID: 8300000, guid: 99924e713ce30d0f727392bcc2e79769, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/mark-whisper_01.ogg
+    clip: {fileID: 8300000, guid: 212f271160d8628565188dc143aeb795, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/mark-whisper_02.ogg
+    clip: {fileID: 8300000, guid: 387d013a1737000328f9d0bfbc51e657, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/morning_01.ogg
+    clip: {fileID: 8300000, guid: 676ecba40372991f9029ce116bdc83bb, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/quest-done_01.ogg
+    clip: {fileID: 8300000, guid: 3cb52ba05b03e3414f16e533a3944fb7, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/quest-updated_01.ogg
+    clip: {fileID: 8300000, guid: bef732e9a28c774a3fb66b0a3dda04dd, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/quest-updated_02.ogg
+    clip: {fileID: 8300000, guid: 92969e6bc337edc9dafbb39b9bf4263b, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/rest_01.ogg
+    clip: {fileID: 8300000, guid: 0211bc6f234127c79416b9b7c30a56ae, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/shield-block_01.ogg
+    clip: {fileID: 8300000, guid: ff8581fdb19f75c5414e42da4b3e1f24, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/shield-block_02.ogg
+    clip: {fileID: 8300000, guid: a0b71f190a056b61168791875d59cc86, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/shield-block_03.ogg
+    clip: {fileID: 8300000, guid: dec619f5bc8cb6668cdc38698ecc29d7, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-acid_01.ogg
+    clip: {fileID: 8300000, guid: 640e713976ececf395d1e8daa63dc97d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-acid_02.ogg
+    clip: {fileID: 8300000, guid: b320bba2e659e6a5d6d9b7152e56c18d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-cast_01.ogg
+    clip: {fileID: 8300000, guid: 1b7a5117eb50add86f49fdd66737c00f, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-cast_02.ogg
+    clip: {fileID: 8300000, guid: 8410323cf5de7122e2916cb5c691db60, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-cold_01.ogg
+    clip: {fileID: 8300000, guid: 25c5423d45243f7eff8fde5e59179716, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-cold_02.ogg
+    clip: {fileID: 8300000, guid: a04a840fc83da288707e564e00eedf5b, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-electricity_01.ogg
+    clip: {fileID: 8300000, guid: c9aa922ed86c1f61f094513686182335, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-electricity_02.ogg
+    clip: {fileID: 8300000, guid: 55d353dc5da1cc926eff588f5688cbb7, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-fire_01.ogg
+    clip: {fileID: 8300000, guid: 1dc622552132977d245b6b85e3bb893d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-fire_02.ogg
+    clip: {fileID: 8300000, guid: 5a173de123ba503290bd23fffdeaa485, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-force_01.ogg
+    clip: {fileID: 8300000, guid: dc7d49dd894f5f614ea06ae6c09295c1, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-force_02.ogg
+    clip: {fileID: 8300000, guid: 23c3c5dc814483e4d590a0bb5c3b5d47, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-mental_01.ogg
+    clip: {fileID: 8300000, guid: 0a6306aa56b2e741a34d998940fb84c6, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-mental_02.ogg
+    clip: {fileID: 8300000, guid: 29b93da0abc6ea80f3fae1b72f0df9ae, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-poison_01.ogg
+    clip: {fileID: 8300000, guid: 2ddff892578ad423c83bd6a16cf4f4d2, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-poison_02.ogg
+    clip: {fileID: 8300000, guid: f4a8b63c82a8d31d36ceb19c2c049092, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-sonic_01.ogg
+    clip: {fileID: 8300000, guid: 9f30ed0b519e7a038123853abb15a093, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-sonic_02.ogg
+    clip: {fileID: 8300000, guid: 359640c0c9b7a02163a0d815d9c20502, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-vitality_01.ogg
+    clip: {fileID: 8300000, guid: 5ffc96d21269c1f5b5ebbc72da490bf7, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-vitality_02.ogg
+    clip: {fileID: 8300000, guid: 5175e7e041163fa7b30410b45f903de0, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-void_01.ogg
+    clip: {fileID: 8300000, guid: 133cc2581646d1bdc80926a0caed8b84, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/spell-void_02.ogg
+    clip: {fileID: 8300000, guid: 8a0a2297b5404e6610d59c97d04b7c1a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/trap-found_01.ogg
+    clip: {fileID: 8300000, guid: 9b6437bdc66e8ce00a6bc86e0d40e544, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/trap-found_02.ogg
+    clip: {fileID: 8300000, guid: 425bcc4b331b63a2cc502c5b63a3747d, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-click_01.ogg
+    clip: {fileID: 8300000, guid: 9a63c6973cd4980b85ccefe89fe1f3ff, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-click_02.ogg
+    clip: {fileID: 8300000, guid: 76045e1ab0507fe0f6784aab468891c0, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-click_03.ogg
+    clip: {fileID: 8300000, guid: a7b08fa0e2136a42577ad277dc8b1130, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-close_01.ogg
+    clip: {fileID: 8300000, guid: d28c3a9fa0f7db8b55e523d7149c4c63, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-close_02.ogg
+    clip: {fileID: 8300000, guid: 4e06f7a31adaefb02c7d06593394b206, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-error_01.ogg
+    clip: {fileID: 8300000, guid: fd6587b98c6424e834573385b799fd3a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-error_02.ogg
+    clip: {fileID: 8300000, guid: 44bb09cf6f768a59b236e63aff5361ee, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-hover_01.ogg
+    clip: {fileID: 8300000, guid: d8e1cba5b2c7186c531f79ea3fc7173b, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-hover_02.ogg
+    clip: {fileID: 8300000, guid: 7d87491c5955841a4c9eccb60000da91, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-open_01.ogg
+    clip: {fileID: 8300000, guid: e3b20cb600ae26284294bf1269f6e4b8, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/ui-open_02.ogg
+    clip: {fileID: 8300000, guid: d53550450e7f1cc374f4bd9111220379, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-critical_01.ogg
+    clip: {fileID: 8300000, guid: 6902604a03606fd9255bc2ab7c4a434a, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-critical_02.ogg
+    clip: {fileID: 8300000, guid: 15d06f00e1cb7d32423973dd2bc46e16, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-critical_03.ogg
+    clip: {fileID: 8300000, guid: 0c206197a88be80fc1a754e2ae21cc13, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-hit_01.ogg
+    clip: {fileID: 8300000, guid: 22d254c93fcb61e2e1925a41ba07d906, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-hit_02.ogg
+    clip: {fileID: 8300000, guid: e780f5937035db04474dac87be0b26d2, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-hit_03.ogg
+    clip: {fileID: 8300000, guid: 8f48addf97789483ca5935a573f13504, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-hit_04.ogg
+    clip: {fileID: 8300000, guid: f63141b7c41807340bb26459c1665381, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-miss_01.ogg
+    clip: {fileID: 8300000, guid: f9aa15b09a0f563111ff1668c0bc0664, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-miss_02.ogg
+    clip: {fileID: 8300000, guid: 068424819a39e678304aec43005a4d70, type: 3}
+  - path: Assets/_Project/Audio/Processed/sfx/weapon-miss_03.ogg
+    clip: {fileID: 8300000, guid: 42d7c16335ebe02560cc0b8f083f06b0, type: 3}
+  - path: Assets/_Project/Audio/Processed/voice/opening-track.ogg
+    clip: {fileID: 8300000, guid: 908ef68418822d09d1a5f7138f0e3858, type: 3}
+  - path: Assets/_Project/Audio/Processed/voice/rook-cold-burns.ogg
+    clip: {fileID: 8300000, guid: 6442351e05011b95111fe9585ee82565, type: 3}
+  - path: Assets/_Project/Audio/Processed/voice/tobs-wall-that-sang.ogg
+    clip: {fileID: 8300000, guid: ec6f4f707fffaf49ea6e25f58a2cf04e, type: 3}
+  - path: Assets/_Project/Audio/Processed/voice/vance-touching-things.ogg
+    clip: {fileID: 8300000, guid: f722f925acb1bc832e290bb0277c4485, type: 3}
+  - path: Assets/_Project/Audio/Processed/voice/wren-forty-one-names.ogg
+    clip: {fileID: 8300000, guid: d012ec6918b50428a8b12ec931ee80a0, type: 3}

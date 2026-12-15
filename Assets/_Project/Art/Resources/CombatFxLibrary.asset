@@ -26,7 +26,7 @@ MonoBehaviour:
     impact: {fileID: 363389342164391234, guid: 0435697a0657f744fa6d04c36df017ae, type: 3}
     area: {fileID: 363389342164391234, guid: 0435697a0657f744fa6d04c36df017ae, type: 3}
   - damageType: void
-    impact: {fileID: 5999152792396268182, guid: 6075c934bb85bb94a82cb5b82bc04cb9, type: 3}
+    impact: {fileID: 6524669834361994578, guid: c2b93d2f4006f2c429444ae5c17e0eca, type: 3}
     area: {fileID: 3188810998494505488, guid: 46422140e949b1a4a8d38b9e7aa8973a, type: 3}
   - damageType: mental
     impact: {fileID: 5999152792396268182, guid: 6075c934bb85bb94a82cb5b82bc04cb9, type: 3}
@@ -34,7 +34,7 @@ MonoBehaviour:
   - damageType: force
     impact: {fileID: 4282197944503007690, guid: a6aec0eea12b2df4a94b804feb99f38e, type: 3}
     area: {fileID: 4241557411076949220, guid: 8f8cddf8a904a0a449f704d4035c5d96, type: 3}
-  - damageType: sound
+  - damageType: sonic
     impact: {fileID: 5714930531567346315, guid: e624b03fc704a6a47ad29d3771049c25, type: 3}
     area: {fileID: 645585686042798191, guid: 7a72075011513d64baf5e95629b1187d, type: 3}
   - damageType: acid
@@ -42,7 +42,7 @@ MonoBehaviour:
     area: {fileID: 298201531805404395, guid: d4cc20026ea81c84a899c428bfbf65b0, type: 3}
   - damageType: poison
     impact: {fileID: 4898429788923222331, guid: 91b588ee704fa3d4fbc8cd6ec78bb3cd, type: 3}
-    area: {fileID: 298201531805404395, guid: d4cc20026ea81c84a899c428bfbf65b0, type: 3}
+    area: {fileID: 6524669834361994578, guid: c2b93d2f4006f2c429444ae5c17e0eca, type: 3}
   - damageType: physical
     impact: {fileID: 3034893803998971139, guid: f853cfd61c0f37544948faf5af475a41, type: 3}
     area: {fileID: 645585686042798191, guid: 7a72075011513d64baf5e95629b1187d, type: 3}
@@ -50,3 +50,4 @@ MonoBehaviour:
   glow: {fileID: 2100000, guid: c635e6b3f77883f469a073e437637aab, type: 2}
   flash: {fileID: 2100000, guid: 51c21700f6b5c4a4db14993da34af6a7, type: 2}
   behind: {fileID: 2100000, guid: c0fd537974031ff46bc865686e646eea, type: 2}
+  shade: {fileID: 2100000, guid: 85b23a38dd8f92448ba74a9799efe234, type: 2}
