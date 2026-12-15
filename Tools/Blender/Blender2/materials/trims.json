@@ -1,0 +1,298 @@
+{
+ "trim_timber": {
+  "tile_m": 4.0,
+  "px_per_m": 512,
+  "kind": "trim",
+  "use": "Timber trim sheet: beams, boards, carved edges (Old Dell weathered oak, Diggings raw timber).",
+  "files": {
+   "BaseColor": "maps/trim_timber/T_trim_timber_BaseColor.png",
+   "Normal": "maps/trim_timber/T_trim_timber_Normal.png",
+   "Mask": "maps/trim_timber/T_trim_timber_Mask.png",
+   "Height": "maps/trim_timber/T_trim_timber_Height.png"
+  },
+  "gutter_px": 8,
+  "bands": {
+   "beam_wide_weathered": {
+    "r0": 1880,
+    "r1": 2040,
+    "v0": 0.917969,
+    "v1": 0.996094,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Old Dell framing: posts, sills, wall plates, tie beams (faces up to ~0.3 m)."
+   },
+   "beam_wide_dark": {
+    "r0": 1712,
+    "r1": 1872,
+    "v0": 0.835938,
+    "v1": 0.914062,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Sooted or tarred beams: smithy, inn taproom, chimney breasts, old interiors."
+   },
+   "beam_wide_raw": {
+    "r0": 1544,
+    "r1": 1704,
+    "v0": 0.753906,
+    "v1": 0.832031,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "The Diggings: raw pale sawn timber, still sappy."
+   },
+   "beam_narrow_weathered": {
+    "r0": 1440,
+    "r1": 1536,
+    "v0": 0.703125,
+    "v1": 0.75,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Studs, braces, rafters, door frames (faces ~0.19 m)."
+   },
+   "beam_narrow_raw": {
+    "r0": 1336,
+    "r1": 1432,
+    "v0": 0.652344,
+    "v1": 0.699219,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Diggings studs, props, scaffold, fence rails."
+   },
+   "boards_weathered": {
+    "r0": 1040,
+    "r1": 1328,
+    "v0": 0.507812,
+    "v1": 0.648438,
+    "height_m": 0.5625,
+    "px": 288,
+    "use": "Three weathered boards (0.19 m each) with butt joints and nails: cladding, floors, shutters, gables."
+   },
+   "boards_raw": {
+    "r0": 744,
+    "r1": 1032,
+    "v0": 0.363281,
+    "v1": 0.503906,
+    "height_m": 0.5625,
+    "px": 288,
+    "use": "Three raw boards: Diggings shack walls, plank walks, crates at building scale."
+   },
+   "boards_oak_new": {
+    "r0": 576,
+    "r1": 736,
+    "v0": 0.28125,
+    "v1": 0.359375,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Two new oak boards (0.16 m): new doors, the guildhall floor, furniture tops."
+   },
+   "door_strap": {
+    "r0": 440,
+    "r1": 568,
+    "v0": 0.214844,
+    "v1": 0.277344,
+    "height_m": 0.25,
+    "px": 128,
+    "use": "Boards running ACROSS the band with an iron strap and rivets along it: map across a door at hinge height."
+   },
+   "carved_rope": {
+    "r0": 336,
+    "r1": 432,
+    "v0": 0.164062,
+    "v1": 0.210938,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Rope-twist moulding (rounded): bressummers, jetty fascia, porch beams on better houses."
+   },
+   "carved_dentil": {
+    "r0": 232,
+    "r1": 328,
+    "v0": 0.113281,
+    "v1": 0.160156,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Dentil course over a bead: eaves boards, the guildhall cornice."
+   },
+   "carved_chip": {
+    "r0": 128,
+    "r1": 224,
+    "v0": 0.0625,
+    "v1": 0.109375,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Chip-carved zigzag of triangles: Old Dell folk carving on lintels and gable boards."
+   },
+   "strip_weathered": {
+    "r0": 72,
+    "r1": 120,
+    "v0": 0.035156,
+    "v1": 0.058594,
+    "height_m": 0.09375,
+    "px": 48,
+    "use": "Thin strips (~0.09 m): window frames, mullions, laths, trims."
+   },
+   "strip_raw": {
+    "r0": 16,
+    "r1": 64,
+    "v0": 0.007812,
+    "v1": 0.03125,
+    "height_m": 0.09375,
+    "px": 48,
+    "use": "Raw thin strips: Diggings battens and frames."
+   }
+  },
+  "smooth": [
+   0.0906641036272049,
+   0.16999998688697815,
+   0.3400000035762787
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.699999988079071
+  ],
+  "height_m": 0.03495195880532265,
+  "base_mean": [
+   0.5171409249305725,
+   0.4570850133895874,
+   0.36136364936828613
+  ]
+ },
+ "trim_stone": {
+  "tile_m": 4.0,
+  "px_per_m": 512,
+  "kind": "trim",
+  "use": "Stone trim sheet: dressed limestone sills, quoins, coping, lintels, mouldings, steps, kerbs.",
+  "files": {
+   "BaseColor": "maps/trim_stone/T_trim_stone_BaseColor.png",
+   "Normal": "maps/trim_stone/T_trim_stone_Normal.png",
+   "Mask": "maps/trim_stone/T_trim_stone_Mask.png",
+   "Height": "maps/trim_stone/T_trim_stone_Height.png"
+  },
+  "gutter_px": 8,
+  "bands": {
+   "sill": {
+    "r0": 1912,
+    "r1": 2040,
+    "v0": 0.933594,
+    "v1": 0.996094,
+    "height_m": 0.25,
+    "px": 128,
+    "use": "Window sills and thresholds (0.25 m face): dressed limestone, rounded top arris."
+   },
+   "sill_thin": {
+    "r0": 1824,
+    "r1": 1904,
+    "v0": 0.890625,
+    "v1": 0.929688,
+    "height_m": 0.15625,
+    "px": 80,
+    "use": "Thin sills, door steps' faces, shelf stones (0.16 m)."
+   },
+   "quoin": {
+    "r0": 1560,
+    "r1": 1816,
+    "v0": 0.761719,
+    "v1": 0.886719,
+    "height_m": 0.5,
+    "px": 256,
+    "use": "Dressed corner stones, alternating long and short (0.5 m): map vertically up a corner."
+   },
+   "quoin_rough": {
+    "r0": 1296,
+    "r1": 1552,
+    "v0": 0.632812,
+    "v1": 0.757812,
+    "height_m": 0.5,
+    "px": 256,
+    "use": "Rock-faced quoins with a smooth margin: the guildhall, the counting house, the mill."
+   },
+   "coping": {
+    "r0": 1128,
+    "r1": 1288,
+    "v0": 0.550781,
+    "v1": 0.628906,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Wall coping (0.31 m): weathered rounded top and a drip groove near the bottom."
+   },
+   "coping_mossy": {
+    "r0": 960,
+    "r1": 1120,
+    "v0": 0.46875,
+    "v1": 0.546875,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Coping with moss and damp on top: garden walls, the mill race, the churchyard."
+   },
+   "lintel": {
+    "r0": 760,
+    "r1": 952,
+    "v0": 0.371094,
+    "v1": 0.464844,
+    "height_m": 0.375,
+    "px": 192,
+    "use": "Long lintel and jamb stones (0.375 m) with a chamfer."
+   },
+   "plinth": {
+    "r0": 560,
+    "r1": 752,
+    "v0": 0.273438,
+    "v1": 0.367188,
+    "height_m": 0.375,
+    "px": 192,
+    "use": "Base course: big rough blocks, damp and splash dirt at the bottom of the band."
+   },
+   "moulding": {
+    "r0": 456,
+    "r1": 552,
+    "v0": 0.222656,
+    "v1": 0.269531,
+    "height_m": 0.1875,
+    "px": 96,
+    "use": "Roll moulding with fillets: chapel doors and windows, the guildhall."
+   },
+   "string_course": {
+    "r0": 384,
+    "r1": 448,
+    "v0": 0.1875,
+    "v1": 0.21875,
+    "height_m": 0.125,
+    "px": 64,
+    "use": "Plain string course with a chamfered lower edge (0.125 m)."
+   },
+   "step": {
+    "r0": 216,
+    "r1": 376,
+    "v0": 0.105469,
+    "v1": 0.183594,
+    "height_m": 0.3125,
+    "px": 160,
+    "use": "Step treads (0.31 m): dished and polished in the middle by feet."
+   },
+   "kerb": {
+    "r0": 80,
+    "r1": 208,
+    "v0": 0.039062,
+    "v1": 0.101562,
+    "height_m": 0.25,
+    "px": 128,
+    "use": "Kerb and edging stones (0.25 m): rounded top, for cobble edges and gutters."
+   }
+  },
+  "smooth": [
+   0.1031099408864975,
+   0.1738574057817459,
+   0.300162672996521
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.04096495732665062,
+  "base_mean": [
+   0.6699120402336121,
+   0.6326044201850891,
+   0.5378746390342712
+  ]
+ }
+}

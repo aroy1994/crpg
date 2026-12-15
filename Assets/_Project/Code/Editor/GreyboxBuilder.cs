@@ -658,6 +658,16 @@ namespace Crpg.Editor
             Kit(parent, pieces <= 4 ? "rubble_medium" : "rubble_large", name, at, Hash(at.x, at.z) * 360f);
         }
 
+        /// <summary>
+        /// CC-1.3: a floor or wall surface. The Blender 2 library's material of the same name (Blender2Surfaces: real
+        /// rock, silt, stone, laid in world metres) when it is on this computer, otherwise the flat greybox material.
+        /// </summary>
+        private static Material Surface(string name, Color color, float smoothness = 0.15f)
+        {
+            var library = Blender2Ground.Surface(name);
+            return library != null ? library : Mat(name, color, smoothness);
+        }
+
         private static Material Mat(string name, Color color, float smoothness = 0.15f, Color? emission = null)
         {
             var path = $"{AssetFolder}/Materials/{name}.mat";

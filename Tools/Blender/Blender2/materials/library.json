@@ -1,0 +1,704 @@
+{
+ "brass": {
+  "tile_m": 1.0,
+  "kind": "metal",
+  "use": "Brass: Compact tags, lamp fittings, scales, buckles, the counting house. Tarnished, bright where rubbed.",
+  "files": {
+   "BaseColor": "maps/brass/T_brass_BaseColor.png",
+   "Normal": "maps/brass/T_brass_Normal.png",
+   "Mask": "maps/brass/T_brass_Mask.png",
+   "Height": "maps/brass/T_brass_Height.png"
+  },
+  "smooth": [
+   0.43763095140457153,
+   0.5124524235725403,
+   0.5911494493484497
+  ],
+  "metal": [
+   0.7820346355438232,
+   0.8721210956573486,
+   0.9663580656051636
+  ],
+  "height_m": 0.0011254474520683289,
+  "base_mean": [
+   0.6051258444786072,
+   0.4838588237762451,
+   0.25530269742012024
+  ]
+ },
+ "canvas": {
+  "tile_m": 4.0,
+  "kind": "cloth",
+  "use": "The Diggings: heavy cream duck canvas for tents, wall tents, awnings, wagon covers. Seams every 0.8 m along V (ridge to eave); U across them.",
+  "files": {
+   "BaseColor": "maps/canvas/T_canvas_BaseColor.png",
+   "Normal": "maps/canvas/T_canvas_Normal.png",
+   "Mask": "maps/canvas/T_canvas_Mask.png",
+   "Height": "maps/canvas/T_canvas_Height.png"
+  },
+  "smooth": [
+   0.0727909505367279,
+   0.07965242862701416,
+   0.0804968997836113
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.005365184508264065,
+  "base_mean": [
+   0.7729985117912292,
+   0.7471350431442261,
+   0.6188846826553345
+  ]
+ },
+ "canvas_tarred": {
+  "tile_m": 4.0,
+  "kind": "cloth",
+  "use": "Tarpaulin: canvas dressed with tar and oil, dark brown; lean-to sheets, shack roofs, cart covers. Seams like canvas.",
+  "files": {
+   "BaseColor": "maps/canvas_tarred/T_canvas_tarred_BaseColor.png",
+   "Normal": "maps/canvas_tarred/T_canvas_tarred_Normal.png",
+   "Mask": "maps/canvas_tarred/T_canvas_tarred_Mask.png",
+   "Height": "maps/canvas_tarred/T_canvas_tarred_Height.png"
+  },
+  "smooth": [
+   0.07999999821186066,
+   0.11279075592756271,
+   0.30443188548088074
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.0061242044903337955,
+  "base_mean": [
+   0.2902567386627197,
+   0.2433355152606964,
+   0.18225806951522827
+  ]
+ },
+ "cobbles": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "Streets and yards in Old Dell; the market square.",
+  "files": {
+   "BaseColor": "maps/cobbles/T_cobbles_BaseColor.png",
+   "Normal": "maps/cobbles/T_cobbles_Normal.png",
+   "Mask": "maps/cobbles/T_cobbles_Mask.png",
+   "Height": "maps/cobbles/T_cobbles_Height.png"
+  },
+  "smooth": [
+   0.05737718567252159,
+   0.26027804613113403,
+   0.3999999761581421
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.03639795631170273,
+  "base_mean": [
+   0.4106428623199463,
+   0.38550153374671936,
+   0.3543672263622284
+  ]
+ },
+ "elder_stone": {
+  "tile_m": 4.0,
+  "kind": "elder",
+  "use": "ELDER AGE ONLY (the Breach, the Vigil, the Touched): seamless green-black stone, faint pearl sheen, very old.",
+  "files": {
+   "BaseColor": "maps/elder_stone/T_elder_stone_BaseColor.png",
+   "Normal": "maps/elder_stone/T_elder_stone_Normal.png",
+   "Mask": "maps/elder_stone/T_elder_stone_Mask.png",
+   "Height": "maps/elder_stone/T_elder_stone_Height.png"
+  },
+  "smooth": [
+   0.22675108247156323,
+   0.33931490778923035,
+   0.3805144965645013
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.0028235367499291897,
+  "base_mean": [
+   0.12283473461866379,
+   0.163893923163414,
+   0.1427529752254486
+  ]
+ },
+ "grass": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "Village greens, verges, the road's edge, yards (with the 3D grass clumps on top).",
+  "files": {
+   "BaseColor": "maps/grass/T_grass_BaseColor.png",
+   "Normal": "maps/grass/T_grass_Normal.png",
+   "Mask": "maps/grass/T_grass_Mask.png",
+   "Height": "maps/grass/T_grass_Height.png"
+  },
+  "smooth": [
+   0.0966314713470413,
+   0.12801342383651737,
+   0.14845152431537753
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.01875065639615059,
+  "base_mean": [
+   0.3802354633808136,
+   0.41140103340148926,
+   0.2069491297006607
+  ]
+ },
+ "gravel": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "Paths, the mine yard, the chapel walk, drainage strips.",
+  "files": {
+   "BaseColor": "maps/gravel/T_gravel_BaseColor.png",
+   "Normal": "maps/gravel/T_gravel_Normal.png",
+   "Mask": "maps/gravel/T_gravel_Mask.png",
+   "Height": "maps/gravel/T_gravel_Height.png"
+  },
+  "smooth": [
+   0.043236737400293344,
+   0.26332564830780025,
+   0.28
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.014199639670550823,
+  "base_mean": [
+   0.448623925447464,
+   0.41806888580322266,
+   0.36585089564323425
+  ]
+ },
+ "iron_worn": {
+  "tile_m": 1.0,
+  "kind": "metal",
+  "use": "Wrought iron fittings: straps, hinges, bands, tools, grilles. Rust in patches, polish where handled.",
+  "files": {
+   "BaseColor": "maps/iron_worn/T_iron_worn_BaseColor.png",
+   "Normal": "maps/iron_worn/T_iron_worn_Normal.png",
+   "Mask": "maps/iron_worn/T_iron_worn_Mask.png",
+   "Height": "maps/iron_worn/T_iron_worn_Height.png"
+  },
+  "smooth": [
+   0.20329143106937408,
+   0.3960673213005066,
+   0.41999998688697815
+  ],
+  "metal": [
+   0.2598876953125,
+   0.8098593354225159,
+   0.8500000238418579
+  ],
+  "height_m": 0.0021393464412540197,
+  "base_mean": [
+   0.3853456974029541,
+   0.37391233444213867,
+   0.35975515842437744
+  ]
+ },
+ "leather": {
+  "tile_m": 1.0,
+  "kind": "cloth",
+  "use": "Brown vegetable-tanned leather: belts, straps, aprons (the Compact), saddlery, book covers, boots.",
+  "files": {
+   "BaseColor": "maps/leather/T_leather_BaseColor.png",
+   "Normal": "maps/leather/T_leather_Normal.png",
+   "Mask": "maps/leather/T_leather_Mask.png",
+   "Height": "maps/leather/T_leather_Height.png"
+  },
+  "smooth": [
+   0.2977410554885864,
+   0.3199999928474426,
+   0.4147932529449463
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.001212544390000403,
+  "base_mean": [
+   0.3774039149284363,
+   0.25755998492240906,
+   0.16933859884738922
+  ]
+ },
+ "limestone_rough": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Rough-coursed limestone walls: Old Dell plinths, the chapel, the guildhall, garden walls.",
+  "files": {
+   "BaseColor": "maps/limestone_rough/T_limestone_rough_BaseColor.png",
+   "Normal": "maps/limestone_rough/T_limestone_rough_Normal.png",
+   "Mask": "maps/limestone_rough/T_limestone_rough_Mask.png",
+   "Height": "maps/limestone_rough/T_limestone_rough_Height.png"
+  },
+  "smooth": [
+   0.05961644351482391,
+   0.211705781519413,
+   0.2199999988079071
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.04751568287611008,
+  "base_mean": [
+   0.610767126083374,
+   0.5678190588951111,
+   0.49075421690940857
+  ]
+ },
+ "linen": {
+  "tile_m": 1.0,
+  "kind": "cloth",
+  "use": "Undyed linen (plain weave, slubby): shirts, aprons, bed sheets, awnings, sacking. Tint in Unity.",
+  "files": {
+   "BaseColor": "maps/linen/T_linen_BaseColor.png",
+   "Normal": "maps/linen/T_linen_Normal.png",
+   "Mask": "maps/linen/T_linen_Mask.png",
+   "Height": "maps/linen/T_linen_Height.png"
+  },
+  "smooth": [
+   0.08291609585285187,
+   0.09966003149747849,
+   0.10000000149011612
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.0008711941773071885,
+  "base_mean": [
+   0.7047340273857117,
+   0.6439167857170105,
+   0.5208810567855835
+  ]
+ },
+ "mine_rock": {
+  "tile_m": 4.0,
+  "kind": "rock",
+  "use": "Dry mine walls and cut faces in the Upper Workings; the Breach edge's rough side.",
+  "files": {
+   "BaseColor": "maps/mine_rock/T_mine_rock_BaseColor.png",
+   "Normal": "maps/mine_rock/T_mine_rock_Normal.png",
+   "Mask": "maps/mine_rock/T_mine_rock_Mask.png",
+   "Height": "maps/mine_rock/T_mine_rock_Height.png"
+  },
+  "smooth": [
+   0.0938398540019989,
+   0.11670316010713577,
+   0.11999999731779099
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.09576579928398132,
+  "base_mean": [
+   0.3607707917690277,
+   0.33084172010421753,
+   0.29302310943603516
+  ]
+ },
+ "mine_rock_wet": {
+  "tile_m": 4.0,
+  "kind": "rock",
+  "use": "Damp rock in the Deep Works: water film running down, wet sheen, pale lime traces.",
+  "files": {
+   "BaseColor": "maps/mine_rock_wet/T_mine_rock_wet_BaseColor.png",
+   "Normal": "maps/mine_rock_wet/T_mine_rock_wet_Normal.png",
+   "Mask": "maps/mine_rock_wet/T_mine_rock_wet_Mask.png",
+   "Height": "maps/mine_rock_wet/T_mine_rock_wet_Height.png"
+  },
+  "smooth": [
+   0.1363285630941391,
+   0.409426212310791,
+   0.6597326993942261
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.09576579928398132,
+  "base_mean": [
+   0.2981157600879669,
+   0.2710280120372772,
+   0.23456746339797974
+  ]
+ },
+ "mud_packed": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "Dry trodden earth: main streets and lanes, yard floors, the edges of paths. Dull brown-grey, calm.",
+  "files": {
+   "BaseColor": "maps/mud_packed/T_mud_packed_BaseColor.png",
+   "Normal": "maps/mud_packed/T_mud_packed_Normal.png",
+   "Mask": "maps/mud_packed/T_mud_packed_Mask.png",
+   "Height": "maps/mud_packed/T_mud_packed_Height.png"
+  },
+  "smooth": [
+   0.11929919445704985,
+   0.1247019934892277,
+   0.13974406538045478
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.008763913065195084,
+  "base_mean": [
+   0.39068564772605896,
+   0.3678605258464813,
+   0.3189443349838257
+  ]
+ },
+ "mud_wet": {
+  "tile_m": 4.0,
+  "kind": "ground",
+  "use": "The Diggings' churned lanes, wet hollows, the mine gate after rain.",
+  "files": {
+   "BaseColor": "maps/mud_wet/T_mud_wet_BaseColor.png",
+   "Normal": "maps/mud_wet/T_mud_wet_Normal.png",
+   "Mask": "maps/mud_wet/T_mud_wet_Mask.png",
+   "Height": "maps/mud_wet/T_mud_wet_Height.png"
+  },
+  "smooth": [
+   0.3214840888977051,
+   0.4318336248397827,
+   0.8590846061706543
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.018610656261444092,
+  "base_mean": [
+   0.2900102436542511,
+   0.2339780032634735,
+   0.16579580307006836
+  ]
+ },
+ "oak_new": {
+  "tile_m": 2.0,
+  "kind": "timber",
+  "use": "Fresh-cut oak: new doors, furniture, the mill's new work. Grain runs along U.",
+  "files": {
+   "BaseColor": "maps/oak_new/T_oak_new_BaseColor.png",
+   "Normal": "maps/oak_new/T_oak_new_Normal.png",
+   "Mask": "maps/oak_new/T_oak_new_Mask.png",
+   "Height": "maps/oak_new/T_oak_new_Height.png"
+  },
+  "smooth": [
+   0.2912580370903015,
+   0.30000001192092896,
+   0.34648385643959045
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.0019903602078557014,
+  "base_mean": [
+   0.5165632367134094,
+   0.39548438787460327,
+   0.2294839769601822
+  ]
+ },
+ "oak_weathered": {
+  "tile_m": 2.0,
+  "kind": "timber",
+  "use": "Old Dell's silvered framing, posts, fences, old doors. Grain runs along U.",
+  "files": {
+   "BaseColor": "maps/oak_weathered/T_oak_weathered_BaseColor.png",
+   "Normal": "maps/oak_weathered/T_oak_weathered_Normal.png",
+   "Mask": "maps/oak_weathered/T_oak_weathered_Mask.png",
+   "Height": "maps/oak_weathered/T_oak_weathered_Height.png"
+  },
+  "smooth": [
+   0.05185309052467346,
+   0.16782134771347046,
+   0.17000000178813934
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.010676182806491852,
+  "base_mean": [
+   0.4301660656929016,
+   0.4038429856300354,
+   0.34803786873817444
+  ]
+ },
+ "plaster_clean": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Ochre limewashed plaster between timbers, freshly kept houses, the guildhall.",
+  "files": {
+   "BaseColor": "maps/plaster_clean/T_plaster_clean_BaseColor.png",
+   "Normal": "maps/plaster_clean/T_plaster_clean_Normal.png",
+   "Mask": "maps/plaster_clean/T_plaster_clean_Mask.png",
+   "Height": "maps/plaster_clean/T_plaster_clean_Height.png"
+  },
+  "smooth": [
+   0.1391419768333435,
+   0.13992969691753387,
+   0.14000000059604645
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.004830747842788696,
+  "base_mean": [
+   0.7665812969207764,
+   0.6748319864273071,
+   0.4639098644256592
+  ]
+ },
+ "plaster_cracked": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Neglected plaster: crack lines and fallen patches showing the daub; ruins, sheds, Lowmere later.",
+  "files": {
+   "BaseColor": "maps/plaster_cracked/T_plaster_cracked_BaseColor.png",
+   "Normal": "maps/plaster_cracked/T_plaster_cracked_Normal.png",
+   "Mask": "maps/plaster_cracked/T_plaster_cracked_Mask.png",
+   "Height": "maps/plaster_cracked/T_plaster_cracked_Height.png"
+  },
+  "smooth": [
+   0.08600552380084991,
+   0.12993991374969482,
+   0.12999999523162842
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.011949331499636173,
+  "base_mean": [
+   0.7342775464057922,
+   0.6282197833061218,
+   0.4370283782482147
+  ]
+ },
+ "plaster_stained": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Weathered plaster: rain streaks, damp and smoke; the Diggings side of town, backs of houses.",
+  "files": {
+   "BaseColor": "maps/plaster_stained/T_plaster_stained_BaseColor.png",
+   "Normal": "maps/plaster_stained/T_plaster_stained_Normal.png",
+   "Mask": "maps/plaster_stained/T_plaster_stained_Mask.png",
+   "Height": "maps/plaster_stained/T_plaster_stained_Height.png"
+  },
+  "smooth": [
+   0.12916171550750732,
+   0.12996548414230347,
+   0.1354978233575821
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.004579347558319569,
+  "base_mean": [
+   0.7643556594848633,
+   0.6661242842674255,
+   0.4591239392757416
+  ]
+ },
+ "plaster_whitewash": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Lime-white whitewash: the chapel, its outbuildings, a few kept houses. Damp and splash at the bottom (V = 0 at the ground).",
+  "files": {
+   "BaseColor": "maps/plaster_whitewash/T_plaster_whitewash_BaseColor.png",
+   "Normal": "maps/plaster_whitewash/T_plaster_whitewash_Normal.png",
+   "Mask": "maps/plaster_whitewash/T_plaster_whitewash_Mask.png",
+   "Height": "maps/plaster_whitewash/T_plaster_whitewash_Height.png"
+  },
+  "smooth": [
+   0.11919110268354416,
+   0.11999999731779099,
+   0.14449457824230194
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.004514804109930992,
+  "base_mean": [
+   0.845882773399353,
+   0.7982968091964722,
+   0.7466301321983337
+  ]
+ },
+ "riverstone_wall": {
+  "tile_m": 4.0,
+  "kind": "wall",
+  "use": "Field-stone and river-cobble walls: cottages' lower walls, yard walls, the mill race.",
+  "files": {
+   "BaseColor": "maps/riverstone_wall/T_riverstone_wall_BaseColor.png",
+   "Normal": "maps/riverstone_wall/T_riverstone_wall_Normal.png",
+   "Mask": "maps/riverstone_wall/T_riverstone_wall_Mask.png",
+   "Height": "maps/riverstone_wall/T_riverstone_wall_Height.png"
+  },
+  "smooth": [
+   0.012628244236111641,
+   0.37837493419647217,
+   0.3799999952316284
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.04406523331999779,
+  "base_mean": [
+   0.45200812816619873,
+   0.4327440559864044,
+   0.39781326055526733
+  ]
+ },
+ "slate_roof": {
+  "tile_m": 4.0,
+  "kind": "roof",
+  "use": "Old Dell slate roofs. V runs up the slope; 32 courses of 0.125 m per tile.",
+  "files": {
+   "BaseColor": "maps/slate_roof/T_slate_roof_BaseColor.png",
+   "Normal": "maps/slate_roof/T_slate_roof_Normal.png",
+   "Mask": "maps/slate_roof/T_slate_roof_Mask.png",
+   "Height": "maps/slate_roof/T_slate_roof_Height.png"
+  },
+  "smooth": [
+   0.2570653557777405,
+   0.34948790073394775,
+   0.4156104326248169
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.013473743572831154,
+  "base_mean": [
+   0.3360307812690735,
+   0.3535518944263458,
+   0.38024991750717163
+  ]
+ },
+ "tar_paper": {
+  "tile_m": 4.0,
+  "kind": "roof",
+  "use": "The Diggings: tarred roofing felt in 0.8 m courses, nailed along the laps; shack roofs. V runs up the slope; 5 courses per tile.",
+  "files": {
+   "BaseColor": "maps/tar_paper/T_tar_paper_BaseColor.png",
+   "Normal": "maps/tar_paper/T_tar_paper_Normal.png",
+   "Mask": "maps/tar_paper/T_tar_paper_Mask.png",
+   "Height": "maps/tar_paper/T_tar_paper_Height.png"
+  },
+  "smooth": [
+   0.1828291267156601,
+   0.27737635374069214,
+   0.30000001192092896
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.006750479806214571,
+  "base_mean": [
+   0.17069727182388306,
+   0.15617890655994415,
+   0.14261142909526825
+  ]
+ },
+ "thatch": {
+  "tile_m": 4.0,
+  "kind": "roof",
+  "use": "Old Dell thatch (cottages, the mill). V runs up the slope; straws run down it; 16 courses of 0.25 m per tile.",
+  "files": {
+   "BaseColor": "maps/thatch/T_thatch_BaseColor.png",
+   "Normal": "maps/thatch/T_thatch_Normal.png",
+   "Mask": "maps/thatch/T_thatch_Mask.png",
+   "Height": "maps/thatch/T_thatch_Height.png"
+  },
+  "smooth": [
+   0.015951303765177727,
+   0.0688745304942131,
+   0.07827989757061005
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.02961178496479988,
+  "base_mean": [
+   0.46487340331077576,
+   0.40758180618286133,
+   0.32007312774658203
+  ]
+ },
+ "wool": {
+  "tile_m": 1.0,
+  "kind": "cloth",
+  "use": "Undyed woollen cloth (2/2 twill): cloaks, blankets, coats, sacks of better quality. Tint in Unity.",
+  "files": {
+   "BaseColor": "maps/wool/T_wool_BaseColor.png",
+   "Normal": "maps/wool/T_wool_Normal.png",
+   "Mask": "maps/wool/T_wool_Mask.png",
+   "Height": "maps/wool/T_wool_Height.png"
+  },
+  "smooth": [
+   0.03724730759859085,
+   0.058299917727708817,
+   0.05999999865889549
+  ],
+  "metal": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "height_m": 0.001005532336421311,
+  "base_mean": [
+   0.534658670425415,
+   0.4809091091156006,
+   0.43601417541503906
+  ]
+ }
+}

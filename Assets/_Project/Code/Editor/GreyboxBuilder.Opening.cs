@@ -49,7 +49,7 @@ namespace Crpg.Editor
 
             var grass = Mat("Town Grass", new Color(0.3f, 0.35f, 0.24f));
             var rock = Mat("Hill Rock", new Color(0.36f, 0.35f, 0.34f));
-            var floor = Mat("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
+            var floor = Surface("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
 
             // ---- Outside: the track and Coombs's camp ----
@@ -206,7 +206,7 @@ namespace Crpg.Editor
             Grade(lights, ArtLookTestBuilder.TownProfilePath);
 
             var stone = Mat("Town Stone", new Color(0.5f, 0.48f, 0.45f));
-            var flags = Mat("Chapel Flagstones", new Color(0.42f, 0.4f, 0.37f));
+            var flags = Surface("Chapel Flagstones", new Color(0.42f, 0.4f, 0.37f));
             var timber = Mat("Timber", new Color(0.4f, 0.29f, 0.2f));
             var glass = Mat("Chapel Window", new Color(0.9f, 0.75f, 0.45f), 0.1f, new Color(0.7f, 0.5f, 0.25f));
 
@@ -288,9 +288,16 @@ namespace Crpg.Editor
 
         /// <summary>T-4: something to read in the world (a notice, a plaque): a paper panel that opens a Yarn node
         /// running <c>read</c>.</summary>
-        private static void ReadSpot(GameObject parent, string name, Vector3 at, string yarnNode)
+        /// <remarks>CC-0b: <paramref name="prop"/> is a Blender 2 piece to show in place of the paper panel (a pinned
+        /// notice, a board's sheets), <paramref name="propScale"/> its size; the panel stays as the thing clicked.</remarks>
+        private static void ReadSpot(GameObject parent, string name, Vector3 at, string yarnNode, string prop = null, float propScale = 1f)
         {
             var panel = Box(parent, "Readable " + name, at, new Vector3(0.7f, 0.9f, 0.08f), Mat("Notice Paper", new Color(0.82f, 0.76f, 0.6f)));
+            if (prop != null)
+            {
+                PropFor(panel, prop, at - new Vector3(0f, 0.45f, 0f), 0f, propScale);
+            }
+
             TestMovementSceneBuilder.Interactable(panel, InteractableKind.Talk, name, new string[0], yarnNode);
             Label(panel, name, at + new Vector3(0f, 1f, 0f), 0.5f);
         }

@@ -44,8 +44,8 @@ namespace Crpg.Editor
             var scene = StartScene(SceneNames.MineUpperWorkings);
             MineLighting();
             var env = Root("Environment");
-            var floor = Mat("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
-            var rock = Mat("Mine Rock", new Color(0.27f, 0.25f, 0.23f));
+            var floor = Surface("Mine Floor", new Color(0.3f, 0.27f, 0.23f));
+            var rock = Surface("Mine Rock", new Color(0.27f, 0.25f, 0.23f));
             var timber = Mat("Mine Timber", new Color(0.36f, 0.26f, 0.17f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
             var daylight = Mat("Daylight", new Color(0.8f, 0.8f, 0.7f), 0.1f, new Color(0.6f, 0.6f, 0.5f));
@@ -116,7 +116,7 @@ namespace Crpg.Editor
 
             // T-1: loose rubble from the blast is difficult terrain; the worst of the collapse is greater.
             var terrain = Root("Terrain");
-            var scree = Mat("Mine Scree", new Color(0.34f, 0.31f, 0.27f));
+            var scree = Surface("Mine Scree", new Color(0.34f, 0.31f, 0.27f));
             Terrain(terrain, "Fallen Rock Scree", new Vector3(24f, 0f, 0f), new Vector2(5f, 4f), false, scree, "rubble", "stone");
             Terrain(terrain, "Collapse West Scree", new Vector3(37.5f, 0f, 5f), new Vector2(6f, 6f), false, scree, "rubble", "stone");
             Terrain(terrain, "Collapse East Heap", new Vector3(47f, 0f, -7f), new Vector2(5f, 5f), true, scree, "rubble", "stone");
@@ -180,8 +180,8 @@ namespace Crpg.Editor
             var scene = StartScene(SceneNames.MineDeepWorks);
             MineLighting();
             var env = Root("Environment");
-            var floor = Mat("Deep Floor", new Color(0.24f, 0.24f, 0.24f));
-            var rock = Mat("Deep Rock", new Color(0.2f, 0.21f, 0.23f));
+            var floor = Surface("Deep Floor", new Color(0.24f, 0.24f, 0.24f));
+            var rock = Surface("Deep Rock", new Color(0.2f, 0.21f, 0.23f));
             var timber = Mat("Mine Timber", new Color(0.36f, 0.26f, 0.17f));
             var water = Mat("Flood Water", new Color(0.07f, 0.13f, 0.16f), 0.92f);
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
@@ -218,7 +218,7 @@ namespace Crpg.Editor
             // the silt banks by the hideout tunnel are mud.
             var terrain = Root("Terrain");
             var deepWater = Mat("Deep Flood Water", new Color(0.04f, 0.09f, 0.12f), 0.95f);
-            var silt = Mat("Mine Silt", new Color(0.22f, 0.19f, 0.15f), 0.55f);
+            var silt = Surface("Mine Silt", new Color(0.22f, 0.19f, 0.15f), 0.55f);
             Terrain(terrain, "Flood Tunnel", new Vector3(22f, 0f, 0f), new Vector2(16f, 6f), false, water, "water");
             Terrain(terrain, "Flood Gallery", new Vector3(39f, 0f, 0f), new Vector2(18f, 24f), false, water, "water");
             Terrain(terrain, "Sump", new Vector3(44f, 0f, 0f), new Vector2(5f, 7f), true, deepWater, "water");
@@ -269,7 +269,16 @@ namespace Crpg.Editor
             Dress(Box(props, "Letter", new Vector3(75.6f, 1.02f, 15.8f), new Vector3(0.5f, 0.03f, 0.6f), paper, -10f), "letters", new Vector3(75.8f, 1f, 15.8f), -10f, Vector3.one * 1.4f);
             Decor(props, "sealed_order", "Sealed Order", new Vector3(76.6f, 1f, 16.3f), 30f, 1.3f);
             Dress(Box(props, "Silver Chest", new Vector3(78f, 0.4f, 18.5f), new Vector3(1.2f, 0.8f, 0.8f), Mat("Silver Chest", new Color(0.45f, 0.45f, 0.5f), 0.6f)), "silver_chest", new Vector3(78f, 0f, 18.5f), 180f, Vector3.one);
-            Kit(props, "strongbox", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
+            // CC-0b: once the evidence is found the strongbox stands open (Blender 2's evidence chest, the same size).
+            if (KitLibrary.Has("evidence_chest_open"))
+            {
+                Kit(Gate(props, "Strongbox (shut)", "flag.m5-done", false), "strongbox", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
+                Kit(Gate(props, "Strongbox (opened)", "flag.m5-done", true), "evidence_chest_open", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
+            }
+            else
+            {
+                Kit(props, "strongbox", "Strongbox", new Vector3(71f, 0f, 19f), 70f);
+            }
             Lamp(lights, "Evidence Candle", new Vector3(72f, 0f, 18f), LampWarm, 6f);
             Label(labels, "Evidence room", new Vector3(75f, 5f, 15f), 1.2f);
             ReadSpot(props, "Evidence Table", new Vector3(73.2f, 1.3f, 16.9f), "M5_Evidence");
@@ -290,11 +299,11 @@ namespace Crpg.Editor
             var scene = StartScene(SceneNames.MineBreach);
             BreachLighting();
             var env = Root("Environment");
-            var rough = Mat("Breach Rubble Floor", new Color(0.22f, 0.21f, 0.2f));
+            var rough = Surface("Breach Rubble Floor", new Color(0.22f, 0.21f, 0.2f));
 
             // T-6: the Elder look (docs/world/elder-age-look.md): seamless dark green-black stone (#1E2622) with a pearly
             // sheen, cold blue-white ward-light (#BFD8FF), violet (#7A4FB0) where the Prisoner passed. Elder kit only.
-            var elder = Mat("Elder Stone", new Color(0.118f, 0.149f, 0.133f), 0.75f);
+            var elder = Surface("Elder Stone", new Color(0.118f, 0.149f, 0.133f), 0.75f);
             var elderWall = Mat("Elder Wall", new Color(0.1f, 0.13f, 0.115f), 0.7f);
             var ward = Mat("Broken Ward", new Color(0.3f, 0.2f, 0.45f), 0.4f, new Color(0.35f, 0.15f, 0.6f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
@@ -328,7 +337,7 @@ namespace Crpg.Editor
 
             // T-1: the blast's spill and the shattered ward ring are difficult terrain.
             var terrain = Root("Terrain");
-            var spill = Mat("Breach Spill", new Color(0.27f, 0.25f, 0.24f));
+            var spill = Surface("Breach Spill", new Color(0.27f, 0.25f, 0.24f));
             Terrain(terrain, "Blast Spill", new Vector3(8.5f, 0f, -3f), new Vector2(6f, 5f), false, spill, "rubble", "stone");
             Terrain(terrain, "Shattered Wards", new Vector3(48f, 0f, 0f), new Vector2(10f, 5f), false, spill, "rubble", "stone");
             Lamp(lights, "Crack Glow", new Vector3(6f, 0f, 4f), new Color(0.75f, 0.6f, 1f), 7f);
@@ -396,7 +405,7 @@ namespace Crpg.Editor
             stone.AddComponent<StageMarker>().Id = "horror";
             Particles(broken, "Ward Sparks", new Vector3(68f, 1.2f, 0f), ParticleLook.Embers, 1.2f);
             Lamp(broken, "Violet Frost", new Vector3(68f, 0.4f, 0f), WardViolet, 12f);
-            Kit(Gate(props, "Ward Stone (mended)", "flag.m6-ward-mended", true), "ward_stone_hero", "Mended Ward Stone", new Vector3(68f, 0.3f, 0f));
+            Kit(Gate(props, "Ward Stone (mended)", "flag.m6-ward-mended", true), KitLibrary.Has("ward_stone_hero_mended") ? "ward_stone_hero_mended" : "ward_stone_hero", "Mended Ward Stone", new Vector3(68f, 0.3f, 0f));
             Kit(props, "elder_door_open", "The Opened Door", new Vector3(79.2f, 0f, 0f), -90f, 1.2f);
             Lamp(lights, "Door Glow", new Vector3(76f, 0f, 0f), WardViolet, 10f);
             ReadSpot(reads, "Rings over the Door", new Vector3(77.6f, 1.4f, 3.6f), "M6_Inscription_Door");

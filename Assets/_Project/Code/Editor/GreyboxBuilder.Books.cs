@@ -101,6 +101,18 @@ namespace Crpg.Editor
             }
 
             var spot = Box(parent, "Book " + name, at, size, material, yaw);
+            // CC-0b: the Blender 2 lore props in place of the box (the box stays: it is what is clicked). An open book;
+            // a scribbled sheet lying down, or a pinned notice standing. The sheets are a hand's width in life, so they
+            // are scaled up to the box they replace or nobody would find them from the game camera. Carvings stay.
+            var foot = new Vector3(at.x, at.y - (size.y / 2f), at.z);
+            if (look == BookLook.Book)
+            {
+                PropFor(spot, "lore_book_open", foot, yaw);
+            }
+            else if (look == BookLook.Paper)
+            {
+                PropFor(spot, flat ? "note_loose" : "notice_sheet", foot, yaw, flat ? 3f : 2.8f);
+            }
 
             // Small things are hard to hit with the pointer: the click box is never smaller than a hand's reach.
             var box = spot.GetComponent<BoxCollider>();

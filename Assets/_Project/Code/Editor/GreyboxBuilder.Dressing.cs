@@ -105,9 +105,23 @@ namespace Crpg.Editor
             var c = new Vector3(rect.xMax, y, rect.yMax);
             var d = new Vector3(rect.xMin, y, rect.yMax);
             mesh.vertices = new[] { a, b, c, d };
-            mesh.uv = alongX
-                ? new[] { new Vector2(0f, 0f), new Vector2(length / 5f, 0f), new Vector2(length / 5f, 1f), new Vector2(0f, 1f) }
-                : new[] { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(length / 5f, 1f), new Vector2(length / 5f, 0f) };
+            // CC-1.3: the library's cobbles when they are on this computer. The ground shader lays them in world
+            // metres and cuts the ragged edge itself: it wants each corner's distance into the strip (UV0, metres)
+            // and the strip's size (UV1).
+            var library = Blender2Ground.Surface(Blender2Surfaces.Cobbles);
+            if (library != null)
+            {
+                var size = new Vector2(rect.width, rect.height);
+                mesh.uv = new[] { new Vector2(0f, 0f), new Vector2(rect.width, 0f), new Vector2(rect.width, rect.height), new Vector2(0f, rect.height) };
+                mesh.uv2 = new[] { size, size, size, size };
+            }
+            else
+            {
+                mesh.uv = alongX
+                    ? new[] { new Vector2(0f, 0f), new Vector2(length / 5f, 0f), new Vector2(length / 5f, 1f), new Vector2(0f, 1f) }
+                    : new[] { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(length / 5f, 1f), new Vector2(length / 5f, 0f) };
+            }
+
             mesh.triangles = new[] { 0, 2, 1, 0, 3, 2 };
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
@@ -120,7 +134,7 @@ namespace Crpg.Editor
             go.transform.SetParent(parent.transform, false);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = go.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = CobbleMaterial();
+            renderer.sharedMaterial = library != null ? library : CobbleMaterial();
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return go;
         }
@@ -307,7 +321,9 @@ namespace Crpg.Editor
 
             // Old Dell: the well's bucket, a signpost where the Ravensmoor road leaves the street, lamp posts, firewood.
             Bot(dressing, Village, "wooden-bucket", new Vector3(-28.4f, 0f, -11.6f), 30f);
-            Sign(Bot(env, Village, "road-signpost", new Vector3(-4.4f, 0f, 3.6f), 200f, 1f, true), "Signpost",
+            // CC-0b: the Blender 2 fingerpost where it is on this computer (Sign() gives it the same click box).
+            var crossroads = new Vector3(-4.4f, 0f, 3.6f);
+            Sign(KitLibrary.Has("signpost_fingerpost") ? Decor(env, "signpost_fingerpost", "Signpost", crossroads, 200f) : Bot(env, Village, "road-signpost", crossroads, 200f, 1f, true), "Signpost",
                 "West: Old Dell, the chapel and Thorne Manor. East: the Diggings and the mine gate. South: the market, then the Outskirts and the Ravensmoor road.");
             foreach (var x in new[] { -44f, -26f, -8f, 9f, 30f })
             {

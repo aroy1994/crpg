@@ -107,16 +107,14 @@ namespace Crpg.Editor
             timeOfDay.LampsLit = lit.ToArray();
 
             // Things moving in the wind.
-            foreach (var (at, yaw) in new[] { (new Vector3(13.2f, 0f, 4.3f), 180f), (new Vector3(34.2f, 0f, 4.2f), 180f), (new Vector3(-25.6f, 0f, 2.9f), 180f) })
+            // CC-0b: the sign by the Lucky Strike is its own (a pick striking a star) where the Blender 2 props are here;
+            // the other two keep the old pick-and-shovel board.
+            foreach (var (at, yaw, sign) in new[]
             {
-                var frame = Kit(env, "hanging_sign_frame", "Hanging Sign", at, yaw);
-                var board = Decor(frame, "hanging_sign_board", "Sign Board", Vector3.zero);
-                board.transform.localPosition = new Vector3(-1.15f, 2.37f, 0f);
-                board.transform.localRotation = Quaternion.identity;
-                var sway = board.AddComponent<Sway>();
-                sway.Axis = Vector3.right;
-                sway.Degrees = 7f;
-                sway.Speed = 0.4f;
+                (new Vector3(13.2f, 0f, 4.3f), 180f, "shop_sign_lucky_strike"), (new Vector3(34.2f, 0f, 4.2f), 180f, OldSignBoard), (new Vector3(-25.6f, 0f, 2.9f), 180f, OldSignBoard),
+            })
+            {
+                HangSign(Kit(env, "hanging_sign_frame", "Hanging Sign", at, yaw), sign);
             }
 
             // Where the old still washing lines stood (T-2), now with washing that moves.
@@ -209,6 +207,36 @@ namespace Crpg.Editor
         }
 
         /// <summary>The town's 35 extras (32 before Z-4): role outfits in faction colors, each on a routine.</summary>
+        private const string OldSignBoard = "hanging_sign_board";
+
+        /// <summary>
+        /// Hangs a sign board from a hanging-sign frame's arm, swinging a little in the wind. CC-0b: <paramref name="sign"/>
+        /// is one of the Blender 2 picture signs (same hinge and size as the old board); the old pick-and-shovel board
+        /// hangs there instead wherever that sign isn't on the computer.
+        /// </summary>
+        private static void HangSign(GameObject frame, string sign)
+        {
+            var board = Decor(frame, KitLibrary.Has(sign) ? sign : OldSignBoard, "Sign Board", Vector3.zero);
+            board.transform.localPosition = new Vector3(-1.15f, 2.37f, 0f);
+            board.transform.localRotation = Quaternion.identity;
+            var sway = board.AddComponent<Sway>();
+            sway.Axis = Vector3.right;
+            sway.Degrees = 7f;
+            sway.Speed = 0.4f;
+        }
+
+        /// <summary>
+        /// CC-0b: a shop's picture sign on a post of its own. Only where the sign exists (no old piece stands in for
+        /// it), and with no collider: it is dressing, and must not change where anyone can walk.
+        /// </summary>
+        private static void ShopSign(GameObject env, string sign, string name, Vector3 at, float yaw)
+        {
+            if (KitLibrary.Has(sign))
+            {
+                HangSign(Decor(env, "hanging_sign_frame", name, at, yaw), sign);
+            }
+        }
+
         private static void SilverdellExtras(GameObject life)
         {
             Color C(float r, float g, float b) => new Color(r, g, b);

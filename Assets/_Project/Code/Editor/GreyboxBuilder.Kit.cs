@@ -96,6 +96,34 @@ namespace Crpg.Editor
             return art;
         }
 
+        /// <summary>
+        /// CC-0b: gives a placeholder box the look of a kit piece without changing what it is: the box keeps its
+        /// name, collider, interactable and place; only its own mesh goes. The art hangs under the box (so it lights
+        /// up under the pointer and shows and hides with it), inside a holder that undoes the box's stretch.
+        /// Returns null, and leaves the box alone, when the piece isn't on this computer.
+        /// </summary>
+        private static GameObject PropFor(GameObject box, string kitName, Vector3 at, float yaw, float scale = 1f)
+        {
+            if (!KitLibrary.Has(kitName))
+            {
+                return null;
+            }
+
+            var holder = new GameObject("Art");
+            holder.transform.SetParent(box.transform, false);
+            var stretch = box.transform.localScale;
+            holder.transform.localScale = new Vector3(1f / stretch.x, 1f / stretch.y, 1f / stretch.z);
+            var art = Decor(holder, kitName, kitName, at, yaw, scale);
+            HideRenderer(box);
+            return art;
+        }
+
+        /// <summary>CC-0b: a kit piece as dressing, only where it exists (the Blender 2 props have no old piece to fall back to).</summary>
+        private static GameObject DecorIfHere(GameObject parent, string kitName, string name, Vector3 at, float yaw = 0f, float scale = 1f)
+        {
+            return KitLibrary.Has(kitName) ? Decor(parent, kitName, name, at, yaw, scale) : null;
+        }
+
         private static void HideRenderer(GameObject host)
         {
             var renderer = host.GetComponent<MeshRenderer>();
@@ -127,6 +155,12 @@ namespace Crpg.Editor
             var vertices = new Vector3[xCount * zCount];
             var colors = new Color[vertices.Length];
             var uvs = new Vector2[vertices.Length];
+            // CC-1.3: with the Blender 2 library on this computer the ground is textured: the painted colour picks
+            // the mix of grass, packed mud, wet mud and gravel at each vertex (and tints it), so the paint functions
+            // stay the one description of the layout. Without it, the flat painted ground as before.
+            var textured = Blender2Ground.TownGround();
+            var means = textured != null ? Blender2Ground.LayerMeans() : null;
+            var tints = new Vector3[vertices.Length];
             for (var iz = 0; iz < zCount; iz++)
             {
                 for (var ix = 0; ix < xCount; ix++)
@@ -140,11 +174,21 @@ namespace Crpg.Editor
                     var i = (iz * xCount) + ix;
                     vertices[i] = new Vector3(x, height - 0.005f, z);
                     var color = paint(x, z);
+                    var bare = Mathf.Clamp01((height - 1.5f) / 8f);
+                    if (textured != null)
+                    {
+                        var mix = Blender2GroundMix.FromPaint(color.r, color.g, color.b, bare, means);
+                        colors[i] = new Color(mix.Mud, mix.WetMud, mix.Gravel, 1f);
+                        tints[i] = new Vector3(mix.TintRed, mix.TintGreen, mix.TintBlue);
+                        uvs[i] = new Vector2(x, z) * 0.1f;
+                        continue;
+                    }
+
                     if (height > 1.5f)
                     {
                         // Hillsides go from turf to bare rock as they climb.
                         var rock = new Color(0.36f, 0.34f, 0.31f) * (0.85f + (0.3f * Mathf.PerlinNoise(x * 0.3f, z * 0.3f)));
-                        color = Color.Lerp(color, rock, Mathf.Clamp01((height - 1.5f) / 8f));
+                        color = Color.Lerp(color, rock, bare);
                     }
 
                     // Vertex colors reach the shader as they are (material colors get converted for us): the palette is
@@ -184,6 +228,11 @@ namespace Crpg.Editor
             mesh.vertices = vertices;
             mesh.colors = colors;
             mesh.uv = uvs;
+            if (textured != null)
+            {
+                mesh.SetUVs(1, tints);
+            }
+
             mesh.triangles = triangles;
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
@@ -192,7 +241,7 @@ namespace Crpg.Editor
             var go = new GameObject(name);
             go.transform.SetParent(parent.transform, false);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{KitLibrary.MaterialFolder}/Kit Paint.mat");
+            go.AddComponent<MeshRenderer>().sharedMaterial = textured != null ? textured : AssetDatabase.LoadAssetAtPath<Material>($"{KitLibrary.MaterialFolder}/Kit Paint.mat");
             return go;
         }
 

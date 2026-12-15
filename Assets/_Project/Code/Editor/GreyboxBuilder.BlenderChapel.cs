@@ -127,7 +127,7 @@ namespace Crpg.Editor
 
             // The kit's walls have no end faces. Three ends show from the game camera: each gets a plain cap, and the
             // two full-height ones a buttress against it (its flat back goes on the wall; it stands out along its +Z).
-            var wash = Mat("Chapel Whitewash", new Color(0.76f, 0.74f, 0.72f));
+            var wash = Surface("Chapel Whitewash", new Color(0.76f, 0.74f, 0.72f));
             ChapelKitCap(kit, "Wall End North-West", new Vector3(-4.02f, 2.25f, ChapelKitWallZ), new Vector3(0.04f, 4.5f, 0.6f), wash);
             ChapelKitPiece(kit, ChapelKitSet, "chapel_buttress", "North-west", new Vector3(-4f, 0f, ChapelKitWallZ), 270f);
             ChapelKitCap(kit, "Wall End South-East", new Vector3(ChapelKitWallX, 2.25f, -9.62f), new Vector3(0.6f, 4.5f, 0.04f), wash);
