@@ -35,4 +35,10 @@ Check `docs/art/blender-models.md` first: where a 14 December set already replac
 - **The Breach:** the ward stone in three states (whole, cracked, broken) and mended, the sealed door, a warden's alcove.
 - **Town:** readable signposts (blank boards; text is added in Unity), the "Going in alone?" gate board, hanging shop signs for each shop (no text, a picture each: anvil, bottle, sheaf, coin, bed, ray).
 
-**Done when:** sets 1 and 2.1–2.4 at least are finished and checked, and `SUMMARY.md` lists every set, what it replaces, triangles and anything still off. Estimated 15–25 hours; it slows the main batches a little while both run.
+### 4. Stretch: release-2 groundwork kits (only after 1–3)
+Same rules; output in `C:\Users\antho\CRPG-blender-out\r2\`. Nothing here goes into release 1; Batch 11 leaves it alone. Read `docs/world/` first; if a place isn't described there, skip it and list it in `SUMMARY.md` rather than inventing it.
+- **Lowmere** (the burned manor village and holding): burned and rebuilt versions of a cottage, barn, mill and manor hall; palisade, gate and watchtower; holding buildings in stages (ruin, then three upgrade steps).
+- **The Thornvale road:** crowned-stag milestones, a wayside shrine, carts and wagons, a waystation, a soldiers' camp (tents, fire pit, weapon rack), the Burnt Mill exterior if not already built.
+- **Generic kits:** a stone keep piece set (walls, towers, gatehouse), a small abbey or priory set, a farmhouse set, field fences and hedges, a river bridge and ford.
+
+**Done when:** sets 1 and 2.1–2.4 at least are finished and checked, and `SUMMARY.md` lists every set, what it replaces, triangles and anything still off. Sets 1–3 take an estimated 15–25 hours, the stretch set another 10–15; it slows the main batches a little while both run.
