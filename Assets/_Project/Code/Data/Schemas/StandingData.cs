@@ -59,15 +59,18 @@ namespace Crpg.Data
         /// <summary>BB-1: papers that turn up in the pack after a rest (the unsigned note).</summary>
         public RestNotesSettingsData RestNotes { get; set; }
 
+        /// <summary>BB-2: "The Night Before": the raid on the evidence and the witnesses before the council.</summary>
+        public NightBeforeSettingsData NightBefore { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1)
-                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) != 1)
+                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) + (NightBefore == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending or restNotes)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes or nightBefore)";
             }
 
-            foreach (var problem in (Ending?.Check() ?? Enumerable.Empty<string>()).Concat(RestNotes?.Check() ?? Enumerable.Empty<string>()))
+            foreach (var problem in (Ending?.Check() ?? Enumerable.Empty<string>()).Concat(RestNotes?.Check() ?? Enumerable.Empty<string>()).Concat(NightBefore?.Check() ?? Enumerable.Empty<string>()))
             {
                 yield return problem;
             }
@@ -108,6 +111,11 @@ namespace Crpg.Data
             if (Ending?.LastCard != null)
             {
                 yield return new ContentReference("ending.lastCard", Ending.LastCard, typeof(ReadableData));
+            }
+
+            foreach (var r in NightBefore?.References() ?? Enumerable.Empty<ContentReference>())
+            {
+                yield return r;
             }
 
             foreach (var note in RestNotes?.Notes.Where(n => n != null) ?? Enumerable.Empty<RestNoteData>())

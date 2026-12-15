@@ -91,7 +91,12 @@ namespace Crpg.Game.Story
                 lines.Add("You kept Tobs's secret over his head.");
             }
 
-            if (F("flag.m5-vettel-custody"))
+            if (F("flag.night-before-lost-vettel"))
+            {
+                // BB-2: taken from Lady Thorne's door the night before the council.
+                lines.Add("Mags Vettel was taken in the night before she could talk.");
+            }
+            else if (F("flag.m5-vettel-custody"))
             {
                 lines.Add("Mags Vettel lived to talk.");
             }

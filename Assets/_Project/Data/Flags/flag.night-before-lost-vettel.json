@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-lost-vettel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: Mags Vettel taken",
+  "description": "BB-2: Harrow's men took Mags Vettel in the night. That witness doesn't stand at the council.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Record."
+}

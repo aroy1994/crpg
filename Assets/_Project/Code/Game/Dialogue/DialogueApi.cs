@@ -511,6 +511,23 @@ namespace Crpg.Game.Dialogue
             return card;
         }
 
+        // ---- BB-2: the night before the council ----
+
+        /// <summary>
+        /// The <c>&lt;&lt;night_before_begin&gt;&gt;</c> command: night falls and whoever the player earned comes to stand
+        /// with the party (their flags are set for the script's lines). The Unity side then sets the yard.
+        /// </summary>
+        public NightBeforeRoster BeginNightBefore() => NightBefore.Begin(Party);
+
+        /// <summary>The <c>&lt;&lt;night_before_open_door&gt;&gt;</c> command: no fight; the witnesses and the chest are taken.</summary>
+        public void OpenNightBeforeDoor() => NightBefore.OpenTheDoor(Party);
+
+        /// <summary><c>proof_lost()</c>: points of proof strength Harrow's men carried off in the night.</summary>
+        public int ProofLost() => NightBefore.ProofLost(Party);
+
+        /// <summary><c>night_taken("vettel")</c>: was this witness (or "chest") taken in the night?</summary>
+        public bool NightTaken(string targetId) => NightBefore.WasTaken(Party, targetId);
+
         // ---- T-3: story items ----
 
         /// <summary>Puts one of the item into the first pack (of the main character first) that has room.</summary>

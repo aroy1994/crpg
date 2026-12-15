@@ -200,13 +200,17 @@ namespace Crpg.Game.Combat
             {
                 // Allies' reactions get a chance before someone falls (Responsive Recovery).
                 var falling = combatant;
-                combatant.Creature.BeforeFalling = _ => RaiseReactions(new ReactionTrigger(ReactionTriggerKind.AllyFalling, falling, falling));
+                combatant.Creature.BeforeFalling = _ =>
+                {
+                    RaiseReactions(new ReactionTrigger(ReactionTriggerKind.AllyFalling, falling, falling));
+                    DriveOff(falling);
+                };
             }
 
             State = EncounterState.Active;
             Round = 1;
             Log.Add($"Combat! {reason}" + (PartyActsFirst ? " (Your party acts first in this first fight.)" : string.Empty), _order.Select(c => $"{c.Name}: initiative {c.Initiative} = d20 ({c.InitiativeRoll.NaturalRoll}) {c.InitiativeRoll.TotalModifier:+0;-0} {InitiativeName(c)}").ToArray());
-            foreach (var line in BeforeFirstTurn?.Invoke(this) ?? Enumerable.Empty<string>())
+            foreach (var line in (BeforeFirstTurn?.Invoke(this) ?? Enumerable.Empty<string>()).Concat(OpeningLines))
             {
                 Log.Add(line);
             }
@@ -214,6 +218,30 @@ namespace Crpg.Game.Combat
             _turnIndex = -1;
             AdvanceToNextTurn();
         }
+
+        /// <summary>
+        /// BB-2: a creature the story needs alive (<see cref="Combatant.EscapesDeath"/>) doesn't fall: at 0 Hit Points
+        /// it breaks off with 1 Hit Point and is out of the fight, as if it had fled.
+        /// </summary>
+        private void DriveOff(Combatant falling)
+        {
+            if (!falling.EscapesDeath || falling.HasFled || falling.Creature.HitPoints > 0)
+            {
+                return;
+            }
+
+            falling.Creature.Heal(1);
+            falling.IsFleeing = true;
+            falling.HasFled = true;
+            Log.Add($"{falling.Name} is beaten, breaks off and gets away into the dark.");
+            Log.Float(falling, "Fled!");
+        }
+
+        /// <summary>BB-2: lines a set-piece fight puts in the log as it opens (its special rule), after the initiative line.</summary>
+        public List<string> OpeningLines { get; } = new List<string>();
+
+        /// <summary>BB-2: raised when a creature's turn ends, before the fight checks whether it is over.</summary>
+        public event Action<Combatant> TurnEnded;
 
         /// <summary>P-2 (owner choice): a new game's first fight is a tutorial, so the party acts first whatever it rolls.</summary>
         public bool PartyActsFirst { get; set; }
@@ -476,6 +504,7 @@ namespace Crpg.Game.Combat
             }
 
             CreatureHooks.AfterAction(this, actor);
+            TurnEnded?.Invoke(actor);
             CheckForEnd();
             if (IsActive && !ReturnFromDelay())
             {

@@ -169,7 +169,9 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator TheUnsignedNote_IsInThePack_AfterARestAtTheLuckyStrike_WithItsToast()
         {
-            var party = BackWithTheProof("flag.m7-started", "flag.m7-council");
+            // BB-2: the first rest brings Harrow's riders, and the note is left once that night is settled
+            // (NightBeforeSceneTests). Here the night is already over, so the rest is a quiet one.
+            var party = BackWithTheProof("flag.m7-started", "flag.m7-council", "flag.night-before-started", "flag.night-before-done");
             foreach (var dream in ContentSource.Registry.OfType<DreamData>())
             {
                 party.Quests.DreamsSeen.Add(dream.Id);

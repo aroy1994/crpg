@@ -1,0 +1,155 @@
+// BB-2: The Night Before (docs/systems/batch-10.md). The night before the M7 council, Captain Harrow's unbadged
+// hirelings come for the evidence and the witnesses, in Lady Thorne's manor yard.
+// NightBefore_Start is queued by the first rest in Silverdell once M7 has begun (StoryDirector, NightBeforeDirector);
+// NightBefore_After is queued by NightBeforeDirector when the fight is won. Who comes, who can be taken and what a loss
+// costs are data (Data/Settings/settings.night-before.json); M7 reads proof_lost() and night_taken().
+// If C1 already dealt with Harrow (justice, the duel, or he left the vale), a hired captain leads instead and nobody
+// names Harrow.
+title: NightBefore_Start
+---
+<<declare $nb_harrow = true>>
+<<set $nb_harrow to not (flag("flag.c1-justice") or flag("flag.c1-duel") or flag("flag.c1-harrow-escaped"))>>
+<<autosave_now>>
+<<fade_out 0.6>>
+<<night_before_begin>>
+<<move_party night-before.yard>>
+<<fade_in 0.8>>
+A hand on your shoulder, long before dawn. One of Lady Thorne's runners, white in the face and out of breath.
+Runner: Riders on the Ravensmoor road. No lanterns.
+<<camera_to night-before 1.1 0>>
+By the time you reach the manor, every lamp in it is lit. Lady Thorne has her witnesses and the evidence chest at her own door, and a hunting crossbow in her hands.
+Lady Thorne: They aren't coming to the council. They're coming so there's nothing left to bring to it.
+<<if flag("flag.night-before-ally-grey-company")>>
+    A grey cloak comes over the yard wall without a word and takes the left. Captain Hale sent who he could spare.
+<<endif>>
+<<if flag("flag.night-before-ally-compact-miners")>>
+    Two miners push in through the gate with pick handles. You dug their friends out of the dark. Nobody had to ask them.
+<<endif>>
+<<if flag("flag.night-before-ally-town-watch")>>
+    Sergeant Moss: Watch is here, my lady. The two of us who could run.
+<<endif>>
+<<if flag("flag.night-before-ally-holloway-band")>>
+    Two of Bea Holloway's old band are already at the fence, stringing their bows. One of them nods at you, not quite friendly.
+<<endif>>
+<<if not (flag("flag.night-before-ally-grey-company") or flag("flag.night-before-ally-compact-miners") or flag("flag.night-before-ally-town-watch") or flag("flag.night-before-ally-holloway-band"))>>
+    You count the blades in the yard. Yours, and nobody else's.
+<<endif>>
+Hooves on the street, slowing. Then boots on gravel.
+<<if flag("flag.m4-vane-bribe-taken")>>
+    A voice from the dark calls your name, quite politely. You took Sir Garrick's purse once. They think this door is already open.
+<<endif>>
+-> Hold the yard. #line:nb_hold
+    <<jump NightBefore_Fight>>
+-> Go down to the yard door alone. There's another way to end this. #line:nb_door
+    <<jump NightBefore_Door>>
+===
+title: NightBefore_Door
+---
+You walk down to the yard door alone. Behind you Lady Thorne says your name once, as a question.
+<<if $nb_harrow>>
+    Through the bars stands a square, grey man in a plain brown coat. No badge. He doesn't need one. You know Captain Harrow.
+    Captain Harrow: Sir Garrick said you had sense. Open it, stand aside, and collect at the council like anyone selling a horse.
+    Captain Harrow: Nobody's hurt. They come with us, the box comes with us, and tomorrow there's nothing left to argue over.
+<<else>>
+    Through the bars stands a grey old soldier in a plain brown coat. No badge, no colours.
+    "You're the one with sense, I'm told," he says. "Open it, stand aside, and collect at the council like anyone selling a horse."
+    "Nobody's hurt. They come with us, the box comes with us, and tomorrow there's nothing left to argue over."
+<<endif>>
+-> Open the door. #line:nb_open
+    <<jump NightBefore_Opened>>
+-> Change your mind. Drop the bar back. #line:nb_refuse
+    <<set_flag flag.night-before-sale-off true>>
+    You drop the bar back into its brackets. It's loud in the quiet.
+    <<if $nb_harrow>>
+        Captain Harrow: Pity. Then we do it the long way.
+    <<else>>
+        "Pity," says the grey soldier. "Then we do it the long way."
+    <<endif>>
+    <<jump NightBefore_Fight>>
+===
+title: NightBefore_Opened
+---
+<<night_before_open_door>>
+You lift the bar. They come through quietly, like men who have done this before, and not one of them looks at you.
+<<fade_out 1>>
+<<if flag_int("flag.night-before-witnesses-lost") > 0>>
+    It takes less time than saddling a horse. The witnesses are walked out into the dark, and the chest goes out between two men.
+<<else>>
+    It takes less time than saddling a horse. The chest goes out between two men, and the yard is empty again.
+<<endif>>
+<<fade_in 1>>
+<<if in_party("companion.wren-ashby")>>
+    Wren doesn't draw. She looks at the open door, then at you, for a long time.
+    Wren: Tomorrow. In front of everyone. I want to hear you say it out loud.
+<<endif>>
+<<if in_party("companion.tobias-underhill")>>
+    Tobs: Those were people. You know that? Those were people.
+<<endif>>
+<<if in_party("companion.aurelian-vance")>>
+    Vance: Efficient. I'd have liked to read what was in that chest first.
+<<endif>>
+Lady Thorne: Get out of my yard. I'll see you at the council. I want the whole vale to see you there.
+<<hint "Go to the chapel green. The council is waiting.">>
+===
+title: NightBefore_Fight
+---
+Lady Thorne: Keep them off my door. Anyone they reach, we won't see again.
+<<hint "Keep someone within 10 feet of each witness, or stop the raiders before they reach the door.">>
+<<night_before_fight>>
+===
+title: NightBefore_After
+---
+// Queued by NightBeforeDirector once the fight is won (flag.night-before-fought).
+The last of them go back over the street wall, and the hooves fade towards Ravensmoor. For a while nobody in the yard says anything.
+<<if flag_int("flag.night-before-witnesses-lost") == 0 and not flag("flag.night-before-chest-lost")>>
+    Lady Thorne counts heads at her door twice. Everyone is still there. The chest is still on the step.
+    Lady Thorne: Then tomorrow they hear all of it.
+<<else>>
+    Lady Thorne counts heads at her door, and stops before she's finished.
+    <<if flag("flag.night-before-lost-vettel")>>
+        Mags Vettel is gone, irons and all. Whoever carried her off wasn't rescuing her.
+    <<endif>>
+    <<if flag("flag.night-before-lost-tarrow")>>
+        Jem Tarrow is gone. His hat is still lying in the gravel.
+    <<endif>>
+    <<if flag("flag.night-before-lost-miner")>>
+        The miner you dug out of the upper workings is gone. He lived through the blast for this.
+    <<endif>>
+    <<if flag("flag.night-before-lost-holloway")>>
+        Bea Holloway is gone. She would have fought, if anyone had left her a blade.
+    <<endif>>
+    <<if flag("flag.night-before-lost-tobs")>>
+        Tobs is found at dawn on the Ravensmoor road, tied to a milestone, unhurt and very quiet. He won't stand up at the council now, and nobody asks him twice.
+    <<endif>>
+    <<if flag("flag.night-before-chest-lost") and flag("flag.s2-ledger-taken")>>
+        The evidence chest is gone from the step, and Penn's ledger with it. The letter wasn't in it. Lady Thorne had that in her sleeve.
+    <<elseif flag("flag.night-before-chest-lost")>>
+        The evidence chest is gone from the step. It held copies and little else. Lady Thorne had the letter in her sleeve.
+    <<endif>>
+    Lady Thorne: Then the council hears less than it should. It will still hear.
+<<endif>>
+<<if not flag("flag.night-before-badge-found")>>
+    <<set_flag flag.night-before-badge-found true>>
+    Something small shines in the trampled gravel. A cloak badge, torn off its pin. A silver raven on black.
+    <<give_item item.dropped-raven-badge>>
+    <<if in_party("companion.wren-ashby")>>
+        Wren: No colours, no tabards, plain coats. And one of them kept this in his pocket. Soldiers. They can't help it.
+    <<else>>
+        Lady Thorne: Plain coats, and a raven in one pocket. Keep it. It proves nothing, and everyone will know what it means.
+    <<endif>>
+<<endif>>
+<<if flag("flag.night-before-ally-grey-company") or flag("flag.night-before-ally-compact-miners") or flag("flag.night-before-ally-town-watch") or flag("flag.night-before-ally-holloway-band")>>
+    The ones who came to stand with you go home in ones and twos as the sky turns grey. Nobody makes a speech.
+    <<hide night-before.allies>>
+<<endif>>
+<<autosave>>
+<<hint "Go to the chapel green when you're ready. The council is waiting.">>
+===
+title: M7_NightSold
+---
+// The council after the door was opened in the night (flag.night-before-sold): the sale is already made. Blackwood
+// pays for the proof as it stood (proof_lost() is 0), and M7 goes on as for any sale: Vane, then Wren, then Rook.
+Lady Thorne doesn't look at you. She tells the green what happened at her door in the night, in a few flat words.
+Sir Garrick: A private sale, already concluded. I'm only here to settle the account where everyone can see it.
+<<jump M7_GiveBlackwood>>
+===

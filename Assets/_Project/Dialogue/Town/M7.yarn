@@ -130,9 +130,15 @@ title: M7_CountProof
 <<if flag("flag.s4-recruited")>>
     <<set $proof to $proof + 1>>
 <<endif>>
+// BB-2: less whatever Harrow's men carried off the night before (Town/NightBefore.yarn).
+<<set $proof to $proof - proof_lost()>>
 <<set $gain to 10>>
 <<if $proof <= 1>>
     <<set $gain to 5>>
+<<endif>>
+// BB-2: a door opened to them in the night is a sale already made.
+<<if flag("flag.night-before-sold")>>
+    <<jump M7_NightSold>>
 <<endif>>
 <<jump M7_Decide>>
 ===
@@ -172,6 +178,9 @@ title: M7_Strength
     Lady Thorne: Solid. Not every witness I'd like, but enough that no one can laugh it off.
 <<else>>
     Lady Thorne: Strong. Witnesses, books, a confession. Whoever holds this can hurt Blackwood badly.
+<<endif>>
+<<if proof_lost() > 0>>
+    What was carried off in the night would have made it stronger. Blackwood knows that as well as I do.
 <<endif>>
 <<if not flag("flag.m5-vettel-custody")>>
     Vettel's sworn word would help. She's not here to give it.
@@ -363,19 +372,21 @@ title: M7_Given
 <<if flag("flag.s4-recruited")>>
     <<inc_flag flag.m7-proof-strength>>
 <<endif>>
+// BB-2: less whatever was lost the night before.
+<<set_flag flag.m7-proof-strength {flag_int("flag.m7-proof-strength") - proof_lost()}>>
 <<if $proof <= 1>>
     <<set_flag flag.m7-proof-thin true>>
     Sir Garrick: Forgeries. Clever ones, I grant you. No court in the Empire will believe a word.
 <<elseif $proof >= 4>>
     <<set_flag flag.m7-proof-strong true>>
 <<endif>>
-<<if flag("flag.m5-tobs-witness") and in_party("companion.tobias-underhill")>>
+<<if flag("flag.m5-tobs-witness") and in_party("companion.tobias-underhill") and not night_taken("tobs")>>
     Tobs steps up beside you, hat in his hands, and tells the green what he did and who paid for it.
 <<endif>>
-<<if flag("flag.m5-vettel-custody")>>
+<<if flag("flag.m5-vettel-custody") and not night_taken("vettel")>>
     Mags Vettel, in irons between two guards, looks at Sir Garrick and says nothing. Everyone sees the look.
 <<endif>>
-<<if flag_int("flag.m3-miners-saved") > 0>>
+<<if flag_int("flag.m3-miners-saved") > 0 and not night_taken("miner")>>
     A miner you dug out of the upper workings pushes to the fence and tells it plainly. The wall was blown, not fallen.
 <<endif>>
 ===

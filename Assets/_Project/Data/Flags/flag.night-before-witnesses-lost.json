@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-witnesses-lost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: witnesses lost",
+  "description": "BB-2: how many witnesses Harrow's men took (in the fight, or all of them through the opened door). Each costs one point of proof strength in M7 unless the proof was sold at the door.",
+  "type": "int",
+  "default": 0,
+  "setBy": "NightBefore.Record."
+}

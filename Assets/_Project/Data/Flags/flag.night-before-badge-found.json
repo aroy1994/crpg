@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-badge-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: badge found",
+  "description": "BB-2: the dropped silver-raven badge was found after the fight.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore_After."
+}

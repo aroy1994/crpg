@@ -210,6 +210,16 @@ namespace Crpg.Game.Combat
 
         public bool HasFled { get; internal set; }
 
+        /// <summary>
+        /// BB-2: the story needs this creature alive (Captain Harrow on the night before the council): damage that
+        /// would drop it to 0 Hit Points drives it off instead. It leaves the fight with 1 Hit Point, and counts as beaten.
+        /// </summary>
+        public bool EscapesDeath
+        {
+            get => Creature.NeverKilledOutright;
+            set => Creature.NeverKilledOutright = value;
+        }
+
         /// <summary>Gone from the fight for good: dead or fled.</summary>
         public bool IsRemoved => Creature.IsDead || HasFled || IsBanished;
 

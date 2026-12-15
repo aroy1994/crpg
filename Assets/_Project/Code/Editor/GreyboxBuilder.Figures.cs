@@ -67,6 +67,13 @@ namespace Crpg.Editor
                 // The Grey Company (Captain Hale's men): grey with steel.
                 ["grey-company-veteran"] = (false, Armored, Hex("5e6166"), Hex("3c3f44"), Hex("8a8c90")),
                 ["edwin-harrow"] = (false, Armored, Hex("5e6166"), Hex("2f5233"), Hex("8a8c90")),
+                // BB-2: the night before the council. Hirelings in plain brown and grey, no raven anywhere on them;
+                // the watch in Thorne green, the Compact's miners in work clothes.
+                ["hired-sword"] = (false, Armored, Hex("5a4632"), Hex("4a4a4e"), Hex("6a6a6e")),
+                ["hired-captain"] = (false, Armored, Hex("4a4a4e"), Hex("5a4632"), Hex("7a7a80")),
+                ["town-watchman"] = (false, Armored, Hex("2f5233"), Hex("3c3f44"), Hex("8a8c90")),
+                ["ada-moss"] = (true, Armored, Hex("2f5233"), Hex("3c3f44"), Hex("8a8c90")),
+                ["compact-miner"] = (false, PlainClothes, Hex("6a5a42"), Hex("4a3c2c"), Hex("6a6a6e")),
             };
 
         /// <summary>Creatures that are Touched but keep a capsule for now (no animal bodies yet): frosted only.</summary>

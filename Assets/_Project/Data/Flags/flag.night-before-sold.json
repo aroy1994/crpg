@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-sold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: sold at the door",
+  "description": "BB-2: the player opened Thorne's door to Harrow's men. No fight; witnesses and chest taken; the council can only confirm the sale to Blackwood.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.OpenTheDoor (NightBefore_Opened)."
+}

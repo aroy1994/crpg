@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-chest-lost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: chest lost",
+  "description": "BB-2: the evidence chest was carried off. Penn's ledger was in it: its point of proof is gone.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Record."
+}

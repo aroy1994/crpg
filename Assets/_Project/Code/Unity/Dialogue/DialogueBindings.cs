@@ -45,6 +45,12 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "inc_flag", (Action<string>)(id => api().IncrementFlag(id)));
             Command(runner, "autosave", (Action)(() => api().RequestAutosave()));
             Command(runner, "autosave_now", (Action)(() => api().RequestAutosaveNow()));
+            // BB-2: the night before the council (the scene's own director sets the yard and starts the fight).
+            Command(runner, "night_before_begin", (Action)(() => { var roster = api().BeginNightBefore(); Story.NightBeforeDirector.Instance?.SetTheYard(roster); }));
+            Command(runner, "night_before_fight", (Action)(() => Story.NightBeforeDirector.Instance?.RequestFight()));
+            Command(runner, "night_before_open_door", (Action)(() => { api().OpenNightBeforeDoor(); Story.NightBeforeDirector.Instance?.ClearTheYard(); }));
+            Function(runner, "proof_lost", (Func<float>)(() => api().ProofLost()));
+            Function(runner, "night_taken", (Func<string, bool>)(id => api().NightTaken(id)));
             Command(runner, "hero_point", (Action)(() => api().AwardHeroPoints(Crpg.Game.Party.HeroPoints.SettingsFrom(api().Party.Registry).Milestone)));
 
             Command(runner, "quest_start", (Action<string>)(id => api().QuestStart(id)));

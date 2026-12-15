@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-ally-compact-miners",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: the Compact miners came",
+  "description": "BB-2: the Compact miners stood with the party against Harrow's raid (earned before the night).",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Begin."
+}

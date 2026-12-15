@@ -1,0 +1,10 @@
+{
+  "id": "flag.night-before-lost-tarrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The night before: Jem Tarrow taken",
+  "description": "BB-2: Harrow's men took Jem Tarrow in the night. That witness doesn't stand at the council.",
+  "type": "bool",
+  "default": false,
+  "setBy": "NightBefore.Record."
+}

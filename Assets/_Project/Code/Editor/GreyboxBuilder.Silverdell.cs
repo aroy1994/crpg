@@ -424,6 +424,7 @@ namespace Crpg.Editor
             }
 
             SilverdellBooks();
+            SilverdellNightBefore(spawns); // BB-2: the night before the council, in Lady Thorne's yard
             FinishScene(scene, SceneNames.Silverdell, env, SilverdellBounds, start);
         }
 
