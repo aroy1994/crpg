@@ -2362,10 +2362,34 @@ Spec section "AA-2": all seven story scenes, colliders, NavMesh, fading walls, 6
   8. A lantern post floats by the Opening's ladder (it was there before). Remove it? (Left.)
   9. A reference picture would have helped for: a Silverdell street, and how much of the burnt mill still stands.
 
-## [ ] AA-3 First look test (small)
+## [x] AA-3 First look test (small)
 Spec section "AA-3": `LookTest_A` (current) and `LookTest_B` (semi-realistic target) dev scenes, 12 shots plus a comparison sheet, fps. Don't switch the game's look.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Both scenes and all 13 pictures exist. The game's look is unchanged.
+
+- **Scenes:** `Scenes/Dev/LookTest_A.unity` and `LookTest_B.unity`, built by CRPG > Art > Build Look Test Scenes A and B (not in the build, not part of "build all scenes"). The same corner in both: a timber-framed kit house, two market stalls, cobbles and mud, the mine gate's frame with rails and a cart, Lady Thorne and two townsfolk, and a party of four (Wren, Vance, Tobs and a town guard standing in for the hero).
+- **A** is the game as it is: painted shader with outline, Silverdell's light and colour grade.
+- **B:** URP Lit materials from the same baked textures and no outline; its own Volume (gentle warm grade, bloom on lights only, light vignette, no grain, no chromatic aberration); thicker depth fog; stronger SSAO. B has its own copy of the render settings (`Art/LookTest/`), switched on only while scene B plays, so nothing in `Assets/Settings` changed.
+- **Pictures:** `docs/screenshots/AA-3-{A,B}-{day,dusk,night}-{8,20}.jpg` and the side-by-side sheet `AA-3-compare.jpg`.
+- **fps (Unity editor, 1080p, dusk, zoom 20):** A 204, B 208: no real difference. These are editor numbers on the editor's one quality level; the game's Medium setting only acts in a built player, and the look-test scenes are not in the build, so a true "Medium at 1080p" figure wasn't possible. The corner is also much lighter than the real town.
+- **What B does better:**
+  1. Surfaces read as materials: the plaster, roof slates and timber pick up the baked normal maps, so the house looks solid instead of flat.
+  2. Without the dark outline, figures and props sit in the scene instead of looking cut out; contact shadows under the stalls, barrels and house are deeper.
+  3. Dusk is moodier: longer shadows, warmer light, lanterns that glow.
+- **What B does worse:**
+  1. Figures are harder to pick out, most of all at night and at zoom 20: no outline, and the Meshy characters have only a colour texture (no normal or roughness maps), so they look dull next to the buildings.
+  2. Colours are muddier and darker overall; B's night is too dark to play in as set.
+  3. Ground, stalls and cobbles gain almost nothing, because they have no textures (flat vertex colour), and that shows more beside the textured house.
+- **Limits of this test:**
+  - B has its own light settings (lower dusk sun, less sky fill), so part of the difference is light, not materials. One flag in the builder (`LookTestTargetHasOwnLight`) lights B exactly as A.
+  - The zoom-8 shots show the party on cobbles and little else.
+  - Figures stand in their idle pose; nothing moves.
+  - The stalls and ground needed one small extra shader (Lit with vertex colour) for B, because URP Lit ignores vertex colours.
+- **Tests:** no new automated tests beyond the screenshot test; the full suites run in AA-4.
+- **Questions for the owner (nothing changes until you decide):**
+  1. Is B the direction, after your playtest? If yes, figures need help: a thin rim light or a soft outline, and normal maps for the Meshy characters.
+  2. If B, should the ground and stalls get real textures first? (Batch 11 plans Blender-made ground materials.)
+  3. Should night in B be lifted to A's brightness?
 
 ## [ ] AA-4 Build 0.1.3 and summary
 Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player tests on a test data folder, `docs/batch-9-summary.md`.
