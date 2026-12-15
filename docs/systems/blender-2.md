@@ -33,7 +33,7 @@ Check `docs/art/blender-models.md` first: where a 14 December set already replac
 - **Story:** the evidence chest, Blackwood's purse folded in a letter, a dropped silver-raven badge, Penn's ledger, Vettel's charcoal note, Coombs's greasy notebook.
 - **"The Night Before":** barricades, an overturned cart, a door brace, scattered torches.
 - **The Breach:** the ward stone in three states (whole, cracked, broken) and mended, the sealed door, a warden's alcove.
-- **Town:** readable signposts (blank boards; text is added in Unity), the "Going in alone?" gate board, hanging shop signs for each shop (no text, a picture each: anvil, bottle, sheaf, coin, bed, ray).
+- **Town:** readable signposts (blank boards; text is added in Unity), the "Going in alone?" gate board, hanging shop signs for each shop (no text, a picture each: anvil, bottle, sheaf, coin, bed, ray); **the Lucky Strike's sign is a pick striking a star** (owner-approved lore, 2026-12-14).
 
 ### 4. Stretch: release-2 groundwork kits (only after 1–3)
 Same rules; output in `C:\Users\antho\CRPG-blender-out\r2\`. Nothing here goes into release 1; Batch 11 leaves it alone. Read `docs/world/` first; if a place isn't described there, skip it and list it in `SUMMARY.md` rather than inventing it.

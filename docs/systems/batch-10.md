@@ -26,7 +26,7 @@
 
 7. **W20 fixes (owner, 2026-12-14, 18:49):**
    - **Hollowling text:** in `creature.touched-hollowling`, cut the last sentence of "Whispered Bargain" ("If the target dies within that hour, its soul is forfeit."). Soul-taking starts in release 2 (W19 item 11). Text only; stats unchanged.
-   - **Bestiary facts to match the stats:** update the `loreFacts` of the creatures below to the approved Bestiary entries (repo `docs/world/bestiary-lore.md` once the PM syncs it; if it isn't synced yet, use "Lore - PM Review of World Drafts 2026-12-14", Part A items 17–18): sump slime, Mags Vettel, Edwin Harrow, hollowling, sluggard, the Stood-Up, the ward-frame. Display names stay as built ("Sump Slime", "Ward-Frame", "Stood-Up").
+   - **Bestiary facts to match the stats:** update the `loreFacts` of the creatures below to the approved Bestiary entries (repo `docs/world/bestiary-lore.md` once the PM syncs it; if it isn't synced yet, use "Lore - PM Review of World Drafts 2026-12-14", Part A items 17–18): sump slime, Mags Vettel, Edwin Harrow, hollowling, sluggard, the Stood-Up, the ward-frame. **Touched rat** (round-2 review, owner 20:06): facts become (1) "Cold doesn't hurt them." (2) "Their bite can carry a wasting fever; see a healer after." (3) unchanged. Display names stay as built ("Sump Slime", "Ward-Frame", "Stood-Up").
 
 **Tests:** each letter appears in the right place; the end-screen lines for all four endings; the note after the right rest; the point-of-no-return list; returning to Silverdell after the end.
 
