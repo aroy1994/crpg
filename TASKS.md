@@ -2382,3 +2382,18 @@ Spec section "BB-8".
 Spec section "BB-9".
 
 **Done when:** see the spec. **Result:**
+
+---
+
+# Batch 11 (PM, 2026-12-14): the art switch; run straight after Batch 10 (BB-9 `[x]` or `[!]`)
+
+**Spec:** `docs/systems/batch-11.md`. Overnight rules; Batch 9's playtest rules still apply. The art is already made for the new look (all Blender pieces have BaseColor, Normal and Mask maps); this batch changes how the game draws it.
+
+## [ ] CC-0 Rollback first
+## [ ] CC-1 Materials (URP Lit converter, characters, Blender-made ground materials)
+## [ ] CC-2 Lighting and post-processing per area
+## [ ] CC-3 Apply to every scene, portraits re-rendered
+## [ ] CC-4 Check (every scene, three times of day, fps, before and after)
+## [ ] CC-5 Build 0.1.5 and summary
+
+Each: **Done when:** see the spec. **Result:** (write under each task)
