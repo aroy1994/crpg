@@ -49,5 +49,11 @@
     "items": [],
     "standing": {},
     "heroPoints": 0
+  },
+  "beforeNoReturn": {
+    "adds": "Proof: +1 if Jem Tarrow names who he bought the powder for.",
+    "doneFlag": "flag.s1-tarrow-confessed",
+    "addsWhenDone": "Proof: already counted. Brunna's reward if finished.",
+    "listBeforeStarted": true
   }
 }

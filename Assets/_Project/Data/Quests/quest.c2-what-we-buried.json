@@ -38,5 +38,10 @@
       ]
     }
   ],
-  "failedText": "Tobs is gone. Whatever he meant to tell the families, he'll tell them without me, or not at all."
+  "failedText": "Tobs is gone. Whatever he meant to tell the families, he'll tell them without me, or not at all.",
+  "beforeNoReturn": {
+    "adds": "No proof. The dead miners' tags go home, and Tobs faces the one who lit the fuse.",
+    "listBeforeStarted": true,
+    "requiresCompanion": "companion.tobias-underhill"
+  }
 }

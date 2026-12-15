@@ -1,0 +1,17 @@
+{
+  "id": "item.circle-note",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "An Unsigned Note",
+  "description": "A folded paper with no name on it, and a small sign scratched under the writing. Double-click to read it.",
+  "traits": [],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "needsEngineSupport": false,
+  "usage": "carried",
+  "readable": "readable.circle-note"
+}

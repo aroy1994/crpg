@@ -120,7 +120,7 @@
         "trait.fortune",
         "trait.unholy"
       ],
-      "description": "Once a day offers a deal: for an hour the target may roll one attack or save twice and take the better. If the target dies within that hour, its soul is forfeit.",
+      "description": "Once a day offers a deal: for an hour the target may roll one attack or save twice and take the better.",
       "needsEngineSupport": true,
       "engineSupportReason": "a story hook, not modelled"
     }

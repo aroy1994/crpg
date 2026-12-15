@@ -1,0 +1,44 @@
+{
+  "id": "settings.ending",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ending",
+  "description": "BB-1: the end screen's lines for the grant of Lowmere and Lady Thorne's debts, by who was given the proof; its last card; and the words of the warning before the council. Change the wording here, not in code.",
+  "ending": {
+    "patrons": [
+      {
+        "id": "thorne",
+        "proofFlag": "flag.m7-proof-thorne",
+        "lowmere": "Lady Thorne granted you Lowmere outright, for your service. It has stood burned and empty since 783.",
+        "debts": "The lords who rallied to her cover Lady Thorne's debts, for a year."
+      },
+      {
+        "id": "church",
+        "proofFlag": "flag.m7-proof-church",
+        "lowmere": "The Church granted you Lowmere as its tenant. It has stood burned and empty since 783, and a tithe is owed on it.",
+        "debts": "The Church bought Lady Thorne's paper. Her debts are the Bishop's now."
+      },
+      {
+        "id": "bank",
+        "proofFlag": "flag.m7-proof-bank",
+        "lowmere": "House Fennimore granted you Lowmere on a mortgage. It has stood burned and empty since 783.",
+        "debts": "House Fennimore holds Lady Thorne's paper, and calls that fair."
+      },
+      {
+        "id": "blackwood",
+        "proofFlag": "flag.m7-proof-blackwood",
+        "lowmere": "Blackwood granted you Lowmere, for the Raven's due. It has stood burned and empty since 783.",
+        "debts": "Blackwood holds Lady Thorne's paper now."
+      }
+    ],
+    "lastCard": "readable.blackwood-last-card",
+    "noReturn": {
+      "title": "Before the council",
+      "intro": "Once the council begins, the vale will want its answer. This is what you would leave unfinished.",
+      "sideHeading": "Side quests",
+      "companionHeading": "Companions",
+      "notStarted": "(not started)",
+      "nothingLeft": "Nothing is left unfinished."
+    }
+  }
+}

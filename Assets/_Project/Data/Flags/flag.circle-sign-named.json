@@ -1,0 +1,10 @@
+{
+  "id": "flag.circle-sign-named",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The note's sign was named",
+  "description": "BB-1 (R22): the party knows the upside-down crown in a circle is St. Morwen's sign (and nothing more).",
+  "type": "bool",
+  "default": false,
+  "setBy": "CircleNote_Found (a Religion check) or Tobin_CircleNote (Father Tobin)."
+}

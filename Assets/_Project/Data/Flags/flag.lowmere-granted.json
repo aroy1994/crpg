@@ -1,0 +1,10 @@
+{
+  "id": "flag.lowmere-granted",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lowmere granted",
+  "description": "BB-1: the holder of the proof granted the player Lowmere, Lady Thorne's burned manor (the terms follow flag.proof-given-to).",
+  "type": "bool",
+  "default": false,
+  "setBy": "M7_End, as the first chapter closes."
+}

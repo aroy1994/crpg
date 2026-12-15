@@ -36,6 +36,12 @@ namespace Crpg.Data
         /// <summary>Journal text when the quest fails (optional).</summary>
         public string FailedText { get; set; }
 
+        /// <summary>
+        /// BB-1: what this quest would still add if it were finished before a point of no return (the M7 council), for
+        /// the warning shown there. Optional: a quest without it is still listed while it is active, with no note.
+        /// </summary>
+        public QuestStakeData BeforeNoReturn { get; set; }
+
         public QuestStageData Stage(string id) => Stages.FirstOrDefault(s => s.Id == id);
 
         public override IEnumerable<string> CheckFields()
@@ -100,7 +106,51 @@ namespace Crpg.Data
             {
                 yield return new ContentReference("completeOnFlag", objective.CompleteOnFlag, typeof(FlagData));
             }
+
+            if (BeforeNoReturn?.DoneFlag != null)
+            {
+                yield return new ContentReference("beforeNoReturn.doneFlag", BeforeNoReturn.DoneFlag, typeof(FlagData));
+            }
+
+            if (BeforeNoReturn?.HideWhenFlag != null)
+            {
+                yield return new ContentReference("beforeNoReturn.hideWhenFlag", BeforeNoReturn.HideWhenFlag, typeof(FlagData));
+            }
+
+            if (BeforeNoReturn?.RequiresCompanion != null)
+            {
+                yield return new ContentReference("beforeNoReturn.requiresCompanion", BeforeNoReturn.RequiresCompanion, typeof(CompanionData));
+            }
         }
+    }
+
+    /// <summary>
+    /// BB-1: one quest's line in a point-of-no-return warning: what finishing it first would add ("Proof: +1 if
+    /// Tarrow names a name"). All text is data, so the wording changes without code.
+    /// </summary>
+    public sealed class QuestStakeData
+    {
+        /// <summary>What finishing the quest would add, in a few words.</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Adds { get; set; }
+
+        /// <summary>A bool flag (optional): once it is set, the main thing the quest adds is already won.</summary>
+        public string DoneFlag { get; set; }
+
+        /// <summary>What to say instead of <see cref="Adds"/> once <see cref="DoneFlag"/> is set (optional).</summary>
+        public string AddsWhenDone { get; set; }
+
+        /// <summary>
+        /// A bool flag (optional): once it is set the quest has given all it can before the point of no return, and it
+        /// isn't listed (a quest whose later part waits for another release).
+        /// </summary>
+        public string HideWhenFlag { get; set; }
+
+        /// <summary>List the quest even before it has been started (it can still be picked up).</summary>
+        public bool ListBeforeStarted { get; set; }
+
+        /// <summary>A companion (optional) who must still be with the player, in the party or at camp, for the quest to be listed.</summary>
+        public string RequiresCompanion { get; set; }
     }
 
     public sealed class QuestStageData
@@ -314,6 +364,15 @@ namespace Crpg.Data
         /// <summary>Z-5: the Library section it is kept in (one of <see cref="LibraryCategories.All"/>; a letter unless it says).</summary>
         public string Category { get; set; } = LibraryCategories.Letter;
 
+        /// <summary>
+        /// BB-1: other wordings of the same paper, each shown while its flag is set (the first that applies wins;
+        /// <see cref="Text"/> when none does). Blackwood's council letter gains a line when the proof was thin.
+        /// </summary>
+        public List<ReadableAlternateData> Alternates { get; set; } = new List<ReadableAlternateData>();
+
+        /// <summary>Placeholder for the player character's name in a readable's text.</summary>
+        public const string PlayerToken = "{player}";
+
         public override IEnumerable<string> CheckFields()
         {
             if (Checks.IsBlank(Text))
@@ -325,6 +384,34 @@ namespace Crpg.Data
             {
                 yield return $"category \"{Category}\" must be one of {string.Join(", ", LibraryCategories.All)}";
             }
+
+            if (Alternates.Any(a => a == null || Checks.IsBlank(a.WhenFlag) || Checks.IsBlank(a.Text)))
+            {
+                yield return "every alternate needs a whenFlag and its text";
+            }
         }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var alternate in Alternates.Where(a => a?.WhenFlag != null))
+            {
+                yield return new ContentReference("alternates.whenFlag", alternate.WhenFlag, typeof(FlagData));
+            }
+        }
+    }
+
+    /// <summary>BB-1: another wording of a readable, shown while a bool flag is set.</summary>
+    public sealed class ReadableAlternateData
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string WhenFlag { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Text { get; set; }
     }
 }

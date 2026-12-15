@@ -245,6 +245,23 @@ namespace Crpg.Unity.Story
 
         private void OnRested()
         {
+            QueueRestScene();
+
+            // BB-1: a paper left in the pack while the party slept (the unsigned note). After the night's own scene.
+            var exploration = FindAnyObjectByType<ExplorationController>();
+            var area = exploration != null && exploration.CurrentArea != null ? exploration.CurrentArea.Id : null;
+            foreach (var note in RestNotes.AfterRest(_party, area))
+            {
+                StoryMessages.Post(note.Toast);
+                if (!string.IsNullOrEmpty(note.Node))
+                {
+                    Queue(note.Node);
+                }
+            }
+        }
+
+        private void QueueRestScene()
+        {
             var dream = Dreams.Pick(_party);
             if (dream != null)
             {

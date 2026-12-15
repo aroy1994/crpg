@@ -214,6 +214,7 @@ namespace Crpg.Tests.EditMode.Game
                 case "anathema_gift": Api.AnathemaStrike(3); break;
                 case "atone": Api.Atone(); break;
                 case "read": Api.Read(a[0]); break;
+                case "before_council": Api.ShowUnfinishedQuests(); break;
                 case "set_flag": Api.SetFlag(a[0], a[1]); break;
                 case "inc_flag": Api.IncrementFlag(a[0]); break;
                 case "quest_start": Api.QuestStart(a[0]); break;

@@ -3,6 +3,9 @@
 // Wren's fight). Bishop Anselm and Factor Teague wait on the green; Lady Thorne and Sir Garrick come to the council.
 // Proof strength: one point each for Vettel in custody, Tobs as witness, Penn's ledger (S2), Tarrow's confession (S1)
 // and a saved miner. 0-1 thin, 2-3 solid, 4-5 strong (PM default thresholds).
+// BB-1: the point of no return before the council (M7_BeforeCouncil), Duke Blackwood's letter read aloud once the proof
+// is given (M7_BlackwoodLetter, R20), the end screen before the epilogue dream (M7_End), morning in Silverdell after it
+// (M7_Morning), and the unsigned note (CircleNote_Found, Tobin_CircleNote, R22).
 
 title: M7_Return
 ---
@@ -23,6 +26,28 @@ Runner: They all want what you found. Every one of them.
 ===
 
 title: M7_Council
+---
+// BB-1: the story trigger on the green. The council itself is M7_CouncilOpens, behind the point of no return.
+<<jump M7_BeforeCouncil>>
+===
+
+title: M7_BeforeCouncil
+---
+// BB-1: the point of no return. An autosave, then a card listing the side and companion quests still unfinished and
+// what each would add (built from the quests' data), then the choice. "Not yet" leaves the green open: the Bishop,
+// the factor, Lady Thorne and Sir Garrick all lead back here until the council has begun.
+<<autosave>>
+The chapel green is full, and every face on it turns your way. Once you step onto the grass, this will be settled today.
+<<before_council>>
+-> Go to the council. #line:m7_gate_go
+    <<set_flag flag.m7-council-begun true>>
+    <<jump M7_CouncilOpens>>
+-> Not yet. #line:m7_gate_not_yet
+    You stay at the fence. The green goes on waiting, and it isn't patient about it.
+    <<hint "When you're ready, talk to the Bishop or the factor on the chapel green.">>
+===
+
+title: M7_CouncilOpens
 ---
 <<camera_to council 1.1 0>>
 They're all here on the green before St. Wendel's. Lady Thorne, Sir Garrick Vane, a bishop in undyed white with the gold ray, a lean man in bank black.
@@ -75,6 +100,10 @@ Sir Garrick meets your eye, and for a moment his smile doesn't quite hold.
 
 title: M7_Choice
 ---
+// BB-1: nobody can open the choice before the player has said "Go to the council".
+<<if not flag("flag.m7-council-begun")>>
+    <<jump M7_BeforeCouncil>>
+<<endif>>
 <<jump M7_CountProof>>
 ===
 
@@ -159,6 +188,7 @@ title: M7_Strength
 title: M7_GiveThorne
 ---
 <<set_flag flag.m7-proof-thorne true>>
+<<set_flag flag.proof-given-to 1>>
 <<detour M7_Given>>
 Lady Thorne takes the orders, the letter and the ledger, and holds them as if they might bite.
 Lady Thorne: Thank you. My miners will have their answer. So will Blackwood.
@@ -172,6 +202,7 @@ Lady Thorne: Thank you. My miners will have their answer. So will Blackwood.
     <<give_copper 6000>>
 <<endif>>
 Lady Thorne: The vale's thanks, in coin. It's not enough. Nothing would be.
+<<detour M7_BlackwoodLetter>>
 <<if flag("flag.m7-proof-strong")>>
     <<set_flag flag.m7-harwick-came true>>
     Before the day is out, Baron Harwick himself rides in. Grey, heavy, mud to the knee, twenty riders behind him.
@@ -198,6 +229,7 @@ Lady Thorne: The vale's thanks, in coin. It's not enough. Nothing would be.
 title: M7_GiveChurch
 ---
 <<set_flag flag.m7-proof-church true>>
+<<set_flag flag.proof-given-to 2>>
 <<detour M7_Given>>
 Bishop Anselm takes the proof and hands it, without looking, to a clerk in undyed white.
 Bishop Anselm: The Church thanks you. A court will sit. Justice is slow, but it's thorough.
@@ -212,6 +244,7 @@ Bishop Anselm: The Church thanks you. A court will sit. Justice is slow, but it'
     <<give_copper 4000>>
 <<endif>>
 Bishop Anselm: A gift for the road, and the Church's blessing. One of those is worth more than it looks.
+<<detour M7_BlackwoodLetter>>
 <<if flag("flag.m7-proof-strong")>>
     <<set_flag flag.m7-archbishop-ward true>>
     Bishop Anselm: This goes higher than me. I'll write to Archbishop Ward himself. Not Holt. Ward.
@@ -237,6 +270,7 @@ Lady Thorne says nothing. She doesn't need to. Her face says it all.
 title: M7_GiveBank
 ---
 <<set_flag flag.m7-proof-bank true>>
+<<set_flag flag.proof-given-to 3>>
 <<detour M7_Given>>
 Factor Teague takes the proof with two fingers, reads every page, and puts it away in a locked case.
 Factor Teague: House Fennimore will settle the vale's debts. All of them. And then, naturally, the vale will owe us.
@@ -250,6 +284,7 @@ Factor Teague: House Fennimore will settle the vale's debts. All of them. And th
     <<give_copper 10000>>
 <<endif>>
 Factor Teague: Your fee. Dame Constance likes to pay promptly. It makes people come back.
+<<detour M7_BlackwoodLetter>>
 <<if flag("flag.m7-proof-strong")>>
     <<set_flag flag.m7-sale-cancelled true>>
     Factor Teague: And Master Penn's sale of the Lady's debts to Blackwood? Cancelled. Outright. Blackwood gets nothing.
@@ -272,6 +307,7 @@ Lady Thorne: So the vale belongs to a counting-house now. Well. At least they ca
 title: M7_GiveBlackwood
 ---
 <<set_flag flag.m7-proof-blackwood true>>
+<<set_flag flag.proof-given-to 4>>
 <<detour M7_Given>>
 Sir Garrick takes the proof and tucks it into his coat without even looking at it.
 Sir Garrick: A sensible choice. His Grace rewards sense.
@@ -291,6 +327,7 @@ Sir Garrick: A sensible choice. His Grace rewards sense.
     <<give_copper 20000>>
     Sir Garrick: Two hundred crowns. More than the mine made in a good year.
 <<endif>>
+<<detour M7_BlackwoodLetter>>
 Lady Thorne looks at you as if you were a stranger. Then she turns her back.
 The crowd at the fence goes quiet, then starts to mutter.
 <<if in_party("companion.tobias-underhill")>>
@@ -340,6 +377,37 @@ title: M7_Given
 <<endif>>
 <<if flag_int("flag.m3-miners-saved") > 0>>
     A miner you dug out of the upper workings pushes to the fence and tells it plainly. The wall was blown, not fallen.
+<<endif>>
+===
+
+title: M7_BlackwoodLetter
+---
+// BB-1 (R20): Duke Blackwood's letter to the council, delivered under the raven seal that morning and read aloud; the
+// version follows who was given the proof. With thin proof (flag.m7-proof-thin) versions a to c carry his "forgeries"
+// line: the readable's data switches the text. Shared by every choice (a detour); the council goes on after it.
+<<if flag("flag.m7-proof-thorne")>>
+    Sir Garrick takes a letter from his coat. Black wax, the silver raven, the seal unbroken.
+    Sir Garrick: This came for the council this morning. His Grace would want it heard, I think.
+    Lady Thorne breaks the seal herself and reads it out to the green.
+    <<read readable.blackwood-council-thorne>>
+    Lady Thorne folds the letter once, very neatly, and says nothing about it at all.
+<<elseif flag("flag.m7-proof-church")>>
+    Sir Garrick takes a letter from his coat. Black wax, the silver raven, the seal unbroken.
+    Sir Garrick: This came for the council this morning. For His Excellency, as it turns out.
+    The Bishop's clerk breaks the seal and reads it out to the green.
+    <<read readable.blackwood-council-church>>
+    Bishop Anselm inclines his head, as if a chapel had already been built.
+<<elseif flag("flag.m7-proof-bank")>>
+    Sir Garrick takes a letter from his coat. Black wax, the silver raven, the seal unbroken.
+    Sir Garrick: This came for the council this morning. For the House, as it turns out.
+    Factor Teague breaks the seal and reads it out in the voice he keeps for figures.
+    <<read readable.blackwood-council-bank>>
+    Factor Teague: Enclosed, as he says. Dame Constance will be pleased. She likes a tidy account.
+<<elseif flag("flag.m7-proof-blackwood")>>
+    Sir Garrick takes a letter from his coat. Black wax, the silver raven. He breaks the seal himself.
+    Sir Garrick: His Grace asked that this be read to the vale, whichever way the day went.
+    He reads it out to the green, smiling.
+    <<read readable.blackwood-council-sold>>
 <<endif>>
 ===
 
@@ -522,7 +590,7 @@ Inquisitor Rook: I leave for Saint's Ford on Gerardsday. I keep my notes. Ash is
 <<if in_party("companion.tobias-underhill")>>
     Tobs: Did he just promise to come back? Politely?
 <<endif>>
-<<jump M7_Dream>>
+<<jump M7_End>>
 ===
 
 title: M7_RookChanged
@@ -557,7 +625,7 @@ Inquisitor Rook: Do good work here. I will see all of it.
 <<if in_party("companion.wren-ashby")>>
     Wren: I've served under men like him. They don't get tired.
 <<endif>>
-<<jump M7_Dream>>
+<<jump M7_End>>
 ===
 
 title: M7_RookDenounced
@@ -579,6 +647,20 @@ Inquisitor Rook: I asked you twice, under this roof. You had two chances to be a
 Inquisitor Rook: Ash is honest. I can wait.
 He keeps a lock too. A small one. #mark
 <<standing individual.matthias-rook -10>>
+<<jump M7_End>>
+===
+
+title: M7_End
+---
+// BB-1: the first chapter closes. The end screen comes before the epilogue dream: the choices made, the grant of
+// Lowmere and Lady Thorne's debts (settings.ending), and Duke Blackwood's note as its last card (R21). The story's
+// results are set and saved before the screen, so leaving to the main menu from it loses nothing; a Silverdell story
+// trigger plays the dream for a game loaded from that save.
+<<set_flag flag.m7-done true>>
+<<set_flag flag.lowmere-granted true>>
+<<quest_complete quest.unwritten-door>>
+<<autosave_now>>
+<<end_screen>>
 <<jump M7_Dream>>
 ===
 
@@ -644,16 +726,46 @@ title: M7_DreamReply
     I will find you again. You need not look for me. #mark
 <<endif>>
 You wake to lamps in every window of Silverdell, the lamps the town has lit for its dead, and the cold in your hand, quiet for now.
-<<jump M7_End>>
+<<jump M7_Morning>>
 ===
 
-title: M7_End
+title: M7_Morning
 ---
-<<set_flag flag.m7-done true>>
-<<quest_complete quest.unwritten-door>>
-<<autosave>>
-<<end_screen>>
+// BB-1: "Return to Silverdell". The next morning, with every result of the council in place: the vale stays open,
+// Wren's quest and the side quests can still be finished, and nothing here or after it undoes the ending.
+<<pass_until_hour 7>>
+<<autosave_now>>
 <<hint "The vale is still open. Finish what you started, or rest. The story continues.">>
+===
+
+title: CircleNote_Found
+---
+// BB-1 (R22, version A): played once, with the toast, when the unsigned note turns up in the pack: after the first
+// completed rest in Silverdell once M6 is done (settings.rest-notes). A Religion check against the level table's DC
+// names the sign as St. Morwen's, and nothing more. No reply, contact or quest follows in the first release.
+There is a folded paper in your pack that wasn't there last night. Nobody saw who left it.
+<<read readable.circle-note>>
+-> Study the sign scratched under the writing. #check:religion:level #check_by:choose #line:circle_note_religion
+    <<if check_passed()>>
+        <<set_flag flag.circle-sign-named true>>
+        A crown, upside down, inside a circle. It is St. Morwen's sign. You know the name, and nothing more.
+    <<else>>
+        A crown, upside down, inside a circle. You've seen nothing like it. A priest might know it.
+    <<endif>>
+-> Fold it away. #line:circle_note_away
+===
+
+title: Tobin_CircleNote
+---
+// BB-1 (R22): Father Tobin names the sign on the unsigned note as St. Morwen's, and nothing more. He offers until
+// the sign has been named (by him or by the Religion check), then never again.
+Father Tobin: You've a paper in your hand you keep folding and unfolding. Is it something a priest should see?
+-> Show him the sign scratched at the bottom. #line:tobin_circle_show
+    <<set_flag flag.circle-sign-named true>>
+    Father Tobin looks at the little crown for a long moment. Then he turns the paper face down.
+    Father Tobin: That is St. Morwen's sign. We don't speak of her. I'll say no more than that.
+-> It's nothing. Something else. #line:tobin_circle_later
+    <<jump Silverdell_FatherTobinMore>>
 ===
 
 title: M7_Claimant

@@ -73,6 +73,13 @@ namespace Crpg.Unity.Dialogue
                         SaveService.Current.RequestAutosave(reason);
                     }
                 },
+                AutosaveNow = reason =>
+                {
+                    if (SaveService.Current != null)
+                    {
+                        SaveService.Current.RequestAutosaveNow(reason);
+                    }
+                },
             };
             _storage.State = party.Dialogue;
             if (_runner.YarnProject != null)

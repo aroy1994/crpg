@@ -303,6 +303,13 @@ namespace Crpg.Game.Dialogue
         /// <summary>4c: applies the story's adjustments to a check read from tags (#dc_less). Returns the same check.</summary>
         public DialogueCheck Prepare(DialogueCheck check)
         {
+            // BB-1: "#check:religion:level" takes its DC from the level table, by the main character's level.
+            if (check != null && check.DcByLevel)
+            {
+                check.Dc = LevelBasedDc.ForLevel(Party.MainCharacter?.Level ?? 1);
+                check.DcByLevel = false;
+            }
+
             if (check?.DcLessFlag != null)
             {
                 check.Dc = Math.Max(1, check.Dc - Math.Max(0, Party.Flags.GetInt(check.DcLessFlag)));
@@ -481,6 +488,28 @@ namespace Crpg.Game.Dialogue
         public void ForgetLastCheck() => LastCheck = null;
 
         public void RequestAutosave() => Autosave("before a choice");
+
+        /// <summary>
+        /// BB-1: the <c>&lt;&lt;autosave_now&gt;&gt;</c> command: an autosave that the "one was made moments ago" rule can't
+        /// skip, for the few places where the story must be on disk (the end of the chapter). The Unity side points it
+        /// at the save system; until then it is an ordinary autosave.
+        /// </summary>
+        public Action<string> AutosaveNow { get; set; }
+
+        public void RequestAutosaveNow() => (AutosaveNow ?? Autosave)("the end of a chapter");
+
+        // ---- BB-1: the point of no return ----
+
+        /// <summary>
+        /// The <c>&lt;&lt;before_council&gt;&gt;</c> command: shows the card listing the side and companion quests still
+        /// unfinished and what each would add. It isn't kept in the Library (it is a warning, not a paper).
+        /// </summary>
+        public Crpg.Data.ReadableData ShowUnfinishedQuests()
+        {
+            var card = PointOfNoReturn.Card(Party);
+            Readables.Open(card);
+            return card;
+        }
 
         // ---- T-3: story items ----
 

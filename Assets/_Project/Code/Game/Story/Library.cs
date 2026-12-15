@@ -84,6 +84,31 @@ namespace Crpg.Game.Story
             _flags = flags ?? throw new ArgumentNullException(nameof(flags));
         }
 
+        /// <summary>BB-1: what a letter calls the player when no character is there to name (tests, a missing hero).</summary>
+        public const string NamelessPlayer = "friend";
+
+        /// <summary>
+        /// BB-1: the player character's name, for letters addressed to them (<see cref="ReadableData.PlayerToken"/>).
+        /// The party sets it; it is asked for each time a text is shown, so a renamed hero reads right.
+        /// </summary>
+        public Func<string> PlayerName { get; set; }
+
+        /// <summary>
+        /// BB-1: a readable's words as they show now: the first alternate whose flag is set (else its own text), with
+        /// the player's name filled in.
+        /// </summary>
+        public string TextOf(ReadableData readable)
+        {
+            var text = readable.Alternates.FirstOrDefault(a => _flags.GetBool(a.WhenFlag))?.Text ?? readable.Text;
+            if (text == null || text.IndexOf(ReadableData.PlayerToken, StringComparison.Ordinal) < 0)
+            {
+                return text;
+            }
+
+            var name = PlayerName?.Invoke();
+            return text.Replace(ReadableData.PlayerToken, string.IsNullOrWhiteSpace(name) ? NamelessPlayer : name);
+        }
+
         /// <summary>Raised when a text is found for the first time or a reward is given (the Journal can refresh).</summary>
         public event Action Changed;
 
@@ -158,7 +183,7 @@ namespace Crpg.Game.Story
                     Name = readable.Name,
                     Category = readable.Category,
                     Description = readable.Description,
-                    Text = readable.Text,
+                    Text = TextOf(readable),
                 };
             }
 

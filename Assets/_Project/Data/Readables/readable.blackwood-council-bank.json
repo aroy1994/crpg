@@ -1,0 +1,15 @@
+{
+  "id": "readable.blackwood-council-bank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood's Letter to the Council (to the Bank)",
+  "description": "Delivered under the raven seal the morning of the council. Whoever reads it aloud, it sounds like him.",
+  "traits": [],
+  "text": "To Factor Teague, for the House of Fennimore.\n\nMy thanks to Dame Constance for her plain dealing. A debt clearly named is a debt that can be settled, and I settle mine. I withdraw my offer for the Lady's paper, and I will not trouble the House's agent in Silverdell again.\n\nAs for the men accused, I am sure the House will find, as I do, that the quietest end is also the cheapest.\n\nWith respect, and with my account enclosed,\nRoderick Blackwood, Ravensmoor",
+  "alternates": [
+    {
+      "whenFlag": "flag.m7-proof-thin",
+      "text": "To Factor Teague, for the House of Fennimore.\n\nMy thanks to Dame Constance for her plain dealing. A debt clearly named is a debt that can be settled, and I settle mine. I withdraw my offer for the Lady's paper, and I will not trouble the House's agent in Silverdell again.\n\nI am also told the papers are forgeries. I am too old to be angry about such things.\n\nAs for the men accused, I am sure the House will find, as I do, that the quietest end is also the cheapest.\n\nWith respect, and with my account enclosed,\nRoderick Blackwood, Ravensmoor"
+    }
+  ]
+}

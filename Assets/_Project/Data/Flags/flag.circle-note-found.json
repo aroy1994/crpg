@@ -1,0 +1,10 @@
+{
+  "id": "flag.circle-note-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The unsigned note was left",
+  "description": "BB-1 (R22): the unsigned note turned up in the pack, after the first completed rest in Silverdell once M6 was done.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The rest notes (settings.rest-notes), after a rest."
+}

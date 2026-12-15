@@ -50,6 +50,15 @@ namespace Crpg.Game.Dialogue
         /// <summary>An int flag whose value is taken off the DC (see <see cref="DcLessTag"/>); applied by DialogueApi.Prepare.</summary>
         public string DcLessFlag { get; set; }
 
+        /// <summary>BB-1: written in place of the number ("#check:religion:level"): the DC comes from the level table.</summary>
+        public const string LevelDc = "level";
+
+        /// <summary>
+        /// BB-1: the DC is GM Core's DC for the main character's level, so the same line works at level 1 and level 20.
+        /// <see cref="Dc"/> is 0 until DialogueApi.Prepare fills it in.
+        /// </summary>
+        public bool DcByLevel { get; set; }
+
         /// <summary>"Diplomacy": the skill's name for the label.</summary>
         public string SkillName => Names(Skill);
 
@@ -67,9 +76,11 @@ namespace Crpg.Game.Dialogue
             }
 
             var parts = check.Substring(CheckTag.Length).Split(':');
-            if (parts.Length != 2 || !int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var dc))
+            var byLevel = parts.Length == 2 && parts[1] == LevelDc;
+            var dc = 0;
+            if (parts.Length != 2 || (!byLevel && !int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out dc)))
             {
-                throw new FormatException($"Check tag \"#{check}\" should look like #check:diplomacy:15.");
+                throw new FormatException($"Check tag \"#{check}\" should look like #check:diplomacy:15 (or #check:diplomacy:level).");
             }
 
             var skill = parts[0].StartsWith("skill.", StringComparison.Ordinal) ? parts[0] : "skill." + parts[0];
@@ -83,7 +94,7 @@ namespace Crpg.Game.Dialogue
                 throw new FormatException($"The option with \"#{check}\" needs a #line: ID so its attempt can be remembered.");
             }
 
-            var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, RetryOnImprove = list.Contains(RetryTag) };
+            var result = new DialogueCheck { LineId = lineId, Skill = skill, Dc = dc, DcByLevel = byLevel, RetryOnImprove = list.Contains(RetryTag) };
             result.DcLessFlag = list.FirstOrDefault(t => t.StartsWith(DcLessTag, StringComparison.Ordinal))?.Substring(DcLessTag.Length);
             var by = list.FirstOrDefault(t => t.StartsWith(ByTag, StringComparison.Ordinal))?.Substring(ByTag.Length);
             if (by == "choose")

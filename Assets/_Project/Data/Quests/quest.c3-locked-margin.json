@@ -25,5 +25,11 @@
       "objectives": []
     }
   ],
-  "failedText": "Vance is gone, and the locked margin with him. Someone else will have to read it."
+  "failedText": "Vance is gone, and the locked margin with him. Someone else will have to read it.",
+  "beforeNoReturn": {
+    "adds": "No proof. Vance reads the Elder rings at your next rest.",
+    "hideWhenFlag": "flag.c3-margin-read",
+    "listBeforeStarted": false,
+    "requiresCompanion": "companion.aurelian-vance"
+  }
 }

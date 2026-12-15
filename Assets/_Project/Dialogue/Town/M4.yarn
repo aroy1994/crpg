@@ -101,6 +101,10 @@ Sir Garrick: Such a terrible accident. Bad air, bad luck, an old mine. These thi
 Sir Garrick: The Duke would hate for any more of them to happen. To anyone. He asked me to make that easier.
 He sets a heavy purse on the well's edge. It clinks like a promise.
 Sir Garrick: Fifty crowns. Raven silver, but it spends. For your trouble, and for letting the dead rest. The mine is closed. Why go down again?
+// BB-1 (R19): Duke Blackwood's own letter comes folded round the purse. It is offered whether or not the coin is
+// taken, and it goes into the Library.
+Sir Garrick: And a letter, in His Grace's own hand. He insisted. Do read it. I'm in no hurry.
+<<read readable.blackwood-purse-letter>>
 <<if in_party("companion.tobias-underhill")>>
     Tobs keeps very still behind you, hat pulled low. Sir Garrick's eyes pass over him without stopping. Almost.
 <<endif>>
@@ -160,7 +164,7 @@ title: M4_VaneMark
 // U-1: a Mark favor. 4c-2: also a Whispered Secret, naming Harrow as Vane's captain and the powder buyer.
 <<mark favor>>
 He counts debts, not dead men. Look how his thumb strokes the purse. #mark
-His captain bought the powder. Harrow. Ask who signed for the Compact's kegs. #mark
+His captain bought the powder. Harrow. Ask who sold army kegs off the books. #mark
 <<set_flag flag.m4-harrow-whispered true>>
 <<set_flag flag.m4-vane-slipped true>>
 <<set_flag flag.m4-vane-read true>>
@@ -266,6 +270,15 @@ title: Silverdell_FatherTobin
 ===
 
 title: Silverdell_FatherTobinTalk
+---
+// BB-1 (R22): once the unsigned note has turned up, Father Tobin can name its sign.
+<<if flag("flag.circle-note-found") and not flag("flag.circle-sign-named")>>
+    <<jump Tobin_CircleNote>>
+<<endif>>
+<<jump Silverdell_FatherTobinMore>>
+===
+
+title: Silverdell_FatherTobinMore
 ---
 <<if flag("flag.m5-done") and not flag("flag.m6-done") and not flag("flag.m6-corvin-rite")>>
     <<jump Tobin_CorvinRite>>

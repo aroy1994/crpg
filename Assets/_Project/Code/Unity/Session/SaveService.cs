@@ -221,6 +221,16 @@ namespace Crpg.Unity.Session
 
         public void SaveManual(string name, SaveSlotInfo overwrite = null, Action<SaveResult> done = null) => StartSave(SaveKind.Manual, name, overwrite, done);
 
+        /// <summary>
+        /// BB-1: an autosave that isn't skipped for coming soon after the last one (the end of the chapter must be on
+        /// disk before the end screen offers the main menu). The other reasons to skip still apply.
+        /// </summary>
+        public void RequestAutosaveNow(string reason)
+        {
+            Slots.ResetAutosaveGap();
+            RequestAutosave(reason);
+        }
+
         /// <summary>An autosave now (skipped in combat, for the stand-in test party, or if one was made moments ago).</summary>
         public void RequestAutosave(string reason)
         {

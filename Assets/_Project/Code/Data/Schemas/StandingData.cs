@@ -53,11 +53,23 @@ namespace Crpg.Data
 
         public ExplorationSettingsData Exploration { get; set; }
 
+        /// <summary>BB-1: the end screen's lines that depend on who got the proof, and its last card.</summary>
+        public EndingSettingsData Ending { get; set; }
+
+        /// <summary>BB-1: papers that turn up in the pack after a rest (the unsigned note).</summary>
+        public RestNotesSettingsData RestNotes { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
-            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1) != 1)
+            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1)
+                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints or exploration)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending or restNotes)";
+            }
+
+            foreach (var problem in (Ending?.Check() ?? Enumerable.Empty<string>()).Concat(RestNotes?.Check() ?? Enumerable.Empty<string>()))
+            {
+                yield return problem;
             }
 
             if (Exploration != null && Exploration.Locks.Any(l => l.Dc <= 0 || l.Successes < 1))
@@ -78,6 +90,52 @@ namespace Crpg.Data
             foreach (var problem in Standing?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
+            }
+        }
+
+        public override IEnumerable<ContentReference> References()
+        {
+            foreach (var r in base.References())
+            {
+                yield return r;
+            }
+
+            foreach (var patron in Ending?.Patrons.Where(p => p?.ProofFlag != null) ?? Enumerable.Empty<EndingPatronData>())
+            {
+                yield return new ContentReference("ending.patrons.proofFlag", patron.ProofFlag, typeof(FlagData));
+            }
+
+            if (Ending?.LastCard != null)
+            {
+                yield return new ContentReference("ending.lastCard", Ending.LastCard, typeof(ReadableData));
+            }
+
+            foreach (var note in RestNotes?.Notes.Where(n => n != null) ?? Enumerable.Empty<RestNoteData>())
+            {
+                if (note.Readable != null)
+                {
+                    yield return new ContentReference("restNotes.readable", note.Readable, typeof(ReadableData));
+                }
+
+                if (note.Item != null)
+                {
+                    yield return new ContentReference("restNotes.item", note.Item, typeof(ItemData));
+                }
+
+                if (note.OnceFlag != null)
+                {
+                    yield return new ContentReference("restNotes.onceFlag", note.OnceFlag, typeof(FlagData));
+                }
+
+                foreach (var flag in note.RequiresFlags)
+                {
+                    yield return new ContentReference("restNotes.requiresFlags", flag, typeof(FlagData));
+                }
+
+                foreach (var area in note.Areas)
+                {
+                    yield return new ContentReference("restNotes.areas", area, typeof(AreaData));
+                }
             }
         }
     }
