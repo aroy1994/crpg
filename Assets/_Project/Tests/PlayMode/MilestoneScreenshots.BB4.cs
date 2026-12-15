@@ -45,7 +45,7 @@ namespace Crpg.Tests.PlayMode
                 var combat = Posed();
                 var exploration = Object.FindAnyObjectByType<ExplorationController>();
                 GiveTorch(exploration, exploration.PartyViews.First());
-                yield return FightAt("encounter.mine-vermin-nest", new Vector3(-2.5f, 0f, 1f));
+                yield return FightAt("encounter.mine-vermin-nest", new Vector3(-2f, 0f, 0.5f));
                 var hero = combat.Views.First(v => v.Side == CombatSide.Party && v.Combatant != null);
                 var foes = Bb4Foes(combat);
                 Assert.IsNotEmpty(foes, "the vermin nest");
@@ -68,7 +68,7 @@ namespace Crpg.Tests.PlayMode
                 // BB-4-2: the Breach, the Vigil. The warden drifts at the hero; a ward-frame takes a critical hit.
                 yield return MainQuestTownSceneTests.Go(SceneNames.MineBreach, "breach.from-deep");
                 combat = Posed();
-                yield return FightAt("encounter.breach-vigil-final", new Vector3(-4f, 0f, 1.5f));
+                yield return FightAt("encounter.breach-vigil-final", new Vector3(-5f, 0f, 2f));
                 hero = combat.Views.First(v => v.Side == CombatSide.Party && v.Combatant != null);
                 foes = Bb4Foes(combat);
                 var warden = foes.First(v => v.ContentId == "creature.vigil-warden");
