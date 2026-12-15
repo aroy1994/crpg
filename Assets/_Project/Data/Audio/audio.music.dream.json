@@ -5,7 +5,9 @@
   "name": "Dream",
   "description": "Dreams after a rest. Quiet, unreal. No pick yet.",
   "kind": "music",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/music/dream_01.ogg"
+  ],
   "volume": 0.45,
   "fade": 2.5
 }

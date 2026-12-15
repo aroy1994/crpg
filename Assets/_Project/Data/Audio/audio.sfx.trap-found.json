@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.trap-found",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trap found",
+  "description": "Someone spots a trap: a small, sharp warning.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/trap-found_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/trap-found_02.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

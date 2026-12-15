@@ -5,8 +5,11 @@
   "name": "Spell electricity",
   "description": "An electricity spell landing (a snap).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-electricity_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-electricity_02.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.market",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Market",
+  "description": "The market lane: goods handled, crates, coins. No voices.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/market_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 1
+}

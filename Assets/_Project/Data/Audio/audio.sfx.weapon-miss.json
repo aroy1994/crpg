@@ -5,8 +5,12 @@
   "name": "Weapon miss",
   "description": "A swing that misses (a whoosh).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/weapon-miss_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-miss_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/weapon-miss_03.ogg"
+  ],
   "volume": 0.6,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

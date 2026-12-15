@@ -5,8 +5,11 @@
   "name": "Spell cold",
   "description": "A cold spell landing (cracking frost).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-cold_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-cold_02.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

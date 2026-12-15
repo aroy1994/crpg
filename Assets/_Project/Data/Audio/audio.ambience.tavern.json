@@ -5,7 +5,9 @@
   "name": "Tavern",
   "description": "The Lucky Strike: low talk, mugs, a crackling hearth.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/tavern_01.ogg"
+  ],
   "volume": 0.5,
   "fade": 2
 }

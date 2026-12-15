@@ -140,6 +140,11 @@ namespace Crpg.Unity.Combat
                     }
 
                     Crpg.Unity.Audio.AudioDirector.Play(!fx.IsHit ? Crpg.Game.Audio.AudioIds.WeaponMiss : fx.IsCritical ? Crpg.Game.Audio.AudioIds.WeaponCriticalHit : Crpg.Game.Audio.AudioIds.WeaponHit, at);
+                    if (fx.IsHit)
+                    {
+                        HitVoice(fx);
+                    }
+
                     break;
                 case CombatFxKind.ShieldBlock:
                     Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.ShieldBlock, at);
@@ -151,6 +156,19 @@ namespace Crpg.Unity.Combat
                     Crpg.Unity.Audio.AudioDirector.Play(fx.Healing ? Crpg.Game.Audio.AudioIds.Heal : Crpg.Game.Audio.AudioIds.SpellImpact(fx.DamageType), at);
                     break;
             }
+        }
+
+        /// <summary>BB-3: whoever was hit makes their own sound (a squeal, a hiss, a grunt), if their data names one.</summary>
+        private void HitVoice(CombatFx fx)
+        {
+            var view = _controller.ViewOf(fx.Target);
+            if (view == null)
+            {
+                return;
+            }
+
+            var cue = Crpg.Game.Audio.CreatureSounds.WhenHit(Crpg.Unity.Content.ContentSource.Registry, view.ContentId, view.Side == CombatSide.Party);
+            Crpg.Unity.Audio.AudioDirector.Play(cue, view.transform.position, 0.8f);
         }
 
         private void Strike(CombatFx fx)

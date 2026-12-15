@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.chest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chest",
+  "description": "A chest or strongbox opens.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/chest_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/chest_02.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

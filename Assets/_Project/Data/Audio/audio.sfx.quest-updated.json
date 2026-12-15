@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.quest-updated",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quest updated",
+  "description": "A quest begins or moves on.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/quest-updated_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/quest-updated_02.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0,
+  "fade": 0
+}

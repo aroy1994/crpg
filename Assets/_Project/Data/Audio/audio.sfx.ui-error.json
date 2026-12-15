@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.ui-error",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interface refusal",
+  "description": "Something can't be done: a soft, low buzz.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/ui-error_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-error_02.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

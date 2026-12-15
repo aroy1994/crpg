@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.ward-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ward stone",
+  "description": "A ward stone's low hum.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/ward-stone_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 1
+}

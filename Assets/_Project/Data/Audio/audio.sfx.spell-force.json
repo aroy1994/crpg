@@ -5,8 +5,11 @@
   "name": "Spell force",
   "description": "A force spell landing (a thump).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-force_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-force_02.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

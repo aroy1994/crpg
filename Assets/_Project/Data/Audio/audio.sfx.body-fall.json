@@ -5,8 +5,12 @@
   "name": "Body fall",
   "description": "Someone falling to the ground.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/body-fall_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/body-fall_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/body-fall_03.ogg"
+  ],
   "volume": 0.7,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

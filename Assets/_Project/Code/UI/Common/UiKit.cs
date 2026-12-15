@@ -32,6 +32,14 @@ namespace Crpg.UI.Common
                 Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiClick);
                 onClick?.Invoke();
             });
+            // BB-3: a quiet tick as the pointer comes onto a button that can be pressed.
+            button.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                if (button.enabledInHierarchy)
+                {
+                    Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.UiHover);
+                }
+            });
             button.AddToClassList("crpg-button");
             foreach (var c in classes)
             {

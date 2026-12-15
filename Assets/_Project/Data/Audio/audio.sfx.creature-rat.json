@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-rat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rat",
+  "description": "A rat's squeak when it is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/creature-rat_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-rat_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-rat_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

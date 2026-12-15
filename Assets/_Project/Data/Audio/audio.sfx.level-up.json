@@ -1,0 +1,14 @@
+{
+  "id": "audio.sfx.level-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Level up",
+  "description": "A character gains a level.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/level-up_01.ogg"
+  ],
+  "volume": 0.75,
+  "pitchVariation": 0,
+  "fade": 0
+}

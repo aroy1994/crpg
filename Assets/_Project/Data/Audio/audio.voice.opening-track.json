@@ -1,0 +1,16 @@
+{
+  "id": "audio.voice.opening-track",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opening: the track",
+  "description": "Voice test (BB-3). Narration, the first line of the opening (Opening.yarn, Opening_Start). Kokoro voice bm_fable.",
+  "kind": "voice",
+  "clips": [
+    "Assets/_Project/Audio/Processed/voice/opening-track.ogg"
+  ],
+  "volume": 1,
+  "fade": 0,
+  "yarnLine": "",
+  "speaker": "",
+  "text": "The track to the Deepdelve climbs out of the valley in the last of the light."
+}

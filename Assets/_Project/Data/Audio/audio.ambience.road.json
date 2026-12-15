@@ -5,7 +5,9 @@
   "name": "Road",
   "description": "The open road and the Burnt Mill: wind, crows, dry grass.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/road_01.ogg"
+  ],
   "volume": 0.5,
   "fade": 3
 }

@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.torch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Torch",
+  "description": "A torch or lamp flame, close to.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/torch_01.ogg"
+  ],
+  "volume": 0.4,
+  "fade": 1
+}

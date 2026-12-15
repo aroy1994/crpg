@@ -15,9 +15,12 @@ namespace Crpg.Data
         public const string Effect = "effect";
         public const string Voice = "voice";
 
-        public static readonly IReadOnlyCollection<string> Kinds = new[] { Music, Ambience, Effect, Voice };
+        /// <summary>BB-3: a loop that sits at a spot in the world (a forge, a fire, the river) and fades with distance.</summary>
+        public const string Place = "place";
 
-        /// <summary>music, ambience, effect or voice: picks the mixer group and how it plays.</summary>
+        public static readonly IReadOnlyCollection<string> Kinds = new[] { Music, Ambience, Effect, Voice, Place };
+
+        /// <summary>music, ambience, effect, voice or place: picks the mixer group and how it plays.</summary>
         public string Kind { get; set; } = Effect;
 
         /// <summary>Asset paths of the clips; one is picked at random each time (a music cue plays them in turn).</summary>
@@ -35,13 +38,25 @@ namespace Crpg.Data
         /// <summary>What it's for and what would fill it (shown in docs/audio/needs.md).</summary>
         public string Notes { get; set; }
 
-        public bool IsLooping => Kind == Music || Kind == Ambience;
+        /// <summary>
+        /// BB-3, voice cues only: the Yarn line this clip speaks. <see cref="YarnLine"/> is the line's own ID (its
+        /// #line: tag) when it has one; without one the line is found by its speaker and its exact words.
+        /// </summary>
+        public string YarnLine { get; set; }
+
+        /// <summary>Voice cues: who says the line, as Yarn names them ("Wren"); empty for narration.</summary>
+        public string Speaker { get; set; }
+
+        /// <summary>Voice cues: the line's words, exactly as in the Yarn file.</summary>
+        public string Text { get; set; }
+
+        public bool IsLooping => Kind == Music || Kind == Ambience || Kind == Place;
 
         public override IEnumerable<string> CheckFields()
         {
             if (!Kinds.Contains(Kind))
             {
-                yield return $"kind \"{Kind}\" must be music, ambience, effect or voice";
+                yield return $"kind \"{Kind}\" must be music, ambience, effect, voice or place";
             }
 
             if (Volume < 0 || Volume > 1)
@@ -57,6 +72,11 @@ namespace Crpg.Data
             if (Fade < 0)
             {
                 yield return "fade can't be negative";
+            }
+
+            if (Kind == Voice && string.IsNullOrWhiteSpace(YarnLine) && string.IsNullOrWhiteSpace(Text))
+            {
+                yield return "a voice cue needs yarnLine (the line's ID) or text (the line's exact words)";
             }
 
             if (Clips.Any(string.IsNullOrWhiteSpace))

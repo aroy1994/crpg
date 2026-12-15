@@ -5,7 +5,9 @@
   "name": "Breach",
   "description": "The Breach: a deep hum from the wards, cold air moving.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/breach_01.ogg"
+  ],
   "volume": 0.5,
   "fade": 3
 }

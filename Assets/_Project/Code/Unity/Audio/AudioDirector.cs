@@ -33,10 +33,16 @@ namespace Crpg.Unity.Audio
 
         private const int EffectVoices = 10;
 
+        /// <summary>BB-3: the same cue asked for again within this long is one sound, not two on top of each other.</summary>
+        private const float SameCueGap = 0.06f;
+
         private static AudioDirector _instance;
 
         private readonly List<AudioSource> _effects = new List<AudioSource>();
         private readonly Dictionary<string, int> _nextClip = new Dictionary<string, int>();
+        private readonly Dictionary<string, float> _lastPlayed = new Dictionary<string, float>();
+        private PartySounds _partySounds;
+        private AudioSource _voice;
         private AudioSource[] _music;
         private int _musicActive;
         private AudioSource _ambience;
@@ -71,18 +77,61 @@ namespace Crpg.Unity.Audio
         /// <summary>The effect cues asked for, newest last (tests check the hooks fire).</summary>
         public List<string> EffectsAsked { get; } = new List<string>();
 
+        /// <summary>BB-3: picks each effect's clip and pitch. Tests swap in one with fixed numbers.</summary>
+        public VariantPicker Picker { get; set; } = new VariantPicker();
+
+        /// <summary>BB-3: the pitch the last effect played at (1 when its cue has no pitch variation).</summary>
+        public float LastPitch { get; private set; } = 1f;
+
+        /// <summary>BB-3: the voice cues asked for, newest last (the voice test's lines).</summary>
+        public List<string> VoicesAsked { get; } = new List<string>();
+
+        public AudioSource VoiceSource => _voice;
+
         public AudioSource ActiveMusicSource => _music?[_musicActive];
 
         /// <summary>Plays an effect cue, at a point in the world or flat (UI). Missing cues and clips are ignored.</summary>
-        public static void Play(string cueId, Vector3? at = null)
+        /// <param name="volumeScale">BB-3: on top of the cue's own volume (townsfolk's footsteps are quieter than the party's).</param>
+        public static void Play(string cueId, Vector3? at = null, float volumeScale = 1f)
         {
             if (string.IsNullOrEmpty(cueId) || !Application.isPlaying)
             {
                 return;
             }
 
-            Instance.PlayEffect(cueId, at);
+            Instance.PlayEffect(cueId, at, volumeScale);
         }
+
+        /// <summary>BB-3: speaks a voice cue through the mixer's Voice group, stopping the line before it.</summary>
+        public static void PlayVoice(AudioCueData cue)
+        {
+            if (cue == null || !Application.isPlaying)
+            {
+                return;
+            }
+
+            Instance.Speak(cue);
+        }
+
+        /// <summary>BB-3: stops a voiced line (the player moved on).</summary>
+        public static void StopVoice()
+        {
+            if (_instance != null && _instance._voice != null && _instance._voice.isPlaying)
+            {
+                _instance._voice.Stop();
+            }
+        }
+
+        /// <summary>BB-3: the first clip of a cue that is imported, or null (a place sound loops it).</summary>
+        public static AudioClip FirstClip(AudioCueData cue)
+        {
+            var library = AudioLibrary.Load();
+            return cue == null || library == null ? null : cue.Clips.Select(library.Clip).FirstOrDefault(c => c != null);
+        }
+
+        public static AudioCueData CueOf(string id) => Cue(id);
+
+        public static AudioMixerGroup MixerGroup(string name) => Group(name);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot() => _ = Instance;
@@ -95,6 +144,10 @@ namespace Crpg.Unity.Audio
             {
                 _effects.Add(MakeSource("Effect " + i, EffectsGroup, false));
             }
+
+            _voice = MakeSource("Voice", VoiceGroup, false);
+            _partySounds = new PartySounds(id => PlayEffect(id, null));
+            gameObject.AddComponent<FootstepSounds>();
 
             SceneManager.activeSceneChanged += OnSceneChanged;
         }
@@ -262,7 +315,7 @@ namespace Crpg.Unity.Audio
 
         // ---- Effects ----
 
-        private void PlayEffect(string cueId, Vector3? at)
+        private void PlayEffect(string cueId, Vector3? at, float volumeScale = 1f)
         {
             EffectsAsked.Add(cueId);
             if (EffectsAsked.Count > 200)
@@ -277,15 +330,47 @@ namespace Crpg.Unity.Audio
                 return;
             }
 
+            // BB-3: a burst of the same event (a quest update and its XP line, four people stepping at once) is one sound.
+            if (_lastPlayed.TryGetValue(cueId, out var last) && Time.unscaledTime - last < SameCueGap && Time.unscaledTime >= last)
+            {
+                return;
+            }
+
+            _lastPlayed[cueId] = Time.unscaledTime;
+
             var source = _effects.FirstOrDefault(s => !s.isPlaying) ?? _effects.OrderBy(s => s.time).Last();
             source.outputAudioMixerGroup = Group(cue.Kind == AudioCueData.Voice ? VoiceGroup : EffectsGroup);
             source.transform.position = at ?? Vector3.zero;
             // World sounds are partly placed (louder near the camera); UI and door sounds are flat.
             source.spatialBlend = at.HasValue ? 0.5f : 0f;
-            source.pitch = 1f + (Random.Range(-1f, 1f) * (float)cue.PitchVariation);
+            LastPitch = Picker.Pitch(cue.PitchVariation);
+            source.pitch = LastPitch;
             source.clip = clip;
-            source.volume = (float)cue.Volume;
+            source.volume = (float)cue.Volume * Mathf.Clamp01(volumeScale);
             source.Play();
+        }
+
+        private void Speak(AudioCueData cue)
+        {
+            VoicesAsked.Add(cue.Id);
+            if (VoicesAsked.Count > 200)
+            {
+                VoicesAsked.RemoveRange(0, 100);
+            }
+
+            var clip = FirstClip(cue);
+            if (clip == null)
+            {
+                return; // not imported: the line is read in silence, as every other line is
+            }
+
+            _voice.Stop();
+            _voice.outputAudioMixerGroup = Group(VoiceGroup);
+            _voice.spatialBlend = 0f;
+            _voice.pitch = 1f;
+            _voice.clip = clip;
+            _voice.volume = (float)cue.Volume;
+            _voice.Play();
         }
 
         // ---- Hooks on the party: coins and the Mark ----
@@ -304,6 +389,7 @@ namespace Crpg.Unity.Audio
             }
 
             _watchedParty = party;
+            _partySounds?.Attach(party);
             if (party != null)
             {
                 party.Purse.Changed += OnPurseChanged;
@@ -342,7 +428,8 @@ namespace Crpg.Unity.Audio
 
             if (!cue.IsLooping)
             {
-                return clips[Random.Range(0, clips.Count)];
+                // BB-3: a random variant, never the same one twice running.
+                return clips[Picker.Pick(cue.Id, clips.Count)];
             }
 
             _nextClip.TryGetValue(cue.Id, out var index);

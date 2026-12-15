@@ -5,7 +5,9 @@
   "name": "Mine",
   "description": "The mine: dripping water, creaking timbers, far-off stone settling.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/mine_01.ogg"
+  ],
   "volume": 0.55,
   "fade": 3
 }

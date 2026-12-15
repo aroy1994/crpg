@@ -5,8 +5,11 @@
   "name": "Spell poison",
   "description": "A poison spell (a wet hiss).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-poison_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-poison_02.ogg"
+  ],
   "volume": 0.7,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

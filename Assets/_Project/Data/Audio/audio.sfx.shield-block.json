@@ -5,8 +5,12 @@
   "name": "Shield block",
   "description": "A blow stopped by a shield (a dull clang).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/shield-block_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/shield-block_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/shield-block_03.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

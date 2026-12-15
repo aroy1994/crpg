@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.library-add",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Library text",
+  "description": "A book or page goes into the Library.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/library-add_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/library-add_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/library-add_03.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

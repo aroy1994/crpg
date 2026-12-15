@@ -5,7 +5,9 @@
   "name": "Chapel",
   "description": "The chapel: a hush, a creaking pew, faint wind outside.",
   "kind": "ambience",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/chapel_01.ogg"
+  ],
   "volume": 0.45,
   "fade": 3
 }

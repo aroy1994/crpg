@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.footstep-wood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep on wood",
+  "description": "A boot on floorboards: the Lucky Strike.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/footstep-wood_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-wood_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-wood_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-wood_04.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-wood_05.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

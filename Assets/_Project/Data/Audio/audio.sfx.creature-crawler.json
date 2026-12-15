@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.creature-crawler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rubble crawler",
+  "description": "Chitin clicking and scraping when a crawler is hit.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/creature-crawler_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-crawler_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/creature-crawler_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

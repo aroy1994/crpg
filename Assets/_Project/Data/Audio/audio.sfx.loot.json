@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.loot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Loot",
+  "description": "The party picks something up.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/loot_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/loot_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/loot_03.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

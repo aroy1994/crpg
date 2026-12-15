@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.ui-open",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Panel opens",
+  "description": "A window or menu opens.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/ui-open_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-open_02.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

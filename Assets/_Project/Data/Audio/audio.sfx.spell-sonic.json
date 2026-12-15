@@ -5,8 +5,11 @@
   "name": "Spell: sonic",
   "description": "A sound spell (a ringing crack).",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/spell-sonic_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/spell-sonic_02.ogg"
+  ],
   "volume": 0.8,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }

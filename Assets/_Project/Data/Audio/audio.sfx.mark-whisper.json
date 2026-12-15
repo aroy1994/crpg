@@ -5,8 +5,11 @@
   "name": "Mark whisper",
   "description": "The Mark growing: a faint whisper no one else hears.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/mark-whisper_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/mark-whisper_02.ogg"
+  ],
   "volume": 0.6,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0,
   "fade": 0
 }

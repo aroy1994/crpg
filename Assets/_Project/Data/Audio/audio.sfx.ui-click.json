@@ -5,8 +5,12 @@
   "name": "Ui click",
   "description": "A button press.",
   "kind": "effect",
-  "clips": [],
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/ui-click_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-click_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/ui-click_03.ogg"
+  ],
   "volume": 0.4,
-  "pitchVariation": 0.08,
+  "pitchVariation": 0.05,
   "fade": 0
 }
