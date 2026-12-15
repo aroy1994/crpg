@@ -679,6 +679,8 @@ namespace Crpg.Editor
             material.SetColor("_EmissionColor", emission ?? Color.black);
 
             EditorUtility.SetDirty(material);
+            // CC-1: while the lit look is live, the material is turned into its lit form here (ArtLookConverter).
+            Art.ArtLookConverter.Finish(material);
             return material;
         }
 

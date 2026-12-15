@@ -407,6 +407,8 @@ namespace Crpg.Editor
             // Thinner than the Polytope portraits' 0.0035: at the game camera's distance a thick ink line turns to scribble.
             material.SetFloat("_OutlineWidth", 0.0025f);
             EditorUtility.SetDirty(material);
+            // CC-1: while the lit look is live, the material moves to Crpg/Art/FigureLit here (ArtLookConverter).
+            Art.ArtLookConverter.FinishFigure(material);
             AssetDatabase.SaveAssets();
             return material;
         }
