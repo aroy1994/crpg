@@ -96,6 +96,14 @@ namespace Crpg.Data
         /// <summary>BB-3: the sound it makes when it is hit (an audio cue: a squeal, a hiss, a grunt). Empty: none.</summary>
         public string Sound { get; set; }
 
+        /// <summary>
+        /// BB-4: how its body moves when it has no humanoid rig ("lurch", "scuttle", "flutter", "drift", "rigid", "ooze").
+        /// Leave it out and the game works it out from the traits and speeds; set it only where that guess is wrong.
+        /// </summary>
+        public string Motion { get; set; }
+
+        public static readonly IReadOnlyCollection<string> MotionKinds = new[] { "lurch", "scuttle", "flutter", "drift", "rigid", "ooze" };
+
         public const string UndeadTrait = "trait.undead";
 
         public StatBlockCreature ToStatBlockCreature()
@@ -168,6 +176,11 @@ namespace Crpg.Data
             if (!Known.Sizes.Contains(Size))
             {
                 yield return $"unknown size \"{Size}\"";
+            }
+
+            if (Motion != null && !MotionKinds.Contains(Motion))
+            {
+                yield return $"unknown motion \"{Motion}\" (use one of: {string.Join(", ", MotionKinds)})";
             }
 
             if (HitPoints <= 0 || Speed < 0 || ArmorClass <= 0)

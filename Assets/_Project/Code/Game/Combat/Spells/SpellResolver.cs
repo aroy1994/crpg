@@ -140,6 +140,7 @@ namespace Crpg.Game.Combat.Spells
                 DamageType = numbers.Damage.Select(d => d.Type).FirstOrDefault(),
                 Healing = effect.HealingHarms != null || spell.Traits.Contains("trait.healing"),
                 Ranged = true,
+                IsAttack = numbers.Defense == "ac" || spell.Traits.Contains(AttackTrait), // BB-4: a thrown bolt rather than a beam
                 Area = target.Point.HasValue ? AreaFor(caster, numbers, target.Point.Value) : null,
             });
 

@@ -28,12 +28,13 @@ namespace Crpg.Editor
             ("cold", "Hits and explosions/Snow hit.prefab", "AoE effects/Snow AOE.prefab"),
             ("electricity", "Hits and explosions/Electro hit.prefab", "AoE effects/Laser AOE.prefab"),
             ("vitality", "Hits and explosions/Holy hit.prefab", "Hits and explosions/Holy hit.prefab"),
-            ("void", "Sparks/Sparks explode pink.prefab", "AoE effects/Smoke AOE explosion.prefab"),
+            // BB-4 (W17): nothing pink or violet for void; it's smoke and shadow (the game adds the dark itself).
+            ("void", "Smoke effects/Smoke puff.prefab", "AoE effects/Smoke AOE explosion.prefab"),
             ("mental", "Sparks/Sparks explode pink.prefab", "AoE effects/Plexus AoE.prefab"),
             ("force", "Sparks/Sparks explode blue.prefab", "AoE effects/AoE slash blue.prefab"),
-            ("sound", "Sparks/Sparks explode yellow.prefab", "AoE effects/Ground AOE explosion.prefab"),
+            ("sonic", "Sparks/Sparks explode yellow.prefab", "AoE effects/Ground AOE explosion.prefab"), // BB-4: was "sound", which no spell deals
             ("acid", "Hits and explosions/Green hit.prefab", "AoE effects/AoE slash green.prefab"),
-            ("poison", "Hits and explosions/Green hit.prefab", "AoE effects/AoE slash green.prefab"),
+            ("poison", "Hits and explosions/Green hit.prefab", "Smoke effects/Smoke puff.prefab"), // BB-4: a haze, not acid's slash
             ("physical", "Sparks/Sparks explode white.prefab", "AoE effects/Ground AOE explosion.prefab"),
         };
 
@@ -56,6 +57,7 @@ namespace Crpg.Editor
             library.glow = SaveMaterial("Fx_SoftGlow", "Crpg/Effects/SoftGlow", m => m.SetColor("_Color", Color.white));
             library.flash = SaveMaterial("Fx_HitFlash", "Crpg/Effects/HitFlash", m => m.SetFloat("_Intensity", 1f));
             library.behind = SaveMaterial("Fx_BehindSilhouette", "Crpg/Effects/BehindSilhouette", m => m.SetFloat("_Margin", 0.4f));
+            library.shade = SaveMaterial("Fx_SoftShade", "Crpg/Effects/SoftShade", m => m.SetColor("_Color", Color.white));
 
             var havePack = AssetDatabase.IsValidFolder(HovlPack.TrimEnd('/'));
             if (!havePack)

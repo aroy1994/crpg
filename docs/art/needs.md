@@ -38,3 +38,42 @@ The imported packs only have movement: Kevin Iglesias *Human Basic Motions FREE*
 
 Mixamo needs a free Adobe account, so only the owner can download from it. Download as FBX for Unity, "without skin", 30 fps, and put the clips in `Assets/ThirdParty/Animations/` (outside `_Project`, like the other packs), then add a row to `docs/third-party-assets.md`. That folder is in `.gitignore`: the licenses let us use the clips in the game but not share the raw files in a public repo. Hooking the clips into `CombatFeedback` (play the clip, then the effect) is a small follow-up task.
 
+
+## Creatures and effects (BB-4)
+
+Where every creature stands after BB-4. **Rigged** means a model with its own skeleton and clips; **code-driven** means a model with no skeleton whose whole body (and named parts) is moved by code (`CreatureMotion`, `CreatureParts`); **stand-in** means a body put together from primitives in `GreyboxBuilder.Vermin.cs`, also code-driven, waiting for a real model. No rigged rat was in `Tools\Meshy\_incoming\` (only the thirty-one humanoid FBX files), so the tunnel rat is a stand-in for now.
+
+How a creature moves is chosen from its data: its traits, its size, whether it has a fly Speed, or the stat block's optional `"motion"` field (`lurch`, `scuttle`, `flutter`, `drift`, `rigid`, `ooze`). A new creature moves without any code.
+
+| Creature | ID | Body | Motion | Death | Still needed |
+|---|---|---|---|---|---|
+| Tunnel Rat | `creature.giant-rat` | stand-in (primitives: legs, tail) | scuttle | folds flat | **A rigged quadruped rat** (idle, run, bite, hit, death). Meshy's quadruped rig would do; put the FBX in `Tools\Meshy\_incoming\`. |
+| Touched Rat | `creature.touched-rat` | the rat stand-in + violet frost | scuttle, held still, twitches | folds flat | the same rat model; the frost is laid over it automatically |
+| Rubble Crawler | `creature.giant-centipede` | stand-in (7 plates, 14 legs, mandibles) | scuttle, rippling | folds flat, legs curl | a rigged crawler or centipede |
+| Touched Crawler | `creature.touched-crawler` | the crawler stand-in + frost | scuttle, held still | folds flat | the same crawler model |
+| Sluggard | `creature.touched-sluggard` | a short, heavy crawler stand-in + frost | scuttle, held still | folds flat | the same crawler model, fattened |
+| Gallery Bat | `creature.giant-bat` | stand-in (wings beat) | flutter (hangs in the air, swoops) | drops and folds | a rigged bat (not in a story encounter yet) |
+| Hollowling | `creature.touched-hollowling` | a small bat stand-in with a sting + frost | flutter, held still | drops and folds | the same bat model |
+| Shaft Spider | `creature.hunting-spider` | stand-in (8 jointed legs, fangs) | scuttle | folds flat, legs curl | a rigged spider (not in a story encounter yet) |
+| Stood-Up | `creature.touched-wretch` | Blender figure `stood_up` + frost | lurch (its data says so), held still | tips over | nothing |
+| Touched Horror | `creature.touched-horror` | Blender figure `touched_horror` + frost + the knot (frost, shadow, stolen ward-light, made in code) | scuttle, held still | folds flat, the knot goes out | a version with separate legs (named `SideLeg 0L`…) would let them move |
+| Sump Slime | `creature.sump-ooze` | Blender figure `sump_slime` | ooze (pulses, stretches) | melts flat | nothing |
+| Vigil Warden | `creature.vigil-warden` | Blender figure `vigil_warden`, ghost shader | drift | fades, ward-light rises | nothing (never rigged: it has no body) |
+| Vigil Sentinel | `creature.vigil-phantom-knight` | Blender figure `vigil_sentinel`, ghost shader | drift | fades | nothing |
+| Ward-Wraith | `creature.ward-wraith` | Blender figure `ward_wraith`, ghost shader | drift, held still | fades | nothing |
+| Ward-Frame | `creature.vigil-armor` | Blender figure `ward_frame` + three loose bands of ward-light (made in code) | rigid (stiff, shudders when struck) | the bands drop and it collapses into a heap | a version of `ward_frame` exported as separate bands (named `Band A`…) so the real bands move, not only the added ones |
+| The Hands | `creature.vigil-stone-guardian` | Blender figure `vigil_hands` (one mesh) | rigid | topples | a version with the two hands as separate objects (named `Arm L`, `Arm R`) so they can reach and grab |
+| People (Hollow Banners, Blackwood, Grey Company, Wren, Mags, Harrow) | | Meshy or Polytope humanoids | the shared humanoid controller (Z-6), not this system | their own clips | see "Animations" above |
+| Thornling, Kindle Wisp, Bone Sentry, Bewitched Broom, the brood-mother | | capsules (not in the first release's encounters) | chosen from their traits like any other | tip over, fade or fall as their kind does | models, when they're used |
+
+A rigged model replaces a stand-in by being added to `FigureLooks` in `GreyboxBuilder.Figures.cs`. If it has clips, give it an Animator and its own driver; if it has none, name its moving parts (`Leg…`, `SideLeg…`, `Arm…`, `Wing…`, `Tail…`, `Segment…`, `Mandible…`, `Band…`, ending in `L` or `R`) and the code moves them.
+
+### Reference pictures that would have helped
+
+- The tunnel rat and the rubble crawler (how big against a person, how many legs, what "pale" means for the crawler).
+- The Sluggard and the Hollowling: the stat blocks say "a crawler gone heavy" and "a cave bat hollowed out by the cold", and the stand-ins follow those words only.
+- The Ward-Frame coming apart, and The Hands reaching.
+
+### Spell effects (BB-4)
+
+Every damage type has its own look in four shapes (bolt, ray, cone, burst), chosen from the spell's data. The Hovl *Magic Effects FREE* pack has impacts and area bursts but **no projectiles, beams or cones**, so those three shapes are our own particle systems in each element's color and behavior. A free pack with bolts and beams (search "projectiles free" on the Asset Store) would make them richer.

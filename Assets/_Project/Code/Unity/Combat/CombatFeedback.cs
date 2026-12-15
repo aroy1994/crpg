@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Crpg.Game.Animation;
 using Crpg.Game.Combat;
 using Crpg.Game.Combat.Spells;
 using Crpg.Unity.Movement;
@@ -26,6 +27,9 @@ namespace Crpg.Unity.Combat
         /// <summary>How long a hit flash lasts, in seconds.</summary>
         public const float FlashSeconds = 0.18f;
 
+        /// <summary>BB-4: a body standing lower than this (meters to its middle) is a small creature: effects aim at its middle.</summary>
+        public const float SmallBodyHeight = 0.6f;
+
         private static readonly int IntensityId = Shader.PropertyToID("_Intensity");
         private static readonly int ColorId = Shader.PropertyToID("_FlashColor");
 
@@ -35,6 +39,7 @@ namespace Crpg.Unity.Combat
         private Material _glow;
         private Material _trail;
         private Material _flash;
+        private Material _shade;
         private float _boltArrives;
 
         /// <summary>Every beat played so far (tests check combat showed what happened).</summary>
@@ -54,6 +59,8 @@ namespace Crpg.Unity.Combat
                 _trail = new Material(_glow);
                 _trail.SetFloat("_Trail", 1f);
             }
+
+            _shade = CreatureAuras.Shade; // BB-4: shadow for void; null where the shader isn't in the build (void then shows pale)
         }
 
         private void OnEnable()
@@ -62,6 +69,8 @@ namespace Crpg.Unity.Combat
             {
                 _controller.FxShown += Play;
             }
+
+            CreatureMotion.MomentPlayed += OnMoment;
         }
 
         private void OnDisable()
@@ -70,6 +79,8 @@ namespace Crpg.Unity.Combat
             {
                 _controller.FxShown -= Play;
             }
+
+            CreatureMotion.MomentPlayed -= OnMoment;
 
             foreach (var flash in _flashes)
             {
@@ -238,75 +249,402 @@ namespace Crpg.Unity.Combat
             target.Nudge(side * 0.12f);
         }
 
+        // ---- Deaths ----
+
+        /// <summary>How many death puffs have played (tests).</summary>
+        public int DeathsShown { get; private set; }
+
+        /// <summary>
+        /// BB-4: what a code-driven creature leaves in the air as it goes: ward-light rising from a ghost that fades,
+        /// violet frost falling from one of the Touched, sparks from a construct coming apart, a little dust from
+        /// anything else. No wounds, nothing torn (Teen). Humanoids fall with their own clips and need nothing here.
+        /// </summary>
+        private void OnMoment(CombatantView view, CreatureMoment moment)
+        {
+            if (moment != CreatureMoment.Death || view == null || view.Combatant == null || _controller.ViewOf(view.Combatant) != view)
+            {
+                return;
+            }
+
+            var profile = view.GetComponent<CreatureMotion>()?.Profile;
+            if (profile == null)
+            {
+                return;
+            }
+
+            DeathsShown++;
+            var at = Chest(view);
+            var touched = view.Combatant.StatBlock != null && view.Combatant.StatBlock.Traits.Contains(CreatureMotionPlanner.TouchedTrait);
+            if (touched)
+            {
+                Burst(at, CreatureAuras.TouchedViolet, 26, 1.1f, 0.1f, 1f, Vector3.up, 70f, 0.25f, 0.3f);
+            }
+            else if (profile.Gait == CreatureGait.Drift)
+            {
+                Burst(at, CreatureAuras.WardLight, 30, 0.9f, 0.1f, 1.3f, Vector3.up, 30f, -0.15f, 0.35f);
+                FlashLight(at, CreatureAuras.WardLight, 2f, 0.6f);
+            }
+            else if (profile.Gait == CreatureGait.Rigid)
+            {
+                Burst(at, new Color(1f, 0.85f, 0.6f), 22, 3.5f, 0.08f, 0.4f, null, 180f, 1.5f);
+            }
+            else if (profile.Gait != CreatureGait.Ooze)
+            {
+                Burst(view.transform.position + (Vector3.up * 0.15f), new Color(0.3f, 0.27f, 0.23f), 14, 0.9f, 0.3f, 0.6f, Vector3.up, 80f, 0f, 0.3f);
+            }
+        }
+
         // ---- Spells ----
+
+        /// <summary>BB-4: the last spell effect chosen (tests check a spell showed the shape and element its data calls for).</summary>
+        public SpellEffectPlan LastPlan { get; private set; }
 
         private void SpellCast(CombatFx fx)
         {
             var caster = _controller.ViewOf(fx.Source);
             var target = _controller.ViewOf(fx.Target);
-            var color = CombatFxColors.For(fx.DamageType, fx.Healing);
+            // BB-4: the shape and the element come from the spell's data (area, damage type, attack roll), not its ID.
+            var plan = SpellEffectPlanner.Plan(fx);
+            LastPlan = plan;
+            var color = fx.Healing ? CombatFxColors.For(null, true) : CombatFxColors.Of(plan.Look);
             if (caster != null)
             {
                 // The gathering light in the caster's hands.
-                Burst(Chest(caster) + (Vector3.up * 0.2f), color, 18, 1.2f, 0.12f, 0.45f, null, 180f, -0.3f);
+                Dress(Burst(Chest(caster) + (Vector3.up * 0.2f), color, 18, 1.2f, 0.12f, 0.45f, null, 180f, -0.3f), plan.Look, false);
                 FlashLight(Chest(caster), color, 2f, 0.3f);
             }
 
             if (fx.Area != null)
             {
-                _boltArrives = Time.time + Area(fx, color);
+                _boltArrives = Time.time + Area(fx, plan, color);
                 return;
             }
 
-            if (caster != null && target != null && target != caster)
+            if (caster == null || target == null || target == caster)
             {
-                _boltArrives = Time.time + Bolt(Chest(caster), Chest(target), color, 0.11f, BoltSpeed, true);
+                return;
             }
+
+            _boltArrives = Time.time + (plan.Shape == SpellEffectShape.Ray
+                ? Ray(Chest(caster), Chest(target), plan, color, _controller.Feet.ToUnits(plan.WidthFeet))
+                : SpellBolt(Chest(caster), Chest(target), plan, color));
         }
 
         /// <summary>Plays a spell's area; returns the seconds until it reaches the creatures in it.</summary>
-        private float Area(CombatFx fx, Color color)
+        private float Area(CombatFx fx, SpellEffectPlan plan, Color color)
         {
             var area = fx.Area;
             var origin = _controller.Terrain.ToWorld(area.Origin) + (Vector3.up * 0.3f);
             var aim = _controller.Terrain.ToWorld(area.Aim) + (Vector3.up * 0.3f);
-            var size = _controller.Feet.ToUnits(area.SizeFeet);
+            var size = _controller.Feet.ToUnits(plan.SizeFeet);
             var direction = Flat(aim - origin);
-            switch (area.Shape)
+            switch (plan.Shape)
             {
-                case AreaShape.Cone:
-                    // A spray from the caster's hands, filling the cone's 90 degrees out to its length.
-                    Burst(origin + (direction * 0.4f), color * 1.6f, 160, size * 2.2f, 0.35f, 0.5f, direction, SpellArea.ConeHalfAngleDegrees * 0.9f, 0f);
-                    Burst(origin + (direction * 0.4f), color, 60, size * 1.3f, 0.7f, 0.7f, direction, SpellArea.ConeHalfAngleDegrees * 0.7f, 0f);
-                    FlashLight(origin + (direction * size * 0.5f), color, 5f, 0.5f, size + 3f);
-                    return 0.25f;
-                case AreaShape.Line:
-                    var end = origin + (direction * size);
-                    Bolt(origin, end, color, 0.18f, BoltSpeed * 2f, true);
-                    return 0.2f;
-                case AreaShape.Emanation:
-                    Ring(origin, size, color);
-                    return 0.15f;
+                case SpellEffectShape.Cone:
+                    return Cone(origin, direction, size, plan, color);
+                case SpellEffectShape.Ray:
+                    // A line area: a beam as wide as the rules say, from the caster's hands to its end.
+                    return Ray(origin + (Vector3.up * 0.7f), origin + (Vector3.up * 0.7f) + (direction * size), plan, color, _controller.Feet.ToUnits(plan.WidthFeet));
                 default:
+                    if (plan.AroundCaster)
+                    {
+                        Circle(origin, size, plan, color, null);
+                        return 0.15f;
+                    }
+
                     var center = aim;
                     var delay = 0f;
                     var caster = _controller.ViewOf(fx.Source);
                     if (caster != null && (center - Chest(caster)).sqrMagnitude > 4f)
                     {
-                        delay = Bolt(Chest(caster), center + (Vector3.up * 0.6f), color, 0.13f, BoltSpeed, true);
+                        delay = SpellBolt(Chest(caster), center + (Vector3.up * 0.6f), plan, color);
                     }
 
-                    StartCoroutine(After(delay, () =>
-                    {
-                        var entry = _library?.For(fx.Healing ? "vitality" : fx.DamageType);
-                        if (!Spawn(entry?.area, center, Mathf.Max(0.6f, size / 3f)))
-                        {
-                            Ring(center, size, color);
-                        }
-
-                        FlashLight(center + Vector3.up, color, 5f, 0.45f, size + 3f);
-                    }));
+                    StartCoroutine(After(delay, () => Circle(center, size, plan, color, _library?.For(plan.Look.Element)?.area)));
                     return delay + 0.1f;
+            }
+        }
+
+        /// <summary>A thrown bolt in its element: the orb and its trail, shedding the element's own litter as it flies.</summary>
+        private float SpellBolt(Vector3 from, Vector3 to, SpellEffectPlan plan, Color color)
+        {
+            var seconds = Bolt(from, to, color, 0.11f, BoltSpeed, true, plan.Look);
+            if (plan.Look.Motif == EffectMotif.Arcs)
+            {
+                Arc(from, to, color, 0.06f, seconds + 0.1f);
+            }
+
+            return seconds;
+        }
+
+        /// <summary>
+        /// A beam, there at once and gone in a breath: a straight line of light (jagged for electricity, a thread of
+        /// shadow for void) with the element's particles along it. Returns the seconds until it lands.
+        /// </summary>
+        private float Ray(Vector3 from, Vector3 to, SpellEffectPlan plan, Color color, float width)
+        {
+            var along = to - from;
+            var length = along.magnitude;
+            if (length < 0.05f)
+            {
+                return 0f;
+            }
+
+            if (plan.Look.Motif == EffectMotif.Arcs)
+            {
+                Arc(from, to, color, Mathf.Max(0.08f, width * 0.35f), 0.3f);
+                Arc(from, to, color * 0.7f, Mathf.Max(0.05f, width * 0.2f), 0.22f);
+            }
+            else
+            {
+                Beam(from, to, plan.Look.Dark ? color * 0.45f : color * 1.3f, Mathf.Max(0.07f, width), 0.3f);
+            }
+
+            var fill = Burst(from + (along * 0.5f), color, Mathf.Clamp(Mathf.RoundToInt(length * (4f + (width * 8f)) * plan.Look.Count), 8, 160), 0.6f, 0.14f, 0.45f, null, 180f, 0f);
+            var shape = fill.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(Mathf.Max(0.1f, width * 0.8f), 0.12f, length);
+            fill.transform.rotation = Quaternion.LookRotation(along);
+            Dress(fill, plan.Look, true);
+            if (plan.Look.Motif == EffectMotif.Rings)
+            {
+                // Sound travels as beats: three pulses down the line.
+                for (var i = 1; i <= 3; i++)
+                {
+                    var at = from + (along * (i / 3f));
+                    StartCoroutine(After(i * 0.05f, () => Burst(at, color, 14, 1.6f, 0.1f, 0.3f, null, 180f, 0f)));
+                }
+            }
+
+            FlashLight(from + (along * 0.5f), color, plan.Look.Dark ? 1f : 3f, 0.3f, Mathf.Max(4f, length * 0.6f));
+            return 0.08f;
+        }
+
+        /// <summary>A spray from the caster's hands, filling the cone's quarter circle out to its length.</summary>
+        private float Cone(Vector3 origin, Vector3 direction, float size, SpellEffectPlan plan, Color color)
+        {
+            var look = plan.Look;
+            var mouth = origin + (direction * 0.4f);
+            // Particles must cross the cone in their lifetime to show its true size: speed = length / life.
+            var fast = Burst(mouth, color * (look.Dark ? 1f : 1.6f), Mathf.RoundToInt(160 * look.Count), size * 2.2f, 0.35f, 0.5f, direction, plan.HalfAngleDegrees * 0.9f, 0f);
+            var slow = Burst(mouth, color, Mathf.RoundToInt(60 * look.Count), size * 1.3f, 0.7f, 0.7f, direction, plan.HalfAngleDegrees * 0.7f, 0f);
+            Dress(fast, look, false);
+            Dress(slow, look, false);
+            switch (look.Motif)
+            {
+                case EffectMotif.Arcs:
+                    for (var i = -1; i <= 1; i++)
+                    {
+                        var to = origin + (Quaternion.AngleAxis(i * plan.HalfAngleDegrees * 0.7f, Vector3.up) * direction * size) + (Vector3.up * 0.6f);
+                        Arc(origin + (Vector3.up * 0.7f), to, color, 0.07f, 0.3f);
+                    }
+
+                    break;
+                case EffectMotif.Rings:
+                    for (var i = 1; i <= 3; i++)
+                    {
+                        var reach = size * i / 3f;
+                        StartCoroutine(After(i * 0.07f, () => Burst(mouth, color, 40, reach * 2.5f, 0.14f, 0.4f, direction, plan.HalfAngleDegrees, 0f)));
+                    }
+
+                    break;
+            }
+
+            FlashLight(origin + (direction * size * 0.5f), color, look.Dark ? 1.5f : 5f, 0.5f, size + 3f);
+            return 0.25f;
+        }
+
+        /// <summary>
+        /// A burst or an emanation: a ring that spreads to the area's true edge, the element's own filling inside it,
+        /// and the pack's effect for that element in the middle where there is one.
+        /// </summary>
+        private void Circle(Vector3 center, float radius, SpellEffectPlan plan, Color color, GameObject prefab)
+        {
+            var look = plan.Look;
+            if (!Spawn(prefab, center, Mathf.Max(0.6f, radius / 3f)) || plan.AroundCaster)
+            {
+                Ring(center, radius, color);
+            }
+            else
+            {
+                // The pack's effect has its own size: this thin ring marks where the spell really ends.
+                Edge(center, radius, color);
+            }
+
+            var fill = Burst(center, color * 0.8f, Mathf.Clamp(Mathf.RoundToInt(radius * 22f * look.Count), 12, 140), 1.6f, 0.2f, 0.8f, Vector3.up, 25f, 0f);
+            var shape = fill.shape;
+            shape.radius = radius * 0.85f;
+            Dress(fill, look, false);
+            switch (look.Motif)
+            {
+                case EffectMotif.Arcs:
+                    for (var i = 0; i < 5; i++)
+                    {
+                        var spoke = Quaternion.AngleAxis((i * 72f) + 20f, Vector3.up) * Vector3.forward * radius;
+                        Arc(center + (Vector3.up * 0.8f), center + spoke + (Vector3.up * 0.1f), color, 0.06f, 0.3f);
+                    }
+
+                    break;
+                case EffectMotif.Rings:
+                    StartCoroutine(After(0.12f, () => Edge(center, radius * 0.66f, color)));
+                    StartCoroutine(After(0.24f, () => Edge(center, radius * 0.33f, color)));
+                    break;
+                case EffectMotif.Shade:
+                    // Void draws in: its smoke starts at the edge and closes on the middle.
+                    var velocity = fill.velocityOverLifetime;
+                    velocity.enabled = true;
+                    velocity.radial = -radius * 0.8f;
+                    break;
+            }
+
+            FlashLight(center + Vector3.up, color, look.Dark ? 1.5f : 5f, 0.45f, radius + 3f);
+        }
+
+        /// <summary>A thin line of light on the ground at exactly <paramref name="radius"/>.</summary>
+        private void Edge(Vector3 center, float radius, Color color)
+        {
+            var edge = Burst(center, color, Mathf.Clamp((int)(radius * 30f), 30, 200), 0.05f, 0.14f, 0.5f, null, 0f, 0f);
+            var shape = edge.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = radius;
+            shape.radiusThickness = 0f;
+            shape.rotation = new Vector3(90f, 0f, 0f);
+            edge.Clear();
+            edge.Play();
+        }
+
+        /// <summary>
+        /// BB-4: gives a plain burst its element's character (see <see cref="EffectMotif"/>): how it falls or climbs,
+        /// whether it turns, and whether it's light or shadow. With <paramref name="slow"/> it also takes the element's
+        /// pace and life; leave that off where the speed was set to fill an area exactly. <paramref name="largest"/>
+        /// caps how much bigger than the plain recipe its particles may get.
+        /// </summary>
+        private void Dress(ParticleSystem system, ElementLook look, bool slow, float largest = 10f)
+        {
+            if (system == null || look == null)
+            {
+                return;
+            }
+
+            var main = system.main;
+            // A spray crossing an area only leans the element's way; litter falls or climbs fully.
+            main.gravityModifier = look.Gravity * (slow ? 1f : 0.3f);
+            var size = Mathf.Min(look.Size, largest);
+            main.startSizeMultiplier *= size;
+            if (slow)
+            {
+                // Litter along a bolt or a beam: it hangs or drifts as the element does. Sprays that must reach an
+                // area's edge keep their own speed and life, or the cone would show the wrong size.
+                main.startLifetimeMultiplier *= look.Life;
+                main.startSpeedMultiplier *= look.Speed;
+            }
+
+            if (look.Swirl > 0f)
+            {
+                var velocity = system.velocityOverLifetime;
+                velocity.enabled = true;
+                velocity.orbitalZ = look.Swirl * 6.2832f;
+            }
+
+            if (look.Motif == EffectMotif.Shards)
+            {
+                // Flecks, not puffs: drawn stretched along the way they fly.
+                var renderer = system.GetComponent<ParticleSystemRenderer>();
+                renderer.renderMode = ParticleSystemRenderMode.Stretch;
+                renderer.velocityScale = 0.03f;
+                renderer.lengthScale = 1.6f;
+            }
+
+            if (size > 1.2f && !look.Dark)
+            {
+                // Big soft puffs (a poison haze) are thin ones: the same light spread wider, so they never wall off the fight.
+                var tint = main.startColor.color;
+                tint.a /= size * size;
+                main.startColor = tint;
+            }
+
+            if (look.Dark && _shade != null)
+            {
+                system.GetComponent<ParticleSystemRenderer>().sharedMaterial = _shade;
+                main.startColor = new Color(0.05f, 0.05f, 0.07f, 0.4f);
+                main.startSizeMultiplier *= 1.3f;
+            }
+
+            system.Clear();
+            system.Play();
+        }
+
+        /// <summary>A straight beam that thins and fades.</summary>
+        private void Beam(Vector3 from, Vector3 to, Color color, float width, float seconds)
+        {
+            var line = Line("Fx Ray", color, width);
+            line.positionCount = 2;
+            line.SetPosition(0, from);
+            line.SetPosition(1, to);
+            StartCoroutine(FadeLine(line, width, seconds, null));
+        }
+
+        /// <summary>A jagged line that jumps about for a moment: lightning.</summary>
+        private void Arc(Vector3 from, Vector3 to, Color color, float width, float seconds)
+        {
+            var line = Line("Fx Arc", color * 1.5f, width);
+            var points = Mathf.Clamp(Mathf.RoundToInt(Vector3.Distance(from, to) * 2.5f), 4, 24);
+            line.positionCount = points + 1;
+            System.Action jag = () =>
+            {
+                var along = to - from;
+                var wander = along.magnitude * 0.06f;
+                for (var i = 0; i <= points; i++)
+                {
+                    var t = i / (float)points;
+                    var off = i == 0 || i == points ? Vector3.zero : Random.insideUnitSphere * wander;
+                    line.SetPosition(i, from + (along * t) + off);
+                }
+            };
+            jag();
+            StartCoroutine(FadeLine(line, width, seconds, jag));
+        }
+
+        private LineRenderer Line(string name, Color color, float width)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, true);
+            var line = go.AddComponent<LineRenderer>();
+            line.sharedMaterial = _trail;
+            line.useWorldSpace = true;
+            line.widthMultiplier = width;
+            line.startColor = color;
+            line.endColor = color;
+            line.numCapVertices = 2;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            return line;
+        }
+
+        private static IEnumerator FadeLine(LineRenderer line, float width, float seconds, System.Action jag)
+        {
+            var start = Time.time;
+            var color = line.startColor;
+            var nextJag = 0f;
+            while (line != null && Time.time - start < seconds)
+            {
+                var left = 1f - ((Time.time - start) / seconds);
+                line.widthMultiplier = width * (0.4f + (0.6f * left));
+                var faded = new Color(color.r, color.g, color.b, color.a * left);
+                line.startColor = faded;
+                line.endColor = faded;
+                if (jag != null && Time.time >= nextJag)
+                {
+                    jag();
+                    nextJag = Time.time + 0.05f;
+                }
+
+                yield return null;
+            }
+
+            if (line != null)
+            {
+                Destroy(line.gameObject);
             }
         }
 
@@ -370,7 +708,7 @@ namespace Crpg.Unity.Combat
         }
 
         /// <summary>A glowing orb with a trail flying from one point to another; returns its flight time.</summary>
-        private float Bolt(Vector3 from, Vector3 to, Color color, float size, float speed, bool light)
+        private float Bolt(Vector3 from, Vector3 to, Color color, float size, float speed, bool light, ElementLook look = null)
         {
             var bolt = new GameObject("Fx Bolt");
             bolt.transform.SetParent(transform, true);
@@ -393,7 +731,15 @@ namespace Crpg.Unity.Combat
                 var main = head.main;
                 main.loop = true;
                 main.simulationSpace = ParticleSystemSimulationSpace.World;
-                head.Play();
+                if (look != null)
+                {
+                    // BB-4: what it sheds on the way is the element's: embers that climb, drops that fall, smoke that hangs.
+                    Dress(head, look, true, 1.2f); // the bolt itself stays a bolt, whatever the element's puffs are like
+                }
+                else
+                {
+                    head.Play();
+                }
             }
 
             if (light)
@@ -595,7 +941,20 @@ namespace Crpg.Unity.Combat
             action();
         }
 
-        private static Vector3 Chest(CombatantView view) => view.transform.position + (Vector3.up * 1.1f * Mathf.Max(0.5f, view.transform.lossyScale.y));
+        /// <summary>
+        /// Where blows land and spells leave: chest height on a person, and (BB-4) no higher than a small creature's own
+        /// back, so a rat is hit on the rat and not in the air above it.
+        /// </summary>
+        private static Vector3 Chest(CombatantView view)
+        {
+            var height = 1.1f * Mathf.Max(0.5f, view.transform.lossyScale.y);
+            if (view.Body != null && view.StandingBodyHeight < SmallBodyHeight)
+            {
+                height = Mathf.Max(0.25f, view.StandingBodyHeight);
+            }
+
+            return view.transform.position + (Vector3.up * height);
+        }
 
         private static Vector3 Away(CombatantView source, CombatantView target)
         {
