@@ -2489,7 +2489,7 @@ Spec section "BB-3": fill the 30 silent cues from the CC0 downloads and the two 
 **Done when:** see the spec. **Result:** Done 2026-12-14, with one large caveat: **nobody has listened to any of it.** The clips were chosen and levelled by measurement, not by ear. Please play ten minutes with sound on and say what is wrong.
 
 - **What fills each cue** is the table in `docs/audio/needs.md`. 30 cues that were silent are filled and 37 are new (25 effects, 7 place sounds, 5 voice lines): 142 clips, 6.2 MB in Git LFS. Music for the title, town, Lucky Strike, mine, combat and victory is unchanged (the owner's Asset Store packs); the Breach and the dream have new mixes.
-- **Sources.** CC0 only (Kenney's RPG, Impact and Interface packs; OpenGameArt authors listed in Credits and `LICENSES/`), plus Kokoro-82M (Apache 2.0) for the voice test. The original downloads are in a new folder outside the repo, `C:\Users\antho\CRPG-audio-extra\` (about 37 MB, a SOURCE.txt in each pack), not committed.
+- **Sources.** CC0 only (Kenney's RPG, Impact and Interface packs; OpenGameArt authors listed on the Credits screen), plus Kokoro-82M (Apache 2.0) for the voice test. The original downloads are in a new folder outside the repo, `C:\Users\antho\CRPG-audio-extra\` (about 37 MB, a SOURCE.txt in each pack), not committed.
 - **Levels.** `Tools/Audio/process_audio.py` (run in Blender's Python) trims, fades and levels every clip: music -18, ambience -24, effects -16 LUFS, peaks at or under -1 dBFS. 44 very short effects sit below target because the peak limit wins. The measure is our own (BS.1770 style), not ffmpeg's.
 - **Footsteps** follow anything that walks, by the area's new `surface` field (stone, wood, dirt): party full volume, enemy people 0.8, townsfolk 0.4, animals none.
 - **Place sounds** fade with distance from where the camera looks: forge and market (06:00 to 19:00 only), the Lucky Strike door, campfires, the mill race, the Burnt Mill stream, a torch on every flickering lamp, a hum on ward stones.
@@ -2635,10 +2635,21 @@ Spec section "BB-8".
 
 **For the Decisions Log:** Mark offers are counted in two global flags; a Mark choice in Yarn must carry the "[The Mark]" label to be counted.
 
-## [ ] BB-9 Build 0.1.4 and summary
+## [x] BB-9 Build 0.1.4 and summary
 Spec section "BB-9".
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Summary: `docs/batch-10-summary.md`.
+
+- **Build 0.1.4** in `C:\Users\antho\CRPG\Builds\` (folder and zip, 805 MB zipped), with README, licences and the Credits screen (audio sources added there).
+- **Smoke test passed** on a test data folder: content loads (3,108 items), Quick Start, Silverdell, the mine, a fight, quicksave, Continue.
+- **Built-player tests: 23 of 23 passed**: the 15 playtest tests, the two map tests (M key and clicking a pin, which only work in the built player), the four night-raid tests and the two BB-1 story tests, one of which plays the council to the end screen, the last card and "Return to Silverdell".
+- **Different from the spec:** no single test plays from New Game to the end screen in the built player. The council test starts from a prepared party; a separate test plays a home-made character from creation to the chapel.
+- **fps not measured.** The owner's 0.1.3 playtest window was open throughout (started 21:01), and fps is only to be measured when no other copy runs. I did not close it. The summary says how to run the measurement later.
+- **Editor tests:** EditMode 1,933 passed, 0 failed; PlayMode 232: 158 passed, 0 failed, 74 skipped (need a screen or the built player).
+- **Playtest copy (owner's request):** `C:\Users\antho\CRPG-Playtest\0.1.4\` with `PLAYTEST.txt`, the zip beside it, and a desktop shortcut **"CRPG 0.1.4 playtest"**. The 0.1.2 and 0.1.3 folders and shortcuts were not touched, and I did not start the copy. A save made in 0.1.4 may not open in 0.1.3 (one new optional field).
+- `ProjectSettings`: only the version line changed.
+
+**Question for the owner:** should a full "New Game to the end screen" run be built as an automated test (about a day's work, and a long test)? [Not built.]
 
 ---
 
