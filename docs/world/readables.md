@@ -1,10 +1,14 @@
-# Readables (approved by the owner 2026-12-12, Decisions Log W14; review fixes applied 2026-12-12)
+*(Repo copy of the project doc "Lore - Readables", synced 2026-12-14 after W20. The project doc wins if they differ.)*
+
+# Lore - Readables
+
+**Status: R1–R18 approved by the owner 2026-12-12 (Core - Decisions Log W14); review fixes and the Ashen Order rename (W15) applied 2026-12-12 by the project manager. R19–R22 added 2026-12-14 by the world-building chat for the owner's "Story review decisions" 1 (Blackwood's voice) and 12 (one Crowned Circle seed); approved, with R22 version A chosen (Batch 10 builds R19–R22). Version B is retired.** The repo keeps a copy at `docs/world/readables.md`.
 
 The actual text of letters, notes, notices and inscriptions the player can read in the first release. Each is tied to a step in `docs/story/quest-outline.md`. **Use these texts as written.** Suggested IDs follow our `readable.*` style; rename only if a clash requires it.
 
-**Powder trail (fixed 2026-12-12):** Pratt's Supply → **Jem Tarrow**, a Diggings pawnbroker and fence → Captain Edwin Harrow → the Burnt Mill → Vettel's crew. Side quest S1 follows it to Tarrow, who can name Harrow.
+**Powder trail (fixed 2026-12-12; wording settled 2026-12-14, W19):** Pratt's Supply (a licensed Compact seller, selling **off the books**) → **Jem Tarrow**, a Diggings pawnbroker and fence → Captain Edwin Harrow → the Burnt Mill → Vettel's crew. Side quest S1 follows it to Tarrow, who can name Harrow.
 
-**Rules:** never print the Prisoner's true name in anything the player can read; original text; Teen; under a minute to read; dates use `docs/world/calendar-coin-customs.md` (the blast is **3 Leaffall, 812 AC**); may hint at the deliberate mysteries but never resolve them.
+**Rules:** never print the Prisoner's true name in anything the player can read; original text; Teen; under a minute to read; dates use "Lore - Calendar, Coin and Customs" (the blast is **3 Leaffall, 812 AC**); may hint at the deliberate mysteries but never resolve them. `{player}` stands for the player character's name.
 
 ## Prologue and town
 
@@ -239,9 +243,9 @@ The player can't read Elder script. A successful check (Occultism, Religion or S
 > R. B.
 
 ## The Crowned Circle (Story review decision 12; added 2026-12-14)
-**One note only, unsigned. Build version A (PM default, owner may switch to B).** Neither names the cult, St. Morwen or the Prisoner. Neither says how the cult knew anything. The sign is the upside-down crown inside a circle ("Heraldry and Symbols"). A Religion check, or Father Tobin, can name the sign as St. Morwen's; nothing else about the cult is revealed in release 1.
+**One note only, unsigned.** It doesn't name the cult, St. Morwen or the Prisoner, and doesn't say how the cult knew anything. The sign is the upside-down crown inside a circle ("Lore - Heraldry and Symbols"; the third deliberate ring exception). A Religion check, or Father Tobin, can name the sign as St. Morwen's; nothing else about the cult is revealed in release 1. *(The cult didn't know of the Prisoner before the escape; see "World - Religion and Magic".)*
 
-### R22, version A (build this). An unsigned note in the pack — `readable.circle-note`
+### R22. An unsigned note in the pack — `readable.circle-note`
 *Found in the player's pack after the first rest in Silverdell once M6 is done. No one saw who put it there.*
 > You were nearest when the hill opened. He touched you first. Do not be afraid of that.
 >
@@ -255,14 +259,4 @@ The player can't read Elder script. A successful check (Occultism, Religion or S
 >
 > *(Below the writing, scratched small: a crown, upside down, inside a circle.)*
 
-### R22, version B (not built unless the owner switches). A note in a Banner's boot — `readable.circle-note`
-*Found among the Deep Works evidence (M5), folded small inside a dead or captured Hollow Banner's boot.*
-> They used you and turned you off. They will do it again.
->
-> Those who are struck out are not finished. Ask her, who was struck from their rolls and still wears her crown.
->
-> When you are done being any lord's soldier, turn the crown, and we will find you.
->
-> *(Scratched below: a crown, upside down, inside a circle.)*
-
-*Notes for the build (either version):* no reply, contact or quest follows in release 1; release 2 picks it up. Carrying it doesn't change Rook's suspicion in release 1 (it could in release 2). If `book.unsigned-note` exists in the lore books data, it was an earlier draft of version A: remove it from placement; this is the only copy.
+*Notes for the build:* no reply, contact or quest follows in release 1; release 2 picks it up. Carrying it doesn't change Rook's suspicion in release 1 (it could in release 2). `book.unsigned-note` in "Lore - Lore Books" was an earlier draft of this note and has been removed there; this is the only copy.
