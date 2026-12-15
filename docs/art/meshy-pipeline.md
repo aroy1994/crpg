@@ -49,7 +49,45 @@ Resize is its own 1-credit call. The `mixamo` skeleton gives bone names that Uni
 work and that match our Mixamo clips' source rig. Rigging also needs the character to face +Z (glTF forward), in a
 T- or A-pose: Rook's web model is in an A-pose.
 
-### 2. Blender: checks, LODs, previews, FBX (about 10 seconds)
+### 2. Blender: checks, LODs, previews, FBX (about 10 seconds a character)
+
+**Input (batch 9, AA-1).** The script takes either the API's rigged GLB or the **FBX that meshy.ai's website
+downloads** (`Meshy_AI_<Name>_<date>_animate.fbx`), and `--height <metres>` (default 1.8). All 31 of batch 9's
+characters are website FBX files in `Tools/Meshy/_incoming/`; one command builds them all (or `--only <slug> ...`):
+
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python Tools/Blender/build_meshy_batch.py
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python Tools/Blender/preview_meshy_lineup.py
+```
+
+`build_meshy_batch.py` holds the table (Meshy name, slug, height, extra options) and calls the script below once per
+character with `--out-dir Tools/Meshy/_built/<slug>` (FBX, `Textures/`, `.blend`, `<slug>.json`) and
+`--preview Tools/Blender/Previews/meshy-<slug>.png`. Nothing is written under `Assets/`: copy `_built/<slug>/` in for
+the Unity step. `preview_meshy_lineup.py` re-imports every built FBX and renders them side by side at true height
+(`Tools/Blender/Previews/meshy-lineup.png`).
+
+What a website FBX holds, and what the script does about it:
+
+- One mesh of 20,000 triangles, split along its UV seams; a `SmartRigArmature` turned 90° with a 2-frame rest
+  action; scale 1 (metres, no 0.01 factor), feet at 0, facing -Y, already close to the height asked for on the site.
+  The script still scales to `--height` and re-centres the feet.
+- Bones are `mixamorig:<Name>`; the prefix is stripped. Normally 52 bones. **Leaf bones carry weights** (Head, toes,
+  third finger joints), so they are kept on import; only unweighted `_end` bones are dropped.
+- Some files carry extra helper bones (`Bone_NNN`: twist bones, braids, a quiver, coat panels; one file has unnamed
+  finger chains). Fingers are given their Mixamo names; every other helper is folded into its nearest Mixamo parent,
+  which looks the same under a Humanoid avatar and leaves one clean skeleton. The JSON lists any Mixamo bone a rig
+  lacks.
+- Four packed 2048 px textures, metallic and roughness apart: saved as `<slug>_BaseColor.png`, `_Normal.png`,
+  `_Metallic.png`, `_Roughness.png`.
+- Seams are welded before debris removal and Decimate, so the LODs don't crack along them.
+- **`--skirt`** (long skirts, robes and coats): Meshy weights them to the legs, so a stride stretches the cloth into
+  a web between the boots. The option finds the hem, cuts the boots loose below it (capped, with a plain shin up to
+  the knee, since nothing is modelled inside a skirt), and hangs the cloth from the hips; it keeps
+  `--skirt-follow` (0.7) of each leg's swing with a soft left/right falloff so the knees don't poke through. It
+  renders `meshy-<slug>-skirt-before.png` and `-after.png` in a walking pose. `--skirt-hem` / `--skirt-top` override
+  the heights it finds.
+
+The single-character form (the API's GLB, as first written for Rook):
 
 ```powershell
 & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python Tools/Blender/build_meshy_character.py -- Tools/Meshy/npc/matthias-rook/03-rigged.glb matthias-rook --blend Tools/Blender/Sources/matthias-rook.blend
@@ -58,7 +96,7 @@ T- or A-pose: Rook's web model is in an A-pose.
 `Tools/Blender/build_meshy_character.py` (committed) does, in order, printing a `CHECK` line for each:
 drops cameras, lights and every animation; puts the skeleton in its rest pose; joins all meshes into one; applies
 rotation and scale (1 unit = 1 m); turns the character to face -Y (Unity +Z), found from the hand bones; scales it to
-exactly 1.8 m and puts the lowest point at z = 0 with the feet centred on the origin; cleans bone names
+exactly `--height` (1.8 m if not given) and puts the lowest point at z = 0 with the feet centred on the origin; cleans bone names
 (`mixamorig:Hips` becomes `Hips`); drops vertex groups that match no bone, limits each vertex to 4 bones and
 normalizes the weights, and reports unweighted vertices; deletes loose debris (islands under 8 vertices or 1 cm) and
 reports every piece that's left; saves the textures as `Textures/<slug>_BaseColor.png` (and `_Normal`,
@@ -72,6 +110,45 @@ Dry run on X Bot (49k triangles, 2 meshes, 52 bones, a T-pose): joined to one me
 1.809 m scaled to 1.800 m, feet at 0, 52 bones renamed, weights normalized (0 unweighted vertices), LODs 49,112 /
 24,556 / 12,278 triangles, FBX 2.7 MB. It reported 95 separate pieces, which is right for X Bot (its joints are
 separate shells); a Meshy remesh should give one piece or a few.
+
+#### The 31 of batch 9 (built 2026-12-14 from the website FBX files)
+
+Source file is `Meshy_AI_<name>_20261214_animate.fbx`. Triangles are LOD0 / LOD1 / LOD2. All have one material and
+52 Mixamo bones unless noted. "skirt" = built with `--skirt`.
+
+| Slug | Source name | Height (m) | Triangles | Problems and notes |
+|---|---|---|---|---|
+| matthias-rook | The_Grey_Sentinel | 1.82 | 20,167 / 10,083 / 5,041 | skirt (coat); a small ragged gap in the red hem trim behind the rear leg mid-stride |
+| wren-ashby | Crimson_Vanguard | 1.72 | 20,000 / 10,000 / 5,000 | reads about 30, the docs say about 40 |
+| tobs-underhill | The_Cheerful_Tinker | 1.00 | 20,000 / 10,000 / 5,000 | |
+| aurelian-vance | Blue_Cloak_Magistrate | 1.78 | 20,125 / 10,062 / 5,030 | skirt (long coat); 8 twist bones folded in |
+| elinor-thorne | The_Emerald_Matriarch | 1.70 | 20,143 / 10,071 / 5,034 | skirt; the back hem frays a little behind the rear leg; gown reads near black, not Thorne green |
+| captain-hale | Weathered_Sentinel | 1.75 | 20,000 / 10,000 / 5,000 | |
+| osric-penn | The_Purple_Steward | 1.75 | 20,000 / 10,000 / 5,000 | purple and gold are Merriven's colours in the heraldry doc |
+| garrick-vane | Ravencrest_Sentinel | 1.80 | 20,000 / 10,000 / 5,000 | |
+| mags-vettel | The_Crimson_Sentinel | 1.72 | 20,000 / 10,000 / 5,000 | the head is a separate shell sunk into the collar (not floating) |
+| father-tobin | The_Starbearer | 1.75 | 20,104 / 10,052 / 5,025 | skirt (robe); rest-pose arms uneven (hands 21° off square); seven-point star pendant to check against St. Wendel's sign |
+| brunna-ironvein | Ironbraid_Matron | 1.30 | 20,000 / 10,000 / 5,000 | file was 1.35 m |
+| elsa-reed | The_Herbalist_Matriarch | 1.60 | 20,065 / 10,031 / 5,015 | skirt; an old woman, while the town doc calls her an apprentice |
+| hb-cutthroat | The_Weathered_Wanderer | 1.75 | 20,000 / 10,000 / 5,000 | 171 bones in the file: fingers renamed, 119 coat, hood and hair helpers folded in |
+| blackwood-man-at-arms | Eagle_Guard | 1.78 | 20,000 / 10,000 / 5,000 | **34 bones**: only thumb and middle fingers (the rest of the hand follows the hand bone) |
+| hb-archer | Weathered_Wayfarer | 1.72 | 20,000 / 10,000 / 5,000 | **51 bones, no Spine1**; quiver modelled on the back; 10 helpers folded in |
+| town-guard | Ironclad_Sentinel | 1.75 | 20,845 / 10,421 / 5,211 | |
+| dwarf-smith | The_Blacksmith | 1.30 | 20,000 / 10,000 / 5,000 | human-like proportions for a dwarf |
+| dwarf-miner | Elder_in_Rust_Armor | 1.28 | 20,847 / 10,423 / 5,211 | beardless, human proportions: reads as a small human |
+| town-miner | The_Weathered_Squire | 1.75 | 20,000 / 10,000 / 5,000 | |
+| elf-scribe | Silverleaf_Envoy | 1.88 | 20,000 / 10,000 / 5,000 | rest pose twisted (left arm forward, right back, 33°): enforce the T-pose in the avatar; the knee-length coat stretches a little in a stride (not fixed) |
+| halfling-cook | The_Cheerful_Baker | 1.00 | 20,116 / 10,058 / 5,028 | skirt; 14 helpers folded in |
+| innkeeper | The_Jovial_Innkeeper | 1.05 | 20,000 / 10,000 / 5,000 | adult human proportions at halfling height: reads as a tiny man |
+| laborer | Village_Seamstress | 1.68 | 20,131 / 10,065 / 5,032 | skirt; 24 helpers folded in |
+| elder | The_Humble_Elder | 1.66 | 20,000 / 10,000 / 5,000 | |
+| carter | The_Green_Vest_Woodsman | 1.80 | 20,000 / 10,000 / 5,000 | 27 helpers folded in |
+| weaver | Frontier_Matriarch | 1.62 | 20,134 / 10,066 / 5,033 | skirt |
+| stable-hand | The_Green_Tunic_Traveler | 1.80 | 20,000 / 10,000 / 5,000 | |
+| courier | Curly_Haired_Adventurer | 1.68 | 19,990 / 9,994 / 4,996 | |
+| farmhand | The_Weathered_Farmhand | 1.75 | 20,000 / 10,000 / 5,000 | |
+| market-trader | Medieval_Market_Woman | 1.65 | 20,125 / 10,061 / 5,030 | skirt |
+| howe-guard | Mossbound_Knight | 2.50 | 20,000 / 10,000 / 5,000 | **46 bones, no pinky fingers** |
 
 ### 3. Unity: import, avatar, material, prefab, controller, test scene (about 3 minutes)
 
