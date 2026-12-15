@@ -146,7 +146,7 @@ namespace Crpg.Editor.Art
         public static readonly string[] AllowedGlowWords =
         {
             // fire
-            "fire", "flame", "campfire", "brazier", "torch", "ember", "hearth", "forge", "candle", "candelabra", "sconce",
+            "fire", "flame", "campfire", "brazier", "torch", "torches", "cooking", "ember", "hearth", "forge", "candle", "candelabra", "sconce",
             // lamps and lit windows (warm windows at dusk are in the area table)
             "lamp", "lantern", "window", "glow",
             // spells and enchanted things

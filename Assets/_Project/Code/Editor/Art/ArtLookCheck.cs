@@ -93,7 +93,8 @@ namespace Crpg.Editor.Art
                 }
 
                 var fading = group.Where(u => u.Fading).ToList();
-                if (fading.Count > 0 && !use.CanFade)
+                // World labels (developer switch only) are text meshes on Unity's own text shader: nothing to fade.
+                if (fading.Count > 0 && !use.CanFade && use.Shader != "GUI/Text Shader")
                 {
                     result.CannotFade.Add($"{Path.GetFileNameWithoutExtension(use.Scene)}: {group.Key.Key}  ({fading.Count} renderers on a fading wall, e.g. {fading[0].Object})  its shader {use.Shader} has no _Fade");
                 }

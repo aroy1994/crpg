@@ -92,7 +92,7 @@ namespace Crpg.Tests.EditMode.Art
         [TestCase("M_iron-brazier", "", true)]
         [TestCase("elder_glow", "T_elder_detail_Emission", true)]
         [TestCase("Daylight", "", false)]
-        [TestCase("M_camp_cooking_pot_tripod", "", false)]
+        [TestCase("M_camp_cooking_pot_tripod", "", true)] // CC-1: the pot hangs over its camp fire; the glow is the embers
         [TestCase("Market Stall", "", false)]
         [TestCase("Plaster", "", false)]
         public void OnlyTheAllowedLightSourcesGlow(string material, string glowMap, bool allowed)

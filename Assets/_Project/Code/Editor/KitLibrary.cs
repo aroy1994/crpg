@@ -94,6 +94,11 @@ namespace Crpg.Editor
             {
                 var category = Path.GetFileName(Path.GetDirectoryName(path));
                 var name = Path.GetFileNameWithoutExtension(path);
+                if (MeshyCharacterImporter.IsCharacterPath(path.Replace('\\', '/')))
+                {
+                    continue; // CC-0b: characters have prefabs of their own (MeshyCharacterBuilder), not kit prefabs
+                }
+
                 if (category == "Figures")
                 {
                     continue; // U-4: creature figures are put on combatants by the greybox builder, not placed as props
@@ -380,6 +385,13 @@ namespace Crpg.Editor
         private void OnPreprocessModel()
         {
             if (!assetPath.StartsWith(KitLibrary.GeneratedFolder, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            // CC-0b: the Meshy characters live under the same root but are rigged humanoids with their own import
+            // settings. A project-wide reimport (any new postprocessor causes one) used to strip their rigs here.
+            if (MeshyCharacterImporter.IsCharacterPath(assetPath))
             {
                 return;
             }

@@ -2657,10 +2657,53 @@ Spec section "BB-9".
 
 **Spec:** `docs/systems/batch-11.md`. Overnight rules; Batch 9's playtest rules still apply. The art is already made for the new look (all Blender pieces have BaseColor, Normal and Mask maps); this batch changes how the game draws it.
 
-## [ ] CC-0 Rollback first
-## [ ] CC-1 Materials (URP Lit converter, characters, Blender-made ground materials)
-## [ ] CC-2 Lighting and post-processing per area
-## [ ] CC-3 Apply to every scene, portraits re-rendered
+## [x] CC-0 Rollback first
+
+**Result (2026-12-15):** Done, with CC-0b (Blender 2's rebuilds) folded in here.
+- **Rollback.** Tag `pre-art-switch` is on the last Batch 10 commit and pushed. `CRPG > Art > Convert To URP Lit` copies every material it changes to `Assets/_Project/Art/Legacy/Materials/` first (1,260 copies; the list is `Art/Legacy/legacy-map.json`), and `CRPG > Art > Restore Painted Look` copies each one back byte for byte and tells the scene builders to build painted again. The changed renderer settings have a copy in `Art/Legacy/Settings/`. **Restore tested once** on a copy of the chapel (`CRPG > Art > Test The Restore`): 68 materials converted and restored, 0 came back different.
+- **Blender 2's rebuilds (CC-0b).** `Tools/Blender/import_blender2.sh` copied the other session's output (683 MB; all sets finished, Mine and Figures included). The build scripts are committed in `Tools/Blender/Blender2/` (1.6 MB of text). `CRPG > Art > Import Blender 2 Rebuilds` made the materials and prefabs: **154 pieces in 11 sets, 119 replace an old piece, 35 are new** (33 props, 2 nature), sizes within a few percent of the old ones (report: `Logs/blender2-import.txt`). The scene builders now prefer a rebuilt piece and fall back to the old one, so nothing was deleted and `-oldKit` builds the old scenes.
+- **New props placed:** open lore books, notes and pinned notices on the reading spots; the strongbox as the Night Before chest and the open evidence chest in the Deep Works after M5; fingerposts at the crossroads and the Outskirts; the gate board by the mine gate; picture signs for the Lucky Strike, the smithy, Hesketh's, Pike's and the chapel stores; the mended ward stone; barricades, an overturned cart and dropped torches at the manor on the Night Before (dressing only: no colliders, so no path changed).
+- **Different from the spec:** the new FBX and textures sit in git-ignored `Art/Generated/Blender/b2-*` beside the old sets instead of over the old files, because the old sets' FBX are in Git LFS and there is no room to replace them there. Materials, prefabs, `.meta` files and scripts are committed. A fresh clone without those files builds from the old pieces.
+- **Not done:** 10 old Mine pieces have no rebuild (crates, ladder, lantern post, support frame, ore cart, pickaxe, rails, winch: Blender 2 says the 14 Dec mine kit replaces them at other sizes) and stay as they were; these new props are imported but not placed: door brace, coin and bed signs, the plain mended ward stone, sealed letters, Penn's ledger, Coombs's notebook, Vettel's note, purse letter, raven badge, rubbing cloth, fern and reed clumps. No old set needed rebuilding here: Blender 2 finished all of them.
+- **A bug this found and fixed:** adding import code makes Unity reimport every model, and an old kit import rule then stripped the rigs from the Meshy characters. The rule now leaves character models alone (`KitLibrary.cs`).
+- **Questions for the owner:** (1) Night Before chest: the shut strongbox (built) or the open evidence chest? (2) Picture-sign posts have no colliders, so people walk through the posts; should they block? (3) OK that the EditMode tests now reference the editor tools assembly (needed to test the converter's rules)?
+- **For the Decisions Log:** rollback is one menu command plus the tag `pre-art-switch`; rebuilt art lives on this laptop only (git-ignored), with the old pieces as the fallback.
+
+## [x] CC-1 Materials (URP Lit converter, characters, Blender-made ground materials)
+
+**Result (2026-12-15):** Done.
+- **Converter.** `CRPG > Art > Convert To URP Lit` moved **844 world materials to URP Lit**, **59 to the new `Crpg/World/Lit`** (URP Lit's lighting plus what plain URP Lit lacks: vertex colours, Blender 2's wear layer, leaf cut-out and sway, and the wall fade), and **424 character materials to the new `Crpg/Art/FigureLit`** (clothes tint kept, **no outline**). 0 problems. The Mask map is used as it is for metal, smoothness and occlusion; no texture was rewritten. Report: `Logs/art-convert-report.txt`.
+- **Check.** `CRPG > Art > Check Look` over the 11 scenes of the build: 6,202 material uses, **0 on the old shaders, 0 broken shaders, 0 missing textures, 0 walls that cannot fade, 0 glows off the list** (`Logs/art-check.txt`). A new EditMode test fails if a build scene goes back to the old shaders.
+- **Characters.** Skin soft, cloth matte, metal worn. Instead of the outline, figures get a soft rim light with one strength for the whole game (`Art/Resources/FigureRimSettings.asset`, 0.3) that the lighting raises at night and underground.
+- **Glow** is kept only for fire, lamps and lit windows, spells, ward-light, frost and the Mark: 33 kept, 11 switched off (lists in the report). The camp cooking pot keeps its embers.
+- **Ground.** New `Crpg/World/Ground` shader lays Blender 2's library textures in world space (no stretching, 4 m tiles, slow brightness drift to hide the repeat). 13 ground materials: town ground (grass, packed mud, wet mud and gravel mixed by the painted ground), Old Dell cobbles, mine floor, rock and scree, Deep Works wet rock and silt, Breach rubble, Elder stone, chapel flags and whitewash. Every surface on the spec's list was already in Blender 2's library, so **none had to be built here**.
+- **Leftovers** (`docs/art/needs.md`, "CC-1 leftovers"): about 75 flat-coloured greybox materials (walls of the mines and the Breach, some doors and markers) are lit correctly but have no texture; 294 bot-kit materials have colour and normal but no mask (one flat smoothness); one Polytope pack material is used as it came (pack files are never edited), so those low-poly figures keep their own dark edges; the library has no stone flags (the chapel floor uses rough limestone), no rutted road and no plank floor.
+- **Tests:** EditMode 2,056: 2,054 passed, 0 failed, 2 skipped.
+- **Questions for the owner:** (1) The greybox "Daylight" slab (light through a mine door) no longer glows and now reads as a pale wall; glow again, or replace with a real doorway? (2) Is the soft rim light the right help now the outline is gone, and is 0.3 right? (3) Metal on Meshy characters is guessed from colour for guards and soldiers until they have mask maps: acceptable?
+
+## [x] CC-2 Lighting and post-processing per area
+
+**Result (2026-12-15):** Done.
+- **One table, one component.** Every lighting and grading number is in `Code/Editor/Art/AreaLookNumbers.cs`; `CRPG > Art > Build Area Looks` turns it into a look and a Volume profile per area (`Assets/_Project/Art/Look/`): **Old Dell, the Diggings, night in town, the road (dusk at the Burnt Mill), Upper Workings, Deep Works, the Breach, the chapel, the Deepdelve gate, the title screen, the creation preview**; the portrait studio has one fixed light set. One `AreaLookDirector` per scene sets the sun or moon, sky fill, depth fog, exposure, lamp strength and the figure rim by area and by the party's clock, and fades between Old Dell and the Diggings over 2.5 s as the party crosses.
+- **The look.** Gentle grading with **Neutral** tonemapping (ACES muddied look test B); bloom thresholds near 1 so only light sources bloom; SSAO raised (0.9, radius 0.4); linear depth fog; a light vignette; **no grain, no chromatic aberration** (written as 0 in every profile). Old Dell is warm and soft, the Diggings harsher and dustier, the mines are lamp pools in warm dark, the Breach is cold blue-white with violet only on its own lights.
+- **Readable night.** Day, dusk and night still follow the clock; lit windows, lamp flicker and the darkening of dim and dark places still work; rules light levels are unchanged. `CRPG > Art > Check Area Looks` measures each scene's finished picture (`Logs/area-look-check.txt`): town night ground 0.25 to 0.27 on a 0 to 1 scale (floor 0.10), mines 0.12 to 0.18 beside the party.
+- **Quality levels:** High has full SSAO, Medium half-resolution SSAO, Low none; fog stays on at all three.
+- **Tuned after the first pictures:** lit windows were flat white squares at night (now dark amber panes with a warm glow); the chapel's surround was pale brown (now near black).
+- **Not done:** baked lighting and light probes (the key light moves with the clock, so it would need a bake per time of day; everything is realtime); ground mist, chimney smoke, dust motes.
+- **Tests:** 27 EditMode tests on the blending maths; PlayMode `AreaLookSceneTests` 4 of 4.
+- **Questions for the owner:** (1) Should the Burnt Mill follow the clock like the town? It is fixed at dusk, as before. (2) Old Dell and the Diggings share one night grade and differ in fog and lamps: enough? (3) The Lucky Strike's interior takes the Diggings' outdoor light, as before: wanted, or its own warm interior look?
+
+## [x] CC-3 Apply to every scene, portraits re-rendered
+
+**Result (2026-12-15):** Done.
+- **All seven story scenes** (Opening, Chapel, Silverdell, Burnt Mill, Upper Workings, Deep Works, Breach), the **title screen**, **character creation** and Test_Allies were rebuilt in the new look with the rebuilt pieces, the new ground and their area looks. Maps re-baked (0 unresolved, 1.8 MB of a 4 MB budget).
+- **Portraits:** all 52 re-rendered under the new studio light; painted overrides still win (none exist yet).
+- **Fading walls work:** buildings between the camera and the party still dither away (see the chapel in `CC-4-silverdell-day.jpg`); the check finds no wall that cannot fade.
+- **NavMesh** rebuilt with the scenes; `NightBeforeSceneTests` (every raider can reach the witnesses) and `HeroBodySceneTests` pass.
+- **Tests:** full PlayMode 237: 160 passed, 75 skipped, 2 failed, both then fixed and passing: the new clock test assumed "no party means noon" (a scene makes itself a test party), and `PlaytestFive…AfterFightAutosave` is the timing-sensitive one noted in AA-4 (passed on the rerun, unchanged).
+- **Not done:** the title screen has its look (grade, colours) but still no backdrop scene behind the menu; the dev review scenes (look test, future-region galleries) were converted with everything else but not rebuilt or checked by eye; no lighting was baked, so nothing needed re-baking.
+- **Still looks off:** see CC-4.
+
 ## [ ] CC-4 Check (every scene, three times of day, fps, before and after)
 ## [ ] CC-5 Build 0.1.5 and summary
 

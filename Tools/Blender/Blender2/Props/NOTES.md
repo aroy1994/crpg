@@ -78,8 +78,8 @@ reading the right way round from each side); they hang from Life's `hanging_sign
 ### The Breach (`./run.sh breach`)
 | Piece | What | Size | Tris | Maps |
 |---|---|---|---|---|
-| ward_stone_mended | ward_stone_shattered's halves set back together: channels lit, closed ring whole, a jagged dark seam with a ward-light thread down front and back and round the shoulder, two small fading frost patches | 1.445 × 1.83 × 1.175 (frost patches widen the box; the stone is Elder's 1.1 m foot) | 3060 / 1588 | Elder library + `elder_detail` atlas |
-| ward_stone_hero_mended | the M6 stone after M6_Mend: the dais rings lit again, the 1.5× egg whole with its seams showing | 3.4 × 2.745 × 3.4 | 4468 / 2292 | same |
+| ward_stone_mended | ward_stone_shattered's halves set back together: channels lit, closed ring whole, a jagged dark seam with a ward-light thread down front and back and round the shoulder, two small fading frost patches | 1.445 × 1.83 × 1.175 (frost patches widen the box; the stone is Elder's 1.1 m foot) | 3668 / 1940 | Elder library + `elder_detail` atlas (polish pass: Elder's reshaped stone, worn channels, new seal; see `../Elder/NOTES.md`) |
+| ward_stone_hero_mended | the M6 stone after M6_Mend: the dais rings lit again, the 1.5× stone whole with its seams showing | 3.4 × 2.745 × 3.4 | 5588 / 2900 | same |
 
 ## Use existing pieces (no new model)
 - Closed book: `clutter` `book_clasped` / `book_plain` (Tools/Blender/Models/clutter).

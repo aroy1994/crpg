@@ -263,11 +263,11 @@ def rock_mass(mat, rx, ry, h, seed, z0=-0.25, sq=3.2, foot=1.1, shoulder=0.84, l
         sc = np.array([1.0, 1.0, 0.7])           # beds: the big facets are wider than tall
         d = mk.facets(w / sc + o, seed + 2, k=0.5, tilt=1.45, hamp=0.9) * amp + mk.fbm(w / 2.4 + o, seed + 3, 2) * amp * 0.2
         if tag == "h":
-            d = d + mk.facets(w / np.array([0.42, 0.42, 0.3]) + o, seed + 4, k=0.8, tilt=1.0, hamp=0.7, concave=True) * amp * 0.3
-            d = d + mk.facets(w / np.array([0.11, 0.11, 0.16]) + o, seed + 5, k=0.9, tilt=0.9, hamp=0.5, concave=True) * 0.016
+            d = d + mk.facets(w / np.array([0.42, 0.42, 0.3]) + o, seed + 4, k=0.8, tilt=1.0, hamp=0.7, concave=True) * amp * 0.2
+            d = d + mk.fbm(w / 0.35 + o, seed + 5, 3) * 0.02
             d = d + mk.fbm(w / 0.05 + o, seed + 9, 3) * 0.005
         else:
-            d = d + mk.facets(w / np.array([0.42, 0.42, 0.3]) + o, seed + 4, k=0.8, tilt=1.0, hamp=0.7, concave=True) * amp * 0.3 - 0.008
+            d = d + mk.facets(w / np.array([0.42, 0.42, 0.3]) + o, seed + 4, k=0.8, tilt=1.0, hamp=0.7, concave=True) * amp * 0.2 - 0.004
         d = d * mk.smooth(P[:, 2], z0, z0 + 0.15)     # no displacement right at the buried foot ring
         V = P + N * d[:, None]
         n, m = Uu.shape
@@ -275,7 +275,14 @@ def rock_mass(mat, rx, ry, h, seed, z0=-0.25, sq=3.2, foot=1.1, shoulder=0.84, l
         f = mk._orient(V, f)
         out[tag] = (V, f)
     off = rng(seed + 999).uniform(-20, 20, 3); off[2] = 0
-    p = Part(mat, out["l"][0], out["l"][1], None, out["h"][0], out["h"][1], out["h"][0] + off, sharp=180.0)
+    # per-corner low verts, so smart UV can cut seams (with shared verts the whole mass came out as one smeared
+    # island); build_low welds them again by position, keeping the UV seams
+    lv, lf = out["l"]
+    fl = lf[0]
+    sv = lv[fl.ravel()]
+    sf = [np.arange(len(sv)).reshape(-1, fl.shape[1])]
+    p = Part(mat, sv, sf, None, out["h"][0], out["h"][1], out["h"][0] + off, sharp=180.0)
+    p._smart = True
     return p
 
 # ======================================================================================================== pieces
@@ -464,23 +471,23 @@ def rubble_large():
     return rubble_set(201, 1.9, 1.88, 0.32, 0.36, -0.38, 5, (0.45, 0.6), 14, (0.1, 0.22), 200)
 
 
-WALL = dict(size=2048, cage=0.15, ray=0.4, bake_kw=dict(ao_strength=0.5, edge=0.3, cavity=0.5))
+WALL = dict(size=2048, cage=0.15, ray=0.4, bake_kw=dict(ao_strength=0.45, edge=0.15, cavity=0.2))
 
 
 @piece("rock_wall_a", **WALL)
 def rock_wall_a():
     """A standing chunk of tunnel rock for a 2 m grid, 4 m tall (its foot sunk 0.24 m), as the old one."""
-    return [rock_mass("rock", 1.0, 0.99, 3.92, 211, z0=-0.24, cx=0.08, cy=0.01)] + \
+    return [rock_mass("rubble", 1.0, 0.99, 3.92, 211, z0=-0.24, cx=0.08, cy=0.01)] + \
         stones("rubble", [(1.1, -0.95, 0.0, 0.2, 0.7), (-0.9, -1.05, 0.0, 0.14, 0.7)], 212)
 
 
 @piece("rock_wall_b", **WALL)
 def rock_wall_b():
-    return [rock_mass("rock", 1.05, 1.14, 4.45, 221, z0=-0.27, cx=-0.15, cy=0.08, lean=(0.08, -0.05))] + \
+    return [rock_mass("rubble", 1.05, 1.14, 4.45, 221, z0=-0.27, cx=-0.15, cy=0.08, lean=(0.08, -0.05))] + \
         stones("rubble", [(-1.15, -0.95, 0.0, 0.18, 0.7)], 222)
 
 
 @piece("rock_wall_c", **WALL)
 def rock_wall_c():
-    return [rock_mass("rock", 1.14, 1.12, 5.05, 231, z0=-0.30, cx=-0.07, cy=-0.03, lean=(-0.06, 0.05), shoulder=0.72)] + \
+    return [rock_mass("rubble", 1.14, 1.12, 5.05, 231, z0=-0.30, cx=-0.07, cy=-0.03, lean=(-0.06, 0.05), shoulder=0.72)] + \
         stones("rubble", [(1.05, -1.0, 0.0, 0.16, 0.7), (-0.6, -1.25, 0.0, 0.12, 0.7)], 232)

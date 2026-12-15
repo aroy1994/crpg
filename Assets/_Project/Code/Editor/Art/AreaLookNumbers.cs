@@ -155,7 +155,7 @@ namespace Crpg.Editor
             // The Breach: cold blue-white ward-light; the fill is blue-green, with no violet in it anywhere.
             Fixed("breach", L(C(0.78f, 0.9f, 1f), 0.75f, 60f, -40f, 0.75f, C(0.36f, 0.44f, 0.56f), C(0.24f, 0.3f, 0.36f), C(0.12f, 0.15f, 0.16f), 0.3f, C(0.05f, 0.09f, 0.11f), 24f, 120f, 0.45f, 1f, 1.3f, 0.55f, "Breach")),
             // The chapel: the key is the one high window; candles do the rest; the fog is the incense haze.
-            Fixed("chapel", L(C(1f, 0.93f, 0.8f), 0.7f, 52f, -30f, 0.8f, C(0.4f, 0.38f, 0.36f), C(0.34f, 0.3f, 0.26f), C(0.18f, 0.15f, 0.12f), 0.3f, C(0.36f, 0.31f, 0.25f), 8f, 70f, 0.3f, 1.3f, 1f, 0.3f, "Chapel")),
+            Fixed("chapel", L(C(1f, 0.93f, 0.8f), 0.7f, 52f, -30f, 0.8f, C(0.4f, 0.38f, 0.36f), C(0.34f, 0.3f, 0.26f), C(0.18f, 0.15f, 0.12f), 0.3f, C(0.1f, 0.085f, 0.07f), 22f, 90f, 0.3f, 1.3f, 1f, 0.3f, "Chapel")),
             // The Deepdelve gate (the opening): the mine's mouth under a low red sun.
             Fixed("gate", L(C(1f, 0.64f, 0.42f), 1f, 16f, -60f, 0.9f, C(0.46f, 0.47f, 0.6f), C(0.38f, 0.34f, 0.34f), C(0.2f, 0.17f, 0.15f), 0.35f, C(0.38f, 0.31f, 0.3f), 18f, 120f, 0.25f, 1.3f, 1f, 0.4f, "Gate")),
             // The title screen's backdrop: dark and warm; the fog colour is the old menu background.

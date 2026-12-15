@@ -81,7 +81,9 @@ namespace Crpg.Editor
             // Lit windows and night lamps, switched by the time of day.
             var windows = Root("Lit Windows");
             // The kit's glow material, so a window fades with its building when the camera looks through it.
-            var glass = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(KitLibrary.MaterialFolder + "/Kit Glow.mat");
+            // CC-3: under the lit look the kit's glow (white base plus a strong glow) clipped to a flat white square.
+            // A dark amber pane with a moderate warm glow keeps its colour and still blooms a little.
+            var glass = Mat("Lit Window", new Color(0.22f, 0.13f, 0.05f), 0.2f, new Color(1.25f, 0.62f, 0.2f));
             var lit = new List<GameObject> { windows };
             foreach (Transform building in env.transform.Cast<Transform>().ToList())
             {

@@ -112,6 +112,8 @@ namespace Crpg.Editor
             Toggle(material, Blender2Shaders.PatchToggle, Blender2Shaders.GroundPatchKeyword, !splat && patch > 0f);
             Toggle(material, Blender2Shaders.EdgeToggle, Blender2Shaders.GroundEdgeKeyword, edge);
             material.SetFloat(Blender2Shaders.PatchAmount, patch);
+            // CC-4: at the shader's default (0.12) the grass tile still showed as a faint grid from the game camera.
+            material.SetFloat(Blender2Shaders.MacroStrength, 0.2f);
             EditorUtility.SetDirty(material);
             var tiles = string.Join(", ", slots.Select(s => $"{s} (1 tile = {1f / _library.TilingOf(s):0.#} m)"));
             return $"{name}: {tiles}{(splat ? "; mixed by the painted ground" : patch > 0f ? $"; second layer in patches over {patch:0%}" : string.Empty)}{(edge ? "; ragged edge" : string.Empty)}";

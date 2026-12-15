@@ -8,13 +8,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Charred 30 M_house_wall_window
-  m_Shader: {fileID: 4800000, guid: 03d090dd171fd314b92942be41ea567f, type: 3}
+  m_Shader: {fileID: 4800000, guid: a8647bcf3480cc3302ecde58de6a7e56, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _MASKMAP
+  - _METALLICSPECGLOSSMAP
   - _NORMALMAP
-  m_InvalidKeywords: []
+  - _OCCLUSIONMAP
+  m_InvalidKeywords:
+  - _VERTEXCOLORUSE_NONE
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -41,21 +43,45 @@ Material:
         m_Texture: {fileID: 2800000, guid: f956a738a17b07b4f8f31fa5986e17d9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: f956a738a17b07b4f8f31fa5986e17d9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 2800000, guid: f956a738a17b07b4f8f31fa5986e17d9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlphaClip: 0
+    - _BumpScale: 1
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _EnvironmentReflections: 1
     - _Fade: 0
     - _MaskSheen: 0.35
+    - _Metallic: 0
+    - _OcclusionStrength: 1
     - _RampMid: 0.05
     - _RampSoftness: 0.18
     - _Saturation: 0.55
-    - _Smoothness: 0
+    - _Smoothness: 0.85
+    - _SpecularHighlights: 1
+    - _SwaySpeed: 1
+    - _SwayStrength: 0.06
+    - _UseEmission: 0
     - _UseEmissionMap: 0
     - _UseMaskMap: 1
     - _UseNormalMap: 1
+    - _UseOcclusion: 1
+    - _VertexColorUse: 0
     - _VertexColors: 0
+    - _WearStrength: 1
     m_Colors:
     - _BaseColor: {r: 0.3, g: 0.282, b: 0.264, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ShadowTint: {r: 0.5, g: 0.5, b: 0.62, a: 1}
+    - _WearMudColor: {r: 0.22999996, g: 0.16999996, b: 0.11999995, a: 0.45}
+    - _WearTopColor: {r: 0.26999995, g: 0.30999997, b: 0.16999996, a: 0.4}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

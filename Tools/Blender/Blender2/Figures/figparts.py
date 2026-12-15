@@ -261,7 +261,12 @@ def blob(mat, centre, radii, seed, ex=2.6, nu=16, nv=10, res=0.012, amp=0.0, fin
         f = _orient(P, [grid_faces(nu_ + 1, nv_ + 1)])
         out[tag] = (P, f)
     off = rng(seed + 999).uniform(-30, 30, 3)
-    return Part(mat, out["l"][0], out["l"][1], None, out["h"][0], out["h"][1], out["h"][0] + off, 180.0)
+    # per-corner low verts so smart UV can cut seams (shared verts get one UV each and smear across the seams);
+    # build_low welds them again by position
+    lv, lf = out["l"]
+    sv = lv[lf[0].ravel()]
+    sf = [np.arange(len(sv)).reshape(-1, lf[0].shape[1])]
+    return Part(mat, sv, sf, None, out["h"][0], out["h"][1], out["h"][0] + off, 180.0)
 
 
 def sheet(mat, P, ns, nt, keep=None, sub=4, thick=0.006, seed=0, wave=None):

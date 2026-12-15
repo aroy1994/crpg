@@ -344,7 +344,7 @@ def touched_horror():
     # head plate (blind, no face) and two feelers reaching forward
     parts.append(blob("chitin", (0.0, -1.88, 0.42), (0.3, 0.26, 0.17), 620, ex=2.2, nu=12, nv=6, fine=0.0012))
     for sx in (-1, 1):
-        parts.append(tapered("chitin", [(0.12 * sx, -2.0, 0.45), (0.25 * sx, -2.08, 0.55), (0.38 * sx, -2.12, 0.42)], 0.018, 0.006,
+        parts.append(tapered("chitin", [(0.1 * sx, -2.1, 0.47), (0.25 * sx, -2.18, 0.56), (0.38 * sx, -2.2, 0.42)], 0.018, 0.006,
                              segs=5, res=0.006, seed=621 + sx, lo_step=0.08))
     # tail: two short spines
     for sx in (-1, 1):

@@ -20,6 +20,19 @@ namespace Crpg.Tests.PlayMode
         {
             GameSession.Clear();
             StoryDirector.BanterOn = false;
+            // A story scene left loaded by an earlier test has an Area Look of its own, which would go on driving
+            // the lights these tests build (in a full run the sun read a town night's 0.7). Switch those off. (The
+            // scene itself stays: unloading every scene here also unloads the test runner's and hangs the run.)
+            foreach (var other in Object.FindObjectsByType<AreaLookDirector>(FindObjectsInactive.Exclude))
+            {
+                other.enabled = false;
+            }
+
+            foreach (var other in Object.FindObjectsByType<TimeOfDayLighting>(FindObjectsInactive.Exclude))
+            {
+                other.enabled = false;
+            }
+
             yield return null;
         }
 
@@ -151,7 +164,8 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator WithNoTimeHeld_AClockLookShowsTheHour()
         {
-            // No party, so the clock reads noon (RoutineWalker.NoClockMinutes).
+            // With no game running a scene makes itself a test party, whose clock is not at noon: set one that is.
+            TownLifeSceneTests.TownAt(12);
             var director = Build(out var sun, out _, out _);
             director.ApplyNow();
             yield return null;

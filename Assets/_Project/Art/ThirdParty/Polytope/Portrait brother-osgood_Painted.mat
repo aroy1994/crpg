@@ -62,9 +62,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BaseOnly: 0
+    - _BaseSmoothness: 0.15
     - _CUSTOM1SMOOTHNESS: 0.7
     - _CUSTOM2SMOOTHNESS: 0.1
     - _CUSTOM3SMOOTHNESS: 0.3
+    - _ClothTintGreyKeep: 0.6
+    - _ClothTintOn: 0
     - _EYESSMOOTHNESS: 0.7
     - _GEMS1SMOOTHNESS: 1
     - _GEMS2SMOOTHNESS: 0
@@ -90,6 +94,8 @@ Material:
     - _SCLERASMOOTHNESS: 0.5
     - _SKINSMOOTHNESS: 0.3
     - _Saturation: 0.85
+    - _SkinHue: 0.065
+    - _SkinHueRange: 0.05
     m_Colors:
     - _CLOTH1COLOR: {r: 0.7882353, g: 0.63529414, b: 0.15294118, a: 1}
     - _CLOTH2COLOR: {r: 0.9098039, g: 0.8862745, b: 0.8156863, a: 1}
@@ -97,6 +103,7 @@ Material:
     - _CUSTOM1COLOR: {r: 0.0734529, g: 0.1320755, b: 0.05046281, a: 1}
     - _CUSTOM2COLOR: {r: 0.5943396, g: 0.3518379, b: 0.1093361, a: 0}
     - _CUSTOM3COLOR: {r: 2.02193, g: 1.0081, b: 0.6199315, a: 0}
+    - _ClothTint: {r: 0.5, g: 0.5, b: 0.5, a: 0}
     - _EYESCOLOR: {r: 0.0734529, g: 0.1320755, b: 0.05046281, a: 1}
     - _FEATHERS1COLOR: {r: 0.7735849, g: 0.492613, b: 0.492613, a: 0}
     - _FEATHERS2COLOR: {r: 0.6792453, g: 0, b: 0, a: 0}
