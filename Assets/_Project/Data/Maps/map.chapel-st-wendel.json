@@ -1,0 +1,26 @@
+{
+  "id": "map.chapel-st-wendel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Chapel of St. Wendel",
+  "description": "The chapel's infirmary: one room, so it has no map. Its points still guide the objective marker.",
+  "scene": "Chapel_StWendel",
+  "style": "none",
+  "noMapText": "One room and its cots: there is no map of the chapel.",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rook-hearing",
+      "target": "trigger.m2-rookquestions"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

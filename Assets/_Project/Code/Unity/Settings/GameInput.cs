@@ -16,6 +16,9 @@ namespace Crpg.Unity.Settings
         public static InputAction CharacterSheet => Map["Character Sheet"];
         public static InputAction Inventory => Map["Inventory"];
         public static InputAction Journal => Map["Journal"];
+
+        /// <summary>BB-6: opens and closes the area map.</summary>
+        public static InputAction AreaMap => Map["Map"];
         public static InputAction Menu => Map["Menu"];
         public static InputAction EndTurn => Map["End Turn"];
         public static InputAction QuickSave => Map["Quicksave"];
@@ -41,6 +44,7 @@ namespace Crpg.Unity.Settings
             Button(map, "Character Sheet", "<Keyboard>/c");
             Button(map, "Inventory", "<Keyboard>/i");
             Button(map, "Journal", "<Keyboard>/j");
+            Button(map, "Map", "<Keyboard>/m");
             Button(map, "Menu", "<Keyboard>/escape");
             Button(map, "End Turn", "<Keyboard>/space", "<Keyboard>/enter");
             Button(map, "Quicksave", "<Keyboard>/f5");

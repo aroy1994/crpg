@@ -281,6 +281,10 @@ namespace Crpg.UI.Menu
             body.Add(Check("Autosave", p.Autosave, on => { p.Autosave = on; ChangedGameplay(); }));
             body.Add(Check("Tutorial hints", p.Hints, on => { p.Hints = on; ChangedGameplay(); }));
             body.Add(Check("Camera shake on critical hits", p.CameraShake, on => { p.CameraShake = on; ChangedGameplay(); }));
+
+            // BB-6: the followed objective on the compass and at the screen edge.
+            body.Add(Check("Objective markers", p.ObjectiveMarkers, on => { p.ObjectiveMarkers = on; ChangedGameplay(); }));
+
             body.Add(UiKit.Button("Show all hints again", () => { OptionsService.Hints.Reset(); OptionsService.Save(); Draw(); }, "menu-button"));
         }
 

@@ -1,0 +1,35 @@
+{
+  "id": "map.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Breach",
+  "description": "A floor plan of the Elder Age halls under the Deepdelve mine.",
+  "scene": "Mine_Breach",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "wardens",
+      "target": "trigger.m6-vigil"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "horror",
+      "target": "encounter.breach-touched-horror"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ward",
+      "target": "trigger.m6-wardchoice"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

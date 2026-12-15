@@ -1,0 +1,35 @@
+{
+  "id": "map.mine-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deep Works",
+  "description": "A floor plan of the second level of the Deepdelve mine.",
+  "scene": "Mine_DeepWorks",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "find-hideout",
+      "target": "encounter.mine-banner-hideout"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "vettel",
+      "target": "trigger.m5-vettel"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "enter-breach",
+      "target": "exit.crack-down-to-the-breach"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

@@ -30,6 +30,9 @@ namespace Crpg.Game.Settings
         /// <summary>Z-2 (D8): "Confirm moves with a second click": a Stride in combat needs a second click. Off = one click moves.</summary>
         public static bool ConfirmMoves { get; set; } = true;
 
+        /// <summary>BB-6: "Objective markers": the followed objective shows on the compass and at the screen edge.</summary>
+        public static bool ObjectiveMarkers { get; set; } = true;
+
         /// <summary>Copies the gameplay part of the options into effect.</summary>
         public static void Apply(GameplayOptionsData data)
         {
@@ -41,6 +44,7 @@ namespace Crpg.Game.Settings
             Hints = data.Hints;
             CameraShake = data.CameraShake;
             ConfirmMoves = data.ConfirmMoves;
+            ObjectiveMarkers = data.ObjectiveMarkers;
         }
     }
 }

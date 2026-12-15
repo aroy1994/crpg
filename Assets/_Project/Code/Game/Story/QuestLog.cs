@@ -96,6 +96,22 @@ namespace Crpg.Game.Story
         /// <summary>T-7: banter already played (each plays once). Older saves have none.</summary>
         public ISet<string> BanterSeen { get; } = new HashSet<string>();
 
+        /// <summary>
+        /// BB-6: the quest the player chose to follow on the map and the compass (null: none chosen, so
+        /// <see cref="QuestTracker"/> picks one). Saved with the quests; older saves have none.
+        /// </summary>
+        public string TrackedQuest { get; private set; }
+
+        /// <summary>BB-6: the objective of <see cref="TrackedQuest"/> the player picked (null: its first open one).</summary>
+        public string TrackedObjective { get; private set; }
+
+        /// <summary>BB-6: follow this quest (and, if given, this objective of it). Null stops following by choice.</summary>
+        public void Track(string questId, string objectiveId = null)
+        {
+            TrackedQuest = string.IsNullOrEmpty(questId) ? null : questId;
+            TrackedObjective = TrackedQuest == null || string.IsNullOrEmpty(objectiveId) ? null : objectiveId;
+        }
+
         private ContentRegistry Registry => _party.Registry;
 
         public QuestProgress Progress(string questId) => _quests.TryGetValue(questId, out var progress) ? progress : null;
@@ -249,12 +265,24 @@ namespace Crpg.Game.Story
                 quests[kept.Key] = kept.Value.DeepClone();
             }
 
-            return new JObject
+            var section = new JObject
             {
                 ["quests"] = quests,
                 ["dreamsSeen"] = new JArray(DreamsSeen.OrderBy(d => d, StringComparer.Ordinal)),
                 ["banterSeen"] = new JArray(BanterSeen.OrderBy(d => d, StringComparer.Ordinal)),
             };
+
+            // BB-6: written only when the player has chosen, so a save without a choice reads as it always did.
+            if (TrackedQuest != null)
+            {
+                section["trackedQuest"] = TrackedQuest;
+                if (TrackedObjective != null)
+                {
+                    section["trackedObjective"] = TrackedObjective;
+                }
+            }
+
+            return section;
         }
 
         /// <summary>Reads the quest section. Quests whose content isn't loaded are kept to write back.</summary>
@@ -264,10 +292,13 @@ namespace Crpg.Game.Story
             _kept.Clear();
             DreamsSeen.Clear();
             BanterSeen.Clear();
+            Track(null);
             if (section == null)
             {
                 return;
             }
+
+            Track((string)section["trackedQuest"], (string)section["trackedObjective"]);
 
             if (section["quests"] is JObject quests)
             {

@@ -1,0 +1,45 @@
+{
+  "id": "map.mine-upper-workings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Upper Workings",
+  "description": "A floor plan of the first level of the Deepdelve mine.",
+  "scene": "Mine_UpperWorkings",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "enter",
+      "target": "trigger.m2-entermine"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rescue-miners",
+      "target": "trigger.m3-trappedminers"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "find-tobs",
+      "target": "trigger.m3-tobs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "saboteurs",
+      "target": "encounter.mine-saboteurs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "clear-upper",
+      "target": "exit.shaft-down-to-the-deep-works"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

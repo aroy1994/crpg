@@ -1,0 +1,19 @@
+{
+  "id": "map.test-movement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Test Grounds",
+  "description": "The developers' test scene. It has no map.",
+  "scene": "Test_Movement",
+  "style": "none",
+  "objectives": [],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

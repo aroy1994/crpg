@@ -1,0 +1,35 @@
+{
+  "id": "map.opening-deepdelve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deepdelve Gate",
+  "description": "A floor plan of the track up to the Deepdelve mine, its gate and the gallery behind it.",
+  "scene": "Opening_Deepdelve",
+  "style": "plan",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "reach-coombs",
+      "target": "trigger.opening-arrival"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "save-miner",
+      "target": "trigger.opening-injuredminer"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "reach-surface",
+      "target": "trigger.opening-daylight"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}

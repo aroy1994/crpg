@@ -1,0 +1,155 @@
+{
+  "id": "map.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell",
+  "description": "The town and its edges: Old Dell, the Diggings, the Outskirts, the road south, the Grey Company camp and Reed's Hollow at the woods' edge.",
+  "scene": "Silverdell",
+  "style": "render",
+  "objectives": [
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "see-thorne",
+      "target": "person.lady-elinor-thorne"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-brunna",
+      "target": "person.brunna-ironvein"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-hale",
+      "target": "person.captain-hale"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-penn",
+      "target": "place.assay-house"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "ask-penn",
+      "target": "place.house-fennimore-counting-house"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "meet-vance",
+      "target": "person.magister-aurelian-vance"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "hear-vane",
+      "target": "person.sir-garrick-vane"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rest",
+      "target": "place.the-lucky-strike"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "rest",
+      "target": "place.grey-company-camp"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "tobs-secret",
+      "target": "person.tobs"
+    },
+    {
+      "quest": "quest.unwritten-door",
+      "objective": "choose",
+      "target": "trigger.m7-council"
+    },
+    {
+      "quest": "quest.c1-burned-village",
+      "objective": "face",
+      "target": "person.captain-edwin-harrow"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "coombs",
+      "target": "person.hester-coombs"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "stone",
+      "target": "person.gerta-stone"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "hamm",
+      "target": "person.old-hamm"
+    },
+    {
+      "quest": "quest.c2-what-we-buried",
+      "objective": "fletch",
+      "target": "person.nab-fletch"
+    },
+    {
+      "quest": "quest.c3-locked-margin",
+      "objective": "read",
+      "target": "place.the-lucky-strike"
+    },
+    {
+      "quest": "quest.c3-locked-margin",
+      "objective": "read",
+      "target": "place.grey-company-camp"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "pratt",
+      "target": "person.pratt"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "name",
+      "target": "person.jem-tarrow"
+    },
+    {
+      "quest": "quest.s1-powder",
+      "objective": "hand",
+      "target": "person.jem-tarrow"
+    },
+    {
+      "quest": "quest.s2-paper-debts",
+      "objective": "take",
+      "target": "place.house-fennimore-counting-house"
+    },
+    {
+      "quest": "quest.s2-paper-debts",
+      "objective": "decide",
+      "target": "person.master-osric-penn"
+    },
+    {
+      "quest": "quest.s3-quiet-sleep",
+      "objective": "wake",
+      "target": "person.father-tobin"
+    },
+    {
+      "quest": "quest.s5-witch",
+      "objective": "elsa",
+      "target": "person.elsa-reed"
+    },
+    {
+      "quest": "quest.s5-witch",
+      "objective": "decide",
+      "target": "person.inquisitor-rook"
+    },
+    {
+      "quest": "quest.s6-tithe-barn",
+      "objective": "settle",
+      "target": "place.tithe-barn"
+    }
+  ],
+  "bounds": {
+    "xMin": 0,
+    "zMin": 0,
+    "xMax": 0,
+    "zMax": 0
+  },
+  "places": [],
+  "points": [],
+  "exits": []
+}
