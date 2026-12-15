@@ -14,10 +14,16 @@
 - Git tag `pre-art-switch` on the commit before any change.
 - Copy every material you change to `Assets/_Project/Art/Legacy/Materials/` (same names) so the old look can be restored by a script `CRPG > Art > Restore Painted Look`. Test the restore once on a copy of one scene.
 
+## CC-0b Bring in the Blender 2 rebuilds
+A side session ("Blender 2", spec `docs/systems/blender-2.md`) rebuilt the **about 130 older, flat-coloured pieces** (Town, Boomtown, Market, Elder, Nature, Dressing, Life, Story, the old Mine and Figures sets) with full maps, made a **ground and surface material library**, and new release-1 props, in `C:\Users\antho\CRPG-blender-out\` (see its `SUMMARY.md`).
+- Copy its build scripts into `Tools/Blender/` and its outputs into the matching `Assets/_Project/Art/Generated/<Set>/` folders, **replacing the old pieces of the same name** (same size and pivot). FBX and PNG stay laptop-only (git-ignored) as for Y-1; commit `.meta`, materials and scripts.
+- Place the new release-1 props where they belong (lore books and notes at their Library spots, the evidence chest, signposts, shop signs, the ward-stone states, "The Night Before" barricades).
+- Any old set Blender 2 didn't finish: rebuild it here to the same rules before CC-1, starting with Town, Boomtown and Elder.
+
 ## CC-1 Materials
 1. A converter, `CRPG > Art > Convert To URP Lit`: every material on the painted shader becomes URP Lit using its existing maps (BaseColor → Base Map, Normal → Normal Map, Mask → metallic/smoothness/occlusion in URP's packing; convert the mask channels if they differ, and say how). Emission maps go to Emission only where the rules allow.
 2. Characters (Meshy and the rest): URP Lit, skin soft not glossy, cloth matte, metal worn. No outline.
-3. **Ground and terrain:** check the town ground, mud, cobbles, grass, the road and the mine floors. Where a surface has no proper maps, build tileable painterly materials **in Blender from procedural shaders, baked** (no photo textures): cobbles, packed mud, wet mud, grass, gravel, mine rock, wet mine rock, plaster, oak, slate. Render a preview of each, two fix rounds, then use them. Add a little variation (decals or vertex-colour blend) so tiling doesn't show from the game camera.
+3. **Ground and terrain:** use Blender 2's material library for the town ground, mud, cobbles, grass, the road and the mine floors. Where it lacks a surface, build tileable painterly materials **in Blender from procedural shaders, baked** (no photo textures): cobbles, packed mud, wet mud, grass, gravel, mine rock, wet mine rock, plaster, oak, slate. Render a preview of each, two fix rounds, then use them. Add a little variation (decals or vertex-colour blend) so tiling doesn't show from the game camera.
 4. Bot computer kits and free-pack leftovers still in story scenes: convert if they have maps; otherwise list them in `docs/art/needs.md`.
 
 ## CC-2 Lighting and post-processing per area
