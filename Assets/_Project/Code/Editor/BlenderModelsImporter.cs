@@ -211,6 +211,8 @@ namespace Crpg.Editor
             SetToggle(material, "_UseEmissionMap", "_EMISSIONMAP", glow != null);
             material.SetColor("_EmissionColor", glow != null ? new Color(1.6f, 1.6f, 1.6f) : Color.black);
             EditorUtility.SetDirty(material);
+            // CC-1: while the lit look is live, the material is turned into its lit form here (ArtLookConverter).
+            Art.ArtLookConverter.Finish(material);
             return material;
         }
 
@@ -272,9 +274,10 @@ namespace Crpg.Editor
 
                 foreach (var renderer in instance.GetComponentsInChildren<Renderer>())
                 {
-                    if (renderer.sharedMaterials.Any(m => m == null || m.shader == null || m.shader.name != PaintedShader))
+                    // CC-1: the painted shader, or its lit successors once the art switch has run.
+                    if (renderer.sharedMaterials.Any(m => m == null || m.shader == null || (m.shader.name != PaintedShader && !Art.ArtLookRules.IsNewLook(m.shader.name))))
                     {
-                        piece.Problems.Add($"{renderer.name} isn't on the painted material");
+                        piece.Problems.Add($"{renderer.name} isn't on the piece's own material");
                     }
                 }
             }
@@ -392,6 +395,7 @@ namespace Crpg.Editor
             groundMaterial.SetFloat("_VertexColors", 0f);
             groundMaterial.DisableKeyword("_VERTEX_COLORS");
             EditorUtility.SetDirty(groundMaterial);
+            Art.ArtLookConverter.Finish(groundMaterial);
             ground.GetComponent<Renderer>().sharedMaterial = groundMaterial;
 
             var camera = new GameObject("Game Camera").AddComponent<Camera>();

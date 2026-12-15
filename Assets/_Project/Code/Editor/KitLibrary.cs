@@ -292,6 +292,8 @@ namespace Crpg.Editor
             material.EnableKeyword("_VERTEX_COLORS");
             material.SetColor("_EmissionColor", glow);
             EditorUtility.SetDirty(material);
+            // CC-1: while the lit look is live, the material is turned into its lit form here (ArtLookConverter).
+            Art.ArtLookConverter.Finish(material);
             return material;
         }
 

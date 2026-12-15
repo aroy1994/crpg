@@ -10,6 +10,8 @@ namespace Crpg.Tests.EditMode.Art
     public class ShaderCompileTests
     {
         [TestCase("Crpg/World/Painted")]
+        [TestCase("Crpg/World/Lit")]
+        [TestCase("Crpg/Art/FigureLit")]
         [TestCase("Crpg/Effects/Ghost")]
         [TestCase("Crpg/Effects/FrostOverlay")]
         [TestCase("Crpg/Effects/SumpSlime")]

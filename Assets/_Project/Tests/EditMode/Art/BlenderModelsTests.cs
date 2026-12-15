@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Crpg.Tests.EditMode.Art
 {
-    /// <summary>Y-1: the Blender models' review scene is a developer scene, and their materials use our painted shader.</summary>
+    /// <summary>Y-1: the Blender models' review scene is a developer scene, and their materials use our world shaders.</summary>
     public class BlenderModelsTests
     {
         // The same paths as BlenderModelsImporter (this assembly does not reference the editor tools).
@@ -23,12 +23,14 @@ namespace Crpg.Tests.EditMode.Art
         }
 
         [Test]
-        public void EveryModelMaterialUsesThePaintedShader()
+        public void EveryModelMaterialUsesAWorldShader()
         {
+            // CC-1: the painted shader before the art switch, URP Lit or Crpg/World/Lit after it.
+            var allowed = new[] { PaintedShader, "Universal Render Pipeline/Lit", "Crpg/World/Lit" };
             var guids = AssetDatabase.FindAssets("t:Material", new[] { TargetRoot });
             Assert.Greater(guids.Length, 400, "the committed materials are missing");
             var wrong = guids.Select(AssetDatabase.GUIDToAssetPath)
-                .Where(p => AssetDatabase.LoadAssetAtPath<Material>(p).shader.name != PaintedShader).ToList();
+                .Where(p => !allowed.Contains(AssetDatabase.LoadAssetAtPath<Material>(p).shader.name)).ToList();
             Assert.IsEmpty(wrong, string.Join(", ", wrong.Take(10)));
         }
 

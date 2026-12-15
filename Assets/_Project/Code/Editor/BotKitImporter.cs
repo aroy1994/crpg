@@ -258,6 +258,8 @@ namespace Crpg.Editor
             }
 
             EditorUtility.SetDirty(material);
+            // CC-1: the "Painted" variant follows the look that is live (a no-op for the Baked one, already URP Lit).
+            Art.ArtLookConverter.Finish(material);
             return material;
         }
 

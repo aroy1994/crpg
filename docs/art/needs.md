@@ -98,3 +98,54 @@ Other limits the models set:
 - **Empty hands.** The companions' weapons are put in their hands when the scenes are built, from their fixed builds. The hero's weapons aren't known then, so a hero in a model body carries nothing in the hand yet. This needs a small runtime library of the weapon props (a code task, no new art).
 - **Everyday clothes whatever the class.** A fighter in plate looks like a carter. Armor and robe variants per body would be new models.
 - A painted portrait for a body goes in `Assets/_Project/Art/Portraits/Painted/` as `portrait.body.model.<name>.png` (for example `portrait.body.model.carter.png`) and replaces the rendered "from your appearance" portrait for every hero in that body.
+
+## CC-1 leftovers (the switch to URP Lit)
+
+What the converter (`CRPG > Art > Convert To URP Lit`) cannot bring up to the new look by itself. This list was
+made offline from the scene files; the tool writes the exact list, per material and scene, to
+`Logs/art-convert-report.txt` (section "CC-1 LEFTOVERS") each time it runs.
+
+**Flat-coloured greybox materials (the biggest leftover).** About 75 materials in
+`Assets/_Project/Scenes/Greybox/Materials/` have a colour and no texture at all; every story scene uses them
+(walls, floors, ground, water, props built from boxes). They convert to URP Lit and take the light correctly,
+but a flat colour under real lighting looks like plastic. They wait for textured kit pieces and ground
+materials (CC-1 item 3 and Blender 2).
+
+**The old flat-coloured kit.** `Kit Paint` (vertex colours, in all seven story scenes) and the kit's `Glow`,
+`Rune` and `Ward` materials have no maps. They keep working (on `Crpg/World/Lit`, which reads the vertex
+colours) and go away as Blender 2 pieces replace the kit.
+
+**Bot-kit pieces: colour and normal, no mask.** About 50 materials under
+`Assets/_Project/Art/Generated/Bot/World/.../Materials/Baked/` (Silverdell, the Burnt Mill road, the upper
+mine: plants, leaves, flowers, rocks) are already URP Lit with a colour and a normal map, but the bot kits
+bake no mask, so metal, smoothness and occlusion are one flat value per material. Good enough for plants and
+stone; a bot-kit piece with metal on it would need a mask baked in Blender.
+
+**Characters have a colour texture only.** Every Meshy character (and each of its tint variants) has one
+colour texture: no normal map, no mask. The new figure shader guesses: skin tones get a soft sheen, cloth is
+matte, and on armoured characters (name contains guard, arms, captain, knight, soldier or templar) bright
+grey is treated as worn metal. A normal map and a mask from Meshy (or baked in Blender) would do this
+properly, most of all for the guards and men-at-arms.
+
+**The Polytope stand-ins.** The townsfolk still on Polytope bodies (about 32 `_Plain` materials in Silverdell,
+the opening, the chapel and the road) use our copies of the pack's materials; they convert to the new figure
+shader with the pack's own masks. They are low-poly and flat-shaded by design and will read as the old style
+beside Meshy characters until they are replaced.
+
+**One pack material used directly.** `Assets/Polytope Studio/Lowpoly_Characters/Sources/Modular_Armors/Materials/PT_Armors_Material.mat`
+(the pack's own shader) is still referenced from Silverdell, the opening, the chapel and the road. Pack files
+are not edited; whatever uses it should be pointed at one of our copies when its builder is next touched.
+
+**Test_Movement and character creation.** Their materials (`Scenes/Test_Movement/Materials`,
+`Scenes/CharacterCreation`) were already URP Lit with flat colours: nothing to convert, nothing textured.
+The party's selection rings and markers come from the same folder and are meant to be flat.
+
+**Glows that were switched off.** The art direction keeps glow for fire, lamps, spells, ward-light and the
+Mark. The converter drops it from anything else (the report lists each one). Known ones: the greybox
+`Daylight` material (light through a door or shaft: the lighting should do this now), the bot-kit cooking pot,
+and the bot-kit Elder-stone and regalia "Painted" variants that glowed by a flat colour with no glow map.
+The colour stays on the material, so a glow is one tick to bring back.
+
+**A reference picture would help with:** how worn the metal on guards and men-at-arms should look (dull grey
+iron against brighter steel), and how strong the edge light on figures should be at night
+(`Assets/_Project/Art/Resources/FigureRimSettings.asset`).
