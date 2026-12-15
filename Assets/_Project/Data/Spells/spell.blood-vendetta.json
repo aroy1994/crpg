@@ -28,6 +28,49 @@
       "description": "Increase the persistent bleed damage by 2d6."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "Cast as a reaction: the engine has no spell reactions yet."
+  "effect": {
+    "target": "enemy",
+    "persistent": {
+      "dice": "2d6",
+      "type": "bleed"
+    },
+    "persistentHalfOnSuccess": true,
+    "reaction": {
+      "trigger": "damaged-by",
+      "damageTypes": [
+        "piercing",
+        "slashing",
+        "bleed"
+      ]
+    },
+    "outcomes": [
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "effect": "weakness",
+        "damageType": "piercing",
+        "value": 1,
+        "rounds": 10
+      },
+      {
+        "on": [
+          "failure",
+          "criticalFailure"
+        ],
+        "effect": "weakness",
+        "damageType": "slashing",
+        "value": 1,
+        "rounds": 10
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+2",
+        "persistent": "2d6"
+      }
+    ]
+  },
+  "engineNotes": "Cast by itself (reaction) when a foe within 30 feet damages the caster with a piercing or slashing Strike. Persistent bleed damage from a foe doesn't set it off. On a success the target takes half the dice (not half of each roll). The weakness lasts 1 minute instead of until the bleeding stops. 'You can bleed' isn't checked."
 }

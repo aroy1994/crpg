@@ -395,6 +395,11 @@ namespace Crpg.Game.Combat.Actions
                     damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.StrikeDamage, actor, foe) { Damage = damage }).Damage;
                 }
 
+                if (damage.Amounts.Any(a => a.Amount > 0))
+                {
+                    damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Damage, actor, foe) { Damage = damage }).Damage;
+                }
+
                 if (damage.Amounts.Any(a => ShieldBlockReaction.IsPhysical(a.Type) && a.Amount > 0))
                 {
                     damage = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.PhysicalDamage, actor, foe) { Damage = damage }).Damage;
@@ -431,7 +436,7 @@ namespace Crpg.Game.Combat.Actions
             StrikeAfflictions.AfterStrike(encounter, Weapon, foe, check.Degree, damage);
             if (taken != null && taken.Amount > 0 && !foe.IsRemoved)
             {
-                encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.DamagedBy, actor, foe));
+                encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.DamagedBy, actor, foe) { Damage = damage });
             }
 
             encounter.Log.Fx(new CombatFx(CombatFxKind.Strike, actor, foe)

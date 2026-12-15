@@ -263,6 +263,16 @@ namespace Crpg.Game.Party
 
         public BuiltCharacter Built { get; private set; }
 
+        /// <summary>BB-7: the rules this member's feats add to their castings of a spell (Healing Hands), for casting between fights.</summary>
+        public IEnumerable<FeatSpellRuleData> SpellRulesFor(string spellId)
+        {
+            return Built.Feats.Distinct()
+                .Select(id => _registry.TryGet<FeatData>(id, out var feat) ? feat : null)
+                .Where(f => f != null)
+                .SelectMany(f => f.SpellRules)
+                .Where(r => r.Spells.Contains(spellId));
+        }
+
         /// <summary>Spell slots, cantrips, focus spells and today's preparation.</summary>
         public Spellcaster Spells { get; private set; }
 

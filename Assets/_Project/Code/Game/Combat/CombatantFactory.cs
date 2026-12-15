@@ -71,6 +71,11 @@ namespace Crpg.Game.Combat
                 if (registry != null && registry.TryGet<FeatData>(feat, out var data))
                 {
                     combatant.SaveRules.AddRange(data.SaveRules);
+                    combatant.SpellRules.AddRange(data.SpellRules);
+                    if (data.Strike != null)
+                    {
+                        combatant.StrikeFeats.Add(data);
+                    }
                 }
             }
 

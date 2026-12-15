@@ -12,5 +12,11 @@
   "featType": "class",
   "actions": "1",
   "requirements": "You wield a melee weapon that takes two hands.",
-  "needsEngineSupport": true
+  "strike": {
+    "press": true,
+    "needsTwoHandedWeapon": true,
+    "shoveOnHit": true,
+    "offGuardOnHit": true,
+    "offGuardOnFailure": true
+  }
 }

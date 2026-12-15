@@ -12,5 +12,9 @@
   "featType": "class",
   "actions": "1",
   "requirements": "You have a free hand, and your target is within that hand's reach.",
-  "needsEngineSupport": true
+  "strike": {
+    "press": true,
+    "needsFreeHand": true,
+    "grabOnHit": true
+  }
 }

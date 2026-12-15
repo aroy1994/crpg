@@ -8,8 +8,8 @@ Scope (M4 spec): every cantrip and rank 1–2 spell on the arcane, divine, occul
 |---|---|
 | Fully modelled | 27 |
 | Narrative (casting is the whole effect in this game) | 54 |
-| Partly modelled (main effect works; see notes) | 95 |
-| Not modelled yet (`needsEngineSupport: true`) | 34 |
+| Partly modelled (main effect works; see notes) | 99 |
+| Not modelled yet (`needsEngineSupport: true`) | 30 |
 | Outside M4 scope (ranks 3–10), not reviewed | 285 (3 of them built) |
 
 How the engine places things: a creature is inside an area when its centre is (there's no grid); cones are 90°; lines are 5 feet wide. Spells that take several targets hit the chosen creature plus the nearest others on the same side within range. Heightened effects follow the data but were only checked for ranks a level 1–3 party can reach.
@@ -28,7 +28,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - **Staves:** they only need to be carried, not held. A spontaneous caster can't spend 1 charge plus a slot. The Staff of Healing's +1 bonus to heal isn't in.
 - **Wands:** overcharging isn't in.
 - **Merchants:** they can't sell a scroll or wand that holds a chosen spell yet. Use build or loot data (`item.1st-rank-scroll@spell.heal`).
-- **Quick-start cleric:** their domain spell (Protector's Sacrifice) is a reaction and isn't modelled, so they can't cast their focus spell in combat yet.
+- **Quick-start cleric (BB-7):** their domain spell (Protector's Sacrifice) is a reaction spell. Reaction spells are cast for you when their trigger comes (there's no button and no on/off switch on the sheet yet); they show in the spell list marked "reaction".
 - **Summoning (B-5):** the strongest creature with a matching trait within the rank's level limit is picked for you; it acts under the AI (2 actions on the casting and on each Sustain) and gets no turn of its own.
 - **Counteracting (B-5):** against a condition from an untracked source, the strongest foe's level sets the DC and rank.
 - **Counteracting conditions (A-3):** Clear Mind, Sound Body and Sure Footing suppress the condition until the start of the caster's next turn when the check would have worked against an effect 2 ranks lower; the effect's duration pauses meanwhile. Their heightened lists are in, except conditions the engine doesn't have (confused, controlled, petrified).
@@ -132,12 +132,14 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Bane (`spell.bane`), rank 1 — the penalty is applied once on a failed save for the spell duration; it is not tied to staying in the emanation, and the Sustain widening of the emanation (+10 ft, new saves) and counteracting bless are left out.
 - Bit of Luck (`spell.bit-of-luck`), rank 1 — The 24-hour immunity isn't tracked.
 - Blistering Invective (`spell.blistering-invective`), rank 2 — persistent damage is applied only on a failure (doubled on critical failure); the half persistent damage on a success is left out; the +4 circumstance bonus to the save when the target can't understand the language is left out.
+- Blood Vendetta (`spell.blood-vendetta`), rank 2 — Cast by itself (reaction) when a foe within 30 feet damages the caster with a piercing or slashing Strike. Persistent bleed damage from a foe doesn't set it off. On a success the target takes half the dice (not half of each roll). The weakness lasts 1 minute instead of until the bleeding stops. 'You can bleed' isn't checked.
 - Blur (`spell.blur`), rank 2 — The target can't use the concealment to Hide or Sneak isn't enforced (Hide only checks cover in combat).
 - Caustic Blast (`spell.caustic-blast`), rank 0 — the 1 persistent acid damage on a critical failure (and its +1 per heightened step) is left out, since the engine would also apply persistent damage on a plain failure.
 - Charming Push (`spell.charming-push`), rank 1 — only stunned 1 on a critical failure; the success effects (no hostile actions or a penalty against you) aren't modelled.
 - Cleanse Affliction (`spell.cleanse-affliction`), rank 2 — Lowers the target's worst affliction by one stage, once per case. The rank 3+ counteract attempt isn't built.
 - Clear Mind (`spell.clear-mind`), rank 2 — Counteracts the worst listed condition (highest value). Against a tracked spell it uses that spell's DC and rank; otherwise the strongest foe's level sets the DC (GM Core table) and rank. A-3: fleeing is now a condition and is on the list; a miss that would have worked against an effect 2 ranks lower suppresses it until the start of the caster's next turn (its duration pauses). Heightened: slowed (4th), doomed (6th), stunned (8th) are added; confused and controlled aren't conditions in the engine yet.
 - Command (`spell.command`), rank 1 — The command is always "drop prone" (it falls prone now and spends the actions obeying at the start of its next turn). Approach, run away, release and stand in place aren't offered yet.
+- Concordant Choir (`spell.concordant-choir`), rank 1 — All three versions work. The 2- and 3-action versions hit everyone in the area, allies included; the caster is left out of the emanation.
 - Darkness (`spell.darkness`), rank 2 — Darkvision sees through it (as the rank 2 spell allows); creatures without it treat targets inside, or outside when they're inside, as their vision in darkness allows. Suppressing light sources in the scene isn't shown.
 - Dazzling Flash (`spell.dazzling-flash`), rank 1 — dazzled and blinded by degree; rubbing your eyes (an Interact) to end blinded isn't offered; only enemies in the cone are affected
 - Deafness (`spell.deafness`), rank 2 — The 1-minute immunity after the save isn't tracked; deafened's "can't hear" effects beyond the Perception and initiative penalty aren't modelled.
@@ -186,12 +188,14 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Phantom Pain (`spell.phantom-pain`), rank 1 — persistent damage ends when sickened ends (not modelled); engine may double persistent on critical failure although source does not
 - Protection (`spell.protection`), rank 1 — heightened (3rd) extension of bonuses to allies in a 10-foot emanation not modelled
 - Protective Wards (`spell.protective-wards`), rank 1 — emanation growth by 5 feet each Sustain (to 30 feet) not modelled; fixed at 5 feet
+- Protector's Sacrifice (`spell.protectors-sacrifice`), rank 1 — Cast by itself (reaction, 1 Focus Point) when an ally within 30 feet is about to take damage from a Strike or a spell, if that damage is at least what the spell moves or would drop the ally, and the caster has more HP than the amount moved. Damage from lingering areas, persistent damage and afflictions doesn't set it off. There's no on/off switch for it on the sheet yet.
 - Pummeling Rubble (`spell.pummeling-rubble`), rank 1 — push 5 ft (failure) / 10 ft (critical failure) not modelled
 - Resist Energy (`spell.resist-energy`), rank 2 — The energy type is chosen automatically: the one the target's foes deal most (fire if none). The rank 4 and 7 versions aren't modelled.
 - Revealing Light (`spell.revealing-light`), rank 2 — dazzled for 2 rounds / 1 minute / 10 minutes by degree; the light itself and its effect on invisible or concealed creatures aren't modelled; only enemies are affected
 - Runic Body (`spell.runic-body`), rank 1 — The rank 6 and 9 versions aren't modelled.
 - Runic Weapon (`spell.runic-weapon`), rank 1 — It affects all of the target's weapons (not one chosen weapon), and the rank 6 and 9 versions aren't modelled.
 - Scatter Scree (`spell.scatter-scree`), rank 0 — area is 'other' (two contiguous 5-foot cubes), engine may not resolve it; difficult terrain and clearing it not modelled
+- Schadenfreude (`spell.schadenfreude`), rank 1 — Cast by itself (reaction) when the caster critically fails a save against a foe's spell and that foe is within 30 feet. Saves against afflictions and creature abilities that aren't spells don't set it off.
 - Scramble Body (`spell.scramble-body`), rank 1 — slowed 1 should last only while sickened; modelled as lasting
 - See the Unseen (`spell.see-the-unseen`), rank 2 — Seeing incorporeal creatures through objects and the +2 to disbelieve illusions aren't modelled.
 - Shield (`spell.shield`), rank 0 — Shield Block reaction, Hardness 5, ending on block, 10-minute lockout and heightened Hardness not modelled; only the +1 circumstance AC bonus
@@ -224,11 +228,9 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Air Bubble (`spell.air-bubble`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Ancestral Memories (`spell.ancestral-memories`), rank 1 — Choose-one bonuses to the next skill or attack; the choice UI isn't built.
 - Animal Form (`spell.animal-form`), rank 2 — Polymorph / battle form: the engine can't swap a creature's statistics for a form's yet.
-- Blood Vendetta (`spell.blood-vendetta`), rank 2 — Cast as a reaction: the engine has no spell reactions yet.
 - Calm (`spell.calm`), rank 2 — Mind control and attitude changes (no hostile actions, forced actions) aren't modelled in combat.
 - Charitable Urge (`spell.charitable-urge`), rank 2 — Mind control and attitude changes (no hostile actions, forced actions) aren't modelled in combat.
 - Charm (`spell.charm`), rank 1 — Mind control and attitude changes (no hostile actions, forced actions) aren't modelled in combat.
-- Concordant Choir (`spell.concordant-choir`), rank 1 — Targets, area and damage change with the actions spent in ways the variant data can't express yet.
 - Death's Call (`spell.deaths-call`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Déjà Vu (`spell.deja-vu`), rank 1 — Mind control and attitude changes (no hostile actions, forced actions) aren't modelled in combat.
 - Gecko Grip (`spell.gecko-grip`), rank 2 — Grants a climb Speed; the engine has no climbing.
@@ -244,9 +246,7 @@ How the engine places things: a creature is inside an area when its centre is (t
 - Phantasmal Treasure (`spell.phantasmal-treasure`), rank 2 — Fascination tied to an illusory object, with Will saves to look away; illusion disbelief isn't modelled.
 - Practice Makes Perfect (`spell.practice-makes-perfect`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Protector Tree (`spell.protector-tree`), rank 1 — Creates a tree that takes hits for adjacent allies; terrain objects with HP aren't modelled.
-- Protector's Sacrifice (`spell.protectors-sacrifice`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Reaper’s Lantern (`spell.reapers-lantern`), rank 2 — Halved healing in an area and saves remembered per creature aren't modelled.
-- Schadenfreude (`spell.schadenfreude`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Scholarly Recollection (`spell.scholarly-recollection`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Share Burden (`spell.share-burden`), rank 1 — Cast as a reaction: the engine has no spell reactions yet.
 - Share Life (`spell.share-life`), rank 2 — Splitting incoming damage between two creatures isn't modelled.

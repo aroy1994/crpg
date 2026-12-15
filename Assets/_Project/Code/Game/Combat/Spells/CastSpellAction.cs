@@ -34,6 +34,14 @@ namespace Crpg.Game.Combat.Spells
         /// <summary>The engine can run this spell's effect (others are listed but can't be cast in combat yet).</summary>
         public bool IsSupported => Spell.Effect != null && Spell.CastActions.Count > 0;
 
+        /// <summary>BB-7: a working reaction spell: listed, but it goes off by itself on its trigger and is never cast from the bar.</summary>
+        public bool IsReaction => Spell.Effect?.Reaction != null;
+
+        /// <summary>Why a listed spell can't be picked from the bar.</summary>
+        public string UnsupportedReason => IsReaction
+            ? $"{Spell.Name} is a reaction: it's cast by itself when its trigger happens."
+            : $"{Spell.Name} can't be cast in combat yet.";
+
         public ActionTargetKind TargetKind
         {
             get
@@ -66,7 +74,7 @@ namespace Crpg.Game.Combat.Spells
         {
             if (!IsSupported)
             {
-                return $"{Spell.Name} can't be cast in combat yet.";
+                return UnsupportedReason;
             }
 
             if ((actor.Caster == null && actor.Abilities == null) || !Option.Usable)

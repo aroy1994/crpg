@@ -831,7 +831,7 @@ namespace Crpg.UI.Combat
                     row.EnableInClassList("combat-action--selected", entries.Any(e => e.spell.Id == pending));
                     var why = main.why;
                     var blocked = main.blocked;
-                    _tip.Attach(row, () => !spell.IsSupported ? $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md)." : blocked ? why : Tip(spell));
+                    _tip.Attach(row, () => !spell.IsSupported ? (spell.IsReaction ? spell.UnsupportedReason : $"{spell.Spell.Name} can't be cast in combat yet (see docs/M4-status.md).") : blocked ? why : Tip(spell));
                     rowBox.Add(row);
                     if (byCost.Count > 1)
                     {
@@ -928,7 +928,7 @@ namespace Crpg.UI.Combat
 
             if (!spell.IsSupported)
             {
-                parts.Add("not in combat yet");
+                parts.Add(spell.IsReaction ? "reaction" : "not in combat yet");
             }
 
             return string.Join(" · ", parts);

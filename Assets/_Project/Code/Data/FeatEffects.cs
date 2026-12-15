@@ -20,7 +20,7 @@ namespace Crpg.Data
 
             foreach (var effect in feat?.Effects ?? new List<FeatEffect>())
             {
-                if (character.Level < effect.MinLevel)
+                if (character.Level < effect.MinLevel || !effect.Requires.All(r => Meets(character, r)))
                 {
                     continue;
                 }
@@ -36,6 +36,17 @@ namespace Crpg.Data
                     Apply(character, feat.Name, effect, value, new List<string> { value });
                 }
             }
+        }
+
+        /// <summary>BB-7: whether the character meets an effect's requirement (an attribute modifier or a proficiency rank).</summary>
+        private static bool Meets(Character character, FeatPrerequisite requirement)
+        {
+            if (requirement.Attribute != null && Enum.TryParse<CoreAttribute>(requirement.Attribute, true, out var attribute))
+            {
+                return character.Attributes[attribute] >= (requirement.Minimum ?? 0);
+            }
+
+            return requirement.Proficiency != null && character.Proficiencies[requirement.Proficiency] >= (requirement.Rank ?? ProficiencyRank.Trained);
         }
 
         private static void Apply(Character character, string source, FeatEffect effect, string key, List<string> targets)
@@ -79,6 +90,9 @@ namespace Crpg.Data
                     break;
                 case FeatEffectType.FastAfflictionRecovery:
                     character.FastAfflictionRecovery = true;
+                    break;
+                case FeatEffectType.UntrainedImprovisation:
+                    character.UntrainedImprovisation = true;
                     break;
                 case FeatEffectType.MartialWeaponTraining:
                     character.Proficiencies.RaiseTo(ProficiencyKeys.MartialWeapons, character.Level >= WeaponProficiencyExpertLevel ? ProficiencyRank.Expert : ProficiencyRank.Trained);

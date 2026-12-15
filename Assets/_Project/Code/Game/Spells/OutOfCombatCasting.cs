@@ -95,7 +95,7 @@ namespace Crpg.Game.Spells
                 var potency = caster.Character.Features.Contains(SpellResolver.SorcerousPotencyFeature)
                     ? SorcerousPotency.Bonus(rank, option.Kind == SpellSourceKind.SpontaneousSlot || option.Kind == SpellSourceKind.PreparedSlot)
                     : 0;
-                var rolled = (numbers.Healing?.Roll(roller).Total ?? 0) + numbers.HealingBonus + potency;
+                var rolled = (SpellResolver.HealingDice(numbers.Healing, caster.SpellRulesFor(option.Spell.Id))?.Roll(roller).Total ?? 0) + numbers.HealingBonus + potency;
                 var healed = patient.Character.Heal(rolled);
                 parts.Add($"restores {healed} HP");
             }

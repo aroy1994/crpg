@@ -148,6 +148,7 @@ namespace Crpg.Game.Combat.Spells
                 Resolve(context, creature);
             }
 
+            AfterCasting(context);
             if (numbers.Defense == "ac" || spell.Traits.Contains(AttackTrait))
             {
                 // A spell attack counts toward the multiple attack penalty once, however many targets it had.
@@ -315,9 +316,13 @@ namespace Crpg.Game.Combat.Spells
             var floating = new List<string>();
             var dealt = 0;
             string dealtType = null;
+            var criticallyFailedSave = !isAttack && degree == DegreeOfSuccess.CriticalFailure;
 
             // Damage: rolled per target for attacks (a critical hit doubles), once for everyone on a save spell.
-            if (numbers.Damage.Count > 0 && !(effect.HealingHarms != null && !harmed))
+            // A heal-or-harm spell with healing dice deals that same roll to those it harms (below), not its listed
+            // damage as well: the listed damage is then only what the spell shows and how it's aimed.
+            var healingIsTheDamage = effect.HealingHarms != null && (numbers.Healing != null || !harmed);
+            if (numbers.Damage.Count > 0 && !healingIsTheDamage)
             {
                 DamageRollResult damage = null;
                 if (isAttack && degree.Value.IsSuccess())
@@ -343,6 +348,12 @@ namespace Crpg.Game.Combat.Spells
 
                 if (damage != null && damage.Total > 0)
                 {
+                    // BB-7: reactions that answer damage (Protector's Sacrifice) may lower it first.
+                    damage = context.Encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Damage, context.Caster, target) { Damage = damage }).Damage;
+                }
+
+                if (damage != null && damage.Total > 0)
+                {
                     var taken = target.Creature.TakeDamage(damage);
                     dealt = taken.Amount;
                     dealtType = damage.Amounts.First().Type;
@@ -358,17 +369,34 @@ namespace Crpg.Game.Combat.Spells
                 if (harmed)
                 {
                     var type = effect.HealingHarms == "undead" ? DamageTypes.Vitality : DamageTypes.Void;
+                    // The flat extra of the 2-action version only adds to healing, never to the damage.
+                    amount -= numbers.HealingBonus;
                     var hurt = degree.HasValue && !isAttack ? BasicSave.Damage(amount, degree.Value) : (degree == DegreeOfSuccess.CriticalSuccess ? amount * 2 : (degree == null || degree.Value.IsSuccess() ? amount : 0));
                     if (hurt > 0)
                     {
-                        dealt = target.Creature.TakeDamage(DamageRollResult.Flat(hurt, type)).Amount;
+                        var harm = context.Encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Damage, context.Caster, target) { Damage = DamageRollResult.Flat(hurt, type) }).Damage;
+                        dealt = target.Creature.TakeDamage(harm).Amount;
                         dealtType = type;
                         line.Add($"{dealt} {type} damage");
+                        if (dealt > 0 && !target.Creature.HarmedByVitality && target != context.Caster)
+                        {
+                            context.DamagedLiving = true;
+                        }
+
+                        // BB-7: feats that add to what the spell does to those it harms (Panic the Dead), by their save.
+                        foreach (var extra in context.Rules.SelectMany(r => r.HarmedOutcomes).Where(o => degree.HasValue && !isAttack && o.On.Contains(DegreeName(degree.Value))))
+                        {
+                            if (!target.Creature.IsDead)
+                            {
+                                line.Add(ApplyOutcome(context, target, extra));
+                            }
+                        }
                     }
                 }
                 else if (!target.Creature.IsDead)
                 {
                     var healed = target.Creature.Heal(amount + SpellWards.ExtraHealing(context.Encounter, context.Spell, context.Rank, target));
+                    context.Healed.Add(target);
                     line.Add($"heals {healed} HP");
                     floating.Add($"+{healed} HP");
                 }
@@ -397,10 +425,15 @@ namespace Crpg.Game.Combat.Spells
             }
 
             var degreeName = degree.HasValue ? DegreeName(degree.Value) : null;
-            if (numbers.Persistent != null && degreeName != null && (isAttack ? degree.Value.IsSuccess() : !degree.Value.IsSuccess()) && !target.Creature.IsDead)
+            // BB-7: some saves still take half the persistent damage on a success (Blood Vendetta): half the dice.
+            var halved = effect.PersistentHalfOnSuccess && !isAttack && degree == DegreeOfSuccess.Success;
+            if (numbers.Persistent != null && degreeName != null && (isAttack ? degree.Value.IsSuccess() : !degree.Value.IsSuccess() || halved) && !target.Creature.IsDead)
             {
                 var doubled = degree == DegreeOfSuccess.CriticalSuccess || degree == DegreeOfSuccess.CriticalFailure;
-                var dice = doubled ? new DiceExpression(numbers.Persistent.Dice.Count * 2, numbers.Persistent.Dice.Sides, numbers.Persistent.Dice.Modifier * 2) : numbers.Persistent.Dice;
+                var whole = numbers.Persistent.Dice;
+                var dice = doubled ? new DiceExpression(whole.Count * 2, whole.Sides, whole.Modifier * 2)
+                    : halved ? new DiceExpression(Math.Max(1, whole.Count / 2), whole.Sides, whole.Modifier / 2)
+                    : whole;
                 target.Creature.Conditions.AddPersistentDamage(dice, numbers.Persistent.Type);
                 line.Add($"{dice} persistent {numbers.Persistent.Type}");
             }
@@ -447,6 +480,12 @@ namespace Crpg.Game.Combat.Spells
             }
 
             context.Details.Add($"{target.Name}: " + string.Join("; ", new[] { rollText }.Concat(line).Where(s => !string.IsNullOrEmpty(s))));
+            if (criticallyFailedSave && context.Caster.IsFoeOf(target))
+            {
+                // BB-7: reactions that answer a critically failed save against a foe's effect (Schadenfreude).
+                context.Encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.CriticalFailedSave, context.Caster, target));
+            }
+
             context.Encounter.Log.Float(target, FloatText(degree, isAttack, dealt, dealtType, floating), FloatKind(degree, isAttack, dealt, floating));
             context.Encounter.Log.Fx(new CombatFx(CombatFxKind.SpellHit, context.Caster, target)
             {
@@ -520,8 +559,55 @@ namespace Crpg.Game.Combat.Spells
         private static int? RollHealing(CastContext context)
         {
             var numbers = context.Numbers;
-            var rolled = numbers.Healing?.Roll(context.Encounter.Roller).Total ?? 0;
+            var rolled = HealingDice(numbers.Healing, context.Rules)?.Roll(context.Encounter.Roller).Total ?? 0;
             return rolled + numbers.HealingBonus + Potency(context);
+        }
+
+        /// <summary>BB-7: the spell's healing dice, with a feat's bigger die if the caster has one for this spell (Healing Hands).</summary>
+        public static DiceExpression HealingDice(DiceExpression dice, IEnumerable<FeatSpellRuleData> rules)
+        {
+            var sides = rules?.Select(r => r.HealingDieSides).DefaultIfEmpty(0).Max() ?? 0;
+            return dice == null || sides <= dice.Sides ? dice : new DiceExpression(dice.Count, sides, dice.Modifier);
+        }
+
+        /// <summary>The caster's feat rules for this spell.</summary>
+        public static IEnumerable<FeatSpellRuleData> RulesFor(Combatant caster, SpellData spell)
+        {
+            return caster.SpellRules.Where(r => r.Spells.Contains(spell.Id));
+        }
+
+        /// <summary>
+        /// BB-7: what the caster's feats add once every target is resolved. Sap Life: the caster regains the spell's rank
+        /// in HP when it damaged a living creature. Communal Healing: when it healed a single creature, the most
+        /// wounded other living ally in range (the caster included) regains the spell's rank in HP.
+        /// </summary>
+        private static void AfterCasting(CastContext context)
+        {
+            var caster = context.Caster;
+            foreach (var rule in context.Rules)
+            {
+                if (rule.CasterHealsRankOnDamage && context.DamagedLiving && !caster.Creature.HarmedByVitality && !caster.Creature.IsDead)
+                {
+                    var healed = caster.Creature.Heal(context.Rank);
+                    context.Details.Add($"{caster.Name}: regains {healed} HP from the life drawn out.");
+                }
+
+                if (rule.AnotherHealsRank && context.Numbers.Area == null && context.Healed.Count == 1)
+                {
+                    var range = RangeFeet(context.Spell, context.Numbers);
+                    var other = context.Encounter.Combatants
+                        .Where(c => c != context.Healed[0] && !c.IsRemoved && !caster.IsFoeOf(c) && !c.Creature.HarmedByVitality && c.Creature.HitPoints < c.Creature.MaxHitPoints)
+                        .Where(c => c == caster || CombatGeometry.InReach(caster, c, range))
+                        .OrderBy(c => c.HitPointFraction)
+                        .FirstOrDefault();
+                    if (other != null)
+                    {
+                        var healed = other.Creature.Heal(context.Rank);
+                        context.Details.Add($"{other.Name}: heals {healed} HP as well.");
+                        context.Encounter.Log.Float(other, $"+{healed} HP", FloatingTextKind.Heal);
+                    }
+                }
+            }
         }
 
         /// <summary>Sorcerous Potency: a sorcerer's slot spells add their rank to damage or healing.</summary>
@@ -721,7 +807,8 @@ namespace Crpg.Game.Combat.Spells
             };
 
             // A new casting of the same spell replaces the old one on this target.
-            foreach (var old in target.Effects.Where(e => e.SpellId == context.Spell.Id && e.Kind == kind).ToList())
+            // (A spell that gives two weaknesses or resistances keeps both: only the same damage type is replaced.)
+            foreach (var old in target.Effects.Where(e => e.SpellId == context.Spell.Id && e.Kind == kind && e.DamageType == type).ToList())
             {
                 CombatEffects.Remove(target, old);
             }
@@ -935,7 +1022,17 @@ namespace Crpg.Game.Combat.Spells
                 Numbers = numbers;
                 Details = details;
                 Active = new ActiveSpell(spell, rank);
+                Rules = RulesFor(caster, spell).ToList();
             }
+
+            /// <summary>BB-7: the caster's feat rules for this spell (Healing Hands, Sap Life...).</summary>
+            public List<FeatSpellRuleData> Rules { get; }
+
+            /// <summary>BB-7: the casting harmed at least one living creature other than the caster.</summary>
+            public bool DamagedLiving { get; set; }
+
+            /// <summary>BB-7: the creatures this casting healed.</summary>
+            public List<Combatant> Healed { get; } = new List<Combatant>();
 
             public Encounter Encounter { get; }
 

@@ -10,5 +10,12 @@
   ],
   "level": 2,
   "featType": "class",
-  "needsEngineSupport": true
+  "spellRules": [
+    {
+      "spells": [
+        "spell.harm"
+      ],
+      "casterHealsRankOnDamage": true
+    }
+  ]
 }
