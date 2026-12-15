@@ -22,6 +22,23 @@ namespace Crpg.Rules.Statistics
             return rank == ProficiencyRank.Untrained ? 0 : level + (2 * (int)rank);
         }
 
+        /// <summary>
+        /// Untrained Improvisation (Player Core): the proficiency bonus to untrained skill checks is level − 2, level − 1
+        /// from 5th level and the full level from 7th.
+        /// </summary>
+        public static int UntrainedImprovisationBonus(int level)
+        {
+            if (level >= ImprovisationFullLevel)
+            {
+                return level;
+            }
+
+            return level >= ImprovisationBetterLevel ? level - 1 : System.Math.Max(0, level - 2);
+        }
+
+        public const int ImprovisationBetterLevel = 5;
+        public const int ImprovisationFullLevel = 7;
+
         public static string Name(ProficiencyRank rank)
         {
             return rank.ToString().ToLowerInvariant();

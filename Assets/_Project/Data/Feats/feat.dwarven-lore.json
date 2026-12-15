@@ -19,7 +19,29 @@
       "type": "proficiency",
       "key": "skill.religion",
       "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.dwarf",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.dwarf",
+      "rank": "expert",
+      "minLevel": 3
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.dwarf",
+      "rank": "master",
+      "minLevel": 7
+    },
+    {
+      "type": "proficiency",
+      "key": "skill.lore.dwarf",
+      "rank": "legendary",
+      "minLevel": 15
     }
-  ],
-  "needsEngineSupport": true
+  ]
 }

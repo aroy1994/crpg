@@ -151,6 +151,12 @@ namespace Crpg.Game.Combat
 
         public ISet<string> Feats { get; } = new HashSet<string>();
 
+        /// <summary>BB-7: rules its feats add to its castings of certain spells (Healing Hands, Sap Life, Panic the Dead).</summary>
+        public List<Crpg.Data.FeatSpellRuleData> SpellRules { get; } = new List<Crpg.Data.FeatSpellRuleData>();
+
+        /// <summary>BB-7: the Strikes its feats add to the action bar (Combat Grab, Brutish Shove), by feat.</summary>
+        public List<Crpg.Data.FeatData> StrikeFeats { get; } = new List<Crpg.Data.FeatData>();
+
         /// <summary>A-3: ways this creature ignores difficult terrain (feats, heritage, worn items, its stat block).</summary>
         public List<Crpg.Data.TerrainIgnoreData> TerrainIgnores { get; } = new List<Crpg.Data.TerrainIgnoreData>();
 

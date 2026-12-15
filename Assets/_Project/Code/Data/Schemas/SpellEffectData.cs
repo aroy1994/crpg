@@ -99,6 +99,12 @@ namespace Crpg.Data
         /// <summary>Persistent damage on a failed save (worse on a critical failure: doubled) or a hit (doubled on a critical).</summary>
         public SpellDamageData Persistent { get; set; }
 
+        /// <summary>BB-7: a successful save still takes half the persistent damage (Blood Vendetta); a critical success takes none.</summary>
+        public bool PersistentHalfOnSuccess { get; set; }
+
+        /// <summary>BB-7: for a spell cast as a reaction: what sets it off and what the reaction itself does.</summary>
+        public SpellReactionData Reaction { get; set; }
+
         public List<SpellOutcomeData> Outcomes { get; set; } = new List<SpellOutcomeData>();
 
         public List<SpellBonusData> Bonuses { get; set; } = new List<SpellBonusData>();
@@ -155,6 +161,16 @@ namespace Crpg.Data
                 yield return "effect.damageOn has an unknown degree";
             }
 
+            foreach (var m in Reaction?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return m;
+            }
+
+            if (Reaction == null && spell.CastTime == "reaction" && !Narrative)
+            {
+                yield return "effect: a spell cast as a reaction needs effect.reaction";
+            }
+
             if (MaxTargets < 1 || Instances < 1)
             {
                 yield return "effect.maxTargets and effect.instances must be at least 1";
@@ -175,7 +191,7 @@ namespace Crpg.Data
 
             foreach (var outcome in Outcomes)
             {
-                foreach (var m in outcome.Check())
+                foreach (var m in outcome.Problems())
                 {
                     yield return m;
                 }
@@ -210,6 +226,56 @@ namespace Crpg.Data
         }
 
         public IEnumerable<string> ConditionIds() => Outcomes.Where(o => o.Condition != null).Select(o => o.Condition).Concat(RemoveConditions).Concat(Conditions);
+    }
+
+    /// <summary>
+    /// BB-7: a spell cast as a reaction (Player Core). The trigger says when the caster may answer; the spell's own
+    /// range limits how far away it can happen. A triggering foe is then the spell's target and the rest of the effect
+    /// (save, damage, outcomes) resolves as for any spell; <see cref="RedirectDamage"/> is for reactions that change the
+    /// triggering damage instead.
+    /// </summary>
+    public sealed class SpellReactionData
+    {
+        /// <summary>An ally in range is about to take damage (Protector's Sacrifice).</summary>
+        public const string AllyDamaged = "ally-damaged";
+
+        /// <summary>A creature in range damaged the caster, with one of <see cref="DamageTypes"/> if any are listed (Blood Vendetta).</summary>
+        public const string DamagedBy = "damaged-by";
+
+        /// <summary>The caster critically failed a save against a foe's effect (Schadenfreude).</summary>
+        public const string CriticalFailedSave = "critical-failed-save";
+
+        public static readonly string[] Triggers = { AllyDamaged, DamagedBy, CriticalFailedSave };
+
+        [JsonProperty(Required = Required.Always)]
+        public string Trigger { get; set; }
+
+        /// <summary>For damaged-by: the damage must include one of these types; empty for any damage.</summary>
+        public List<string> DamageTypes { get; set; } = new List<string>();
+
+        /// <summary>
+        /// For ally-damaged: this much of the damage is taken off the ally and dealt to the caster instead, ignoring the
+        /// caster's resistances, weaknesses and immunities. A heightened step's valueIncrease adds to it.
+        /// </summary>
+        public int RedirectDamage { get; set; }
+
+        internal IEnumerable<string> Check()
+        {
+            if (!Triggers.Contains(Trigger))
+            {
+                yield return $"effect.reaction.trigger \"{Trigger}\" must be one of {string.Join(", ", Triggers)}";
+            }
+
+            if (RedirectDamage < 0 || (RedirectDamage > 0 && Trigger != AllyDamaged))
+            {
+                yield return "effect.reaction.redirectDamage only goes with the ally-damaged trigger";
+            }
+
+            if (Trigger == AllyDamaged && RedirectDamage == 0)
+            {
+                yield return "effect.reaction: ally-damaged needs redirectDamage";
+            }
+        }
     }
 
     /// <summary>What a summoning spell calls: a creature with any of these traits (e.g. trait.animal).</summary>
@@ -361,7 +427,8 @@ namespace Crpg.Data
         /// <summary>The target can attempt this save again at the start of each of the caster's turns, ending it on a success.</summary>
         public string SaveToEnd { get; set; }
 
-        internal IEnumerable<string> Check()
+        /// <summary>Everything wrong with the outcome, in words (also used by feats that add outcomes to a spell).</summary>
+        public IEnumerable<string> Problems()
         {
             // An empty list means always (a spell with no save or attack, like Blur).
             if (On.Any(d => !Degrees.Contains(d)))
@@ -495,6 +562,9 @@ namespace Crpg.Data
         public int? Instances { get; set; }
 
         public int? MaxTargets { get; set; }
+
+        /// <summary>BB-7: this version rolls this many times the damage dice, heightened dice included (Concordant Choir's 2 and 3 actions: 2).</summary>
+        public int DamageDiceMultiplier { get; set; } = 1;
 
         /// <summary>This version attacks or forces a save on the opposite creatures (Heal's 3 actions: basic Fortitude for undead).</summary>
         public string Defense { get; set; }

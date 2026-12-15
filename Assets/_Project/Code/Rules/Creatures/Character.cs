@@ -211,7 +211,9 @@ namespace Crpg.Rules.Creatures
         protected override IEnumerable<Modifier> BaseModifiers(StatisticDefinition definition)
         {
             yield return AttributeModifier(definition.Attribute, Attributes[definition.Attribute]);
-            yield return ProficiencyModifier(definition.ProficiencyKey);
+            yield return UntrainedImprovisation && definition.Tags.Contains(StatTags.Skill) && Proficiencies[definition.ProficiencyKey] == ProficiencyRank.Untrained
+                ? new Modifier("untrained (improvising)", Proficiency.UntrainedImprovisationBonus(Level), ModifierType.Base)
+                : ProficiencyModifier(definition.ProficiencyKey);
             if (ArmorCheckPenaltyApplies(definition))
             {
                 yield return new Modifier($"armor check penalty ({Armor.Name})", Armor.CheckPenalty, ModifierType.Untyped);
@@ -360,6 +362,9 @@ namespace Crpg.Rules.Creatures
                 yield return AttributeModifier(attribute, Attributes[attribute]);
             }
         }
+
+        /// <summary>Untrained Improvisation: untrained skill checks add part of the level (see <see cref="Proficiency.UntrainedImprovisationBonus"/>).</summary>
+        public bool UntrainedImprovisation { get; set; }
 
         /// <summary>Some class features (the thief racket) add Dexterity instead of Strength to finesse melee damage.</summary>
         public bool DexterityToFinesseMeleeDamage { get; set; }

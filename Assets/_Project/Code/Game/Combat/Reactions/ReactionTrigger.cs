@@ -36,6 +36,12 @@ namespace Crpg.Game.Combat.Reactions
 
         /// <summary>A creature is about to drop to 0 HP (Responsive Recovery answers for allies); Target is the one falling.</summary>
         AllyFalling,
+
+        /// <summary>BB-7: the target is about to take damage from a Strike or a spell (any type); Damage can be lowered (Protector's Sacrifice).</summary>
+        Damage,
+
+        /// <summary>BB-7: the target critically failed a save against the actor's effect (Schadenfreude).</summary>
+        CriticalFailedSave,
     }
 
     /// <summary>

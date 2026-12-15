@@ -14,5 +14,17 @@
       "subclass": "subclass.cleric.warpriest"
     }
   ],
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "armor.heavy",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "armor.heavy",
+      "rank": "expert",
+      "minLevel": 13
+    }
+  ]
 }

@@ -14,5 +14,12 @@
       "text": "harmful font"
     }
   ],
-  "needsEngineSupport": true
+  "spellRules": [
+    {
+      "spells": [
+        "spell.harm"
+      ],
+      "healingDieSides": 10
+    }
+  ]
 }

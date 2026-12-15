@@ -33,6 +33,7 @@ namespace Crpg.Game.Combat.Actions
         public static readonly SneakAction Sneak = new SneakAction();
         public static readonly SeekAction Seek = new SeekAction();
         public static readonly RecallKnowledgeAction RecallKnowledge = new RecallKnowledgeAction();
+        public static readonly AidAction Aid = new AidAction();
 
         public static IReadOnlyList<StrikeAction> StrikesFor(Combatant combatant)
         {
@@ -59,6 +60,15 @@ namespace Crpg.Game.Combat.Actions
                 foreach (var weapon in new[] { melee, combatant.RangedWeapon }.Where(w => w != null))
                 {
                     yield return new ExactingStrikeAction(weapon);
+                }
+            }
+
+            // BB-7: Strikes whose rules are in the feat's data (Combat Grab, Brutish Shove).
+            foreach (var feat in combatant.StrikeFeats)
+            {
+                foreach (var weapon in combatant.Weapons.Where(w => FeatDataStrikeAction.Fits(feat, w, combatant)))
+                {
+                    yield return new FeatDataStrikeAction(weapon, feat);
                 }
             }
 
@@ -113,6 +123,7 @@ namespace Crpg.Game.Combat.Actions
             actions.Add(Grapple);
             actions.Add(Trip);
             actions.Add(Shove);
+            actions.Add(Aid);
             if (combatant.Feats.Contains(FeintAction.OverextendingFeintFeatId))
             {
                 actions.Add(OverextendingFeint);

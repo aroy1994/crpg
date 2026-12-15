@@ -22,6 +22,51 @@
   "rangeFeet": 30,
   "targets": "the triggering foe",
   "defense": "will",
-  "needsEngineSupport": true,
-  "engineNotes": "Cast as a reaction: the engine has no spell reactions yet."
+  "effect": {
+    "target": "enemy",
+    "reaction": {
+      "trigger": "critical-failed-save"
+    },
+    "bonuses": [
+      {
+        "targets": [
+          "perception",
+          "will"
+        ],
+        "type": "status",
+        "value": -1,
+        "rounds": 1,
+        "on": [
+          "success"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 1,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stupefied",
+        "value": 2,
+        "rounds": 1
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.stunned",
+        "value": 1,
+        "lasting": true
+      }
+    ]
+  },
+  "engineNotes": "Cast by itself (reaction) when the caster critically fails a save against a foe's spell and that foe is within 30 feet. Saves against afflictions and creature abilities that aren't spells don't set it off."
 }

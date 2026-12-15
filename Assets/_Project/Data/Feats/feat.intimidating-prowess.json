@@ -20,5 +20,32 @@
       "rank": "expert"
     }
   ],
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "modifier",
+      "value": 1,
+      "bonusType": "circumstance",
+      "targets": [
+        "skill.intimidation"
+      ]
+    },
+    {
+      "type": "modifier",
+      "value": 2,
+      "bonusType": "circumstance",
+      "targets": [
+        "skill.intimidation"
+      ],
+      "requires": [
+        {
+          "attribute": "strength",
+          "minimum": 5
+        },
+        {
+          "proficiency": "skill.intimidation",
+          "rank": "master"
+        }
+      ]
+    }
+  ]
 }

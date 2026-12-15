@@ -113,6 +113,16 @@ namespace Crpg.Game.Combat.Spells
                 }
             }
 
+            // BB-7: a version that rolls more dice (Concordant Choir's 2 and 3 actions), heightened dice included.
+            if (variant != null && variant.DamageDiceMultiplier > 1)
+            {
+                for (var i = 0; i < numbers.Damage.Count; i++)
+                {
+                    var dice = numbers.Damage[i].Dice;
+                    numbers.Damage[i] = new DamagePart(new DiceExpression(dice.Count * variant.DamageDiceMultiplier, dice.Sides, dice.Modifier * variant.DamageDiceMultiplier), numbers.Damage[i].Type);
+                }
+            }
+
             return numbers;
         }
 

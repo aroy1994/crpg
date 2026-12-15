@@ -1,12 +1,12 @@
 # Task 4-11 status: level 1–3 feats and level 0–4 items
 
-Generated at the end of task 4-11; counts and lists refreshed in A-4. Scope: every level 1–3 feat a first-release character can take (general and skill
+Generated at the end of task 4-11; counts and lists refreshed in A-4 and BB-7. Scope: every level 1–3 feat a first-release character can take (general and skill
 feats, Fighter/Rogue/Cleric/Sorcerer/Wizard class feats, Human/Dwarf/Elf/Halfling ancestry feats) and every item of
 level 0–4.
 
 | | Working | Still flagged (`needsEngineSupport`) | Total |
 |---|---|---|---|
-| Feats | 62 | 126 | 188 |
+| Feats | 76 | 112 | 188 |
 | Items | 248 | 143 | 391 |
 
 "Working" means the engine applies the rules the game can use today. Some of those have a part that isn't modeled yet;
@@ -63,6 +63,24 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 **Saves that know their effect's traits** (new): feats and elixirs carry save rules (the traits they cover, a bonus, success becomes critical success, a degree better, shorter mental effects). Spell saves read the spell's traits; affliction saves read the affliction's kind.
 
+## Revisited in BB-7 (rules content for levels 1–3)
+
+| ID | Notes |
+|---|---|
+| `feat.cooperative-nature` | +4 circumstance bonus to the check to Aid. Aid is new: 1 action, an ally within 30 feet, DC 15, rolled at once with your weapon's attack modifier, and it uses your reaction; the ally's next attack roll before your next turn gets +1 (+2 on a critical success, +3 if you're a master, +4 if legendary) or −1 on a critical failure. Only attack rolls can be Aided so far. |
+| `feat.dwarven-lore`, `feat.elven-lore`, `feat.halfling-lore` | The two skills, plus the ancestry's Lore as Additional Lore (trained, expert at 3rd, master at 7th, legendary at 15th). If you were already trained in one of the two skills you don't get a replacement pick. |
+| `feat.healing-hands`, `feat.harming-hands` | Heal (or harm) rolls d10s instead of d8s, in and out of combat, for healing and for the damage. |
+| `feat.sap-life` | When your harm damages at least one living creature, you regain HP equal to the spell's rank. |
+| `feat.communal-healing` | When heal restores HP to one creature (the 1- and 2-action versions), the most wounded other living ally within the spell's range, you included, regains HP equal to the spell's rank. The game picks who. |
+| `feat.panic-the-dead` | Undead that fail the save against your heal are frightened 1; on a critical failure they also flee until the start of your next turn. Heal against undead now gives the basic Fortitude save on every version (it was missing on the 1- and 2-action versions). |
+| `feat.untrained-improvisation` | Untrained skill checks add your level −2 (level −1 from 5th, full level from 7th) instead of +0. |
+| `feat.combat-grab` | A 1-action press Strike with a one-handed melee weapon and a free hand; a hit leaves the target grabbed until the end of your next turn or until it Escapes. |
+| `feat.brutish-shove` | A 1-action press Strike with a two-handed melee weapon. A hit on a target your size or smaller makes it off-guard until the end of your turn and Shoves it 5 feet (10 on a critical hit), and you may follow; a failure still makes it off-guard until the end of your turn. |
+| `feat.intimidating-prowess` | +1 circumstance to Intimidation checks, +2 with Strength +5 and master Intimidation. It applies to every Intimidation check (Demoralize and intimidation in dialogue); the "you can physically menace" condition and the language penalty aren't modelled. |
+| `feat.warpriests-armor` | Trained in heavy armor, expert at 13th when the warpriest's medium armor rises. The "1 Bulk lighter" part isn't modelled. |
+
+**Feats that change a spell** (new): a feat can carry spell rules in its data (which spells, a bigger healing die, HP back to the caster, HP to a second ally, extra outcomes by save for those the spell harms). **Feats that add a Strike** (new): a feat can carry a Strike in its data (press, free hand or two-handed weapon, grab, shove or off-guard on a hit or a failure). **Reaction spells** (new): see `docs/M4-status.md`.
+
 ## Partly implemented
 
 | ID | What isn't modeled yet |
@@ -101,23 +119,19 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 ## Feats still flagged
 
-**A social skill use (dialogue checks, Coerce, Make an Impression, Lie, Perform); dialogue checks aren't built yet.** (29)
+**A social skill use (dialogue checks, Coerce, Make an Impression, Lie, Perform); dialogue checks aren't built yet.** (25)
 
 - Charming Liar (`feat.charming-liar`, skill 1)
 - Confabulator (`feat.confabulator`, skill 2)
 - Courtly Graces (`feat.courtly-graces`, skill 1)
-- Dwarven Lore (`feat.dwarven-lore`, ancestry 1, dwarf)
-- Elven Lore (`feat.elven-lore`, ancestry 1, elf)
 - Experienced Smuggler (`feat.experienced-smuggler`, skill 1)
 - Fascinating Performance (`feat.fascinating-performance`, skill 1)
 - Folksy Patter (`feat.folksy-patter`, ancestry 1, halfling)
 - Glad-Hand (`feat.glad-hand`, skill 2)
 - Group Coercion (`feat.group-coercion`, skill 1)
 - Group Impression (`feat.group-impression`, skill 1)
-- Halfling Lore (`feat.halfling-lore`, ancestry 1, halfling)
 - Hobnobber (`feat.hobnobber`, skill 1)
 - Impressive Performance (`feat.impressive-performance`, skill 1)
-- Intimidating Prowess (`feat.intimidating-prowess`, skill 2)
 - Lasting Coercion (`feat.lasting-coercion`, skill 2)
 - Lengthy Diversion (`feat.lengthy-diversion`, skill 1)
 - Lie to Me (`feat.lie-to-me`, skill 1)
@@ -133,26 +147,21 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Subtle Theft (`feat.subtle-theft`, skill 1)
 - Virtuosic Performer (`feat.virtuosic-performer`, skill 1)
 
-**Spell-related, still not automated after M4 (reactions, counteracting, metamagic beyond Reach/Widen, blood magic, item tricks).** (22)
+**Spell-related, still not automated after M4 (reactions, counteracting, metamagic beyond Reach/Widen, blood magic, item tricks).** (17)
 
 - Adapted Cantrip (`feat.adapted-cantrip`, ancestry 1, human)
 - Anoint Ally (`feat.anoint-ally`, class 2, sorcerer)
 - Arcane Sense (`feat.arcane-sense`, skill 1)
 - Bleed Out (`feat.bleed-out`, class 2, sorcerer)
 - Blood Rising (`feat.blood-rising`, class 1, sorcerer)
-- Communal Healing (`feat.communal-healing`, class 2, cleric)
 - Conceal Spell (`feat.conceal-spell`, class 2, wizard)
 - Counterspell (`feat.counterspell`, class 1, wizard)
 - Divine Castigation (`feat.divine-castigation`, class 1, cleric)
 - Energy Ablation (`feat.energy-ablation`, class 2, wizard)
-- Harming Hands (`feat.harming-hands`, class 1, cleric)
-- Healing Hands (`feat.healing-hands`, class 1, cleric)
 - Nonlethal Spell (`feat.nonlethal-spell`, class 2, wizard)
 - Otherworldly Magic (`feat.otherworldly-magic`, ancestry 1, elf)
-- Panic the Dead (`feat.panic-the-dead`, class 2, cleric)
 - Propelling Sorcery (`feat.propelling-sorcery`, class 2, sorcerer)
 - Recognize Spell (`feat.recognize-spell`, skill 1)
-- Sap Life (`feat.sap-life`, class 2, cleric)
 - Spellbook Prodigy (`feat.spellbook-prodigy`, class 1, wizard)
 - Tap Into Blood (`feat.tap-into-blood`, class 1, sorcerer)
 - Trick Magic Item (`feat.trick-magic-item`, skill 1)
@@ -216,16 +225,14 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 - Watchful Halfling (`feat.watchful-halfling`, ancestry 1, halfling)
 
-**Needs forced movement. Shove and Grapple exist since 4-2h; Reposition and these feats' own effects aren't built yet.** (4)
+**Needs forced movement. Shove and Grapple exist since 4-2h; Reposition and these feats' own effects aren't built yet.** (3)
 
 - Aggressive Block (`feat.aggressive-block`, class 2, fighter)
 - Blade Brake (`feat.blade-brake`, class 2, fighter)
-- Brutish Shove (`feat.brutish-shove`, class 2, fighter)
 - Sleek Reposition (`feat.sleek-reposition`, class 2, fighter)
 
-**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (sizes exist since B-3; Titan Wrestler's larger limit isn't applied yet).** (2)
+**Grapple, grabbed and Escape exist since 4-2h; these feats' own effects aren't built yet (sizes exist since B-3; Titan Wrestler's larger limit isn't applied yet).** (1)
 
-- Combat Grab (`feat.combat-grab`, class 2, fighter)
 - Unfettered Halfling (`feat.unfettered-halfling`, ancestry 1, halfling)
 
 **Needs traps and hazards.** (3)
@@ -257,10 +264,9 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 - Read Lips (`feat.read-lips`, skill 1)
 - Sign Language (`feat.sign-language`, skill 1)
 
-**Needs the Aid action.** (2)
+**Needs the Aid action.** (1)
 
 - Assisting Shot (`feat.assisting-shot`, class 2, fighter)
-- Cooperative Nature (`feat.cooperative-nature`, ancestry 1, human)
 
 **Needs a roll prompt (choose before rolling or reroll), which the UI doesn't have.** (0)
 
@@ -296,13 +302,11 @@ Spellcasting (M4) made these work. Scrolls and wands hold one chosen spell per c
 
 - Rapid Response (`feat.rapid-response`, class 2, cleric)
 
-**Depends on the cleric doctrine's armor training, which isn't modeled yet.** (1)
+**Depends on the cleric doctrine's armor training, which isn't modeled yet.** (0)
 
-- Warpriest’s Armor (`feat.warpriests-armor`, class 2, cleric)
 
-**Changes the untrained proficiency math; the engine has no hook for it yet.** (1)
+**Changes the untrained proficiency math; the engine has no hook for it yet.** (0)
 
-- Untrained Improvisation (`feat.untrained-improvisation`, general 3)
 
 ## Items still flagged
 

@@ -14,5 +14,12 @@
       "text": "healing font"
     }
   ],
-  "needsEngineSupport": true
+  "spellRules": [
+    {
+      "spells": [
+        "spell.heal"
+      ],
+      "healingDieSides": 10
+    }
+  ]
 }

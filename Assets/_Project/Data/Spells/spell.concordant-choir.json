@@ -28,6 +28,43 @@
       "description": "Increase the damage by 1d4 for the 1-action version and by 2d4 for the 2-action and 3-action versions."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "Targets, area and damage change with the actions spent in ways the variant data can't express yet."
+  "effect": {
+    "target": "enemy",
+    "excludeSelf": true,
+    "damage": [
+      {
+        "dice": "1d4",
+        "type": "sonic"
+      }
+    ],
+    "byActions": [
+      {
+        "actions": 2,
+        "area": {
+          "shape": "burst",
+          "sizeFeet": 10
+        },
+        "damageDiceMultiplier": 2
+      },
+      {
+        "actions": 3,
+        "area": {
+          "shape": "emanation",
+          "sizeFeet": 30
+        },
+        "damageDiceMultiplier": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  },
+  "engineNotes": "All three versions work. The 2- and 3-action versions hit everyone in the area, allies included; the caster is left out of the emanation."
 }

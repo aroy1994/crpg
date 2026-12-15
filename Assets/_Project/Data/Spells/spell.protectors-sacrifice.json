@@ -23,6 +23,18 @@
       "description": "The damage you redirect grows by 3."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "Cast as a reaction: the engine has no spell reactions yet."
+  "effect": {
+    "target": "ally",
+    "reaction": {
+      "trigger": "ally-damaged",
+      "redirectDamage": 3
+    },
+    "heighten": [
+      {
+        "step": "+1",
+        "valueIncrease": 3
+      }
+    ]
+  },
+  "engineNotes": "Cast by itself (reaction, 1 Focus Point) when an ally within 30 feet is about to take damage from a Strike or a spell, if that damage is at least what the spell moves or would drop the ally, and the caster has more HP than the amount moved. Damage from lingering areas, persistent damage and afflictions doesn't set it off. There's no on/off switch for it on the sheet yet."
 }

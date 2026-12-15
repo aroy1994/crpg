@@ -33,9 +33,14 @@
     "healingHarms": "undead",
     "byActions": [
       {
+        "actions": 1,
+        "defense": "basic fortitude"
+      },
+      {
         "actions": 2,
         "rangeFeet": 30,
-        "healingBonus": 8
+        "healingBonus": 8,
+        "defense": "basic fortitude"
       },
       {
         "actions": 3,

@@ -9,5 +9,9 @@
   ],
   "level": 3,
   "featType": "general",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "untrainedImprovisation"
+    }
+  ]
 }

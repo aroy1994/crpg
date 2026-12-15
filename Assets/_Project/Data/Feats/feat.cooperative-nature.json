@@ -9,5 +9,14 @@
   ],
   "level": 1,
   "featType": "ancestry",
-  "needsEngineSupport": true
+  "effects": [
+    {
+      "type": "modifier",
+      "value": 4,
+      "bonusType": "circumstance",
+      "targets": [
+        "aid"
+      ]
+    }
+  ]
 }

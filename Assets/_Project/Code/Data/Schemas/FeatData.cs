@@ -25,6 +25,12 @@ namespace Crpg.Data
         /// <summary>A-4: rules for saves against effects with certain traits (Forlorn, Unwavering Mien).</summary>
         public List<SaveRuleData> SaveRules { get; set; } = new List<SaveRuleData>();
 
+        /// <summary>BB-7: changes to the owner's castings of certain spells (Healing Hands, Sap Life, Panic the Dead).</summary>
+        public List<FeatSpellRuleData> SpellRules { get; set; } = new List<FeatSpellRuleData>();
+
+        /// <summary>BB-7: a Strike this feat adds to the action bar, with what it does on a hit (Combat Grab, Brutish Shove).</summary>
+        public FeatStrikeData Strike { get; set; }
+
         /// <summary>A-3: difficult terrain this lets its owner ignore (null for none).</summary>
         public TerrainIgnoreData IgnoresDifficultTerrain { get; set; }
 
@@ -109,11 +115,21 @@ namespace Crpg.Data
             {
                 yield return "choice: " + problem;
             }
+
+            foreach (var problem in SpellRules.SelectMany(r => r.Problems()))
+            {
+                yield return "spellRules: " + problem;
+            }
+
+            if (Strike != null && Actions != "1")
+            {
+                yield return "a feat with a strike must cost 1 action";
+            }
         }
 
         public override IEnumerable<ContentReference> References()
         {
-            return base.References().Concat(Prerequisites.SelectMany(p => p.References()));
+            return base.References().Concat(Prerequisites.SelectMany(p => p.References())).Concat(SpellRules.SelectMany(r => r.References()));
         }
     }
 
@@ -253,6 +269,9 @@ namespace Crpg.Data
 
         /// <summary>A-4: successful saves against an ongoing poison or disease lower its stage further (Fast Recovery).</summary>
         FastAfflictionRecovery,
+
+        /// <summary>BB-7: untrained skill checks add part of the level as their proficiency bonus (Untrained Improvisation).</summary>
+        UntrainedImprovisation,
     }
 
     public enum FeatChoiceKind
@@ -335,6 +354,12 @@ namespace Crpg.Data
         /// <summary>Only from this character level (Canny Acumen's master rank at 17th).</summary>
         public int MinLevel { get; set; }
 
+        /// <summary>
+        /// BB-7: only while the character meets all of these (Intimidating Prowess's bigger bonus at Strength +5 and
+        /// master Intimidation). Attribute and proficiency requirements only.
+        /// </summary>
+        public List<FeatPrerequisite> Requires { get; set; } = new List<FeatPrerequisite>();
+
         [JsonProperty(Required = Required.Always)]
         public FeatEffectType Type { get; set; }
 
@@ -357,6 +382,16 @@ namespace Crpg.Data
 
         public IEnumerable<string> Problems()
         {
+            foreach (var problem in Requires.SelectMany(r => r.Problems()))
+            {
+                yield return "requires: " + problem;
+            }
+
+            if (Requires.Any(r => r.Attribute == null && r.Proficiency == null))
+            {
+                yield return "requires: only attribute and proficiency requirements are supported";
+            }
+
             switch (Type)
             {
                 case FeatEffectType.Modifier:
@@ -400,6 +435,98 @@ namespace Crpg.Data
                     break;
             }
         }
+    }
+
+    /// <summary>
+    /// BB-7: how a feat changes its owner's castings of the listed spells. Each part is optional, so one feat can carry
+    /// one rule (Healing Hands: bigger dice) or several.
+    /// </summary>
+    public sealed class FeatSpellRuleData
+    {
+        /// <summary>The spells it applies to, by content ID.</summary>
+        public List<string> Spells { get; set; } = new List<string>();
+
+        /// <summary>The spell's healing dice use this many sides instead (Healing Hands and Harming Hands: 10).</summary>
+        public int HealingDieSides { get; set; }
+
+        /// <summary>
+        /// When the casting damaged at least one living creature, the caster regains HP equal to the spell's rank, once
+        /// per casting; a caster who isn't living gains nothing (Sap Life).
+        /// </summary>
+        public bool CasterHealsRankOnDamage { get; set; }
+
+        /// <summary>
+        /// When the casting heals a single creature, one more living ally in the spell's range regains HP equal to the
+        /// spell's rank (Communal Healing).
+        /// </summary>
+        public bool AnotherHealsRank { get; set; }
+
+        /// <summary>What also happens to creatures the spell harmed, by the degree of their save (Panic the Dead).</summary>
+        public List<SpellOutcomeData> HarmedOutcomes { get; set; } = new List<SpellOutcomeData>();
+
+        public IEnumerable<string> Problems()
+        {
+            if (Spells.Count == 0)
+            {
+                yield return "needs at least one spell";
+            }
+
+            if (HealingDieSides != 0 && HealingDieSides < 2)
+            {
+                yield return "healingDieSides must be a die size";
+            }
+
+            if (HealingDieSides == 0 && !CasterHealsRankOnDamage && !AnotherHealsRank && HarmedOutcomes.Count == 0)
+            {
+                yield return "the rule changes nothing";
+            }
+
+            foreach (var problem in HarmedOutcomes.SelectMany(o => o.Problems()))
+            {
+                yield return problem;
+            }
+        }
+
+        public IEnumerable<ContentReference> References()
+        {
+            foreach (var spell in Spells)
+            {
+                yield return new ContentReference("spellRules.spells", spell, typeof(SpellData));
+            }
+
+            foreach (var condition in HarmedOutcomes.Where(o => o.Condition != null))
+            {
+                yield return new ContentReference("spellRules.harmedOutcomes", condition.Condition, typeof(ConditionData));
+            }
+        }
+    }
+
+    /// <summary>
+    /// BB-7: a melee Strike a feat adds (1 action), with its requirements and what it does besides the Strike's own
+    /// damage. Each feat's numbers stay in its data; the engine only knows the parts.
+    /// </summary>
+    public sealed class FeatStrikeData
+    {
+        /// <summary>Press: usable only after another attack this turn.</summary>
+        public bool Press { get; set; }
+
+        /// <summary>Needs a free hand, with the target inside that hand's reach (5 feet).</summary>
+        public bool NeedsFreeHand { get; set; }
+
+        /// <summary>Needs a melee weapon held in two hands.</summary>
+        public bool NeedsTwoHandedWeapon { get; set; }
+
+        /// <summary>On a hit the target is grabbed until the end of the attacker's next turn or until it Escapes.</summary>
+        public bool GrabOnHit { get; set; }
+
+        /// <summary>On a hit, a target the attacker's size or smaller is Shoved 5 feet (10 on a critical hit), with no check.</summary>
+        public bool ShoveOnHit { get; set; }
+
+        /// <summary>On a hit, a target the attacker's size or smaller is off-guard until the end of the attacker's turn.</summary>
+        public bool OffGuardOnHit { get; set; }
+
+        /// <summary>On a failure (not a critical failure) the target is off-guard until the end of the attacker's turn.</summary>
+        public bool OffGuardOnFailure { get; set; }
     }
 
     /// <summary>Bonus types as written in data (the engine's Base type isn't allowed for content).</summary>
