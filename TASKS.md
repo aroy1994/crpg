@@ -2286,10 +2286,40 @@ Spec section "AA-1": 31 rigged FBX from `Tools\Meshy\_incoming\`, the Blender st
 
 **Done when:** see the spec. **Result:**
 
-## [ ] AA-2 Place the Blender models in the story scenes
+## [x] AA-2 Place the Blender models in the story scenes
 Spec section "AA-2": all seven story scenes, colliders, NavMesh, fading walls, 60 fps, the warm-orange light fix, the Breach Elder-kit-only rule.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14, except the frame rate, which is measured on build 0.1.3 in AA-4 (see "Not done").
+
+- **What was placed** (all straight from Y-1's model files, so they keep their baked materials):
+  - **Silverdell** (about 330 pieces): three kit houses added in Old Dell (the older cottages stay), picket and wattle fences, a plank footbridge on the manor drive, the large Sun shrine and a plaque post by the chapel, goods on and between the market stalls (rows unchanged), a new forge (hearth, anvil, trough, grindstone), mugs and kegs at the Lucky Strike, the guild's sign post, wall sign and benches, and rails, carts, crates, a windlass and fences at the mine gate.
+  - **Road_BurntMill** (about 70): a soot-darkened shell of kit walls where the grey boxes were, a hearth and chimney stub, rail fences, a log bridge and rowboat on the stream (decoration), a small Sun shrine, roadside clutter.
+  - **Opening / Upper Workings / Deep Works** (44 / 57 / 52 mine-kit pieces plus 40 of clutter): timber frames, posts, shoring, rails with a curve and end stops, carts, crates, lantern posts under every lamp, a windlass, ladders. The old kit's frames, rails, carts, crates, winch and ladders are gone.
+  - **Mine_Breach:** nothing from the mine kit past the breach line (x = 11.4). West of it, in the crack room only: a ladder, a rope coil and a pick. A test checks no mine piece crosses the line.
+  - **Chapel_StWendel** (106 pieces): flagstone floor, plaster walls with lancet windows, a chancel arch and apse, altar, font, pews, lectern, candle stands, the Sun pieces on the altar, bedrolls and sickroom clutter. Walls on the camera's side are the kit's low (0.9 m) pieces. No roof.
+- **Blocking and paths:** solid things (houses, carts, crates, forge, altar, pews, shrine) have box colliders; in the mine and chapel they also cut the NavMesh. Clutter has none. NavMesh re-baked. New tests check that every interactable, routine spot, spawn and encounter spot in town and on the road is still reachable, that nothing solid sits within 0.5 m of one, and that the chapel's altar end can be walked to from the door.
+- **Colour (Silverdell only):** the dusk sun went from (1, 0.72, 0.50) to (1, 0.80, 0.60) and a small extra grade cools the colour filter and highlights a little. `AA-2-1-before.jpg` and `AA-2-1.jpg` show before and after. **The change is mild**: less orange, still warm. The Diggings did not get its own harsher light (one sun per scene).
+- **Kit library:** it no longer makes paint-material copies of the Blender sets, and ignores the stray copies an earlier run left on disk (three names clashed: barrel, crate_small, pickaxe).
+- **Editor test runs now use their own data folder too** (`%TEMP%\crpg-test-data-editor`). I found they were reading your real `options.json`: two fight tests failed because the first-fight hint was already marked seen there. They did not write to your saves (the newest file in `Documents\CRPG\Saves` is from 16:52, before this batch).
+- **Tests:** EditMode 1650 passed, 2 skipped, 0 failed. PlayMode 138 passed, 64 skipped, 4 failed on the first run; after the fixes (data folder, one count threshold in a new test) those four pass on their own. I did not rerun the whole PlayMode suite after the fixes. Built player: 15 of 15 (new game to the chapel, saves, town, mine).
+- **Screenshots:** `AA-2-1` Old Dell, `AA-2-1-before` (old colour), `AA-2-2` market, `AA-2-3` mine gate, `AA-2-4` Burnt Mill, `AA-2-5` deep gallery (Opening), `AA-2-6` Upper Workings, `AA-2-7` Deep Works, `AA-2-8` Breach crack room, `AA-2-9` chapel.
+- **Not done / weak spots:**
+  - **fps per scene is not measured yet.** It needs a release build; AA-4 builds 0.1.3 and its frame-rate table covers this.
+  - The mine scenes use frames and shoring on the existing rock walls, not the kit's full tunnel cells (each cell is one mesh with its floor, which breaks wall fading).
+  - The burnt mill's shell reads thin from the camera: walls near the camera fade, and the pale footing slab dominates.
+  - Chapel candle stands have a light but no visible flame. Cots are still the old kit's (no Blender cot exists).
+  - I checked each scene from one to five camera spots, not every piece; small overlaps or floating clutter are likely somewhere.
+  - `placeholders.md` updated for all three areas.
+- **Questions for the owner (default built):**
+  1. Houses: three kit houses added and the older cottages kept. Replace the cottages too?
+  2. Colour: is the milder golden light enough, or should the Diggings get its own harsher zone? (Default: one look.)
+  3. Chapel: no roof, and an apse added behind the altar (seen, not walkable). Keep?
+  4. Chapel: the aisle bench moved so the altar end is reachable (the old spot left 0.9 m gaps); the sermon lies on the pew. Keep?
+  5. Sun symbol: the models are a solid disc with seven rays; the heraldry doc says a gold ring with seven rays. Used as built.
+  6. Crack room in the Breach: ladder, rope and pick west of the line. Keep, or nothing at all?
+  7. The log bridge and rowboat at the Burnt Mill are decoration; the party still wades. Keep?
+  8. A lantern post floats by the Opening's ladder (it was there before). Remove it? (Left.)
+  9. A reference picture would have helped for: a Silverdell street, and how much of the burnt mill still stands.
 
 ## [ ] AA-3 First look test (small)
 Spec section "AA-3": `LookTest_A` (current) and `LookTest_B` (semi-realistic target) dev scenes, 12 shots plus a comparison sheet, fps. Don't switch the game's look.

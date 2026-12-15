@@ -332,6 +332,7 @@ namespace Crpg.Editor
 
             SilverdellEdges(env);
             SilverdellClutter(env, dressing);
+            SilverdellBlenderTown(env, dressing); // AA-2: the Blender sets (GreyboxBuilder.BlenderTown.cs)
 
             // Last, once everything that blocks is placed: grass, flowers, bushes and stones on the open ground.
             bool OffThePaths(float x, float z) => SilverdellBounds.Contains(new Vector2(x, z)) && PathCoverage(x, z) < 0.15f;
