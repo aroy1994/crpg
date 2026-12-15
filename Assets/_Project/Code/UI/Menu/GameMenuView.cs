@@ -176,6 +176,7 @@ namespace Crpg.UI.Menu
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
+            Debug.Log("Quit chosen in the game menu.");
             Application.Quit();
 #endif
         }

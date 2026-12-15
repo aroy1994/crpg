@@ -2277,7 +2277,7 @@ Spec section "AA-0": copy 0.1.2 to `C:\Users\antho\CRPG-Playtest\0.1.2\`, a desk
 - **Start check:** run once with `-smoketest` (its saves go to a temp folder, as always). It reached the main menu, Quick Start, Silverdell, the mine and the first fight. **It then stopped moving in round 1 and I closed it after about seven minutes** (only my own process, by its id). I believe the window had lost focus: 0.1.2 pauses when it isn't in front (`runInBackground` is off in the committed settings), and the same zip passed the whole smoke test twice an hour earlier. I did not prove that.
 - **One file written to your data folder:** that run left a log, `crpg-20261214-173800.log`, in `LocalLow\Roy Games\CRPG\Logs`. 0.1.2 has no launch argument to send logs elsewhere. Nothing else there or in Documents was touched; from here on my test runs use their own data folder (added at the start of AA-2).
 - **Found afterwards:** that same run also rewrote your `options.json` (17:38): the smoke test closes the first four tutorial hints (move, quests, darkness, first fight), and the game records them as seen. Earlier smoke tests (Z-8, X-6) did the same, so they were almost certainly marked seen already; your other options are as they were. **You won't see those four hints in your playtest** unless you remove them from the "SeenHints" list in that file. I have not edited it.
-- **Since then (start of AA-2):** the game has a `-dataFolder <path>` launch argument, and the test player uses `%TEMP%\crpg-test-data` and its own Unity folder (`Roy Games\CRPG Tests`). Checked with a built-player run: its log, options and result file all went there. One thing I can't move: each Unity **editor** test run rewrites `LocalLow\Roy Games\CRPG\TestResults.xml` (Unity's own file; the game never reads it).
+- **Since then (start of AA-2):** the game has a `-saveRoot <path>` launch argument (first named `-dataFolder`; renamed in AA-4, see there), and the test player uses `%TEMP%\crpg-test-data` and its own Unity folder (`Roy Games\CRPG Tests`). Checked with a built-player run: its log, options and result file all went there. One thing I can't move: each Unity **editor** test run rewrites `LocalLow\Roy Games\CRPG\TestResults.xml` (Unity's own file; the game never reads it).
 - Nothing in `C:\Users\antho\CRPG-Playtest\` will be touched again.
 **Questions for the owner:** (a) The game pausing whenever its window isn't in front: keep that for players, or let it run in the background? (b) If the game ever freezes for you in a fight while its window is in front, that's a real bug and not what I saw: please send that run's log.
 
@@ -2391,10 +2391,27 @@ Spec section "AA-3": `LookTest_A` (current) and `LookTest_B` (semi-realistic tar
   2. If B, should the ground and stalls get real textures first? (Batch 11 plans Blender-made ground materials.)
   3. Should night in B be lifted to A's brightness?
 
-## [ ] AA-4 Build 0.1.3 and summary
+## [x] AA-4 Build 0.1.3 and summary
 Spec section "AA-4": build 0.1.3 (never into the playtest folder), built-player tests on a test data folder, `docs/batch-9-summary.md`.
 
-**Done when:** see the spec. **Result:**
+**Done when:** see the spec. **Result:** Done 2026-12-14. Build 0.1.3 is in `Builds\` and its checks pass. Summary: `docs/batch-9-summary.md`.
+
+- **Build:** `Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.3-win64.zip` (828 MB; 0.1.2 was 125 MB), with README and licences. The growth is textures: the Blender-made models and the Meshy characters all carry 2048-pixel textures.
+- **Playtest copy (owner's later instruction, relayed 2026-12-14):** 0.1.3 is unzipped to `C:\Users\antho\CRPG-Playtest\0.1.3\` with its own `PLAYTEST.txt`, and a new desktop shortcut "CRPG 0.1.3 playtest" opens it. The 0.1.2 folder and shortcut are untouched. This differs from the spec's "never write in the playtest folder after AA-0": only a new version folder and the zip beside it were added, and no game was running at the time. I did not start the playtest copy (that would write to your real options and logs); the same zip passed the smoke test from a temporary folder.
+- **Windows Defender and the test-folder argument:** the first 0.1.3 builds closed themselves seconds after starting in my tests. Cause: my launch argument for a test data folder was named `-dataFolder`, one of Unity's own arguments, and Defender ends any Unity game started with it ("Behavior:Win32/CVE-2025-59489"). Renamed to `-saveRoot`. The game started normally was never affected. About 14 Defender detections in tonight's history are these test starts.
+- **New in the log:** the game now writes a line whenever it is asked to close (from the main menu, the game menu, or from outside), and one line for the single-copy check.
+- **Checks on 0.1.3:**
+  - Smoke test on the unzipped release with a test data folder: SMOKE PASS.
+  - Built-player tests: 15 of 15.
+  - EditMode: 1654 passed, 2 skipped, 0 failed.
+  - PlayMode: 141 passed, 67 skipped, 1 failed on the last full run. The failure was a timing fault in a test (`LoadingTheAfterFightAutosave…` sometimes loaded an autosave made before the fight); fixed, and its fixture passes when rerun. `ReleaseSceneTests` no longer has the version number written into it. The full suite was not run again after these two fixes.
+  - Release shows no developer item: `ReleaseModeTests` passes in the PlayMode run.
+- **fps (release build, 1080p, vsync off, no other copy of the game running; another session was running Blender jobs):** on Medium every scene averages 174 or more with no frame under 41. On High, Silverdell averages 166 and the Deep Works 180, each with one frame under 30 (29 and 18). Full table in the summary. This also covers the fps owed from AA-2.
+- **Your folders:** no test read or wrote your saves, portraits, options or logs. One thing I can't switch off: Unity's test runner leaves a `TestResults.xml` in `AppData\LocalLow\Roy Games\CRPG` after each editor PlayMode run.
+- **Questions for the owner (default built):**
+  1. Halve the 2048-pixel textures to bring the build back to roughly a third of its size? (Left as they are.)
+  2. The two single-frame dips on High: look into them in Batch 11's fps check? (Left for then.)
+  3. Old playtest versions stay until you delete them. OK?
 
 
 ---

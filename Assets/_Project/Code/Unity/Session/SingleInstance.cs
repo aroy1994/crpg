@@ -40,6 +40,7 @@ namespace Crpg.Unity.Session
 
             if (IsFirst)
             {
+                UnityEngine.Debug.Log("Single-instance check: this is the only copy running.");
                 return;
             }
 

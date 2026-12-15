@@ -39,6 +39,9 @@ namespace Crpg.Unity.Session
                 _writer = new LogWriter(dataFolder, header, DateTime.Now);
                 Application.logMessageReceivedThreaded += OnLog;
                 Application.quitting += Close;
+                // AA-4: say when and why the game closes, so a game that closes by itself can be traced in the log.
+                Application.wantsToQuit -= OnWantsToQuit;
+                Application.wantsToQuit += OnWantsToQuit;
             }
             catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException)
             {
@@ -46,6 +49,12 @@ namespace Crpg.Unity.Session
                 _writer = null;
                 Debug.LogWarning("Couldn't open the log file: " + e.Message);
             }
+        }
+
+        private static bool OnWantsToQuit()
+        {
+            Debug.Log($"The game was asked to close (frame {Time.frameCount}, {Time.realtimeSinceStartup:0.0} s after start).");
+            return true;
         }
 
         public static void Close()
