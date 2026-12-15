@@ -24,6 +24,10 @@
 5. **After the end screen:** check whether play can continue. If it can't, add "Return to Silverdell" after the end screen: the player wakes in Silverdell the next morning with every M7 result in place; C1 and unfinished side quests can still be finished; nothing undoes the ending. Add a test.
 6. **Small W19 fixes:** S1's dialogue and `readable.powder-bill` (R11) must agree with "Pratt, a licensed Compact seller, sold four kegs of war-surplus army powder off the books to Jem Tarrow" (R11's text in `readables.md` is the source; only change Yarn lines that contradict it). `merchant.chapel-stores`: the keeper is "an unnamed lay sister", not Sister Maud. Rename the shop item "Giant Centipede Venom" to "Rubble Crawler Venom" (display name only; keep the ID). `book.saints-primer`'s reward is +1 Recall Knowledge about ward-wraiths (check Z-5 built it that way).
 
+7. **W20 fixes (owner, 2026-12-14, 18:49):**
+   - **Hollowling text:** in `creature.touched-hollowling`, cut the last sentence of "Whispered Bargain" ("If the target dies within that hour, its soul is forfeit."). Soul-taking starts in release 2 (W19 item 11). Text only; stats unchanged.
+   - **Bestiary facts to match the stats:** update the `loreFacts` of the creatures below to the approved Bestiary entries (repo `docs/world/bestiary-lore.md` once the PM syncs it; if it isn't synced yet, use "Lore - PM Review of World Drafts 2026-12-14", Part A items 17–18): sump slime, Mags Vettel, Edwin Harrow, hollowling, sluggard, the Stood-Up, the ward-frame. Display names stay as built ("Sump Slime", "Ward-Frame", "Stood-Up").
+
 **Tests:** each letter appears in the right place; the end-screen lines for all four endings; the note after the right rest; the point-of-no-return list; returning to Silverdell after the end.
 
 ## BB-2 "The Night Before" (set-piece fight)
@@ -75,6 +79,8 @@ Rules from the Decisions Log ("Non-humanoid animation", "Meshy scope"): humanoid
 ## BB-5 Characters: the elf herbalist, the hero in character creation, portraits
 
 1. **The elf herbalist** (Meshy's rig failed on her long dress): if an unrigged `elf-herbalist*` or "Elven Village Elder" FBX/GLB is in `Tools\Meshy\_incoming\`, rig her in Blender with the Mixamo bone names and a skirt that follows the hips softly, two render rounds, then import as townsfolk. If not, skip and list.
+   - **She is Goodwife Agna Pike** (W20): give the model to `individual.agna-pike` (Pike's Remedies, S3), not to generic townsfolk, and re-render `portrait.agna-pike`. She is an elf who looks middle-aged; keep "greying at the temples".
+   - **Barnaby Crook** (the Lucky Strike's keeper) is a halfling (W20), as the "Jovial Innkeeper" model already makes him; nothing to change unless AA-1 used another model.
 2. **The hero's look in character creation:** replace the appearance presets' stand-in bodies with the imported Meshy humanoids where they fit the ancestry (human, dwarf, elf, halfling; tint variants for clothes and hair only). At least two bodies per ancestry if the models allow; list gaps. The chosen look is the hero's in-game model.
 3. **Portraits:** re-render portraits for every changed character; painted portraits in the override folder still win.
 
