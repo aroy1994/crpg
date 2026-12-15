@@ -179,6 +179,7 @@ namespace Crpg.Editor
                 library.Set(character.companion, figure);
             }
 
+            HeroBodyLibrary(library); // BB-5: and the bodies the player's own character can wear
             UnityEditor.EditorUtility.SetDirty(library);
         }
 

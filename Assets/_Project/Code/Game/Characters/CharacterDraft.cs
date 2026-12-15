@@ -146,6 +146,44 @@ namespace Crpg.Game.Characters
             ClothingColor = CreationCatalog.ClothingColors[0],
         };
 
+        /// <summary>
+        /// BB-5: says whether a model body ("body.model.*") can be shown on this computer; the creation screen sets it
+        /// from the scene's figure library. Null (the default: tests, tools, a copy without the models) means none can,
+        /// and the stand-in presets are offered as before. Setting it refits the appearance's body to the ancestry.
+        /// </summary>
+        public Func<string, bool> CanShowBody
+        {
+            get => _canShowBody;
+            set
+            {
+                _canShowBody = value;
+                FitBody();
+            }
+        }
+
+        private Func<string, bool> _canShowBody;
+
+        /// <summary>The bodies the Appearance step offers for the chosen ancestry (see <see cref="HeroBodies"/>).</summary>
+        public IReadOnlyList<PresetOption> OfferedBodies => HeroBodies.Offered(_registry, AncestryId, _canShowBody);
+
+        /// <summary>The clothes tints of the chosen body; empty for a stand-in preset.</summary>
+        public IReadOnlyList<HeroBodyTintData> OfferedClothingTints => HeroBodies.TintsFor(_registry, Appearance.Body);
+
+        /// <summary>True when the chosen body is a model: head, hair and the color swatches don't apply to it.</summary>
+        public bool HasModelBody => HeroBodies.IsModel(Appearance.Body);
+
+        /// <summary>Picks a body, dropping a clothes tint the new body doesn't have.</summary>
+        public void SetBody(string bodyId)
+        {
+            Appearance.Body = bodyId;
+            if (HeroBodies.Find(_registry, bodyId)?.Tint(Appearance.ClothingTint) == null)
+            {
+                Appearance.ClothingTint = null;
+            }
+        }
+
+        private void FitBody() => HeroBodies.Fit(Appearance, _registry, AncestryId, _canShowBody);
+
         public string Portrait { get; set; } = CreationCatalog.Portraits[0].Id;
 
         public string Name { get; set; } = "";
@@ -174,6 +212,7 @@ namespace Crpg.Game.Characters
             }
 
             AncestryId = id;
+            FitBody(); // BB-5: a dwarf doesn't keep a human's body
             HeritageId = null;
             HeritageSkill = null;
             AncestryFreeBoosts.Clear();
@@ -928,6 +967,7 @@ namespace Crpg.Game.Characters
                 draft.Appearance.HairColor = build.Appearance.HairColor;
                 draft.Appearance.EyeColor = build.Appearance.EyeColor;
                 draft.Appearance.ClothingColor = build.Appearance.ClothingColor;
+                draft.Appearance.ClothingTint = build.Appearance.ClothingTint;
             }
 
             draft.Portrait = build.Portrait ?? draft.Portrait;

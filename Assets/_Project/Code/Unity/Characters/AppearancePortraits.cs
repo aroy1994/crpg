@@ -7,7 +7,8 @@ namespace Crpg.Unity.Characters
     /// <summary>
     /// V-2: portraits of the player's own appearance. The appearance figure is built out of sight, photographed by
     /// <see cref="PortraitStudio"/> over the chosen background (hearth, dusk or stone) and kept until the appearance
-    /// changes.
+    /// changes. BB-5: a character with a model body is photographed as that model, framed as the cast's portraits
+    /// are; a painted portrait for the body (Art/Portraits/Painted/portrait.body.model.&lt;name&gt;.png) wins over it.
     /// </summary>
     public static class AppearancePortraits
     {
@@ -30,17 +31,67 @@ namespace Crpg.Unity.Characters
                 return null;
             }
 
+            // BB-5: the owner's painted portrait of a model body wins, whatever the background or tint.
+            var model = appearance != null && Crpg.Unity.Art.PartyFigures.CanShow(appearance.Body);
+            var painted = Crpg.Game.Characters.HeroBodies.IsModel(appearance?.Body) ? PaintedPortraits.For(PaintedIdFor(appearance.Body)) : null;
+            if (painted != null)
+            {
+                return painted;
+            }
+
             var height = AppearanceView.HeightFor(ancestry);
-            var key = $"{portrait}|{appearance?.Body}|{appearance?.Head}|{appearance?.Hair}|{appearance?.SkinColor}|{appearance?.HairColor}|{appearance?.EyeColor}|{appearance?.ClothingColor}|{height}";
+            var key = $"{portrait}|{appearance?.Body}|{appearance?.Head}|{appearance?.Hair}|{appearance?.SkinColor}|{appearance?.HairColor}|{appearance?.EyeColor}|{appearance?.ClothingColor}|{height}|{appearance?.ClothingTint}|{model}";
             if (Cache.TryGetValue(key, out var cached) && cached != null)
             {
                 return cached;
             }
 
             var background = Backgrounds.TryGetValue(portrait ?? string.Empty, out var color) ? color : Backgrounds["appearance:hearth"];
-            var shot = Render(appearance, height, background, Mathf.Abs(key.GetHashCode() % 97));
+            var seed = Mathf.Abs(key.GetHashCode() % 97);
+            var shot = (model ? RenderModel(appearance, background, seed) : null) ?? Render(appearance, height, background, seed);
             Cache[key] = shot;
             return shot;
+        }
+
+        /// <summary>The portrait ID a painted portrait of a model body is filed under: "portrait." plus the body's ID.</summary>
+        public static string PaintedIdFor(string bodyId) => "portrait." + bodyId;
+
+        /// <summary>
+        /// BB-5: the model body, in its clothes tint and its idle pose, framed on the head by the model's own height
+        /// (so a halfling fills the frame as a human does), as the editor frames the cast. Null if the scene can't
+        /// show the body after all.
+        /// </summary>
+        private static Texture2D RenderModel(BuildAppearanceData appearance, Color background, int seed)
+        {
+            var root = new GameObject("Appearance Portrait Figure");
+            try
+            {
+                root.transform.position = OutOfSight;
+                var figure = Crpg.Unity.Art.PartyFigures.SpawnBody(appearance, root.transform, false);
+                if (figure == null)
+                {
+                    return null;
+                }
+
+                var modelHeight = Crpg.Unity.Art.PartyFigures.HeightOf(appearance.Body);
+                var scale = modelHeight / 1.75f;
+                Transform head = null;
+                var animator = figure.GetComponent<Animator>();
+                if (animator != null)
+                {
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    animator.Rebind();
+                    animator.Update(0.6f); // into the idle pose: a rest pose has the arms straight out
+                    head = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+                }
+
+                var at = head != null ? head.position + (Vector3.up * 0.08f * scale) : OutOfSight + new Vector3(0f, modelHeight * 0.92f, 0f);
+                return PortraitStudio.Shoot(at, scale, background, seed);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
         }
 
         private static Texture2D Render(BuildAppearanceData appearance, float height, Color background, int seed)

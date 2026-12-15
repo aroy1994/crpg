@@ -621,7 +621,17 @@ namespace Crpg.UI.Creation
         private void RenderAppearance()
         {
             var a = Draft.Appearance;
-            AddPresetRow("Body", CreationCatalog.Bodies, () => a.Body, v => a.Body = v);
+
+            // BB-5: the ancestry's real models when this computer has them, else the stand-in presets.
+            AddPresetRow("Body", Draft.OfferedBodies, () => a.Body, v => Draft.SetBody(v));
+            if (Draft.HasModelBody)
+            {
+                // A model is one painted figure: its head, hair, skin and eyes are its own, and only the clothes can
+                // be recolored, so the rows that shape the stand-in figure are left out.
+                AddClothingTintRow();
+                return;
+            }
+
             AddPresetRow("Head", CreationCatalog.Heads, () => a.Head, v => a.Head = v);
             AddPresetRow("Hair", CreationCatalog.Hair, () => a.Hair, v => a.Hair = v);
             AddSwatchRow("Skin", CreationCatalog.SkinColors, () => a.SkinColor, v => a.SkinColor = v);
@@ -873,6 +883,34 @@ namespace Crpg.UI.Creation
             }
 
             _options.Add(grid);
+        }
+
+        /// <summary>BB-5: the chosen model's clothes: as the model was painted, or one of its tints.</summary>
+        private void AddClothingTintRow()
+        {
+            var a = Draft.Appearance;
+            var tints = Draft.OfferedClothingTints;
+            if (tints.Count == 0)
+            {
+                return;
+            }
+
+            _options.Add(UiKit.Section("Clothing"));
+            var row = UiKit.Box("choice-grid");
+            var own = UiKit.Button("Own colors", () => Change(() => a.ClothingTint = null), "choice");
+            own.EnableInClassList("choice--selected", string.IsNullOrEmpty(a.ClothingTint));
+            row.Add(own);
+            foreach (var tint in tints)
+            {
+                var id = tint.Id;
+                var swatch = UiKit.Swatch(tint.Color, a.ClothingTint == id, () => Change(() => a.ClothingTint = id));
+                swatch.name = "clothing-tint-" + id;
+                swatch.tooltip = tint.Name;
+                row.Add(swatch);
+            }
+
+            _options.Add(row);
+            _options.Add(UiKit.Label("Hair, skin and eyes are the model's own.", "muted"));
         }
 
         private void AddSwatchRow(string title, IEnumerable<string> colors, Func<string> current, Action<string> choose)

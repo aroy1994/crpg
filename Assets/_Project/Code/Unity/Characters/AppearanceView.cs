@@ -16,6 +16,12 @@ namespace Crpg.Unity.Characters
 
         private Transform _rig;
         private MaterialPropertyBlock _block;
+        private GameObject _model;
+        private string _modelKey;
+        private bool _hidBody;
+
+        /// <summary>BB-5: the real model standing in for the capsule, when the chosen body is one this scene can show.</summary>
+        public GameObject Model => _model;
 
         public Transform Body
         {
@@ -32,6 +38,11 @@ namespace Crpg.Unity.Characters
         public void Apply(BuildAppearanceData appearance, float heightScale = 1f)
         {
             if (appearance == null || body == null)
+            {
+                return;
+            }
+
+            if (ShowModel(appearance))
             {
                 return;
             }
@@ -63,11 +74,66 @@ namespace Crpg.Unity.Characters
         /// <summary>AA-1: takes the head and hair off again (a companion with a model of their own takes this slot).</summary>
         public void Clear()
         {
+            ClearRig();
+            if (_model != null)
+            {
+                // Switched off at once: Destroy waits for the end of the frame, and a portrait may be taken before then.
+                _model.SetActive(false);
+                Destroy(_model);
+            }
+
+            _model = null;
+            _modelKey = null;
+            if (_hidBody && bodyRenderer != null)
+            {
+                bodyRenderer.enabled = true;
+            }
+
+            _hidBody = false;
+        }
+
+        private void ClearRig()
+        {
             if (_rig != null)
             {
                 Destroy(_rig.gameObject);
                 _rig = null;
             }
+        }
+
+        /// <summary>
+        /// BB-5: a model body ("body.model.*") the scene's figure library holds is shown as that model, standing where
+        /// the capsule stood, in the chosen clothes tint; the capsule, head and hair are put away. False for a stand-in
+        /// preset, or when the model isn't on this computer: the capsule figure is built as before.
+        /// </summary>
+        private bool ShowModel(BuildAppearanceData appearance)
+        {
+            if (!Crpg.Unity.Art.PartyFigures.CanShow(appearance.Body))
+            {
+                return false;
+            }
+
+            var key = Crpg.Unity.Art.PartyFigures.WearKey(appearance);
+            if (_model != null && _modelKey == key)
+            {
+                return true; // the same look: left standing, so its idle doesn't start again on every click
+            }
+
+            Clear();
+            _model = Crpg.Unity.Art.PartyFigures.SpawnBody(appearance, transform, false);
+            if (_model == null)
+            {
+                return false;
+            }
+
+            _modelKey = key;
+            if (bodyRenderer != null && bodyRenderer.enabled)
+            {
+                bodyRenderer.enabled = false;
+                _hidBody = true;
+            }
+
+            return true;
         }
 
         private void AddHair(string style, Vector3 head, float radius, Color color)

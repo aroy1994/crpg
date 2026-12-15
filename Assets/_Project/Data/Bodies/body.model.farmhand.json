@@ -1,0 +1,16 @@
+{
+  "id": "body.model.farmhand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Farmhand",
+  "description": "A weathered man in patched working clothes.",
+  "ancestryId": "ancestry.human",
+  "model": "farmhand",
+  "tints": [
+    { "id": "blue", "name": "Blue", "color": "#3F5F8C" },
+    { "id": "green", "name": "Green", "color": "#4E6B3A" },
+    { "id": "plum", "name": "Plum", "color": "#6A4470" },
+    { "id": "slate", "name": "Slate", "color": "#5B6470" },
+    { "id": "ochre", "name": "Ochre", "color": "#9A7A3A" }
+  ]
+}

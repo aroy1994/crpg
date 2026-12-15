@@ -20,6 +20,9 @@ namespace Crpg.UI.Creation
         [SerializeField, Tooltip("The placeholder figure that shows the appearance choices.")]
         private AppearanceView previewFigure;
 
+        /// <summary>The turning figure (tests look at what it shows).</summary>
+        public AppearanceView PreviewFigure => previewFigure;
+
         [SerializeField] private float turnSpeed = 18f;
 
         public CreationView View { get; private set; }
@@ -30,7 +33,10 @@ namespace Crpg.UI.Creation
             root.Clear();
             root.AddToClassList("crpg-root");
             var tip = new HoverTip(root);
-            View = new CreationView(ContentSource.Registry, root, new CharacterDraft(ContentSource.Registry), "Create Your Character", "Begin", tip);
+            // BB-5: the bodies on offer are the ones this scene's figure library holds a model for (none on a computer
+            // without the model files: the stand-in presets are offered then).
+            var draft = new CharacterDraft(ContentSource.Registry) { CanShowBody = Crpg.Unity.Art.PartyFigures.CanShow };
+            View = new CreationView(ContentSource.Registry, root, draft, "Create Your Character", "Begin", tip);
             View.Changed += _ => ShowFigure();
             View.Finished += Finish;
             View.Cancelled += () => SceneManager.LoadScene(SceneNames.MainMenu);
