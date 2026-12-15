@@ -245,3 +245,18 @@ crashlytics-build.properties
 /Assets/_Project/Art/Generated/Future/**/*.fbx
 /Assets/_Project/Art/Generated/Future/**/*.png
 Tools/Blender/Previews/meshy-*.png
+
+# CC-0b (Batch 11): the Blender 2 rebuilds (Tools/Blender/import_blender2.sh copies them from the side session's folder).
+# Their FBX and maps land in Art/Generated/Blender/b2-<set>/ and b2-materials/, which the Y-1 rule above already keeps
+# on this computer only (.meta files, materials and prefabs are committed). The build scripts are committed in
+# Tools/Blender/Blender2/; anything a rebuild writes there stays out of git.
+/Tools/Blender/Blender2/**/fbx/
+/Tools/Blender/Blender2/**/glb/
+/Tools/Blender/Blender2/**/maps/
+/Tools/Blender/Blender2/**/blend/
+/Tools/Blender/Blender2/**/previews/
+/Tools/Blender/Blender2/**/review/
+/Tools/Blender/Blender2/**/report/
+/Tools/Blender/Blender2/**/log/
+/Tools/Blender/Blender2/**/__pycache__/
+Tools/Blender/Previews/b2-*-sheet.png

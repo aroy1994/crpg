@@ -59,6 +59,9 @@ namespace Crpg.Editor
             ["lantern_post"] = (new Vector3(0.42f, 1.4f, 0f), 7f, 1.6f),
             ["lantern_hanging"] = (new Vector3(0f, 0.15f, 0f), 6f, 1.4f),
             ["candle_cluster"] = (new Vector3(0f, 0.45f, 0f), 3.5f, 0.8f),
+            // CC-0b: dropped torches still burning (The Night Before).
+            ["torch_dropped_lit"] = (new Vector3(0.2f, 0.25f, 0f), 4f, 1f),
+            ["torches_scattered"] = (new Vector3(0f, 0.25f, 0f), 4.5f, 1f),
         };
 
         /// <summary>T-6: Elder pieces lit by cold ward-light (blue-white; the cracked stone flickers, the intact ones don't).</summary>
@@ -69,6 +72,9 @@ namespace Crpg.Editor
                 ["ward_stone_cracked"] = (new Vector3(0f, 1.2f, 0f), 5f, 0.9f, true),
                 ["ward_stone_hero"] = (new Vector3(0f, 1.8f, 0f), 10f, 2f, false),
                 ["elder_arch"] = (new Vector3(0f, 2.4f, 0f), 5f, 0.7f, false),
+                // CC-0b: the mended stones of the Blender 2 props (the whole stones' light, a little weaker: "mended and still open").
+                ["ward_stone_mended"] = (new Vector3(0f, 1.2f, 0f), 6f, 1.2f, false),
+                ["ward_stone_hero_mended"] = (new Vector3(0f, 1.8f, 0f), 10f, 1.8f, false),
             };
 
         [MenuItem("CRPG/Art/Build Kit Prefabs")]
@@ -107,8 +113,12 @@ namespace Crpg.Editor
                 count++;
             }
 
+            // CC-0b: the Blender 2 rebuilds get prefabs of their own beside these (when their files are on this
+            // computer); Find() then prefers them. The old prefabs above are still built: they are the fallback, and
+            // the new ones copy their colliders.
+            var rebuilt = Blender2Prefabs.Build();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Built {count} kit prefabs");
+            Debug.Log($"Built {count} kit prefabs and {rebuilt} Blender 2 prefabs");
         }
 
         public static void BuildFromCommandLine()
@@ -128,7 +138,16 @@ namespace Crpg.Editor
 
         public static string PrefabPath(string category, string name) => $"{PrefabFolder}/{category}/{name}.prefab";
 
-        /// <summary>The kit prefab with this name, from any category.</summary>
+        /// <summary>
+        /// CC-0b: false keeps every scene on the old flat-colour pieces even when the Blender 2 rebuilds are here
+        /// (rollback, or a before-and-after pair). Batch mode: add <c>-oldKit</c> to the command line.
+        /// </summary>
+        public static bool UseBlender2 { get; set; } = !Environment.GetCommandLineArgs().Contains("-oldKit");
+
+        /// <summary>
+        /// The kit prefab with this name, from any category. CC-0b: the Blender 2 rebuild of the same name when its
+        /// prefab and model are on this computer (same size, pivot and colliders), otherwise the old tracked piece.
+        /// </summary>
         public static GameObject Find(string name)
         {
             if (Cache.TryGetValue(name, out var cached) && cached != null)
@@ -136,11 +155,31 @@ namespace Crpg.Editor
                 return cached;
             }
 
+            var found = FindBlender2(name) ?? FindOld(name);
+            return found == null ? throw new InvalidOperationException($"No kit prefab '{name}': run CRPG > Art > Build Kit Prefabs.")
+                : Cache[name] = found;
+        }
+
+        /// <summary>Whether <see cref="Find"/> would find it. The Blender 2 props with no old piece exist only where their files are.</summary>
+        public static bool Has(string name)
+        {
+            return Cache.TryGetValue(name, out var cached) && cached != null || FindBlender2(name) != null || FindOld(name) != null;
+        }
+
+        private static GameObject FindBlender2(string name)
+        {
+            var path = UseBlender2 ? Blender2Names.FindPrefab(name, File.Exists) : null;
+            return path == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        }
+
+        /// <summary>The old kit's prefab with this name (the flat-colour piece tracked in the repository), or null.</summary>
+        public static GameObject FindOld(string name)
+        {
             var guid = AssetDatabase.FindAssets($"{name} t:Prefab", new[] { PrefabFolder })
                 .Where(g => !AssetDatabase.GUIDToAssetPath(g).Replace('\\', '/').Contains(StrayFolder)) // leftovers made by mistake, same names
+                .Where(g => !AssetDatabase.GUIDToAssetPath(g).Replace('\\', '/').StartsWith(Blender2Names.PrefabFolder + "/", StringComparison.Ordinal))
                 .FirstOrDefault(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)) == name);
-            return guid == null ? throw new InvalidOperationException($"No kit prefab '{name}': run CRPG > Art > Build Kit Prefabs.")
-                : Cache[name] = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+            return guid == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
         }
 
         /// <summary>Prefabs once made here for models that are placed straight from their files (git-ignored, left on disk).</summary>
@@ -148,25 +187,49 @@ namespace Crpg.Editor
 
         private static readonly Dictionary<string, GameObject> Cache = new Dictionary<string, GameObject>();
 
-        private static void MakePrefab(string modelPath, string category, string name, Dictionary<string, Material> materials)
+        /// <summary>
+        /// Makes one kit prefab. CC-0b: with <paramref name="materials"/> null the model keeps its own materials (the
+        /// Blender 2 pieces); <paramref name="prefabPath"/> saves it somewhere other than the old kit's place; and with
+        /// <paramref name="oldPrefab"/> the colliders and the fading come from the old piece, so nothing changes where
+        /// anyone can walk, what blocks the NavMesh bake or which walls fade.
+        /// </summary>
+        internal static void MakePrefab(string modelPath, string category, string name, Dictionary<string, Material> materials, string prefabPath = null, GameObject oldPrefab = null)
         {
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
             var root = new GameObject(name);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             instance.name = "Model";
-            foreach (var renderer in root.GetComponentsInChildren<Renderer>())
+            if (materials != null)
             {
-                renderer.sharedMaterials = renderer.sharedMaterials
-                    .Select(m => m != null && materials.TryGetValue(m.name.Replace(" (Instance)", string.Empty), out var kit) ? kit : materials["Paint"])
-                    .ToArray();
+                foreach (var renderer in root.GetComponentsInChildren<Renderer>())
+                {
+                    renderer.sharedMaterials = renderer.sharedMaterials
+                        .Select(m => m != null && materials.TryGetValue(m.name.Replace(" (Instance)", string.Empty), out var kit) ? kit : materials["Paint"])
+                        .ToArray();
+                }
             }
 
             var bounds = BoundsOf(root);
-            AddCollider(root, name, category, bounds);
-            if (bounds.max.y >= 1.8f && !NoCollider.Contains(name))
+            if (oldPrefab != null)
             {
-                root.AddComponent<Fadeable>();
+                foreach (var old in oldPrefab.GetComponents<BoxCollider>())
+                {
+                    Box(root, old.center, old.size);
+                }
+
+                if (oldPrefab.GetComponent<Fadeable>() != null)
+                {
+                    root.AddComponent<Fadeable>();
+                }
+            }
+            else
+            {
+                AddCollider(root, name, category, bounds);
+                if (bounds.max.y >= 1.8f && !NoCollider.Contains(name))
+                {
+                    root.AddComponent<Fadeable>();
+                }
             }
 
             if (Lights.TryGetValue(name, out var spec))
@@ -213,8 +276,9 @@ namespace Crpg.Editor
                 root.AddComponent<SlowSpin>();
             }
 
-            EnsureFolder($"{PrefabFolder}/{category}");
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(category, name));
+            prefabPath ??= PrefabPath(category, name);
+            EnsureFolder(Path.GetDirectoryName(prefabPath).Replace('\\', '/'));
+            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
         }
 
@@ -263,7 +327,7 @@ namespace Crpg.Editor
             box.size = size;
         }
 
-        private static Bounds BoundsOf(GameObject root)
+        internal static Bounds BoundsOf(GameObject root)
         {
             var renderers = root.GetComponentsInChildren<Renderer>();
             var bounds = renderers[0].bounds;

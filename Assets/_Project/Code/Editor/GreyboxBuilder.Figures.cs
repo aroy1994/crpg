@@ -96,7 +96,7 @@ namespace Crpg.Editor
             var key = creatureId.Replace("creature.", string.Empty);
             if (FigureLooks.TryGetValue(key, out var look))
             {
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{FigureFolder}/{look.Model}.fbx");
+                var model = FigureModel(look.Model, out var rebuilt);
                 if (model == null)
                 {
                     Debug.LogWarning($"No figure {look.Model}: run Tools/Blender/build_figures.py.");
@@ -107,7 +107,7 @@ namespace Crpg.Editor
                 body.name = "Figure";
                 foreach (var renderer in body.GetComponentsInChildren<Renderer>())
                 {
-                    renderer.sharedMaterials = SkinFor(look, renderer.sharedMaterials);
+                    renderer.sharedMaterials = SkinFor(look, renderer.sharedMaterials, rebuilt);
                     renderer.shadowCastingMode = look.Skin == FigureSkin.Painted ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
                 }
 
@@ -203,7 +203,7 @@ namespace Crpg.Editor
         /// <summary>A Hollow Banner's cut-out war banner on a pole across the back (heraldry-and-symbols.md).</summary>
         private static void BackBanner(GameObject person)
         {
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{FigureFolder}/hollow_banner_back.fbx");
+            var model = FigureModel("hollow_banner_back", out var rebuilt);
             if (model == null)
             {
                 return;
@@ -216,8 +216,20 @@ namespace Crpg.Editor
             banner.transform.localScale = Vector3.one;
             foreach (var renderer in banner.GetComponentsInChildren<Renderer>())
             {
-                renderer.sharedMaterials = SkinFor(new FigureLook(), renderer.sharedMaterials);
+                renderer.sharedMaterials = SkinFor(new FigureLook(), renderer.sharedMaterials, rebuilt);
             }
+        }
+
+        /// <summary>
+        /// CC-0b: a figure's model: the Blender 2 rebuild of the same name when it is on this computer and the importer
+        /// has given it its materials (<paramref name="rebuilt"/>), otherwise the old flat-colour figure.
+        /// </summary>
+        private static GameObject FigureModel(string name, out bool rebuilt)
+        {
+            var path = KitLibrary.UseBlender2 ? Blender2Names.FindModel(name, System.IO.File.Exists) : null;
+            var model = path != null && Blender2Importer.IsRemapped(path) ? AssetDatabase.LoadAssetAtPath<GameObject>(path) : null;
+            rebuilt = model != null;
+            return rebuilt ? model : AssetDatabase.LoadAssetAtPath<GameObject>($"{FigureFolder}/{name}.fbx");
         }
 
         /// <summary>U-4: an unnamed miner (the trapped miners): a Polytope figure in work clothes in place of the capsule.</summary>
@@ -243,8 +255,15 @@ namespace Crpg.Editor
             capsule.GetComponent<Renderer>().enabled = false;
         }
 
-        private static Material[] SkinFor(FigureLook look, Material[] slots)
+        private static Material[] SkinFor(FigureLook look, Material[] slots, bool rebuilt = false)
         {
+            // CC-0b: a rebuilt figure comes with its own baked materials (its glow and frost are slots of the model),
+            // so a painted one keeps them; ghosts and slimes are still all effect.
+            if (rebuilt && look.Skin != FigureSkin.Ghost && look.Skin != FigureSkin.Slime)
+            {
+                return slots;
+            }
+
             switch (look.Skin)
             {
                 case FigureSkin.Ghost:

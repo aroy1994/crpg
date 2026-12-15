@@ -31,6 +31,16 @@ namespace Crpg.Unity.Story
         [SerializeField, Tooltip("Parent of the witness spots and the chest (NightBeforeSpot children).")]
         private Transform spots;
 
+        [SerializeField, Tooltip("CC-0b: the yard's barricades and dropped torches (no colliders): shown with the yard, hidden with it. May be empty.")]
+        private GameObject dressing;
+
+        /// <summary>CC-0b: what only dresses the yard for the night (barricades, torches). Nothing in it blocks or is fought over.</summary>
+        public GameObject Dressing
+        {
+            get => dressing;
+            set => dressing = value;
+        }
+
         public EncounterMarker Marker
         {
             get => marker;
@@ -67,6 +77,16 @@ namespace Crpg.Unity.Story
             foreach (var spot in AllSpots())
             {
                 spot.gameObject.SetActive(false);
+            }
+
+            ShowDressing(false);
+        }
+
+        private void ShowDressing(bool show)
+        {
+            if (dressing != null)
+            {
+                dressing.SetActive(show);
             }
         }
 
@@ -143,6 +163,8 @@ namespace Crpg.Unity.Story
             {
                 spot.gameObject.SetActive(roster.HasTarget(spot.TargetId));
             }
+
+            ShowDressing(true);
         }
 
         /// <summary>The <c>night_before_open_door</c> command: everything of the night leaves the yard, and it is over.</summary>
@@ -170,6 +192,7 @@ namespace Crpg.Unity.Story
 
         private void HideTheYard()
         {
+            ShowDressing(false);
             foreach (var spot in AllSpots())
             {
                 spot.gameObject.SetActive(false);
@@ -293,6 +316,7 @@ namespace Crpg.Unity.Story
             }
 
             NightBefore.Record(party, taken);
+            ShowDressing(false);
             foreach (var spot in AllSpots())
             {
                 spot.gameObject.SetActive(false);

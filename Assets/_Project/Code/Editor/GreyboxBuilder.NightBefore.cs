@@ -90,6 +90,8 @@ namespace Crpg.Editor
             // The chest has no collider: it is hidden most of the game and must not leave a hole in the baked NavMesh.
             var chest = Box(spots, "Evidence Chest", NightBeforeChestAt + new Vector3(0f, 0.3f, 0f), new Vector3(0.9f, 0.6f, 0.6f), Mat("Evidence Chest", new Color(0.3f, 0.2f, 0.12f)));
             Object.DestroyImmediate(chest.GetComponent<Collider>());
+            // CC-0b: the strongbox the evidence was found in (shut: it is what the riders came for), in place of the box.
+            PropFor(chest, "strongbox", NightBeforeChestAt, 200f);
             Obstacle(chest, 0.5f, 0.6f);
             chest.AddComponent<NightBeforeSpot>().TargetId = "chest";
             chest.SetActive(false);
@@ -102,7 +104,34 @@ namespace Crpg.Editor
             var director = new GameObject("Night Before").AddComponent<NightBeforeDirector>();
             director.Marker = marker;
             director.Spots = spots.transform;
+            director.Dressing = NightBeforeDressing();
             EditorUtility.SetDirty(director);
+        }
+
+        /// <summary>
+        /// CC-0b: the yard made ready for the night (Blender 2 props): barricades either side of the drive, a cart
+        /// thrown over by the west wall, torches on the ground. Dressing only: none of it has a collider or carves the
+        /// NavMesh, and the drive from the footbridge (x -47.5 to -44.5) to the manor door is left open, so the
+        /// riders' way in is what it was. Hidden until the night; null where the props aren't on the computer.
+        /// </summary>
+        private static GameObject NightBeforeDressing()
+        {
+            var dressing = Root("Night Before Dressing");
+            // A barricade's front faces -z at yaw 0: toward the street the riders come from.
+            DecorIfHere(dressing, "barricade_trestle", "Barricade West", new Vector3(-48.9f, 0f, 7.8f), 4f);
+            DecorIfHere(dressing, "barricade_heap", "Barricade East", new Vector3(-42.6f, 0f, 7.6f), -6f);
+            DecorIfHere(dressing, "cart_overturned", "Overturned Cart", new Vector3(-52f, 0f, 7.9f), 8f);
+            DecorIfHere(dressing, "torches_scattered", "Dropped Torches", new Vector3(-44f, 0f, 1.6f), 30f);
+            DecorIfHere(dressing, "torch_dropped_lit", "Dropped Torch", new Vector3(-47.3f, 0f, 6.9f), 70f);
+            DecorIfHere(dressing, "torch_dropped_out", "Dead Torch", new Vector3(-43.6f, 0f, 10.4f), 200f);
+            if (dressing.transform.childCount == 0)
+            {
+                Object.DestroyImmediate(dressing);
+                return null;
+            }
+
+            dressing.SetActive(false);
+            return dressing;
         }
 
         /// <summary>A witness who stands and doesn't fight: a dressed figure nobody talks to, hidden until the night.</summary>

@@ -113,7 +113,7 @@ namespace Crpg.Editor
             Person(people, "Father Tobin", new Vector3(-20.2f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
             Spawn(spawns, SilverdellChapelSpawn, new Vector3(-22f, 0f, 17.2f), 180f);
             Exit(env, "Chapel door", new Vector3(-22f, 1.4f, 20.1f), new Vector3(1.8f, 2.8f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
-            ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList");
+            ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList", "notice_sheet", 3f);
 
             Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
             Kit(env, "mill_wheel", "Mill Wheel", new Vector3(-50.5f, 0f, 4.6f), 90f);
@@ -158,7 +158,7 @@ namespace Crpg.Editor
             // Refused (M4), he goes down into the mine on his own: gone from town until M6.
             var vanceGate = Gate(people, "Vance (until refused)", "flag.vance-refused", false);
             LatePerson(vanceGate, "Magister Aurelian Vance", new Vector3(24f, 0f, 5f), "Silverdell_Vance", new Color(0.2f, 0.22f, 0.45f), "flag.vance-arrived");
-            ReadSpot(env, "Notice Board", new Vector3(21.5f, 1.4f, 4.4f), "Read_NoticeBoard");
+            ReadSpot(env, "Notice Board", new Vector3(21.5f, 1.4f, 4.4f), "Read_NoticeBoard", "notice_sheets", 1.4f);
 
             Kit(env, "assay_house", "Assay House", new Vector3(32f, 0f, 9f), 180f);
             Person(people, "Master Ludo Brack", new Vector3(29.5f, 0f, 3.8f), "Silverdell_LudoBrack", new Color(0.4f, 0.36f, 0.3f));
@@ -203,6 +203,12 @@ namespace Crpg.Editor
 
             // T-9: three more shops for levels 1-3: a smith in the Diggings, the chapel's stores and an alchemist.
             Shop(people, "Ironvein Smithy", new Vector3(38f, 0f, -3f), "merchant.silverdell-smith", new Color(0.35f, 0.3f, 0.28f));
+            // CC-0b: a picture sign for each shop that has one (Blender 2 props; no text, as in a town where few read).
+            // The posts are dressing with no collider, set behind the counters, so nobody's path changes.
+            ShopSign(env, "shop_sign_anvil", "Smithy Sign", new Vector3(35f, 0f, -3.4f), 0f);
+            ShopSign(env, "shop_sign_sheaf", "Hesketh's Sign", new Vector3(-7f, 0f, -7f), 0f);
+            ShopSign(env, "shop_sign_bottle", "Pike's Sign", new Vector3(7.6f, 0f, MarketRowZ(1)), 180f);
+            ShopSign(env, "shop_sign_ray", "Chapel Stores Sign", new Vector3(-29.6f, 0f, 16.2f), 0f);
             Shop(people, "St. Wendel's Stores", new Vector3(-28f, 0f, 16.5f), "merchant.chapel-stores", new Color(0.4f, 0.4f, 0.42f));
             Shop(people, "Fennick's Alchemicals", new Vector3(12f, 0f, -7f), "merchant.diggings-alchemist", new Color(0.3f, 0.45f, 0.35f));
             // 4c fix 5: Goodwife Agna Pike, herbalist (Pike's Remedies): S3's last resort, wakeroot for sale.
@@ -220,7 +226,7 @@ namespace Crpg.Editor
             KeepOut(Kit(env, "tent_large", "Store Tent", new Vector3(47f, 0f, -12f), 90f));
             Kit(env, "firewood_stack", "Firewood", new Vector3(44.5f, 0f, -7.5f), 20f);
             Kit(env, "signboard", "Diggings Sign", new Vector3(-6.5f, 0f, -4.6f), 0f);
-            ReadSpot(env, "Ashen Proclamation", new Vector3(-4.6f, 1.4f, -4.6f), "Read_AshenProclamation");
+            ReadSpot(env, "Ashen Proclamation", new Vector3(-4.6f, 1.4f, -4.6f), "Read_AshenProclamation", "notice_sheet", 3f);
             Label(labels, "THE DIGGINGS", new Vector3(20f, 16f, 0f), 2.2f, new Color(0.85f, 0.8f, 0.6f));
 
             // The mine gate, cut into the hill at the east edge: the hill box still blocks, the painted ground climbs over
@@ -255,6 +261,9 @@ namespace Crpg.Editor
             Person(Gate(people, "Mine Gate (shut)", "flag.m2-leads-done", false), "Compact Digger", new Vector3(49.5f, 0f, 16f), "M2_GateShut", new Color(0.45f, 0.35f, 0.25f));
             Spawn(spawns, SilverdellMineGateSpawn, new Vector3(46f, 0f, 18f), 270f);
             Lamp(lights, "Mine Gate Lantern", new Vector3(49f, 0f, 13f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
+            // CC-0b: the Compact's board by the gate (blank: the "Going in alone?" warning is the gate's own scene).
+            // Dressing, north of the way in, turned to face whoever walks up from the town.
+            DecorIfHere(env, "gate_board", "Mine Gate Board", new Vector3(48.4f, 0f, 21.6f), 60f);
             // 4c fix 10: after the ending, Vane stays only if Blackwood kept the proof or it was too thin to touch him.
             var vane = people;
             foreach (var gone in new[] { "flag.m7-vane-arrested", "flag.m7-vane-church-court", "flag.m7-vane-left", "flag.m7-vane-fled" })
@@ -267,7 +276,16 @@ namespace Crpg.Editor
             // ---- The outskirts ----
             PlaceLabel(labels, "Road to Ravensmoor", new Vector3(0f, 4f, -37f), 1.1f);
             var signpost = Box(env, "Signpost", new Vector3(4f, 1.2f, -34f), new Vector3(0.25f, 2.4f, 0.25f), timber);
-            Dress(signpost, "signboard", new Vector3(4.9f, 0f, -34f), 0f, Vector3.one * 0.8f);
+            // CC-0b: the Blender 2 fingerpost (three blank arms) where it is on this computer; the old signboard otherwise.
+            if (KitLibrary.Has("signpost_fingerpost"))
+            {
+                Dress(signpost, "signpost_fingerpost", new Vector3(4f, 0f, -34f), 20f, Vector3.one);
+            }
+            else
+            {
+                Dress(signpost, "signboard", new Vector3(4.9f, 0f, -34f), 0f, Vector3.one * 0.8f);
+            }
+
             Sign(signpost, "Signpost", "South: the Ravensmoor road. East: the Grey Company camp. North: the market and the Diggings. West: Reed's Hollow and the deep woods.");
             HideRenderer(Box(env, "Signpost Arm", new Vector3(4f, 2.1f, -34.6f), new Vector3(0.15f, 0.4f, 1.4f), timber));
             Decor(env, "cart", "Broken Cart", new Vector3(-6.5f, 0f, -24f), 70f);
@@ -407,7 +425,7 @@ namespace Crpg.Editor
             ReadSpot(env, "Penn's Back Room", new Vector3(10.5f, 1.4f, 21f), "S2_Desk");
             Kit(env, "house_long", "Tithe Barn", new Vector3(-34f, 0f, -12f));
             PlaceLabel(labels, "Tithe barn", new Vector3(-34f, 8f, -12f), lockedDoor: true);
-            ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim");
+            ReadSpot(env, "Tithe Claim", new Vector3(-32f, 1.4f, -4.5f), "S6_Claim", "notice_sheet", 3f);
             Person(people, "Brother Osgood", new Vector3(-37.5f, 0f, -6f), "S6_Osgood", new Color(0.45f, 0.45f, 0.47f));
             Person(people, "Will Thatcher", new Vector3(-28f, 0f, -6.5f), "S6_Will", new Color(0.5f, 0.44f, 0.3f));
             var elsa = Gate(Gate(people, "Elsa (until S5 ends)", "flag.s5-done", false), "Elsa (until hidden)", "flag.s5-elsa-hidden", false);
