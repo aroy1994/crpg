@@ -101,11 +101,14 @@ namespace Crpg.Tests.PlayMode
             Assert.Greater(xp, 0, "the fight gave XP");
 
             SaveSlotInfo written = null;
-            yield return Until(() => Autosaves.Any(s => !before.Contains(s.Path + s.Header.SavedAtUtc.Ticks)), 20f);
-            // AA-4: with the gap reset, another autosave can slip in on the walk to the rat, before the fight. Give the
-            // after-fight one a moment and take the newest, or the test sometimes loads the earlier save and fights again.
-            yield return new WaitForSecondsRealtime(1.5f);
-            written = Autosaves.Where(s => !before.Contains(s.Path + s.Header.SavedAtUtc.Ticks)).OrderByDescending(s => s.Header.SavedAtUtc).FirstOrDefault();
+            // AA-4: with the gap reset, another autosave can slip in on the walk to the rat, before the fight.
+            // CC-5: waiting 1.5 s and taking the newest was not enough once scenes got heavier (it failed twice in
+            // Batch 11 by loading the earlier save and fighting again). Wait for the save that records the win.
+            System.Func<List<SaveSlotInfo>> afterTheFight = () => Autosaves
+                .Where(s => !before.Contains(s.Path + s.Header.SavedAtUtc.Ticks) && System.IO.File.ReadAllText(s.Path).Contains(Rat))
+                .OrderByDescending(s => s.Header.SavedAtUtc).ToList();
+            yield return Until(() => afterTheFight().Count > 0, 30f);
+            written = afterTheFight().FirstOrDefault();
             Assert.IsNotNull(written, "the after-fight autosave was written");
             Assert.AreEqual(party.PlaythroughId, written.Header.Playthrough, "in this playthrough's own slots");
 

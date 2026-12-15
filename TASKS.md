@@ -2704,7 +2704,27 @@ Spec section "BB-9".
 - **Not done:** the title screen has its look (grade, colours) but still no backdrop scene behind the menu; the dev review scenes (look test, future-region galleries) were converted with everything else but not rebuilt or checked by eye; no lighting was baked, so nothing needed re-baking.
 - **Still looks off:** see CC-4.
 
-## [ ] CC-4 Check (every scene, three times of day, fps, before and after)
-## [ ] CC-5 Build 0.1.5 and summary
+## [x] CC-4 Check (every scene, three times of day, fps, before and after)
+
+**Result (2026-12-15):** Done except fps, which could not be measured.
+- **Pictures.** A sweep test (`CC4_EverySceneFromTheGameCamera`) stands the party in every story scene and saves the game camera's view at zoom 20 (`docs/screenshots/CC-4-<scene>-<time>.jpg`, 12 pictures) and zoom 8 (`Logs/cc4/`, not committed). Silverdell (Old Dell) and the Diggings road at day, dusk and night; the opening, the chapel, the Burnt Mill and the three mine scenes once each, because they do not follow the clock. I looked at every picture.
+- **Before and after.** The same sweep was run on the last Batch 10 commit first: `CC-4-before-*.jpg` (14 pictures), with pairs for Silverdell, a mine fight (`CC-4-mine-fight.jpg`) and a Breach fight (`CC-4-breach-fight.jpg`). The table is in `docs/batch-11-summary.md`.
+- **Found and fixed from the pictures:** lit windows were flat white squares at night; the chapel's surround was pale brown; the grass tile showed as a faint grid (slow brightness drift raised).
+- **Brightness measured** in every scene, at both zooms (`Logs/area-look-check.txt`): the ground beside the party is never under 0.12 (floor 0.10); town night 0.25 to 0.27. The mine scenes are flagged "frame dark" at zoom 20 only because half the frame is the black outside the mine.
+- **fps: not measured.** The owner's 0.1.3 playtest window was open the whole time (since 21:01 on the 14th), and the rule is to measure only when no other copy runs. The command to run it is in the summary. Low, Medium and High were not compared by eye either; the smoke test and the built-player tests ran on the default level without a shader error.
+- **Still looks off:** untextured greybox walls in the mines and the Breach and a few flat boxes in town; the "Daylight" slab reads as a pale wall; the Polytope stand-ins keep their dark edges; a faint repeat in the grass at far zoom; wet rock shines under the Deep Works lamp; the opening is dark and red; no title backdrop. Full list in the summary.
+- **Question for the owner:** please close the 0.1.3 window and run the fps line (or say when I may), so we know whether Medium holds 60 at 1080p.
+
+## [x] CC-5 Build 0.1.5 and summary
+
+**Result (2026-12-15):** Done.
+- **Build 0.1.5** is in `Builds\` (folder and zip, 1,017 MB zipped; 0.1.4 was 805 MB). `ProjectSettings`: only the version line changed.
+- **Smoke test passed** on an unzipped copy with its own save folder: content loads, Quick Start, Silverdell, the walk to the mine, a fight won, quicksave, menu, Continue. No shader error in the player log; the save thumbnails show the new look rendering in the built game.
+- **Built-player tests: 23 of 23.** The first run was 22 of 23: `PlaytestFive…AfterFightAutosave` loaded an autosave written just before the fight (the timing problem noted in AA-4, more likely now that scenes are heavier). The test now waits for the save that records the win; the game was not changed.
+- **Summary:** `docs/batch-11-summary.md` (what changed, before-and-after pictures, ground materials, what still looks off, how to roll back, 11 questions).
+- **Playtest copy:** `C:\Users\antho\CRPG-Playtest\0.1.5\` with a `PLAYTEST.txt` and the zip beside it; desktop shortcut **"CRPG 0.1.5 playtest"** opens 0.1.5. The 0.1.2, 0.1.3 and 0.1.4 folders and shortcuts were not touched, the running 0.1.3 window was left alone, and the new copy was not started.
+- **Not done:** fps (see CC-4).
+- **For the owner:** Git LFS has about 20 MB left by my count (this batch added about 12 MB of pictures and portraits).
+
 
 Each: **Done when:** see the spec. **Result:** (write under each task)
