@@ -42,6 +42,27 @@ Scenes: Opening_Deepdelve, Chapel_StWendel, Silverdell, Mine_UpperWorkings, Mine
 | The sump | Deep Works | ✅ An animated slime skin on the water (it heaves, crawls and catches the light). |
 | Greybox boxes for walls, floors and buildings | all | Most are dressed with the Blender kit (T-2 to T-6). The rest are listed in `docs/art/prop-kit.md`. |
 
+## Chapel_StWendel: the Blender chapel kit (AA-2)
+
+Built by `GreyboxBuilder.BlenderChapel.cs` from Y-1's models (`chapel-interior`, `sun-artifacts`, `sun-shrine-and-guild-sign`, `clutter`). The room, spawn points, door, people and lore-text spots are unchanged. If the model files are missing (they are laptop-only), the chapel stays greybox and the builder logs a warning.
+
+| What | Was | Now |
+|---|---|---|
+| Floor | greybox slab | ✅ `chapel_floor_flagstone` tiles. The slab stays, unseen, for walking and clicks. |
+| North and east walls (far from the camera) | greybox boxes, glowing glass boxes for windows | ✅ Full-height kit walls: `chapel_wall_plain_2m`, three `chapel_wall_lancet` on the east, a `chapel_arcade_bay` as the chancel arch with the `chapel_apse` behind it (seen, not entered). The boxes stay, unseen, as the blockers. The glass boxes are gone. |
+| South and west walls (between the camera and the room) | greybox boxes that faded | ✅ The kit's low cut-away pieces (`chapel_wall_plain_low`, `chapel_wall_plain_2m_low`, `chapel_wall_doorway_low`), 0.9 m high, so nothing needs to fade. The boxes stay, unseen, as the blockers. |
+| The door to Old Dell | timber block | ✅ `chapel_door` in the low doorway. Same click box, name and exit; it still never fades. |
+| Roof | none | None. The kit's `chapel_roof_truss_bay` carries its slates and would hide the nave; `chapel_apse_roof` and `chapel_bell_turret` are left for the outside of the chapel. |
+| Altar | T-2 `table`, two `candle_cluster` | ✅ `chapel_altar` with `chapel_sun_relief` on its front; on it `sun_plaque_standing`, `sun_chalice`, `book_open`. Two `chapel_candle_stand` beside it carry the two clusters' lights. |
+| Bench across the aisle | T-2 `bench` | ✅ `chapel_pew`, stood along the aisle (the bench left 0.9 m either side of it). Two more pews stand against the north wall. |
+| Candles in the nave | three T-2 `candle_cluster` | ✅ Three `chapel_candle_stand`, each with one cluster's light. |
+| Stands under the primer and the commonplace book | plain boxes | ✅ `chapel_lectern` and `writing_desk` (with a `stool`). |
+| Miners' Prayer | a sheet on the wall | The same sheet, on a plain timber board (a primitive): the west wall is now 0.9 m high. **Still a placeholder.** |
+| New | n/a | ✅ `chapel_font` and `chapel_offering_table` (with `sun_casket` and `sun_censer`) by the door; `sun_emblem` on the north wall; two `chapel_buttress` and three plain end caps (primitives) where a wall's open end shows; small things between the cots (stools, buckets, bedrolls, a basin, jugs, bowls, a pack, a satchel, herbs, books, a chest). |
+| Cots | T-2 `chapel_cot` (eight) | Kept: the Blender sets have a rolled `bedroll` but no cot or bed. |
+| St. Wendel's pick on the wall, the firewood | T-2 `pickaxe`, `firewood_stack` | Kept. The pick moved from the middle of the north wall (now the arch) to its east side. |
+| Father Tobin, the miner's wife, Inquisitor Rook | Polytope figures | Unchanged here (AA-1's job). |
+
 ## How it's built
 
 - Figures: `Tools/Blender/build_figures.py` writes `Assets/_Project/Art/Generated/Figures/*.fbx` and `Tools/Blender/Sources/figures.blend`.

@@ -285,6 +285,7 @@ namespace Crpg.Editor
 
             Area(Root("Areas"), "area.chapel-st-wendel", Vector3.zero, Vector3.zero);
             ChapelBooks();
+            ChapelBlenderKit(env, props);
             FinishScene(scene, SceneNames.Chapel, env, new Rect(-6f, -11f, 12f, 22f), start);
         }
 
