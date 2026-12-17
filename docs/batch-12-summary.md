@@ -180,6 +180,11 @@ Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.6-win64\Crpg.exe -perftest Logs\
 7. DD-11 chickens: no CC0 recording on disk.
 8. Older props outside the dressing and world objects: about 300 grounding notes, not fixed.
 
+### Decisions Log items
+- **2026-12-17, free travel:** the player can travel freely between visited areas, Owlcat-style, in release 1 (owner: "Release 1, add it as a task after Batch 12"). Queued as EE-1 after Batch 12.
+- **2026-12-17, owner additions to DD-7 and DD-9:** a full ground-cover pass in every outdoor scene (DD-7) and full daily schedules, reactions, townsfolk interactions and a whereabouts journal line for every named NPC (DD-9). They arrived after both tasks and the 0.1.6 build were done, so they were not built in this batch; queued as EE-2 and EE-3.
+- Direct3D 11 first, Direct3D 12 second (DD-0, owner-approved).
+
 ### Questions for the owner (recommendation first)
 1. **Animal models:** order chicken, dog, horse first in Meshy Wave 5 (most seen), then cat, crow, goat. *Recommend: yes, in that order.*
 2. **Animations:** may I download free Mixamo clips for work (hammer), carry, sit and lean? *Recommend: yes; they replace the weapon-swing stand-in.*
