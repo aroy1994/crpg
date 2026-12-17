@@ -46,6 +46,7 @@ namespace Crpg.Unity.World
                 }
             }
 
+            Debug.Log($"DD-10: {made.Count} animals in {scene} (developer switch {(DeveloperMode.IsOn ? "on" : "off")})");
             return made;
         }
 

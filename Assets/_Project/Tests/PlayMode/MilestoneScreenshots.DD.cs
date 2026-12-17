@@ -74,6 +74,9 @@ namespace Crpg.Tests.PlayMode
                     var actions = f.Length > 8 ? System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(f[8].Split(','), a => a.Trim())) : new System.Collections.Generic.List<string>();
                     var weather = actions.Find(a => a.StartsWith("weather:"));
                     party.WeatherOverride = weather == null ? (Crpg.Game.World.WeatherKind?)null : (Crpg.Game.World.WeatherKind)Enum.Parse(typeof(Crpg.Game.World.WeatherKind), weather.Substring(8), true);
+                    // Optional 9th field "dev": the developer switch on (DD-10's placeholder animals).
+                    DeveloperMode.Override = actions.Contains("dev");
+
                     yield return MainQuestTownSceneTests.Go(scene, spawn);
                     if (f[3] != "-")
                     {

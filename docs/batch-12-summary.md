@@ -99,3 +99,7 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - Routine tasks (hammer, carry, sweep, kneel, talk, call), five new extras, 78 new bark lines (116 in all) and 10 pairs.
 - No work/carry/sit/lean clips in the project: stand-ins used (attack swing for hammering, carried props, kneel).
 
+## DD-10 Animals and homes
+- Four enterable homes (Coombs, Gerta Stone, a Diggings shack, Old Hamm) with fades, room camera, owned things and two residents.
+- Animals: data and behaviour in, placeholders only with the developer switch on; models missing (chicken, dog, cat, crow, horse, goat).
+

@@ -255,6 +255,14 @@ namespace Crpg.Unity.Movement
 
         private Vector3 ClampToBounds(Vector3 position)
         {
+            // DD-10: in an enterable home (a room built off to one side of the town) the camera keeps to that room.
+            var home = Crpg.Unity.World.HomeInterior.At(position);
+            if (home != null)
+            {
+                var room = home.Room;
+                return new Vector3(Mathf.Clamp(position.x, room.min.x - 1f, room.max.x + 1f), 0f, Mathf.Clamp(position.z, room.min.z - 1f, room.max.z + 1f));
+            }
+
             return new Vector3(
                 Mathf.Clamp(position.x, panBounds.xMin, panBounds.xMax),
                 0f,
