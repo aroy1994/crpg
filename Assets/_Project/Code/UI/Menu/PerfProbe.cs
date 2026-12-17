@@ -81,6 +81,15 @@ namespace Crpg.UI.Menu
 
             party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, 12));
             Crpg.Game.Settings.GameplayOptions.Hints = false;
+            // DD-13: "-perfweather rain" (or overcast, fog) measures with that weather in the outdoor scenes.
+            var weatherAt = Array.IndexOf(Environment.GetCommandLineArgs(), "-perfweather");
+            if (weatherAt >= 0 && weatherAt + 1 < Environment.GetCommandLineArgs().Length
+                && Enum.TryParse<Crpg.Game.World.WeatherKind>(Environment.GetCommandLineArgs()[weatherAt + 1], true, out var weather))
+            {
+                party.WeatherOverride = weather;
+                Crpg.Game.Settings.GameplayOptions.Weather = true;
+            }
+
 
             var header = new StringBuilder();
             header.AppendLine($"# Frame rate: {GameLog.VersionLine}");

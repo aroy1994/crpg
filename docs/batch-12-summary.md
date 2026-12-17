@@ -1,6 +1,11 @@
 # Batch 12 summary: "A lived-in world"
 
-*(Being written task by task; DD-13 finishes it.)*
+*(Finished in DD-13.)*
+
+- **Build 0.1.6** is in `C:\Users\antho\CRPG\Builds\` (folder and zip, 1,003 MB). **Playtest copy:** `C:\Users\antho\CRPG-Playtest\0.1.6\` with a desktop shortcut **"CRPG 0.1.6 playtest"** and a `PLAYTEST.txt` (immersion first). Older copies untouched.
+- **Tests:** EditMode 2,184: 2,182 passed, 0 failed, 2 skipped. PlayMode in the editor 244: 167 passed, 0 failed, 77 skipped (need a screen or the built player). Built player: 23 of 23 passed; smoke test passed on both 0.1.6 builds. The scripted playthroughs from a new game to the end screen (four endings, looting on) pass.
+- **fps:** 60+ everywhere on every level, also in rain (table in DD-13).
+- **Commits:** ad0b982c (DD-4..6 and groundwork), 956d6998 (DD-7), 0b63af9e (DD-8), 61f7beb6 (DD-9), 566e6e32 (DD-10), 2e00b080 (DD-11), 2c6e46db and 68361f7d (DD-12), and DD-13's.
 
 ## DD-0 Startup: Direct3D 11 first
 
@@ -108,3 +113,81 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 
 ## DD-12 Holdings H-A
 - Engine only, merged from the helper branch: eight content types, the Reckoning, a holdings save section (release-1 saves unchanged, version 2), a balance simulation. Sample in pack.release2, off by default. Eight design questions in docs/holdings-ha-summary.md.
+
+## DD-13 Build 0.1.6, checks and summary
+
+### fps on Direct3D 11 (perftest, build 0.1.6, 2026-12-17 17:26)
+
+Same laptop and settings as DD-0 (RTX 4050 Laptop GPU, Core Ultra 9 185H, 32 GB, 1920×1080, vsync off), test data folder. Errors during the tour: 0. One other Crpg.exe was present (the 0.1.5 playtest copy, PID 21036, started 14:44, no window and no CPU use: stuck at start-up from before DD-0); it was left alone.
+
+| Scene | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |
+|---|---|---|---|---|---|
+| The Deepdelve Gate | High | 311 | 184 | 142 | 469 |
+| The Deepdelve Gate | Medium | 345 | 203 | 182 | 293 |
+| The Deepdelve Gate | Low | 404 | 152 | 67 | 161 |
+| The Chapel of St. Wendel | High | 316 | 189 | 163 | 987 |
+| The Chapel of St. Wendel | Medium | 345 | 218 | 190 | 762 |
+| The Chapel of St. Wendel | Low | 400 | 228 | 67 | 528 |
+| Silverdell | High | 218 | 136 | 69 | 984 |
+| Silverdell | Medium | 227 | 140 | 122 | 509 |
+| Silverdell | Low | 255 | 146 | 120 | 261 |
+| The Upper Workings | High | 297 | 174 | 155 | 606 |
+| The Upper Workings | Medium | 333 | 200 | 179 | 353 |
+| The Upper Workings | Low | 380 | 236 | 202 | 224 |
+| The Deep Works | High | 305 | 183 | 168 | 582 |
+| The Deep Works | Medium | 339 | 206 | 178 | 347 |
+| The Deep Works | Low | 391 | 239 | 214 | 213 |
+| The Breach | High | 294 | 169 | 145 | 822 |
+| The Breach | Medium | 298 | 163 | 93 | 498 |
+| The Breach | Low | 352 | 218 | 201 | 306 |
+| The Burnt Mill | High | 259 | 157 | 114 | 750 |
+| The Burnt Mill | Medium | 280 | 169 | 158 | 529 |
+| The Burnt Mill | Low | 345 | 201 | 167 | 323 |
+
+With rain forced in the outdoor scenes (new `-perfweather rain` flag; the tour has no picture, so the rain itself was not seen):
+
+| Silverdell | High | 221 | 71 | 55 | 984 |
+| Silverdell | Medium | 240 | 128 | 61 | 509 |
+| Silverdell | Low | 225 | 58 | 55 | 261 |
+| The Burnt Mill | High | 287 | 153 | 68 | 747 |
+| The Burnt Mill | Medium | 306 | 191 | 155 | 528 |
+| The Burnt Mill | Low | 347 | 121 | 68 | 324 |
+
+Compared with DD-0, most averages rose (by up to 30%; Silverdell on Low fell from 283 to 255) and the worst single frames are gone from Silverdell (High 17 → 69) and the Burnt Mill (19 → 114); the dressing and weather cost nothing visible. Medium holds 60 in every scene with weather on.
+
+To measure again when no game window is open (about five minutes; test data folder, not yours):
+
+```
+Builds\ChroniclesOfTellune-TheUnwrittenDoor-0.1.6-win64\Crpg.exe -perftest Logs\dd13-perf.txt -saveRoot Logs\dd13-data -screen-width 1920 -screen-height 1080
+```
+
+### New text for the world-building review (all draft)
+- Bark sets (`Data/Barks`): `bark.silverdell-bread`, `-camp-watch`, `-dace`, `-denounced`, `-grey-company`, `-lucky-strike-late`, `-mark-covered`, `-mine-shut`, `-miners-lost`, `-miners-saved`, `-proof-bank`, `-proof-church`, `-proof-thorne`, `-rook`, `-silver`, `-the-dead`, `-theft`, `-weather` (78 lines; list in `docs/barks-and-pairs.md`).
+- Pairs (`Data/BarkPairs`): `barkpair.after-council`, `carters-road`, `company-pay`, `market-bread`, `miner-and-wife`, `miners-home`, `rook-hearings`, `silver-shares`, `theft-stallholders`, `widows-lamps`.
+- Examine lines: `examine.*` in `Data/Examines/examines.<scene>.json` (65; `docs/examine-lines.md`).
+- Items: `item.rat-tail`, `crawler-chitin`, `bat-wing`, `spider-silk-gland`, `touched-remains`, `bone-dice`, `saints-token`, `letter-home`, `whetstone`, `tin-cup`, `nails`, `scrap-iron`, `dried-herbs`, `food-scraps`, `clay-pipe`, `lucky-charm`, `linen-bandages`, `stolen-trinkets`, `shift-strongbox-key`, `banner-cache-key`.
+- World object names and reasons `wo.*` (236, `docs/world-objects.md`), vignette names and reasons `vignette.*` (75, same doc).
+- Dialogue `DD5_Theft.yarn` (Sergeant Moss, `dd5_moss_*`); the "Thief!" shouts in `settings.world-life`; sellers' calls in `routine.silverdell-market-vendor`.
+- Home and door names (in the scene builder): The Coombs Home, Gerta Stone's House, A Diggings Shack, Old Hamm's Cottage, Way out.
+
+### Skipped or partly done, and why
+1. DD-7 motivated-light audit: not done (time went to the grounding and wear fixes).
+2. DD-7 chapel: 3 vignettes, not 8–12 (no free floor).
+3. DD-8 eave drips and townsfolk sheltering or hooded in rain: no models or shelter spots.
+4. DD-9 work, carry, sit and lean animations: none in the project; stand-ins used.
+5. DD-10 animals: no models in Tools\Meshy\_incoming; placeholders behind the developer switch.
+6. DD-10 lofts: one room each.
+7. DD-11 chickens: no CC0 recording on disk.
+8. Older props outside the dressing and world objects: about 300 grounding notes, not fixed.
+
+### Questions for the owner (recommendation first)
+1. **Animal models:** order chicken, dog, horse first in Meshy Wave 5 (most seen), then cat, crow, goat. *Recommend: yes, in that order.*
+2. **Animations:** may I download free Mixamo clips for work (hammer), carry, sit and lean? *Recommend: yes; they replace the weapon-swing stand-in.*
+3. **Chicken sound:** may I download one CC0 hen recording (OpenGameArt or Freesound CC0)? *Recommend: yes.*
+4. **Owners:** townsfolk's things belong to the Free Lords and miners' families to the Deepdelve Compact (no town faction). Add `individual.*` owners for named homes (Coombs, Gerta Stone, Old Hamm)? *Recommend: yes, the homes make it personal.*
+5. **Bounty parts:** should the rat tail and other parts be turned in to the Compact for a reward instead of only sold? *Recommend: later, with a bounty board.*
+6. **A visible-Mark flag** for barks: there is none, so the Mark barks only use "covered". *Recommend: add `flag.mark-seen` when someone sees it.*
+7. **Examine lines for props that don't exist yet** (Grey Company banner, stacked spears, the cut-out Hollow Banner banner): keep and model the props? *Recommend: keep; add them to the Blender queue.*
+8. **Breach coins "of a stamp no one in the vale knows":** OK as a hint? *Recommend: yes.*
+9. **Holdings (DD-12):** eight design questions in `docs/holdings-ha-summary.md`. *Recommend: answer before H-B starts.*
+10. **The stuck 0.1.5 process** (PID 21036, no window): end it in Task Manager when convenient; it blocks nothing now but holds memory. *Recommend: yes.*
