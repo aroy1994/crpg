@@ -1,0 +1,15 @@
+{
+  "id": "matter.sample-patron-request",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Lady Thorne asks a favour (sample)",
+  "description": "Sample tenure matter: the patron asks for hands for her own lands.",
+  "tenureOnly": true,
+  "repeatable": true,
+  "yarnNode": "Court_Sample_ThorneRequest",
+  "rulings": [
+    { "id": "oblige", "name": "Send the hands she asks for", "tags": [ "safe" ], "results": { "resources": { "crowns": -4 }, "standing": [ { "id": "individual.elinor-thorne", "amount": 2 } ] } },
+    { "id": "refuse", "name": "Say the holding can't spare them", "tags": [ "harsh" ], "results": { "strain": 1, "standing": [ { "id": "individual.elinor-thorne", "amount": -3 } ] } }
+  ],
+  "leaveIt": { "results": { "standing": [ { "id": "individual.elinor-thorne", "amount": -1 } ] } }
+}

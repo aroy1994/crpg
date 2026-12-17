@@ -1,0 +1,10 @@
+{
+  "id": "seat.reeve",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Reeve",
+  "description": "Runs the fields, the herds and the hands; serves Hearth.",
+  "stat": "hearth",
+  "skills": [ "skill.nature", "skill.survival" ],
+  "tier": "manor"
+}

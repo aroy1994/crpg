@@ -1,0 +1,10 @@
+{
+  "id": "flag.holding-confrontation",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Holding confrontation due",
+  "description": "Set when Strain is Troubled: a confrontation scene waits at the holding.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The holdings engine (settings.holdings confrontationFlag); cleared by the scene (H-C)."
+}

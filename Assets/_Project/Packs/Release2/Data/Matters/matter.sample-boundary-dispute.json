@@ -1,0 +1,17 @@
+{
+  "id": "matter.sample-boundary-dispute",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "A boundary dispute (sample)",
+  "description": "Sample: two returning families claim the same strip of field.",
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Boundary",
+  "check": { "seat": "seat.magistrate", "dcStep": "standard" },
+  "rulings": [
+    { "id": "hear-both", "name": "Hear both sides and judge", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "stats": { "word": 1 }, "strain": -2 }, "onSuccess": { "strain": -1 }, "onFailure": { "strain": 1 }, "onCriticalFailure": { "strain": 2 } },
+    { "id": "split-the-field", "name": "Split the field down the middle", "tags": [ "safe" ], "results": { "resources": { "crowns": -3 }, "strain": -1 } },
+    { "id": "fine-both", "name": "Fine both families for the trouble", "tags": [ "harsh" ], "results": { "resources": { "crowns": 6 }, "strain": 2 } }
+  ],
+  "leaveIt": { "results": { "strain": 1 }, "dcPerTimeLeft": 1 }
+}

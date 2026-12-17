@@ -27,7 +27,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator RunsWithOnlyTheBasePack()
         {
-            yield return LoadWith(new HashSet<string> { "pack.test-dlc" });
+            yield return LoadWith(new HashSet<string> { "pack.test-dlc", "pack.release2" });
             CollectionAssert.AreEqual(new[] { "pack.base" }, ContentSource.Registry.Packs.Select(p => p.Id));
             Assert.IsFalse(ContentSource.Registry.Contains("item.test-dlc-silver-knife"));
             yield return CheckTheSceneWorks();
@@ -36,7 +36,7 @@ namespace Crpg.Tests.PlayMode
         [UnityTest]
         public IEnumerator RunsWithTheBasePackAndTheTestDlc()
         {
-            yield return LoadWith(new HashSet<string>());
+            yield return LoadWith(new HashSet<string> { "pack.release2" });
             CollectionAssert.AreEqual(new[] { "pack.base", "pack.test-dlc" }, ContentSource.Registry.Packs.Select(p => p.Id));
             Assert.IsTrue(ContentSource.Registry.Contains("item.test-dlc-silver-knife"));
             Assert.IsTrue(ContentSource.Registry.Contains("creature.test-dlc-tunnel-rat"));

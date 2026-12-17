@@ -1,0 +1,12 @@
+{
+  "id": "individual.captain-hale",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Captain Hale",
+  "description": "Leader of the Grey Company camp outside Silverdell, selling the town his company's swords.",
+  "traits": [],
+  "shortName": "Hale",
+  "factionId": "faction.grey-company",
+  "startingStanding": 0,
+  "seatCandidate": { "bestSeats": [ "seat.captain" ], "perkTag": "company-veterans", "troubleTag": "sells-his-swords", "seatBuild": "build.quickstart-fighter" }
+}

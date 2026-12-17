@@ -37,10 +37,10 @@ namespace Crpg.Tests.EditMode.Data
         }
 
         [Test]
-        public void Discovery_FindsTheBasePackAndTheTestDlc()
+        public void Discovery_FindsTheBasePackTheTestDlcAndRelease2()
         {
             var folders = PackSource.FindPackFolders(TestContent.DataRoot, PacksRoot).Select(f => PackSource.FromFolder(f).Manifest.Id).ToList();
-            CollectionAssert.AreEquivalent(new[] { "pack.base", "pack.test-dlc" }, folders);
+            CollectionAssert.AreEquivalent(new[] { "pack.base", "pack.release2", "pack.test-dlc" }, folders);
         }
 
         [Test]

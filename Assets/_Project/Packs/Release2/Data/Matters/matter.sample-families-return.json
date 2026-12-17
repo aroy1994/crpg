@@ -1,0 +1,14 @@
+{
+  "id": "matter.sample-families-return",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The families come home (sample)",
+  "description": "Sample story matter: the first survivors and their kin ask to resettle.",
+  "story": true,
+  "yarnNode": "Court_Sample_FamiliesReturn",
+  "rulings": [
+    { "id": "welcome-them", "name": "Welcome them home and feed them", "tags": [ "generous", "fair" ], "results": { "stats": { "hearth": 1 }, "resources": { "stores": -5 }, "standing": [ { "id": "companion.wren-ashby", "amount": 3 } ], "flags": [ { "id": "flag.sample-families-welcomed", "set": true } ] } },
+    { "id": "charge-rent", "name": "Let them back, at full rent from the first day", "tags": [ "harsh" ], "results": { "resources": { "crowns": 6 }, "strain": 1, "standing": [ { "id": "companion.wren-ashby", "amount": -3 } ] } }
+  ],
+  "leaveIt": { "results": { "strain": 1 } }
+}

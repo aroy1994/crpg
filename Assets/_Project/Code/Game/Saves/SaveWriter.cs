@@ -57,6 +57,7 @@ namespace Crpg.Game.Saves
                 WorldObjects = WriteWorldObjects(party.WorldObjects),
                 Thefts = party.Thefts.Export(),
                 WeatherOverride = party.WeatherOverride?.ToString().ToLowerInvariant(),
+                Holdings = Holdings.HoldingSave.Export(party),
                 Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };

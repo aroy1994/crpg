@@ -1,0 +1,18 @@
+{
+  "id": "matter.sample-guild-licence",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "A trading licence (sample)",
+  "description": "Sample: a Merrow trader asks to set up a stall on the green.",
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Licence",
+  "conditions": { "minStats": { "purse": 1 } },
+  "check": { "seat": "seat.steward", "dcStep": "standard" },
+  "rulings": [
+    { "id": "fair-terms", "name": "Grant it on fair terms", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "stats": { "purse": 1 }, "resources": { "crowns": 10 } }, "onSuccess": { "resources": { "crowns": 6 } }, "onFailure": { "resources": { "crowns": 2 }, "strain": 1 }, "onCriticalFailure": { "strain": 2 } },
+    { "id": "small-fee", "name": "Take a small fee and let it be", "tags": [ "safe" ], "results": { "resources": { "crowns": 3 } } },
+    { "id": "sell-a-monopoly", "name": "Sell the trader the only licence", "tags": [ "harsh" ], "results": { "resources": { "crowns": 15 }, "strain": 2 } }
+  ],
+  "leaveIt": { "results": { "strain": 1 }, "dcPerTimeLeft": 1 }
+}

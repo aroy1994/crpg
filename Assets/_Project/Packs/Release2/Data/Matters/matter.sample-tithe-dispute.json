@@ -1,0 +1,17 @@
+{
+  "id": "matter.sample-tithe-dispute",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The tithe-barn tally (sample)",
+  "description": "Sample tenure matter: the Church's tally of the tithe doesn't match the hall's.",
+  "tenureOnly": true,
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Tithe",
+  "check": { "seat": "seat.magistrate", "dcStep": "hard" },
+  "rulings": [
+    { "id": "pay-the-church", "name": "Pay the Church's tally", "tags": [ "safe" ], "results": { "resources": { "crowns": -4 }, "standing": [ { "id": "faction.church", "amount": 2 } ] } },
+    { "id": "argue-the-tally", "name": "Argue the tally line by line", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "resources": { "crowns": 6 } }, "onSuccess": { "resources": { "crowns": 3 } }, "onFailure": { "standing": [ { "id": "faction.church", "amount": -2 } ] }, "onCriticalFailure": { "strain": 1, "standing": [ { "id": "faction.church", "amount": -3 } ] } }
+  ],
+  "leaveIt": { "results": { "standing": [ { "id": "faction.church", "amount": -1 } ] } }
+}

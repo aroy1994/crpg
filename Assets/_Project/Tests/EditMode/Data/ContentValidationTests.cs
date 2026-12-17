@@ -28,7 +28,9 @@ namespace Crpg.Tests.EditMode.Data
 
             foreach (var type in ContentTypes.All)
             {
-                Assert.IsTrue(registry.All.Any(i => type.ClrType.IsInstanceOfType(i)), $"No {type.Folder} content.");
+                // DD-12: the holdings types have samples only in the release-2 pack (release 1 must not change).
+                var where = IsHoldingsType(type) ? Holdings.HoldingsContent.Registry : registry;
+                Assert.IsTrue(where.All.Any(i => type.ClrType.IsInstanceOfType(i)), $"No {type.Folder} content.");
             }
 
             foreach (var itemType in new[] { typeof(WeaponData), typeof(ArmorData), typeof(ShieldData), typeof(GearData), typeof(ConsumableData), typeof(RuneData), typeof(MagicItemData) })
@@ -36,6 +38,9 @@ namespace Crpg.Tests.EditMode.Data
                 Assert.IsTrue(registry.All.Any(itemType.IsInstanceOfType), $"No {itemType.Name} sample.");
             }
         }
+
+        private static bool IsHoldingsType(ContentType type) =>
+            new[] { typeof(HoldingData), typeof(TenureData), typeof(SeatData), typeof(StructureData), typeof(SiteData), typeof(MatterData), typeof(ProjectData), typeof(ErrandData) }.Contains(type.ClrType);
 
         [Test]
         public void ClassesAndAncestries_DeclarePlayerSelectableFrom()

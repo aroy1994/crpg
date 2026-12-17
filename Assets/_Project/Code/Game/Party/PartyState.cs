@@ -61,6 +61,15 @@ namespace Crpg.Game.Party
         /// </summary>
         public Dictionary<string, Newtonsoft.Json.Linq.JToken> SaveSections { get; } = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
 
+        /// <summary>
+        /// DD-12: the player's holding (release 2), or null: nothing in release 1 grants one, and nothing may assume one
+        /// exists. Saved in the "holdings" section.
+        /// </summary>
+        public Holdings.HoldingState Holding { get; set; }
+
+        /// <summary>A saved holding whose content isn't loaded (its pack is missing), kept as raw JSON to write back.</summary>
+        public Newtonsoft.Json.Linq.JObject KeptHolding { get; set; }
+
         /// <summary>Saved characters whose content isn't loaded, kept to write back.</summary>
         public List<Newtonsoft.Json.Linq.JToken> KeptMembers { get; } = new List<Newtonsoft.Json.Linq.JToken>();
 

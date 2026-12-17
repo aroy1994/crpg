@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-keep",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Stone keep (sample)",
+  "description": "Sample: a barony's stone keep over the mere road.",
+  "tier": "barony",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 60, "stores": 20, "labour": 4, "reckonings": 2, "statGains": { "wall": 2 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "keep-garrison" } ] },
+    { "crowns": 90, "stores": 20, "labour": 5, "reckonings": 2, "statGains": { "wall": 2 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "keep-garrison" } ] },
+    { "crowns": 120, "stores": 30, "labour": 6, "reckonings": 3, "statGains": { "wall": 2 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "keep-garrison" }, { "tag": "keep-armoury" } ] }
+  ]
+}

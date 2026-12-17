@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-market",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Market green (sample)",
+  "description": "Sample: stalls on the green and a weigh-house.",
+  "tier": "manor",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 25, "stores": 5, "labour": 2, "reckonings": 1, "statGains": { "purse": 1 }, "income": { "crowns": 4 }, "strainPerReckoning": 0, "effects": [  ] },
+    { "crowns": 45, "stores": 5, "labour": 3, "reckonings": 2, "statGains": { "purse": 1 }, "income": { "crowns": 7 }, "strainPerReckoning": 0, "effects": [ { "tag": "trader-discount", "value": 5 } ] },
+    { "crowns": 70, "stores": 10, "labour": 4, "reckonings": 3, "statGains": { "purse": 1 }, "income": { "crowns": 10 }, "strainPerReckoning": 0, "effects": [ { "tag": "trader-discount", "value": 10 } ] }
+  ]
+}

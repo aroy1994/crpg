@@ -1,0 +1,17 @@
+{
+  "id": "matter.sample-road-bandits",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Robbers on the mere road (sample)",
+  "description": "Sample: carts are robbed on the road to Merrow.",
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Bandits",
+  "check": { "seat": "seat.captain", "dcStep": "hard" },
+  "rulings": [
+    { "id": "hunt-them", "name": "Send the watch after them", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "resources": { "crowns": 10 }, "strain": -2 }, "onSuccess": { "strain": -1 }, "onFailure": { "strain": 1 }, "onCriticalFailure": { "resources": { "crowns": -5 }, "strain": 2 } },
+    { "id": "double-the-watch", "name": "Double the watch on the road", "tags": [ "safe" ], "results": { "resources": { "crowns": -4 }, "strain": -1 } },
+    { "id": "make-an-example", "name": "Fine the village that hid them and post their names at the well", "tags": [ "harsh" ], "results": { "resources": { "crowns": 5 }, "strain": 2 } }
+  ],
+  "leaveIt": { "results": { "strain": 2 }, "dcPerTimeLeft": 1 }
+}

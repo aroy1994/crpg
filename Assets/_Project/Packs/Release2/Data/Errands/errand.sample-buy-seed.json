@@ -1,0 +1,13 @@
+{
+  "id": "errand.sample-buy-seed",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Buy seed at Merrow (sample)",
+  "description": "Sample errand: a follower haggles for seed grain at Merrow market.",
+  "skill": "skill.society",
+  "dcStep": "standard",
+  "reckonings": 1,
+  "costs": { "crowns": 5 },
+  "onCriticalSuccess": { "resources": { "stores": 14 } },
+  "onSuccess": { "resources": { "stores": 8 } }
+}

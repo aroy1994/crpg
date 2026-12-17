@@ -1,0 +1,18 @@
+{
+  "id": "matter.sample-angry-crowd",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "A crowd at the hall door (sample)",
+  "description": "Sample: when Strain runs high, a crowd gathers to be heard.",
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Crowd",
+  "conditions": { "minStrain": 5 },
+  "check": { "seat": "seat.magistrate", "dcStep": "standard" },
+  "rulings": [
+    { "id": "hear-grievances", "name": "Come out and hear them", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "strain": -3 }, "onSuccess": { "strain": -2 }, "onFailure": { "strain": 1 }, "onCriticalFailure": { "strain": 2 } },
+    { "id": "promise-relief", "name": "Promise relief from the stores", "tags": [ "safe" ], "results": { "resources": { "stores": -4, "crowns": -2 }, "strain": -1 } },
+    { "id": "clear-the-door", "name": "Have the watch clear the door", "tags": [ "harsh" ], "results": { "strain": 2 } }
+  ],
+  "leaveIt": { "results": { "strain": 1 }, "dcPerTimeLeft": 1 }
+}

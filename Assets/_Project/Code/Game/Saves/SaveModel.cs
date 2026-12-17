@@ -68,6 +68,8 @@ namespace Crpg.Game.Saves
 
         /// <summary>DD-8: a weather override ("rain"; null: the weather turns by itself, from the clock).</summary>
         public string WeatherOverride { get; set; }
+        /// <summary>DD-12 (release 2): the player's holding; left out of the file when there is none, so older saves are unchanged.</summary>
+        public JObject Holdings { get; set; }
 
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();

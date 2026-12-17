@@ -1,0 +1,17 @@
+{
+  "id": "matter.sample-clerk-audit",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The clerk's audit (sample)",
+  "description": "Sample tenure matter: the bank's clerk asks to see the books.",
+  "tenureOnly": true,
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Audit",
+  "check": { "seat": "seat.steward", "dcStep": "standard" },
+  "rulings": [
+    { "id": "open-the-books", "name": "Open the books to him", "tags": [ "safe" ], "results": { "resources": { "crowns": -2 }, "standing": [ { "id": "faction.house-fennimore", "amount": 1 } ] } },
+    { "id": "explain-the-books", "name": "Walk him through every line", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "resources": { "crowns": 8 } }, "onSuccess": { "resources": { "crowns": 4 } }, "onFailure": { "resources": { "crowns": -4 } }, "onCriticalFailure": { "resources": { "crowns": -8 }, "strain": 1 } }
+  ],
+  "leaveIt": { "results": { "standing": [ { "id": "faction.house-fennimore", "amount": -1 } ] } }
+}

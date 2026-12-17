@@ -1,0 +1,12 @@
+{
+  "id": "errand.sample-scout-the-pass",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Scout the pass (sample)",
+  "description": "Sample errand: a follower walks the pass road and reports who's moving on it.",
+  "skill": "skill.survival",
+  "dcStep": "hard",
+  "reckonings": 1,
+  "onCriticalSuccess": { "strain": -2 },
+  "onSuccess": { "strain": -1 }
+}

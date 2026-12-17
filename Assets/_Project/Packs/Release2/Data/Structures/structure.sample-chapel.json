@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-chapel",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "St. Aldric's chapel (sample)",
+  "description": "Sample: the chapel on its old footing (H19: it or the stones, never both).",
+  "tier": "manor",
+  "excludes": [ "structure.sample-standing-stones" ],
+  "levels": [
+    { "crowns": 20, "stores": 5, "labour": 2, "reckonings": 1, "statGains": { "word": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "chapel-blessing" } ] },
+    { "crowns": 40, "stores": 5, "labour": 3, "reckonings": 2, "statGains": { "word": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "chapel-blessing" } ] },
+    { "crowns": 60, "stores": 10, "labour": 4, "reckonings": 2, "statGains": { "word": 1, "hearth": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "chapel-blessing" }, { "tag": "chapel-healing" } ] }
+  ]
+}

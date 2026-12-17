@@ -1,0 +1,10 @@
+{
+  "id": "seat.magistrate",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Magistrate",
+  "description": "Hears disputes and keeps the law; serves Word.",
+  "stat": "word",
+  "skills": [ "skill.diplomacy", "skill.society" ],
+  "tier": "manor"
+}

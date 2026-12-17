@@ -1,0 +1,10 @@
+{
+  "id": "flag.holding-wardship-recovered",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Holding recovered from wardship",
+  "description": "Set by the recovery quest; ends a wardship at the next Reckoning.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The recovery quest (H-C); the engine clears it when a wardship begins."
+}

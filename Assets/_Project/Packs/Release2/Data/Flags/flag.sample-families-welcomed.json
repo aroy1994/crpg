@@ -1,0 +1,10 @@
+{
+  "id": "flag.sample-families-welcomed",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Sample: the families welcomed home",
+  "description": "A sample court ruling's flag.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Sample court matter matter.sample-families-return."
+}

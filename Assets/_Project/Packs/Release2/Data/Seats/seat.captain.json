@@ -1,0 +1,10 @@
+{
+  "id": "seat.captain",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Captain",
+  "description": "Keeps the watch and the walls; serves Wall.",
+  "stat": "wall",
+  "skills": [ "skill.athletics", "skill.intimidation" ],
+  "tier": "manor"
+}

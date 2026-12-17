@@ -1,0 +1,12 @@
+{
+  "id": "individual.sample-simeon-dray",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Clerk Simeon Dray",
+  "description": "Sample: a dry Fennimore clerk who watches a mortgaged holding and keeps perfect books.",
+  "traits": [],
+  "shortName": "Dray",
+  "factionId": "faction.house-fennimore",
+  "startingStanding": 0,
+  "seatCandidate": { "bestSeats": [ "seat.steward" ], "perkTag": "perfect-books", "troubleTag": "answers-to-avonmere", "seatBuild": "build.quickstart-rogue" }
+}

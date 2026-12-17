@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-mill",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Mere mill (sample)",
+  "description": "Sample: the mill on the mere's outflow, rebuilt.",
+  "tier": "manor",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 30, "stores": 10, "labour": 3, "reckonings": 2, "statGains": {}, "income": { "crowns": 3, "stores": 3 }, "strainPerReckoning": 0, "effects": [  ] },
+    { "crowns": 45, "stores": 10, "labour": 3, "reckonings": 2, "statGains": { "purse": 1 }, "income": { "crowns": 4, "stores": 4 }, "strainPerReckoning": 0, "effects": [  ] },
+    { "crowns": 65, "stores": 10, "labour": 4, "reckonings": 2, "statGains": { "hearth": 1 }, "income": { "crowns": 5, "stores": 6 }, "strainPerReckoning": 0, "effects": [  ] }
+  ]
+}
