@@ -62,7 +62,9 @@
       "description": "A bite can pass on a wasting sickness (Fortitude DC 14): first no symptoms, then sickened, then sickened and slowed, then unconsciousness and death over days. The sickness can't be shaken off until it's cured."
     }
   ],
-  "loot": [],
+  "loot": [
+    "item.rat-tail"
+  ],
   "lootCopper": 0,
   "loreFacts": [
     "they panic in bright light and scatter from torches",

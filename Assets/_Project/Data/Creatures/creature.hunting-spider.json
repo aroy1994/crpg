@@ -103,7 +103,9 @@
       "engineSupportReason": "no vertical movement in combat"
     }
   ],
-  "loot": [],
+  "loot": [
+    "item.spider-silk-gland"
+  ],
   "lootCopper": 0,
   "loreFacts": [
     "its bite is venomous",

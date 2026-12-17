@@ -1290,15 +1290,21 @@ namespace Crpg.Unity.Combat
             }
         }
 
-        /// <summary>Defeated enemies leave their gear for the loot window (once each).</summary>
+        /// <summary>
+        /// DD-3: each defeated enemy leaves a body where it fell, carrying its own gear (searched one by one; there is
+        /// no pooled loot window any more). Once each.
+        /// </summary>
         private void DropLoot()
         {
             var registry = ContentSource.Registry;
             foreach (var view in combatants.Where(v => v.Side == CombatSide.Enemies && v.Combatant != null && !v.Combatant.CanFight && !v.Combatant.HasFled))
             {
-                if (_looted.Add(view))
+                if (_looted.Add(view) && registry.TryGet<CreatureData>(view.ContentId, out var creature))
                 {
-                    GameSession.Loot.AddFrom(registry.Get<CreatureData>(view.ContentId), registry);
+                    var at = view.transform.position;
+                    var body = Crpg.Game.Inventory.Body.Of(creature, registry, GameSession.Bodies.NewId(creature.Id), at.x, at.y, at.z);
+                    GameSession.Bodies.Add(body);
+                    Crpg.Unity.Exploration.Searchable.ForBody(body, view);
                 }
             }
         }

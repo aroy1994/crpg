@@ -307,6 +307,8 @@ namespace Crpg.Unity.Session
                 state.Camera = new CameraState { X = p.x, Y = p.y, Z = p.z, Zoom = rig.Distance };
             }
 
+            // DD-3: the bodies lying here, with what's left on them.
+            state.Bodies = SaveWriter.WriteBodies(GameSession.Bodies);
             return state;
         }
 
@@ -510,7 +512,7 @@ namespace Crpg.Unity.Session
             SaveResult result;
             try
             {
-                var save = SaveWriter.Write(GameSession.Party, GameSession.Loot, new SaveHeader(), CaptureScene(), Application.version);
+                var save = SaveWriter.Write(GameSession.Party, GameSession.LooseLoot, new SaveHeader(), CaptureScene(), Application.version);
                 result = kind == SaveKind.Quick ? Slots.SaveQuick(save, thumbnail)
                     : kind == SaveKind.Auto ? Slots.SaveAuto(save, thumbnail)
                     : Slots.SaveManual(save, name, thumbnail, overwrite);

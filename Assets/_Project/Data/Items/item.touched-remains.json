@@ -1,0 +1,16 @@
+{
+  "id": "item.touched-remains",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touched Remains",
+  "description": "A piece of something the Touch has warped: too many joints, a faint wrongness to the colour. No merchant will handle it; the chapel buys such things to burn them.",
+  "traits": [
+    "trait.touched"
+  ],
+  "itemType": "gear",
+  "level": 0,
+  "priceCopper": 10,
+  "bulk": "L",
+  "gridWidth": 1,
+  "gridHeight": 1
+}

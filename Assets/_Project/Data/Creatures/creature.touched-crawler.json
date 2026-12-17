@@ -61,7 +61,9 @@
       "description": "A bite injects venom (Fortitude DC 14, up to 6 rounds): 1d4 poison each round, then off-guard as well, then clumsy 1 and fatigued."
     }
   ],
-  "loot": [],
+  "loot": [
+    "item.touched-remains"
+  ],
   "lootCopper": 0,
   "loreFacts": [
     "cold doesn't hurt it; fire and holy power do",

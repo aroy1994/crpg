@@ -139,6 +139,23 @@ namespace Crpg.Game.Saves
 
         public static string SlotName(EquipSlot slot) => char.ToLowerInvariant(slot.ToString()[0]) + slot.ToString().Substring(1);
 
+        /// <summary>DD-3: the bodies of the current scene, for its saved state.</summary>
+        public static List<BodyState> WriteBodies(BodyList bodies)
+        {
+            return (bodies?.All ?? new List<Body>()).Select(b => new BodyState
+            {
+                Id = b.Id,
+                Creature = b.CreatureId,
+                Name = b.Name,
+                X = b.X,
+                Y = b.Y,
+                Z = b.Z,
+                Searched = b.Searched,
+                Items = b.Pile.Items.Select(i => (JToken)Item(i, null, null)).ToList(),
+                Copper = b.Pile.Copper,
+            }).ToList();
+        }
+
         private static JObject Item(InventoryItem item, string slot, GridPosition? at)
         {
             return SaveFormat.ToJson(new ItemState

@@ -25,6 +25,16 @@ namespace Crpg.Game.Inventory
 
         public string Name { get; }
 
+        /// <summary>DD-3: this merchant buys Touched remains (the chapel, to burn them); every other one refuses.</summary>
+        public bool BuysTouched { get; set; }
+
+        /// <summary>The trait on things the Touch has warped.</summary>
+        public const string TouchedTrait = "trait.touched";
+
+        /// <summary>Why this merchant won't buy the item, or null when it will.</summary>
+        public string WhyNotBuy(ItemData item) =>
+            item != null && !BuysTouched && item.Traits != null && item.Traits.Contains(TouchedTrait) ? $"{Name} won't touch it. The chapel takes such things, to burn." : null;
+
         /// <summary>U-1: what the shop lists, one row each; a scroll offer names its spell.</summary>
         public IReadOnlyList<MerchantOffer> Offers { get; }
 

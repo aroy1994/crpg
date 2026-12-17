@@ -58,7 +58,10 @@
     }
   ],
   "abilities": [],
-  "loot": [],
-  "lootCopper": 0,
+  "loot": [
+    "item.rations",
+    "item.candle"
+  ],
+  "lootCopper": 12,
   "factionId": "faction.deepdelve-compact"
 }

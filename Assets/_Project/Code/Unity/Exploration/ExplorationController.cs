@@ -190,6 +190,12 @@ namespace Crpg.Unity.Exploration
 
         private void Start()
         {
+            // DD-3: bodies saved with this scene lie where they fell (their figures aren't saved: a covered shape stands in).
+            foreach (var body in GameSession.Bodies.All)
+            {
+                Searchable.ForBody(body, null);
+            }
+
             _sun = FindObjectsByType<Light>(FindObjectsInactive.Exclude).FirstOrDefault(l => l.type == LightType.Directional);
             _sunIntensity = _sun != null ? _sun.intensity : 1f;
             _sky = RenderSettings.ambientSkyColor;
@@ -556,6 +562,8 @@ namespace Crpg.Unity.Exploration
 
         private void Give(IEnumerable<string> itemIds, int copper, string from)
         {
+            // DD-3: each container opens its own pile (never a body's, which may be the one last shown).
+            GameSession.OpenPile(new LootPile(), from);
             var loot = GameSession.Loot;
             foreach (var id in itemIds)
             {

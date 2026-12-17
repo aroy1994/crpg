@@ -73,7 +73,10 @@
       "reaction": "wing-thrash"
     }
   ],
-  "loot": [],
+  "loot": [
+    "item.bat-wing",
+    "item.bat-wing"
+  ],
   "lootCopper": 0,
   "loreFacts": [
     "it finds you by sound, so darkness won't hide you",

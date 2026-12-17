@@ -127,7 +127,7 @@ namespace Crpg.UI.Party
 
         private void RenderLoot()
         {
-            _title.text = "Loot";
+            _title.text = GameSession.LootTitle;
             var loot = GameSession.Loot;
             if (loot.Copper > 0)
             {
@@ -153,8 +153,8 @@ namespace Crpg.UI.Party
             _body.Add(list);
             _body.Add(UiKit.Button($"Take all ({_screens.SelectedMember.Name})", () =>
             {
-                var left = loot.TakeAll(_screens.SelectedMember.Inventory, _screens.Party.Purse);
-                _screens.Say(left > 0 ? $"{left} item(s) didn't fit." : string.Empty);
+                var stashed = loot.TakeAll(_screens.SelectedMember.Inventory, _screens.Party.Purse, _screens.Party.Stash);
+                _screens.Say(stashed > 0 ? $"{stashed} item(s) didn't fit and went to the party stash." : string.Empty);
                 _screens.RefreshAll();
             }, "crpg-button--primary"));
         }

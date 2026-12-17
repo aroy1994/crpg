@@ -20,6 +20,9 @@ namespace Crpg.Game.Saves
 
         public SceneState Scene { get; set; }
 
+        /// <summary>DD-3: the bodies in the saved scene (empty for older saves).</summary>
+        public BodyList Bodies { get; set; } = new BodyList();
+
         public string GameVersion { get; set; }
 
         /// <summary>Packs and IDs the save uses that aren't loaded; their data is kept and saved again.</summary>
@@ -113,6 +116,7 @@ namespace Crpg.Game.Saves
 
             result.Party = party;
             result.Loot = loot;
+            result.Bodies = ReadBodies(file.Scene?.Bodies, registry, missing);
             result.Missing.AddRange(missing);
             return result;
         }
@@ -248,6 +252,34 @@ namespace Crpg.Game.Saves
             {
                 inventory.Grid.TryAdd(item);
             }
+        }
+
+        /// <summary>DD-3: the saved bodies with what's left on them. An item whose content isn't loaded is dropped (and listed as missing).</summary>
+        public static BodyList ReadBodies(IEnumerable<BodyState> saved, ContentRegistry registry, ISet<string> missing)
+        {
+            var bodies = new BodyList();
+            foreach (var state in saved ?? Enumerable.Empty<BodyState>())
+            {
+                if (string.IsNullOrEmpty(state?.Id) || bodies.Find(state.Id) != null)
+                {
+                    continue;
+                }
+
+                var body = new Body(state.Id, state.Creature, state.Name, state.X, state.Y, state.Z) { Searched = state.Searched };
+                foreach (var token in state.Items ?? new List<JToken>())
+                {
+                    var item = ReadItem(token, registry, missing);
+                    if (item != null)
+                    {
+                        body.Pile.Add(item);
+                    }
+                }
+
+                body.Pile.AddCopper(state.Copper);
+                bodies.Add(body);
+            }
+
+            return bodies;
         }
 
         /// <summary>An item from its saved state, or null when its item or spell isn't loaded (those IDs go to <paramref name="missing"/>).</summary>

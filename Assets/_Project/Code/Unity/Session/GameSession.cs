@@ -38,6 +38,22 @@ namespace Crpg.Unity.Session
         /// <summary>Loot waiting to be picked up after a fight.</summary>
         public static LootPile Loot { get; private set; } = new LootPile();
 
+        /// <summary>DD-3: the title of the loot window: the body or container being searched ("Loot" for the old pile).</summary>
+        public static string LootTitle { get; private set; } = "Loot";
+
+        /// <summary>DD-3: the bodies lying in the current area (cleared on leaving it; saved with the scene).</summary>
+        public static BodyList Bodies { get; private set; } = new BodyList();
+
+        /// <summary>DD-3: the loot pile to save on its own: null while it is a body's (the body saves it).</summary>
+        public static LootPile LooseLoot => System.Linq.Enumerable.Any(Bodies.All, b => b.Pile == Loot) ? null : Loot;
+
+        /// <summary>DD-3: shows this pile in the loot window (a body or a container being searched).</summary>
+        public static void OpenPile(LootPile pile, string title)
+        {
+            Loot = pile ?? new LootPile();
+            LootTitle = string.IsNullOrEmpty(title) ? "Loot" : title;
+        }
+
         /// <summary>Where the party and camera go when the scene a save was loaded into starts (taken once).</summary>
         private static Crpg.Game.Saves.SceneState _pendingScene;
 
@@ -46,6 +62,8 @@ namespace Crpg.Unity.Session
         {
             Party = loaded.Party;
             Loot = loaded.Loot ?? new LootPile();
+            LootTitle = "Loot";
+            Bodies = loaded.Bodies ?? new BodyList();
             IsTestParty = false;
             _pendingScene = loaded.Scene;
         }
@@ -61,6 +79,14 @@ namespace Crpg.Unity.Session
         {
             _pendingSpawn = spawnId;
             _travelTarget = Party != null ? scene : null;
+            // DD-3: bodies stay only while the party is in the area (a chest's leftovers in the old pile travel along).
+            if (System.Linq.Enumerable.Any(Bodies.All, b => b.Pile == Loot))
+            {
+                Loot = new LootPile();
+                LootTitle = "Loot";
+            }
+
+            Bodies = new BodyList();
             RaiseSceneLoading(scene);
             SceneManager.LoadScene(scene);
         }
@@ -117,6 +143,8 @@ namespace Crpg.Unity.Session
             _pendingSpawn = null;
             _travelTarget = null;
             Loot = new LootPile();
+            LootTitle = "Loot";
+            Bodies = new BodyList();
         }
 
         /// <summary>Throws away loot nobody picked up (the test scene's Restart).</summary>

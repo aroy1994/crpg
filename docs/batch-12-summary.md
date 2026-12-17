@@ -54,3 +54,9 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - **Data:** new content type `atlas` (`AtlasData`, one file `atlas.world`), written by `Crpg > Maps > Re-import Atlas` from GD's `empire_layout.json` and `thornvale_places.json` plus `Art/Maps/Atlas/atlas-setup.json` (layer rectangles GD didn't supply, region names from the World Bible). The 31 MB of pictures stay laptop-only; a fresh clone shows the names on plain parchment with "This map hasn't been painted yet."
 - **Reusable for travel and Holdings:** the Thornvale layer is in true miles (`WorldAtlas.FromMiles` / `ToMiles`, miles from the west and north edges, as GD's file).
 - **Open:** West and Empire rectangles fitted by eye; Albrynn unlabelled until the reworked set; two unnamed rivers (Eastwater, Westbrook) not shown.
+
+## DD-3 Search bodies
+
+- Each defeated enemy leaves a body with its own loot; click or press **E** beside it to search, out of combat. Take all overflows to the stash. Bodies save with the scene and clear when the party leaves the area; old saves have none.
+- New items (draft text): `item.rat-tail`, `item.crawler-chitin`, `item.bat-wing`, `item.spider-silk-gland`, `item.touched-remains` (trait.touched: refused by every merchant but the chapel stores), `item.bone-dice`, `item.saints-token`, `item.letter-home`, `item.whetstone`.
+- Treasure check (AoN GM Core table 10-9): party treasure by level 175 / 300 / 500 / 850 gp (levels 1–4). Body totals (gear at full price + coin): cutthroat 17.5 gp, thug 7.4, archer 26.0, sergeant 35.7, hedge-caster 88.0, hired sword 13.1, captain 35.3, watchman 13.0, man-at-arms 13.4, Grey Company veteran 24.1, Blackwood knight 26.0, Rook 43.1, Mags Vettel 97.3, Edwin Harrow 111.0, Ada Moss 35.3, pyre zealot 3.8, Compact miner 0.5; animal parts 0.02–0.1 gp. Sold gear brings half.

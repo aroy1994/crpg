@@ -185,6 +185,12 @@ namespace Crpg.Game.Inventory
                 return null;
             }
 
+            var refused = places.Merchant.WhyNotBuy(source.Item.Item);
+            if (refused != null)
+            {
+                return refused;
+            }
+
             Detach(source, places);
             places.Purse.Add(Merchant.SellPrice(source.Item.Item, source.Item.Quantity));
             return null;

@@ -30,6 +30,9 @@ namespace Crpg.Unity.Settings
         public static InputAction PanRight => Map["Pan Right"];
         public static InputAction Spells => Map["Spells"];
 
+        /// <summary>DD-3: searches the nearest body or container beside the party leader.</summary>
+        public static InputAction Interact => Map["Interact"];
+
         /// <summary>B-9: combat shortcuts for the action bar's buttons in order (and the spell list's rows while it's open).</summary>
         public const int ActionSlotCount = 10;
 
@@ -55,6 +58,7 @@ namespace Crpg.Unity.Settings
             Button(map, "Pan Left", "<Keyboard>/a", "<Keyboard>/leftArrow");
             Button(map, "Pan Right", "<Keyboard>/d", "<Keyboard>/rightArrow");
             Button(map, "Spells", "<Keyboard>/b");
+            Button(map, "Interact", "<Keyboard>/e");
             for (var i = 1; i <= ActionSlotCount; i++)
             {
                 Button(map, "Action " + i, "<Keyboard>/" + (i % 10));

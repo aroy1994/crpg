@@ -15,6 +15,9 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public List<string> Stock { get; set; } = new List<string>();
 
+        /// <summary>DD-3: buys things the Touch has warped (to burn them). Every other merchant refuses them.</summary>
+        public bool BuysTouched { get; set; }
+
         public override IEnumerable<ContentReference> References()
         {
             return base.References()

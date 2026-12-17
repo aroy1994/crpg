@@ -108,5 +108,44 @@ namespace Crpg.Game.Inventory
 
             return _items.Count;
         }
+
+        /// <summary>
+        /// DD-3/DD-4: takes everything; what doesn't fit in the pack goes to the party stash. Returns how many went to
+        /// the stash (the UI says so).
+        /// </summary>
+        public int TakeAll(CharacterInventory taker, Purse purse, Stash overflow)
+        {
+            var left = TakeAll(taker, purse);
+            if (left == 0 || overflow == null)
+            {
+                return 0;
+            }
+
+            foreach (var item in _items.ToList())
+            {
+                _items.Remove(item);
+                overflow.Add(item);
+            }
+
+            Changed?.Invoke();
+            return left;
+        }
+
+        /// <summary>DD-4: puts one item in the pack, or in the stash when the pack is full. True if it went to the stash.</summary>
+        public bool TakeOrStash(InventoryItem item, CharacterInventory taker, Stash overflow)
+        {
+            if (TryTake(item, taker))
+            {
+                return false;
+            }
+
+            if (overflow == null || !Remove(item))
+            {
+                return false;
+            }
+
+            overflow.Add(item);
+            return true;
+        }
     }
 }

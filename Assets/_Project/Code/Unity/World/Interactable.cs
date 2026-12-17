@@ -27,6 +27,13 @@ namespace Crpg.Unity.World
         /// little longer. Appended last so saved scenes keep their kinds.
         /// </summary>
         Sign,
+
+        /// <summary>
+        /// DD-3: something to search out of combat (a body; containers and pickups from DD-4): clicking it walks the party
+        /// over and opens its own search window. A <see cref="Crpg.Unity.Exploration.Searchable"/> beside it holds what's in
+        /// it. Appended last so saved scenes keep their kinds.
+        /// </summary>
+        Search,
     }
 
     /// <summary>
@@ -92,6 +99,16 @@ namespace Crpg.Unity.World
         public string YarnNode => yarnNode;
         /// <summary>Walk: the world point the party walks to.</summary>
         public Vector3 WalkTarget => transform.position + walkOffset;
+        /// <summary>DD-3: set up a Search interactable (a body, a container, a pickup).</summary>
+        public void MakeSearch(string name)
+        {
+            kind = InteractableKind.Search;
+            displayName = name;
+        }
+
+        /// <summary>DD-3: how strongly it brightens under the pointer (1 full, less for something already searched).</summary>
+        public float HoverStrength { get; set; } = 1f;
+
         /// <summary>Set up a Walk interactable from builder code.</summary>
         public void MakeWalk(string name, Vector3 offset)
         {
@@ -146,14 +163,21 @@ namespace Crpg.Unity.World
                 renderer.GetPropertyBlock(_block);
                 // Z-4 (R5-25): not capped at 1. A textured model's base color is white already, so the cap left it
                 // exactly as it was (the ladder out of the mine never lit up); above 1 it brightens the texture.
-                _block.SetColor(id, HoverColor(color));
+                _block.SetColor(id, HoverColor(color, HoverStrength));
                 renderer.SetPropertyBlock(_block);
             }
         }
 
         /// <summary>The base color while hovered: brighter by <see cref="HoverBoost"/>, and never capped (see SetHovered).</summary>
-        public static UnityEngine.Color HoverColor(UnityEngine.Color color) =>
-            new UnityEngine.Color((color.r * HoverBoost) + 0.08f, (color.g * HoverBoost) + 0.08f, (color.b * HoverBoost) + 0.08f, color.a);
+        public static UnityEngine.Color HoverColor(UnityEngine.Color color) => HoverColor(color, 1f);
+
+        /// <summary>DD-3: the hover colour at a strength (a searched body brightens less).</summary>
+        public static UnityEngine.Color HoverColor(UnityEngine.Color color, float strength)
+        {
+            var boost = 1f + ((HoverBoost - 1f) * strength);
+            var lift = 0.08f * strength;
+            return new UnityEngine.Color((color.r * boost) + lift, (color.g * boost) + lift, (color.b * boost) + lift, color.a);
+        }
 
         private void OnDisable() => SetHovered(false);
     }

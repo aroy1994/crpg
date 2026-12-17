@@ -108,6 +108,31 @@ namespace Crpg.Game.Saves
         public List<PositionState> Positions { get; set; } = new List<PositionState>();
 
         public CameraState Camera { get; set; }
+
+        /// <summary>DD-3: the bodies lying in this scene and what's left on them (none in older saves).</summary>
+        public List<BodyState> Bodies { get; set; } = new List<BodyState>();
+    }
+
+    /// <summary>DD-3: one body in the saved scene.</summary>
+    public sealed class BodyState
+    {
+        public string Id { get; set; }
+
+        public string Creature { get; set; }
+
+        public string Name { get; set; }
+
+        public float X { get; set; }
+
+        public float Y { get; set; }
+
+        public float Z { get; set; }
+
+        public bool Searched { get; set; }
+
+        public List<JToken> Items { get; set; } = new List<JToken>();
+
+        public int Copper { get; set; }
     }
 
     public sealed class PositionState

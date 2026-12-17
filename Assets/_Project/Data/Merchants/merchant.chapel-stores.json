@@ -4,6 +4,7 @@
   "pack": "base",
   "name": "St. Wendel's Stores",
   "description": "T-9: the chapel's stores, kept by an unnamed lay sister. Healing, holy water, scrolls of healing magic and remedies.",
+  "buysTouched": true,
   "stock": [
     "item.minor-healing-potion",
     "item.healing-potion-lesser",

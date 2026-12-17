@@ -496,10 +496,17 @@ namespace Crpg.UI.Party
             if (mouse != null && mouse.rightButton.wasPressedThisFrame)
             {
                 _talkTarget = null;
+                _searchTarget = null;
             }
 
             AreaMap.Tick();
             TickTalk();
+            TickSearch();
+            if (!InCombat && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Interact))
+            {
+                SearchNearest();
+            }
+
             Hover(mouse != null && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()) ? mouse.position.ReadValue() : (Vector2?)null);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !InCombat && !UiPointer.IsOver(mouse.position.ReadValue()))
             {
@@ -539,7 +546,8 @@ namespace Crpg.UI.Party
                 stockIds = data.Stock.ToArray();
             }
 
-            Places.Merchant = new Merchant(merchantName, Merchant.OffersFrom(stockIds, registry));
+            var buysTouched = !string.IsNullOrEmpty(merchantId) && registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var shop) && shop.BuysTouched;
+            Places.Merchant = new Merchant(merchantName, Merchant.OffersFrom(stockIds, registry)) { BuysTouched = buysTouched };
             _side.ShowMerchant(Places.Merchant);
             OpenSide();
         }
@@ -997,6 +1005,107 @@ namespace Crpg.UI.Party
             }
         }
 
+        // ---- DD-3: searching bodies (and, from DD-4, containers and pickups) ----
+
+        private Crpg.Unity.Exploration.Searchable _searchTarget;
+        private float _searchStarted;
+
+        /// <summary>The thing the party is walking over to search (null: none). For tests.</summary>
+        public Crpg.Unity.Exploration.Searchable WalkingToSearch => _searchTarget;
+
+        /// <summary>Searches something: at once when the leader is beside it, otherwise after walking over. Never in a fight.</summary>
+        public void Search(Crpg.Unity.Exploration.Searchable thing)
+        {
+            if (thing == null)
+            {
+                return;
+            }
+
+            if (InCombat)
+            {
+                Say("There's no time to search during a fight.");
+                return;
+            }
+
+            var leader = Mover?.Leader;
+            if (leader == null || FlatDistance(leader.transform.position, thing.transform.position) <= Crpg.Unity.Exploration.Searchable.Reach)
+            {
+                OpenSearch(thing);
+                return;
+            }
+
+            _talkTarget = null;
+            WalkBeside(thing.transform.position);
+            _searchTarget = thing;
+            _searchStarted = Time.unscaledTime;
+        }
+
+        /// <summary>Opens a thing's own search window (its pile, its name) and marks it searched.</summary>
+        public void OpenSearch(Crpg.Unity.Exploration.Searchable thing)
+        {
+            _searchTarget = null;
+            thing.MarkSearched();
+            GameSession.OpenPile(thing.Pile, thing.Title);
+            thing.Pile.Changed -= thing.Refresh;
+            thing.Pile.Changed += thing.Refresh;
+            Places = new ItemPlaces(Party.Stash, GameSession.Loot, Party.Purse);
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Loot);
+            OpenLoot();
+            OpenInventory();
+        }
+
+        /// <summary>The interact key: searches the nearest unsearched thing within reach of the leader.</summary>
+        private void SearchNearest()
+        {
+            var leader = Mover?.Leader;
+            if (leader == null)
+            {
+                return;
+            }
+
+            var nearest = FindObjectsByType<Crpg.Unity.Exploration.Searchable>(FindObjectsSortMode.None)
+                .Where(s => s.isActiveAndEnabled && FlatDistance(s.transform.position, leader.transform.position) <= Crpg.Unity.Exploration.Searchable.Reach * 1.5f)
+                .OrderBy(s => s.Searched)
+                .ThenBy(s => FlatDistance(s.transform.position, leader.transform.position))
+                .FirstOrDefault();
+            if (nearest != null)
+            {
+                OpenSearch(nearest);
+            }
+        }
+
+        private void TickSearch()
+        {
+            if (_searchTarget == null)
+            {
+                return;
+            }
+
+            var leader = Mover?.Leader;
+            if (leader == null || _searchTarget == null || !_searchTarget.isActiveAndEnabled || InCombat)
+            {
+                _searchTarget = null;
+                return;
+            }
+
+            var distance = FlatDistance(leader.transform.position, _searchTarget.transform.position);
+            if (distance <= Crpg.Unity.Exploration.Searchable.Reach)
+            {
+                leader.Agent.ResetPath();
+                OpenSearch(_searchTarget);
+            }
+            else if (Time.unscaledTime - _searchStarted > 0.5f && !leader.IsMoving)
+            {
+                // The walk ended as near as the ground allows: search from there if it's close, or give up.
+                var thing = _searchTarget;
+                _searchTarget = null;
+                if (distance <= Crpg.Unity.Exploration.Searchable.Reach * 2f)
+                {
+                    OpenSearch(thing);
+                }
+            }
+        }
+
         private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
 
         // ---- Z-1 (R5-7, D3): the mine gate with no companion ----
@@ -1101,6 +1210,10 @@ namespace Crpg.UI.Party
             else if (interactable.Kind == InteractableKind.Talk)
             {
                 Talk(interactable);
+            }
+            else if (interactable.Kind == InteractableKind.Search)
+            {
+                Search(interactable.GetComponent<Crpg.Unity.Exploration.Searchable>());
             }
             else
             {
