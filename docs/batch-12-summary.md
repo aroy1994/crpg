@@ -95,3 +95,7 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - Fixed: the weather reset the area look's fog every frame.
 - Open: eave drips; townsfolk sheltering or hooded in rain.
 
+## DD-9 Townsfolk at work and talking
+- Routine tasks (hammer, carry, sweep, kneel, talk, call), five new extras, 78 new bark lines (116 in all) and 10 pairs.
+- No work/carry/sit/lean clips in the project: stand-ins used (attack swing for hammering, carried props, kneel).
+
