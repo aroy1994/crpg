@@ -105,3 +105,6 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 
 ## DD-11 Sound
 - Footsteps for mud, straw, cobbles and the mine; Small folk quieter, armour louder. Foley for barrels, drawers, sacks, glass, paper, metal, bodies. Place sounds: dogs, bakery, wind, rain on roofs and canvas, mine drips. 50 CC0 clips; chickens missing (no CC0 recording on disk).
+
+## DD-12 Holdings H-A
+- Engine only, merged from the helper branch: eight content types, the Reckoning, a holdings save section (release-1 saves unchanged, version 2), a balance simulation. Sample in pack.release2, off by default. Eight design questions in docs/holdings-ha-summary.md.
