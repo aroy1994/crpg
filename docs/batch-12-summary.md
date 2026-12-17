@@ -1,0 +1,40 @@
+# Batch 12 summary: "A lived-in world"
+
+*(Being written task by task; DD-13 finishes it.)*
+
+## DD-0 Startup: Direct3D 11 first
+
+- **Player Settings (Windows):** Auto Graphics API off; **Direct3D 11, then Direct3D 12**. Set by an editor step (`CRPG > Build > Use Direct3D 11 First`, `Crpg.Editor.GraphicsApiSetup`); the player build now refuses to run if the order is ever lost, and an EditMode test (`GraphicsApiTests`) checks it. The only `ProjectSettings` change is that API list (Unity also tried to add `SENTIS_ANALYTICS_ENABLED` to the scripting defines again; not committed).
+- **A fresh build opens with no launch flags:** the player log says `Direct3D 11.0 [level 11.1]`, RTX 4050; the smoke test passed (one of two runs hit a known flaky step, see below).
+- **The cause (20-minute look):** Windows replaced `D3D12.dll`, `D3D12Core.dll` (10.0.26100.10068), `dxgi.dll` and `GameInput.dll` (10.0.26100.10248) on **13 Dec at 19:29**, with the updates listed as installed on 14 Dec (KB5135565, KB5143579, KB5137299). The hangs started the next day. No crash dumps for Crpg.exe (a hang writes none; the only dumps in `%LOCALAPPDATA%\CrashDumps` are from 6 Dec, for the Xbox app). GameInput redistributable 4.0.306.0 and Gaming Services 39.120.8001.0 are installed; nothing points at them. Most likely the new Direct3D 12 runtime on this preview build (26300) with driver 32.0.16.2140. Not chased further, as asked.
+- **Flaky smoke step:** the first smoke run on the new build failed while walking to the mine gate (the party leader's object was gone mid-walk); the second run and a 0.1.5 run both passed. Noted for DD-13.
+
+### fps on Direct3D 11 (perftest, 2026-12-17 14:48)
+
+Same laptop and settings as CC-5 (RTX 4050 Laptop GPU, Core Ultra 9 185H, 32 GB, 1920×1080, vsync off), test data folder, no other game window. Errors during the tour: 0.
+
+| Scene | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |
+|---|---|---|---|---|---|
+| The Deepdelve Gate | High | 242 | 139 | 76 | 331 |
+| The Deepdelve Gate | Medium | 300 | 147 | 52 | 201 |
+| The Deepdelve Gate | Low | 360 | 177 | 122 | 116 |
+| The Chapel of St. Wendel | High | 280 | 116 | 32 | 851 |
+| The Chapel of St. Wendel | Medium | 301 | 144 | 98 | 662 |
+| The Chapel of St. Wendel | Low | 357 | 216 | 187 | 462 |
+| Silverdell | High | 210 | 71 | 17 | 787 |
+| Silverdell | Medium | 216 | 138 | 120 | 411 |
+| Silverdell | Low | 283 | 89 | 17 | 218 |
+| The Upper Workings | High | 257 | 144 | 119 | 547 |
+| The Upper Workings | Medium | 301 | 164 | 148 | 323 |
+| The Upper Workings | Low | 354 | 207 | 183 | 209 |
+| The Deep Works | High | 257 | 136 | 63 | 522 |
+| The Deep Works | Medium | 292 | 167 | 148 | 311 |
+| The Deep Works | Low | 371 | 223 | 190 | 193 |
+| The Breach | High | 257 | 136 | 63 | 740 |
+| The Breach | Medium | 290 | 155 | 137 | 439 |
+| The Breach | Low | 351 | 198 | 164 | 271 |
+| The Burnt Mill | High | 227 | 105 | 19 | 578 |
+| The Burnt Mill | Medium | 251 | 141 | 131 | 405 |
+| The Burnt Mill | Low | 334 | 194 | 158 | 251 |
+
+Direct3D 11 is faster than 0.1.5's Direct3D 12 run everywhere: averages up 10–25%, and Silverdell on High goes from a 1% low of 25 to 71. Single slow frames remain (Silverdell High and Low 17, Burnt Mill High 19); DD-1 item 6 looks at them.

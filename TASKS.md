@@ -2736,8 +2736,8 @@ Each: **Done when:** see the spec. **Result:** (write under each task)
 
 **Spec:** `docs/systems/batch-12.md`. One big batch: fixes, immersion parts 1 and 2, the set-dressing pass, Holdings H-A and build 0.1.6. Do DD-0 to DD-13 in order without stopping for an OK (pre-approved). Commit after each task and **push after each task**. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding the new 0.1.6 folder in DD-13) or the owner's saves, options or logs. If the internet drops, carry on when it's back: pull, check git status and TASKS.md, redo the cut-off task.
 
-## [ ] DD-0 Startup: DirectX 11 first
-Spec "DD-0". **Result:**
+## [x] DD-0 Startup: DirectX 11 first
+Spec "DD-0". **Result (2026-12-17):** Done. Windows player: Direct3D 11 first, Direct3D 12 second (Auto Graphics API off), set by `CRPG > Build > Use Direct3D 11 First`; the build refuses to run without it and `GraphicsApiTests` checks it. **ProjectSettings:** only that API list. A fresh build opens with no launch flags (player log: Direct3D 11.0, RTX 4050) and the smoke test passes (the first of two runs hit a flaky walk step, noted for DD-13). **Cause (20 min):** Windows replaced `D3D12.dll`/`D3D12Core.dll`/`dxgi.dll`/`GameInput.dll` on 13 Dec 19:29 (updates KB5135565, KB5143579, KB5137299 dated 14 Dec); no crash dumps for a hang; most likely the new D3D12 runtime on preview build 26300 with this driver. **fps on D3D11** (all scenes, Low/Medium/High) is in `docs/batch-12-summary.md`: faster than 0.1.5 everywhere; Silverdell High 1% low 25 → 71. **Decisions Log:** D3D11 is the default renderer for Windows builds.
 
 ## [ ] DD-1 The approved art fixes
 Spec "DD-1". **Result:**

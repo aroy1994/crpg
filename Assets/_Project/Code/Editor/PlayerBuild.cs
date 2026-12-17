@@ -28,6 +28,12 @@ namespace Crpg.Editor
         /// </summary>
         public static BuildReport BuildWindows(string output, bool withTestDlc)
         {
+            // DD-0: a build that would start on Direct3D 12 can hang at startup on the owner's laptop.
+            if (!GraphicsApiSetup.IsApplied())
+            {
+                throw new InvalidOperationException("Windows graphics APIs are not Direct3D 11 then Direct3D 12. Run CRPG > Build > Use Direct3D 11 First.");
+            }
+
             var before = EditorPrefs.GetBool(ContentPackMenu.IncludeInBuildsPref, false);
             try
             {
