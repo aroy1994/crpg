@@ -83,3 +83,10 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 
 ## DD-6 The Alt key and examine text
 - Alt overlay with non-overlapping plates; right-click examine. 65 examine lines in seven scenes, all bound.
+
+## DD-7 Set-dressing pass
+- 75 vignettes (375 pieces) and 109 wear patches from data, placed with turn, size and tint variety, grounded; chapel has only 3 (no room).
+- Grounding check: 0 floating or buried in dressing and world objects in all seven scenes (a test runs it per scene). About 300 notes on older props outside them, not failing.
+- Two review rounds; fixed: rectangular wear patches (URP preserve-specular blend), stacked props floating, world objects 8 cm up on the NavMesh height.
+- Open: no motivated-light audit; missing models listed in docs/world-objects.md.
+

@@ -284,12 +284,12 @@ namespace Crpg.Editor.Dressing
             Directory.CreateDirectory(Folder);
             var path = $"{Folder}/Wear {kind}.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (material != null)
+            var made = material == null;
+            if (made)
             {
-                return material;
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Wear " + kind };
             }
 
-            material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Wear " + kind };
             material.SetTexture("_BaseMap", Blob());
             material.SetColor("_BaseColor", WearColors[kind]);
             material.SetFloat("_Smoothness", kind == "puddle" ? 0.92f : kind == "mud" ? 0.45f : 0.08f);
@@ -300,8 +300,24 @@ namespace Crpg.Editor.Dressing
             material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
             material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
             material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            // Plain alpha blending: with "preserve specular" the sky's reflection lights the whole quad, blob or not, and
+            // every patch shows as a rectangle.
+            material.SetFloat("_BlendModePreserveSpecular", 0f);
+            material.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+            material.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            material.SetFloat("_EnvironmentReflections", kind == "puddle" ? 1f : 0f);
+            material.SetFloat("_SpecularHighlights", kind == "puddle" || kind == "mud" ? 1f : 0f);
             material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent - 50;
-            AssetDatabase.CreateAsset(material, path);
+            if (made)
+            {
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else
+            {
+                EditorUtility.SetDirty(material);
+            }
+
             return material;
         }
 
