@@ -1,0 +1,10 @@
+{
+  "id": "project.sample-mend-the-road",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Mend the Merrow road (sample)",
+  "description": "Sample project: fill the ruts so carts come again.",
+  "reckonings": 2,
+  "costs": { "crowns": 20, "labour": 3 },
+  "results": { "stats": { "purse": 1 } }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-hall",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The hall (sample)",
+  "description": "Sample: the lord's hall, always on plot 0. Its first upgrade opens the thin case's last plots.",
+  "tier": "manor",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 0, "stores": 0, "labour": 0, "reckonings": 1, "statGains": {}, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "hall-rest", "keptInWardship": true }, { "tag": "hall-stash", "keptInWardship": true } ] },
+    { "crowns": 40, "stores": 10, "labour": 3, "reckonings": 2, "statGains": { "word": 1 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "hall-rest", "value": 1, "keptInWardship": true }, { "tag": "hall-stash", "keptInWardship": true } ] },
+    { "crowns": 80, "stores": 20, "labour": 5, "reckonings": 3, "statGains": { "word": 1, "wall": 1 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "hall-rest", "value": 2, "keptInWardship": true }, { "tag": "hall-stash", "keptInWardship": true }, { "tag": "hall-feast" } ] }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "settings.holdings",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Holdings",
+  "description": "Every number of the holdings engine (Design - Holdings Management, H1-H20; spec docs/systems/holdings-ha.md). The income section is a placeholder by Claude Code, not from the design.",
+  "holdings": {
+    "statMin": 0,
+    "statMax": 10,
+    "tierCaps": { "manor": 5, "barony": 10 },
+    "reckoningGapDays": 7,
+    "maxBankedReckonings": 4,
+    "statBonusDivisor": 3,
+    "approvalModifiers": [
+      { "word": "Devoted", "modifier": 2 },
+      { "word": "Loyal", "modifier": 1 },
+      { "word": "Friendly", "modifier": 0 },
+      { "word": "Neutral", "modifier": 0 },
+      { "word": "Uneasy", "modifier": -1 },
+      { "word": "Disillusioned", "modifier": 0, "givesUpSeat": true },
+      { "word": "Hostile", "modifier": 0, "givesUpSeat": true }
+    ],
+    "emptySeatModifier": -2,
+    "dcSteps": { "easy": -2, "standard": 0, "hard": 2, "veryHard": 5 },
+    "courtMin": 2,
+    "courtMax": 3,
+    "strainMax": 10,
+    "strainBands": [
+      { "id": "settled", "min": 0 },
+      { "id": "grumbling", "min": 4, "checkModifier": -1, "advisorWarning": true },
+      { "id": "troubled", "min": 7, "closesStructure": true, "confrontation": true },
+      { "id": "crisis", "min": 10, "crisis": true }
+    ],
+    "strainAfterCrisis": 5,
+    "wallMasksCrisis": true,
+    "crisisFlag": "flag.holding-crisis",
+    "confrontationFlag": "flag.holding-confrontation",
+    "baronyMinStats": 4,
+    "baronyStoryFlag": "flag.barony-story-step",
+    "baronyRecognitionFlag": "flag.barony-recognised",
+    "baronyMaxSites": 6,
+    "baronySeats": 6,
+    "ravensShadowMax": 5,
+    "ravensShadowFlags": [ "flag.sample-ravens-shadow-1", "flag.sample-ravens-shadow-2", "flag.sample-ravens-shadow-3", "flag.sample-ravens-shadow-4", "flag.sample-ravens-shadow-5" ],
+    "lordsShare": 0.1,
+    "titheShare": 0.1,
+    "liens": { "plotsPerMissedPayment": 1, "maxPlots": 1, "clerkAfterMissedPayments": 2, "clerkSeat": "seat.steward" },
+    "wardship": { "incomeShare": 0.5, "recoveryFlag": "flag.holding-wardship-recovered" },
+    "income": { "crownsBase": 10, "crownsPerPurse": 4, "labourBase": 2, "labourPerHearth": 1, "storesPerHearthUpkeep": 1, "shortageStrain": 1, "missedDuesStrain": 1 }
+  }
+}

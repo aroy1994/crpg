@@ -1,0 +1,10 @@
+{
+  "id": "project.sample-drain-the-reedbeds",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Drain the reedbeds (sample)",
+  "description": "Sample project: dig channels so the low fields stop flooding.",
+  "reckonings": 3,
+  "costs": { "crowns": 30, "labour": 4 },
+  "results": { "stats": { "hearth": 1 }, "resources": { "stores": 10 } }
+}

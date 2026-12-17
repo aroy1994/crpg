@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-palisade",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Palisade and watch (sample)",
+  "description": "Sample: a ditch, a palisade and a watch on the road.",
+  "tier": "manor",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 20, "stores": 5, "labour": 2, "reckonings": 1, "statGains": { "wall": 1 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "watch-patrols" } ] },
+    { "crowns": 40, "stores": 10, "labour": 3, "reckonings": 2, "statGains": { "wall": 1 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "watch-patrols" } ] },
+    { "crowns": 60, "stores": 10, "labour": 4, "reckonings": 2, "statGains": { "wall": 1 }, "income": {}, "strainPerReckoning": 0, "effects": [ { "tag": "watch-patrols" }, { "tag": "safe-rest-on-the-road" } ] }
+  ]
+}

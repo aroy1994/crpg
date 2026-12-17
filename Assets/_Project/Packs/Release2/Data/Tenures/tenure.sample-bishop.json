@@ -1,0 +1,16 @@
+{
+  "id": "tenure.sample-bishop",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Church tenancy (sample)",
+  "description": "Sample: the Church holds the pledge; the holding pays a tithe and the chapel is rebuilt at once.",
+  "holding": "holding.sample-lowmere",
+  "patron": "individual.anselm",
+  "dues": { "kind": "tithe" },
+  "startingStats": { "hearth": 2, "purse": 1, "wall": 1, "word": 3 },
+  "startingResources": { "crowns": 30, "stores": 12 },
+  "startingStrain": 1,
+  "startingStructures": [ { "plot": 1, "structure": "structure.sample-chapel", "level": 1 }, { "plot": 2, "structure": "structure.sample-standing-stones", "derelict": true } ],
+  "watcher": "individual.sample-brother-osgood",
+  "unlocksMatters": [ "matter.sample-tithe-dispute" ]
+}

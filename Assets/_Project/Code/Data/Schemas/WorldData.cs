@@ -201,6 +201,9 @@ namespace Crpg.Data
         /// <summary>U-1: the Yarn node "Talk" opens for this companion while they're in the party (empty: no Talk).</summary>
         public string TalkNode { get; set; }
 
+        /// <summary>DD-12: optional; how they do on a holding's council (added only in the release-2 pack's overrides).</summary>
+        public SeatCandidateData SeatCandidate { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (!Known.LawChaos.Contains(LawChaos))
@@ -236,6 +239,11 @@ namespace Crpg.Data
             if (FactionId != null)
             {
                 yield return new ContentReference("factionId", FactionId, typeof(FactionData));
+            }
+
+            foreach (var r in SeatCandidate?.References() ?? Enumerable.Empty<ContentReference>())
+            {
+                yield return r;
             }
 
             if (!string.IsNullOrEmpty(DevotedAbilityId))

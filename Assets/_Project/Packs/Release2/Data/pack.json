@@ -1,0 +1,7 @@
+{
+  "id": "pack.release2",
+  "version": "0.1.0",
+  "displayName": "Release 2 (holdings sample)",
+  "requires": [ "pack.base" ],
+  "overrides": [ "companion.wren-ashby", "companion.aurelian-vance", "companion.tobias-underhill", "individual.captain-hale" ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "flag.sample-thorne-service-asked",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Sample: service asked by Lady Thorne",
+  "description": "How many service requests Lady Thorne's tenure has made (sample).",
+  "type": "int",
+  "default": 0,
+  "setBy": "The holdings engine, once per Reckoning on a service tenure."
+}

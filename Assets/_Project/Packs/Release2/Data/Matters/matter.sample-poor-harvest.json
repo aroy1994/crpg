@@ -1,0 +1,18 @@
+{
+  "id": "matter.sample-poor-harvest",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "A thin harvest (sample)",
+  "description": "Sample: the first harvest is poor and the families look to the hall.",
+  "repeatable": true,
+  "yarnNode": "Court_Sample_Harvest",
+  "check": { "seat": "seat.reeve", "dcStep": "standard" },
+  "rulings": [
+    { "id": "open-the-stores", "name": "Open the hall's stores", "tags": [ "generous" ], "results": { "resources": { "stores": -6 }, "strain": -2 } },
+    { "id": "ration-fairly", "name": "Ration by need", "tags": [ "fair" ], "rolls": true,
+      "onCriticalSuccess": { "resources": { "stores": 3 }, "strain": -1 }, "onSuccess": { "strain": -1 }, "onFailure": { "strain": 1 }, "onCriticalFailure": { "strain": 2 } },
+    { "id": "small-dole", "name": "A small dole from the stores", "tags": [ "safe" ], "results": { "resources": { "stores": -3 }, "strain": -1 } },
+    { "id": "full-rents", "name": "Demand the full rents anyway", "tags": [ "harsh" ], "results": { "resources": { "crowns": 8 }, "strain": 2 } }
+  ],
+  "leaveIt": { "results": { "strain": 1 }, "dcPerTimeLeft": 1 }
+}

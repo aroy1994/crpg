@@ -1,0 +1,10 @@
+{
+  "id": "seat.loremaster",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Loremaster",
+  "description": "Keeps the barony's learning and old secrets. Sample: serves no stat (the design names none).",
+  
+  "skills": [ "skill.arcana", "skill.occultism", "skill.religion" ],
+  "tier": "barony"
+}

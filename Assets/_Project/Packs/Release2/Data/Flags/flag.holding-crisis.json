@@ -1,0 +1,10 @@
+{
+  "id": "flag.holding-crisis",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Holding crisis",
+  "description": "Set when the holding's Strain reaches a crisis; the crisis quest clears it.",
+  "type": "bool",
+  "default": false,
+  "setBy": "The holdings engine (settings.holdings crisisFlag); cleared by the crisis quest (H-C)."
+}

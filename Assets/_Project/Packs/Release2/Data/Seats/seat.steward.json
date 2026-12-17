@@ -1,0 +1,10 @@
+{
+  "id": "seat.steward",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Steward",
+  "description": "Keeps the holding's books and trade; serves Purse.",
+  "stat": "purse",
+  "skills": [ "skill.society", "skill.diplomacy" ],
+  "tier": "manor"
+}

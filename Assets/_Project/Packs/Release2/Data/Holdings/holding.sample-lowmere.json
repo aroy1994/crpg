@@ -1,0 +1,11 @@
+{
+  "id": "holding.sample-lowmere",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Lowmere (sample)",
+  "description": "Sample holding for H-A tests: the burned Thorne manor by the mere, resettled under a patron.",
+  "plots": { "manor": 12, "barony": 18 },
+  "plotsBeforeHallUpgrade": 9,
+  "hallStructure": "structure.sample-hall",
+  "scene": "Lowmere"
+}

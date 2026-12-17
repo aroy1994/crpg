@@ -1,0 +1,17 @@
+{
+  "id": "tenure.sample-blackwood",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The Raven's due (sample)",
+  "description": "Sample: Blackwood's grant by purchase; few hands, old fear, and the Raven's shadow.",
+  "holding": "holding.sample-lowmere",
+  "patron": "faction.house-blackwood",
+  "dues": { "kind": "ravensDue", "amount": 10 },
+  "startingStats": { "hearth": 0, "purse": 2, "wall": 3, "word": 1 },
+  "startingResources": { "crowns": 50, "stores": 8 },
+  "startingStrain": 3,
+  "startingStructures": [ { "plot": 1, "structure": "structure.sample-chapel", "derelict": true }, { "plot": 2, "structure": "structure.sample-standing-stones", "derelict": true } ],
+  "watcher": "individual.sample-edwin-harrow",
+  "ravensShadow": true,
+  "unlocksMatters": [ "matter.sample-raven-levy" ]
+}

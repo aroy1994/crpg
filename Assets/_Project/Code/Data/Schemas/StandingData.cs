@@ -17,6 +17,9 @@ namespace Crpg.Data
         /// <summary>Standing before the player has done anything (−100 to +100).</summary>
         public int StartingStanding { get; set; }
 
+        /// <summary>DD-12: optional; how they do on a holding's council (added only in the release-2 pack).</summary>
+        public SeatCandidateData SeatCandidate { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (StartingStanding < -100 || StartingStanding > 100)
@@ -35,6 +38,11 @@ namespace Crpg.Data
             if (FactionId != null)
             {
                 yield return new ContentReference("factionId", FactionId, typeof(FactionData));
+            }
+
+            foreach (var r in SeatCandidate?.References() ?? Enumerable.Empty<ContentReference>())
+            {
+                yield return r;
             }
         }
     }
@@ -62,12 +70,20 @@ namespace Crpg.Data
         /// <summary>BB-2: "The Night Before": the raid on the evidence and the witnesses before the council.</summary>
         public NightBeforeSettingsData NightBefore { get; set; }
 
+        /// <summary>DD-12: every number of the holdings engine (settings.holdings, in the release-2 pack).</summary>
+        public HoldingsSettingsData Holdings { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1)
-                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) + (NightBefore == null ? 0 : 1) != 1)
+                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) + (NightBefore == null ? 0 : 1) + (Holdings == null ? 0 : 1) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes or nightBefore)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore or holdings)";
+            }
+
+            foreach (var problem in Holdings?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
             }
 
             foreach (var problem in (Ending?.Check() ?? Enumerable.Empty<string>()).Concat(RestNotes?.Check() ?? Enumerable.Empty<string>()).Concat(NightBefore?.Check() ?? Enumerable.Empty<string>()))
@@ -114,6 +130,11 @@ namespace Crpg.Data
             }
 
             foreach (var r in NightBefore?.References() ?? Enumerable.Empty<ContentReference>())
+            {
+                yield return r;
+            }
+
+            foreach (var r in Holdings?.References() ?? Enumerable.Empty<ContentReference>())
             {
                 yield return r;
             }

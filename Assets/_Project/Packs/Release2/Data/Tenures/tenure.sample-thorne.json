@@ -1,0 +1,16 @@
+{
+  "id": "tenure.sample-thorne",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Lady Thorne's grant (sample)",
+  "description": "Sample: the old fee revived, granted outright for service.",
+  "holding": "holding.sample-lowmere",
+  "patron": "individual.elinor-thorne",
+  "dues": { "kind": "service", "serviceFlag": "flag.sample-thorne-service-asked" },
+  "startingStats": { "hearth": 2, "purse": 1, "wall": 1, "word": 2 },
+  "startingResources": { "crowns": 40, "stores": 12 },
+  "startingStrain": 1,
+  "startingStructures": [ { "plot": 1, "structure": "structure.sample-chapel", "derelict": true }, { "plot": 2, "structure": "structure.sample-standing-stones", "derelict": true } ],
+  
+  "unlocksMatters": [ "matter.sample-patron-request" ]
+}

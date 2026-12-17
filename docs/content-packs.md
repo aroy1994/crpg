@@ -45,6 +45,8 @@ Scenes, art, audio and Yarn scripts will join their pack's Addressables group wh
 
 Play mode reads the pack folders directly, so **no Addressables build is needed**.
 Use **CRPG → Content Packs → Include Test DLC in Play Mode** to include the test DLC (it's off by default; the setting is per machine, in EditorPrefs).
+
+**`pack.release2`** (`Packs/Release2/Data`, DD-12) holds release 2's holdings sample: `settings.holdings`, sample holdings content and seat-candidate overrides of four companions and individuals. It is **off by default** in play mode and in builds, with its own switches: **CRPG → Content Packs → Include Release 2 (holdings sample) in Play Mode** and **... in Builds** (EditorPrefs `CRPG.IncludeRelease2InPlayMode`, `CRPG.IncludeRelease2InBuilds`). The test DLC setting never turns it on.
 The console logs the loaded packs at startup.
 
 ## Player builds

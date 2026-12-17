@@ -70,6 +70,16 @@ namespace Crpg.Data
             new ContentType("Books", "book", typeof(BookData)),
             new ContentType("Maps", "map", typeof(MapData)),
             new ContentType("Bodies", "body", typeof(HeroBodyData)),
+
+            // DD-12: holdings (H-A). Structures are never "build.*" (that's character builds).
+            new ContentType("Holdings", "holding", typeof(HoldingData)),
+            new ContentType("Tenures", "tenure", typeof(TenureData)),
+            new ContentType("Seats", "seat", typeof(SeatData)),
+            new ContentType("Structures", "structure", typeof(StructureData)),
+            new ContentType("Sites", "site", typeof(SiteData)),
+            new ContentType("Matters", "matter", typeof(MatterData)),
+            new ContentType("Projects", "project", typeof(ProjectData)),
+            new ContentType("Errands", "errand", typeof(ErrandData)),
         };
 
         public static ContentType ForPrefix(string prefix)

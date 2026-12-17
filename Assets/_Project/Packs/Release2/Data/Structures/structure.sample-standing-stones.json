@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-standing-stones",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "The three stones (sample)",
+  "description": "Sample: the old-faith ring on the knoll, tended again (H19: it or the chapel, never both).",
+  "tier": "manor",
+  "excludes": [ "structure.sample-chapel" ],
+  "levels": [
+    { "crowns": 10, "stores": 0, "labour": 3, "reckonings": 1, "statGains": { "hearth": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "old-faith-rites" } ] },
+    { "crowns": 25, "stores": 5, "labour": 3, "reckonings": 2, "statGains": { "word": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "old-faith-rites" } ] },
+    { "crowns": 45, "stores": 5, "labour": 4, "reckonings": 2, "statGains": { "hearth": 1 }, "income": {}, "strainPerReckoning": -1, "effects": [ { "tag": "old-faith-rites" }, { "tag": "greenwarden-welcome" } ] }
+  ]
+}

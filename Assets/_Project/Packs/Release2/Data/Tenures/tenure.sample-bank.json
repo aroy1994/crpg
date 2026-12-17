@@ -1,0 +1,17 @@
+{
+  "id": "tenure.sample-bank",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "House Fennimore's mortgage (sample)",
+  "description": "Sample: the bank grants the holding on a mortgage; a missed payment brings a lien.",
+  "holding": "holding.sample-lowmere",
+  "patron": "faction.house-fennimore",
+  "dues": { "kind": "note", "amount": 12 },
+  "startingStats": { "hearth": 2, "purse": 2, "wall": 1, "word": 1 },
+  "startingResources": { "crowns": 60, "stores": 10 },
+  "startingStrain": 2,
+  "startingStructures": [ { "plot": 1, "structure": "structure.sample-chapel", "derelict": true }, { "plot": 2, "structure": "structure.sample-standing-stones", "derelict": true } ],
+  "watcher": "individual.sample-simeon-dray",
+  "lienClerk": "individual.sample-simeon-dray",
+  "unlocksMatters": [ "matter.sample-clerk-audit" ]
+}

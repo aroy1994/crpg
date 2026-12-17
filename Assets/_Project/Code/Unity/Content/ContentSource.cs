@@ -21,6 +21,11 @@ namespace Crpg.Unity.Content
         /// <summary>The test DLC is left out of play mode unless the setting includes it.</summary>
         public const string DefaultExcludedPacks = "pack.test-dlc";
 
+        /// <summary>DD-12: release 2's pack (the holdings sample for now), off in play mode unless its setting is on.</summary>
+        public const string Release2Id = "pack.release2";
+
+        public const string IncludeRelease2Pref = "CRPG.IncludeRelease2InPlayMode";
+
         private static ContentLoadResult _loaded;
 
         public static string DataRoot => Path.Combine(Application.dataPath, "_Project", "Data");
@@ -63,7 +68,17 @@ namespace Crpg.Unity.Content
                 }
 #if UNITY_EDITOR
                 var setting = UnityEditor.EditorPrefs.GetString(ExcludedPacksPref, DefaultExcludedPacks);
-                return new HashSet<string>(setting.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0));
+                var excluded = new HashSet<string>(setting.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0));
+
+                // DD-12: the release-2 pack has its own switch, off unless turned on, so a machine whose setting already
+                // includes the test DLC doesn't pick it up by accident.
+                excluded.Remove(Release2Id);
+                if (!UnityEditor.EditorPrefs.GetBool(IncludeRelease2Pref, false))
+                {
+                    excluded.Add(Release2Id);
+                }
+
+                return excluded;
 #else
                 return new HashSet<string>();
 #endif

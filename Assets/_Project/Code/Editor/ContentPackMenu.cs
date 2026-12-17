@@ -24,6 +24,12 @@ namespace Crpg.Editor
         private const string PlayModeItem = "CRPG/Content Packs/Include Test DLC in Play Mode";
         private const string BuildItem = "CRPG/Content Packs/Include Test DLC in Builds";
 
+        /// <summary>DD-12: the release-2 pack (holdings sample) stays out of builds unless this is on.</summary>
+        public const string IncludeRelease2InBuildsPref = "CRPG.IncludeRelease2InBuilds";
+
+        private const string Release2PlayModeItem = "CRPG/Content Packs/Include Release 2 (holdings sample) in Play Mode";
+        private const string Release2BuildItem = "CRPG/Content Packs/Include Release 2 (holdings sample) in Builds";
+
         [MenuItem("CRPG/Content Packs/Update Addressables Groups")]
         public static void UpdateGroups()
         {
@@ -53,7 +59,9 @@ namespace Crpg.Editor
                 }
 
                 var schema = group.GetSchema<BundledAssetGroupSchema>();
-                schema.IncludeInBuild = id != TestDlcId || EditorPrefs.GetBool(IncludeInBuildsPref, false);
+                schema.IncludeInBuild = id == TestDlcId ? EditorPrefs.GetBool(IncludeInBuildsPref, false)
+                    : id == ContentSource.Release2Id ? EditorPrefs.GetBool(IncludeRelease2InBuildsPref, false)
+                    : true;
                 EditorUtility.SetDirty(group);
             }
 
@@ -137,6 +145,34 @@ namespace Crpg.Editor
         private static bool ToggleBuildCheck()
         {
             Menu.SetChecked(BuildItem, EditorPrefs.GetBool(IncludeInBuildsPref, false));
+            return true;
+        }
+
+        [MenuItem(Release2PlayModeItem)]
+        public static void ToggleRelease2PlayMode()
+        {
+            EditorPrefs.SetBool(ContentSource.IncludeRelease2Pref, !EditorPrefs.GetBool(ContentSource.IncludeRelease2Pref, false));
+            ContentSource.Reload();
+        }
+
+        [MenuItem(Release2PlayModeItem, true)]
+        private static bool ToggleRelease2PlayModeCheck()
+        {
+            Menu.SetChecked(Release2PlayModeItem, EditorPrefs.GetBool(ContentSource.IncludeRelease2Pref, false));
+            return !EditorApplication.isPlaying;
+        }
+
+        [MenuItem(Release2BuildItem)]
+        public static void ToggleRelease2Build()
+        {
+            EditorPrefs.SetBool(IncludeRelease2InBuildsPref, !EditorPrefs.GetBool(IncludeRelease2InBuildsPref, false));
+            UpdateGroups();
+        }
+
+        [MenuItem(Release2BuildItem, true)]
+        private static bool ToggleRelease2BuildCheck()
+        {
+            Menu.SetChecked(Release2BuildItem, EditorPrefs.GetBool(IncludeRelease2InBuildsPref, false));
             return true;
         }
 

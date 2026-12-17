@@ -1,0 +1,10 @@
+{
+  "id": "seat.envoy",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Envoy",
+  "description": "Speaks for the barony to its neighbours. Sample: serves Word (the design names no stat).",
+  "stat": "word",
+  "skills": [ "skill.diplomacy", "skill.deception" ],
+  "tier": "barony"
+}

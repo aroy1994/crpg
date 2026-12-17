@@ -1,0 +1,14 @@
+{
+  "id": "structure.sample-farmstead",
+  "schemaVersion": 1,
+  "pack": "release2",
+  "name": "Farmstead (sample)",
+  "description": "Sample: fields and folds that feed the holding.",
+  "tier": "manor",
+  "excludes": [  ],
+  "levels": [
+    { "crowns": 15, "stores": 0, "labour": 2, "reckonings": 1, "statGains": { "hearth": 1 }, "income": { "stores": 4 }, "strainPerReckoning": 0, "effects": [  ] },
+    { "crowns": 30, "stores": 0, "labour": 3, "reckonings": 2, "statGains": { "hearth": 1 }, "income": { "stores": 6 }, "strainPerReckoning": 0, "effects": [  ] },
+    { "crowns": 50, "stores": 0, "labour": 4, "reckonings": 2, "statGains": { "hearth": 1 }, "income": { "stores": 9 }, "strainPerReckoning": 0, "effects": [ { "tag": "fresh-provisions" } ] }
+  ]
+}
