@@ -103,3 +103,5 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - Four enterable homes (Coombs, Gerta Stone, a Diggings shack, Old Hamm) with fades, room camera, owned things and two residents.
 - Animals: data and behaviour in, placeholders only with the developer switch on; models missing (chicken, dog, cat, crow, horse, goat).
 
+## DD-11 Sound
+- Footsteps for mud, straw, cobbles and the mine; Small folk quieter, armour louder. Foley for barrels, drawers, sacks, glass, paper, metal, bodies. Place sounds: dogs, bakery, wind, rain on roofs and canvas, mine drips. 50 CC0 clips; chickens missing (no CC0 recording on disk).
