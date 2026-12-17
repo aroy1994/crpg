@@ -1,0 +1,3 @@
+# PROGRESS: weapons-by-tier (C1)
+- Dec 13, 2026 (fix round, Wesley sign-off): Raven emblem redrawn to read as a raven (heavy beak, shaggy throat, wedge tail) on sheet 5; NOTES, alt text updated; old eagle-like version in _old/.
+- Dec 14, 2026 (review decisions, Anthony via Wesley): C1 APPROVED (Anthony via Wesley): "Draft, not approved." removed from all 5 sheet footers (footer re-render only, art pixel-identical); NOTES marked approved 12/14; faction crests stated as fictional (logo flag dropped); raven remodel-from-description line added; "warm magic" guardrail changed to painted inlay only.

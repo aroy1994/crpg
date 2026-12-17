@@ -1,0 +1,36 @@
+# townsfolk-farmer: Meshy reference set (Wave 3)
+
+Scope: world (generic world dressing); no Elder Age or Skarn motifs.
+
+Made 2026-12-13 for Meshy image-to-3D only. Method: GenerateImage, 3/4 view first, then front/side/back with the 3/4 image as the reference; background cleaned to ~214 and figure scaled to 90% and centred with /workspace/crpg/meshy-refs/_review/_work/process_refs2.py (picks 34=2 front=1 side=1 back=1); upscaled 1024 to 2048x2048 PNG (Lanczos). 1024 sources in `_src-1024/` (raw `*.jpg`, cleaned `*_bg.png`, rejected tries `*-rejected-*.jpg`); all tries in `_review/_work/townsfolk-farmer/`.
+
+## Prompt text used
+Base: Art for a fantasy RPG, to be used as an image-to-3D reference. Style: semi-realistic and PAINTERLY game concept art: realistic anatomy, construction and materials, rendered with a hand-painted feel: visible soft brushwork, gentle value shifts, warm and cool colour variation, painted highlights, like a painted concept sheet for a modern isometric fantasy RPG; never photographic, never a scientific or natural-history illustration, never cartoonish, no outlines, no cel shading. A lived-in late-medieval world. Muted earth tones. No text, letters, numbers, logos, signatures or watermarks. Rated Teen: no blood, gore or wounds, no nudity or revealing clothes, nothing grotesque. Original design only. No glowing effects, no glowing eyes, no concentric rings, no violet. Realistic scale.
+Setup: Square image. ONE character only, whole, centred, nothing cropped, nothing in front of him. Leave an empty margin of at least 8 percent of the image ABOVE the hat and BELOW the boots; the whole figure is a little smaller in frame. Plain flat light-grey background (very light grey, almost pale). Soft, even light from the front, no cast shadows, no fog, no motion blur, no ground clutter.
+Subject: an Old Dell village farmer, a human man in his 40s, strong and sun-weathered, about 1.74 m tall, head about 1/7.5 of his height, realistic adult proportions. Tanned weathered face with crow's feet, short brown hair, short brown stubble, plain natural brown eyes. He wears a plain worn undyed linen shirt (#D8CDB0) with the sleeves rolled up above the elbows so the forearms are bare, open at the neck; plain brown wool trousers (#6B4F36), patched at one knee; a plain twisted rope belt tied at the waist; worn brown leather boots to mid-calf with dried mud on the boots and lower trouser legs; a plain wide-brimmed straw hat (#C9AE6B) on his head, worn and slightly frayed. No tools, no bag, no armband, no jewellery. Neutral A-pose: standing, arms about 30 degrees out from the body with a clear gap between the arms and the torso, legs slightly apart, relaxed open hands, nothing in the hands, sleeves and clothing do not hide the arms or legs. Full body from the top of the hat to the boots.
+3/4: View: three-quarter front view at eye level (body turned about 45 degrees to his right, toward the viewer's left).
+Reference line (front/side/back): The attached reference image shows the exact same character: keep the identical face, hair, stubble, straw hat, linen shirt with rolled sleeves, rope belt, trousers, muddy boots, colours, materials, proportions, painterly finish, size in frame (8 percent margin above the hat and below the boots) and lighting; only change the camera view. Keep the same neutral A-pose with arms about 30 degrees out and empty open hands.
+Front: View: perfectly flat orthographic FRONT view, looking straight at his face and chest, camera at mid-height, no perspective, body perfectly symmetric, both arms about 30 degrees out with clear space between the arms and the body.
+Back: View: perfectly flat orthographic BACK view, looking straight at his back, camera at mid-height, no perspective, we see the back of the straw hat, the back of the shirt, rope belt knot at the back if any, the backs of the trousers and boots; both arms about 30 degrees out with clear space between the arms and the body.
+Side try 1 (kept): View: perfectly flat orthographic SIDE view, TRUE PROFILE, 90 degrees from the front: he faces exactly LEFT, we see only one side of his face, camera at mid-height, no perspective. His near arm hangs angled slightly FORWARD and away from the torso so there is a clear, wide gap of background between the arm and the body all the way from the armpit to the hand; the open hand is in front of the thigh, not touching it. Legs slightly apart front to back so both boots read.
+Side try 2 (rejected, arm still against the body): View: perfectly flat orthographic SIDE view, true profile facing exactly LEFT, camera at mid-height, no perspective. POSE FOR THIS VIEW: his near arm is held stiffly straight and swung FORWARD about 25 degrees from vertical, like a mannequin, so the arm slants down and forward away from the chest and the open hand hangs well IN FRONT of the thigh with a wide wedge of empty background between the arm and the torso from the armpit down; the far arm mirrors it, partly hidden. Feet slightly apart front to back.
+Side try 3 (rejected, same): View: perfectly flat orthographic SIDE view, true profile facing exactly LEFT, camera at mid-height, no perspective. The arms are held out away from the body like a mannequin, hands well clear of the hips: the near arm is angled forward and slightly out, elbow straight, so a clear gap of light-grey background shows between the inside of the arm and the shirt and trousers along the whole arm; the hand is open and touches nothing. (tries 2-3 also used the front view as a second reference)
+
+## Sources and guesses
+- Source: wave3-brief.md item 1 (Old Dell farmer); silverdell-life.md and the-thornvale.md farms and art-direction.md section 5 via the brief. No written look exists (brief question 11): age, height, face and clothes are GUESSES. Not a named NPC.
+- Real size: 1.74 m tall (GUESS), straw hat brim about 0.45 m across (GUESS).
+- Guesses added here: one patched knee (left leg), boots to mid-calf, a twisted-straw hat band in the back view. No armband (left off per brief).
+
+## Palette variants (cloth areas only; skin, hair and face stay the same; hexes are GUESSES)
+| Area | Variant A (base, as pictured) | Variant B | Variant C |
+|---|---|---|---|
+| Shirt (linen) | undyed linen #D8CDB0 | faded blue #6F7F8F | rust #9A5A3C |
+| Trousers (wool) | brown #6B4F36 | grey-green #5E6650 | dark grey #4C4A47 |
+| Hat | straw #C9AE6B | straw #C9AE6B | brown felt #5A4632 (same shape) |
+| Rope belt, boots | unchanged | unchanged | unchanged |
+
+## Checks
+- Same face, hat, shirt, rope belt, patch and boots in all four views; empty open hands; no text, rings, glow or violet; background ~214 with clean edges.
+- Margins (2048 px): top about 188-192 (9%), bottom about 228-266 (11-13%); nothing cropped.
+- ISSUE: side view: the near arm hangs straight down against the side of the torso and the hand rests on the thigh, so there is NO clear gap between arm and body. Three side tries (max) all came out the same; try 1 kept as the cleanest profile. Front, back and 3/4 have a clear A-pose gap. A manual arm edit (rotate the arm forward about the shoulder and paint in the shirt behind it) is possible if the PM wants it.
+- Minor: the knee patch is roughly round with stitched edges (a solid patch, not a ring).

@@ -2728,3 +2728,52 @@ Spec section "BB-9".
 
 
 Each: **Done when:** see the spec. **Result:** (write under each task)
+
+
+---
+
+# Batch 12: "A lived-in world" (owner approved 2026-12-17, 12:19)
+
+**Spec:** `docs/systems/batch-12.md`. One big batch: fixes, immersion parts 1 and 2, the set-dressing pass, Holdings H-A and build 0.1.6. Do DD-0 to DD-13 in order without stopping for an OK (pre-approved). Commit after each task and **push after each task**. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding the new 0.1.6 folder in DD-13) or the owner's saves, options or logs. If the internet drops, carry on when it's back: pull, check git status and TASKS.md, redo the cut-off task.
+
+## [ ] DD-0 Startup: DirectX 11 first
+Spec "DD-0". **Result:**
+
+## [ ] DD-1 The approved art fixes
+Spec "DD-1". **Result:**
+
+## [ ] DD-2 Read-only world atlas
+Spec "DD-2". **Result:**
+
+## [ ] DD-3 Search bodies
+Spec "DD-3". **Result:**
+
+## [ ] DD-4 Pickups and containers
+Spec "DD-4". **Result:**
+
+## [ ] DD-5 Owned things and stealing
+Spec "DD-5". **Result:**
+
+## [ ] DD-6 The Alt key and examine text
+Spec "DD-6". **Result:**
+
+## [ ] DD-7 Set-dressing pass (all seven story scenes)
+Spec "DD-7". **Result:**
+
+## [ ] DD-8 Weather and sky
+Spec "DD-8". **Result:**
+
+## [ ] DD-9 Townsfolk at work and talking
+Spec "DD-9". **Result:**
+
+## [ ] DD-10 Town animals and enterable homes
+Spec "DD-10". **Result:**
+
+## [ ] DD-11 Sound of a lived-in world
+Spec "DD-11". **Result:**
+
+## [ ] DD-12 Holdings H-A (engine only)
+Spec "DD-12": do HA-1 to HA-4 from `docs/systems/holdings-ha.md`. **Result:**
+
+## [ ] DD-13 Build 0.1.6, checks and summary
+Spec "DD-13". **Result:**

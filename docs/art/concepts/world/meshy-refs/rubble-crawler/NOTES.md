@@ -1,0 +1,25 @@
+# rubble-crawler: Meshy reference set (Wave 2)
+
+Scope: world (generic world dressing); no Elder Age or Skarn motifs.
+
+Made 2026-12-13 for Meshy image-to-3D only. Method: GenerateImage, 3/4 view first, then front/side/back with the 3/4 image as the reference; re-framed to an ~8% margin and upscaled 1024 to 2048x2048 PNG (Lanczos). 1024 sources are in `_src-1024/` (raw `*.jpg`, re-framed `*-framed.png`, script `reframe.py`).
+
+## Prompt text used
+Base block (more painterly than Wave 1, per Wesley): "Art for a fantasy RPG, to be used as an image-to-3D reference. Style: semi-realistic and PAINTERLY game concept art: realistic anatomy, construction and materials, rendered with a hand-painted feel: visible soft brushwork, gentle value shifts, warm and cool colour variation in the shell, painted highlights, like a painted concept sheet for a modern isometric fantasy RPG; never photographic, never a scientific or natural-history illustration, never cartoonish, no outlines, no cel shading. A lived-in late-medieval world. Muted earth tones. No text, letters, numbers, logos, signatures or watermarks. Rated Teen: no blood, gore or wounds, nothing grotesque. Original design only. No glowing effects, no glowing eyes, no concentric rings, no violet. Realistic scale."
+Setup line: "Square image. ONE creature only, whole, centred, nothing cropped, nothing in front of it. The ENTIRE creature, every leg, both antennae and the tail end, fits inside the middle 80 percent of the image, with an empty margin of at least 8 percent of the image on every side. Plain flat light-grey background (very light grey, almost pale). Soft, even light from the front, no cast shadows, no fog, no motion blur, no ground, no rubble, no props."
+Subject: Subject: a rubble crawler, a giant centipede from a collapsed mine: real centipede anatomy (like a Scolopendra), scaled up to about 2 m long and about 20 cm wide, a long flattened segmented body of about 21 armoured segments, each with one pair of jointed legs (many legs, all clearly visible and spread slightly outward from the body so the silhouette reads), a flat head with two long segmented antennae and a pair of curved forcipule fangs (closed, not dripping), two long trailing rear legs at the tail end. Dark brown-grey chitin with a dull satin sheen, slightly paler grey-tan legs and underside edges, faint dust from the mine on the plates. Pose: lying on the ground in a gentle shallow S-curve, head slightly raised, legs planted, calm and natural. Realistic animal, no extra eyes, no glowing parts, no mutations, no slime.
+Reference line (front/side/back): "The attached reference image shows the exact same creature: keep the identical anatomy, number of segments, legs, colours, S-curve body pose, painterly finish, size in frame (whole body inside the frame with an 8 percent margin) and lighting; only change the camera view."
+Front/back retries used "LOW HORIZONTAL FRONT/BACK view: the camera sits ON THE GROUND directly in front of the head / behind the tail ... (NOT from above)".
+
+## Lore and look decisions
+- Sources: wave2 brief (large centipede about 2 m long, dark brown-grey chitin, many legs, gentle S on the ground, realistic); laptop bestiary-lore.md (read-only): "Pale, many-legged cave beetles the size of dogs ... (PM note: the built data uses a giant centipede; present it as a rubble crawler, or keep 'centipede' and adjust the description to match the model)".
+- Followed the brief (centipede, dark brown-grey). The bestiary's "pale ... beetles the size of dogs" text should be adjusted to match this model (see Questions for PM).
+- About 2 m long, about 20 cm wide, ~21 segments, Scolopendra-like: flat head, long antennae, closed curved forcipules (no dripping venom), long trailing rear legs; grey-tan legs.
+
+## Checks and issues
+1. Views match: plate shape and colour, pale legs, antennae, fangs, trailing rear legs, S-curved body (3/4, front, back; the side shows it as gentle bends).
+2. Camera angles: the generator would not place the camera at ground level for front and back. Kept views (second tries) are elevated views from the head end (front) and from the tail end (back), not true flat elevations; the front is close to the 3/4. First tries (front almost top-down, back straight-bodied top-down) were rejected and kept in `_src-1024/` as `*-try1-rejected-*.jpg`. The side view is a good flat profile, head left.
+3. The back view shows 4 long rear appendages at the tail (two trailing legs plus the last leg pair drawn long); the 3/4 shows 2. Minor.
+4. Framing: all four views scaled by the same factor (0.871) and re-centred on a smooth background field built from each image's own background (no seams). Final margins (of 1024): 3/4 L/R 95/95, front 116/115, side 81/82, back 249/248; top/bottom all >= 156 px. Every leg, both antennae and the rear legs are inside the frame in every view.
+5. Background light grey about 217-226/255 (warm grey); outer 3 px plain (max deviation 2/255). No text, glow, rings, violet, venom, blood or gore.
+6. Finish: more painterly than the tunnel rat (soft brushwork in the plates), but still fairly clean.
