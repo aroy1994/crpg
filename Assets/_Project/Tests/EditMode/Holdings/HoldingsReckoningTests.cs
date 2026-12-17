@@ -180,12 +180,12 @@ namespace Crpg.Tests.EditMode.Holdings
             var rig = new HoldingRig(Blackwood, day: 0);
             rig.State.Resources.Crowns = 15;
             var reckoning = OpenWithoutIncome(rig);
-            Assert.AreEqual(5, rig.State.Resources.Crowns);
+            Assert.AreEqual(15 - rig.Catalog.Tenure(Blackwood).Dues.Amount, rig.State.Resources.Crowns, "the due is paid in silver");
             rig.DecideTheRest(reckoning, "safe");
             reckoning.Close();
             rig.Day += 7;
 
-            rig.State.Resources.Crowns = 3;
+            rig.State.Resources.Crowns = 2;
             reckoning = OpenWithoutIncome(rig);
             Assert.That(reckoning.Log.Any(e => e.Kind == "dues" && e.Note == "missed"));
             Assert.That(reckoning.Log.Any(e => e.Kind == "strain" && e.Note == "dues missed"));

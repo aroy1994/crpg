@@ -10,7 +10,7 @@
   "yarnNode": "Court_Sample_RavenLevy",
   "rulings": [
     { "id": "send-men", "name": "Send the men he asks for", "tags": [ "harsh" ], "results": { "stats": { "hearth": -1 }, "strain": 1, "standing": [ { "id": "faction.house-blackwood", "amount": 3 } ] } },
-    { "id": "send-coin", "name": "Send coin instead of men", "tags": [ "fair" ], "results": { "resources": { "crowns": -8 }, "standing": [ { "id": "faction.house-blackwood", "amount": 1 } ] } }
+    { "id": "send-coin", "name": "Send coin instead of men", "tags": [ "fair" ], "results": { "resources": { "crowns": -5 }, "standing": [ { "id": "faction.house-blackwood", "amount": 1 } ] } }
   ],
   "leaveIt": { "results": { "strain": 1, "standing": [ { "id": "faction.house-blackwood", "amount": -2 } ] } }
 }

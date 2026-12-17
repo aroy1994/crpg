@@ -235,7 +235,7 @@ namespace Crpg.Game.Holdings
         {
             var income = Settings.Income;
             var crowns = income.CrownsBase + (income.CrownsPerPurse * State.Stats.Purse);
-            var stores = 0;
+            var stores = income.StoresBase;
             foreach (var plot in State.Plots.Where(p => IsOpen(p) && !p.Lien))
             {
                 var level = LevelData(plot);

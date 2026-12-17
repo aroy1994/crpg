@@ -6,7 +6,7 @@
   "description": "Sample: Blackwood's grant by purchase; few hands, old fear, and the Raven's shadow.",
   "holding": "holding.sample-lowmere",
   "patron": "faction.house-blackwood",
-  "dues": { "kind": "ravensDue", "amount": 10 },
+  "dues": { "kind": "ravensDue", "amount": 6 },
   "startingStats": { "hearth": 0, "purse": 2, "wall": 3, "word": 1 },
   "startingResources": { "crowns": 50, "stores": 8 },
   "startingStrain": 3,

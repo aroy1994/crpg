@@ -852,6 +852,9 @@ namespace Crpg.Data
 
         public int CrownsPerPurse { get; set; }
 
+        /// <summary>Stores the village grows each Reckoning before any farm is built.</summary>
+        public int StoresBase { get; set; }
+
         public int LabourBase { get; set; }
 
         public int LabourPerHearth { get; set; }

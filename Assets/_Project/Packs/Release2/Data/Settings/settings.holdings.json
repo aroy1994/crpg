@@ -46,6 +46,6 @@
     "titheShare": 0.1,
     "liens": { "plotsPerMissedPayment": 1, "maxPlots": 1, "clerkAfterMissedPayments": 2, "clerkSeat": "seat.steward" },
     "wardship": { "incomeShare": 0.5, "recoveryFlag": "flag.holding-wardship-recovered" },
-    "income": { "crownsBase": 10, "crownsPerPurse": 4, "labourBase": 2, "labourPerHearth": 1, "storesPerHearthUpkeep": 1, "shortageStrain": 1, "missedDuesStrain": 1 }
+    "income": { "crownsBase": 10, "crownsPerPurse": 4, "storesBase": 4, "labourBase": 2, "labourPerHearth": 1, "storesPerHearthUpkeep": 1, "shortageStrain": 1, "missedDuesStrain": 1 }
   }
 }
