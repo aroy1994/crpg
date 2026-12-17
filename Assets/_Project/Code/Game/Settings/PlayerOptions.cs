@@ -188,6 +188,9 @@ namespace Crpg.Game.Settings
         /// </summary>
         public bool ObjectiveMarkers { get; set; } = true;
 
+        /// <summary>DD-8: weather (rain, fog) outdoors. On by default, and on for an options file written before this existed.</summary>
+        public bool Weather { get; set; } = true;
+
         public void Clamp()
         {
             EnemyTurnPace = float.IsNaN(EnemyTurnPace) ? 1f : Math.Max(0f, Math.Min(3f, EnemyTurnPace));

@@ -54,6 +54,9 @@ namespace Crpg.Game.Saves
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
                 BeatenEncounters = party.BeatenEncounters.OrderBy(id => id, System.StringComparer.Ordinal).ToList(),
                 Library = party.Library.Export(),
+                WorldObjects = WriteWorldObjects(party.WorldObjects),
+                Thefts = party.Thefts.Export(),
+                WeatherOverride = party.WeatherOverride?.ToString().ToLowerInvariant(),
                 Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };
@@ -138,6 +141,21 @@ namespace Crpg.Game.Saves
         }
 
         public static string SlotName(EquipSlot slot) => char.ToLowerInvariant(slot.ToString()[0]) + slot.ToString().Substring(1);
+
+        /// <summary>DD-4: the world objects the party has touched.</summary>
+        public static List<WorldObjectState> WriteWorldObjects(WorldObjectLedger ledger)
+        {
+            return ledger.All.Where(r => r.Taken || r.Searched || r.Unlocked || r.Stolen).Select(r => new WorldObjectState
+            {
+                Id = r.Id,
+                Taken = r.Taken,
+                Searched = r.Searched,
+                Unlocked = r.Unlocked,
+                Stolen = r.Stolen,
+                Items = r.Searched && r.Pile != null ? r.Pile.Items.Select(i => (JToken)Item(i, null, null)).ToList() : null,
+                Copper = r.Searched && r.Pile != null ? r.Pile.Copper : 0,
+            }).ToList();
+        }
 
         /// <summary>DD-3: the bodies of the current scene, for its saved state.</summary>
         public static List<BodyState> WriteBodies(BodyList bodies)

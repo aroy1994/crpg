@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.bakery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bakery",
+  "description": "The bake oven's fire, with a pan or board now and then.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/bakery_01.ogg"
+  ],
+  "volume": 0.6,
+  "fade": 1
+}

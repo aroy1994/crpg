@@ -1,0 +1,32 @@
+{
+  "id": "barkpair.company-pay",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Two Company soldiers on pay",
+  "description": "DD-9: two Grey Company soldiers.",
+  "areaId": "area.grey-company-camp",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Any word on pay?"
+    },
+    {
+      "speaker": "B",
+      "text": "Same word as last week. Coming."
+    },
+    {
+      "speaker": "A",
+      "text": "Coming from where? The Lady's purse is empty."
+    },
+    {
+      "speaker": "B",
+      "text": "Then we guard the road for nothing. We've done worse for less."
+    },
+    {
+      "speaker": "A",
+      "text": "You have. I joined for the stew."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": []
+}

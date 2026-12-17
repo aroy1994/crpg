@@ -1,0 +1,441 @@
+{
+  "id": "dressing.burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burnt Mill road set dressing",
+  "description": "DD-7: vignettes for the deserters' toll camp at the burnt mill and the road, with worn ground; listed in docs/world-objects.md.",
+  "scene": "Road_BurntMill",
+  "vignettes": [
+    {
+      "id": "vignette.burnt-mill.barricade-sentry",
+      "name": "Sentry's post",
+      "why": "Whoever has the watch at the barricade sits here with a torch ready to light and a drink to keep awake.",
+      "at": [3.5, 11.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [0.7, 0.3],
+          "yaw": 15,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [0.75, 0.25],
+          "yaw": 50,
+          "scale": 0.99,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/torch_unlit",
+          "offset": [0.3, 0.7],
+          "yaw": 100,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.4, -0.5],
+          "yaw": 0,
+          "scale": 1.04,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.deserters-laundry",
+      "name": "Deserters' washing",
+      "why": "The deserters wash in the mill stream and dry their shirts on a line between the tent and the water; it's the closest thing to drill they still keep.",
+      "at": [9.3, -5.8],
+      "yaw": 80,
+      "pieces": [
+        {
+          "model": "b2-life/washing_posts",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "b2-life/washing_shirt",
+          "offset": [1.5, 0],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_trousers",
+          "offset": [0.2, 0],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_cloth_red",
+          "offset": [-1, 0],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 2.05
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.5, 0.8],
+          "yaw": 30,
+          "scale": 0.97,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.oak-woodcutting",
+      "name": "Woodcutting at the oak",
+      "why": "The camp's firewood comes from the deadfall under the oak; a stump serves as the chopping block.",
+      "at": [-11.5, 5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/stump",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/saw",
+          "offset": [0.8, 0.4],
+          "yaw": 70,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/log",
+          "offset": [-0.9, -0.5],
+          "yaw": 100,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/firewood_stack",
+          "offset": [0.2, 1.1],
+          "yaw": 0,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [-0.7, 0.6],
+          "yaw": 20,
+          "scale": 1.06,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.carters-goods",
+      "name": "Carter's goods",
+      "why": "What the toll took from the last carter, pulled off his cart and picked over: what wasn't worth carrying is left in the grass.",
+      "at": [-9.5, -11.5],
+      "yaw": 15,
+      "pieces": [
+        {
+          "model": "clutter/sack_tied",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [0.6, 0.4],
+          "yaw": 80,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [-0.8, 0.3],
+          "yaw": 30,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [-0.4, -0.6],
+          "yaw": 0,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [0.7, -0.6],
+          "yaw": 45,
+          "scale": 1.08,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.saved-from-fire",
+      "name": "Saved from the fire",
+      "why": "What the miller dragged out of the burning mill before he ran: a scorched barrel, a crate and a sack, still sitting where he dropped them.",
+      "at": [8.6, 1.9],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/barrel",
+          "offset": [0, 0.3],
+          "yaw": 15,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [0.8, 0.1],
+          "yaw": 40,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-0.8, -0.2],
+          "yaw": 120,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [0.4, -0.7],
+          "yaw": 200,
+          "scale": 0.94,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.eel-traps",
+      "name": "Miller's eel traps",
+      "why": "The miller set wicker traps off his landing; nobody has emptied them since the fire.",
+      "at": [10.8, 13.6],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0.6, 0.4],
+          "yaw": 100,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.7, 0.2],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.2, -0.7],
+          "yaw": 20,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/fish_on_board",
+          "offset": [-0.5, -0.6],
+          "yaw": 70,
+          "scale": 1.01,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.carters-fire-ring",
+      "name": "Carters' old fire ring",
+      "why": "Carters used to stop overnight on this side of the road, before the toll; their stone ring and a sitting log are still here.",
+      "at": [-8.8, -0.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/rock_a",
+          "offset": [0.6, 0],
+          "yaw": 0,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_b",
+          "offset": [-0.4, 0.5],
+          "yaw": 80,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_c",
+          "offset": [-0.3, -0.5],
+          "yaw": 160,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "clutter/coal_heap",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/log",
+          "offset": [0.1, 1.4],
+          "yaw": 85,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.burnt-mill.deserters-spears",
+      "name": "Deserters' spear rack",
+      "why": "They deserted the Company but kept its habits: spears stood in a rack beside the road, ready for whoever argues with the toll.",
+      "at": [5, -8.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0, 0.2],
+          "yaw": 90,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_large",
+          "offset": [1, -0.4],
+          "yaw": 20,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.8, -0.4],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0.9, 0.7],
+          "yaw": 40,
+          "scale": 1.05,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "ruts",
+      "at": [0, -6],
+      "size": [2.2, 16],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [0, 7],
+      "size": [2.2, 6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [3, -3],
+      "size": [1.4, 4.5],
+      "yaw": 60,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [6, -0.5],
+      "size": [1.6, 3],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [12.4, -4.5],
+      "size": [2.2, 2.6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [5, -2],
+      "size": [3.4, 3],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [11.8, 11.6],
+      "size": [2, 1.6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [-1, 2.5],
+      "size": [1.4, 0.9],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [1.2, -10.6],
+      "size": [1.2, 0.8],
+      "yaw": 70,
+      "lift": 0
+    },
+    {
+      "kind": "soot",
+      "at": [8, 8.6],
+      "size": [4, 1.6],
+      "yaw": 0,
+      "lift": 1.2
+    },
+    {
+      "kind": "soot",
+      "at": [11.1, 6],
+      "size": [3, 1.4],
+      "yaw": 0,
+      "lift": 0.9
+    },
+    {
+      "kind": "moss",
+      "at": [-7.3, 12.5],
+      "size": [1.6, 1.2],
+      "yaw": 0,
+      "lift": 0.5
+    },
+    {
+      "kind": "path",
+      "at": [-4.8, -11.2],
+      "size": [1.2, 2],
+      "yaw": 90,
+      "lift": 0
+    }
+  ]
+}

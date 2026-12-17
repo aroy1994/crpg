@@ -121,6 +121,15 @@ namespace Crpg.Game.Party
 
         public Stash Stash { get; } = new Stash();
 
+        /// <summary>DD-4: what has been picked up, searched and unlocked in the world, by object id.</summary>
+        public WorldObjectLedger WorldObjects { get; } = new WorldObjectLedger();
+
+        /// <summary>DD-8: weather set by the story or a test (null: the weather turns by itself). Saved.</summary>
+        public Crpg.Game.World.WeatherKind? WeatherOverride { get; set; }
+
+        /// <summary>DD-5: what the party has stolen and who knows.</summary>
+        public Crpg.Game.Theft.TheftLedger Thefts { get; } = new Crpg.Game.Theft.TheftLedger();
+
         /// <summary>The party's clock (rest, Treat Wounds and healing immunities run on it).</summary>
         public PartyClock Clock { get; } = new PartyClock();
 

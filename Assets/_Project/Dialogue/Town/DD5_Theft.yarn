@@ -1,0 +1,44 @@
+// DD-5: Sergeant Ada Moss comes for the party after a second theft seen in Silverdell. Pay the fine, talk your way
+// out (Deception against her Perception DC 18, Diplomacy against her Will DC 18), or give the things back. No jail.
+// Draft text (rule 4): lines dd5_moss_*.
+
+title: DD5_MossTheft
+---
+Sergeant Ada Moss: A word. Two folk have come to me today saying you helped yourselves to what isn't yours. #line:dd5_moss_open
+Sergeant Ada Moss: I've four guards for this whole town and I'd rather not spend one of them on you. So we settle it here. #line:dd5_moss_settle
+-> Pay the fine ({theft_fine()} copper). <<if copper() >= theft_fine()>> #line:dd5_moss_pay
+    <<pay_copper {theft_fine()}>>
+    Sergeant Ada Moss: That goes to the people you took from. Don't make me write your names down twice. #line:dd5_moss_paid
+    <<theft_settled>>
+-> There's been a mistake. We bought those things fair and square. #check:deception:18 #line:dd5_moss_deceive
+    <<if check_passed()>>
+        Sergeant Ada Moss: Hm. Half this town would sell their own mother twice. Fine. Go on. #line:dd5_moss_deceived
+        <<theft_settled>>
+    <<else>>
+        Sergeant Ada Moss: I've heard better lies from drunk miners. The fine, or the goods. Now. #line:dd5_moss_not_deceived
+        <<jump DD5_MossLastChance>>
+    <<endif>>
+-> We're here to help this town. Let us make it right another way. #check:diplomacy:18 #line:dd5_moss_diplomacy
+    <<if check_passed()>>
+        Sergeant Ada Moss: ...You did pull folk out of that mine. Pay them back in kind and we'll say no more. #line:dd5_moss_persuaded
+        <<theft_settled>>
+    <<else>>
+        Sergeant Ada Moss: Kind words don't fill a shopkeeper's shelf. The fine, or the goods. #line:dd5_moss_not_persuaded
+        <<jump DD5_MossLastChance>>
+    <<endif>>
+-> Here. Take it all back. #line:dd5_moss_return
+    <<return_stolen>>
+    Sergeant Ada Moss: Good. I'll see it gets home. Keep your hands to yourselves from here on. #line:dd5_moss_returned
+    <<theft_settled>>
+===
+
+title: DD5_MossLastChance
+---
+-> Pay the fine ({theft_fine()} copper). <<if copper() >= theft_fine()>> #line:dd5_moss_last_pay
+    <<pay_copper {theft_fine()}>>
+    Sergeant Ada Moss: Done, then. #line:dd5_moss_last_paid
+-> Give it back. #line:dd5_moss_last_return
+    <<return_stolen>>
+    Sergeant Ada Moss: Wise. #line:dd5_moss_last_returned
+<<theft_settled>>
+===

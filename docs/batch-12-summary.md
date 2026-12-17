@@ -60,3 +60,26 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - Each defeated enemy leaves a body with its own loot; click or press **E** beside it to search, out of combat. Take all overflows to the stash. Bodies save with the scene and clear when the party leaves the area; old saves have none.
 - New items (draft text): `item.rat-tail`, `item.crawler-chitin`, `item.bat-wing`, `item.spider-silk-gland`, `item.touched-remains` (trait.touched: refused by every merchant but the chapel stores), `item.bone-dice`, `item.saints-token`, `item.letter-home`, `item.whetstone`.
 - Treasure check (AoN GM Core table 10-9): party treasure by level 175 / 300 / 500 / 850 gp (levels 1–4). Body totals (gear at full price + coin): cutthroat 17.5 gp, thug 7.4, archer 26.0, sergeant 35.7, hedge-caster 88.0, hired sword 13.1, captain 35.3, watchman 13.0, man-at-arms 13.4, Grey Company veteran 24.1, Blackwood knight 26.0, Rook 43.1, Mags Vettel 97.3, Edwin Harrow 111.0, Ada Moss 35.3, pyre zealot 3.8, Compact miner 0.5; animal parts 0.02–0.1 gp. Sold gear brings half.
+
+## DD-4 Pickups and containers
+- 231 world objects: 150 pickups, 81 containers (16 locked), placed from data by an editor step that snaps them to the NavMesh.
+
+| Scene | Pickups | Containers | Locked | Value |
+|---|---|---|---|---|
+| Silverdell | 56 | 30 | 7 | 61.86 gp |
+| Mine_UpperWorkings | 20 | 12 | 2 | 30.14 gp |
+| Mine_DeepWorks | 18 | 10 | 2 | 34.92 gp |
+| Mine_Breach | 14 | 8 | 1 | 29.38 gp |
+| Road_BurntMill | 16 | 8 | 2 | 21.24 gp |
+| Opening_Deepdelve | 14 | 7 | 0 | 5.56 gp |
+| Chapel_StWendel | 12 | 6 | 2 | 13.56 gp |
+| **Total** | **150** | **81** | **16** | **196.66 gp** |
+
+- Wealth: a playthrough has about 560 gp of creature loot (445 gp) and rewards (115 gp on the main path). World objects add 197 gp (35%); 75 gp of that is owned and only comes by stealing, so honest finds are 121 gp (22%).
+- Gap found on the way: the older `LockedContainer` and `HiddenSpot` states (the test cellar and story caches) were never saved. World objects are; the old ones still aren't.
+
+## DD-5 Owned things and stealing
+- Seen theft: owner -5, faction -3, a shout, `flag.theft-seen`; Wren -2, Tobs +1. Second seen theft in Silverdell: Sergeant Moss (fine 5 gp, Deception or Diplomacy DC 18, or give it back). Unseen: noticed later for -2; Thorne's, the chapel, the Church and the Grey Company always notice.
+
+## DD-6 The Alt key and examine text
+- Alt overlay with non-overlapping plates; right-click examine. 65 examine lines in seven scenes, all bound.

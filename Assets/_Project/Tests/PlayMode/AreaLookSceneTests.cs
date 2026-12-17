@@ -182,7 +182,7 @@ namespace Crpg.Tests.PlayMode
             yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, SceneNames.SilverdellRoadSpawn);
             var director = AreaLookShots.Director;
             Assert.IsNotNull(director, "Silverdell has no Area Look: rebuild the scenes");
-            Assert.AreEqual(2, director.Set.Entries.Length, "Old Dell and the Diggings");
+            Assert.AreEqual(3, director.Set.Entries.Length, "Old Dell, the Diggings and the Lucky Strike (DD-1)");
             var timeOfDay = Object.FindAnyObjectByType<TimeOfDayLighting>();
             Assert.IsTrue(timeOfDay.LookDriven);
             Assert.IsFalse(timeOfDay.LampsLit[0].activeSelf, "noon: no lit windows");

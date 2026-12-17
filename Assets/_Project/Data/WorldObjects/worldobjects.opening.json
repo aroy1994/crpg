@@ -1,0 +1,351 @@
+{
+  "id": "worldobjects.opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deepdelve mine (opening) world objects",
+  "description": "DD-4: hand-placed pickups and containers in Deepdelve mine (opening), each with a reason; listed in docs/world-objects.md.",
+  "scene": "Opening_Deepdelve",
+  "objects": [
+    {
+      "id": "wo.opening.mess-tent-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Mess Tent Crate",
+      "offset": [-30, 5.6],
+      "yaw": 15,
+      "items": [
+        "item.food-scraps",
+        "item.food-scraps",
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The camp cook keeps the day's bread and the spare cups here, by the mess tent door."
+    },
+    {
+      "id": "wo.opening.mess-tent-loaf",
+      "kind": "pickup",
+      "model": "loaf_round",
+      "name": "Heel of Bread",
+      "offset": [-28.2, 6],
+      "yaw": 62,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Left on a crate by a miner who was called to the gate before he finished breakfast."
+    },
+    {
+      "id": "wo.opening.campfire-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Miner's Tin Cup",
+      "offset": [-21, 3.6],
+      "yaw": 109,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The miner by the fire set his cup down to warm his hands and has forgotten it."
+    },
+    {
+      "id": "wo.opening.tool-rack-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [-16.6, 8.4],
+      "yaw": 156,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The crews sharpen their picks at the tool rack before a shift; the stone lives on the end of it."
+    },
+    {
+      "id": "wo.opening.ore-wagon-toolbox",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Ore Wagon Toolbox",
+      "offset": [-25, -7.4],
+      "yaw": 203,
+      "items": [
+        "item.crowbar",
+        "item.nails"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The carter keeps a bar and nails under the wagon seat for jammed wheels and split boards."
+    },
+    {
+      "id": "wo.opening.ladder-hoist-sack",
+      "kind": "container",
+      "model": "sack_tied",
+      "name": "Hoist Sack",
+      "offset": [22.8, -4.6],
+      "yaw": 250,
+      "items": [
+        "item.rope",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The hoist crew at the foot of the ladder keeps a spare rope and a candle for the climb."
+    },
+    {
+      "id": "wo.opening.dropped-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Dropped Waterskin",
+      "offset": [22.4, 0.6],
+      "yaw": 297,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by a miner scrambling for the ladder when the roof came down."
+    },
+    {
+      "id": "wo.opening.shift-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Bone Dice",
+      "offset": [28, 1.2],
+      "yaw": 344,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The night shift diced in this narrow stretch where the overseer could not see them; the dice were left when the blast hit."
+    },
+    {
+      "id": "wo.opening.old-working-lamp-oil",
+      "kind": "pickup",
+      "model": "flask_stoneware",
+      "name": "Lamp-Oil Flask",
+      "offset": [34.6, -3.8],
+      "yaw": 31,
+      "items": [
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Kept beside the old working lamp so the lamp boy did not have to walk back to the surface to fill it."
+    },
+    {
+      "id": "wo.opening.rat-nest-coins",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Coins in the Rat Nest",
+      "offset": [36, 2.6],
+      "yaw": 78,
+      "items": [],
+      "copper": 6,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Giant rats drag anything shiny back to the nest; these coins fell out of miners' pockets over many weeks."
+    },
+    {
+      "id": "wo.opening.luck-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Snapped Luck Token",
+      "offset": [39, -3.6],
+      "yaw": 125,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cutter's luck token; its cord snapped as he ran for the ladder."
+    },
+    {
+      "id": "wo.opening.old-working-satchel",
+      "kind": "container",
+      "model": "satchel",
+      "name": "First-Aid Satchel",
+      "offset": [38, -5],
+      "yaw": 172,
+      "items": [
+        "item.minor-healing-potion",
+        "item.linen-bandages"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The old working crew hung their first-aid satchel by the lamp, where anyone hurt could find it in the dark."
+    },
+    {
+      "id": "wo.opening.old-working-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Old Working Supply Crate",
+      "offset": [41.4, 4.4],
+      "yaw": 219,
+      "items": [
+        "item.torch",
+        "item.torch",
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Spare torches and oil for the old working, stacked by the prop-setters before the shift."
+    },
+    {
+      "id": "wo.opening.tunnel-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [50.4, 1.4],
+      "yaw": 266,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A candle in a clay dish, set on a ledge to light the track where the lantern did not reach."
+    },
+    {
+      "id": "wo.opening.shift-strongbox-key",
+      "kind": "pickup",
+      "model": "padlock_key",
+      "name": "Shift Strongbox Key",
+      "offset": [54.6, 1.6],
+      "yaw": 313,
+      "items": [
+        "item.shift-strongbox-key"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The deep gallery's shift boss carried the key to the shift strongbox and lost it on the track when he ran; the box itself waits in the Upper Workings."
+    },
+    {
+      "id": "wo.opening.gallery-tool-crate",
+      "kind": "container",
+      "model": "crate_open",
+      "name": "Gallery Tool Crate",
+      "offset": [62.6, -5.6],
+      "yaw": 0,
+      "items": [
+        "item.hammer",
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The cutters working the new gallery kept their hammers and marking chalk at the work face."
+    },
+    {
+      "id": "wo.opening.gallery-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Guttering Candle",
+      "offset": [63.6, -3.8],
+      "yaw": 47,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "One of the candles the miners said burned low by the carved wall."
+    },
+    {
+      "id": "wo.opening.cutters-chalk",
+      "kind": "pickup",
+      "model": "chisel",
+      "name": "Cutter's Chalk",
+      "offset": [66, 4.6],
+      "yaw": 94,
+      "items": [
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The cutters chalked the strange rings on the wall to show the foreman; the stick lies where it was dropped."
+    },
+    {
+      "id": "wo.opening.gallery-snap-basket",
+      "kind": "container",
+      "model": "basket_lidded",
+      "name": "Miner's Snap Basket",
+      "offset": [68.6, -6.2],
+      "yaw": 141,
+      "items": [
+        "item.food-scraps",
+        "item.letter-home"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cutter brought his lunch down with a letter he meant to post after the shift."
+    },
+    {
+      "id": "wo.opening.gallery-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Cutter's Tin Cup",
+      "offset": [69.6, 4.4],
+      "yaw": 188,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Set on a ledge by the shovel by a man who meant to come back for it."
+    },
+    {
+      "id": "wo.opening.spilled-wages",
+      "kind": "pickup",
+      "model": "coin_heap_copper",
+      "name": "Spilled Coins",
+      "offset": [73.4, 0.2],
+      "yaw": 235,
+      "items": [],
+      "copper": 8,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cutter's coins, spilled when the timbers came down beside him."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bark.silverdell-rook",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Talk of the inquisitor",
+  "description": "DD-9 draft: talk of the inquisitor (overheard in passing).",
+  "lines": [
+    "The inquisitor writes down every word. Then he reads it back to you.",
+    "Grey coat, red border. Step aside and look at your boots.",
+    "He asked my sister about her herb garden. Only her herb garden.",
+    "Rook never shouts. That's what frightens me.",
+    "He looked at my hands a long while. I'm a baker, I told him."
+  ],
+  "requiresFlags": [
+    "flag.m2-rook-questioned"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

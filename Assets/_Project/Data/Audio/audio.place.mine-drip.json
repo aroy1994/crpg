@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.mine-drip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine drips",
+  "description": "Water dripping in a quiet tunnel.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/mine-drip_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 1
+}

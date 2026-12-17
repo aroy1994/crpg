@@ -11,7 +11,9 @@
       "activity": "work",
       "spots": [
         "silverdell.gate-yard"
-      ]
+      ],
+      "lantern": true,
+      "task": "talk"
     },
     {
       "from": 8,
@@ -31,7 +33,8 @@
       "spots": [
         "silverdell.lucky-strike",
         "silverdell.tavern-front"
-      ]
+      ],
+      "lantern": true
     },
     {
       "from": 23,

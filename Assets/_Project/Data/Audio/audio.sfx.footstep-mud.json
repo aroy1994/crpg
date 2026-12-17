@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.footstep-mud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep in mud",
+  "description": "A boot sinking into wet mud: the yards and the low lanes after rain.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/footstep-mud_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mud_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mud_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mud_04.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mud_05.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

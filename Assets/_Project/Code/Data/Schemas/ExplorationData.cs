@@ -49,12 +49,12 @@ namespace Crpg.Data
         public string Ambience { get; set; }
 
         /// <summary>
-        /// BB-3: what the ground is, for footsteps: "stone", "wood" or "dirt" (dirt covers mud and grass). Empty:
+        /// BB-3: what the ground is, for footsteps: "stone", "wood" or "dirt" (dirt covers grass); DD-11 adds "mud", "straw", "cobble" and "mine". Empty:
         /// dirt under the open sky, stone under a roof.
         /// </summary>
         public string Surface { get; set; }
 
-        public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt" };
+        public static readonly IReadOnlyCollection<string> Surfaces = new[] { "stone", "wood", "dirt", "mud", "straw", "cobble", "mine" };
 
         public override IEnumerable<string> CheckFields()
         {

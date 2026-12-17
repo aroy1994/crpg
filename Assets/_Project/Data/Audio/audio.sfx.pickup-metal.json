@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.pickup-metal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pick up metal",
+  "description": "A small metal item is picked up.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/pickup-metal_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-metal_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-metal_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-metal_04.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

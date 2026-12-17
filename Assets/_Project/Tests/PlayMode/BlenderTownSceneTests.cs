@@ -121,7 +121,10 @@ namespace Crpg.Tests.PlayMode
             var from = Object.FindAnyObjectByType<PartyController>().Leader.transform.position;
             foreach (var (what, at) in places)
             {
-                Assert.IsTrue(CanWalkTo(from, at), $"{what} at {at} can't be walked to from the scene's start");
+                // DD-10: a home's room is reached through its door (a fade), so inside one the walk starts in the room.
+                var home = HomeInterior.At(at);
+                var start = home != null ? new Vector3(home.Room.center.x, 0f, home.Room.center.z) : from;
+                Assert.IsTrue(CanWalkTo(start, at), $"{what} at {at} can't be walked to from the scene's start (or its home's room)");
             }
 
             // Tall pieces that block can hide the party: they (or the house they're part of) must fade.

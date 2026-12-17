@@ -34,6 +34,12 @@ namespace Crpg.Unity.Exploration
 
         public bool Searched => _isSearched != null && _isSearched();
 
+        /// <summary>DD-4: a pickup: clicking it takes it at once (no window), and it disappears.</summary>
+        public bool IsPickup { get; set; }
+
+        /// <summary>DD-4: a container with its lock still shut.</summary>
+        public bool IsLocked => GetComponent<LockedContainer>() is LockedContainer box && !box.Lock.IsOpen;
+
         public Interactable Interactable => GetComponent<Interactable>();
 
         /// <summary>Marks it searched (the window has opened) and updates its glint and outline.</summary>
@@ -93,7 +99,8 @@ namespace Crpg.Unity.Exploration
             var fresh = !Searched && Pile != null && !Pile.IsEmpty;
             if (_glint != null)
             {
-                _glint.enabled = fresh;
+                _fresh = fresh;
+                _glint.enabled = fresh && _near;
             }
 
             Interactable.HoverStrength = Searched ? 0.45f : 1f;
@@ -137,8 +144,84 @@ namespace Crpg.Unity.Exploration
             _standIn = shape.GetComponent<Renderer>();
         }
 
+        /// <summary>DD-4: a short lift-and-settle as it's opened (the models have no separate lid), with the chest sound. Not for bodies.</summary>
+        public void PlayOpen()
+        {
+            if (Body != null)
+            {
+                // DD-11: cloth and buckles, nothing more.
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.SearchBody, transform.position);
+                return;
+            }
+
+            var model = GetComponent<WorldObject>()?.Data?.Model;
+            Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.Foley.OpenCue(model), transform.position);
+            _openStarted = Time.time;
+            _restScale = transform.localScale;
+        }
+
+        private float _openStarted = -10f;
+        private bool _fresh;
+        private bool _near;
+
+        /// <summary>At most this many glints shine at once (the ones nearest the camera's focus): lights cost frames.</summary>
+        public const int MaxGlints = 8;
+
+        private static readonly System.Collections.Generic.List<Searchable> Live = new System.Collections.Generic.List<Searchable>();
+        private static int _rankedFrame = -1;
+
+        private void OnEnable() => Live.Add(this);
+
+        private void OnDisable() => Live.Remove(this);
+
+        /// <summary>Once a frame: lets only the nearest unsearched things glint (within 30 m of where the camera looks).</summary>
+        private static void RankGlints()
+        {
+            if (_rankedFrame == Time.frameCount)
+            {
+                return;
+            }
+
+            _rankedFrame = Time.frameCount;
+            var camera = Camera.main;
+            if (camera == null)
+            {
+                return;
+            }
+
+            var look = camera.transform.position + (camera.transform.forward * 18f);
+            var shown = 0;
+            foreach (var thing in System.Linq.Enumerable.OrderBy(Live, s => (s.transform.position - look).sqrMagnitude))
+            {
+                thing._near = thing._fresh && shown < MaxGlints && (thing.transform.position - look).sqrMagnitude < 900f;
+                if (thing._near)
+                {
+                    shown++;
+                }
+            }
+        }
+        private Vector3 _restScale;
+
         private void Update()
         {
+            // The opening jolt: 0.35 s, up a little and back.
+            var opening = Time.time - _openStarted;
+            if (opening >= 0f && opening < 0.35f)
+            {
+                var bump = Mathf.Sin(opening / 0.35f * Mathf.PI) * 0.06f;
+                transform.localScale = new Vector3(_restScale.x * (1f + bump), _restScale.y * (1f + (bump * 1.6f)), _restScale.z * (1f + bump));
+            }
+            else if (_openStarted > 0f && opening < 1f)
+            {
+                transform.localScale = _restScale;
+            }
+
+            RankGlints();
+            if (_glint != null)
+            {
+                _glint.enabled = _fresh && _near;
+            }
+
             if (_glint != null && _glint.enabled)
             {
                 // A slow shimmer: mostly dark, a soft rise every few seconds.

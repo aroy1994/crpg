@@ -1,0 +1,36 @@
+{
+  "id": "barkpair.miners-home",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A miner home from below",
+  "description": "DD-9: a rescued miner and his friend.",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Thought we'd lost you, you old mole."
+    },
+    {
+      "speaker": "B",
+      "text": "Thought so myself. Days in the dark, counting drips."
+    },
+    {
+      "speaker": "A",
+      "text": "Who got you out? Brunna's lot?"
+    },
+    {
+      "speaker": "B",
+      "text": "Outsiders. Came through the rubble like they owned the hill."
+    },
+    {
+      "speaker": "A",
+      "text": "Then the first round's on me, if they'll drink with miners."
+    }
+  ],
+  "requiresFlags": [
+    "flag.m3-miners-resolved"
+  ],
+  "requiresNotFlags": [
+    "flag.m3-miners-left"
+  ]
+}

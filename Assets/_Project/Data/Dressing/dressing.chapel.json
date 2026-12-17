@@ -1,0 +1,158 @@
+{
+  "id": "dressing.chapel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel of St. Wendel set dressing",
+  "description": "DD-7: vignettes inside the chapel, used as an infirmary; listed in docs/world-objects.md.",
+  "scene": "Chapel_StWendel",
+  "vignettes": [
+    {
+      "id": "vignette.chapel.sweeping-corner",
+      "name": "Sweeping corner",
+      "why": "Father Tobin's mop pail and rags wait in the corner by the door; with the sick laid in the nave the floor is washed twice a day.",
+      "at": [-3.6, -8.4],
+      "yaw": 15,
+      "pieces": [
+        {
+          "model": "clutter/bucket",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [0.4, -0.1],
+          "yaw": 80,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0.05, 0.5],
+          "yaw": 20,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.chapel.vestry-stock",
+      "name": "Vestry stock",
+      "why": "Candles, oil and spare linen kept by the vestry cupboard, so nobody has to go out to the stores at night.",
+      "at": [-3.5, 8.1],
+      "yaw": 350,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/candlestick_iron",
+          "offset": [0.05, 0.05],
+          "yaw": 30,
+          "scale": 1.02,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/jar_clay_tall",
+          "offset": [0.35, -0.45],
+          "yaw": 0,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [-0.2, -0.55],
+          "yaw": 60,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.chapel.sick-water",
+      "name": "Water for the sick",
+      "why": "Tobin keeps a full jug and a pail by his own stool so he can give the injured a drink without leaving the nave.",
+      "at": [3.55, 4.7],
+      "yaw": 5,
+      "pieces": [
+        {
+          "model": "clutter/jug_stoneware",
+          "offset": [0, 0],
+          "yaw": 25,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.2, -0.5],
+          "yaw": 0,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-0.45, 0.3],
+          "yaw": 40,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "path",
+      "at": [0, -1],
+      "size": [1.4, 16],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [0, -8.6],
+      "size": [1.6, 1.4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [0, -8.9],
+      "size": [1.4, 0.8],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "moss",
+      "at": [-3.9, -6],
+      "size": [0.3, 2],
+      "yaw": 90,
+      "lift": 0.4
+    },
+    {
+      "kind": "soot",
+      "at": [-3.5, -4.3],
+      "size": [0.6, 0.8],
+      "yaw": 90,
+      "lift": 2.2
+    },
+    {
+      "kind": "soot",
+      "at": [3.5, 2.5],
+      "size": [0.6, 0.8],
+      "yaw": 270,
+      "lift": 2.2
+    },
+    {
+      "kind": "soot",
+      "at": [-3.5, 2.5],
+      "size": [0.6, 0.8],
+      "yaw": 90,
+      "lift": 2.2
+    }
+  ]
+}

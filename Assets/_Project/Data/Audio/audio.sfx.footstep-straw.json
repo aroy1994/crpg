@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.footstep-straw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep on straw",
+  "description": "A step on loose straw: stables, barns and byres.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/footstep-straw_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-straw_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-straw_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-straw_04.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-straw_05.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

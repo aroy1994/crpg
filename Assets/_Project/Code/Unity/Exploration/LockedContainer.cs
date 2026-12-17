@@ -74,6 +74,21 @@ namespace Crpg.Unity.Exploration
 
         public bool Emptied { get; set; }
 
+        /// <summary>DD-4: a world object's lock, set up from its data when the scene starts.</summary>
+        public void Configure(string name, string lockGrade, string key, bool open)
+        {
+            DisplayName = name;
+            grade = lockGrade;
+            keyItemId = key ?? string.Empty;
+            _lock = null;
+            Lock.IsOpen = open;
+        }
+
+        /// <summary>DD-4: raised when the lock gives (a world object records it).</summary>
+        public event System.Action Unlocked;
+
+        public void RaiseUnlocked() => Unlocked?.Invoke();
+
         private LockState _lock;
     }
 }

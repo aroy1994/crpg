@@ -1,0 +1,406 @@
+{
+  "id": "dressing.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breach set dressing",
+  "description": "DD-7: vignettes for the Breach and the Elder halls (the miners who broke in, the Banner's scouts, and what the ages left), with mud, frost puddles and blast soot; listed in docs/world-objects.md.",
+  "scene": "Mine_Breach",
+  "vignettes": [
+    {
+      "id": "vignette.mine-breach.blasting-kit",
+      "name": "Blasting crew's leavings",
+      "why": "The crew that blew the crack open left their empty kegs and fuse in the rubble and did not come back for them.",
+      "at": [4.5, -4.6],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/powder_keg",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/fuse_coil",
+          "offset": [0.7, 0.3],
+          "yaw": 40,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [-0.8, 0.3],
+          "yaw": 10,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.5, -0.6],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [0.7, -0.6],
+          "yaw": 100,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.shoring-brought-in",
+      "name": "Shoring brought in",
+      "why": "Timber carried down to shore the crack, stacked and waiting; nobody would go further in to set it.",
+      "at": [4.8, 4.6],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_timber_box",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/mine_beam",
+          "offset": [0.6, -0.8],
+          "yaw": 85,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/saw",
+          "offset": [-0.9, -0.5],
+          "yaw": 30,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [0.9, 0.3],
+          "yaw": 140,
+          "scale": 0.92,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.fallen-ceiling",
+      "name": "Fallen ceiling",
+      "why": "Where the ward failed the hall roof is giving way; the stone that came down lies where it fell.",
+      "at": [22, 10.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/rubble_medium",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [1, 0.3],
+          "yaw": 110,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.9, -0.4],
+          "yaw": 250,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_b",
+          "offset": [0.3, -0.9],
+          "yaw": 60,
+          "scale": 1.02,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.lost-miners-tools",
+      "name": "Lost miners' tools",
+      "why": "Two miners wandered this far before the cold turned them back; they dropped what slowed them.",
+      "at": [27, -12],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0, 0.3],
+          "yaw": 70,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.7, -0.3],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.7, -0.2],
+          "yaw": 30,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.2, 0.9],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.scouts-marker",
+      "name": "Scouts' marker",
+      "why": "The Banner's scouts marked the way to the inner hall with a crate, a rope and a torch, so the others could follow.",
+      "at": [35, 12],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/torch_unlit",
+          "offset": [0.05, 0],
+          "yaw": 90,
+          "scale": 1.01,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0.8, -0.3],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.7, -0.3],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.scouts-cold-camp",
+      "name": "Scouts' cold camp",
+      "why": "The scouts slept here without a fire, a bedroll each and their food on a crate.",
+      "at": [74.5, 10],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/bedroll",
+          "offset": [0, 0],
+          "yaw": 80,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bedroll",
+          "offset": [1, -0.3],
+          "yaw": 95,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [-1, 0.3],
+          "yaw": 15,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [-1, 0.3],
+          "yaw": 40,
+          "scale": 0.98,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [-0.7, -0.7],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.frost-split-stone",
+      "name": "Frost-split stone",
+      "why": "The cold from the broken ward has split the floor stones here; frost has lifted the slabs out of their beds.",
+      "at": [70, -12],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/rubble_medium",
+          "offset": [0, 0],
+          "yaw": 60,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [0.9, 0.4],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_c",
+          "offset": [-0.9, 0.2],
+          "yaw": 140,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_a",
+          "offset": [0.2, -0.8],
+          "yaw": 220,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-breach.elder-offering-bowls",
+      "name": "Elder offering bowls",
+      "why": "Clay bowls and a jar left at the foot of the hall wall by whoever kept this place, so long ago that the rubble has half buried them.",
+      "at": [58.5, -6.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/bowl_clay",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bowl_clay",
+          "offset": [0.5, 0.3],
+          "yaw": 60,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "clutter/jar_clay_tall",
+          "offset": [-0.5, 0.4],
+          "yaw": 0,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [0.2, -0.7],
+          "yaw": 30,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/rock_a",
+          "offset": [-0.8, -0.4],
+          "yaw": 100,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "mud",
+      "at": [8.5, -3],
+      "size": [3, 3],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [5, 0],
+      "size": [3, 2.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [20, 0],
+      "size": [2, 16],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [22, -6],
+      "size": [1.6, 1.1],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [36, -10],
+      "size": [1.4, 0.9],
+      "yaw": 70,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [62, 6],
+      "size": [1.6, 1],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [75, -6],
+      "size": [1.4, 1],
+      "yaw": 50,
+      "lift": 0
+    },
+    {
+      "kind": "soot",
+      "at": [10.3, 4.2],
+      "size": [1.6, 2],
+      "yaw": 0,
+      "lift": 1.5
+    },
+    {
+      "kind": "soot",
+      "at": [10.3, -4.2],
+      "size": [1.6, 2],
+      "yaw": 0,
+      "lift": 1.5
+    },
+    {
+      "kind": "moss",
+      "at": [14.2, 12.2],
+      "size": [1.2, 1],
+      "yaw": 0,
+      "lift": 0.6
+    },
+    {
+      "kind": "path",
+      "at": [48, 0],
+      "size": [2, 10],
+      "yaw": 90,
+      "lift": 0
+    }
+  ]
+}

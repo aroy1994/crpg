@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-theft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Word of a theft",
+  "description": "DD-9 draft: word of a theft (overheard in passing).",
+  "lines": [
+    "Keep a hand on your purse. That lot has quick fingers.",
+    "Hettie says one of them took what wasn't theirs, and smiled doing it.",
+    "Thieves walking the street with swords on. Where's the sergeant?",
+    "Bar the shutters when that party comes by.",
+    "Heroes, they call themselves. My strongbox calls them something else."
+  ],
+  "requiresFlags": [
+    "flag.theft-seen"
+  ],
+  "requiresNotFlags": []
+}

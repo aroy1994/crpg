@@ -60,6 +60,15 @@ namespace Crpg.Game.Saves
         /// <summary>Z-5: the texts found and the book rewards given (missing in older saves: an empty Library).</summary>
         public LibraryState Library { get; set; } = new LibraryState();
 
+        /// <summary>DD-4: picked-up, searched and unlocked world objects and what's left in opened ones (none in older saves).</summary>
+        public List<WorldObjectState> WorldObjects { get; set; } = new List<WorldObjectState>();
+
+        /// <summary>DD-5: thefts seen and still to be noticed (missing in older saves: none).</summary>
+        public Crpg.Game.Theft.TheftState Thefts { get; set; }
+
+        /// <summary>DD-8: a weather override ("rain"; null: the weather turns by itself, from the clock).</summary>
+        public string WeatherOverride { get; set; }
+
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();
 
@@ -111,6 +120,24 @@ namespace Crpg.Game.Saves
 
         /// <summary>DD-3: the bodies lying in this scene and what's left on them (none in older saves).</summary>
         public List<BodyState> Bodies { get; set; } = new List<BodyState>();
+    }
+
+    /// <summary>DD-4: one world object's state. Items and Copper are written once it has been opened (null: as its data says).</summary>
+    public sealed class WorldObjectState
+    {
+        public string Id { get; set; }
+
+        public bool Stolen { get; set; }
+
+        public bool Taken { get; set; }
+
+        public bool Searched { get; set; }
+
+        public bool Unlocked { get; set; }
+
+        public List<JToken> Items { get; set; }
+
+        public int Copper { get; set; }
     }
 
     /// <summary>DD-3: one body in the saved scene.</summary>

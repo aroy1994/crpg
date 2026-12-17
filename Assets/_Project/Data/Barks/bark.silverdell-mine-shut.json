@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-mine-shut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "While the mine gate is shut",
+  "description": "DD-9 draft: while the mine gate is shut (overheard in passing).",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    "No pick, no pay. How long does a family live on waiting?",
+    "The Compact's crews are clearing the gate. Slow work, they say.",
+    "My man sits by that gate every dawn like a dog by a grave.",
+    "They'll open it when it's safe. Or when the money says so."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m2-entered-mine"
+  ]
+}

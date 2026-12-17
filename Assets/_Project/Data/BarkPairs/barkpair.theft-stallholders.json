@@ -1,0 +1,30 @@
+{
+  "id": "barkpair.theft-stallholders",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stallholders on a thief",
+  "description": "DD-9: two market stallholders.",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Watch that lot. I heard one of them helped themselves."
+    },
+    {
+      "speaker": "B",
+      "text": "Heard the same. Does Sergeant Moss know?"
+    },
+    {
+      "speaker": "A",
+      "text": "Moss has four guards and a whole town. What do you think?"
+    },
+    {
+      "speaker": "B",
+      "text": "I think I'll keep my eggs under the counter."
+    }
+  ],
+  "requiresFlags": [
+    "flag.theft-seen"
+  ],
+  "requiresNotFlags": []
+}

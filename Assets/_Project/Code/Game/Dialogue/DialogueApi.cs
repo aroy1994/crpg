@@ -698,6 +698,23 @@ namespace Crpg.Game.Dialogue
             Report($"Received {Crpg.Game.Inventory.Purse.Format(copper)}.");
         }
 
+        /// <summary>DD-5: the fine the watch asks for theft, in copper (settings.world-life).</summary>
+        public int TheftFine => Crpg.Game.Theft.TheftRules.Settings(Party.Registry).FineCopper;
+
+        /// <summary>DD-5: gives back what was stolen in town (what the party still carries).</summary>
+        public void ReturnStolen()
+        {
+            var count = Crpg.Game.Theft.TheftRules.ReturnStolen(Party);
+            Report(count == 0 ? "Nothing to give back." : $"Gave back {count} stolen item(s).");
+        }
+
+        /// <summary>DD-5: the sergeant has dealt with the party's thefts (she won't come again for these).</summary>
+        public void TheftSettled()
+        {
+            Party.Thefts.Confronted = true;
+            Party.Thefts.ForgetStolenInTown();
+        }
+
         /// <summary>Pays from the party purse; false (and nothing paid) when there isn't enough.</summary>
         public bool PayCopper(int copper)
         {

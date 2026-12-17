@@ -1,0 +1,52 @@
+{
+  "id": "examines.mine-upper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Upper Workings examine lines",
+  "description": "DD-6: short examine lines for key objects in Mine_UpperWorkings (the collapsed upper tunnels after the blast). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Mine_UpperWorkings",
+  "lines": [
+    {
+      "id": "examine.mine-upper-rockfall",
+      "target": "Rockfall",
+      "name": "The Rockfall",
+      "text": "Half the roof has come down here, timber and stone together. Somewhere under it a prop is still groaning."
+    },
+    {
+      "id": "examine.mine-upper-collapse-west",
+      "target": "Collapse West",
+      "name": "The Fallen Tunnel",
+      "text": "The tunnel ends in a wall of broken rock where there was a way through yesterday. Dust still hangs in the lamplight."
+    },
+    {
+      "id": "examine.mine-upper-tool-rack",
+      "target": "Tool Rack",
+      "name": "The Miners' Tools",
+      "text": "Picks and shovels still hang where the shift left them. Nobody came back for them."
+    },
+    {
+      "id": "examine.mine-upper-shaft-winch",
+      "target": "Mine Kit: Shaft Winch",
+      "name": "The Shaft Winch",
+      "text": "A hand winch over the old shaft, its rope frayed and its handle worn by a thousand turns. It still works, mostly."
+    },
+    {
+      "id": "examine.mine-upper-wrecked-cart",
+      "target": "Mine Kit: Wrecked Cart",
+      "name": "A Wrecked Ore Cart",
+      "text": "An ore cart thrown off its rails and folded against the wall like paper. The blast came down this tunnel hard."
+    },
+    {
+      "id": "examine.mine-upper-powder-kegs",
+      "target": "Powder Kegs",
+      "name": "Unmarked Powder",
+      "text": "Powder kegs with no Compact stamp on them, bound with army hoops. This is soldiers' powder, not miners'."
+    },
+    {
+      "id": "examine.mine-upper-fuse",
+      "target": "Fuse",
+      "name": "Fresh Fuse Cord",
+      "text": "A coil of new fuse cord, clean and dry, nothing like the tarred stuff the Compact uses. Somebody meant to bring down more of this mine."
+    }
+  ]
+}

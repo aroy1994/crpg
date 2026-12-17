@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.wind-fells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind on the fells",
+  "description": "Wind gusting over open high ground.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/wind-fells_01.ogg"
+  ],
+  "volume": 0.6,
+  "fade": 2
+}

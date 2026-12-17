@@ -154,8 +154,8 @@ namespace Crpg.Tests.EditMode.Game
 
         // ---- Footsteps ----
 
-        [TestCase("area.mine-upper-workings", "audio.sfx.footstep-stone")]
-        [TestCase("area.mine-breach", "audio.sfx.footstep-stone")]
+        [TestCase("area.mine-upper-workings", "audio.sfx.footstep-mine")]
+        [TestCase("area.mine-breach", "audio.sfx.footstep-mine")]
         [TestCase("area.chapel-st-wendel", "audio.sfx.footstep-stone")]
         [TestCase("area.lucky-strike", "audio.sfx.footstep-wood")]
         [TestCase("area.silverdell-diggings", "audio.sfx.footstep-dirt")]
@@ -171,7 +171,7 @@ namespace Crpg.Tests.EditMode.Game
         public void TheThreeFootstepCues_AllFire_AcrossStoneWoodAndMud()
         {
             var played = new List<string>();
-            foreach (var areaId in new[] { "area.mine-deep-works", "area.lucky-strike", "area.silverdell-old-dell" })
+            foreach (var areaId in new[] { "area.chapel-st-wendel", "area.lucky-strike", "area.silverdell-old-dell" })
             {
                 var area = Registry.Get<AreaData>(areaId);
                 var cadence = new FootstepCadence();
@@ -193,13 +193,26 @@ namespace Crpg.Tests.EditMode.Game
         {
             foreach (var area in Registry.OfType<AreaData>())
             {
-                CollectionAssert.Contains(new[] { Footsteps.Stone, Footsteps.Wood, Footsteps.Dirt }, Footsteps.SurfaceOf(area), area.Id);
+                CollectionAssert.Contains((System.Collections.ICollection)AreaData.Surfaces, Footsteps.SurfaceOf(area), area.Id);
             }
 
             Assert.AreEqual(Footsteps.Dirt, Footsteps.SurfaceOf(null), "nowhere in particular: earth");
             Assert.AreEqual(Footsteps.Dirt, Footsteps.SurfaceOf(new AreaData { Outdoors = true }));
             Assert.AreEqual(Footsteps.Stone, Footsteps.SurfaceOf(new AreaData { Outdoors = false }));
             Assert.AreEqual(AudioIds.FootstepDirt, Footsteps.CueFor("no-such-ground"));
+        }
+
+        [Test]
+        public void Steps_AreQuieterForSmallFolk_AndLouderInArmour()
+        {
+            var plain = Footsteps.GearScale(Crpg.Rules.Creatures.CreatureSize.Medium, null);
+            Assert.AreEqual(1f, plain);
+            Assert.Less(Footsteps.GearScale(Crpg.Rules.Creatures.CreatureSize.Small, null), plain, "a halfling treads lightly");
+            Assert.Greater(Footsteps.GearScale(Crpg.Rules.Creatures.CreatureSize.Medium, Crpg.Rules.Statistics.ProficiencyKeys.HeavyArmor), Footsteps.GearScale(Crpg.Rules.Creatures.CreatureSize.Medium, Crpg.Rules.Statistics.ProficiencyKeys.MediumArmor));
+            Assert.Greater(Footsteps.GearScale(Crpg.Rules.Creatures.CreatureSize.Medium, Crpg.Rules.Statistics.ProficiencyKeys.MediumArmor), plain);
+            Assert.AreEqual(AudioIds.FootstepMud, Footsteps.CueFor(Footsteps.Mud));
+            Assert.AreEqual(AudioIds.FootstepStraw, Footsteps.CueFor(Footsteps.Straw));
+            Assert.AreEqual(AudioIds.FootstepMine, Footsteps.CueFor(Footsteps.Mine));
         }
 
         [Test]

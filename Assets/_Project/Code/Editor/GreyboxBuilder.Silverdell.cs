@@ -370,6 +370,7 @@ namespace Crpg.Editor
             }, Outskirts, 1.2f);
             ChimneySmoke(env, life);
             SilverdellLife(env, life, lights);
+            SilverdellHomeRooms(env, lights); // DD-10
 
             // T-4: the main quest's town beats. Rook's hearing is in the chapel (Chapel_StWendel); back from the Upper
             // Workings (M4), the news and Sir Garrick's visit come wherever the player is in town.

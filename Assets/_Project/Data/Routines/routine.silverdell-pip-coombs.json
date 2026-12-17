@@ -1,0 +1,44 @@
+{
+  "id": "routine.silverdell-pip-coombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pip Coombs",
+  "description": "DD-10: Hester Coombs's boy: at home mornings and evenings, out on the green in the afternoon.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 13,
+      "activity": "work",
+      "spots": [
+        "silverdell.in-coombs"
+      ],
+      "task": "kneel"
+    },
+    {
+      "from": 13,
+      "to": 17,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 21,
+      "activity": "work",
+      "spots": [
+        "silverdell.in-coombs"
+      ],
+      "task": "talk"
+    },
+    {
+      "from": 21,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.in-coombs"
+      ]
+    }
+  ]
+}

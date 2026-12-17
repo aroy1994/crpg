@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-proof-thorne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the proof went to the Lady",
+  "description": "DD-9 draft: after the proof went to the lady (overheard in passing).",
+  "lines": [
+    "The Lady has her proof. Now the Duke has his excuse.",
+    "Riders from Harwick Keep at the manor gate. The Free Lords are waking.",
+    "If the Raven comes, he comes over the fells. Watch the west.",
+    "Old soldiers are oiling their boots again. Saints help us."
+  ],
+  "requiresFlags": [
+    "flag.m7-done",
+    "flag.m7-proof-thorne"
+  ],
+  "requiresNotFlags": []
+}

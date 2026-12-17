@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-silver",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Talk of the silver",
+  "description": "DD-9 draft: talk of the silver (overheard in passing).",
+  "lines": [
+    "Master Brack weighs the silver like it might bite him.",
+    "The Crown takes its tenth before a single pick is swung.",
+    "Half the Diggings came for the silver. The other half came for the miners' wages.",
+    "A vein that rich draws worse than rats.",
+    "Silver sings and men dance. Nobody's dancing this month."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

@@ -75,6 +75,9 @@ namespace Crpg.Unity.Exploration
         /// <summary>Something was opened and its contents put in the loot pile: the UI opens the loot window.</summary>
         public event Action LootReady;
 
+        /// <summary>DD-4: the exploration panel asks to search a world object's container (the UI walks over and opens it).</summary>
+        public event Action<Searchable> SearchRequested;
+
         public ExplorationTarget Selected { get; private set; }
 
         public AreaData CurrentArea { get; private set; }
@@ -190,6 +193,36 @@ namespace Crpg.Unity.Exploration
 
         private void Start()
         {
+            // DD-4: the world's pickups and containers take their contents and state from the party's ledger.
+            foreach (var thing in FindObjectsByType<WorldObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                thing.Bind(Party, Registry);
+            }
+
+            // DD-10: the animals (placeholders only with the developer switch on, until their models come).
+            Crpg.Unity.World.AnimalLife.Spawn(ContentSource.Registry, UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+
+            // DD-8: the weather outdoors.
+            if (GetComponent<Crpg.Unity.World.WeatherDirector>() == null)
+            {
+                gameObject.AddComponent<Crpg.Unity.World.WeatherDirector>();
+            }
+
+            // DD-6: examine lines hang on their objects.
+            foreach (var id in Examinable.BindAll(Registry))
+            {
+                Debug.LogWarning("DD-6: no object for examine line " + id);
+            }
+
+            // DD-5: owners robbed unseen earlier find out now (one note each; some always hold it against the party).
+            if (Party != null && Registry != null)
+            {
+                foreach (var owner in Crpg.Game.Theft.TheftRules.NoticeLater(Party, Registry))
+                {
+                    Log($"{Party.Standing.NoteName(owner)} has noticed something missing.");
+                }
+            }
+
             // DD-3: bodies saved with this scene lie where they fell (their figures aren't saved: a covered shape stands in).
             foreach (var body in GameSession.Bodies.All)
             {
@@ -429,6 +462,11 @@ namespace Crpg.Unity.Exploration
                         options.Add(($"Force Open ({forcer.Name}, Athletics)", () => Work(box, forcer, () => Locks.ForceOpen(forcer, lockState, settings, Roller))));
                     }
                 }
+                else if (box.GetComponent<Searchable>() is Searchable searchable)
+                {
+                    // DD-4: a world object's container opens its own search window.
+                    options.Add(("Search it", () => SearchRequested?.Invoke(searchable)));
+                }
                 else if (!box.Emptied)
                 {
                     options.Add(("Take the contents", () => TakeContents(box)));
@@ -535,6 +573,7 @@ namespace Crpg.Unity.Exploration
                 }
 
                 SetFlag(box.SetFlagWhenOpened);
+                box.RaiseUnlocked();
             }
         }
 
@@ -752,12 +791,14 @@ namespace Crpg.Unity.Exploration
             _brightness = Mathf.MoveTowards(_brightness, target, Time.deltaTime * 1.5f);
             if (_sun != null)
             {
-                _sun.intensity = _sunIntensity * _brightness;
+                // DD-8: cloud, rain and fog take some of the sun.
+                _sun.intensity = _sunIntensity * _brightness * Crpg.Unity.World.WeatherDirector.SunFactor;
             }
 
-            RenderSettings.ambientSkyColor = _sky * _brightness;
-            RenderSettings.ambientEquatorColor = _equator * _brightness;
-            RenderSettings.ambientGroundColor = _ground * _brightness;
+            var ambient = _brightness * Crpg.Unity.World.WeatherDirector.AmbientFactor;
+            RenderSettings.ambientSkyColor = Crpg.Unity.World.WeatherDirector.Grey(_sky) * ambient;
+            RenderSettings.ambientEquatorColor = Crpg.Unity.World.WeatherDirector.Grey(_equator) * ambient;
+            RenderSettings.ambientGroundColor = Crpg.Unity.World.WeatherDirector.Grey(_ground) * ambient;
         }
 
         private void RestoreLighting()

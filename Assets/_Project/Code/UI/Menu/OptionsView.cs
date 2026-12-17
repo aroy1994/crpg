@@ -298,6 +298,7 @@ namespace Crpg.UI.Menu
 
             // BB-6: the followed objective on the compass and at the screen edge.
             body.Add(Check("Objective markers", p.ObjectiveMarkers, on => { p.ObjectiveMarkers = on; ChangedGameplay(); }));
+            body.Add(Check("Weather", p.Weather, on => { p.Weather = on; ChangedGameplay(); }));
 
             body.Add(UiKit.Button("Show all hints again", () => { OptionsService.Hints.Reset(); OptionsService.Save(); Draw(); }, "menu-button"));
         }

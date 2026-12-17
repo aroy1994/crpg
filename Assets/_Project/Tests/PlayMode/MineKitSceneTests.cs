@@ -9,6 +9,7 @@ using Crpg.Unity.World;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace Crpg.Tests.PlayMode
@@ -83,7 +84,7 @@ namespace Crpg.Tests.PlayMode
                     // Measured on the ground: a notice on a wall above a crate is still in reach.
                     var nearest = box.ClosestPoint(new Vector3(at.x, box.center.y, at.z));
                     var distance = Vector2.Distance(new Vector2(nearest.x, nearest.z), new Vector2(at.x, at.z));
-                    Assert.GreaterOrEqual(distance, clear, $"{solid.name} at {solid.transform.position} stands within {clear} m of {what} at {at}");
+                    Assert.GreaterOrEqual(distance, clear, $"{solid.name} at {solid.transform.position} ({string.Join(", ", solid.GetComponents<Component>().Select(c => c.GetType().Name))}; {SceneManager.GetActiveScene().name}) stands within {clear} m of {what} at {at}");
                 }
             }
         }

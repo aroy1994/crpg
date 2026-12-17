@@ -1,0 +1,34 @@
+{
+  "id": "barkpair.widows-lamps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lamps in the windows",
+  "description": "DD-9: two village women.",
+  "areaId": "area.silverdell-old-dell",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "You've a lamp in your window again."
+    },
+    {
+      "speaker": "B",
+      "text": "Every night till Corvin's Night. Then I'll see."
+    },
+    {
+      "speaker": "A",
+      "text": "Your Tam was a good lad. Everyone says so."
+    },
+    {
+      "speaker": "B",
+      "text": "Everyone says so. He's still gone."
+    },
+    {
+      "speaker": "A",
+      "text": "Come and eat with us tonight. Don't sit alone."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

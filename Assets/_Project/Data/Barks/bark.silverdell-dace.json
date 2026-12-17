@@ -1,0 +1,16 @@
+{
+  "id": "bark.silverdell-dace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dace Hollin lives",
+  "description": "DD-9 draft: dace hollin lives (overheard in passing).",
+  "lines": [
+    "Young Dace Hollin's walking again. Says a stranger carried him out.",
+    "Dace's mother lights a candle for whoever pulled him out.",
+    "Someone came out of that blast and brought another with them."
+  ],
+  "requiresFlags": [
+    "flag.m1-miner-saved"
+  ],
+  "requiresNotFlags": []
+}

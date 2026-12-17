@@ -1,0 +1,58 @@
+{
+  "id": "examines.chapel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel of St. Wendel examine lines",
+  "description": "DD-6: short examine lines for key objects in Chapel_StWendel (inside the chapel, turned into a sickroom after the blast). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Chapel_StWendel",
+  "lines": [
+    {
+      "id": "examine.chapel-altar",
+      "target": "chapel_altar",
+      "name": "The Chapel Altar",
+      "text": "A plain stone altar under a white cloth, the Sevenfold Ray worked in gold thread along its edge. Candle wax has spilled down its front and nobody has had time to scrape it off."
+    },
+    {
+      "id": "examine.chapel-wendels-pick",
+      "target": "St. Wendel's Pick",
+      "name": "St. Wendel's Pick",
+      "text": "An old miner's pick hung on the wall, its handle black with age. The miners say it went down with the saint and came back up with him."
+    },
+    {
+      "id": "examine.chapel-sun-emblem",
+      "target": "sun_emblem (north wall)",
+      "name": "The Sevenfold Ray",
+      "text": "A gold ring with seven short rays, set high on the wall where the morning light finds it first."
+    },
+    {
+      "id": "examine.chapel-font",
+      "target": "chapel_font",
+      "name": "The Font",
+      "text": "A stone basin of holy water by the door. Most of the babies of Old Dell were named over it, and most of its dead were blessed beside it."
+    },
+    {
+      "id": "examine.chapel-offering-table",
+      "target": "chapel_offering_table",
+      "name": "The Offering Table",
+      "text": "A table for gifts to the chapel. Today it holds bread, a few coins, and a child's wooden pick carved for a father who did not come home."
+    },
+    {
+      "id": "examine.chapel-sickbed",
+      "target": "bedroll (west 1)",
+      "name": "A Sickbed",
+      "text": "A straw pallet with a folded blanket, still warm. The chapel has more wounded than beds since the blast."
+    },
+    {
+      "id": "examine.chapel-tobins-desk",
+      "target": "writing_desk (Father Tobin's (book rest))",
+      "name": "Father Tobin's Desk",
+      "text": "A small desk crowded with letters, a burned-down candle and a list of names with some of them crossed through. The ink is still wet on the last line."
+    },
+    {
+      "id": "examine.chapel-tobins-chest",
+      "target": "chest_wood (Father Tobin's)",
+      "name": "Father Tobin's Chest",
+      "text": "A plain wooden chest with a good lock. Bandages and clean linen are folded on its lid, ready to hand."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "audio.sfx.footstep-mine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Footstep in the mine",
+  "description": "A step on rock and loose gravel underground.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/footstep-mine_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mine_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mine_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mine_04.ogg",
+    "Assets/_Project/Audio/Processed/sfx/footstep-mine_05.ogg"
+  ],
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

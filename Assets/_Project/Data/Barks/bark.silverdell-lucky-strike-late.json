@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-lucky-strike-late",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lucky Strike talk after the council",
+  "description": "DD-9 draft: lucky strike talk after the council (overheard in passing).",
+  "areaId": "area.lucky-strike",
+  "lines": [
+    "Fiddle's back and Barnaby's laughing. The world's still turning, then.",
+    "A cup to the dead of the Deepdelve. Drink it slow.",
+    "My tab's cleared, Barnaby. Well. Half cleared.",
+    "Picks by day, cider by night. Like nothing happened. Almost."
+  ],
+  "requiresFlags": [
+    "flag.m7-done"
+  ],
+  "requiresNotFlags": []
+}

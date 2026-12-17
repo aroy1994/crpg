@@ -1,0 +1,52 @@
+{
+  "id": "examines.opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deepdelve mine (the opening) examine lines",
+  "description": "DD-6: short examine lines for key objects in Opening_Deepdelve (the pit-head and the deep gallery on the morning of the blast). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Opening_Deepdelve",
+  "lines": [
+    {
+      "id": "examine.opening-headframe",
+      "target": "Headframe",
+      "name": "The Headframe",
+      "text": "A tall timber headframe over the old shaft, its wheel creaking as buckets come up out of the dark. The wood is still pale; none of this is more than three years old."
+    },
+    {
+      "id": "examine.opening-mine-mouth",
+      "target": "Mine Mouth",
+      "name": "The Mine Mouth",
+      "text": "The Deepdelve opens into the hillside, propped with fresh timber and breathing out cold air that smells of wet rock and lamp oil."
+    },
+    {
+      "id": "examine.opening-powder",
+      "target": "Powder",
+      "name": "Compact Powder",
+      "text": "Blasting powder in squat kegs, each stamped with the Compact's crossed picks. Kept well back from the fire, the way the rules say."
+    },
+    {
+      "id": "examine.opening-tool-rack",
+      "target": "Tool Rack",
+      "name": "The Tool Rack",
+      "text": "Picks, shovels and sledges hang in a row, worn bright where hands hold them. Every gap in the rack is a miner below."
+    },
+    {
+      "id": "examine.opening-mine-gate",
+      "target": "Mine Kit: Mine Gate",
+      "name": "The Mine Gate",
+      "text": "A heavy timber frame across the way in, hung with a lantern. Every miner touches the post on the way down, for luck."
+    },
+    {
+      "id": "examine.opening-carvings",
+      "target": "Carvings",
+      "name": "The Carvings",
+      "text": "The wall at the end of the gallery isn't rock. It is black and smooth as a church window, cut with rings no pick could make, and the lamps burn low beside it."
+    },
+    {
+      "id": "examine.opening-gate-collapse",
+      "target": "Gate Collapse",
+      "name": "The Fall at the Gate",
+      "text": "Rock and broken props fill the way you came in. Whatever brought it down was no gas pocket."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.pickup-paper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pick up paper",
+  "description": "A letter, note or page is picked up.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/pickup-paper_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-paper_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-paper_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-paper_04.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

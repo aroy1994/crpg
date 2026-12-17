@@ -1,0 +1,362 @@
+{
+  "id": "worldobjects.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Breach world objects",
+  "description": "DD-4: hand-placed pickups and containers in The Breach, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Mine_Breach",
+  "objects": [
+    {
+      "id": "wo.mine-breach.miners-lamp",
+      "kind": "pickup",
+      "model": "lantern_iron",
+      "name": "Miner's Lamp",
+      "offset": [7, -1.6],
+      "yaw": 15,
+      "items": [
+        "item.lantern-hooded"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A deep gallery lamp that fell through the crack when the floor split."
+    },
+    {
+      "id": "wo.mine-breach.blast-thrown-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Blast-Thrown Crate",
+      "offset": [10, 4.6],
+      "yaw": 62,
+      "items": [
+        "item.torch",
+        "item.torch",
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A supply crate from the deep gallery above, thrown down the crack by the blast."
+    },
+    {
+      "id": "wo.mine-breach.hall-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [16.4, 2.6],
+      "yaw": 109,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Someone came this far with a candle, set it down and did not pick it up again."
+    },
+    {
+      "id": "wo.mine-breach.sealed-niche-jar",
+      "kind": "container",
+      "model": "jar_clay_lidded",
+      "name": "Sealed Niche Jar",
+      "offset": [15, 10.6],
+      "yaw": 156,
+      "items": [],
+      "copper": 150,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A sealed jar in the warden's alcove, full of tarnished coins of a stamp no one in the vale knows; they are worth their silver."
+    },
+    {
+      "id": "wo.mine-breach.wandering-miners-satchel",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Miner's Satchel",
+      "offset": [15, -10.4],
+      "yaw": 203,
+      "items": [
+        "item.letter-home",
+        "item.food-scraps"
+      ],
+      "copper": 18,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner who climbed down after the blast, looking for his mates, set his satchel down here."
+    },
+    {
+      "id": "wo.mine-breach.lucky-charm",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Lucky Silver Charm",
+      "offset": [18.6, 11],
+      "yaw": 250,
+      "items": [
+        "item.lucky-charm"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by the same lost miner, or another like him."
+    },
+    {
+      "id": "wo.mine-breach.frosted-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Frost-Rimed Tin Cup",
+      "offset": [24, -8.6],
+      "yaw": 297,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner's cup, rimed with a frost that should not form this deep."
+    },
+    {
+      "id": "wo.mine-breach.frost-cracked-mug",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Frost-Cracked Mug",
+      "offset": [30, -11],
+      "yaw": 344,
+      "items": [
+        "item.mug"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Carried down from the gallery and dropped by the cartouche."
+    },
+    {
+      "id": "wo.mine-breach.bent-lamp-hook",
+      "kind": "pickup",
+      "model": "spikes_bundle",
+      "name": "Bent Lamp Hook",
+      "offset": [34, -4],
+      "yaw": 31,
+      "items": [
+        "item.scrap-iron"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A lamp bracket from the deep gallery, twisted in the blast and thrown down here."
+    },
+    {
+      "id": "wo.mine-breach.rat-hoard",
+      "kind": "pickup",
+      "model": "coin_heap_copper",
+      "name": "Touched Rats' Hoard",
+      "offset": [36, 6.4],
+      "yaw": 78,
+      "items": [],
+      "copper": 16,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The Touched rats still hoard bright things the way ordinary rats do."
+    },
+    {
+      "id": "wo.mine-breach.banner-scouts-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Banner Scout's Pack",
+      "offset": [39.4, -8.6],
+      "yaw": 125,
+      "items": [
+        "item.thieves-toolkit"
+      ],
+      "copper": 40,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The scout Vettel sent down the crack got this far before something found him."
+    },
+    {
+      "id": "wo.mine-breach.chalk-arrows",
+      "kind": "pickup",
+      "model": "chisel",
+      "name": "Dropped Chalk",
+      "offset": [40.6, 9.6],
+      "yaw": 172,
+      "items": [
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Someone chalked arrows on the pillars to find the way back, then stopped."
+    },
+    {
+      "id": "wo.mine-breach.passage-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token",
+      "offset": [46.6, -1.6],
+      "yaw": 219,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner's luck token, dropped where the ward stones begin."
+    },
+    {
+      "id": "wo.mine-breach.lost-tinderbox",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Tinderbox",
+      "offset": [52.6, 1.6],
+      "yaw": 266,
+      "items": [
+        "item.flint-and-steel"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by the Banner scout as he went on toward the far hall."
+    },
+    {
+      "id": "wo.mine-breach.tally-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Cracked Tally Box",
+      "offset": [58.6, 4],
+      "yaw": 313,
+      "items": [],
+      "copper": 220,
+      "lock": "poor",
+      "key": "",
+      "owner": "",
+      "why": "The deep gallery's tally box fell through the crack and slid into the far hall; it is dented but still locked."
+    },
+    {
+      "id": "wo.mine-breach.sleepers-bundle",
+      "kind": "container",
+      "model": "sack_slumped",
+      "name": "Sleeper's Bundle",
+      "offset": [60, -10.6],
+      "yaw": 0,
+      "items": [
+        "item.food-scraps",
+        "item.flint-and-steel"
+      ],
+      "copper": 22,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner who came down after the blast fell into the quiet sleep here and was carried out without his bundle."
+    },
+    {
+      "id": "wo.mine-breach.far-hall-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Waterskin",
+      "offset": [60.4, 9.6],
+      "yaw": 47,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Left by the lost miner when the cold grew too much."
+    },
+    {
+      "id": "wo.mine-breach.far-hall-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [64, -9.4],
+      "yaw": 94,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The Banner scout's whetstone, the last thing of his that anyone will find."
+    },
+    {
+      "id": "wo.mine-breach.ring-coin",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Tarnished Ring-Coin",
+      "offset": [72, -10.6],
+      "yaw": 141,
+      "items": [],
+      "copper": 25,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A coin of no stamp anyone in the vale knows, ringed like the floor; worth its silver."
+    },
+    {
+      "id": "wo.mine-breach.stoppered-vial",
+      "kind": "pickup",
+      "model": "potion_round_amber",
+      "name": "Stoppered Vial",
+      "offset": [76, -3.6],
+      "yaw": 188,
+      "items": [
+        "item.minor-healing-potion"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A healing draught from the deep gallery's medicine bag, which split open when something dragged it this far."
+    },
+    {
+      "id": "wo.mine-breach.gallery-medicine-bag",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Gallery Medicine Bag",
+      "offset": [80.6, 12],
+      "yaw": 235,
+      "items": [
+        "item.healing-potion-lesser",
+        "item.1st-rank-scroll@spell.heal",
+        "item.linen-bandages"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The deep gallery crew's medicine bag, with a scroll Father Tobin blessed for them; it fell through the crack and something dragged it to the far corner."
+    },
+    {
+      "id": "wo.mine-breach.frost-rimed-sack",
+      "kind": "container",
+      "model": "sack_tied",
+      "name": "Frost-Rimed Sack",
+      "offset": [80, -11.4],
+      "yaw": 282,
+      "items": [
+        "item.food-scraps",
+        "item.food-scraps",
+        "item.rations"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The Touched rats dragged the deep gallery's food sack into the farthest corner."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "barkpair.after-council",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the council",
+  "description": "DD-9: two townsfolk.",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "So. Who got the proof in the end?"
+    },
+    {
+      "speaker": "B",
+      "text": "Depends who's asking, and who's paying."
+    },
+    {
+      "speaker": "A",
+      "text": "Don't be clever. Is it war or isn't it?"
+    },
+    {
+      "speaker": "B",
+      "text": "It's Leaffall. Ask me again in spring."
+    }
+  ],
+  "requiresFlags": [
+    "flag.m7-done"
+  ],
+  "requiresNotFlags": []
+}

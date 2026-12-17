@@ -1,0 +1,58 @@
+{
+  "id": "examines.mine-breach",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Breach examine lines",
+  "description": "DD-6: short examine lines for key objects in Mine_Breach (where the blast broke through into old black stone; townsfolk words only). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Mine_Breach",
+  "lines": [
+    {
+      "id": "examine.mine-breach-breach-edge",
+      "target": "Breach Edge North",
+      "name": "The Breach",
+      "text": "The rough mine rock simply stops here, broken off against stone as black and smooth as a church window. There is not a tool mark on it anywhere."
+    },
+    {
+      "id": "examine.mine-breach-blast-rubble",
+      "target": "Blast Rubble",
+      "name": "Blast Rubble",
+      "text": "Mine rock and splintered props, blown in through the wall. Fresh rubble on a floor that looks as if no one has walked it in an age."
+    },
+    {
+      "id": "examine.mine-breach-ring-arch",
+      "target": "Ring Arch West",
+      "name": "A Ring Arch",
+      "text": "A doorway made of one great ring of stone, too tall and too narrow for anyone to pass through easily. Cold, pale light runs in a groove around it."
+    },
+    {
+      "id": "examine.mine-breach-fallen-pillar",
+      "target": "Fallen Pillar",
+      "name": "A Fallen Pillar",
+      "text": "A round pillar lies broken across the floor. A thin groove winds up its length like a vine, and the light that ran in it has gone out."
+    },
+    {
+      "id": "examine.mine-breach-dark-well",
+      "target": "Dark Well",
+      "name": "The Dark Well",
+      "text": "A round shaft of black water, perfectly still. Your torch shows in it small and far away, as if the water were very deep, or not water at all."
+    },
+    {
+      "id": "examine.mine-breach-broken-ring-stone",
+      "target": "Broken Ward Stone",
+      "name": "The Broken Ring-Stone",
+      "text": "A great egg of stone, carved with rings and split down the middle. Violet frost creeps out of the crack, and the cold around it bites to the bone."
+    },
+    {
+      "id": "examine.mine-breach-mended-ring-stone",
+      "target": "Mended Ward Stone",
+      "name": "The Mended Ring-Stone",
+      "text": "The split stone holds together again, and light moves inside it, slow and steady. The frost has gone, and its hum is low and even."
+    },
+    {
+      "id": "examine.mine-breach-opened-door",
+      "target": "The Opened Door",
+      "name": "The Opened Door",
+      "text": "A round door of the same black stone, standing open a hand's width. The frost on its threshold is violet, and it all points outward."
+    }
+  ]
+}

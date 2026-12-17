@@ -1,0 +1,142 @@
+{
+  "id": "examines.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell examine lines",
+  "description": "DD-6: short examine lines for key objects in Silverdell (Old Dell, the Diggings, the mine gate and the outskirts). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Silverdell",
+  "lines": [
+    {
+      "id": "examine.silverdell-well",
+      "target": "Well",
+      "name": "The Town Well",
+      "text": "The Dell's old well, its stones worn smooth by a hundred years of buckets. The water still runs clear here, even if the Silverrun doesn't."
+    },
+    {
+      "id": "examine.silverdell-green-banner",
+      "target": "Green Banner",
+      "name": "The Lady's Banner",
+      "text": "Thorne green, flying over the village green. It has faded in the sun and been mended more than once, like the house it stands for."
+    },
+    {
+      "id": "examine.silverdell-thorne-manor",
+      "target": "Thorne Manor",
+      "name": "Thorne Manor",
+      "text": "A modest stone house with a wall around it, more farm than fortress. Three white thorns, points up, are carved over the gate: the Thornes' sign, and their whole motto in one word, Rooted."
+    },
+    {
+      "id": "examine.silverdell-chapel",
+      "target": "Chapel of St. Wendel",
+      "name": "The Chapel of St. Wendel",
+      "text": "The miners' chapel, older than the town around it. Over the door a big carving of St. Wendel's pick crossed with a stalk of wheat has gone green with moss."
+    },
+    {
+      "id": "examine.silverdell-chapel-candles",
+      "target": "Chapel Candles",
+      "name": "Candles for the Dead",
+      "text": "Stubs of candle crowd the chapel step, some burned down to puddles of wax. People light them for the men still under the hill."
+    },
+    {
+      "id": "examine.silverdell-list-of-the-dead",
+      "target": "Readable List of the Dead",
+      "name": "The List of the Dead",
+      "text": "A sheet nailed to the chapel door, the ink run a little in the damp. People stop in front of it, read it again, and walk on without speaking."
+    },
+    {
+      "id": "examine.silverdell-mill-wheel",
+      "target": "Mill Wheel",
+      "name": "The Mill Wheel",
+      "text": "The old mill wheel turns slow and patient in its race. The water that drives it runs grey with mine silt these days."
+    },
+    {
+      "id": "examine.silverdell-lucky-strike",
+      "target": "Lucky Strike",
+      "name": "The Lucky Strike",
+      "text": "The Diggings' tavern, built in a hurry and patched ever since. Its sign shows a pick striking a star, and its door is never shut for long."
+    },
+    {
+      "id": "examine.silverdell-assay-house",
+      "target": "Assay House",
+      "name": "The Assay House",
+      "text": "Where the month's silver is weighed and split. The shutters are barred; with the mine shut there is nothing to weigh but worry."
+    },
+    {
+      "id": "examine.silverdell-counting-house",
+      "target": "Fennimore Counting-House",
+      "name": "The Fennimore Counting-House",
+      "text": "The only building in the Diggings with glass in every window. Gold scales on purple hang over the door, and under them the words every debtor knows: all debts come due."
+    },
+    {
+      "id": "examine.silverdell-guildhall",
+      "target": "Compact Guildhall",
+      "name": "The Compact Guildhall",
+      "text": "The Deepdelve Compact's hall, its door marked with two crossed picks under a mountain. Black cloth hangs from the shutters for the dead."
+    },
+    {
+      "id": "examine.silverdell-ashen-proclamation",
+      "target": "Readable Ashen Proclamation",
+      "name": "The Ashen Proclamation",
+      "text": "A red-bordered notice under the flaming-sword seal, nailed up where the whole market must pass it. Someone has tried to tear a corner off and thought better of it."
+    },
+    {
+      "id": "examine.silverdell-mine-mouth",
+      "target": "Mine Mouth",
+      "name": "The Mine Gate",
+      "text": "The Deepdelve's mouth, dark under its timber frame. Since the blast nobody goes in without the guild's word, and some won't walk past it after dusk."
+    },
+    {
+      "id": "examine.silverdell-headframe",
+      "target": "Headframe",
+      "name": "The Headframe",
+      "text": "The pit-head wheel stands still. Rope hangs slack from it, and no buckets have come up since the morning of the blast."
+    },
+    {
+      "id": "examine.silverdell-powder-kegs",
+      "target": "Powder Kegs",
+      "name": "Powder by the Gate",
+      "text": "Compact powder, every keg stamped with the crossed picks and counted twice a day now. Nobody lingers near them."
+    },
+    {
+      "id": "examine.silverdell-mine-gate-board",
+      "target": "Mine Gate Board",
+      "name": "The Compact's Board",
+      "text": "The guild's board by the gate, its notices torn down in the angry first days. A few nails still hold scraps of paper too wet to read."
+    },
+    {
+      "id": "examine.silverdell-burned-cart",
+      "target": "Broken Cart",
+      "name": "A Burned Cart",
+      "text": "A carter's wagon pushed off the road, one wheel smashed and the bed scorched black. Whoever stopped it took everything worth carrying."
+    },
+    {
+      "id": "examine.silverdell-company-banner",
+      "target": "Company Banner",
+      "name": "The Grey Company's Flag",
+      "text": "A plain grey flag with a single white stripe. The colours of whatever army it once served have been cut away."
+    },
+    {
+      "id": "examine.silverdell-company-spears",
+      "target": "Company Tent 1",
+      "name": "Stacked Spears",
+      "text": "Spears stand stacked by the tent door, heads together, the way old soldiers do it without thinking. Every one of them is clean and sharp."
+    },
+    {
+      "id": "examine.silverdell-pawnshop",
+      "target": "Pawnshop",
+      "name": "Tarrow's Pawnshop",
+      "text": "A lean-to full of other people's things: pots, boots, a fiddle with no strings, a miner's lamp. Jem Tarrow buys almost anything and asks fewer questions than he should."
+    },
+    {
+      "id": "examine.silverdell-tithe-barn",
+      "target": "Tithe Barn",
+      "name": "The Tithe Barn",
+      "text": "A long old barn of stone and thatch, older than the mine and older than the Thornes' charter. The farmers of Old Dell say it is theirs. So does the Church."
+    },
+    {
+      "id": "examine.silverdell-elsas-hut",
+      "target": "Elsa's Hut",
+      "name": "A Hut at the Woods' Edge",
+      "text": "A low lean-to of branches and turf, half hidden under the trees. A twig knotted into a loop hangs by the door."
+    }
+  ]
+}

@@ -1,0 +1,1710 @@
+{
+  "id": "dressing.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell set dressing",
+  "description": "DD-7: vignettes for Old Dell, the market, the Diggings, the gate yard and the Grey Company camp, with worn ground; listed in docs/world-objects.md.",
+  "scene": "Silverdell",
+  "vignettes": [
+    {
+      "id": "vignette.silverdell.mill-bakehouse",
+      "name": "Mill bakehouse",
+      "why": "The baker works the mill ovens: loaves cool on a trestle beside the flour sacks before the morning carry to the market. The stool by the warm wall is where the mill cat sleeps (no cat model yet).",
+      "at": [-44.8, -5.2],
+      "yaw": 8,
+      "pieces": [
+        {
+          "model": "clutter/work_table",
+          "offset": [0, 0],
+          "yaw": 90,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [-0.3, 0.1],
+          "yaw": 20,
+          "scale": 0.93,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [0.25, -0.15],
+          "yaw": 140,
+          "scale": 0.95,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [1.1, -0.6],
+          "yaw": 30,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [-1.3, -0.5],
+          "yaw": 210,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-1.5, 0.4],
+          "yaw": 75,
+          "scale": 0.98,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [1.2, 0.7],
+          "yaw": 15,
+          "scale": 1.02,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.thatcher-hens",
+      "name": "Thatchers' hen corner",
+      "why": "The Thatchers keep hens by their west wall; the egg money in the jar by the door comes from here. A crate stands in for the coop, with grain and a water dish (no hen or coop model yet).",
+      "at": [-34.6, 8.6],
+      "yaw": 350,
+      "pieces": [
+        {
+          "model": "clutter/crate_open",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_seeds",
+          "offset": [0.9, 0.5],
+          "yaw": 60,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [0.7, -0.6],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.9, -0.4],
+          "yaw": 120,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bowl_wood",
+          "offset": [-0.5, 0.8],
+          "yaw": 200,
+          "scale": 1.03,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.larch-doorstep",
+      "name": "Larch child's step",
+      "why": "Hettie Larch's youngest plays on the step while her mother takes in washing: a basket of windfall apples and a wooden spoon for a sword (no toy model yet).",
+      "at": [-17.8, 4.4],
+      "yaw": 15,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 0.98,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bowl_clay",
+          "offset": [0.05, -0.05],
+          "yaw": 0,
+          "scale": 1.05,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [0.7, 0.3],
+          "yaw": 0,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [0.7, 0.3],
+          "yaw": 40,
+          "scale": 0.95,
+          "lift": 0.08
+        },
+        {
+          "model": "clutter/spoon_wood",
+          "offset": [-0.45, 0.5],
+          "yaw": 70,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.long-cottage-step",
+      "name": "Mending on the step",
+      "why": "Whoever lives in the long cottage sits out on the front step to mend in the light; the rain barrel catches what runs off the roof.",
+      "at": [-12.8, 21.2],
+      "yaw": 345,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 200,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pouch_cloth",
+          "offset": [0, 0.05],
+          "yaw": 80,
+          "scale": 1.03,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0.7, 0.2],
+          "yaw": 30,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [-1.1, 0.6],
+          "yaw": 0,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.6, -0.5],
+          "yaw": 45,
+          "scale": 1.05,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.chapel-yard-tools",
+      "name": "Chapel yard tools",
+      "why": "Behind the chapel, where the burials are dug: the spade, rope and lantern of whoever keeps the chapel yard, out of sight of the mourners.",
+      "at": [-23, 35.5],
+      "yaw": 10,
+      "pieces": [
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0, 0.6],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [0.9, 0.2],
+          "yaw": 75,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.9, -0.2],
+          "yaw": 30,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.4, -0.6],
+          "yaw": 120,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.4, -0.6],
+          "yaw": 15,
+          "scale": 0.96,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.coombs-side-door",
+      "name": "Coombs's side door",
+      "why": "The Coombs house is a miner's house: the foreman's spare pick and lamp wait by the side door, his flask on the stool, ready for the first shift.",
+      "at": [-11.8, -9.6],
+      "yaw": 5,
+      "pieces": [
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0, 0.4],
+          "yaw": 80,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.5, -0.2],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [-0.5, -0.4],
+          "yaw": 300,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/waterskin",
+          "offset": [-0.5, -0.4],
+          "yaw": 20,
+          "scale": 1.01,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.4, 0.9],
+          "yaw": 60,
+          "scale": 1.06,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.tithe-cart",
+      "name": "Tithe cart on the green",
+      "why": "Farmers bring the tithe in by cart and wait on the green for the steward's count: sacks half off-loaded, hay for the ox.",
+      "at": [-24.5, -9.5],
+      "yaw": 20,
+      "pieces": [
+        {
+          "model": "b2-dressing/cart",
+          "offset": [0, 0],
+          "yaw": 90,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [1.6, 0.9],
+          "yaw": 10,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [1.9, 0.4],
+          "yaw": 70,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [-1.6, 1],
+          "yaw": 5,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pitchfork",
+          "offset": [-1.8, -0.6],
+          "yaw": 150,
+          "scale": 1.02,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.elsa-drying-frame",
+      "name": "Elsa's drying frame",
+      "why": "Elsa Reed dries her roots and leaves in the open beside her hut; the little cauldron is for the brews she sells to people who can't pay the chapel.",
+      "at": [-26.5, -37],
+      "yaw": 350,
+      "pieces": [
+        {
+          "model": "clutter/drying_rack",
+          "offset": [0, 0.3],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/herbs_hanging",
+          "offset": [0.9, 0.6],
+          "yaw": 30,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [1.1, -0.5],
+          "yaw": 20,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [-0.9, -0.5],
+          "yaw": 40,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mortar_pestle",
+          "offset": [-0.9, -0.5],
+          "yaw": 10,
+          "scale": 0.97,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/cauldron_small",
+          "offset": [-0.2, -1.1],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.field-edge",
+      "name": "Gleaners' baskets",
+      "why": "Where the fields meet the cottages, the day's pickings wait in baskets with a hoe dropped beside them.",
+      "at": [-55.3, -15.2],
+      "yaw": 30,
+      "pieces": [
+        {
+          "model": "clutter/hoe",
+          "offset": [0, 0.5],
+          "yaw": 100,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [0.6, -0.3],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/carrots_bunch",
+          "offset": [0.6, -0.3],
+          "yaw": 40,
+          "scale": 0.95,
+          "lift": 0.08
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-0.6, -0.2],
+          "yaw": 200,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [0.1, -0.8],
+          "yaw": 0,
+          "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [-0.15, -1.05],
+          "yaw": 70,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.tavern-stable-corner",
+      "name": "Tavern stable corner",
+      "why": "Riders who stop at the Lucky Strike tie up at the rail and their horses are fed here, beside the inn's west wall: hay, a trough and the pot-boy's pitchfork.",
+      "at": [7.2, 10.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/hay_bale",
+          "offset": [0, 0.6],
+          "yaw": 5,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [0.05, 0.62],
+          "yaw": 80,
+          "scale": 0.95,
+          "lift": 0.45
+        },
+        {
+          "model": "b2-dressing/trough",
+          "offset": [1.4, -0.3],
+          "yaw": 90,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pitchfork",
+          "offset": [-1, 0.3],
+          "yaw": 20,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/horseshoe",
+          "offset": [-0.6, -0.7],
+          "yaw": 30,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [1.2, -1.2],
+          "yaw": 0,
+          "scale": 0.93,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.race-rinsing",
+      "name": "Rinsing at the race",
+      "why": "Old Dell rinses its linen at the head of the mill race, upstream of the wheel; the wet sheets go home in the basket.",
+      "at": [-56.5, 7.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/basin_stone",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0.9, 0.3],
+          "yaw": 40,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.8, 0.2],
+          "yaw": 0,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-0.5, -0.7],
+          "yaw": 100,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pouch_cloth",
+          "offset": [0.4, -0.5],
+          "yaw": 60,
+          "scale": 0.93,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.pike-drying-rack",
+      "name": "Pike's drying rack",
+      "why": "Goodwife Pike dries her herbs on a rack behind the stalls, where the afternoon sun reaches; the jars are what she has already ground.",
+      "at": [9, -6.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/drying_rack",
+          "offset": [0, 0.2],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/herb_bundle",
+          "offset": [0.9, -0.4],
+          "yaw": 30,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [-0.9, -0.3],
+          "yaw": 15,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [-0.9, 0.55],
+          "yaw": 10,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/jar_herbs_glass",
+          "offset": [-0.9, 0.55],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0.5
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.tinker-pitch",
+      "name": "Tinker's pitch",
+      "why": "A travelling tinker mends pots at the market's south end, away from the stallholders' counters: a stool, his hammer and a heap of dented ironware.",
+      "at": [-9, -19.5],
+      "yaw": 340,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hammer",
+          "offset": [0.05, 0],
+          "yaw": 70,
+          "scale": 0.95,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/pot_iron",
+          "offset": [0.7, 0.2],
+          "yaw": 0,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pan_iron",
+          "offset": [0.9, -0.4],
+          "yaw": 60,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/kettle_copper",
+          "offset": [-0.6, 0.5],
+          "yaw": 120,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [-0.8, -0.5],
+          "yaw": 200,
+          "scale": 1.08,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.market-scraps",
+      "name": "Spoiled greens",
+      "why": "Where the stallholders throw what will not sell; the Diggings children pick it over at closing.",
+      "at": [9.6, -18.6],
+      "yaw": 25,
+      "pieces": [
+        {
+          "model": "clutter/crate_open",
+          "offset": [0, 0],
+          "yaw": 5,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 1.07,
+          "lift": 0.25
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [0.9, 0.3],
+          "yaw": 80,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-0.8, 0.4],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/carrots_bunch",
+          "offset": [-0.8, 0.4],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0.08
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [0.4, -0.7],
+          "yaw": 30,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.smithy-back-yard",
+      "name": "Smithy back yard",
+      "why": "Ironvein's yard behind the forge: a cart waiting for a new wheel, and the scrap pile that every smith keeps for when iron runs short.",
+      "at": [46.8, -4.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/cart",
+          "offset": [0, 0.2],
+          "yaw": 10,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bar_stock",
+          "offset": [-1.6, -0.6],
+          "yaw": 30,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/chain_length",
+          "offset": [-1.4, 0.6],
+          "yaw": 100,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hinge_strap",
+          "offset": [-1.9, 0.1],
+          "yaw": 200,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/horseshoe",
+          "offset": [-1.2, -0.1],
+          "yaw": 15,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sledge",
+          "offset": [1.7, -0.7],
+          "yaw": 80,
+          "scale": 1.08,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.diggings-laundry",
+      "name": "Washing between the tents",
+      "why": "The prospectors and pawnbroker's people share a line strung between the tents; anything left out overnight is fair game in the Diggings.",
+      "at": [21.8, -17.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-life/washing_posts",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "b2-life/washing_shirt",
+          "offset": [1.5, 0],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_trousers",
+          "offset": [0.3, 0],
+          "yaw": 0,
+          "scale": 1.05,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_cloth_red",
+          "offset": [-0.9, 0],
+          "yaw": 0,
+          "scale": 1.03,
+          "lift": 2.05
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [0.6, 0.9],
+          "yaw": 20,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-1.4, 0.8],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.miners-snap",
+      "name": "Miner's lunch on a crate",
+      "why": "A miner waiting for the shift bell eats by the track: bread, cheese and a mug on a crate, pick and lamp to hand.",
+      "at": [38.6, 10.2],
+      "yaw": 12,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [0.1, 0.05],
+          "yaw": 60,
+          "scale": 1.02,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/cheese_wedge",
+          "offset": [-0.15, -0.1],
+          "yaw": 200,
+          "scale": 0.94,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/mug_pewter",
+          "offset": [0.2, -0.15],
+          "yaw": 0,
+          "scale": 0.92,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.8, 0.3],
+          "yaw": 75,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.7, 0.3],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.assay-samples",
+      "name": "Ore waiting for the assay",
+      "why": "Prospectors leave their samples at the assay house side door in sacks and baskets, each tagged, until Master Brack weighs them.",
+      "at": [26, 7.5],
+      "yaw": 350,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 5,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/balance_scale",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 1.08,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [0.9, 0.3],
+          "yaw": 30,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [0.8, -0.5],
+          "yaw": 110,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.9, 0.2],
+          "yaw": 40,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-0.8, -0.6],
+          "yaw": 0,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.tavern-empties",
+      "name": "Tavern empties",
+      "why": "The Lucky Strike rolls its empty barrels out the side for the carter; somebody always leaves a tankard on top.",
+      "at": [23.8, 12.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/barrel",
+          "offset": [0, 0.3],
+          "yaw": 10,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [0.75, 0.6],
+          "yaw": 50,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [0.05, 0.3],
+          "yaw": 30,
+          "scale": 0.92,
+          "lift": 0.9
+        },
+        {
+          "model": "clutter/crate_open",
+          "offset": [-0.8, -0.2],
+          "yaw": 345,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bottle_wine_green",
+          "offset": [-0.85, -0.15],
+          "yaw": 0,
+          "scale": 1.03,
+          "lift": 0.25
+        },
+        {
+          "model": "clutter/bottle_wicker",
+          "offset": [0.5, -0.6],
+          "yaw": 70,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.fennimore-freight",
+      "name": "Fennimore freight",
+      "why": "House Fennimore's crates wait under the counting-house eaves for the Ravensmoor wagon, roped and tagged.",
+      "at": [12.8, 18.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/crate_large",
+          "offset": [0, 0],
+          "yaw": 5,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [0.05, 0.05],
+          "yaw": 30,
+          "scale": 0.93,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [1, -0.2],
+          "yaw": 80,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/parchment_sheet",
+          "offset": [1, -0.2],
+          "yaw": 15,
+          "scale": 0.97,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.9, 0.2],
+          "yaw": 0,
+          "scale": 1.07,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.compact-blunt-picks",
+      "name": "Blunt picks for the smith",
+      "why": "The Compact collects worn picks and hammers outside the guildhall each week and sends them to Ironvein's forge for dressing.",
+      "at": [33.3, 19.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hammer",
+          "offset": [0.05, 0],
+          "yaw": 40,
+          "scale": 0.95,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.7, 0.3],
+          "yaw": 60,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.8, -0.2],
+          "yaw": 95,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sledge",
+          "offset": [-0.7, 0.4],
+          "yaw": 20,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.6, -0.6],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.headframe-ropes",
+      "name": "Headframe ropes",
+      "why": "Spare winding rope and the bailing buckets are kept at the foot of the headframe, with timber for the next repair.",
+      "at": [51, 31.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0.1, 0.05],
+          "yaw": 80,
+          "scale": 0.9,
+          "lift": 0.2
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, -0.4],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [1, 0.3],
+          "yaw": 60,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "mine-kit/mine_timber_box",
+          "offset": [-1.1, 0.2],
+          "yaw": 90,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.4, -0.8],
+          "yaw": 10,
+          "scale": 1.01,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.gate-spoil-heap",
+      "name": "Spoil heap",
+      "why": "Waste rock barrowed out of the gate is tipped here to be carted away; the shovel and pick are never put back.",
+      "at": [41.5, 20.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/rubble_medium",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [1, -0.4],
+          "yaw": 120,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [0.9, 0.5],
+          "yaw": 60,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-1, -0.5],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [-0.8, 0.6],
+          "yaw": 200,
+          "scale": 1.05,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.ore-mule-feed",
+      "name": "Ore mules' feed",
+      "why": "The ore carts are pulled to the assay house by mules, which are watered and fed here at the bottom of the track.",
+      "at": [49.3, 4.8],
+      "yaw": 10,
+      "pieces": [
+        {
+          "model": "b2-dressing/trough",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [1.5, 0.4],
+          "yaw": 20,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-1.3, 0.2],
+          "yaw": 0,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_seeds",
+          "offset": [1.4, -0.6],
+          "yaw": 60,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pitchfork",
+          "offset": [-1.1, 0.8],
+          "yaw": 160,
+          "scale": 0.95,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.company-cook-fire",
+      "name": "Company cook fire",
+      "why": "The Grey Company's cook keeps his own fire away from the soldiers' one: a pot on the tripod, the woodpile, and a trestle for chopping.",
+      "at": [24.5, -29.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/tripod_pot",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/coal_heap",
+          "offset": [0.05, 0.05],
+          "yaw": 0,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/firewood_stack",
+          "offset": [-1.4, 0.5],
+          "yaw": 85,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/work_table",
+          "offset": [1.4, 0.2],
+          "yaw": 90,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [1.45, 0.4],
+          "yaw": 0,
+          "scale": 1.05,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/carrots_bunch",
+          "offset": [1.3, -0.1],
+          "yaw": 40,
+          "scale": 1.05,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [1.3, -1.1],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.company-spear-racks",
+      "name": "Stacked spears",
+      "why": "The Company stands its spears in racks by the supply wagon, points up and out of the mud, where the sergeant can count them.",
+      "at": [38.8, -30.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0, 0.4],
+          "yaw": 90,
+          "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0, -0.9],
+          "yaw": 95,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_large",
+          "offset": [-1, 0.8],
+          "yaw": 15,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/grindstone",
+          "offset": [0.9, -0.2],
+          "yaw": 40,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, 0.9],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.company-horse-lines",
+      "name": "Horse lines",
+      "why": "The officers' horses are picketed at the camp's north edge with a trough and hay; the farrier's spare shoes hang about.",
+      "at": [19.5, -24.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/trough",
+          "offset": [0, 0],
+          "yaw": 90,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [-0.9, 1.2],
+          "yaw": 10,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [-0.8, -1.1],
+          "yaw": 85,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, 0.6],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/horseshoes_pair",
+          "offset": [0.9, -0.6],
+          "yaw": 30,
+          "scale": 0.94,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.company-wash-stand",
+      "name": "Soldiers' wash-stand",
+      "why": "Every soldier shaves here before muster: a bowl on a stool, a jug and a pail, at the back of the tents.",
+      "at": [20, -36.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bowl_wood",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 0.92,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.7, 0.3],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "clutter/jug_clay",
+          "offset": [-0.6, 0.3],
+          "yaw": 40,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pouch_cloth",
+          "offset": [0.5, -0.5],
+          "yaw": 110,
+          "scale": 0.93,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.broken-cart-load",
+      "name": "Broken cart's load",
+      "why": "The broken cart's load, dragged clear of the road to wait for the smith's new wheel; some of the apples did not wait.",
+      "at": [-8.6, -27.6],
+      "yaw": 340,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 70,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_open",
+          "offset": [0.8, 0.5],
+          "yaw": 20,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-0.7, 0.4],
+          "yaw": 140,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [0.4, -0.6],
+          "yaw": 0,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [-0.3, -0.9],
+          "yaw": 120,
+          "scale": 0.9,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.wayfarers-rest",
+      "name": "Wayfarers' rest",
+      "why": "Travellers coming up from Ravensmoor stop at the signpost to rest their feet before the climb into town.",
+      "at": [8.5, -30.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/log",
+          "offset": [0, 0],
+          "yaw": 80,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mug_pewter",
+          "offset": [0.3, 0.1],
+          "yaw": 0,
+          "scale": 0.95,
+          "lift": 0.35
+        },
+        {
+          "model": "clutter/backpack",
+          "offset": [0.7, 0.6],
+          "yaw": 20,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bedroll",
+          "offset": [0.3, -0.8],
+          "yaw": 90,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/stump",
+          "offset": [-1.2, 0.3],
+          "yaw": 40,
+          "scale": 1.08,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "path",
+      "at": [-30, 3.9],
+      "size": [1.3, 3.2],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-14, 4.2],
+      "size": [1.2, 3],
+      "yaw": 4,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-16, -5.3],
+      "size": [1.2, 2.8],
+      "yaw": 356,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-9, 21],
+      "size": [1.4, 4.5],
+      "yaw": 6,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [17, 4],
+      "size": [3.2, 2.6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [32, 4.4],
+      "size": [1.6, 2.2],
+      "yaw": 2,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [6, 18.5],
+      "size": [1.6, 3.6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [26, 19.5],
+      "size": [1.8, 4.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-22, 18.2],
+      "size": [1.6, 3.4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [33, -10],
+      "size": [1.2, 6],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [28, -23.8],
+      "size": [1.4, 4.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-46, -4.4],
+      "size": [1.4, 3.6],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [46.5, 17],
+      "size": [6, 4.5],
+      "yaw": 10,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [44, 10.5],
+      "size": [3, 4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [37.8, -3.6],
+      "size": [3.2, 2.2],
+      "yaw": 15,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [28, -31.5],
+      "size": [3.5, 3],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "straw",
+      "at": [7.3, 10.4],
+      "size": [3, 2.4],
+      "yaw": 10,
+      "lift": 0
+    },
+    {
+      "kind": "straw",
+      "at": [49.2, 5],
+      "size": [3.2, 2.2],
+      "yaw": 15,
+      "lift": 0
+    },
+    {
+      "kind": "straw",
+      "at": [19.3, -24.6],
+      "size": [2.6, 3.4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "straw",
+      "at": [-35, -7.6],
+      "size": [3, 1.6],
+      "yaw": 4,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [0, -28],
+      "size": [2.2, 14],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [30, 0.2],
+      "size": [2.2, 14],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [-22, -0.2],
+      "size": [2.2, 14],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [47.6, 6.5],
+      "size": [1.8, 4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [12.5, -3.4],
+      "size": [1.6, 1.1],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [25.5, -5.2],
+      "size": [2, 1.3],
+      "yaw": 75,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [48.3, 13.6],
+      "size": [1.5, 1],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [-3.6, -21],
+      "size": [1.4, 0.9],
+      "yaw": 40,
+      "lift": 0
+    },
+    {
+      "kind": "moss",
+      "at": [-30, 11.8],
+      "size": [3.4, 0.8],
+      "yaw": 0,
+      "lift": 0.4
+    },
+    {
+      "kind": "moss",
+      "at": [-9, 30.9],
+      "size": [5, 0.9],
+      "yaw": 0,
+      "lift": 0.5
+    },
+    {
+      "kind": "moss",
+      "at": [-52, 4.3],
+      "size": [3.5, 1],
+      "yaw": 0,
+      "lift": 0.5
+    },
+    {
+      "kind": "moss",
+      "at": [-53.4, 12],
+      "size": [1, 4.5],
+      "yaw": 90,
+      "lift": 0.6
+    },
+    {
+      "kind": "soot",
+      "at": [-26.3, 9.3],
+      "size": [1.2, 1.8],
+      "yaw": 0,
+      "lift": 3.4
+    },
+    {
+      "kind": "soot",
+      "at": [-17.3, 9.8],
+      "size": [1.2, 1.8],
+      "yaw": 0,
+      "lift": 3.4
+    },
+    {
+      "kind": "soot",
+      "at": [-19.7, -10.8],
+      "size": [1.2, 1.8],
+      "yaw": 0,
+      "lift": 3.4
+    },
+    {
+      "kind": "soot",
+      "at": [22.8, 12],
+      "size": [1.4, 2],
+      "yaw": 0,
+      "lift": 3.6
+    },
+    {
+      "kind": "soot",
+      "at": [-50.5, 30.5],
+      "size": [1.4, 2],
+      "yaw": 0,
+      "lift": 4
+    },
+    {
+      "kind": "soot",
+      "at": [39.2, -6.8],
+      "size": [1.8, 1.6],
+      "yaw": 0,
+      "lift": 2
+    }
+  ]
+}

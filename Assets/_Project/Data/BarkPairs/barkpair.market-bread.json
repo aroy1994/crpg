@@ -1,0 +1,36 @@
+{
+  "id": "barkpair.market-bread",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haggling over bread",
+  "description": "DD-9: a goodwife and a bread seller.",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Six pennies a loaf? You sold it for four last week."
+    },
+    {
+      "speaker": "B",
+      "text": "Flour's dearer. Carters want guards now. Guards want pay."
+    },
+    {
+      "speaker": "A",
+      "text": "And the baker wants a new coat, I suppose."
+    },
+    {
+      "speaker": "B",
+      "text": "The baker wants to eat as well, goodwife."
+    },
+    {
+      "speaker": "A",
+      "text": "Five, and I'll not tell the street you cheat."
+    },
+    {
+      "speaker": "B",
+      "text": "Five. And you'll tell them anyway."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "routine.silverdell-shack-miner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shack miner",
+  "description": "DD-10: lives in a Diggings shack: at the gate early, the Lucky Strike at night, home in between.",
+  "slots": [
+    {
+      "from": 5,
+      "to": 9,
+      "activity": "work",
+      "spots": [
+        "silverdell.gate-yard"
+      ],
+      "task": "talk",
+      "lantern": true
+    },
+    {
+      "from": 9,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.in-shack"
+      ],
+      "task": "kneel"
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "activity": "work",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "task": "talk"
+    },
+    {
+      "from": 23,
+      "to": 5,
+      "activity": "home",
+      "spots": [
+        "silverdell.in-shack"
+      ]
+    }
+  ]
+}

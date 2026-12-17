@@ -663,6 +663,20 @@
       "language": "csharp",
       "documentation": "BB-2: the door is opened to Harrow's men: no fight, every witness and the chest are taken, flag.night-before-sold is set.",
       "parameters": []
+    },
+    {
+      "yarnName": "return_stolen",
+      "definitionName": "return_stolen",
+      "language": "csharp",
+      "documentation": "DD-5: give back what was stolen in town (what the party still carries).",
+      "parameters": []
+    },
+    {
+      "yarnName": "theft_settled",
+      "definitionName": "theft_settled",
+      "language": "csharp",
+      "documentation": "DD-5: the watch has dealt with the party's thefts.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -1053,6 +1067,16 @@
       ],
       "return": {
         "type": "bool"
+      }
+    },
+    {
+      "yarnName": "theft_fine",
+      "definitionName": "theft_fine",
+      "language": "csharp",
+      "documentation": "DD-5: the fine for theft, in copper.",
+      "parameters": [],
+      "return": {
+        "type": "number"
       }
     }
   ]

@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.dogs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dogs",
+  "description": "Dogs barking now and then, some way off.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/dogs_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 1
+}

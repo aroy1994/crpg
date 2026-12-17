@@ -14,6 +14,30 @@ namespace Crpg.Game.Audio
         public const string Wood = "wood";
         public const string Dirt = "dirt";
 
+        /// <summary>DD-11: more grounds: wet mud (by gates and stables), straw, cobbles, and the mine's gravel and rock.</summary>
+        public const string Mud = "mud";
+
+        public const string Straw = "straw";
+
+        public const string Cobble = "cobble";
+
+        public const string Mine = "mine";
+
+        /// <summary>DD-11: how loud a walker's steps are for its size and armour: small folk (halflings) tread lightly; heavy armour clanks.</summary>
+        public static float GearScale(Crpg.Rules.Creatures.CreatureSize size, string armorProficiency)
+        {
+            var scale = size <= Crpg.Rules.Creatures.CreatureSize.Small ? 0.6f : 1f;
+            switch (armorProficiency)
+            {
+                case Crpg.Rules.Statistics.ProficiencyKeys.HeavyArmor:
+                    return scale * 1.3f;
+                case Crpg.Rules.Statistics.ProficiencyKeys.MediumArmor:
+                    return scale * 1.15f;
+                default:
+                    return scale;
+            }
+        }
+
         /// <summary>How loud the party's own steps are, and everyone else's against them (the owner: townsfolk quieter).</summary>
         public const float PartyVolume = 1f;
 
@@ -51,6 +75,10 @@ namespace Crpg.Game.Audio
             {
                 case Stone: return AudioIds.FootstepStone;
                 case Wood: return AudioIds.FootstepWood;
+                case Mud: return AudioIds.FootstepMud;
+                case Straw: return AudioIds.FootstepStraw;
+                case Cobble: return AudioIds.FootstepCobble;
+                case Mine: return AudioIds.FootstepMine;
                 default: return AudioIds.FootstepDirt;
             }
         }

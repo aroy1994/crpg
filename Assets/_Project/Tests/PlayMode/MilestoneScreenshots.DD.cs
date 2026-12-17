@@ -70,6 +70,10 @@ namespace Crpg.Tests.PlayMode
                     GameSession.Clear();
                     var party = late ? BreachStorySceneTests.IntoTheBreach() : MainQuestTownSceneTests.AfterTheOpening();
                     party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
+                    // Optional 9th field: comma-separated actions: "weather:rain", "alt", "open:<wo id>".
+                    var actions = f.Length > 8 ? System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(f[8].Split(','), a => a.Trim())) : new System.Collections.Generic.List<string>();
+                    var weather = actions.Find(a => a.StartsWith("weather:"));
+                    party.WeatherOverride = weather == null ? (Crpg.Game.World.WeatherKind?)null : (Crpg.Game.World.WeatherKind)Enum.Parse(typeof(Crpg.Game.World.WeatherKind), weather.Substring(8), true);
                     yield return MainQuestTownSceneTests.Go(scene, spawn);
                     if (f[3] != "-")
                     {
@@ -82,8 +86,36 @@ namespace Crpg.Tests.PlayMode
                     Assert.IsNotNull(rig, scene + " has the game camera");
                     rig.Distance = zoom;
                     yield return new WaitForSeconds(6f);
+                    // Optional 9th field "alt": the Alt overlay is shown.
+                    if (actions.Contains("alt"))
+                    {
+                        Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().ForceHighlight = true;
+                        yield return new WaitForSecondsRealtime(0.5f);
+                    }
+
+                    // Optional 9th field: "open:<wo id>" opens that world object's search window for the picture.
+                    if (actions.Find(a => a.StartsWith("open:")) is string open)
+                    {
+                        var id = open.Substring(5);
+                        var thing = System.Linq.Enumerable.FirstOrDefault(Object.FindObjectsByType<Crpg.Unity.Exploration.WorldObject>(FindObjectsSortMode.None), w => w.ObjectId == id);
+                        Assert.IsNotNull(thing, id + " is in " + scene);
+                        var box = thing.GetComponent<Crpg.Unity.Exploration.LockedContainer>();
+                        if (box != null)
+                        {
+                            box.Lock.IsOpen = true;
+                        }
+
+                        Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>().OpenSearch(thing.Searchable);
+                        yield return new WaitForSecondsRealtime(1f);
+                    }
+
                     yield return ShadersReady();
                     yield return Cc4Capture(folder, name, 85);
+                    var shownScreens = Object.FindAnyObjectByType<Crpg.UI.Party.PartyScreens>();
+                    if (shownScreens != null)
+                    {
+                        shownScreens.ForceHighlight = false;
+                    }
                 }
             }
             finally

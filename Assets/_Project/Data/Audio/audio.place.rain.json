@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.rain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rain",
+  "description": "Steady rain on roofs, dripping from the eaves.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/rain_01.ogg"
+  ],
+  "volume": 0.6,
+  "fade": 2
+}

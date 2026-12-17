@@ -1,0 +1,64 @@
+{
+  "id": "settings.world-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A lived-in world",
+  "description": "Batch 12: the numbers for looting, theft, weather and townsfolk life, tunable without code.",
+  "worldLife": {
+    "weather": {
+      "changeEveryHours": 3,
+      "outdoorScenes": [
+        "Silverdell",
+        "Road_BurntMill"
+      ],
+      "regions": [
+        {
+          "id": "thornvale",
+          "scenes": [
+            "Silverdell",
+            "Road_BurntMill"
+          ],
+          "clear": 35,
+          "overcast": 35,
+          "rain": 20,
+          "fog": 10,
+          "morningFog": 25
+        }
+      ],
+      "blendSeconds": 40,
+      "rainDrops": 900
+    },
+    "theft": {
+      "seenOwnerLoss": 5,
+      "seenFactionLoss": 3,
+      "noticedLaterLoss": 2,
+      "witnessRadius": 12,
+      "confrontScene": "Silverdell",
+      "confrontAfter": 2,
+      "fineCopper": 500,
+      "alwaysNoticed": [
+        "individual.elinor-thorne",
+        "individual.father-tobin",
+        "faction.church",
+        "faction.grey-company"
+      ],
+      "reactions": [
+        {
+          "companion": "companion.wren-ashby",
+          "amount": -2
+        },
+        {
+          "companion": "companion.tobias-underhill",
+          "amount": 1
+        }
+      ],
+      "seenLines": [
+        "Oi! Put that back!",
+        "That is not yours. I saw that.",
+        "Thief! Somebody fetch the sergeant!",
+        "Hands off. I know your face now.",
+        "I saw that. So did the saints."
+      ]
+    }
+  }
+}

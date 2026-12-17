@@ -1,0 +1,36 @@
+{
+  "id": "barkpair.rook-hearings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The inquisitor's hearings",
+  "description": "DD-9: a laundress and a baker.",
+  "areaId": "area.silverdell-old-dell",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "He had Old Hamm in the chapel an hour. A whole hour!"
+    },
+    {
+      "speaker": "B",
+      "text": "Hamm talks about the gallery singing. What does an inquisitor want with that?"
+    },
+    {
+      "speaker": "A",
+      "text": "Wants to know who else heard it, I'd wager."
+    },
+    {
+      "speaker": "B",
+      "text": "Then keep your ears shut and your mouth shuttered."
+    },
+    {
+      "speaker": "A",
+      "text": "That's my whole trade ruined, then."
+    }
+  ],
+  "requiresFlags": [
+    "flag.m2-rook-questioned"
+  ],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

@@ -33,6 +33,9 @@ namespace Crpg.Game.Settings
         /// <summary>BB-6: "Objective markers": the followed objective shows on the compass and at the screen edge.</summary>
         public static bool ObjectiveMarkers { get; set; } = true;
 
+        /// <summary>DD-8: show weather outdoors.</summary>
+        public static bool Weather { get; set; } = true;
+
         /// <summary>Copies the gameplay part of the options into effect.</summary>
         public static void Apply(GameplayOptionsData data)
         {
@@ -45,6 +48,7 @@ namespace Crpg.Game.Settings
             CameraShake = data.CameraShake;
             ConfirmMoves = data.ConfirmMoves;
             ObjectiveMarkers = data.ObjectiveMarkers;
+            Weather = data.Weather;
         }
     }
 }

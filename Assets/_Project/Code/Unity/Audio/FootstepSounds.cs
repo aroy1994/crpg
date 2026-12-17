@@ -94,7 +94,8 @@ namespace Crpg.Unity.Audio
                 }
             }
 
-            LastCue = Footsteps.CueFor(AreaAt(at));
+            // DD-11: a patch of mud or straw underfoot wins over the area's ground.
+            LastCue = Footsteps.CueFor(Crpg.Unity.World.SurfacePatch.At(at) ?? Footsteps.SurfaceOf(AreaAt(at)));
             LastVolume = volume;
             StepsPlayed++;
             AudioDirector.Play(LastCue, at, volume * Mathf.Sqrt(near));
@@ -160,7 +161,9 @@ namespace Crpg.Unity.Audio
 
             if (view.Side == CombatSide.Party)
             {
-                return Footsteps.PartyVolume;
+                var creature = view.Combatant?.Creature;
+                var armor = (creature as Crpg.Rules.Creatures.Character)?.Armor?.ProficiencyKey;
+                return Footsteps.PartyVolume * (creature == null ? 1f : Footsteps.GearScale(creature.Size, armor));
             }
 
             // A foe or an ally in a fight: only those shown as people (the humanoid drivers) wear boots.

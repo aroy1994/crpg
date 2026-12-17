@@ -24,6 +24,17 @@ namespace Crpg.Unity.World
         [SerializeField] private Vector2 secondsBetween = new Vector2(7f, 14f);
 
         private readonly BarkPicker _picker = new BarkPicker();
+        private readonly BarkPairPicker _pairs = new BarkPairPicker();
+        private Coroutine _talking;
+
+        /// <summary>DD-9: two townsfolk closer than this can play a pair.</summary>
+        public const float PairDistance = 4f;
+
+        /// <summary>Seconds each line of a pair stays up.</summary>
+        public const float PairLineSeconds = 3.4f;
+
+        /// <summary>The last pair heard (for tests).</summary>
+        public string LastPair { get; private set; }
         private float _next;
         private TextMesh _text;
         private Transform _speaker;
@@ -55,7 +66,10 @@ namespace Crpg.Unity.World
             }
 
             _next = Time.time + Random.Range(secondsBetween.x, secondsBetween.y);
-            SayNow();
+            if (_talking == null && TalkNow() == null)
+            {
+                SayNow();
+            }
         }
 
         /// <summary>Says a line now if anyone is near and the visit hasn't heard enough. Returns the line or null.</summary>
@@ -85,14 +99,66 @@ namespace Crpg.Unity.World
             return line;
         }
 
+        /// <summary>
+        /// DD-9: if two townsfolk stand together near the party, plays a pair between them (one line at a time, over each
+        /// speaker in turn). Returns the pair or null.
+        /// </summary>
+        public BarkPairData TalkNow()
+        {
+            var party = GameSession.PartyForScene();
+            var leader = FindAnyObjectByType<PartyController>()?.Leader;
+            if (party == null || leader == null || ContentSource.Registry == null || _talking != null)
+            {
+                return null;
+            }
+
+            var near = Speakers().Where(s => Vector3.Distance(s.position, leader.transform.position) <= HearingRange).ToList();
+            var two = near.SelectMany(a => near.Where(b => b != a && Vector3.Distance(a.position, b.position) <= PairDistance).Select(b => (a, b))).FirstOrDefault();
+            if (two.a == null)
+            {
+                return null;
+            }
+
+            var area = FindAnyObjectByType<ExplorationController>()?.CurrentArea?.Id;
+            var pair = _pairs.Next(ContentSource.Registry.OfType<BarkPairData>(), area, party, n => Random.Range(0, n));
+            if (pair == null)
+            {
+                return null;
+            }
+
+            LastPair = pair.Id;
+            _talking = StartCoroutine(Play(pair, two.a, two.b));
+            return pair;
+        }
+
+        private System.Collections.IEnumerator Play(BarkPairData pair, Transform a, Transform b)
+        {
+            foreach (var line in pair.Lines)
+            {
+                var speaker = line.Speaker == "B" ? b : a;
+                if (speaker == null)
+                {
+                    break;
+                }
+
+                Show(speaker, line.Text);
+                yield return new WaitForSeconds(PairLineSeconds);
+            }
+
+            _talking = null;
+        }
+
         private static bool Busy(ExplorationController exploration) =>
             Crpg.Unity.Dialogue.DialogueController.IsAnyOpen || Crpg.Unity.Interface.UiPointer.IsMenuOpen()
             || (exploration.Combat != null && exploration.Combat.InCombat);
 
         /// <summary>Townsfolk out in the street (routines and the older walking rounds).</summary>
-        private static IEnumerable<Transform> Speakers() =>
+        public static IEnumerable<Transform> Speakers() =>
             FindObjectsByType<RoutineWalker>(FindObjectsInactive.Exclude).Where(w => w.IsOut).Select(w => w.transform)
                 .Concat(FindObjectsByType<TownsfolkRound>(FindObjectsInactive.Exclude).Select(t => t.transform));
+
+        /// <summary>DD-5: someone says a line now (a theft seen, a theft missed).</summary>
+        public void Say(Transform speaker, string line) => Show(speaker, line);
 
         private void Show(Transform speaker, string line)
         {

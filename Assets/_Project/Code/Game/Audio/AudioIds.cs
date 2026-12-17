@@ -33,6 +33,10 @@ namespace Crpg.Game.Audio
         public const string FootstepStone = "audio.sfx.footstep-stone";
         public const string FootstepWood = "audio.sfx.footstep-wood";
         public const string FootstepDirt = "audio.sfx.footstep-dirt";
+        public const string FootstepMud = "audio.sfx.footstep-mud";
+        public const string FootstepStraw = "audio.sfx.footstep-straw";
+        public const string FootstepCobble = "audio.sfx.footstep-cobble";
+        public const string FootstepMine = "audio.sfx.footstep-mine";
 
         // BB-3: what a creature sounds like when it is hit (creature data names its own; people use the grunt).
         public const string CreatureRat = "audio.sfx.creature-rat";
@@ -50,6 +54,24 @@ namespace Crpg.Game.Audio
         public const string Loot = "audio.sfx.loot";
         public const string LibraryAdd = "audio.sfx.library-add";
         public const string Chest = "audio.sfx.chest";
+
+        // DD-11: foley for containers, pickups and searching a body.
+        public const string OpenBarrel = "audio.sfx.open-barrel";
+        public const string OpenDrawer = "audio.sfx.open-drawer";
+        public const string OpenSack = "audio.sfx.open-sack";
+        public const string PickupGlass = "audio.sfx.pickup-glass";
+        public const string PickupPaper = "audio.sfx.pickup-paper";
+        public const string PickupMetal = "audio.sfx.pickup-metal";
+        public const string SearchBody = "audio.sfx.search-body";
+
+        // DD-11: place sounds.
+        public const string PlaceDogs = "audio.place.dogs";
+        public const string PlaceChickens = "audio.place.chickens";
+        public const string PlaceBakery = "audio.place.bakery";
+        public const string PlaceWind = "audio.place.wind-fells";
+        public const string PlaceRain = "audio.place.rain";
+        public const string PlaceRainCanvas = "audio.place.rain-canvas";
+        public const string PlaceMineDrip = "audio.place.mine-drip";
         public const string Lock = "audio.sfx.lock";
         public const string TrapFound = "audio.sfx.trap-found";
         public const string Rest = "audio.sfx.rest";

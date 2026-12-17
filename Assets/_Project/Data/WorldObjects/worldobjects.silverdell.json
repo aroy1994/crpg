@@ -1,0 +1,1759 @@
+{
+  "id": "worldobjects.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell world objects",
+  "description": "DD-4: hand-placed pickups and containers in Silverdell, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Silverdell",
+  "objects": [
+    {
+      "id": "wo.silverdell.hesketh-stock-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Hesketh's Stock Crate",
+      "offset": [
+        -7.4,
+        -10.4
+      ],
+      "yaw": 15,
+      "items": [
+        "item.rope",
+        "item.candle",
+        "item.candle",
+        "item.torch"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Nell Hesketh keeps her back stock in a crate behind her stall, so she never has to leave the counter."
+    },
+    {
+      "id": "wo.silverdell.hesketh-candles",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Bundle of Candles",
+      "offset": [
+        -7.6,
+        -5.8
+      ],
+      "yaw": 62,
+      "items": [
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Two of Nell's candles, set out on the end of her stall for sale."
+    },
+    {
+      "id": "wo.silverdell.pratt-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Pratt's Strongbox",
+      "offset": [
+        6.8,
+        -6
+      ],
+      "yaw": 109,
+      "items": [
+        "item.flint-and-steel",
+        "item.chalk"
+      ],
+      "copper": 150,
+      "lock": "simple",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "J. Pratt locks his licence fees and his fuse-lighting kit away from the market crowd."
+    },
+    {
+      "id": "wo.silverdell.pike-herb-shelf",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Pike's Herb Shelf",
+      "offset": [
+        6.6,
+        -11.6
+      ],
+      "yaw": 156,
+      "items": [
+        "item.dried-herbs",
+        "item.dried-herbs",
+        "item.antidote-lesser"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.agna-pike",
+      "why": "Goodwife Pike dries and stores her herbs on the shelf behind her stall."
+    },
+    {
+      "id": "wo.silverdell.pike-drying-herbs",
+      "kind": "pickup",
+      "model": "herb_bundle",
+      "name": "Drying Herbs",
+      "offset": [
+        6.8,
+        -9
+      ],
+      "yaw": 203,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.agna-pike",
+      "why": "A bundle hung on the stall post to finish drying in the wind."
+    },
+    {
+      "id": "wo.silverdell.pike-remedy",
+      "kind": "pickup",
+      "model": "potion_round_red",
+      "name": "Stoppered Remedy",
+      "offset": [
+        5.6,
+        -12.8
+      ],
+      "yaw": 250,
+      "items": [
+        "item.minor-healing-potion"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.agna-pike",
+      "why": "One of Goodwife Pike's healing draughts, set aside for a customer who has not come back for it."
+    },
+    {
+      "id": "wo.silverdell.market-change",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Stallholder's Change",
+      "offset": [
+        2.6,
+        -14.6
+      ],
+      "yaw": 297,
+      "items": [],
+      "copper": 6,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "A stallholder keeps a few coppers on the counter edge to make change."
+    },
+    {
+      "id": "wo.silverdell.market-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        0,
+        -12
+      ],
+      "yaw": 344,
+      "items": [],
+      "copper": 3,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped in the mud between the stalls on a busy market morning."
+    },
+    {
+      "id": "wo.silverdell.gutter-food",
+      "kind": "pickup",
+      "model": "apples_three",
+      "name": "Bruised Apples",
+      "offset": [
+        -2.4,
+        -15.4
+      ],
+      "yaw": 31,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Fell from a cart and rolled into the gutter; the stallholder has given them up."
+    },
+    {
+      "id": "wo.silverdell.peddlers-charm",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Lucky Silver Charm",
+      "offset": [
+        -2.8,
+        -17.4
+      ],
+      "yaw": 78,
+      "items": [
+        "item.lucky-charm"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Fenwick Tully sells these lucky silver charms from the end stall; one has fallen off his tray."
+    },
+    {
+      "id": "wo.silverdell.fennick-flask",
+      "kind": "pickup",
+      "model": "bottle_clear",
+      "name": "Unlabelled Flask",
+      "offset": [
+        11,
+        -9
+      ],
+      "yaw": 125,
+      "items": [
+        "item.alchemists-fire-lesser"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Fennick set a finished batch on the end of his table to cool and forgot to label it."
+    },
+    {
+      "id": "wo.silverdell.fennick-reagent-crate",
+      "kind": "container",
+      "model": "crate_open",
+      "name": "Fennick's Reagent Crate",
+      "offset": [
+        13.8,
+        -6.6
+      ],
+      "yaw": 172,
+      "items": [
+        "item.oil",
+        "item.oil",
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Fennick buys his reagents through Pratt and keeps the overflow in a crate beside his stall."
+    },
+    {
+      "id": "wo.silverdell.mud-silver",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Silver Piece in the Mud",
+      "offset": [
+        16,
+        -10.6
+      ],
+      "yaw": 219,
+      "items": [],
+      "copper": 10,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner dropped it in the Diggings mud and never found it again."
+    },
+    {
+      "id": "wo.silverdell.prospector-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Prospector's Waterskin",
+      "offset": [
+        17.6,
+        -11
+      ],
+      "yaw": 266,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Hung on the tent pole by the prospector who sleeps here."
+    },
+    {
+      "id": "wo.silverdell.prospector-coffer",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Coffer under the Bedroll",
+      "offset": [
+        21.2,
+        -15.6
+      ],
+      "yaw": 313,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 100,
+      "lock": "poor",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "The prospector hides his savings in a coffer under his bedroll, the only safe he can afford."
+    },
+    {
+      "id": "wo.silverdell.tarrow-trinket",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Brooch on the Doorstep",
+      "offset": [
+        22.6,
+        -9
+      ],
+      "yaw": 0,
+      "items": [
+        "item.stolen-trinkets"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Jem Tarrow was valuing a parcel of trinkets on his step and set one down."
+    },
+    {
+      "id": "wo.silverdell.tarrow-pawn-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Pawned Goods Chest",
+      "offset": [
+        26.8,
+        -9.6
+      ],
+      "yaw": 47,
+      "items": [
+        "item.stolen-trinkets",
+        "item.religious-symbol-silver",
+        "item.compass"
+      ],
+      "copper": 150,
+      "lock": "simple",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Jem Tarrow keeps pledges in a locked chest by his door, and does not ask where any of it came from."
+    },
+    {
+      "id": "wo.silverdell.lark-stash",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Hidden Pennies",
+      "offset": [
+        27.4,
+        -17.4
+      ],
+      "yaw": 94,
+      "items": [],
+      "copper": 11,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Lark the message runner hides her pennies under the plank stack."
+    },
+    {
+      "id": "wo.silverdell.shack-footlocker",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Blast Victim's Footlocker",
+      "offset": [
+        30,
+        -10.3
+      ],
+      "yaw": 141,
+      "items": [
+        "item.letter-home",
+        "item.tin-cup",
+        "item.clothing-ordinary"
+      ],
+      "copper": 35,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A miner killed in the blast lived in this shack; the Compact keeps his footlocker for his kin."
+    },
+    {
+      "id": "wo.silverdell.shack-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Miner's Tin Cup",
+      "offset": [
+        33,
+        -9.4
+      ],
+      "yaw": 188,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Left on the shack step by a miner waiting for the gate to reopen."
+    },
+    {
+      "id": "wo.silverdell.shack-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Clay Pipe",
+      "offset": [
+        41.8,
+        -10.2
+      ],
+      "yaw": 235,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A miner smokes on his step every evening and leaves the pipe on the sill."
+    },
+    {
+      "id": "wo.silverdell.washing-line-shirt",
+      "kind": "pickup",
+      "model": "sack_slumped",
+      "name": "Miner's Shirt",
+      "offset": [
+        37.6,
+        -17.6
+      ],
+      "yaw": 282,
+      "items": [
+        "item.clothing-ordinary"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Fell from the Diggings washing line in the wind."
+    },
+    {
+      "id": "wo.silverdell.smith-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [
+        35.4,
+        -2
+      ],
+      "yaw": 329,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Durgan Ironvein's spare stone, kept by the grindstone."
+    },
+    {
+      "id": "wo.silverdell.smith-nails",
+      "kind": "pickup",
+      "model": "spikes_bundle",
+      "name": "Bent Nails",
+      "offset": [
+        40.2,
+        -2
+      ],
+      "yaw": 16,
+      "items": [
+        "item.nails"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A handful of nails Durgan pulled from a cart board, set aside to straighten."
+    },
+    {
+      "id": "wo.silverdell.smith-nail-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Smith's Nail Crate",
+      "offset": [
+        41.6,
+        -2.6
+      ],
+      "yaw": 63,
+      "items": [
+        "item.nails",
+        "item.nails",
+        "item.scrap-iron"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Durgan keeps nails for sale and scrap for the forge in the crate by his anvil."
+    },
+    {
+      "id": "wo.silverdell.store-tent-crate",
+      "kind": "container",
+      "model": "crate_large",
+      "name": "Compact Stores Crate",
+      "offset": [
+        45,
+        -14
+      ],
+      "yaw": 110,
+      "items": [
+        "item.rations",
+        "item.rations",
+        "item.torch",
+        "item.torch",
+        "item.rope"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The Compact stores food and light for the rescue crews in the store tent."
+    },
+    {
+      "id": "wo.silverdell.store-tent-torch",
+      "kind": "pickup",
+      "model": "torch_unlit",
+      "name": "Spare Torch",
+      "offset": [
+        48.6,
+        -9.8
+      ],
+      "yaw": 157,
+      "items": [
+        "item.torch"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Dropped by a rescue crew loading up at the store tent."
+    },
+    {
+      "id": "wo.silverdell.lucky-coin",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Coin under the Bench",
+      "offset": [
+        15.6,
+        7
+      ],
+      "yaw": 204,
+      "items": [],
+      "copper": 10,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "A drinker's silver piece rolled under the bench; Barnaby sweeps up what the floor collects."
+    },
+    {
+      "id": "wo.silverdell.lucky-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Clay Pipe",
+      "offset": [
+        13.4,
+        10.4
+      ],
+      "yaw": 251,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Left on the west table by a regular; Barnaby keeps such things behind the bar."
+    },
+    {
+      "id": "wo.silverdell.lucky-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Bone Dice",
+      "offset": [
+        18.2,
+        10.6
+      ],
+      "yaw": 298,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "The house dice, for any game Barnaby allows."
+    },
+    {
+      "id": "wo.silverdell.lucky-cheese",
+      "kind": "pickup",
+      "model": "cheese_wedge",
+      "name": "Cheese Rind",
+      "offset": [
+        20,
+        7
+      ],
+      "yaw": 345,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "What is left of a supper on the east table."
+    },
+    {
+      "id": "wo.silverdell.lucky-mug",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Pewter Mug",
+      "offset": [
+        16.6,
+        11.6
+      ],
+      "yaw": 32,
+      "items": [
+        "item.mug"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "A tavern mug left on the stool by the hearth."
+    },
+    {
+      "id": "wo.silverdell.lucky-pantry",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Tavern Pantry Shelf",
+      "offset": [
+        15.2,
+        13.2
+      ],
+      "yaw": 79,
+      "items": [
+        "item.food-scraps",
+        "item.rations",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Barnaby's pantry shelf by the cellar barrels."
+    },
+    {
+      "id": "wo.silverdell.lucky-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Strongbox behind the Bar",
+      "offset": [
+        19.6,
+        12.6
+      ],
+      "yaw": 126,
+      "items": [
+        "item.signal-whistle"
+      ],
+      "copper": 300,
+      "lock": "simple",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Barnaby locks the night's takings and his tab book behind the bar."
+    },
+    {
+      "id": "wo.silverdell.hitching-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        10,
+        2.6
+      ],
+      "yaw": 173,
+      "items": [],
+      "copper": 4,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A carter dropped it while tying up at the rail outside the Lucky Strike."
+    },
+    {
+      "id": "wo.silverdell.assay-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Spilled Assay Copper",
+      "offset": [
+        30.8,
+        5.6
+      ],
+      "yaw": 220,
+      "items": [],
+      "copper": 6,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Fell from Master Brack's weighing tray as he carried it to the door."
+    },
+    {
+      "id": "wo.silverdell.assay-desk",
+      "kind": "container",
+      "model": "writing_desk",
+      "name": "Assayer's Desk",
+      "offset": [
+        34,
+        4.2
+      ],
+      "yaw": 267,
+      "items": [
+        "item.chalk",
+        "item.writing-set-extra-ink-and-paper"
+      ],
+      "copper": 120,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Master Brack weighs samples and writes up his slips at a desk by the door, where the light is good."
+    },
+    {
+      "id": "wo.silverdell.counting-house-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        4.6,
+        18.6
+      ],
+      "yaw": 314,
+      "items": [],
+      "copper": 4,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by a customer leaving the counting-house in a hurry."
+    },
+    {
+      "id": "wo.silverdell.counting-house-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Money-Changer's Strongbox",
+      "offset": [
+        8.6,
+        19.6
+      ],
+      "yaw": 1,
+      "items": [],
+      "copper": 700,
+      "lock": "average",
+      "key": "",
+      "owner": "individual.osric-penn",
+      "why": "Penn's day's takings from changing money, locked by the door until he banks it in the back room."
+    },
+    {
+      "id": "wo.silverdell.guildhall-chalk",
+      "kind": "pickup",
+      "model": "chisel",
+      "name": "Tally Chalk",
+      "offset": [
+        24.4,
+        20.6
+      ],
+      "yaw": 48,
+      "items": [
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Used to chalk the rescue roster on the guildhall board."
+    },
+    {
+      "id": "wo.silverdell.guildhall-rat-bounty",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Rat-Bounty Box",
+      "offset": [
+        20.8,
+        21.8
+      ],
+      "yaw": 95,
+      "items": [
+        "item.rat-tail",
+        "item.rat-tail"
+      ],
+      "copper": 90,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The Compact pays a bounty for giant rat tails; the tails go in this box and the coin comes out of it."
+    },
+    {
+      "id": "wo.silverdell.guildhall-tool-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Compact Tool Chest",
+      "offset": [
+        31.2,
+        21.6
+      ],
+      "yaw": 142,
+      "items": [
+        "item.hammer",
+        "item.piton",
+        "item.rope"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Spare tools for the crews clearing the mine gate."
+    },
+    {
+      "id": "wo.silverdell.gate-snap-loaf",
+      "kind": "pickup",
+      "model": "loaf_round",
+      "name": "Miner's Lunch",
+      "offset": [
+        44,
+        20
+      ],
+      "yaw": 189,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Left at the gate the morning of the blast by a man who never came back up."
+    },
+    {
+      "id": "wo.silverdell.ore-cart-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        45.8,
+        6.6
+      ],
+      "yaw": 236,
+      "items": [],
+      "copper": 5,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A carter's coin, dropped while loading ore before the blast."
+    },
+    {
+      "id": "wo.silverdell.lamp-room-oil",
+      "kind": "pickup",
+      "model": "flask_stoneware",
+      "name": "Lamp-Oil Flask",
+      "offset": [
+        44.4,
+        23.4
+      ],
+      "yaw": 283,
+      "items": [
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Old Hamm filled the lamps here every morning; a flask is still on the step."
+    },
+    {
+      "id": "wo.silverdell.lamp-room-shelf",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Lamp Room Shelf",
+      "offset": [
+        45.6,
+        24.8
+      ],
+      "yaw": 330,
+      "items": [
+        "item.lantern-hooded",
+        "item.oil",
+        "item.oil",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Old Hamm's lamp room at the pit-head: every lamp the crews took down came off this shelf."
+    },
+    {
+      "id": "wo.silverdell.windlass-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Dish",
+      "offset": [
+        40.35,
+        27.15
+      ],
+      "yaw": 17,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "The windlass crew's candle for the early shift."
+    },
+    {
+      "id": "wo.silverdell.chapel-step-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token on the Step",
+      "offset": [
+        -25.6,
+        18.4
+      ],
+      "yaw": 64,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Left on the chapel step under the list of the dead, for one of the names."
+    },
+    {
+      "id": "wo.silverdell.mourners-rosemary",
+      "kind": "pickup",
+      "model": "herb_bundle",
+      "name": "Mourner's Rosemary",
+      "offset": [
+        -24.8,
+        16
+      ],
+      "yaw": 111,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Rosemary for remembrance, laid by the steps for the dead."
+    },
+    {
+      "id": "wo.silverdell.chapel-candle-stub",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [
+        -18.4,
+        17.6
+      ],
+      "yaw": 158,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "One of the chapel's outdoor candles, burned down and replaced."
+    },
+    {
+      "id": "wo.silverdell.hamm-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Old Hamm's Pipe",
+      "offset": [
+        -29.4,
+        19.6
+      ],
+      "yaw": 205,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Old Hamm sits on the chapel steps all day; he sets his pipe down when he talks about the singing."
+    },
+    {
+      "id": "wo.silverdell.chapel-stores-cupboard",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Chapel Stores Cupboard",
+      "offset": [
+        -30.6,
+        17.6
+      ],
+      "yaw": 252,
+      "items": [
+        "item.holy-water",
+        "item.candle",
+        "item.candle",
+        "item.candle",
+        "item.linen-bandages",
+        "item.linen-bandages"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "The lay sister's stock for the infirmary and for sale: candles, bandages and blessed water."
+    },
+    {
+      "id": "wo.silverdell.hamm-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Old Hamm's Chest",
+      "offset": [
+        -31,
+        21.4
+      ],
+      "yaw": 299,
+      "items": [
+        "item.oil",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 55,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Old Hamm brought home the lamp room's spares out of habit and keeps them with his savings."
+    },
+    {
+      "id": "wo.silverdell.manor-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Steward's Strongbox",
+      "offset": [
+        -51,
+        17.2
+      ],
+      "yaw": 346,
+      "items": [],
+      "copper": 400,
+      "lock": "average",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "What is left of Lady Thorne's household money, kept locked in the yard office."
+    },
+    {
+      "id": "wo.silverdell.manor-linen-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Manor Linen Chest",
+      "offset": [
+        -50,
+        12
+      ],
+      "yaw": 33,
+      "items": [
+        "item.clothing-fine",
+        "item.candle",
+        "item.candle",
+        "item.soap"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "The household linen and candles, aired in the yard on dry days."
+    },
+    {
+      "id": "wo.silverdell.manor-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Guard's Whetstone",
+      "offset": [
+        -52,
+        10.4
+      ],
+      "yaw": 80,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "Sergeant Moss's guards sharpen their blades by the west wall."
+    },
+    {
+      "id": "wo.silverdell.manor-candlestick",
+      "kind": "pickup",
+      "model": "candlestick_iron",
+      "name": "Candle",
+      "offset": [
+        -41.4,
+        18.2
+      ],
+      "yaw": 127,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "Set out for the evening by the manor door."
+    },
+    {
+      "id": "wo.silverdell.manor-guard-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Guard's Dice",
+      "offset": [
+        -38.4,
+        10.6
+      ],
+      "yaw": 174,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "The gate guard's dice, for the long night watches."
+    },
+    {
+      "id": "wo.silverdell.manor-watch-lantern",
+      "kind": "pickup",
+      "model": "lantern_iron",
+      "name": "Watchman's Lantern",
+      "offset": [
+        -37.8,
+        8.2
+      ],
+      "yaw": 221,
+      "items": [
+        "item.lantern-hooded"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "individual.elinor-thorne",
+      "why": "The night watch's lantern, left by the yard gate for whoever walks the main street."
+    },
+    {
+      "id": "wo.silverdell.hettie-pennies",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Hettie's Pennies",
+      "offset": [
+        -20.6,
+        -3.6
+      ],
+      "yaw": 268,
+      "items": [],
+      "copper": 9,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "The pennies Hettie Larch earns selling gossip, stacked where she sits."
+    },
+    {
+      "id": "wo.silverdell.larch-laundry-basket",
+      "kind": "container",
+      "model": "basket_lidded",
+      "name": "Hettie's Laundry Basket",
+      "offset": [
+        -12.6,
+        5.8
+      ],
+      "yaw": 315,
+      "items": [
+        "item.clothing-ordinary",
+        "item.soap"
+      ],
+      "copper": 15,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Hettie Larch takes in washing; this basket is waiting to go back to its owners."
+    },
+    {
+      "id": "wo.silverdell.larch-soap",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Bar of Soap",
+      "offset": [
+        -13.4,
+        13.2
+      ],
+      "yaw": 2,
+      "items": [
+        "item.soap"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Left on the post at the end of Hettie's washing line."
+    },
+    {
+      "id": "wo.silverdell.garden-gloves",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Gardener's Gloves",
+      "offset": [
+        -4.6,
+        17
+      ],
+      "yaw": 49,
+      "items": [
+        "item.work-gloves"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Left on the fence post by the cabbage beds."
+    },
+    {
+      "id": "wo.silverdell.coombs-cupboard",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Coombs Family Cupboard",
+      "offset": [
+        -15.6,
+        -6
+      ],
+      "yaw": 96,
+      "items": [
+        "item.food-scraps",
+        "item.candle",
+        "item.soap"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Hester Coombs keeps the house going on very little since the foreman died."
+    },
+    {
+      "id": "wo.silverdell.pips-whistle",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Pip's Whistle",
+      "offset": [
+        -11.8,
+        -7.2
+      ],
+      "yaw": 143,
+      "items": [
+        "item.signal-whistle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Foreman Coombs gave his son a signal whistle; Pip left it on the step."
+    },
+    {
+      "id": "wo.silverdell.thatcher-tool-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Thatcher's Tool Crate",
+      "offset": [
+        -29.6,
+        4.4
+      ],
+      "yaw": 190,
+      "items": [
+        "item.tool-short",
+        "item.work-gloves"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Will Thatcher keeps his hand tools in a crate by the door."
+    },
+    {
+      "id": "wo.silverdell.thatcher-egg-money",
+      "kind": "pickup",
+      "model": "jar_clay_lidded",
+      "name": "Egg-Money Jar",
+      "offset": [
+        -31,
+        4
+      ],
+      "yaw": 237,
+      "items": [],
+      "copper": 24,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "The Thatchers keep their egg money in a jar by the door."
+    },
+    {
+      "id": "wo.silverdell.gerta-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Gerta Stone's Chest",
+      "offset": [
+        -43,
+        -6.8
+      ],
+      "yaw": 284,
+      "items": [
+        "item.hammer",
+        "item.tool-short"
+      ],
+      "copper": 70,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "Gerta keeps her late husband's tools and a little money in this chest; she will not sell them."
+    },
+    {
+      "id": "wo.silverdell.mill-meal",
+      "kind": "pickup",
+      "model": "sack_slumped",
+      "name": "Spilled Meal",
+      "offset": [
+        -46.8,
+        -5.8
+      ],
+      "yaw": 331,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Meal spilled from a split sack by the mill."
+    },
+    {
+      "id": "wo.silverdell.osgood-satchel",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Brother Osgood's Satchel",
+      "offset": [
+        -38.8,
+        -4.8
+      ],
+      "yaw": 18,
+      "items": [
+        "item.writing-set-extra-ink-and-paper",
+        "item.religious-text"
+      ],
+      "copper": 60,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "The Bishop's steward keeps his writing kit and the tithe papers in his satchel while he argues at the barn."
+    },
+    {
+      "id": "wo.silverdell.thatcher-lunch",
+      "kind": "pickup",
+      "model": "loaf_round",
+      "name": "Farmer's Lunch",
+      "offset": [
+        -27,
+        -7.8
+      ],
+      "yaw": 65,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "Will Thatcher brought his lunch to the barn and forgot it while arguing with the steward."
+    },
+    {
+      "id": "wo.silverdell.well-coin",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Wishing Coin",
+      "offset": [
+        -28,
+        -11.2
+      ],
+      "yaw": 112,
+      "items": [],
+      "copper": 3,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Tossed at the well for luck by a child, and it missed."
+    },
+    {
+      "id": "wo.silverdell.bench-purse",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Forgotten Purse",
+      "offset": [
+        -24.8,
+        -13.2
+      ],
+      "yaw": 159,
+      "items": [],
+      "copper": 18,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Left on the green bench by someone who sat down to rest."
+    },
+    {
+      "id": "wo.silverdell.camp-pay-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Company Pay Chest",
+      "offset": [
+        35.4,
+        -22.4
+      ],
+      "yaw": 206,
+      "items": [],
+      "copper": 500,
+      "lock": "average",
+      "key": "",
+      "owner": "individual.captain-hale",
+      "why": "Captain Hale keeps the company's pay in a locked chest on the wagon."
+    },
+    {
+      "id": "wo.silverdell.camp-supply-crate",
+      "kind": "container",
+      "model": "crate_large",
+      "name": "Company Supply Crate",
+      "offset": [
+        38.4,
+        -26
+      ],
+      "yaw": 253,
+      "items": [
+        "item.rations",
+        "item.rations",
+        "item.oil",
+        "item.torch",
+        "item.torch"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "The company's stores, unloaded from the wagon."
+    },
+    {
+      "id": "wo.silverdell.camp-soldier-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Soldier's Pack",
+      "offset": [
+        33,
+        -31.6
+      ],
+      "yaw": 300,
+      "items": [
+        "item.rations",
+        "item.flint-and-steel"
+      ],
+      "copper": 25,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "A Grey Company soldier's pack, left by his tent."
+    },
+    {
+      "id": "wo.silverdell.camp-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Bone Dice",
+      "offset": [
+        30.6,
+        -24.4
+      ],
+      "yaw": 347,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "The company dice for the evening game."
+    },
+    {
+      "id": "wo.silverdell.camp-tankard",
+      "kind": "pickup",
+      "model": "tankard_wood",
+      "name": "Camp Mug",
+      "offset": [
+        29,
+        -27
+      ],
+      "yaw": 34,
+      "items": [
+        "item.mug"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "Left by the fire after the evening meal."
+    },
+    {
+      "id": "wo.silverdell.camp-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [
+        26.6,
+        -31.4
+      ],
+      "yaw": 81,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "A soldier sharpens his sword by the fire every night."
+    },
+    {
+      "id": "wo.silverdell.camp-letter",
+      "kind": "pickup",
+      "model": "letter_sealed",
+      "name": "Letter Home",
+      "offset": [
+        22.4,
+        -32.6
+      ],
+      "yaw": 128,
+      "items": [
+        "item.letter-home"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "A veteran's letter home, written and never sent."
+    },
+    {
+      "id": "wo.silverdell.camp-arrows",
+      "kind": "pickup",
+      "model": "rope_coil",
+      "name": "Arrows",
+      "offset": [
+        35,
+        -28.6
+      ],
+      "yaw": 175,
+      "items": [
+        "item.arrows"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.grey-company",
+      "why": "Fresh-fletched arrows set to dry by the tent."
+    },
+    {
+      "id": "wo.silverdell.elsa-roots",
+      "kind": "pickup",
+      "model": "roots_on_cloth",
+      "name": "Roots on a Cloth",
+      "offset": [
+        -28.6,
+        -32.2
+      ],
+      "yaw": 222,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.greenwardens",
+      "why": "Elsa Reed sets out roots to dry on a cloth by her herb sacks."
+    },
+    {
+      "id": "wo.silverdell.elsa-remedy-basket",
+      "kind": "container",
+      "model": "basket_lidded",
+      "name": "Elsa's Remedy Basket",
+      "offset": [
+        -28.4,
+        -36.6
+      ],
+      "yaw": 269,
+      "items": [
+        "item.dried-herbs",
+        "item.dried-herbs",
+        "item.antidote-lesser"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.greenwardens",
+      "why": "Elsa Reed's remedies, packed so she can leave in a hurry if the Ashen come."
+    },
+    {
+      "id": "wo.silverdell.broken-cart-sack",
+      "kind": "container",
+      "model": "sack_slumped",
+      "name": "Spilled Cart Sack",
+      "offset": [
+        -5,
+        -25.6
+      ],
+      "yaw": 316,
+      "items": [
+        "item.food-scraps",
+        "item.rope"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The carter left the broken cart and what it carried when the axle split."
+    },
+    {
+      "id": "wo.silverdell.lost-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Lost Waterskin",
+      "offset": [
+        -1.4,
+        -27
+      ],
+      "yaw": 3,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by a traveler on the Ravensmoor road."
+    },
+    {
+      "id": "wo.silverdell.signpost-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        5.4,
+        -33
+      ],
+      "yaw": 50,
+      "items": [],
+      "copper": 5,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A traveler dropped it reading the signpost."
+    },
+    {
+      "kind": "container",
+      "model": "jar_clay_lidded",
+      "name": "Hester's Crock",
+      "offset": [
+        87.6,
+        31.2
+      ],
+      "yaw": 20,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 40,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "DD-10: the Coombs home. Hester keeps the house money in a crock on the shelf, all that's left since the blast.",
+      "id": "wo.silverdell.coombs-crock"
+    },
+    {
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Pip's Cup",
+      "offset": [
+        91.2,
+        29.2
+      ],
+      "yaw": 140,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "DD-10: the Coombs home. The boy's cup, left by the fire.",
+      "id": "wo.silverdell.coombs-tin-cup"
+    },
+    {
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Gerta's Keepsake Box",
+      "offset": [
+        108.2,
+        28.8
+      ],
+      "yaw": 200,
+      "items": [
+        "item.letter-home"
+      ],
+      "copper": 60,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "DD-10: Gerta Stone's house. Her husband's letters and a little money, kept by the bed.",
+      "id": "wo.silverdell.gerta-keepsakes"
+    },
+    {
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Mourning Candle",
+      "offset": [
+        104.6,
+        28.8
+      ],
+      "yaw": 0,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.free-lords",
+      "why": "DD-10: Gerta Stone's house. A candle she lights for him each night.",
+      "id": "wo.silverdell.gerta-candle"
+    },
+    {
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Shack Strongbox",
+      "offset": [
+        91.6,
+        12.8
+      ],
+      "yaw": 15,
+      "items": [
+        "item.scrap-iron"
+      ],
+      "copper": 120,
+      "lock": "poor",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "DD-10: a Diggings shack. Two miners' savings in a box with a cheap lock.",
+      "id": "wo.silverdell.shack-strongbox"
+    }
+  ]
+}

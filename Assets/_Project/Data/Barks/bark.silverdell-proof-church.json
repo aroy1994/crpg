@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-proof-church",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the proof went to the Bishop",
+  "description": "DD-9 draft: after the proof went to the bishop (overheard in passing).",
+  "lines": [
+    "The Bishop has the proof. The Ashen will have the rest of us.",
+    "More grey coats on the road from Saint's Ford every week.",
+    "Ask the ford, not the bridge, they say. Well, we asked.",
+    "Father Tobin prays longer than he used to. Make of that what you will."
+  ],
+  "requiresFlags": [
+    "flag.m7-done",
+    "flag.m7-proof-church"
+  ],
+  "requiresNotFlags": []
+}

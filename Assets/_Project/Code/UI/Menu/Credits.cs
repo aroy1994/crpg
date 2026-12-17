@@ -39,6 +39,7 @@ namespace Crpg.UI.Menu
                 "RPG Audio, Impact Sounds and Interface Sounds by Kenney (kenney.nl). CC0.",
                 "RPG Sound Pack by artisticdude (OpenGameArt). CC0.",
                 "100 CC0 SFX and 80 CC0 creature SFX by rubberduck (OpenGameArt). CC0.",
+                "30 CC0 SFX loops by rubberduck (OpenGameArt). CC0.",
                 "Dungeon Ambience by yd (OpenGameArt). CC0.",
                 "Forest Ambience by TinyWorlds (OpenGameArt). CC0.",
                 "River by pro-sensory (OpenGameArt). CC0.",

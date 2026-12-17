@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.open-sack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sack opens",
+  "description": "A cloth or leather sack is untied and opened.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/open-sack_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-sack_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-sack_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

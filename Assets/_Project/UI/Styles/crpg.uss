@@ -99,6 +99,24 @@
 }
 
 /* Z-1 (D17): the name of the person, door or place under the pointer. */
+.highlight-name {
+    position: absolute;
+    padding: 1px 7px;
+    font-size: 12px;
+    color: rgb(238, 226, 198);
+    background-color: rgba(20, 17, 14, 0.72);
+    border-color: rgba(150, 122, 78, 0.8);
+    border-width: 1px;
+    border-radius: 3px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.hover-name.hover-name--steal {
+    color: rgb(232, 96, 84);
+    border-color: rgb(170, 64, 54);
+}
+
 .hover-name {
     position: absolute;
     max-width: 320px;

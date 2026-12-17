@@ -24,6 +24,9 @@ namespace Crpg.Data
 
         public static readonly IReadOnlyCollection<string> Activities = new[] { Work, Wander, Patrol, Home };
 
+        /// <summary>DD-9: the tasks a slot may name.</summary>
+        public static readonly IReadOnlyCollection<string> Tasks = new[] { "hammer", "carry", "sweep", "kneel", "talk", "call" };
+
         public List<RoutineSlotData> Slots { get; set; } = new List<RoutineSlotData>();
 
         public override IEnumerable<string> CheckFields()
@@ -43,6 +46,16 @@ namespace Crpg.Data
                 if (!Activities.Contains(slot.Activity))
                 {
                     yield return $"slot {slot.From}-{slot.To}: activity \"{slot.Activity}\" must be work, wander, patrol or home";
+                }
+
+                if (!string.IsNullOrEmpty(slot.Task) && !Tasks.Contains(slot.Task))
+                {
+                    yield return $"slot {slot.From}-{slot.To}: task \"{slot.Task}\" must be one of {string.Join(", ", Tasks)}";
+                }
+
+                if (slot.Task == "call" && slot.Calls.Count == 0)
+                {
+                    yield return $"slot {slot.From}-{slot.To}: a call task needs calls";
                 }
 
                 if (slot.Spots.Count == 0 || slot.Spots.Any(string.IsNullOrWhiteSpace))
@@ -68,6 +81,16 @@ namespace Crpg.Data
 
         /// <summary>Carries a lantern (lit from dusk to dawn).</summary>
         public bool Lantern { get; set; }
+
+        /// <summary>
+        /// DD-9: what the person visibly does at the spot: "hammer" (strikes at the anvil), "carry" (walks with a load),
+        /// "sweep" (a broom, small steps about the spot), "kneel" (washing, weeding), "talk" (chats), "call" (a seller crying
+        /// wares). Empty: just stands or walks.
+        /// </summary>
+        public string Task { get; set; }
+
+        /// <summary>DD-9: what a "call" task cries out now and then (short lines).</summary>
+        public List<string> Calls { get; set; } = new List<string>();
     }
 
     /// <summary>

@@ -72,8 +72,11 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "grant_feat", (Action<string>)(id => api().GrantStoryFeat(id)));
             Command(runner, "give_copper", (Action<int>)(copper => api().GiveCopper(copper)));
             Command(runner, "pay_copper", (Action<int>)(copper => api().PayCopper(copper)));
+            Command(runner, "return_stolen", (Action)(() => api().ReturnStolen()));
+            Command(runner, "theft_settled", (Action)(() => api().TheftSettled()));
             Function(runner, "has_feat", (Func<string, bool>)(id => api().HasStoryFeat(id)));
             Function(runner, "copper", (Func<float>)(() => api().Copper));
+            Function(runner, "theft_fine", (Func<float>)(() => api().TheftFine));
             Command(runner, "hint", (Action<string>)Story.Stage.SetHint);
             Command(runner, "hint_enemy", (Action<string>)Story.Stage.SetEnemyHint);
             Command(runner, "recover", (Action<int, int>)((days, hour) => api().Recover(days, hour)));

@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.pickup-glass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pick up glass",
+  "description": "A bottle or glass item is picked up.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/pickup-glass_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-glass_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/pickup-glass_03.ogg"
+  ],
+  "volume": 0.6,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

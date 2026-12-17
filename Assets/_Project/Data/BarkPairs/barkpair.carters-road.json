@@ -1,0 +1,32 @@
+{
+  "id": "barkpair.carters-road",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Carters on the road",
+  "description": "DD-9: two carters.",
+  "areaId": "area.silverdell-outskirts",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Rain on the fells. The road'll be soup by the Burnt Mill."
+    },
+    {
+      "speaker": "B",
+      "text": "Soup I can drive through. It's what waits at the bend."
+    },
+    {
+      "speaker": "A",
+      "text": "Banners?"
+    },
+    {
+      "speaker": "B",
+      "text": "Banners, or worse. Wait for a Company escort."
+    },
+    {
+      "speaker": "A",
+      "text": "And lose a day's pay waiting? Rot and rust."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": []
+}

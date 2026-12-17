@@ -1,0 +1,36 @@
+{
+  "id": "routine.silverdell-lay-sister",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lay sister",
+  "description": "DD-9: sweeps the chapel step in the morning, tends the green and well, home at dusk.",
+  "slots": [
+    {
+      "from": 6,
+      "to": 11,
+      "activity": "wander",
+      "spots": [
+        "silverdell.chapel-steps"
+      ],
+      "task": "sweep"
+    },
+    {
+      "from": 11,
+      "to": 17,
+      "activity": "wander",
+      "spots": [
+        "silverdell.green",
+        "silverdell.well",
+        "silverdell.chapel-steps"
+      ]
+    },
+    {
+      "from": 17,
+      "to": 6,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-1"
+      ]
+    }
+  ]
+}

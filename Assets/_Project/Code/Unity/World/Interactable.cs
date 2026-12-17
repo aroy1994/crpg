@@ -34,6 +34,12 @@ namespace Crpg.Unity.World
         /// it. Appended last so saved scenes keep their kinds.
         /// </summary>
         Search,
+
+        /// <summary>
+        /// DD-10: the door of a home the party can enter (a <see cref="HomeDoor"/> beside it does the walking and the fade).
+        /// Appended last so saved scenes keep their kinds.
+        /// </summary>
+        Door,
     }
 
     /// <summary>
@@ -84,7 +90,7 @@ namespace Crpg.Unity.World
         /// Z-1 (D17): what shows beside the pointer over this: its name, and for a sign the words on it too. In release
         /// builds as well; the floating world labels are the developer-only ones.
         /// </summary>
-        public string HoverText => kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText : displayName;
+        public string HoverText => Owned ? displayName + "\nTake (steal)" : kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText : displayName;
 
         public string TargetScene => targetScene;
 
@@ -108,6 +114,9 @@ namespace Crpg.Unity.World
 
         /// <summary>DD-3: how strongly it brightens under the pointer (1 full, less for something already searched).</summary>
         public float HoverStrength { get; set; } = 1f;
+
+        /// <summary>DD-5: it belongs to someone: it shows red under the pointer, and taking it is stealing.</summary>
+        public bool Owned { get; set; }
 
         /// <summary>Set up a Walk interactable from builder code.</summary>
         public void MakeWalk(string name, Vector3 offset)
@@ -163,7 +172,8 @@ namespace Crpg.Unity.World
                 renderer.GetPropertyBlock(_block);
                 // Z-4 (R5-25): not capped at 1. A textured model's base color is white already, so the cap left it
                 // exactly as it was (the ladder out of the mine never lit up); above 1 it brightens the texture.
-                _block.SetColor(id, HoverColor(color, HoverStrength));
+                var lit = HoverColor(color, HoverStrength);
+                _block.SetColor(id, Owned ? new UnityEngine.Color((lit.r * 1.15f) + 0.12f, lit.g * 0.55f, lit.b * 0.5f, lit.a) : lit);
                 renderer.SetPropertyBlock(_block);
             }
         }

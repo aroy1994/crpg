@@ -1,0 +1,23 @@
+{
+  "id": "animals.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silverdell's animals",
+  "description": "DD-10: chickens, dogs, cats, crows, horses and goats about Silverdell. No models yet (Meshy Wave 5): placeholders, developer switch only.",
+  "scene": "Silverdell",
+  "groups": [
+    { "id": "chickens-old-dell-yard", "kind": "chicken", "at": [-20, -9], "count": 5, "radius": 3.5 },
+    { "id": "chickens-diggings", "kind": "chicken", "at": [33, -13], "count": 4, "radius": 3 },
+    { "id": "chickens-mill", "kind": "chicken", "at": [-43, -6], "count": 3, "radius": 2.5 },
+    { "id": "dog-tavern", "kind": "dog", "at": [13, 4], "count": 1, "radius": 4 },
+    { "id": "dog-camp", "kind": "dog", "at": [24, -24], "count": 1, "radius": 5 },
+    { "id": "dog-old-dell", "kind": "dog", "at": [-26, -2], "count": 1, "radius": 6 },
+    { "id": "cat-bakery", "kind": "cat", "at": [-44, -1], "count": 1, "radius": 1.5 },
+    { "id": "cat-chapel", "kind": "cat", "at": [-19, 14], "count": 1, "radius": 2 },
+    { "id": "crows-mill-roof", "kind": "crow", "at": [-46, -2], "count": 3, "radius": 1.5 },
+    { "id": "crows-assay-roof", "kind": "crow", "at": [32, 4], "count": 2, "radius": 1.2 },
+    { "id": "horse-stable", "kind": "horse", "at": [11, 4.8], "count": 1, "radius": 0.5, "tethered": true },
+    { "id": "horses-camp", "kind": "horse", "at": [33, -33], "count": 2, "radius": 0.8, "tethered": true },
+    { "id": "goats-old-dell", "kind": "goat", "at": [-47, -15], "count": 2, "radius": 4 }
+  ]
+}

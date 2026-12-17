@@ -1,0 +1,46 @@
+{
+  "id": "routine.silverdell-baker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Baker",
+  "description": "DD-9: carries loaves from the mill ovens to the market by day; a drink after, then home.",
+  "slots": [
+    {
+      "from": 6,
+      "to": 14,
+      "activity": "wander",
+      "spots": [
+        "silverdell.mill",
+        "silverdell.market"
+      ],
+      "task": "carry"
+    },
+    {
+      "from": 14,
+      "to": 19,
+      "activity": "wander",
+      "spots": [
+        "silverdell.market",
+        "silverdell.well"
+      ]
+    },
+    {
+      "from": 19,
+      "to": 22,
+      "activity": "work",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "task": "talk"
+    },
+    {
+      "from": 22,
+      "to": 6,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-old-dell-2",
+        "silverdell.home-old-dell-3"
+      ]
+    }
+  ]
+}

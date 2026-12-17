@@ -184,6 +184,7 @@ namespace Crpg.UI.Party
             if (exploration != null)
             {
                 exploration.LootReady += OpenLoot;
+                exploration.SearchRequested += Search;
             }
         }
 
@@ -200,6 +201,7 @@ namespace Crpg.UI.Party
             if (exploration != null)
             {
                 exploration.LootReady -= OpenLoot;
+                exploration.SearchRequested -= Search;
             }
         }
 
@@ -497,8 +499,11 @@ namespace Crpg.UI.Party
             {
                 _talkTarget = null;
                 _searchTarget = null;
+                Examine(mouse.position.ReadValue());
             }
 
+            _highlight ??= new HighlightOverlay(_root);
+            _highlight.Tick(!InCombat && (ForceHighlight || Crpg.Unity.Settings.GameInput.Held(Crpg.Unity.Settings.GameInput.Highlight)), viewCamera);
             AreaMap.Tick();
             TickTalk();
             TickSearch();
@@ -877,6 +882,7 @@ namespace Crpg.UI.Party
             }
 
             ShowHoverName(name, screen);
+            _hoverName?.EnableInClassList("hover-name--steal", hovered != null && hovered.Owned);
 
             if (hovered == _hovered)
             {
@@ -897,6 +903,51 @@ namespace Crpg.UI.Party
 
         private Interactable _hovered;
         private Label _hoverName;
+
+        private HighlightOverlay _highlight;
+
+        /// <summary>DD-6: shows the Alt overlay without the key (tests and screenshots).</summary>
+        public bool ForceHighlight { get; set; }
+
+        /// <summary>DD-6: the Alt overlay (for tests).</summary>
+        public HighlightOverlay Highlight => _highlight;
+
+        /// <summary>DD-6: right-click on a key object shows its examine line in the hint box.</summary>
+        private void Examine(Vector2 screen)
+        {
+            if (InCombat || viewCamera == null || UiPointer.IsOver(screen))
+            {
+                return;
+            }
+
+            // The nearest thing with a line under the pointer. An examinable prop's own box is a trigger (it blocks
+            // nothing), so triggers count here; the first solid thing without a line (a wall, the ground) ends the look.
+            foreach (var hit in Physics.RaycastAll(viewCamera.ScreenPointToRay(screen), 500f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)
+                .OrderBy(h => h.distance))
+            {
+                var examinable = hit.collider.GetComponentInParent<Crpg.Unity.Exploration.Examinable>();
+                if (examinable != null)
+                {
+                    ShowExamine(examinable);
+                    return;
+                }
+
+                if (!hit.collider.isTrigger && !Crpg.Unity.World.WorldPick.IsFadedAway(hit.collider))
+                {
+                    return;
+                }
+            }
+        }
+
+        /// <summary>Shows an examine line in the hint box for a while.</summary>
+        public void ShowExamine(Crpg.Unity.Exploration.Examinable examinable)
+        {
+            LastExamine = examinable.Line;
+            _notes?.ShowText(examinable.Line, Time.unscaledTime, 9f);
+        }
+
+        /// <summary>The last examine line shown (for tests).</summary>
+        public string LastExamine { get; private set; }
 
         /// <summary>The name showing beside the pointer (null: none). For tests.</summary>
         public string HoverName => _hoverName != null && _hoverName.style.display == DisplayStyle.Flex ? _hoverName.text : null;
@@ -1044,6 +1095,24 @@ namespace Crpg.UI.Party
         public void OpenSearch(Crpg.Unity.Exploration.Searchable thing)
         {
             _searchTarget = null;
+            if (thing.IsPickup)
+            {
+                PickUp(thing);
+                return;
+            }
+
+            if (thing.IsLocked)
+            {
+                Crpg.Unity.Exploration.ExplorationController.Instance?.Select(thing.GetComponent<Crpg.Unity.Exploration.LockedContainer>());
+                return;
+            }
+
+            if (JudgeTheft(thing))
+            {
+                return; // the sergeant is here first
+            }
+
+            thing.PlayOpen();
             thing.MarkSearched();
             GameSession.OpenPile(thing.Pile, thing.Title);
             thing.Pile.Changed -= thing.Refresh;
@@ -1052,6 +1121,95 @@ namespace Crpg.UI.Party
             Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.Loot);
             OpenLoot();
             OpenInventory();
+        }
+
+        /// <summary>
+        /// DD-5: taking something that belongs to someone. Judged once per object: anyone awake in sight sees it (standing
+        /// falls, a shout), or nobody does (the owner may miss it later). A second seen theft in town brings Sergeant Moss;
+        /// returns true when she has come.
+        /// </summary>
+        public bool JudgeTheft(Crpg.Unity.Exploration.Searchable thing)
+        {
+            var worldObject = thing.GetComponent<Crpg.Unity.Exploration.WorldObject>();
+            var owner = worldObject?.Owner;
+            if (owner == null || Party == null)
+            {
+                return false;
+            }
+
+            var record = Party.WorldObjects.For(worldObject.ObjectId);
+            if (record.Stolen)
+            {
+                return false;
+            }
+
+            record.Stolen = true;
+            thing.Interactable.Owned = false;
+            var registry = ContentSource.Registry;
+            var settings = Crpg.Game.Theft.TheftRules.Settings(registry);
+            var witness = Crpg.Unity.World.TheftWatch.Witness(thing.transform.position, settings.WitnessRadius, Mover?.Leader?.transform);
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            var outcome = Crpg.Game.Theft.TheftRules.Steal(Party, owner, witness != null, scene, registry, thing.Pile.Items.Select(i => i.ItemId).ToList());
+            LastTheft = outcome;
+            if (witness != null)
+            {
+                var line = settings.SeenLines.Count == 0 ? "Thief!" : settings.SeenLines[UnityEngine.Random.Range(0, settings.SeenLines.Count)];
+                FindAnyObjectByType<AmbientBarks>()?.Say(witness, line);
+                Say($"{witness.name} saw that.");
+            }
+
+            if (outcome.Confront)
+            {
+                CloseAll();
+                FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(TheftConfrontNode, "Sergeant Ada Moss");
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>DD-5: the Yarn node where Sergeant Moss confronts the party.</summary>
+        public const string TheftConfrontNode = "DD5_MossTheft";
+
+        /// <summary>The last theft's outcome (for tests).</summary>
+        public Crpg.Game.Theft.TheftOutcome LastTheft { get; private set; }
+
+        /// <summary>DD-4: takes a pickup into the selected member's pack (or the stash when it's full) and removes it from the world.</summary>
+        public void PickUp(Crpg.Unity.Exploration.Searchable thing)
+        {
+            var confronted = JudgeTheft(thing);
+            var member = SelectedMember;
+            var pickupSound = Crpg.Game.Audio.Foley.PickupCue(thing.Pile.Items.Select(i => i.ItemId), thing.Pile.Copper);
+            var stashed = 0;
+            var names = new System.Collections.Generic.List<string>();
+            foreach (var item in thing.Pile.Items.ToList())
+            {
+                names.Add(item.Quantity > 1 ? $"{item.Item.Name} ×{item.Quantity}" : item.Item.Name);
+                if (thing.Pile.TakeOrStash(item, member.Inventory, Party.Stash))
+                {
+                    stashed++;
+                }
+            }
+
+            if (thing.Pile.Copper > 0)
+            {
+                names.Add(Purse.Format(thing.Pile.Copper));
+                thing.Pile.TakeCoins(Party.Purse);
+            }
+
+            thing.MarkSearched();
+            Crpg.Unity.Audio.AudioDirector.Play(pickupSound);
+            thing.gameObject.SetActive(false);
+            if (confronted)
+            {
+                RefreshAll();
+                return;
+            }
+
+            Say(stashed > 0
+                ? $"{member.Name} picks up {string.Join(", ", names)}. No room in the pack: it goes to the party stash."
+                : $"{member.Name} picks up {string.Join(", ", names)}.");
+            RefreshAll();
         }
 
         /// <summary>The interact key: searches the nearest unsearched thing within reach of the leader.</summary>
@@ -1149,6 +1307,14 @@ namespace Crpg.UI.Party
                 return;
             }
 
+            // DD-4: a pickup, or a container that isn't locked, is searched at once (a locked one opens the lock panel).
+            var searchable = hit.collider.GetComponentInParent<Crpg.Unity.Exploration.Searchable>();
+            if (searchable != null && !searchable.IsLocked)
+            {
+                Search(searchable);
+                return;
+            }
+
             // M7: locks, found traps and secret doors open the exploration panel.
             var target = hit.collider.GetComponentInParent<Crpg.Unity.Exploration.ExplorationTarget>();
             var exploration = Crpg.Unity.Exploration.ExplorationController.Instance;
@@ -1214,6 +1380,11 @@ namespace Crpg.UI.Party
             else if (interactable.Kind == InteractableKind.Search)
             {
                 Search(interactable.GetComponent<Crpg.Unity.Exploration.Searchable>());
+            }
+            else if (interactable.Kind == InteractableKind.Door)
+            {
+                CloseAll();
+                interactable.GetComponent<Crpg.Unity.World.HomeDoor>()?.Use();
             }
             else
             {

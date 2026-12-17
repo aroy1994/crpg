@@ -52,8 +52,8 @@ namespace Crpg.Tests.PlayMode
             yield return new WaitForSeconds(1f);
 
             var walkers = Object.FindObjectsByType<RoutineWalker>(FindObjectsSortMode.None);
-            Assert.AreEqual(35, walkers.Length, "the town's extras (Z-4: 32 plus a washerwoman and two stallholders)");
-            Assert.That(OutAndAbout(), Is.InRange(25, 35), "out at midday");
+            Assert.AreEqual(42, walkers.Length, "the town's extras (Z-4: 32, a washerwoman, two stallholders; DD-9: baker, lay sister, striker, two drinkers; DD-10: Pip Coombs and a shack miner)");
+            Assert.That(OutAndAbout(), Is.InRange(25, 42), "out at midday (DD-9 and DD-10 added seven extras)");
             foreach (var spot in ContentSource.Registry.OfType<RoutineData>().SelectMany(r => r.Slots).SelectMany(s => s.Spots).Distinct())
             {
                 Assert.IsNotNull(RoutineSpot.Find(spot), spot);

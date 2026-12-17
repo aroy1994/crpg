@@ -1,0 +1,34 @@
+{
+  "id": "barkpair.miner-and-wife",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A miner and his wife",
+  "description": "DD-9: a miner and his wife.",
+  "areaId": "area.silverdell-old-dell",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "You're not going back down there. Not when it opens."
+    },
+    {
+      "speaker": "B",
+      "text": "And feed the children on what? Prayers?"
+    },
+    {
+      "speaker": "A",
+      "text": "Jory Coombs said it was safe too."
+    },
+    {
+      "speaker": "B",
+      "text": "Jory Coombs is dead. I'm not. Leave it, love."
+    },
+    {
+      "speaker": "A",
+      "text": "I'll leave it when you're home every night."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m2-entered-mine"
+  ]
+}

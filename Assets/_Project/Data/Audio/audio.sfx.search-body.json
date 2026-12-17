@@ -1,0 +1,17 @@
+{
+  "id": "audio.sfx.search-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Search a body",
+  "description": "Hands going through cloth, belts and buckles.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/search-body_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/search-body_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/search-body_03.ogg",
+    "Assets/_Project/Audio/Processed/sfx/search-body_04.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

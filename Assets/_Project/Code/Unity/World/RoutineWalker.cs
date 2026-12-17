@@ -23,6 +23,11 @@ namespace Crpg.Unity.World
         [SerializeField] private int seed;
         [SerializeField] private float walkSpeed = 1.3f;
         [SerializeField, Tooltip("Shown while the slot carries a lantern and the lamps are lit.")] private GameObject lantern;
+        [SerializeField, Tooltip("DD-9: shown while the slot's task is carry or sweep (a loaf basket, a broom).")] private GameObject carried;
+
+        private Animator _animator;
+        private float _nextStrike;
+        private float _nextCall;
 
         private NavMeshAgent _agent;
         private RoutineData _routine;
@@ -39,6 +44,14 @@ namespace Crpg.Unity.World
 
         public GameObject Lantern { get => lantern; set => lantern = value; }
 
+        public GameObject Carried { get => carried; set => carried = value; }
+
+        /// <summary>DD-9: the task being done now (null: none, or walking to it).</summary>
+        public string DoingTask => _shown && _slot != null && (_arrived || _slot.Task == "carry") ? _slot.Task : null;
+
+        /// <summary>DD-9: the last thing this person cried out (for tests).</summary>
+        public string LastCall { get; private set; }
+
         /// <summary>Out and visible (not at home): barks pick from these.</summary>
         public bool IsOut => _shown;
 
@@ -52,6 +65,7 @@ namespace Crpg.Unity.World
             _agent.speed = walkSpeed;
             // Townsfolk give way: the party never has to step around a passer-by.
             _agent.avoidancePriority = 80 + (seed % 19);
+            _animator = GetComponentInChildren<Animator>();
             ContentSource.Registry?.TryGet(routineId, out _routine);
             Choose(true);
         }
@@ -71,8 +85,14 @@ namespace Crpg.Unity.World
                 {
                     lantern.SetActive(_shown && _slot != null && _slot.Lantern && TimeOfDay.LampsLit(Clock));
                 }
+
+                if (carried != null)
+                {
+                    carried.SetActive(_shown && _slot != null && (_slot.Task == "carry" || _slot.Task == "sweep"));
+                }
             }
 
+            DoTask();
             if (_slot == null || !_agent.isOnNavMesh || _agent.pathPending)
             {
                 return;
@@ -88,6 +108,50 @@ namespace Crpg.Unity.World
                 GoTo(false);
             }
         }
+
+        /// <summary>DD-9: the visible part of the job, done while at the spot.</summary>
+        private void DoTask()
+        {
+            var task = DoingTask;
+            if (_animator != null && _animator.runtimeAnimatorController != null)
+            {
+                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Kneel, task == "kneel");
+                SetBool(Crpg.Unity.Art.HumanoidAnimatorParameters.Talk, task == "talk" || (task == "call" && Time.time < _nextCall - 6f));
+            }
+
+            if (task == "hammer" && Time.time >= _nextStrike)
+            {
+                // No smithing clip in the project: an in-place overhead strike stands in, with the ring of metal.
+                _nextStrike = Time.time + Random.Range(1.6f, 2.4f);
+                if (_animator != null && HasParameter(Crpg.Unity.Art.HumanoidAnimatorParameters.AttackGreat))
+                {
+                    _animator.SetTrigger(Crpg.Unity.Art.HumanoidAnimatorParameters.AttackGreat);
+                }
+
+                Crpg.Unity.Audio.AudioDirector.Play(Crpg.Game.Audio.AudioIds.WeaponHit, transform.position, 0.35f);
+            }
+
+            if (task == "call" && Time.time >= _nextCall && _slot.Calls.Count > 0)
+            {
+                _nextCall = Time.time + Random.Range(14f, 26f);
+                LastCall = _slot.Calls[Random.Range(0, _slot.Calls.Count)];
+                var party = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+                if (party != null && Vector3.Distance(party.transform.position, transform.position) <= AmbientBarks.HearingRange * 1.5f)
+                {
+                    FindAnyObjectByType<AmbientBarks>()?.Say(transform, LastCall);
+                }
+            }
+        }
+
+        private void SetBool(string name, bool on)
+        {
+            if (HasParameter(name) && _animator.GetBool(name) != on)
+            {
+                _animator.SetBool(name, on);
+            }
+        }
+
+        private bool HasParameter(string name) => _animator != null && System.Array.Exists(_animator.parameters, p => p.name == name);
 
         /// <summary>Picks up the slot for the hour; a new slot sends the person off (or puts them there on load).</summary>
         private void Choose(bool onLoad)
@@ -147,7 +211,7 @@ namespace Crpg.Unity.World
         {
             _arrived = true;
             _agent.ResetPath();
-            _waitUntil = Time.time + (_slot.Activity == RoutineData.Patrol ? Random.Range(2f, 5f) : Random.Range(5f, 14f));
+            _waitUntil = Time.time + (_slot.Activity == RoutineData.Patrol || _slot.Task == "sweep" ? Random.Range(2f, 5f) : Random.Range(5f, 14f));
             if (_slot.Activity == RoutineData.Home)
             {
                 Show(false);

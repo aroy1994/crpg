@@ -1,0 +1,46 @@
+{
+  "id": "examines.burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Burnt Mill (Ravensmoor road) examine lines",
+  "description": "DD-6: short examine lines for key objects in Road_BurntMill (the ruined mill at the road's bend, held by Hollow Banners). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Road_BurntMill",
+  "lines": [
+    {
+      "id": "examine.burnt-mill-mill-shell",
+      "target": "BM Burnt Mill Shell",
+      "name": "The Burnt Mill",
+      "text": "Once Dannet's Mill, burned in the war and never rebuilt. The walls still stand; the roof is a memory of black beams against the sky."
+    },
+    {
+      "id": "examine.burnt-mill-mill-wheel",
+      "target": "Burnt Mill Wheel",
+      "name": "The Burnt Wheel",
+      "text": "The mill wheel hangs crooked over the Millbeck, its paddles charred to stubs. The stream runs under it as if it never noticed."
+    },
+    {
+      "id": "examine.burnt-mill-taken-cart",
+      "target": "Taken Cart",
+      "name": "A Taken Cart",
+      "text": "A carter's cart, unhitched and emptied, its owner's mark scraped off the side. The road's toll, paid in full."
+    },
+    {
+      "id": "examine.burnt-mill-bandit-tent",
+      "target": "Bandit Tent",
+      "name": "The Banners' Tent",
+      "text": "A patched army tent, pitched the regulation way by people who no longer follow regulations. Its flap is tied back with a strip of old war banner, the middle cut clean out."
+    },
+    {
+      "id": "examine.burnt-mill-milestone",
+      "target": "road-milestone",
+      "name": "The Milestone",
+      "text": "An old road marker carved with the imperial stag, worn nearly smooth. Someone has chipped the crown off its head."
+    },
+    {
+      "id": "examine.burnt-mill-wayside-shrine",
+      "target": "BM sun_shrine_small",
+      "name": "A Wayside Shrine",
+      "text": "A little roadside shrine to the Most High, the gilt long gone from its ray. Someone still leaves a candle in it now and then, bandits or not."
+    }
+  ]
+}

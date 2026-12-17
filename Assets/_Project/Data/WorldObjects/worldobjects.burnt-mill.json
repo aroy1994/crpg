@@ -1,0 +1,387 @@
+{
+  "id": "worldobjects.burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burnt Mill road world objects",
+  "description": "DD-4: hand-placed pickups and containers in Burnt Mill road, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Road_BurntMill",
+  "objects": [
+    {
+      "id": "wo.burnt-mill.toll-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Toll Strongbox",
+      "offset": [10.2, -3.2],
+      "yaw": 15,
+      "items": [
+        "item.stolen-trinkets",
+        "item.stolen-trinkets"
+      ],
+      "copper": 700,
+      "lock": "simple",
+      "key": "",
+      "owner": "",
+      "why": "Holloway's band locks the tolls they take from carts on the road in this box by the stream."
+    },
+    {
+      "id": "wo.burnt-mill.taken-cart-load",
+      "kind": "container",
+      "model": "crate_large",
+      "name": "Taken Cart's Load",
+      "offset": [-4.6, -5],
+      "yaw": 62,
+      "items": [
+        "item.rations",
+        "item.rations",
+        "item.clothing-ordinary"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The band took this cart on the Ravensmoor road; part of the carter's load is still aboard."
+    },
+    {
+      "id": "wo.burnt-mill.deserter-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Deserter's Pack",
+      "offset": [2, -1.6],
+      "yaw": 109,
+      "items": [
+        "item.rations",
+        "item.flint-and-steel"
+      ],
+      "copper": 35,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "One of Holloway's deserters sleeps by the fire with his pack for a pillow."
+    },
+    {
+      "id": "wo.burnt-mill.holloway-tent-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Sergeant's Tent Chest",
+      "offset": [-0.6, -3.4],
+      "yaw": 156,
+      "items": [
+        "item.antidote-lesser",
+        "item.whetstone"
+      ],
+      "copper": 150,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Holloway keeps her share and the band's few medicines at the mouth of her tent."
+    },
+    {
+      "id": "wo.burnt-mill.scorched-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Scorched Crate",
+      "offset": [6.6, 5.4],
+      "yaw": 203,
+      "items": [
+        "item.scrap-iron",
+        "item.nails"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "What is left of the miller's stores after the fire; only the iron survived."
+    },
+    {
+      "id": "wo.burnt-mill.millers-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Miller's Strongbox",
+      "offset": [10, 4],
+      "yaw": 250,
+      "items": [],
+      "copper": 260,
+      "lock": "poor",
+      "key": "",
+      "owner": "",
+      "why": "The miller's box was buried when the roof came down, and no one ever dug it out."
+    },
+    {
+      "id": "wo.burnt-mill.shrine-box",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Wayside Shrine Box",
+      "offset": [-3.2, -11.6],
+      "yaw": 297,
+      "items": [],
+      "copper": 30,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Travelers drop a coin in the shrine box for a safe road."
+    },
+    {
+      "id": "wo.burnt-mill.barricade-sack",
+      "kind": "container",
+      "model": "sack_tied",
+      "name": "Lookout's Sack",
+      "offset": [-2, 8],
+      "yaw": 344,
+      "items": [
+        "item.food-scraps",
+        "item.bone-dice"
+      ],
+      "copper": 8,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The band's lookout at the north barricade passes the watch with bread and dice."
+    },
+    {
+      "id": "wo.burnt-mill.toll-purse",
+      "kind": "pickup",
+      "model": "purse_open",
+      "name": "Road Toll Purse",
+      "offset": [6.2, 0.8],
+      "yaw": 31,
+      "items": [],
+      "copper": 60,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Today's take from the road, not yet locked away."
+    },
+    {
+      "id": "wo.burnt-mill.deserter-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Deserter's Tin Cup",
+      "offset": [4, -4.4],
+      "yaw": 78,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "An old soldier's cup, rinsed and left by his bedroll."
+    },
+    {
+      "id": "wo.burnt-mill.axe-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [6.4, -5],
+      "yaw": 125,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Used on the felling axe that cuts the band's firewood."
+    },
+    {
+      "id": "wo.burnt-mill.cart-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [-1.6, -7.6],
+      "yaw": 172,
+      "items": [],
+      "copper": 7,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Fell from the carter's purse when the band stopped his cart."
+    },
+    {
+      "id": "wo.burnt-mill.carters-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Carter's Pipe",
+      "offset": [-7.6, -3],
+      "yaw": 219,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The carter lost his pipe when he was pulled from his seat."
+    },
+    {
+      "id": "wo.burnt-mill.fallen-turnips",
+      "kind": "pickup",
+      "model": "basket_open",
+      "name": "Spilled Food",
+      "offset": [-9.6, -8.6],
+      "yaw": 266,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Fell from the taken cart when the band dragged it off the road."
+    },
+    {
+      "id": "wo.burnt-mill.shrine-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Votive Candle",
+      "offset": [-4, -13],
+      "yaw": 313,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "A traveler's candle for the saint of the road, left unlit."
+    },
+    {
+      "id": "wo.burnt-mill.roadside-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Dropped Waterskin",
+      "offset": [3, -9],
+      "yaw": 0,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A carter ran from the band and dropped his waterskin by the fence."
+    },
+    {
+      "id": "wo.burnt-mill.oak-herbs",
+      "kind": "pickup",
+      "model": "herb_bundle",
+      "name": "Bundle of Wild Herbs",
+      "offset": [-12, 2],
+      "yaw": 47,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A herb-gatherer from Silverdell cut these by the oak and fled when the band came up the road."
+    },
+    {
+      "id": "wo.burnt-mill.charred-coins",
+      "kind": "pickup",
+      "model": "coin_heap_copper",
+      "name": "Charred Coins",
+      "offset": [8.6, 8],
+      "yaw": 94,
+      "items": [],
+      "copper": 18,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The miller's loose change, blackened in the fire that gave the mill its name."
+    },
+    {
+      "id": "wo.burnt-mill.millers-lantern",
+      "kind": "pickup",
+      "model": "lantern_iron",
+      "name": "Miller's Lantern",
+      "offset": [5, 6.4],
+      "yaw": 141,
+      "items": [
+        "item.lantern-hooded"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The miller's lantern, scorched but whole, in the ashes by the door."
+    },
+    {
+      "id": "wo.burnt-mill.fishing-tackle",
+      "kind": "pickup",
+      "model": "rope_coil",
+      "name": "Fishing Tackle",
+      "offset": [10.6, -7],
+      "yaw": 188,
+      "items": [
+        "item.fishing-tackle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The deserters fish the mill stream when the road is quiet."
+    },
+    {
+      "id": "wo.burnt-mill.deserter-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token",
+      "offset": [1.6, 4],
+      "yaw": 235,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "An old soldier's token from the war, dropped near the mill."
+    },
+    {
+      "id": "wo.burnt-mill.torn-purse",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Torn Purse",
+      "offset": [-3, 3.4],
+      "yaw": 282,
+      "items": [],
+      "copper": 22,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A carter's purse, torn off in the struggle and missed by the band."
+    },
+    {
+      "id": "wo.burnt-mill.spent-arrows",
+      "kind": "pickup",
+      "model": "rope_coil",
+      "name": "Spent Arrows",
+      "offset": [-14, -10],
+      "yaw": 329,
+      "items": [
+        "item.arrows"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The band's archer shoots at the fallen log for practice and does not always fetch the arrows."
+    },
+    {
+      "id": "wo.burnt-mill.lookout-pouch",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Lookout's Pouch",
+      "offset": [2.6, 12.6],
+      "yaw": 16,
+      "items": [],
+      "copper": 12,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The lookout's own coin, dropped in the grass behind the barricade."
+    }
+  ]
+}

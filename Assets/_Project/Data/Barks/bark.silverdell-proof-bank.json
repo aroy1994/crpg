@@ -1,0 +1,18 @@
+{
+  "id": "bark.silverdell-proof-bank",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After the proof went to the bank",
+  "description": "DD-9 draft: after the proof went to the bank (overheard in passing).",
+  "lines": [
+    "The bank holds the debts, so the bank holds us. Simple.",
+    "Fennimore clerks counting the carts at the gate now.",
+    "At least the Raven didn't get it. A small mercy, bought dear.",
+    "Avonmere voices in the Lucky Strike. Bankers drink the good cider."
+  ],
+  "requiresFlags": [
+    "flag.m7-done",
+    "flag.m7-proof-bank"
+  ],
+  "requiresNotFlags": []
+}

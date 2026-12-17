@@ -1,0 +1,353 @@
+{
+  "id": "worldobjects.chapel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chapel of St. Wendel world objects",
+  "description": "DD-4: hand-placed pickups and containers in Chapel of St. Wendel, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Chapel_StWendel",
+  "objects": [
+    {
+      "id": "wo.chapel.offering-box",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Offering Box",
+      "offset": [
+        3,
+        -7.75
+      ],
+      "yaw": 15,
+      "items": [],
+      "copper": 85,
+      "lock": "simple",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Alms for the families of the men killed in the blast, kept locked by the door."
+    },
+    {
+      "id": "wo.chapel.font-holy-water",
+      "kind": "pickup",
+      "model": "bottle_clear",
+      "name": "Flask of Holy Water",
+      "offset": [
+        -2.6,
+        -7.2
+      ],
+      "yaw": 62,
+      "items": [
+        "item.holy-water"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Father Tobin fills flasks at the font to bless the injured; this one is ready for the next."
+    },
+    {
+      "id": "wo.chapel.tinderbox",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Tinderbox",
+      "offset": [
+        3.3,
+        -6.4
+      ],
+      "yaw": 109,
+      "items": [
+        "item.flint-and-steel"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Kept by the firewood to light the chapel stove and the candles."
+    },
+    {
+      "id": "wo.chapel.cot-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Miner's Tin Cup",
+      "offset": [
+        -2,
+        -3.6
+      ],
+      "yaw": 156,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "An injured miner's cup, set by his cot so he can reach it."
+    },
+    {
+      "id": "wo.chapel.injured-miner-satchel",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Injured Miner's Satchel",
+      "offset": [
+        1.9,
+        -3.4
+      ],
+      "yaw": 203,
+      "items": [
+        "item.letter-home",
+        "item.food-scraps"
+      ],
+      "copper": 12,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A wounded miner was carried in with his satchel; his letter home is still unsent."
+    },
+    {
+      "id": "wo.chapel.linen-basket",
+      "kind": "container",
+      "model": "basket_lidded",
+      "name": "Linen Basket",
+      "offset": [
+        -3.4,
+        -2.4
+      ],
+      "yaw": 250,
+      "items": [
+        "item.linen-bandages",
+        "item.linen-bandages",
+        "item.soap"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "The lay sister keeps clean bandages and soap here for the infirmary."
+    },
+    {
+      "id": "wo.chapel.cot-bandages",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Linen Bandages",
+      "offset": [
+        -2,
+        -0.6
+      ],
+      "yaw": 297,
+      "items": [
+        "item.linen-bandages"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "A roll set out by the basin for the next change of dressings."
+    },
+    {
+      "id": "wo.chapel.feverfew-bundle",
+      "kind": "pickup",
+      "model": "herb_bundle",
+      "name": "Bundle of Feverfew",
+      "offset": [
+        1.6,
+        -2
+      ],
+      "yaw": 344,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Goodwife Pike sends herbs for the fevers; this bundle is waiting to be steeped."
+    },
+    {
+      "id": "wo.chapel.aisle-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [
+        0,
+        0.5
+      ],
+      "yaw": 31,
+      "items": [],
+      "copper": 3,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Fell from a mourner's purse in the aisle; nobody has noticed it."
+    },
+    {
+      "id": "wo.chapel.miner-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Clay Pipe",
+      "offset": [
+        1.8,
+        1.4
+      ],
+      "yaw": 78,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "An injured miner's pipe; Father Tobin will not let him smoke it indoors."
+    },
+    {
+      "id": "wo.chapel.miners-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Miner's Pack",
+      "offset": [
+        -2,
+        3
+      ],
+      "yaw": 125,
+      "items": [
+        "item.rations",
+        "item.flint-and-steel"
+      ],
+      "copper": 20,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A miner's pack, brought in with him from the mine gate."
+    },
+    {
+      "id": "wo.chapel.cot-luck-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token",
+      "offset": [
+        -1.8,
+        4.6
+      ],
+      "yaw": 172,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.deepdelve-compact",
+      "why": "A miner's luck token, hung on his cot by his wife."
+    },
+    {
+      "id": "wo.chapel.candle-stub",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [
+        1.6,
+        4.8
+      ],
+      "yaw": 219,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "One of the night candles kept burning between the cots."
+    },
+    {
+      "id": "wo.chapel.tobin-coffer",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Father Tobin's Coffer",
+      "offset": [
+        2.3,
+        5.6
+      ],
+      "yaw": 266,
+      "items": [
+        "item.1st-rank-scroll@spell.bless"
+      ],
+      "copper": 140,
+      "lock": "simple",
+      "key": "",
+      "owner": "individual.father-tobin",
+      "why": "Father Tobin keeps his small savings and a blessing scroll by his desk, locked against the crowds in the infirmary."
+    },
+    {
+      "id": "wo.chapel.rosemary-sprig",
+      "kind": "pickup",
+      "model": "herb_bundle",
+      "name": "Sprig of Rosemary",
+      "offset": [
+        -0.9,
+        6.4
+      ],
+      "yaw": 313,
+      "items": [
+        "item.dried-herbs"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Mourners lay rosemary before the altar for the dead."
+    },
+    {
+      "id": "wo.chapel.vestry-cupboard",
+      "kind": "container",
+      "model": "shelf_unit",
+      "name": "Vestry Cupboard",
+      "offset": [
+        -2,
+        7.4
+      ],
+      "yaw": 0,
+      "items": [
+        "item.candle",
+        "item.candle",
+        "item.candle",
+        "item.holy-water"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "The chapel's candles and blessed water, kept in the cupboard by the prayer board."
+    },
+    {
+      "id": "wo.chapel.mourners-coins",
+      "kind": "pickup",
+      "model": "coin_pile_mixed",
+      "name": "Coins for the Dead",
+      "offset": [
+        -1.6,
+        8.6
+      ],
+      "yaw": 47,
+      "items": [],
+      "copper": 14,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "Mourners leave coins on the pew for prayers for the men under the hill."
+    },
+    {
+      "id": "wo.chapel.carved-pick",
+      "kind": "pickup",
+      "model": "book_small",
+      "name": "Carved Wooden Pick",
+      "offset": [
+        0,
+        10.6
+      ],
+      "yaw": 94,
+      "items": [
+        "item.religious-symbol-wooden"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "faction.church",
+      "why": "A miner carved St. Wendel's pick and left it in the apse as a thank-offering for coming up alive."
+    }
+  ]
+}

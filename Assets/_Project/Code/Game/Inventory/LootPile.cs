@@ -21,7 +21,15 @@ namespace Crpg.Game.Inventory
         /// <summary>Adds a defeated creature's gear and coins (its data's loot list).</summary>
         public void AddFrom(CreatureData creature, ContentRegistry registry)
         {
-            foreach (var group in creature.Loot.GroupBy(spec => spec))
+            AddSpecs(creature.Loot, registry);
+            Copper += creature.LootCopper;
+            Changed?.Invoke();
+        }
+
+        /// <summary>DD-4: adds items by spec ("item.rope", "item.1st-rank-scroll@spell.heal"); repeats stack where items stack.</summary>
+        public void AddSpecs(IEnumerable<string> specs, ContentRegistry registry)
+        {
+            foreach (var group in (specs ?? Enumerable.Empty<string>()).GroupBy(spec => spec))
             {
                 var item = registry.Get<ItemData>(ItemSpec.ItemId(group.Key));
                 var spellId = ItemSpec.SpellId(group.Key);
@@ -38,9 +46,6 @@ namespace Crpg.Game.Inventory
                     }
                 }
             }
-
-            Copper += creature.LootCopper;
-            Changed?.Invoke();
         }
 
         /// <summary>Coins waiting to be picked up (a loaded save puts them back).</summary>

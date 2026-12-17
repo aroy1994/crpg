@@ -58,6 +58,13 @@ namespace Crpg.Editor
                 yield return new FixedSound("Lucky Strike Door", AudioIds.PlaceTavernDoor, new Vector3(17f, 1.5f, 5.5f), 2.5f, 13f);
                 yield return new FixedSound("Campfire", AudioIds.PlaceFire, new Vector3(28f, 0.4f, -30f), 3f, 16f);
                 yield return new FixedSound("Mill Race", AudioIds.PlaceRiver, new Vector3(-52f, 0.2f, 5f), 5f, 20f);
+                // DD-11: dogs about the Diggings and Old Dell, the mill oven (the baker), wind from the fells at the edges.
+                yield return new FixedSound("Dogs Diggings", AudioIds.PlaceDogs, new Vector3(24f, 1f, -20f), 6f, 26f);
+                yield return new FixedSound("Dogs Old Dell", AudioIds.PlaceDogs, new Vector3(-26f, 1f, -2f), 5f, 22f, WorkFrom, 22);
+                yield return new FixedSound("Chickens", AudioIds.PlaceChickens, new Vector3(-20f, 0.5f, -9f), 4f, 15f, 5, 20);
+                yield return new FixedSound("Bakery Oven", AudioIds.PlaceBakery, new Vector3(-44f, 1f, -1f), 3f, 14f, 4, 15);
+                yield return new FixedSound("Wind North", AudioIds.PlaceWind, new Vector3(0f, 2f, 36f), 10f, 34f);
+                yield return new FixedSound("Wind West", AudioIds.PlaceWind, new Vector3(-58f, 2f, 0f), 10f, 34f);
             }
             else if (scene == SceneNames.Opening)
             {
@@ -69,6 +76,13 @@ namespace Crpg.Editor
                 yield return new FixedSound("Mill Stream", AudioIds.PlaceRiver, new Vector3(13.5f, 0.2f, -4.5f), 5f, 20f);
                 yield return new FixedSound("Mill Stream North", AudioIds.PlaceRiver, new Vector3(13.5f, 0.2f, 10f), 5f, 18f);
                 yield return new FixedSound("Mill Stream South", AudioIds.PlaceRiver, new Vector3(13.5f, 0.2f, -14f), 5f, 18f);
+                yield return new FixedSound("Wind on the Road", AudioIds.PlaceWind, new Vector3(-6f, 2f, 0f), 14f, 40f);
+            }
+            else if (scene == SceneNames.MineUpperWorkings || scene == SceneNames.MineDeepWorks || scene == SceneNames.MineBreach)
+            {
+                // DD-11: water dripping somewhere in the dark, two places in each level of the mine.
+                yield return new FixedSound("Drip A", AudioIds.PlaceMineDrip, new Vector3(8f, 1f, 2f), 6f, 22f);
+                yield return new FixedSound("Drip B", AudioIds.PlaceMineDrip, new Vector3(36f, 1f, -6f), 6f, 22f);
             }
         }
 

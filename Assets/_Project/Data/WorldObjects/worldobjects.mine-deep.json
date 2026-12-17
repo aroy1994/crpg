@@ -1,0 +1,462 @@
+{
+  "id": "worldobjects.mine-deep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep Works world objects",
+  "description": "DD-4: hand-placed pickups and containers in Deep Works, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Mine_DeepWorks",
+  "objects": [
+    {
+      "id": "wo.mine-deep.pump-crew-toolbox",
+      "kind": "container",
+      "model": "crate_open",
+      "name": "Pump Crew's Toolbox",
+      "offset": [2.8, -3],
+      "yaw": 15,
+      "items": [
+        "item.hammer",
+        "item.nails",
+        "item.scrap-iron"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The pump crew kept their tools at the shaft foot to mend the pumps that kept the galleries dry."
+    },
+    {
+      "id": "wo.mine-deep.pump-mans-lantern",
+      "kind": "pickup",
+      "model": "lantern_iron",
+      "name": "Pump Man's Lantern",
+      "offset": [7, 2.6],
+      "yaw": 62,
+      "items": [
+        "item.lantern-hooded"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The pump man left his lantern at the landing when he ran for the ladder."
+    },
+    {
+      "id": "wo.mine-deep.pump-mans-pipe",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Pump Man's Pipe",
+      "offset": [12, -3.6],
+      "yaw": 109,
+      "items": [
+        "item.clay-pipe"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Set on the hand cart during a smoke and never collected."
+    },
+    {
+      "id": "wo.mine-deep.shaft-landing-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Shaft Landing Crate",
+      "offset": [12.6, 2],
+      "yaw": 156,
+      "items": [
+        "item.rope",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Rope and candles for the crews going down into the flooded galleries."
+    },
+    {
+      "id": "wo.mine-deep.floating-waterskin",
+      "kind": "pickup",
+      "model": "waterskin",
+      "name": "Waterskin",
+      "offset": [33, 5],
+      "yaw": 203,
+      "items": [
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Washed against the wall when the galleries flooded."
+    },
+    {
+      "id": "wo.mine-deep.gallery-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [34, 10.4],
+      "yaw": 250,
+      "items": [],
+      "copper": 9,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Fell from a Banner's pocket on his rounds of the gallery."
+    },
+    {
+      "id": "wo.mine-deep.gallery-luck-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token",
+      "offset": [40, -9.8],
+      "yaw": 297,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A pump man's token, lost when the water rose."
+    },
+    {
+      "id": "wo.mine-deep.pump-mans-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Pump Man's Tin Cup",
+      "offset": [47.6, 10],
+      "yaw": 344,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Hung on a shoring nail by the pump man and knocked down by the flood."
+    },
+    {
+      "id": "wo.mine-deep.sump-spares-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Sump Crew's Crate",
+      "offset": [48.6, -9],
+      "yaw": 31,
+      "items": [
+        "item.scrap-iron",
+        "item.nails"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Pump spares for the sump, kept above the waterline by the east shoring."
+    },
+    {
+      "id": "wo.mine-deep.corridor-charm",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Lucky Silver Charm",
+      "offset": [56, 1.6],
+      "yaw": 78,
+      "items": [
+        "item.lucky-charm"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A Banner took it off a miner, found it was not silver, and threw it away."
+    },
+    {
+      "id": "wo.mine-deep.corridor-copper",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Dropped Copper",
+      "offset": [62.6, -1.6],
+      "yaw": 125,
+      "items": [],
+      "copper": 6,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by the crew hauling stores to the hideout."
+    },
+    {
+      "id": "wo.mine-deep.banner-bedroll-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Cutthroat's Pack",
+      "offset": [66.6, -3.4],
+      "yaw": 172,
+      "items": [
+        "item.stolen-trinkets",
+        "item.flint-and-steel"
+      ],
+      "copper": 30,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "One of Vettel's cutthroats keeps what he has stolen on the road in his pack."
+    },
+    {
+      "id": "wo.mine-deep.banner-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Bone Dice",
+      "offset": [70.2, -3.6],
+      "yaw": 219,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The trapped crew dice for the last of the food."
+    },
+    {
+      "id": "wo.mine-deep.banner-whetstone",
+      "kind": "pickup",
+      "model": "file_rasp",
+      "name": "Whetstone",
+      "offset": [73.6, -6],
+      "yaw": 266,
+      "items": [
+        "item.whetstone"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The cutthroats keep their blades sharp while they wait for a way out."
+    },
+    {
+      "id": "wo.mine-deep.vettels-kit-bag",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Vettel's Kit Bag",
+      "offset": [75.6, -8.4],
+      "yaw": 313,
+      "items": [
+        "item.healers-toolkit",
+        "item.linen-bandages"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Vettel kept the crew's field kit herself, the way she did in the Second Foot."
+    },
+    {
+      "id": "wo.mine-deep.banner-food-stores",
+      "kind": "container",
+      "model": "crate_large",
+      "name": "Banner Food Stores",
+      "offset": [77.2, -6.4],
+      "yaw": 0,
+      "items": [
+        "item.rations",
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The last of the crew's food, rationed since the blast closed the old shaft."
+    },
+    {
+      "id": "wo.mine-deep.escape-gear-sack",
+      "kind": "container",
+      "model": "sack_slumped",
+      "name": "Escape Gear Sack",
+      "offset": [80.6, 0.4],
+      "yaw": 47,
+      "items": [
+        "item.grappling-hook",
+        "item.rope"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The crew tried to climb out by the old shaft and gave up; the hook and rope are packed away again."
+    },
+    {
+      "id": "wo.mine-deep.sergeants-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Sergeant's Strongbox",
+      "offset": [80, 6.6],
+      "yaw": 94,
+      "items": [
+        "item.stolen-trinkets",
+        "item.stolen-trinkets",
+        "item.1st-rank-scroll@spell.force-barrage"
+      ],
+      "copper": 900,
+      "lock": "average",
+      "key": "item.banner-cache-key",
+      "owner": "",
+      "why": "Vettel locks the crew's road plunder in her own strongbox; each Banner on the job carried a key."
+    },
+    {
+      "id": "wo.mine-deep.road-toll-purse",
+      "kind": "pickup",
+      "model": "purse_open",
+      "name": "Purse of Road Tolls",
+      "offset": [77.6, 8.4],
+      "yaw": 141,
+      "items": [],
+      "copper": 140,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Tolls the crew took on the Ravensmoor road before the job, not yet split."
+    },
+    {
+      "id": "wo.mine-deep.vettels-potion",
+      "kind": "pickup",
+      "model": "potion_round_amber",
+      "name": "Vettel's Potion",
+      "offset": [82, 8.6],
+      "yaw": 188,
+      "items": [
+        "item.minor-healing-potion"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Vettel hid one healing draught in the corner behind her strongbox, for herself."
+    },
+    {
+      "id": "wo.mine-deep.hideout-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Tin Cup",
+      "offset": [70, 6],
+      "yaw": 235,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cup taken from the miners' camp before the job."
+    },
+    {
+      "id": "wo.mine-deep.hideout-lamp-oil",
+      "kind": "pickup",
+      "model": "flask_stoneware",
+      "name": "Lamp Oil",
+      "offset": [68.4, 8.4],
+      "yaw": 282,
+      "items": [
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Kept by the hideout lantern; the crew are running low."
+    },
+    {
+      "id": "wo.mine-deep.paymaster-coin-box",
+      "kind": "container",
+      "model": "coin_box",
+      "name": "Paymaster's Coin Box",
+      "offset": [73, 13],
+      "yaw": 329,
+      "items": [],
+      "copper": 200,
+      "lock": "simple",
+      "key": "",
+      "owner": "",
+      "why": "The paymaster kept small coin for the crew's pay beside his ledger table."
+    },
+    {
+      "id": "wo.mine-deep.paymaster-ink",
+      "kind": "pickup",
+      "model": "book_small",
+      "name": "Ink and Paper",
+      "offset": [78.4, 13.4],
+      "yaw": 16,
+      "items": [
+        "item.writing-set-extra-ink-and-paper"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The paymaster's spare ink and paper for keeping his ledger."
+    },
+    {
+      "id": "wo.mine-deep.evidence-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [79, 15.2],
+      "yaw": 63,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A spare for the candle the paymaster wrote by."
+    },
+    {
+      "id": "wo.mine-deep.passage-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [75, -14],
+      "yaw": 110,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Set down by the scout on his way to the crack."
+    },
+    {
+      "id": "wo.mine-deep.scouts-pack",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Scout's Pack",
+      "offset": [80.6, -25.4],
+      "yaw": 157,
+      "items": [
+        "item.antidote-lesser",
+        "item.torch"
+      ],
+      "copper": 25,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Vettel sent a scout down the crack to look for a way out; he left his pack at the top and did not come back for it."
+    },
+    {
+      "id": "wo.mine-deep.scouts-chalk",
+      "kind": "pickup",
+      "model": "chisel",
+      "name": "Scout's Chalk",
+      "offset": [71, -24.6],
+      "yaw": 204,
+      "items": [
+        "item.chalk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The scout chalked his way to the crack and dropped the stick at the edge."
+    }
+  ]
+}

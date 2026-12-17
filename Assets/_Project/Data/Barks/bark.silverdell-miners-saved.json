@@ -1,0 +1,20 @@
+{
+  "id": "bark.silverdell-miners-saved",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miners brought out alive",
+  "description": "DD-9 draft: miners brought out alive (overheard in passing).",
+  "lines": [
+    "They brought miners up alive from the Upper Workings. Alive!",
+    "My nephew's home. Thin as a rake handle, but home.",
+    "Strangers went down for our lads when nobody else could.",
+    "Buy that one a drink. They dug out men the hill meant to keep.",
+    "The Compact's speaking kindly of outsiders. First time I've heard it."
+  ],
+  "requiresFlags": [
+    "flag.m3-miners-resolved"
+  ],
+  "requiresNotFlags": [
+    "flag.m3-miners-left"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.open-barrel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barrel opens",
+  "description": "A wooden lid comes off a barrel or cask.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/open-barrel_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-barrel_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-barrel_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

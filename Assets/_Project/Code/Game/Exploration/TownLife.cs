@@ -157,3 +157,34 @@ namespace Crpg.Game.Exploration
         }
     }
 }
+
+namespace Crpg.Game.Exploration
+{
+    /// <summary>
+    /// DD-9: two townsfolk talking. The pairs that apply follow the flags and area like bark sets; each plays at most
+    /// once per scene visit, so the party never hears the same exchange twice on one walk through town.
+    /// </summary>
+    public sealed class BarkPairPicker
+    {
+        private readonly HashSet<string> _played = new HashSet<string>();
+
+        public static IEnumerable<BarkPairData> Current(IEnumerable<BarkPairData> pairs, string areaId, PartyState party) =>
+            pairs.Where(p => (string.IsNullOrEmpty(p.AreaId) || p.AreaId == areaId)
+                && p.RequiresFlags.All(f => party.Flags.GetBool(f))
+                && !p.RequiresNotFlags.Any(f => party.Flags.GetBool(f)));
+
+        /// <summary>A pair to overhear now, or null when none is left. Picking marks it played.</summary>
+        public BarkPairData Next(IEnumerable<BarkPairData> pairs, string areaId, PartyState party, System.Func<int, int> random)
+        {
+            var left = Current(pairs, areaId, party).Where(p => !_played.Contains(p.Id)).ToList();
+            if (left.Count == 0)
+            {
+                return null;
+            }
+
+            var pair = left[random(left.Count)];
+            _played.Add(pair.Id);
+            return pair;
+        }
+    }
+}

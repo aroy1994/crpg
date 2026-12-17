@@ -1,0 +1,527 @@
+{
+  "id": "worldobjects.mine-upper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Upper Workings world objects",
+  "description": "DD-4: hand-placed pickups and containers in Upper Workings, each with a reason; listed in docs/world-objects.md.",
+  "scene": "Mine_UpperWorkings",
+  "objects": [
+    {
+      "id": "wo.mine-upper.shift-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Shift Pay Strongbox",
+      "offset": [7.6, -3.4],
+      "yaw": 15,
+      "items": [
+        "item.chalk"
+      ],
+      "copper": 800,
+      "lock": "average",
+      "key": "item.shift-strongbox-key",
+      "owner": "",
+      "why": "The week's wages for the deep gallery crew, locked in the shift box at the mouth of the mine and never paid out; the key was lost in the deep gallery."
+    },
+    {
+      "id": "wo.mine-upper.entrance-lamp-oil",
+      "kind": "pickup",
+      "model": "flask_stoneware",
+      "name": "Lamp-Oil Flask",
+      "offset": [6, 3.6],
+      "yaw": 62,
+      "items": [
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The lamp boy kept a flask by the entrance lamp to top it up."
+    },
+    {
+      "id": "wo.mine-upper.spare-lamp-chest",
+      "kind": "container",
+      "model": "chest_wood",
+      "name": "Spare Lamp Chest",
+      "offset": [12.6, -2.6],
+      "yaw": 109,
+      "items": [
+        "item.lantern-hooded",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Spare lamps and candles from Old Hamm's lamp room, sent down for the crews to take as they went in."
+    },
+    {
+      "id": "wo.mine-upper.gate-crew-tools",
+      "kind": "container",
+      "model": "crate_open",
+      "name": "Gate Crew's Tool Crate",
+      "offset": [11.6, 1.8],
+      "yaw": 156,
+      "items": [
+        "item.crowbar",
+        "item.piton"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The crew that shored the entrance gallery left their bar and spikes by the hand cart."
+    },
+    {
+      "id": "wo.mine-upper.corridor-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle Stub",
+      "offset": [19, 0.8],
+      "yaw": 203,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Set on a prop footing to light the track, and still standing after the blast."
+    },
+    {
+      "id": "wo.mine-upper.cutters-chisel",
+      "kind": "pickup",
+      "model": "chisel",
+      "name": "Cutter's Chisel",
+      "offset": [22, -1.2],
+      "yaw": 250,
+      "items": [
+        "item.tool-short"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by a cutter running for daylight past the rockfall."
+    },
+    {
+      "id": "wo.mine-upper.lucky-charm",
+      "kind": "pickup",
+      "model": "coin_silver",
+      "name": "Lucky Silver Charm",
+      "offset": [29.6, 0.8],
+      "yaw": 297,
+      "items": [
+        "item.lucky-charm"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner bought it in the market for luck and lost it in the dark."
+    },
+    {
+      "id": "wo.mine-upper.cutters-satchel",
+      "kind": "container",
+      "model": "satchel",
+      "name": "Cutter's Satchel",
+      "offset": [36.8, 2.6],
+      "yaw": 344,
+      "items": [
+        "item.work-gloves",
+        "item.food-scraps"
+      ],
+      "copper": 15,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cutter dropped his satchel when his mates pulled him clear of the west collapse."
+    },
+    {
+      "id": "wo.mine-upper.chamber-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Miner's Tin Cup",
+      "offset": [40.6, 2.4],
+      "yaw": 31,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Knocked off a cart in the blast and rolled against the wall."
+    },
+    {
+      "id": "wo.mine-upper.chamber-copper",
+      "kind": "pickup",
+      "model": "coin_heap_copper",
+      "name": "Scattered Coins",
+      "offset": [36.6, -1.6],
+      "yaw": 78,
+      "items": [],
+      "copper": 12,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A miner's pay, scattered when the wrecked cart overturned."
+    },
+    {
+      "id": "wo.mine-upper.rat-gnawed-pouch",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Rat-Gnawed Pouch",
+      "offset": [45.6, -2.6],
+      "yaw": 125,
+      "items": [],
+      "copper": 9,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The rats dragged this purse toward their nest by the east collapse."
+    },
+    {
+      "id": "wo.mine-upper.splintered-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Splintered Crate",
+      "offset": [49, 2.6],
+      "yaw": 172,
+      "items": [
+        "item.torch",
+        "item.rations"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A hand-cart load of stores for the north crews, thrown off by the blast."
+    },
+    {
+      "id": "wo.mine-upper.prop-setters-sack",
+      "kind": "container",
+      "model": "sack_tied",
+      "name": "Prop-Setter's Sack",
+      "offset": [43, 14],
+      "yaw": 219,
+      "items": [
+        "item.nails",
+        "item.hammer"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The prop-setters were shoring the north passage when the blast came; their nails and hammer are still here."
+    },
+    {
+      "id": "wo.mine-upper.north-torch",
+      "kind": "pickup",
+      "model": "torch_unlit",
+      "name": "Spare Torch",
+      "offset": [43, 18.6],
+      "yaw": 266,
+      "items": [
+        "item.torch"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by the miners as they fell back north to the dead end."
+    },
+    {
+      "id": "wo.mine-upper.north-candle",
+      "kind": "pickup",
+      "model": "candle_dish_clay",
+      "name": "Candle End",
+      "offset": [43, 22.6],
+      "yaw": 313,
+      "items": [
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The trapped crew burned their candles one at a time; this one went out on the way in."
+    },
+    {
+      "id": "wo.mine-upper.crew-snap-basket",
+      "kind": "container",
+      "model": "basket_lidded",
+      "name": "The Crew's Snap Basket",
+      "offset": [50.4, 28.4],
+      "yaw": 0,
+      "items": [
+        "item.food-scraps",
+        "item.food-scraps",
+        "item.waterskin"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The trapped crew pooled their food here and rationed it while they waited to be dug out."
+    },
+    {
+      "id": "wo.mine-upper.miners-hidden-tin",
+      "kind": "container",
+      "model": "jar_clay_lidded",
+      "name": "A Miner's Hidden Tin",
+      "offset": [51, 26.6],
+      "yaw": 47,
+      "items": [
+        "item.silver-chunk"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A cutter pocketed a little silver ore at a time and hid the lump in a tin behind the props; he did not get out to fetch it."
+    },
+    {
+      "id": "wo.mine-upper.bunk-tin-cup",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Miner's Tin Cup",
+      "offset": [42, 28],
+      "yaw": 94,
+      "items": [
+        "item.tin-cup"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A trapped miner's cup, set on the rock he slept against."
+    },
+    {
+      "id": "wo.mine-upper.letter-home",
+      "kind": "pickup",
+      "model": "letter_sealed",
+      "name": "Letter Home",
+      "offset": [49.8, 31.2],
+      "yaw": 141,
+      "items": [
+        "item.letter-home"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A trapped miner wrote to his family by the last candle, in case no one came."
+    },
+    {
+      "id": "wo.mine-upper.crew-luck-token",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Saint's Token",
+      "offset": [39.8, 27.6],
+      "yaw": 188,
+      "items": [
+        "item.saints-token"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The trapped crew hung their tokens on a prop and prayed; one fell."
+    },
+    {
+      "id": "wo.mine-upper.crew-pewter-mug",
+      "kind": "pickup",
+      "model": "mug_pewter",
+      "name": "Pewter Mug",
+      "offset": [45.6, 34.6],
+      "yaw": 235,
+      "items": [
+        "item.mug"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Passed from hand to hand when the water ran short."
+    },
+    {
+      "id": "wo.mine-upper.south-crust",
+      "kind": "pickup",
+      "model": "loaf_round",
+      "name": "Rat-Gnawed Crust",
+      "offset": [43, -18],
+      "yaw": 282,
+      "items": [
+        "item.food-scraps"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Dropped by the muckers as they hurried south; the rats found it first."
+    },
+    {
+      "id": "wo.mine-upper.mucker-store-crate",
+      "kind": "container",
+      "model": "crate_small",
+      "name": "Mucker's Store Crate",
+      "offset": [39, -27],
+      "yaw": 329,
+      "items": [
+        "item.rations",
+        "item.candle",
+        "item.candle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The muckers kept a crate of stores at the south end; it is all that fed the man trapped here."
+    },
+    {
+      "id": "wo.mine-upper.south-lamp-oil",
+      "kind": "pickup",
+      "model": "flask_stoneware",
+      "name": "Lamp Oil",
+      "offset": [47.6, -29],
+      "yaw": 16,
+      "items": [
+        "item.oil"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The south crew's last flask of lamp oil."
+    },
+    {
+      "id": "wo.mine-upper.muckers-dice",
+      "kind": "pickup",
+      "model": "coin_copper",
+      "name": "Bone Dice",
+      "offset": [44.6, -27.6],
+      "yaw": 63,
+      "items": [
+        "item.bone-dice"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The muckers diced away their breaks at the south end."
+    },
+    {
+      "id": "wo.mine-upper.night-shift-strongbox",
+      "kind": "container",
+      "model": "strongbox_iron",
+      "name": "Night-Shift Strongbox",
+      "offset": [49, -31],
+      "yaw": 110,
+      "items": [],
+      "copper": 180,
+      "lock": "simple",
+      "key": "",
+      "owner": "",
+      "why": "The night shift's tally box for the south workings, locked by the shift boss and left when the roof fell."
+    },
+    {
+      "id": "wo.mine-upper.banner-whistle",
+      "kind": "pickup",
+      "model": "pouch_cloth",
+      "name": "Signal Whistle",
+      "offset": [60, 1],
+      "yaw": 157,
+      "items": [
+        "item.signal-whistle"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A saboteur's whistle for calling the crew, dropped in the dark of the east tunnel."
+    },
+    {
+      "id": "wo.mine-upper.saboteur-potion",
+      "kind": "pickup",
+      "model": "potion_round_red",
+      "name": "Tucked-Away Potion",
+      "offset": [68.6, 3.6],
+      "yaw": 204,
+      "items": [
+        "item.minor-healing-potion"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A saboteur hid a healing draught in his bedroll so the others would not drink it."
+    },
+    {
+      "id": "wo.mine-upper.saboteur-purse",
+      "kind": "pickup",
+      "model": "purse_open",
+      "name": "Saboteur's Purse",
+      "offset": [71, 6.4],
+      "yaw": 251,
+      "items": [],
+      "copper": 45,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Part of the coin the Banners were paid in advance, left by the bottles."
+    },
+    {
+      "id": "wo.mine-upper.saboteur-pack",
+      "kind": "container",
+      "model": "backpack",
+      "name": "Saboteur's Pack",
+      "offset": [70.6, -4.4],
+      "yaw": 298,
+      "items": [
+        "item.stolen-trinkets",
+        "item.flint-and-steel"
+      ],
+      "copper": 60,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "A Hollow Banner's pack, with things he stole from the miners' camp before the blast."
+    },
+    {
+      "id": "wo.mine-upper.banner-cache-key",
+      "kind": "pickup",
+      "model": "padlock_key",
+      "name": "Notched Iron Key",
+      "offset": [73.2, -4.6],
+      "yaw": 345,
+      "items": [
+        "item.banner-cache-key"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "The saboteurs carried a key to their sergeant's strongbox in the Deep Works; this one fell when they cleared out."
+    },
+    {
+      "id": "wo.mine-upper.saboteurs-stores",
+      "kind": "container",
+      "model": "crate_large",
+      "name": "Saboteurs' Stores",
+      "offset": [79, -5],
+      "yaw": 32,
+      "items": [
+        "item.rations",
+        "item.rope",
+        "item.torch"
+      ],
+      "copper": 0,
+      "lock": "",
+      "key": "",
+      "owner": "",
+      "why": "Supplies the saboteurs brought up from below while covering their tracks."
+    }
+  ]
+}

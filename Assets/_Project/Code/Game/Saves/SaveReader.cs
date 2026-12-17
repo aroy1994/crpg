@@ -108,6 +108,9 @@ namespace Crpg.Game.Saves
             party.BeatenEncounters.Clear();
             party.BeatenEncounters.UnionWith(file.BeatenEncounters ?? new List<string>());
             party.Library.Import(file.Library);
+            ReadWorldObjects(party.WorldObjects, file.WorldObjects, registry, missing);
+            party.Thefts.Import(file.Thefts);
+            party.WeatherOverride = Enum.TryParse<Crpg.Game.World.WeatherKind>(file.WeatherOverride ?? string.Empty, true, out var weather) ? weather : (Crpg.Game.World.WeatherKind?)null;
             missing.UnionWith(party.Flags.Undeclared.Keys);
             var missingQuests = new List<string>();
             party.Quests.Import(file.Quests, missingQuests);
@@ -251,6 +254,39 @@ namespace Crpg.Game.Saves
             if (!inventory.Grid.TryPlace(item, state.X, state.Y))
             {
                 inventory.Grid.TryAdd(item);
+            }
+        }
+
+        /// <summary>DD-4: the world objects the party has touched; an opened container gets back what was left in it.</summary>
+        public static void ReadWorldObjects(WorldObjectLedger ledger, IEnumerable<WorldObjectState> saved, ContentRegistry registry, ISet<string> missing)
+        {
+            ledger.Clear();
+            foreach (var state in saved ?? Enumerable.Empty<WorldObjectState>())
+            {
+                if (string.IsNullOrEmpty(state?.Id))
+                {
+                    continue;
+                }
+
+                var record = ledger.For(state.Id);
+                record.Taken = state.Taken;
+                record.Searched = state.Searched;
+                record.Unlocked = state.Unlocked;
+                record.Stolen = state.Stolen;
+                if (state.Items != null)
+                {
+                    record.Pile = new LootPile();
+                    foreach (var token in state.Items)
+                    {
+                        var item = ReadItem(token, registry, missing);
+                        if (item != null)
+                        {
+                            record.Pile.Add(item);
+                        }
+                    }
+
+                    record.Pile.AddCopper(state.Copper);
+                }
             }
         }
 

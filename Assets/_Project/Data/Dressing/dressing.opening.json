@@ -1,0 +1,599 @@
+{
+  "id": "dressing.opening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deepdelve camp and old workings set dressing",
+  "description": "DD-7: vignettes for the Deepdelve mine camp yard and the old workings, with worn ground; listed in docs/world-objects.md.",
+  "scene": "Opening_Deepdelve",
+  "vignettes": [
+    {
+      "id": "vignette.opening.mess-cook-fire",
+      "name": "Mess cook's fire",
+      "why": "The camp cook works outside the mess tent so the smoke stays out of the canvas: pot on the tripod, wood stacked, water to hand.",
+      "at": [-33.5, 6.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/tripod_pot",
+          "offset": [0, 0],
+          "yaw": 25,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/coal_heap",
+          "offset": [0.05, 0.05],
+          "yaw": 0,
+          "scale": 0.9,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/firewood_stack",
+          "offset": [-1.4, 0.5],
+          "yaw": 85,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [1.2, 0.8],
+          "yaw": 10,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [1, -0.6],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/ladle_iron",
+          "offset": [0.9, 0.8],
+          "yaw": 60,
+          "scale": 1.01,
+          "lift": 0.9
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.tent-laundry",
+      "name": "Washing behind the tents",
+      "why": "Miners' shirts dry on a line strung behind the tents, out of the dust from the track.",
+      "at": [-27, 12.3],
+      "yaw": 5,
+      "pieces": [
+        {
+          "model": "b2-life/washing_posts",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "b2-life/washing_shirt",
+          "offset": [1.5, 0],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_sheet",
+          "offset": [0.3, 0],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 2.05
+        },
+        {
+          "model": "b2-life/washing_trousers",
+          "offset": [-0.9, 0],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 2.05
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-1.2, -0.8],
+          "yaw": 30,
+          "scale": 1.03,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.fireside-seats",
+      "name": "Off-shift seats",
+      "why": "Off-shift miners sit near the fire on whatever is to hand; a crate serves as the table for a mug and a heel of cheese.",
+      "at": [-26.2, 4.6],
+      "yaw": 340,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [-0.7, 0.2],
+          "yaw": 20,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [0.8, 0.4],
+          "yaw": 250,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, -0.3],
+          "yaw": 15,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [0.1, -0.25],
+          "yaw": 40,
+          "scale": 1.07,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/cheese_wedge",
+          "offset": [-0.15, -0.35],
+          "yaw": 110,
+          "scale": 1.03,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/backpack",
+          "offset": [0.3, 0.9],
+          "yaw": 200,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.wagon-repair",
+      "name": "Ore wagon repair",
+      "why": "The ore wagon's axle is cracked; the carpenter's tools and a spare timber are laid out beside it, waiting for him to find the time.",
+      "at": [-30.5, -6.2],
+      "yaw": 15,
+      "pieces": [
+        {
+          "model": "b2-nature/log",
+          "offset": [0, 0],
+          "yaw": 80,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/saw",
+          "offset": [0.8, 0.5],
+          "yaw": 30,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [0.9, -0.3],
+          "yaw": 110,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/plane_wood",
+          "offset": [-0.4, 0.6],
+          "yaw": 15,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_open",
+          "offset": [-1.1, -0.4],
+          "yaw": 350,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sledge",
+          "offset": [0.3, -0.9],
+          "yaw": 60,
+          "scale": 0.93,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.shot-firer-kit",
+      "name": "Shot-firer's kit",
+      "why": "The shot-firer keeps his powder away from the fire and the tents, with a pail of water beside it the way the Compact rules say.",
+      "at": [-18.8, -10.3],
+      "yaw": 20,
+      "pieces": [
+        {
+          "model": "b2-mine/powder_keg",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/powder_keg",
+          "offset": [0.75, 0.2],
+          "yaw": 70,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/fuse_coil",
+          "offset": [0.4, -0.6],
+          "yaw": 30,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [-0.9, 0.3],
+          "yaw": 5,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.8, -0.6],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.lamp-bench",
+      "name": "Lamp bench",
+      "why": "Every lamp that goes down the mine is trimmed and filled at this bench beside the tool rack, and counted back at the shift's end.",
+      "at": [-19.5, 12.6],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/work_table",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.4, 0.05],
+          "yaw": 20,
+          "scale": 0.98,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.15, -0.1],
+          "yaw": 70,
+          "scale": 0.95,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/oil_lamp_clay",
+          "offset": [0.5, 0.1],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0.8
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [1.3, 0.5],
+          "yaw": 15,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [-0.4, -0.8],
+          "yaw": 40,
+          "scale": 1.03,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.camp-woodpile",
+      "name": "Camp woodpile",
+      "why": "Firewood for the camp is split here at the yard edge, well away from the powder.",
+      "at": [-38.5, 8.5],
+      "yaw": 10,
+      "pieces": [
+        {
+          "model": "b2-dressing/firewood_stack",
+          "offset": [0, 0.4],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/stump",
+          "offset": [0.9, -0.5],
+          "yaw": 20,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/axe_felling",
+          "offset": [0.95, -0.45],
+          "yaw": 60,
+          "scale": 1.08,
+          "lift": 0.45
+        },
+        {
+          "model": "b2-nature/log",
+          "offset": [-0.8, -0.7],
+          "yaw": 100,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-1.4, 0.2],
+          "yaw": 10,
+          "scale": 0.99,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.ore-sorting",
+      "name": "Ore sorting",
+      "why": "Ore is picked over here before it goes in the wagon: good rock in the baskets, waste on the heap.",
+      "at": [-23, -12.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-mine/rubble_medium",
+          "offset": [0, 0],
+          "yaw": 40,
+          "scale": 0.98,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [1.1, 0.3],
+          "yaw": 120,
+          "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [0.8, -0.5],
+          "yaw": 0,
+          "scale": 1.02,
+          "lift": 0
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [-0.9, 0.5],
+          "yaw": 30,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [-1, -0.5],
+          "yaw": 80,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.3, 0.9],
+          "yaw": 210,
+          "scale": 1.03,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.old-working-cache",
+      "name": "Old working cache",
+      "why": "The old working was left in a hurry years ago: a crate, a torch and a coil of rope still wait for a crew that never came back.",
+      "at": [42.5, -5.8],
+      "yaw": 10,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/torch_unlit",
+          "offset": [0.1, 0.05],
+          "yaw": 80,
+          "scale": 0.93,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0.8, 0.3],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.8, 0.4],
+          "yaw": 60,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.5, -0.6],
+          "yaw": 30,
+          "scale": 1.04,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.opening.gallery-snap-spot",
+      "name": "Cutters' snap spot",
+      "why": "The gallery cutters eat where the air is best, on a crate by the wall, picks laid down beside them.",
+      "at": [65.5, -6.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/cheese_wedge",
+          "offset": [0.05, 0.05],
+          "yaw": 40,
+          "scale": 0.93,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [-0.2, -0.1],
+          "yaw": 0,
+          "scale": 1.08,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.8, 0.3],
+          "yaw": 80,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.8, 0.3],
+          "yaw": 30,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [0.2, -0.8],
+          "yaw": 15,
+          "scale": 0.92,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "path",
+      "at": [-26.5, 5.5],
+      "size": [1.4, 6],
+      "yaw": 70,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-24, 4.5],
+      "size": [1.2, 3.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "path",
+      "at": [-19, 6.5],
+      "size": [1.2, 5],
+      "yaw": 40,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [-11.8, 0],
+      "size": [4, 3.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [-20.5, 5.4],
+      "size": [1.8, 1.4],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [-16, 0],
+      "size": [1.6, 8],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "ruts",
+      "at": [-27, -5.2],
+      "size": [2, 5],
+      "yaw": 15,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [-21.2, 5.9],
+      "size": [1.2, 0.8],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [-13.5, -2.6],
+      "size": [1.5, 1],
+      "yaw": 60,
+      "lift": 0
+    },
+    {
+      "kind": "moss",
+      "at": [-10.6, -5],
+      "size": [2.5, 1.2],
+      "yaw": 90,
+      "lift": 0.5
+    },
+    {
+      "kind": "moss",
+      "at": [-10.6, 5.5],
+      "size": [2.5, 1.2],
+      "yaw": 90,
+      "lift": 0.5
+    },
+    {
+      "kind": "soot",
+      "at": [34, -6.6],
+      "size": [1.2, 1.4],
+      "yaw": 0,
+      "lift": 2.4
+    },
+    {
+      "kind": "soot",
+      "at": [48, 1.6],
+      "size": [1.2, 1.4],
+      "yaw": 0,
+      "lift": 2.4
+    },
+    {
+      "kind": "soot",
+      "at": [63, -7],
+      "size": [1.2, 1.4],
+      "yaw": 0,
+      "lift": 2.4
+    },
+    {
+      "kind": "puddle",
+      "at": [36, -1.5],
+      "size": [1.6, 1],
+      "yaw": 15,
+      "lift": 0
+    }
+  ]
+}

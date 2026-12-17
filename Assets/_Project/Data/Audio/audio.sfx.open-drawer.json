@@ -1,0 +1,16 @@
+{
+  "id": "audio.sfx.open-drawer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drawer opens",
+  "description": "A wooden drawer slides open.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/open-drawer_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-drawer_02.ogg",
+    "Assets/_Project/Audio/Processed/sfx/open-drawer_03.ogg"
+  ],
+  "volume": 0.7,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

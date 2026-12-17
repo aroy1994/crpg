@@ -54,6 +54,9 @@ namespace Crpg.Data
             new ContentType("Audio", "audio", typeof(AudioCueData)),
             new ContentType("Routines", "routine", typeof(RoutineData)),
             new ContentType("Barks", "bark", typeof(BarkData)),
+            new ContentType("BarkPairs", "barkpair", typeof(BarkPairData)),
+            new ContentType("Dressing", "dressing", typeof(DressingSetData)),
+            new ContentType("Animals", "animals", typeof(AnimalSetData)),
             new ContentType("Portraits", "portrait", typeof(PortraitData)),
             new ContentType("Traps", "trap", typeof(TrapData)),
             new ContentType("Afflictions", "affliction", typeof(AfflictionData)),
@@ -71,6 +74,8 @@ namespace Crpg.Data
             new ContentType("Maps", "map", typeof(MapData)),
             new ContentType("Bodies", "body", typeof(HeroBodyData)),
             new ContentType("Atlases", "atlas", typeof(AtlasData)),
+            new ContentType("WorldObjects", "worldobjects", typeof(WorldObjectSetData)),
+            new ContentType("Examines", "examines", typeof(ExamineSetData)),
         };
 
         public static ContentType ForPrefix(string prefix)

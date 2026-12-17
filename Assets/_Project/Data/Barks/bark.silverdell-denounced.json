@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-denounced",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Named by the inquisitor",
+  "description": "DD-9 draft: named by the inquisitor (overheard in passing).",
+  "lines": [
+    "The inquisitor named that one touched, right there on the green.",
+    "A witch, he said. And still they walk about free.",
+    "Don't look at the hand. Whatever you do, don't look at it.",
+    "Free under a great one's protection. Protection runs out, mind."
+  ],
+  "requiresFlags": [
+    "flag.m7-rook-denounced"
+  ],
+  "requiresNotFlags": []
+}

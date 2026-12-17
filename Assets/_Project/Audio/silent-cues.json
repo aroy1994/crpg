@@ -1,4 +1,9 @@
 {
   "note": "Audio cues that are silent on purpose. SoundTests reads this: any cue with no clips must be listed here with a reason, and a listed cue that has clips fails the test (take it off the list).",
-  "silent": []
+  "silent": [
+    {
+      "id": "audio.place.chickens",
+      "reason": "no CC0 chicken recording on disk; DD-11 lists it as missing"
+    }
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "id": "flag.theft-seen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A theft was seen",
+  "description": "DD-5: someone saw the party take what wasn't theirs. Barks and dialogue can react.",
+  "setBy": "TheftRules.Steal, when a theft is seen.",
+  "type": "bool",
+  "default": false
+}

@@ -1,0 +1,434 @@
+{
+  "id": "dressing.mine-upper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Upper Workings set dressing",
+  "description": "DD-7: vignettes for the Upper Workings (the shift crews and the saboteurs), with mud, puddles, ruts and lamp soot; listed in docs/world-objects.md.",
+  "scene": "Mine_UpperWorkings",
+  "vignettes": [
+    {
+      "id": "vignette.mine-upper.tally-post",
+      "name": "Shift tally post",
+      "why": "The shift boss chalks the tubs on a slate at the adit mouth: every full cart that passes is a mark against a crew's name.",
+      "at": [12.9, -5.2],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 10,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/slate_tablet",
+          "offset": [0.05, 0],
+          "yaw": 30,
+          "scale": 1.07,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [0.5, 0.5],
+          "yaw": 200,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.6, 0.3],
+          "yaw": 0,
+          "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mug_pewter",
+          "offset": [0.5, 0.5],
+          "yaw": 0,
+          "scale": 0.98,
+          "lift": 0.45
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.muckers-barrow",
+      "name": "Muckers' barrow",
+      "why": "Muckers barrow waste out of the chamber to the track; the hand cart is left where the last load was tipped.",
+      "at": [48.5, 6.6],
+      "yaw": 20,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_hand_cart",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [0.9, -0.5],
+          "yaw": 70,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.9, 0.4],
+          "yaw": 0,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.6, 0.8],
+          "yaw": 20,
+          "scale": 1.03,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.timber-store",
+      "name": "Timber store",
+      "why": "Props and wedges for shoring the chamber are stored against the wall, with the saw and mallet to cut them to length.",
+      "at": [35.5, -8.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_timber_box",
+          "offset": [0, 0.3],
+          "yaw": 90,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/mine_beam",
+          "offset": [0.8, -0.5],
+          "yaw": 80,
+          "scale": 1.07,
+          "lift": 0
+        },
+        {
+          "model": "clutter/saw",
+          "offset": [-0.9, -0.4],
+          "yaw": 20,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [0.3, -0.9],
+          "yaw": 140,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "clutter/spikes_bundle",
+          "offset": [-0.8, 0.5],
+          "yaw": 60,
+          "scale": 0.94,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.night-crew-water",
+      "name": "Night crew's water",
+      "why": "The night crew keeps a barrel of drinking water in the north chamber; the ladle hangs on the rim.",
+      "at": [40, 25],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/barrel",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/ladle_iron",
+          "offset": [0.1, 0.05],
+          "yaw": 40,
+          "scale": 0.97,
+          "lift": 0.9
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, 0.3],
+          "yaw": 0,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [-0.7, -0.3],
+          "yaw": 80,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/stool",
+          "offset": [-0.6, 0.6],
+          "yaw": 30,
+          "scale": 0.97,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.crew-bunks",
+      "name": "Crew bunks",
+      "why": "Double shifts mean sleeping underground: bedrolls laid on the driest ground, packs for pillows.",
+      "at": [47.5, 25],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/bedroll",
+          "offset": [0, 0],
+          "yaw": 90,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bedroll",
+          "offset": [1, 0.2],
+          "yaw": 80,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/backpack",
+          "offset": [-0.9, 0.5],
+          "yaw": 20,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [-0.8, -0.5],
+          "yaw": 0,
+          "scale": 1.06,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.muckers-shovels",
+      "name": "Muckers' tools",
+      "why": "The south chamber crew stacks its crates and shovels by the passage, ready for the next fall to clear.",
+      "at": [37.5, -25.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_stack",
+          "offset": [0, 0.3],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [0.9, -0.3],
+          "yaw": 60,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/shovel",
+          "offset": [1, 0.3],
+          "yaw": 75,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [-0.9, -0.4],
+          "yaw": 100,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.4, -0.9],
+          "yaw": 0,
+          "scale": 1.01,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.saboteurs-supper",
+      "name": "Saboteurs' cold supper",
+      "why": "The saboteurs eat cold, with no fire so near their powder: bread and sausage on a crate, a bottle passed round.",
+      "at": [72.8, 6.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/loaf_round",
+          "offset": [0.05, 0.05],
+          "yaw": 60,
+          "scale": 0.97,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/sausages_string",
+          "offset": [-0.15, -0.1],
+          "yaw": 150,
+          "scale": 0.94,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/bottle_wine_green",
+          "offset": [0.6, -0.3],
+          "yaw": 0,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sack_slumped",
+          "offset": [-0.8, 0.2],
+          "yaw": 110,
+          "scale": 1.05,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-upper.saboteurs-tools",
+      "name": "Saboteurs' tools",
+      "why": "What the saboteurs brought to bring the roof down: a sledge, rope and fuse, dropped by an open crate.",
+      "at": [67.5, -3.8],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/crate_open",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sledge",
+          "offset": [0.8, 0.4],
+          "yaw": 60,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.8, 0.3],
+          "yaw": 0,
+          "scale": 1.03,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/fuse_coil",
+          "offset": [0.4, -0.7],
+          "yaw": 30,
+          "scale": 0.98,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "ruts",
+      "at": [24, -0.9],
+      "size": [1.8, 26],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [10, -4.4],
+      "size": [2, 3.2],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [42, 0],
+      "size": [5, 4],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [18, 0.8],
+      "size": [1.4, 0.9],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [30, -1.4],
+      "size": [1.2, 0.8],
+      "yaw": 70,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [42, -27],
+      "size": [1.6, 1.1],
+      "yaw": 15,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [42, 17],
+      "size": [3, 6],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [43, 29],
+      "size": [4, 3],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [72, 0],
+      "size": [4, 3.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "soot",
+      "at": [5, 5.6],
+      "size": [1, 1.4],
+      "yaw": 180,
+      "lift": 2.3
+    },
+    {
+      "kind": "soot",
+      "at": [48, 34.6],
+      "size": [1, 1.2],
+      "yaw": 180,
+      "lift": 2
+    },
+    {
+      "kind": "soot",
+      "at": [70, 7.6],
+      "size": [1, 1.4],
+      "yaw": 180,
+      "lift": 2.3
+    },
+    {
+      "kind": "soot",
+      "at": [45.5, -33.6],
+      "size": [0.8, 1],
+      "yaw": 180,
+      "lift": 1.6
+    }
+  ]
+}

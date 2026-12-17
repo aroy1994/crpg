@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-miners-lost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miners left below",
+  "description": "DD-9 draft: miners left below (overheard in passing).",
+  "lines": [
+    "They walked right past the trapped men. That's what Brunna's crews say.",
+    "More names on the chapel door. Men who were breathing last week.",
+    "Don't drink with that lot. Ask the widows why.",
+    "Brunna's crews dug till they dropped. Too late, all the same."
+  ],
+  "requiresFlags": [
+    "flag.m3-miners-left"
+  ],
+  "requiresNotFlags": []
+}

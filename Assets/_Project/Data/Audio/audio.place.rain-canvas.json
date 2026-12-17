@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.rain-canvas",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rain on canvas",
+  "description": "Rain pattering on a tent or awning.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/rain-canvas_01.ogg"
+  ],
+  "volume": 0.6,
+  "fade": 2
+}

@@ -1,0 +1,399 @@
+{
+  "id": "dressing.mine-deep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep Works set dressing",
+  "description": "DD-7: vignettes for the Deep Works (the pump crew and the Hollow Banner hideout), with mud, puddles, ruts and lamp soot; listed in docs/world-objects.md.",
+  "scene": "Mine_DeepWorks",
+  "vignettes": [
+    {
+      "id": "vignette.mine-deep.pump-spares",
+      "name": "Pump crew's spares",
+      "why": "The pump crew fights the water every shift; spare buckets, rope and a mallet for the pump stays are kept by the cart stop.",
+      "at": [6.5, -5.3],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/crate_small",
+          "offset": [0, 0],
+          "yaw": 15,
+          "scale": 1.05,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, 0.3],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.9, -0.4],
+          "yaw": 40,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.8, 0.2],
+          "yaw": 20,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [0.05, 0],
+          "yaw": 70,
+          "scale": 0.98,
+          "lift": 0.5
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.cage-landing-bench",
+      "name": "Landing bench",
+      "why": "Men wait here for their turn up the shaft ladder, lamps out to save oil.",
+      "at": [3, 4.3],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/bench",
+          "offset": [0, 0.2],
+          "yaw": 90,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.1, 0.5],
+          "yaw": 0,
+          "scale": 1.04,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/tankard_wood",
+          "offset": [-0.05, -0.3],
+          "yaw": 30,
+          "scale": 1.08,
+          "lift": 0.45
+        },
+        {
+          "model": "clutter/pickaxe",
+          "offset": [0.8, -0.2],
+          "yaw": 80,
+          "scale": 1.06,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.bailing-gear",
+      "name": "Bailing gear",
+      "why": "Bailing buckets and a water barrel, left behind when the gallery flooded past what buckets could hold.",
+      "at": [31.5, -10],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/barrel",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 0.98,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.8, 0.4],
+          "yaw": 0,
+          "scale": 0.96,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.9, -0.3],
+          "yaw": 60,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [-0.8, 0.3],
+          "yaw": 30,
+          "scale": 1.05,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.sump-props",
+      "name": "Sump-side props",
+      "why": "Timbers stacked ready to shore the sump, never used once the water rose.",
+      "at": [44.5, -10.6],
+      "yaw": 10,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_timber_box",
+          "offset": [0, 0],
+          "yaw": 90,
+          "scale": 0.93,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/mine_beam",
+          "offset": [0.9, 0.4],
+          "yaw": 75,
+          "scale": 0.94,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.9, 0.3],
+          "yaw": 40,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/mallet",
+          "offset": [0.4, -0.7],
+          "yaw": 120,
+          "scale": 1.04,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.pump-mans-perch",
+      "name": "Pump-man's perch",
+      "why": "The pump-man sits up out of the wet on a crate by the wall, where he can hear the pump falter.",
+      "at": [43, 10.3],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "clutter/stool",
+          "offset": [0, 0],
+          "yaw": 30,
+          "scale": 1.01,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [0.8, 0.1],
+          "yaw": 10,
+          "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.85, 0.1],
+          "yaw": 0,
+          "scale": 0.98,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [-0.7, -0.2],
+          "yaw": 0,
+          "scale": 1.07,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.banner-spears",
+      "name": "Hollow Banner spears",
+      "why": "The Banner men stand their spears in racks by their stores, near the hideout crates, ready for a fight in the tunnels.",
+      "at": [77.5, -2.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0, 0.3],
+          "yaw": 90,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/tools_rack",
+          "offset": [0.05, -1],
+          "yaw": 85,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/crate_large",
+          "offset": [1, 0.6],
+          "yaw": 10,
+          "scale": 0.95,
+          "lift": 0
+        },
+        {
+          "model": "clutter/grindstone",
+          "offset": [-1, -0.4],
+          "yaw": 30,
+          "scale": 0.96,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.scouts-staging",
+      "name": "Scouts' staging",
+      "why": "The Banner's scouts kit up here before going down the crack: rope, a lamp and a torch for when the oil runs out.",
+      "at": [70, -26.5],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 20,
+          "scale": 0.98,
+          "lift": 0
+        },
+        {
+          "model": "clutter/rope_coil",
+          "offset": [0.8, 0.3],
+          "yaw": 0,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "clutter/lantern_iron",
+          "offset": [0.05, 0.05],
+          "yaw": 0,
+          "scale": 0.95,
+          "lift": 0.5
+        },
+        {
+          "model": "clutter/torch_unlit",
+          "offset": [-0.8, -0.3],
+          "yaw": 60,
+          "scale": 0.95,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.mine-deep.crack-cache",
+      "name": "Miners' cache by the crack",
+      "why": "The crew who found the crack left their tools in a crate beside it before they went in.",
+      "at": [77.5, -25.3],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "mine-kit/mine_crate_small",
+          "offset": [0, 0],
+          "yaw": 5,
+          "scale": 0.92,
+          "lift": 0
+        },
+        {
+          "model": "clutter/sledge",
+          "offset": [-0.7, 0.4],
+          "yaw": 80,
+          "scale": 0.97,
+          "lift": 0
+        },
+        {
+          "model": "b2-mine/rubble_small",
+          "offset": [-0.6, -0.6],
+          "yaw": 30,
+          "scale": 1.04,
+          "lift": 0
+        },
+        {
+          "model": "clutter/bucket",
+          "offset": [0.3, 0.6],
+          "yaw": 0,
+          "scale": 0.93,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "kind": "ruts",
+      "at": [17, -2.1],
+      "size": [1.8, 22],
+      "yaw": 90,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [6.5, -3.4],
+      "size": [2, 2],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [22, 0],
+      "size": [6, 4.5],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [12, 1],
+      "size": [1.4, 0.9],
+      "yaw": 20,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [33, 6],
+      "size": [2, 1.2],
+      "yaw": 70,
+      "lift": 0
+    },
+    {
+      "kind": "puddle",
+      "at": [47, -4],
+      "size": [1.8, 1.2],
+      "yaw": 30,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [55, 0],
+      "size": [5, 4],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [74, -28],
+      "size": [4, 3],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "mud",
+      "at": [70, -7.5],
+      "size": [5, 2],
+      "yaw": 0,
+      "lift": 0
+    },
+    {
+      "kind": "soot",
+      "at": [5, 5.6],
+      "size": [1, 1.4],
+      "yaw": 180,
+      "lift": 2.3
+    },
+    {
+      "kind": "soot",
+      "at": [67, 8.6],
+      "size": [1, 1.4],
+      "yaw": 180,
+      "lift": 2.3
+    },
+    {
+      "kind": "soot",
+      "at": [72, 19.6],
+      "size": [0.8, 1],
+      "yaw": 180,
+      "lift": 1.8
+    }
+  ]
+}

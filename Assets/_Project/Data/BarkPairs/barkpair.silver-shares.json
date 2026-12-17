@@ -1,0 +1,34 @@
+{
+  "id": "barkpair.silver-shares",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miners on the shares",
+  "description": "DD-9: two miners.",
+  "areaId": "area.silverdell-diggings",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Brack says the vein's richer than anyone told us."
+    },
+    {
+      "speaker": "B",
+      "text": "Then why's our pay the same as last year?"
+    },
+    {
+      "speaker": "A",
+      "text": "Crown takes a tenth, the Lady takes five, the Compact four."
+    },
+    {
+      "speaker": "B",
+      "text": "And the Compact pays us out of its four. I can count."
+    },
+    {
+      "speaker": "A",
+      "text": "Count quieter. Brunna's cousin drinks here."
+    }
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [
+    "flag.m7-done"
+  ]
+}

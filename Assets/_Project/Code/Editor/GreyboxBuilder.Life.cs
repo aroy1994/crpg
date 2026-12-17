@@ -55,6 +55,11 @@ namespace Crpg.Editor
             ("silverdell.home-diggings-2", new Vector3(36f, 0f, -9.5f), 0.5f),
             ("silverdell.home-diggings-3", new Vector3(42f, 0f, -3.5f), 0.5f),
             ("silverdell.home-tent", new Vector3(18.5f, 0f, -11.5f), 0.5f),
+            // DD-9: where the smith's striker works, beside the forge hearth.
+            ("silverdell.forge", new Vector3(37.6f, 0f, -6.2f), 0.4f),
+            // DD-10: inside two of the enterable homes (rooms built east of the town).
+            ("silverdell.in-coombs", new Vector3(89f, 0f, 30.2f), 0.8f),
+            ("silverdell.in-shack", new Vector3(89.5f, 0f, 14.4f), 0.8f),
         };
 
         /// <summary>Kit buildings whose windows light up from dusk.</summary>
@@ -63,6 +68,44 @@ namespace Crpg.Editor
             "Cottage", "Lucky Strike", "Fennimore Counting-House", "Compact Guildhall", "Thorne Manor", "Assay House", "Mill",
             "Shack 1", "Shack 2", "Shack 4", "Shack 5",
         };
+
+        /// <summary>DD-9: a loaf basket held before the chest, or a broom held at the side (primitives, no collider).</summary>
+        private static GameObject CarriedProp(Transform person, bool basket, float tall)
+        {
+            var root = new GameObject(basket ? "Loaf Basket" : "Broom");
+            root.transform.SetParent(person, false);
+            var wood = Mat("Carried Wicker", new Color(0.52f, 0.38f, 0.22f), 0.15f);
+            var bread = Mat("Carried Bread", new Color(0.78f, 0.55f, 0.28f), 0.2f);
+            GameObject Part(PrimitiveType type, Vector3 at, Vector3 size, Material material, Vector3 euler = default)
+            {
+                var part = GameObject.CreatePrimitive(type);
+                Object.DestroyImmediate(part.GetComponent<Collider>());
+                part.transform.SetParent(root.transform, false);
+                part.transform.localPosition = at;
+                part.transform.localEulerAngles = euler;
+                part.transform.localScale = size;
+                part.GetComponent<MeshRenderer>().sharedMaterial = material;
+                return part;
+            }
+
+            var k = tall / 1.8f;
+            if (basket)
+            {
+                Part(PrimitiveType.Cylinder, new Vector3(0f, 1.05f * k, 0.32f), new Vector3(0.46f, 0.09f, 0.32f), wood);
+                for (var i = 0; i < 3; i++)
+                {
+                    Part(PrimitiveType.Capsule, new Vector3(-0.12f + (i * 0.12f), 1.17f * k, 0.32f), new Vector3(0.1f, 0.12f, 0.1f), bread, new Vector3(90f, 0f, 0f));
+                }
+            }
+            else
+            {
+                Part(PrimitiveType.Cylinder, new Vector3(0.34f, 0.75f * k, 0.2f), new Vector3(0.035f, 0.68f, 0.035f), wood, new Vector3(18f, 0f, 0f));
+                Part(PrimitiveType.Cube, new Vector3(0.34f, 0.1f, 0.42f), new Vector3(0.24f, 0.2f, 0.08f), Mat("Carried Straw", new Color(0.7f, 0.6f, 0.36f), 0.1f), new Vector3(18f, 0f, 0f));
+            }
+
+            root.SetActive(false);
+            return root.gameObject;
+        }
 
         private static void SilverdellLife(GameObject env, GameObject life, GameObject lights)
         {
@@ -309,6 +352,15 @@ namespace Crpg.Editor
                 ("Washerwoman", true, WomanTravelling, laundress, "routine.silverdell-laundress", 0.98f, false),
                 ("Stallholder", false, PlainClothes, villagerB, "routine.silverdell-market-vendor", 1f, false),
                 ("Stallholder", true, WomanTravelling, vendor, "routine.silverdell-market-vendor", 0.99f, false),
+                // DD-9: townsfolk at their jobs (and two more for the Lucky Strike at night).
+                ("Baker", false, PlainClothes, villager, "routine.silverdell-baker", 1f, false),
+                ("Lay Sister", true, WomanTravelling, laundress, "routine.silverdell-lay-sister", 0.98f, false),
+                ("Smith's Striker", false, PlainClothes, minerB, "routine.silverdell-smith-striker", 1.03f, false),
+                ("Drinker", false, CleanShaven, minerB, "routine.silverdell-tavern-regular", 1f, false),
+                ("Drinker", true, WomanTravelling, villagerB, "routine.silverdell-tavern-regular", 0.99f, false),
+                // DD-10: who lives in the enterable homes.
+                ("Pip Coombs", false, CleanShaven, childB, "routine.silverdell-pip-coombs", 0.62f, false),
+                ("Shack Miner", false, PlainClothes, minerB, "routine.silverdell-shack-miner", 1f, false),
             };
 
             var lanternGlass = Mat("Lantern Glow", new Color(0.4f, 0.3f, 0.15f), 0.1f, new Color(2f, 1.2f, 0.5f));
@@ -356,6 +408,12 @@ namespace Crpg.Editor
                     light.shadows = LightShadows.None;
                     walker.Lantern = lantern;
                     lantern.SetActive(false);
+                }
+
+                // DD-9: what a carrier or sweeper holds (a loaf basket, a broom), shown only during that task.
+                if (routine == "routine.silverdell-baker" || routine == "routine.silverdell-lay-sister")
+                {
+                    walker.Carried = CarriedProp(person.transform, routine == "routine.silverdell-baker", tall);
                 }
             }
         }

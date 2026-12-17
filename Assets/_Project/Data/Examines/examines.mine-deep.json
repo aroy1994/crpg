@@ -1,0 +1,52 @@
+{
+  "id": "examines.mine-deep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deep Works examine lines",
+  "description": "DD-6: short examine lines for key objects in Mine_DeepWorks (the flooded lower galleries and the Hollow Banners' hideout). Drafts from docs/world/ for the world-building chat to review; see docs/examine-lines.md.",
+  "scene": "Mine_DeepWorks",
+  "lines": [
+    {
+      "id": "examine.mine-deep-crack-rubble",
+      "target": "Crack Rubble",
+      "name": "The Crack in the Floor",
+      "text": "Rubble spills down into a crack in the gallery floor. Cold air breathes up out of it, steady as something asleep."
+    },
+    {
+      "id": "examine.mine-deep-hideout-crates",
+      "target": "Hideout Crates",
+      "name": "The Banners' Crates",
+      "text": "Crates dragged together into a wall. Over them hangs an old war banner with its middle cut clean out, the Hollow Banners' only colours."
+    },
+    {
+      "id": "examine.mine-deep-stores",
+      "target": "Stores",
+      "name": "Dwindling Stores",
+      "text": "A few sacks of meal and a cask nearly dry. Whoever lives down here has been counting every mouthful."
+    },
+    {
+      "id": "examine.mine-deep-hideout-bedroll",
+      "target": "Hideout Bedroll 1",
+      "name": "A Soldier's Bedroll",
+      "text": "Rolled tight and square, the way the army teaches. Its owner kept that habit, even here."
+    },
+    {
+      "id": "examine.mine-deep-evidence-table",
+      "target": "Evidence Table",
+      "name": "The Sergeant's Table",
+      "text": "A plank table set with care: papers weighted with a stone, a candle burned low. Whoever kept these meant to keep them."
+    },
+    {
+      "id": "examine.mine-deep-silver-chest",
+      "target": "Silver Chest",
+      "name": "The Silver Chest",
+      "text": "A small iron-bound chest of new-struck coin, a raven on every piece. More silver than a crew of turned-off soldiers ever earned honestly."
+    },
+    {
+      "id": "examine.mine-deep-wrecked-cart",
+      "target": "Mine Kit: Wrecked Cart",
+      "name": "A Wrecked Ore Cart",
+      "text": "An ore cart on its side in the silt, half full of good silver ore that no one will ever haul up now."
+    }
+  ]
+}

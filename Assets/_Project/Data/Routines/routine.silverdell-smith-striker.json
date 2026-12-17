@@ -1,0 +1,35 @@
+{
+  "id": "routine.silverdell-smith-striker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smith's striker",
+  "description": "DD-9: strikes at the forge by day for the smith; the Lucky Strike at night.",
+  "slots": [
+    {
+      "from": 7,
+      "to": 18,
+      "activity": "work",
+      "spots": [
+        "silverdell.forge"
+      ],
+      "task": "hammer"
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "activity": "work",
+      "spots": [
+        "silverdell.lucky-strike"
+      ],
+      "task": "talk"
+    },
+    {
+      "from": 23,
+      "to": 7,
+      "activity": "home",
+      "spots": [
+        "silverdell.home-diggings-2"
+      ]
+    }
+  ]
+}
