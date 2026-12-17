@@ -60,6 +60,9 @@ namespace Crpg.Game.Saves
         /// <summary>Z-5: the texts found and the book rewards given (missing in older saves: an empty Library).</summary>
         public LibraryState Library { get; set; } = new LibraryState();
 
+        /// <summary>DD-12 (release 2): the player's holding; left out of the file when there is none, so older saves are unchanged.</summary>
+        public JObject Holdings { get; set; }
+
         /// <summary>Quest state (filled from M5).</summary>
         public JObject Quests { get; set; } = new JObject();
 

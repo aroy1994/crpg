@@ -54,6 +54,7 @@ namespace Crpg.Game.Saves
                 Flags = new Dictionary<string, object>(party.Flags.Export()),
                 BeatenEncounters = party.BeatenEncounters.OrderBy(id => id, System.StringComparer.Ordinal).ToList(),
                 Library = party.Library.Export(),
+                Holdings = Holdings.HoldingSave.Export(party),
                 Quests = party.Quests.Export(),
                 Dialogue = SaveFormat.ToJson(party.Dialogue),
             };
