@@ -1,0 +1,447 @@
+{
+  "id": "atlas.world",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Atlas",
+  "description": "The painted maps of the known world, down to the Thornvale (written by Crpg > Maps > Re-import Atlas).",
+  "layers": [
+    {
+      "id": "world",
+      "name": "The Known World",
+      "image": "map-world",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 4096.0,
+      "height": 2048.0,
+      "pixelWidth": 4096,
+      "pixelHeight": 2048,
+      "miles": 0.0
+    },
+    {
+      "id": "west",
+      "name": "Western Eruvia",
+      "image": "map-west",
+      "x": 1077.0,
+      "y": 172.0,
+      "width": 1137.0,
+      "height": 530.2002,
+      "pixelWidth": 4096,
+      "pixelHeight": 2896,
+      "miles": 0.0
+    },
+    {
+      "id": "empire",
+      "name": "Westerland",
+      "image": "map-empire",
+      "x": 1549.3,
+      "y": 410.4,
+      "width": 184.0,
+      "height": 121.35527,
+      "pixelWidth": 4096,
+      "pixelHeight": 4096,
+      "miles": 0.0
+    },
+    {
+      "id": "thornvale",
+      "name": "The Thornvale",
+      "image": "map-thornvale",
+      "x": 1596.01,
+      "y": 466.7,
+      "width": 9.975061,
+      "height": 4.604942,
+      "pixelWidth": 4096,
+      "pixelHeight": 2867,
+      "miles": 40.0
+    }
+  ],
+  "places": [
+    {
+      "id": "eruvia",
+      "name": "Eruvia",
+      "kind": "continent",
+      "x": 2400.0,
+      "y": 250.0,
+      "minLevel": 0,
+      "maxLevel": 0
+    },
+    {
+      "id": "sarradan",
+      "name": "Sarradan",
+      "kind": "continent",
+      "x": 1840.0,
+      "y": 1120.0,
+      "minLevel": 0,
+      "maxLevel": 0
+    },
+    {
+      "id": "far-shores",
+      "name": "The Far Shores",
+      "kind": "continent",
+      "x": 900.0,
+      "y": 700.0,
+      "minLevel": 0,
+      "maxLevel": 0
+    },
+    {
+      "id": "midwater",
+      "name": "The Midwater",
+      "kind": "sea",
+      "x": 1800.0,
+      "y": 720.0,
+      "minLevel": 0,
+      "maxLevel": 0
+    },
+    {
+      "id": "western-ocean",
+      "name": "The Western Ocean",
+      "kind": "sea",
+      "x": 1250.0,
+      "y": 860.0,
+      "minLevel": 0,
+      "maxLevel": 0
+    },
+    {
+      "id": "westerland",
+      "name": "Westerland",
+      "kind": "realm",
+      "x": 1665.0,
+      "y": 492.0,
+      "minLevel": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": "aurenne",
+      "name": "Aurenne",
+      "kind": "realm",
+      "x": 1399.0,
+      "y": 501.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "skarn",
+      "name": "The Skarn Kingdoms",
+      "kind": "realm",
+      "x": 1720.0,
+      "y": 212.0,
+      "minLevel": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": "skarnsea",
+      "name": "The Skarnsea",
+      "kind": "sea",
+      "x": 1632.0,
+      "y": 318.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "wodrany",
+      "name": "Wodrany",
+      "kind": "realm",
+      "x": 1876.0,
+      "y": 479.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "sea-of-grass",
+      "name": "The Sea of Grass",
+      "kind": "realm",
+      "x": 2099.0,
+      "y": 465.0,
+      "minLevel": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": "remnant",
+      "name": "The Remnant",
+      "kind": "realm",
+      "x": 1921.0,
+      "y": 626.0,
+      "minLevel": 0,
+      "maxLevel": 1
+    },
+    {
+      "id": "highwalls",
+      "name": "The Highwalls",
+      "kind": "mountains",
+      "x": 1699.0,
+      "y": 553.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "serene-cities",
+      "name": "The Serene Cities",
+      "kind": "realm",
+      "x": 1632.0,
+      "y": 640.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "western-ocean-west",
+      "name": "The Western Ocean",
+      "kind": "sea",
+      "x": 1177.0,
+      "y": 479.0,
+      "minLevel": 1,
+      "maxLevel": 1
+    },
+    {
+      "id": "thornvale-region",
+      "name": "The Thornvale",
+      "kind": "region",
+      "x": 1601.0,
+      "y": 464.4,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "ravensmoor",
+      "name": "Ravensmoor",
+      "kind": "region",
+      "x": 1588.5,
+      "y": 473.0,
+      "minLevel": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": "kingsbridge",
+      "name": "Kingsbridge",
+      "kind": "city",
+      "x": 1623.0,
+      "y": 476.5,
+      "minLevel": 1,
+      "maxLevel": 2
+    },
+    {
+      "id": "stonehaven",
+      "name": "Stonehaven",
+      "kind": "town",
+      "x": 1570.0,
+      "y": 422.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "northminster",
+      "name": "Northminster",
+      "kind": "town",
+      "x": 1737.0,
+      "y": 462.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "castle-lynd",
+      "name": "Castle Lynd",
+      "kind": "castle",
+      "x": 1724.0,
+      "y": 493.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "westholm",
+      "name": "Westholm",
+      "kind": "town",
+      "x": 1557.0,
+      "y": 466.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "avonmere",
+      "name": "Avonmere",
+      "kind": "town",
+      "x": 1578.0,
+      "y": 494.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "calder",
+      "name": "Calder",
+      "kind": "town",
+      "x": 1617.5,
+      "y": 503.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "saltry",
+      "name": "Saltry",
+      "kind": "town",
+      "x": 1633.5,
+      "y": 458.5,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "silverdell",
+      "name": "Silverdell",
+      "kind": "town",
+      "x": 1603.74072,
+      "y": 469.002655,
+      "minLevel": 2,
+      "maxLevel": 3
+    },
+    {
+      "id": "river-lisle",
+      "name": "the Lisle",
+      "kind": "river",
+      "x": 1614.0,
+      "y": 481.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "river-avon",
+      "name": "the Avon",
+      "kind": "river",
+      "x": 1589.0,
+      "y": 487.0,
+      "minLevel": 2,
+      "maxLevel": 2
+    },
+    {
+      "id": "river-avel",
+      "name": "the Avel",
+      "kind": "river",
+      "x": 1605.3,
+      "y": 470.4,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "old-dell",
+      "name": "Old Dell",
+      "kind": "district",
+      "x": 1603.62842,
+      "y": 469.043762,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "the-diggings",
+      "name": "The Diggings",
+      "kind": "district",
+      "x": 1603.90283,
+      "y": 468.91217,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "deepdelve-mine",
+      "name": "Deepdelve mine",
+      "kind": "landmark",
+      "x": 1604.13965,
+      "y": 468.739471,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "reeds-hollow",
+      "name": "Reed's Hollow",
+      "kind": "clearing",
+      "x": 1603.47607,
+      "y": 469.177155,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "burnt-mill",
+      "name": "Burnt Mill",
+      "kind": "hamlet",
+      "x": 1603.74072,
+      "y": 469.9237,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "brackenridge",
+      "name": "Brackenridge",
+      "kind": "hamlet",
+      "x": 1605.13721,
+      "y": 469.8908,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "the-gorge",
+      "name": "The Gorge",
+      "kind": "landmark",
+      "x": 1605.86035,
+      "y": 470.400665,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "greywater-abbey",
+      "name": "Greywater Abbey",
+      "kind": "abbey",
+      "x": 1601.621,
+      "y": 467.6046,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "saints-ford",
+      "name": "Saint's Ford",
+      "kind": "walled town",
+      "x": 1601.27185,
+      "y": 470.4829,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "harwick-keep",
+      "name": "Harwick Keep",
+      "kind": "castle",
+      "x": 1599.252,
+      "y": 468.936859,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "pellbrook",
+      "name": "Pellbrook",
+      "kind": "hamlet",
+      "x": 1599.1272,
+      "y": 467.752655,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "merrow",
+      "name": "Merrow",
+      "kind": "town",
+      "x": 1597.75562,
+      "y": 469.002655,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "lowmere",
+      "name": "Lowmere",
+      "kind": "ruin",
+      "x": 1596.409,
+      "y": 468.936859,
+      "minLevel": 3,
+      "maxLevel": 3
+    },
+    {
+      "id": "lowmere-mere",
+      "name": "Lowmere mere",
+      "kind": "lake",
+      "x": 1596.6958,
+      "y": 468.797058,
+      "minLevel": 3,
+      "maxLevel": 3
+    }
+  ],
+  "here": "silverdell"
+}

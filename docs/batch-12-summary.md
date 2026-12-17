@@ -38,3 +38,19 @@ Same laptop and settings as CC-5 (RTX 4050 Laptop GPU, Core Ultra 9 185H, 32 GB,
 | The Burnt Mill | Low | 334 | 194 | 158 | 251 |
 
 Direct3D 11 is faster than 0.1.5's Direct3D 12 run everywhere: averages up 10–25%, and Silverdell on High goes from a 1% low of 25 to 71. Single slow frames remain (Silverdell High and Low 17, Burnt Mill High 19); DD-1 item 6 looks at them.
+
+## DD-1 The approved art fixes
+
+Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.jpg` (upper doorway, Breach walls, chapel door from the street and inside, the Lucky Strike at night, the Burnt Mill road end, Silverdell's south road). The "after" doorway and chapel-door pictures are framed better than the "before" ones (the first framing showed mostly black, or the chapel faded out around the party).
+
+- **Done:** Elder Wall surface in the Breach; plank doors for the chapel; fingerposts instead of walls at the road ends; a timbered mine doorway with a grey haze and cool light in place of the pale slab; the Lucky Strike's warm "tavern" look with hearth glow and lamp pools; language display names (Westerish, Sanctic, Holdspeech, Elvish, Homespeech) in creation and on the sheet.
+- **Skipped:** the vermin models and Agna Pike's elf-herbalist model. Neither is in `Tools\Meshy\_incoming\`.
+- **Silverdell on High:** the lamp-shadow atlas is capped at 2048 on High, new interior lamps cast no shadows, and the loading screen warms shaders once per scene in built players. The "after" numbers are in DD-13's table (build 0.1.6).
+- **New text (draft):** the five language notes in `Data/Settings/settings.languages.json`.
+
+## DD-2 Read-only world atlas
+
+- **World tab** in the map screen: four painted layers (known world → Western Eruvia → Westerland → the Thornvale) with animated zoom between levels (click the outlined area, wheel, or the level row), wheel zoom up to 3× and drag-pan inside a level, 43 game-written names sized by kind, and "You are here" at Silverdell. Pictures: `docs/screenshots/DD-2-1.jpg` to `DD-2-4.jpg`.
+- **Data:** new content type `atlas` (`AtlasData`, one file `atlas.world`), written by `Crpg > Maps > Re-import Atlas` from GD's `empire_layout.json` and `thornvale_places.json` plus `Art/Maps/Atlas/atlas-setup.json` (layer rectangles GD didn't supply, region names from the World Bible). The 31 MB of pictures stay laptop-only; a fresh clone shows the names on plain parchment with "This map hasn't been painted yet."
+- **Reusable for travel and Holdings:** the Thornvale layer is in true miles (`WorldAtlas.FromMiles` / `ToMiles`, miles from the west and north edges, as GD's file).
+- **Open:** West and Empire rectangles fitted by eye; Albrynn unlabelled until the reworked set; two unnamed rivers (Eastwater, Westbrook) not shown.

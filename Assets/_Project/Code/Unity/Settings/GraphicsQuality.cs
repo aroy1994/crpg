@@ -18,6 +18,9 @@ namespace Crpg.Unity.Settings
 
         public static readonly string[] Levels = { Low, Medium, High };
 
+        /// <summary>DD-1: the lamp-shadow atlas on High (the URP asset asks for 4096).</summary>
+        public const int HighAdditionalShadowResolution = 2048;
+
         /// <summary>The level last applied (also in the editor, where nothing changes).</summary>
         public static string Current { get; private set; } = High;
 
@@ -91,7 +94,9 @@ namespace Crpg.Unity.Settings
                     urp.shadowDistance = o.ShadowDistance;
                     urp.shadowCascadeCount = o.Cascades;
                     urp.mainLightShadowmapResolution = o.MainShadowResolution;
-                    urp.additionalLightsShadowmapResolution = o.AdditionalShadowResolution;
+                    // DD-1 (item 6): a 4096 atlas for lamp shadows (six faces per point light) gave Silverdell its slow frames on
+                    // High; 2048 keeps the lamps' shadows crisp at the game camera's distance.
+                    urp.additionalLightsShadowmapResolution = Mathf.Min(o.AdditionalShadowResolution, HighAdditionalShadowResolution);
                     QualitySettings.lodBias = o.LodBias;
                     break;
             }

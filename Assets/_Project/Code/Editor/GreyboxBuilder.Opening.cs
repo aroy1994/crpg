@@ -265,7 +265,7 @@ namespace Crpg.Editor
             LatePerson(people, "Inquisitor Rook", new Vector3(2f, 0f, -0.6f), "Chapel_Rook", new Color(0.15f, 0.12f, 0.12f), "flag.rook-arrived");
             Trigger(story, "M2_RookQuestions", new Vector3(0f, 1f, -4f), new Vector3(8f, 4f, 10f), "flag.m2-rook-questioned", "flag.rook-arrived");
             ReadSpot(props, "Miners' Prayer", new Vector3(-3.9f, 1.6f, 6.6f), "Read_WendelPlaque");
-            Exit(env, "Door to Old Dell", new Vector3(0f, 1.2f, -9.3f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Silverdell, SilverdellChapelSpawn, timber);
+            DoorArt(Exit(env, "Door to Old Dell", new Vector3(0f, 1.2f, -9.3f), new Vector3(1.8f, 2.4f, 0.5f), SceneNames.Silverdell, SilverdellChapelSpawn, timber), 0f); // DD-1
             Label(labels, "Chapel of St. Wendel", new Vector3(0f, 6f, 0f), 1.1f);
 
             Area(Root("Areas"), "area.chapel-st-wendel", Vector3.zero, Vector3.zero);

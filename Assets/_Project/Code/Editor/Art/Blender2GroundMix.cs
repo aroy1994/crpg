@@ -160,6 +160,8 @@ namespace Crpg.Editor
             new Blender2Surface { Name = "Breach Rubble Floor", Base = "mine_rock", Patch = "gravel", PatchAmount = 0.5f },
             new Blender2Surface { Name = "Breach Spill", Base = "gravel", Patch = "mine_rock", PatchAmount = 0.3f },
             new Blender2Surface { Name = "Elder Stone", Base = "elder_stone" },
+            // DD-1: the Breach's walls were a flat dark block; the same Elder stone as the floor, laid on the walls.
+            new Blender2Surface { Name = "Elder Wall", Base = "elder_stone" },
             // The chapel. The library has no flagstones yet: rough limestone stands in for the floor.
             new Blender2Surface { Name = "Chapel Flagstones", Base = "limestone_rough" },
             new Blender2Surface { Name = "Chapel Whitewash", Base = "plaster_whitewash" },

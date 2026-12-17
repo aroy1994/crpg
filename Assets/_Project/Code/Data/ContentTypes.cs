@@ -70,6 +70,7 @@ namespace Crpg.Data
             new ContentType("Books", "book", typeof(BookData)),
             new ContentType("Maps", "map", typeof(MapData)),
             new ContentType("Bodies", "body", typeof(HeroBodyData)),
+            new ContentType("Atlases", "atlas", typeof(AtlasData)),
         };
 
         public static ContentType ForPrefix(string prefix)

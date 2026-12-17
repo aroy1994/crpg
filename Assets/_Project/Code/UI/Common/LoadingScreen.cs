@@ -120,8 +120,28 @@ namespace Crpg.UI.Common
         {
             SceneManager.sceneLoaded -= OnLoaded;
             _loaded = true;
+            WarmShaders(scene.name);
             // The load itself took real time: count the minimum from here, at least a short beat after it.
             _shownAt = Mathf.Max(_shownAt, Time.unscaledTime - MinimumSeconds + 0.4f);
+        }
+
+        private static readonly HashSet<string> Warmed = new HashSet<string>();
+
+        /// <summary>
+        /// DD-1 (item 6): the single slow frames on arrival (4–17 fps in the perftest) were shaders compiled the first
+        /// time something was drawn. Compiling every loaded shader while this card is still up moves that wait behind
+        /// the loading screen. Once per scene per session; the built game only (the editor compiles shaders its own way).
+        /// </summary>
+        private static void WarmShaders(string scene)
+        {
+            if (Application.isEditor || !Warmed.Add(scene))
+            {
+                return;
+            }
+
+#pragma warning disable CS0618 // still the way to compile every loaded variant on Direct3D 11
+            Shader.WarmupAllShaders();
+#pragma warning restore CS0618
         }
 
         private void Update()

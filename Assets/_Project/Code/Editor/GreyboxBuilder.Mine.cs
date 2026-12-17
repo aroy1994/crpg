@@ -74,7 +74,8 @@ namespace Crpg.Editor
             WallsAround(env, rooms, rock, MineRock);
             Grade(lights, ArtLookTestBuilder.DungeonProfilePath);
 
-            Exit(env, "Way out to Silverdell", new Vector3(0.8f, 1f, 0f), new Vector3(0.6f, 2f, 4f), SceneNames.Silverdell, SilverdellMineGateSpawn, daylight);
+            var wayOut = Exit(env, "Way out to Silverdell", new Vector3(0.8f, 1f, 0f), new Vector3(0.6f, 2f, 4f), SceneNames.Silverdell, SilverdellMineGateSpawn, daylight);
+            MineDoorwayArt(wayOut, lights, new Vector3(0.8f, 0f, 0f), 90f); // DD-1: a timbered doorway, not a pale slab
             var start = Spawn(spawns, UpperFromTownSpawn, new Vector3(4f, 0f, 0f), 90f);
 
             // T-4: M2 ends on entering the mine with two leads in hand.
@@ -304,7 +305,7 @@ namespace Crpg.Editor
             // T-6: the Elder look (docs/world/elder-age-look.md): seamless dark green-black stone (#1E2622) with a pearly
             // sheen, cold blue-white ward-light (#BFD8FF), violet (#7A4FB0) where the Prisoner passed. Elder kit only.
             var elder = Surface("Elder Stone", new Color(0.118f, 0.149f, 0.133f), 0.75f);
-            var elderWall = Mat("Elder Wall", new Color(0.1f, 0.13f, 0.115f), 0.7f);
+            var elderWall = Surface("Elder Wall", new Color(0.1f, 0.13f, 0.115f), 0.7f); // DD-1: the Elder stone, not a flat block
             var ward = Mat("Broken Ward", new Color(0.3f, 0.2f, 0.45f), 0.4f, new Color(0.35f, 0.15f, 0.6f));
             var dark = Mat("Mine Mouth", new Color(0.04f, 0.04f, 0.05f));
             var wardLight = new Color(0.75f, 0.85f, 1f);

@@ -37,6 +37,7 @@ namespace Crpg.UI.Exploration
         private Label _partyMarker;
         private MapProjection? _projection;
         private PartyController _mover;
+        private bool _worldTab;
 
         public MapView(PartyScreens screens, VisualElement safeArea)
         {
@@ -62,6 +63,21 @@ namespace Crpg.UI.Exploration
 
         /// <summary>The party's arrow on the sheet (null when there's no sheet).</summary>
         public VisualElement PartyMarker => _partyMarker;
+
+        /// <summary>DD-2: the World tab's atlas while that tab is showing, else null.</summary>
+        public AtlasView World { get; private set; }
+
+        public bool WorldTabShown => _worldTab;
+
+        /// <summary>Switches between this place's map and the world atlas.</summary>
+        public void ShowTab(bool world)
+        {
+            _worldTab = world;
+            if (IsOpen)
+            {
+                Draw();
+            }
+        }
 
         private static MapAtlas _atlas;
         private static ContentRegistry _atlasFor;
@@ -132,13 +148,20 @@ namespace Crpg.UI.Exploration
             _sheet = null;
             _partyMarker = null;
             _projection = null;
+            World = null;
             var scene = SceneManager.GetActiveScene().name;
             Map = Atlas.ForScene(scene);
 
             var panel = UiKit.Box("map-panel");
             _screen.Add(panel);
             var header = UiKit.Box("map-header");
-            header.Add(UiKit.Label(Map != null ? Map.Name : LoadingPlaceName(scene), "map-title"));
+            header.Add(UiKit.Label(_worldTab ? "The World" : Map != null ? Map.Name : LoadingPlaceName(scene), "map-title"));
+            var here = UiKit.Button("This place", () => ShowTab(false), "crpg-button--quiet", "map-tab");
+            here.EnableInClassList("map-tab--on", !_worldTab);
+            header.Add(here);
+            var world = UiKit.Button("World", () => ShowTab(true), "crpg-button--quiet", "map-tab");
+            world.EnableInClassList("map-tab--on", _worldTab);
+            header.Add(world);
             var keys = UiKit.Label($"{GameInput.Keys(GameInput.AreaMap)} or {GameInput.Keys(GameInput.Menu)} closes the map", "map-hint");
             header.Add(keys);
             header.Add(UiKit.Button("×", Close, "crpg-button--quiet", "map-close"));
@@ -147,6 +170,18 @@ namespace Crpg.UI.Exploration
             var body = UiKit.Box("map-body");
             panel.Add(body);
             _frame = UiKit.Box("map-frame");
+            if (_worldTab)
+            {
+                // The atlas: the level names above, the picture below; no objective list (nothing to follow out there yet).
+                body.AddToClassList("map-body--world");
+                var crumbs = UiKit.Box("atlas-crumbs");
+                body.Add(crumbs);
+                body.Add(_frame);
+                World = new AtlasView(_frame, crumbs);
+                Message = World.Message;
+                return;
+            }
+
             body.Add(_frame);
 
             var picture = Picture(Map);

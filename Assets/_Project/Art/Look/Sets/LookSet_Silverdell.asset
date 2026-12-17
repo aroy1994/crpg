@@ -19,6 +19,8 @@ MonoBehaviour:
   - Look: {fileID: 11400000, guid: 78cab03c37401e140b906831bb5a7d86, type: 2}
     AreaIds:
     - area.silverdell-diggings
-    - area.lucky-strike
     - area.grey-company-camp
+  - Look: {fileID: 11400000, guid: 87878baf8caab6f448a37d9d49c90127, type: 2}
+    AreaIds:
+    - area.lucky-strike
   blendSeconds: 2.5

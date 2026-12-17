@@ -62,12 +62,30 @@ namespace Crpg.Data
         /// <summary>BB-2: "The Night Before": the raid on the evidence and the witnesses before the council.</summary>
         public NightBeforeSettingsData NightBefore { get; set; }
 
+        /// <summary>DD-1: the names the player sees for each language (data IDs unchanged).</summary>
+        public LanguageSettingsData Languages { get; set; }
+
+        /// <summary>Batch 12 sections (looting, theft, weather, ambient life), kept in their own file.</summary>
+        public WorldLifeSettingsData WorldLife { get; set; }
+
+        /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife };
+
         public override IEnumerable<string> CheckFields()
         {
-            if ((Standing == null ? 0 : 1) + (Saves == null ? 0 : 1) + (HeroPoints == null ? 0 : 1) + (Exploration == null ? 0 : 1)
-                + (Ending == null ? 0 : 1) + (RestNotes == null ? 0 : 1) + (NightBefore == null ? 0 : 1) != 1)
+            if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes or nightBefore)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages or worldLife)";
+            }
+
+            foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in WorldLife?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
             }
 
             foreach (var problem in (Ending?.Check() ?? Enumerable.Empty<string>()).Concat(RestNotes?.Check() ?? Enumerable.Empty<string>()).Concat(NightBefore?.Check() ?? Enumerable.Empty<string>()))

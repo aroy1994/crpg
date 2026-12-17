@@ -72,6 +72,8 @@ namespace Crpg.Editor
                 BloomThreshold = 0.95f, BloomIntensity = 0.7f, BloomScatter = 0.75f, BloomTint = new Color(0.85f, 0.93f, 1f), Vignette = 0.3f,
             },
             G("Chapel",         new Color(1f, 0.97f, 0.9f),       10f,   0f,   4f,   0f,  1f,    0.6f,  0.75f,  0.28f),
+            // DD-1: the Lucky Strike inside: firelight warm, a little bloom on the flames, a soft vignette.
+            G("Tavern",         new Color(1f, 0.93f, 0.84f),      16f,   0f,   6f,   4f,  1f,    0.55f, 0.75f,  0.3f),
             G("Gate",           new Color(1f, 0.95f, 0.88f),       8f,   0f,  10f,   0f,  1.05f, 0.5f,  0.65f,  0.28f),
             G("Title",          new Color(1f, 0.96f, 0.9f),        6f,   0f,   8f,  -4f,  1f,    0.5f,  0.7f,   0.35f),
             G("Studio",         Color.white,                       0f,   0f,   4f,   0f,  1.2f,  0.15f, 0.6f,   0.15f),
@@ -156,6 +158,9 @@ namespace Crpg.Editor
             Fixed("breach", L(C(0.78f, 0.9f, 1f), 0.75f, 60f, -40f, 0.75f, C(0.36f, 0.44f, 0.56f), C(0.24f, 0.3f, 0.36f), C(0.12f, 0.15f, 0.16f), 0.3f, C(0.05f, 0.09f, 0.11f), 24f, 120f, 0.45f, 1f, 1.3f, 0.55f, "Breach")),
             // The chapel: the key is the one high window; candles do the rest; the fog is the incense haze.
             Fixed("chapel", L(C(1f, 0.93f, 0.8f), 0.7f, 52f, -30f, 0.8f, C(0.4f, 0.38f, 0.36f), C(0.34f, 0.3f, 0.26f), C(0.18f, 0.15f, 0.12f), 0.3f, C(0.1f, 0.085f, 0.07f), 22f, 90f, 0.3f, 1.3f, 1f, 0.3f, "Chapel")),
+            // DD-1: the Lucky Strike's taproom: low firelight from the hearth and the table lamps, warm fill, a soft haze of
+            // pipe smoke close in. The key barely matters (the roof shades it); the lamps do the work.
+            Fixed("tavern", L(C(1f, 0.78f, 0.55f), 0.45f, 50f, TownYaw, 0.6f, C(0.36f, 0.3f, 0.26f), C(0.32f, 0.25f, 0.19f), C(0.18f, 0.13f, 0.09f), 0.2f, C(0.3f, 0.21f, 0.14f), 14f, 70f, 0.35f, 1.6f, 0.8f, 0.3f, "Tavern")),
             // The Deepdelve gate (the opening): the mine's mouth under a low red sun.
             Fixed("gate", L(C(1f, 0.64f, 0.42f), 1f, 16f, -60f, 0.9f, C(0.46f, 0.47f, 0.6f), C(0.38f, 0.34f, 0.34f), C(0.2f, 0.17f, 0.15f), 0.35f, C(0.38f, 0.31f, 0.3f), 18f, 120f, 0.25f, 1.3f, 1f, 0.4f, "Gate")),
             // The title screen's backdrop: dark and warm; the fog colour is the old menu background.
@@ -193,7 +198,8 @@ namespace Crpg.Editor
                 Looks = new[]
                 {
                     ("old-dell", Areas("area.silverdell-old-dell")),
-                    ("diggings", Areas("area.silverdell-diggings", "area.lucky-strike", "area.grey-company-camp")),
+                    ("diggings", Areas("area.silverdell-diggings", "area.grey-company-camp")),
+                    ("tavern", Areas("area.lucky-strike")),
                 },
             },
             new SceneLooks

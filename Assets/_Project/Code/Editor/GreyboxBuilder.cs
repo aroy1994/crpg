@@ -464,7 +464,7 @@ namespace Crpg.Editor
         }
 
         /// <summary>A way to another scene: a clickable marker with a label.</summary>
-        private static void Exit(GameObject parent, string label, Vector3 at, Vector3 size, string scene, string spawn, Material material)
+        private static GameObject Exit(GameObject parent, string label, Vector3 at, Vector3 size, string scene, string spawn, Material material)
         {
             var exit = Box(parent, "Exit " + label, at, size, material);
             exit.GetComponent<Collider>().isTrigger = true;
@@ -484,6 +484,7 @@ namespace Crpg.Editor
             data.FindProperty("targetSpawn").stringValue = spawn;
             data.ApplyModifiedPropertiesWithoutUndo();
             Label(parent, label + " (click to go)", at + new Vector3(0f, size.y + 1.2f, 0f), 0.8f, new Color(0.6f, 0.95f, 0.7f));
+            return exit;
         }
 
         /// <summary>A placeholder person to talk to: a capsule, a name label and a Talk interactable.</summary>

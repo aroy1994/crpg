@@ -2703,6 +2703,138 @@
     background-color: rgba(190, 150, 70, 0.3);
 }
 
+/* ---- DD-2: the World tab (atlas). Names are placed by their centre, like the area map's. ---- */
+
+.map-tab {
+    font-size: 15px;
+    color: rgb(96, 76, 54);
+    margin-right: 6px;
+    border-bottom-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.map-tab--on {
+    color: rgb(60, 40, 22);
+    -unity-font-style: bold;
+    border-bottom-color: rgb(150, 110, 40);
+}
+
+.map-body--world {
+    flex-direction: column;
+}
+
+.atlas-crumbs {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.atlas-crumb {
+    font-size: 14px;
+    color: rgb(96, 76, 54);
+}
+
+.atlas-crumb--here {
+    color: rgb(60, 40, 22);
+    -unity-font-style: bold;
+}
+
+.atlas-crumb-gap {
+    color: rgb(120, 98, 70);
+    margin: 0 2px;
+}
+
+.atlas-child {
+    position: absolute;
+    border-width: 2px;
+    border-color: rgba(120, 30, 20, 0.75);
+    background-color: rgba(120, 30, 20, 0.06);
+}
+
+.atlas-name,
+.atlas-here {
+    position: absolute;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    color: rgb(46, 30, 16);
+    text-shadow: 0 0 4px rgb(236, 224, 196);
+}
+
+.atlas-name {
+    font-size: 14px;
+    -unity-font-style: italic;
+    /* A wash of parchment under the small names, so they read on the dark forest paint. */
+    background-color: rgba(236, 224, 196, 0.62);
+    border-radius: 3px;
+    padding: 0 4px;
+}
+
+.atlas-name--continent {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    font-size: 26px;
+    letter-spacing: 6px;
+    color: rgb(70, 50, 30);
+}
+
+.atlas-name--realm,
+.atlas-name--region {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-font-definition: url("../Fonts/Cinzel SDF.asset");
+    -unity-font-style: normal;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.atlas-name--sea,
+.atlas-name--river,
+.atlas-name--lake {
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(36, 60, 92);
+    font-size: 16px;
+}
+
+.atlas-name--mountains {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.atlas-name--city {
+    -unity-font-style: bold;
+    font-size: 17px;
+}
+
+.atlas-name--town,
+.atlas-name--walled-town,
+.atlas-name--castle,
+.atlas-name--abbey {
+    -unity-font-style: bold-and-italic;
+    font-size: 15px;
+}
+
+.atlas-name--district,
+.atlas-name--clearing {
+    font-size: 12px;
+}
+
+.atlas-here {
+    translate: -50% -160%;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(150, 44, 30);
+}
+
+.atlas-unpainted {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+}
+
 .journal-follow {
     align-self: flex-start;
     margin-bottom: 6px;

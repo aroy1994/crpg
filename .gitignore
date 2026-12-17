@@ -260,3 +260,7 @@ Tools/Blender/Previews/meshy-*.png
 /Tools/Blender/Blender2/**/log/
 /Tools/Blender/Blender2/**/__pycache__/
 Tools/Blender/Previews/b2-*-sheet.png
+
+# DD-2: the painted atlas layers (about 31 MB) stay on this computer like the other big art; their .meta files and
+# the position files beside them are committed. Crpg > Maps > Re-import Atlas copies them in from CRPG-import\maps.
+/Assets/_Project/Art/Maps/Atlas/Resources/Atlas/*.png

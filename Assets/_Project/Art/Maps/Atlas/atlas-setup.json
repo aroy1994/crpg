@@ -1,0 +1,34 @@
+{
+  "note": "DD-2: what the atlas importer (Crpg > Maps > Re-import Atlas) can't read from Graphic Design's files. Layer rectangles are in world-map pixels (the 4096 x 2048 world, x east, y south). The Thornvale's comes from empire_layout.json; the west and Empire rectangles are fitted by eye to the 2026-12-17 set (their height follows from the picture's shape, as the layers are square in miles) and should come from GD with the reworked set. Region names are from docs/world (World Bible, Known world); positions are by eye on the same set.",
+  "source": "C:/Users/antho/CRPG-import/maps",
+  "here": "silverdell",
+  "layers": [
+    { "id": "world", "name": "The Known World", "image": "map-world", "x": 0, "y": 0, "width": 4096, "height": 2048 },
+    { "id": "west", "name": "Western Eruvia", "image": "map-west", "x": 1077, "y": 172, "width": 1137, "squareMiles": true },
+    { "id": "empire", "name": "Westerland", "image": "map-empire", "x": 1549.3, "y": 410.4, "width": 184, "squareMiles": true },
+    { "id": "thornvale", "name": "The Thornvale", "image": "map-thornvale", "fromLayout": true }
+  ],
+  "townLevels": { "big": [1, 2], "mid": [2, 2], "keep": [2, 2], "port": [2, 2], "small": [2, 3] },
+  "townKinds": { "big": "city", "mid": "town", "keep": "castle", "port": "town", "small": "town" },
+  "townNames": { "CastleLynd": "Castle Lynd" },
+  "rivers": [ "Lisle", "Avon", "Avel" ],
+  "regions": [
+    { "id": "eruvia", "name": "Eruvia", "kind": "continent", "x": 2400, "y": 250, "minLevel": 0, "maxLevel": 0 },
+    { "id": "sarradan", "name": "Sarradan", "kind": "continent", "x": 1840, "y": 1120, "minLevel": 0, "maxLevel": 0 },
+    { "id": "far-shores", "name": "The Far Shores", "kind": "continent", "x": 900, "y": 700, "minLevel": 0, "maxLevel": 0 },
+    { "id": "midwater", "name": "The Midwater", "kind": "sea", "x": 1800, "y": 720, "minLevel": 0, "maxLevel": 0 },
+    { "id": "western-ocean", "name": "The Western Ocean", "kind": "sea", "x": 1250, "y": 860, "minLevel": 0, "maxLevel": 0 },
+    { "id": "westerland", "name": "Westerland", "kind": "realm", "x": 1665, "y": 492, "minLevel": 0, "maxLevel": 1 },
+    { "id": "aurenne", "name": "Aurenne", "kind": "realm", "x": 1399, "y": 501, "minLevel": 1, "maxLevel": 1 },
+    { "id": "skarn", "name": "The Skarn Kingdoms", "kind": "realm", "x": 1720, "y": 212, "minLevel": 0, "maxLevel": 1 },
+    { "id": "skarnsea", "name": "The Skarnsea", "kind": "sea", "x": 1632, "y": 318, "minLevel": 1, "maxLevel": 1 },
+    { "id": "wodrany", "name": "Wodrany", "kind": "realm", "x": 1876, "y": 479, "minLevel": 1, "maxLevel": 1 },
+    { "id": "sea-of-grass", "name": "The Sea of Grass", "kind": "realm", "x": 2099, "y": 465, "minLevel": 0, "maxLevel": 1 },
+    { "id": "remnant", "name": "The Remnant", "kind": "realm", "x": 1921, "y": 626, "minLevel": 0, "maxLevel": 1 },
+    { "id": "highwalls", "name": "The Highwalls", "kind": "mountains", "x": 1699, "y": 553, "minLevel": 1, "maxLevel": 1 },
+    { "id": "serene-cities", "name": "The Serene Cities", "kind": "realm", "x": 1632, "y": 640, "minLevel": 1, "maxLevel": 1 },
+    { "id": "western-ocean-west", "name": "The Western Ocean", "kind": "sea", "x": 1177, "y": 479, "minLevel": 1, "maxLevel": 1 },
+    { "id": "thornvale-region", "name": "The Thornvale", "kind": "region", "x": 1601, "y": 464.4, "minLevel": 2, "maxLevel": 2 },
+    { "id": "ravensmoor", "name": "Ravensmoor", "kind": "region", "x": 1588.5, "y": 473, "minLevel": 2, "maxLevel": 3 }
+  ]
+}

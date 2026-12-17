@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Portrait townsfolk_Plain
-  m_Shader: {fileID: 4800000, guid: e49c4c57cbfb96048a9d10ea2be68b00, type: 3}
+  m_Shader: {fileID: 4800000, guid: 4b2323b0120027742db708e28e57bdc7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -62,7 +62,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BaseOnly: 0
-    - _BaseSmoothness: 0.15
+    - _BaseSmoothness: 0.12
     - _CUSTOM1SMOOTHNESS: 0.7
     - _CUSTOM2SMOOTHNESS: 0.1
     - _CUSTOM3SMOOTHNESS: 0.3
@@ -83,11 +83,14 @@ Material:
     - _METAL2SMOOTHNESS: 0.7
     - _METAL3METALLIC: 0.65
     - _METAL3SMOOTHNESS: 0.7
+    - _MetalGuess: 0
+    - _MetalSmoothness: 0.42
     - _OCCLUSION: 0.5
     - _OutlineWidth: 0
     - _Painted: 0
     - _RampMid: 0.1
     - _RampSoftness: 0.12
+    - _RimScale: 1
     - _RimStrength: 0.18
     - _SCARSSMOOTHNESS: 0.3
     - _SCLERASMOOTHNESS: 0.5
@@ -95,6 +98,8 @@ Material:
     - _Saturation: 0.85
     - _SkinHue: 0.065
     - _SkinHueRange: 0.05
+    - _SkinSmoothness: 0.3
+    - _SmoothnessScale: 0.7
     m_Colors:
     - _CLOTH1COLOR: {r: 0.2901961, g: 0.2509804, b: 0.21176471, a: 1}
     - _CLOTH2COLOR: {r: 0.47843137, g: 0.2901961, b: 0.19607843, a: 1}

@@ -1,0 +1,17 @@
+{
+  "id": "settings.languages",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Language names",
+  "description": "DD-1: the in-world name the player sees for each language (W20, World - Ancestries and Cultures). Data IDs are unchanged.",
+  "languages": {
+    "languages": [
+      { "id": "common", "name": "Westerish", "note": "The common tongue of Westerland." },
+      { "id": "sanctic", "name": "Sanctic", "note": "The Church's and the scholars' language, the old tongue of the Ostrevan Empire." },
+      { "id": "dwarven", "name": "Holdspeech", "note": "The tongue of the dwarven holds." },
+      { "id": "elven", "name": "Elvish", "note": "The tongue of the elves of the deep woods." },
+      { "id": "halfling", "name": "Homespeech", "note": "What halflings speak at home." },
+      { "id": "reedfolk", "name": "Reedfolk", "note": "The tongue of the reedfolk of the fens and slow rivers." }
+    ]
+  }
+}

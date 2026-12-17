@@ -112,7 +112,7 @@ namespace Crpg.Editor
             // middle of the south gable, and Father Tobin stands to one side of it.
             Person(people, "Father Tobin", new Vector3(-20.2f, 0f, 18.5f), "Silverdell_FatherTobin", new Color(0.3f, 0.28f, 0.24f));
             Spawn(spawns, SilverdellChapelSpawn, new Vector3(-22f, 0f, 17.2f), 180f);
-            Exit(env, "Chapel door", new Vector3(-22f, 1.4f, 20.1f), new Vector3(1.8f, 2.8f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber);
+            DoorArt(Exit(env, "Chapel door", new Vector3(-22f, 1.4f, 20.1f), new Vector3(1.8f, 2.8f, 0.5f), SceneNames.Chapel, ChapelDoorSpawn, timber), 180f); // DD-1
             ReadSpot(env, "List of the Dead", new Vector3(-27f, 1.4f, 19.9f), "Read_ChapelList", "notice_sheet", 3f);
 
             Kit(env, "mill", "Mill", new Vector3(-52f, 0f, 0f));
@@ -154,6 +154,7 @@ namespace Crpg.Editor
             PlaceLabel(labels, "The Lucky Strike (rest here)", new Vector3(17f, 12f, 10f), 1.2f);
             Area(areas, "area.lucky-strike", new Vector3(17f, 1f, 10f), new Vector3(10f, 6f, 8f));
             Lamp(lights, "Lucky Strike Lamp", new Vector3(17f, 0f, 6.5f), new Color(1f, 0.7f, 0.4f), 10f, "bright");
+            LuckyStrikeInterior(lights, env); // DD-1: firelight and lamp pools inside
             TavernStaff(people); // AA-1: the keeper and the cook behind the bar (only when their models are here)
             // Refused (M4), he goes down into the mine on his own: gone from town until M6.
             var vanceGate = Gate(people, "Vance (until refused)", "flag.vance-refused", false);
@@ -433,7 +434,7 @@ namespace Crpg.Editor
             Kit(env, "lean_to", "Elsa's Hut", new Vector3(-31f, 0f, -35f), 10f);
             Kit(env, "sack_pile", "Herb Sacks", new Vector3(-27.5f, 0f, -33.5f), 60f);
             PlaceLabel(labels, "Reed's Hollow", new Vector3(-30f, 6f, -34f), 1f);
-            Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", new Vector3(8f, 1f, -39f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber);
+            RoadEndArt(Exit(Gate(env, "Burnt Mill road (once S4 is given)", "flag.s4-offered", true), "Ravensmoor road south to the Burnt Mill", new Vector3(8f, 1f, -39f), new Vector3(4f, 2f, 0.8f), SceneNames.BurntMill, BurntMillRoadSpawn, timber), new Vector3(10.8f, 0f, -38.6f), 0f); // DD-1
 
             var lamps = Gate(Root("Corvin's Night"), "Corvin's Night lamps", "flag.m7-dream-seen", true);
             foreach (var at in new[] { new Vector3(-30f, 1.2f, 8f), new Vector3(-18f, 1.2f, 8f), new Vector3(-30f, 1.2f, 16f), new Vector3(-18f, 1.2f, 16f) })

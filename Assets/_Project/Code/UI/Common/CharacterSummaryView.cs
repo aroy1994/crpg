@@ -40,6 +40,7 @@ namespace Crpg.UI.Common
             var subclasses = build.SubclassIds.Select(id => Names.Of(_registry, id));
             Root.Add(UiKit.Label($"Level {c.Level} {Names.Of(_registry, build.HeritageId)} {Names.Of(_registry, build.ClassId)}", "sheet-line"));
             Root.Add(UiKit.Label(string.Join(" · ", new[] { Names.Of(_registry, build.BackgroundId) }.Concat(subclasses).Concat(build.SaintId != null ? new[] { Names.Of(_registry, build.SaintId) } : new string[0])), "muted"));
+            AddLanguages(build);
 
             AddDefenses(built);
             AddAttributes(c);
@@ -55,6 +56,19 @@ namespace Crpg.UI.Common
         {
             Root.Clear();
             AddSkills(built.Character);
+        }
+
+        /// <summary>DD-1: the languages the ancestry gives, by their in-world names (Westerish, Holdspeech...).</summary>
+        private void AddLanguages(BuildData build)
+        {
+            if (build.AncestryId == null || !_registry.TryGet<AncestryData>(build.AncestryId, out var ancestry) || ancestry.Languages.Count == 0)
+            {
+                return;
+            }
+
+            var line = UiKit.Label("Speaks " + Crpg.Game.Text.LanguageNames.List(_registry, ancestry.Languages), "muted");
+            _tip.Attach(line, () => string.Join("\n", ancestry.Languages.Select(id => $"<b>{Crpg.Game.Text.LanguageNames.Of(_registry, id)}</b>: {Crpg.Game.Text.LanguageNames.NoteOf(_registry, id)}")));
+            Root.Add(line);
         }
 
         private void AddDefenses(BuiltCharacter built)
