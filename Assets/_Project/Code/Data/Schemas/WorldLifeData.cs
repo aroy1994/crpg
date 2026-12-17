@@ -70,6 +70,9 @@ namespace Crpg.Data
         /// <summary>Scenes under open sky (rain and fog only there).</summary>
         public List<string> OutdoorScenes { get; set; } = new List<string>();
 
+        /// <summary>Areas under a roof inside outdoor scenes (the Lucky Strike): clear while the party is in one.</summary>
+        public List<string> IndoorAreas { get; set; } = new List<string>();
+
         public List<WeatherChancesData> Regions { get; set; } = new List<WeatherChancesData>();
 
         /// <summary>Seconds a change takes to blend in on screen.</summary>

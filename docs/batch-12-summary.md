@@ -90,3 +90,8 @@ Before/after pictures in `docs/screenshots/DD-1-before-*.jpg` and `DD-1-after-*.
 - Two review rounds; fixed: rectangular wear patches (URP preserve-specular blend), stacked props floating, world objects 8 cm up on the NavMesh height.
 - Open: no motivated-light audit; missing models listed in docs/world-objects.md.
 
+## DD-8 Weather and sky
+- Clear, overcast, rain, fog from the clock and region settings; outdoors only, clear under roofs (tavern, homes) within a second. Option "Weather"; saved override.
+- Fixed: the weather reset the area look's fog every frame.
+- Open: eave drips; townsfolk sheltering or hooded in rain.
+

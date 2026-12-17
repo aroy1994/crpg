@@ -54,6 +54,8 @@ namespace Crpg.Unity.World
         }
 
         private bool _fogging;
+        private bool _wasIndoors;
+        private float _quickUntil;
 
         private void Start()
         {
@@ -72,16 +74,25 @@ namespace Crpg.Unity.World
             var scene = SceneManager.GetActiveScene().name;
             var kind = party == null || !GameplayOptions.Weather ? WeatherKind.Clear : WeatherRules.Now(party, scene, _settings);
             var look = Camera.main != null ? Camera.main.transform.position + (Camera.main.transform.forward * 16f) : Vector3.zero;
-            if (HomeInterior.At(new Vector3(look.x, 0f, look.z)) != null)
+            var area = GetComponent<Crpg.Unity.Exploration.ExplorationController>()?.CurrentArea;
+            var indoors = HomeInterior.At(new Vector3(look.x, 0f, look.z)) != null || (area != null && _settings.IndoorAreas.Contains(area.Id));
+            if (indoors)
             {
-                kind = WeatherKind.Clear; // DD-10: indoors, in a home
+                kind = WeatherKind.Clear; // DD-10: indoors, in a home or under the tavern's roof
+            }
+
+            if (indoors != _wasIndoors)
+            {
+                // Stepping under a roof (or out) changes what you see at once, not over the slow weather blend.
+                _wasIndoors = indoors;
+                _quickUntil = Time.time + 1.5f;
             }
 
             Showing = kind;
             var cloud = kind == WeatherKind.Clear ? 0f : 1f;
             var rain = kind == WeatherKind.Rain ? 1f : 0f;
             var fog = kind == WeatherKind.Fog ? 1f : 0f;
-            var step = _first ? 1f : Time.deltaTime / Mathf.Max(1f, _settings.BlendSeconds);
+            var step = _first ? 1f : Time.time < _quickUntil ? Time.deltaTime : Time.deltaTime / Mathf.Max(1f, _settings.BlendSeconds);
             _first = false;
             _cloud = Mathf.MoveTowards(_cloud, cloud, step);
             _rain = Mathf.MoveTowards(_rain, rain, step);
@@ -118,7 +129,7 @@ namespace Crpg.Unity.World
                 RenderSettings.fog = true;
                 RenderSettings.fogMode = FogMode.ExponentialSquared;
                 RenderSettings.fogColor = Color.Lerp(_fogWas ? _fogColorWas : new Color(0.55f, 0.58f, 0.6f), new Color(0.6f, 0.63f, 0.66f), 0.6f);
-                RenderSettings.fogDensity = Mathf.Lerp(_fogWas ? _fogDensityWas : 0f, 0.014f, _fog);
+                RenderSettings.fogDensity = Mathf.Lerp(_fogWas ? _fogDensityWas : 0f, 0.022f, _fog);
             }
             else if (_fogging)
             {

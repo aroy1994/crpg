@@ -26,7 +26,10 @@
         }
       ],
       "blendSeconds": 40,
-      "rainDrops": 900
+      "rainDrops": 900,
+      "indoorAreas": [
+        "area.lucky-strike"
+      ]
     },
     "theft": {
       "seenOwnerLoss": 5,
