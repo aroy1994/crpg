@@ -507,6 +507,9 @@ namespace Crpg.UI.Party
             _barks ??= new BarkOverlay(_root);
             Barks = _barks;
             _barks.Tick(viewCamera);
+            _awareness ??= new AwarenessOverlay(_root);
+            Awareness = _awareness;
+            _awareness.Tick(viewCamera, InCombat);
             _highlight ??= new HighlightOverlay(_root);
             _highlight.Tick(!InCombat && (ForceHighlight || Crpg.Unity.Settings.GameInput.Held(Crpg.Unity.Settings.GameInput.Highlight)), viewCamera);
             AreaMap.Tick();
@@ -920,6 +923,10 @@ namespace Crpg.UI.Party
 
         private HighlightOverlay _highlight;
         private BarkOverlay _barks;
+        private AwarenessOverlay _awareness;
+
+        /// <summary>GG-0: the marks over watchers (tests).</summary>
+        public AwarenessOverlay Awareness { get; private set; }
 
         /// <summary>FF-8: the bark bubbles on show (tests read them).</summary>
         public static BarkOverlay Barks { get; private set; }
@@ -1167,7 +1174,14 @@ namespace Crpg.UI.Party
             thing.Interactable.Owned = false;
             var registry = ContentSource.Registry;
             var settings = Crpg.Game.Theft.TheftRules.Settings(registry);
-            var witness = Crpg.Unity.World.TheftWatch.Witness(thing.transform.position, settings.WitnessRadius, Mover?.Leader?.transform);
+            // GG-3: seen only if someone notices by the rules: they can see the spot (the senses), and a small thing
+            // slips past them unless they beat the thief's Palm an Object check.
+            var thief = SelectedMember ?? Party.Members.FirstOrDefault();
+            var bulk = thing.Pile.Items.Sum(i => i.Item.BulkValue.Tenths * System.Math.Max(1, i.Quantity));
+            var director = Crpg.Unity.Exploration.WatchDirector.Instance;
+            var witness = director != null
+                ? director.TheftWitness(thing.transform.position, settings.WitnessRadius, Mover?.Leader?.transform, thief?.Character.GetStatistic(Crpg.Game.Sneaking.Crime.ThieveryId), bulk <= Crpg.Rules.Items.Bulk.Light.Tenths)
+                : Crpg.Unity.World.TheftWatch.Witness(thing.transform.position, settings.WitnessRadius, Mover?.Leader?.transform);
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             var outcome = Crpg.Game.Theft.TheftRules.Steal(Party, owner, witness != null, scene, registry, thing.Pile.Items.Select(i => i.ItemId).ToList());
             LastTheft = outcome;
@@ -1199,6 +1213,104 @@ namespace Crpg.UI.Party
             }
 
             return false;
+        }
+
+        /// <summary>GG-3: how near (metres) the thief must stand to reach a purse or a lock.</summary>
+        public const float CrimeReach = 2.2f;
+
+        /// <summary>GG-3: the last crime's result (tests).</summary>
+        public Crpg.Game.Sneaking.CrimeResult LastCrime { get; private set; }
+
+        /// <summary>GG-3: tries a townsperson's purse (Steal). Caught: the DD-5 theft rules, as for anything seen taken.</summary>
+        public void PickPocket(Crpg.Unity.World.NamedLife mark)
+        {
+            var leader = Mover?.Leader;
+            if (leader == null || Vector3.Distance(leader.transform.position, mark.transform.position) > CrimeReach)
+            {
+                WalkBeside(mark.transform.position);
+                _notes?.ShowText("Get close, unseen, then reach for the purse.", Time.unscaledTime, 3f);
+                return;
+            }
+
+            var director = Crpg.Unity.Exploration.WatchDirector.Instance;
+            var stealth = Crpg.Game.Sneaking.StealthRules.Settings(ContentSource.Registry);
+            var theft = Crpg.Game.Theft.TheftRules.Settings(ContentSource.Registry);
+            var onGuard = director != null && director.StateOf(mark) != Crpg.Game.Sneaking.AlertState.Unaware;
+            var onlookers = director != null ? director.OnlookerDcs(mark.transform.position, theft.WitnessRadius, leader.transform, mark.transform) : new System.Collections.Generic.List<int>();
+            var perception = Crpg.Game.Sneaking.StealthChecks.Flat(Crpg.Rules.Statistics.StandardStatistics.Perception, stealth.TownsfolkPerception);
+            var roller = Crpg.Unity.Exploration.ExplorationController.Instance?.Roller ?? new Crpg.Rules.Dice.RandomDiceRoller();
+            var result = Crpg.Game.Sneaking.Crime.Pickpocket(Party, SelectedMember, mark.Person.Id, perception, onlookers, onGuard, stealth, roller);
+            LastCrime = result;
+            Say(result.Text);
+            if (result.Caught)
+            {
+                var line = stealth.CaughtPickpocketLines.Count == 0 ? "Thief!" : stealth.CaughtPickpocketLines[UnityEngine.Random.Range(0, stealth.CaughtPickpocketLines.Count)];
+                FindAnyObjectByType<Crpg.Unity.World.AmbientBarks>()?.Say(mark.transform, line);
+                Party.People.Remember(mark.Person.Id, "stole");
+                director?.WatcherOf(mark).Force(Crpg.Game.Sneaking.AlertState.Searching, Time.time, director.FeetAt(leader.transform.position));
+                Caught(mark.Person.IndividualId ?? mark.Person.FactionId);
+            }
+        }
+
+        /// <summary>GG-3: one Pick a Lock attempt on a barred home's door at night; open, it lets the party in.</summary>
+        public void BreakIn(Interactable door, Crpg.Unity.World.HomeDoor home)
+        {
+            var leader = Mover?.Leader;
+            if (leader == null || Vector3.Distance(leader.transform.position, door.transform.position) > CrimeReach + 1f)
+            {
+                WalkBeside(door.transform.position);
+                return;
+            }
+
+            var registry = ContentSource.Registry;
+            var stealth = Crpg.Game.Sneaking.StealthRules.Settings(registry);
+            var exploration = Crpg.Unity.Exploration.ExplorationController.Instance?.Settings ?? new Crpg.Data.ExplorationSettingsData();
+            var picker = Crpg.Game.Exploration.Locks.BestPicker(Party, new Crpg.Game.Exploration.LockState(stealth.HomeLockGrade), exploration);
+            if (picker == null)
+            {
+                _notes?.ShowText("Nobody has thieves' tools to work the lock.", Time.unscaledTime, 3f);
+                return;
+            }
+
+            var household = Crpg.Game.World.Touch.Settings(Party).Home(home.HomeId)?.Household ?? new System.Collections.Generic.List<string>();
+            var perception = household.Count == 0 ? null : Crpg.Game.Sneaking.StealthChecks.Flat(Crpg.Rules.Statistics.StandardStatistics.Perception, stealth.TownsfolkPerception);
+            var roller = Crpg.Unity.Exploration.ExplorationController.Instance?.Roller ?? new Crpg.Rules.Dice.RandomDiceRoller();
+            var result = Crpg.Game.Sneaking.Crime.BreakIn(Party, picker, home.HomeId, perception, stealth, exploration, roller);
+            LastCrime = result;
+            Say(result.Text);
+            if (result.Caught)
+            {
+                var line = stealth.WokenHouseholdLines.Count == 0 ? "Who's there?" : stealth.WokenHouseholdLines[UnityEngine.Random.Range(0, stealth.WokenHouseholdLines.Count)];
+                _notes?.ShowText("From inside: \"" + line + "\"", Time.unscaledTime, 4f);
+                foreach (var id in household)
+                {
+                    Party.People.Remember(id, "stole");
+                }
+
+                var owner = household.Select(id => PeopleRegistryPerson(id)).FirstOrDefault(p => p != null);
+                Caught(owner?.IndividualId ?? owner?.FactionId);
+            }
+            else if (result.Done)
+            {
+                CloseAll();
+                home.Use();
+            }
+        }
+
+        private static Crpg.Data.PersonData PeopleRegistryPerson(string id) =>
+            ContentSource.Registry.TryGet<Crpg.Data.PersonData>(id, out var person) ? person : null;
+
+        /// <summary>GG-3: a crime someone caught: the DD-5 theft rules (standing; the sergeant for repeat offenders).</summary>
+        private void Caught(string owner)
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            var outcome = Crpg.Game.Theft.TheftRules.Steal(Party, owner, true, scene, ContentSource.Registry);
+            LastTheft = outcome;
+            if (outcome.Confront)
+            {
+                CloseAll();
+                FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>()?.StartConversation(TheftConfrontNode, "Sergeant Ada Moss");
+            }
         }
 
         /// <summary>DD-5: the Yarn node where Sergeant Moss confronts the party.</summary>
@@ -1416,6 +1528,12 @@ namespace Crpg.UI.Party
             {
                 Mover?.OrderMove(interactable.WalkTarget);
             }
+            else if (interactable.Kind == InteractableKind.Talk && Crpg.Game.Sneaking.SneakMode.On && Party != null
+                && interactable.GetComponentInParent<Crpg.Unity.World.NamedLife>() is Crpg.Unity.World.NamedLife mark && mark.Person != null)
+            {
+                // GG-3: while sneaking, a click on a townsperson tries their purse instead of talking.
+                PickPocket(mark);
+            }
             else if (interactable.Kind == InteractableKind.Talk && string.IsNullOrEmpty(interactable.YarnNode))
             {
                 // P-1 (fix 5): someone with nothing to say: walk over beside them.
@@ -1435,6 +1553,12 @@ namespace Crpg.UI.Party
                 // FF-14: a shop or hall out of hours, or a door locked for good (the manor's private rooms).
                 WalkBeside(interactable.transform.position);
                 _notes?.ShowText(shutRoom, Time.unscaledTime, 4f);
+            }
+            else if (interactable.Kind == InteractableKind.Door && Party != null && Crpg.Game.Sneaking.SneakMode.On && interactable.GetComponent<Crpg.Unity.World.HomeDoor>() is Crpg.Unity.World.HomeDoor barredHome
+                && !barredHome.LeadsOut && Crpg.Game.World.Touch.HomeLocked(Party, barredHome.HomeId) != null)
+            {
+                // GG-3: while sneaking, a barred home's door is a lock to pick (the household asleep inside).
+                BreakIn(interactable, barredHome);
             }
             else if (interactable.Kind == InteractableKind.Door && Party != null && interactable.GetComponent<Crpg.Unity.World.HomeDoor>() is Crpg.Unity.World.HomeDoor home
                 && !home.LeadsOut && Crpg.Game.World.Touch.HomeLocked(Party, home.HomeId) is string locked)

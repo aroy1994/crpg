@@ -48,6 +48,7 @@ namespace Crpg.Tests.PlayMode
         {
             Crpg.Unity.Story.StoryDirector.BanterOn = true;
             Crpg.Unity.World.NamedLife.Off = false;
+            Crpg.Unity.Exploration.WatchDirector.GaitOverride = null;
             GameSession.Clear();
             yield return null;
         }
@@ -261,7 +262,8 @@ namespace Crpg.Tests.PlayMode
                 other.gameObject.SetActive(false);
             }
 
-            // Walk in until they see the party.
+            // Walk in until they see the party. GG-0: the watchers hear the party walking about, come to look and pin it down.
+            Crpg.Unity.Exploration.WatchDirector.GaitOverride = Crpg.Game.Sneaking.Gait.Walk;
             var approach = marker.transform.position + new Vector3(-4f, 0f, 0f);
             AssertWalkable(approach, encounterId);
             NavMesh.SamplePosition(approach, out var hit, 3f, NavMesh.AllAreas);
@@ -278,7 +280,8 @@ namespace Crpg.Tests.PlayMode
                 combat.StartCombat("The party attacks.", marker);
             }
 
-            yield return WaitFor(() => combat.InCombat, $"{encounterId} to start", 5f);
+            yield return WaitFor(() => combat.InCombat, $"{encounterId} to start", 15f);
+            Crpg.Unity.Exploration.WatchDirector.GaitOverride = null;
             var figures = marker.GetComponentsInChildren<CombatantView>().Where(v => v.gameObject.activeInHierarchy).ToList();
             Assert.IsNotEmpty(figures);
             Assert.IsTrue(figures.All(f => combat.Encounter.Combatants.Contains(f.Combatant)), "the encounter's creatures are in the fight");

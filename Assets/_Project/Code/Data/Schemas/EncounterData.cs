@@ -48,6 +48,9 @@ namespace Crpg.Data
         /// <summary>Bool story flags that must all be unset for the encounter to happen (e.g. "already cleared").</summary>
         public List<string> RequiresNotFlags { get; set; } = new List<string>();
 
+        /// <summary>GG-2: what its creatures do before a fight (patrols, a watch, meals, sleep). Null: they stand where placed.</summary>
+        public EncounterRoutineData Routine { get; set; }
+
         public static readonly IReadOnlyCollection<string> Kinds = new[] { "story", "boss", "side", "filler" };
 
         public static readonly IReadOnlyCollection<string> Placements = new[] { "front", "back", "flank", "any" };
@@ -77,6 +80,11 @@ namespace Crpg.Data
 
         public override IEnumerable<string> CheckFields()
         {
+            foreach (var problem in Routine?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
             if (LevelType != Fixed && LevelType != Scaled)
             {
                 yield return $"levelType \"{LevelType}\" must be fixed or scaled";

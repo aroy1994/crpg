@@ -77,7 +77,10 @@ namespace Crpg.Game.Exploration
         public static bool IsFatigued(PartyMember member) => member.Character.Conditions.Has(Crpg.Rules.Conditions.ConditionCatalog.Fatigued);
 
         /// <summary>The activity that actually counts: none while fatigued, whatever was picked before.</summary>
-        public static ExplorationActivity Effective(PartyMember member) => IsFatigued(member) ? ExplorationActivity.None : member.Activity;
+        public static ExplorationActivity Effective(PartyMember member) =>
+            IsFatigued(member) ? ExplorationActivity.None
+            : Sneaking.SneakMode.On ? ExplorationActivity.AvoidNotice // GG-1: sneaking is Avoiding Notice for everyone
+            : member.Activity;
 
         public static IEnumerable<ExplorationActivity> Available(PartyMember member)
         {

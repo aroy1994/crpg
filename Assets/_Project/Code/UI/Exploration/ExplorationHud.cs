@@ -123,7 +123,7 @@ namespace Crpg.UI.Exploration
             var text = new StringBuilder();
             var area = controller.CurrentArea;
             text.Append(area?.Name).Append('|').Append(controller.LightReadout).Append('|').Append(controller.WhyCantRest).Append('|');
-            text.Append(_screens.InventoryOpen).Append(_screens.LeftWindowOpen).Append('|');
+            text.Append(_screens.InventoryOpen).Append(_screens.LeftWindowOpen).Append('|').Append(Crpg.Game.Sneaking.SneakMode.On).Append('|');
             if (controller.Party != null)
             {
                 foreach (var member in controller.Party.Members)
@@ -165,6 +165,8 @@ namespace Crpg.UI.Exploration
             var rest = UiKit.Button("Rest 8 hours", BeginRest, "explore-button");
             rest.SetEnabled(why == null);
             _status.Add(rest);
+            // GG-1: sneaking out of a fight (also the Sneak key).
+            _status.Add(UiKit.Button(Crpg.Game.Sneaking.SneakMode.On ? "Stop sneaking" : "Sneak", controller.ToggleSneak, "explore-button"));
             var note = why ?? (area != null && area.RestInterruptChance > 0 ? "Rest may be interrupted here." : "Safe to rest.");
             _status.Add(UiKit.Label(note, "explore-text"));
         }

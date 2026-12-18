@@ -36,6 +36,9 @@ namespace Crpg.Unity.Settings
         /// <summary>DD-6: held, shows every usable thing on screen with its name.</summary>
         public static InputAction Highlight => Map["Highlight"];
 
+        /// <summary>GG-1: toggles sneaking out of a fight.</summary>
+        public static InputAction Sneak => Map["Sneak"];
+
         /// <summary>B-9: combat shortcuts for the action bar's buttons in order (and the spell list's rows while it's open).</summary>
         public const int ActionSlotCount = 10;
 
@@ -63,6 +66,7 @@ namespace Crpg.Unity.Settings
             Button(map, "Spells", "<Keyboard>/b");
             Button(map, "Interact", "<Keyboard>/e");
             Button(map, "Highlight", "<Keyboard>/leftAlt", "<Keyboard>/rightAlt");
+            Button(map, "Sneak", "<Keyboard>/x");
             for (var i = 1; i <= ActionSlotCount; i++)
             {
                 Button(map, "Action " + i, "<Keyboard>/" + (i % 10));

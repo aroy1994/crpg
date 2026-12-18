@@ -16,6 +16,11 @@ namespace Crpg.Game.World
         /// <summary>Homes are locked at night: the line to show, or null when the door opens.</summary>
         public static string HomeLocked(PartyState party, string homeId)
         {
+            if (Sneaking.Crime.BrokenInto(party, homeId))
+            {
+                return null; // GG-3: the party picked its lock tonight
+            }
+
             var touch = Settings(party);
             var home = touch.Home(homeId);
             if (home != null && !string.IsNullOrEmpty(home.Shut) && Feeling(party, home) <= -HouseholdFeeling)

@@ -140,6 +140,9 @@ namespace Crpg.Unity.Exploration
         /// </summary>
         public bool NightLight { get; private set; }
 
+        /// <summary>GG-0: fights start when a watcher becomes alert (false: the older rule, a Perception roll on sight).</summary>
+        public static bool UseWatchers { get; set; } = true;
+
         private long ClockMinutes => Party != null ? Party.Clock.Minutes : World.RoutineWalker.NoClockMinutes;
 
         public bool HostilesAware()
@@ -168,6 +171,12 @@ namespace Crpg.Unity.Exploration
             if (enemyView == null || memberView == null)
             {
                 return true;
+            }
+
+            // GG-0: the watchers decide (senses, then Stealth against Perception); a fight starts once one is alert.
+            if (UseWatchers && WatchDirector.Instance != null)
+            {
+                return WatchDirector.Instance.Spotted(enemyView, memberView);
             }
 
             var partyMember = MemberOf(memberView);
@@ -245,6 +254,13 @@ namespace Crpg.Unity.Exploration
                 combat.CombatStarted += OnCombatStarted;
             }
 
+            // GG-0: enemies and townsfolk look about outside a fight; after a fight, everyone calms again.
+            WatchDirector.Ensure(gameObject);
+            if (combat != null)
+            {
+                combat.CombatEnded += _ => WatchDirector.Instance?.FightOver();
+            }
+
             foreach (var spot in FindObjectsByType<HiddenSpot>(FindObjectsInactive.Exclude))
             {
                 spot.Prepare(Registry);
@@ -301,6 +317,13 @@ namespace Crpg.Unity.Exploration
             UpdateLighting();
             UpdateAfflictions();
             FlowClock();
+            // GG-1: the sneak key (X by default) toggles sneaking out of a fight.
+            if (combat != null && !combat.InCombat && Crpg.Unity.Settings.GameInput.Pressed(Crpg.Unity.Settings.GameInput.Sneak))
+            {
+                ToggleSneak();
+            }
+
+            PaceForSneaking();
             if (combat == null || combat.InCombat || Time.time < _nextTick)
             {
                 return;
@@ -308,6 +331,39 @@ namespace Crpg.Unity.Exploration
 
             _nextTick = Time.time + TickSeconds;
             Tick();
+        }
+
+        private readonly Dictionary<UnityEngine.AI.NavMeshAgent, float> _walkSpeeds = new Dictionary<UnityEngine.AI.NavMeshAgent, float>();
+
+        /// <summary>GG-1: sneaking figures walk at half speed outside a fight (their own speed again in one).</summary>
+        private void PaceForSneaking()
+        {
+            var scale = Crpg.Game.Sneaking.SneakMode.On && combat != null && !combat.InCombat
+                ? (float)Crpg.Game.Sneaking.StealthRules.Settings(Registry).SneakSpeedScale
+                : 1f;
+            foreach (var view in PartyViews)
+            {
+                var agent = view != null ? view.Agent : null;
+                if (agent == null)
+                {
+                    continue;
+                }
+
+                if (!_walkSpeeds.TryGetValue(agent, out var walk))
+                {
+                    walk = agent.speed;
+                    _walkSpeeds[agent] = walk;
+                }
+
+                agent.speed = walk * scale;
+            }
+        }
+
+        /// <summary>GG-1: starts or stops sneaking (the key and the HUD button).</summary>
+        public void ToggleSneak()
+        {
+            Crpg.Game.Sneaking.SneakMode.On = !Crpg.Game.Sneaking.SneakMode.On;
+            Log(Crpg.Game.Sneaking.SneakMode.On ? "The party moves quietly, keeping low." : "The party stops sneaking.");
         }
 
         /// <summary>One look around: area, light, secret checks and traps. Public so tests can run it on demand.</summary>

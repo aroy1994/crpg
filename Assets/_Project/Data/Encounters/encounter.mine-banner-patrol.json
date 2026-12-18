@@ -16,5 +16,18 @@
   "minLevel": 2,
   "maxLevel": 2,
   "threat": "low",
-  "kind": "filler"
+  "kind": "filler",
+  "routine": {
+    "kind": "camp",
+    "sleepFrom": 0,
+    "sleepTo": 0,
+    "watch": 0,
+    "patrollers": 2,
+    "patrol": [
+      [0, 0],
+      [-8, 0],
+      [-8, 2],
+      [0, 2]
+    ]
+  }
 }

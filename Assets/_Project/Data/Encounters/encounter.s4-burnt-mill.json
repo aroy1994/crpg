@@ -26,5 +26,24 @@
   "maxLevel": 3,
   "threat": "moderate",
   "kind": "side",
-  "victoryFlag": "flag.s4-beaten"
+  "victoryFlag": "flag.s4-beaten",
+  "routine": {
+    "kind": "camp",
+    "sleepFrom": 22,
+    "sleepTo": 6,
+    "watch": 1,
+    "patrollers": 1,
+    "patrol": [
+      [-4, -3],
+      [4, -3],
+      [4, 4],
+      [-4, 4]
+    ],
+    "fire": [0, -1],
+    "mealHours": [
+      7,
+      12,
+      18
+    ]
+  }
 }

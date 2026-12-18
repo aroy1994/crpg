@@ -22,5 +22,14 @@
   "maxLevel": 2,
   "threat": "moderate",
   "kind": "story",
-  "victoryFlag": "flag.m5-vettel-beaten"
+  "victoryFlag": "flag.m5-vettel-beaten",
+  "routine": {
+    "kind": "camp",
+    "sleepFrom": 23,
+    "sleepTo": 6,
+    "watch": 1,
+    "patrollers": 0,
+    "fire": [1.5, 1.5],
+    "mealHours": [8, 19]
+  }
 }

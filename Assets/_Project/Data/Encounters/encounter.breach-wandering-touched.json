@@ -16,5 +16,9 @@
   "minLevel": 3,
   "maxLevel": 3,
   "threat": "low",
-  "kind": "filler"
+  "kind": "filler",
+  "routine": {
+    "kind": "wander",
+    "wanderMetres": 3
+  }
 }

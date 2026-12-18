@@ -1,0 +1,15 @@
+{
+  "id": "audio.sfx.notice-alert",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Watcher alerted",
+  "description": "GG-0: a watcher has seen the party: a short, sharp warning.",
+  "kind": "effect",
+  "clips": [
+    "Assets/_Project/Audio/Processed/sfx/trap-found_01.ogg",
+    "Assets/_Project/Audio/Processed/sfx/trap-found_02.ogg"
+  ],
+  "volume": 0.55,
+  "pitchVariation": 0.05,
+  "fade": 0
+}

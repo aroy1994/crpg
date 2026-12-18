@@ -21,5 +21,12 @@
   "minLevel": 2,
   "maxLevel": 2,
   "threat": "low",
-  "kind": "filler"
+  "kind": "filler",
+  "routine": {
+    "kind": "lair",
+    "sleepFrom": 10,
+    "sleepTo": 16,
+    "watch": 0,
+    "patrollers": 0
+  }
 }

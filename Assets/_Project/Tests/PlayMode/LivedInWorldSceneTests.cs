@@ -152,6 +152,8 @@ namespace Crpg.Tests.PlayMode
             owned[0].transform.position = spot;
             owned[1].transform.position = spot + (watcher.transform.right * 0.8f);
             Physics.SyncTransforms();
+            // GG-3: a small thing is palmed past an onlooker on a good Thievery roll; this test is about being seen.
+            Crpg.Unity.Exploration.ExplorationController.Instance.Roller = new ExplorationSceneTests.FixedDice(1);
 
             Assert.IsFalse(screens.JudgeTheft(owned[0].Searchable), "the first seen theft: a shout, no sergeant yet");
             Assert.IsTrue(screens.LastTheft.Seen, "the townsperson saw it");

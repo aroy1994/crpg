@@ -102,7 +102,10 @@ namespace Crpg.Unity.World
         /// Z-1 (D17): what shows beside the pointer over this: its name, and for a sign the words on it too. In release
         /// builds as well; the floating world labels are the developer-only ones.
         /// </summary>
-        public string HoverText => Owned ? displayName + "\nTake (steal)" : kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText
+        public string HoverText => Owned ? displayName + "\nTake (steal)"
+            : Crpg.Game.Sneaking.SneakMode.On && kind == InteractableKind.Talk && GetComponentInParent<NamedLife>() != null ? displayName + "\nPick pocket" // GG-3
+            : Crpg.Game.Sneaking.SneakMode.On && kind == InteractableKind.Door && GetComponent<HomeDoor>() != null ? displayName + "\nPick the lock (if barred)" // GG-3
+            : kind == InteractableKind.Sign && !string.IsNullOrEmpty(signText) ? displayName + "\n" + signText
             : kind == InteractableKind.Exit ? displayName + "\n" + ExitTravelHint : displayName;
 
         /// <summary>EE-1: the second line under a way out.</summary>

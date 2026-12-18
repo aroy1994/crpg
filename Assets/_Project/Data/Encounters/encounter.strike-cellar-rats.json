@@ -14,5 +14,12 @@
   "allowedExtras": [],
   "levelType": "fixed",
   "threat": "low",
-  "kind": "filler"
+  "kind": "filler",
+  "routine": {
+    "kind": "lair",
+    "sleepFrom": 9,
+    "sleepTo": 17,
+    "watch": 0,
+    "patrollers": 0
+  }
 }

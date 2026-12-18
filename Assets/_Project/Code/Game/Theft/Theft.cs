@@ -36,6 +36,19 @@ namespace Crpg.Game.Theft
         /// <summary>The watch sergeant has confronted the party about thefts.</summary>
         public bool Confronted { get; set; }
 
+        private readonly HashSet<string> _done = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>GG-3: what the party has done today, as "kind|who|day" (a pocket picked, a home broken into).</summary>
+        public IReadOnlyCollection<string> Done => _done;
+
+        public bool DidToday(string kind, string who, long day) => _done.Contains($"{kind}|{who}|{day}");
+
+        public void MarkDone(string kind, string who, long day)
+        {
+            _done.RemoveWhere(d => !d.EndsWith("|" + day, StringComparison.Ordinal)); // only today's matter
+            _done.Add($"{kind}|{who}|{day}");
+        }
+
         public int SeenIn(string scene) => scene != null && _seen.TryGetValue(scene, out var n) ? n : 0;
 
         public void AddSeen(string scene) => _seen[scene ?? string.Empty] = SeenIn(scene) + 1;
@@ -61,6 +74,7 @@ namespace Crpg.Game.Theft
             Noticed = _noticed.OrderBy(o => o, StringComparer.Ordinal).ToList(),
             StolenInTown = _stolenInTown.ToList(),
             Confronted = Confronted,
+            Done = _done.OrderBy(d => d, StringComparer.Ordinal).ToList(),
         };
 
         public void Import(TheftState state)
@@ -70,6 +84,7 @@ namespace Crpg.Game.Theft
             _noticed.Clear();
             Confronted = false;
             _stolenInTown.Clear();
+            _done.Clear();
             if (state == null)
             {
                 return;
@@ -84,6 +99,7 @@ namespace Crpg.Game.Theft
             _noticed.UnionWith(state.Noticed ?? new List<string>());
             Confronted = state.Confronted;
             _stolenInTown.AddRange(state.StolenInTown ?? new List<string>());
+            _done.UnionWith(state.Done ?? new List<string>());
         }
     }
 
@@ -100,6 +116,9 @@ namespace Crpg.Game.Theft
         public List<string> StolenInTown { get; set; } = new List<string>();
 
         public bool Confronted { get; set; }
+
+        /// <summary>GG-3: today's pockets picked and homes broken into (older saves have none).</summary>
+        public List<string> Done { get; set; } = new List<string>();
     }
 
     public sealed class TheftCount

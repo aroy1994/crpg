@@ -12,12 +12,15 @@ namespace Crpg.Unity.World
     public static class TheftWatch
     {
         /// <summary>The nearest witness who can see <paramref name="at"/>, or null when nobody can.</summary>
-        public static Transform Witness(Vector3 at, float radius, Transform thief)
+        public static Transform Witness(Vector3 at, float radius, Transform thief) => Candidates(at, radius, thief).FirstOrDefault();
+
+        /// <summary>GG-3: everyone near enough with nothing between them and the spot, nearest first (the senses decide the rest).</summary>
+        public static IEnumerable<Transform> Candidates(Vector3 at, float radius, Transform thief)
         {
             return Watchers()
                 .Where(w => w != null && w.gameObject.activeInHierarchy && Vector3.Distance(w.position, at) <= radius)
                 .OrderBy(w => Vector3.Distance(w.position, at))
-                .FirstOrDefault(w => Clear(w, at, thief));
+                .Where(w => Clear(w, at, thief));
         }
 
         private static IEnumerable<Transform> Watchers()
