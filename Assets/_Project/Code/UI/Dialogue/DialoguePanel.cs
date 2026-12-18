@@ -359,6 +359,8 @@ namespace Crpg.UI.Dialogue
             var speaker = IsMarkLine ? MarkSpeaker : line.CharacterName ?? string.Empty;
             ShowSpeaker(speaker);
             _speakerFigure = FigureOf(speaker);
+            // FF-8: the camera leans toward whoever speaks (or stays on the party when it's the narrator).
+            Crpg.Unity.Movement.IsometricCameraRig.ConversationFocus = _speakerFigure;
             _worldName.text = speaker;
             _panel.style.visibility = Visibility.Visible;
             // P-4 fix 25: a choice button left focused would take Space for itself; Space belongs to "continue".

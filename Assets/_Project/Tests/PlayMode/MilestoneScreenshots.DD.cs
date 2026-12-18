@@ -248,6 +248,26 @@ namespace Crpg.Tests.PlayMode
 
                     // FF-3: "talk:<slug> [option words]" opens their Ask-about (and picks an option, stopping on the answer);
                     // "errands:<favour> ..." starts those favours and shows the journal's Errands tab.
+                    // FF-8: "crowd" - the townsfolk nearest the party each say a passing line at once (bubbles in a crowd).
+                    if (actions.Contains("crowd"))
+                    {
+                        var barks = Object.FindAnyObjectByType<Crpg.Unity.World.AmbientBarks>();
+                        var lines = System.Linq.Enumerable.ToList(System.Linq.Enumerable.SelectMany(
+                            System.Linq.Enumerable.Where(Crpg.Unity.Content.ContentSource.Registry.OfType<Crpg.Data.BarkData>(), b => string.IsNullOrEmpty(b.Companion) && b.Lines.Count > 0),
+                            b => b.Lines));
+                        var leaderAt = Object.FindAnyObjectByType<Crpg.Unity.Movement.PartyController>().Members[0].transform.position;
+                        var folk = System.Linq.Enumerable.Take(System.Linq.Enumerable.OrderBy(
+                            System.Linq.Enumerable.Where(Object.FindObjectsByType<Animator>(FindObjectsSortMode.None), n => n.isActiveAndEnabled && n.isHuman && n.GetComponentInParent<Crpg.Unity.Movement.PartyMember>() == null && OnScreen(n.transform.position)),
+                            n => Vector3.Distance(n.transform.position, leaderAt)), 4);
+                        var k = 0;
+                        foreach (var one in folk)
+                        {
+                            barks.Say(one.transform, lines[(k++ * 7) % lines.Count]);
+                        }
+
+                        yield return new WaitForSecondsRealtime(0.4f);
+                    }
+
                     if (actions.Find(a => a.StartsWith("talk:")) is string talk)
                     {
                         var words = talk.Substring(5).Split(new[] { ' ' }, 2);
@@ -291,7 +311,8 @@ namespace Crpg.Tests.PlayMode
                             }
                         }
 
-                        yield return new WaitForSecondsRealtime(0.6f);
+                        // FF-8: long enough for the camera to ease in on the speaker.
+                        yield return new WaitForSecondsRealtime(1.2f);
                     }
 
                     if (actions.Find(a => a.StartsWith("errands:")) is string errandList)
@@ -346,6 +367,13 @@ namespace Crpg.Tests.PlayMode
                 StoryDirector.BanterOn = true;
                 GameSession.Clear();
             }
+        }
+
+        /// <summary>FF-8: a point well inside the camera's view.</summary>
+        private static bool OnScreen(Vector3 at)
+        {
+            var v = Camera.main.WorldToViewportPoint(at + Vector3.up);
+            return v.z > 0f && v.x > 0.1f && v.x < 0.9f && v.y > 0.15f && v.y < 0.85f;
         }
 
         /// <summary>DD-2: the World tab at each of its four levels, for docs/screenshots.</summary>

@@ -30,6 +30,7 @@ namespace Crpg.Unity.World
                 // FF-7: the town's looks with the story and calendar, and the companions' words for places.
                 gameObject.AddComponent<TownStateDirector>();
                 gameObject.AddComponent<CompanionLinesDirector>();
+                gameObject.AddComponent<IdleLifeDirector>();
             }
         }
 

@@ -218,6 +218,24 @@ namespace Crpg.Unity.World
         /// <summary>FF-6: the UI draws barks; the old world-space text is only a fallback for scenes with no UI.</summary>
         public static bool DrawnByUi { get; set; }
 
+        /// <summary>FF-8: at most this many lines hang in the air at once (the oldest goes first).</summary>
+        public const int MaxShown = 4;
+
+        private static readonly List<(Transform speaker, string line, float at)> Said = new List<(Transform, string, float)>();
+
+        /// <summary>FF-8: every line in the air now, over its speaker's head, with its fade (the UI draws them as bubbles).</summary>
+        public static IReadOnlyList<(string line, Vector3 at, float alpha)> Showing
+        {
+            get
+            {
+                var talking = Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
+                Said.RemoveAll(s => s.speaker == null || Time.time - s.at > ShowSeconds || talking);
+                return Said.Select(s => (s.line, Over(s.speaker), Mathf.Clamp01((ShowSeconds - (Time.time - s.at)) / 0.8f))).ToList();
+            }
+        }
+
+        private static Vector3 Over(Transform speaker) => speaker.position + (Vector3.up * (2.2f * speaker.lossyScale.y + 0.2f));
+
         private void Show(Transform speaker, string line)
         {
             if (_text == null)
@@ -234,6 +252,14 @@ namespace Crpg.Unity.World
             }
 
             LastLine = line;
+            // FF-8: a new line from the same speaker replaces theirs; others keep theirs.
+            Said.RemoveAll(s => s.speaker == speaker || s.speaker == null);
+            Said.Add((speaker, line, Time.time));
+            if (Said.Count > MaxShown)
+            {
+                Said.RemoveAt(0);
+            }
+
             _speaker = speaker;
             _shownAt = Time.time;
             _text.text = Wrap(line, 34);

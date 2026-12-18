@@ -320,6 +320,7 @@
       "fullAnimationRange": 40,
       "spotSearchRange": 6,
       "settleSeconds": 0.6,
+      "idle": { "range": 30, "lookRange": 6, "lookEveryMin": 3, "lookEveryMax": 8, "lookMaxYaw": 60, "swayMeters": 0.015, "swaySeconds": 6, "rainHunch": 10, "rainHeadDown": 8, "fireRange": 2.6, "fireUpperArm": 35, "fireForearm": 45, "blend": 2.5, "printSeconds": 40, "printStep": 0.7, "maxPrints": 160, "printWetness": 0.25 },
       "poses": [
         {
           "kind": "bench",

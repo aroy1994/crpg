@@ -131,6 +131,9 @@ namespace Crpg.Data
         /// <summary>Seconds to turn and settle into a spot (no snapping).</summary>
         public float SettleSeconds { get; set; } = 0.6f;
 
+        /// <summary>FF-8: the small life layered over standing figures (looking about, hunching in rain, warming hands).</summary>
+        public IdleLifeData Idle { get; set; } = new IdleLifeData();
+
         public UsePoseData Pose(string kind) => Poses.FirstOrDefault(p => p.Kind == kind);
 
         public LifeClipData Clip(string id) => Clips.FirstOrDefault(c => c.Id == id);
@@ -163,6 +166,58 @@ namespace Crpg.Data
                 yield return $"animation: clip {twice.Key} twice";
             }
         }
+    }
+
+    /// <summary>
+    /// FF-8: small movements laid over any standing figure's clip, so a crowd never stands stock still: the head turns
+    /// to someone or something nearby, the weight shifts, shoulders hunch in rain, hands go out to a fire.
+    /// </summary>
+    public sealed class IdleLifeData
+    {
+        /// <summary>Only figures this near the camera's view point get the small life (meters).</summary>
+        public float Range { get; set; } = 30f;
+
+        /// <summary>Someone or something this near is worth a look (meters).</summary>
+        public float LookRange { get; set; } = 6f;
+
+        /// <summary>Seconds between choosing something new to look at (a random time in this range).</summary>
+        public float LookEveryMin { get; set; } = 3f;
+
+        public float LookEveryMax { get; set; } = 8f;
+
+        /// <summary>The head turns at most this far from straight ahead (degrees).</summary>
+        public float LookMaxYaw { get; set; } = 60f;
+
+        /// <summary>Weight shift: how far the hips sway (meters) and how long one sway takes (seconds).</summary>
+        public float SwayMeters { get; set; } = 0.015f;
+
+        public float SwaySeconds { get; set; } = 6f;
+
+        /// <summary>In full rain the back bends this far forward and the head drops this far (degrees).</summary>
+        public float RainHunch { get; set; } = 10f;
+
+        public float RainHeadDown { get; set; } = 8f;
+
+        /// <summary>Within this distance of a fire a standing figure faces it and holds its hands out (meters).</summary>
+        public float FireRange { get; set; } = 2.6f;
+
+        /// <summary>Hands out to the fire: upper arms and forearms lift this far forward (degrees).</summary>
+        public float FireUpperArm { get; set; } = 35f;
+
+        public float FireForearm { get; set; } = 45f;
+
+        /// <summary>How fast the small life blends in and out (per second).</summary>
+        public float Blend { get; set; } = 2.5f;
+
+        /// <summary>FF-8 footprints: how long a print takes to fade (seconds), how far apart (meters), and how many at most.</summary>
+        public float PrintSeconds { get; set; } = 40f;
+
+        public float PrintStep { get; set; } = 0.7f;
+
+        public int MaxPrints { get; set; } = 160;
+
+        /// <summary>Prints show once the ground is at least this wet (0 to 1) or frost lies.</summary>
+        public float PrintWetness { get; set; } = 0.25f;
     }
 
     public sealed class UsePoseData

@@ -26,6 +26,9 @@ namespace Crpg.Unity.World
         /// <summary>The states showing now (for tests and the developer panel).</summary>
         public IReadOnlyCollection<string> Showing => _on;
 
+        /// <summary>FF-8: a state on show lays frost (footprints show in it).</summary>
+        public static bool Frost { get; private set; }
+
         private void Awake() => Instance = this;
 
         private void OnDestroy()
@@ -33,6 +36,7 @@ namespace Crpg.Unity.World
             if (Instance == this)
             {
                 Instance = null;
+                Frost = false;
             }
         }
 
@@ -72,6 +76,7 @@ namespace Crpg.Unity.World
                 _on.Add(state.Id);
             }
 
+            Frost = states.Any(s => _on.Contains(s.Id) && s.Wear.Any(w => w.Kind == "frost"));
             foreach (var pair in _groups)
             {
                 var show = _on.Contains(pair.Key);

@@ -114,3 +114,10 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 
 New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.*` / `bark.tobs.*` / `bark.vance.*`, `bark.silverdell-thief-word`, `flag.dice-won-big`, memory `saved-them`, greeting `Wary`, wear kind `frost`. New text (draft): the states' reasons, the companion lines (from the doc), thief barks and wary lines, deed lines, household welcome and shut lines.
 
+## FF-8: Presentation, closer to the people
+- In conversation the camera eases in and leans toward the speaker (zoom and pan only, never turning) and eases back after.
+- Passing lines are small bubbles over heads, up to 4 at once, never overlapping, cleared in conversation.
+- Standing figures look about, shift their weight, hunch in rain, and warm their hands at fires (layered over the clip; no new clips).
+- Faint footprints in wet ground and frost, fading.
+- New IDs: none. New settings: `animation.idle` in settings.world-life. New asset: `Art/Resources/Prints/Footprint.mat`.
+

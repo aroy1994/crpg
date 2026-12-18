@@ -121,6 +121,37 @@ namespace Crpg.Unity.Movement
 
         public const float WideMaxDistance = 70f;
 
+        // ---- FF-8: conversation framing ----
+
+        /// <summary>In a conversation the view comes this much closer (a share of the player's zoom)...</summary>
+        public const float ConversationZoom = 0.72f;
+
+        /// <summary>...but never closer than this, and never further out than the player had it.</summary>
+        public const float ConversationMinDistance = 7f;
+
+        /// <summary>How far toward the speaker the view slides from the leader (0: the leader, 1: the speaker).</summary>
+        public const float ConversationLean = 0.55f;
+
+        /// <summary>A speaker further than this from the party (meters) isn't leaned to (a voice from elsewhere).</summary>
+        public const float ConversationReach = 12f;
+
+        /// <summary>Seconds to ease in or out.</summary>
+        public const float ConversationEaseSeconds = 0.6f;
+
+        /// <summary>FF-8: who is speaking now (the dialogue panel sets it per line; null when no figure speaks).</summary>
+        public static Transform ConversationFocus { get; set; }
+
+        private float _frameBlend;
+        private Vector3 _framePoint;
+
+        /// <summary>FF-8: how far into conversation framing the view is (0 to 1).</summary>
+        public float FrameBlend => _frameBlend;
+
+        /// <summary>The distance the camera actually stands at now (the zoom, eased in for a conversation).</summary>
+        public float ViewDistance => Mathf.Lerp(distance, Mathf.Min(distance, Mathf.Max(ConversationMinDistance, distance * ConversationZoom)), Smooth(_frameBlend));
+
+        private static float Smooth(float t) => t * t * (3f - (2f * t));
+
         private void Awake()
         {
             // P-4 fix 22: follow is on when a scene starts (panning turns it off; the Camera Follow key turns it back on).
@@ -164,7 +195,27 @@ namespace Crpg.Unity.Movement
             }
 
             transform.position = ClampToBounds(transform.position);
+            Frame();
             ApplyView();
+        }
+
+        /// <summary>
+        /// FF-8: in a conversation the view eases in a little and slides toward whoever speaks (zoom and pan only: the
+        /// angle never changes), and eases back after. The rig's own position and zoom are untouched, so nothing is lost.
+        /// </summary>
+        private void Frame()
+        {
+            var talking = Crpg.Unity.Dialogue.DialogueController.IsAnyOpen;
+            if (talking)
+            {
+                var from = _followTarget != null ? _followTarget.position : transform.position;
+                var near = ConversationFocus != null && Vector3.Distance(from, ConversationFocus.position) <= ConversationReach;
+                var to = near ? Vector3.Lerp(from, ConversationFocus.position, ConversationLean) : from;
+                var aim = new Vector3(to.x, 0f, to.z);
+                _framePoint = _frameBlend <= 0f ? aim : Vector3.Lerp(_framePoint, aim, 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime));
+            }
+
+            _frameBlend = Mathf.MoveTowards(_frameBlend, talking ? 1f : 0f, Time.unscaledDeltaTime / ConversationEaseSeconds);
         }
 
         private void Zoom(Mouse mouse)
@@ -250,7 +301,8 @@ namespace Crpg.Unity.Movement
                 shake = (rotation * Vector3.right * (Mathf.PerlinNoise(t, 0.3f) - 0.5f) * 2f + rotation * Vector3.up * (Mathf.PerlinNoise(0.7f, t) - 0.5f) * 2f) * amount;
             }
 
-            viewCamera.transform.SetPositionAndRotation(transform.position - (rotation * Vector3.forward * distance) + shake, rotation);
+            var look = _frameBlend > 0f ? Vector3.Lerp(transform.position, ClampToBounds(_framePoint), Smooth(_frameBlend)) : transform.position;
+            viewCamera.transform.SetPositionAndRotation(look - (rotation * Vector3.forward * ViewDistance) + shake, rotation);
         }
 
         private Vector3 ClampToBounds(Vector3 position)

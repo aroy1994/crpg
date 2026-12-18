@@ -449,6 +449,8 @@ namespace Crpg.UI.Party
                 }
 
                 Hover(null);
+                // FF-8: passing lines clear while a conversation is up.
+                _barks?.Tick(viewCamera);
                 return;
             }
 
@@ -503,6 +505,7 @@ namespace Crpg.UI.Party
             }
 
             _barks ??= new BarkOverlay(_root);
+            Barks = _barks;
             _barks.Tick(viewCamera);
             _highlight ??= new HighlightOverlay(_root);
             _highlight.Tick(!InCombat && (ForceHighlight || Crpg.Unity.Settings.GameInput.Held(Crpg.Unity.Settings.GameInput.Highlight)), viewCamera);
@@ -913,6 +916,9 @@ namespace Crpg.UI.Party
 
         private HighlightOverlay _highlight;
         private BarkOverlay _barks;
+
+        /// <summary>FF-8: the bark bubbles on show (tests read them).</summary>
+        public static BarkOverlay Barks { get; private set; }
 
         /// <summary>DD-6: shows the Alt overlay without the key (tests and screenshots).</summary>
         public bool ForceHighlight { get; set; }
