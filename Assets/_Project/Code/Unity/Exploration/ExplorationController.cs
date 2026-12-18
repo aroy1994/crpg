@@ -838,7 +838,8 @@ namespace Crpg.Unity.Exploration
             }
         }
 
-        private void Log(string line)
+        /// <summary>A line in the exploration log (FF-15: the town's events speak here too).</summary>
+        public void Log(string line)
         {
             if (string.IsNullOrEmpty(line))
             {

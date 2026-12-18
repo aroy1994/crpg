@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-dice-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dice night at the Lucky Strike (on)",
+  "description": "FF-15: set while dice night at the lucky strike is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

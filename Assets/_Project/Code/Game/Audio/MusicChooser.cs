@@ -27,6 +27,9 @@ namespace Crpg.Game.Audio
 
         public bool InDream { get; set; }
 
+        /// <summary>FF-15: a town event's music here (market day, the burying), over the area's own.</summary>
+        public string EventMusic { get; set; }
+
         /// <summary>Music the scene asks for itself (the title screen, the end screen), above everything else.</summary>
         public string Override { get; set; }
     }
@@ -61,6 +64,11 @@ namespace Crpg.Game.Audio
             if (situation.InCombat)
             {
                 return IsHardFight(situation.Threat) ? AudioIds.MusicSevereCombat : AudioIds.MusicCombat;
+            }
+
+            if (!string.IsNullOrEmpty(situation.EventMusic))
+            {
+                return situation.EventMusic;
             }
 
             if (situation.Night && !string.IsNullOrEmpty(situation.AreaMusicNight))

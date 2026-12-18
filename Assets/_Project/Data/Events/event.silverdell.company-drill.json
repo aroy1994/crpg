@@ -1,0 +1,98 @@
+{
+  "id": "event.silverdell.company-drill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [
+    "Aldricsday"
+  ],
+  "vignettes": [],
+  "wear": [],
+  "people": [
+    {
+      "name": "Company soldier drilling 1",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        -2,
+        -24
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "Company soldier drilling 2",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        0,
+        -24
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "Company soldier drilling 3",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        2,
+        -24
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "Company sergeant calling the drill",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        0,
+        -21.5
+      ],
+      "yaw": 180
+    }
+  ],
+  "hide": [],
+  "onFlag": "flag.event-company-drill",
+  "gatherings": [
+    {
+      "who": [
+        "role:Grey Company",
+        "person.captain-hale"
+      ],
+      "spots": [
+        "silverdell.road-south"
+      ],
+      "where": "at drill on the south road",
+      "task": "call",
+      "overWork": true
+    },
+    {
+      "who": [
+        "role:son",
+        "role:daughter",
+        "role:boy",
+        "role:girl",
+        "role:urchin"
+      ],
+      "spots": [
+        "silverdell.road-south",
+        "silverdell.tent-field"
+      ],
+      "where": "watching the Grey Company drill",
+      "task": "play"
+    }
+  ],
+  "musicAreas": [],
+  "foodPrice": 1,
+  "foodItems": [],
+  "name": "Grey Company drill",
+  "description": "FF-15 draft: Aldricsday morning the Grey Company drills on the south road below the camp; children come to watch.",
+  "why": "Captain Hale drills the company each Aldricsday morning where the town can see it: hired swords that the town can see working are easier to pay.",
+  "fromHour": 8,
+  "toHour": 11
+}

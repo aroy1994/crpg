@@ -65,6 +65,7 @@ namespace Crpg.Data
             new ContentType("TownStates", "townstate", typeof(TownStateData)),
             new ContentType("FoundStories", "found", typeof(FoundStoryData)),
             new ContentType("Interiors", "interiors", typeof(InteriorSetData)),
+            new ContentType("Events", "event", typeof(TownEventData)),
             new ContentType("Animals", "animals", typeof(AnimalSetData)),
             new ContentType("Portraits", "portrait", typeof(PortraitData)),
             new ContentType("Traps", "trap", typeof(TrapData)),

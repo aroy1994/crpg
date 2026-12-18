@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-wedding-feast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A wedding feast on the green (on)",
+  "description": "FF-15: set while a wedding feast on the green is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

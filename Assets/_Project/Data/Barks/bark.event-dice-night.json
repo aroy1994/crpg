@@ -1,0 +1,16 @@
+{
+  "id": "bark.event-dice-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dice night at the Lucky Strike",
+  "description": "FF-15 draft: overheard while dice night at the lucky strike is on.",
+  "lines": [
+    "Dice night! Barnaby's got the good cups out.",
+    "Don't play Gil, he's had the luck all month.",
+    "Lost my shift pay and the shift's still shut. Some week."
+  ],
+  "requiresFlags": [
+    "flag.event-dice-night"
+  ],
+  "requiresNotFlags": []
+}

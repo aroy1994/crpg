@@ -1,0 +1,333 @@
+{
+  "id": "event.silverdell.market-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [
+    "Wendelsday"
+  ],
+  "vignettes": [
+    {
+      "id": "vignette.event.market-farm-stalls-west",
+      "name": "Farm stalls (west of the rows)",
+      "why": "Farm stalls (west of the rows)",
+      "at": [
+        -10,
+        -8
+      ],
+      "yaw": 90,
+      "pieces": [
+        {
+          "model": "b2-market/stall_produce",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/apples_three",
+          "offset": [
+            0.6,
+            -1.1
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/cabbage",
+          "offset": [
+            -0.5,
+            -1.2
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [
+            1.2,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "vignette.event.market-farm-stalls-west-2",
+      "name": "A cheese and eggs stall",
+      "why": "A cheese and eggs stall",
+      "at": [
+        -10,
+        -14
+      ],
+      "yaw": 90,
+      "pieces": [
+        {
+          "model": "b2-market/stall_produce",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [
+            1.4,
+            0.6
+          ],
+          "yaw": 30,
+          "scale": 1
+        },
+        {
+          "model": "clutter/crate_small",
+          "offset": [
+            -1.3,
+            -0.9
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "vignette.event.market-diggings-stall",
+      "name": "A Diggings stall (pots and tools)",
+      "why": "A Diggings stall (pots and tools)",
+      "at": [
+        11,
+        -6.5
+      ],
+      "yaw": -90,
+      "pieces": [
+        {
+          "model": "b2-market/stall_pottery",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/crate_open",
+          "offset": [
+            1.3,
+            -0.9
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "vignette.event.market-cloth-stall",
+      "name": "A cloth stall",
+      "why": "A cloth stall",
+      "at": [
+        11,
+        -18
+      ],
+      "yaw": -90,
+      "pieces": [
+        {
+          "model": "b2-market/stall_cloth",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/basket_lidded",
+          "offset": [
+            -1.2,
+            -0.9
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "id": "vignette.event.market-carts",
+      "name": "Farmers' carts on the south road",
+      "why": "Farmers' carts on the south road",
+      "at": [
+        -4,
+        -30
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/cart",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/sack_tied",
+          "offset": [
+            1.1,
+            0.4
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-dressing/cart",
+          "offset": [
+            7,
+            -10
+          ],
+          "yaw": 10,
+          "scale": 1
+        },
+        {
+          "model": "clutter/hay_bale",
+          "offset": [
+            8.1,
+            -9.4
+          ],
+          "yaw": 15,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [
+    {
+      "name": "Farm wife at her stall",
+      "model": "farmhand",
+      "tint": "green",
+      "at": [
+        -9,
+        -8.4
+      ],
+      "yaw": 90
+    },
+    {
+      "name": "Carter",
+      "model": "laborer",
+      "tint": "ochre",
+      "at": [
+        -2.8,
+        -29.4
+      ],
+      "yaw": 200
+    },
+    {
+      "name": "Diggings potter",
+      "model": "weaver",
+      "tint": "plum",
+      "at": [
+        10.2,
+        -6.2
+      ],
+      "yaw": -90
+    },
+    {
+      "name": "Cloth seller",
+      "model": "weaver",
+      "tint": "slate",
+      "at": [
+        10.2,
+        -17.6
+      ],
+      "yaw": -90
+    }
+  ],
+  "hide": [],
+  "onFlag": "flag.event-market-day",
+  "gatherings": [
+    {
+      "who": [
+        "role:miner"
+      ],
+      "spots": [
+        "silverdell.market",
+        "silverdell.stall-2",
+        "silverdell.stall-5",
+        "silverdell.tavern-front"
+      ],
+      "where": "at the market on their day off",
+      "task": "talk",
+      "overWork": true
+    },
+    {
+      "who": [
+        "tag:gossip",
+        "role:farm",
+        "role:wife",
+        "role:widow"
+      ],
+      "spots": [
+        "silverdell.market",
+        "silverdell.stall-3",
+        "silverdell.stall-4",
+        "silverdell.stall-6"
+      ],
+      "where": "at the market",
+      "task": "talk",
+      "fromHour": 8,
+      "toHour": 14
+    },
+    {
+      "who": [
+        "role:son",
+        "role:daughter",
+        "role:boy",
+        "role:girl",
+        "role:urchin"
+      ],
+      "spots": [
+        "silverdell.market",
+        "silverdell.main-street-mid"
+      ],
+      "where": "running about the market",
+      "task": "play"
+    }
+  ],
+  "musicAreas": [
+    "area.silverdell-diggings"
+  ],
+  "foodPrice": 0.8,
+  "foodItems": [
+    "item.rations",
+    "item.food-"
+  ],
+  "name": "Market day",
+  "description": "FF-15 draft: Wendelsday is market day (calendar canon) and the miners' day off: farm stalls and Diggings stalls fill the square, carts on the south road, the town comes out.",
+  "why": "Wendelsday is market day by the calendar, and the miners' day off in Silverdell: the farms bring their produce up, the Diggings sells what it makes.",
+  "fromHour": 7,
+  "toHour": 16,
+  "music": "audio.music.lucky-strike",
+  "pickpocket": {
+    "name": "a quick-fingered boy",
+    "thievery": 7,
+    "areaIds": [
+      "area.silverdell-diggings"
+    ],
+    "stealPercent": 10,
+    "maxCopper": 300,
+    "dayFlag": "flag.pickpocket-day",
+    "caughtFlag": "flag.pickpocket-caught",
+    "robbedLine": "In the press by the stalls your purse grows lighter. {name} is away into the crowd with {coins}.",
+    "caughtLine": "{who} catches {name} with two fingers in the purse. The boy twists free and is gone, empty-handed."
+  }
+}

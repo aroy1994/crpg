@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-compact-moot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Compact moot (on)",
+  "description": "FF-15: set while compact moot is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

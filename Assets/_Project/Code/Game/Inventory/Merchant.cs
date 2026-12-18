@@ -63,7 +63,11 @@ namespace Crpg.Game.Inventory
         public double PriceFactor { get; set; } = 1;
 
         /// <summary>This keeper's price for the party.</summary>
-        public int PriceOf(ItemData item, int quantity = 1) => (int)Math.Round(BuyPrice(item, quantity) * PriceFactor);
+        public int PriceOf(ItemData item, int quantity = 1) =>
+            (int)Math.Round(BuyPrice(item, quantity) * PriceFactor * (ItemFactor?.Invoke(item.Id) ?? 1));
+
+        /// <summary>FF-15: a factor for one item (market day's cheaper food); null for none.</summary>
+        public Func<string, double> ItemFactor { get; set; }
 
         /// <summary>What the merchant pays, rounded down to the copper.</summary>
         public static int SellPrice(ItemData item, int quantity = 1)

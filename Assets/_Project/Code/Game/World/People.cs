@@ -82,6 +82,9 @@ namespace Crpg.Game.World
 
         /// <summary>A fight is on near them: they go in and shut the door.</summary>
         public bool FightNear { get; set; }
+
+        /// <summary>FF-15: the town's events on now (market day, the burying...), which gather people.</summary>
+        public IReadOnlyList<Crpg.Data.TownEventData> Events { get; set; }
     }
 
     /// <summary>
@@ -110,6 +113,12 @@ namespace Crpg.Game.World
             if (context.FightNear && !step.Indoors)
             {
                 return Indoors(step, schedule, "gone indoors, the door barred against the fighting");
+            }
+
+            // FF-15: a market, a burying, a drill: the calendar's day comes before needs and habits.
+            if (TownEvents.Gather(context.Events, person, step, clockMinutes) is LifeStep gathered)
+            {
+                return gathered;
             }
 
             // Only free time changes: work, sleep, a meal and the weekday's own plans stay as they are.

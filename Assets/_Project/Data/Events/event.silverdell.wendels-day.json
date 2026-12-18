@@ -1,0 +1,42 @@
+{
+  "id": "event.silverdell.wendels-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 348,
+  "toDay": 348,
+  "weekdays": [],
+  "vignettes": [],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "onFlag": "flag.event-wendels-day",
+  "gatherings": [
+    {
+      "who": [
+        "all"
+      ],
+      "spots": [
+        "silverdell.main-street-mid",
+        "silverdell.green",
+        "silverdell.market"
+      ],
+      "where": "at Wendel's Day",
+      "task": "talk",
+      "overWork": true
+    }
+  ],
+  "musicAreas": [],
+  "foodPrice": 1,
+  "foodItems": [],
+  "name": "Wendel's Day",
+  "description": "FF-15 draft: 20 Reaping, the miners' feast; miners and farmers process with picks and sheaves. In the first release it falls before the story starts (party day 348, if the story ran a year; months taken as 30 days).",
+  "why": "St. Wendel's feast (20 Reaping by the calendar): the valley's biggest day. It doesn't come round in the first release.",
+  "fromHour": 9,
+  "toHour": 22,
+  "music": "audio.music.lucky-strike"
+}

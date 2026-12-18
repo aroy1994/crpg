@@ -224,6 +224,7 @@ namespace Crpg.Unity.World
             var context = new Crpg.Game.World.PeopleContext
             {
                 Raining = Raining(), FlagSet = f => party != null && party.Flags.GetBool(f), FightNear = FightNear(),
+                Events = TownStateDirector.EventsOn,
             };
             var step = SentHome(Crpg.Game.World.TownPeople.Now(_person, _schedule, Clock, context, PeopleBook.Settings));
             if (step == null)

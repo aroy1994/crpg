@@ -1,0 +1,16 @@
+{
+  "id": "bark.event-company-drill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company drill",
+  "description": "FF-15 draft: overheard while grey company drill is on.",
+  "lines": [
+    "Hale's lot are at it again. Left, right, stab.",
+    "They drill well enough. Let's hope they fight half as well.",
+    "My Tam wants to join them. Over my body."
+  ],
+  "requiresFlags": [
+    "flag.event-company-drill"
+  ],
+  "requiresNotFlags": []
+}

@@ -52,7 +52,7 @@ namespace Crpg.Game.World
                 return home.Shut;
             }
 
-            context ??= new PeopleContext { Raining = Comfort.RainingNow?.Invoke(party) ?? false, FlagSet = party.Flags.GetBool };
+            context ??= new PeopleContext { Raining = Comfort.RainingNow?.Invoke(party) ?? false, FlagSet = party.Flags.GetBool, Events = TownEvents.On(party, party.Clock.Day, Activities.Hour(party)) };
             var people = Week.Settings(party.Registry);
             var steps = home.Household
                 .Select(id => (party.Registry.TryGet<PersonData>(id, out var person) ? person : null))

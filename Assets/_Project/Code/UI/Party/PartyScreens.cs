@@ -562,6 +562,10 @@ namespace Crpg.UI.Party
             // FF-2: a keeper who remembers the party kindly (or not) prices accordingly.
             var keeper = Crpg.Unity.World.PeopleBook.Find(figure) ?? Crpg.Unity.World.PeopleBook.Find(merchantName);
             Places.Merchant.PriceFactor = Crpg.Game.World.PeopleReactions.PriceFactor(keeper, Party, Crpg.Unity.World.PeopleBook.Settings);
+            // FF-15: market day's food is cheaper.
+            var marketScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            var shopper = Party;
+            Places.Merchant.ItemFactor = id => Crpg.Game.World.TownEvents.FoodFactor(shopper, marketScene, id);
             _side.TalkNode = Crpg.Unity.World.TalkRoute.For(null, figure).Node ?? Crpg.Unity.World.TalkRoute.For(null, merchantName).Node;
             _side.ShowMerchant(Places.Merchant);
             OpenSide();

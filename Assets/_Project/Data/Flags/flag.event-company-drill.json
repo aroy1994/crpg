@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-company-drill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grey Company drill (on)",
+  "description": "FF-15: set while grey company drill is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

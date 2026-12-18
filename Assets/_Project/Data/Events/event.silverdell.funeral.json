@@ -1,0 +1,61 @@
+{
+  "id": "event.silverdell.funeral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 2,
+  "toDay": 8,
+  "weekdays": [
+    "Marasday"
+  ],
+  "vignettes": [],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "onFlag": "flag.event-funeral",
+  "gatherings": [
+    {
+      "who": [
+        "tag:grieving",
+        "tag:devout",
+        "role:miner",
+        "person.father-tobin",
+        "person.elinor-thorne",
+        "person.brunna-ironvein",
+        "person.hester-coombs"
+      ],
+      "spots": [
+        "silverdell.graveyard",
+        "silverdell.chapel-steps"
+      ],
+      "where": "at the burying",
+      "task": "kneel",
+      "overWork": true
+    },
+    {
+      "who": [
+        "all"
+      ],
+      "spots": [
+        "silverdell.graveyard",
+        "silverdell.chapel-steps",
+        "silverdell.footbridge-north"
+      ],
+      "where": "at the burying",
+      "task": "talk"
+    }
+  ],
+  "musicAreas": [],
+  "foodPrice": 1,
+  "foodItems": [],
+  "name": "The burying",
+  "description": "FF-15 draft: the funeral of the blast's dead (its dressing is FF-7's town state, the burying): the town goes to the graves at the noon bell.",
+  "why": "The Lady's notice calls every household to the burying at the noon bell on Marasday; work stops for it.",
+  "fromHour": 11,
+  "toHour": 14,
+  "music": "audio.music.town-dusk"
+}

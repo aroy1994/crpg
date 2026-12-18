@@ -189,3 +189,29 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - Not done:
   - Nobody's schedule brings them indoors yet; the spots are ready.
   - Rooms load with the town, not as additive scenes. They cost nothing to enter, but they always count toward the town's draw budget (checked in the FF-18 perf run).
+
+## FF-15: Market day and town events
+- New content type "Events" (`Data/Events`, `TownEventData`). An event is a town state plus five things:
+  - **gatherings:** who goes where. Who is "all", a person ID, `tag:<trait>` or `role:<word>`. A gathering only takes free time, unless it is `overWork`.
+  - **music** near it
+  - a **food price** factor
+  - **barks** (bark sets that require the event's on-flag)
+  - an optional **pickpocket**
+- The town state director keeps each event's on-flag in step and hands the events to the townsfolk's day (`TownPeople.Now`).
+- The 7 events:
+  - market day: Wendelsday, 7:00–16:00
+  - the burying: day 8, 11:00–14:00
+  - dice night: Isoldesday, 19:00–24:00
+  - Grey Company drill: Aldricsday, 8:00–11:00
+  - Compact moot: Corvinsday, 18:00–21:00
+  - wedding feast: day 13, 14:00–22:00
+  - Wendel's Day: day 348, so it never comes in the first release
+- The pickpocket uses PF2e Steal: Thievery +7 against the Perception DC of the easiest mark in the party, checked on AoN Remaster. On a success he takes 10% of the purse (at most 300 copper). On a failure he's caught and keeps away.
+- New IDs:
+  - 7 `event.silverdell.*`
+  - 7 `flag.event-*`, plus `flag.pickpocket-day` and `flag.pickpocket-caught`
+  - 7 `bark.event-*`
+  - vignettes `vignette.event.*`
+- New text (draft): the event names, descriptions and whys; the barks; the pickpocket's two lines.
+- Changed: miners' schedules still say they work on Wendelsday, so the market-day gathering takes them off work (the calendar says it's their day off).
+- Assumptions for the owner: dice night, drill and moot are on draft weekdays. The wedding is between two unnamed Diggings families. Wendel's Day's party day assumes 30-day months.

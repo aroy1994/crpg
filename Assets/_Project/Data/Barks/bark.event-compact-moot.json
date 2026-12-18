@@ -1,0 +1,16 @@
+{
+  "id": "bark.event-compact-moot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Compact moot",
+  "description": "FF-15 draft: overheard while compact moot is on.",
+  "lines": [
+    "Moot tonight. Brunna wants a vote on the deep gallery.",
+    "If the Compact says no shifts, there's no shifts. That's the end of it.",
+    "Another moot, another night of shouting."
+  ],
+  "requiresFlags": [
+    "flag.event-compact-moot"
+  ],
+  "requiresNotFlags": []
+}

@@ -208,6 +208,7 @@ namespace Crpg.Unity.Audio
             {
                 Override = MusicOverride ?? SceneMusic(),
                 AreaMusic = area?.Music,
+                EventMusic = area == null || GameSession.Party == null ? null : Crpg.Game.World.TownEvents.Music(GameSession.Party, area.Scene, area.Id),
                 AreaMusicDusk = area?.MusicDusk,
                 AreaMusicNight = area?.MusicNight,
                 Night = IsNight(),

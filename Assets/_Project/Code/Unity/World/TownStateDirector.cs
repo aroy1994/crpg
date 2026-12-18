@@ -69,6 +69,7 @@ namespace Crpg.Unity.World
 
             var party = GameSession.PartyForScene();
             var scene = gameObject.scene.name;
+            Events(party, scene);
             var states = registry.OfType<TownStateData>().Where(s => s.Scene == scene).ToList();
             _on.Clear();
             foreach (var state in states.Where(s => party != null && TownStates.IsOn(party, s)))
@@ -97,6 +98,44 @@ namespace Crpg.Unity.World
                         go.SetActive(show);
                     }
                 }
+            }
+        }
+
+        /// <summary>FF-15: the town's events on now (people gather by them).</summary>
+        public static IReadOnlyList<TownEventData> EventsOn { get; private set; } = new List<TownEventData>();
+
+        /// <summary>FF-15: the last thing the pickpocket did (for tests).</summary>
+        public static string LastPickpocket { get; private set; }
+
+        /// <summary>FF-15: keeps the events' flags, gathers people by them and lets the pickpocket try.</summary>
+        private static void Events(Crpg.Game.Party.PartyState party, string scene)
+        {
+            if (party == null)
+            {
+                EventsOn = new List<TownEventData>();
+                return;
+            }
+
+            TownEvents.Sync(party);
+            EventsOn = TownEvents.Showing(party, scene);
+            if (EventsOn.Count == 0 || EventsOn.All(e => e.Pickpocket == null))
+            {
+                return;
+            }
+
+            var exploration = FindAnyObjectByType<Crpg.Unity.Exploration.ExplorationController>();
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            var combat = FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
+            if (exploration == null || leader == null || (combat != null && combat.InCombat) || Crpg.Unity.Dialogue.DialogueController.IsAnyOpen)
+            {
+                return;
+            }
+
+            var area = exploration.AreaAt(leader.transform.position)?.Id;
+            if (area != null && TownEvents.TryPickpocket(party, scene, area, new Crpg.Rules.Dice.RandomDiceRoller()) is string said)
+            {
+                LastPickpocket = said;
+                exploration.Log(said);
             }
         }
 

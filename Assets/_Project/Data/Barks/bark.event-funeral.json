@@ -1,0 +1,17 @@
+{
+  "id": "bark.event-funeral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The burying",
+  "description": "FF-15 draft: overheard while the burying is on.",
+  "lines": [
+    "Saints keep them. Every one of them.",
+    "Seven coffins and one of them empty. They never found the Varley boy.",
+    "Don't talk in the graveyard. Not today.",
+    "Father Tobin's voice broke on the names. I've never heard it do that."
+  ],
+  "requiresFlags": [
+    "flag.event-funeral"
+  ],
+  "requiresNotFlags": []
+}

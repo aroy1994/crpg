@@ -1,0 +1,19 @@
+{
+  "id": "bark.event-market-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Market day",
+  "description": "FF-15 draft: overheard while market day is on.",
+  "lines": [
+    "Fresh eggs! Eggs from the Thatcher farm!",
+    "Mind your purse in this crowd, there's a lad working the stalls.",
+    "Apples, a copper for three!",
+    "First market since the blast, and they still came up from the farms.",
+    "Bodvar's selling seconds cheap, if you don't mind a crack.",
+    "Day off, coin in hand, and nothing in the shops worth having. Same as ever."
+  ],
+  "requiresFlags": [
+    "flag.event-market-day"
+  ],
+  "requiresNotFlags": []
+}

@@ -1,0 +1,43 @@
+{
+  "id": "event.silverdell.compact-moot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [
+    "Corvinsday"
+  ],
+  "vignettes": [],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "onFlag": "flag.event-compact-moot",
+  "gatherings": [
+    {
+      "who": [
+        "role:miner",
+        "person.brunna-ironvein",
+        "person.edda-orefast"
+      ],
+      "spots": [
+        "room.compact-hall.inside",
+        "silverdell.guildhall"
+      ],
+      "where": "at the Compact moot in the guildhall",
+      "task": "talk"
+    }
+  ],
+  "musicAreas": [],
+  "foodPrice": 1,
+  "foodItems": [],
+  "name": "Compact moot",
+  "description": "FF-15 draft: the Compact's miners meet at the guildhall on Corvinsday evenings while the mine is shut, to argue about pay and the deep gallery.",
+  "why": "With the mine shut the Compact meets weekly; Brunna holds it on Corvinsday evening, after the graves are tended.",
+  "fromHour": 18,
+  "toHour": 21
+}

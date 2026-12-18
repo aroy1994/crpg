@@ -1,0 +1,104 @@
+{
+  "id": "event.silverdell.wedding-feast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 13,
+  "toDay": 13,
+  "weekdays": [],
+  "vignettes": [
+    {
+      "id": "vignette.event.wedding-tables",
+      "name": "Feast tables on the green",
+      "why": "Feast tables on the green",
+      "at": [
+        -31,
+        -11
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/table",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-dressing/table",
+          "offset": [
+            2.4,
+            0.2
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/barrel",
+          "offset": [
+            -1.8,
+            0.9
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "clutter/basket_open",
+          "offset": [
+            0.4,
+            0.1
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-dressing/banner_pole",
+          "offset": [
+            4,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "onFlag": "flag.event-wedding-feast",
+  "gatherings": [
+    {
+      "who": [
+        "all"
+      ],
+      "spots": [
+        "silverdell.green",
+        "silverdell.well",
+        "silverdell.tithe-barn"
+      ],
+      "where": "at the wedding feast on the green",
+      "task": "talk"
+    }
+  ],
+  "musicAreas": [
+    "area.silverdell-old-dell"
+  ],
+  "foodPrice": 0.8,
+  "foodItems": [
+    "item.rations",
+    "item.food-"
+  ],
+  "name": "A wedding feast on the green",
+  "description": "FF-15 draft: a Diggings wedding is celebrated on the green: tables out, music, the whole village invited. Seen only as a village celebration.",
+  "why": "Two Diggings families joined on Gerardsday of the second week; the feast spills onto the green, and every household is asked.",
+  "fromHour": 14,
+  "toHour": 22,
+  "music": "audio.music.lucky-strike"
+}

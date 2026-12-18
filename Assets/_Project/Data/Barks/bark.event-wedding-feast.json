@@ -1,0 +1,16 @@
+{
+  "id": "bark.event-wedding-feast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "A wedding feast on the green",
+  "description": "FF-15 draft: overheard while a wedding feast on the green is on.",
+  "lines": [
+    "A wedding! The first good news in this valley since the blast.",
+    "There's cider for anyone who'll dance.",
+    "Mind the children under the tables."
+  ],
+  "requiresFlags": [
+    "flag.event-wedding-feast"
+  ],
+  "requiresNotFlags": []
+}

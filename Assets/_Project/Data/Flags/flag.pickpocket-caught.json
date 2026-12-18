@@ -1,0 +1,10 @@
+{
+  "id": "flag.pickpocket-caught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Caught the market pickpocket",
+  "description": "FF-15: the party caught the pickpocket at it; he keeps away after.",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.TryPickpocket."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bark.event-wendels-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wendel's Day",
+  "description": "FF-15 draft: overheard while wendel's day is on.",
+  "lines": [
+    "St. Wendel keep the picks sharp and the roof up!"
+  ],
+  "requiresFlags": [
+    "flag.event-wendels-day"
+  ],
+  "requiresNotFlags": []
+}

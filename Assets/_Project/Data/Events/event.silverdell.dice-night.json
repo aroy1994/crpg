@@ -1,0 +1,45 @@
+{
+  "id": "event.silverdell.dice-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "scene": "Silverdell",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [
+    "Isoldesday"
+  ],
+  "vignettes": [],
+  "wear": [],
+  "people": [],
+  "hide": [],
+  "onFlag": "flag.event-dice-night",
+  "gatherings": [
+    {
+      "who": [
+        "tag:drinker",
+        "role:miner"
+      ],
+      "spots": [
+        "silverdell.lucky-strike",
+        "silverdell.tavern-front"
+      ],
+      "where": "at dice night at the Lucky Strike",
+      "task": "talk"
+    }
+  ],
+  "musicAreas": [
+    "area.lucky-strike"
+  ],
+  "foodPrice": 1,
+  "foodItems": [],
+  "name": "Dice night at the Lucky Strike",
+  "description": "FF-15 draft: Isoldesday evening is dice night at the Lucky Strike; the town's drinkers and gamblers crowd in.",
+  "why": "Barnaby keeps a dice night every Isoldesday, a habit from before the blast that the Diggings won't give up.",
+  "fromHour": 19,
+  "toHour": 24,
+  "music": "audio.music.lucky-strike"
+}

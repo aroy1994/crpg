@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-market-day",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Market day (on)",
+  "description": "FF-15: set while market day is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

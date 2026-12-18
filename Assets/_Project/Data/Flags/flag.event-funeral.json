@@ -1,0 +1,10 @@
+{
+  "id": "flag.event-funeral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The burying (on)",
+  "description": "FF-15: set while the burying is on (the game keeps it in step with the calendar).",
+  "type": "bool",
+  "default": 0,
+  "setBy": "TownEvents.Sync (the town state director)."
+}

@@ -3209,8 +3209,17 @@ Spec "FF-13". **Result:** Dialogue options now depend on who the player characte
 ## [x] FF-14 Every shop and key building enterable
 Spec "FF-14". **Result:** 16 rooms can be walked into, plus one locked door. The rooms are the smithy, Hesketh's Wares, the back rooms of Pratt's and Pike's stalls, the assay house, the mill bakehouse, the Compact hall, the guardhouse, the chapel vestry, the chapel stores, the manor (hall, study and kitchen; Lady Thorne's private rooms stay locked), the Lucky Strike's rooms upstairs, and two more homes (Larch, Thatcher). The rooms are listed in the new content type `Data/Interiors` (`interiors.silverdell`). Each room has its door, keeper, hours and furnishings, and its reasons are in `docs/world-objects.md`. `GreyboxBuilder.PlaceInteriors` builds the rooms in the DD-10 style east of the town, then bakes the NavMesh again; `Batch12Rebuild` also runs it. Doors keep their room's hours, and when a door is shut it says why. Each room counts as the district outside its door (the Lucky Strike's rooms count as the inn). There are 4 new owned containers, and 6 rooms have a routine spot inside. Every piece comes from the clutter, b2-dressing, b2-props, guild-interior and chapel-interior sets; nothing new was modelled and there are no placeholders. Tests: InteriorTests 3/3 (EditMode) and InteriorSceneTests 1/1 (PlayMode: every room in and back out). Screenshots: FF-14-1 to FF-14-16. Not done: no schedules move people indoors yet (the spots are ready for FF-15 or later). The rooms load with the town; they aren't separate additive scenes, so there is no extra loading time.
 
-## [ ] FF-15 Market day and town events
-Spec "FF-15". **Result:**
+## [x] FF-15 Market day and town events
+Spec "FF-15". **Result:** 7 town events are now data, in the new content type `Data/Events` (`event.silverdell.*`). Each one is a town state (days, weekdays, hours, flags, dressing, people) that also does five things while it's on: it gathers people (gatherings), changes the music near it, can make food cheaper, lets its barks be said (`bark.event-*`, which require its `flag.event-*`), and can bring a pickpocket.
+- **Market day:** every Wendelsday, 7:00–16:00. 4 extra stalls, carts on the south road, 4 stall people. Miners spend their day off at the market, and gossips and children go too. Food is 20% cheaper, and lively music plays in the Diggings. A pickpocket works the crowd: once a day, a Steal (Thievery +7 against the Perception DC of the party member easiest to rob, checked on AoN). On a success he takes 10% of the purse (at most 3 crowns); on a failure he's caught and stays away for good.
+- **The burying:** day 8 at noon. It gathers the town, over work, to FF-7's grave dressing.
+- **Dice night:** Isoldesday evenings at the Lucky Strike.
+- **Grey Company drill:** Aldricsday mornings on the south road.
+- **Compact moot:** Corvinsday evenings in the Compact hall (FF-14's room).
+- **Wedding feast:** day 13, on the green, seen only as a village celebration.
+- **Wendel's Day** (20 Reaping): it falls before the story starts, so it's in the data at party day 348 and never comes round in the first release.
+
+Tests: TownEventTests 4/4, including a two-week time-lapse in which every event runs on its days and hours and moves its people. Screenshots: FF-15-1 to FF-15-4. Every model is an existing b2-market, b2-dressing or clutter piece. Renumbering note: this batch builds 0.1.8 (see FF-18).
 
 ## [ ] FF-16 Weather, light and the world in combat
 Spec "FF-16". **Result:**
