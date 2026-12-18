@@ -66,3 +66,10 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
 - New IDs and text: see FF-4's Result in TASKS.md. All text is draft.
 - Gaps: jobs are narrated, not played (except the rat fight); the Avel isn't in the valley scene.
 
+## FF-5: Living in the world
+- Meals at the Lucky Strike, Sybil's pie stall and the Grey Company's cooking fire. A square meal gives temporary HP equal to level until the next rest.
+- A bed at the Lucky Strike or a camp bunk gives +1 Perception until the next rest. Sleeping rough gives nothing.
+- In the rain, anyone without a cloak looks soaked, and companions grumble. Dorcas Heron sells a hooded cloak.
+- Shops keep hours, the chapel is barred at night, and a shift horn sounds at 6 and 14.
+- Nothing is required. New IDs and text: see FF-5's Result in TASKS.md.
+

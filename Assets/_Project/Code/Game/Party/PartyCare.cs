@@ -168,8 +168,11 @@ namespace Crpg.Game.Party
             {
                 member.DailyUses.Clear();
 
-                // FF-4: blessings "until your next rest" end here.
-                member.Buffs.EndAtRest();
+                // FF-4: blessings "until your next rest" end here; FF-5: so does being well fed, and its temporary HP.
+                if (member.Buffs.EndAtRest().Any(b => b.Item.Elixir.TemporaryHitPointsPerLevel > 0))
+                {
+                    member.Character.RemoveTemporaryHitPoints();
+                }
             }
 
             lines.AddRange(ItemCasting.DailyPreparations(party.Members.Where(m => !m.Character.IsDead).Select(m => (m.Name, m.Spells))));

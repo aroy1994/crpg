@@ -114,6 +114,16 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "opinion", (Func<string, string>)(id => api().Opinion(id)));
             Function(runner, "rumour", (Func<float, string>)(roll => api().Rumour((int)roll)));
 
+            // FF-5: meals, cooking and beds.
+            Function(runner, "meal_on_menu", (Func<string, bool>)((a0) => api().MealOnMenu(a0)));
+            Function(runner, "meal_price", (Func<string, float>)((a0) => (float)(api().MealPrice(a0))));
+            Function(runner, "meal_price_text", (Func<string, string>)((a0) => api().MealPriceText(a0)));
+            Function(runner, "buy_meal", (Func<string, string>)((a0) => api().BuyMeal(a0)));
+            Function(runner, "can_cook", (Func<float>)(() => (float)(api().CanCook())));
+            Function(runner, "cook", (Func<float>)(() => (float)(api().Cook())));
+            Function(runner, "can_rest", (Func<bool>)(() => api().CanRest()));
+            Function(runner, "bunk", (Func<bool>)(() => api().Bunk()));
+
             // FF-4: the valley's activities.
             Function(runner, "act_open", (Func<string, bool>)((a0) => api().ActivityOpen(a0)));
             Function(runner, "act_result", (Func<string>)(() => api().ActivityResult()));

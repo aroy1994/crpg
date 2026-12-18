@@ -625,12 +625,27 @@ namespace Crpg.Game.World
         public static bool RentBed(PartyState party)
         {
             var settings = Settings(party.Registry);
-            if (!party.Purse.TrySpend(settings.BedCopper))
+            if (!Comfort.CanRest(party) || !party.Purse.TrySpend(settings.BedCopper))
             {
                 return false;
             }
 
-            PartyCare.Rest(party);
+            SleepTillMorning(party);
+            return true;
+        }
+
+        /// <summary>FF-5: a free bunk at the Grey Company camp: the same night's sleep as a bed, for nothing.</summary>
+        public static bool Bunk(PartyState party) => SleepTillMorning(party);
+
+        /// <summary>A night in a proper bed (well rested, FF-5), waking at the wake hour. False if it was too soon to rest.</summary>
+        private static bool SleepTillMorning(PartyState party)
+        {
+            var settings = Settings(party.Registry);
+            if (!Comfort.SleepInBed(party))
+            {
+                return false;
+            }
+
             var wakeDay = Hour(party) < settings.WakeHour ? party.Clock.Day - 1 : party.Clock.Day;
             var wake = ((long)wakeDay * PartyClock.MinutesPerDay) + (settings.WakeHour * 60);
             if (wake > party.Clock.Minutes)

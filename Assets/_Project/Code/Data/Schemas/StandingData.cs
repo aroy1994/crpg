@@ -82,14 +82,17 @@ namespace Crpg.Data
         /// <summary>DD-12: every number of the holdings engine (settings.holdings, in the release-2 pack).</summary>
         public HoldingsSettingsData Holdings { get; set; }
 
+        /// <summary>FF-5: meals, beds, rain gear, shop hours and night locks (settings.comfort).</summary>
+        public ComfortSettingsData Comfort { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings or activities)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities or comfort)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -98,6 +101,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in Activities?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in Comfort?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }

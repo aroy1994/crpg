@@ -98,6 +98,25 @@ namespace Crpg.Game.Characters
             Apply();
         }
 
+        /// <summary>
+        /// FF-5: a comfort (well fed, well rested): it replaces itself, and grants temporary HP by level if it has them
+        /// (the higher of those and any temporary HP already held, as temporary HP never stack).
+        /// </summary>
+        public void Comfort(ConsumableData comfort, long endsAtSecond)
+        {
+            _active.RemoveAll(b => b.Item.Id == comfort.Id);
+            _active.Add(new TimedBuff(comfort, endsAtSecond));
+            var temporary = comfort.Elixir.TemporaryHitPointsPerLevel * _character.Level;
+            if (temporary > 0)
+            {
+                _character.GainTemporaryHitPoints(temporary);
+            }
+
+            Apply();
+        }
+
+        public bool Has(string itemId) => _active.Any(b => b.Item.Id == itemId);
+
         /// <summary>FF-4: a rest ends what lasts "until your next rest". Returns the ones that ended.</summary>
         public IReadOnlyList<TimedBuff> EndAtRest()
         {

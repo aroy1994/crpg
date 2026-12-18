@@ -1,0 +1,29 @@
+{
+  "id": "item.comfort-well-rested",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Well Rested",
+  "description": "A night in a proper bed: +1 status bonus to Perception checks until your next rest. (FF-5; our own, from dell-valley-numbers section 3)",
+  "traits": [],
+  "itemType": "consumable",
+  "level": 0,
+  "priceCopper": 0,
+  "bulk": "-",
+  "gridWidth": 1,
+  "gridHeight": 1,
+  "consumableType": "elixir",
+  "activation": "1",
+  "elixir": {
+    "durationMinutes": 1440,
+    "endsOnRest": true,
+    "modifiers": [
+      {
+        "value": 1,
+        "type": "status",
+        "targets": [
+          "perception"
+        ]
+      }
+    ]
+  }
+}

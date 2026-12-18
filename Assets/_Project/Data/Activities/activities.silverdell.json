@@ -395,6 +395,50 @@
       "yaw": 0,
       "model": "stool",
       "finds": []
+    },
+    {
+      "id": "act.silverdell.pie-stall",
+      "kind": "stall",
+      "name": "Sybil's pie stall",
+      "node": "Comfort_PieStall",
+      "x": -3.6,
+      "z": -10.2,
+      "yaw": 0,
+      "model": "basket_open",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.cloth-stall",
+      "kind": "stall",
+      "name": "Dorcas's cloth stall",
+      "node": "Comfort_ClothStall",
+      "x": -3.6,
+      "z": -13.4,
+      "yaw": 0,
+      "model": "washing_cloth_red",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.camp-cooking",
+      "kind": "cook",
+      "name": "The camp's cooking fire",
+      "node": "Comfort_Cook",
+      "x": 29.8,
+      "z": -31.4,
+      "yaw": 0,
+      "model": "cauldron_small",
+      "finds": []
+    },
+    {
+      "id": "act.silverdell.camp-bunk",
+      "kind": "bunk",
+      "name": "A bunk in a Company tent",
+      "node": "Comfort_Bunk",
+      "x": 25.2,
+      "z": -32.8,
+      "yaw": 0,
+      "model": "bedroll",
+      "finds": []
     }
   ]
 }

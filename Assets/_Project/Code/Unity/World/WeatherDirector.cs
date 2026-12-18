@@ -18,7 +18,16 @@ namespace Crpg.Unity.World
         /// <summary>FF-1: the scene's weather (the nature director reads what is showing).</summary>
         public static WeatherDirector Instance { get; private set; }
 
-        private void Awake() => Instance = this;
+        private void Awake()
+        {
+            Instance = this;
+
+            // FF-5: comfort (soaked looks, grumbles, the shift horn) lives wherever the weather does.
+            if (GetComponent<ComfortDirector>() == null)
+            {
+                gameObject.AddComponent<ComfortDirector>();
+            }
+        }
 
         /// <summary>How much of the sun gets through (1: all). Read by the scene's lighting each frame.</summary>
         public static float SunFactor { get; private set; } = 1f;

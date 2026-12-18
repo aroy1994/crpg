@@ -76,6 +76,16 @@ namespace Crpg.Unity.World
         /// FF-4: the town reacting to something the party did (the bell rung): the townsperson nearest the leader says a
         /// line from that bark set at once, whatever its conditions. Returns the line, or null when nobody is near.
         /// </summary>
+        /// <summary>FF-5: says a line over someone (a soaked companion's grumble).</summary>
+        public static void SayOver(Transform speaker, string line)
+        {
+            var barks = FindAnyObjectByType<AmbientBarks>();
+            if (barks != null && speaker != null && !string.IsNullOrEmpty(line))
+            {
+                barks.Show(speaker, line);
+            }
+        }
+
         public static string Cue(string barkId)
         {
             var barks = FindAnyObjectByType<AmbientBarks>();

@@ -1,0 +1,92 @@
+// FF-5: meals, the cloth stall, cooking and the camp bunk (generated; drafts for review).
+title: Comfort_Declarations
+---
+<<declare $comfort_s = "">>
+<<declare $comfort_n = 0>>
+FF-5 keeps its working values here.
+===
+
+title: Comfort_TavernMenu
+---
+Barnaby Crook: Stew's on. Pie if you're quick. Dewberry does the rest.
+-> Mutton and barley stew, with bread, {meal_price_text("meal.strike-stew")} for all of you. <<if meal_on_menu("meal.strike-stew") and copper() >= meal_price("meal.strike-stew")>>
+    <<set $comfort_s = buy_meal("meal.strike-stew")>>
+    Dewberry sends it out steaming. You eat until the bowls are clean, and feel it all the way down.
+-> Rabbit pie, {meal_price_text("meal.strike-rabbit-pie")} for all of you. <<if meal_on_menu("meal.strike-rabbit-pie") and copper() >= meal_price("meal.strike-rabbit-pie")>>
+    <<set $comfort_s = buy_meal("meal.strike-rabbit-pie")>>
+    Dewberry sends it out steaming. You eat until the bowls are clean, and feel it all the way down.
+-> Trout fried in butter, {meal_price_text("meal.strike-trout")} for all of you. <<if meal_on_menu("meal.strike-trout") and copper() >= meal_price("meal.strike-trout")>>
+    <<set $comfort_s = buy_meal("meal.strike-trout")>>
+    Dewberry sends it out steaming. You eat until the bowls are clean, and feel it all the way down.
+-> Bread and dripping, {meal_price_text("meal.strike-dripping")} for all of you. <<if meal_on_menu("meal.strike-dripping") and copper() >= meal_price("meal.strike-dripping")>>
+    <<set $comfort_s = buy_meal("meal.strike-dripping")>>
+    It goes down well enough, but it isn't a meal.
+-> Dell cheese and an apple, {meal_price_text("meal.strike-cheese")} for all of you. <<if meal_on_menu("meal.strike-cheese") and copper() >= meal_price("meal.strike-cheese")>>
+    <<set $comfort_s = buy_meal("meal.strike-cheese")>>
+    It goes down well enough, but it isn't a meal.
+-> A cup of ale, {meal_price_text("meal.strike-ale")} for all of you. <<if meal_on_menu("meal.strike-ale") and copper() >= meal_price("meal.strike-ale")>>
+    <<set $comfort_s = buy_meal("meal.strike-ale")>>
+    It goes down well enough, but it isn't a meal.
+-> Old Dell cider, {meal_price_text("meal.strike-cider")} for all of you. <<if meal_on_menu("meal.strike-cider") and copper() >= meal_price("meal.strike-cider")>>
+    <<set $comfort_s = buy_meal("meal.strike-cider")>>
+    It goes down well enough, but it isn't a meal.
+-> Hot spiced cider, {meal_price_text("meal.strike-hot-cider")} for all of you. <<if meal_on_menu("meal.strike-hot-cider") and copper() >= meal_price("meal.strike-hot-cider")>>
+    <<set $comfort_s = buy_meal("meal.strike-hot-cider")>>
+    It goes down well enough, but it isn't a meal.
+-> Nothing, thanks.
+===
+
+title: Comfort_PieStall
+---
+Sybil Yeadon's stall has pies under a cloth, and roots and apples in baskets.
+Sybil Yeadon: Mutton pies. Hot this morning, warm now.
+-> Sybil's mutton pie, {meal_price_text("meal.market-pie")} for all of you. <<if meal_on_menu("meal.market-pie") and copper() >= meal_price("meal.market-pie")>>
+    <<set $comfort_s = buy_meal("meal.market-pie")>>
+    You eat the pies standing at the stall, hot from the cloth. Proper food.
+-> Three apples, {meal_price_text("meal.market-veg")} for all of you. <<if meal_on_menu("meal.market-veg") and copper() >= meal_price("meal.market-veg")>>
+    <<set $comfort_s = buy_meal("meal.market-veg")>>
+    It goes down well enough, but it isn't a meal.
+-> Nothing today.
+===
+
+title: Comfort_ClothStall
+---
+Dorcas Heron's cloth stall has bolts of grey and brown wool, black armbands folded in a basket, and one good cloak on a peg.
+Dorcas Heron: Wool from the moor. It'll keep the rain off longer than you'll want to be out in it.
+-> Buy the hooded cloak (2 sp). <<if copper() >= 20>>
+    <<pay_copper 20>>
+    <<give_item item.hooded-traveling-cloak>>
+    Dorcas Heron: Wear it hood up. It's no good to you in your pack.
+-> Nothing today.
+===
+
+title: Comfort_Cook
+---
+The Company's cooking fire, a blackened pot on a hook over it. Anyone may use it, the cook says, if they clean the pot.
+<<if can_cook() > 0>>
+    -> Cook what you've caught and gathered.
+        <<set $comfort_n = cook()>>
+        <<if $comfort_n > 0>>
+            It takes an hour and smells better than it has any right to. {$comfort_n} of you eat well.
+        <<else>>
+            Everyone's already fed. You leave the pot be.
+        <<endif>>
+    -> Leave it.
+<<else>>
+    You've nothing to put in the pot. Fish, game or mushrooms would do.
+<<endif>>
+===
+
+title: Comfort_Bunk
+---
+A tent with two empty bunks and a Company blanket on each. Sergeant Gorse said you could use it.
+<<if can_rest()>>
+    -> Sleep here till morning.
+        <<if bunk()>>
+            The camp is loud until it isn't. You wake to the drill horn, stiff but rested.
+        <<endif>>
+    -> Not now.
+<<else>>
+    You're not tired yet; you slept less than a day ago.
+<<endif>>
+===

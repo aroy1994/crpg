@@ -217,7 +217,7 @@ namespace Crpg.Tests.PlayMode
                     {
                         var words = talk.Substring(5).Split(new[] { ' ' }, 2);
                         var controller = Object.FindAnyObjectByType<Crpg.Unity.Dialogue.DialogueController>();
-                        if (words[0].StartsWith("Act_"))
+                        if (words[0].StartsWith("Act_") || words[0].StartsWith("Comfort_"))
                         {
                             // FF-4: an activity spot's own node.
                             controller.StartConversation(words[0], string.Empty);

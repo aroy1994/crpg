@@ -87,7 +87,12 @@ namespace Crpg.Data
         public const string Fiddler = "fiddler";
         public const string Counter = "counter";
 
-        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter };
+        /// <summary>FF-5: a food stall, a fire to cook at, and a bunk to sleep in.</summary>
+        public const string Stall = "stall";
+        public const string Cook = "cook";
+        public const string Bunk = "bunk";
+
+        public static readonly IReadOnlyCollection<string> All = new[] { Herbs, Game, Fish, Stones, Shrine, Candles, Bell, Memorial, Board, Dice, Wrestle, Fiddler, Counter, Stall, Cook, Bunk };
 
         /// <summary>The Silverrun above the mine, its Deep Pool, the grey water below the mine, and the Clearspring.</summary>
         public const string Above = "above";

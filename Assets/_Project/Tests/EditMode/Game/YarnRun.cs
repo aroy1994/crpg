@@ -293,6 +293,14 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("talks", (Func<string, bool>)(id => Api.Talks(id)));
             library.Fn("opinion", (Func<string, string>)(id => Api.Opinion(id)));
             library.Fn("rumour", (Func<float, string>)(roll => Api.Rumour((int)roll)));
+            library.Fn("meal_on_menu", (Func<string, bool>)((a0) => Api.MealOnMenu(a0)));
+            library.Fn("meal_price", (Func<string, float>)((a0) => (float)(Api.MealPrice(a0))));
+            library.Fn("meal_price_text", (Func<string, string>)((a0) => Api.MealPriceText(a0)));
+            library.Fn("buy_meal", (Func<string, string>)((a0) => Api.BuyMeal(a0)));
+            library.Fn("can_cook", (Func<float>)(() => (float)(Api.CanCook())));
+            library.Fn("cook", (Func<float>)(() => (float)(Api.Cook())));
+            library.Fn("can_rest", (Func<bool>)(() => Api.CanRest()));
+            library.Fn("bunk", (Func<bool>)(() => Api.Bunk()));
             library.Fn("act_open", (Func<string, bool>)((a0) => Api.ActivityOpen(a0)));
             library.Fn("act_result", (Func<string>)(() => Api.ActivityResult()));
             library.Fn("act_night", (Func<bool>)(() => Api.ActivityNight()));

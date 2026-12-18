@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-shift-change",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The shift horn",
+  "description": "FF-5 draft: the Compact's crews changing at the mine gate (said on cue, at the shift hours).",
+  "lines": [
+    "That's the horn. Your turn on the shovels.",
+    "Day crew's done. Mind the props, back crew.",
+    "Shift's up. Same spoil, different backs."
+  ],
+  "requiresFlags": [
+    "flag.on-cue-only"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false
+}

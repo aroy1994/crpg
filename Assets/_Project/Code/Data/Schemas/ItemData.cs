@@ -439,6 +439,9 @@ namespace Crpg.Data
         /// <summary>FF-4: ends at the next rest instead (a saint's blessing "until your next rest").</summary>
         public bool EndsOnRest { get; set; }
 
+        /// <summary>FF-5: temporary Hit Points equal to the character's level times this (being well fed); they go at the next rest with the effect.</summary>
+        public int TemporaryHitPointsPerLevel { get; set; }
+
         public List<ItemModifierData> Modifiers { get; set; } = new List<ItemModifierData>();
 
         public int SpeedBonus { get; set; }

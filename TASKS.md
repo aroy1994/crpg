@@ -3099,8 +3099,18 @@ Spec "FF-4". **Result:** done. Every activity is a spot in the world you click, 
 - **Tests:** EditMode 2,297 run, 2,295 passed, 0 failed (new: ActivityTests, ActivityPlayTests). PlayMode 275 run, 197 passed, 1 failed, 77 skipped (screenshot-only); the failure was GreyboxSceneTests counting the new spots as people, fixed and re-run green with ActivitySceneTests (18/18). Fixtures untouched.
 - Screenshots: FF-4-1..4. Frame rate is measured with the FF-18 build (the spots are a few small props).
 
-## [ ] FF-5 Living in the world (comfort, not survival)
-Spec "FF-5". **Result:**
+## [x] FF-5 Living in the world (comfort, not survival)
+Spec "FF-5". **Result:** done. Nothing here is needed to play; every number is in `settings.comfort`.
+- **Meals:** the Lucky Strike's bar has a food and drink menu (stew, rabbit pie, trout after Dewberry's favour, bread and dripping, cheese, ale, cider, hot cider by night or in the rain); Sybil's stall sells pies (1 cp after her favour) and apples; the Grey Company's cooking fire cooks fish, game or penny buns (one catch feeds one). Prices per person from dell-valley-numbers section 2. A square meal makes everyone **well fed**: temporary HP equal to level until the next rest (they go at the rest, and don't stack with themselves).
+- **Beds:** the Lucky Strike's bed (1 sp) and a free bunk in a Company tent make everyone **well rested**: +1 status to Perception until the next rest. A bed won't take your money if it's too soon to rest. Sleeping rough (the usual Rest) gives nothing.
+- **Rain:** without a cloak or hood a party member looks soaked in the rain (darker); a soaked companion grumbles once per wet spell (Wren, Tobs and Vance have lines). Any cloak or the high-collared coat keeps them dry. Dorcas Heron's cloth stall sells the hooded traveling cloak (2 sp, its rules price).
+- **Time:** the smith (7-18), Hesketh's (8-18), Fennick's (8-19) and the chapel stores (7-20) keep hours and say when they open; the chapel door is barred 22:00-6:00 (the story's own trips into the chapel aren't affected). The tavern already fills in the evening and the Compact's crews work by day from FF-2's schedules (tested); a shift horn bark sounds at 6 and 14.
+- **Gaps:** no manor bed (the manor has no bed to use yet); the shortage price rule for flour food is fixed at the doc's in-game prices rather than computed; the icons are the existing buff list on the character sheet, not new HUD icons.
+- **New IDs:** `settings.comfort`, `item.comfort-well-fed`, `item.comfort-well-rested`, `meal.*` ×10 (in settings), `bark.silverdell-shift-change`, spots `act.silverdell.pie-stall`, `-cloth-stall`, `-camp-cooking`, `-camp-bunk`.
+- **New text (all draft):** `Dialogue/Town/Comfort.yarn`, the soaked grumbles, the closed-shop and barred-door lines, the shift-horn barks, the two effects' descriptions.
+- **Rules check:** well fed and well rested are our own (dell-valley-numbers section 3, PM-approved); prices from section 2, which the PM checked against Player Core's basic services.
+- **Tests:** EditMode 2,306 run, 2,304 passed, 0 failed (new: ComfortTests). PlayMode 276 run, 198 passed, 1 failed, 77 skipped; the failure was GreyboxSceneTests counting the new stall and camp spots as people (now it skips every activity spot), re-run green with the scene tests (19/19) (new: ComfortSceneTests). Fixtures untouched.
+- Screenshots: FF-5-1..3.
 
 ## [ ] FF-6 A world you can touch
 Spec "FF-6". **Result:**

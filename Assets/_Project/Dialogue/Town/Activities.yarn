@@ -855,16 +855,20 @@ title: Act_Bar
     <<stop>>
 <<endif>>
 Barnaby Crook: What'll it be?
+-> Something to eat or drink.
+    <<jump Comfort_TavernMenu>>
 -> Sell your catch to the kitchen. <<if act_has_to_sell("kitchen")>>
     <<set $act_n = act_sell("kitchen")>>
     <<if has_item("item.fish-old-bishop") == false and flag("flag.old-bishop-landed")>>
         Barnaby Crook: Saints, is that him? Old Bishop? He's going over the hearth, and you're drinking free tonight.
     <<endif>>
     Barnaby Crook: Dewberry'll be glad of it. Here, {act_result()}.
--> Take a bed for the night (a shilling). <<if copper() >= 10>>
+-> Take a bed for the night (a shilling). <<if copper() >= 10 and can_rest()>>
     <<if act_bed()>>
-        You sleep upstairs to the sound of the fiddle through the floor, and wake to grey morning light.
+        You sleep upstairs to the sound of the fiddle through the floor, and wake to grey morning light, properly rested.
     <<endif>>
+-> Take a bed for the night (a shilling). <<if copper() >= 10 and not can_rest()>>
+    Barnaby Crook: You've hardly been up a day. Go and do something first.
 -> Nothing just now.
 ===
 

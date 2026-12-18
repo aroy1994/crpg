@@ -1,0 +1,168 @@
+{
+  "id": "settings.comfort",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Comfort settings",
+  "description": "FF-5: meals (prices from docs/world/dell-valley-numbers.md section 2, per person), the two comfort effects (section 3), what can be cooked at a camp fire, rain gear, the soaked grumbles, shop hours, the chapel's night bar and the mine's shift hours. Nothing here is needed to play.",
+  "comfort": {
+    "fedItem": "item.comfort-well-fed",
+    "restedItem": "item.comfort-well-rested",
+    "meals": [
+      {
+        "id": "meal.strike-stew",
+        "name": "Mutton and barley stew, with bread",
+        "priceCopper": 4,
+        "square": true,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-rabbit-pie",
+        "name": "Rabbit pie",
+        "priceCopper": 4,
+        "square": true,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-trout",
+        "name": "Trout fried in butter",
+        "priceCopper": 4,
+        "square": true,
+        "where": "tavern",
+        "requiresFlag": "flag.favour-dewberry-trout-done"
+      },
+      {
+        "id": "meal.strike-dripping",
+        "name": "Bread and dripping",
+        "priceCopper": 2,
+        "square": false,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-cheese",
+        "name": "Dell cheese and an apple",
+        "priceCopper": 2,
+        "square": false,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-ale",
+        "name": "A cup of ale",
+        "priceCopper": 1,
+        "square": false,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-cider",
+        "name": "Old Dell cider",
+        "priceCopper": 1,
+        "square": false,
+        "where": "tavern"
+      },
+      {
+        "id": "meal.strike-hot-cider",
+        "name": "Hot spiced cider",
+        "priceCopper": 2,
+        "square": false,
+        "where": "tavern",
+        "nightOrRain": true
+      },
+      {
+        "id": "meal.market-pie",
+        "name": "Sybil's mutton pie",
+        "priceCopper": 2,
+        "square": true,
+        "where": "stall",
+        "cheaperAfterFlag": "flag.favour-sybil-pies-done",
+        "cheaperCopper": 1
+      },
+      {
+        "id": "meal.market-veg",
+        "name": "Three apples",
+        "priceCopper": 1,
+        "square": false,
+        "where": "stall"
+      }
+    ],
+    "cookItems": [
+      "item.fish-brown-trout",
+      "item.fish-grayling",
+      "item.fish-old-bishop",
+      "item.game-rabbit",
+      "item.game-wood-pigeon",
+      "item.game-brown-hare",
+      "item.game-grey-partridge",
+      "item.herb-penny-buns"
+    ],
+    "cookMinutes": 60,
+    "mealMinutes": 30,
+    "rainGear": [
+      "item.clandestine-cloak-greater",
+      "item.clandestine-cloak",
+      "item.cloak-of-illusions-greater",
+      "item.cloak-of-illusions",
+      "item.cloak-of-immolation",
+      "item.cloak-of-swiftness",
+      "item.coyote-cloak-greater",
+      "item.coyote-cloak",
+      "item.earthglide-cloak",
+      "item.hooded-traveling-cloak",
+      "item.high-collared-coat"
+    ],
+    "soakedLines": {
+      "companion.wren-ashby": [
+        "Should've bought that cloak.",
+        "Wet to the skin. Lovely.",
+        "If I catch my death, you're carrying me."
+      ],
+      "companion.tobias-underhill": [
+        "Rain's in my boots, sir. Both of them.",
+        "Ma always said get a hood, Tobs.",
+        "Can't feel my fingers. Still got 'em, though."
+      ],
+      "companion.aurelian-vance": [
+        "The Collegium would call this weather a hypothesis. I call it unpleasant.",
+        "A cloak, Vance. You had one thing to remember.",
+        "My notes are running."
+      ]
+    },
+    "shopHours": [
+      {
+        "merchant": "merchant.silverdell-smith",
+        "open": 7,
+        "close": 18,
+        "closedLine": "The forge is banked for the night. Durgan opens at {open}:00."
+      },
+      {
+        "merchant": "merchant.silverdell-outfitter",
+        "open": 8,
+        "close": 18,
+        "closedLine": "Hesketh's shutters are up. Open at {open}:00."
+      },
+      {
+        "merchant": "merchant.diggings-alchemist",
+        "open": 8,
+        "close": 19,
+        "closedLine": "Fennick's is shut. A note says: back at {open}:00, unless it's an explosion."
+      },
+      {
+        "merchant": "merchant.chapel-stores",
+        "open": 7,
+        "close": 20,
+        "closedLine": "The stores are locked. Brother Kell opens them at {open}:00."
+      }
+    ],
+    "nightLocks": [
+      {
+        "scene": "Chapel_StWendel",
+        "open": 6,
+        "close": 22,
+        "closedLine": "The chapel door is barred for the night. Father Tobin unbars it at {open}:00."
+      }
+    ],
+    "shiftHours": [
+      6,
+      14
+    ],
+    "shiftBark": "bark.silverdell-shift-change"
+  }
+}

@@ -1561,6 +1561,110 @@
       "return": {
         "type": "bool"
       }
+    },
+    {
+      "yarnName": "meal_on_menu",
+      "definitionName": "meal_on_menu",
+      "language": "csharp",
+      "documentation": "FF-5: the meal is served now",
+      "parameters": [
+        {
+          "name": "meal",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "meal_price",
+      "definitionName": "meal_price",
+      "language": "csharp",
+      "documentation": "FF-5: the party's price in copper",
+      "parameters": [
+        {
+          "name": "meal",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "meal_price_text",
+      "definitionName": "meal_price_text",
+      "language": "csharp",
+      "documentation": "FF-5: the party's price as coins",
+      "parameters": [
+        {
+          "name": "meal",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "buy_meal",
+      "definitionName": "buy_meal",
+      "language": "csharp",
+      "documentation": "FF-5: buys a meal for everyone: fed, eaten, poor or not-served",
+      "parameters": [
+        {
+          "name": "meal",
+          "type": "string",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
+      }
+    },
+    {
+      "yarnName": "can_cook",
+      "definitionName": "can_cook",
+      "language": "csharp",
+      "documentation": "FF-5: things to cook the party carries",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "cook",
+      "definitionName": "cook",
+      "language": "csharp",
+      "documentation": "FF-5: cooks at the fire; how many ate",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "can_rest",
+      "definitionName": "can_rest",
+      "language": "csharp",
+      "documentation": "FF-5: a rest would help now",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "bunk",
+      "definitionName": "bunk",
+      "language": "csharp",
+      "documentation": "FF-5: sleeps in a camp bunk till morning",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
     }
   ]
 }

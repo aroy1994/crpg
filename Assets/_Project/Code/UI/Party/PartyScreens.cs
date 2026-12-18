@@ -1375,6 +1375,11 @@ namespace Crpg.UI.Party
                 // Z-1 (R5-4): the words stay up a while, for reading without holding the pointer still.
                 _notes?.ShowText(interactable.DisplayName + ": " + interactable.SignText, Time.unscaledTime, 8f);
             }
+            else if (interactable.Kind == InteractableKind.Exit && Party != null && Crpg.Game.World.Comfort.DoorBarred(Party, interactable.TargetScene) is string barred)
+            {
+                // FF-5: the chapel is barred at night.
+                _notes?.ShowText(barred, Time.unscaledTime, 4f);
+            }
             else if (interactable.Kind == InteractableKind.Exit && Crpg.Unity.Session.TravelService.WhyNotLeave() is string cannotLeave)
             {
                 // EE-1: no leaving in a fight, a conversation or a scene that's playing.
@@ -1415,6 +1420,11 @@ namespace Crpg.UI.Party
             {
                 CloseAll();
                 interactable.GetComponent<Crpg.Unity.World.HomeDoor>()?.Use();
+            }
+            else if (Party != null && Crpg.Game.World.Comfort.ShopClosed(Party, interactable.MerchantId) is string shut)
+            {
+                // FF-5: shops keep hours.
+                _notes?.ShowText(shut, Time.unscaledTime, 4f);
             }
             else
             {
