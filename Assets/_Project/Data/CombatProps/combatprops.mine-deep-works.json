@@ -1,0 +1,46 @@
+{
+  "id": "combatprops.mine-deep-works",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Things to use in a fight: Mine_DeepWorks",
+  "description": "FF-16: things in Mine_DeepWorks the party (and some foes) can use in a fight: where each stands and why (draft).",
+  "scene": "Mine_DeepWorks",
+  "props": [
+    {
+      "id": "prop.mine-deep.gallery-sluice",
+      "kind": "sluice",
+      "name": "Sluice gate",
+      "at": [
+        32,
+        -10
+      ],
+      "yaw": 0,
+      "model": "PH_sluice_gate",
+      "why": "The pump sluice that holds back the sump; open it to flood the gallery floor and put out any fire."
+    },
+    {
+      "id": "prop.mine-deep.hideout-brazier",
+      "kind": "brazier",
+      "name": "Brazier",
+      "at": [
+        71,
+        -3
+      ],
+      "yaw": 0,
+      "model": "clutter/brazier_iron",
+      "why": "The Hollow Banner's brazier in their hideout."
+    },
+    {
+      "id": "prop.mine-deep.hideout-barrel",
+      "kind": "barrel",
+      "name": "Barrel",
+      "at": [
+        77,
+        0
+      ],
+      "yaw": 0,
+      "model": "clutter/barrel",
+      "why": "A barrel of the band's stores."
+    }
+  ]
+}

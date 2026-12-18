@@ -220,6 +220,12 @@ namespace Crpg.Game.Combat.Actions
                 attackModifiers.Add(new Modifier($"volley {volley} ft", -2, ModifierType.Untyped));
             }
 
+            // FF-16: strong wind spoils physical ranged attacks.
+            if (encounter?.Weather?.RangedPenalty(Weapon) is Modifier wind)
+            {
+                attackModifiers.Add(wind);
+            }
+
             var increment = CombatGeometry.RangeIncrement(CombatGeometry.Distance(actor, target), Weapon);
             var rangePenalty = CombatGeometry.RangePenalty(CombatGeometry.Distance(actor, target), Weapon) ?? 0;
             if (rangePenalty != 0)

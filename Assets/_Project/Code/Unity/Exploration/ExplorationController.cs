@@ -685,6 +685,41 @@ namespace Crpg.Unity.Exploration
             encounter.BeforeFirstTurn = e => ExplorationActivities.RaiseDefendingShields(party, e.Combatants).Concat(ExplorationActivities.ApplyAvoidNotice(party, e)).ToList();
             _noticing.Clear();
             encounter.SightFlatCheckDc = (actor, target) => combat.Stepper.OnMainThreadNow(() => SightDc(actor, target));
+            FightWeather(encounter, party);
+        }
+
+        /// <summary>FF-16: the weather outside counts in the fight (none under a roof); rain and wind put out torches.</summary>
+        private void FightWeather(Crpg.Game.Combat.Encounter encounter, PartyState party)
+        {
+            var settings = encounter.Weather.Settings;
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Leader;
+            var area = leader != null ? AreaAt(leader.transform.position) : null;
+            // The rules' weather for this scene (the screen's rain fades in and out; the fight goes by the day's weather).
+            encounter.Weather.Kind = Crpg.Game.World.WeatherRules.Now(party, UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, Crpg.Game.World.WeatherRules.Settings(Registry));
+            encounter.Weather.StrongWind = Crpg.Unity.World.NatureDirector.WindStrength >= settings.StrongWindFrom;
+            // Indoor scenes already have no weather (the rules give them clear skies); under a roof in an outdoor scene
+            // (a shop, a home) or in a listed area there is none either.
+            encounter.Weather.Sheltered = (area != null && settings.ShelteredAreas.Contains(area.Id))
+                || (leader != null && Crpg.Unity.World.HomeInterior.At(leader.transform.position) != null);
+            if (encounter.Weather.Describe() is string said)
+            {
+                encounter.Log.Add($"The weather: {said}.");
+            }
+
+            if (!encounter.Weather.DousesHandheldFlames)
+            {
+                return;
+            }
+
+            foreach (var member in party.Members)
+            {
+                var held = new[] { member.Inventory.Equipment.OffHand, member.Inventory.Equipment.MainHand }
+                    .FirstOrDefault(i => i?.Item != null && i.Item.LightBrightFeet > 0 && i.Item.Id != null && i.Item.Id.Contains("torch"));
+                if (held != null && member.Inventory.TryUnequip(held))
+                {
+                    encounter.Log.Add(encounter.Weather.Kind == Crpg.Game.World.WeatherKind.Rain ? $"The rain puts out {member.Name}'s torch." : $"The wind snuffs out {member.Name}'s torch.");
+                }
+            }
         }
 
         /// <summary>The flat check to target a creature because of the light it stands in and the actor's vision.</summary>

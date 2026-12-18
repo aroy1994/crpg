@@ -397,6 +397,14 @@ namespace Crpg.Unity.Combat
             // Z-5: books read give the party's Recall Knowledge a bonus about the creatures they describe.
             Encounter.RecallKnowledgeBonus = (actor, foe) => actor.Side == CombatSide.Party ? Party?.Library.RecallKnowledgeModifier(foe.StatBlock) : null;
             Encounter.TerrainAreas.AddRange(DifficultTerrainZone.AllIn(Feet));
+            // FF-16: the barrels, lamps, stalls and sluices here, and something to show their fire and water.
+            var combatWorld = Crpg.Game.World.CombatWorld.Settings(ContentSource.Registry);
+            Encounter.Props.AddRange(CombatPropView.AllIn(Feet, combatWorld));
+            Encounter.Weather = new CombatWeather { Settings = combatWorld };
+            if (CombatZoneVisuals.Instance == null)
+            {
+                new GameObject("Combat Zone Visuals (FF-16)").AddComponent<CombatZoneVisuals>();
+            }
             Encounter.CombatantJoined += joined => Stepper.OnMainThreadNow(() =>
             {
                 OnCombatantJoined(joined);
@@ -685,6 +693,15 @@ namespace Crpg.Unity.Combat
                 return;
             }
 
+            // FF-16: a barrel, a lamp, a stall under the mouse.
+            var propView = clickedView == null ? hit.collider.GetComponentInParent<CombatPropView>() : null;
+            if (propView != null && propView.Prop != null && !propView.Prop.Used && !(PendingAction is UsePropAction))
+            {
+                HidePath();
+                HoverProp(actor, propView.Prop, clicked);
+                return;
+            }
+
             var targetsSelf = PendingAction != null && PendingAction.TargetKind == ActionTargetKind.Ally;
             if (clickedView != null && clickedView.Combatant != null && (clickedView.Combatant != actor || targetsSelf))
             {
@@ -694,6 +711,36 @@ namespace Crpg.Unity.Combat
             else
             {
                 HoverGround(actor, hit.point, clicked);
+            }
+        }
+
+        /// <summary>FF-16: what using the thing would do; a click uses it (or, for a push, picks it to aim at a foe).</summary>
+        private void HoverProp(Combatant actor, CombatProp prop, bool clicked)
+        {
+            var action = prop.Action;
+            var cost = action.Cost(Encounter, actor, ActionTarget.None);
+            if (action.TargetKind == ActionTargetKind.Enemy)
+            {
+                var near = action.WhyNot(Encounter, actor, ActionTarget.None);
+                HoverText = $"{action.Name} ({Pips(cost)})\n" + (near != null && !near.StartsWith("Pick") ? near : "Then pick an enemy in its way.");
+                if (clicked && (near == null || near.StartsWith("Pick")))
+                {
+                    PendingAction = action;
+                }
+
+                return;
+            }
+
+            var whyNot = action.WhyNot(Encounter, actor, ActionTarget.None) ?? (cost > actor.Creature.Turn.ActionsRemaining ? "Not enough actions left." : null);
+            HoverText = $"{action.Name} ({Pips(cost)})\n" + (whyNot ?? action.Preview(Encounter, actor, null));
+            if (clicked && whyNot == null)
+            {
+                TryPerform(action, ActionTarget.None, out _);
+            }
+            else if (clicked)
+            {
+                Encounter.Log.Add($"{actor.Name} can't use the {prop.Name}: {whyNot}");
+                FlushFloatingText();
             }
         }
 
@@ -743,6 +790,11 @@ namespace Crpg.Unity.Combat
             }
 
             HoverText = $"{action.Name} ({Pips(cost)})";
+            if (action is UsePropAction use)
+            {
+                HoverText += "\n" + use.Preview(Encounter, actor, target);
+            }
+
             if (action is StrikeAction strike)
             {
                 var preview = strike.Preview(Encounter, actor, target);

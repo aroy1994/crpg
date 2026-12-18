@@ -93,6 +93,12 @@ namespace Crpg.Game.Combat.Ai
                 return AiDecision.EndTurn("nobody left standing to fight");
             }
 
+            // FF-16: a lamp to cut down over the party's heads, a barrel to roll into them (catching none of its own).
+            if (CombatPropRules.ForAi(encounter, self) is (UsePropAction Action, Combatant Target) prop)
+            {
+                return AiDecision.Use(prop.Action, prop.Target != null ? ActionTarget.For(prop.Target) : ActionTarget.None, $"uses the {prop.Action.Prop.Name}");
+            }
+
             // The creature's own abilities and spells, when they beat a plain Strike.
             var special = CreatureTactics.Before(encounter, self, target);
             if (special != null)

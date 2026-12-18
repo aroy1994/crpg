@@ -293,11 +293,14 @@ namespace Crpg.Game.Combat.Actions
         }
 
         /// <summary>Moves the target straight away from the pusher as far as it can go, in 5-foot steps. Returns the feet moved.</summary>
-        public static float Push(Encounter encounter, Combatant pusher, Combatant target, float feet)
+        public static float Push(Encounter encounter, Combatant pusher, Combatant target, float feet) => Push(encounter, pusher.Position, target, feet);
+
+        /// <summary>FF-16: the same push, away from a point (a barrel rolled from where it stood).</summary>
+        public static float Push(Encounter encounter, GroundPoint from, Combatant target, float feet)
         {
             for (var distance = feet; distance >= PushFeet; distance -= PushFeet)
             {
-                var spot = CombatGeometry.Away(target.Position, pusher.Position, distance);
+                var spot = CombatGeometry.Away(target.Position, from, distance);
                 if (IsClear(encounter, target, spot, distance))
                 {
                     target.Position = spot;

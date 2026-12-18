@@ -1,0 +1,163 @@
+{
+  "id": "settings.combat-world",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weather and things in combat",
+  "description": "FF-16: what weather does in a fight, and the things in a fight that can be used. GM Core gives fog, rain and wind effects without exact numbers: the distances and the wind penalty here are rulings (drafts for the owner).",
+  "combatWorld": {
+    "fogConcealedBeyondFeet": 30,
+    "rainConcealedBeyondFeet": 60,
+    "windRangedPenalty": 2,
+    "strongWindFrom": 0.7,
+    "rainDousesTorches": true,
+    "windSnuffsTorches": true,
+    "shelteredAreas": [
+      "area.mine-upper-workings",
+      "area.mine-deep-works",
+      "area.mine-breach",
+      "area.deepdelve-deep-gallery",
+      "area.lucky-strike",
+      "area.chapel-st-wendel",
+      "area.test-cellar"
+    ],
+    "kinds": [
+      {
+        "id": "barrel",
+        "action": "Roll the barrel",
+        "actions": 1,
+        "check": "athletics-fortitude",
+        "reachFeet": 5,
+        "rangeFeet": 15,
+        "damage": "1d6",
+        "damageType": "bludgeoning",
+        "pushFeet": 5,
+        "criticalPushFeet": 10,
+        "ai": true
+      },
+      {
+        "id": "cart",
+        "action": "Shove the cart",
+        "actions": 2,
+        "check": "athletics-fortitude",
+        "reachFeet": 5,
+        "rangeFeet": 20,
+        "damage": "2d6",
+        "damageType": "bludgeoning",
+        "pushFeet": 5,
+        "criticalPushFeet": 10,
+        "criticalProne": true
+      },
+      {
+        "id": "lamp",
+        "action": "Cut the lamp down",
+        "actions": 1,
+        "check": "interact",
+        "dc": 15,
+        "reachFeet": 10,
+        "burstFeet": 5,
+        "defense": "basic reflex",
+        "trait": "fire",
+        "rounds": 3,
+        "ai": true,
+        "effect": {
+          "damage": [
+            {
+              "dice": "2d6",
+              "type": "fire"
+            }
+          ],
+          "zone": {
+            "difficult": true,
+            "terrainTags": [
+              "fire"
+            ],
+            "triggers": [
+              "enter",
+              "start"
+            ],
+            "defense": "basic reflex",
+            "effect": {
+              "damage": [
+                {
+                  "dice": "1d6",
+                  "type": "fire"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "brazier",
+        "action": "Kick the brazier over",
+        "actions": 1,
+        "check": "interact",
+        "dc": 15,
+        "reachFeet": 5,
+        "burstFeet": 5,
+        "defense": "basic reflex",
+        "trait": "fire",
+        "rounds": 2,
+        "ai": true,
+        "effect": {
+          "damage": [
+            {
+              "dice": "1d6",
+              "type": "fire"
+            }
+          ],
+          "zone": {
+            "difficult": true,
+            "terrainTags": [
+              "fire"
+            ],
+            "triggers": [
+              "enter",
+              "start"
+            ],
+            "defense": "basic reflex",
+            "effect": {
+              "damage": [
+                {
+                  "dice": "1d6",
+                  "type": "fire"
+                }
+              ]
+            }
+          }
+        },
+        "spillFeet": 5
+      },
+      {
+        "id": "stall",
+        "action": "Topple the stall",
+        "actions": 1,
+        "check": "athletics-dc",
+        "dc": 15,
+        "reachFeet": 5,
+        "cover": true
+      },
+      {
+        "id": "sluice",
+        "action": "Open the sluice",
+        "actions": 2,
+        "check": "interact",
+        "dc": 15,
+        "reachFeet": 5,
+        "burstFeet": 15,
+        "trait": "water",
+        "rounds": 3,
+        "douses": true,
+        "effect": {
+          "zone": {
+            "difficult": true,
+            "terrainTags": [
+              "water"
+            ],
+            "triggers": []
+          }
+        }
+      }
+    ]
+  }
+}

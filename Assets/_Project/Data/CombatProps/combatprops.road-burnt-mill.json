@@ -1,0 +1,59 @@
+{
+  "id": "combatprops.road-burnt-mill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Things to use in a fight: Road_BurntMill",
+  "description": "FF-16: things in Road_BurntMill the party (and some foes) can use in a fight: where each stands and why (draft).",
+  "scene": "Road_BurntMill",
+  "props": [
+    {
+      "id": "prop.burnt-mill.barrel-a",
+      "kind": "barrel",
+      "name": "Toll barrel",
+      "at": [
+        8,
+        1
+      ],
+      "yaw": 0,
+      "model": "clutter/barrel",
+      "why": "One of the barrels Holloway's band took as toll."
+    },
+    {
+      "id": "prop.burnt-mill.barrel-b",
+      "kind": "barrel",
+      "name": "Toll barrel",
+      "at": [
+        1,
+        2
+      ],
+      "yaw": 0,
+      "model": "clutter/barrel",
+      "why": "One of the barrels Holloway's band took as toll."
+    },
+    {
+      "id": "prop.burnt-mill.yard-lamp",
+      "kind": "lamp",
+      "name": "Yard lantern",
+      "at": [
+        9,
+        -4
+      ],
+      "yaw": 0,
+      "model": "mine-kit/mine_lantern_post",
+      "why": "The band's lantern on a post in the mill yard."
+    },
+    {
+      "id": "prop.burnt-mill.taken-cart",
+      "kind": "cart",
+      "name": "Taken cart",
+      "at": [
+        -6.5,
+        -6
+      ],
+      "yaw": 0,
+      "model": "",
+      "why": "The cart the band took on the road; two of you can run it into them.",
+      "sceneObject": "Taken Cart"
+    }
+  ]
+}

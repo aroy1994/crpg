@@ -94,14 +94,17 @@ namespace Crpg.Data
         /// <summary>FF-12: the camp scene before a rest (settings.camp).</summary>
         public CampSettingsData Camp { get; set; }
 
+        /// <summary>FF-16: weather and things in a fight.</summary>
+        public CombatWorldSettingsData CombatWorld { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp, CombatWorld };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives or camp)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives, camp or combatWorld)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -120,6 +123,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in CompanionLives?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in CombatWorld?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }

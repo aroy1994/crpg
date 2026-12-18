@@ -1,0 +1,46 @@
+{
+  "id": "combatprops.silverdell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Things to use in a fight: Silverdell",
+  "description": "FF-16: things in Silverdell the party (and some foes) can use in a fight: where each stands and why (draft).",
+  "scene": "Silverdell",
+  "props": [
+    {
+      "id": "prop.silverdell.duel-lamp",
+      "kind": "lamp",
+      "name": "Hanging lantern",
+      "at": [
+        42,
+        16
+      ],
+      "yaw": 0,
+      "model": "mine-kit/mine_lantern_post",
+      "why": "An oil lantern on a post by Garrick's lodgings: cut it down to spill burning oil."
+    },
+    {
+      "id": "prop.silverdell.duel-barrel",
+      "kind": "barrel",
+      "name": "Rain barrel",
+      "at": [
+        48,
+        16
+      ],
+      "yaw": 0,
+      "model": "clutter/barrel",
+      "why": "A full water barrel at the lodgings' corner, heavy enough to bowl someone over."
+    },
+    {
+      "id": "prop.silverdell.duel-stall",
+      "kind": "stall",
+      "name": "Trestle stall",
+      "at": [
+        45,
+        14
+      ],
+      "yaw": 90,
+      "model": "clutter/work_table",
+      "why": "A pedlar's trestle: tip it over for something to crouch behind."
+    }
+  ]
+}

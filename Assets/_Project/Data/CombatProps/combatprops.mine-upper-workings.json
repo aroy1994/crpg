@@ -1,0 +1,46 @@
+{
+  "id": "combatprops.mine-upper-workings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Things to use in a fight: Mine_UpperWorkings",
+  "description": "FF-16: things in Mine_UpperWorkings the party (and some foes) can use in a fight: where each stands and why (draft).",
+  "scene": "Mine_UpperWorkings",
+  "props": [
+    {
+      "id": "prop.mine-upper.saboteurs-barrel",
+      "kind": "barrel",
+      "name": "Water barrel",
+      "at": [
+        70,
+        -5
+      ],
+      "yaw": 0,
+      "model": "clutter/barrel",
+      "why": "The crew's water barrel by the saboteurs' working."
+    },
+    {
+      "id": "prop.mine-upper.saboteurs-brazier",
+      "kind": "brazier",
+      "name": "Brazier",
+      "at": [
+        75,
+        1
+      ],
+      "yaw": 0,
+      "model": "clutter/brazier_iron",
+      "why": "The saboteurs' brazier, for warmth and for lighting fuses."
+    },
+    {
+      "id": "prop.mine-upper.saboteurs-lamp",
+      "kind": "lamp",
+      "name": "Hanging lantern",
+      "at": [
+        69,
+        4
+      ],
+      "yaw": 0,
+      "model": "mine-kit/mine_lantern_post",
+      "why": "A lantern on a shoring post."
+    }
+  ]
+}

@@ -215,3 +215,14 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - New text (draft): the event names, descriptions and whys; the barks; the pickpocket's two lines.
 - Changed: miners' schedules still say they work on Wendelsday, so the market-day gathering takes them off work (the calendar says it's their day off).
 - Assumptions for the owner: dice night, drill and moot are on draft weekdays. The wedding is between two unnamed Diggings families. Wendel's Day's party day assumes 30-day months.
+
+## FF-16: Weather, light and the world in combat
+- New settings section `combatWorld` (`settings.combat-world`): weather distances, the wind penalty and threshold, torch rules, sheltered areas, and 6 kinds of things (barrel, cart, lamp, brazier, stall, sluice).
+- New content type "CombatProps" (`Data/CombatProps`, `CombatPropSetData`): 13 things in Silverdell, Road_BurntMill, Mine_UpperWorkings and Mine_DeepWorks.
+- Fog conceals beyond 30 ft, a downpour beyond 60 ft; strong wind −2 to ranged weapon attacks; rain and wind put out a torch in hand. None of it in the mine, indoors or under a roof.
+- Hover preview for every thing; the AI uses barrels, lanterns and braziers when it catches the party and not its own.
+- New IDs: `settings.combat-world`; `combatprops.silverdell`, `combatprops.road-burnt-mill`, `combatprops.mine-upper-workings`, `combatprops.mine-deep-works`; 13 `prop.*` (e.g. `prop.silverdell.duel-lamp`, `prop.mine-deep.gallery-sluice`); action IDs `action.prop:<prop id>`.
+- New text (draft): the 6 action names, the 13 thing names and their whys, the weather lines in the log ("The weather: fog: anyone farther than 30 ft is concealed"), the torch lines ("The rain puts out X's torch."), the preview and result lines.
+- Placeholder: `PH_sluice_gate` (MQ-10). Queued: fallen states for stall, lantern and brazier (MQ-11).
+- Rulings for the owner (no numbers on AoN): the concealment distances, the wind penalty, and the push-a-thing action (built from Shove; no rule covers pushing an object into a creature).
+

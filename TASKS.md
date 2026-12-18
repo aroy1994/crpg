@@ -3221,8 +3221,21 @@ Spec "FF-15". **Result:** 7 town events are now data, in the new content type `D
 
 Tests: TownEventTests 4/4, including a two-week time-lapse in which every event runs on its days and hours and moves its people. Screenshots: FF-15-1 to FF-15-4. Every model is an existing b2-market, b2-dressing or clutter piece. Renumbering note: this batch builds 0.1.8 (see FF-18).
 
-## [ ] FF-16 Weather, light and the world in combat
-Spec "FF-16". **Result:**
+## [x] FF-16 Weather, light and the world in combat
+Spec "FF-16". **Result:** Weather now counts in a fight, and 6 kinds of things in a scene can be used in one. All numbers are in the new settings section `combatWorld` (`settings.combat-world`).
+- **Weather (rules, from the day's weather in that scene; none in the mine, indoors or under a roof):** fog makes anyone farther than 30 ft concealed (DC 5 flat check to target), a downpour anyone farther than 60 ft. Strong wind (the nature wind at 0.7 or more) gives −2 to ranged weapon attacks, shown in the Strike preview. Rain and strong wind put out a torch carried in a hand when the fight starts (lanterns stay lit). Dim light and darkness work as before. The fight's log opens with what the weather does.
+- **Things to use (data: `Data/CombatProps`, kinds in settings):**
+  - barrel (1 action) and cart (2 actions): Athletics against the target's Fortitude DC, with the attack penalty; 1d6 or 2d6 bludgeoning (doubled on a critical) and a push of 5 ft (10 ft on a critical) away from the thing; the cart also knocks prone on a critical.
+  - hanging lantern (1 action, reach 10 ft): 2d6 fire, basic Reflex DC 15 in a 5 ft burst, then 3 rounds of burning ground (difficult, 1d6 fire on entering or starting a turn there).
+  - brazier (1 action): 1d6 fire, basic Reflex DC 15, spilled 5 ft to the far side of whoever kicks it, then 2 rounds of burning ground.
+  - stall (1 action): Athletics DC 15 to topple it for cover.
+  - sluice (2 actions): floods a 15 ft burst for 3 rounds (difficult ground) and puts out burning ground in it.
+- **Where:** 13 things in 4 scenes. Silverdell (by Harrow's duel spot): a lantern, a rain barrel and a trestle stall. Burnt Mill: 2 toll barrels, the yard lantern and the taken cart. Upper Workings (saboteurs): a barrel, a brazier and a lantern. Deep Works: the gallery sluice and, in the hideout, a brazier and a barrel. Placed by `Crpg > World > Place Combat Props` (`CombatPropPlacer`) from the clutter and mine-kit pieces; the sluice is a placeholder `PH_sluice_gate` (queued as MQ-10; toppled states as MQ-11).
+- **In play:** hover a thing in a fight to see what it would do (chance, damage, how many foes and friends it catches); click to use it, or click a barrel or cart and then a foe. Burning ground shows flames and firelight, flood water a wet sheen. Enemies use barrels, lanterns and braziers when they catch at least one of the party and none of their own.
+- **Tests:** 8 new EditMode tests (`CombatWorldTests`: fog and rain distances, a fog miss, wind, barrel push, lantern fire and the sluice putting it out, the AI's choice, the stall) and a scene test that fights in all four places and checks each effect (`FF16_CombatWorld`). Filtered EditMode 132/132, scene test 1/1.
+- **Rules checked on AoN Remaster:** concealment (DC 5) and hidden (DC 11); Shove (Athletics vs Fortitude, 5 ft / 10 ft, prone on a critical failure); hazardous terrain and environmental damage bands; fog, rain and wind in the environment rules. **Rulings for the owner (AoN gives no numbers):** the 30 ft and 60 ft concealment distances, the −2 wind penalty, the 0.7 wind threshold, and the whole "push a thing into someone" action, which has no rule (built from Shove).
+- Also: the 4 FF-15 market tint materials that Silverdell already uses were never committed; they are now.
+- Screenshots: `docs/screenshots/FF-16-1` (fog, the lantern cut down on Harrow), `-2` (rain at the Burnt Mill, the barrel), `-3` (the brazier in the Upper Workings), `-4` (the sluice in the flooded gallery).
 
 ## [ ] FF-17 Performance and polish pass
 Spec "FF-17". **Result:**

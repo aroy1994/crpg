@@ -404,7 +404,9 @@ namespace Crpg.Game.Combat
             var ownDc = foe != null && foe != actor ? TargetConcealmentDc(actor, foe, ignores) : 0;
             var zoneDc = foe != null && foe != actor ? Spells.SpellZones.TargetingDc(this, actor, foe) : 0;
             ownDc = Math.Max(ownDc, ignores && zoneDc < Detection.HiddenFlatCheckDc ? 0 : zoneDc);
-            var targetingDc = Math.Max(Math.Max(conditions.TargetingFlatCheckDc, ownDc), Math.Max(sightDc, detectionDc));
+            // FF-16: fog and rain conceal distant creatures.
+            var weatherDc = foe != null && foe != actor && !ignores ? Weather?.TargetingDc(actor, foe) ?? 0 : 0;
+            var targetingDc = Math.Max(Math.Max(Math.Max(conditions.TargetingFlatCheckDc, ownDc), Math.Max(sightDc, detectionDc)), weatherDc);
             if (foe != null && foe != actor && targetingDc > 0)
             {
                 var flat = Rules.Checks.Check.Flat(Roller, targetingDc, actor.Creature, "the flat check to target");
@@ -428,6 +430,12 @@ namespace Crpg.Game.Combat
 
         /// <summary>A-3: the level's difficult terrain (rubble, mud, undergrowth), set by the scene.</summary>
         public List<TerrainArea> TerrainAreas { get; } = new List<TerrainArea>();
+
+        /// <summary>FF-16: the things in the fight that can be used (barrels, lamps, stalls...), set by the scene.</summary>
+        public List<CombatProp> Props { get; } = new List<CombatProp>();
+
+        /// <summary>FF-16: the weather the fight is in (clear and still when the scene sets none).</summary>
+        public CombatWeather Weather { get; set; } = new CombatWeather();
 
         public static int TargetConcealmentDc(Combatant observer, Combatant target, bool ignoresConcealment = false)
         {
