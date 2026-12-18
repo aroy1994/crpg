@@ -147,6 +147,12 @@ namespace Crpg.Data
 
         /// <summary>Nobody's in.</summary>
         public string Nobody { get; set; }
+
+        /// <summary>FF-7: the household thinks well of the party: someone answers warmly (draft).</summary>
+        public string Welcome { get; set; }
+
+        /// <summary>FF-7: the household thinks ill of the party: the door stays barred at any hour, with this (draft).</summary>
+        public string Shut { get; set; }
     }
 
     public sealed class MealSettingData

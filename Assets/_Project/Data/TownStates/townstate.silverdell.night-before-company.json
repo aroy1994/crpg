@@ -1,0 +1,67 @@
+{
+  "id": "townstate.silverdell.night-before-company",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Company in the square",
+  "description": "FF-7 draft: On the Night Before, the Grey Company stand in the market lane under their banner.",
+  "scene": "Silverdell",
+  "why": "On the Night Before, the Grey Company stand in the market lane under their banner.",
+  "stages": [],
+  "allFlags": [
+    "flag.night-before-started"
+  ],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.night-before-done"
+  ],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [],
+  "wear": [],
+  "people": [
+    {
+      "name": "Company soldier 1",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        -1.4,
+        -8.6
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Company soldier 2",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        1.5,
+        -9.2
+      ],
+      "yaw": 170
+    },
+    {
+      "name": "Company soldier 3",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        -1.6,
+        -14
+      ],
+      "yaw": 10
+    },
+    {
+      "name": "Company soldier 4",
+      "model": "town-guard",
+      "tint": "company-grey",
+      "at": [
+        1.4,
+        -14.6
+      ],
+      "yaw": 0
+    }
+  ],
+  "hide": []
+}

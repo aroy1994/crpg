@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.pawnshop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tarrow's pawnshop",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Jem buys anything. Jem sells anything. Jem asks nothing. That's three good reasons to keep your purse shut."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Jem Tarrow",
+  "spot": null,
+  "radius": 5,
+  "fromHour": null,
+  "toHour": null
+}

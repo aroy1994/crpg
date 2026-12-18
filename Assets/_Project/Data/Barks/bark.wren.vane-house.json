@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.vane-house",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The surveyor's house",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Raven's nest. Walk past it slowly. Let them watch."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Trigger M4_VaneVisit",
+  "spot": null,
+  "radius": 6,
+  "fromHour": null,
+  "toHour": null
+}

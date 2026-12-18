@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.tent-field",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Tent Field",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "I slept here my first week. Third tent from the latrine. Don't ask how I chose."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Spot silverdell.tent-field",
+  "spot": null,
+  "radius": 8,
+  "fromHour": null,
+  "toHour": null
+}

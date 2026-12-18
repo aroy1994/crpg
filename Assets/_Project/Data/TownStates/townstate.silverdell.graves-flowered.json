@@ -1,0 +1,85 @@
+{
+  "id": "townstate.silverdell.graves-flowered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Graves flowered",
+  "description": "FF-7 draft: A week after the burying the families have planted late flowers between the new graves.",
+  "scene": "Silverdell",
+  "why": "A week after the burying the families have planted late flowers between the new graves.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 9,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.townstate.grave-flowers",
+      "name": "Flowers between the graves",
+      "why": "Flowers between the graves",
+      "at": [
+        -24.15,
+        40.6
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-nature/flower_patch",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": -205,
+          "scale": 0.55,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/flower_patch",
+          "offset": [
+            1.6999999999999993,
+            0
+          ],
+          "yaw": -142.10000000000002,
+          "scale": 0.55,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/flower_patch",
+          "offset": [
+            3.3999999999999986,
+            0
+          ],
+          "yaw": -79.20000000000005,
+          "scale": 0.55,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/flower_patch",
+          "offset": [
+            5.100000000000001,
+            0
+          ],
+          "yaw": -16.299999999999955,
+          "scale": 0.55,
+          "lift": 0
+        },
+        {
+          "model": "b2-nature/flower_patch",
+          "offset": [
+            6.800000000000001,
+            0
+          ],
+          "yaw": -313.4,
+          "scale": 0.55,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": []
+}

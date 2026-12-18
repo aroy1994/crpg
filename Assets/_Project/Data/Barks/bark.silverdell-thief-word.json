@@ -1,0 +1,17 @@
+{
+  "id": "bark.silverdell-thief-word",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Word of a thief",
+  "description": "FF-7 draft: for a week after the party is seen stealing, the town talks of it.",
+  "lines": [
+    "Mind your purse. That's the one I told you about.",
+    "Light fingers, that one. Saw it myself. Well, Nell did.",
+    "Lock the back door tonight."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "dayFlag": "flag.theft-seen-day",
+  "freshDays": 7
+}

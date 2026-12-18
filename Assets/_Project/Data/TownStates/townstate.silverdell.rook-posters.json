@@ -1,0 +1,72 @@
+{
+  "id": "townstate.silverdell.rook-posters",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Ashen's boards",
+  "description": "FF-7 draft: Once Inquisitor Rook arrives, the Ashen Order stand boards at the chapel steps and the well for their notices.",
+  "scene": "Silverdell",
+  "why": "Once Inquisitor Rook arrives, the Ashen Order stand boards at the chapel steps and the well for their notices.",
+  "stages": [
+    "B",
+    "C"
+  ],
+  "allFlags": [
+    "flag.rook-arrived"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.townstate.rook-board-chapel",
+      "name": "Ashen board at the chapel",
+      "why": "Ashen board at the chapel",
+      "at": [
+        -19.4,
+        15.2
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-boomtown/signboard",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 200,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.townstate.rook-board-well",
+      "name": "Ashen board at the well",
+      "why": "Ashen board at the well",
+      "at": [
+        -25.6,
+        -12.8
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-boomtown/signboard",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 160,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": []
+}

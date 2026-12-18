@@ -1,0 +1,20 @@
+{
+  "id": "bark.vance.hoar-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hoar Stone",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Human work. Crude, old, sincere.",
+    "Nothing of the other kind of stone about it, if that's what you were wondering."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place The Hoar Stone",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

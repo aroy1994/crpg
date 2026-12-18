@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.hamm-cottage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Old Hamm's cottage",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Hamm's nephew was Hobb. Good miner. Bad singer. I'm going to keep walking now."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Door Old Hamm's Cottage",
+  "spot": null,
+  "radius": 5,
+  "fromHour": null,
+  "toHour": null
+}

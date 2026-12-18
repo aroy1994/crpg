@@ -1,0 +1,21 @@
+{
+  "id": "bark.tobs.dice-caught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The dice table, caught cheating",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "First rule of cheating? Be shorter than everyone. You've failed the first rule."
+  ],
+  "requiresFlags": [
+    "flag.dice-caught"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": null,
+  "spot": "act.silverdell.dice",
+  "radius": 6,
+  "fromHour": null,
+  "toHour": null
+}

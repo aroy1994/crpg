@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.assay",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Assay House",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Brack weighs silver beautifully and secrets terribly."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place Assay house",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

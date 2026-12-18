@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.aldric",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Aldric's niche",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "By the Shield. You don't say it unless you mean to die keeping it."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": null,
+  "spot": "act.silverdell.shrine-aldric",
+  "radius": 3,
+  "fromHour": null,
+  "toHour": null
+}

@@ -179,6 +179,9 @@ namespace Crpg.Game.World
 
         /// <summary>The Mark shows: they cross themselves and step away.</summary>
         Fearful,
+
+        /// <summary>FF-7: word has gone round that the party steals: they keep a hand on their purse.</summary>
+        Wary,
     }
 
     /// <summary>FF-2: how a townsperson takes the party: standing, what they remember, the Mark and the story.</summary>
@@ -187,7 +190,7 @@ namespace Crpg.Game.World
         /// <summary>What the story has done that townsfolk remember (idempotent; asked before any greeting or price).</summary>
         public static void RememberStory(PartyState party, PeopleSettingsData settings)
         {
-            foreach (var when in settings.RememberWhen.Where(w => party.Flags.GetBool(w.Flag)))
+            foreach (var when in settings.RememberWhen.Where(w => NoticeBoard.IsSet(party, w.Flag)))
             {
                 party.People.Remember(when.Person, when.Memory);
             }
@@ -208,7 +211,7 @@ namespace Crpg.Game.World
                 return Greeting.Fearful;
             }
 
-            var warmth = party.People.Memories(person.Id).Sum(m => settings.Memory(m)?.Warmth ?? 0);
+            var warmth = Warmth(person.Id, party, settings);
             if (!string.IsNullOrEmpty(settings.SoldOutFlag) && party.Flags.GetBool(settings.SoldOutFlag) && warmth < 2
                 && (person.FactionId == null || !person.FactionId.Contains("blackwood")))
             {
@@ -216,7 +219,55 @@ namespace Crpg.Game.World
             }
 
             warmth += standing >= settings.WarmStanding ? 2 : standing <= settings.ColdStanding ? -2 : 0;
+            if (warmth < 2 && KnownThief(party, settings))
+            {
+                return Greeting.Wary;
+            }
+
             return warmth >= 2 ? Greeting.Warm : warmth <= -2 ? Greeting.Cold : Greeting.Polite;
+        }
+
+        /// <summary>
+        /// FF-7: how warm a person is from what they remember, plus a share of what the rest of their household
+        /// remembers (a home in the touch settings): help one of the Coombses and the whole house is kinder.
+        /// </summary>
+        public static int Warmth(string personId, PartyState party, PeopleSettingsData settings)
+        {
+            int Own(string id) => party.People.Memories(id).Sum(m => settings.Memory(m)?.Warmth ?? 0);
+            var warmth = Own(personId);
+            var home = Comfort.Settings(party.Registry).Touch?.Homes.FirstOrDefault(h => h.Household.Contains(personId));
+            if (home != null)
+            {
+                var rest = home.Household.Where(id => id != personId).Sum(Own);
+                warmth += (int)System.Math.Truncate(rest * settings.HouseholdShare);
+            }
+
+            return warmth;
+        }
+
+        /// <summary>FF-7: the party was seen stealing within the last few days, and word has gone round.</summary>
+        public static bool KnownThief(PartyState party, PeopleSettingsData settings)
+        {
+            if (string.IsNullOrEmpty(settings.ThiefDayFlag) || !party.Registry.TryGet<FlagData>(settings.ThiefDayFlag, out _))
+            {
+                return false;
+            }
+
+            var day = party.Flags.GetInt(settings.ThiefDayFlag);
+            return day > 0 && party.Clock.Day - day < settings.ThiefWordDays;
+        }
+
+        /// <summary>FF-7: the person's own words for the deed they remember most warmly (or coldly), or null.</summary>
+        public static IReadOnlyList<string> DeedLines(PersonData person, PartyState party, PeopleSettingsData settings)
+        {
+            if (person == null || party == null)
+            {
+                return null;
+            }
+
+            RememberStory(party, settings);
+            return party.People.Memories(person.Id).Select(settings.Memory).Where(m => m != null && m.Lines.Count > 0)
+                .OrderByDescending(m => System.Math.Abs(m.Warmth)).FirstOrDefault()?.Lines;
         }
 
         /// <summary>Their prices for the party: what they remember, multiplied together.</summary>
@@ -249,6 +300,7 @@ namespace Crpg.Game.World
             Greeting.Cold => new[] { "Hm.", "Keep walking.", "I've nothing to say to you." },
             Greeting.Spit => new[] { "Blackwood's dogs.", "You sold us. Don't you forget it.", "Get out of my sight." },
             Greeting.Fearful => new[] { "Saints preserve us...", "Keep back. Please.", "Don't touch me." },
+            Greeting.Wary => new[] { "Hands where I can see them.", "I've heard about you. Keep walking.", "My purse stays on my belt, thank you." },
             _ => new[] { "Good day.", "Mind how you go.", "Morning." },
         };
     }

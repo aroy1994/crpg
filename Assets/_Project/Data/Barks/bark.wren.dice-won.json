@@ -1,0 +1,21 @@
+{
+  "id": "bark.wren.dice-won",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The dice table, a big win",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Now buy everyone a drink, before someone decides you cheated."
+  ],
+  "requiresFlags": [
+    "flag.dice-won-big"
+  ],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": null,
+  "spot": "act.silverdell.dice",
+  "radius": 5,
+  "fromHour": null,
+  "toHour": null
+}

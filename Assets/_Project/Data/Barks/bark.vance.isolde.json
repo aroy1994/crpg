@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.isolde",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "St. Isolde's shrine",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "The patron of scholars and judges. I find her very reasonable."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": null,
+  "spot": "act.silverdell.shrine-isolde",
+  "radius": 3,
+  "fromHour": null,
+  "toHour": null
+}

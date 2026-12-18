@@ -494,6 +494,15 @@ namespace Crpg.Unity.World
             if (reaction == PartyReaction.Greet && greeting != Crpg.Game.World.Greeting.Polite)
             {
                 lines = Crpg.Game.World.PeopleReactions.Lines(greeting);
+                // FF-7: settings' words for the wary, and a person's own words for the deed they remember.
+                if (greeting == Crpg.Game.World.Greeting.Wary && PeopleBook.Settings.WaryLines.Count > 0)
+                {
+                    lines = PeopleBook.Settings.WaryLines;
+                }
+                else if (greeting == Crpg.Game.World.Greeting.Warm || greeting == Crpg.Game.World.Greeting.Cold)
+                {
+                    lines = Crpg.Game.World.PeopleReactions.DeedLines(_person, GameSession.PartyForScene(), PeopleBook.Settings) ?? lines;
+                }
             }
 
             LastSaid = lines[Mathf.Abs(_seed + (int)Time.time) % lines.Count];

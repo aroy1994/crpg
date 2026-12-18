@@ -1,0 +1,74 @@
+{
+  "id": "townstate.silverdell.mourning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mourning",
+  "description": "FF-7 draft: After the blast the town keeps candles burning for the dead at the lychgate, the chapel steps, the memorial and Brannoc's cairn, until the Ashen come.",
+  "scene": "Silverdell",
+  "why": "After the blast the town keeps candles burning for the dead at the lychgate, the chapel steps, the memorial and Brannoc's cairn, until the Ashen come.",
+  "stages": [
+    "A",
+    "B"
+  ],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.townstate.mourning-candles",
+      "name": "Candles for the dead",
+      "why": "Candles for the dead",
+      "at": [
+        -12.6,
+        38.6
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            -8.4,
+            -24
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            16.2,
+            -14.8
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            -2.9000000000000004,
+            0.6000000000000014
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [],
+  "hide": []
+}

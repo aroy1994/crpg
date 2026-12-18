@@ -17,7 +17,24 @@ namespace Crpg.Game.World
         public static string HomeLocked(PartyState party, string homeId)
         {
             var touch = Settings(party);
-            return touch.Home(homeId) != null && touch.HomesLocked(Activities.Hour(party)) ? touch.HomeLocked : null;
+            var home = touch.Home(homeId);
+            if (home != null && !string.IsNullOrEmpty(home.Shut) && Feeling(party, home) <= -HouseholdFeeling)
+            {
+                return touch.HomeLocked;
+            }
+
+            return home != null && touch.HomesLocked(Activities.Hour(party)) ? touch.HomeLocked : null;
+        }
+
+        /// <summary>FF-7: a household this warm (or this cold) toward the party answers the door differently.</summary>
+        public const int HouseholdFeeling = 2;
+
+        /// <summary>FF-7: the household's feeling for the party: what its people remember, added up.</summary>
+        public static int Feeling(PartyState party, HomeSettingData home)
+        {
+            var people = Week.Settings(party.Registry);
+            PeopleReactions.RememberStory(party, people);
+            return home.Household.Sum(id => party.People.Memories(id).Sum(m => people.Memory(m)?.Warmth ?? 0));
         }
 
         /// <summary>Who's behind a door now: an answer, a sleepy voice, or nobody (by the household's schedules).</summary>
@@ -29,6 +46,12 @@ namespace Crpg.Game.World
                 return null;
             }
 
+            var feeling = Feeling(party, home);
+            if (feeling <= -HouseholdFeeling && !string.IsNullOrEmpty(home.Shut))
+            {
+                return home.Shut;
+            }
+
             context ??= new PeopleContext { Raining = Comfort.RainingNow?.Invoke(party) ?? false, FlagSet = party.Flags.GetBool };
             var people = Week.Settings(party.Registry);
             var steps = home.Household
@@ -37,7 +60,7 @@ namespace Crpg.Game.World
                 .Select(p => TownPeople.Now(p, (party.Registry.TryGet<ScheduleData>(p.ScheduleId, out var schedule) ? schedule : null), party.Clock.Minutes, context, people))
                 .Where(s => s != null)
                 .ToList();
-            return steps.Any(s => s.Activity == ScheduleData.Home) ? home.Answer
+            return steps.Any(s => s.Activity == ScheduleData.Home) ? (feeling >= HouseholdFeeling && !string.IsNullOrEmpty(home.Welcome) ? home.Welcome : home.Answer)
                 : steps.Any(s => s.Activity == ScheduleData.Sleep) ? home.Asleep
                 : home.Nobody;
         }

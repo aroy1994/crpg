@@ -118,9 +118,11 @@ namespace Crpg.Game.Exploration
 
         /// <summary>The bark sets that apply in an area right now.</summary>
         public static IEnumerable<BarkData> Current(IEnumerable<BarkData> barks, string areaId, PartyState party) =>
-            barks.Where(b => (string.IsNullOrEmpty(b.AreaId) || b.AreaId == areaId)
-                && b.RequiresFlags.All(f => party.Flags.GetBool(f))
-                && !b.RequiresNotFlags.Any(f => party.Flags.GetBool(f))
+            // FF-7: companions' own lines are never the townsfolk's; int flags count when above zero; a dated set fades.
+            barks.Where(b => string.IsNullOrEmpty(b.Companion) && (string.IsNullOrEmpty(b.AreaId) || b.AreaId == areaId)
+                && b.RequiresFlags.All(f => Crpg.Game.World.NoticeBoard.IsSet(party, f))
+                && !b.RequiresNotFlags.Any(f => Crpg.Game.World.NoticeBoard.IsSet(party, f))
+                && (string.IsNullOrEmpty(b.DayFlag) || (party.Flags.GetInt(b.DayFlag) > 0 && party.Clock.Day - party.Flags.GetInt(b.DayFlag) < b.FreshDays))
                 && (!b.MarkHidden || (party.Standing.GetMarkStage() >= PlayerStanding.MarkVisibleFromStage && party.MarkCoveredByClothes)));
 
         /// <summary>Entering a new area starts a new visit.</summary>

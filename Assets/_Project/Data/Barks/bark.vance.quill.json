@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.quill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Quill",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Quill. Checking licences, I suppose. Mine's paid, Quill. Mine is always paid."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Master Quill",
+  "spot": null,
+  "radius": 6,
+  "fromHour": null,
+  "toHour": null
+}

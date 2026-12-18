@@ -114,6 +114,31 @@ namespace Crpg.Data
         /// <summary>Only while the Mark shows but is covered (gloves): "Gloves indoors?"</summary>
         public bool MarkHidden { get; set; }
 
+        /// <summary>
+        /// FF-7: a companion's own line (a companion ID): said once by that companion when the party comes near
+        /// <see cref="Near"/> or <see cref="Spot"/>, never by the townsfolk. Its lines are said one after another.
+        /// </summary>
+        public string Companion { get; set; }
+
+        /// <summary>FF-7: a scene object's name the party must be near (inside its box, or within <see cref="Radius"/>).</summary>
+        public string Near { get; set; }
+
+        /// <summary>FF-7: an activity spot ID the party must be near instead.</summary>
+        public string Spot { get; set; }
+
+        /// <summary>FF-7: how near, in meters (0: the default, 6).</summary>
+        public float Radius { get; set; }
+
+        /// <summary>FF-7: the hours it can be said (as town states count them), or null for any.</summary>
+        public int? FromHour { get; set; }
+
+        public int? ToHour { get; set; }
+
+        /// <summary>FF-7: an int flag holding the day something happened; the lines are heard for <see cref="FreshDays"/> after it.</summary>
+        public string DayFlag { get; set; }
+
+        public int FreshDays { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (Lines.Count == 0 || Lines.Any(string.IsNullOrWhiteSpace))
@@ -124,6 +149,16 @@ namespace Crpg.Data
             foreach (var line in Lines.Where(l => l != null && l.Split(' ').Length > 20))
             {
                 yield return $"\"{line}\" is too long for a bark (20 words at most)";
+            }
+
+            if (!string.IsNullOrEmpty(Companion) && string.IsNullOrEmpty(Near) && string.IsNullOrEmpty(Spot))
+            {
+                yield return "a companion's line needs a near or a spot";
+            }
+
+            if ((FromHour == null) != (ToHour == null))
+            {
+                yield return "fromHour and toHour go together";
             }
         }
 
@@ -142,6 +177,16 @@ namespace Crpg.Data
             if (!string.IsNullOrEmpty(AreaId))
             {
                 yield return new ContentReference("areaId", AreaId, typeof(AreaData));
+            }
+
+            if (!string.IsNullOrEmpty(Companion))
+            {
+                yield return new ContentReference("companion", Companion, typeof(CompanionData));
+            }
+
+            if (!string.IsNullOrEmpty(DayFlag))
+            {
+                yield return new ContentReference("dayFlag", DayFlag, typeof(FlagData));
             }
         }
     }

@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.lucky-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Lucky Strike",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "First silver buys the round. Hobb's round. I drank it."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Area area.lucky-strike",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

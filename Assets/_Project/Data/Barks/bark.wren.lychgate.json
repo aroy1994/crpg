@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.lychgate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lychgate",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "I carry a rubbing of a stone like this. Forty-one names. I read it when I can't sleep."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Lychgate Roof",
+  "spot": null,
+  "radius": 4,
+  "fromHour": null,
+  "toHour": null
+}

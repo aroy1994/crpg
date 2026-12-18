@@ -1,0 +1,122 @@
+{
+  "id": "townstate.silverdell.after-council-glad",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glad after the council",
+  "description": "FF-7 draft: The sale is off: the Lady's banners out at the market, a table of food and drink, people lingering.",
+  "scene": "Silverdell",
+  "why": "The sale is off: the Lady's banners out at the market, a table of food and drink, people lingering.",
+  "stages": [
+    "E"
+  ],
+  "allFlags": [
+    "flag.m7-sale-cancelled"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [
+    {
+      "id": "vignette.townstate.glad-banners",
+      "name": "The Lady's banners",
+      "why": "The Lady's banners",
+      "at": [
+        -3.6,
+        -5.6
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/banner_pole",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/banner_pole",
+          "offset": [
+            7.2,
+            0
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.townstate.glad-table",
+      "name": "A table of food and drink",
+      "why": "A table of food and drink",
+      "at": [
+        0,
+        -19.6
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-dressing/table",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-dressing/market_goods",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 0.7,
+          "lift": 0.8
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [
+    {
+      "name": "Glad miner",
+      "model": "town-miner",
+      "tint": null,
+      "at": [
+        -1.4,
+        -20.8
+      ],
+      "yaw": 20
+    },
+    {
+      "name": "Glad farmhand",
+      "model": "farmhand",
+      "tint": "green",
+      "at": [
+        1.4,
+        -20.6
+      ],
+      "yaw": 330
+    },
+    {
+      "name": "Glad weaver",
+      "model": "weaver",
+      "tint": "ochre",
+      "at": [
+        0.2,
+        -18.3
+      ],
+      "yaw": 180
+    }
+  ],
+  "hide": []
+}

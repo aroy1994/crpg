@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.chapel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The chapel",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Father Tobin keeps the old rites well. Better than he knows, perhaps."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place Chapel of St. Wendel",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

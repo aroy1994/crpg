@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.list-of-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The list of the dead",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Nine. I'll remember the number. I'm sorry; I'm not good at names."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": null,
+  "spot": "act.silverdell.memorial",
+  "radius": 4,
+  "fromHour": null,
+  "toHour": null
+}

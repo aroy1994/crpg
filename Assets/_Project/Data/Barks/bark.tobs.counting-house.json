@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.counting-house",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The counting-house",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Glass windows. In the Diggings. That's not a bank, that's a boast."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Place House Fennimore counting-house",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

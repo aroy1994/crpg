@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.tailings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The tailings ponds",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Crushed rock and water. No birds. The Collegium would call it 'instructive'."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place Tailings ponds",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

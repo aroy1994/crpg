@@ -590,6 +590,11 @@ namespace Crpg.Game.World
             if (won > 0)
             {
                 party.Purse.Add(won);
+                var dice = Settings(party.Registry).Dice;
+                if (won >= dice.BigWinCopper && !string.IsNullOrEmpty(dice.BigWinFlag))
+                {
+                    party.Flags.Set(dice.BigWinFlag, true);
+                }
             }
             else if (won < 0)
             {

@@ -36,6 +36,7 @@ namespace Crpg.Editor
             // DD-4: the scenes are rebuilt from scratch, so their world objects go back in from the data.
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();
+            Dressing.TownStatePlacer.PlaceAll();
             report.Add("world objects placed (see Logs/world-objects-placed.txt)");
             // FF-A: the benches, fires, anvils and graves townsfolk use, found from the furniture just placed.
             World.UseSpotPlacer.ScanAndPlaceAll();
@@ -66,6 +67,7 @@ namespace Crpg.Editor
         {
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();
+            Dressing.TownStatePlacer.PlaceAll();
             Dressing.GroundCoverPlacer.PlaceAll();
             Dressing.GroundingCheck.CheckAll();
             EditorApplication.Exit(0);

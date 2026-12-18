@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.lamp-room",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The lamp room",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "They keep the lamps of the dead burning, or at least hanging. A watch kept. Interesting instinct."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place Lamp room",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

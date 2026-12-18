@@ -32,6 +32,8 @@ namespace Crpg.Editor.Dressing
             ["moss"] = new Color(0.25f, 0.33f, 0.16f, 0.75f),
             ["ruts"] = new Color(0.27f, 0.21f, 0.15f, 0.75f),
             ["puddle"] = new Color(0.16f, 0.18f, 0.2f, 0.55f),
+            // FF-7: hoarfrost on the grass late in Leaffall (plain white frost: violet frost is the Elder Age's alone).
+            ["frost"] = new Color(0.86f, 0.89f, 0.92f, 0.42f),
         };
 
         [MenuItem("Crpg/World/Place Set Dressing")]
@@ -80,7 +82,7 @@ namespace Crpg.Editor.Dressing
 
         public static void PlaceFromCommandLine() => PlaceAll();
 
-        private static int Vignette(Transform root, VignetteData data, StringBuilder report)
+        internal static int Vignette(Transform root, VignetteData data, StringBuilder report)
         {
             var group = new GameObject("Vignette " + data.Name);
             group.transform.SetParent(root, false);
@@ -125,7 +127,7 @@ namespace Crpg.Editor.Dressing
             return count;
         }
 
-        private static void Wear(Transform root, WearData data, int index, StringBuilder report)
+        internal static void Wear(Transform root, WearData data, int index, StringBuilder report)
         {
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             Object.DestroyImmediate(quad.GetComponent<Collider>());

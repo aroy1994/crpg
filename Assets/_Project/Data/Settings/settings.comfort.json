@@ -205,7 +205,9 @@
           ],
           "answer": "Hester Coombs opens the door a crack, sees who it is, and doesn't open it further. \"It's late. Come by in the day.\"",
           "asleep": "A boy's voice, close behind the door, \"Mam, there's someone,\" and a woman's, further off, \"Back to bed.\"",
-          "nobody": "Nobody answers. The Coombs house is dark."
+          "nobody": "Nobody answers. The Coombs house is dark.",
+          "welcome": "Hester opens the door wide. \"It's you. Come in, come in, Pip's been asking.\"",
+          "shut": "\"Not you. Not in this house.\" The bar drops on the other side."
         },
         {
           "home": "home.gerta-stone",
@@ -214,7 +216,9 @@
           ],
           "answer": "Gerta Stone's voice, through the wood, \"I'm not opening to anyone after dark. Saints keep you.\"",
           "asleep": "Nothing, then a cough, then nothing. Gerta Stone is asleep, or wants you to think so.",
-          "nobody": "Nobody answers. Gerta Stone isn't home."
+          "nobody": "Nobody answers. Gerta Stone isn't home.",
+          "welcome": "Gerta opens at once. \"Friend. The kettle's on.\"",
+          "shut": "Gerta's voice through the boards: \"I've nothing for you. Go.\""
         },
         {
           "home": "home.diggings-shack",
@@ -223,7 +227,9 @@
           ],
           "answer": "Ezra Coyle shouts without opening, \"Nothing to steal and nothing to sell! Go on!\"",
           "asleep": "Snoring, loud and steady, through the planks.",
-          "nobody": "Nobody answers. The shack is empty and the latch is tied."
+          "nobody": "Nobody answers. The shack is empty and the latch is tied.",
+          "welcome": "Ezra pulls the door back. \"Oh, it's you lot. In you come, mind the bucket.\"",
+          "shut": "\"Clear off,\" from inside. The door doesn't move."
         },
         {
           "home": "home.old-hamm",
@@ -232,7 +238,9 @@
           ],
           "answer": "Old Hamm opens up, a lamp in his hand, and peers out. \"Not a lamp gone out, is it? No? Then good night to you.\"",
           "asleep": "Inside, a dog growls once and is hushed by a sleepy old voice.",
-          "nobody": "Nobody answers. Old Hamm is out with his lamps."
+          "nobody": "Nobody answers. Old Hamm is out with his lamps.",
+          "welcome": "Old Hamm is at the door before you've knocked twice. \"Come in, come in. Sit by the fire.\"",
+          "shut": "\"I know who you are.\" Old Hamm doesn't open."
         }
       ]
     }

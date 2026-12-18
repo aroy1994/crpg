@@ -1,0 +1,47 @@
+{
+  "id": "townstate.silverdell.blackwood-diggings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood's men in the Diggings",
+  "description": "FF-7 draft: After Sir Garrick's surveyor has called, Blackwood men-at-arms stand about Shack Lane by day, until the council.",
+  "scene": "Silverdell",
+  "why": "After Sir Garrick's surveyor has called, Blackwood men-at-arms stand about Shack Lane by day, until the council.",
+  "stages": [],
+  "allFlags": [
+    "flag.m4-vane-visited"
+  ],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.m7-done"
+  ],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": 7,
+  "toHour": 20,
+  "vignettes": [],
+  "wear": [],
+  "people": [
+    {
+      "name": "Blackwood man by the shacks",
+      "model": "blackwood-man-at-arms",
+      "tint": null,
+      "at": [
+        37.4,
+        -10.2
+      ],
+      "yaw": 250
+    },
+    {
+      "name": "Blackwood man on the lane",
+      "model": "blackwood-man-at-arms",
+      "tint": null,
+      "at": [
+        40.6,
+        -13.8
+      ],
+      "yaw": 300
+    }
+  ],
+  "hide": []
+}

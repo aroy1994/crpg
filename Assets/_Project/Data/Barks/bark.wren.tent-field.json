@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.tent-field",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Tent Field",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Children in tents, Leaffall coming. Somebody should be ashamed. I'll settle for somebody being useful."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Spot silverdell.tent-field",
+  "spot": null,
+  "radius": 8,
+  "fromHour": null,
+  "toHour": null
+}

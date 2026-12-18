@@ -27,6 +27,9 @@ namespace Crpg.Unity.World
             {
                 gameObject.AddComponent<ComfortDirector>();
                 gameObject.AddComponent<TouchDirector>();
+                // FF-7: the town's looks with the story and calendar, and the companions' words for places.
+                gameObject.AddComponent<TownStateDirector>();
+                gameObject.AddComponent<CompanionLinesDirector>();
             }
         }
 

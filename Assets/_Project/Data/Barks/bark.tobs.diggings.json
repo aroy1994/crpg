@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.diggings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Diggings",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Back way's behind the Strike's woodpile. Not that I'd know."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Area area.silverdell-diggings",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

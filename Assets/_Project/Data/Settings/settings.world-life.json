@@ -191,19 +191,31 @@
           "id": "helped",
           "priceFactor": 0.9,
           "warmth": 1,
-          "words": "Remembers the help you gave."
+          "words": "Remembers the help you gave.",
+          "lines": [
+            "You again. Good. I owe you one, and I don't forget.",
+            "Here's the help. Sit a while, if you've time."
+          ]
         },
         {
           "id": "saved-kin",
           "priceFactor": 0.8,
           "warmth": 2,
-          "words": "Owes you for someone close to them."
+          "words": "Owes you for someone close to them.",
+          "lines": [
+            "You brought ours up out of the dark. Saints keep you.",
+            "Anything you need. Anything. Ask."
+          ]
         },
         {
           "id": "stole",
           "priceFactor": 1.25,
           "warmth": -2,
-          "words": "Saw you steal, or knows you did."
+          "words": "Saw you steal, or knows you did.",
+          "lines": [
+            "I know what you took. Don't come near my door.",
+            "Thief. Keep walking."
+          ]
         },
         {
           "id": "rude",
@@ -216,14 +228,22 @@
           "suffix": "-kind",
           "priceFactor": 0.9,
           "warmth": 2,
-          "words": "Remembers a kindness you did them."
+          "words": "Remembers a kindness you did them.",
+          "lines": [
+            "You did right by me. I tell everyone.",
+            "There's my friend. Come here."
+          ]
         },
         {
           "id": "selfish-favour",
           "suffix": "-selfish",
           "priceFactor": 1.1,
           "warmth": -2,
-          "words": "Remembers how you handled their favour."
+          "words": "Remembers how you handled their favour.",
+          "lines": [
+            "Oh. You.",
+            "I remember how you dealt with me."
+          ]
         },
         {
           "id": "confided",
@@ -238,6 +258,16 @@
           "priceFactor": 1,
           "warmth": -1,
           "words": "Ashamed of something you showed them."
+        },
+        {
+          "id": "saved-them",
+          "priceFactor": 0.8,
+          "warmth": 3,
+          "words": "You pulled them out of the mine alive.",
+          "lines": [
+            "You pulled me out of the dark. I won't forget it.",
+            "I'd be under the hill but for you."
+          ]
         }
       ],
       "rememberWhen": [
@@ -265,7 +295,25 @@
           "flag": "flag.s3-cure-wakeroot",
           "person": "person.elsa-reed",
           "memory": "helped"
+        },
+        {
+          "flag": "flag.m1-miner-saved",
+          "person": "person.dace-hollin",
+          "memory": "saved-them"
+        },
+        {
+          "flag": "flag.m3-miners-saved",
+          "person": "person.durgan-ironvein",
+          "memory": "helped"
         }
+      ],
+      "thiefDayFlag": "flag.theft-seen-day",
+      "thiefWordDays": 7,
+      "householdShare": 0.5,
+      "waryLines": [
+        "I've heard about you. Hands where I can see them.",
+        "My purse stays on my belt, thank you.",
+        "Nell says you've light fingers. Keep walking."
       ]
     },
     "animation": {

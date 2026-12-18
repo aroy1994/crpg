@@ -1,0 +1,152 @@
+{
+  "id": "townstate.silverdell.funeral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The burying",
+  "description": "FF-7 draft: The Lady's notice calls every household to the burying at the noon bell on Marasday: mourners at the new graves, candles at each grave's foot.",
+  "scene": "Silverdell",
+  "why": "The Lady's notice calls every household to the burying at the noon bell on Marasday: mourners at the new graves, candles at each grave's foot.",
+  "stages": [],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 2,
+  "toDay": 8,
+  "weekdays": [
+    "Marasday"
+  ],
+  "fromHour": 10,
+  "toHour": 15,
+  "vignettes": [
+    {
+      "id": "vignette.townstate.funeral-candles",
+      "name": "Candles at the graves",
+      "why": "Candles at the graves",
+      "at": [
+        -25,
+        39.3
+      ],
+      "yaw": 0,
+      "pieces": [
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            1.6999999999999993,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            3.3999999999999986,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            5.100000000000001,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            6.800000000000001,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        },
+        {
+          "model": "b2-story/candle_cluster",
+          "offset": [
+            8.5,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "wear": [],
+  "people": [
+    {
+      "name": "Mourner 1",
+      "model": "laborer",
+      "tint": "slate",
+      "at": [
+        -24.7,
+        43.1
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Mourner 2",
+      "model": "weaver",
+      "tint": "plum",
+      "at": [
+        -23,
+        43.1
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Mourner 3",
+      "model": "town-miner",
+      "tint": "slate",
+      "at": [
+        -21.3,
+        43.1
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Mourner 4",
+      "model": "dwarf-miner",
+      "tint": null,
+      "at": [
+        -19.599999999999998,
+        43.1
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Mourner 5",
+      "model": "elder",
+      "tint": "slate",
+      "at": [
+        -17.9,
+        43.1
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Mourner 6",
+      "model": "farmhand",
+      "tint": "slate",
+      "at": [
+        -16.2,
+        43.1
+      ],
+      "yaw": 180
+    }
+  ],
+  "hide": []
+}

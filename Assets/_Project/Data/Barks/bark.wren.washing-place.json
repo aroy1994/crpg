@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.washing-place",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The washing place",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "My mother washed at a stream like this. I don't remember her face. I remember her hands."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Spot silverdell.washing-place",
+  "spot": null,
+  "radius": 6,
+  "fromHour": null,
+  "toHour": null
+}

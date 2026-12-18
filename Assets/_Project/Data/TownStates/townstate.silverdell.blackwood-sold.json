@@ -1,0 +1,47 @@
+{
+  "id": "townstate.silverdell.blackwood-sold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blackwood holds the town",
+  "description": "FF-7 draft: The party gave Blackwood the proof: Blackwood men-at-arms stand at the guildhall and the market.",
+  "scene": "Silverdell",
+  "why": "The party gave Blackwood the proof: Blackwood men-at-arms stand at the guildhall and the market.",
+  "stages": [
+    "E"
+  ],
+  "allFlags": [
+    "flag.m7-proof-blackwood"
+  ],
+  "anyFlags": [],
+  "notFlags": [],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [],
+  "wear": [],
+  "people": [
+    {
+      "name": "Blackwood man at the guildhall",
+      "model": "blackwood-man-at-arms",
+      "tint": null,
+      "at": [
+        24.6,
+        17.6
+      ],
+      "yaw": 180
+    },
+    {
+      "name": "Blackwood man at the market",
+      "model": "blackwood-man-at-arms",
+      "tint": null,
+      "at": [
+        -2,
+        -6.2
+      ],
+      "yaw": 180
+    }
+  ],
+  "hide": []
+}

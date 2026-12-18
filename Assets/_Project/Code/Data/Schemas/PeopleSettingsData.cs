@@ -85,6 +85,18 @@ namespace Crpg.Data
         /// <summary>This flag set means the party sold the Lady's valley to Blackwood: some spit at their feet.</summary>
         public string SoldOutFlag { get; set; } = "flag.m7-proof-blackwood";
 
+        /// <summary>FF-7: an int flag with the day the party was last seen stealing; word of it goes round for <see cref="ThiefWordDays"/>.</summary>
+        public string ThiefDayFlag { get; set; } = "flag.theft-seen-day";
+
+        public int ThiefWordDays { get; set; } = 7;
+
+        /// <summary>FF-7: what the wary say to a known thief (draft).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> WaryLines { get; set; } = new List<string>();
+
+        /// <summary>FF-7: a share of what one of a household remembers warms or cools the rest (0.5: half).</summary>
+        public double HouseholdShare { get; set; } = 0.5;
+
         // ---- Memory ----
 
         /// <summary>What a remembered thing does to a person's prices (a factor) and greeting (warm or cold).</summary>
@@ -161,5 +173,9 @@ namespace Crpg.Data
 
         /// <summary>FF-3: memory ids ending with this share the effect (favours' "-kind" and "-selfish").</summary>
         public string Suffix { get; set; }
+
+        /// <summary>FF-7: what they say when they meet the party and this is what they remember most (draft).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> Lines { get; set; } = new List<string>();
     }
 }

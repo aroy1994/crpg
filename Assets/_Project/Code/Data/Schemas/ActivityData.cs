@@ -311,6 +311,11 @@ namespace Crpg.Data
 
         /// <summary>Approval when caught cheating, or when the cheat wins: [companion id] = amount.</summary>
         public Dictionary<string, int> CheatApproval { get; set; } = new Dictionary<string, int>();
+
+        /// <summary>FF-7: a round won for at least this much sets <see cref="BigWinFlag"/> (a companion remarks on it).</summary>
+        public int BigWinCopper { get; set; } = 5;
+
+        public string BigWinFlag { get; set; }
     }
 
     public sealed class OpponentSettingData

@@ -1,0 +1,28 @@
+{
+  "id": "townstate.silverdell.after-council-sullen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sullen after the council",
+  "description": "FF-7 draft: The sale goes on: the tinker has packed up and gone, and the market is quiet.",
+  "scene": "Silverdell",
+  "why": "The sale goes on: the tinker has packed up and gone, and the market is quiet.",
+  "stages": [
+    "E"
+  ],
+  "allFlags": [],
+  "anyFlags": [],
+  "notFlags": [
+    "flag.m7-sale-cancelled"
+  ],
+  "fromDay": 0,
+  "toDay": 0,
+  "weekdays": [],
+  "fromHour": null,
+  "toHour": null,
+  "vignettes": [],
+  "wear": [],
+  "people": [],
+  "hide": [
+    "Vignette Tinker's pitch"
+  ]
+}

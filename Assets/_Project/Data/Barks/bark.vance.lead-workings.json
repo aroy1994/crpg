@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.lead-workings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The old lead workings",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Ordinary tunnels, ordinary rot. How restful."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Place Old lead workings",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

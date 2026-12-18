@@ -76,6 +76,13 @@ namespace Crpg.Tests.PlayMode
                         party.MainCharacter.Build.Appearance.Body = "body.model.dwarf-miner";
                     }
 
+                    // FF-7: "day:<n>" moves the clock to that day (day 1 is 3 Leaffall) before the hour.
+                    if (System.Array.Find(f.Length > 8 ? f[8].Split(new[] { '|', ',' }, System.StringSplitOptions.RemoveEmptyEntries) : new string[0], a => a.Trim().StartsWith("day:")) is string dayAt)
+                    {
+                        var toDay = int.Parse(dayAt.Trim().Substring(4), CultureInfo.InvariantCulture);
+                        party.Clock.Advance(System.Math.Max(0, toDay - party.Clock.Day) * Crpg.Game.Party.PartyClock.MinutesPerDay);
+                    }
+
                     party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
                     // Optional 9th field: comma-separated actions: "weather:rain", "alt", "open:<wo id>".
                     var actions = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(System.Linq.Enumerable.SelectMany(System.Linq.Enumerable.Skip(f, 8), field => field.Split(',')), a => a.Trim()));

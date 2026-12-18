@@ -1,0 +1,20 @@
+{
+  "id": "bark.tobs.hoar-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Hoar Stone",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Halflings leave bread at stones like this. Just in case.",
+    "Just in case of what, nobody says."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Place The Hoar Stone",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.fresh-row",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The fresh row",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Wood markers. They'll be stone by spring if the Lady has her way. Ours never were."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Fresh Grave",
+  "spot": null,
+  "radius": 5,
+  "fromHour": null,
+  "toHour": null
+}

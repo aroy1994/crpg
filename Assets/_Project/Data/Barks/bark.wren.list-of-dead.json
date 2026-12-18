@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.list-of-dead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The list of the dead",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Will and Tam. Brothers. Somebody's whole house on one line."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": null,
+  "spot": "act.silverdell.memorial",
+  "radius": 4,
+  "fromHour": null,
+  "toHour": null
+}

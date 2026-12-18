@@ -1,0 +1,19 @@
+{
+  "id": "bark.vance.mine-hill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The mine hill",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "The gate's shut on the most interesting hole in the Empire. A tragedy of priorities."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.aurelian-vance",
+  "near": "Area area.mine-hill",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

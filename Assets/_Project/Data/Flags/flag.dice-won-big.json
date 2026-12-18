@@ -1,0 +1,10 @@
+{
+  "id": "flag.dice-won-big",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Won big at dice",
+  "description": "FF-7: the party won a round at the top stake at the Lucky Strike's dice (Wren remarks on it).",
+  "type": "bool",
+  "default": false,
+  "setBy": "Activities settle (dice.bigWinFlag in settings.activities)."
+}

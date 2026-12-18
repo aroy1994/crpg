@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.spears",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The spears by the camp",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Every spear in that rack has a name scratched on the shaft. Mine's the fourth from the left. Was."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Vignette Stacked spears",
+  "spot": null,
+  "radius": 4,
+  "fromHour": null,
+  "toHour": null
+}

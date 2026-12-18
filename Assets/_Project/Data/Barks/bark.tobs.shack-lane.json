@@ -1,0 +1,19 @@
+{
+  "id": "bark.tobs.shack-lane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shack Lane at night",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Don't walk the middle of the lane. Walk the edge, where the shadows are on your side."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.tobias-underhill",
+  "near": "Spot silverdell.shack-lane",
+  "spot": null,
+  "radius": 8,
+  "fromHour": 20,
+  "toHour": 5
+}

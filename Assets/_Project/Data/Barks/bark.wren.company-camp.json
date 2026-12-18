@@ -1,0 +1,19 @@
+{
+  "id": "bark.wren.company-camp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Grey Company camp",
+  "description": "FF-7 draft (docs/world/dell-valley.md 6c): said once by the companion near the place.",
+  "lines": [
+    "Home, for a while. Gorse still shouts the same three words."
+  ],
+  "requiresFlags": [],
+  "requiresNotFlags": [],
+  "markHidden": false,
+  "companion": "companion.wren-ashby",
+  "near": "Place Grey Company camp",
+  "spot": null,
+  "radius": 0,
+  "fromHour": null,
+  "toHour": null
+}

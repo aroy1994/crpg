@@ -86,3 +86,31 @@ Spec: `docs/systems/batch-13.md`. One line per task as it lands; the build secti
   - knock on doors. Homes are barred at night, and someone answers by their schedule.
 - Shutters close in the rain. Three new books sit on the home shelves.
 - Everything shows under Alt. New IDs and text: see FF-6's Result in TASKS.md.
+
+## FF-7: The world remembers
+- Silverdell changes with the story and the calendar (town states), remembers deeds (households, thanks, word of a thief), and the companions have 38 lines for places and pastimes, each said once.
+
+### Reactivity map
+| State or reaction | What you see or hear | Triggered by |
+|---|---|---|
+| `townstate.silverdell.mourning` | candles at the lychgate, chapel steps, memorial and Brannoc's cairn | stages A–B (until M4 starts) |
+| `townstate.silverdell.funeral` | six mourners at the new graves, candles at each grave | day 2–8, Marasday, 10:00–15:00 (the first Marasday, day 8) |
+| `townstate.silverdell.graves-flowered` | flowers between the graves | from day 9 |
+| `townstate.silverdell.rook-posters` | the Ashen's boards at the chapel steps and the well | stages B–C, `flag.rook-arrived` |
+| `townstate.silverdell.blackwood-diggings` | two Blackwood men-at-arms in Shack Lane | `flag.m4-vane-visited`, not `flag.m7-done`, 7:00–20:00 |
+| `townstate.silverdell.night-before-company` | four Grey Company soldiers in the market lane | `flag.night-before-started`, not `flag.night-before-done` |
+| `townstate.silverdell.after-council-glad` | the Lady's banners, a table of food, three glad townsfolk | stage E, `flag.m7-sale-cancelled` |
+| `townstate.silverdell.after-council-sullen` | the tinker's pitch gone | stage E, not `flag.m7-sale-cancelled` |
+| `townstate.silverdell.blackwood-sold` | Blackwood men at the guildhall and the market | stage E, `flag.m7-proof-blackwood` |
+| `townstate.silverdell.frost` | hoarfrost patches on the green, graveyard and fields | from day 18, 5:00–9:00 |
+| `townstate.silverdell.corvins-night` | candles on every new grave, the lychgate and the chapel steps | day 29 (1 Frostfall), 17:00–24:00 |
+| The memorial (FF-4) | cairn, painted board, cut stone, a new line | story stage and gifts |
+| Household doors | warm welcome / barred at any hour | the household's memories add up to +2 / −2 |
+| Greetings | a person's own words for the deed they remember | memories with lines (saved, helped, stolen from, favours) |
+| Word of a thief | wary greetings and street talk | `flag.theft-seen-day`, for 7 days |
+| Dace Hollin, Durgan | thanks | `flag.m1-miner-saved`, `flag.m3-miners-saved` (int) |
+| Companion lines (38) | Wren, Tobs or Vance remarks, once | the party near the line's place (and hours, flags) |
+| Dice table | Wren refuses, then remarks on a big win; Tobs delights, mocks a caught cheat; Vance watches | `act.silverdell.dice`, `flag.dice-won-big`, `flag.dice-caught` |
+
+New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.*` / `bark.tobs.*` / `bark.vance.*`, `bark.silverdell-thief-word`, `flag.dice-won-big`, memory `saved-them`, greeting `Wary`, wear kind `frost`. New text (draft): the states' reasons, the companion lines (from the doc), thief barks and wary lines, deed lines, household welcome and shut lines.
+
