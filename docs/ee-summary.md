@@ -12,3 +12,13 @@
 - Shift-click on any exit opens the travel map. The developer switch can unlock every area except the prologue.
 - Tests: 18 EditMode, 4 PlayMode (all pass).
 - Screenshots: `docs/screenshots/EE-1-1..3.jpg`.
+
+## EE-2 Ground cover in every outdoor scene
+
+- 12 Blender clumps: grass in three kinds, three wildflowers, fern, weeds, moss, reeds, wheat and kale.
+- A wind-swayed, distance-faded shader draws them instanced from a per-scene bake: Silverdell 28k clumps, the Burnt Mill 6k, the Deepdelve Gate 7k.
+- The cover follows the painted ground: bare on paths, reeds by water, weeds at walls, ferns under trees, crops in Silverdell's fields.
+- Quality sets the share drawn and how far: Low 40% / 30 m, Medium 70% / 45 m, High all / 60 m.
+- Medium in the outdoor scenes: 221–290 fps clear, 217–280 fps with rain forced on.
+- Tests: 3 EditMode, 3 PlayMode (all pass).
+- Screenshots: `docs/screenshots/EE-2-*-before/after.jpg`.

@@ -2824,9 +2824,43 @@ Owner decision 2026-12-17: the player can travel freely between any area they ha
   2. Should the Breach close once M6 is done (`flag.m6-done`)? It's open now, as its exit is.
   3. Should all travel close after "Go to the council" (`flag.m7-council-begun`)? (Recommend: yes, it's the point of no return.)
 
-## [ ] EE-2 Ground cover in every outdoor scene (owner addition to DD-7)
+## [x] EE-2 Ground cover in every outdoor scene (owner addition to DD-7)
 Owner addition approved 2026-12-17 for DD-7; it arrived after DD-7 was finished. A full ground-cover pass in every outdoor scene: grass, wildflowers, ferns, weeds at wall bases, moss, reeds by water, crops in fields; wind sway; thinned on paths; distance fade and density by Quality level.
 **Done when:** every outdoor scene has ground cover, and Medium holds 60 fps there (perftest, also with `-perfweather rain`). Before-and-after screenshots.
+**Result (2026-12-17):** done.
+- **Models:** 12 low-poly ground-cover clumps made in Blender (`Tools/Blender/build_ground_cover.py`, two rounds of previews, `Previews/ground_cover_*.png`). They are painted in vertex colours, dark at the root and light at the tips, 36–250 triangles each:
+  - meadow grass, short grass and dry grass
+  - wildflowers in white, yellow and blue
+  - fern, broad-leaved weeds, moss, reeds with seed heads, wheat and kale
+- **Shader** `Crpg/World/GroundCover`:
+  - The top of each clump sways in the wind: a slow swell with a quicker flutter, stronger when the weather turns grey or wet.
+  - Each clump's brightness and warmth change a little with where it stands.
+  - It takes the scene's light, shadows and fog.
+  - At the edge of the drawn area the clumps fade out with a dither, so there's no hard line.
+- **Placement** (Crpg > World > Place Ground Cover, also part of the Batch 12 rebuild) writes one bake per scene (`Art/Generated/GroundCover/Bakes`):
+  - The painted ground's mud, wet mud and gravel mix decides where grass grows, so paths, yards and puddles stay bare.
+  - Nothing grows under roofs, props or wear patches, or in water.
+  - Reeds grow within 1.6 m of water, on grassy banks only.
+  - Weeds, moss and tall grass grow at the foot of walls and buildings.
+  - Ferns grow around trees.
+  - Wheat and kale grow in rows in plots beyond Silverdell's north and south fences.
+  - Wildflowers come in patches, one colour to a patch.
+  - Clump counts: Silverdell 28,477, the Burnt Mill 5,967, the Deepdelve Gate 7,243.
+- **Drawing** (`GroundCover`): no GameObjects. The clumps are sorted into 16 m cells, and the cells near the camera's focus that the camera can see are drawn instanced. The Quality level sets the share drawn and how far: Low 40% within 30 m, Medium 70% within 45 m, High all within 60 m. No shadows are cast.
+- **Frame rate** (0.1.7 test build, 1920×1080, RTX 4050 laptop). Medium in the outdoor scenes, average with the 1% low in brackets:
+
+  | Scene | Clear | Rain forced on |
+  |---|---|---|
+  | Silverdell | 221 (129) | 217 (141) |
+  | The Burnt Mill | 276 (167) | 269 (160) |
+  | The Deepdelve Gate | 290 (171) | 280 (143) |
+
+  Silverdell on High is 199 fps (0.1.6: 218). Logs: `Logs/ee2-perf*.txt`.
+- **Tests:** `GroundCoverBakeTests` (EditMode, 3: the file format, a bake with grass in each outdoor scene, crops in Silverdell, reeds at the Burnt Mill) and `GroundCoverSceneTests` (PlayMode, 3: every outdoor scene has its cover with 12 meshes and draws near the camera; Quality sets the share drawn). All pass, with content validation and the Greybox and Dressing scene tests: 47 passed, 0 failed.
+- Screenshots: `docs/screenshots/EE-2-1..4-before.jpg` and `-after.jpg`: Old Dell, the camp and the fields, the Burnt Mill, the Deepdelve Gate. The weather differs between some before and after pairs, because the screenshot run picks it.
+- **Questions:**
+  1. Should the fields have a crop the owner prefers (barley, oats, a vegetable plot)? (Recommend: keep wheat and kale until GD's farm doc says otherwise.)
+  2. Clumps cast no shadows, to save frame time. Should High turn grass shadows on? (Recommend: no; at this camera distance they barely show.)
 
 ## [ ] EE-3 Full daily lives for named townsfolk (owner addition to DD-9)
 Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished. Every named NPC gets a full daily schedule (wake, work, meals, tavern, home, sleep) driven by the day clock (building on DD-9's routines and DD-10's homes), with reactions to rain, night, the party and crimes; small interactions between townsfolk (buying at stalls, greetings, children playing, the watch patrolling); and a journal line saying where each person usually is at this hour.

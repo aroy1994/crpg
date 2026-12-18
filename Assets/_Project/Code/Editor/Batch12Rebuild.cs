@@ -35,6 +35,9 @@ namespace Crpg.Editor
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();
             report.Add("world objects placed (see Logs/world-objects-placed.txt)");
+            // EE-2: the ground cover goes in after everything that stands on the ground.
+            Dressing.GroundCoverPlacer.PlaceAll();
+            report.Add("ground cover placed (see Logs/ground-cover.txt)");
             // The rebuild brings back the old character materials (ArtLookTests): convert them again.
             Art.ArtLookConverter.Convert();
             report.Add("art look converted");
@@ -53,6 +56,7 @@ namespace Crpg.Editor
         {
             WorldObjects.WorldObjectPlacer.PlaceAll();
             Dressing.DressingPlacer.PlaceAll();
+            Dressing.GroundCoverPlacer.PlaceAll();
             Dressing.GroundingCheck.CheckAll();
             EditorApplication.Exit(0);
         }
