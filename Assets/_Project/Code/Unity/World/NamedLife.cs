@@ -41,6 +41,7 @@ namespace Crpg.Unity.World
         private bool _shown = true;
         private bool _greeted;
         private float _nextCheck;
+        private float _checkedAt = -1f;
         private float _nextWander;
 
         public ScheduleData Schedule => _schedule;
@@ -122,8 +123,9 @@ namespace Crpg.Unity.World
                 return;
             }
 
-            if (Time.time >= _nextCheck)
+            if (Time.time >= _nextCheck || _checkedAt < LifeCadence.WokenAt)
             {
+                _checkedAt = Time.time;
                 _nextCheck = LifeCadence.Next(transform.position);
                 // FF-2: a fight is the one busy time that still moves people: those near it go indoors.
                 if (!Busy() || FightNear())

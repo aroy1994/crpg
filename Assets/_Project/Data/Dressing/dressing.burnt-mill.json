@@ -227,17 +227,17 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "clutter/basket_lidded",
+          "model": "b2-props/eel_trap",
           "offset": [0, 0],
           "yaw": 30,
-          "scale": 0.97,
+          "scale": 1,
           "lift": 0
         },
         {
-          "model": "clutter/basket_lidded",
+          "model": "b2-props/eel_trap",
           "offset": [0.6, 0.4],
           "yaw": 100,
-          "scale": 0.92,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -271,31 +271,10 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "b2-nature/rock_a",
-          "offset": [0.6, 0],
-          "yaw": 0,
-          "scale": 0.9,
-          "lift": 0
-        },
-        {
-          "model": "b2-nature/rock_b",
-          "offset": [-0.4, 0.5],
-          "yaw": 80,
-          "scale": 0.9,
-          "lift": 0
-        },
-        {
-          "model": "b2-nature/rock_c",
-          "offset": [-0.3, -0.5],
-          "yaw": 160,
-          "scale": 0.9,
-          "lift": 0
-        },
-        {
-          "model": "clutter/coal_heap",
+          "model": "b2-props/campfire_ring",
           "offset": [0, 0],
-          "yaw": 30,
-          "scale": 0.9,
+          "yaw": 0,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -315,10 +294,10 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "b2-dressing/tools_rack",
+          "model": "b2-props/spear_stack",
           "offset": [0, 0.2],
           "yaw": 90,
-          "scale": 0.94,
+          "scale": 1,
           "lift": 0
         },
         {

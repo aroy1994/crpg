@@ -1,11 +1,11 @@
 // EE-2: ground cover (grass, flowers, ferns, weeds, moss, reeds, crops), drawn instanced by Crpg.Unity.World.GroundCover.
 //
-// Colour comes from the clump's vertex colours (dark at the root, light at the tips; Tools/Blender/build_ground_cover.py),
-// with a small brightness and warmth change per clump from where it stands, so a meadow never repeats. Lit by URP's main
+// FF-18 (r3 pieces): colour comes from the shared painted atlas (_BaseMap on UV0, alpha-clipped at _Cutoff), with a
+// small brightness and warmth change per clump from where it stands, so a meadow never repeats. Lit by URP's main
 // light (with shadows), extra lights, ambient and fog, like Crpg/World/Ground; the normal leans towards straight up, so
 // thin blades shade like the ground under them instead of flickering.
 //
-// Wind: the upper part of each clump sways (its height above its root, to the power 1.5), in a slow swell with a quicker
+// Wind: each vertex sways by its bend weight (vertex colour R, "sway": 0 at the root, 1 at the tip), in a slow swell with a quicker
 // flutter on top, from globals the GroundCover component sets: _GroundCoverWind = (direction x, direction z, strength,
 // speed). _Wind scales it per material (0 for moss).
 //
@@ -15,6 +15,8 @@ Shader "Crpg/World/GroundCover"
 {
     Properties
     {
+        _BaseMap("Atlas", 2D) = "white" {}
+        _Cutoff("Alpha clip", Range(0, 1)) = 0.5
         _BaseColor("Tint", Color) = (1, 1, 1, 1)
         _Wind("Wind", Range(0, 2)) = 1
         _Variation("Variation per clump", Range(0, 0.4)) = 0.14
@@ -29,9 +31,13 @@ Shader "Crpg/World/GroundCover"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
             float4 _BaseColor;
-            float _Wind, _Variation, _UpNormal;
+            float _Wind, _Variation, _UpNormal, _Cutoff;
         CBUFFER_END
+
+        TEXTURE2D(_BaseMap);
+        SAMPLER(sampler_BaseMap);
 
         float4 _GroundCoverWind;
         // FF-1: frost on cold dawns (0 none, 1 white), set by NatureDirector.
@@ -53,7 +59,7 @@ Shader "Crpg/World/GroundCover"
         }
 
         // The vertex in the world, swayed by the wind.
-        float3 Sway(float3 positionOS)
+        float3 Sway(float3 positionOS, float weight)
         {
             float3 positionWS = TransformObjectToWorld(positionOS);
             float height = max(positionOS.y, 0.0);
@@ -62,11 +68,17 @@ Shader "Crpg/World/GroundCover"
             float t = _Time.y * max(_GroundCoverWind.w, 0.01);
             float swell = sin(t + phase) * 0.6 + 0.4;
             float flutter = sin(t * 2.7 + phase * 1.9) * 0.25;
-            float bend = _GroundCoverWind.z * _Wind * (swell + flutter) * pow(height, 1.5);
+            float bend = _GroundCoverWind.z * _Wind * (swell + flutter) * weight;
             float2 dir = _GroundCoverWind.xy;
             positionWS.xz += dir * bend;
             positionWS.y -= abs(bend) * 0.25 * saturate(height * 2.0);
             return positionWS;
+        }
+
+        // The atlas's alpha: a card's cut-out shape.
+        void AlphaClip(float2 uv)
+        {
+            clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).a - _Cutoff);
         }
 
         // A 4x4 ordered dither, as Crpg/World/Ground's fade.
@@ -115,6 +127,7 @@ Shader "Crpg/World/GroundCover"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float4 color : COLOR;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -123,8 +136,9 @@ Shader "Crpg/World/GroundCover"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
-                float4 color : TEXCOORD2;   // rgb = colour, a = distance fade
+                float4 color : TEXCOORD2;   // rgb = tint for this clump, a = distance fade
                 float fog : TEXCOORD3;
+                float2 uv : TEXCOORD4;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -133,9 +147,10 @@ Shader "Crpg/World/GroundCover"
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
-                float3 positionWS = Sway(input.positionOS.xyz);
+                float3 positionWS = Sway(input.positionOS.xyz, input.color.r);
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.positionWS = positionWS;
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 float3 meshNormal = TransformObjectToWorldNormal(input.normalOS);
                 output.normalWS = normalize(lerp(meshNormal, float3(0.0, 1.0, 0.0), _UpNormal));
 
@@ -143,7 +158,7 @@ Shader "Crpg/World/GroundCover"
                 float h = CoverHash(root.xz + 7.31);
                 float bright = 1.0 + (h - 0.5) * 2.0 * _Variation;
                 float3 warm = lerp(float3(0.96, 1.0, 1.04), float3(1.06, 1.0, 0.92), CoverHash(root.zx + 3.7));
-                output.color = float4(input.color.rgb * _BaseColor.rgb * bright * lerp(float3(1, 1, 1), warm, _Variation * 4.0), DistanceFade(root));
+                output.color = float4(_BaseColor.rgb * bright * lerp(float3(1, 1, 1), warm, _Variation * 4.0), DistanceFade(root));
                 output.fog = ComputeFogFactor(output.positionCS.z);
                 return output;
             }
@@ -151,9 +166,11 @@ Shader "Crpg/World/GroundCover"
             half4 Frag(Varyings input, bool front : SV_IsFrontFace) : SV_Target
             {
                 DitherClip(input.positionCS, input.color.a);
+                half4 atlas = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                clip(atlas.a - _Cutoff);
 
                 SurfaceData surface = (SurfaceData)0;
-                surface.albedo = lerp(input.color.rgb, half3(0.78, 0.82, 0.86), _CrpgFrost * 0.7);
+                surface.albedo = lerp(atlas.rgb * input.color.rgb, half3(0.78, 0.82, 0.86), _CrpgFrost * 0.7);
                 surface.specular = half3(0, 0, 0);
                 surface.smoothness = 0.12;
                 surface.occlusion = 1.0;
@@ -198,14 +215,15 @@ Shader "Crpg/World/GroundCover"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct Varyings { float4 positionCS : SV_POSITION; float fade : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 color : COLOR; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct Varyings { float4 positionCS : SV_POSITION; float fade : TEXCOORD0; float2 uv : TEXCOORD1; };
 
             Varyings ShadowVert(Attributes input)
             {
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
-                float3 positionWS = Sway(input.positionOS.xyz);
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                float3 positionWS = Sway(input.positionOS.xyz, input.color.r);
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                 float3 lightDirectionWS = normalize(_LightPosition - positionWS);
@@ -226,6 +244,7 @@ Shader "Crpg/World/GroundCover"
             half4 ShadowFrag(Varyings input) : SV_Target
             {
                 DitherClip(input.positionCS, input.fade);
+                AlphaClip(input.uv);
                 return 0;
             }
             ENDHLSL
@@ -244,14 +263,15 @@ Shader "Crpg/World/GroundCover"
             #pragma fragment DepthFrag
             #pragma multi_compile_instancing
 
-            struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct Varyings { float4 positionCS : SV_POSITION; float fade : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct Varyings { float4 positionCS : SV_POSITION; float fade : TEXCOORD0; float2 uv : TEXCOORD1; };
 
             Varyings DepthVert(Attributes input)
             {
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
-                output.positionCS = TransformWorldToHClip(Sway(input.positionOS.xyz));
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.positionCS = TransformWorldToHClip(Sway(input.positionOS.xyz, input.color.r));
                 output.fade = DistanceFade(Root());
                 return output;
             }
@@ -259,6 +279,7 @@ Shader "Crpg/World/GroundCover"
             half4 DepthFrag(Varyings input) : SV_Target
             {
                 DitherClip(input.positionCS, input.fade);
+                AlphaClip(input.uv);
                 return input.positionCS.z;
             }
             ENDHLSL
@@ -276,14 +297,15 @@ Shader "Crpg/World/GroundCover"
             #pragma fragment DepthNormalsFrag
             #pragma multi_compile_instancing
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float fade : TEXCOORD1; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 color : COLOR; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float fade : TEXCOORD1; float2 uv : TEXCOORD2; };
 
             Varyings DepthNormalsVert(Attributes input)
             {
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
-                output.positionCS = TransformWorldToHClip(Sway(input.positionOS.xyz));
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.positionCS = TransformWorldToHClip(Sway(input.positionOS.xyz, input.color.r));
                 output.normalWS = normalize(lerp(TransformObjectToWorldNormal(input.normalOS), float3(0.0, 1.0, 0.0), _UpNormal));
                 output.fade = DistanceFade(Root());
                 return output;
@@ -292,6 +314,7 @@ Shader "Crpg/World/GroundCover"
             half4 DepthNormalsFrag(Varyings input) : SV_Target
             {
                 DitherClip(input.positionCS, input.fade);
+                AlphaClip(input.uv);
                 return half4(NormalizeNormalPerPixel(input.normalWS), 0.0);
             }
             ENDHLSL

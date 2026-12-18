@@ -2905,7 +2905,7 @@ Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished.
 
 # Batch 13: "A world worth living in" (owner approved 2026-12-17, 16:59)
 
-**Spec:** `docs/systems/batch-13.md`. Runs after Batch 12 and EE-1. Do FF-0 to FF-18 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.7 in FF-18) or the owner's saves, options or logs.
+**Spec:** `docs/systems/batch-13.md`. Runs after Batch 12 and EE-1. Do FF-0 to FF-18 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.7 in FF-18; renumbered: FF-18 adds 0.1.8) or the owner's saves, options or logs.
 
 ## [x] FF-A Animations for life (do first)
 Spec `docs/systems/animations.md` (owner approved 2026-12-17, 20:29). Import the Mixamo clips from `Tools\Mixamo\_incoming\` (if empty, build the use-spot system with stand-ins and wire the clips in FF-17), use spots in every scene, townsfolk and party use them, Animation Rigging for the few Mixamo lacks, tests and screenshots. Also apply the spec's "Also approved" list (Batch 12's questions) and its version-number note (Batch 13 builds the next free number).
@@ -3249,5 +3249,14 @@ Spec "FF-17". **Result:** Every area measured at 08:00, 14:00 and 21:00 and in r
 - Not done: wiring the Mixamo clips (FF-A left that for FF-17): `Tools/Mixamo/_incoming` is still empty. Animation Rigging stays uninstalled.
 - Note: the earlier perf runs and the soak ran without `-logFile`, so they wrote `Player.log` into the game's own data folder, as earlier batches' runs did. Later runs pass `-logFile` into `Logs/`. A stuck 0.1.5 Crpg.exe (not ours, idle, 100 MB) was running throughout.
 
-## [ ] FF-18 Build 0.1.7, checks and summary
-Spec "FF-18". **Result:**
+## [x] FF-18 Build 0.1.8, checks and summary
+(Renumbered: the spec says 0.1.7, but 0.1.7 went to the EE build, so Batch 13 builds 0.1.8; Batch 14 builds 0.1.9 and Batch 15 0.1.10.)
+Spec "FF-18". **Result:** Done 2026-12-18. Build **0.1.8** in `C:\Users\antho\CRPG-Playtest\0.1.8\` with the "CRPG 0.1.8 playtest" shortcut and `PLAYTEST.txt`; the summary is `docs/batch-13-summary.md`.
+- **Tests:** EditMode 2,408 of 2,410 passed (2 skipped). PlayMode 210 passed, 79 skipped (need a screen); the 3 failures were fixed and their classes rerun 25/25. The scripted playthrough to the end screen passed. Built player 22 of 23, and the one failure passed 4/4 after its fix. Release smoke test passed, with 0 errors and no developer tools showing.
+- **Old saves:** the new `OldBuildLoadTests` loads, rewrites and rereads three saves each from 0.1.6 and 0.1.7 (`Fixtures/Builds`).
+- **Fixes:** a fight now sends everyone indoors at once, not within FF-17's 1–3 s check. The key-people test leaves out found-story notes. Wren's lychgate bark stands near the real lychgate. The one-press button test skips the FF-12 camp scene.
+- **r3 import:** 12 ground-cover pieces were swapped in place, and the shader now uses the atlas with alpha cut, sway weights and still moss. New pieces in Silverdell: the lychgate, St. Corvin's shrine, 5 street lamps (lights moved into the lanterns, panes glow only while lit), the hinged field gate (squeezed to fit), open shutters (closed in rain), the job board and the memorial board. 17 more pieces were placed through set dressing. Not placed yet: bread oven, spear, mop, plain wheelbarrow, the two Hollow Banner pieces and the shutter leaves. MQ-2 to MQ-6 are done; MQ-12 (a narrow wicket gate) is queued. MQ-1 and MQ-7 are held for the owner. No new models were made.
+- **fps (Medium, 14:00):** 61–217, 0 errors. The laptop ran slow today: the FF-17 build measured the same, within 5%. The Diggings, at 61, is the place to watch.
+- **New:** `R3Importer`, `R3Placer` (editor), `LampGlass`. People lists: `docs/batch-13-people.md`. New IDs: `docs/batch-13-ids.md`. 11 numbered questions for the owner are in the summary.
+- **Not done:** the Mixamo clips (none arrived), MQ-1 and MQ-7, and the missing animal models.
+

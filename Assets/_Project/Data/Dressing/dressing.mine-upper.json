@@ -58,10 +58,10 @@
       "yaw": 20,
       "pieces": [
         {
-          "model": "mine-kit/mine_hand_cart",
+          "model": "b2-props/wheelbarrow_spoil",
           "offset": [0, 0],
           "yaw": 30,
-          "scale": 0.94,
+          "scale": 1,
           "lift": 0
         },
         {

@@ -80,6 +80,11 @@ namespace Crpg.Editor
             {
                 MemorialLooks(holder, at, spot.Yaw);
             }
+            else if (spot.Kind == ActivityKinds.Board && KitLibrary.Has("job_board"))
+            {
+                // FF-18: the r3 job board (MQ-5).
+                RemoveColliders(PutAt(holder, "job_board", "Job Board", at, spot.Yaw, Vector3.one, false));
+            }
             else if (spot.Kind == ActivityKinds.Board)
             {
                 var board = Box(holder, "Job Board", at + new Vector3(0f, 1.3f, 0f), new Vector3(1.4f, 1f, 0.08f), Mat("Job Board Wood", new Color(0.36f, 0.27f, 0.18f)), spot.Yaw);
@@ -119,8 +124,16 @@ namespace Crpg.Editor
 
             var board = new GameObject("Stage 1 (board)");
             board.transform.SetParent(holder.transform, false);
-            RemoveColliders(PutAt(board, "fence_post", "Memorial Board Post", at + (turn * new Vector3(0f, 0f, -0.9f)), yaw, Vector3.one, false));
-            RemoveColliders(Box(board, "Memorial Board", at + (turn * new Vector3(0f, 1.05f, -1f)), new Vector3(0.9f, 0.5f, 0.05f), Mat("Memorial Board Paint", new Color(0.2f, 0.18f, 0.16f)), yaw));
+            if (KitLibrary.Has("memorial_board"))
+            {
+                // FF-18: the r3 painted board (MQ-6), its stakes among the cairn's stones.
+                RemoveColliders(PutAt(board, "memorial_board", "Memorial Board", at + (turn * new Vector3(0f, -0.15f, -0.9f)), yaw, Vector3.one, false));
+            }
+            else
+            {
+                RemoveColliders(PutAt(board, "fence_post", "Memorial Board Post", at + (turn * new Vector3(0f, 0f, -0.9f)), yaw, Vector3.one, false));
+                RemoveColliders(Box(board, "Memorial Board", at + (turn * new Vector3(0f, 1.05f, -1f)), new Vector3(0.9f, 0.5f, 0.05f), Mat("Memorial Board Paint", new Color(0.2f, 0.18f, 0.16f)), yaw));
+            }
 
             var stone = new GameObject("Stage 2 (stone)");
             stone.transform.SetParent(holder.transform, false);

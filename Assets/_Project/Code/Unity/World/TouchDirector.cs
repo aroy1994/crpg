@@ -24,6 +24,7 @@ namespace Crpg.Unity.World
         public const float ShutterCheckSeconds = 2f;
 
         private readonly List<Renderer> _shutters = new List<Renderer>();
+        private readonly List<Renderer> _openShutters = new List<Renderer>();
         private TouchSettingsData _settings;
         private float _next;
         private bool _shuttersClosed = true;
@@ -87,7 +88,7 @@ namespace Crpg.Unity.World
             }
 
             foreach (var gate in FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-                .Where(t => t.name == "wood-fence-gate" && t.GetComponentInParent<GateTouch>() == null).ToList())
+                .Where(t => (t.name == "wood-fence-gate" || t.name == GateTouch.HingedName) && t.GetComponentInParent<GateTouch>() == null).ToList())
             {
                 gate.gameObject.AddComponent<GateTouch>();
             }
@@ -98,7 +99,22 @@ namespace Crpg.Unity.World
             }
 
             _shutters.Clear();
-            _shutters.AddRange(FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(r => r.name.StartsWith("house_shutters")));
+            _openShutters.Clear();
+            foreach (var shutter in FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                // FF-18: the r3 open pair (folded back on the wall) shows whenever the closed pair doesn't. Its mesh is
+                // called "Model", so the piece is known by the nearest name that says shutters.
+                var piece = ShutterPiece(shutter.transform);
+                if (piece != null)
+                {
+                    (piece.StartsWith("house_shutters_open") ? _openShutters : _shutters).Add(shutter);
+                }
+            }
+
+            foreach (var shutter in _openShutters)
+            {
+                shutter.enabled = !_shuttersClosed;
+            }
         }
 
         /// <summary>Shutters shut while it rains and stand open (out of the way) the rest of the time.</summary>
@@ -120,6 +136,11 @@ namespace Crpg.Unity.World
             {
                 shutter.enabled = closed;
             }
+
+            foreach (var shutter in _openShutters.Where(s => s != null))
+            {
+                shutter.enabled = !closed;
+            }
         }
 
         /// <summary>DD-10/FF-6: the leaf of the door nearest a home's doorway swings open for a moment as the party goes in.</summary>
@@ -133,6 +154,25 @@ namespace Crpg.Unity.World
             {
                 leaf.gameObject.AddComponent<Swing>().Open(-100f, 2.5f);
             }
+        }
+
+        /// <summary>The shutter piece a renderer belongs to: its own name or one of its two parents', if it says shutters.</summary>
+        private static string ShutterPiece(Transform t)
+        {
+            for (var i = 0; i < 3 && t != null; i++, t = t.parent)
+            {
+                if (t.name.StartsWith("house_shutters"))
+                {
+                    return t.name;
+                }
+
+                if (t.name.EndsWith(" house_shutters"))
+                {
+                    return "house_shutters";
+                }
+            }
+
+            return null;
         }
 
         public static bool IsStreetLamp(Light lamp) =>
@@ -310,6 +350,9 @@ namespace Crpg.Unity.World
     {
         public const float PushDistance = 1.6f;
 
+        /// <summary>FF-18: the r3 field gate, whose own origin is its hinge.</summary>
+        public const string HingedName = "field_gate_hinged";
+
         private Swing _swing;
         private PartyController _party;
 
@@ -333,7 +376,8 @@ namespace Crpg.Unity.World
             var hinge = new GameObject(name + " (hinge)").transform;
             hinge.SetParent(transform.parent, false);
             var alongX = bounds.size.x >= bounds.size.z;
-            hinge.position = alongX ? new Vector3(bounds.min.x, transform.position.y, bounds.center.z) : new Vector3(bounds.center.x, transform.position.y, bounds.min.z);
+            hinge.position = name == HingedName ? transform.position
+                : alongX ? new Vector3(bounds.min.x, transform.position.y, bounds.center.z) : new Vector3(bounds.center.x, transform.position.y, bounds.min.z);
             hinge.rotation = transform.rotation;
             transform.SetParent(hinge, true);
             var box = hinge.gameObject.AddComponent<BoxCollider>();

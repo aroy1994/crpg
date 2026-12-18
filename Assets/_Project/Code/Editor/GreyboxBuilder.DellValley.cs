@@ -639,10 +639,19 @@ namespace Crpg.Editor
 
             // The lychgate, in the east wall's south end: two posts, a roof beam, St. Corvin's niche with its lamp.
             var gate = new Vector2(walls.xMax, walls.yMin + 1.5f);
-            Put(parent, "fence_gate_post", "Lychgate Post", gate + new Vector2(0f, -1.2f), 90f, 1.3f, true);
-            Put(parent, "fence_gate_post", "Lychgate Post", gate + new Vector2(0f, 1.2f), 90f, 1.3f, true);
-            Put(parent, "house_roof_ridge", "Lychgate Roof", gate, 90f, 0.6f, false, 2.2f);
-            SmallLight(parent, "St. Corvin's Lamp", new Vector3(gate.x + 0.2f, 1.9f, gate.y + 1.2f), new Color(1f, 0.74f, 0.45f), 4f);
+            if (KitLibrary.Has("lychgate"))
+            {
+                // FF-18: the r3 lychgate (path through it along its z, so turned to cross the east wall); the lamp in its panes.
+                var lychgate = Put(parent, "lychgate", "lychgate", gate, 90f, 1f, false);
+                SmallLight(parent, "St. Corvin's Lamp", lychgate.transform.TransformPoint(R3Placer.LychgatePanes), new Color(1f, 0.74f, 0.45f), 4f);
+            }
+            else
+            {
+                Put(parent, "fence_gate_post", "Lychgate Post", gate + new Vector2(0f, -1.2f), 90f, 1.3f, true);
+                Put(parent, "fence_gate_post", "Lychgate Post", gate + new Vector2(0f, 1.2f), 90f, 1.3f, true);
+                Put(parent, "house_roof_ridge", "Lychgate Roof", gate, 90f, 0.6f, false, 2.2f);
+                SmallLight(parent, "St. Corvin's Lamp", new Vector3(gate.x + 0.2f, 1.9f, gate.y + 1.2f), new Color(1f, 0.74f, 0.45f), 4f);
+            }
             PlaceLabel(labels, "Dell graveyard", new Vector3(-20.5f, 5f, 44f), 1.1f);
 
             // Old stones, leaning (F6: the chapel yard's three old stones among them), and a yew.

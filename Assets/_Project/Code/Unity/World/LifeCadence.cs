@@ -11,6 +11,11 @@ namespace Crpg.Unity.World
     {
         private static Crpg.Unity.Movement.PartyController _party;
 
+        /// <summary>When something everyone must answer at once happened (a fight declared for all): everyone checks then.</summary>
+        public static float WokenAt { get; private set; } = -1f;
+
+        public static void Wake() => WokenAt = Time.time;
+
         public static float Next(Vector3 at)
         {
             var settings = PeopleBook.Settings;

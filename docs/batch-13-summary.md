@@ -257,3 +257,94 @@ Low and High are in `docs/perf/ff17-fps.md`. Fixed: a once-a-second hitch in Sil
 - Fixed from FF-15: 8 flags' bool defaults; the audio test allows the silent graveyard.
 - Not done: Mixamo clips (`_incoming` empty).
 
+
+## FF-18: Build 0.1.8, checks and summary
+
+**Build 0.1.8** (renumbered: the spec says 0.1.7, but 0.1.7 went to the EE build, so Batch 13 is 0.1.8, Batch 14 will be 0.1.9 and Batch 15 0.1.10). `Builds/ChroniclesOfTellune-TheUnwrittenDoor-0.1.8-win64.zip` (1,113 MB), copied to `C:\Users\antho\CRPG-Playtest\0.1.8\` with the desktop shortcut "CRPG 0.1.8 playtest" (Direct3D 11, no flags) and `PLAYTEST.txt` (what's new, the three questions to play for, rough edges). The older playtest folders are untouched.
+
+### Checks
+| Check | Result |
+|---|---|
+| EditMode, all | 2,410: 2,408 passed, 0 failed, 2 skipped |
+| PlayMode, all (`-nographics`) | 292: 210 passed, 3 failed, 79 skipped (they need a screen). The 3 were fixed (below), and those four classes rerun 25/25 |
+| Scripted playthrough, new game to the end screen | passed (PlaythroughSceneTests, in the PlayMode run) |
+| Old saves | 0.1.6 and 0.1.7 saves load: new `OldBuildLoadTests` reads three saves from each build (quicksave, arrival and Upper Workings autosaves), checks nothing is missing, writes them again and reads them back |
+| Built player (StandaloneWindows64) | 23 tests: 22 passed; the one failure (below) passes after the fix (4/4) |
+| Release smoke test | SMOKE PASS: new game, a fight, quicksave, Continue; 0 errors in the player log; release build shows no developer tools |
+| FF-18 screenshots | `FF18_R3Pieces` passed (lychgate in, stand-in roof gone, open shutters showing, lamps lit at 21:00 and dark at 11:00) |
+
+**Fixed in FF-18:**
+- *A fight sends townsfolk indoors* failed: since FF-17's spread-out checks, people could take up to 3 s to notice a fight. A fight declared for everyone now has them all look at once.
+- *Every key person can be talked to* counted FF-10's found-story notes as people. The test now leaves out `Found_` nodes.
+- Wren's lychgate bark stood "near" the stand-in roof, which the real lychgate replaced; it now stands near `lychgate`.
+- *Buttons act on one press* (built player only) expected Rest to rest at once; since FF-12 a rest opens the camp scene first. The test now skips the camp scene for that one press.
+
+### Frame rate (release 0.1.8, 14:00, `-perfquick`, 0 errors)
+The laptop ran slower today than during FF-17: run alongside it, the FF-17 build measured the same as 0.1.8 (within 5%), so the drop from FF-17's table is the laptop's state (power or heat), not the build.
+
+| Scene | Place | Medium avg / 1% low today (0.1.8) | Same laptop, FF-17 build | FF-17's table |
+|---|---|---|---|---|
+| Silverdell | arrival | 142 / 56 | 142 / 29 | 193 / 93 |
+| Silverdell | Old Dell | 143 / 86 | 153 / 97 | 215 / 105 |
+| Silverdell | The Diggings | 61 / 51 | 61 / 50 | 130 / 74 |
+| Silverdell | The Dellwood | 134 / 27 | 143 / 55 | 194 / 42 |
+| Silverdell | The Silverrun | 131 / 67 | 134 / 69 | 224 / 125 |
+| Silverdell | Fields / Mine Hill | 143–169 | 146–172 | 194–234 |
+| Chapel, mines, Burnt Mill | arrival | 147–217 | 149–219 | 252–339 |
+
+The Diggings is the place to watch: 61 on Medium on a slow day is right at the 60 target. FF-17's two-hour soak (0 errors, no memory growth) still stands.
+
+### The r3 pieces (from `CRPG-blender-out/r3`, imported with names, sizes and pivots kept)
+- **Ground cover, 12 swapped in place** (`gc_*`, same names and base-centre pivots): painted alpha cards on one 2K atlas. The ground-cover shader now reads the atlas and cuts at 0.5 (shadows and depth too), sways by the piece's own sway colour, and holds moss still.
+- **Placed in Silverdell:** `lychgate` (3.4 × 3.8 × 2.7 m, replaces the two posts and roof; St. Corvin's lamp moved inside it), `graveyard_shrine` (St. Corvin's shrine by the graves), 5 `lantern_post` street lamps (2.6 m; each lamp's light moved into its lantern, and the panes glow only while it is lit), `field_gate_hinged` (pivot on the hinge, squeezed to 0.44 of its 3 m length to fit Old Dell's 1.35 m gap), `house_shutters_open` beside the two shuttered windows (shown in fair weather, swapped for the closed pair in rain), `job_board` and `memorial_board`.
+- **Placed by set dressing:** `toy_horse`, `toy_rag_doll`, `toy_hoop` (the Larch doorstep), `wash_stand_shaving`, `spear_stand`, `spear_stack`, `banner_grey_company`, `hen_coop`, `cart_wheel_off`, `cart_wheel_loose`, `cooling_rack`, `broom`, `mop_bucket`, `wheelbarrow_spoil`, `eel_trap`, `campfire_ring`, `candle_dish_clay`.
+- **Imported, not placed yet:** `bread_oven` (the bakehouse has no clear spot without moving the mill yard), `spear`, `mop`, plain `wheelbarrow`, `hollow_banner_hanging` and `hollow_banner_strip` (their places are in the Hideout and the Banners' tent, which Batch 14 reaches), `house_shutter_leaf_l/_r` (for shutters that swing; the open and closed pairs do for now).
+- MQ-2 to MQ-6 are marked done in the Model queue (`docs/world-objects.md`); MQ-12 (a narrow wicket gate for the 1.35 m gap) is added. MQ-1 and MQ-7 are held for the owner.
+- No new models were made in this batch.
+
+### The valley map
+![Silverdell valley](screenshots/FF-18-map.jpg)
+
+The in-game map (FF-2's `map.silverdell`); the layout is described in `docs/world/dell-valley.md`. The valley's areas:
+
+| Area | ID | What it is |
+|---|---|---|
+| Old Dell's Fields | `area.dell-fields` | The strips in stubble and fresh ploughing, the haystacks, the orchard and the farms of Old Dell. |
+| The Dell Graveyard | `area.dell-graveyard` | Behind the chapel, inside a dry-stone wall: old leaning stones, a yew, and the new row of the blast's dead. |
+| The Dellwood | `area.dellwood` | Old oak, beech and holly on the west side of the valley: holloways, the charcoal hearth, the Hoar Stone, and Reed's Hollow at its south-western edge. |
+| Grey Company Camp | `area.grey-company-camp` | The mercenaries' tents around a campfire outside town. Their sentries keep watch, so a night here passes quietly. |
+| The Lucky Strike | `area.lucky-strike` | The Diggings' tavern, with rooms upstairs: the one place in town to rest. |
+| The Mine Hill | `area.mine-hill` | The hill above the Diggings: the spoil heaps, the lamp room, the tailings ponds and the old lead workings. |
+| The Diggings | `area.silverdell-diggings` | Silverdell's boomtown of tents and timber shacks around the mine gate. A town: rest at the Lucky Strike. |
+| Old Dell | `area.silverdell-old-dell` | The original farming village of Silverdell: Thorne Manor, the Chapel of St. Wendel, the mill and the green. A town: no resting in the street. |
+| Silverdell Outskirts | `area.silverdell-outskirts` | The road to Ravensmoor, the edge of the deep woods and the Grey Company camp outside town. |
+| The Silverrun | `area.silverrun` | The stream from the Ironbacks, clear above the mine and grey with tailings below it, round the north of town and down the west side. |
+
+### People and IDs for the world-building review
+- **The people list:** `docs/batch-13-people.md`: all 76 people, with name, role, home, work, household and ties.
+- **Every new ID:** `docs/batch-13-ids.md`: 485 new content IDs in 22 folders, plus 8 new Yarn files. All of the text is draft.
+
+### Screenshots
+`docs/screenshots/FF-18-1.jpg` to `FF-18-5.jpg`: the lychgate from the chapel side at 11:00 (a gold beech from FF-1 overhangs its roof; it will be moved), Old Dell by day, a street lamp at night, the riverbank grass and flowers, and the hinged field gate.
+
+### Skipped, and why
+- **Mixamo clips** (FF-A): the `_incoming` folder is still empty, so people use stand-in animations.
+- **MQ-1 and MQ-7**: held for the owner.
+- **Pieces not placed**: listed above. The field gate is squeezed (MQ-12 queued).
+- **Missing animal models**: fox, deer, dog, cat, horse, goat (FF-1; the cat, dog and hens use stand-ins).
+
+### Notes
+- Player runs write their log to `Logs/` (`-logFile`). The test runner still writes its default `TestResults.xml` to `AppData\LocalLow\Roy Games\CRPG`; that is Unity's own behaviour on every run.
+
+### Questions for the owner (each with a recommendation)
+1. **Valley size.** The walk end to end is 242 m (1–1.5 min), not the doc's 4–6 min. *Recommendation:* keep it; it is already dense and fps is fine. Grow it only if the playtest feels cramped.
+2. **The river's course.** The Silverrun goes round the north and west because the town leaves no room between Old Dell and the Diggings. *Recommendation:* keep it.
+3. **Full moon on day 5 (7 Leaffall).** *Recommendation:* keep day 5 unless a story beat should fall under it.
+4. **Frost from day 18.** *Recommendation:* keep it.
+5. **Is day 1 (3 Leaffall) a Marasday?** *Recommendation:* yes, as drafted.
+6. **Four new minor names:** Kit Varley, Dunstan Pole, Wenna Hollis, Ezra Coyle. *Recommendation:* approve them.
+7. **Extras whose Meshy model doesn't match the person they became.** *Recommendation:* recast them from the existing Meshy set now; make new models only for the ones that still don't fit.
+8. **Rules rulings without AoN numbers (FF-16):** concealment at 30 ft in fog and 60 ft in rain, −2 to ranged in strong wind (wind 0.7 or more), and "push a thing into someone" built from Shove. *Recommendation:* keep them; they are in settings and easy to tune.
+9. **Reference pictures:** a Dell heron and a Dellwood owl would help the wildlife; the r3 summary lists the rest. *Recommendation:* send them when convenient; nothing is blocked.
+10. **The field gate.** *Recommendation:* make MQ-12 (a narrow wicket gate) when models are made again; widening the gap would mean moving Old Dell's wall.
+11. **The Diggings frame rate** sits near 60 on Medium when the laptop runs slow. *Recommendation:* a short draw-call pass there in Batch 14 (batching the tents and shacks).

@@ -35,10 +35,10 @@
           "lift": 0.8
         },
         {
-          "model": "clutter/basket_open",
+          "model": "b2-props/cooling_rack",
           "offset": [1.1, -0.6],
           "yaw": 30,
-          "scale": 0.93,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -72,10 +72,10 @@
       "yaw": 350,
       "pieces": [
         {
-          "model": "clutter/crate_open",
+          "model": "b2-props/hen_coop",
           "offset": [0, 0],
           "yaw": 10,
-          "scale": 0.94,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -111,7 +111,7 @@
     {
       "id": "vignette.silverdell.larch-doorstep",
       "name": "Larch child's step",
-      "why": "Hettie Larch's youngest plays on the step while her mother takes in washing: a basket of windfall apples and a wooden spoon for a sword (no toy model yet).",
+      "why": "Hettie Larch's youngest plays on the step while her mother takes in washing: the wooden horse on its cord, the rag doll and the hoop, and a basket of windfall apples.",
       "at": [-17.8, 4.4],
       "yaw": 15,
       "pieces": [
@@ -144,9 +144,23 @@
           "lift": 0.08
         },
         {
-          "model": "clutter/spoon_wood",
+          "model": "b2-props/toy_horse",
           "offset": [-0.45, 0.5],
           "yaw": 70,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-props/toy_rag_doll",
+          "offset": [0.25, 0.75],
+          "yaw": -20,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "b2-props/toy_hoop",
+          "offset": [-0.9, -0.3],
+          "yaw": 10,
           "scale": 1,
           "lift": 0
         }
@@ -167,11 +181,11 @@
           "lift": 0
         },
         {
-          "model": "clutter/pouch_cloth",
+          "model": "b2-props/broom",
           "offset": [0, 0.05],
           "yaw": 80,
-          "scale": 1.03,
-          "lift": 0.45
+          "scale": 1,
+          "lift": 0
         },
         {
           "model": "clutter/basket_lidded",
@@ -679,10 +693,10 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "b2-dressing/cart",
+          "model": "b2-props/cart_wheel_off",
           "offset": [0, 0.2],
           "yaw": 10,
-          "scale": 0.92,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -718,6 +732,13 @@
           "offset": [1.7, -0.7],
           "yaw": 80,
           "scale": 1.08,
+          "lift": 0
+        },
+        {
+          "model": "b2-props/cart_wheel_loose",
+          "offset": [1.6, -1],
+          "yaw": 25,
+          "scale": 1,
           "lift": 0
         }
       ]
@@ -1101,10 +1122,10 @@
           "lift": 0
         },
         {
-          "model": "clutter/bucket",
+          "model": "b2-props/wheelbarrow_spoil",
           "offset": [-1, -0.5],
           "yaw": 0,
-          "scale": 0.99,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -1221,22 +1242,22 @@
     {
       "id": "vignette.silverdell.company-spear-racks",
       "name": "Stacked spears",
-      "why": "The Company stands its spears in racks by the supply wagon, points up and out of the mud, where the sergeant can count them.",
+      "why": "The Company stands its spears in racks by the supply wagon, points up and out of the mud, where the sergeant can count them: spears in their stands under the Company's grey banner.",
       "at": [38.8, -30.5],
       "yaw": 0,
       "pieces": [
         {
-          "model": "b2-dressing/tools_rack",
+          "model": "b2-props/spear_stand",
           "offset": [0, 0.4],
           "yaw": 90,
-          "scale": 1.08,
+          "scale": 1,
           "lift": 0
         },
         {
-          "model": "b2-dressing/tools_rack",
+          "model": "b2-props/spear_stand",
           "offset": [0, -0.9],
           "yaw": 95,
-          "scale": 0.95,
+          "scale": 1,
           "lift": 0
         },
         {
@@ -1258,6 +1279,13 @@
           "offset": [0.8, 0.9],
           "yaw": 0,
           "scale": 0.99,
+          "lift": 0
+        },
+        {
+          "model": "b2-props/banner_grey_company",
+          "offset": [-1.6, 1.2],
+          "yaw": 0,
+          "scale": 1,
           "lift": 0
         }
       ]
@@ -1309,36 +1337,22 @@
     {
       "id": "vignette.silverdell.company-wash-stand",
       "name": "Soldiers' wash-stand",
-      "why": "Every soldier shaves here before muster: a bowl on a stool, a jug and a pail, at the back of the tents.",
+      "why": "Every soldier shaves here before muster: a wash-stand with its mirror, razor and jug, a pail beside it, at the back of the tents.",
       "at": [20, -36.5],
       "yaw": 0,
       "pieces": [
         {
-          "model": "clutter/stool",
+          "model": "b2-props/wash_stand_shaving",
           "offset": [0, 0],
           "yaw": 20,
-          "scale": 1.08,
+          "scale": 1,
           "lift": 0
-        },
-        {
-          "model": "clutter/bowl_wood",
-          "offset": [0, 0],
-          "yaw": 0,
-          "scale": 0.92,
-          "lift": 0.45
         },
         {
           "model": "clutter/bucket",
           "offset": [0.7, 0.3],
           "yaw": 0,
           "scale": 1.06,
-          "lift": 0
-        },
-        {
-          "model": "clutter/jug_clay",
-          "offset": [-0.6, 0.3],
-          "yaw": 40,
-          "scale": 1.01,
           "lift": 0
         },
         {
@@ -1434,6 +1448,29 @@
           "offset": [-1.2, 0.3],
           "yaw": 40,
           "scale": 1.08,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "id": "vignette.silverdell.corvin-shrine",
+      "name": "St. Corvin's shrine",
+      "why": "Inside the lychgate, where the bearers set the coffin down: St. Corvin's stone shrine with his key, and the stubs of the candles the families leave.",
+      "at": [-17, 41],
+      "yaw": -90,
+      "pieces": [
+        {
+          "model": "b2-props/graveyard_shrine",
+          "offset": [0, 0],
+          "yaw": 0,
+          "scale": 1,
+          "lift": 0
+        },
+        {
+          "model": "clutter/candle_dish_clay",
+          "offset": [0.55, -0.45],
+          "yaw": 0,
+          "scale": 1,
           "lift": 0
         }
       ]

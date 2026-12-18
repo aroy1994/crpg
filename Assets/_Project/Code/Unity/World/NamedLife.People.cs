@@ -46,7 +46,17 @@ namespace Crpg.Unity.World
 
         /// <summary>A fight is on within reach of them.</summary>
         /// <summary>Tests: as though a fight were on near everyone (null: look for one).</summary>
-        public static bool? FightOverride { get; set; }
+        public static bool? FightOverride
+        {
+            get => _fightOverride;
+            set
+            {
+                _fightOverride = value;
+                LifeCadence.Wake();
+            }
+        }
+
+        private static bool? _fightOverride;
 
         private bool FightNear()
         {

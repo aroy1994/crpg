@@ -207,8 +207,11 @@ namespace Crpg.Tests.PlayMode
             // The panel rebuilds itself as the party moves about: take the button that is laid out on screen now.
             Button rest = null;
             yield return Until(() => (rest = VirtualInput.FindButton(hud.Root, "Rest 8 hours")) != null && rest.worldBound.width > 1f && rest.enabledInHierarchy, 5f);
+            // FF-12 made the rest a camp scene (a conversation by the fire); this test is about the button's one press, so the rest itself is plain.
+            Crpg.Unity.World.CampSceneDirector.Skip = true;
             yield return PressOnce(rest, "Rest 8 hours");
             yield return Until(() => rested, 5f);
+            Crpg.Unity.World.CampSceneDirector.Skip = false;
             GameSession.Party.Rested -= onRest;
             if (!rested)
             {

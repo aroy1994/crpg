@@ -206,17 +206,17 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "b2-dressing/tools_rack",
+          "model": "b2-props/spear_stand",
           "offset": [0, 0.3],
           "yaw": 90,
-          "scale": 0.97,
+          "scale": 1,
           "lift": 0
         },
         {
-          "model": "b2-dressing/tools_rack",
+          "model": "b2-props/spear_stack",
           "offset": [0.05, -1],
           "yaw": 85,
-          "scale": 0.95,
+          "scale": 1,
           "lift": 0
         },
         {

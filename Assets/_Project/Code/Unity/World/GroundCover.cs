@@ -34,7 +34,12 @@ namespace Crpg.Unity.World
         private string _builtFor;
         private Plane[] _planes = new Plane[6];
 
+        /// <summary>FF-18: kinds that lie flat and never sway (moss): the r3 pieces' sway colour would still bend them a little.</summary>
+        private static readonly HashSet<string> StillKinds = new HashSet<string> { "gc_moss" };
+
         private static readonly int WindId = Shader.PropertyToID("_GroundCoverWind");
+        private static readonly int MaterialWindId = Shader.PropertyToID("_Wind");
+        private MaterialPropertyBlock _still;
         private static readonly int FocusId = Shader.PropertyToID("_GroundCoverFocus");
         private static readonly int FadeBandId = Shader.PropertyToID("_GroundCoverFadeBand");
 
@@ -84,6 +89,7 @@ namespace Crpg.Unity.World
         {
             public Bounds Bounds;
             public Mesh Mesh;
+            public bool Still;
             public Matrix4x4[] Matrices;
             public int Count;
         }
@@ -135,7 +141,7 @@ namespace Crpg.Unity.World
 
                 foreach (var pair in byCell)
                 {
-                    _cells.Add(new Cell { Bounds = boundsByCell[pair.Key], Mesh = kind.Mesh, Matrices = pair.Value.ToArray(), Count = pair.Value.Count });
+                    _cells.Add(new Cell { Bounds = boundsByCell[pair.Key], Mesh = kind.Mesh, Still = StillKinds.Contains(kind.Name), Matrices = pair.Value.ToArray(), Count = pair.Value.Count });
                 }
             }
         }
@@ -187,6 +193,13 @@ namespace Crpg.Unity.World
                 }
 
                 rp.worldBounds = cell.Bounds;
+                if (cell.Still)
+                {
+                    _still ??= new MaterialPropertyBlock();
+                    _still.SetFloat(MaterialWindId, 0f);
+                }
+
+                rp.matProps = cell.Still ? _still : null;
                 for (var start = 0; start < cell.Count; start += MaxPerCall)
                 {
                     Graphics.RenderMeshInstanced(rp, cell.Mesh, 0, cell.Matrices, Mathf.Min(MaxPerCall, cell.Count - start), start);

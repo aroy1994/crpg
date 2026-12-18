@@ -21,17 +21,17 @@
           "lift": 0
         },
         {
-          "model": "clutter/sack_slumped",
+          "model": "b2-props/mop_bucket",
           "offset": [0.4, -0.1],
           "yaw": 80,
-          "scale": 0.9,
+          "scale": 1,
           "lift": 0
         },
         {
-          "model": "clutter/basket_lidded",
+          "model": "b2-props/broom",
           "offset": [0.05, 0.5],
           "yaw": 20,
-          "scale": 0.9,
+          "scale": 1,
           "lift": 0
         }
       ]

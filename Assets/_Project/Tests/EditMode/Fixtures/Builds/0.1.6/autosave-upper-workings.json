@@ -1,0 +1,768 @@
+{
+  "saveVersion": 2,
+  "gameVersion": "0.1.6",
+  "packs": [
+    {
+      "id": "base",
+      "version": "0.1.0"
+    }
+  ],
+  "header": {
+    "kind": "auto",
+    "savedAtUtc": "2026-12-18T14:42:44.942Z",
+    "playSeconds": 7.1364487316459417,
+    "location": "The Upper Workings",
+    "partyLevel": 1,
+    "playthrough": "3efa28397d1d",
+    "name": "Autosave"
+  },
+  "scene": {
+    "scene": "Mine_UpperWorkings",
+    "location": "The Upper Workings",
+    "positions": [
+      {
+        "buildId": "build.player",
+        "x": 42.51648,
+        "y": 0.08333349,
+        "z": -5.61518526,
+        "yaw": 144.36499
+      },
+      {
+        "buildId": "build.wren-ashby",
+        "x": 42.4685135,
+        "y": 0.08333349,
+        "z": -3.6154027,
+        "yaw": 163.344925
+      },
+      {
+        "buildId": "build.tobs",
+        "x": 38.25971,
+        "y": 0.08333349,
+        "z": -3.14232087,
+        "yaw": 110.642921
+      },
+      {
+        "buildId": "build.vance",
+        "x": 37.2738342,
+        "y": 0.08333349,
+        "z": -3.64055634,
+        "yaw": 92.41321
+      }
+    ],
+    "camera": {
+      "x": 42.5020332,
+      "y": 0.0,
+      "z": -5.01281452,
+      "zoom": 20.0
+    },
+    "bodies": [
+      {
+        "id": "body.giant-rat.1",
+        "creature": "creature.giant-rat",
+        "name": "Tunnel Rat",
+        "x": 41.6071548,
+        "y": 0.08333349,
+        "z": -2.62737417,
+        "searched": false,
+        "items": [
+          {
+            "item": "item.rat-tail",
+            "quantity": 1,
+            "damage": 0,
+            "charges": 0,
+            "usedToday": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "copper": 0
+      },
+      {
+        "id": "body.giant-rat.2",
+        "creature": "creature.giant-rat",
+        "name": "Tunnel Rat",
+        "x": 43.4315376,
+        "y": 0.08333349,
+        "z": -3.45561,
+        "searched": false,
+        "items": [
+          {
+            "item": "item.rat-tail",
+            "quantity": 1,
+            "damage": 0,
+            "charges": 0,
+            "usedToday": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "copper": 0
+      },
+      {
+        "id": "body.giant-centipede.1",
+        "creature": "creature.giant-centipede",
+        "name": "Rubble Crawler",
+        "x": 42.8320122,
+        "y": 0.08333349,
+        "z": -4.647432,
+        "searched": false,
+        "items": [
+          {
+            "item": "item.crawler-chitin",
+            "quantity": 1,
+            "damage": 0,
+            "charges": 0,
+            "usedToday": false,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "copper": 0
+      }
+    ]
+  },
+  "clock": {
+    "seconds": 12,
+    "immunities": {}
+  },
+  "difficulty": "normal",
+  "party": [
+    {
+      "build": {
+        "ancestryId": "ancestry.dwarf",
+        "heritageId": "heritage.rock-dwarf",
+        "backgroundId": "background.guard",
+        "classId": "class.fighter",
+        "subclassIds": [],
+        "companionId": null,
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "strength"
+          ],
+          "ancestryTwoFree": false,
+          "background": "strength",
+          "backgroundFree": "constitution",
+          "key": "strength",
+          "free": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "wisdom"
+          ]
+        },
+        "trainedSkills": [
+          "skill.athletics",
+          "skill.medicine",
+          "skill.survival",
+          "skill.acrobatics"
+        ],
+        "feats": [
+          "feat.dwarven-lore",
+          "feat.power-attack"
+        ],
+        "storyFeats": [],
+        "weapons": [
+          "item.longsword"
+        ],
+        "armor": "item.chain-mail",
+        "shield": "item.steel-shield",
+        "gear": [
+          "item.rope"
+        ],
+        "worn": [],
+        "saintId": null,
+        "weaponGroup": null,
+        "heritageSkill": null,
+        "spells": [],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": {
+          "body": "body.broad",
+          "head": "head.5",
+          "hair": "hair.braided",
+          "skinColor": "#b07850",
+          "hairColor": "#a83a1e",
+          "eyeColor": "#3b2a1a",
+          "clothingColor": "#4a5a6a",
+          "clothingTint": null
+        },
+        "portrait": "portrait.placeholder-4",
+        "id": "build.player",
+        "schemaVersion": 1,
+        "pack": "player",
+        "name": "Bram Stoneward",
+        "description": "Quick-start fighter: a dwarf town guard who holds the line with sword and shield.",
+        "traits": []
+      },
+      "experience": 100,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "dailyUses": [],
+      "heroPoints": 1,
+      "askHeroPoints": false,
+      "atCamp": false,
+      "brokenPicks": false,
+      "lightOrb": false,
+      "afflictions": [],
+      "looseUses": {},
+      "spells": {
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.chain-mail",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.longsword",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.steel-shield",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "offHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.rope",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.human",
+        "heritageId": "heritage.skilled-human",
+        "backgroundId": "background.guard",
+        "classId": "class.fighter",
+        "subclassIds": [],
+        "companionId": "companion.wren-ashby",
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "strength",
+            "constitution"
+          ],
+          "ancestryTwoFree": false,
+          "background": "strength",
+          "backgroundFree": "wisdom",
+          "key": "strength",
+          "free": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "wisdom"
+          ]
+        },
+        "trainedSkills": [
+          "skill.athletics",
+          "skill.medicine",
+          "skill.diplomacy",
+          "skill.acrobatics",
+          "skill.society"
+        ],
+        "feats": [
+          "feat.power-attack",
+          "feat.cooperative-nature"
+        ],
+        "storyFeats": [],
+        "weapons": [
+          "item.longsword"
+        ],
+        "armor": "item.chain-mail",
+        "shield": "item.steel-shield",
+        "gear": [
+          "item.healers-toolkit"
+        ],
+        "worn": [],
+        "saintId": null,
+        "weaponGroup": null,
+        "heritageSkill": null,
+        "spells": [],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": "portrait.wren-ashby",
+        "id": "build.wren-ashby",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Wren Ashby",
+        "description": "Wren at 1st level: a former town guard who fights with sword and shield and patches up the others.",
+        "traits": []
+      },
+      "experience": 100,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "dailyUses": [],
+      "heroPoints": 1,
+      "askHeroPoints": false,
+      "atCamp": false,
+      "brokenPicks": false,
+      "lightOrb": false,
+      "afflictions": [],
+      "looseUses": {},
+      "spells": {
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.chain-mail",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.longsword",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.steel-shield",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "offHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.healers-toolkit",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.halfling",
+        "heritageId": "heritage.gutsy-halfling",
+        "backgroundId": "background.street-urchin",
+        "classId": "class.rogue",
+        "subclassIds": [
+          "subclass.rogue.thief"
+        ],
+        "companionId": "companion.tobias-underhill",
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "constitution"
+          ],
+          "ancestryTwoFree": false,
+          "background": "dexterity",
+          "backgroundFree": "constitution",
+          "key": "dexterity",
+          "free": [
+            "dexterity",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        },
+        "trainedSkills": [
+          "skill.acrobatics",
+          "skill.athletics",
+          "skill.deception",
+          "skill.diplomacy",
+          "skill.medicine",
+          "skill.nature",
+          "skill.society",
+          "skill.survival"
+        ],
+        "feats": [
+          "feat.halfling-luck",
+          "feat.twin-feint",
+          "feat.cat-fall"
+        ],
+        "storyFeats": [],
+        "weapons": [
+          "item.shortsword",
+          "item.shortbow"
+        ],
+        "armor": "item.leather-armor",
+        "shield": null,
+        "gear": [
+          "item.arrows"
+        ],
+        "worn": [],
+        "saintId": null,
+        "weaponGroup": null,
+        "heritageSkill": null,
+        "spells": [],
+        "subclassVariant": null,
+        "prepared": null,
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": "portrait.tobias-underhill",
+        "id": "build.tobs",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Tobs",
+        "description": "Test-party rogue: a halfling street thief from Silverdell, quick with a shortsword and a bow.",
+        "traits": []
+      },
+      "experience": 100,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "dailyUses": [],
+      "heroPoints": 1,
+      "askHeroPoints": false,
+      "atCamp": false,
+      "brokenPicks": false,
+      "lightOrb": false,
+      "afflictions": [],
+      "looseUses": {
+        "item.arrows": 7
+      },
+      "spells": {
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.leather-armor",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "armor",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.shortsword",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.shortbow",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.arrows",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "invested": []
+    },
+    {
+      "build": {
+        "ancestryId": "ancestry.human",
+        "heritageId": "heritage.versatile-human",
+        "backgroundId": "background.scholar",
+        "classId": "class.wizard",
+        "subclassIds": [
+          "subclass.wizard.battle-magic",
+          "subclass.wizard.spell-substitution"
+        ],
+        "companionId": "companion.aurelian-vance",
+        "level": 1,
+        "boosts": {
+          "ancestry": [
+            "intelligence",
+            "dexterity"
+          ],
+          "ancestryTwoFree": false,
+          "background": "intelligence",
+          "backgroundFree": "dexterity",
+          "key": "intelligence",
+          "free": [
+            "intelligence",
+            "constitution",
+            "wisdom",
+            "charisma"
+          ]
+        },
+        "trainedSkills": [
+          "skill.occultism",
+          "skill.crafting",
+          "skill.medicine",
+          "skill.society",
+          "skill.nature",
+          "skill.religion",
+          "skill.diplomacy"
+        ],
+        "feats": [
+          "feat.adapted-cantrip",
+          "feat.toughness"
+        ],
+        "storyFeats": [],
+        "weapons": [
+          "item.crossbow",
+          "item.dagger"
+        ],
+        "armor": null,
+        "shield": null,
+        "gear": [
+          "item.bolts",
+          "item.bolts"
+        ],
+        "worn": [],
+        "saintId": null,
+        "weaponGroup": null,
+        "heritageSkill": null,
+        "spells": [
+          "spell.shield",
+          "spell.telekinetic-projectile",
+          "spell.frostbite",
+          "spell.ignition",
+          "spell.electric-arc",
+          "spell.detect-magic",
+          "spell.light",
+          "spell.prestidigitation",
+          "spell.daze",
+          "spell.gale-blast",
+          "spell.sleep",
+          "spell.grease",
+          "spell.fear",
+          "spell.sure-strike",
+          "spell.runic-weapon",
+          "spell.force-barrage",
+          "spell.breathe-fire"
+        ],
+        "subclassVariant": null,
+        "prepared": {
+          "cantrips": [
+            "spell.telekinetic-projectile",
+            "spell.electric-arc",
+            "spell.frostbite",
+            "spell.ignition",
+            "spell.daze",
+            "spell.shield"
+          ],
+          "slots": [
+            "spell.fear",
+            "spell.sleep",
+            "spell.breathe-fire"
+          ]
+        },
+        "signatureSpells": [],
+        "featChoices": [],
+        "levelUps": [],
+        "appearance": null,
+        "portrait": "portrait.aurelian-vance",
+        "id": "build.vance",
+        "schemaVersion": 1,
+        "pack": "base",
+        "name": "Vance",
+        "description": "Test-party wizard: an academy-trained battle mage who prepares force and fire spells, with a crossbow as backup.",
+        "traits": []
+      },
+      "experience": 100,
+      "pendingRespecLevels": 0,
+      "damage": 0,
+      "temporaryHitPoints": 0,
+      "conditions": [],
+      "elixirs": [],
+      "disabledReactions": [],
+      "dailyUses": [],
+      "heroPoints": 1,
+      "askHeroPoints": false,
+      "atCamp": false,
+      "brokenPicks": false,
+      "lightOrb": false,
+      "afflictions": [],
+      "looseUses": {},
+      "spells": {
+        "preparation": {
+          "cantrips": [
+            "spell.telekinetic-projectile",
+            "spell.electric-arc",
+            "spell.frostbite",
+            "spell.ignition",
+            "spell.daze",
+            "spell.shield"
+          ],
+          "slots": [
+            "spell.fear",
+            "spell.sleep",
+            "spell.breathe-fire"
+          ],
+          "blends": []
+        },
+        "expended": [],
+        "used": {},
+        "focusSpent": 0
+      },
+      "items": [
+        {
+          "item": "item.crossbow",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "mainHand",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.dagger",
+          "quantity": 1,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "item": "item.bolts",
+          "quantity": 2,
+          "damage": 0,
+          "charges": 0,
+          "usedToday": false,
+          "slot": "grid",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "invested": []
+    }
+  ],
+  "reserve": [],
+  "stash": [],
+  "copper": 6000,
+  "loot": {
+    "items": [],
+    "copper": 0
+  },
+  "standing": {
+    "values": {},
+    "met": [],
+    "left": [],
+    "warned": [],
+    "confronted": [],
+    "markHidden": false,
+    "log": []
+  },
+  "flags": {
+    "flag.first-fight-done": true,
+    "flag.m2-entered-mine": true,
+    "flag.m2-leads-done": true
+  },
+  "beatenEncounters": [
+    "encounter.mine-vermin-nest"
+  ],
+  "library": {
+    "found": [],
+    "rewarded": []
+  },
+  "worldObjects": [],
+  "thefts": {
+    "seen": [],
+    "toNotice": [],
+    "noticed": [],
+    "stolenInTown": [],
+    "confronted": false
+  },
+  "quests": {
+    "quests": {
+      "quest.unwritten-door": {
+        "questId": "quest.unwritten-door",
+        "status": "active",
+        "stage": "upper-workings",
+        "done": [],
+        "entries": [
+          {
+            "text": "Lady Thorne sent me up to the Deepdelve mine with a sealed order for Foreman Jory Coombs: stop digging in the new deep gallery, where the miners found strange carvings.",
+            "gameSeconds": 0
+          },
+          {
+            "text": "I'm in the Upper Workings. Miners are still trapped down here, and whoever set the blast may be covering their tracks. Brunna's map shows where her people were working.",
+            "gameSeconds": 0
+          }
+        ]
+      }
+    },
+    "dreamsSeen": [],
+    "banterSeen": [
+      "banter.wren-vance-town"
+    ]
+  },
+  "dialogue": {
+    "variables": {},
+    "checks": {},
+    "log": []
+  }
+}
