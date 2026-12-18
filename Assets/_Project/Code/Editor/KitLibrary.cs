@@ -391,7 +391,8 @@ namespace Crpg.Editor
 
             // CC-0b: the Meshy characters live under the same root but are rigged humanoids with their own import
             // settings. A project-wide reimport (any new postprocessor causes one) used to strip their rigs here.
-            if (MeshyCharacterImporter.IsCharacterPath(assetPath))
+            // MQ-7 / MQ-13: so are the Meshy animals (MeshyAnimalModelImporter sets theirs).
+            if (MeshyCharacterImporter.IsCharacterPath(assetPath) || MeshyAnimalImport.IsAnimalPath(assetPath))
             {
                 return;
             }

@@ -3,7 +3,12 @@ guid: b08f26bf87d7f30459da165f0636a84d
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_frog
+    second: {fileID: 2100000, guid: 8027c44541c728b48b1a8b860bbd872d, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

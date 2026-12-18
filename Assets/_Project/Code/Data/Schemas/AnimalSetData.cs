@@ -57,7 +57,10 @@ namespace Crpg.Data
         /// <summary>How far from the centre they roam (metres).</summary>
         public float Radius { get; set; } = 3f;
 
-        /// <summary>"set/name" of a model under Art/Generated (empty: none yet, a placeholder in developer mode).</summary>
+        /// <summary>
+        /// A Resources path of a model ("Wildlife/crow"), or a Meshy animal prefab ("meshy-animals/dog", MQ-7); empty:
+        /// none yet, a placeholder in developer mode.
+        /// </summary>
         public string Model { get; set; }
 
         /// <summary>Tethered (a horse at the rail): stands, shifts, never wanders or flees.</summary>

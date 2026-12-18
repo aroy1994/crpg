@@ -42,6 +42,12 @@ namespace Crpg.Data
         /// <summary>Only some masters may pick it (the arboreal sapling: leaf order); empty for anyone.</summary>
         public List<string> RequiresFeature { get; set; } = new List<string>();
 
+        /// <summary>
+        /// MQ-13: the figure it wears in a fight, as "set/name" ("meshy-animals/wolf": the Meshy animal prefab of that
+        /// name). Empty: it borrows a smaller copy of its master's figure, as a summoned creature does.
+        /// </summary>
+        public string Model { get; set; }
+
         public override IEnumerable<string> CheckFields()
         {
             if (HitPoints <= 0)

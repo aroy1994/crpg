@@ -82,6 +82,18 @@ namespace Crpg.Editor.Dressing
 
         public static void PlaceFromCommandLine() => PlaceAll();
 
+        /// <summary>
+        /// A piece's asset: "clutter/barrel" is a Blender model, "meshy-animals/dog_lying" a Meshy animal prefab (MQ-7:
+        /// the cat on the bakehouse stool, the hens, the lying dogs), which keeps its own animator and painted material.
+        /// </summary>
+        public static string ModelPath(string model)
+        {
+            var parts = model.Split('/');
+            return parts[0] == MeshyAnimalImport.Set
+                ? MeshyAnimalImport.PrefabPath(parts[1])
+                : $"{ModelRoot}/{parts[0]}/Models/{parts[1]}.fbx";
+        }
+
         internal static int Vignette(Transform root, VignetteData data, StringBuilder report)
         {
             var group = new GameObject("Vignette " + data.Name);
@@ -94,7 +106,7 @@ namespace Crpg.Editor.Dressing
             var index = 0;
             foreach (var piece in data.Pieces)
             {
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelRoot}/{piece.Model.Split('/')[0]}/Models/{piece.Model.Split('/')[1]}.fbx");
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(piece.Model));
                 if (model == null)
                 {
                     report.AppendLine($"  {data.Id}: no model {piece.Model}");
@@ -119,7 +131,7 @@ namespace Crpg.Editor.Dressing
                 var bounds = Bounds(go);
                 var ground = Settle(spot, root, group.transform, go, piece.Lift);
                 go.transform.position += Vector3.up * (ground - bounds.min.y);
-                go.isStatic = true;
+                go.isStatic = go.GetComponentInChildren<Animator>() == null; // a lying dog still breathes
                 count++;
                 index++;
             }

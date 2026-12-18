@@ -3,7 +3,17 @@ guid: dc44eb65a0a9dd24fb65eeb4d530ebb7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_owl
+    second: {fileID: 2100000, guid: ca59bc45116702b46ac5a9fac4c16163, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_owl_Wing
+    second: {fileID: 2100000, guid: 3df95fbcb727e0146a23a8d4838dd8e0, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

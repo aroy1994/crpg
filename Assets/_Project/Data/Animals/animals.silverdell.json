@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Silverdell's animals",
-  "description": "DD-10: chickens, dogs, cats, crows, horses and goats about Silverdell. FF-1: the valley's wildlife (Blender models in Art/Generated/Wildlife: chickens, crows, sparrows, heron, owl, squirrels, fish, frogs; moths are particles). Dogs, cats, horses, goats, the fox and the deer have no models yet (Meshy): placeholders, developer switch only.",
+  "description": "DD-10: chickens, dogs, cats, crows, horses and goats about Silverdell. FF-1: the valley's wildlife (Blender models in Art/Generated/Wildlife: chickens, crows, sparrows, heron, owl, squirrels, fish, frogs; moths are particles). MQ-1 (2026-12-18): the wildlife models are now Meshy ones, same names. MQ-7: the dogs wear the Meshy dog (walking and idling with its own clips), the bakery cat sits and the chapel cat sleeps, each staying in its spot. Horses, goats, the fox and the deer have no models yet: placeholders, developer switch only.",
   "scene": "Silverdell",
   "groups": [
     {
@@ -47,7 +47,8 @@
         4
       ],
       "count": 1,
-      "radius": 4
+      "radius": 4,
+      "model": "meshy-animals/dog"
     },
     {
       "id": "dog-camp",
@@ -57,7 +58,8 @@
         -24
       ],
       "count": 1,
-      "radius": 5
+      "radius": 5,
+      "model": "meshy-animals/dog"
     },
     {
       "id": "dog-old-dell",
@@ -67,7 +69,8 @@
         -2
       ],
       "count": 1,
-      "radius": 6
+      "radius": 6,
+      "model": "meshy-animals/dog"
     },
     {
       "id": "cat-bakery",
@@ -77,7 +80,9 @@
         -1
       ],
       "count": 1,
-      "radius": 1.5
+      "radius": 0.05,
+      "model": "meshy-animals/cat_sitting",
+      "tethered": true
     },
     {
       "id": "cat-chapel",
@@ -87,7 +92,9 @@
         14
       ],
       "count": 1,
-      "radius": 2
+      "radius": 0.05,
+      "model": "meshy-animals/cat_asleep",
+      "tethered": true
     },
     {
       "id": "crows-mill-roof",

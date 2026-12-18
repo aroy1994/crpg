@@ -3,7 +3,17 @@ guid: b5a06e5294cad034fbcd19833c6dbd6b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_heron
+    second: {fileID: 2100000, guid: a60cb4ec5fdfbb744b9d58f877172f10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_heron_Wing
+    second: {fileID: 2100000, guid: f0f851871144b7f42b686026da2085f5, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

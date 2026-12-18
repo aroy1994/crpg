@@ -77,7 +77,10 @@ namespace Crpg.Data
 
     public sealed class DressingPieceData
     {
-        /// <summary>"set/name": Art/Generated/Blender/&lt;set&gt;/Models/&lt;name&gt;.fbx, such as "clutter/barrel".</summary>
+        /// <summary>
+        /// "set/name": Art/Generated/Blender/&lt;set&gt;/Models/&lt;name&gt;.fbx, such as "clutter/barrel"; or a Meshy
+        /// animal prefab, "meshy-animals/dog_lying" (MQ-7).
+        /// </summary>
         public string Model { get; set; }
 
         /// <summary>[x, z] from the vignette's centre, before the cluster's yaw.</summary>

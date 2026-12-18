@@ -2,24 +2,12 @@
   "scene": "Opening_Deepdelve",
   "spots": [
     {
-      "id": "use.opening-deepdelve.fire-1",
-      "kind": "fire",
-      "at": [
-        -20.9,
-        0.08,
-        2.0
-      ],
-      "yaw": 270.0,
-      "user": "anyone",
-      "from": "Camp Fire"
-    },
-    {
       "id": "use.opening-deepdelve.fire-2",
       "kind": "fire",
       "at": [
         -22.0,
         0.08,
-        1.25
+        0.85
       ],
       "yaw": 0.0,
       "user": "anyone",

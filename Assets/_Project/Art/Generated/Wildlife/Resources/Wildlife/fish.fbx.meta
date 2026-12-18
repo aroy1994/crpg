@@ -3,7 +3,12 @@ guid: 4bf1617284eed604fbc67513fa57417e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_fish
+    second: {fileID: 2100000, guid: fc0ae78bdb7e265499a8b55760322a8b, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

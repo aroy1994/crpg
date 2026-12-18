@@ -3,7 +3,12 @@ guid: 576d960c1f31ac143920f300bd50278b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_squirrel
+    second: {fileID: 2100000, guid: 695a58973d743c64fb4d0f253c2e1aad, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

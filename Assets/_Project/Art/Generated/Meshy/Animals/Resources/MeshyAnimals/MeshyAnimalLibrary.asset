@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d221c6e0d07b02f46b2d8fdd3101ddc9, type: 3}
+  m_Name: MeshyAnimalLibrary
+  m_EditorClassIdentifier: Crpg.Unity::Crpg.Unity.Art.MeshyAnimalLibrary
+  entries:
+  - name: dog
+    prefab: {fileID: 3300036237252380273, guid: 659b6421e762dcc44adb5947d5fbc45b, type: 3}
+  - name: dog_lying
+    prefab: {fileID: 3215505143933751467, guid: b4c95c65dcdc949419ad727c3a605e6f, type: 3}
+  - name: cat_sitting
+    prefab: {fileID: 1183040845006718060, guid: 8b16e109968822c40a4ead3ff1b56854, type: 3}
+  - name: cat_asleep
+    prefab: {fileID: 315574878715937595, guid: 03fa459f5e2b7bf438c6fcdcc54d19c6, type: 3}
+  - name: hen
+    prefab: {fileID: 6284126563118411362, guid: 386747088fce0574c8ce4a7750f8814d, type: 3}
+  - name: hen_pecking
+    prefab: {fileID: 3743095725829210696, guid: 6590b90fd52db7848be2dfd66b1625e5, type: 3}
+  - name: wolf
+    prefab: {fileID: 2784364661338160961, guid: aea1deed22931774389e4cd0d2d3a63f, type: 3}
+  - name: bear
+    prefab: {fileID: 2261176113506267785, guid: 3c146883622d9ff4e8a04518bb10b03e, type: 3}
+  - name: lynx
+    prefab: {fileID: 8754441079766419704, guid: 49605983a1e19294aabb7a1d2d6201cc, type: 3}
+  - name: boar
+    prefab: {fileID: 1699016956101073993, guid: b66e39b777fa6f44db4cace08a5696bb, type: 3}
+  - name: badger
+    prefab: {fileID: 4878962076920541559, guid: be5138e1fb6fb814a9b6b86a5505f0fb, type: 3}
+  - name: ape
+    prefab: {fileID: 8194980321080673821, guid: 640c39377ad511943b68776326317a9d, type: 3}
+  - name: crocodile
+    prefab: {fileID: 466846882911961953, guid: b71c91236cc0be64f81e4f62f1defa93, type: 3}
+  - name: horse
+    prefab: {fileID: 7926303168559662995, guid: 00ec879c4e167bb4c8b32b3178419c6c, type: 3}
+  - name: drake
+    prefab: {fileID: 8602795237061453774, guid: 8010cf17ad065e74e89fd1f311b91d32, type: 3}
+  - name: hawk
+    prefab: {fileID: 6594471858595481396, guid: 6dbb677fca769ac45ae0653ecd67121f, type: 3}
+  - name: bat
+    prefab: {fileID: 1396950424370072877, guid: c4a232098c4a2444d9d7af67f3bf4d95, type: 3}
+  - name: snake
+    prefab: {fileID: 7922595391769633077, guid: ba7ad70510aa59142a97a78673c9b774, type: 3}
+  - name: scorpion
+    prefab: {fileID: 6655005402256358711, guid: 0b66192df1b6a2a4fb8ae640fac9b14e, type: 3}
+  - name: dromaeosaur
+    prefab: {fileID: 932439877742908186, guid: 8b261ef559b2f934a89a53767ce122bc, type: 3}

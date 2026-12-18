@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Crpg.Data;
+using Crpg.Game.Animation;
 using Crpg.Game.World;
+using Crpg.Unity.Art;
 using Crpg.Unity.Movement;
 using Crpg.Unity.Session;
 using UnityEngine;
@@ -37,7 +39,10 @@ namespace Crpg.Unity.World
                     continue;
                 }
 
-                var model = string.IsNullOrEmpty(group.Model) ? null : Resources.Load<GameObject>(group.Model);
+                // MQ-7: "meshy-animals/dog" is a Meshy animal prefab; anything else is a Resources path ("Wildlife/crow").
+                var model = string.IsNullOrEmpty(group.Model) ? null
+                    : MeshyAnimalLibrary.IsKey(group.Model) ? MeshyAnimalLibrary.Find(group.Model)
+                    : Resources.Load<GameObject>(group.Model);
                 if (model == null && !DeveloperMode.IsOn)
                 {
                     continue; // no model yet: placeholders are for building and testing only
@@ -50,7 +55,9 @@ namespace Crpg.Unity.World
                     go.transform.SetParent(root.transform, false);
                     var body = model != null ? Object.Instantiate(model, go.transform, false) : Placeholder(group.Kind);
                     body.transform.SetParent(go.transform, false);
-                    if (model != null && wildlife != null)
+                    // MQ-1: the Meshy wildlife and the MQ-7 animals bring their own painted materials (M_crow...); only
+                    // a model left in vertex colours wears the shared wildlife material.
+                    if (model != null && wildlife != null && !Painted(body))
                     {
                         foreach (var renderer in body.GetComponentsInChildren<Renderer>())
                         {
@@ -69,6 +76,9 @@ namespace Crpg.Unity.World
             Debug.Log($"DD-10/FF-1: {made.Count} animals in {scene} (developer switch {(DeveloperMode.IsOn ? "on" : "off")})");
             return made;
         }
+
+        private static bool Painted(GameObject body) =>
+            body.GetComponentsInChildren<Renderer>().Any(r => r.sharedMaterial != null && r.sharedMaterial.name.StartsWith("M_", System.StringComparison.Ordinal));
 
         /// <summary>FF-1: a few pale moths dancing round a lamp or over the water at night: a small particle swarm.</summary>
         private static Animal MothSwarm(AnimalGroupData group, Transform parent, NatureSettingsData nature)
@@ -172,6 +182,8 @@ namespace Crpg.Unity.World
         private Transform _tail;
         private Quaternion _tailRest;
         private Renderer[] _renderers = new Renderer[0];
+        private FigureLocomotion _locomotion;
+        private Vector3 _lastPosition;
         private ParticleSystem _swarm;
         private bool _shown = true;
         private float _nextCheck;
@@ -258,6 +270,14 @@ namespace Crpg.Unity.World
             }
 
             _renderers = _model.GetComponentsInChildren<Renderer>();
+            // MQ-7: a rigged animal (the dog) walks with its own clips while the code moves it, and idles when it stops.
+            var animator = _model.GetComponentInChildren<Animator>();
+            if (animator != null && animator.runtimeAnimatorController != null)
+            {
+                animator.applyRootMotion = false;
+                _locomotion = new FigureLocomotion(animator, new LocomotionProfile { WalkClipSpeed = 1.2f, RunClipSpeed = 2.6f });
+            }
+
             var all = _model.GetComponentsInChildren<Transform>();
             Transform Named(string name) => all.FirstOrDefault(t => t.name == name);
             var body = Named("Body") ?? _model;
@@ -325,6 +345,7 @@ namespace Crpg.Unity.World
                 return;
             }
 
+            Step();
             _party ??= FindAnyObjectByType<PartyController>();
             var leader = _party != null ? _party.Leader : null;
             if (Airborne)
@@ -360,6 +381,20 @@ namespace Crpg.Unity.World
             }
 
             Breathe();
+        }
+
+        /// <summary>MQ-7: tells a rigged animal's clips how fast it went last frame.</summary>
+        private void Step()
+        {
+            if (_locomotion == null)
+            {
+                return;
+            }
+
+            var moved = Flat(transform.position) - Flat(_lastPosition);
+            _lastPosition = transform.position;
+            var speed = Time.deltaTime > 0f ? moved.magnitude / Time.deltaTime : 0f;
+            _locomotion.Apply(speed > 20f ? 0f : speed, 1f, Time.deltaTime);
         }
 
         /// <summary>Scatter: walkers run, birds fly off and land again further away, frogs hop into the water.</summary>

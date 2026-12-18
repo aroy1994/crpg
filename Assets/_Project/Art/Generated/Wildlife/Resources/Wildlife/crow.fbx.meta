@@ -3,7 +3,17 @@ guid: e9a094e5d7b0ca04fa4165edbf010f44
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_crow
+    second: {fileID: 2100000, guid: d9c2af70524484c439e9b52f9abc67ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_crow_Wing
+    second: {fileID: 2100000, guid: 50c40f1555ee0b84fa4cecb9539135b0, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

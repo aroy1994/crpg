@@ -624,6 +624,13 @@ namespace Crpg.Unity.Combat
             copy.SetSide(joined.Side);
             copy.Combatant = joined;
             copy.transform.localScale = template.transform.localScale * 0.8f;
+            // MQ-13: an animal companion with its own model wears that instead of a smaller copy of its master.
+            var animal = AnimalCompanionFigure.ModelFor(joined, ContentSource.Registry);
+            if (animal != null)
+            {
+                AnimalCompanionFigure.Dress(copy, animal);
+            }
+
             combatants = combatants.Append(copy).ToArray();
         }
 

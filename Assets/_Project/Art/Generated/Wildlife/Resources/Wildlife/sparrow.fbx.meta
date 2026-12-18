@@ -3,7 +3,17 @@ guid: 4b525a186bc7d7a4abb3eff61b84969a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_sparrow
+    second: {fileID: 2100000, guid: 7684c863e71a57e4fb741b6d5e2ed3d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_sparrow_Wing
+    second: {fileID: 2100000, guid: 101161c3dde7db34eac1d7eb5e6fdeb5, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

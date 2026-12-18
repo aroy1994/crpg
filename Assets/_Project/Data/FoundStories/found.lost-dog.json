@@ -29,7 +29,7 @@
       "yaw": 0,
       "pieces": [
         {
-          "model": "clutter/sack_slumped",
+          "model": "meshy-animals/dog_lying",
           "offset": [
             0,
             0
@@ -54,5 +54,5 @@
     1.6
   ],
   "foundFlag": "flag.lost-dog-found",
-  "ties": "Opens Found_LostDog: fetch Old Hamm up to the gate (the favour): flag.lost-dog-found takes down the LOST notice and Hamm remembers it (mem.old-hamm.tinker-kind). The dog itself has no model yet (MQ-7): an old sack marks where she lies."
+  "ties": "Opens Found_LostDog: fetch Old Hamm up to the gate (the favour): flag.lost-dog-found takes down the LOST notice and Hamm remembers it (mem.old-hamm.tinker-kind). Tinker is the Meshy dog (MQ-7), lying on her side by the gate."
 }

@@ -3,7 +3,17 @@ guid: 4b0486da5ed8b564294783c38b04c7de
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_chicken
+    second: {fileID: 2100000, guid: 3f6bfc8c59900884091d2307b4d8eb59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_chicken_Wing
+    second: {fileID: 2100000, guid: dec722de833516d459101cecb261dd90, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
