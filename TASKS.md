@@ -2900,3 +2900,66 @@ Owner addition approved 2026-12-17 for DD-9; it arrived after DD-9 was finished.
   3. The schedules are invented from the world docs (who lives where). GD may want to set each person's home and habits. (Recommend: send `Data/Schedules` to GD for a pass.)
   4. The Lucky Strike is crowded at 20:00 (most of the Diggings drinks there). Fine as it is, or spread evenings out (some at home, some on the green)? (Recommend: fine; it's the only tavern.)
 
+
+---
+
+# Batch 13: "A world worth living in" (owner approved 2026-12-17, 16:59)
+
+**Spec:** `docs/systems/batch-13.md`. Runs after Batch 12 and EE-1. Do FF-0 to FF-18 in order without stopping for an OK (pre-approved). Commit and push after each task. Never touch `C:\Users\antho\CRPG-Playtest\` (except adding 0.1.7 in FF-18) or the owner's saves, options or logs.
+
+## [ ] FF-0 A bigger Silverdell: the Dell valley
+Spec "FF-0". **Result:**
+
+## [ ] FF-1 Nature that lives
+Spec "FF-1". **Result:**
+
+## [ ] FF-2 People with lives (deep NPC simulation)
+Spec "FF-2". **Result:**
+
+## [ ] FF-3 Conversations with depth
+Spec "FF-3". **Result:**
+
+## [ ] FF-4 Things to do
+Spec "FF-4". **Result:**
+
+## [ ] FF-5 Living in the world (comfort, not survival)
+Spec "FF-5". **Result:**
+
+## [ ] FF-6 A world you can touch
+Spec "FF-6". **Result:**
+
+## [ ] FF-7 The world remembers
+Spec "FF-7". **Result:**
+
+## [ ] FF-8 Presentation: closer to the people
+Spec "FF-8". **Result:**
+
+## [ ] FF-9 Sound and music with depth
+Spec "FF-9". **Result:**
+
+## [ ] FF-10 Fill the new spaces with stories
+Spec "FF-10". **Result:**
+
+## [ ] FF-11 Companions with their own lives
+Spec "FF-11". **Result:**
+
+## [ ] FF-12 Camp and rest scenes
+Spec "FF-12". **Result:**
+
+## [ ] FF-13 Who you are matters
+Spec "FF-13". **Result:**
+
+## [ ] FF-14 Every shop and key building enterable
+Spec "FF-14". **Result:**
+
+## [ ] FF-15 Market day and town events
+Spec "FF-15". **Result:**
+
+## [ ] FF-16 Weather, light and the world in combat
+Spec "FF-16". **Result:**
+
+## [ ] FF-17 Performance and polish pass
+Spec "FF-17". **Result:**
+
+## [ ] FF-18 Build 0.1.7, checks and summary
+Spec "FF-18". **Result:**
