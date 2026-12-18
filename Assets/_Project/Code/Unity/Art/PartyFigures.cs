@@ -193,6 +193,9 @@ namespace Crpg.Unity.Art
             return null;
         }
 
+        /// <summary>FF-11: the companion's model to copy (a companion met in the valley), or null.</summary>
+        public static GameObject TemplateOf(string companionId) => Library != null ? Library.TemplateFor(companionId) : null;
+
         private static PartyFigures Library
         {
             get

@@ -61,6 +61,7 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "quest_complete", (Action<string>)(id => api().QuestComplete(id)));
             Command(runner, "quest_fail", (Action<string>)(id => api().QuestFail(id)));
             Command(runner, "join_party", (Action<string>)(id => api().JoinParty(id)));
+            Command(runner, "join_from_world", (Action<string>)(id => api().JoinFromWorld(id)));
             Command(runner, "leave_party", (Action<string>)(id => api().LeaveParty(id)));
             Command(runner, "suspicion", (Action<int>)(amount => api().ChangeSuspicion(amount)));
             Command(runner, "hide_mark", (Action<bool>)(hidden => api().HideMark(hidden)));

@@ -98,6 +98,14 @@ namespace Crpg.Tests.PlayMode
                         party.Flags.Set(set.Substring(4), true);
                     }
 
+                    // FF-11: "camp:<companion slug>" (repeatable): the companion joins and waits at camp (out in the valley).
+                    foreach (var camp in actions.FindAll(a => a.StartsWith("camp:")))
+                    {
+                        var id = "companion." + camp.Substring(5);
+                        party.JoinParty(id);
+                        party.Swap(party.FindCompanion(id), null, true);
+                    }
+
                     foreach (var visit in actions.FindAll(a => a.StartsWith("visit:")))
                     {
                         party.VisitedAreas.Add(visit.Substring(6));

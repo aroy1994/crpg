@@ -88,14 +88,17 @@ namespace Crpg.Data
         /// <summary>FF-9: night hours, quiet music at night, the crowd's murmur and how far sound sits under talk (settings.soundscape).</summary>
         public SoundscapeSettingsData Soundscape { get; set; }
 
+        /// <summary>FF-11: companions' days in the valley when not in the party (settings.companion-lives).</summary>
+        public CompanionLivesSettingsData CompanionLives { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort or soundscape)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape or companionLives)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -109,6 +112,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in Soundscape?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in CompanionLives?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }
@@ -169,6 +177,15 @@ namespace Crpg.Data
             if (Ending?.LastCard != null)
             {
                 yield return new ContentReference("ending.lastCard", Ending.LastCard, typeof(ReadableData));
+            }
+
+            foreach (var life in CompanionLives?.Companions ?? new List<CompanionLifeData>())
+            {
+                yield return new ContentReference("companionLives.companion", life.Companion, typeof(CompanionData));
+                foreach (var flag in life.Hides.SelectMany(h => h.WhenFlags.Concat(h.UnlessFlags)))
+                {
+                    yield return new ContentReference("companionLives.hides", flag, typeof(FlagData));
+                }
             }
 
             if (!string.IsNullOrEmpty(Soundscape?.CrowdCue))

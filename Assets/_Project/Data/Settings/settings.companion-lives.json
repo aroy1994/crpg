@@ -1,0 +1,210 @@
+{
+  "id": "settings.companion-lives",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Companion lives",
+  "description": "FF-11 (draft words): where companions who wait at camp spend the day in the valley, who keeps away and who hides.",
+  "companionLives": {
+    "scene": "Silverdell",
+    "seeRange": 20,
+    "keepAwayAt": -10,
+    "companions": [
+      {
+        "companion": "companion.wren-ashby",
+        "node": "World_Wren",
+        "townFigure": "Wren Ashby",
+        "slots": [
+          {
+            "from": 22,
+            "to": 6,
+            "spots": [],
+            "where": "asleep in her tent at the Grey Company camp",
+            "indoors": true
+          },
+          {
+            "from": 6,
+            "to": 9,
+            "spots": [
+              "silverdell.camp-east",
+              "silverdell.camp-south"
+            ],
+            "where": "drilling with the Company at the camp"
+          },
+          {
+            "from": 9,
+            "to": 12,
+            "spots": [
+              "silverdell.camp",
+              "silverdell.camp-west"
+            ],
+            "where": "at the Company camp, mending kit"
+          },
+          {
+            "from": 12,
+            "to": 13,
+            "spots": [
+              "silverdell.camp-north"
+            ],
+            "where": "eating with the Company"
+          },
+          {
+            "from": 13,
+            "to": 17,
+            "spots": [
+              "silverdell.graveyard",
+              "silverdell.chapel-steps"
+            ],
+            "where": "at the graveyard, by the miners' graves"
+          },
+          {
+            "from": 17,
+            "to": 20,
+            "spots": [
+              "silverdell.camp-east",
+              "silverdell.watch-post"
+            ],
+            "where": "walking the camp's pickets"
+          },
+          {
+            "from": 20,
+            "to": 22,
+            "spots": [
+              "silverdell.camp"
+            ],
+            "where": "by the Company's fire"
+          }
+        ],
+        "hides": []
+      },
+      {
+        "companion": "companion.tobias-underhill",
+        "node": "World_Tobs",
+        "townFigure": "Tobs",
+        "slots": [
+          {
+            "from": 0,
+            "to": 9,
+            "spots": [],
+            "where": "asleep, somewhere",
+            "indoors": true
+          },
+          {
+            "from": 9,
+            "to": 12,
+            "spots": [
+              "silverdell.diggings",
+              "silverdell.tent-field"
+            ],
+            "where": "about the Diggings, talking to everyone"
+          },
+          {
+            "from": 12,
+            "to": 14,
+            "spots": [
+              "silverdell.market",
+              "silverdell.main-street-mid"
+            ],
+            "where": "in the market, near the pie stall"
+          },
+          {
+            "from": 14,
+            "to": 17,
+            "spots": [
+              "silverdell.counting-house",
+              "silverdell.stables"
+            ],
+            "where": "somewhere he shouldn't be"
+          },
+          {
+            "from": 17,
+            "to": 24,
+            "spots": [
+              "silverdell.lucky-strike",
+              "silverdell.tavern-front"
+            ],
+            "where": "at the Lucky Strike's dice table"
+          }
+        ],
+        "hides": [
+          {
+            "whenFlags": [
+              "flag.rook-arrived"
+            ],
+            "unlessFlags": [
+              "flag.m7-rook-denounced",
+              "flag.m7-rook-cleared"
+            ],
+            "why": "keeping out of the Inquisitor's sight",
+            "slots": [
+              {
+                "from": 0,
+                "to": 9,
+                "spots": [],
+                "where": "asleep, somewhere",
+                "indoors": true
+              },
+              {
+                "from": 9,
+                "to": 24,
+                "spots": [
+                  "silverdell.mine-track",
+                  "silverdell.footbridge-north"
+                ],
+                "where": "keeping out of sight up the mine track"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "companion": "companion.aurelian-vance",
+        "node": "World_Vance",
+        "townFigure": "Magister Aurelian Vance",
+        "slots": [
+          {
+            "from": 23,
+            "to": 7,
+            "spots": [],
+            "where": "asleep in his room at the Lucky Strike",
+            "indoors": true
+          },
+          {
+            "from": 7,
+            "to": 9,
+            "spots": [
+              "silverdell.lucky-strike"
+            ],
+            "where": "at breakfast outside the Lucky Strike"
+          },
+          {
+            "from": 9,
+            "to": 13,
+            "spots": [
+              "silverdell.chapel-steps"
+            ],
+            "where": "reading the chapel's records"
+          },
+          {
+            "from": 13,
+            "to": 18,
+            "spots": [
+              "silverdell.mine-track",
+              "silverdell.diggings"
+            ],
+            "where": "on the mine hillside, taking readings"
+          },
+          {
+            "from": 18,
+            "to": 23,
+            "spots": [
+              "silverdell.lucky-strike",
+              "silverdell.tavern-front"
+            ],
+            "where": "writing in the Collegium's room at the inn"
+          }
+        ],
+        "hides": []
+      }
+    ]
+  }
+}

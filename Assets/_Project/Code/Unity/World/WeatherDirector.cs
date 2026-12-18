@@ -31,6 +31,8 @@ namespace Crpg.Unity.World
                 gameObject.AddComponent<TownStateDirector>();
                 gameObject.AddComponent<CompanionLinesDirector>();
                 gameObject.AddComponent<IdleLifeDirector>();
+                // FF-11: companions waiting at camp live in the valley.
+                gameObject.AddComponent<CompanionLivesDirector>();
             }
         }
 

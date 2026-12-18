@@ -52,6 +52,9 @@ namespace Crpg.Game.Story
         /// <summary>Companion IDs currently in the party (they're the ones who react to morality drift).</summary>
         public Func<IEnumerable<string>> PartyCompanions { get; set; } = Enumerable.Empty<string>;
 
+        /// <summary>FF-11: companions out in the valley who are near enough to see what the party does (set by the scene).</summary>
+        public Func<IEnumerable<string>> WatchingCompanions { get; set; } = Enumerable.Empty<string>;
+
         /// <summary>Set by later content (gloves, collars, Deception) when the player hides the mark.</summary>
         public bool IsMarkHidden { get; set; }
 

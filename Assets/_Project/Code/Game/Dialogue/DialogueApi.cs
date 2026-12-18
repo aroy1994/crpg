@@ -126,6 +126,12 @@ namespace Crpg.Game.Dialogue
             HintEvents.Raise(Crpg.Data.HintData.CompanionJoined);
         }
 
+        /// <summary>FF-11: &lt;&lt;join_from_world&gt;&gt;: a companion met in the valley comes along now.</summary>
+        public void JoinFromWorld(string companionId)
+        {
+            Report(Party.BringIn(companionId));
+        }
+
         public void LeaveParty(string companionId)
         {
             var line = Party.LeaveParty(companionId);

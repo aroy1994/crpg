@@ -263,6 +263,26 @@ namespace Crpg.Game.Party
             return $"{member.Name} leaves the party.";
         }
 
+        /// <summary>
+        /// FF-11: a companion found waiting in the valley comes along on the spot (not only at a camp). With the party full
+        /// it says so: send someone to camp first.
+        /// </summary>
+        public string BringIn(string companionId)
+        {
+            var waiting = _camp.FirstOrDefault(m => m.Build.CompanionId == companionId);
+            if (waiting == null)
+            {
+                return FindCompanion(companionId) != null ? $"{FindCompanion(companionId).Name} is already with you." : null;
+            }
+
+            if (_members.Count >= MaxMembers)
+            {
+                return "The party is full. Send someone to camp first.";
+            }
+
+            return Swap(null, waiting, atCamp: true);
+        }
+
         /// <summary>Why the two can't swap places (only at a camp; the main character always stays), or null.</summary>
         public string WhyCantSwap(PartyMember active, PartyMember waiting, bool atCamp)
         {

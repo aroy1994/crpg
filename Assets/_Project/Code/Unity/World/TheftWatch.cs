@@ -23,7 +23,8 @@ namespace Crpg.Unity.World
         private static IEnumerable<Transform> Watchers()
         {
             var people = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-                .Where(i => (i.Kind == InteractableKind.Talk || i.Kind == InteractableKind.Merchant) && i.GetComponentInChildren<Renderer>() != null && !i.name.StartsWith("Readable"))
+                .Where(i => (i.Kind == InteractableKind.Talk || i.Kind == InteractableKind.Merchant) && i.GetComponentInChildren<Renderer>() != null && !i.name.StartsWith("Readable")
+                    && (i.transform.parent == null || i.transform.parent.name != CompanionLivesDirector.RootName)) // FF-11: a companion sees it through approval, not as a witness
                 .Select(i => i.transform);
             // Guards are people at their posts or on their rounds; creatures in the wild never count.
             return AmbientBarks.Speakers().Concat(people).Distinct();

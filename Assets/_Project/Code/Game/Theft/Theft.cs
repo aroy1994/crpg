@@ -206,7 +206,8 @@ namespace Crpg.Game.Theft
                 party.Thefts.WillNotice(owner);
             }
 
-            var companions = new HashSet<string>(standing.PartyCompanions());
+            // FF-11: a companion waiting in the valley who is near enough to see reacts just the same.
+            var companions = new HashSet<string>(standing.PartyCompanions().Concat(standing.WatchingCompanions()));
             foreach (var reaction in settings.Reactions.Where(r => companions.Contains(r.Companion)))
             {
                 Change(standing, reaction.Companion, reaction.Amount, outcome);

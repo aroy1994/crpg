@@ -1,0 +1,53 @@
+// FF-11: a companion waiting at camp, met out in the valley (settings.companion-lives). Drafts. Clicking them opens
+// their node: bring them along now, talk (their usual Talk node), or leave them to their day. One who keeps away
+// (approval Uneasy or worse) greets the party coldly first.
+
+title: World_Wren
+---
+<<if standing("companion.wren-ashby") <= -10>>
+    Wren: You found me. Say what you need to say.
+<<else>>
+    Wren: Captain. Something up?
+<<endif>>
+-> Come with me. We're moving.
+    <<join_from_world companion.wren-ashby>>
+    Wren: Give me a moment for my kit. Right behind you.
+-> I wanted to talk.
+    <<jump Talk_Wren>>
+-> Nothing. Carry on.
+    Wren: I will.
+===
+
+title: World_Tobs
+---
+<<if flag("flag.rook-arrived") and not flag("flag.m7-rook-denounced") and not flag("flag.m7-rook-cleared")>>
+    Tobs: Keep your voice down. Is the man in black still about? Then I'm not here.
+<<elseif standing("companion.tobias-underhill") <= -10>>
+    Tobs: Oh. It's you. I'm busy losing money, as it happens.
+<<else>>
+    Tobs: There you are! I was just about to win something. Probably.
+<<endif>>
+-> Come on, Tobs. We've work to do.
+    <<join_from_world companion.tobias-underhill>>
+    Tobs: Work. Right. Lead on, I'll pretend I was ready.
+-> I wanted to talk.
+    <<jump Talk_Tobs>>
+-> Nothing. Stay out of trouble.
+    Tobs: No promises.
+===
+
+title: World_Vance
+---
+<<if standing("companion.aurelian-vance") <= -10>>
+    Vance: I am occupied. If this is important, be brief.
+<<else>>
+    Vance: Ah. I was hoping you'd come by. I have notes you won't want to read.
+<<endif>>
+-> Come with me, Magister. We're going.
+    <<join_from_world companion.aurelian-vance>>
+    Vance: One moment while I close the book. There.
+-> I wanted to talk.
+    <<jump Talk_Vance>>
+-> Nothing. Carry on with your work.
+    Vance: I always do.
+===

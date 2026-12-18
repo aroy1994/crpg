@@ -276,6 +276,19 @@
       ]
     },
     {
+      "yarnName": "join_from_world",
+      "definitionName": "join_from_world",
+      "language": "csharp",
+      "documentation": "FF-11: a companion found waiting in the valley comes along now (if there's room).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "companion.*"
+        }
+      ]
+    },
+    {
       "yarnName": "leave_party",
       "definitionName": "leave_party",
       "language": "csharp",

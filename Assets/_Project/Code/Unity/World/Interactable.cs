@@ -141,6 +141,14 @@ namespace Crpg.Unity.World
             displayName = name;
         }
 
+        /// <summary>FF-11: set up a Talk interactable at runtime (a companion met in the valley).</summary>
+        public void MakeTalk(string name, string node)
+        {
+            kind = InteractableKind.Talk;
+            displayName = name;
+            yarnNode = node;
+        }
+
         /// <summary>Set up a Walk interactable from builder code.</summary>
         public void MakeWalk(string name, Vector3 offset)
         {
