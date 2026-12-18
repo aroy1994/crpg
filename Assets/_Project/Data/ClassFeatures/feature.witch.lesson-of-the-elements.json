@@ -5,5 +5,8 @@
   "name": "Lesson of the Elements",
   "description": "A basic lesson. Your patron shows you that storms and quakes outmatch any creature. You gain the elemental betrayal hex, and your familiar learns your choice of breathe fire, gust of wind, hydraulic push or pummeling rubble.",
   "classId": "class.witch",
-  "grantedByFeat": "feat.basic-lesson"
+  "grantedByFeat": "feat.basic-lesson",
+  "focusSpells": [
+    "spell.elemental-betrayal"
+  ]
 }

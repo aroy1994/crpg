@@ -5,7 +5,8 @@
   "name": "Ranger",
   "description": "A hunter and tracker who picks one quarry and runs it down. Rangers read the land, strike hard at the creature they're hunting, and some learn a little primal warden magic.",
   "traits": [],
-  "playerSelectableFrom": null,
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-ranger",
   "hitPoints": 10,
   "keyAttributeOptions": [
     "strength",

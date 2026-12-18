@@ -27,5 +27,5 @@
     }
   ],
   "needsEngineSupport": true,
-  "engineNotes": "Heals like heal's 1- and 2-action versions, but only animals may be targeted; the spell effect can't limit targets to the animal trait yet (and the animal companion it is meant for needs G3)."
+  "engineNotes": "Heals like heal's 1- and 2-action versions, but only animals may be targeted. The effect can't limit targets to the animal trait: the nearest fit, own minions, would also let it heal a summoned plant or elemental, so it stays unbuilt until a trait filter exists."
 }

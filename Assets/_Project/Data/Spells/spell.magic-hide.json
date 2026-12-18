@@ -20,5 +20,17 @@
   "targets": "your animal companion",
   "duration": "1 minute",
   "durationSeconds": 60,
-  "needsEngineSupport": true
+  "engineNotes": "Only the caster's own minions can be picked, which is the animal companion (a creature the caster summoned would count too; a ranger rarely has one).",
+  "effect": {
+    "target": "ally",
+    "onlyCreatures": "own-minion",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "value": 1
+      }
+    ]
+  }
 }

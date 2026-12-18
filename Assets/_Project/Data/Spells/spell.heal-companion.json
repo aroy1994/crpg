@@ -8,7 +8,8 @@
     "trait.healing",
     "trait.vitality",
     "trait.ranger",
-    "trait.uncommon"
+    "trait.uncommon",
+    "trait.manipulate"
   ],
   "rank": 1,
   "isFocus": true,
@@ -25,5 +26,28 @@
       "description": "The healing rises by 1d10, and the 2-action bonus rises by 8."
     }
   ],
-  "needsEngineSupport": true
+  "engineNotes": "Only the caster's own minions can be picked, which is the animal companion (a creature the caster summoned would count too; a ranger rarely has one). Touch is 5 feet, so Reach Spell makes the 1-action version 35 feet rather than 30.",
+  "effect": {
+    "target": "ally",
+    "onlyCreatures": "own-minion",
+    "healing": "1d10",
+    "byActions": [
+      {
+        "actions": 1,
+        "rangeFeet": 5
+      },
+      {
+        "actions": 2,
+        "rangeFeet": 30,
+        "healingBonus": 8
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "healing": "1d10",
+        "healingBonus": 8
+      }
+    ]
+  }
 }

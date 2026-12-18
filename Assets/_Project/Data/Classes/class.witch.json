@@ -5,7 +5,8 @@
   "name": "Witch",
   "description": "A hedge-witch, one of the cunning folk, who made a bargain, or inherited one, with something that taught them. The patron stays a mystery even to the witch: it speaks through a familiar, which keeps the spells the witch prepares each morning and carries the hexes the patron lends.",
   "traits": [],
-  "playerSelectableFrom": null,
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-witch",
   "hitPoints": 6,
   "keyAttributeOptions": [
     "intelligence"

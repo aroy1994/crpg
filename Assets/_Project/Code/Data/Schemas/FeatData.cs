@@ -158,7 +158,8 @@ namespace Crpg.Data
         {
             return base.References().Concat(Prerequisites.SelectMany(p => p.References())).Concat(SpellRules.SelectMany(r => r.References()))
                 .Concat(ActionRules?.References() ?? Enumerable.Empty<ContentReference>())
-                .Concat(GrantsFeats.Select(f => new ContentReference("grantsFeats", f, typeof(FeatData))));
+                .Concat(GrantsFeats.Select(f => new ContentReference("grantsFeats", f, typeof(FeatData))))
+                .Concat(FocusSpell?.Spell != null ? new[] { new ContentReference("focusSpell.spell", FocusSpell.Spell, typeof(SpellData)) } : Enumerable.Empty<ContentReference>());
         }
     }
 
@@ -581,6 +582,9 @@ namespace Crpg.Data
     {
         public const string FromDomain = "domain";
         public const string FromSubclass = "subclass";
+
+        /// <summary>HH-3: a named focus spell (Cackle, Lingering Composition), given in <see cref="Spell"/>.</summary>
+        public const string FromSpell = "spell";
         public const string Initial = "initial";
         public const string Advanced = "advanced";
         public const string Greater = "greater";
@@ -588,14 +592,26 @@ namespace Crpg.Data
         [JsonProperty(Required = Required.Always)]
         public string From { get; set; }
 
-        [JsonProperty(Required = Required.Always)]
         public string Which { get; set; }
+
+        /// <summary>For <see cref="FromSpell"/>: the focus spell's ID.</summary>
+        public string Spell { get; set; }
 
         public IEnumerable<string> Problems()
         {
-            if (From != FromDomain && From != FromSubclass)
+            if (From != FromDomain && From != FromSubclass && From != FromSpell)
             {
-                yield return "focusSpell.from must be \"domain\" or \"subclass\"";
+                yield return "focusSpell.from must be \"domain\", \"subclass\" or \"spell\"";
+            }
+
+            if (From == FromSpell)
+            {
+                if (string.IsNullOrEmpty(Spell))
+                {
+                    yield return "focusSpell.spell is needed when from is \"spell\"";
+                }
+
+                yield break;
             }
 
             if (Which != Initial && Which != Advanced && Which != Greater)

@@ -25,10 +25,50 @@
   "sustained": true,
   "heightened": [
     {
-      "step": "+2",
-      "description": "The damage bonus rises by 1."
+      "step": "3",
+      "description": "The damage bonus is +3."
+    },
+    {
+      "step": "5",
+      "description": "The damage bonus is +4."
+    },
+    {
+      "step": "7",
+      "description": "The damage bonus is +5."
+    },
+    {
+      "step": "9",
+      "description": "The damage bonus is +6."
     }
   ],
-  "needsEngineSupport": true,
-  "engineNotes": "A hex cantrip: it costs no Focus Points and doesn't add to the focus pool; only one hex can be cast each turn."
+  "engineNotes": "A hex cantrip: it costs no Focus Points, adds none to the focus pool, and only one hex can be cast each turn. The rules heighten it by +1 every 2 ranks; the data lists that as fixed ranks 3, 5, 7 and 9, which comes to the same bonus.",
+  "effect": {
+    "target": "creature",
+    "bonuses": [
+      {
+        "targets": [
+          "damage"
+        ],
+        "value": 2
+      }
+    ],
+    "heighten": [
+      {
+        "step": "3",
+        "bonusValue": 3
+      },
+      {
+        "step": "5",
+        "bonusValue": 4
+      },
+      {
+        "step": "7",
+        "bonusValue": 5
+      },
+      {
+        "step": "9",
+        "bonusValue": 6
+      }
+    ]
+  }
 }

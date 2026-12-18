@@ -271,6 +271,9 @@ namespace Crpg.Data
         /// <summary>HH-3: a feature a class feat hands out rather than a class level (the witch's lessons, picked through Basic Lesson).</summary>
         public string GrantedByFeat { get; set; }
 
+        /// <summary>HH-3: focus spells the feature gives (the bard's composition cantrips, a witch's lesson hex).</summary>
+        public List<string> FocusSpells { get; set; } = new List<string>();
+
         /// <summary>Precision damage dice added against off-guard targets (sneak attack), e.g. "1d6"; null if none.</summary>
         public string PrecisionDiceVsOffGuard { get; set; }
 
@@ -333,6 +336,11 @@ namespace Crpg.Data
             foreach (var r in base.References())
             {
                 yield return r;
+            }
+
+            foreach (var spell in FocusSpells)
+            {
+                yield return new ContentReference("focusSpells", spell, typeof(SpellData));
             }
 
             yield return new ContentReference("classId", ClassId, typeof(ClassData));

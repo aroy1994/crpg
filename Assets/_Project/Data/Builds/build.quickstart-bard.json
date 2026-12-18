@@ -1,0 +1,66 @@
+{
+  "id": "build.quickstart-bard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Corin Haywood",
+  "description": "Quick-start bard: a human who sang in field hospitals during the war and learned that a steady voice holds a line together.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.diplomacy",
+  "backgroundId": "background.field-medic",
+  "classId": "class.bard",
+  "subclassIds": [
+    "subclass.bard.maestro"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma",
+      "dexterity"
+    ],
+    "background": "constitution",
+    "backgroundFree": "charisma",
+    "key": "charisma",
+    "free": [
+      "charisma",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.acrobatics",
+    "skill.deception",
+    "skill.intimidation",
+    "skill.society"
+  ],
+  "feats": [
+    "feat.cooperative-nature"
+  ],
+  "spells": [
+    "spell.daze",
+    "spell.telekinetic-projectile",
+    "spell.shield",
+    "spell.guidance",
+    "spell.haunting-hymn",
+    "spell.fear",
+    "spell.bless"
+  ],
+  "weapons": [
+    "item.rapier"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.musical-instrument-handheld",
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.4",
+    "hair": "hair.short",
+    "skinColor": "#c99a74",
+    "hairColor": "#6a3f22",
+    "eyeColor": "#4a6a3a",
+    "clothingColor": "#7a2f2f"
+  },
+  "portrait": "portrait.placeholder-3"
+}

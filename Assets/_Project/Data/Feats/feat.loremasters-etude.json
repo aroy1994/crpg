@@ -15,5 +15,9 @@
       "subclass": "subclass.bard.enigma"
     }
   ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.loremasters-etude"
+  },
   "needsEngineSupport": true
 }

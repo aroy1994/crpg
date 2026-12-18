@@ -14,5 +14,9 @@
       "subclass": "subclass.bard.maestro"
     }
   ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.uplifting-overture"
+  },
   "needsEngineSupport": true
 }

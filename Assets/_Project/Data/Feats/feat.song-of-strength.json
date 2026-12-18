@@ -14,5 +14,8 @@
       "subclass": "subclass.bard.warrior"
     }
   ],
-  "needsEngineSupport": true
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.song-of-strength"
+  }
 }

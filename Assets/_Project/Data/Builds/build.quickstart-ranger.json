@@ -1,0 +1,67 @@
+{
+  "id": "build.quickstart-ranger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aldo Fenwick",
+  "description": "Quick-start ranger: a human woodsman and archer who hunts with a hawk and never misses the first shot.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.stealth",
+  "backgroundId": "background.laborer",
+  "classId": "class.ranger",
+  "subclassIds": [
+    "subclass.ranger.precision"
+  ],
+  "boosts": {
+    "ancestry": [
+      "dexterity",
+      "wisdom"
+    ],
+    "background": "constitution",
+    "backgroundFree": "dexterity",
+    "key": "dexterity",
+    "free": [
+      "dexterity",
+      "constitution",
+      "wisdom",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.acrobatics",
+    "skill.medicine",
+    "skill.intimidation",
+    "skill.diplomacy"
+  ],
+  "feats": [
+    "feat.haughty-obstinacy",
+    "feat.animal-companion"
+  ],
+  "weapons": [
+    "item.shortbow",
+    "item.shortsword"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.arrows",
+    "item.arrows"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.1",
+    "hair": "hair.long",
+    "skinColor": "#d8b08a",
+    "hairColor": "#3a2a1a",
+    "eyeColor": "#5a6a4a",
+    "clothingColor": "#3a4a2a"
+  },
+  "portrait": "portrait.placeholder-5",
+  "featChoices": [
+    {
+      "feat": "feat.animal-companion",
+      "values": [
+        "animal-companion.bird"
+      ]
+    }
+  ]
+}

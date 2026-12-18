@@ -1,0 +1,76 @@
+{
+  "id": "build.quickstart-witch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ysolde Marrow",
+  "description": "Quick-start witch: an elf hermit whose unseen patron rekindled her will, and whose hexes stoke the courage of those beside her.",
+  "ancestryId": "ancestry.elf",
+  "heritageId": "heritage.woodland-elf",
+  "backgroundId": "background.hermit",
+  "classId": "class.witch",
+  "subclassIds": [
+    "subclass.witch.faiths-flamekeeper",
+    "subclass.witch.phase-familiar"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma"
+    ],
+    "background": "intelligence",
+    "backgroundFree": "constitution",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "dexterity",
+      "wisdom",
+      "constitution"
+    ]
+  },
+  "trainedSkills": [
+    "skill.occultism",
+    "skill.arcana",
+    "skill.nature",
+    "skill.medicine",
+    "skill.diplomacy",
+    "skill.society",
+    "skill.crafting",
+    "skill.stealth"
+  ],
+  "feats": [
+    "feat.nimble-elf"
+  ],
+  "spells": [
+    "spell.daze",
+    "spell.divine-lance",
+    "spell.vitality-lash",
+    "spell.shield",
+    "spell.stabilize",
+    "spell.guidance",
+    "spell.detect-magic",
+    "spell.light",
+    "spell.forbidding-ward",
+    "spell.void-warp",
+    "spell.heal",
+    "spell.bless",
+    "spell.fear",
+    "spell.sanctuary",
+    "spell.mystic-armor"
+  ],
+  "weapons": [
+    "item.staff"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.5",
+    "hair": "hair.wild",
+    "skinColor": "#e8d0b8",
+    "hairColor": "#1a1a22",
+    "eyeColor": "#6a2a5a",
+    "clothingColor": "#2a2a3a"
+  },
+  "portrait": "portrait.placeholder-6"
+}

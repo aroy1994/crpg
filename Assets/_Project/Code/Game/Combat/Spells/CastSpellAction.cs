@@ -82,6 +82,15 @@ namespace Crpg.Game.Combat.Spells
                 return Option.Kind == SpellSourceKind.Focus ? "No Focus Points left." : "That slot is spent.";
             }
 
+            // HH-3: one hex and one composition a turn (Player Core, hex and composition traits).
+            foreach (var (trait, reason) in OncePerTurnTraits)
+            {
+                if (Spell.Traits.Contains(trait) && actor.TurnUses.Contains(trait))
+                {
+                    return reason;
+                }
+            }
+
             var numbers = Numbers;
             var range = SpellResolver.RangeFeet(Spell, numbers);
             switch (TargetKind)
@@ -121,8 +130,19 @@ namespace Crpg.Game.Combat.Spells
 
         public ActionOutcome Execute(Encounter encounter, Combatant actor, ActionTarget target)
         {
+            foreach (var (trait, _) in OncePerTurnTraits.Where(t => Spell.Traits.Contains(t.Trait)))
+            {
+                actor.TurnUses.Add(trait);
+            }
+
             return SpellResolver.Cast(encounter, actor, Option, Actions, target);
         }
+
+        public static readonly (string Trait, string Reason)[] OncePerTurnTraits =
+        {
+            ("trait.hex", "You've already cast a hex this turn."),
+            ("trait.composition", "You've already cast a composition this turn."),
+        };
 
         /// <summary>Who would be affected if cast at this target now (for the area preview).</summary>
         public IReadOnlyList<Combatant> Preview(Encounter encounter, Combatant actor, ActionTarget target)

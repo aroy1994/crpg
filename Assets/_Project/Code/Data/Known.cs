@@ -16,7 +16,7 @@ namespace Crpg.Data
     public static class Known
     {
         /// <summary>Lowercase, dot-separated, hyphenated: "class.fighter", "feature.fighter.reactive-strike".</summary>
-        public static readonly Regex IdPattern = new Regex(@"^[a-z]+(\.[a-z0-9]+(-[a-z0-9]+)*)+$", RegexOptions.CultureInvariant);
+        public static readonly Regex IdPattern = new Regex(@"^[a-z]+(-[a-z]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)+$", RegexOptions.CultureInvariant);
 
         public static readonly IReadOnlyCollection<string> FeatSlotTypes = new[] { "ancestry", "class", "general", "skill" };
 

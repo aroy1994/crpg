@@ -40,7 +40,8 @@ namespace Crpg.Game.Spells
             var expansions = built.Feats.Select(id => registry.TryGet<FeatData>(id, out var f) ? f : null).Where(f => f != null && f.ExtraCantrips > 0).ToList();
             _extraCantrips = expansions.Sum(f => f.ExtraCantrips);
             _expansionCantrips = built.FeatChoices.Where(c => expansions.Any(f => f.Id == c.Feat)).SelectMany(c => c.Values).ToList();
-            Focus = new FocusPool(Math.Min(FocusPool.Cap, _focusSpells.Count));
+            // HH-3: focus cantrips (compositions, hex cantrips) cost no Focus Points and add none to the pool.
+            Focus = new FocusPool(Math.Min(FocusPool.Cap, _focusSpells.Count(id => !IsFocusCantrip(id))));
             if (Casting == null)
             {
                 return;
@@ -208,7 +209,9 @@ namespace Crpg.Game.Spells
 
             foreach (var id in _focusSpells)
             {
-                yield return new SpellCastOption(SpellSourceKind.Focus, Spell(id), CantripRank) { Usable = Focus.CanSpend };
+                yield return IsFocusCantrip(id)
+                    ? new SpellCastOption(SpellSourceKind.Cantrip, Spell(id), CantripRank)
+                    : new SpellCastOption(SpellSourceKind.Focus, Spell(id), CantripRank) { Usable = Focus.CanSpend };
             }
 
             if (IsPrepared)
@@ -753,8 +756,22 @@ namespace Crpg.Game.Spells
             return repertoire;
         }
 
+        private bool IsFocusCantrip(string id) => _registry.TryGet<SpellData>(id, out var spell) && spell.IsCantrip;
+
         private IEnumerable<string> FocusSpellsFor(BuiltCharacter built)
         {
+            // HH-3: focus spells that class features give outright.
+            foreach (var featureId in built.Character.Features)
+            {
+                if (_registry.TryGet<ClassFeatureData>(featureId, out var feature))
+                {
+                    foreach (var id in feature.FocusSpells)
+                    {
+                        yield return id;
+                    }
+                }
+            }
+
             foreach (var subclass in _subclasses.Where(s => s.InitialFocusSpell != null))
             {
                 yield return subclass.InitialFocusSpell;
@@ -765,6 +782,12 @@ namespace Crpg.Game.Spells
                 var grant = _registry.Get<FeatData>(featId).FocusSpell;
                 if (grant == null)
                 {
+                    continue;
+                }
+
+                if (grant.From == FocusSpellGrantData.FromSpell)
+                {
+                    yield return grant.Spell;
                     continue;
                 }
 

@@ -1,0 +1,63 @@
+{
+  "id": "build.quickstart-druid",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hulda Stonebrook",
+  "description": "Quick-start druid: a dwarf herbalist of the animal order who walks the hill roads with her wolf.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.herbalist",
+  "classId": "class.druid",
+  "subclassIds": [
+    "subclass.druid.animal"
+  ],
+  "boosts": {
+    "ancestry": [
+      "dexterity"
+    ],
+    "background": "wisdom",
+    "backgroundFree": "intelligence",
+    "key": "wisdom",
+    "free": [
+      "wisdom",
+      "constitution",
+      "dexterity",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.medicine",
+    "skill.survival",
+    "skill.religion",
+    "skill.stealth"
+  ],
+  "feats": [
+    "feat.unburdened-iron"
+  ],
+  "weapons": [
+    "item.spear"
+  ],
+  "armor": "item.hide-armor",
+  "shield": "item.wooden-shield",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.3",
+    "hair": "hair.braided",
+    "skinColor": "#b98a66",
+    "hairColor": "#8a4a24",
+    "eyeColor": "#5a4a2a",
+    "clothingColor": "#4a5a32"
+  },
+  "portrait": "portrait.placeholder-2",
+  "featChoices": [
+    {
+      "feat": "feat.animal-companion",
+      "values": [
+        "animal-companion.wolf"
+      ]
+    }
+  ]
+}

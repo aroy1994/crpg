@@ -5,5 +5,8 @@
   "name": "Lesson of Snow",
   "description": "A greater lesson. Your patron shows you how gentle snow can still smother. You gain the personal blizzard hex, and your familiar learns wall of wind.",
   "classId": "class.witch",
-  "grantedByFeat": "feat.greater-lesson"
+  "grantedByFeat": "feat.greater-lesson",
+  "focusSpells": [
+    "spell.personal-blizzard"
+  ]
 }

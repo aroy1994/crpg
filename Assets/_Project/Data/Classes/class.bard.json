@@ -5,7 +5,8 @@
   "name": "Bard",
   "description": "A minstrel, player or tale-teller whose music does more than it should. Bards cast occult spells from a small repertoire and weave magic into performances that steady their friends and shake their foes, and the Church names open spellcasting of that kind heresy.",
   "traits": [],
-  "playerSelectableFrom": null,
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-bard",
   "hitPoints": 8,
   "keyAttributeOptions": [
     "charisma"

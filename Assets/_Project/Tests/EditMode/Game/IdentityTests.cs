@@ -74,11 +74,14 @@ namespace Crpg.Tests.EditMode.Game
             }
         }
 
+        // The ten first-release backgrounds have their own lines; the 30 added in HH-2 get theirs with later story work.
+        private static readonly string[] ReleaseBackgrounds = { "background.acolyte", "background.farmhand", "background.guard", "background.hunter", "background.merchant", "background.miner", "background.minor-noble", "background.scholar", "background.street-urchin", "background.succession-war-veteran" };
+
         [Test]
         public void EveryBackground_Ancestry_AndClass_HasAtLeastThreeOptions()
         {
             var yarn = AllYarn;
-            var ids = Registry.OfType<BackgroundData>().Select(b => b.Id).Concat(ReleaseAncestries).Concat(PlayerClasses).ToList();
+            var ids = ReleaseBackgrounds.Concat(ReleaseAncestries).Concat(PlayerClasses).ToList();
             Assert.AreEqual(18, ids.Count, "ten backgrounds, four ancestries, four classes");
             foreach (var id in ids)
             {
@@ -92,7 +95,7 @@ namespace Crpg.Tests.EditMode.Game
         [Test]
         public void OneOfEach_WalksASample_AndGetsTheirOwnOption()
         {
-            var ids = Registry.OfType<BackgroundData>().Select(b => b.Id).Concat(ReleaseAncestries).Concat(PlayerClasses).Append("saint.wendel");
+            var ids = ReleaseBackgrounds.Concat(ReleaseAncestries).Concat(PlayerClasses).Append("saint.wendel");
             foreach (var id in ids)
             {
                 var set = Registry.OfType<TopicSetData>().FirstOrDefault(s => s.Topics.Any(t => t.Identity == id));

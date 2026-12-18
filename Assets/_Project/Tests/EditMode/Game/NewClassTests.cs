@@ -1,0 +1,214 @@
+using System.Collections.Generic;
+using System.Linq;
+using Crpg.Data;
+using Crpg.Game.Characters;
+using Crpg.Game.Combat;
+using Crpg.Game.Combat.Actions;
+using Crpg.Game.Combat.Ai;
+using Crpg.Game.Combat.Spells;
+using Crpg.Game.Movement;
+using Crpg.Rules.Dice;
+using Crpg.Rules.Statistics;
+using Crpg.Tests.EditMode.Data;
+using NUnit.Framework;
+
+namespace Crpg.Tests.EditMode.Game
+{
+    /// <summary>
+    /// HH-3 to HH-5 "done when": a level-1 character of each new class finishes a scripted fight using its own class
+    /// actions, and its level-1 and level-20 sheets build. Classes are listed as they're added.
+    /// </summary>
+    public class NewClassTests
+    {
+        private static ContentRegistry Registry => TestContent.Loaded.Registry;
+
+        public static readonly string[] Classes = { "class.bard", "class.druid", "class.ranger", "class.witch" };
+
+        private static BuildData Kit(string classId)
+        {
+            var cls = Registry.Get<ClassData>(classId);
+            Assert.IsNotNull(cls.StartingKit, classId + " has a starting kit");
+            return Registry.Get<BuildData>(cls.StartingKit).Clone();
+        }
+
+        [TestCaseSource(nameof(Classes))]
+        public void Level1And20Sheets_Build(string classId)
+        {
+            var cls = Registry.Get<ClassData>(classId);
+            foreach (var level in new[] { 1, 20 })
+            {
+                var build = Kit(classId);
+                build.Level = level;
+                var built = CharacterFactory.Create(build, Registry);
+                var character = built.Character;
+                var con = character.Attributes[CoreAttribute.Constitution];
+                var ancestryHp = Registry.Get<AncestryData>(build.AncestryId).HitPoints;
+                var heritageHp = build.HeritageId != null && Registry.TryGet<HeritageData>(build.HeritageId, out var h) ? h.HitPoints : null;
+                Assert.AreEqual((heritageHp ?? ancestryHp) + ((cls.HitPoints + con) * level), character.MaxHitPoints, $"{classId} HP at {level}");
+                Assert.AreEqual(level, character.Level);
+                var granted = cls.Levels.Where(l => l.Level <= level).SelectMany(l => l.Features).ToList();
+                CollectionAssert.IsSubsetOf(granted, character.Features.ToList(), $"{classId} features at {level}");
+                if (cls.Spellcasting != null)
+                {
+                    var caster = new Crpg.Game.Spells.Spellcaster(built, Registry);
+                    Assert.IsTrue(caster.IsCaster, classId);
+                    Assert.AreEqual(level >= 19 ? 10 : (level + 1) / 2, caster.HighestRank, $"{classId} highest rank at {level}");
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(Classes))]
+        public void TheStartingKit_PassesCharacterCreation(string classId)
+        {
+            Assert.IsTrue(GameRelease.IsSelectable(Registry.Get<ClassData>(classId).PlayerSelectableFrom), classId + " can be picked");
+            var draft = CharacterDraft.FromBuild(Kit(classId), Registry);
+            var problems = new List<string>();
+            foreach (CreationStep step in System.Enum.GetValues(typeof(CreationStep)))
+            {
+                problems.AddRange(draft.Problems(step).Select(p => step + ": " + p));
+            }
+
+            CollectionAssert.IsEmpty(problems, classId);
+        }
+
+        [TestCaseSource(nameof(Classes))]
+        public void ALevel1Hero_FinishesAScriptedFight(string classId)
+        {
+            // Dice decide single fights (one hero alone against a level -1 giant rat can lose to a critical hit), so the hero fights five and must win at least one.
+            var wins = 0;
+            var used = new List<string>();
+            var lastLog = "";
+            for (var seed = 1; seed <= 5; seed++)
+            {
+                var (ended, won, log) = Fight(classId, seed, used);
+                Assert.IsTrue(ended, $"{classId}: fight {seed} ends");
+                wins += won ? 1 : 0;
+                lastLog = won ? lastLog : log;
+            }
+
+            Assert.GreaterOrEqual(wins, 1, $"{classId} wins a fight. Last lost: {lastLog}");
+            CollectionAssert.IsNotEmpty(used, $"{classId} used a class action");
+        }
+
+        private static (bool Ended, bool Won, string Log) Fight(string classId, int seed, List<string> used)
+        {
+            var build = Kit(classId);
+            build.Level = 1;
+            var hero = CombatantFactory.FromBuild(CharacterFactory.Create(build, Registry), Registry, 0);
+            hero.Position = new GroundPoint(0, 0);
+            PrepareLikeAPlayer(hero);
+            var rat = CombatantFactory.FromCreature(Registry.Get<CreatureData>("creature.giant-rat"), "creature.giant-rat#1", 1, CombatSide.Enemies, Registry);
+            rat.Position = new GroundPoint(0, 15);
+            var encounter = new Encounter(new List<Combatant> { hero, rat }, new FakeTerrain(), new RandomDiceRoller(classId.GetHashCode() + seed));
+            encounter.Registry = Registry;
+            AnimalCompanions.JoinAll(encounter);
+            encounter.Start("class test");
+            var brain = new SimpleEnemyBrain();
+            for (var turn = 0; turn < 40 && encounter.IsActive; turn++)
+            {
+                var active = encounter.Active;
+                if (active == hero)
+                {
+                    // The class's own move first: Hunt Prey, Command an Animal, or a focus spell or cantrip of its own.
+                    var own = OwnMove(encounter, hero, rat);
+                    if (own != null && encounter.Perform(own.Value.Action, own.Value.Target, out _) != null)
+                    {
+                        used.Add(own.Value.Action.Name);
+                    }
+
+                    // Then attack cantrips, as a caster's player would, before the AI's Strikes.
+                    for (var cast = Cantrip(encounter, hero, rat); cast != null && encounter.IsActive; cast = Cantrip(encounter, hero, rat))
+                    {
+                        if (encounter.Perform(cast, ActionTarget.For(rat), out _) == null)
+                        {
+                            break;
+                        }
+                    }
+                }
+
+                for (var step = 0; step < 6 && encounter.IsActive && encounter.Active == active; step++)
+                {
+                    var decision = brain.Decide(encounter, active);
+                    if (decision.EndsTurn || encounter.Perform(decision.Action, decision.Target, out _) == null)
+                    {
+                        break;
+                    }
+                }
+
+                if (encounter.IsActive && encounter.Active == active)
+                {
+                    encounter.EndTurn();
+                }
+            }
+
+            var log = string.Join(" | ", encounter.Log.Entries.Skip(System.Math.Max(0, encounter.Log.Entries.Count - 14)).Select(e => e.Summary));
+            return (!encounter.IsActive, encounter.State == EncounterState.Victory, log);
+        }
+
+        private static CastSpellAction Cantrip(Encounter encounter, Combatant hero, Combatant foe)
+        {
+            if (foe.IsRemoved || encounter.Active != hero)
+            {
+                return null;
+            }
+
+            return CastSpellAction.For(hero)
+                .Where(c => c.Spell.IsCantrip && c.TargetKind == ActionTargetKind.Enemy && (c.Spell.Effect?.Damage.Count ?? 0) > 0)
+                .FirstOrDefault(c => c.WhyNot(encounter, hero, ActionTarget.For(foe)) == null && c.Cost(encounter, hero, ActionTarget.For(foe)) <= hero.Creature.Turn.ActionsRemaining);
+        }
+
+        /// <summary>A prepared caster picks its spells at rest; this picks damaging ones first, as a player would for a fight.</summary>
+        private static void PrepareLikeAPlayer(Combatant hero)
+        {
+            var caster = hero.Caster;
+            if (caster == null || !caster.IsPrepared)
+            {
+                return;
+            }
+
+            var prep = new Crpg.Game.Spells.SpellPreparation();
+            for (var i = 0; i < caster.PreparedCantrips.Count; i++)
+            {
+                prep.Cantrips.Add(caster.OfferedCantrips(i).Where(s => !prep.Cantrips.Contains(s.Id)).OrderByDescending(s => s.Effect?.Damage.Count ?? 0).Select(s => s.Id).FirstOrDefault());
+            }
+
+            foreach (var slot in caster.Prepared.Slots)
+            {
+                prep.Slots.Add(caster.OfferedFor(slot).OrderByDescending(s => s.Effect?.Damage.Count ?? 0).Select(s => s.Id).FirstOrDefault());
+            }
+
+            caster.PrepareDaily(prep);
+        }
+
+        private static (ICombatAction Action, ActionTarget Target)? OwnMove(Encounter encounter, Combatant hero, Combatant foe)
+        {
+            if (foe.IsRemoved)
+            {
+                return null;
+            }
+
+            var candidates = new List<(ICombatAction, ActionTarget)>();
+            foreach (var action in CombatActions.For(hero).Where(a => a is RangerHuntPreyAction || a is CommandCompanionAction))
+            {
+                candidates.Add((action, action.TargetKind == ActionTargetKind.Enemy ? ActionTarget.For(foe) : ActionTarget.None));
+            }
+
+            foreach (var cast in CastSpellAction.For(hero).Where(c => c.Spell.IsFocus))
+            {
+                var target = cast.TargetKind == ActionTargetKind.Enemy || cast.TargetKind == ActionTargetKind.Ground ? ActionTarget.For(foe)
+                    : cast.TargetKind == ActionTargetKind.Ally ? ActionTarget.For(hero) : ActionTarget.None;
+                candidates.Add((cast, target));
+            }
+
+            foreach (var (action, target) in candidates)
+            {
+                if (action.WhyNot(encounter, hero, target) == null && action.Cost(encounter, hero, target) <= hero.Creature.Turn.ActionsRemaining)
+                {
+                    return (action, target);
+                }
+            }
+
+            return null;
+        }
+    }
+}

@@ -5,7 +5,8 @@
   "name": "Druid",
   "description": "A keeper of the old faith who draws primal magic from wild places, storms and living things. Druids learn their craft in hidden lodges deep in the woods, and they answer to nature before any lord or church.",
   "traits": [],
-  "playerSelectableFrom": null,
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-druid",
   "hitPoints": 8,
   "keyAttributeOptions": [
     "wisdom"
