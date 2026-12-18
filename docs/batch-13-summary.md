@@ -226,3 +226,34 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - Placeholder: `PH_sluice_gate` (MQ-10). Queued: fallen states for stall, lantern and brazier (MQ-11).
 - Rulings for the owner (no numbers on AoN): the concealment distances, the wind penalty, and the push-a-thing action (built from Shove; no rule covers pushing an object into a creature).
 
+
+## FF-17: Performance and polish pass
+### fps (1920×1080, vsync off, D3D11, RTX 4050 laptop; Medium; three hours and rain)
+| Place | 08:00 avg / 1% low | 14:00 | 21:00 | Rain 14:00 |
+|---|---|---|---|---|
+| The Deepdelve Gate | 279 / 89 | 266 / 86 | 266 / 72 | 267 / 87 |
+| The Deepdelve Gate: The Deep Gallery | 292 / 177 | 276 / 162 | 278 / 165 | 278 / 164 |
+| The Chapel of St. Wendel | 348 / 143 | 339 / 135 | 339 / 131 | 343 / 134 |
+| Silverdell | 192 / 92 | 193 / 93 | 202 / 95 | 189 / 89 |
+| Silverdell: Old Dell's Fields | 196 / 98 | 194 / 96 | 202 / 104 | 193 / 94 |
+| Silverdell: The Dellwood | 204 / 49 | 194 / 42 | 202 / 47 | 201 / 48 |
+| Silverdell: The Mine Hill | 249 / 101 | 234 / 95 | 232 / 89 | 247 / 99 |
+| Silverdell: The Diggings | 133 / 74 | 130 / 74 | 165 / 64 | 131 / 71 |
+| Silverdell: Old Dell | 219 / 106 | 215 / 105 | 224 / 122 | 208 / 89 |
+| Silverdell: The Silverrun | 226 / 122 | 224 / 125 | 225 / 119 | 222 / 110 |
+| The Upper Workings | 271 / 161 | 267 / 161 | 300 / 73 | 269 / 156 |
+| The Deep Works | 283 / 176 | 316 / 89 | 316 / 82 | 282 / 177 |
+| The Breach | 278 / 170 | 296 / 57 | 299 / 55 | 280 / 170 |
+| The Burnt Mill | 261 / 116 | 252 / 56 | 250 / 56 | 254 / 116 |
+
+Low and High are in `docs/perf/ff17-fps.md`. Fixed: a once-a-second hitch in Silverdell (the registry sorted everything on every settings lookup; every townsperson thought on the same frame); 1% lows there rose by about 40 fps. Left: one 150 ms frame when the probe switches from High to Medium in three places (the switch, not play).
+
+### Soak (2 hours, Silverdell)
+0 errors, 7 quicksaves, 5 game days, weather cycling every 5 minutes. Memory from minute 10 to the end: managed +8.6% (35 → 38 MB), Unity total −0.1% (about 1,020 MB). Passes the 10% limit. `docs/perf/ff17-soak.md`.
+
+### Other
+- Grounding: set dressing and world objects 0 problems; 3 small floaters settled in the valley; the check no longer calls posts set into the ground "floating".
+- New: `-perfhours`, `-perfareas`, `-perfquick` for the probe; `-soaktest [minutes] [path]`; people settings `checkSecondsNear` 1, `checkSecondsFar` 3, `nearMetres` 40.
+- Fixed from FF-15: 8 flags' bool defaults; the audio test allows the silent graveyard.
+- Not done: Mixamo clips (`_incoming` empty).
+

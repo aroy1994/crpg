@@ -25,8 +25,8 @@ namespace Crpg.UI.Menu
     public sealed class PerfProbe : MonoBehaviour
     {
         public const string Flag = "-perftest";
-        public const float SettleSeconds = 4f;
-        public const float SampleSeconds = 10f;
+        public static float SettleSeconds = 4f;
+        public static float SampleSeconds = 10f;
 
         /// <summary>The story scenes, in story order.</summary>
         public static readonly string[] Scenes =
@@ -96,25 +96,63 @@ namespace Crpg.UI.Menu
             header.AppendLine();
             header.AppendLine($"{SystemInfo.graphicsDeviceName} · {SystemInfo.processorType} · {SystemInfo.systemMemorySize} MB · {Screen.width}×{Screen.height} · vsync off · {DateTime.Now:yyyy-MM-dd HH:mm}");
             header.AppendLine();
-            header.AppendLine("| Scene | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |");
-            header.AppendLine("|---|---|---|---|---|---|");
-
-            foreach (var scene in Scenes)
+            // FF-17: "-perfhours 8,14,21" measures each place at those hours; "-perfareas" also visits every area box
+            // in a scene (the valley's fields, wood, graveyard, river...), not only where the party arrives; "-perfquick"
+            // samples 6 s after a 3 s settle so the full table fits in about half an hour.
+            var hours = new List<int> { 12 };
+            var hoursAt = Array.IndexOf(Environment.GetCommandLineArgs(), "-perfhours");
+            if (hoursAt >= 0 && hoursAt + 1 < Environment.GetCommandLineArgs().Length)
             {
-                GameSession.Travel(scene, null);
-                var start = Time.realtimeSinceStartup;
-                while ((SceneManager.GetActiveScene().name != scene || FindAnyObjectByType<PartyController>() == null) && Time.realtimeSinceStartup - start < 60f)
-                {
-                    yield return null;
-                }
+                hours = Environment.GetCommandLineArgs()[hoursAt + 1].Split(',').Select(h => int.TryParse(h, out var n) ? n : -1).Where(n => n >= 0 && n < 24).ToList();
+            }
 
-                foreach (var level in GraphicsQuality.Levels.Reverse())
+            var areas = Environment.GetCommandLineArgs().Contains("-perfareas");
+            if (Environment.GetCommandLineArgs().Contains("-perfquick"))
+            {
+                SettleSeconds = 3f;
+                SampleSeconds = 6f;
+            }
+
+            header.AppendLine("| Scene | Place | Hour | Quality | Average fps | 1% low fps | Worst frame fps | Draw calls (avg) |");
+            header.AppendLine("|---|---|---|---|---|---|---|---|");
+
+            foreach (var hour in hours)
+            {
+                party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
+                foreach (var scene in Scenes)
                 {
-                    GraphicsQuality.Apply(level);
-                    QualitySettings.vSyncCount = 0;
-                    Application.targetFrameRate = -1;
-                    yield return new WaitForSecondsRealtime(SettleSeconds);
-                    yield return Measure(scene, level);
+                    GameSession.Travel(scene, null);
+                    var start = Time.realtimeSinceStartup;
+                    while ((SceneManager.GetActiveScene().name != scene || FindAnyObjectByType<PartyController>() == null) && Time.realtimeSinceStartup - start < 60f)
+                    {
+                        yield return null;
+                    }
+
+                    var places = new List<(string name, Vector3? at)> { ("arrival", null) };
+                    if (areas)
+                    {
+                        places.AddRange(FindObjectsByType<Crpg.Unity.Exploration.AreaZone>(FindObjectsSortMode.None)
+                            .Where(z => !z.CoversEverything && z.Size.x * z.Size.z > 400f && registry.TryGet<AreaData>(z.AreaId, out _))
+                            .GroupBy(z => z.AreaId).Select(g => g.OrderByDescending(z => z.Volume).First())
+                            .OrderBy(z => z.AreaId).Select(z => (registry.Get<AreaData>(z.AreaId).Name, (Vector3?)z.transform.position)));
+                    }
+
+                    foreach (var (placeName, at) in places)
+                    {
+                        if (at.HasValue && !WarpParty(at.Value))
+                        {
+                            continue;
+                        }
+
+                        foreach (var level in GraphicsQuality.Levels.Reverse())
+                        {
+                            GraphicsQuality.Apply(level);
+                            QualitySettings.vSyncCount = 0;
+                            Application.targetFrameRate = -1;
+                            yield return new WaitForSecondsRealtime(SettleSeconds);
+                            yield return Measure(scene, level, placeName, hour);
+                        }
+                    }
                 }
             }
 
@@ -128,7 +166,27 @@ namespace Crpg.UI.Menu
             Application.Quit(0);
         }
 
-        private IEnumerator Measure(string scene, string level)
+        /// <summary>FF-17: the party to a walkable spot near a place (false if there is none).</summary>
+        private static bool WarpParty(Vector3 at)
+        {
+            if (!UnityEngine.AI.NavMesh.SamplePosition(at, out var hit, 12f, UnityEngine.AI.NavMesh.AllAreas))
+            {
+                return false;
+            }
+
+            var members = FindAnyObjectByType<PartyController>().Members;
+            for (var i = 0; i < members.Count; i++)
+            {
+                if (members[i].Agent.isOnNavMesh)
+                {
+                    members[i].Agent.Warp(hit.position + new Vector3(0f, 0f, i * 0.8f));
+                }
+            }
+
+            return true;
+        }
+
+        private IEnumerator Measure(string scene, string level, string place, int hour)
         {
             var rig = FindAnyObjectByType<IsometricCameraRig>();
             var leader = FindAnyObjectByType<PartyController>()?.Leader;
@@ -159,7 +217,7 @@ namespace Crpg.UI.Menu
             var onePercent = slowest.Take(Math.Max(1, slowest.Count / 100)).Average();
             var draw = drawCalls.Count > 0 ? drawCalls.Average().ToString("0") : "n/a";
             var name = LoadingTips.PlaceName(ContentSource.Registry, scene);
-            _rows.Add($"| {(string.IsNullOrEmpty(name) ? scene : name)} | {GraphicsQuality.Label(level)} | {average:0} | {1f / onePercent:0} | {1f / slowest[0]:0} | {draw} |");
+            _rows.Add($"| {(string.IsNullOrEmpty(name) ? scene : name)} | {place} | {hour:00}:00 | {GraphicsQuality.Label(level)} | {average:0} | {1f / onePercent:0} | {1f / slowest[0]:0} | {draw} |");
             Debug.Log("PERFTEST " + _rows[_rows.Count - 1]);
         }
     }

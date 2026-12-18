@@ -20,6 +20,16 @@ namespace Crpg.Data
         /// <summary>The weekday of the party's day 1 (3 Leaffall 812). A draft for the owner.</summary>
         public string FirstWeekday { get; set; } = "Marasday";
 
+        // ---- FF-17: how often a townsperson looks at their day (seconds); spread out so they don't all think on one frame ----
+
+        /// <summary>Within <see cref="NearMetres"/> of the party (they may be watched walking).</summary>
+        public float CheckSecondsNear { get; set; } = 1f;
+
+        /// <summary>Farther off, out of sight.</summary>
+        public float CheckSecondsFar { get; set; } = 3f;
+
+        public float NearMetres { get; set; } = 40f;
+
         // ---- Needs (0 = met, 1 = pressing), per hour ----
 
         /// <summary>How fast hunger, tiredness, the wish to pray and the wish for company rise each waking hour.</summary>

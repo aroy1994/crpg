@@ -124,7 +124,7 @@ namespace Crpg.Unity.World
 
             if (Time.time >= _nextCheck)
             {
-                _nextCheck = Time.time + 1f;
+                _nextCheck = LifeCadence.Next(transform.position);
                 // FF-2: a fight is the one busy time that still moves people: those near it go indoors.
                 if (!Busy() || FightNear())
                 {

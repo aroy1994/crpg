@@ -112,7 +112,7 @@ namespace Crpg.Unity.World
 
             if (Time.time >= _nextCheck)
             {
-                _nextCheck = Time.time + 1f;
+                _nextCheck = LifeCadence.Next(transform.position);
                 Choose(false);
                 if (lantern != null)
                 {

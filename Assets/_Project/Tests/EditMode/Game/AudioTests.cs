@@ -78,7 +78,12 @@ namespace Crpg.Tests.EditMode.Game
         {
             foreach (var area in Registry.OfType<AreaData>().Where(a => !a.Id.StartsWith("area.test-")))
             {
-                Assert.IsFalse(string.IsNullOrEmpty(area.Music), area.Id);
+                // FF-9: the graveyard is silent by design (no music, only its ambience).
+                if (area.Id != "area.dell-graveyard")
+                {
+                    Assert.IsFalse(string.IsNullOrEmpty(area.Music), area.Id);
+                }
+
                 Assert.IsFalse(string.IsNullOrEmpty(area.Ambience), area.Id);
             }
 

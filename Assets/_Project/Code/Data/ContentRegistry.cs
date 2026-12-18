@@ -12,6 +12,10 @@ namespace Crpg.Data
     {
         private readonly Dictionary<string, ContentItem> _items = new Dictionary<string, ContentItem>();
 
+        // FF-17: OfType sorted every item on every call; the game asks for its settings many times a frame (each
+        // townsperson's day, the weather, the light), which showed as hitches. The lists are kept until content changes.
+        private readonly Dictionary<Type, object> _byType = new Dictionary<Type, object>();
+
         public IReadOnlyCollection<ContentItem> All => _items.Values;
 
         public int Count => _items.Count;
@@ -24,7 +28,11 @@ namespace Crpg.Data
         internal void AddPack(PackManifest manifest) => _packs.Add(manifest);
 
         /// <summary>A pack's deliberate override of an item from a pack it requires.</summary>
-        internal void Replace(ContentItem item) => _items[item.Id] = item;
+        internal void Replace(ContentItem item)
+        {
+            _items[item.Id] = item;
+            _byType.Clear();
+        }
 
         /// <summary>Adds an item. Returns a problem (and doesn't add it) if the ID is already taken.</summary>
         public ContentProblem TryAdd(ContentItem item)
@@ -40,6 +48,7 @@ namespace Crpg.Data
             }
 
             _items.Add(item.Id, item);
+            _byType.Clear();
             return null;
         }
 
@@ -74,7 +83,13 @@ namespace Crpg.Data
         public IEnumerable<T> OfType<T>()
             where T : ContentItem
         {
-            return _items.Values.OfType<T>().OrderBy(i => i.Id, StringComparer.Ordinal);
+            if (!_byType.TryGetValue(typeof(T), out var cached))
+            {
+                cached = _items.Values.OfType<T>().OrderBy(i => i.Id, StringComparer.Ordinal).ToArray();
+                _byType[typeof(T)] = cached;
+            }
+
+            return (T[])cached;
         }
 
         /// <summary>Every broken or wrong-type reference across all content.</summary>

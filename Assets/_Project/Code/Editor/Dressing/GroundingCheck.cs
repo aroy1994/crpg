@@ -181,6 +181,12 @@ namespace Crpg.Editor.Dressing
                 }
 
                 groundY = Mathf.Max(groundY, hit.point.y);
+                // FF-17: a post or stone set into the ground (the ground above its foot, but below most of it) stands.
+                if (hit.point.y > foot.y + Gap && hit.point.y < foot.y + (mine.size.y * 0.6f))
+                {
+                    best = 0f;
+                }
+
                 if (hit.point.y <= foot.y + Gap)
                 {
                     best = Mathf.Min(best, foot.y - hit.point.y);
@@ -199,6 +205,111 @@ namespace Crpg.Editor.Dressing
                 {
                     best = Mathf.Min(best, Mathf.Max(0f, foot.y - top));
                 }
+            }
+
+            return best;
+        }
+
+        /// <summary>FF-17: roots of the newer areas whose floating props the fixer may settle.</summary>
+        // Not the FF-14 rooms: their small things stand on tables the check can't see (no collider), and would drop to the floor.
+        public static readonly string[] FixRoots = { "Valley", "Combat Props (FF-16)" };
+
+        /// <summary>Only small gaps are settled; a bigger one is usually a thing on a support the check can't see.</summary>
+        public const float MaxSettle = 0.3f;
+
+        [MenuItem("Crpg/World/Settle Floating Props (new areas)")]
+        public static void FixAll()
+        {
+            var report = new StringBuilder();
+            foreach (var name in StoryScenes)
+            {
+                var path = AssetDatabase.FindAssets("t:Scene " + name).Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault(p => System.IO.Path.GetFileNameWithoutExtension(p) == name);
+                if (path == null)
+                {
+                    continue;
+                }
+
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                var moved = Settle(report);
+                if (moved > 0)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
+                }
+
+                report.Insert(0, $"{name}: {moved} settled\n");
+            }
+
+            File.WriteAllText(System.IO.Path.Combine("Logs", "grounding-fixed.txt"), report.ToString());
+        }
+
+        public static void FixFromCommandLine()
+        {
+            try
+            {
+                FixAll();
+                CheckAll();
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        /// <summary>Drops each floating prop under the fix roots onto what is under it (a table top, a step, the ground).</summary>
+        private static int Settle(StringBuilder report)
+        {
+            Physics.SyncTransforms();
+            var props = Props().ToList();
+            var all = props.Select(p => p.bounds).ToList();
+            var moved = new HashSet<Transform>();
+            foreach (var (go, bounds, _) in props)
+            {
+                var path = NameOf(go.transform);
+                if (!FixRoots.Any(r => path.StartsWith(r + "/") || path.Contains("/" + r + "/")) || Problem(go, bounds, all) != "floats")
+                {
+                    continue;
+                }
+
+                var mover = go.GetComponentInParent<LODGroup>()?.transform ?? (go.transform.parent != null && go.transform.parent.name == "Model" ? go.transform.parent.parent : go.transform);
+                if (mover == null || moved.Contains(mover))
+                {
+                    continue;
+                }
+
+                var support = Support(go, bounds, all);
+                if (float.IsNegativeInfinity(support) || bounds.min.y - support > MaxSettle)
+                {
+                    continue;
+                }
+
+                var drop = support - bounds.min.y - 0.01f;
+                mover.position += Vector3.up * drop;
+                moved.Add(mover);
+                report.AppendLine($"  {path}: {drop:+0.00;-0.00} m");
+                Physics.SyncTransforms();
+            }
+
+            return moved.Count;
+        }
+
+        /// <summary>The highest support under the middle of a prop's footprint, below its foot.</summary>
+        private static float Support(GameObject self, Bounds b, List<Bounds> all)
+        {
+            var best = float.NegativeInfinity;
+            foreach (var hit in Physics.RaycastAll(new Vector3(b.center.x, b.min.y + 0.05f, b.center.z), Vector3.down, 6f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (!hit.collider.transform.IsChildOf(self.transform) && hit.collider.GetComponentInParent<Interactable>() == null)
+                {
+                    best = Mathf.Max(best, hit.point.y);
+                }
+            }
+
+            foreach (var other in all.Where(o => o != b && b.center.x >= o.min.x && b.center.x <= o.max.x && b.center.z >= o.min.z && b.center.z <= o.max.z && o.max.y <= b.min.y + 0.05f))
+            {
+                best = Mathf.Max(best, other.max.y);
             }
 
             return best;
