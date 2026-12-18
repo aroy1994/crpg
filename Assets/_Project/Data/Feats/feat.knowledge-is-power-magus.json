@@ -1,0 +1,13 @@
+{
+  "id": "feat.knowledge-is-power-magus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knowledge is Power",
+  "description": "When you critically succeed at Recall Knowledge about a creature, it takes a -1 circumstance penalty against your next attack or spell, and to its next attack or DC against you. Allies you tell gain the same edge. Unused, it fades after 1 minute.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

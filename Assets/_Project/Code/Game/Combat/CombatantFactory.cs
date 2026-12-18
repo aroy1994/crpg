@@ -93,6 +93,8 @@ namespace Crpg.Game.Combat
                 }
             }
 
+            ClassMovesHH5.ApplyGuardiansArmor(combatant);
+
             // HH-1: class features whose action is data (Rage, Hunt Prey).
             foreach (var feature in combatant.Features)
             {

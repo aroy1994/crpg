@@ -1,0 +1,17 @@
+{
+  "id": "feat.eidolons-retort",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon's Retort",
+  "description": "When a creature in your eidolon's reach manipulates, moves, makes a ranged attack or leaves a square, your eidolon Strikes it; a critical hit on a manipulate action disrupts it.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature in your eidolon's reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action.",
+  "needsEngineSupport": true
+}

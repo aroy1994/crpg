@@ -1,0 +1,14 @@
+{
+  "id": "feat.shoulder-check",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shoulder Check",
+  "description": "You barge into a foe with your armor. Make a fist Strike even without a free hand (or a Strike with a gauntlet or spiked gauntlet you wear). Critical success: the foe is off-guard to your melee attacks until the end of your next turn. Success: it's off-guard to your next melee attack this turn. Critical failure: you're off-guard to its melee attacks until the end of your next turn.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.rouse-the-forests-fury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rouse the Forest's Fury",
+  "description": "Overflow. Three Large fighting trees appear within 500 feet, at least 15 feet apart (AC 40, Fort +33, Ref +24, Will +30, 200 HP, can't move, can flank). Each Strikes at once, sharing a multiple attack penalty: a 10-foot-reach branch that grabs (Escape DC 40) or a 60-foot hurled fruit, +30 to hit, 4d10+9 bludgeoning. They last until the end of your next turn (Sustain to keep them).",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.plant",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

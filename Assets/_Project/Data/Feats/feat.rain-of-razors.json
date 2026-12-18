@@ -1,0 +1,18 @@
+{
+  "id": "feat.rain-of-razors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rain of Razors",
+  "description": "Overflow. Razor slivers fall on a 20-foot burst within 60 feet: 9d6 slashing damage (basic Reflex), and the area is hazardous terrain for 1 minute (3 slashing per square entered). Every 2 levels after 12th: +1d6 initial and +1 terrain damage.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

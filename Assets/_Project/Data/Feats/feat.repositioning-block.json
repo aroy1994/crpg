@@ -1,0 +1,20 @@
+{
+  "id": "feat.repositioning-block",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Repositioning Block",
+  "description": "You turn a blocked blow's momentum against its owner. Try to Reposition the creature without needing a free hand, with a +1 item bonus if your shield is 4th level or higher (+2 at 10th, +3 at 16th).",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You used Shield Block to prevent damage from an adjacent creature's attack.",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-block"
+    }
+  ],
+  "needsEngineSupport": true
+}

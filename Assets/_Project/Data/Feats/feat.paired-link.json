@@ -1,0 +1,16 @@
+{
+  "id": "feat.paired-link",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paired Link",
+  "description": "You break a trinket in two and give one half to a willing ally during daily preparations. You can use spells and thaumaturge abilities on that ally, and they can cast spells on you, as if you were adjacent. The link breaks if either half leaves your hands or you make a new link.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica",
+    "trait.fortune",
+    "trait.occult"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

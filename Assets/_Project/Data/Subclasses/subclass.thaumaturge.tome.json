@@ -1,0 +1,11 @@
+{
+  "id": "subclass.thaumaturge.tome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tome",
+  "description": "A worn book, clay tablet or knotted cord that holds forgotten knowledge. Initiate: +1 circumstance bonus to Recall Knowledge while you hold it, and each day you become trained in two skills of your choice (expert in one at 3rd level, both at 5th) while you carry it. Adept: at the start of each turn you Recall Knowledge about a creature you see, and on a success gain +1 circumstance to your next attack on it; your daily skills become expert and master (both master at 9th). Intensify: roll a d20 when you Intensify and use it later for a Strike against the target of your Exploit Vulnerability before your next turn (fortune). Paragon: Esoteric Lore for initiative against creatures and haunts with +3, +2 to Recall Knowledge, the adept bonus applies to all attacks, and daily skills become legendary.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": []
+}

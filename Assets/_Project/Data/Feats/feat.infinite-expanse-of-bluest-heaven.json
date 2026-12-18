@@ -1,0 +1,21 @@
+{
+  "id": "feat.infinite-expanse-of-bluest-heaven",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infinite Expanse of Bluest Heaven",
+  "description": "An illusion of an endless blue sky fills a 20-foot burst within 100 feet, until the end of your next turn (Sustain up to 1 minute). Creatures inside or entering it must save against the feeling of falling forever (Will): off-guard on a success; on a failure also fleeing, though each attempt to flee needs a DC 11 flat check or it stays inside; creatures with the air trait are immune. Leaving the area ends the effect for a creature, which is then immune for 1 hour.",
+  "traits": [
+    "trait.air",
+    "trait.illusion",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.mental",
+    "trait.overflow",
+    "trait.primal",
+    "trait.visual"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

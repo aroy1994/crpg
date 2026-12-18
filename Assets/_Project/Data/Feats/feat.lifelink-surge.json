@@ -1,0 +1,16 @@
+{
+  "id": "feat.lifelink-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lifelink Surge",
+  "description": "You learn the lifelink surge link spell.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.lifelink-surge"
+  }
+}

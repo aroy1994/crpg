@@ -1,0 +1,20 @@
+{
+  "id": "feat.rapid-recharge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapid Recharge",
+  "description": "Once a day, you recharge your Spellstrike as a free action.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

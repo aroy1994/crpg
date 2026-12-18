@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.slip-and-sizzle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Slip and Sizzle",
+  "description": "Expert tactic. Signal two squadmates in your banner's aura: one next to a foe, one who can cast a damaging spell. The first tries to Trip the foe as a reaction; if that works, the second casts a ranged damaging spell of 2 actions or fewer at it as a reaction. A caster who spends a slot or Focus Point this way is slowed 1 until the end of their next turn and gets no reaction at the start of it.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.ring-their-bell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring Their Bell",
+  "description": "You slam your armored fist into the face of a foe that ignored you. Make a fist Strike (or gauntlet Strike) against your taunted enemy without needing a free hand. If it hits and deals damage, the foe makes a Fortitude save against your class DC: unaffected on a critical success, stunned 1 on a success, stunned 2 on a failure, stunned 3 on a critical failure (incapacitation).",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish",
+    "trait.incapacitation"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wear medium or heavy armor, and your taunted enemy is off-guard because it didn't target you or include you in an area.",
+  "needsEngineSupport": true
+}

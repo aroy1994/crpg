@@ -1,0 +1,13 @@
+{
+  "id": "feat.shield-your-eyes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Your Eyes",
+  "description": "You duck behind your shield from blinding things. While your shield is raised, you gain a +2 circumstance bonus to all defenses against light and visual effects; a critical failure on such a save becomes a failure, and such an effect's critical success against your DC becomes a success.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

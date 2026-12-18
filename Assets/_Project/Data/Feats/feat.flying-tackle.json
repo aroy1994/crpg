@@ -1,0 +1,21 @@
+{
+  "id": "feat.flying-tackle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flying Tackle",
+  "description": "You build up speed and bring a foe down. Stride, then Leap or attempt a High Jump or Long Jump. If you end next to a foe you can try to Trip it, and a success counts as a critical success. You can Burrow, Climb, Fly or Swim instead of Striding if you have that movement.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

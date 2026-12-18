@@ -1,0 +1,21 @@
+{
+  "id": "feat.not-so-fast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Not So Fast!",
+  "description": "You lash out at a foe trying to slip past. Make a melee Strike at it. Critical success: its movement is disrupted. Success: it takes a -10-foot circumstance penalty to its Speed for the rest of that move (which may end it at once). Failure: a -5-foot penalty instead. Critical failure: no effect.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach leaves a square during a move action.",
+  "requirements": "You are in Hampering Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.hampering-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

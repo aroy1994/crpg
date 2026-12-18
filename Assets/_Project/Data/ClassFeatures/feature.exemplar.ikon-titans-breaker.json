@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-titans-breaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Titan's Breaker",
+  "description": "Keepsake. A club, hammer or axe, or a bludgeoning melee unarmed attack, that breaks mountains. Immanence: 2 extra spirit damage per weapon damage die, which harms constructs and objects and ignores Hardness up to your level. Transcendence, Fracture Mountains (2 actions; spirit): a melee Strike counting as two attacks; on a hit the immanence damage becomes 4 plus one extra weapon die (6 and two dice at 10th level, 8 and three dice at 18th).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

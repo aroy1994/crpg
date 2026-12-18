@@ -1,0 +1,21 @@
+{
+  "id": "feat.lightning-dash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Dash",
+  "description": "You become lightning for an instant and fly along a 30-foot line, passing through creatures without triggering movement reactions. Each creature you pass through takes 2d12 electricity damage (basic Reflex). You fall at the end if you are airborne without a fly Speed. Every 3 levels after 4th the line grows 5 feet and the damage 1d12.",
+  "traits": [
+    "trait.air",
+    "trait.electricity",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.move",
+    "trait.overflow",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

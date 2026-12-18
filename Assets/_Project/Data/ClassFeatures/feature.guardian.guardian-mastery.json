@@ -1,0 +1,9 @@
+{
+  "id": "feature.guardian.guardian-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guardian Mastery",
+  "description": "People know your armor better than your face. Your guardian class DC rises to master. While wearing armor, on a Reflex save against a damaging effect you can use your armor's item bonus to AC (+1 more if it has the bulwark trait) instead of your Dexterity modifier, and if you succeed this way you critically succeed.",
+  "traits": [],
+  "classId": "class.guardian"
+}

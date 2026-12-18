@@ -1,0 +1,14 @@
+{
+  "id": "feat.homing-beacon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Homing Beacon",
+  "description": "A new amp for a targeted psi cantrip: a creature it hits (or that fails its save) is marked for 1 minute, so it is only concealed instead of invisible, and not concealed at all if it would be concealed.",
+  "traits": [
+    "trait.amp",
+    "trait.psychic"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.keep-up-the-good-fight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Keep Up the Good Fight",
+  "description": "Your duty keeps you standing. Instead of falling unconscious you stay at 1 Hit Point, your wounded value rises by 1, and you gain temporary Hit Points equal to your level for 1 round.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy reduces you to 0 Hit Points but doesn't kill you.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

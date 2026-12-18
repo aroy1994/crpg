@@ -1,0 +1,18 @@
+{
+  "id": "feat.grasping-spirits-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grasping Spirits Spell",
+  "description": "Spellshape. If your next action is to cast a single-target spell with a range, its range grows by 30 feet (touch becomes 30 feet), and spirits try to drag the target toward you: on a failed Fortitude save against your spell DC it is pulled up to 30 feet straight toward you.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

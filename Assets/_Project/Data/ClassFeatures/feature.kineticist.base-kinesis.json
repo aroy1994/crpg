@@ -1,0 +1,14 @@
+{
+  "id": "feature.kineticist.base-kinesis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Base Kinesis",
+  "description": "You make or move a small, ordinary piece of one of your elements within 30 feet (negligible or light Bulk, not magical, fixed in place or held by an unwilling creature). Generate brings a mundane bit of the element into being, Move shifts one up to 20 feet (Sustain to keep moving it), and Suppress destroys a natural bit of it, such as a flame or a cup of water. It deals no damage and causes no conditions.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "classId": "class.kineticist",
+  "actions": "2"
+}

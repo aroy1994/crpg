@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.reconfigure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reconfigure",
+  "description": "With a day of downtime tinkering and a high-DC Crafting check, you can swap one modification for another of the same kind (initial, breakthrough or revolutionary), swap your offensive boost, or retrain one modification feat.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.nymphs-grace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nymph's Grace",
+  "description": "A mask of unearthly beauty covers your face in a 10-foot emanation. The first time each round an enemy enters it, or when it starts its turn there, it must succeed at a Will save or be confused for 1 round; its confused actions never harm you.",
+  "traits": [
+    "trait.animist",
+    "trait.aura",
+    "trait.emotion",
+    "trait.incapacitation",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 10
+  },
+  "defense": "will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs a confused condition and an aura that saves on entry and at turn start."
+}

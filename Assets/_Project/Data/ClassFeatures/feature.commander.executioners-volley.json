@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.executioners-volley",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Executioner's Volley",
+  "description": "Legendary tactic, once per day. You and each squadmate in your banner's aura make a ranged Strike (or a qualifying damaging cantrip) at one target as a reaction; total the damage before resistances and weaknesses. Against a living target the attacks have the death trait, and if it dies, other foes in the aura must succeed at a Will save or be frightened 2.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

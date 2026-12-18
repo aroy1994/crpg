@@ -1,0 +1,14 @@
+{
+  "id": "feat.bloodletting-claws",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloodletting Claws",
+  "description": "When your eidolon critically hits with a slashing or piercing melee unarmed Strike, the target takes 1d6 persistent bleed damage (plus the attack's item bonus).",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

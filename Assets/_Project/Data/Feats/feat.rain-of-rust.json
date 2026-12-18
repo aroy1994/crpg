@@ -1,0 +1,19 @@
+{
+  "id": "feat.rain-of-rust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rain of Rust",
+  "description": "Composite (metal and water). A rust-red cloud rains on a 10-foot burst within 60 feet for 1 minute. Creatures in it that are metal or wear metal armor are clumsy 1 while inside and take 3d6 damage at the start of their turns (basic Fortitude; 1d6 persistent on a failure), ignoring Hardness. Initial damage +1d6 every 2 levels after 4th.",
+  "traits": [
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.buckle-cut-blitz",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Buckle-cut Blitz",
+  "description": "Expert tactic. Up to two squadmates in your banner's aura Stride up to their Speed as a reaction, slashing straps and buckles. Each foe they pass next to makes a Reflex save against your class DC or becomes clumsy 1 for 1 round (clumsy 2 on a critical failure).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

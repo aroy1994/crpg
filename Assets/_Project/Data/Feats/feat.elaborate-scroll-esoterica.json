@@ -1,0 +1,18 @@
+{
+  "id": "feat.elaborate-scroll-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elaborate Scroll Esoterica",
+  "description": "Your daily scrolls add one with a 3rd-rank spell, then one with a 4th-rank spell at 14th level and one with a 5th-rank spell at 16th.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.scroll-esoterica"
+    }
+  ],
+  "needsEngineSupport": true
+}

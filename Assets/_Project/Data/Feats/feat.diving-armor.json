@@ -1,0 +1,19 @@
+{
+  "id": "feat.diving-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diving Armor",
+  "description": "Fins, rotors and gills in your armor let you breathe water and give you a swim Speed equal to your land Speed.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.armor"
+    }
+  ],
+  "needsEngineSupport": true
+}

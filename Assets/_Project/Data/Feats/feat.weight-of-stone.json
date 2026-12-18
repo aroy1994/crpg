@@ -1,0 +1,18 @@
+{
+  "id": "feat.weight-of-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weight of Stone",
+  "description": "Overflow. Boulders fall in a cylinder 20 feet wide and 80 feet high within 120 feet: 4d8 bludgeoning damage (Reflex; half on a success). On a failure a creature is also forced down 40 feet without falling damage (80 feet and double damage on a critical failure) and, if driven to the ground, can't leave it for 1 round. Damage +1d8 every 2 levels after 6th.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

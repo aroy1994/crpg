@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.inexorable-iron",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inexorable Iron",
+  "description": "You turn a huge weapon's weight into unstoppable force. When you enter Arcane Cascade, and at the start of each turn in it, you gain temporary HP equal to half your level (minimum 1) if you wield a melee weapon in two hands. Conflux spell: thunderous strike. Studious spells: enlarge (7th), earthbind (11th), planar tether (13th).",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.thunderous-strike"
+}

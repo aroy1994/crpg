@@ -1,0 +1,18 @@
+{
+  "id": "feat.winters-clutch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winter's Clutch",
+  "description": "Snow falls in a 10-foot burst within 60 feet: 2d4 cold damage (basic Reflex), and the ground becomes a snowdrift (difficult terrain) until it melts or takes fire damage. Damage +1d4 every 2 levels after 1st.",
+  "traits": [
+    "trait.cold",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.helpful-tinkering",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Helpful Tinkering",
+  "description": "Once every 10 minutes, you fiddle with an ally's weapon (Crafting against a high DC): on a success it shares your offensive boost for 1 minute; a critical failure hurts the ally instead.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "classFeature": "feature.inventor.offensive-boost"
+    }
+  ],
+  "needsEngineSupport": true
+}

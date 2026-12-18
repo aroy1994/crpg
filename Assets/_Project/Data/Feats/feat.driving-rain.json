@@ -1,0 +1,18 @@
+{
+  "id": "feat.driving-rain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Driving Rain",
+  "description": "Overflow. Hard rain hammers a 15-foot burst within 120 feet: 3d8 bludgeoning damage (basic Reflex), and until the start of your next turn creatures inside are concealed and see out only through concealment. Damage +1d8 every 2 levels after 6th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

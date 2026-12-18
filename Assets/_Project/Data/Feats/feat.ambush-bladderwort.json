@@ -1,0 +1,20 @@
+{
+  "id": "feat.ambush-bladderwort",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ambush Bladderwort",
+  "description": "Composite (water and wood). You plant a seed in an empty square of ground or water within 30 feet for 10 minutes. When a creature enters it, a water-filled bladder seals around it: unless it succeeds at a Reflex save it is immobilized and must hold its breath (Escape uses your class DC). The plant has AC 10 and 50 HP, and if a creature dies inside it becomes a fruit that heals 1d8+4. Every 4 levels after 4th: +25 HP and +1d8+4 healing.",
+  "traits": [
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.water",
+    "trait.wood"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

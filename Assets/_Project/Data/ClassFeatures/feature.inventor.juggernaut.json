@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.juggernaut",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Juggernaut",
+  "description": "Your Fortitude proficiency rises to master, and when you succeed at a Fortitude save you critically succeed instead.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

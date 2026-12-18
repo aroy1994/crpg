@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-skybearers-belt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skybearer's Belt",
+  "description": "Keepsake. A worn belt that makes you strong enough to hold up the sky. Immanence: you can Disarm, Grapple, Shove or Trip creatures up to two sizes larger, with +1 circumstance to those checks and to saves against them. Transcendence, Bear Allies' Burdens (2 actions): you Stride (or Climb, Fly or Swim), picking up willing allies you pass and setting them down next to you elsewhere along the way, ignoring their Bulk.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.binding-serpents-celestial-arrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Binding Serpents Celestial Arrow",
+  "description": "Keepsake (ranged weapon, or melee weapon with thrown). Transcendence, Coiling Serpents (2 actions): make a ranged Strike; on a hit the target must succeed at a Reflex save against your class DC or be immobilized by ghostly snakes until it Escapes (your class DC).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 6,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

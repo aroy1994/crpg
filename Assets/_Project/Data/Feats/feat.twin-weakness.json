@@ -1,0 +1,21 @@
+{
+  "id": "feat.twin-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Weakness",
+  "description": "You strike and press your implement into the foe in one motion. Make a melee Strike against the target of your Exploit Vulnerability; on any result but a critical failure, your implement also deals the Exploit Vulnerability damage automatically, on top of the Strike. This counts as two attacks for your multiple attack penalty.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You hold an implement and a weapon, use mortal weakness or personal antithesis, and the target is in reach of both.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

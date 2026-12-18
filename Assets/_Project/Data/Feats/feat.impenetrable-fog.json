@@ -1,0 +1,19 @@
+{
+  "id": "feat.impenetrable-fog",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impenetrable Fog",
+  "description": "Overflow. Dense fog fills a 10-foot burst within 120 feet until the end of your next turn (Sustain up to 1 minute): creatures inside are concealed, those inside see out through concealment, and the fog is difficult terrain. The burst can be 5 feet larger every 3 levels after 8th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

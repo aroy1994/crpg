@@ -1,0 +1,10 @@
+{
+  "id": "subclass.kineticist.water",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Water",
+  "description": "Your kinetic element is water. Blast: 1d8 bludgeoning or cold, range 30 feet. Impulse junction: afterward move one creature the impulse affected (willing, failed its save, or hit by your attack) 5 feet, or 10 feet in water, never into the air. Well junctions: critical blast deals 2 splash damage per die; resistance to fire and water; your aura puts out ordinary fires and gives creatures in it fire resistance equal to half your level; skill junction Athletics with Underwater Marauder.",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "element"
+}

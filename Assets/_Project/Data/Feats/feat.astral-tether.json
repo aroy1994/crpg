@@ -1,0 +1,15 @@
+{
+  "id": "feat.astral-tether",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Astral Tether",
+  "description": "You link a willing creature within 60 feet by a thread of thought. Amps that give you a benefit can give it to the tethered ally instead. The tether breaks beyond 60 feet, if you fall unconscious, or if you tether someone else.",
+  "traits": [
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

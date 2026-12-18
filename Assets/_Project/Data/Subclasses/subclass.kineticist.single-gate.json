@@ -1,0 +1,19 @@
+{
+  "id": "subclass.kineticist.single-gate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Single Well",
+  "description": "Your well opens onto one element, giving you fewer options but more power with it. You pick two 1st-level impulse feats of your element, and your 2-action and longer impulses of that element trigger its impulse junction (once a round). The two impulse feats use the extra class feat slots this choice gives at 1st level.",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "gate",
+  "levels": [
+    {
+      "level": 1,
+      "featSlots": [
+        "class",
+        "class"
+      ]
+    }
+  ]
+}

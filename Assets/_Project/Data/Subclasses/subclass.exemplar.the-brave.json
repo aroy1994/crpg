@@ -1,0 +1,13 @@
+{
+  "id": "subclass.exemplar.the-brave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Brave",
+  "description": "Root epithet. You are trained in Athletics. You run toward danger: first at the beast, first into the dark to find the lost. After you Spark Transcendence, you can Stride up to half your Speed straight toward an enemy as a free action (not toward the same enemy again for 10 minutes).",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "root-epithet",
+  "trainedSkills": [
+    "skill.athletics"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.soaring-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soaring Armor",
+  "description": "Jets or rotors in your armor give you a fly Speed equal to your land Speed while you wear it.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.armor"
+    }
+  ],
+  "needsEngineSupport": true
+}

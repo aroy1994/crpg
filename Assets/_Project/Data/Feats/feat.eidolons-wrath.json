@@ -1,0 +1,18 @@
+{
+  "id": "feat.eidolons-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon's Wrath",
+  "description": "Your eidolon learns the eidolon's wrath link spell, with a damage type you choose: acid, cold, electricity, fire, sonic, spirit, vitality or void.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.eidolons-wrath"
+  },
+  "needsEngineSupport": true
+}

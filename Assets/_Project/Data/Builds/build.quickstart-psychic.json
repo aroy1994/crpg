@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "pack": "base",
+  "id": "build.quickstart-psychic",
+  "name": "Mira Vell",
+  "description": "Quick-start psychic: a fortune-teller's apprentice whose careful sums turned into thoughts that move the air and strike like blades.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.medicine",
+  "backgroundId": "background.fortune-teller",
+  "classId": "class.psychic",
+  "subclassIds": [
+    "subclass.psychic.precise-discipline",
+    "subclass.psychic.the-tangible-dream"
+  ],
+  "boosts": {
+    "ancestry": [
+      "intelligence",
+      "constitution"
+    ],
+    "background": "intelligence",
+    "backgroundFree": "dexterity",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.arcana",
+    "skill.crafting",
+    "skill.deception",
+    "skill.diplomacy",
+    "skill.society",
+    "skill.stealth",
+    "skill.thievery",
+    "skill.athletics"
+  ],
+  "feats": [
+    "feat.cooperative-nature"
+  ],
+  "spells": [
+    "spell.daze",
+    "spell.detect-magic",
+    "spell.telekinetic-projectile",
+    "spell.figment",
+    "spell.shield",
+    "spell.imaginary-weapon",
+    "spell.fear",
+    "spell.dizzying-colors"
+  ],
+  "weapons": [
+    "item.staff"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.3",
+    "hair": "hair.long",
+    "skinColor": "#c99c7a",
+    "hairColor": "#1e1a22",
+    "eyeColor": "#5a4a7a",
+    "clothingColor": "#3e3550"
+  },
+  "portrait": "portrait.placeholder-3"
+}

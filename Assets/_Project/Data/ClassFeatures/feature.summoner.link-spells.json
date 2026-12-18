@@ -1,0 +1,15 @@
+{
+  "id": "feature.summoner.link-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Link Spells",
+  "description": "Your bond lets you cast link spells, focus spells shaped by your eidolon. You learn evolution surge and the boost eidolon link cantrip (which costs no Focus Points), and start with a focus pool of 1 Focus Point, refilled at daily preparations or 1 point after 10 minutes of Refocus spent with your eidolon.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner",
+  "focusSpells": [
+    "spell.evolution-surge",
+    "spell.boost-eidolon"
+  ]
+}

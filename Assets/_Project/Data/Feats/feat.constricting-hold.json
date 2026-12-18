@@ -1,0 +1,16 @@
+{
+  "id": "feat.constricting-hold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Constricting Hold",
+  "description": "Your eidolon squeezes a creature it has grabbed or restrained for bludgeoning damage equal to its level plus its Strength modifier (basic Fortitude save).",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

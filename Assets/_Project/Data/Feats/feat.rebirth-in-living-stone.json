@@ -1,0 +1,18 @@
+{
+  "id": "feat.rebirth-in-living-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rebirth in Living Stone",
+  "description": "Your body becomes living stone until the end of your next turn (Sustain up to 1 minute): 40 temporary HP (50 at 20th level; not again for 10 minutes), immunity to critical hits and precision damage, no pushing, pulling or tripping while you stand on earth or stone, and +1d10 damage on earth Elemental Blasts.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

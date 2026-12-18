@@ -1,0 +1,20 @@
+{
+  "id": "feat.solar-detonation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Solar Detonation",
+  "description": "Overflow. A blinding blast fills a 20-foot burst within 60 feet: 6d6 fire damage, plus 2d6 vitality to creatures with void healing (Reflex). Success: half damage and dazzled until the start of your next turn; failure: full damage and blinded until then; critical failure: double damage and blinded 1 minute. Its light counts as sunlight. Fire and vitality +1d6 each every 2 levels after 8th.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.incapacitation",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.vitality"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

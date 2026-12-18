@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-bands-of-imprisonment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bands of Imprisonment",
+  "description": "Keepsake. Worn anklets, bracers or circlet. Weighted bands that keep your strength in check. Immanence: +1 status bonus to Will saves and mental resistance equal to half your level. Transcendence, Break Free (2 actions): attempt to Escape with a +2 status bonus, Stride up to twice your Speed in a straight line, then make a melee Strike (you still take whichever parts you can).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

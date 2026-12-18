@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.take-the-high-ground",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Take the High Ground",
+  "description": "Expert tactic. A squadmate in your banner's aura Strides toward another squadmate as a free action; if they end adjacent, they can Leap 25 feet across or 15 feet up as a reaction, boosted by their friend (40 and 25 feet if you're legendary in Warfare Lore).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

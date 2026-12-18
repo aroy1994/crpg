@@ -1,0 +1,17 @@
+{
+  "id": "feat.swim-through-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swim Through Earth",
+  "description": "You gain a burrow Speed equal to your land Speed and immediately Burrow once, holding your breath. It lasts until the end of your next turn (Sustain up to 1 minute); if it ends while you're underground you surface, fall prone and are slowed 1 until the end of your next turn. At 14th level you pass through solid rock without leaving a tunnel.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

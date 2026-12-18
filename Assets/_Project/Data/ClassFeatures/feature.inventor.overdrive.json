@@ -1,0 +1,13 @@
+{
+  "id": "feature.inventor.overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overdrive",
+  "description": "You crank your gear past its limits. Once a round, roll Crafting against the standard DC for your level. Critical success: for 1 minute your Strikes deal extra damage equal to your Intelligence modifier. Success: extra damage equal to half your Intelligence modifier. Failure: you still get 1 extra fire damage for 1 minute. Critical failure: you take fire damage equal to half your level (rounded up) and can't Overdrive again for 1d4 rounds. When it ends you can't Overdrive for 1 minute; using it again while in overdrive can only upgrade a success to a critical success. A weapon innovation can make the extra damage fire.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "classId": "class.inventor",
+  "actions": "1"
+}

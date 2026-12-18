@@ -1,0 +1,19 @@
+{
+  "id": "feat.sprinting-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sprinting Spellstrike",
+  "description": "With a line spell, you Stride in a straight line up to its length before the Strike, through foes and without triggering reactions.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

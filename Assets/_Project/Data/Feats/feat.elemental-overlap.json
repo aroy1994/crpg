@@ -1,0 +1,19 @@
+{
+  "id": "feat.elemental-overlap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Overlap",
+  "description": "You gain a composite impulse feat that includes your element, and you can use it even though you don't channel its other element. Its level must be below the level at which you took this feat. You can take this feat more than once for different impulses.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "exactly one kinetic element"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

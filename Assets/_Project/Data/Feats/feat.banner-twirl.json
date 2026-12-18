@@ -1,0 +1,16 @@
+{
+  "id": "feat.banner-twirl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Banner Twirl",
+  "description": "You whirl your banner in a confusing pattern. You and every ally next to you are concealed against ranged attacks until the start of your next turn.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.manipulate"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

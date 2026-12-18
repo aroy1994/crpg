@@ -1,0 +1,12 @@
+{
+  "id": "feature.magus.spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spellstrike",
+  "description": "You pour a spell into a weapon or unarmed Strike. Cast a 1- or 2-action spell that uses a spell attack or a save, and make a melee Strike that becomes magical. It counts as two attacks for your multiple attack penalty, applied after it ends. A spell attack uses the Strike's roll; a save is rolled as normal unless the Strike critically fails, which wastes the spell. Damage is combined for resistances. Afterward you must recharge it (1 action, concentrate) or cast a conflux spell before you can Spellstrike again.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus",
+  "actions": "2"
+}

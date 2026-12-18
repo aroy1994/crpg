@@ -1,0 +1,26 @@
+{
+  "id": "feat.desperate-resuscitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desperate Resuscitation",
+  "description": "You fight to bring back someone who has only just died. Attempt a DC 40 Medicine check on a creature dead no more than 3 rounds, whose body is mostly whole and who wasn't killed by a death effect. On a success it returns to life as if by raise dead, but its wounded value rises by 1 (or it becomes wounded 1). Either way, it can't be the target of this again for 1 day.",
+  "traits": [
+    "trait.commander",
+    "trait.healing",
+    "trait.manipulate"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You hold or wear a healer's toolkit and have a free hand.",
+  "prerequisites": [
+    {
+      "feat": "feat.officers-medical-training"
+    },
+    {
+      "proficiency": "skill.medicine",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

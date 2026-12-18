@@ -1,0 +1,13 @@
+{
+  "id": "feat.embodiment-of-the-balance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embodiment of the Balance",
+  "description": "You add heal and harm to your apparition spell repertoire and can cast them with apparition spellcasting.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

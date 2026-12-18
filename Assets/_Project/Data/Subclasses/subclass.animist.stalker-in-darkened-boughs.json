@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.stalker-in-darkened-boughs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stalker in Darkened Boughs",
+  "description": "A moody, quick-tempered spirit of old forests that resent anyone who would tame them. It is drawn to violent hearts but stays with hosts who can calm them. Apparition skills: Forest Lore and Hunting Lore. Apparition spells: cantrip gouging claw, rank 1 runic body, rank 2 vomit swarm, rank 3 wall of thorns, rank 4 bestial curse, rank 5 moon frenzy, rank 6 tangling creepers, rank 7 unfettered pack, rank 8 monstrosity form, rank 9 wrathful storm. Vessel spell: darkened forest form. Avatar form (supreme incarnation): Beast of the Boughs: Speed 70 feet, fly Speed 70 feet; devouring jaws (deadly 3d10, reach 15 feet) 6d10+6 piercing.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.gouging-claw"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.runic-body"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.vomit-swarm"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.wall-of-thorns"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.bestial-curse"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.moon-frenzy"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.tangling-creepers"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.unfettered-pack"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.monstrosity-form"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.wrathful-storm"
+    }
+  ],
+  "initialFocusSpell": "spell.darkened-forest-form"
+}

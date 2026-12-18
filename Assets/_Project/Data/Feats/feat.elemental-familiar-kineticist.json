@@ -1,0 +1,13 @@
+{
+  "id": "feat.elemental-familiar-kineticist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Familiar (Kineticist)",
+  "description": "A small creature of living element steps out of your inner well and stays with you as a familiar. It has the trait of one of your kinetic elements (if you channel several, you can change which at your daily preparations), and it uses your Constitution modifier for its Perception, Acrobatics and Stealth.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

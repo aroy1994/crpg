@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-mortal-harvest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mortal Harvest",
+  "description": "Keepsake. A sickle, or an axe, flail or polearm, once for crops and now for lives. Immanence: 1 persistent spirit damage per weapon damage die on a hit. Transcendence, Reap the Field (1 action; your last action was a successful Strike with it): Stride up to half your Speed and Strike a different creature with the same multiple attack penalty (it still counts toward the penalty).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.just-the-thing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Just the Thing!",
+  "description": "Once an hour, you attempt a skill action of 1 minute or less by pulling out just the right gadget for it.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 16,
+  "featType": "class",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

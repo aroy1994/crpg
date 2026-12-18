@@ -1,0 +1,16 @@
+{
+  "id": "feat.protective-bond",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Protective Bond",
+  "description": "When you and your eidolon are both caught in a damaging area, you take the lower of your two damage amounts instead of the higher.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You and your eidolon are both in a damaging effect's area.",
+  "needsEngineSupport": true
+}

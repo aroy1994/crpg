@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-thousand-league-sandals",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thousand-League Sandals",
+  "description": "Keepsake. Worn shoes, threadbare and trusty. Immanence: +10-foot status bonus to your Speed. Transcendence, Marathon Dash (1 action): you Stride, and each ally within 10 feet of you at the start can Stride as a reaction.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

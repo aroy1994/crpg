@@ -1,0 +1,15 @@
+{
+  "id": "feat.haunt-ingenuity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haunt Ingenuity",
+  "description": "You feel the echo a lost soul leaves behind. You get a secret check to notice haunts even when you aren't Searching, and you can disable haunts that need master proficiency while only trained (legendary ones if you're a master).",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.detection",
+    "trait.divine"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

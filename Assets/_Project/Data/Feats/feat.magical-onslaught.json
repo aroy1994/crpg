@@ -1,0 +1,15 @@
+{
+  "id": "feat.magical-onslaught",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Onslaught",
+  "description": "Your eidolon Strikes a foe, then you cast a 1- or 2-action cantrip at it. If the Strike hit, the foe is off-guard to your spell attack or takes -2 to its save.",
+  "traits": [
+    "trait.summoner",
+    "trait.tandem"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "spell.eidolons-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon's Wrath",
+  "description": "Your eidolon bursts with power, dealing 5d6 damage of the type chosen with the feat to everything within 20 feet of it (basic Reflex save). Your eidolon casts it, using your Focus Points.",
+  "traits": [
+    "trait.concentrate",
+    "trait.eidolon",
+    "trait.manipulate",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 20
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 2d6."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet. Cast by the eidolon; damage type chosen with the feat."
+}

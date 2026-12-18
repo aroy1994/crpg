@@ -1,0 +1,21 @@
+{
+  "id": "feat.torrent-in-the-blood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Torrent in the Blood",
+  "description": "Overflow. A healing wave washes a 30-foot cone: each creature regains 3d8 HP and can attempt a new save against one poison or disease (failing doesn't worsen it). Each is then immune to it for 10 minutes. Healing +1d8 every 2 levels after 6th.",
+  "traits": [
+    "trait.healing",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal",
+    "trait.vitality",
+    "trait.water"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

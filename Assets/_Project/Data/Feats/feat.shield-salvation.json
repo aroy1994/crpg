@@ -1,0 +1,13 @@
+{
+  "id": "feat.shield-salvation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Salvation",
+  "description": "If your shield would be destroyed by damage from your Shield Block, it stays intact at 1 Hit Point instead. You can't save the same shield this way again until your next daily preparations. (Guardians can take this without the archetype it also belongs to.)",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

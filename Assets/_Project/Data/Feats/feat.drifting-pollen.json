@@ -1,0 +1,19 @@
+{
+  "id": "feat.drifting-pollen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drifting Pollen",
+  "description": "Stance. Pollen hangs in your aura. A creature in it when you take the stance, entering it, or ending its turn there attempts a Fortitude save (once a round): sickened 1 on a failure (2 on a critical failure) and dazzled while sickened.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.stance",
+    "trait.wood"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.apparitions-quickening",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition's Quickening",
+  "description": "Spellshape. If your next action is casting a cantrip, or a spell at least 2 ranks below your highest slot, it takes one fewer action (minimum 1). The apparition you draw on is dispersed until your next daily preparations; you can't disperse your last one.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per round",
+  "requirements": "You are attuned to at least two apparitions.",
+  "needsEngineSupport": true
+}

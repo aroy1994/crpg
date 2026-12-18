@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.alley-oop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alley-oop",
+  "description": "Expert tactic. A squadmate in your banner's aura who holds or wears a consumable that takes one action to use can toss it to another squadmate in the aura as a free action, who can catch and use it as a reaction (if they have a free hand; otherwise it lands in their space). Activated ammunition can be loaded as part of the catch.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

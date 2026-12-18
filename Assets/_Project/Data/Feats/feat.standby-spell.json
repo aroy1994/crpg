@@ -1,0 +1,13 @@
+{
+  "id": "feat.standby-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Standby Spell",
+  "description": "Pick one spell in your spellbook you could Spellstrike with. You can cast it from any slot of high enough rank without preparing it.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

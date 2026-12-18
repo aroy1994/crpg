@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.anger-phantom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Anger Phantom",
+  "description": "A restless spirit bound to you by a fury it could not let go of. Occult; Medium or Small; Con +3, Int +0, Wis -1, Cha +1; darkvision; Speed 25 feet. Initial: Furious Strike (2 actions), a melee Strike counting as two attacks that adds a weapon die and +1 circumstance damage on a hit (two dice and +2 at 10th, three and +3 at 18th). Symbiosis: Seething Frenzy, a minute of boosted, reckless rage with temporary HP equal to your level and -1 AC. Transcendence: a 20-foot aura that lowers everyone's resistances by 10.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "occult",
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.occultism"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.walk-through-the-conflagration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Walk Through the Conflagration",
+  "description": "Overflow. You step through your inner well and out beside an open flame or a creature taking persistent fire damage within 120 feet that you can see (alone; carrying a creature makes it fail). Fire bursts in a 5-foot emanation where you leave or arrive: 4d6 fire damage (basic Reflex). Damage +1d6 every 3 levels after 14th.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.teleportation"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

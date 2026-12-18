@@ -1,0 +1,14 @@
+{
+  "id": "feat.meld-into-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Meld Into Eidolon",
+  "description": "You manifest your eidolon by becoming it, or merge into it when it is next to you. You use its statistics and boost eidolon affects it, but you can't act on your own, cast your spells or use tandem actions; if you hit 0 HP it unmanifests and leaves you dying.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

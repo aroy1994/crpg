@@ -1,0 +1,74 @@
+{
+  "id": "subclass.psychic.the-infinite-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Infinite Eye",
+  "description": "You see through space and time. Your detect magic also shows which creatures carry or bear magic and where a magical hazard's power sits, and your guidance reaches 120 feet; each gains an amp. Unique psi cantrips: glimpse weakness, then omnidirectional scan and foresee the path.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "conscious-mind",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.detect-magic"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.guidance"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.glimpse-weakness"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.sure-strike"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.augury"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.locate"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.clairvoyance"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.scouting-eye"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.truesight"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.true-target"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.unrelenting-observation"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.foresight"
+    }
+  ],
+  "levels": [
+    {
+      "level": 6,
+      "features": [
+        "feature.psychic.deeper-psi-cantrip"
+      ]
+    },
+    {
+      "level": 10,
+      "features": [
+        "feature.psychic.deepest-psi-cantrip"
+      ]
+    }
+  ]
+}

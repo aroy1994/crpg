@@ -1,0 +1,15 @@
+{
+  "id": "feat.leap-the-falls",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leap the Falls",
+  "description": "Keepsake (body). Immanence: you gain Powerful Leap and Quick Jump even without their prerequisites.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

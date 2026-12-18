@@ -1,0 +1,15 @@
+{
+  "id": "feature.thaumaturge.mirrors-reflection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirror's Reflection",
+  "description": "You cast an illusory double of yourself into an empty space within 15 feet you can see, and you count as being in both spaces until the start of your next turn: you can attack, Seek and flank from either, choosing each time which one acts. Anything affecting both of you affects you only once. The double vanishes when you move out of a space, fall unconscious or start your next turn, and you choose which one was real.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.illusion",
+    "trait.magical",
+    "trait.manipulate"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.passage-of-lines",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Passage of Lines",
+  "description": "Mobility tactic. Tired fighters fall back as fresh ones step up: each squadmate in your banner's aura can swap places with a willing adjacent ally, as long as each fits into the other's space and they stay adjacent.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

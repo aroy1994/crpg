@@ -1,0 +1,18 @@
+{
+  "id": "feat.supreme-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Supreme Spellstrike",
+  "description": "You are permanently quickened, and can use the extra action only to Strike or recharge Spellstrike.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

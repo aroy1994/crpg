@@ -1,0 +1,32 @@
+{
+  "id": "spell.embodiment-of-battle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embodiment of Battle",
+  "description": "Your apparition guides your weapon. Your martial weapon proficiency equals your simple weapon proficiency, you gain a +1 status bonus to weapon and unarmed attack and damage rolls, and you gain the Reactive Strike reaction (with the apparition trait). You take a -2 status penalty to spell attacks and spell DCs while it lasts.",
+  "traits": [
+    "trait.animist",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "4",
+      "description": "The status bonus becomes +2."
+    },
+    {
+      "step": "7",
+      "description": "The status bonus becomes +3."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs a sustained self state with proficiency swap, Reactive Strike and a spell DC penalty."
+}

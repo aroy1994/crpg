@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-starshot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Starshot",
+  "description": "Keepsake. A ranged weapon only you can draw, its shots falling like stars. Immanence: 1 spirit splash damage per weapon damage die. Transcendence, Giant-Felling Comet (2 actions; spirit): a shot bursts in a 5-foot burst within 60 feet, dealing spirit damage equal to your Strike damage with it (basic Reflex against your class DC); creatures larger than you take -2 to the save. It uses ammunition as normal.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

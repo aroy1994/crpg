@@ -1,0 +1,19 @@
+{
+  "id": "feat.apparitions-enhancement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition's Enhancement",
+  "description": "Spirit power wraps one weapon or unarmed attack until the end of your turn: it deals an extra 1d6 spirit damage and gains the divine trait.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.spirit"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per turn",
+  "requirements": "Your last action was casting a spell that isn't a cantrip.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.master-summoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Summoner",
+  "description": "During daily preparations you can turn one spell slot into two slots of the same rank that cast only summon or incarnate spells.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

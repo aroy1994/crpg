@@ -1,0 +1,18 @@
+{
+  "id": "feat.battle-hardened-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle-hardened Companion",
+  "description": "Your companion from Commander's Companion becomes a nimble or savage animal companion. In a fight, even if you don't Command it, it can spend 1 action on your turn to Stride or Strike; if it does, it also gains a reaction for your tactics, but it can't act further that round.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.battle-tested-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

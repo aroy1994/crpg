@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.medium-armor-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium Armor Expertise",
+  "description": "Your proficiency with light armor, medium armor and unarmored defense rises to expert.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

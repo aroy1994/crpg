@@ -1,0 +1,17 @@
+{
+  "id": "feat.root-to-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Root to Life",
+  "description": "You lay a flower or green sprig on an adjacent dying creature, and it stabilizes at 0 Hit Points, unconscious but no longer dying. If you spend 2 actions and add a folk blessing (auditory), it also attempts a DC 10 flat check to end each persistent damage on it.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica",
+    "trait.manipulate",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1-2",
+  "needsEngineSupport": true
+}

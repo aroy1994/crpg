@@ -1,0 +1,18 @@
+{
+  "id": "feat.starlit-eyes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Starlit Eyes",
+  "description": "Your ranged Strikes lower the flat check against concealed (DC 4) and hidden (DC 10) targets, even more in Arcane Cascade (3 and 9), and shooting star ignores the flat check against hidden targets.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.starlit-span"
+    }
+  ],
+  "needsEngineSupport": true
+}

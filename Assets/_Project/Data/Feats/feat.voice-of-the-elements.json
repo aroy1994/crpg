@@ -1,0 +1,13 @@
+{
+  "id": "feat.voice-of-the-elements",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Voice of the Elements",
+  "description": "While your kinetic aura is active you can speak the tongues of your kinetic elements, communicate simply with mindless elementals of those elements (enough to Make an Impression and make very simple Requests), and you gain a +2 circumstance bonus to Charisma-based skill checks against elementals of your elements.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

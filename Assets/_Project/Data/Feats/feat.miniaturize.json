@@ -1,0 +1,19 @@
+{
+  "id": "feat.miniaturize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miniaturize",
+  "description": "Your eidolon can Shrink Down to Tiny, with no reach.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shrink-down"
+    }
+  ],
+  "needsEngineSupport": true
+}

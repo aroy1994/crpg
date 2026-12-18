@@ -1,0 +1,18 @@
+{
+  "id": "feat.conflux-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conflux Focus",
+  "description": "When you Refocus, you refill your whole focus pool.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.conflux-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

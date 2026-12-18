@@ -1,0 +1,19 @@
+{
+  "id": "feat.towering-size",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Towering Size",
+  "description": "Your eidolon becomes Huge with 15-foot reach.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.hulking-size"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.nourishing-gate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nourishing Well",
+  "description": "Elements feed you. You gain a +2 status bonus to saves against poison, sleep and paralysis, and you don't need to breathe, eat or sleep, though you still need a full night's rest, spent in quiet attunement, to make your daily preparations.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

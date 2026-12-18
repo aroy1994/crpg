@@ -1,0 +1,18 @@
+{
+  "id": "feat.strikers-scroll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Striker's Scroll",
+  "description": "You can affix a scroll to your weapon like a talisman and cast its spell as part of a Spellstrike.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

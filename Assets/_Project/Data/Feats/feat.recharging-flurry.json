@@ -1,0 +1,19 @@
+{
+  "id": "feat.recharging-flurry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recharging Flurry",
+  "description": "With a melee weapon in each hand, you Strike once with each and then recharge your Spellstrike. A second Strike against a new target has a lower multiple attack penalty (-4, or -3 agile).",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.twofold-tine"
+    }
+  ],
+  "needsEngineSupport": true
+}

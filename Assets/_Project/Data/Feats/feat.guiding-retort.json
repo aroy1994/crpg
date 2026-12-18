@@ -1,0 +1,20 @@
+{
+  "id": "feat.guiding-retort",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guiding Retort",
+  "description": "When your eidolon hits with Eidolon's Retort, it can Reposition the target up to 10 feet.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.eidolons-retort"
+    }
+  ],
+  "needsEngineSupport": true
+}

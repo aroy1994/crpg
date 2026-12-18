@@ -1,0 +1,18 @@
+{
+  "id": "feat.shared-warding",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Warding",
+  "description": "When Esoteric Warden protects you, you can give the same bonuses to all allies within 30 feet.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.esoteric-warden"
+    }
+  ],
+  "needsEngineSupport": true
+}

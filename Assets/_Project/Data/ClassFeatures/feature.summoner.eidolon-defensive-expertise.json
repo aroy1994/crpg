@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-defensive-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Defensive Expertise",
+  "description": "Your eidolon's unarmored defense proficiency rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

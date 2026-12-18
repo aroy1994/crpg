@@ -1,0 +1,14 @@
+{
+  "id": "feat.steed-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steed Form",
+  "description": "You keep all your actions while riding your eidolon (it must be at least a size larger than you), and its move actions gain the tandem trait.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

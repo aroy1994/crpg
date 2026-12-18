@@ -1,0 +1,19 @@
+{
+  "id": "feat.resounding-cascade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resounding Cascade",
+  "description": "While in Arcane Cascade, allies within 5 feet share its base extra damage and resistance.",
+  "traits": [
+    "trait.aura",
+    "trait.magus"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.arcane-cascade"
+    }
+  ],
+  "needsEngineSupport": true
+}

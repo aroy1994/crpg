@@ -1,0 +1,29 @@
+{
+  "id": "spell.omnidirectional-scan",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Omnidirectional Scan",
+  "description": "You see the fight from every angle at once. You may Seek the whole area, and you get ready to Aid one ally's attack against one foe, using your spell attack for the Aid and treating a critical failure as a failure. Amp: you learn the foe's strongest and weakest saves, and you and allies within 30 feet gain +1 circumstance to attack and damage rolls against it (more on a successful Aid).",
+  "traits": [
+    "trait.concentrate",
+    "trait.psychic",
+    "trait.scrying",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "targets": "1 ally and 1 enemy",
+  "duration": "until the start of your next turn",
+  "needsEngineSupport": true,
+  "engineNotes": "Deeper psi cantrip: minimum rank 3 (psychic level 6). Needs prepared Aid."
+}

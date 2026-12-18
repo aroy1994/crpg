@@ -1,0 +1,21 @@
+{
+  "id": "feat.blood-frenzy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blood Frenzy",
+  "description": "After your eidolon deals bleed damage to a living creature, it can fly into a minute-long frenzy: boost eidolon, temporary HP equal to your level, and -1 AC. It can't start another for a minute afterward.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "prerequisites": [
+    {
+      "feat": "feat.bloodletting-claws"
+    }
+  ],
+  "needsEngineSupport": true
+}

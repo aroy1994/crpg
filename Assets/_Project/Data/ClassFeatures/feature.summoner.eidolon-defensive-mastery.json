@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-defensive-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Defensive Mastery",
+  "description": "Your eidolon's unarmored defense proficiency rises to master.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

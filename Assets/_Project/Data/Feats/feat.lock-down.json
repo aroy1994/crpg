@@ -1,0 +1,21 @@
+{
+  "id": "feat.lock-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock Down",
+  "description": "You pin a foe in place. Strike an enemy in reach; if you hit and deal damage, it can't use move actions to leave the reach of the weapon or unarmed attack you used, until the start of your next turn, until you move, or until you attack with that weapon again.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Hampering Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.hampering-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

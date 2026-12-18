@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.defensive-robes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Robes",
+  "description": "Your unarmored defense proficiency rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

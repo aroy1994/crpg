@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.infinite-invention",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infinite Invention",
+  "description": "During daily preparations you automatically fix your innovation if it is broken or destroyed, and you can switch to a different kind of innovation and change all your modifications and offensive boost.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

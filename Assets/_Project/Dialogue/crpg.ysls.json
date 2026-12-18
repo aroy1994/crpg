@@ -584,6 +584,46 @@
       ]
     },
     {
+      "yarnName": "sfx",
+      "definitionName": "sfx",
+      "language": "csharp",
+      "documentation": "PT-1: play a generated story sound once, through the Effects volume.",
+      "parameters": [
+        {
+          "name": "sound",
+          "type": "string",
+          "documentation": "blast, rockfall, cold-rush or cold-release."
+        }
+      ]
+    },
+    {
+      "yarnName": "party_fall",
+      "definitionName": "party_fall",
+      "language": "csharp",
+      "documentation": "PT-1: the party is knocked off its feet and falls backwards.",
+      "parameters": []
+    },
+    {
+      "yarnName": "party_lie",
+      "definitionName": "party_lie",
+      "language": "csharp",
+      "documentation": "PT-1: the party lies on the ground at once (use while the screen is black).",
+      "parameters": []
+    },
+    {
+      "yarnName": "party_get_up",
+      "definitionName": "party_get_up",
+      "language": "csharp",
+      "documentation": "PT-1: the party gets back up; the conversation waits this long.",
+      "parameters": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "documentation": "About 2."
+        }
+      ]
+    },
+    {
       "yarnName": "tend_wounds",
       "definitionName": "tend_wounds",
       "language": "csharp",

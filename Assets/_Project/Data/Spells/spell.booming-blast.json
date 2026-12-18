@@ -1,0 +1,29 @@
+{
+  "id": "spell.booming-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Booming Blast",
+  "description": "You make your gunshot roar. Make a ranged firearm Strike; whatever the result, each enemy within 20 feet must succeed at a Will save or be frightened 1 (2 on a critical failure). Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.fear",
+    "trait.magus",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You wield a loaded firearm.",
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 20
+  },
+  "defense": "will",
+  "needsEngineSupport": true,
+  "engineNotes": "Firearm only: behind settings.firearms (HH-7)."
+}

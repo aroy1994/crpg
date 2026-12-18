@@ -1,0 +1,15 @@
+{
+  "id": "feat.belly-flop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Belly Flop",
+  "description": "You crush a fallen foe under your armored weight. You drop prone and make a fist (or gauntlet) Strike against the prone enemy without the prone penalty and without needing a free hand. On a hit the foe is immobilized, and its Escape DC can add your armor's item bonus; it ends if you Stand or move.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wear medium or heavy armor and are next to a prone enemy.",
+  "needsEngineSupport": true
+}

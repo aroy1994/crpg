@@ -1,0 +1,18 @@
+{
+  "id": "feat.shared-overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Overdrive",
+  "description": "The first Overdrive Ally in each overdrive lasts as long as your overdrive.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.overdrive-ally"
+    }
+  ],
+  "needsEngineSupport": true
+}

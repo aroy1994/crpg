@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-gleaming-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gleaming Blade",
+  "description": "Keepsake. A sword or knife, or a slashing melee unarmed attack, sharp enough to cut the air. Immanence: 2 extra spirit damage per weapon damage die. Transcendence, Flowing Spirit Strike (2 actions; spirit): two Strikes at the same target with your current multiple attack penalty (the second at -2 unless it is agile); if both hit, add their damage together as spirit damage, applying precision, resistances and weaknesses once. Counts as two attacks.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

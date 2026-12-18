@@ -113,6 +113,11 @@ namespace Crpg.Unity.Dialogue
             Command(runner, "burst", (Action<string>)Story.Stage.Burst);
             Command(runner, "move_party", (Action<string>)Story.Stage.MoveParty);
             Command(runner, "travel", (Action<string, string>)Story.Stage.Travel);
+            // PT-1: generated story sounds, and the party knocked down and getting up (the opening's blast).
+            Command(runner, "sfx", (Action<string>)Story.Stage.Sound);
+            Command(runner, "party_fall", (Action)Story.Stage.PartyFall);
+            Command(runner, "party_lie", (Action)Story.Stage.PartyLie);
+            Command(runner, "party_get_up", (Func<float, System.Collections.IEnumerator>)Story.Stage.PartyGetUp);
             Function(runner, "has_item", (Func<string, bool>)(id => api().HasItem(id)));
             Function(runner, "can_cast", (Func<string, bool>)(id => api().CanCast(id)));
             Command(runner, "cast_spell", (Action<string>)(id => api().CastForStory(id)));

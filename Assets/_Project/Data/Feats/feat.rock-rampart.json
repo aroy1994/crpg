@@ -1,0 +1,19 @@
+{
+  "id": "feat.rock-rampart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rock Rampart",
+  "description": "Overflow. You raise a wall of stone (as the spell) up to 40 feet long, lasting until the end of your next turn (Sustain up to 1 minute). Every 4 levels after 12th it gains 10 feet of length and 5 HP per section.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

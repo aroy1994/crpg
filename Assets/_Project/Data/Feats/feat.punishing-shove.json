@@ -1,0 +1,19 @@
+{
+  "id": "feat.punishing-shove",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Punishing Shove",
+  "description": "When you successfully Shove a creature, it takes bludgeoning damage equal to your Strength modifier (double on a critical success). The damage rises by 2 when you become an expert in Athletics, 6 at master and 12 at legendary.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

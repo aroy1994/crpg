@@ -1,0 +1,49 @@
+{
+  "id": "subclass.animist.custodian-of-groves-and-gardens",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Custodian of Groves and Gardens",
+  "description": "A gentle spirit of tended gardens, orchards and quiet green places of rest, or the grown soul of such a place. It is peaceful and shies from conflict. Apparition skills: Farming Lore and Herbalism Lore. Apparition spells: cantrip tangle vine, rank 1 protector tree, rank 2 gentle breeze, rank 3 safe passage, rank 4 peaceful bubble, rank 5 truespeech, rank 6 field of life, rank 7 lifewood cage, rank 8 moment of renewal, rank 9 nature's enmity. Vessel spell: garden of healing. Avatar form (supreme incarnation): Peaceful Reaches: Speed 60 feet, ignoring difficult and greater difficult terrain; garden's cradle (agile, nonlethal, reach 10 feet, trip) 6d6+6 bludgeoning plus Grab; impose peace (nonlethal, range 120 feet) 6d6+6 mental.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.tangle-vine"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.protector-tree"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.safe-passage"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.peaceful-bubble"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.truespeech"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.field-of-life"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.lifewood-cage"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.moment-of-renewal"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.natures-enmity"
+    }
+  ],
+  "initialFocusSpell": "spell.garden-of-healing"
+}

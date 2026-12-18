@@ -1,0 +1,19 @@
+{
+  "id": "feat.lightning-rod",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Rod",
+  "description": "Composite (air and metal). You make a 2-action melee or ranged metal Elemental Blast; on a hit it deals an extra 1d12 electricity and leaves a metal rod in the target, giving -1 circumstance to its AC and saves against electricity (-2 if it is metal or in metal armor) until it pulls the rod free (Interact, DC 10 Athletics). Electricity +1d12 every 6 levels after 6th.",
+  "traits": [
+    "trait.air",
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

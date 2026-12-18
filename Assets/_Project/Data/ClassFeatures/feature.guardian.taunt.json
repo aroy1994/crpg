@@ -1,0 +1,13 @@
+{
+  "id": "feature.guardian.taunt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Taunt",
+  "description": "With a shout, a gesture or a cutting word you make a foe want you instead of your friends. Choose an enemy within 30 feet (even a mindless one) as your taunted enemy; the Taunt gains the auditory trait, the visual trait or both, depending on how you do it. Until the start of your next turn, if that enemy takes a hostile action that includes any of your allies but not you, it takes a -1 circumstance penalty to attack rolls and DCs for that action and becomes off-guard until the start of its next turn. Only one Taunt can be in effect at a time; taunting another foe ends the first.",
+  "traits": [
+    "trait.guardian",
+    "trait.concentrate"
+  ],
+  "classId": "class.guardian",
+  "actions": "1"
+}

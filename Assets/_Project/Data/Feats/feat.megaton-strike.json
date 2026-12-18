@@ -1,0 +1,29 @@
+{
+  "id": "feat.megaton-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Megaton Strike",
+  "description": "Hidden mechanisms power your blow: you Strike with an extra weapon damage die (two at 10th level, three at 18th). An armor innovation uses an unarmed or prepared melee weapon, a construct makes the Strike itself, and a weapon innovation is the weapon. It has a stronger unstable version.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.inventor.armor"
+        },
+        {
+          "subclass": "subclass.inventor.construct"
+        },
+        {
+          "subclass": "subclass.inventor.weapon"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

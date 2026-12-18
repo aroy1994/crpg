@@ -1,0 +1,15 @@
+{
+  "id": "feat.thaumaturges-demesne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thaumaturge's Demesne",
+  "description": "You claim a place of up to 2,000 square feet that you rightfully own or that nobody disputes. It's always guarded by a peaceful bubble heightened to half your level (rounded up), using your class DC, and served by three phantasmal minions that don't need concentration; an action (concentrate) sets one to a simple task.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.arcane",
+    "trait.uncommon"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

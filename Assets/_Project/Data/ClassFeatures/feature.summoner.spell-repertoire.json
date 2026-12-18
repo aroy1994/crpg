@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.spell-repertoire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Repertoire",
+  "description": "You start knowing five cantrips and one 1st-rank spell of your eidolon's tradition, and learn a spell of a rank each time you gain a slot of it. Each level you may swap one old spell for another of the same rank (not link spells).",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

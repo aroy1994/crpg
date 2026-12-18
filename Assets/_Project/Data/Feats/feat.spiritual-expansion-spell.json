@@ -1,0 +1,17 @@
+{
+  "id": "feat.spiritual-expansion-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Expansion Spell",
+  "description": "Spellshape. If your next action is to cast a burst, cone or line spell with no duration, it grows: +5 feet of radius for bursts of 10 feet or more, +5 feet of length for cones and lines of 15 feet or less, +10 feet for longer ones. You can instead widen an emanation spell with a duration by 5 feet by tying up your primary apparition, losing its vessel spell, skills and avatar while the spell lasts.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.concentrate",
+    "trait.spellshape"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.weakening-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weakening Assault",
+  "description": "You batter a taunted foe weak. Strike your taunted enemy twice. If either hits, it is enfeebled 1 until the start of your next turn; if both hit, enfeebled 3 instead.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

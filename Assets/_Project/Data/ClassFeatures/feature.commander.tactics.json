@@ -1,0 +1,9 @@
+{
+  "id": "feature.commander.tactics",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tactics",
+  "description": "You keep a folio of tactics: drilled manoeuvres your companions answer when you signal. You start with five mobility or offensive tactics in it. Each day you prepare three of them and drill up to 2 + your Intelligence modifier allies, your squadmates; you also count as a squadmate yourself. Drilling again for 10 minutes swaps all your prepared tactics and squadmates. A creature can answer only one tactic a round, and a tactic used up for the day stays used up even if you prepare it again.",
+  "traits": [],
+  "classId": "class.commander"
+}

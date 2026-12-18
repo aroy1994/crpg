@@ -1,0 +1,19 @@
+{
+  "id": "feat.dark-personas-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dark Persona's Presence",
+  "description": "When you unleash your psyche, a 30-foot aura of dread surrounds you for as long as it lasts. Each creature saves once against your spell DC (frightened 1 to 3), and can't drop below frightened 1 while inside. While it lasts you can only cast spells that harm foes.",
+  "traits": [
+    "trait.aura",
+    "trait.emotion",
+    "trait.fear",
+    "trait.mental",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You Unleash your Psyche.",
+  "needsEngineSupport": true
+}

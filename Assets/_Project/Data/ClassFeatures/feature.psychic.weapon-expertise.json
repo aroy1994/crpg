@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.weapon-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Expertise",
+  "description": "Your proficiency with simple weapons and unarmed attacks rises to expert.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

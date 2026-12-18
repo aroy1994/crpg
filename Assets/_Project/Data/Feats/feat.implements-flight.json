@@ -1,0 +1,14 @@
+{
+  "id": "feat.implements-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implement's Flight",
+  "description": "Your implement lifts you like a broom. While you hold one, you have a fly Speed equal to your land Speed.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.primal"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.whirling-grindstone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirling Grindstone",
+  "description": "Composite (earth and metal). A flint grindstone appears within 30 feet; make an impulse attack against a creature next to it for 2d6 slashing and 1d6 fire damage. It lasts until the end of your next turn (Sustain up to 1 minute); the first Sustain each turn rolls it 20 feet and attacks again. Allies can sharpen a metal weapon on it for +2 circumstance to the next damage roll. Every 5 levels after 4th: +1d6 slashing, +1d6 fire and +1 bonus.",
+  "traits": [
+    "trait.attack",
+    "trait.composite",
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.usurp-the-lunar-reins",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Usurp the Lunar Reins",
+  "description": "Overflow. You command the tides in a 50-by-50-foot area within 500 feet, choosing two of four effects in order: flood (a lasting pool of clean water), control (raise or lower water there by 10 feet), modulate (make the water calm or rough) and slow (water creatures there must succeed at Fortitude or be slowed 1, slowed 2 on a critical failure). Flood and control are permanent; modulate and slow last until the end of your next turn and can be Sustained.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

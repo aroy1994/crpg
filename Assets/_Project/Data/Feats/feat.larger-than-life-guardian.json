@@ -1,0 +1,13 @@
+{
+  "id": "feat.larger-than-life-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Larger than Life",
+  "description": "In the heaviest armor you loom larger than you are. While wearing heavy armor you count as one size larger for Disarm, Grapple, Reposition, Shove, Trip and similar actions you use, and for such actions (and Swallow Whole and the like) used on you.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

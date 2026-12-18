@@ -1,0 +1,13 @@
+{
+  "id": "feat.scroll-thaumaturgy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scroll Thaumaturgy",
+  "description": "You can activate scrolls of any tradition, using your thaumaturge class DC as the spell DC (picking a tradition if the spell has several), and you can draw and use them with the hand holding an implement.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

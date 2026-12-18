@@ -1,0 +1,20 @@
+{
+  "id": "feat.emergency-targe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emergency Targe",
+  "description": "When a foe hits you or you fail a save against its spell, you instantly Raise a Shield or cast shield, and the bonus counts against the triggering attack or effect.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy you're aware of hits you with a Strike or spell attack, or you fail a save against an enemy's spell.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.sparkling-targe"
+    }
+  ],
+  "needsEngineSupport": true
+}

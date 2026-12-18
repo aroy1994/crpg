@@ -1,0 +1,18 @@
+{
+  "id": "feat.paragon-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paragon Companion",
+  "description": "Your construct companion becomes a paragon construct companion.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.incredible-construct-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

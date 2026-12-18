@@ -1,0 +1,19 @@
+{
+  "id": "feat.engine-of-destruction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Engine of Destruction",
+  "description": "You Command your construct to Stride and then Strike every foe within 30 feet of it with +2 circumstance to hit.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.construct"
+    }
+  ],
+  "needsEngineSupport": true
+}

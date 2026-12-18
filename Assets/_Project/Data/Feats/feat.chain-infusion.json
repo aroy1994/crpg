@@ -1,0 +1,15 @@
+{
+  "id": "feat.chain-infusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chain Infusion",
+  "description": "If your next Elemental Blast hits, you can make a new ranged blast from the target at a different creature within range, and keep chaining on each hit, up to five blasts and never the same creature twice. Your multiple attack penalty applies to each blast after the first, the damage is rolled once for all, and Strength is added only to a starting melee blast.",
+  "traits": [
+    "trait.infusion",
+    "trait.kineticist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

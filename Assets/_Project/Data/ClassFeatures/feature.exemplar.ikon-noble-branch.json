@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-noble-branch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Noble Branch",
+  "description": "Keepsake. A staff, bo staff, fighting stick, or any spear or polearm: a humble stick that strikes true. Immanence: 2 extra spirit damage per weapon damage die. Transcendence, Strike, Breathe, Rend (1 action; spirit; your last action this turn was a successful Strike with it): the target takes spirit damage equal to a roll of the weapon's damage dice (including striking runes, not other extras).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

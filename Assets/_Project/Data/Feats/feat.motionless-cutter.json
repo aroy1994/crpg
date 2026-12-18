@@ -1,0 +1,15 @@
+{
+  "id": "feat.motionless-cutter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Motionless Cutter",
+  "description": "Keepsake (slashing melee weapon). Transcendence, Sever Four Dragonfly Wings (3 actions): Strike with it; each hit lets you Strike a different creature in reach, up to four Strikes or until one misses. Your multiple attack penalty rises only after the last Strike.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 6,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

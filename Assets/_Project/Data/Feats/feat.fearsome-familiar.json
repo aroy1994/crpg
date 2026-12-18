@@ -1,0 +1,21 @@
+{
+  "id": "feat.fearsome-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fearsome Familiar",
+  "description": "Your familiar swaps places with a common elemental of level no higher than yours minus 4, which you summon in its space and can Sustain up to 1 minute; the familiar returns when it ends. Doing this to the same familiar a second time in a day kills it when it returns.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "text": "a familiar"
+    }
+  ],
+  "needsEngineSupport": true
+}

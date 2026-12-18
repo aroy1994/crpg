@@ -1,0 +1,18 @@
+{
+  "id": "feat.share-eidolon-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Eidolon Magic",
+  "description": "You can cast your eidolon's innate spells from Magical Understudy, Adept and Master, sharing their daily uses.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.magical-understudy"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feature.thaumaturge.drink-from-the-chalice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Drink from the Chalice",
+  "description": "You drink from your chalice or give it to an adjacent ally, once per round. A sip grants temporary Hit Points equal to your level (minimum 3) until the end of your next turn. Draining it heals 3 Hit Points per level you have (healing, vitality; void for those healed by void); then it can only be sipped until it refills after 10 minutes in which nobody drinks.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.magical",
+    "trait.manipulate"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "1"
+}

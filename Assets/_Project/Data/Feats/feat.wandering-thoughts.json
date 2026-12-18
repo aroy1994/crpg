@@ -1,0 +1,19 @@
+{
+  "id": "feat.wandering-thoughts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wandering Thoughts",
+  "description": "Once a round while your psyche is unleashed, right after you cast a spell, you fold space and teleport 15 feet to a square you can see.",
+  "traits": [
+    "trait.concentrate",
+    "trait.occult",
+    "trait.psyche",
+    "trait.psychic",
+    "trait.teleportation"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

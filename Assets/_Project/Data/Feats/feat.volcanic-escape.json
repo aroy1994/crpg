@@ -1,0 +1,19 @@
+{
+  "id": "feat.volcanic-escape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Volcanic Escape",
+  "description": "Overflow. Lava bursts under you and the attacker: it takes 1d6 fire damage (basic Reflex), and you Leap up to half your Speed in any direction without triggering reactions. Damage +1d6 every 4 levels after 6th.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy in your kinetic aura damages you.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "subclass.exemplar.dancer-in-the-seasons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dancer in the Seasons",
+  "description": "Dominion epithet. You gain Energized Spark for cold, fire, void or wood. You live by the turning year. On a critical hit you can Step as a free action in a swirl of leaves, snow, blossom or heat, the season changing each time. When you Spark Transcendence, you gain temporary HP equal to half your level until your next turn.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "dominion-epithet",
+  "levels": [
+    {
+      "level": 7,
+      "grantedFeats": [
+        "feat.energized-spark"
+      ]
+    }
+  ]
+}

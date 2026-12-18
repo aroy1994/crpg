@@ -1,0 +1,14 @@
+{
+  "id": "feat.officers-education",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Officer's Education",
+  "description": "A good officer knows a little of everything. You become trained in two skills, expert in one skill you are trained in, learn one common language, and gain a general feat you qualify for. You can take this feat twice.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 8,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

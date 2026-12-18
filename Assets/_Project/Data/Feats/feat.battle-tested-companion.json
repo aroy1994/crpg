@@ -1,0 +1,18 @@
+{
+  "id": "feat.battle-tested-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle-tested Companion",
+  "description": "Your companion from Commander's Companion becomes a mature animal companion. While your banner is fixed to it, the banner's aura is 10 feet larger.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.commanders-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

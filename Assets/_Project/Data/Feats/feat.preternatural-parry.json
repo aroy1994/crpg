@@ -1,0 +1,20 @@
+{
+  "id": "feat.preternatural-parry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Preternatural Parry",
+  "description": "With a hand free, you snap up a guard against an incoming attack or spell: +2 circumstance to AC and saves against it until the start of your next turn.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You are targeted by a Strike or spell attack, or are about to save against a spell.",
+  "prerequisites": [
+    {
+      "feat": "feat.spell-parry"
+    }
+  ],
+  "needsEngineSupport": true
+}

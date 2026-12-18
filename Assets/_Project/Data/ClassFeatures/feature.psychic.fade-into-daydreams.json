@@ -1,0 +1,26 @@
+{
+  "id": "feature.psychic.fade-into-daydreams",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fade into Daydreams",
+  "description": "While your psyche is unleashed, your daydreams blur your outline. You are concealed until the start of your next turn, though you can't use this concealment to Hide.",
+  "traits": [
+    "trait.illusion",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "classId": "class.psychic",
+  "actions": "1",
+  "actionRules": {
+    "duration": "startOfNextTurn",
+    "requiresState": [
+      "feature.psychic.unleash-psyche"
+    ],
+    "conditions": [
+      {
+        "id": "condition.concealed"
+      }
+    ],
+    "log": "{0} fades into a daydream."
+  }
+}

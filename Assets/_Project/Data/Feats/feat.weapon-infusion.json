@@ -1,0 +1,15 @@
+{
+  "id": "feat.weapon-infusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Infusion",
+  "description": "You shape your next Elemental Blast like a weapon. You can make its damage bludgeoning, piercing or slashing to suit the shape. A melee blast gains one trait of your choice from agile, backswing, forceful, reach or sweep. A ranged blast takes one of three forms: a 100-foot range increment with volley 30 feet, a 50-foot increment with propulsive, or a 20-foot increment with thrown.",
+  "traits": [
+    "trait.infusion",
+    "trait.kineticist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

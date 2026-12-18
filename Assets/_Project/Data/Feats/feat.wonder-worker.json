@@ -1,0 +1,35 @@
+{
+  "id": "feat.wonder-worker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wonder Worker",
+  "description": "Once a day you align your esoterica to cast a common spell of 8th rank or lower that takes 1 to 3 actions, from a tradition whose skill you're legendary in (Arcana, Nature, Occultism or Religion). Use your class DC as the spell DC and class DC - 10 for spell attacks and counteracting.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "proficiency": "skill.arcana",
+          "rank": "legendary"
+        },
+        {
+          "proficiency": "skill.nature",
+          "rank": "legendary"
+        },
+        {
+          "proficiency": "skill.occultism",
+          "rank": "legendary"
+        },
+        {
+          "proficiency": "skill.religion",
+          "rank": "legendary"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

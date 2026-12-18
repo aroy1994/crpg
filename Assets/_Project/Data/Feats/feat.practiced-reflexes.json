@@ -1,0 +1,18 @@
+{
+  "id": "feat.practiced-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Practiced Reflexes",
+  "description": "Your drilled reactions can give an extra reaction to up to four allies.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.drilled-reflexes"
+    }
+  ],
+  "needsEngineSupport": true
+}

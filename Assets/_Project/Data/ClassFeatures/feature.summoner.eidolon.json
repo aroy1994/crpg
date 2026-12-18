@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon",
+  "description": "You are bound to an eidolon, a being from beyond who shares your life. Its type sets your spell tradition and gives you its skills and language. It is your level, shares your Hit Points (damage or healing to either changes the shared pool, applied once when both are caught together), shares your actions and multiple attack penalty, and stays within 100 feet of you. It starts expert in Fortitude and Will and trained in Reflex, Perception, unarmed attacks and unarmored defense, and shares your skills. Pick Strength or Dexterity as its key attribute (+4, the other +2; AC item bonus +2 with Dex cap +3, or +1 with cap +4). Its primary unarmed attack deals 1d8 (with disarm, nonlethal, shove or trip) or 1d6 with fatal d10, forceful and sweep, or deadly d8 and finesse; its secondary deals 1d6 with agile and finesse.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

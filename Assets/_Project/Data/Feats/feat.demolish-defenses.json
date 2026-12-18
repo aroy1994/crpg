@@ -1,0 +1,14 @@
+{
+  "id": "feat.demolish-defenses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demolish Defenses",
+  "description": "You crack a foe's armor or hide. Make a melee Strike with one extra weapon damage die (two against your taunted enemy); it counts as two attacks for your multiple attack penalty. If it hits and deals damage, the target makes a Fortitude save against your class DC. Critical success: nothing more. Success: off-guard until the end of your next turn. Failure: clumsy 2 until the end of your next turn, then off-guard for 1 round. Critical failure: as failure but clumsy 3.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.hell-of-1-000-000-needles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hell of 1,000,000 Needles",
+  "description": "Overflow. Giant needles fill a 30-foot cube within 500 feet: 13d6 piercing damage (basic Reflex), and creatures that fail are impaled and immobilized until they Escape (class DC; off-guard too on a critical failure). It lasts until the end of your next turn (Sustain up to 1 minute); the first Sustain each round sends lightning through it for 3d12 electricity (basic Reflex).",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

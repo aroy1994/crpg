@@ -1,0 +1,23 @@
+{
+  "id": "feat.sustaining-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sustaining Steel",
+  "description": "When you cast a spell from a slot, you regain HP equal to its rank (double in Arcane Cascade) and roll to end persistent void damage.",
+  "traits": [
+    "trait.arcane",
+    "trait.healing",
+    "trait.magus",
+    "trait.vitality"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You Cast a Spell using a spell slot.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.inexorable-iron"
+    }
+  ],
+  "needsEngineSupport": true
+}

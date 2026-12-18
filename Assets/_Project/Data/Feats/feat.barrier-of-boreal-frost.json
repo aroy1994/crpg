@@ -1,0 +1,20 @@
+{
+  "id": "feat.barrier-of-boreal-frost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barrier of Boreal Frost",
+  "description": "Overflow. You form a wall of ice (as the spell, at half your level rounded up; wall only, clear or opaque) that lasts until the end of your next turn (Sustain up to 1 minute).",
+  "traits": [
+    "trait.cold",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

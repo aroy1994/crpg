@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.double-team",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Team",
+  "description": "Offensive tactic. A squadmate with a foe in reach can Shove or Reposition it as a free action. If that works and the foe ends next to a different squadmate, that squadmate can make a melee Strike against it as a reaction.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

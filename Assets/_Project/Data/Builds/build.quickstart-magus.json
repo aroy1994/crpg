@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "pack": "base",
+  "id": "build.quickstart-magus",
+  "name": "Torvald Greyhammer",
+  "description": "Quick-start magus: a dwarf soldier who learned to fold thunder into the swing of a greatsword.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.warrior",
+  "classId": "class.magus",
+  "subclassIds": [
+    "subclass.magus.inexorable-iron"
+  ],
+  "boosts": {
+    "ancestry": [
+      "strength"
+    ],
+    "background": "strength",
+    "backgroundFree": "intelligence",
+    "key": "strength",
+    "free": [
+      "strength",
+      "constitution",
+      "intelligence",
+      "dexterity"
+    ]
+  },
+  "trainedSkills": [
+    "skill.athletics",
+    "skill.crafting",
+    "skill.occultism",
+    "skill.society"
+  ],
+  "feats": [
+    "feat.unburdened-iron"
+  ],
+  "spells": [
+    "spell.shield",
+    "spell.telekinetic-projectile",
+    "spell.frostbite",
+    "spell.ignition",
+    "spell.electric-arc",
+    "spell.detect-magic",
+    "spell.light",
+    "spell.daze",
+    "spell.thunderstrike",
+    "spell.breathe-fire",
+    "spell.sure-strike",
+    "spell.force-barrage",
+    "spell.runic-weapon"
+  ],
+  "prepared": {
+    "cantrips": [
+      "spell.ignition",
+      "spell.frostbite",
+      "spell.electric-arc",
+      "spell.shield",
+      "spell.telekinetic-projectile"
+    ],
+    "slots": [
+      "spell.thunderstrike"
+    ]
+  },
+  "weapons": [
+    "item.greatsword"
+  ],
+  "armor": "item.hide-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.2",
+    "hair": "hair.braided",
+    "skinColor": "#d2a888",
+    "hairColor": "#6a6a6a",
+    "eyeColor": "#4a3a2a",
+    "clothingColor": "#4a4f5a"
+  },
+  "portrait": "portrait.placeholder-6"
+}

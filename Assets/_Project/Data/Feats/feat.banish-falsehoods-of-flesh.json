@@ -1,0 +1,16 @@
+{
+  "id": "feat.banish-falsehoods-of-flesh",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Banish Falsehoods of Flesh",
+  "description": "You make a Religion check to counteract a polymorph effect on a creature within 30 feet that you know about. The creature is then immune to this for a day.",
+  "traits": [
+    "trait.animist",
+    "trait.concentrate",
+    "trait.divine"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

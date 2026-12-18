@@ -1,0 +1,17 @@
+{
+  "id": "feat.shrink-down",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrink Down",
+  "description": "Your eidolon shrinks to a smaller size of your choice (Small at least), with 5-foot reach, until it Dismisses the effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

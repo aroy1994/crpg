@@ -1,0 +1,18 @@
+{
+  "id": "feat.shielded-recovery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielded Recovery",
+  "description": "You can Treat Wounds or use Battle Medicine with the hand holding your shield, and a hand holding only a shield counts as free for Medicine. An ally you treat with Battle Medicine while you wield a shield gains a +1 circumstance bonus to AC and Reflex saves until the start of your next turn or until they move away from you.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.officers-medical-training"
+    }
+  ],
+  "needsEngineSupport": true
+}

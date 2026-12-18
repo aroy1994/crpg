@@ -1,0 +1,21 @@
+{
+  "id": "feat.counter-element",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Counter Element",
+  "description": "You wrest control of your element from its source and try to counteract the effect, with a counteract modifier of your class DC - 10 and a counteract rank of half your level rounded up. On a success you protect only yourself; a critical success stops the whole effect. From 12th level, a countered effect can instead be pointed at another creature within 30 feet, and on a critical success you pick its targets or area.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy or hazard targets you or catches you in an effect with your kinetic element's trait.",
+  "prerequisites": [
+    {
+      "text": "exactly one kinetic element"
+    }
+  ],
+  "needsEngineSupport": true
+}

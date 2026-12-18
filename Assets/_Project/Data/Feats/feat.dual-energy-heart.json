@@ -1,0 +1,19 @@
+{
+  "id": "feat.dual-energy-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual Energy Heart",
+  "description": "Pick a second energy from Energy Heart. Your eidolon's energy attack gains versatile for it, and it resists it too.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.energy-heart"
+    }
+  ],
+  "needsEngineSupport": true
+}

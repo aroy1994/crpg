@@ -1,0 +1,17 @@
+{
+  "id": "feat.flying-flame",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flying Flame",
+  "description": "A Tiny flame shaped as you like flies up to 30 feet along a path you choose. Each creature it passes through takes 1d6 fire damage (basic Reflex against your class DC), once per creature. Damage +1d6 every 2 levels after 1st.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

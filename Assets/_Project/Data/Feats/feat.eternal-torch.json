@@ -1,0 +1,19 @@
+{
+  "id": "feat.eternal-torch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Torch",
+  "description": "You light a magical torch-bright flame of any color within 120 feet, orbiting a willing creature or burning on an object. It lasts indefinitely; you can keep as many as your Constitution modifier and Dismiss each separately. At 8th level every torch sheds bright light in 60 feet (and dim light 60 feet beyond).",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.light",
+    "trait.manipulate",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

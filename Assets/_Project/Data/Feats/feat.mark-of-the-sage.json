@@ -1,0 +1,15 @@
+{
+  "id": "feat.mark-of-the-sage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mark of the Sage",
+  "description": "Keepsake (worn). Transcendence, A Challenge for Heroes (2 actions; concentrate, mental, spirit): for 1 minute an enemy within 60 feet deals 10 extra spirit damage to you with each Strike or spell, and each time it does, allies with it in reach can make a Reactive Strike against it; an ally who slays it this way gains temporary HP equal to your level.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 16,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

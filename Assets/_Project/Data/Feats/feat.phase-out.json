@@ -1,0 +1,28 @@
+{
+  "id": "feat.phase-out",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phase Out",
+  "description": "Your phantom eidolon slips half out of the world, gaining resistance to all damage except force, spirit and vitality equal to half your level, but can't make Strikes or physical maneuvers until it Dismisses this.",
+  "traits": [
+    "trait.concentrate",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.summoner.anger-phantom"
+        },
+        {
+          "subclass": "subclass.summoner.devotion-phantom"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

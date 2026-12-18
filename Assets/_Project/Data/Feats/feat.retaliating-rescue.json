@@ -1,0 +1,14 @@
+{
+  "id": "feat.retaliating-rescue",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retaliating Rescue",
+  "description": "You rush to a threatened friend and punish the threat. Stride up to your Speed, ending next to an ally who is in an enemy's reach. Push the ally up to 5 feet (this doesn't trigger reactions), then make a melee Strike at an enemy in your reach, with a +2 circumstance bonus if your push took the ally out of that enemy's reach.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

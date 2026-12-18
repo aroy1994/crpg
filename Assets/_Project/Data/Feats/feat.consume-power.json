@@ -1,0 +1,18 @@
+{
+  "id": "feat.consume-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Consume Power",
+  "description": "You draw the energy into your inner well, gaining resistance equal to your level to one of the triggering types. If it prevented any damage, your next metal impulse before the end of your next turn gains a status bonus to damage equal to half your level.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You would take acid, electricity, fire or sonic damage.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.unlimited-potential",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unlimited Potential",
+  "description": "Once a minute, if your next action is casting a spell of 5th rank or lower that has no duration, the slot isn't spent.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.spellshape"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per minute",
+  "needsEngineSupport": true
+}

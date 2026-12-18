@@ -1,0 +1,20 @@
+{
+  "id": "feat.fresh-produce",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fresh Produce",
+  "description": "A nut, fruit or vegetable grows in the hand (or at the feet) of a creature in your aura. Eating it (1 Interact) heals 1d4+1 HP and gives void resistance 2 for 10 minutes, during which it can't eat another. It withers at the start of your next turn. Every 2 levels after 1st: +1d4+5 healing and +2 resistance.",
+  "traits": [
+    "trait.healing",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.vitality",
+    "trait.wood"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

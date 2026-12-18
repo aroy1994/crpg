@@ -1,0 +1,21 @@
+{
+  "id": "feat.distracting-explosion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distracting Explosion",
+  "description": "When a foe in reach concentrates, you make a melee Strike against it with your boosted weapon, ignoring and not adding to your multiple attack penalty. The unstable version disrupts the action on a hit.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach uses a concentrate action.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.inventor.offensive-boost"
+    }
+  ],
+  "needsEngineSupport": true
+}

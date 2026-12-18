@@ -1,0 +1,20 @@
+{
+  "id": "feat.hampering-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hampering Stance",
+  "description": "You make it hard to slip past you. While in this stance, the squares in a 5-foot emanation around you are difficult terrain for your enemies.",
+  "traits": [
+    "trait.guardian",
+    "trait.aura",
+    "trait.stance"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

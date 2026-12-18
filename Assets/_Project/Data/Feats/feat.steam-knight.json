@@ -1,0 +1,20 @@
+{
+  "id": "feat.steam-knight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steam Knight",
+  "description": "Stance; composite (fire and water). Steam armors you: +10-foot status bonus to Speed, Leaps up to your Speed (and you can chain Leaps without falling), 2d6 fire (basic Reflex) to a creature you leap over within 10 feet, and at the start of each turn a free burst of steam dealing 2d6 fire to creatures in your aura (basic Reflex; push 5 feet on a failure). A creature takes this damage once a round. Fire +1d6 every 5 levels after 6th.",
+  "traits": [
+    "trait.composite",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance",
+    "trait.water"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

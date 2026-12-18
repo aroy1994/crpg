@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-unarmed-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Unarmed Expertise",
+  "description": "Your eidolon's unarmed attack proficiency rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

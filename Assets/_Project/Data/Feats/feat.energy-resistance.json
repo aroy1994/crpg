@@ -1,0 +1,19 @@
+{
+  "id": "feat.energy-resistance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Resistance",
+  "description": "Your eidolon's resistances from Energy Heart and Dual Energy Heart equal your level.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.energy-heart"
+    }
+  ],
+  "needsEngineSupport": true
+}

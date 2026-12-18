@@ -1,0 +1,18 @@
+{
+  "id": "feat.esoteric-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Esoteric Reflexes",
+  "description": "At the start of your turn you gain an extra reaction usable only for reactions your implements grant.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "an implement that grants a reaction"
+    }
+  ],
+  "needsEngineSupport": true
+}

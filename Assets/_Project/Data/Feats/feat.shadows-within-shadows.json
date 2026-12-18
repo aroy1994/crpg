@@ -1,0 +1,20 @@
+{
+  "id": "feat.shadows-within-shadows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadows Within Shadows",
+  "description": "Your elusive apparition cloaks you: the enemy rerolls the check and takes the lower result.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.misfortune",
+    "trait.wandering"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy Seeking you would find you, or would succeed at counteracting a spell that keeps you hidden, concealed or undetected.",
+  "requirements": "You are attuned to an apparition that teaches Hunting Lore or Underworld Lore.",
+  "needsEngineSupport": true
+}

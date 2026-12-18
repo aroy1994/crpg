@@ -1,0 +1,18 @@
+{
+  "id": "subclass.thaumaturge.wand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wand",
+  "description": "A short baton of wood and other things that gathers loose magic. Choose cold, electricity or fire. Initiate: you gain Fling Magic. Adept: range 120 feet, a second damage type, and a rider on a failed save (cold: -10-foot Speed for 1 round; electricity: off-guard until the end of your next turn; fire: 1d10 persistent fire, 2d10 on a critical failure). Intensify: Fling Magic against the target of your Exploit Vulnerability gains a status bonus to damage equal to your level. Paragon: range 180 feet, all three types, and the option of a 20-foot burst.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.thaumaturge.fling-magic"
+      ]
+    }
+  ]
+}

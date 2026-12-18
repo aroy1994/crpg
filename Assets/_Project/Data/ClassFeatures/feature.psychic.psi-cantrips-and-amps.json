@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.psi-cantrips-and-amps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psi Cantrips and Amps",
+  "description": "Your conscious mind gives you three psi cantrips: two common cantrips you always cast as psi cantrips, and one unique to your mind. When you cast a psi cantrip you can amp it, spending 1 Focus Point as a free action to add its amp effect, as long as your next action is casting that cantrip. You start with 2 Focus Points (not tied to focus spells), refilled at daily preparations; Refocus restores 2 points if you spent them only on psychic abilities.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

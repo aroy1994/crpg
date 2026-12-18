@@ -1,0 +1,18 @@
+{
+  "id": "feat.ubiquitous-gadgets",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ubiquitous Gadgets",
+  "description": "You can make two more temporary gadgets each day.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.gadget-specialist"
+    }
+  ],
+  "needsEngineSupport": true
+}

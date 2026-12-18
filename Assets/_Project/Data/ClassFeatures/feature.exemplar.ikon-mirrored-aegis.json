@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-mirrored-aegis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirrored Aegis",
+  "description": "Keepsake. Any shield, polished to reflect even spirits. Immanence: you and allies in a 15-foot emanation gain a +1 status bonus to AC, and 10 unbroken minutes with your spark restore the shield to full HP. Transcendence, Raise the Walls (1 action; force): you Raise the shield, and you and one ally within 15 feet gain a +1 status bonus to AC, Reflex saves and saves against force, spirit, vitality and void effects for 1 minute.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.adaptive-stratagem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adaptive Stratagem",
+  "description": "You change plans on the fly. When you roll initiative, swap one prepared mobility, offensive or expert tactic for another in your folio.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

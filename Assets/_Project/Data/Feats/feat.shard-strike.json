@@ -1,0 +1,17 @@
+{
+  "id": "feat.shard-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shard Strike",
+  "description": "Metal shards lash out (basic Reflex against your class DC). Shards: 1d6 slashing in a 15-foot cone, and a critical failure adds 1d6 persistent bleed. Spines: 1d6 piercing in a 30-foot line, and a critical failure makes the creature clumsy 1 until the start of your next turn. Damage +1d6 every 2 levels after 1st.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

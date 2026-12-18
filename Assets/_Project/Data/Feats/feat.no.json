@@ -1,0 +1,15 @@
+{
+  "id": "feat.no",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "No!!!",
+  "description": "When an ally within 60 feet falls to 0 HP, your mind breaks its limits. If your psyche is unleashed you use a psyche action of 1 action or less at once; otherwise you unleash it until the end of your next turn, even without having cast a spell.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within 60 feet who isn't a minion is reduced to 0 Hit Points.",
+  "needsEngineSupport": true
+}

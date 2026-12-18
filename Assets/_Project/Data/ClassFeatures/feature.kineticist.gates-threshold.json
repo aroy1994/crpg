@@ -1,0 +1,9 @@
+{
+  "id": "feature.kineticist.gates-threshold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Well's Threshold",
+  "description": "At 5th level and every 4 levels after, your inner well reaches a new threshold. You gain an impulse feat of your level or lower and choose how your well grows. Expand the portal: the feat is for one of your elements (a composite impulse if you have two or more; any kineticist feat if no impulse is left), and you gain a well junction for one element: an impulse junction, a critical blast effect, elemental resistance equal to your level while your aura is up (immunity to effects with those traits from 17th), an aura junction, or a skill junction (training, a skill feat and a status bonus of +1, +2 at 10th, +3 at 17th). Fork the path: add a new kinetic element and gain a non-composite impulse feat of it.",
+  "traits": [],
+  "classId": "class.kineticist"
+}

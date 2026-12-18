@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.starlit-span",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Starlit Span",
+  "description": "Your magic crosses any distance you can see. You can Spellstrike with a ranged weapon or ranged unarmed attack against a target within its first range increment, and in Arcane Cascade your ranged attacks ignore the lesser cover your allies give. Conflux spell: shooting star. Studious spells: telekinetic maneuver, wall of wind, unfettered movement.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.shooting-star"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.hobbling-criticals",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hobbling Criticals",
+  "description": "Your eidolon's critical unarmed hits slow the target's movement or leave it slowed, depending on its Fortitude save.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

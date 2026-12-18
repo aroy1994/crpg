@@ -1,0 +1,19 @@
+{
+  "id": "feat.deflecting-wave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deflecting Wave",
+  "description": "A rush of water blunts the blow: you gain resistance to the triggering damage equal to your level against bludgeoning or slashing, or double your level against acid or fire (only the best one, once).",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy's attack, spell or other hostile effect would deal you acid, bludgeoning, fire or slashing damage.",
+  "requirements": "You know the effect is coming and aren't off-guard to it.",
+  "needsEngineSupport": true
+}

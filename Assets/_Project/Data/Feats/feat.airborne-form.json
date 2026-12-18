@@ -1,0 +1,19 @@
+{
+  "id": "feat.airborne-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Airborne Form",
+  "description": "Your eidolon gains a fly Speed equal to its Speed.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.glider-form"
+    }
+  ],
+  "needsEngineSupport": true
+}

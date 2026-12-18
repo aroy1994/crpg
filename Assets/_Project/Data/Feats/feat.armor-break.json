@@ -1,0 +1,15 @@
+{
+  "id": "feat.armor-break",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Break",
+  "description": "You burst your damaged armor and spray its shards. Each enemy in a 10-foot emanation takes 11d6 piercing damage (basic Reflex save against your class DC), +1d6 for each level above 14th; a foe that fails can be pushed 5 feet away (10 on a critical failure). Your armor becomes broken; while it's broken this way you ignore its Speed penalty and keep its bulwark bonus, reduced by 1.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You wear medium or heavy armor that isn't broken, and you are at half your maximum Hit Points or less.",
+  "needsEngineSupport": true
+}

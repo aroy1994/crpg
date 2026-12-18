@@ -1,0 +1,15 @@
+{
+  "id": "feat.target-of-psychic-ire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Target of Psychic Ire",
+  "description": "A new amp for a psi cantrip of 2 or more actions that targets a creature: for 3 rounds objects hurl themselves at one target at the start of each of its turns, for 1d4 bludgeoning per spell rank (basic Reflex save).",
+  "traits": [
+    "trait.amp",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.apparition-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition Sense",
+  "description": "You can see what others can't. You gain apparition sight, an imprecise sense that finds invisible or hidden spirits, haunts and undead within 30 feet. A voiceless spirit or undead in contact with you can speak through you, and over 10 minutes you can help a lost soul return to its own still-living body (a spirit already in that body must succeed at a Will save against your spell DC or be pushed out).",
+  "traits": [
+    "trait.animist",
+    "trait.divine"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

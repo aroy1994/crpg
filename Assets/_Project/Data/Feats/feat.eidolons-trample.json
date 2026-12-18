@@ -1,0 +1,16 @@
+{
+  "id": "feat.eidolons-trample",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon's Trample",
+  "description": "Your eidolon Strides up to twice its Speed through smaller creatures, trampling each for its secondary attack's damage (basic Reflex save).",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

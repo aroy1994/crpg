@@ -1,0 +1,16 @@
+{
+  "id": "feat.spirits-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit's Sacrifice",
+  "description": "Even if unconscious, you let one attuned apparition spend itself to save you: you don't die, your wounded value drops to 1 if higher, and you regain HP equal to twice your level. The apparition is dispersed until your next preparations.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You would die.",
+  "needsEngineSupport": true
+}

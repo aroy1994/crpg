@@ -1,0 +1,19 @@
+{
+  "id": "feat.manifold-modifications",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Manifold Modifications",
+  "description": "You fit an extra initial modification of your innovation's type.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "Your innovation has an initial modification."
+    }
+  ],
+  "needsEngineSupport": true
+}

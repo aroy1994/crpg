@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-eye-catching-spot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eye-Catching Spot",
+  "description": "Keepsake. Imbued on the face: a beauty spot or a warm smile. Immanence: enemies take a -1 circumstance penalty to melee attack rolls against you. Transcendence, Captivating Charm (2 actions; concentrate, emotion, mental, visual): a creature within 30 feet must succeed at a Will save against your class DC or be fascinated by you until the start of your next turn, ending if you act with hostility toward it.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "2"
+}

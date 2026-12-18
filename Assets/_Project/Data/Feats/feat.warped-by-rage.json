@@ -1,0 +1,16 @@
+{
+  "id": "feat.warped-by-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warped by Rage",
+  "description": "Keepsake (body or worn); morph. Immanence: you are under a 4th-rank enlarge (you can skip it). Transcendence, Spasm of the Berserker (1 action): you take a 4th-rank enlarge and a 6th-rank moon frenzy until the end of your next turn, and can't end the frenzy early.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon",
+    "trait.morph"
+  ],
+  "level": 12,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

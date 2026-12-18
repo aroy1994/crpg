@@ -1,0 +1,13 @@
+{
+  "id": "feat.group-taunt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Group Taunt",
+  "description": "Your Taunt can pick up to three targets in range, and you can keep up to three taunted enemies at once, choosing which stay taunted each time you Taunt.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

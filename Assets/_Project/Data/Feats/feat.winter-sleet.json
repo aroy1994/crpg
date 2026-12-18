@@ -1,0 +1,19 @@
+{
+  "id": "feat.winter-sleet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winter Sleet",
+  "description": "Stance. Ice coats the ground in your aura. A creature moving on it falls unless it succeeds at Acrobatics or Reflex against your class DC - 2 (Stepping or Crawling is safe; you're immune). A creature on the ice that is critically hit by your water impulse or critically fails a save against one is slowed 1 until the end of its next turn.",
+  "traits": [
+    "trait.cold",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance",
+    "trait.water"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.signature-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Signature Spells",
+  "description": "Pick one spell of each rank you can cast as a signature spell. You can cast a signature spell heightened to any rank you have slots for without learning each version separately.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

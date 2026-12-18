@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.legendary-spellcaster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Spellcaster",
+  "description": "Your spell attack modifier and spell DC proficiency rise to legendary.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

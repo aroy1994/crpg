@@ -1,0 +1,15 @@
+{
+  "id": "feature.commander.end-it",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "End It!",
+  "description": "Offensive tactic. Use it only when your side outnumbers the foes and you or a squadmate has dropped a foe to 0 Hit Points since the start of your last turn. You and every squadmate in your banner's aura can Step toward a foe as a free action; then each foe within 10 feet of a squadmate makes a Will save against your class DC, fleeing for 1 round on a failure, and fleeing for 1 round and frightened 2 on a critical failure (emotion, fear, mental).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish",
+    "trait.incapacitation"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

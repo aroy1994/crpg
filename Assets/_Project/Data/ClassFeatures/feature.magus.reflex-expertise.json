@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.reflex-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflex Expertise",
+  "description": "Your Reflex proficiency rises to expert.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

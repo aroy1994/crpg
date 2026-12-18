@@ -1,0 +1,13 @@
+{
+  "id": "feat.aura-shaping",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura Shaping",
+  "description": "You choose the size of your kinetic aura when you Channel Elements, from a 5-foot to a 20-foot emanation in 5-foot steps, and can change it when you use a stance impulse that affects the aura. The largest size grows by 5 feet at 15th and at 20th level.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

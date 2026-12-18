@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.shift-immanence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shift Immanence",
+  "description": "You move your spark into one of your keepsakes, which glows or chimes and gains the divine trait, and you gain its immanence effect while the spark stays. The spark fills one keepsake at a time. You can also draw it back into yourself, leaving every keepsake empty. When you roll initiative, you can Shift Immanence as a free action.",
+  "traits": [
+    "trait.divine",
+    "trait.exemplar"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

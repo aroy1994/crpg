@@ -1,0 +1,11 @@
+{
+  "id": "subclass.thaumaturge.regalia",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chain of Office",
+  "description": "Rules name: regalia. A chain of office, sceptre or seal: the marks of authority. Initiate: +1 circumstance bonus to Deception, Diplomacy and Intimidation; allies can Follow the Expert with you even when you're only trained (+1); and a 15-foot aura gives you and allies who see you +1 status to saves against fear and lowers their frightened by 1 when yours drops. Adept: the skill bonus becomes +2 (if you're a master), the aura covers all mental effects and gives +2 status to damage rolls (+3 at 11th, +4 at 17th). Intensify: when you hit the target of your Exploit Vulnerability, an ally you can see gets +1 circumstance to attack it (+2 on your critical hit) until your next turn. Paragon: no critical failures to Coerce, Make an Impression or Request; allies in the aura aren't off-guard from flanking unless you are, and their status penalties from several conditions are 1 lower.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": []
+}

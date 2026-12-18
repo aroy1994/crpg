@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.magus-feats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magus Feats",
+  "description": "At 2nd level and every even level after it, you gain a magus class feat.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

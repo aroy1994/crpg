@@ -1,0 +1,22 @@
+{
+  "id": "spell.force-fling",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Force Fling",
+  "description": "A force echo of your weapon flies out. Make a melee Strike against a target up to 15 feet away; its physical damage becomes force. Against a creature you haven't attacked this turn, its multiple attack penalty is only -4 (-3 agile) as a second attack or -8 (-6 agile) after. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.magus",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You wield two melee weapons in different hands, or one melee weapon with the other hand free.",
+  "needsEngineSupport": true,
+  "engineNotes": "Delivered by the magus itself: needs a Strike inside a spell."
+}

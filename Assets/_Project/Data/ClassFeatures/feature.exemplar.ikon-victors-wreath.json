@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-victors-wreath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Victor's Wreath",
+  "description": "Keepsake. Worn headwear or a sash: a laurel or medal of victory. Immanence: you and allies in a 15-foot emanation gain a +1 status bonus to attack rolls. Transcendence, One Moment till Glory (1 action; concentrate, emotion, mental): each ally in the emanation can attempt a new save at +2 status against one ongoing effect that called for a save, keeping the better outcome; once per effect for each ally.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

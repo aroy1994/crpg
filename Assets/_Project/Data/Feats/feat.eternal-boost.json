@@ -1,0 +1,13 @@
+{
+  "id": "feat.eternal-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Boost",
+  "description": "You are permanently quickened and can use the extra action only for boost eidolon or reinforce eidolon, and you can keep one going while exploring so it is active when a fight starts.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

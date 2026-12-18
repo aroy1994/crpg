@@ -1,0 +1,378 @@
+{
+  "id": "class.thaumaturge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thaumaturge",
+  "description": "A charm-maker and road exorcist who knows the weak point of every thing that shouldn't be. Thaumaturges cast no spells; they fight with an implement in one hand, a pocketful of folk charms, and a feel for what each foe can't abide.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-thaumaturge",
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "charisma"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.arcana",
+      "skill.nature",
+      "skill.occultism",
+      "skill.religion",
+      "skill.lore.esoteric"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "implement",
+      "name": "First Implement",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.esoteric-lore",
+        "feature.thaumaturge.first-implement-and-esoterica",
+        "feature.thaumaturge.exploit-vulnerability",
+        "feature.thaumaturge.implements-empowerment",
+        "feature.thaumaturge.thaumaturge-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "grantedFeats": [
+        "feat.dubious-knowledge"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "skill.lore.esoteric",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.lightning-reflexes"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.second-implement",
+        "feature.thaumaturge.weapon-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "master"
+        },
+        {
+          "key": "skill.lore.esoteric",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.disciplined-mind",
+        "feature.thaumaturge.implement-adept",
+        "feature.thaumaturge.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        },
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.intensify-vulnerability",
+        "feature.thaumaturge.perception-expertise",
+        "feature.thaumaturge.thaumaturgic-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 2
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.medium-armor-expertise",
+        "feature.thaumaturge.second-adept"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "legendary"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.perfected-mind",
+        "feature.thaumaturge.weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        },
+        {
+          "key": "skill.lore.esoteric",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.earned-resilience",
+        "feature.thaumaturge.greater-weapon-specialization",
+        "feature.thaumaturge.third-implement"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.implement-paragon",
+        "feature.thaumaturge.thaumaturgic-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 2
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.thaumaturge.medium-armor-mastery",
+        "feature.thaumaturge.unlimited-esoterica"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

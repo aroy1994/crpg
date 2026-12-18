@@ -1,0 +1,20 @@
+{
+  "id": "feat.explosive-maneuver",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explosive Maneuver",
+  "description": "Right after hitting with your weapon innovation, you Grapple, Shove or Trip the same foe at the same multiple attack penalty, if the weapon has the matching trait.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a successful Strike with your weapon innovation.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.weapon"
+    }
+  ],
+  "needsEngineSupport": true
+}

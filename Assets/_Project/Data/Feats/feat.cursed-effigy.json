@@ -1,0 +1,22 @@
+{
+  "id": "feat.cursed-effigy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cursed Effigy",
+  "description": "You snatch blood or hair from your foe and bind it into a little effigy. While you keep Exploiting its Vulnerability, it takes a -2 status penalty to saves against your thaumaturge abilities and against items that use your class DC.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.curse",
+    "trait.esoterica"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a Strike that hit the target of your Exploit Vulnerability and dealt physical damage.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.whispering-steps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whispering Steps",
+  "description": "A new amp for a psi cantrip of 2 or more actions: one foe it hits (or that fails its save) Strides up to half its Speed in a direction you choose, then is immune to this amp for a day.",
+  "traits": [
+    "trait.amp",
+    "trait.mental",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.magnetic-field",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magnetic Field",
+  "description": "Stance. Pick attract or repel (you can switch at the start of each turn). Creatures in metal armor or made of metal treat your aura as difficult terrain when moving away from you (attract) or toward you (repel), and loose metal objects of light Bulk or less in the aura are drawn to you or pushed out.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

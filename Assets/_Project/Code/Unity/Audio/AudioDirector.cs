@@ -102,6 +102,32 @@ namespace Crpg.Unity.Audio
             Instance.PlayEffect(cueId, at, volumeScale);
         }
 
+        /// <summary>
+        /// PT-1: plays a clip that has no cue (a generated story sound, <see cref="SynthSounds"/>) once, flat, through
+        /// the Effects group. Its own source, so a long rumble isn't cut off by the effects that follow it.
+        /// </summary>
+        public static void PlayClip(AudioClip clip, float volume = 1f)
+        {
+            if (clip == null || !Application.isPlaying)
+            {
+                return;
+            }
+
+            var director = Instance;
+            director._story ??= new[]
+            {
+                director.MakeSource("Story A", EffectsGroup, false), director.MakeSource("Story B", EffectsGroup, false), director.MakeSource("Story C", EffectsGroup, false),
+            };
+            var source = System.Array.Find(director._story, s => !s.isPlaying) ?? director._story[0];
+            source.spatialBlend = 0f;
+            source.pitch = 1f;
+            source.clip = clip;
+            source.volume = Mathf.Clamp01(volume);
+            source.Play();
+        }
+
+        private AudioSource[] _story;
+
         /// <summary>BB-3: speaks a voice cue through the mixer's Voice group, stopping the line before it.</summary>
         public static void PlayVoice(AudioCueData cue)
         {

@@ -1,0 +1,19 @@
+{
+  "id": "feat.unlimited-demesne",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unlimited Demesne",
+  "description": "Your demesne grows to 10,000 square feet, and once a day you can spend 1 minute to call it to a new place you can claim, as resplendent mansion but keeping all of your demesne's protections.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.arcane"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.thaumaturges-demesne"
+    }
+  ],
+  "needsEngineSupport": true
+}

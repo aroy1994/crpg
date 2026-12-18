@@ -1,0 +1,13 @@
+{
+  "id": "feat.visual-fidelity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Visual Fidelity",
+  "description": "Optics in your gear give you darkvision and low-light vision and let you see invisible things as concealed shapes; effects that would blind you must first counteract your class DC.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

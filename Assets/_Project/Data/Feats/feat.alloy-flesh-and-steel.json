@@ -1,0 +1,19 @@
+{
+  "id": "feat.alloy-flesh-and-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alloy Flesh and Steel",
+  "description": "Your body turns to metal as the ferrous form spell (without its cantrip) until the end of your next turn; Sustain up to 1 minute, and you can Raise a metal shield when you do. Your metal Elemental Blasts deal one extra die. If it suspended any conditions, you can't use it again for 1 hour. Resistance 15 at 16th level.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.metal",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

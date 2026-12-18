@@ -1,0 +1,18 @@
+{
+  "id": "subclass.thaumaturge.mirror",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirror",
+  "description": "A small hand mirror, the tool of tricks and second selves. Initiate: you gain Mirror's Reflection. Adept: when an adjacent enemy damages you while your double exists, you can burst that version into shards as a free action, dealing slashing damage in a 5-foot emanation equal to 2 + half your level or the attack's damage, whichever is lower. Intensify: you are concealed from the target of your Exploit Vulnerability (not enough to Hide). Paragon: when you make your reflection, one of you can immediately Interact, Seek or Strike.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.thaumaturge.mirrors-reflection"
+      ]
+    }
+  ]
+}

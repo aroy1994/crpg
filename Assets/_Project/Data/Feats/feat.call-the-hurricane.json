@@ -1,0 +1,18 @@
+{
+  "id": "feat.call-the-hurricane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call the Hurricane",
+  "description": "Overflow. Waves spiral around you in a 20-foot emanation (30 feet in water): 6d8 bludgeoning damage (basic Reflex), and creatures that fail are pushed 10 feet (20 on a critical failure). Damage +1d8 every 2 levels after 8th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-symbiosis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Symbiosis",
+  "description": "Your eidolon gains the symbiosis ability of its type.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

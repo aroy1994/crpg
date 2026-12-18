@@ -1,0 +1,20 @@
+{
+  "id": "feat.body-of-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Body of Air",
+  "description": "Your body becomes a cloud of living vapor, as the vapor form spell, until the end of your next turn; you can Sustain it up to 5 minutes, and raising your aura ends it. You can also use it as a 2-action activity without the trigger. Its resistance grows by 1 each level after 14th.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy you can observe targets you with an attack or other damaging effect.",
+  "needsEngineSupport": true
+}

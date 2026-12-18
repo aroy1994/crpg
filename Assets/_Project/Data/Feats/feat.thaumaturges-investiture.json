@@ -1,0 +1,22 @@
+{
+  "id": "feat.thaumaturges-investiture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thaumaturge's Investiture",
+  "description": "You gain Incredible Investiture, raising your invested item limit to 12 (14 with Charisma +4, 16 with +5, 18 with +6, 20 with +7).",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "attribute": "charisma",
+      "minimum": 3
+    }
+  ],
+  "grantsFeats": [
+    "feat.incredible-investiture"
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.ready-aim-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ready, Aim, Fire!",
+  "description": "Master tactic, once per 10 minutes. Choose a foe. Up to three squadmates in your banner's aura can reload as a free action and make a ranged Strike at it as a reaction (or cast a damaging cantrip of 30 feet or more and 2 actions or fewer at it).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

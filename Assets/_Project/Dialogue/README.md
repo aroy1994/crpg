@@ -158,11 +158,13 @@ is being said and no fight is on. Props the script moves are **StageMarker**s (a
 | `<<camera_to carvings 2 15>>` | Moves the camera to a marker over 2 seconds at zoom 15 (0 keeps the zoom). The conversation waits. |
 | `<<camera_to_party 1.5>>` | Back to the party leader, at the player's own zoom from before the first `camera_to`. |
 | `<<shake 2.5 1.5>>` | Shakes the camera for 2.5 seconds: 0.3 is a tremor, 1.5 a blast. |
-| `<<flash violet 1.5>>` | A full-screen flash that fades: `white`, `violet` or `orange`. |
+| `<<flash violet 1.5>>` | A full-screen flash that fades: `white`, `violet` or `orange`. PT-1: violet also brings the Mark's cold for a few seconds (frost at the screen edges, the scene greying, a cold rush and its release); so does any `#mark` line, and a dream holds it throughout. |
 | `<<fade_out 2>>`, `<<fade_in 2>>` | Fades to or from black (waits). A new scene always starts unfaded. |
 | `<<show collapse>>`, `<<hide carvings>>` | Shows or hides a staged object. |
 | `<<burst blast>>` | Plays the marker's particle effects once. |
 | `<<move_party opening.gallery>>` | Moves the party to a spawn point in this scene. |
+| `<<sfx blast>>` | PT-1: plays a generated story sound once, through the Effects volume: `blast`, `rockfall`, `cold-rush`, `cold-release`. |
+| `<<party_fall>>`, `<<party_lie>>`, `<<party_get_up 2>>` | PT-1: the party is knocked down (falls backwards), lies down at once (while the screen is black), or gets back up (the conversation waits the seconds given). |
 | `<<travel Chapel_StWendel chapel.cot>>` | Goes to another scene when the conversation ends. |
 | `<<hint "Head west.">>`, `<<hint "">>` | Shows (or clears) a hint line on the HUD. Z-4: a hint also clears itself when the party enters another area, or when a quest moves on (an objective, a stage, the end) outside the conversation that set it. |
 | `<<hint_enemy "A giant rat. Click it.">>` | Z-4: a hint about an enemy: shown only while a living enemy is in view, and cleared when a fight starts. |

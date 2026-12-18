@@ -1,0 +1,20 @@
+{
+  "id": "feat.lava-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lava Leap",
+  "description": "Overflow; composite (earth and fire). You Leap up to your Speed, then lava crashes over a 10-foot emanation: 1d6 bludgeoning and 2d6 fire damage (basic Reflex). The cooling crust gives you +2 circumstance to AC until the start of your next turn. Each damage +1d6 every 3 levels after 4th.",
+  "traits": [
+    "trait.composite",
+    "trait.earth",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

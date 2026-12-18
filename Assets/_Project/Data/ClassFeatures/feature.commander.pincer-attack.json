@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.pincer-attack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pincer Attack",
+  "description": "Offensive tactic. Every squadmate can Step as a reaction. A foe that ends up next to any of them is off-guard to melee attacks from you and the squadmates who answered until the start of your next turn.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

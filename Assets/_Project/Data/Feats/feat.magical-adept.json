@@ -1,0 +1,19 @@
+{
+  "id": "feat.magical-adept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Adept",
+  "description": "Your eidolon can cast one 1st-rank and one 2nd-rank spell of its tradition once a day each as innate spells, and swaps one for a higher rank at each even level.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.magical-understudy"
+    }
+  ],
+  "needsEngineSupport": true
+}

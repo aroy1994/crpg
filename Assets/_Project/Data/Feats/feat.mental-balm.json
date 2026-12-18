@@ -1,0 +1,16 @@
+{
+  "id": "feat.mental-balm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mental Balm",
+  "description": "A new amp for a psi cantrip that only helps you or allies: you or an ally within 30 feet gains +2 status to Will saves against emotion effects for 1 minute, and the cantrip can try to counteract an effect making them frightened or briefly stupefied.",
+  "traits": [
+    "trait.amp",
+    "trait.emotion",
+    "trait.mental",
+    "trait.psychic"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

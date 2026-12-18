@@ -1,0 +1,20 @@
+{
+  "id": "feat.armored-counterattack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armored Counterattack",
+  "description": "After Intercepting the Attack, Strike the attacker; if you hit, you Taunt it, and the Taunt gains the visual trait.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You Intercept an Attack against a melee Strike and are adjacent to the attacker.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.guardian.intercept-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

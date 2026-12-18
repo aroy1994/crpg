@@ -1,0 +1,20 @@
+{
+  "id": "feat.two-element-infusion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Two-Element Infusion",
+  "description": "Your next Elemental Blast uses two of your elements at once: it has both traits, uses the better range and damage die of the two, splits its damage evenly between a damage type of each element (you choose where an odd point goes), and gains both elements' added effects, such as critical blast junctions.",
+  "traits": [
+    "trait.infusion",
+    "trait.kineticist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "prerequisites": [
+    {
+      "text": "two or more kinetic elements"
+    }
+  ],
+  "needsEngineSupport": true
+}

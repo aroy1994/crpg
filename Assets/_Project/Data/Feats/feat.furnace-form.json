@@ -1,0 +1,19 @@
+{
+  "id": "feat.furnace-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furnace Form",
+  "description": "You become living flame as the fiery body spell (without its cantrip) until the end of your next turn; Sustain up to 1 minute, flying half your fly Speed when you do. Your fire Elemental Blasts deal one extra die. At 16th level it lasts 1 minute without Sustaining and you can Dismiss it.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

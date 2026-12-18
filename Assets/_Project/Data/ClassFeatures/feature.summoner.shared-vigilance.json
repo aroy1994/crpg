@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.shared-vigilance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Vigilance",
+  "description": "Your and your eidolon's Perception proficiency rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

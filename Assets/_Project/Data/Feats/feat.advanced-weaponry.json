@@ -1,0 +1,14 @@
+{
+  "id": "feat.advanced-weaponry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Weaponry",
+  "description": "One of your eidolon's starting melee unarmed attacks gains a trait you choose: disarm, grapple, nonlethal, shove, trip, or versatile bludgeoning, piercing or slashing.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

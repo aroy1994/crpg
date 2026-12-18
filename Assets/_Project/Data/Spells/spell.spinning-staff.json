@@ -1,0 +1,21 @@
+{
+  "id": "spell.spinning-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spinning Staff",
+  "description": "You twirl your staff through two foes. Make a melee Strike with it against one foe and then another against a different foe, with your multiple attack penalty as normal. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You wield a staff.",
+  "needsEngineSupport": true,
+  "engineNotes": "Delivered by the magus itself: needs a Strike inside a spell."
+}

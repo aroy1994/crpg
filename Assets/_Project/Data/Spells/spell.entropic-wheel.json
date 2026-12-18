@@ -1,0 +1,26 @@
+{
+  "id": "spell.entropic-wheel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Entropic Wheel",
+  "description": "A wheel of stored heat and cold turns beside you, starting with one mote and gaining another (once a turn, up to the spell's rank) whenever you deal cold or fire damage. Your fire spells deal extra cold damage equal to the motes, and your cold spells extra fire damage. Amp: the wheel gains two motes at a time.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You deal cold or fire damage to an enemy.",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Deeper psi cantrip: minimum rank 3 (psychic level 6). Cast as a reaction; needs a counter of motes."
+}

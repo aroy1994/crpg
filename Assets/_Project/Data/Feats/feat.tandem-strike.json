@@ -1,0 +1,16 @@
+{
+  "id": "feat.tandem-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tandem Strike",
+  "description": "Your eidolon Strikes a foe in both your reaches, then you Strike it too; if both hit, the damage combines for resistances, and the penalty rises only after both.",
+  "traits": [
+    "trait.summoner",
+    "trait.tandem"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "A creature is within reach of both you and your eidolon.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.inventor-weapon-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventor Weapon Expertise",
+  "description": "Your proficiency with simple and martial weapons and unarmed attacks rises to expert, and you can use the critical specialization effect of a weapon innovation.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

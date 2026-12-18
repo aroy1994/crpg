@@ -1,0 +1,17 @@
+{
+  "id": "feat.transpose",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Transpose",
+  "description": "You and your eidolon swap places by teleporting.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summoner",
+    "trait.teleportation"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.hurl-at-the-horizon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hurl at the Horizon",
+  "description": "Keepsake (thrown or melee weapon). Immanence: the weapon gains thrown 15 feet, or 10 more feet of thrown range if it already had the trait.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

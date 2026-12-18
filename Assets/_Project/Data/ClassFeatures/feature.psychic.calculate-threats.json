@@ -1,0 +1,31 @@
+{
+  "id": "feature.psychic.calculate-threats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Calculate Threats",
+  "description": "While your psyche is unleashed, your mind plots the path of every blow. You gain a +2 circumstance bonus to AC and Reflex saves until the start of your next turn.",
+  "traits": [
+    "trait.mental",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "classId": "class.psychic",
+  "actions": "1",
+  "actionRules": {
+    "duration": "startOfNextTurn",
+    "requiresState": [
+      "feature.psychic.unleash-psyche"
+    ],
+    "bonuses": [
+      {
+        "targets": [
+          "ac",
+          "reflex"
+        ],
+        "type": "circumstance",
+        "value": 2
+      }
+    ],
+    "log": "{0} calculates the threats."
+  }
+}

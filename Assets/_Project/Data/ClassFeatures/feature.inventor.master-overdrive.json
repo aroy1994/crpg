@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.master-overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Overdrive",
+  "description": "Your Crafting proficiency rises to master, and the extra damage from a successful or critically successful Overdrive rises by 2 instead of 1.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

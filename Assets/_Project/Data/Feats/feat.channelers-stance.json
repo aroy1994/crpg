@@ -1,0 +1,15 @@
+{
+  "id": "feat.channelers-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channeler's Stance",
+  "description": "Stance. Power flows freely through you. Apparition and vessel spells you cast or Sustain that deal energy damage gain a status bonus to that damage equal to the spell's rank, and vitality or void spells you cast that restore Hit Points give their targets a status bonus to the first healing equal to the spell's rank (not to healing over time).",
+  "traits": [
+    "trait.animist",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

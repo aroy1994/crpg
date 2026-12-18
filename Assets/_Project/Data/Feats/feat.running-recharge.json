@@ -1,0 +1,15 @@
+{
+  "id": "feat.running-recharge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Running Recharge",
+  "description": "You recharge your Spellstrike and either Stride up to half your Speed or Step.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

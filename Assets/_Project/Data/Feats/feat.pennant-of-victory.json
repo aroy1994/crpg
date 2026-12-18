@@ -1,0 +1,17 @@
+{
+  "id": "feat.pennant-of-victory",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pennant of Victory",
+  "description": "You wave your banner as if the battle were already won. You and every ally in your banner's aura gain a +4 status bonus to attack and damage rolls, a +10-foot status bonus to all Speeds and 40 temporary Hit Points, until the start of your next turn.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.visual"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

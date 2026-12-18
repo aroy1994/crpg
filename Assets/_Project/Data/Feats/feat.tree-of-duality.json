@@ -1,0 +1,19 @@
+{
+  "id": "feat.tree-of-duality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tree of Duality",
+  "description": "Composite (air and wood). A floating tree appears within 60 feet until the end of your next turn (Sustain up to 1 minute), spreading a 10-foot emanation: living allies inside heal 3d4 HP (once per 10 minutes), and enemies inside are dazzled (until the start of their next turn after leaving). Healing +1d4 every 2 levels after 6th.",
+  "traits": [
+    "trait.air",
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

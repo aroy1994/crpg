@@ -1,0 +1,18 @@
+{
+  "id": "subclass.exemplar.of-verse-unbroken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Of Verse Unbroken",
+  "description": "Dominion epithet. You gain Energized Spark for sonic or vitality. You honor song and story. On a critical hit the target must succeed at a Will save against your class DC or be stupefied 1. When you Spark Transcendence, until your next turn each ally starting its turn within 30 feet can Sustain one effect as a free action (then not again for 10 minutes; auditory, mental).",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "dominion-epithet",
+  "levels": [
+    {
+      "level": 7,
+      "grantedFeats": [
+        "feat.energized-spark"
+      ]
+    }
+  ]
+}

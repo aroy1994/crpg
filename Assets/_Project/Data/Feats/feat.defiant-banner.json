@@ -1,0 +1,18 @@
+{
+  "id": "feat.defiant-banner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defiant Banner",
+  "description": "You wave your banner and remind everyone that they can endure. You and every ally in your banner's aura gain resistance to bludgeoning, piercing and slashing damage equal to your Intelligence modifier until the start of your next turn.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.flourish",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

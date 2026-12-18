@@ -1,0 +1,18 @@
+{
+  "id": "feat.breached-defenses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breached Defenses",
+  "description": "You find the crack in a creature's scales or wards. When you succeed at Exploit Vulnerability you also learn its highest resistance that has an exception, and instead of mortal weakness or personal antithesis you can choose breached defenses: your Strikes bypass that resistance.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

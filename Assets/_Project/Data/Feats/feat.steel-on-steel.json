@@ -1,0 +1,15 @@
+{
+  "id": "feat.steel-on-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steel on Steel",
+  "description": "Keepsake (hard melee weapon or worn keepsake). Transcendence, Ringing Challenge (2 actions; sonic, spirit): you clang your keepsake, and a 30-foot cone or 15-foot emanation takes 1d4 spirit and 1d4 sonic damage (basic Fortitude against your class DC); a critical failure deafens for 1 minute. Damage +1d4 spirit and +1d4 sonic at 6th level and every 2 levels after.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

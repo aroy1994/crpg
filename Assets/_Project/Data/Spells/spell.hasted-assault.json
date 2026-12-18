@@ -1,0 +1,22 @@
+{
+  "id": "spell.hasted-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hasted Assault",
+  "description": "You speed yourself up: you are quickened for 1 minute and can use the extra action only to Stride or Strike (starting next turn). Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.magus",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Quickened with limited use."
+}

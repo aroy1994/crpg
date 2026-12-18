@@ -1,0 +1,16 @@
+{
+  "id": "feat.extract-vow-of-nonviolence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extract Vow of Nonviolence",
+  "description": "You talk to or threaten a weapon within 60 feet as if it could hear you: a Diplomacy check to Request or an Intimidation check to Demoralize against its wielder's Will DC (or a level-based DC if unattended). On a success it swears not to hurt you: you resist its damage by half your level for 10 minutes (on a plain success, each hit it lands takes 1 minute off). It is immune for a day after, and you pick one precious material whose weapons never listen to you.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.exemplar"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

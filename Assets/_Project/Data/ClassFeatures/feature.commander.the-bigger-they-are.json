@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.the-bigger-they-are",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Bigger They Are",
+  "description": "Master tactic. A squadmate in your banner's aura tries to Reposition, Shove or Trip a foe in reach. Each squadmate next to them or the foe can help as a reaction: each helper lets the maneuver affect a creature one size larger and adds +1 circumstance bonus to the check (up to +4).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

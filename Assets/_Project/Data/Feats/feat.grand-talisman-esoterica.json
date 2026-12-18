@@ -1,0 +1,18 @@
+{
+  "id": "feat.grand-talisman-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grand Talisman Esoterica",
+  "description": "When you Affix a Talisman you can treat one item so it holds two active talismans at once; treating a new item ends the old one.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.talisman-esoterica"
+    }
+  ],
+  "needsEngineSupport": true
+}

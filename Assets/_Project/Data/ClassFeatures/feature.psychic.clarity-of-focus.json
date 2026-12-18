@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.clarity-of-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clarity of Focus",
+  "description": "Your focus pool grows by 1 Focus Point, to a maximum of 3.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

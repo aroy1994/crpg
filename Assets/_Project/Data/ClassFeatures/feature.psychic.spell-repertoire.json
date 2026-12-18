@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.spell-repertoire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Repertoire",
+  "description": "You start knowing three occult cantrips and one 1st-rank occult spell, plus what your conscious mind grants. Each new slot adds a spell of that rank to your repertoire, and each time you level up you may swap one old spell for another of the same rank.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

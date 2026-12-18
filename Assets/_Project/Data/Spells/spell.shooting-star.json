@@ -1,0 +1,21 @@
+{
+  "id": "spell.shooting-star",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shooting Star",
+  "description": "Your shot trails fire like a falling star. Make a ranged Strike that ignores the target's concealment and lowers its cover by one step. On a hit the trail hangs in the air, giving everyone the same benefits against that target until the start of your next turn. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You wield a ranged or thrown weapon.",
+  "needsEngineSupport": true,
+  "engineNotes": "Delivered by the magus itself: needs a Strike inside a spell."
+}

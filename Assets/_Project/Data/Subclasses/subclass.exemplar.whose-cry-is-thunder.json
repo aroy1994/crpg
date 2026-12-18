@@ -1,0 +1,18 @@
+{
+  "id": "subclass.exemplar.whose-cry-is-thunder",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whose Cry is Thunder",
+  "description": "Dominion epithet. You gain Energized Spark for electricity or sonic. The storm answers you. On a critical hit, thunder booms: the target must succeed at a Fortitude save or fall prone and be deafened for 1 minute. When you Spark Transcendence, you can become charged until your next turn, dealing 1d6 electricity to any creature that touches you or hits you with an unarmed or non-reach melee attack.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "dominion-epithet",
+  "levels": [
+    {
+      "level": 7,
+      "grantedFeats": [
+        "feat.energized-spark"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.perfected-evaluations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfected Evaluations",
+  "description": "When you use Rapid Assessment, you can attempt up to six Recall Knowledge checks about foes you can see.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.unrivaled-analysis"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.plate-in-treasure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plate in Treasure",
+  "description": "Precious metal coats an object, as the clad in metal spell at half your level rounded up. While you wear or hold a plated item of light Bulk or more, metal from your impulses is plated too. Using it again ends the last one.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

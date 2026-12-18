@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.mirrored-wall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mirrored Wall",
+  "description": "Master tactic, once per 10 minutes; a squadmate must be in bright light or carry a focused lantern. All squadmates can Raise a Shield (or cast shield) as a reaction. A squadmate with a raised shield in your banner's aura flashes light at a foe within 60 feet, which must succeed at a Fortitude save against your class DC or be blinded for 1 round (and dazzled for 3 rounds after on a critical failure). Each extra squadmate joining in gives the foe a -1 circumstance penalty to the save (up to -4).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.visual"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

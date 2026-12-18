@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.construct",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Construct",
+  "description": "A body of wood, iron or brass held together by will and arcane craft. Arcane; Medium; Con +3, Int +1, Wis +0, Cha -1; darkvision; Speed 25 feet. Initial: Construct Heart, living rather than a true construct, with +2 circumstance to saves against death, disease, poison, spirit effects, fatigue and sickness, and DC 10 to end its bleeding. Symbiosis: an extra evolution feat of 6th level or lower, easily rebuilt. Transcendence: an extra evolution feat of 16th level or lower.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "arcane",
+  "trainedSkills": [
+    "skill.arcana",
+    "skill.crafting"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.flash-forge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flash Forge",
+  "description": "A level-0 common handheld weapon or piece of gear of up to 1 Bulk forms in metal in your hand or a willing ally's within 30 feet. It lasts 10 minutes, but after each use the user rolls a DC 5 flat check or it breaks.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

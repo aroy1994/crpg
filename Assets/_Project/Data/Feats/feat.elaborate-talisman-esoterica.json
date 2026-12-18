@@ -1,0 +1,19 @@
+{
+  "id": "feat.elaborate-talisman-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elaborate Talisman Esoterica",
+  "description": "You make four temporary talismans a day instead of two. From 14th level you can take this feat again to make six.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.talisman-esoterica"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

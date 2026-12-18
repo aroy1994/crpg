@@ -1,0 +1,14 @@
+{
+  "id": "feat.vibration-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vibration Sense",
+  "description": "Your eidolon gains imprecise tremorsense out to 30 feet (wavesense if aquatic, both if amphibious).",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

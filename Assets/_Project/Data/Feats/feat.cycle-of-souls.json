@@ -1,0 +1,24 @@
+{
+  "id": "feat.cycle-of-souls",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cycle of Souls",
+  "description": "You Step and then enter an animist stance you know.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.animist.liturgist"
+    },
+    {
+      "text": "at least one animist stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,790 @@
+{
+  "id": "class.psychic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psychic",
+  "description": "Someone whose mind alone bends the world. Psychics cast occult spells by thought, push their cantrips further with focus, and can unleash their psyche for a short, dangerous surge of power.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "hitPoints": 6,
+  "startingKit": "build.quickstart-psychic",
+  "keyAttributeOptions": [
+    "intelligence",
+    "charisma"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.occultism"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "conscious-mind",
+      "name": "Conscious Mind",
+      "level": 1
+    },
+    {
+      "key": "subconscious-mind",
+      "name": "Subconscious Mind",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "spontaneous",
+    "tradition": "occult",
+    "attribute": "intelligence",
+    "signatureSpellsFrom": 3,
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 6,
+        "ranks": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 6,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 6,
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 6,
+        "ranks": [
+          2,
+          2
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 6,
+        "ranks": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 7,
+        "ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 7,
+        "ranks": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 7,
+        "ranks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 7,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 8,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      }
+    ],
+    "repertoire": [
+      {
+        "level": 1,
+        "cantrips": 6,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 6,
+        "ranks": [
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 6,
+        "ranks": [
+          3,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 6,
+        "ranks": [
+          3,
+          3
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 6,
+        "ranks": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 7,
+        "ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 7,
+        "ranks": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 7,
+        "ranks": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 7,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 8,
+        "ranks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "trained"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.psychic.psychic-spellcasting",
+        "feature.psychic.spell-repertoire",
+        "feature.psychic.psi-cantrips-and-amps",
+        "feature.psychic.unleash-psyche",
+        "feature.psychic.subconscious-mind",
+        "feature.psychic.conscious-mind"
+      ],
+      "featSlots": [
+        "ancestry"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.psychic.psychic-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "features": [
+        "feature.psychic.signature-spells"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.psychic.clarity-of-focus",
+        "feature.psychic.precognitive-reflexes"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.psychic.expert-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.psychic.fortitude-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.psychic.extrasensory-perception",
+        "feature.psychic.walls-of-will",
+        "feature.psychic.weapon-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.psychic.personal-barrier",
+        "feature.psychic.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.psychic.master-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.psychic.fortress-of-will"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.psychic.infinite-mind",
+        "feature.psychic.legendary-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

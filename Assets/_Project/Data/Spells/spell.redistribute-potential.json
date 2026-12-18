@@ -1,0 +1,38 @@
+{
+  "id": "spell.redistribute-potential",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Redistribute Potential",
+  "description": "You pull the heat out of one square and dump it into the next. Creatures in the cold square take 4d4 cold damage and those in the hot square 4d4 fire damage, with a basic Fortitude save; on a failure they are also clumsy 1 (cold) or enfeebled 1 (hot) until your next turn. Amp: the areas become two 10-foot bursts, the damage becomes 6d6, and the conditions last 1 minute.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "two adjacent 5-foot squares"
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4 (amped: 2d6)."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deepest psi cantrip: minimum rank 5 (psychic level 10). Two areas with different damage types."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.gather-to-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gather to Me!",
+  "description": "Mobility tactic. Every squadmate can Stride as a reaction, ending inside your banner's aura or as near to it as their Speed allows. They can Burrow, Climb, Fly or Swim instead if they have that kind of movement.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

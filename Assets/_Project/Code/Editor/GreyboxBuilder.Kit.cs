@@ -459,7 +459,7 @@ namespace Crpg.Editor
             return new ParticleSystem.MinMaxGradient(gradient);
         }
 
-        private static Material ParticleMaterial(string name, bool additive)
+        private static Material ParticleMaterial(string name, bool additive, Texture2D texture = null)
         {
             KitLibrary.EnsureFolder(KitLibrary.MaterialFolder);
             var path = $"{KitLibrary.MaterialFolder}/{name}.mat";
@@ -472,7 +472,7 @@ namespace Crpg.Editor
             }
 
             material.shader = shader;
-            material.SetTexture("_BaseMap", SoftDot());
+            material.SetTexture("_BaseMap", texture != null ? texture : SoftDot());
             material.SetColor("_BaseColor", Color.white);
             material.SetFloat("_Surface", 1f);
             material.SetFloat("_Blend", additive ? 2f : 0f);

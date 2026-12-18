@@ -1,0 +1,33 @@
+{
+  "id": "subclass.animist.seer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seer",
+  "description": "You feel spirits and the restless dead keenly and are hard for them to touch. Invocations: invocation of sight (1st, Apparition Sense), invocation of protection (9th), invocation of resilience (17th).",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "practice",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.animist.invocation-of-sight"
+      ],
+      "grantedFeats": [
+        "feat.apparition-sense"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.animist.invocation-of-protection"
+      ]
+    },
+    {
+      "level": 17,
+      "features": [
+        "feature.animist.invocation-of-resilience"
+      ]
+    }
+  ]
+}

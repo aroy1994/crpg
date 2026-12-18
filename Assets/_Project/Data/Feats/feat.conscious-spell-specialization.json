@@ -1,0 +1,13 @@
+{
+  "id": "feat.conscious-spell-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conscious Spell Specialization",
+  "description": "You gain an extra spell slot of each rank 1 to 4 (and rank 5 at 18th level), usable only for spells your conscious mind grants.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

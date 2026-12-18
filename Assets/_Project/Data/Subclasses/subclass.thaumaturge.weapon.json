@@ -1,0 +1,18 @@
+{
+  "id": "subclass.thaumaturge.weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon",
+  "description": "A one-handed weapon that hungers for the foe's weak spot. Initiate: you gain Implement's Interruption, and at 5th level the weapon's critical specialization effect. Adept: when Implement's Interruption misses (but doesn't critically miss), it still deals 1 damage of the weapon's type, which can trigger weakness. Intensify: +2 status bonus to attack rolls against the target of your Exploit Vulnerability. Paragon: Implement's Interruption disrupts on any hit.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.thaumaturge.implements-interruption"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.medium-armor-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium Armor Mastery",
+  "description": "Your proficiency with light armor, medium armor and unarmored defense rises to master.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

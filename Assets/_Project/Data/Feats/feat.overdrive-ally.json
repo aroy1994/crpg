@@ -1,0 +1,21 @@
+{
+  "id": "feat.overdrive-ally",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overdrive Ally",
+  "description": "While in overdrive, you pass some gizmos to an ally within 30 feet: until the end of their next turn their Strikes deal extra damage equal to half your Intelligence modifier (full, if your overdrive was a critical success).",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in overdrive.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.inventor.overdrive"
+    }
+  ],
+  "needsEngineSupport": true
+}

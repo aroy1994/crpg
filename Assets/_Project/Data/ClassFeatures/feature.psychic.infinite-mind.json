@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.infinite-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infinite Mind",
+  "description": "Add two common 10th-rank occult spells to your repertoire. You gain one 10th-rank slot to cast either of them; it can't be used by abilities that grant or refund slots.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

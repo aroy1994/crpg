@@ -1,0 +1,16 @@
+{
+  "id": "feat.surprising-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surprising Leap",
+  "description": "Your eidolon leaps and makes one melee Strike during the jump, landing safely afterward; it can jump up to twice its Speed.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

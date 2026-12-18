@@ -1,0 +1,20 @@
+{
+  "id": "feat.cascading-ray",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cascading Ray",
+  "description": "Right after a successful Spellstrike with an energy spell, a ray leaps from your target to another within 120 feet, dealing 1d4 per spell rank (1d8 if the spell came from a slot) of that energy on a hit.",
+  "traits": [
+    "trait.attack",
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

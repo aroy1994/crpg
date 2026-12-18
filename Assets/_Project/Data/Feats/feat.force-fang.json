@@ -1,0 +1,16 @@
+{
+  "id": "feat.force-fang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Force Fang",
+  "description": "You learn the force fang conflux spell.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 2,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.force-fang"
+  }
+}

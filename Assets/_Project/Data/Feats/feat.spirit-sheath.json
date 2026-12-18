@@ -1,0 +1,15 @@
+{
+  "id": "feat.spirit-sheath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Sheath",
+  "description": "You keep a hidden pocket of space for up to 1 Bulk of weapons (+2 to Conceal them). During a Spellstrike you can draw a weapon from it before casting.",
+  "traits": [
+    "trait.arcane",
+    "trait.extradimensional",
+    "trait.magus"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

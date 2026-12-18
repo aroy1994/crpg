@@ -1,0 +1,18 @@
+{
+  "id": "feat.grand-scroll-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grand Scroll Esoterica",
+  "description": "Your daily scrolls add one with a 6th-rank spell, and at 20th level one with a 7th-rank spell.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.elaborate-scroll-esoterica"
+    }
+  ],
+  "needsEngineSupport": true
+}

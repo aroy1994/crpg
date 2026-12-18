@@ -1,0 +1,30 @@
+{
+  "id": "spell.lifelink-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lifelink Surge",
+  "description": "You trace your shared bond and your eidolon gains fast healing 4 for 4 rounds.",
+  "traits": [
+    "trait.healing",
+    "trait.manipulate",
+    "trait.summoner",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "4 rounds",
+  "durationSeconds": 24,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The fast healing rises by 2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

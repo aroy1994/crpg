@@ -1,0 +1,26 @@
+{
+  "id": "feat.fortunate-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortunate Blow",
+  "description": "When you damage a foe with Guiding Shot or Set-up Strike, the next creature other than you to attack it before the start of your next turn rolls the attack twice and takes the higher result.",
+  "traits": [
+    "trait.commander",
+    "trait.fortune"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.guiding-shot"
+        },
+        {
+          "feat": "feat.set-up-strike"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

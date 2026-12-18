@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.sanguine-revitalization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sanguine Revitalization",
+  "description": "Legendary tactic, once per day. Squadmates in your banner's aura with piercing or slashing melee attacks Stride up to half their Speed at a foe you name as a free action and Strike it as a reaction. If it took damage it must succeed at a Fortitude save or take 10 persistent bleed damage (-1 circumstance penalty per hit, up to -4), and every squadmate within 20 feet heals 10d6 Hit Points.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

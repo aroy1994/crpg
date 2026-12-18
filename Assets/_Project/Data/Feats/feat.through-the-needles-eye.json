@@ -1,0 +1,15 @@
+{
+  "id": "feat.through-the-needles-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Through the Needle's Eye",
+  "description": "Keepsake (weapon). Transcendence, Blinding of the Needle (2 actions): Strike with the keepsake; on a hit the target must succeed at a Fortitude save against your class DC or be blinded for 1 round or until it spends an Interact action to clear its eyes.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

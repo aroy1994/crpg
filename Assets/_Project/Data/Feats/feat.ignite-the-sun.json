@@ -1,0 +1,18 @@
+{
+  "id": "feat.ignite-the-sun",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ignite the Sun",
+  "description": "A small sun burns in a 5-foot burst within 500 feet until the end of your next turn (Sustain up to 1 minute). A creature in it takes 7d6 fire damage (basic Reflex), at most once a round, and it sheds bright light (sunlight) for 500 feet. The first Sustain each round can grow it by 5 feet and fly it 30 feet.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.light",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

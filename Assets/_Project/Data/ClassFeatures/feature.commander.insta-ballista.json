@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.insta-ballista",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Insta-ballista",
+  "description": "Legendary tactic, once per day. The squadmates you chose when preparing it (carrying 8 Bulk of parts between them) Stride as a free action to within 10 feet of each other in your banner's aura, assemble a ballista and fire at a foe within 200 feet: a ranged Strike with your martial weapon proficiency, +1 item bonus per helper (up to +4), for 10d12 piercing damage. Then it falls apart.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.psychic-rapport",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psychic Rapport",
+  "description": "After you cast a mental spell, you get a +1 circumstance bonus to Deception, Diplomacy, Intimidation and Sense Motive until the start of your next turn.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

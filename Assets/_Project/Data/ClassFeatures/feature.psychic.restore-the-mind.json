@@ -1,0 +1,16 @@
+{
+  "id": "feature.psychic.restore-the-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Restore the Mind",
+  "description": "While your psyche is unleashed, you steady one ally you can see within 30 feet: they either gain a +1 status bonus to saves against mental effects until your psyche ends, or regain 2 + twice your level Hit Points. The ally is then immune for 10 minutes.",
+  "traits": [
+    "trait.emotion",
+    "trait.healing",
+    "trait.mental",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "classId": "class.psychic",
+  "actions": "1"
+}

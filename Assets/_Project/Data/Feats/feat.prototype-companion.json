@@ -1,0 +1,13 @@
+{
+  "id": "feat.prototype-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prototype Companion",
+  "description": "Even without a construct innovation, you build a prototype construct companion of wood, iron and brass that serves you as a minion.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

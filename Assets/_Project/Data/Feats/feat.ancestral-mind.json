@@ -1,0 +1,13 @@
+{
+  "id": "feat.ancestral-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Mind",
+  "description": "You can cast the innate spells from your ancestry or heritage as psychic spells. They become occult, use your psychic key attribute for attacks and DCs, and take your thoughtforms.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

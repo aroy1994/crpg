@@ -1,0 +1,13 @@
+{
+  "id": "feat.perfect-protection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Protection",
+  "description": "Each time you are critically hit while wearing medium or heavy armor, attempt a DC 14 flat check; on a success it becomes a normal hit. With a fortification rune you roll only once, against DC 12 (DC 10 with a greater fortification rune).",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

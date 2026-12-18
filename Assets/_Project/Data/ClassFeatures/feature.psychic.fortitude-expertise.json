@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.fortitude-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortitude Expertise",
+  "description": "Your mind holds your body to its picture of itself. Your Fortitude proficiency rises to expert.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

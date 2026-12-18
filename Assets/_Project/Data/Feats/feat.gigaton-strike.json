@@ -1,0 +1,18 @@
+{
+  "id": "feat.gigaton-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gigaton Strike",
+  "description": "A hit with your unstable Megaton Strike knocks the target back 5 to 20 feet, depending on its Fortitude save.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.megaton-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

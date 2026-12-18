@@ -1,0 +1,13 @@
+{
+  "id": "subclass.exemplar.the-deft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Deft",
+  "description": "Root epithet. You are trained in Thievery. Quick feet and light fingers. After you Spark Transcendence, you can attempt to Steal or Palm an Object. You can also Interact as a free action just before or after a transcendence to draw or reload a ranged keepsake with reload or a one-handed thrown keepsake.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "root-epithet",
+  "trainedSkills": [
+    "skill.thievery"
+  ]
+}

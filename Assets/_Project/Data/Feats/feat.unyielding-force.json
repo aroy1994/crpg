@@ -1,0 +1,13 @@
+{
+  "id": "feat.unyielding-force",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unyielding Force",
+  "description": "Almost nothing stops you. While you wear medium or heavy armor, the resistance from your guardian's armor becomes 6 + half your level.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

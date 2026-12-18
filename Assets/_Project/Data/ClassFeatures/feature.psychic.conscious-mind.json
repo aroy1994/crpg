@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.conscious-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conscious Mind",
+  "description": "The outward form your power takes most easily. It adds a spell of each rank to your repertoire and gives you three psi cantrips, with two more unique psi cantrips at levels 6 and 10.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

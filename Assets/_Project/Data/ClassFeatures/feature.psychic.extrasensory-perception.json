@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.extrasensory-perception",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extrasensory Perception",
+  "description": "A faint clairvoyance warns you of danger. Your Perception proficiency rises to expert.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

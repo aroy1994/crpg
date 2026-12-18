@@ -1,0 +1,14 @@
+{
+  "id": "feat.spell-repelling-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell-Repelling Form",
+  "description": "Your eidolon gains +1 status to all saves against magic.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

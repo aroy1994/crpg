@@ -1,0 +1,22 @@
+{
+  "id": "feat.split-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Split Spellstrike",
+  "description": "With a weapon in each hand, you Spellstrike two different foes, one with each weapon, splitting a spell that could take two targets.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    },
+    {
+      "subclass": "subclass.magus.twofold-tine"
+    }
+  ],
+  "needsEngineSupport": true
+}

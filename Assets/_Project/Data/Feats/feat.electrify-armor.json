@@ -1,0 +1,21 @@
+{
+  "id": "feat.electrify-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Electrify Armor",
+  "description": "For 1 round, anyone who touches you or hits you in close melee takes 1d4 electricity damage (2d4 with revolutionary innovation). The unstable version lasts 1 minute with d12s.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wearing your armor innovation.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.armor"
+    }
+  ],
+  "needsEngineSupport": true
+}

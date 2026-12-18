@@ -1,0 +1,18 @@
+{
+  "id": "feat.retch-rust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retch Rust",
+  "description": "Overflow. You breathe out a 30-foot cone of rust flakes: 4d10 slashing damage (basic Fortitude), and a metal creature that fails also takes 2d4 persistent slashing. Every 2 levels after 8th: +1d10 slashing and +1d4 persistent.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

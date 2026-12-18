@@ -1,0 +1,39 @@
+{
+  "id": "spell.hologram-cage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hologram Cage",
+  "description": "You weave a cube of blazing patterns that blocks sight in and out and sheds light around it. You can Dismiss it, and casting it again ends the old one. Amp: the walls become solid force panels with AC 10, Hardness double the rank and HP four times the rank.",
+  "traits": [
+    "trait.concentrate",
+    "trait.illusion",
+    "trait.light",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    3
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "a 20-foot cube"
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "7",
+      "description": "The range becomes 80 feet and the cube can be up to 25 feet on a side."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deepest psi cantrip: minimum rank 5 (psychic level 10). Sight-blocking walls."
+}

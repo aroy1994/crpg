@@ -1,0 +1,13 @@
+{
+  "id": "feature.guardian.intercept-attack",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Intercept Attack",
+  "description": "You throw yourself into harm's way. You can Step, ending next to the ally, and then you take the damage instead of them, applying your own immunities, weaknesses and resistances (including your guardian's armor). If the damage comes from your taunted enemy, you can protect an ally within 15 feet instead, and Stride instead of Step if a Step won't reach them.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "classId": "class.guardian",
+  "actions": "reaction",
+  "trigger": "An ally within 10 feet of you takes physical damage."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.runic-impression",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runic Impression",
+  "description": "You learn the runic impression conflux spell.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.conflux-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.runic-impression"
+  }
+}

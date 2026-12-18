@@ -1,0 +1,19 @@
+{
+  "id": "feat.standard-bearers-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Standard-bearer's Sacrifice",
+  "description": "You wave your banner to draw the shot onto yourself. The attacker makes a Will save against your class DC. Success: it attacks your ally as planned. Failure: it targets you instead. Critical failure: it targets you and you gain a +2 circumstance bonus to AC against the attack.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.manipulate",
+    "trait.visual"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A foe aims a ranged attack at an ally, you can see both, and you are in range of the attack.",
+  "requirements": "You are holding or wielding your banner.",
+  "needsEngineSupport": true
+}

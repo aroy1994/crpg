@@ -1,0 +1,19 @@
+{
+  "id": "feat.cranial-detonation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psychic Detonation",
+  "description": "When your spell drops foes who have minds, their minds burst outward in a psychic shock wave. Each such foe dies, and every creature within 15 feet of one takes 10d6 bludgeoning damage (basic Reflex save); foes this drops burst in turn. A creature takes this damage only once per use.",
+  "traits": [
+    "trait.death",
+    "trait.mindshift",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your spell reduces one or more enemies that have minds to 0 Hit Points.",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

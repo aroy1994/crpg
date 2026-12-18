@@ -1,0 +1,19 @@
+{
+  "id": "feat.magnetic-pinions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magnetic Pinions",
+  "description": "Overflow. Magnetized shards fly at up to three creatures within 60 feet: a ranged impulse attack against each (+1 circumstance against targets in metal armor or made of metal), dealing 1d4 bludgeoning and 1d4 piercing damage on a hit (double on a critical). Your multiple attack penalty rises only after all three. Each damage +1d4 every 2 levels after 1st.",
+  "traits": [
+    "trait.attack",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

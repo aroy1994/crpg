@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-pelt-of-the-beast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pelt of the Beast",
+  "description": "Keepsake. A worn cloak or belt of hide, attuned each day to cold, electricity, fire, poison or sonic. Immanence: resistance to that type equal to half your level, and heat and cold count one step milder. Transcendence, Survive the Wilds (1 action; aura, manipulate): you can change the attuned type, and until your next turn you and allies in a 15-foot emanation gain a +2 circumstance bonus to AC and saves against effects of that type.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

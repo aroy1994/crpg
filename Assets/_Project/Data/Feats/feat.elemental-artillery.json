@@ -1,0 +1,20 @@
+{
+  "id": "feat.elemental-artillery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Artillery",
+  "description": "Composite (metal and wood). A Medium wooden ballista appears within 30 feet and fires: an impulse attack against a target within 120 feet for 3d12 piercing damage. Reloading takes two Interact actions. It lasts until the end of your next turn (Sustain to keep it; each Sustain moves it 20 feet, fires it if loaded, or adds a reload action). Damage +1d12 every 3 levels after 6th.",
+  "traits": [
+    "trait.attack",
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.thermal-nimbus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thermal Nimbus",
+  "description": "Stance. Choose cold or fire. You and allies in your aura gain resistance equal to your level to that type, and a creature that starts its turn in your aura or enters it on its turn takes damage of that type equal to half your level. Gate-junction resistance stacks with this.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

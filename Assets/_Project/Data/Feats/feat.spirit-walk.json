@@ -1,0 +1,21 @@
+{
+  "id": "feat.spirit-walk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Walk",
+  "description": "You and allies within 30 feet gain +2 status to Recall Knowledge about spirits, haunts and undead. While you Search or Detect Magic while exploring, the bonus also applies to AC and saves against haunts and spirits you trigger, and on your first turn of a fight you and those allies resist damage from haunts and spirits by half your level.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.aura",
+    "trait.exploration"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.apparition-sense"
+    }
+  ],
+  "needsEngineSupport": true
+}

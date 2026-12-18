@@ -1,0 +1,35 @@
+{
+  "id": "spell.shatter-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shatter Mind",
+  "description": "You hammer the minds of the foes in front of you. Enemies in the cone take 3d4 mental damage with a basic Will save. Amp: the cone grows to 30 or 60 feet, the dice become d10s, and a foe that fails is stupefied 1 until your next turn (2 on a critical failure).",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "basic will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deeper psi cantrip: minimum rank 3 (psychic level 6); the engine heightens cantrips from rank 1."
+}

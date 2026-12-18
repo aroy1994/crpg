@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.sparkling-targe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sparkling Targe",
+  "description": "Your shield stops impossible things. You gain Shield Block. In Arcane Cascade with your shield raised, its bonus to AC also applies to saves against magic, and you can Shield Block magical damage of any kind, adding your Arcane Cascade resistance to the shield's Hardness. Conflux spell: shielding strike. Studious spells: resist energy, warding aggression, mountain resilience.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.shielding-strike"
+}

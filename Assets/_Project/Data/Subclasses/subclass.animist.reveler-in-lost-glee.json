@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.reveler-in-lost-glee",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reveler in Lost Glee",
+  "description": "A twisted spirit of abandoned places where people once laughed. It delights in others' discomfort and dislikes hosts who don't laugh along. Apparition skills: Circus Lore and Fortune-Telling Lore. Apparition spells: cantrip prestidigitation, rank 1 dizzying colors, rank 2 laughing fit, rank 3 hypnotize, rank 4 confusion, rank 5 illusory scene, rank 6 vibrant pattern, rank 7 warp mind, rank 8 quandary, rank 9 wails of the damned. Vessel spell: trickster's mirrors. Avatar form (supreme incarnation): Ringmaster of the Dark Celebration: Speed 50 feet, ignoring difficult and greater difficult terrain; ringmaster's whip (reach 15 feet, trip) 6d10+6 slashing; feast of the lost (acid, range 120 feet, versatile void) 6d6+6 acid.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.prestidigitation"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.dizzying-colors"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.laughing-fit"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.hypnotize"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.confusion"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.illusory-scene"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.vibrant-pattern"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.warp-mind"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.quandary"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.wails-of-the-damned"
+    }
+  ],
+  "initialFocusSpell": "spell.tricksters-mirrors"
+}

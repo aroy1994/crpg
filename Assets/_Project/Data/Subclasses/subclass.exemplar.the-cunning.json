@@ -1,0 +1,13 @@
+{
+  "id": "subclass.exemplar.the-cunning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Cunning",
+  "description": "Root epithet. You are trained in Deception. You win with wit and tricks rather than strength. After you Spark Transcendence, you can Create a Diversion or Feint as a free action.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "root-epithet",
+  "trainedSkills": [
+    "skill.deception"
+  ]
+}

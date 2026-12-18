@@ -1,0 +1,14 @@
+{
+  "id": "feature.psychic.recall-the-teachings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Recall the Teachings",
+  "description": "While your psyche is unleashed, a half-remembered lesson rises to mind. Until your next turn you count as ready to Aid every ally within 30 feet, and you roll Occultism for that Aid.",
+  "traits": [
+    "trait.occult",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "classId": "class.psychic",
+  "actions": "1"
+}

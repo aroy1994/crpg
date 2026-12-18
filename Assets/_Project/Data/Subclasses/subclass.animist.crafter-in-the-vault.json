@@ -1,0 +1,41 @@
+{
+  "id": "subclass.animist.crafter-in-the-vault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crafter in the Vault",
+  "description": "A spirit of forges, workshops and dungeons where making and hurting happen side by side. It loves praise for its work and sulks when anyone else casts its spells. Apparition skills: Architecture Lore and Engineering Lore. Apparition spells: cantrip sigil, rank 1 mending, rank 2 knock, rank 3 ghostly weapon, rank 4 creation, rank 5 impaling spike, rank 6 wall of metal, rank 7 beheading buzz saw, rank 8 ferrous form, rank 9 resplendent mansion. Vessel spell: traveling workshop. Avatar form (supreme incarnation): Incarnate Dungeon: Speed 50 feet with a 50-foot burrow or fly Speed; dungeon trap (reach 10 feet, versatile B or P) 6d6+6 slashing plus Grab; deadly darts (range 120 feet, versatile poison) 6d6+6 piercing.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.sigil"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.mending"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.knock"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.ghostly-weapon"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.creation"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.impaling-spike"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.resplendent-mansion"
+    }
+  ],
+  "initialFocusSpell": "spell.traveling-workshop"
+}

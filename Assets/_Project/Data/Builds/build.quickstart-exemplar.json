@@ -1,0 +1,55 @@
+{
+  "id": "build.quickstart-exemplar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aldwyn Marsh",
+  "description": "Quick-start exemplar: a human shepherd's son from the downs whose plain spear, polished shield and village victor's wreath have started to glow when he fights. His keepsakes: noble branch (spear), mirrored aegis (shield) and victor's wreath.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.medicine",
+  "backgroundId": "background.warrior",
+  "classId": "class.exemplar",
+  "subclassIds": [],
+  "boosts": {
+    "ancestry": [
+      "strength",
+      "constitution"
+    ],
+    "background": "strength",
+    "backgroundFree": "wisdom",
+    "key": "strength",
+    "free": [
+      "strength",
+      "constitution",
+      "dexterity",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.athletics",
+    "skill.diplomacy",
+    "skill.survival"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.sanctified-soul"
+  ],
+  "weapons": [
+    "item.spear"
+  ],
+  "armor": "item.hide-armor",
+  "shield": "item.wooden-shield",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.5",
+    "hair": "hair.short",
+    "skinColor": "#d8b08a",
+    "hairColor": "#6a4a2a",
+    "eyeColor": "#5a7a9a",
+    "clothingColor": "#7a6a4a"
+  },
+  "portrait": "portrait.placeholder-3"
+}

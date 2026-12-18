@@ -1,0 +1,17 @@
+{
+  "id": "feat.divine-disharmony",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Disharmony",
+  "description": "You clash two holy tokens that should never meet, and the jarring power rattles the faithful. Roll Deception or Intimidation against the Will DC of a creature within 60 feet you can see, with +2 circumstance if it's devoted to a higher power (a priest or a creature with divine spells). Critical success: it's off-guard to your attacks until the end of your next turn. Success: until the end of your current turn.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.divine",
+    "trait.esoterica",
+    "trait.manipulate"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

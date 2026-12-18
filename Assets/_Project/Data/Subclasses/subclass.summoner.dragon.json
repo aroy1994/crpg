@@ -1,0 +1,29 @@
+{
+  "id": "subclass.summoner.dragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon",
+  "description": "A dragon's spirit wearing its old scaled shape. Choose its tradition. Medium; Con +1, Int +1, Wis +0, Cha +1; darkvision; Speed 25 feet. Initial: Dragon Breath (2 actions), a 60-foot line or 30-foot cone of 1d6 damage (basic Reflex against your spell DC; +1d6 at 3rd level and every 2 levels after), then 1d4 rounds before it can breathe again. Symbiosis: Draconic Frenzy, a primary and two secondary Strikes, with a critical hit recharging the breath. Transcendence: Empower Breath, doubling the next breath's dice and area once a minute.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": null,
+  "variants": [
+    {
+      "name": "Arcane",
+      "tradition": "arcane"
+    },
+    {
+      "name": "Divine",
+      "tradition": "divine"
+    },
+    {
+      "name": "Occult",
+      "tradition": "occult"
+    },
+    {
+      "name": "Primal",
+      "tradition": "primal"
+    }
+  ]
+}

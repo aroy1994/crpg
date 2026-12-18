@@ -1,0 +1,20 @@
+{
+  "id": "feat.scour-the-library",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scour the Library",
+  "description": "While your psyche is unleashed, you Recall Knowledge about a creature within 60 feet. On a success you also get +1 circumstance to your next attack against it and to AC against its next attack (+2 on a critical success).",
+  "traits": [
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.psychic.gathered-lore"
+    }
+  ],
+  "needsEngineSupport": true
+}

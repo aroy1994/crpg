@@ -1,0 +1,17 @@
+{
+  "id": "feat.quickening-banner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quickening Banner",
+  "description": "Your banner says strike now. Each ally in your banner's aura is quickened for 1 round and can use the extra action only to Strike or Stride.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.visual"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

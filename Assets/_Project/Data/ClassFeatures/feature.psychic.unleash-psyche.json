@@ -1,0 +1,13 @@
+{
+  "id": "feature.psychic.unleash-psyche",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unleash Psyche",
+  "description": "At the start of your turn in a fight, if you cast a spell on your previous turn and aren't stupefied, you can let your mind loose as a free action for 2 rounds (it ends early if you fall unconscious, and you can't end it yourself). While unleashed, your damaging psychic spells gain a status bonus to their initial damage equal to twice the spell's rank, and you can use psyche actions. Afterward you are stupefied 1 for 2 rounds and can't unleash again for 2 rounds.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic",
+  "actions": "free",
+  "trigger": "Your turn begins."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "subclass.psychic.the-unbound-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Unbound Step",
+  "description": "You move through more directions than three. A hit with your phase bolt lowers the target's circumstance bonus to AC by 1 until your next turn, and your warp step gives +10 feet of Speed instead of +5; each gains an amp. Unique psi cantrips: distortion lens, then ghostly shift and tesseract tunnel.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "conscious-mind",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.distortion-lens"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.thoughtful-gift"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.enlarge"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.translocate"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.strange-geometry"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.collective-transposition"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.quandary"
+    }
+  ],
+  "levels": [
+    {
+      "level": 6,
+      "features": [
+        "feature.psychic.deeper-psi-cantrip"
+      ]
+    },
+    {
+      "level": 10,
+      "features": [
+        "feature.psychic.deepest-psi-cantrip"
+      ]
+    }
+  ]
+}

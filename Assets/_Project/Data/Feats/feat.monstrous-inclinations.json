@@ -1,0 +1,16 @@
+{
+  "id": "feat.monstrous-inclinations",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monstrous Inclinations",
+  "description": "You add monstrosity form to your apparition spell repertoire. At 8th rank, darkened forest form can also take its phoenix shape, and devouring dark form its cave worm and sea serpent shapes.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.wandering"
+  ],
+  "level": 16,
+  "featType": "class",
+  "requirements": "You are attuned to an apparition that teaches Forest Lore or Ocean Lore.",
+  "needsEngineSupport": true
+}

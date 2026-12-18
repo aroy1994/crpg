@@ -1,0 +1,15 @@
+{
+  "id": "feat.momentum-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Momentum Strike",
+  "description": "You knock one foe into another. Make a melee Strike against an enemy your size or smaller. If it hits and deals damage, you can move it up to 5 feet (10 on a critical hit) within your reach. If you move it into another creature's space, that creature takes bludgeoning damage equal to double your Strength modifier and is pushed out of the space (you can't do this if there's no room).",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

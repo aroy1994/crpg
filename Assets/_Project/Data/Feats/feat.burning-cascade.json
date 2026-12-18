@@ -1,0 +1,18 @@
+{
+  "id": "feat.burning-cascade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burning Cascade",
+  "description": "When you enter Arcane Cascade, each enemy within 5 feet takes damage equal to the stance's extra damage, of the same type, then is immune to this for 1 minute.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.arcane-cascade"
+    }
+  ],
+  "needsEngineSupport": true
+}

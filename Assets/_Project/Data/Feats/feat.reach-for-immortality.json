@@ -1,0 +1,14 @@
+{
+  "id": "feat.reach-for-immortality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reach for Immortality",
+  "description": "You stop aging. When you would die, you can Spark Transcendence as a free action at any time: you survive at 0 HP, shed negative conditions, heal half your maximum HP, Stand, call your held keepsakes to hand and Shift Immanence to any keepsake.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 20,
+  "featType": "class",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

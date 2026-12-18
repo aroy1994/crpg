@@ -1,0 +1,36 @@
+{
+  "id": "spell.garden-of-healing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Garden of Healing",
+  "description": "Spirits of rest swirl around you in a 10-foot emanation. When you cast it and the first time you Sustain it each round, each creature in the emanation heals 1d4 HP. When it ends, every creature it healed gains a +1 circumstance bonus to saves against emotion effects for 10 minutes, and can't be healed by this spell again while that lasts.",
+  "traits": [
+    "trait.animist",
+    "trait.aura",
+    "trait.emotion",
+    "trait.healing",
+    "trait.mental",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 10
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing increases by 1d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs an aura that heals everyone inside on cast and on each Sustain, and the lingering emotion-save bonus."
+}

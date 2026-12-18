@@ -1,0 +1,19 @@
+{
+  "id": "feat.orchards-endurance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Orchard's Endurance",
+  "description": "Stance. Bark patches cover you and allies in your aura: resistance 5 to bludgeoning and piercing, and flat checks against persistent damage are rolled twice, taking the better (fortune). Resistance +2 every 4 levels after 14th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.stance",
+    "trait.wood"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

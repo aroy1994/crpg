@@ -1,0 +1,34 @@
+{
+  "id": "spell.contagious-idea",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Contagious Idea",
+  "description": "You plant a thought in one mind and let it jump to a second creature within 30 feet of the first. A pleasant thought gives 5 temporary HP for 1 minute; a terrifying one makes the target save against Will or be frightened 1 to 3. Amp: the thought spreads to a third creature, and pleasant thoughts give twice the temporary HP.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 or 2 creatures",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The temporary Hit Points rise by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deepest psi cantrip: minimum rank 5 (psychic level 10). Chained targets."
+}

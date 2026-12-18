@@ -1,0 +1,16 @@
+{
+  "id": "feat.defend-summoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defend Summoner",
+  "description": "Your eidolon shields you: you gain +2 circumstance to AC until the start of your next turn while within its reach.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

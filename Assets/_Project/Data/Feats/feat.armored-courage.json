@@ -1,0 +1,22 @@
+{
+  "id": "feat.armored-courage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armored Courage",
+  "description": "You take heart from your armor. You gain temporary Hit Points equal to your level for 1 minute, and your frightened value drops by 1.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per hour",
+  "requirements": "You are wearing medium or heavy armor.",
+  "actionRules": {
+    "duration": "minute",
+    "tempHp": {
+      "perLevel": 1
+    }
+  },
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.spell-tempered-body",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell-Tempered Body",
+  "description": "Your Fortitude proficiency rises to master, and when you succeed at a Fortitude save you critically succeed instead.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

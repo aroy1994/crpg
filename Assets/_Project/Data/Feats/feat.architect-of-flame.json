@@ -1,0 +1,19 @@
+{
+  "id": "feat.architect-of-flame",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Architect of Flame",
+  "description": "Overflow. You raise a wall of fire within 120 feet (as the spell, also allowing a wall up to 10 feet long and 60 feet high), lasting until the end of your next turn (Sustain up to 1 minute). Damage +1d6 every 3 levels after 12th.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

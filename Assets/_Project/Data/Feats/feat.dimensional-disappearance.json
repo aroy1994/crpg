@@ -1,0 +1,18 @@
+{
+  "id": "feat.dimensional-disappearance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dimensional Disappearance",
+  "description": "When you cast dimensional assault, you are also made invisible when you arrive, and may skip the Strike to stay hidden.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.laughing-shadow"
+    }
+  ],
+  "needsEngineSupport": true
+}

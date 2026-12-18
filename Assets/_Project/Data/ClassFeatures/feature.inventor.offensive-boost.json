@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.offensive-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Offensive Boost",
+  "description": "You add a weapon of your own to your innovation's tricks: your Strikes with your weapon innovation or construct, or your unarmed Strikes in your armor innovation, deal an extra 1d6 damage of the type your offensive boost sets.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

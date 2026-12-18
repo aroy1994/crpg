@@ -1,0 +1,9 @@
+{
+  "id": "feature.kineticist.impulses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impulses",
+  "description": "Impulses are your magical actions. You need your kinetic aura active and a free hand to use one, and each counts as a concentrate action. You start with Elemental Blast and Base Kinesis, your well gives more impulse feats, and you can only take impulse feats of your own elements. An impulse is your level; its attack roll and its DC use your kineticist class DC proficiency and Constitution (the attack is your class DC - 10). Effects that stop or guard against spells stop or guard against impulses too. Many impulses grow at listed levels.",
+  "traits": [],
+  "classId": "class.kineticist"
+}

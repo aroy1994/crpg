@@ -1,0 +1,16 @@
+{
+  "id": "feat.unfetter-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfetter Eidolon",
+  "description": "You learn the unfetter eidolon link spell.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.unfetter-eidolon"
+  }
+}

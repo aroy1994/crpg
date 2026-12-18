@@ -1,0 +1,33 @@
+{
+  "id": "spell.devouring-dark-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devouring Dark Form",
+  "description": "Your limbs become tentacles. You gain a tentacle unarmed attack (reach 10 feet, 1d8 bludgeoning, grapple), and the first time you Sustain the spell each round you can attempt a Grapple with it. From 2nd rank you can instead take animal form's shark shape (polymorph) and make a jaws Strike each time you Sustain; from 5th rank, elemental form's water elemental shape.",
+  "traits": [
+    "trait.animist",
+    "trait.morph",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "2",
+      "description": "You can take the shark form from animal form instead."
+    },
+    {
+      "step": "5",
+      "description": "You can take the water elemental form from elemental form instead."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs a granted unarmed attack with reach, free grapples on Sustain and battle forms (G4)."
+}

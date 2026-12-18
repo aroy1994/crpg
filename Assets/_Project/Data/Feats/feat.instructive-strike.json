@@ -1,0 +1,14 @@
+{
+  "id": "feat.instructive-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instructive Strike",
+  "description": "You attack to see how the foe reacts. Make a Strike; on a hit you can at once attempt a check to Recall Knowledge about the target, with a +2 circumstance bonus on a critical hit.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

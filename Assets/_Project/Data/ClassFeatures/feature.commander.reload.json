@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.reload",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reload!",
+  "description": "Offensive tactic. Every squadmate can Interact to reload a weapon as a reaction.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.blazing-wave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blazing Wave",
+  "description": "Overflow. Flame pours out in a 30-foot cone: 4d6 fire damage (basic Reflex), and creatures that critically fail are knocked prone. Damage +1d6 every 2 levels after 4th.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

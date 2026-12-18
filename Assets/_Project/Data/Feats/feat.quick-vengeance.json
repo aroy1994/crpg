@@ -1,0 +1,18 @@
+{
+  "id": "feat.quick-vengeance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Vengeance",
+  "description": "When you use Intercept Attack or Shield Block, you are quickened on your next turn; the extra action can only be a Stride toward the attacker or a Strike against it.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.guardian.intercept-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

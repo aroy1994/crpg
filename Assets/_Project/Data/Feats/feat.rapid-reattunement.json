@@ -1,0 +1,20 @@
+{
+  "id": "feat.rapid-reattunement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapid Reattunement",
+  "description": "In 10 minutes of trance you swap one impulse feat as with reflow elements (two if you have double reflow).",
+  "traits": [
+    "trait.concentrate",
+    "trait.exploration",
+    "trait.kineticist"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.kineticist.reflow-elements"
+    }
+  ],
+  "needsEngineSupport": true
+}

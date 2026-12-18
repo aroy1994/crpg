@@ -1,0 +1,16 @@
+{
+  "id": "feat.reinforce-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforce Eidolon",
+  "description": "You learn the reinforce eidolon link cantrip.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.reinforce-eidolon"
+  }
+}

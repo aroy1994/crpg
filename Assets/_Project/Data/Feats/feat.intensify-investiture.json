@@ -1,0 +1,15 @@
+{
+  "id": "feat.intensify-investiture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Intensify Investiture",
+  "description": "You pour yourself into your invested gear. If your next action activates an invested item with a save DC, you can use your thaumaturge class DC instead if it's higher.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

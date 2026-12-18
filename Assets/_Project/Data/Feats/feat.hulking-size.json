@@ -1,0 +1,14 @@
+{
+  "id": "feat.hulking-size",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hulking Size",
+  "description": "Your eidolon becomes Large with 10-foot reach.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

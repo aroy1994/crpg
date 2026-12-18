@@ -1,0 +1,13 @@
+{
+  "id": "feat.one-more-activation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One More Activation",
+  "description": "Once a day you can Activate an invested item one more time than its frequency allows, if the item's level is no more than half yours, its activation is once per day or more often, and you haven't already used that activation this round.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

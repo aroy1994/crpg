@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.evolution-feat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Evolution Feat",
+  "description": "At 1st level you take one evolution feat, a summoner feat that shapes your eidolon. If you retrain it, the new feat must also be an evolution feat.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

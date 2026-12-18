@@ -1,0 +1,19 @@
+{
+  "id": "feat.magical-master",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Master",
+  "description": "Your eidolon gains an innate spell of each rank 1 to 7 it doesn't already have, once a day each.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.magical-adept"
+    }
+  ],
+  "needsEngineSupport": true
+}

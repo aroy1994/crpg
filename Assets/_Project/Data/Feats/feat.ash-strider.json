@@ -1,0 +1,21 @@
+{
+  "id": "feat.ash-strider",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ash Strider",
+  "description": "Overflow; composite (air and fire). You become whirling ash and Stride (or Fly) without triggering reactions, slipping through occupied spaces and cracks and ignoring terrain that wouldn't stop smoke. The first creature you pass through takes 3d6 fire damage (basic Reflex), and you are concealed until the start of your next turn. Damage +1d6 every 2 levels after 6th.",
+  "traits": [
+    "trait.air",
+    "trait.composite",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

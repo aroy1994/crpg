@@ -1,0 +1,19 @@
+{
+  "id": "feat.wooden-palisade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wooden Palisade",
+  "description": "Overflow. A carved wooden wall up to 30 feet long and 20 feet high rises in a straight open line within 120 feet, optionally with ledges and ladders on one side, until the end of your next turn (Sustain up to 1 minute). Each 10-foot section has AC 10, Hardness 10 and 20 HP. Every 2 levels after 6th: +10 feet and +10 HP per section.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

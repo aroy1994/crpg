@@ -1,0 +1,15 @@
+{
+  "id": "feat.tandem-movement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tandem Movement",
+  "description": "You and your eidolon each Stride (or Burrow, Climb, Fly or Swim, if able).",
+  "traits": [
+    "trait.summoner",
+    "trait.tandem"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

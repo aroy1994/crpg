@@ -1,0 +1,17 @@
+{
+  "id": "feat.cyclonic-ascent",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cyclonic Ascent",
+  "description": "A cyclone lifts you: for 10 minutes you have a fly Speed equal to your land Speed or 30 feet, whichever is higher, you can fly upward at full speed, and you stay aloft at the end of a turn in which you used an air impulse. At 14th level up to five more creatures gain the fly Speed (without the other benefits).",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

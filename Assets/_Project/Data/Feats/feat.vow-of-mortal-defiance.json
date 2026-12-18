@@ -1,0 +1,23 @@
+{
+  "id": "feat.vow-of-mortal-defiance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vow of Mortal Defiance",
+  "description": "You swear to bring down one creature within 60 feet that has the holy or unholy trait. The first time each round you damage it, you deal an extra 1d6 spirit damage. You can't vow again until you or it is defeated or flees, or the fight ends. Taking this feat means you can never become holy or unholy.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.exemplar",
+    "trait.linguistic",
+    "trait.mental"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "You are not sanctified as holy or unholy."
+    }
+  ],
+  "needsEngineSupport": true
+}

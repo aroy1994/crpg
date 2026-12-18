@@ -1,0 +1,19 @@
+{
+  "id": "feat.omnikinesis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Omnikinesis",
+  "description": "With a single action you swap one of your impulse feats as with reflow elements (only one, even with double reflow).",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.kineticist.reflow-elements"
+    }
+  ],
+  "needsEngineSupport": true
+}

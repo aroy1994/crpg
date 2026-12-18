@@ -1,0 +1,19 @@
+{
+  "id": "subclass.psychic.wandering-reverie",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wandering Reverie",
+  "description": "Your power wells up from dream and daydream, and your spells look half-remembered. Your key attribute is Charisma, and your psyche action is Fade into Daydreams.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "subconscious-mind",
+  "keyAttributeOption": "charisma",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.psychic.fade-into-daydreams"
+      ]
+    }
+  ]
+}

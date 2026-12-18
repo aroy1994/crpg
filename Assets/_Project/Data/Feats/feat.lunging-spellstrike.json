@@ -1,0 +1,23 @@
+{
+  "id": "feat.lunging-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lunging Spellstrike",
+  "description": "Your staff stretches with the spell: Spellstrike with a slot spell, adding 5 feet times the spell's rank to the staff's reach.",
+  "traits": [
+    "trait.arcane",
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    },
+    {
+      "subclass": "subclass.magus.twisting-tree"
+    }
+  ],
+  "needsEngineSupport": true
+}

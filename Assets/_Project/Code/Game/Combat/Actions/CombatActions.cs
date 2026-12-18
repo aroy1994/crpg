@@ -115,6 +115,46 @@ namespace Crpg.Game.Combat.Actions
                 }
             }
 
+            // HH-5: the newer classes' level-1 moves.
+            if (combatant.Features.Contains(ClassMovesHH5.ChannelElements))
+            {
+                yield return new ChannelElementsAction();
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.ElementalBlast))
+            {
+                foreach (var element in ClassMovesHH5.Elements(combatant))
+                {
+                    yield return new ElementalBlastAction(element, combatant.Creature.Level, false);
+                    yield return new ElementalBlastAction(element, combatant.Creature.Level, true);
+                }
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.ExploitVulnerability))
+            {
+                yield return new ExploitVulnerabilityAction();
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.Taunt))
+            {
+                yield return new TauntAction();
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.ShiftImmanence))
+            {
+                yield return new ShiftImmanenceAction();
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.Overdrive))
+            {
+                yield return new OverdriveAction();
+            }
+
+            if (combatant.Features.Contains(ClassMovesHH5.Tactics))
+            {
+                yield return new StrikeHardAction();
+            }
+
             foreach (var action in combatant.StateActions)
             {
                 yield return action;

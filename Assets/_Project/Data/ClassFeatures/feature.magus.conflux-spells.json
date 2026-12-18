@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.conflux-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conflux Spells",
+  "description": "You learn your hybrid study's conflux spell, a focus spell built for battle, and start with a focus pool of 1 Focus Point (refilled at daily preparations, or 1 point after 10 minutes of Refocus spent studying and training). Casting a conflux spell that takes at least 1 action also recharges your Spellstrike.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

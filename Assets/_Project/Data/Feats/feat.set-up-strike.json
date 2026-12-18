@@ -1,0 +1,15 @@
+{
+  "id": "feat.set-up-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Set-up Strike",
+  "description": "Your attack leaves an opening for your friends. Strike a foe; if you succeed, it's off-guard against the next attack one of your allies makes against it before the start of your next turn.",
+  "traits": [
+    "trait.commander",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

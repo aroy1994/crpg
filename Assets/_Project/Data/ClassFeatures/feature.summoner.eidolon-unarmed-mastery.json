@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-unarmed-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Unarmed Mastery",
+  "description": "Your eidolon's unarmed attack proficiency rises to master.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

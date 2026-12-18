@@ -1,0 +1,32 @@
+{
+  "id": "spell.tricksters-mirrors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trickster's Mirrors",
+  "description": "Up to three mirrors show twisted copies of you. You start with one and gain one each time you Sustain. An attack that would hit you may hit a mirror instead (1 in 2 with one mirror, 2 in 3 with two, 3 in 4 with three), destroying it; an attack that misses without critically failing also breaks one, and an attacker within 5 feet must make a basic Will save or take 1d4 mental damage from the shards. An area effect on your space breaks them all.",
+  "traits": [
+    "trait.animist",
+    "trait.illusion",
+    "trait.mental",
+    "trait.uncommon",
+    "trait.visual"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "defense": "basic will",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The mental damage increases by 1d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs mirror-image style miss chances."
+}

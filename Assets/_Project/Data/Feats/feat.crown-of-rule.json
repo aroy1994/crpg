@@ -1,0 +1,15 @@
+{
+  "id": "feat.crown-of-rule",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crown of Rule",
+  "description": "Keepsake (worn or body). Transcendence, Heavy is the Crown (2 actions; concentrate, mental, spirit): enemies in a 15-foot burst within 60 feet take spirit damage equal to your level (basic Will), and those that fail kneel, falling prone.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 16,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

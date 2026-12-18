@@ -1,0 +1,23 @@
+{
+  "id": "feat.elemental-transformation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Transformation",
+  "description": "Instead of raising your aura, you let your element overwhelm you and take the matching elemental form spell, heightened to any rank up to half your level rounded up.",
+  "traits": [
+    "trait.kineticist",
+    "trait.polymorph",
+    "trait.primal"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per day",
+  "requirements": "Your inner well is closed (your kinetic aura is inactive).",
+  "prerequisites": [
+    {
+      "text": "exactly one kinetic element"
+    }
+  ],
+  "needsEngineSupport": true
+}

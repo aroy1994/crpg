@@ -1,0 +1,16 @@
+{
+  "id": "feat.megavolt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Megavolt",
+  "description": "You loose a 20-foot line of lightning from your innovation for 3d4 electricity damage (basic Reflex save against your class DC), rising by 1d4 at 8th level and every 2 levels after. Its unstable version is a 60-foot line with d12s.",
+  "traits": [
+    "trait.electricity",
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

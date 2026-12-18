@@ -1,0 +1,16 @@
+{
+  "id": "feat.scattering-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scattering Charge",
+  "description": "You charge into a crowd and scatter it. Stride up to your Speed, then Shove up to three creatures in reach without needing a free hand, rolling separately; your multiple attack penalty only rises after all the attempts. You can't follow any of them.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You are wearing medium or heavy armor.",
+  "needsEngineSupport": true
+}

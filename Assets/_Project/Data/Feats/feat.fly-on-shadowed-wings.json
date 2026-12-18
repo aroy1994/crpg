@@ -1,0 +1,16 @@
+{
+  "id": "feat.fly-on-shadowed-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fly on Shadowed Wings",
+  "description": "One of your attuned apparitions becomes wings: for 10 minutes you gain a fly Speed equal to your land Speed and resistance to precision damage equal to your level, while that apparition is dispersed.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

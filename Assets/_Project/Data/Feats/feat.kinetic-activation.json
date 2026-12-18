@@ -1,0 +1,13 @@
+{
+  "id": "feat.kinetic-activation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kinetic Activation",
+  "description": "Your inner well can wake elemental magic items. You can Activate items that cast a spell if the spell shares a trait with one of your kinetic elements, using your impulse attack and class DC in place of spell attack and spell DC. You can also prepare a staff that holds at least one such spell, adding charges equal to half your level rounded up.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.inventive-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventive Mastery",
+  "description": "Your inventor class DC proficiency rises to master.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

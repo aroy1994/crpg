@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.psychic-spellcasting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psychic Spellcasting",
+  "description": "You cast occult spells by force of thought alone, with no words or gestures, though everyone can still see and hear your spells take shape. You cast spontaneously from your spell repertoire, using the slots on the psychic table: two slots a rank, and a single 10th-rank slot from level 19. Your spell attack and spell DC use the key attribute your subconscious mind sets (Intelligence or Charisma).",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

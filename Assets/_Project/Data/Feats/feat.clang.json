@@ -1,0 +1,15 @@
+{
+  "id": "feat.clang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clang!",
+  "description": "A blow glances off your armor and you make the foe pay. Either Strike the attacker or Stride up to your Speed toward it; if you Stride and end next to it, it is off-guard until the end of your next turn.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy critically misses you with a Strike or spell attack roll.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.cry-havoc",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cry Havoc!",
+  "description": "Legendary tactic, once per day. Every squadmate in your banner's aura can Stride up to twice their Speed at a foe you name as a reaction, roaring. Each foe a squadmate moves next to takes 2d6 bludgeoning and 2d6 sonic damage, plus that much again for each squadmate taking part (basic Fortitude save against your class DC; deafened for 1 round on a critical failure), then is immune to Cry Havoc! damage for 24 hours.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "3"
+}

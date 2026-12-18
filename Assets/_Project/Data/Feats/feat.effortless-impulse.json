@@ -1,0 +1,15 @@
+{
+  "id": "feat.effortless-impulse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Effortless Impulse",
+  "description": "Your inner well keeps one of your impulses going on its own: you immediately Sustain one active impulse that can be sustained.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "needsEngineSupport": true
+}

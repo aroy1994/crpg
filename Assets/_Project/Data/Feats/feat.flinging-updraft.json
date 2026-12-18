@@ -1,0 +1,17 @@
+{
+  "id": "feat.flinging-updraft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flinging Updraft",
+  "description": "A gust throws a creature within 60 feet up to 30 feet in a direction you choose; it falls if it doesn't land on solid ground, but takes no falling damage. An unwilling target attempts a Reflex save: unaffected on a success, half the distance on a failure, the full distance on a critical failure. The distance grows by 15 feet every 2 levels after 6th.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

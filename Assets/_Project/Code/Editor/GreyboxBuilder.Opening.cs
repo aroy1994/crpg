@@ -71,11 +71,8 @@ namespace Crpg.Editor
             Kit(env, "powder_kegs_stack", "Powder", new Vector3(-14f, 0f, -6f), 20f);
             Kit(env, "barrel", "Water Barrel", new Vector3(-20.5f, 0f, 6.5f));
             Kit(env, "tools_rack", "Tool Rack", new Vector3(-18f, 0f, 9.5f), 180f);
-            var fire = Cylinder(env, "Camp Fire", new Vector3(-22f, 0.15f, 2f), new Vector3(1.2f, 0.15f, 1.2f), Mat("Campfire", new Color(0.55f, 0.24f, 0.08f), 0.1f, new Color(0.6f, 0.2f, 0.05f)));
-            UnityEngine.Object.DestroyImmediate(fire.GetComponent<Collider>());
-            Particles(props, "Camp Fire Flames", new Vector3(-22f, 0.2f, 2f), ParticleLook.Fire, 0.8f);
-            Particles(props, "Camp Fire Smoke", new Vector3(-22f, 1.3f, 2f), ParticleLook.Smoke, 0.5f);
-            Lamp(lights, "Camp Fire Glow", new Vector3(-22f, -1f, 2f), new Color(1f, 0.55f, 0.25f), 9f, "bright");
+            // PT-1 (owner playtest 0.1.9): a fire that looks lit (flames, sparks, smoke, a breathing light), not a glowing disk.
+            CampFire(props, lights, "Camp Fire", new Vector3(-22f, 0f, 2f));
             Lamp(lights, "Gate Lantern", new Vector3(-12.5f, 0f, -3.6f), new Color(1f, 0.68f, 0.38f), 9f, "bright");
             Label(labels, "The Deepdelve mine", new Vector3(-12f, 9f, 0f), 1.4f, new Color(0.85f, 0.8f, 0.6f));
 
@@ -103,6 +100,9 @@ namespace Crpg.Editor
 
             var flame = Particles(blast, "Blast Flame", new Vector3(-11.5f, 1.5f, 0f), ParticleLook.Fire, 3f);
             OneShot(flame, 60);
+            // PT-1: a wall of dust rolling out of the gate along the ground, and stone and grit coming down over it.
+            BlastDust(blast, new Vector3(-12.5f, 0.6f, 0f));
+            FallingRock(blast, "Blast Falling Rock", new Vector3(-11f, 6f, 0f), new Vector3(5f, 1f, 7f), 90, 2.5f);
             var wreck = Decor(staging, "collapse_pile", "Gate Collapse", new Vector3(-11.5f, 0f, 0f), 90f, 1.1f);
             wreck.AddComponent<StageMarker>().Id = "gate-collapse";
             wreck.SetActive(false);
@@ -148,6 +148,7 @@ namespace Crpg.Editor
             OneShot(Particles(rush, "Cold Rush Sparks", new Vector3(68f, 2f, 5f), ParticleLook.Embers, 1.2f), 50);
             Lamp(lights, "Gallery Lamp (guttering)", new Vector3(63f, 0f, -6f), LampWarm, 8f);
             Decor(props, "collapse_beams", "Fallen Timbers", new Vector3(73f, 0f, 3f), 200f);
+            WayBackShut(props, new Vector3(74.3f, 0f, -2f));
             Particles(props, "Dust", new Vector3(66f, 1.5f, 0f), ParticleLook.Dust, 0.8f);
             Trigger(story, "Opening_Collapse", new Vector3(51f, 1f, 0f), new Vector3(3f, 4f, 4f), "flag.m1-collapse", "flag.m1-marked");
             var fall = Decor(staging, "collapse_pile", "Tunnel Collapse", new Vector3(57.5f, 0f, 0f), 90f, 0.9f);
@@ -346,6 +347,107 @@ namespace Crpg.Editor
             var emission = system.emission;
             emission.rateOverTime = 0f;
             emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)count) });
+        }
+
+        /// <summary>PT-1: the blast's dust: a low brown-grey cloud that rolls out along the ground and hangs (one burst).</summary>
+        private static void BlastDust(GameObject parent, Vector3 at)
+        {
+            var dust = Particles(parent, "Blast Dust", at, ParticleLook.Smoke, 2.2f);
+            OneShot(dust, 45);
+            var main = dust.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 8f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(2.5f, 5f);
+            main.startColor = new Color(0.5f, 0.45f, 0.38f, 1f);
+            main.gravityModifier = 0f;
+            var shape = dust.shape;
+            // Out of the gate (which faces west, -x) and spreading along the ground.
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 55f;
+            shape.radius = 1.5f;
+            shape.rotation = new Vector3(0f, -90f, 0f);
+            var drag = dust.limitVelocityOverLifetime;
+            drag.enabled = true;
+            drag.drag = 1.5f;
+            drag.limit = 0.6f;
+            drag.dampen = 0.15f;
+            var colour = dust.colorOverLifetime;
+            colour.color = Fade(new Color(0.52f, 0.47f, 0.4f), 0.55f);
+        }
+
+        /// <summary>
+        /// PT-1: stone and grit falling from a roof or a hillside: small dark chunks dropping out of a box and bouncing
+        /// off the ground (one burst over <paramref name="seconds"/>).
+        /// </summary>
+        private static ParticleSystem FallingRock(GameObject parent, string name, Vector3 at, Vector3 area, int count, float seconds)
+        {
+            var rock = Particles(parent, name, at, ParticleLook.Smoke);
+            OneShot(rock, count);
+            var main = rock.main;
+            main.duration = seconds;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1.5f, 2.5f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0f, 0.5f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.2f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.22f, 0.2f, 0.18f, 1f), new Color(0.38f, 0.35f, 0.31f, 1f));
+            main.gravityModifier = 1f;
+            var emission = rock.emission;
+            // Spread over the time, most at first, rather than all at once.
+            emission.SetBursts(new[]
+            {
+                new ParticleSystem.Burst(0f, (short)(count / 2)),
+                new ParticleSystem.Burst(seconds * 0.3f, (short)(count / 3)),
+                new ParticleSystem.Burst(seconds * 0.7f, (short)(count / 6)),
+            });
+            var shape = rock.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = area;
+            shape.rotation = Vector3.zero;
+            var noise = rock.noise;
+            noise.enabled = false;
+            var size = rock.sizeOverLifetime;
+            size.enabled = false;
+            var colour = rock.colorOverLifetime;
+            var gradient = new Gradient();
+            gradient.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.8f), new GradientAlphaKey(0f, 1f) });
+            colour.color = new ParticleSystem.MinMaxGradient(gradient);
+            var collision = rock.collision;
+            collision.enabled = true;
+            collision.type = ParticleSystemCollisionType.Planes;
+            var ground = new GameObject(name + " Ground");
+            ground.transform.SetParent(rock.transform, false);
+            ground.transform.position = new Vector3(at.x, 0f, at.z);
+            collision.SetPlane(0, ground.transform);
+            collision.bounce = 0.3f;
+            collision.dampen = 0.5f;
+            collision.lifetimeLoss = 0.1f;
+            rock.GetComponent<ParticleSystemRenderer>().sharedMaterial = ParticleMaterial("Kit Grit", additive: false);
+            return rock;
+        }
+
+        /// <summary>
+        /// PT-1 (owner playtest item 3): inside the deep gallery, where the runner fell in, the way back up is a choked
+        /// rockfall: the collapse pile and broken rock against the east drift's shoring, a haze of dust that hasn't
+        /// settled, and grit still trickling from the roof. The camera looks at it ("way-back") when the runner wakes.
+        /// </summary>
+        private static void WayBackShut(GameObject props, Vector3 at)
+        {
+            var pile = Decor(props, "collapse_pile", "Way Back (rockfall)", at, 270f, 1.3f);
+            pile.AddComponent<StageMarker>().Id = "way-back";
+            Rubble(props, "Way Back Rubble", at + new Vector3(0.6f, 0f, 1.4f), 5);
+            Rubble(props, "Way Back Rubble", at + new Vector3(0.4f, 0f, -1.5f), 3);
+            Decor(props, "collapse_beams", "Way Back Timbers", at + new Vector3(-0.8f, 0f, 0.4f), 120f, 0.8f);
+            Decor(props, "rubble_small", "Way Back Stones", at + new Vector3(-1.8f, 0f, -0.6f), 40f);
+            Particles(props, "Way Back Dust", at + new Vector3(-1f, 1.2f, 0f), ParticleLook.Dust, 0.35f);
+            // Grit trickling down: a thin, endless fall (the burst version, looping slowly).
+            var trickle = FallingRock(props, "Way Back Trickle", at + new Vector3(-0.3f, 3f, 0f), new Vector3(1.2f, 0.2f, 1.6f), 6, 2f);
+            var main = trickle.main;
+            main.loop = true;
+            main.playOnAwake = true;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.08f);
+            var emission = trickle.emission;
+            emission.SetBursts(new ParticleSystem.Burst[0]);
+            emission.rateOverTime = 3f;
         }
 
         /// <summary>A figure who stands about (no dialogue): background people for a scene.</summary>

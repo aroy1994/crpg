@@ -1,0 +1,13 @@
+{
+  "id": "feat.never",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Never!",
+  "description": "You won't turn on your friends. Whenever you would attack an ally because you are confused or controlled, you can attempt a new save against that effect with a +4 circumstance bonus. On a success you don't attack (the actions are still spent), and if the effect ends you can use your remaining actions normally. Failing doesn't make the effect worse.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

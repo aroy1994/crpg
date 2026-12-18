@@ -1,0 +1,15 @@
+{
+  "id": "feat.destined-victory",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Destined Victory",
+  "description": "Keepsake (worn). Immanence: when an enemy hits you with a melee Strike, you gain +2 status to AC against its next attack before your next turn. Transcendence, Only You and I (1 action; concentrate): an enemy in reach gains +2 circumstance to attack you until the end of your next turn but must save (Will) whenever it tries to move away, attack someone else or cast a spell that leaves you out, the attempt being disrupted on a failure; each time it misses you with a Strike you heal 1d8+5 HP.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 14,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

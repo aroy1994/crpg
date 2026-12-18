@@ -1,0 +1,20 @@
+{
+  "id": "feat.witchwood-seed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witchwood Seed",
+  "description": "Overflow. You plant a cruel seed in a creature you touch: 5d10 piercing damage (Fortitude; immune for 24 hours after; fungus, plant and wood creatures are immune). Success: half damage and -10-foot Speed until the end of its next turn. Failure: clumsy 2 and immobilized until then. Critical failure: double damage, clumsy 2 and immobilized, with a new save each turn.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.plant",
+    "trait.polymorph",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

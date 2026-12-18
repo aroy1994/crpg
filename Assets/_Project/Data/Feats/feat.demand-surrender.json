@@ -1,0 +1,18 @@
+{
+  "id": "feat.demand-surrender",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demand Surrender",
+  "description": "You order a beaten foe to yield. It makes a Will save against your class DC. Critical success: no effect. Success: for 1 round it can't take hostile actions that target you. Failure: as success, and it's fleeing for 1 round. Critical failure: it drops what it holds, lies prone and takes no hostile actions against your side for 1 minute or until one of you attacks it.",
+  "traits": [
+    "trait.commander",
+    "trait.auditory",
+    "trait.incapacitation",
+    "trait.mental"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "Your side outnumbers the foes, and you or an ally has restrained a foe or dropped one to 0 Hit Points since the start of your last turn.",
+  "needsEngineSupport": true
+}

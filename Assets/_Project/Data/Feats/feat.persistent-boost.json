@@ -1,0 +1,18 @@
+{
+  "id": "feat.persistent-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Persistent Boost",
+  "description": "Your offensive boost also deals 1d8 persistent damage of its type.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.inventor.offensive-boost"
+    }
+  ],
+  "needsEngineSupport": true
+}

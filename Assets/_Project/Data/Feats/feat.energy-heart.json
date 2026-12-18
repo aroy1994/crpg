@@ -1,0 +1,14 @@
+{
+  "id": "feat.energy-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Heart",
+  "description": "Pick acid, cold, electricity or fire. One of your eidolon's unarmed attacks deals that damage, and it gains resistance to it equal to half your level (minimum 1).",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-transcendence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Transcendence",
+  "description": "Your eidolon gains the transcendence ability of its type, and one of its attribute modifiers rises by 1.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

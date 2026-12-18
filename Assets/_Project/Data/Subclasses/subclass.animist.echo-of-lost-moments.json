@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.echo-of-lost-moments",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Echo of Lost Moments",
+  "description": "A spirit born of memories everyone has forgotten, left behind when time was bent. It prefers orderly, careful hosts and lends spells that shift a creature's moment or show past and future. Apparition skills: Fortune-Telling Lore and Genealogy Lore. Apparition spells: cantrip figment, rank 1 déjà vu, rank 2 dispel magic, rank 3 curse of lost time, rank 4 vision of death, rank 5 illusory scene, rank 6 phantasmal calamity, rank 7 retrocognition, rank 8 quandary, rank 9 foresight. Vessel spell: store time. Avatar form (supreme incarnation): Devourer of Lost Time: Speed 30 feet, fly Speed 50 feet; devour potential (reach 15 feet, void) 6d10+6 void; scream of loss (range 120 feet, void) 6d6+6 void.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.figment"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.deja-vu"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.dispel-magic"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.curse-of-lost-time"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.vision-of-death"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.illusory-scene"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.phantasmal-calamity"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.retrocognition"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.quandary"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.foresight"
+    }
+  ],
+  "initialFocusSpell": "spell.store-time"
+}

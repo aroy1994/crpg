@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.tactical-takedown",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tactical Takedown",
+  "description": "Offensive tactic. Up to two squadmates in your banner's aura can Stride up to half their Speed as a reaction. If both end next to the same foe, it must succeed at a Reflex save against your class DC or fall prone.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

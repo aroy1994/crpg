@@ -1,0 +1,15 @@
+{
+  "id": "feat.defensive-swap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Swap",
+  "description": "You and a friend cover each other. You and the adjacent ally trade places, and whichever of you wasn't the target becomes the target of the attack.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You or a willing adjacent ally are targeted by an attack.",
+  "needsEngineSupport": true
+}

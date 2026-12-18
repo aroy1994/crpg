@@ -1,0 +1,19 @@
+{
+  "id": "feat.mercenary-reversal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mercenary Reversal",
+  "description": "Outnumbered, you talk a foe into changing sides. It makes a Will save against your class DC. Critical success: it refuses and is immune for 24 hours. Success: it's stunned 1 while it thinks it over. Failure: it fights for you for the rest of the battle (controlled), with a new Will save whenever it takes damage or you order it against its nature. Critical failure: as failure, and if it survives it hands over its coin as tribute.",
+  "traits": [
+    "trait.commander",
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.mental"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "Your side is outnumbered by foes.",
+  "needsEngineSupport": true
+}

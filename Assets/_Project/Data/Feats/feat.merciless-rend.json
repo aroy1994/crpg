@@ -1,0 +1,16 @@
+{
+  "id": "feat.merciless-rend",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Merciless Rend",
+  "description": "After two consecutive slashing unarmed hits on the same foe this turn, your eidolon automatically deals its secondary attack's damage to it.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

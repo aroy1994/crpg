@@ -1,0 +1,14 @@
+{
+  "id": "feat.spell-parry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Parry",
+  "description": "With a hand free, you raise a magical guard: +1 circumstance bonus to AC and to saves against spells that target you, until the start of your next turn.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

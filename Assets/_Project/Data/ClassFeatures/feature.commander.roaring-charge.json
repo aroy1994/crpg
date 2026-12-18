@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.roaring-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Roaring Charge",
+  "description": "Master tactic, once per 10 minutes. Every squadmate in your banner's aura can Stride up to twice their Speed straight at a foe as a reaction. Then every creature within 10 feet of a squadmate makes a Will save against your class DC: frightened 1 on a success, frightened 2 on a failure, frightened 3 and fleeing for 1 round on a critical failure (emotion, fear, incapacitation, mental).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

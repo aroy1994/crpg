@@ -1,0 +1,15 @@
+{
+  "id": "feat.reactive-dismissal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Dismissal",
+  "description": "When your eidolon would take damage, you dismiss it, cutting the damage by twice your level; you can't manifest it again until the end of your next turn.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your eidolon would take damage.",
+  "needsEngineSupport": true
+}

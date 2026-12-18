@@ -1,0 +1,18 @@
+{
+  "id": "feat.link-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Link Focus",
+  "description": "When you Refocus, you refill your whole focus pool.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.summoner.link-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

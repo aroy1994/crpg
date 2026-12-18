@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.instant-manifestation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instant Manifestation",
+  "description": "You can Manifest your Eidolon with a single action instead of three.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

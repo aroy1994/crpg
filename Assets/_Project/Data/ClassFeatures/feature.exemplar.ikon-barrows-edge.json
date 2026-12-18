@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-barrows-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barrow's Edge",
+  "description": "Keepsake. A slashing or piercing melee weapon that rattles in its sheath, hungry for violence. Immanence: 1 extra spirit damage per weapon damage die, or 3 per die against a creature below half its maximum HP (it rattles harder when such a foe is in reach). Transcendence, Drink of my Foes (1 action; healing, vitality; your last action was a successful Strike with it): you regain HP equal to half the damage dealt.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

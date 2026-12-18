@@ -1,0 +1,13 @@
+{
+  "id": "feat.phalanx-formation-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Phalanx Formation",
+  "description": "You know how to clear a line of fire. You don't give enemies lesser cover against your allies' attacks.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

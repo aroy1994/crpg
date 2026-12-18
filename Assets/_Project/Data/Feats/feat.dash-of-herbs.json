@@ -1,0 +1,20 @@
+{
+  "id": "feat.dash-of-herbs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dash of Herbs",
+  "description": "Healing herbs drift to a living creature within 30 feet: it regains 2d8+4 HP (d10s if you chose injuries) and can attempt a new save against confusion, disease, poison or sickness, whichever you chose. It is immune for 10 minutes. You can also season a meal for up to six people. Healing +1d8 every 2 levels after 6th.",
+  "traits": [
+    "trait.healing",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.vitality",
+    "trait.wood"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

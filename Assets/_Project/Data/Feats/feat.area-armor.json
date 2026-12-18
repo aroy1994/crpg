@@ -1,0 +1,13 @@
+{
+  "id": "feat.area-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Area Armor",
+  "description": "Your armor shelters those beside you from blasts. While you wear medium or heavy armor, adjacent allies gain a +1 circumstance bonus to Reflex saves against area effects (+2 if you are a master in that armor).",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

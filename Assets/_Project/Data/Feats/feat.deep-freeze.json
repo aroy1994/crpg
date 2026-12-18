@@ -1,0 +1,16 @@
+{
+  "id": "feat.deep-freeze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep Freeze",
+  "description": "A jet of supercooled fluid hits a creature within 60 feet for cold damage equal to your level and slows its Speed, depending on its Reflex save. It has a bigger unstable version.",
+  "traits": [
+    "trait.cold",
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

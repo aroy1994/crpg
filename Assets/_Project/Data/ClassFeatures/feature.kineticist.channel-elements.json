@@ -1,0 +1,14 @@
+{
+  "id": "feature.kineticist.channel-elements",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channel Elements",
+  "description": "You open your inner well: your kinetic aura activates, and as part of this action you can make a 1-action Elemental Blast or use a 1-action stance impulse. It has the traits of all your kinetic elements.",
+  "traits": [
+    "trait.aura",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "classId": "class.kineticist",
+  "actions": "1"
+}

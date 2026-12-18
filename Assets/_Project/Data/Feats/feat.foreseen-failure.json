@@ -1,0 +1,18 @@
+{
+  "id": "feat.foreseen-failure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foreseen Failure",
+  "description": "Once a day, when a spell of yours does nothing because every attack critically missed or every target critically saved, you see it coming: the slot is spent but you immediately cast a different spell instead.",
+  "traits": [
+    "trait.fortune",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "A spell you cast has no effect because every attack roll critically failed or every target critically succeeded at its save.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

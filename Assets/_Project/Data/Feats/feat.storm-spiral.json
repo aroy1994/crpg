@@ -1,0 +1,20 @@
+{
+  "id": "feat.storm-spiral",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Storm Spiral",
+  "description": "A small thunderstorm bursts in a 20-foot burst within 60 feet: 3d12 electricity and 1d10 sonic damage (basic Reflex). A creature that fails is deafened until the end of its next turn (1 minute on a critical failure). Creatures in metal armor or made of metal take a -1 circumstance penalty to the save. The electricity grows by 1d12 every 3 levels after 8th.",
+  "traits": [
+    "trait.air",
+    "trait.electricity",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.sonic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.eidolon-weapon-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eidolon Weapon Specialization",
+  "description": "Your eidolon deals 2 extra damage with unarmed attacks it is an expert in, 3 if master and 4 if legendary.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

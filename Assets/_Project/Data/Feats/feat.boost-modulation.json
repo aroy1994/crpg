@@ -1,0 +1,19 @@
+{
+  "id": "feat.boost-modulation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boost Modulation",
+  "description": "You learn two more offensive boosts and can switch between them with an Interact action.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.inventor.offensive-boost"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feature.magus.arcane-cascade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Cascade",
+  "description": "You enter a stance that runs magic through your body and blade. Your melee Strikes become magical and deal 1 extra force damage, and you gain resistance 1 to damage from spells; both rise to 2 with weapon specialization and 3 with greater weapon specialization. If you cast a spell earlier this turn, the extra damage can take one of that spell's damage types instead of force.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.stance"
+  ],
+  "classId": "class.magus",
+  "actions": "1",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight",
+    "strikeDamage": {
+      "value": 1,
+      "damageType": "force",
+      "meleeOnly": true,
+      "type": "untyped"
+    },
+    "log": "{0} enters Arcane Cascade."
+  }
+}

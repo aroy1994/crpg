@@ -1,0 +1,15 @@
+{
+  "id": "feat.infinite-blades-celestial-arrow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Infinite Blades Celestial Arrow",
+  "description": "Keepsake (ranged weapon). Immanence: a hit also deals spirit damage equal to the weapon's damage dice to up to two enemies next to the target. Transcendence, Heaven Rains an Ending (3 actions): one ranged Strike at -2 against every enemy in a cone as long as the first range increment, rolling damage once and dealing it all as spirit damage.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 14,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

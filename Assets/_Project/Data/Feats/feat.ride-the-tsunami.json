@@ -1,0 +1,18 @@
+{
+  "id": "feat.ride-the-tsunami",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ride the Tsunami",
+  "description": "Overflow. A wall of water crashes out in a 60-foot cone or 120-foot line (90 or 180 in water): 10d10 bludgeoning damage (basic Reflex), pushing creatures that fail 20 feet (40 on a critical failure), sweeping small loose objects to the far edge and putting out ordinary fires. Afterward you can Swim in a straight line to any point in the area.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

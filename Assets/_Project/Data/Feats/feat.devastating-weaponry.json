@@ -1,0 +1,19 @@
+{
+  "id": "feat.devastating-weaponry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devastating Weaponry",
+  "description": "You Strike with your weapon innovation against every foe within 30 feet, not raising your multiple attack penalty until all attacks are made.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.weapon"
+    }
+  ],
+  "needsEngineSupport": true
+}

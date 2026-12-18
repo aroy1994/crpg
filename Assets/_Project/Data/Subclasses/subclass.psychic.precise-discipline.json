@@ -1,0 +1,19 @@
+{
+  "id": "subclass.psychic.precise-discipline",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precise Discipline",
+  "description": "You work your power by careful calculation, weighing forces before you move them. Your key attribute is Intelligence, and your psyche action is Calculate Threats.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "subconscious-mind",
+  "keyAttributeOption": "intelligence",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.psychic.calculate-threats"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.wiles-on-the-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wiles on the Wind",
+  "description": "You set a spoken lie loose on the wind: an auditory illusion up to four voices loud from a square within 500 feet, lasting until the end of your next turn (you can Sustain it). Creatures within 40 feet of it can be made to attempt a Will save; on a success they disbelieve it and are immune for 1 hour; on a failure they are fascinated by it until the end of their next turn (for 1 minute on a critical failure).",
+  "traits": [
+    "trait.air",
+    "trait.auditory",
+    "trait.illusion",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.tamper",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tamper",
+  "description": "With a free hand, you meddle with the weapon or armor of a foe in your reach, rolling Crafting against its Reflex DC. A tampered weapon gives a circumstance penalty to attack and damage rolls with it; tampered armor leaves the foe off-guard and slower. On a critical success the effect lasts until the foe Interacts to fix it.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

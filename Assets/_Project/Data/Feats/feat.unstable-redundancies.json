@@ -1,0 +1,15 @@
+{
+  "id": "feat.unstable-redundancies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unstable Redundancies",
+  "description": "You automatically succeed at an unstable flat check, then need 10 minutes to reset the redundancies.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You would attempt the flat check for an unstable action and haven't rolled it yet.",
+  "needsEngineSupport": true
+}

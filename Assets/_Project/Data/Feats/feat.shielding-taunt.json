@@ -1,0 +1,16 @@
+{
+  "id": "feat.shielding-taunt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielding Taunt",
+  "description": "You bang on your shield to get attention. Raise a Shield, then Taunt a creature; the Taunt gains the auditory trait.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a shield.",
+  "needsEngineSupport": true
+}

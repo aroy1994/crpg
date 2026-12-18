@@ -1,0 +1,18 @@
+{
+  "id": "feat.timber-sentinel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Timber Sentinel",
+  "description": "A slim tree springs up within 30 feet as the protector tree spell at half your level rounded up. Using it again ends the last one, leaving an ordinary tree.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

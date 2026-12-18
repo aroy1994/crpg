@@ -1,0 +1,17 @@
+{
+  "id": "feat.metal-carapace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Metal Carapace",
+  "description": "Rusted plates cover you as armor for 10 minutes (Dismiss to end): medium armor using your best armor proficiency, AC +3, Dex cap +2, check penalty -2, Speed -5 feet, Strength +2, Bulk 2, plate group, noisy. You can also form a rusty steel shield (steel shield statistics) in a free hand that you can Shield Block with and that still counts as a free hand for impulses. A critical hit shatters the armor. Every 3 levels after 1st the shield gains Hardness 1, HP 4 and BT 2.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

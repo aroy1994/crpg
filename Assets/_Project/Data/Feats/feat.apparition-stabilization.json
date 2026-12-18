@@ -1,0 +1,15 @@
+{
+  "id": "feat.apparition-stabilization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition Stabilization",
+  "description": "Your apparition steadies your casting: when a reaction would disrupt your spellcasting, roll a DC 15 flat check; on a success it isn't disrupted. The DC drops to 13 with third apparition and to 10 with fourth apparition.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.wandering"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.summoners-call",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summoner's Call",
+  "description": "When you or your eidolon take damage and it is more than 5 feet away, it teleports to a space next to you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.summoner",
+    "trait.teleportation"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You or your eidolon take damage from a foe or hazard.",
+  "needsEngineSupport": true
+}

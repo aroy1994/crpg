@@ -1,0 +1,18 @@
+{
+  "id": "feat.seven-part-link",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seven-part Link",
+  "description": "Your Paired Link can join you to up to six willing allies. Linked allies can also target other linked allies within 30 feet with touch spells.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.paired-link"
+    }
+  ],
+  "needsEngineSupport": true
+}

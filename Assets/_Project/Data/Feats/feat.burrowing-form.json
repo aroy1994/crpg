@@ -1,0 +1,14 @@
+{
+  "id": "feat.burrowing-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burrowing Form",
+  "description": "Your eidolon gains a burrow Speed of 15 feet.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

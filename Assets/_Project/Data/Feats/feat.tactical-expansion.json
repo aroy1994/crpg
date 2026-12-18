@@ -1,0 +1,14 @@
+{
+  "id": "feat.tactical-expansion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tactical Expansion",
+  "description": "Add two more tactics you qualify for to your folio. This doesn't change how many you can prepare. You can take this feat more than once.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

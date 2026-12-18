@@ -1,0 +1,13 @@
+{
+  "id": "feat.long-distance-taunt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Long-distance Taunt",
+  "description": "Your challenges carry. You can Taunt a target up to 120 feet away.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

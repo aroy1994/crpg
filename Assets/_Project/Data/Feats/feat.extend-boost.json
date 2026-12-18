@@ -1,0 +1,16 @@
+{
+  "id": "feat.extend-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extend Boost",
+  "description": "You learn the extend boost link spell.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.extend-boost"
+  }
+}

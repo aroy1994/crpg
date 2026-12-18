@@ -1,0 +1,10 @@
+{
+  "id": "subclass.exemplar.healer-of-the-world",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healer of the World",
+  "description": "Sovereignty epithet. After you Spark Transcendence, choose any willing or unconscious creatures in a 30-foot emanation: dying ones stop dying and stay unconscious at 0 HP, and the rest gain 10 temporary HP until your next turn (healing, vitality).",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "sovereignty-epithet"
+}

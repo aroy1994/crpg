@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-skin-hard-as-horn",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Skin Hard as Horn",
+  "description": "Keepsake. Imbued in the skin, attuned each day to bludgeoning, piercing or slashing, with one weak spot. Immanence: resistance to that type equal to half your level, except against critical hits. Transcendence, Crash against Me (1 action): until your next turn the resistance equals your level, and an attacker using that damage type who misses you or deals no damage is off-guard and takes -2 circumstance to attacks with that weapon until its next turn.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

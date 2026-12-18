@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.fey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fey",
+  "description": "A trickster from the wild places beyond the hedge. Primal; Small or Medium; Con +0, Int +1, Wis -1, Cha +3; low-light vision; Speed 25 feet. Initial: Fey Gift Spells, letting you also learn arcane illusion and mental spells as primal spells, and giving your eidolon Magical Understudy. Symbiosis: your eidolon gains Magical Adept. Transcendence: your eidolon keeps a contingency spell ready each day.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "primal",
+  "trainedSkills": [
+    "skill.deception",
+    "skill.nature"
+  ]
+}

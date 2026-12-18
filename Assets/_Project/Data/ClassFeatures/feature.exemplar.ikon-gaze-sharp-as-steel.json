@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-gaze-sharp-as-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gaze Sharp as Steel",
+  "description": "Keepsake. Imbued in the eyes. Immanence: +1 status bonus to Perception and +2 status bonus to AC against ranged attacks. Transcendence, A Moment Unending (1 action; concentrate, prediction): your next successful Strike before the end of your next turn deals an extra 1d6 precision damage (2d6 at 10th level, 3d6 at 18th).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

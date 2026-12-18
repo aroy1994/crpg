@@ -1,0 +1,19 @@
+{
+  "id": "feat.instinctive-maneuvers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instinctive Maneuvers",
+  "description": "While you Relinquish Control you can also Grapple, Reposition, Shove and Trip, with a +2 status bonus to those Athletics checks.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.relinquish-control"
+    }
+  ],
+  "needsEngineSupport": true
+}

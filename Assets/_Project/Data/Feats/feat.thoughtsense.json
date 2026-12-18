@@ -1,0 +1,14 @@
+{
+  "id": "feat.thoughtsense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thoughtsense",
+  "description": "You sense thinking minds within 30 feet as a vague sense, which becomes imprecise while your psyche is unleashed. Mindless creatures and those immune to mental effects don't register.",
+  "traits": [
+    "trait.mental",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

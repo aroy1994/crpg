@@ -1,0 +1,19 @@
+{
+  "id": "feat.banners-inspiration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Banner's Inspiration",
+  "description": "You wave your banner to drive out fear. Each ally your banner affects lowers their frightened value by 1 and can attempt a new save against one mental effect on them. Anyone who rerolls a save this way can't benefit again for 10 minutes.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.emotion",
+    "trait.flourish",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.blazing-spirit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blazing Spirit",
+  "description": "Fire wraps you: you gain resistance equal to your level against the triggering damage, and the attacker takes 1d6 fire and 1 persistent fire damage (2d6 and 2 at 12th level, 3d6 and 3 at 18th).",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.fire",
+    "trait.wandering"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature damages you with a melee attack.",
+  "frequency": "once per 10 minutes",
+  "requirements": "You are attuned to an apparition that teaches Battlegrounds Lore or Volcano Lore.",
+  "needsEngineSupport": true
+}

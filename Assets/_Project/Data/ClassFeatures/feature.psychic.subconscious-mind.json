@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.subconscious-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Subconscious Mind",
+  "description": "The hidden source of your power. It sets your key attribute, shapes how your spells look, and gives you a psyche action to use while your psyche is unleashed.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

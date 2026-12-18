@@ -1,0 +1,20 @@
+{
+  "id": "feat.rising-hurricane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rising Hurricane",
+  "description": "Overflow; composite (air and water). A hurricane 30 feet wide and 40 feet tall rises within 120 feet: 2d6 bludgeoning damage (basic Fortitude), and creatures that fail are lifted, moved 5 feet and dropped (taking falling damage unless they can fly). Every 3 levels after 6th: +1d6 damage and +5 feet of height.",
+  "traits": [
+    "trait.air",
+    "trait.composite",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

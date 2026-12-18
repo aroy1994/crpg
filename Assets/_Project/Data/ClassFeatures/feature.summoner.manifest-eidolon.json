@@ -1,0 +1,15 @@
+{
+  "id": "feature.summoner.manifest-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Manifest Eidolon",
+  "description": "Your eidolon appears in an open space next to you and can take one action at once; if it is already here, it leaves instead. It unmanifests if forced more than 100 feet away, if you drop to 0 HP, or if it would die.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summoner",
+    "trait.teleportation"
+  ],
+  "classId": "class.summoner",
+  "actions": "3"
+}

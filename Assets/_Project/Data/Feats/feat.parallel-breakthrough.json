@@ -1,0 +1,13 @@
+{
+  "id": "feat.parallel-breakthrough",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Parallel Breakthrough",
+  "description": "You gain one psi cantrip from another conscious mind, either its unique surface cantrip or one of its common cantrips with that mind's extra benefit and amp. You gain nothing else from that mind.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

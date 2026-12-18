@@ -1,0 +1,16 @@
+{
+  "id": "feat.counter-thought",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Counter Thought",
+  "description": "When a foe casts a mental spell you can see, you spend one of your own slots that could hold a mental spell to try to counteract it.",
+  "traits": [
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature Casts a Spell with the mental trait.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Innovation",
+  "description": "Your invention is a weapon you rebuilt from the ground up: any level-0 simple or martial weapon, or an advanced weapon you treat as martial with the advanced design modification. Firearms are kept for later and appear only if firearms are turned on.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "innovation"
+}

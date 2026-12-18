@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.inventor-feats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventor Feats",
+  "description": "At 1st level and every even level after it, you gain an inventor class feat.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

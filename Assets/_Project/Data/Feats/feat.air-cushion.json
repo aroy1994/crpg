@@ -1,0 +1,18 @@
+{
+  "id": "feat.air-cushion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Air Cushion",
+  "description": "An updraft slows the creature's fall to 60 feet per round, and it takes no falling damage when it lands. The cushion lasts up to 1 minute, and you can have only one at a time. At 8th level the range is 120 feet and one reaction can catch up to 5 falling creatures.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within 60 feet is falling.",
+  "needsEngineSupport": true
+}

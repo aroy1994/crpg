@@ -1,0 +1,16 @@
+{
+  "id": "feat.piercing-jab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Piercing Jab",
+  "description": "Your eidolon impales a foe with its piercing primary attack, grabbing it on a hit; when it gets free, it bleeds for persistent damage equal to the attack's dice.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

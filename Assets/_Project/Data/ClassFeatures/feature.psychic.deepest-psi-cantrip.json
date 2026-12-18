@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.deepest-psi-cantrip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deepest Psi Cantrip",
+  "description": "Your conscious mind gives you its third unique psi cantrip (minimum rank 5).",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

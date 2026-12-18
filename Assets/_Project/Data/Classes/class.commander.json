@@ -1,0 +1,375 @@
+{
+  "id": "class.commander",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Commander",
+  "description": "An officer who wins fights by shouting the right order at the right time. Commanders drill their companions in battle tactics, carry a banner that steadies nerves, and turn a band of fighters into a squad.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-commander",
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "intelligence"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.society",
+      "skill.lore.warfare"
+    ],
+    "additionalSkills": 2,
+    "addIntelligence": true
+  },
+  "subclassChoices": [],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "trained"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.heavy",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.commander.commanders-banner",
+        "feature.commander.tactics",
+        "feature.commander.drilled-reactions",
+        "feature.commander.shield-block",
+        "feature.commander.commander-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "grantedFeats": [
+        "feat.shield-block"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "skill.lore.warfare",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.commander.warfare-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.commander.military-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        },
+        {
+          "key": "skill.lore.warfare",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.commander.expert-tactician",
+        "feature.commander.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.commander.fortitude-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.heavy",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.commander.armor-expertise",
+        "feature.commander.commanding-will"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.commander.perception-mastery",
+        "feature.commander.weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "master"
+        },
+        {
+          "key": "class-dc",
+          "rank": "master"
+        },
+        {
+          "key": "skill.lore.warfare",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.commander.battlefield-intuition",
+        "feature.commander.greater-weapon-specialization",
+        "feature.commander.master-tactician"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        },
+        {
+          "key": "armor.heavy",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.commander.armor-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.commander.legendary-tactician"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

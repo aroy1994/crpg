@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.psychic-feats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psychic Feats",
+  "description": "At 2nd level and every even level after it, you gain a psychic class feat.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

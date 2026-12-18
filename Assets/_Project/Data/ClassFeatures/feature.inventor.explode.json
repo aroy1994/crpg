@@ -1,0 +1,15 @@
+{
+  "id": "feature.inventor.explode",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explode",
+  "description": "You make your innovation blow off its excess energy on purpose. Every creature in a 5-foot emanation around you (or around your construct innovation) takes 2d6 fire damage with a basic Reflex save against your class DC. The damage rises by 1d6 at 3rd level and every level after. Like all unstable actions, roll a DC 15 flat check afterward; on a failure you can't use unstable actions until you spend 10 minutes retuning, and on a critical failure you also take fire damage equal to half your level.",
+  "traits": [
+    "trait.fire",
+    "trait.inventor",
+    "trait.manipulate",
+    "trait.unstable"
+  ],
+  "classId": "class.inventor",
+  "actions": "2"
+}

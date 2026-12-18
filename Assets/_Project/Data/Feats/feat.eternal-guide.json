@@ -1,0 +1,15 @@
+{
+  "id": "feat.eternal-guide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Guide",
+  "description": "Pick a settlement of at least 100 people. If you die and aren't brought back within 24 hours, and nothing else holds your soul, your apparition carries your soul, body and belongings there and you are reborn.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 20,
+  "featType": "class",
+  "frequency": "once per week",
+  "needsEngineSupport": true
+}

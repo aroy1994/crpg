@@ -1,0 +1,29 @@
+{
+  "id": "spell.force-fang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Force Fang",
+  "description": "Your weapon flickers into a spike of pure force that deals 1d4+1 force damage to a creature within your melee reach, with no attack roll. If you can Spellstrike at range, you can instead hit a creature within your weapon's first range increment. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.force",
+    "trait.magus",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "your melee reach",
+  "targets": "1 creature",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 1d4+1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Automatic force damage at weapon reach; recharges Spellstrike."
+}

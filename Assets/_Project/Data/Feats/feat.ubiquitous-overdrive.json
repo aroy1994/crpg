@@ -1,0 +1,18 @@
+{
+  "id": "feat.ubiquitous-overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ubiquitous Overdrive",
+  "description": "Up to six allies chosen each day share your overdrive whenever you Overdrive, if they are within 30 feet.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shared-overdrive"
+    }
+  ],
+  "needsEngineSupport": true
+}

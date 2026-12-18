@@ -1,0 +1,18 @@
+{
+  "id": "feat.call-implement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Call Implement",
+  "description": "You tug on the bond with your implement, and it turns up in your free hand if it was within 1 mile. If someone is holding it, they can keep it with a Will save against your class DC, and then you can't try again until midnight.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.arcane",
+    "trait.manipulate",
+    "trait.teleportation"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a free hand.",
+  "needsEngineSupport": true
+}

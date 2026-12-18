@@ -1,0 +1,20 @@
+{
+  "id": "spell.shielding-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielding Strike",
+  "description": "Your attack lifts your guard. Raise your Shield (or cast shield if you know it), then make a melee Strike. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Delivered by the magus itself: needs a Strike inside a spell."
+}

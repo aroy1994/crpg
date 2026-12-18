@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.perception-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perception Expertise",
+  "description": "Your Perception proficiency rises to expert.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

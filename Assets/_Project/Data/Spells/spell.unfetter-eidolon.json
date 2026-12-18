@@ -1,0 +1,26 @@
+{
+  "id": "spell.unfetter-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfetter Eidolon",
+  "description": "You loosen your bond so your eidolon can roam any distance from you. It gains +1 status to saves and DCs against being grabbed, immobilized or restrained, and the Reposition and Swallow Whole actions. If it is more than 100 feet away when the spell ends, it unmanifests.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "your eidolon",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

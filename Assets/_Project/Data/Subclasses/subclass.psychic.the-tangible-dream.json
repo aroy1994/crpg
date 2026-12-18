@@ -1,0 +1,66 @@
+{
+  "id": "subclass.psychic.the-tangible-dream",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Tangible Dream",
+  "description": "You pull shapes of light and force out of your imagination. Your figment reaches 60 feet and can move 15 feet when Sustained to Create a Diversion, and you can cast shield on an ally within 30 feet (you still use your own reaction to block); each gains an amp. Unique psi cantrips: imaginary weapon, then astral rain and hologram cage.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "conscious-mind",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.figment"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.shield"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.imaginary-weapon"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.dizzying-colors"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.invisibility"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.containment"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.scintillating-safeguard"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.project-image"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.confusing-colors"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.resplendent-mansion"
+    }
+  ],
+  "levels": [
+    {
+      "level": 6,
+      "features": [
+        "feature.psychic.deeper-psi-cantrip"
+      ]
+    },
+    {
+      "level": 10,
+      "features": [
+        "feature.psychic.deepest-psi-cantrip"
+      ]
+    }
+  ]
+}

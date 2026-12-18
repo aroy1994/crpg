@@ -1,0 +1,19 @@
+{
+  "id": "feat.arcane-shroud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Shroud",
+  "description": "Pick three of false vitality, fleet step, invisibility, mountain resilience, resist energy and see the unseen. When you enter Arcane Cascade, one of them affects you until the end of your next turn.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.arcane-cascade"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

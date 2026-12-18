@@ -1,0 +1,18 @@
+{
+  "id": "feat.tremor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tremor",
+  "description": "Overflow. The ground shakes in a 10-foot burst within 30 feet: 1d8 bludgeoning damage (basic Fortitude against your class DC), and a creature that critically fails is knocked prone. Earth and stone in the area are difficult terrain until the start of your next turn. Damage +1d8 every 2 levels after 1st.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

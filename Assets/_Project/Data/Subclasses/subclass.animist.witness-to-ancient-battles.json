@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.witness-to-ancient-battles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Witness to Ancient Battles",
+  "description": "A grim spirit of old battlefields: a soldier who never came home, a warrior who died unsatisfied, or the gathered soul of a field that saw too much death. Apparition skills: Battlegrounds Lore and Heraldry Lore. Apparition spells: cantrip shield, rank 1 sure strike, rank 2 enlarge, rank 3 ghostly weapon, rank 4 weapon storm, rank 5 invoke spirits, rank 6 phantasmal calamity, rank 7 true target, rank 8 canticle of everlasting grief, rank 9 weapon of judgment. Vessel spell: embodiment of battle. Avatar form (supreme incarnation): General of Endless Battle: Speed 70 feet, immune to immobilized; final strike (agile, fatal d12, reach 15 feet) 6d8+6 slashing.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.shield"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.sure-strike"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.enlarge"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.ghostly-weapon"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.weapon-storm"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.invoke-spirits"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.phantasmal-calamity"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.true-target"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.canticle-of-everlasting-grief"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.weapon-of-judgment"
+    }
+  ],
+  "initialFocusSpell": "spell.embodiment-of-battle"
+}

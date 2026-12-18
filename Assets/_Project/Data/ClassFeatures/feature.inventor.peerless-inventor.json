@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.peerless-inventor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peerless Inventor",
+  "description": "You gain the Inventor skill feat, letting you design and craft new formulas.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

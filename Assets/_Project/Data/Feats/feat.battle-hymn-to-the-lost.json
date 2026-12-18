@@ -1,0 +1,29 @@
+{
+  "id": "feat.battle-hymn-to-the-lost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle Hymn to the Lost",
+  "description": "You Strike, and hit or miss, the spirits of fallen warriors charge with you through a 30-foot cone (melee) or a 10-foot emanation around the target (ranged): enemies take 2d10 bludgeoning, piercing or slashing damage (basic Reflex), +1d10 at 12th level and every 4 levels after. Dying allies in the area regain HP equal to the damage you rolled (healing, vitality).",
+  "traits": [
+    "trait.concentrate",
+    "trait.divine",
+    "trait.exemplar"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.exemplar.of-verse-unbroken"
+        },
+        {
+          "subclass": "subclass.exemplar.peerless-under-heaven"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

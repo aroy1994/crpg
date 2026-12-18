@@ -1,0 +1,18 @@
+{
+  "id": "feat.crawling-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crawling Fire",
+  "description": "A Small beast of flame appears within 30 feet until the end of your next turn (Sustain up to 1 minute; each Sustain moves it 40 feet). You sense from its space, and your fire impulses (except aura ones) can start from it. It uses your defenses, is immune to fire, and damage to it hits you instead (once per effect). It can be Medium at 8th, Large at 10th and Huge at 14th level.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

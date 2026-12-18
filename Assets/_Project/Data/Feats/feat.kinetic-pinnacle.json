@@ -1,0 +1,13 @@
+{
+  "id": "feat.kinetic-pinnacle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kinetic Pinnacle",
+  "description": "Elements pour from you without pause. You are permanently quickened, and you can use the extra action only to Channel Elements, make a 1-action Elemental Blast or use a 1-action stance impulse.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

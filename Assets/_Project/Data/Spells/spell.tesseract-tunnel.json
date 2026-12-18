@@ -1,0 +1,27 @@
+{
+  "id": "spell.tesseract-tunnel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tesseract Tunnel",
+  "description": "You open a portal where you stand, Stride, and open its exit where you stop. Until your next turn anyone entering the first portal can step out of the second. Amp: you open the exit anywhere within your Speed and can teleport there at once; the tunnel works both ways and lasts 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Deepest psi cantrip: minimum rank 5 (psychic level 10). Portal pair."
+}

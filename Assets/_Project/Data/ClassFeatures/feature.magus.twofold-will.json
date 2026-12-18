@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.twofold-will",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twofold Will",
+  "description": "Your Will proficiency rises to master, and when you succeed at a Will save you critically succeed instead.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.deep-roots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deep Roots",
+  "description": "When one target critically fails against your spell that controls it or gives it commands, the commands leave a wound: when it finishes obeying, or the spell is dispelled, it takes 1d6 mental damage per spell rank.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

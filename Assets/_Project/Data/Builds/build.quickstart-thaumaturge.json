@@ -1,0 +1,54 @@
+{
+  "id": "build.quickstart-thaumaturge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wendel Thistlewick",
+  "description": "Quick-start thaumaturge: a halfling relic-seller and road exorcist who sells charms that mostly don't work, and carries one amulet that does.",
+  "ancestryId": "ancestry.halfling",
+  "heritageId": "heritage.gutsy-halfling",
+  "backgroundId": "background.charlatan",
+  "classId": "class.thaumaturge",
+  "subclassIds": [
+    "subclass.thaumaturge.amulet"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma"
+    ],
+    "background": "charisma",
+    "backgroundFree": "constitution",
+    "key": "charisma",
+    "free": [
+      "charisma",
+      "constitution",
+      "dexterity",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.diplomacy",
+    "skill.stealth",
+    "skill.medicine"
+  ],
+  "feats": [
+    "feat.halfling-luck",
+    "feat.root-to-life"
+  ],
+  "weapons": [
+    "item.rapier"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.6",
+    "hair": "hair.wild",
+    "skinColor": "#d8b08a",
+    "hairColor": "#6a3f22",
+    "eyeColor": "#3a5a4a",
+    "clothingColor": "#4a3a4a"
+  },
+  "portrait": "portrait.placeholder-6"
+}

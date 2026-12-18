@@ -1,0 +1,20 @@
+{
+  "id": "feat.calcifying-sand",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Calcifying Sand",
+  "description": "Overflow. Your flesh turns to sand as you are hit: you gain resistance equal to your level to the attack's physical damage, and the attacker attempts a Fortitude save (slowed 1 until the end of its next turn on a failure, petrified until then on a critical failure). It can't trigger this again for 1 hour.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.incapacitation",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature damages you with an unarmed attack or non-reach melee weapon.",
+  "needsEngineSupport": true
+}

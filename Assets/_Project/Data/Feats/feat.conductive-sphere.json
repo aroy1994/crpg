@@ -1,0 +1,19 @@
+{
+  "id": "feat.conductive-sphere",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conductive Sphere",
+  "description": "A floating charged metal ball appears within 30 feet until the end of your next turn (Sustain up to 1 minute). Allies next to it gain electricity resistance equal to your level and the shock rune on Strikes with metal objects. When it appears and on your first Sustain each round, it either flies 20 feet or deals 1d12 electricity to an adjacent creature (basic Reflex). Damage +1d12 every 3 levels after 8th.",
+  "traits": [
+    "trait.electricity",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

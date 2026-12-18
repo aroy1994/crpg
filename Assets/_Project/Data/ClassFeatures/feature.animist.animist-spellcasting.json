@@ -1,0 +1,9 @@
+{
+  "id": "feature.animist.animist-spellcasting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animist and Apparition Spellcasting",
+  "description": "You cast divine spells with Wisdom in two separate ways. Animist spells: you prepare spells from the divine list each day (2 cantrips and one 1st-rank spell at 1st level). Apparition spells: you also have spontaneous slots that cast only spells from your attuned apparitions' repertoire, all of them signature spells: 2 cantrips and one 1st-rank slot at 1st level, one slot for each new rank as you gain it, a second slot for each rank at least 2 below your highest from 10th level, and a third and fourth apparition cantrip at 7th and 15th. Neither set of slots can cast the other's spells. Your primary apparition's vessel spell is a focus spell (pool of 1 Focus Point, Refocus by treating with spirits or telling a story); you can't cast or Sustain the same vessel spell twice in one round.",
+  "traits": [],
+  "classId": "class.animist"
+}

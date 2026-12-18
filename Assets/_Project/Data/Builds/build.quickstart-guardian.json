@@ -1,0 +1,53 @@
+{
+  "id": "build.quickstart-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brunna Gatewright",
+  "description": "Quick-start guardian: a dwarf gate-warden of the Deepdelve Compact who has spent twenty years standing in doorways so that other people don't get hurt.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.guard",
+  "classId": "class.guardian",
+  "subclassIds": [],
+  "boosts": {
+    "ancestry": [
+      "strength"
+    ],
+    "background": "strength",
+    "backgroundFree": "constitution",
+    "key": "strength",
+    "free": [
+      "strength",
+      "constitution",
+      "dexterity",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.medicine",
+    "skill.religion",
+    "skill.crafting"
+  ],
+  "feats": [
+    "feat.unburdened-iron",
+    "feat.shoulder-check"
+  ],
+  "weapons": [
+    "item.warhammer"
+  ],
+  "armor": "item.full-plate",
+  "shield": "item.steel-shield",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.4",
+    "hair": "hair.braided",
+    "skinColor": "#b98a66",
+    "hairColor": "#8a4a24",
+    "eyeColor": "#3a2a1a",
+    "clothingColor": "#4a4a52"
+  },
+  "portrait": "portrait.placeholder-4"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.grudge-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grudge Strike",
+  "description": "You make a melee Strike with a +2 circumstance bonus that deals an extra 2d6 void damage (vitality damage instead against undead and other creatures with void healing).",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.wandering"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are attuned to an apparition that teaches Heraldry Lore or Underworld Lore.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "subclass.exemplar.born-of-the-bones-of-the-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Born of the Bones of the Earth",
+  "description": "Dominion epithet. You gain Energized Spark for earth or fire. Your dominion is stone and soil. On a critical hit against a target standing on earth or stone, it is driven into the ground and immobilized until it Escapes (your class DC; not incorporeal, liquid or burrowing creatures). When you Spark Transcendence on earth or stone, you can shatter a 10-foot emanation into difficult terrain that doesn't hinder you.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "dominion-epithet",
+  "levels": [
+    {
+      "level": 7,
+      "grantedFeats": [
+        "feat.energized-spark"
+      ]
+    }
+  ]
+}

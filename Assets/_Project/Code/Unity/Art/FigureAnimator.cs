@@ -44,6 +44,9 @@ namespace Crpg.Unity.Art
         private int _hits;
         private int _deathVariant;
         private StoryPose _pose;
+        private bool _storyDown;
+        private bool _storySnap;
+        private int _storyVariant = -1;
 
         /// <summary>The last one-off movement asked for (tests read it; a trigger itself is used up within a frame).</summary>
         public AnimationCue LastCue { get; private set; }
@@ -176,12 +179,13 @@ namespace Crpg.Unity.Art
         /// <summary>Falls when the creature goes down, gets up when it's back, lifts the shield when it's raised.</summary>
         private void FollowState(Combatant combatant)
         {
-            var down = CombatAnimationPlanner.IsDown(combatant);
+            var down = CombatAnimationPlanner.IsDown(combatant) || _storyDown;
             if (down != _down || !_seenState)
             {
                 // A body already down when first seen (a loaded scene) lies there; one struck down falls a moment
-                // after the blow starts, with the other reactions.
-                _downSince = _seenState ? Time.time : float.NegativeInfinity;
+                // after the blow starts, with the other reactions. PT-1: a story scene may lay it down at once.
+                _downSince = _seenState && !(_storySnap && down) ? Time.time : float.NegativeInfinity;
+                _storySnap = false;
                 _down = down;
                 if (down)
                 {
@@ -192,7 +196,11 @@ namespace Crpg.Unity.Art
             var showDown = _down && Time.time - _downSince >= CombatAnimationPlanner.ReactionDelaySeconds;
             if (showDown != ShowsDown || !_seenState)
             {
-                if (showDown && combatant != null)
+                if (showDown && _storyDown && _storyVariant >= 0)
+                {
+                    _deathVariant = Mathf.Clamp(_storyVariant, 0, HumanoidAnimatorParameters.DeathStates.Length - 1);
+                }
+                else if (showDown && combatant != null)
                 {
                     _deathVariant = CombatAnimationPlanner.DeathVariant(combatant.Id, HumanoidAnimatorParameters.DeathStates.Length);
                 }
@@ -306,6 +314,22 @@ namespace Crpg.Unity.Art
         }
 
         public StoryPose Pose => _pose;
+
+        /// <summary>
+        /// PT-1: story scenes knock a figure down (thrown by the blast) or lay it down at once (waking on the floor),
+        /// and stand it back up. It falls and rises with the same clips as in a fight.
+        /// </summary>
+        /// <param name="snap">Lying there already (the screen is black), instead of falling.</param>
+        /// <param name="variant">Which fall: an index into <see cref="HumanoidAnimatorParameters.DeathStates"/>; -1 for the usual.</param>
+        public void SetStoryDown(bool down, bool snap = false, int variant = -1)
+        {
+            _storyDown = down;
+            _storySnap = down && snap;
+            _storyVariant = variant;
+        }
+
+        /// <summary>True while a story scene has this figure down.</summary>
+        public bool StoryDown => _storyDown;
 
         private void Set(string parameter, int hash, bool value)
         {

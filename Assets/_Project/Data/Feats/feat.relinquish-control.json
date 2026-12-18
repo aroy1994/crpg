@@ -1,0 +1,16 @@
+{
+  "id": "feat.relinquish-control",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Relinquish Control",
+  "description": "You let your apparition take the reins until the start of your next turn: +4 status bonus to saves against effects that would control you or bend your actions, and +2 circumstance to Recall Knowledge with your apparitions' Lore skills, but your only actions are Recall Knowledge, Step, Strike, casting an apparition or vessel spell, Sustaining a vessel spell, and apparition actions. You must always attune to the apparition you chose when you learned this feat.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "needsEngineSupport": true
+}

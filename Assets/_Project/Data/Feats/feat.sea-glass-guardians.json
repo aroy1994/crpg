@@ -1,0 +1,18 @@
+{
+  "id": "feat.sea-glass-guardians",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sea Glass Guardians",
+  "description": "Stance. Creatures of living water swirl around you and allies in your aura, granting +1 status to AC and saves. If one of you is critically hit or critically fails a save against an enemy or hazard and stays above 0 HP, the guardians heal that creature 4d8+8 HP (d10s in water) and the stance ends. Healing +1d8+4 every 3 levels after 12th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance",
+    "trait.water"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

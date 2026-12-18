@@ -1,0 +1,19 @@
+{
+  "id": "subclass.psychic.gathered-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gathered Lore",
+  "description": "A teacher trained your gift, and you shape each spell with a remembered saying or teaching. Your key attribute is Intelligence, and your psyche action is Recall the Teachings.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "subconscious-mind",
+  "keyAttributeOption": "intelligence",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.psychic.recall-the-teachings"
+      ]
+    }
+  ]
+}

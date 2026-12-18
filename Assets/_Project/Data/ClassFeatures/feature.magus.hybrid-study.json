@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.hybrid-study",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hybrid Study",
+  "description": "Your mix of weapon training and magic forms a fighting style. Your hybrid study gives you a special ability, your first conflux spell, and the studious spells you add from 7th level.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

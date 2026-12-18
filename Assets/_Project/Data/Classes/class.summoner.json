@@ -1,0 +1,773 @@
+{
+  "id": "class.summoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summoner",
+  "description": "Someone bound to an eidolon, a being from beyond who fights at their side and shares their life. Summoners cast a few spells of their eidolon's tradition and act in step with their partner.",
+  "traits": [],
+  "playerSelectableFrom": null,
+  "hitPoints": 10,
+  "startingKit": "build.quickstart-summoner",
+  "keyAttributeOptions": [
+    "charisma"
+  ],
+  "skillTraining": {
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "eidolon",
+      "name": "Eidolon",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "spontaneous",
+    "tradition": null,
+    "attribute": "charisma",
+    "signatureSpellsFrom": 3,
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "repertoire": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.summoner.eidolon",
+        "feature.summoner.manifest-eidolon",
+        "feature.summoner.act-together",
+        "feature.summoner.share-senses",
+        "feature.summoner.summoner-spellcasting",
+        "feature.summoner.spell-repertoire",
+        "feature.summoner.link-spells",
+        "feature.summoner.evolution-feat"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.summoner.summoner-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.summoner.shared-vigilance",
+        "feature.summoner.signature-spells"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "features": [
+        "feature.summoner.eidolon-unarmed-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "features": [
+        "feature.summoner.eidolon-symbiosis",
+        "feature.summoner.eidolon-weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.summoner.expert-spellcaster",
+        "feature.summoner.shared-reflexes"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.summoner.eidolon-defensive-expertise",
+        "feature.summoner.simple-weapon-expertise",
+        "feature.summoner.twin-juggernauts"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.summoner.defensive-robes",
+        "feature.summoner.eidolon-unarmed-mastery",
+        "feature.summoner.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.summoner.greater-eidolon-specialization",
+        "feature.summoner.shared-resolve"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.summoner.eidolon-transcendence",
+        "feature.summoner.master-spellcaster"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "features": [
+        "feature.summoner.eidolon-defensive-mastery",
+        "feature.summoner.instant-manifestation"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

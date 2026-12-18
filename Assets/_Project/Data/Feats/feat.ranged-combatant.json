@@ -1,0 +1,14 @@
+{
+  "id": "feat.ranged-combatant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ranged Combatant",
+  "description": "Your eidolon gains a magical, propulsive ranged unarmed attack (range increment 30 feet, 1d4 damage) of a damage type you choose.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

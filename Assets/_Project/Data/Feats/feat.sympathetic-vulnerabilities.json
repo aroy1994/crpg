@@ -1,0 +1,18 @@
+{
+  "id": "feat.sympathetic-vulnerabilities",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sympathetic Vulnerabilities",
+  "description": "Your vulnerability spreads like a web. With mortal weakness, your Strikes trigger that weakness in any creature that has it, not only the same kind. With personal antithesis on a non-humanoid, the custom weakness also applies to creatures of exactly its kind.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

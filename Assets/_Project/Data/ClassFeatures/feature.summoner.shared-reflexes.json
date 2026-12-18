@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.shared-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Reflexes",
+  "description": "Your and your eidolon's Reflex proficiency rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

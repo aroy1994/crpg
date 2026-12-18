@@ -1,0 +1,20 @@
+{
+  "id": "feat.molten-wire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Molten Wire",
+  "description": "Composite (fire and metal). Make an impulse attack against a creature within 15 feet: on a hit it takes 2d6 slashing and is wrapped in burning wire for 1 minute, clumsy 1 and taking 2d4 fire at the start of each turn (basic Reflex), until it Escapes (your class DC) or destroys the wire (AC 10, 75 HP). Every 4 levels after 6th: +1d6 slashing, +1d4 fire, +25 HP.",
+  "traits": [
+    "trait.attack",
+    "trait.composite",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

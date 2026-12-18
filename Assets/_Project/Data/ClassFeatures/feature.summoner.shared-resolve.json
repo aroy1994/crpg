@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.shared-resolve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shared Resolve",
+  "description": "Your and your eidolon's Will proficiency rises to master, and when either of you succeeds at a Will save, it's a critical success instead.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

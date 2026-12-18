@@ -1,0 +1,13 @@
+{
+  "id": "feat.become-thought",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Become Thought",
+  "description": "You become partly pure thought: resistance 10 to physical damage and weakness 5 to mental damage, and you can change your appearance at will as illusory disguise. Once a year, if you die, you rebuild yourself the next day from the memory of someone who remembers you.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

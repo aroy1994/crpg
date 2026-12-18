@@ -152,6 +152,9 @@ namespace Crpg.Game.Combat
         /// <summary>HH-4: the investigator's stratagem: the foe, the d20 already rolled (0 once used) and the round.</summary>
         public Combatant StratagemTarget { get; set; }
 
+        /// <summary>HH-5: the thaumaturge's personal antithesis (Exploit Vulnerability), for the fight.</summary>
+        public Combatant AntithesisTarget { get; set; }
+
         public int StratagemRoll { get; set; }
 
         public int StratagemRound { get; set; } = -1;
@@ -314,6 +317,7 @@ namespace Crpg.Game.Combat
             Panache = false;
             PanacheEndsAfterRound = null;
             StratagemTarget = null;
+            AntithesisTarget = null;
             StratagemRoll = 0;
             StratagemRound = -1;
             PreyPrecisionRound = -1;

@@ -1,0 +1,33 @@
+{
+  "id": "subclass.animist.liturgist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Liturgist",
+  "description": "You call your apparitions with song and dance, your own or your faith's old rites. Invocations: song of invocation (1st, Circle of Spirits), dancing invocation (9th), invocation of praise (17th).",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "practice",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.animist.song-of-invocation"
+      ],
+      "grantedFeats": [
+        "feat.circle-of-spirits"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.animist.dancing-invocation"
+      ]
+    },
+    {
+      "level": 17,
+      "features": [
+        "feature.animist.invocation-of-praise"
+      ]
+    }
+  ]
+}

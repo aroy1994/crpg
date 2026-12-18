@@ -1,0 +1,13 @@
+{
+  "id": "feat.raise-a-tome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise a Tome",
+  "description": "You can Raise a Shield with a book you hold, gaining +2 circumstance to AC and +1 to identify creatures with the book's skill (Arcana for your spellbook). With Shield Block, the tome blocks as a shield with Hardness 3, 12 HP and BT 6.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

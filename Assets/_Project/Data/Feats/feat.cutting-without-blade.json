@@ -1,0 +1,13 @@
+{
+  "id": "feat.cutting-without-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cutting Without Blade",
+  "description": "Your keepsakes become pure light. Keepsake feats now apply to every keepsake that fits them (retrain any you took twice), you gain one keepsake feat of 16th level or lower each day, and you can turn any object you hold into a working copy of a keepsake as a free action before or after using it.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.mighty-bulwark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mighty Bulwark",
+  "description": "You and your armor are one. The bulwark trait's bonus rises from +3 to +4 and applies to all Reflex saves, not only damaging ones. (Guardians can take this without the archetype it also belongs to.)",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.four-winds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Four Winds",
+  "description": "Wind carries up to four willing creatures within 30 feet: each can Stride (or Fly, if it has a fly Speed) up to half its Speed. At 10th level they move their full Speed.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

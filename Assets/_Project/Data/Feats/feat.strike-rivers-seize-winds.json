@@ -1,0 +1,14 @@
+{
+  "id": "feat.strike-rivers-seize-winds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strike Rivers, Seize Winds",
+  "description": "By sheer strength you can create these spell effects, each once per day: 4th-rank hydraulic torrent, 5th-rank control water, 6th-rank howling blizzard, 7th-rank volcanic eruption and 8th-rank punishing winds. They take the spell's actions, use the better of your class DC or spell DC, and can't be dispelled or counteracted.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 16,
+  "featType": "class",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.scrap-barricade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scrap Barricade",
+  "description": "Overflow. A ragged metal wall up to 30 feet long and 15 feet high forms in a straight open line within 120 feet, until the end of your next turn (Sustain up to 1 minute). Each 10-foot section has AC 10, Hardness 10 and 20 HP; if one falls the whole wall collapses for 2d8 slashing damage to adjacent creatures (basic Reflex). Every 2 levels after 6th: +10 feet of length, +10 HP per section, +1d8 collapse damage.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.metal",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

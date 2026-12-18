@@ -1,0 +1,31 @@
+{
+  "id": "spell.glimpse-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glimpse Weakness",
+  "description": "You spot a flaw in a foe's guard. The first ally to hit it with a Strike deals extra precision damage equal to 1 + the spell's rank, and the spell ends. Amp: the extra damage is 1d4+1 instead.",
+  "traits": [
+    "trait.concentrate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Amped: the extra damage rises by 1d4+1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Marks a foe for one ally's next hit (precision damage)."
+}

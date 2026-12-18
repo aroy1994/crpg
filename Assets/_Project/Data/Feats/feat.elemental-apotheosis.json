@@ -1,0 +1,21 @@
+{
+  "id": "feat.elemental-apotheosis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Apotheosis",
+  "description": "You take on the look of an elemental of your element. You gain the Speeds listed for your element in the elemental form spell, darkvision, and the elemental trait and your element's trait.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.nourishing-gate"
+    },
+    {
+      "text": "exactly one kinetic element"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.simple-weapon-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Simple Weapon Expertise",
+  "description": "Your proficiency with simple weapons and unarmed attacks rises to expert.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

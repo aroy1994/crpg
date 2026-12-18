@@ -1,0 +1,18 @@
+{
+  "id": "feat.contingency-gadgets",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Contingency Gadgets",
+  "description": "You can leave one daily gadget undecided and choose what it was when you pull it out (two if you are legendary in Crafting).",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.gadget-specialist"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "feat.clockwork-celerity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clockwork Celerity",
+  "description": "Clockwork bursts make you quickened for this turn. The extra action depends on your innovation: move (armor), Command (construct), or Strike or Reload (weapon).",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate",
+    "trait.unstable"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.inventor.armor"
+        },
+        {
+          "subclass": "subclass.inventor.construct"
+        },
+        {
+          "subclass": "subclass.inventor.weapon"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.blanket-defense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blanket Defense",
+  "description": "You become a wall for everyone around you. Raise a Shield. Until the start of your next turn or until you lower it, each ally who ends their turn next to you gains your raised shield's benefits, and you can Shield Block a hit on any adjacent ally (a reaction each). With a tower shield or similar, adjacent allies can Take Cover behind it.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

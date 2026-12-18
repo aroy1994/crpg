@@ -1,0 +1,18 @@
+{
+  "id": "feat.expansive-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expansive Spellstrike",
+  "description": "When you Spellstrike with a burst, cone or line spell, the spell fills its area (which must include your target) instead of hitting only the target.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

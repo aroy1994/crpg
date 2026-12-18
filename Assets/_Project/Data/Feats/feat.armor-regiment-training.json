@@ -1,0 +1,13 @@
+{
+  "id": "feat.armor-regiment-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Regiment Training",
+  "description": "You've marched for days in full kit. Heavy armor counts as 1 Bulk lighter for you, you can rest normally in any armor, and in exploration you and your allies travel at your normal Speeds, ignoring armor's Speed penalties.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

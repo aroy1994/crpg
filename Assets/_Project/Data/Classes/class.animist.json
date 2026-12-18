@@ -1,0 +1,559 @@
+{
+  "id": "class.animist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animist",
+  "description": "You are a spirit-caller of the old faith and far lands who shares your body with apparitions: spirits of places, memories and moods. You prepare divine spells of your own and cast more through the apparitions you attune to each day. The Church counts your bargains with spirits as heresy under St. Corvin's anathema, so no bishop will sign for you; the old faith tolerates you, at best.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-animist",
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "wisdom"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.religion"
+    ],
+    "trainedOneOf": [
+      "skill.nature",
+      "skill.occultism"
+    ],
+    "additionalSkills": 2,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "practice",
+      "name": "Animistic Practice",
+      "level": 1
+    },
+    {
+      "key": "apparition",
+      "name": "Primary Apparition",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "prepared",
+    "tradition": "divine",
+    "attribute": "wisdom",
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 2,
+        "ranks": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 2,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 2,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "trained"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.animist.apparition-attunement",
+        "feature.animist.animist-spellcasting",
+        "feature.animist.animistic-practice"
+      ],
+      "featSlots": [
+        "ancestry"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.animist.animist-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.animist.fortitude-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.animist.expert-spellcaster",
+        "feature.animist.third-apparition"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.animist.perception-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.animist.expert-protections",
+        "feature.animist.simple-weapon-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.animist.master-of-mind-and-spirit",
+        "feature.animist.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.animist.fourth-apparition",
+        "feature.animist.master-spellcaster"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.animist.legendary-spellcaster",
+        "feature.animist.supreme-incarnation"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

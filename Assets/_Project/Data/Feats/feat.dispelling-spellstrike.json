@@ -1,0 +1,19 @@
+{
+  "id": "feat.dispelling-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dispelling Spellstrike",
+  "description": "If your Spellstrike hits, you also try to counteract one spell active on the target.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

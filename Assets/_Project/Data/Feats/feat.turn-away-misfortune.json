@@ -1,0 +1,19 @@
+{
+  "id": "feat.turn-away-misfortune",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Turn Away Misfortune",
+  "description": "You throw salt over your shoulder or knock on wood. The roll is made normally, as this fortune effect cancels the misfortune (and, as usual, no other fortune can then apply to it).",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica",
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.occult"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You are about to make a roll affected by a misfortune effect.",
+  "needsEngineSupport": true
+}

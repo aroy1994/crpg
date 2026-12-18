@@ -1,0 +1,30 @@
+{
+  "id": "spell.runic-impression",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Runic Impression",
+  "description": "Your weapon or unarmed attacks gain one property rune you pick: corrosive, flaming, frost, ghost touch, returning, shock or thundering. If that is one rune too many, one of the others is suppressed while it lasts. It ends if you stop holding the weapon (except to throw a returning one). Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.magus",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "targets": "you or one weapon you wield",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "8",
+      "description": "Add keen and the greater versions of the elemental runes to the choices."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Temporary property runes."
+}

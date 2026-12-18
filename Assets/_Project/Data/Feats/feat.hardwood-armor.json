@@ -1,0 +1,17 @@
+{
+  "id": "feat.hardwood-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hardwood Armor",
+  "description": "Bark covers you as armor for 10 minutes (Dismiss to end): medium armor using your best armor proficiency, AC +3, Dex cap +2, check penalty -2, Speed -5 feet, Strength +2, Bulk 1, wood group. You can also grow a wooden shield in a free hand that you can Shield Block with and that still counts as a free hand for impulses. Every 3 levels after 1st the shield gains Hardness 1, HP 4 and BT 2.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

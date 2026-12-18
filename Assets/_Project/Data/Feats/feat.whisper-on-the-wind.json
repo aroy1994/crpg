@@ -1,0 +1,20 @@
+{
+  "id": "feat.whisper-on-the-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whisper on the Wind",
+  "description": "The wind carries your whispered words like the message spell, with a 500-foot range, to a creature surrounded by air. If you start with the target's name, you need neither sight nor line of effect. The range becomes 1 mile at 4th level, and reaches anywhere in the world at 14th.",
+  "traits": [
+    "trait.air",
+    "trait.auditory",
+    "trait.illusion",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.linguistic",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

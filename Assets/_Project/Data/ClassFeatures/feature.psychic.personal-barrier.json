@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.personal-barrier",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Personal Barrier",
+  "description": "Faint telekinetic fields turn blows aside. Your unarmored defense proficiency rises to expert.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

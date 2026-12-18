@@ -1,0 +1,16 @@
+{
+  "id": "feat.red-gold-mortality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Red-Gold Mortality",
+  "description": "Keepsake (weapon). Immanence: a creature you damage with it bears a red-and-gold mark for 1 minute. The next time it would regain HP it attempts a Will save against your class DC: full healing on a success, half on a failure, none on a critical failure. Then the mark fades.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon",
+    "trait.void"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

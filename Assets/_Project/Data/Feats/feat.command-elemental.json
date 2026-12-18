@@ -1,0 +1,16 @@
+{
+  "id": "feat.command-elemental",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Command Elemental",
+  "description": "You seize the force animating an elemental of one of your elements within 30 feet (Will save against your class DC). On a failure, if its level is at most your level minus 3 you control it, and if it is higher you make it slowed 1 instead, for as long as you Sustain, up to 1 minute (up to 1 hour on a critical failure). Attacking the elemental ends the effect, and a critical success makes it immune for 24 hours.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

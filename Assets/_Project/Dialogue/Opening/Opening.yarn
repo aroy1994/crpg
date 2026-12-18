@@ -54,22 +54,32 @@ Foreman Coombs: You're Thorne's runner? Good. Come to tell me how to dig, I expe
 Foreman Coombs: There's a man at the gate says the deep crew heard knocking. From the far side of the stone.
 Foreman Coombs: Miners' talk. Still. Give me the—
 <<set_flag flag.m1-blast true>>
+// PT-1: the blast is heard (a generated boom, rumble and falling rock), throws the runner down, and the gate comes in.
+<<sfx blast>>
 <<burst blast>>
 <<flash white 1.2>>
-<<shake 2.5 1.5>>
+<<shake 3 1.6>>
+<<party_fall>>
 The mountain shouts.
 <<show gate-collapse>>
+<<sfx rockfall>>
 The ground goes out from under you. Dust, then the dark, then a long fall.
-<<fade_out 0.6>>
+<<fade_out 0.8>>
 <<move_party opening.gallery>>
+<<party_lie>>
 <<camera_to_party 0.1>>
 <<jump Opening_DeepGallery>>
 ===
 
 title: Opening_DeepGallery
 ---
-<<fade_in 2>>
+// PT-1: waking in the dark where the blast threw you: lying on the stone, then up, and the way back is gone.
+<<fade_in 3>>
 You wake on broken stone. A lamp gutters somewhere. Your ears ring, and the air tastes of powder.
+<<party_get_up 2.2>>
+<<camera_to way-back 1.6 0>>
+<<shake 0.8 0.3>>
+Behind you, the way you came down is a wall of broken rock and splintered timber. Grit still trickles from the roof.
 <<camera_to carvings 2 15>>
 The far wall is covered in carvings. Rings within rings, cut by hands that weren't in any hurry.
 <<shake 1.2 0.4>>
@@ -99,6 +109,7 @@ Behind you the gallery groans. The only way out is the tunnel west, and it won't
 title: Opening_Collapse
 ---
 <<shake 1.6 1>>
+<<sfx rockfall>>
 <<burst collapse-dust>>
 <<show collapse>>
 The tunnel roof comes down behind you in a roar of timber and stone. No going back for the gallery now.

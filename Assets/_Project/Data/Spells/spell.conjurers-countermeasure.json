@@ -1,0 +1,27 @@
+{
+  "id": "spell.conjurers-countermeasure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conjurer's Countermeasure",
+  "description": "You raise a ward against spellcraft, gaining resistance 5 to damage from spells, on top of Arcane Cascade's. If you are in Arcane Cascade when it would end, it lasts as long as the stance. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.magus",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "until the end of your next turn",
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "The resistance rises by 5."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Resistance to spell damage only."
+}

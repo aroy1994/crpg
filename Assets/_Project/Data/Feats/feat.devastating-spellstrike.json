@@ -1,0 +1,22 @@
+{
+  "id": "feat.devastating-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devastating Spellstrike",
+  "description": "Your Spellstrike with a damaging spell also hits the enemies around your target for 2 damage of the spell's type (3 at 9th level, 4 at 14th, 5 at 19th), plus your Arcane Cascade damage if you are in the stance.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.inexorable-iron"
+    },
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

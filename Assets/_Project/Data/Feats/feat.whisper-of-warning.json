@@ -1,0 +1,20 @@
+{
+  "id": "feat.whisper-of-warning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whisper of Warning",
+  "description": "Your apparitions warn you: the attacker rerolls the attack and takes the lower result.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.misfortune",
+    "trait.wandering"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An attack would hit you, but not critically.",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

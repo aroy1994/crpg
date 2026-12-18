@@ -1,0 +1,18 @@
+{
+  "id": "feat.construct-shell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Construct Shell",
+  "description": "Riding your construct gives you lesser cover from all attacks, and its emanations such as Explode can leave you out.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.construct"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.diverse-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diverse Lore",
+  "description": "You've heard a rumour about almost everything. You can take a -2 penalty to use Esoteric Lore to Recall Knowledge on any topic. When you succeed at Exploit Vulnerability, if your Esoteric Lore result would also beat the creature's Recall Knowledge DC, you learn what that check would tell you.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

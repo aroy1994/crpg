@@ -1,0 +1,19 @@
+{
+  "id": "feat.living-bonfire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Living Bonfire",
+  "description": "Composite (fire and wood). A burning bonfire fills a 10-foot square within 30 feet for 10 hours, serving as a campfire. Your ranged wood Elemental Blasts can be thrown from it as burning logs dealing +1d6 fire, each shrinking it by one square until it's gone. Fire damage +1d6 every 5 levels after 4th.",
+  "traits": [
+    "trait.composite",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

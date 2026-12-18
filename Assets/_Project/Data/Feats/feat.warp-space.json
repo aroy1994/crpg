@@ -1,0 +1,14 @@
+{
+  "id": "feat.warp-space",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Warp Space",
+  "description": "A new amp for a psi cantrip with a range: pick a square within 30 feet you can see, and the spell measures its line of effect, line of sight, cover and range from there.",
+  "traits": [
+    "trait.amp",
+    "trait.psychic"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

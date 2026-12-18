@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "pack": "base",
+  "id": "build.quickstart-summoner",
+  "name": "Nessa Brightfern",
+  "description": "Quick-start summoner: a gnome herder who was followed home one night by a great grey wolf-spirit that never left.",
+  "ancestryId": "ancestry.gnome",
+  "heritageId": "heritage.sensate-gnome",
+  "backgroundId": "background.animal-whisperer",
+  "classId": "class.summoner",
+  "subclassIds": [
+    "subclass.summoner.beast"
+  ],
+  "boosts": {
+    "ancestry": [
+      "dexterity"
+    ],
+    "background": "charisma",
+    "backgroundFree": "constitution",
+    "key": "charisma",
+    "free": [
+      "charisma",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.athletics",
+    "skill.medicine",
+    "skill.survival",
+    "skill.stealth"
+  ],
+  "feats": [
+    "feat.fey-fellowship",
+    "feat.expanded-senses"
+  ],
+  "spells": [
+    "spell.tangle-vine",
+    "spell.electric-arc",
+    "spell.frostbite",
+    "spell.detect-magic",
+    "spell.guidance",
+    "spell.heal"
+  ],
+  "weapons": [
+    "item.dagger"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.5",
+    "hair": "hair.wild",
+    "skinColor": "#e0b898",
+    "hairColor": "#4a8a5a",
+    "eyeColor": "#8a6a2a",
+    "clothingColor": "#5a6a3a"
+  },
+  "portrait": "portrait.placeholder-2"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.apparitions-reflection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition's Reflection",
+  "description": "Spellshape. You regain one spent apparition spell slot at least 2 ranks below your highest slot and at once cast an apparition spell from it (this takes as many actions as that spell). Afterward you are confused until the end of your next turn.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.spellshape"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1-3",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.weighty-impact",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weighty Impact",
+  "description": "One of your eidolon's unarmed attacks with shove or trip gains the other trait, and your eidolon gains Knockdown with it.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "Your eidolon has an unarmed attack with the shove or trip trait."
+    }
+  ],
+  "needsEngineSupport": true
+}

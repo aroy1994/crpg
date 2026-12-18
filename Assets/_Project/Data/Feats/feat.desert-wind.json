@@ -1,0 +1,20 @@
+{
+  "id": "feat.desert-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desert Wind",
+  "description": "Stance; composite (air and earth). Sand whirls in your aura: creatures inside are concealed from those outside and see out only through concealment (you excepted). Damaging air impulses affecting a creature in the aura deal 1 extra slashing damage (2 if single-target). Extra damage +1 (or +2) every 2 levels after 6th.",
+  "traits": [
+    "trait.air",
+    "trait.composite",
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

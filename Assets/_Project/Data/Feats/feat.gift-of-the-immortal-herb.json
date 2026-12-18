@@ -1,0 +1,18 @@
+{
+  "id": "feat.gift-of-the-immortal-herb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gift of the Immortal Herb",
+  "description": "Keepsake (body). Immanence: after 10 minutes with your spark in it, you regrow a lost limb or organ. Transcendence, Shed the Mortal Skin (1 action; healing, light, vitality): you end persistent fire or acid damage, shine like a torch until your next turn, and the next time an enemy damages you before then, a glowing herb sprouts next to you that another creature can eat (Interact) to regain half that damage.",
+  "traits": [
+    "trait.exemplar",
+    "trait.healing",
+    "trait.ikon",
+    "trait.light",
+    "trait.vitality"
+  ],
+  "level": 16,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

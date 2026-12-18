@@ -1,0 +1,15 @@
+{
+  "id": "feature.thaumaturge.amulets-abeyance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Amulet's Abeyance",
+  "description": "You thrust out your amulet to turn the blow aside. You or the ally gains resistance to all damage from the triggering attack equal to 2 + your level.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.magical",
+    "trait.manipulate"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "reaction",
+  "trigger": "The target of your Exploit Vulnerability would damage you or an ally within 15 feet of you (you must be holding your amulet and benefiting from Exploit Vulnerability)."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.amphibious-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Amphibious Form",
+  "description": "Your eidolon is amphibious, ignores the usual underwater penalty to bludgeoning and slashing attacks, and gains a swim Speed of its Speed or 25 feet, whichever is less (or a land Speed, if aquatic).",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

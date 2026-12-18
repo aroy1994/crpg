@@ -1,0 +1,15 @@
+{
+  "id": "feat.breath-of-vital-ash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breath of Vital Ash",
+  "description": "Keepsake (body). Transcendence, Mark the Center (1 action): you breathe red ash over a 15-foot cone. For 1 minute, the next Strike that damages a marked enemy deals an extra 4d6 precision or vitality damage (whichever is worse for it) and ends its mark. +1d6 at 13th level and every 3 levels after.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 10,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

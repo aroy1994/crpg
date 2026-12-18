@@ -1,0 +1,19 @@
+{
+  "id": "feat.overwhelming-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overwhelming Spellstrike",
+  "description": "Your Spellstrike's spell ignores resistance to acid, cold, electricity, fire or sonic up to your level.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

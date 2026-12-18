@@ -1,0 +1,18 @@
+{
+  "id": "feat.extended-kinesis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extended Kinesis",
+  "description": "Base Kinesis gains three more options. Proliferate copies or swells an existing natural piece of your element (a bigger flame, a twig grown into a sapling). Regulate (air, fire, metal or water) makes an element colder or hotter, enough to freeze water or snuff a flame. Sculpt (earth, metal or wood) shapes an element into a crude small object or simple tool that can't serve as a weapon and has no value.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.kineticist.base-kinesis"
+    }
+  ],
+  "needsEngineSupport": true
+}

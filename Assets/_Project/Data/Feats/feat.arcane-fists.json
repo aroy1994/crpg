@@ -1,0 +1,13 @@
+{
+  "id": "feat.arcane-fists",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Arcane Fists",
+  "description": "You fight with your fists as well as any blade. Your fist deals 1d6, your unarmed attacks take no penalty for lethal blows and are magical, and from 5th level you gain the brawling critical specialization effects, using your spell DC.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

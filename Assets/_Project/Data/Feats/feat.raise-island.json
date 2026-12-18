@@ -1,0 +1,29 @@
+{
+  "id": "feat.raise-island",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise Island",
+  "description": "Each enemy in a 30-foot emanation must succeed at a Fortitude save or be flung up to 15 feet within the area and be off-guard until the start of your next turn. Then a 10-foot pillar of earth lifts you and the squares around you for 1 minute, and you can make a melee Strike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.divine",
+    "trait.exemplar"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.exemplar.born-of-the-bones-of-the-earth"
+        },
+        {
+          "subclass": "subclass.exemplar.restless-as-the-tides"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,59 @@
+{
+  "id": "build.quickstart-commander",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Osric Hale",
+  "description": "Quick-start commander: a human captain of the Grey Company who learned on the march that the right shout wins more fights than the sharpest sword.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.athletics",
+  "backgroundId": "background.guard",
+  "classId": "class.commander",
+  "subclassIds": [],
+  "boosts": {
+    "ancestry": [
+      "intelligence",
+      "strength"
+    ],
+    "background": "strength",
+    "backgroundFree": "intelligence",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "strength",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.diplomacy",
+    "skill.deception",
+    "skill.arcana",
+    "skill.crafting",
+    "skill.survival",
+    "skill.stealth"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.officers-medical-training"
+  ],
+  "weapons": [
+    "item.longsword"
+  ],
+  "armor": "item.breastplate",
+  "shield": "item.steel-shield",
+  "gear": [
+    "item.healers-toolkit",
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.3",
+    "hair": "hair.short",
+    "skinColor": "#c8a07c",
+    "hairColor": "#4a3a2a",
+    "eyeColor": "#4a5a3a",
+    "clothingColor": "#5a5048"
+  },
+  "portrait": "portrait.placeholder-3"
+}

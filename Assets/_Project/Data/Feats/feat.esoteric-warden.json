@@ -1,0 +1,18 @@
+{
+  "id": "feat.esoteric-warden",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Esoteric Warden",
+  "description": "Your charm wards you too. When you succeed at Exploit Vulnerability, you gain a +1 status bonus to AC against the creature's next attack and to your next save against it (+2 on a critical success). You can gain this only once a day per creature, and it ends if you Exploit Vulnerability again.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

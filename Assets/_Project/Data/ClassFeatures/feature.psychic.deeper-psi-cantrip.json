@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.deeper-psi-cantrip",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deeper Psi Cantrip",
+  "description": "Your conscious mind gives you its second unique psi cantrip (minimum rank 3).",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

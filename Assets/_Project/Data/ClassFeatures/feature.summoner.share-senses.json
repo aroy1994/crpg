@@ -1,0 +1,14 @@
+{
+  "id": "feature.summoner.share-senses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Senses",
+  "description": "With your eidolon manifested, you see and hear through it instead of yourself for up to 1 minute (you can Dismiss this). Your eidolon can do the same through you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.scrying",
+    "trait.summoner"
+  ],
+  "classId": "class.summoner",
+  "actions": "1"
+}

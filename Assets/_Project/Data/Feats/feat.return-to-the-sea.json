@@ -1,0 +1,18 @@
+{
+  "id": "feat.return-to-the-sea",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Return to the Sea",
+  "description": "A willing creature within 30 feet adapts to water for 10 minutes: it gains the feet to fins effects, breathes water, gains +1 status to AC and saves against amphibious, aquatic and water creatures, and its bludgeoning and slashing attacks ignore water's hindrance. At 6th level up to 5 creatures. Using it again ends the last one.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.morph",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

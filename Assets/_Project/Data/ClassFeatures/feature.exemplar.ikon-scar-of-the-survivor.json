@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-scar-of-the-survivor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scar of the Survivor",
+  "description": "Keepsake. Imbued in the skin: a scar from when someone failed to end your story. Immanence: you gain the benefits of the Diehard feat and a +1 status bonus to Fortitude saves. Transcendence, No Scar but This (1 action; concentrate, healing, vitality): you regain 1d8 HP, plus 1d8 at 3rd level and every 2 levels after.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

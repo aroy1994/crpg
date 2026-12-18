@@ -1,0 +1,18 @@
+{
+  "id": "feat.contact-with-the-enemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Contact with the Enemy",
+  "description": "No plan survives the first blow. When you use Adaptive Stratagem, you can also swap prepared master or legendary tactics for any others in your folio.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.adaptive-stratagem"
+    }
+  ],
+  "needsEngineSupport": true
+}

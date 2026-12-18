@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.complete-reconfiguration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Complete Reconfiguration",
+  "description": "When you Reconfigure, you can swap any number of modifications, your offensive boost and modification feats at once.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

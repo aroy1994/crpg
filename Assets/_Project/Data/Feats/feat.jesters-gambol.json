@@ -1,0 +1,19 @@
+{
+  "id": "feat.jesters-gambol",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jester's Gambol",
+  "description": "Stance. You move with careless grace: you ignore difficult terrain and resist damage from animals, beasts, fey, fungi and plants by half your level.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.stance",
+    "trait.wandering"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are attuned to an apparition that teaches Circus Lore or Fey Lore.",
+  "needsEngineSupport": true
+}

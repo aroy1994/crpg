@@ -1,0 +1,19 @@
+{
+  "id": "feat.roiling-mudslide",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Roiling Mudslide",
+  "description": "Composite (earth and water). Mud surges in a 30-foot cone: 2d8 bludgeoning damage (basic Fortitude); creatures that fail are pushed 5 feet (10 on a critical failure) and coated in mud until the end of their next turn, falling prone after any move except a Step or Crawl unless they succeed at Acrobatics or Reflex against your class DC. Damage +1d8 every 4 levels after 6th.",
+  "traits": [
+    "trait.composite",
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.water"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

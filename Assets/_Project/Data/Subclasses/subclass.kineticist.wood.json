@@ -1,0 +1,10 @@
+{
+  "id": "subclass.kineticist.wood",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wood",
+  "description": "Your kinetic element is wood. Blast: 1d8 bludgeoning or vitality, range 30 feet. Impulse junction: you gain temporary HP equal to your level until the start of your next turn. Well junctions: critical blast roots a target next to a surface (immobilized until it Interacts and makes a DC 10 Athletics check); resistance to poison and wood; allies starting a turn in your aura gain 1 temporary HP (2 at 10th, 3 at 15th); skill junction Survival with Terrain Expertise (forest).",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "element"
+}

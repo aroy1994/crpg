@@ -1,0 +1,22 @@
+{
+  "id": "feat.channeled-protection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Channeled Protection",
+  "description": "Leftover power shields you: you and adjacent allies gain a +1 status bonus to AC and Reflex saves until the start of your next turn (+2 if the spell was 7th rank or higher).",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.aura"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Channeler's Stance and your last action was casting a spell from a spell slot.",
+  "prerequisites": [
+    {
+      "feat": "feat.channelers-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

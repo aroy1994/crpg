@@ -1,0 +1,42 @@
+{
+  "id": "subclass.animist.shaman",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shaman",
+  "description": "You give an apparition a body of its own to act in the world. Invocations: invocation of embodiment (1st, Spirit Familiar; Enhanced Familiar at 2nd), invocation of growth (9th, Incredible Familiar), invocation of otherworldliness (17th).",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "practice",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.animist.invocation-of-embodiment"
+      ],
+      "grantedFeats": [
+        "feat.spirit-familiar-animist"
+      ]
+    },
+    {
+      "level": 2,
+      "grantedFeats": [
+        "feat.enhanced-familiar"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.animist.invocation-of-growth"
+      ],
+      "grantedFeats": [
+        "feat.incredible-familiar-animist"
+      ]
+    },
+    {
+      "level": 17,
+      "features": [
+        "feature.animist.invocation-of-otherworldliness"
+      ]
+    }
+  ]
+}

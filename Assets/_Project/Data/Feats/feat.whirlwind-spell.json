@@ -1,0 +1,19 @@
+{
+  "id": "feat.whirlwind-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirlwind Spell",
+  "description": "You Spellstrike every enemy within reach, and a multi-target or area spell affects each foe you hit.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

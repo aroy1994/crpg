@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.twisting-tree",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twisting Tree",
+  "description": "The staff is your weapon and focus alike. In one hand it is agile with a d6 damage die; in two it gains parry, reach and trip. In Arcane Cascade you can change grip once a round as a free action. Conflux spell: spinning staff. Studious spells: oaken resilience, slow, flicker.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.spinning-staff"
+}

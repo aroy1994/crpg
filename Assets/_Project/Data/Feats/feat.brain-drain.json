@@ -1,0 +1,16 @@
+{
+  "id": "feat.brain-drain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brain Drain",
+  "description": "You siphon the mind of a creature within 30 feet (Will save). On a failure it is stupefied 1 for 1 minute (2 on a critical failure) and you regain 1 Focus Point. Usable once per day.",
+  "traits": [
+    "trait.mental",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-shadow-sheath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow Sheath",
+  "description": "Keepsake. A hidden holster or sheath for a one-handed thrown weapon of light Bulk or less. After 1 minute loading a weapon into it, you can Interact to draw exact copies of that weapon, which vanish after leaving your hand. Immanence: drawing from it is a free action, and its copies deal 2 extra spirit damage per die (3 per die against an off-guard target). Transcendence, Liar's Hidden Blade (1 action; spirit; your previous action was a missed Strike with a copy): draw another copy and Strike with the same multiple attack penalty against a target that is off-guard to it, then you may draw again.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

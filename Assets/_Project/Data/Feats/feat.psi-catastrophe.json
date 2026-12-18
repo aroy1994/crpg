@@ -1,0 +1,18 @@
+{
+  "id": "feat.psi-catastrophe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psi Catastrophe",
+  "description": "While your psyche is unleashed, you let everything go: every creature in a 20-foot emanation takes 1d6 bludgeoning damage per level (basic Reflex save), and your psyche subsides.",
+  "traits": [
+    "trait.concentrate",
+    "trait.mindshift",
+    "trait.occult",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.twin-stars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Stars",
+  "description": "Keepsake (one-handed weapon). With an Interact action you split the keepsake into two mirrored halves with the twin trait, or join them again. Your spark fills both halves as if they were one keepsake.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 1,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

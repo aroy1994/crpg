@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.construct.manual-dexterity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Manual Dexterity",
+  "description": "Jointed hands let your construct use manipulate actions with up to two limbs, though it still can't wield weapons.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "initial-modification"
+}

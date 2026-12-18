@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.twofold-tine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twofold Tine",
+  "description": "Magic dances between your two weapons. In Arcane Cascade, after a Strike with one melee weapon, your other weapon's stance damage rises to 2 (4 with weapon specialization, 6 with greater) until the end of your turn. Conflux spell: force fling. Studious spells: blur, gravity well, unfettered movement.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.force-fling"
+}

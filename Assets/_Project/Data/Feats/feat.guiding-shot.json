@@ -1,0 +1,16 @@
+{
+  "id": "feat.guiding-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guiding Shot",
+  "description": "Your shot marks the weak spot. Make a Strike with your ranged weapon. If it hits, the next creature other than you to attack that target before the start of your next turn gets a +1 circumstance bonus to its roll (+2 if your Strike was a critical hit).",
+  "traits": [
+    "trait.commander",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a ranged weapon.",
+  "needsEngineSupport": true
+}

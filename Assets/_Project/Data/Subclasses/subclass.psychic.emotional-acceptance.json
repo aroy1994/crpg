@@ -1,0 +1,19 @@
+{
+  "id": "subclass.psychic.emotional-acceptance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emotional Acceptance",
+  "description": "Your power answers feeling, not formula. Your spells come as surges of emotion. Your key attribute is Charisma, and your psyche action is Restore the Mind.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "subconscious-mind",
+  "keyAttributeOption": "charisma",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.psychic.restore-the-mind"
+      ]
+    }
+  ]
+}

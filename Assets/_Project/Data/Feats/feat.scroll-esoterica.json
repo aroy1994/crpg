@@ -1,0 +1,19 @@
+{
+  "id": "feat.scroll-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scroll Esoterica",
+  "description": "From scraps of scripture and margin notes you make a temporary scroll each day with a common 1st-rank spell of any tradition; at 8th level, add one with a 2nd-rank spell. They lose their magic at your next preparations and can't be used to learn the spell.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.scroll-thaumaturgy"
+    }
+  ],
+  "needsEngineSupport": true
+}

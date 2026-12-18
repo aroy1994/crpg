@@ -1,0 +1,19 @@
+{
+  "id": "feat.ghosts-in-the-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghosts in the Storm",
+  "description": "Stance. Grey clouds wrap you and allies in your aura, giving a +2 status bonus to Reflex saves and Acrobatics. When a wrapped creature uses a move action, it is concealed until the start of its next turn and its Strikes gain the shock rune.",
+  "traits": [
+    "trait.air",
+    "trait.electricity",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

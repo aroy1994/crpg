@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.expert-spellcaster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expert Spellcaster",
+  "description": "Your spell attack modifier and spell DC proficiency rise to expert.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

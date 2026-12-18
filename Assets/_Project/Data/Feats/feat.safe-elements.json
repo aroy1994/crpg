@@ -1,0 +1,13 @@
+{
+  "id": "feat.safe-elements",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Safe Elements",
+  "description": "When you Channel Elements or use a stance impulse that affects your aura, you can pick up to your Constitution modifier (minimum 1) creatures you've noticed and make them immune either to your aura's benefits or to its harm. You also gain Pacifying Infusion (1 action, infusion): your next impulse gains the nonlethal trait, and an area impulse can leave out the creatures you picked.",
+  "traits": [
+    "trait.kineticist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

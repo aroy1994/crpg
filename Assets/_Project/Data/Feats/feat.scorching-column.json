@@ -1,0 +1,18 @@
+{
+  "id": "feat.scorching-column",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scorching Column",
+  "description": "Overflow. A column of heat 10 feet wide and 30 feet high rises with its base within 60 feet: 1d6 fire damage (basic Reflex). Its squares are hazardous terrain (1 fire damage for each square entered) until the end of your next turn, and you can Sustain it up to 1 minute. Every 3 levels after 1st the initial damage rises by 1d6 and the terrain damage by 2.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

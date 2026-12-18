@@ -1,0 +1,20 @@
+{
+  "id": "feat.rallying-banner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rallying Banner",
+  "description": "Your raised banner tells your friends the fight can still be won. Each ally in your banner's aura regains 4d6 Hit Points, plus 1d6 more at 10th level and every 2 levels after. Out of combat the healing is halved.",
+  "traits": [
+    "trait.commander",
+    "trait.brandish",
+    "trait.emotion",
+    "trait.healing",
+    "trait.mental",
+    "trait.visual"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.ostentatious-arrival",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ostentatious Arrival",
+  "description": "If your next action manifests your eidolon (3 actions) or casts a 3-action summon or incarnate spell, the arrival explodes: everyone but you within 10 feet takes 1d4 fire per spell rank, or per 2 levels for your eidolon.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.spellshape",
+    "trait.summoner"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

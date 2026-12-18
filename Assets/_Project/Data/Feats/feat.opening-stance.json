@@ -1,0 +1,15 @@
+{
+  "id": "feat.opening-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opening Stance",
+  "description": "At the first sign of trouble you settle into your guard. When you roll initiative, use a stance action.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

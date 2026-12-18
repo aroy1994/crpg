@@ -1,0 +1,18 @@
+{
+  "id": "feat.stepping-stones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stepping Stones",
+  "description": "Stone disks form a path of up to 20 feet across the ground or a liquid, or steps up to 10 feet up a wall, all within 60 feet. Creatures on the path ignore difficult and hazardous terrain from the ground below. They last until the end of your next turn (Sustain to keep them). Every 2 levels after 1st the path gains 10 feet (or the steps 5 feet) and the range 10 feet.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

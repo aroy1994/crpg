@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.plant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant",
+  "description": "A walking tangle of root, branch and vine. Primal; Medium; Con +3, Int -1, Wis +1, Cha +0; low-light vision; Speed 25 feet. Initial: Tendril Strike, a melee Strike with 5 extra feet of reach (or a disarm, shove or trip if the attack allows). Symbiosis: Growing Vines, reach on all its melee unarmed attacks. Transcendence: Field of Roots, roots that damage and hold every foe in its reach.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "primal",
+  "trainedSkills": [
+    "skill.nature",
+    "skill.survival"
+  ]
+}

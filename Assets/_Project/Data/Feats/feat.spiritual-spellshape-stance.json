@@ -1,0 +1,18 @@
+{
+  "id": "feat.spiritual-spellshape-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Spellshape Stance",
+  "description": "Stance. Once per turn you can use a 1-action spellshape feat as a free action, but only on spells that deal spirit, vitality or void damage.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.stance",
+    "trait.wandering"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.shielded-tome",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielded Tome",
+  "description": "You fuse a shield into your favorite book during daily preparations. The book takes on the shield's Hardness, HP and abilities while still working as a book and a raised tome.",
+  "traits": [
+    "trait.arcane",
+    "trait.magus"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.raise-a-tome"
+    }
+  ],
+  "needsEngineSupport": true
+}

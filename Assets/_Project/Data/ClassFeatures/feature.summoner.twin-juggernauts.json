@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.twin-juggernauts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Juggernauts",
+  "description": "Your and your eidolon's Fortitude proficiency rises to master, and when either of you succeeds at a Fortitude save, it's a critical success instead.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

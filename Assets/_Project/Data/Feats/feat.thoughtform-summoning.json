@@ -1,0 +1,13 @@
+{
+  "id": "feat.thoughtform-summoning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thoughtform Summoning",
+  "description": "Creatures you summon can be shaped from your imagination instead. Such a creature has physical resistance equal to half its level, weakness 5 to force and mental damage, and can move through foes' spaces.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

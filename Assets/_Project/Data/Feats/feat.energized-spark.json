@@ -1,0 +1,14 @@
+{
+  "id": "feat.energized-spark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energized Spark",
+  "description": "Your spark crackles with an element or energy. Pick one: air (slashing), cold, earth (bludgeoning), electricity, fire, metal (slashing), poison, sonic, vitality, void, water (bludgeoning) or wood (piercing). Spirit damage from your exemplar abilities can take that trait and damage type instead. You can take this feat again for another type.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 1,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

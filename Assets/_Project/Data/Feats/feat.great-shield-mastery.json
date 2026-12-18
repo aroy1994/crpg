@@ -1,0 +1,13 @@
+{
+  "id": "feat.great-shield-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Great Shield Mastery",
+  "description": "While you have a tower shield (or a shield that gives more AC when you Take Cover) raised, you always have the benefit of Take Cover without spending an action; it ends only when you lower the shield.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

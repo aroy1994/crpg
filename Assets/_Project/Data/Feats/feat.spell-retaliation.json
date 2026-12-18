@@ -1,0 +1,15 @@
+{
+  "id": "feat.spell-retaliation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Retaliation",
+  "description": "When you shrug off an enemy's spell, you recharge your Spellstrike.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You succeed at a save against an enemy's spell, or an enemy fails a spell attack against you.",
+  "needsEngineSupport": true
+}

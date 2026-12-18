@@ -1,0 +1,53 @@
+{
+  "id": "spell.imaginary-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Imaginary Weapon",
+  "description": "You conjure a weapon of force and swing it at a creature you can touch with a melee spell attack, dealing 2d6 force damage on a hit and double on a critical hit (and you may push the target 10 feet on a critical hit). Amp: you form two weapons and attack two creatures; the damage rises by 2d6 per rank instead of 1d6.",
+  "traits": [
+    "trait.attack",
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "ac",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6 (amped: 2d6)."
+    }
+  ],
+  "effect": {
+    "target": "enemy",
+    "damage": [
+      {
+        "dice": "2d6",
+        "type": "force"
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  },
+  "engineNotes": "Base spell is data. Not yet: the 10-foot push on a critical hit, and the amp (two targets, +2d6 per rank)."
+}

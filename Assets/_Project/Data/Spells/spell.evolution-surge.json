@@ -1,0 +1,37 @@
+{
+  "id": "spell.evolution-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Evolution Surge",
+  "description": "You flood your eidolon with power for a minute and pick one change: low-light vision and darkvision; scent (imprecise, 30 feet); breathing water with a swim Speed (or air with a land Speed) of its Speed or 30 feet, whichever is less; or +20 feet of status Speed.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.morph",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "your eidolon",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "Also: grow to Large with 10-foot reach (you can still ride it together), or a climb Speed equal to its Speed."
+    },
+    {
+      "step": "5",
+      "description": "Also: grow to Huge, or a fly Speed."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

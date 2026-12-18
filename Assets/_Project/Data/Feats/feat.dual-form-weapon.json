@@ -1,0 +1,22 @@
+{
+  "id": "feat.dual-form-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual-Form Weapon",
+  "description": "Your weapon has a second form, another level-0 weapon with its own modifications, and two Interact actions switch between them.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.weapon"
+    },
+    {
+      "classFeature": "feature.inventor.expert-overdrive"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.oceans-balm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ocean's Balm",
+  "description": "You touch a willing living creature with healing sea water: it regains 1d8 HP and gains fire resistance 2 for 1 minute, and it can try to end persistent fire damage as if helped. It can't benefit again for 10 minutes. Every 2 levels after 1st: +1d8 healing and +1 resistance.",
+  "traits": [
+    "trait.healing",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.primal",
+    "trait.vitality",
+    "trait.water"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

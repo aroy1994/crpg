@@ -1,0 +1,18 @@
+{
+  "id": "feat.student-of-the-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Student of the Staff",
+  "description": "Critical hits with a staff can use the club critical specialization, your staff gains deadly d6 in Arcane Cascade, and you can etch property runes into a magic staff you prepare.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.twisting-tree"
+    }
+  ],
+  "needsEngineSupport": true
+}

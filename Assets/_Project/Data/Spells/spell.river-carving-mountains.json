@@ -1,0 +1,23 @@
+{
+  "id": "spell.river-carving-mountains",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "River Carving Mountains",
+  "description": "Rushing water and mist wrap you: you have lesser cover against ranged attacks and a +10-foot status bonus to all your Speeds. When you cast it and each time you Sustain it, you can Stride your Speed (or Burrow, Climb, Fly or Swim if you can), leaving the squares you cross as difficult terrain until the start of your next turn.",
+  "traits": [
+    "trait.animist",
+    "trait.uncommon",
+    "trait.water"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Needs a free Stride on cast and Sustain that leaves difficult terrain, and lesser cover against ranged attacks."
+}

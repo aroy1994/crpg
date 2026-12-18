@@ -1,0 +1,13 @@
+{
+  "id": "subclass.exemplar.the-proud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Proud",
+  "description": "Root epithet. You are trained in Intimidation. You dare foes to try you. After you Spark Transcendence, you boast at an enemy within 30 feet (auditory, emotion, linguistic, mental): until your next turn it takes a -1 status penalty to attacks, damage and skill checks against anyone but you, and a +1 status bonus against you.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "root-epithet",
+  "trainedSkills": [
+    "skill.intimidation"
+  ]
+}

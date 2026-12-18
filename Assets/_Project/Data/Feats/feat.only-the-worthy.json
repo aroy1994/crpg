@@ -1,0 +1,15 @@
+{
+  "id": "feat.only-the-worthy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Only the Worthy",
+  "description": "When you let go of a keepsake you can spend an action to make it immovable except by 8,000 pounds of force or an Athletics check against your class DC. Dropped on a prone enemy next to you, it pins them: they must make that check to Stand or move. It flies back to your hand when freed or when you reach for it (Interact).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

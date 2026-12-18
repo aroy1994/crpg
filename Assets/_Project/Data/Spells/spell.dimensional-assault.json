@@ -1,0 +1,28 @@
+{
+  "id": "spell.dimensional-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dimensional Assault",
+  "description": "You hop through a small rift to a space you can see within half your Speed that is within reach of a foe, then make a melee Strike against it. Bringing anyone along disrupts the spell. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "half your Speed",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The range is your full Speed."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Teleport then Strike."
+}

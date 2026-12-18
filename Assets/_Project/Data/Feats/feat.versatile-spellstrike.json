@@ -1,0 +1,18 @@
+{
+  "id": "feat.versatile-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Versatile Spellstrike",
+  "description": "Each day you can leave one slot open; when you Spellstrike you prepare and cast any spellbook spell up to 2 ranks below it from that slot.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

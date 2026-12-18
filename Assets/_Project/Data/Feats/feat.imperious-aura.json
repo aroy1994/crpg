@@ -1,0 +1,22 @@
+{
+  "id": "feat.imperious-aura",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Imperious Aura",
+  "description": "Your aura rises on its own: you use a stance impulse that affects your kinetic aura.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "prerequisites": [
+    {
+      "text": "a stance impulse that affects your kinetic aura"
+    }
+  ],
+  "needsEngineSupport": true
+}

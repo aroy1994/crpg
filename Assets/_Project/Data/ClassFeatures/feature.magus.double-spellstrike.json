@@ -1,0 +1,12 @@
+{
+  "id": "feature.magus.double-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Spellstrike",
+  "description": "Once a day, with your Spellstrike charged, you Spellstrike with two spells at once. Their ranks together can be at most 10, and each must be one you could Spellstrike with.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus",
+  "actions": "2"
+}

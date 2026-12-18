@@ -1,0 +1,18 @@
+{
+  "id": "feat.legendary-summoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Summoner",
+  "description": "Summoning slots you make from a 9th-rank slot with Master Summoner can cast summon or incarnate spells at 10th rank.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.master-summoner"
+    }
+  ],
+  "needsEngineSupport": true
+}

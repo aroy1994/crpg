@@ -1,0 +1,19 @@
+{
+  "id": "feat.exult-in-violence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exult in Violence",
+  "description": "A pillar of light strikes a random different enemy within 30 feet of the one you hit: 4d6 spirit damage (basic Reflex against your class DC), 7d6 at 12th level and 10d6 at 17th.",
+  "traits": [
+    "trait.concentrate",
+    "trait.divine",
+    "trait.exemplar",
+    "trait.light",
+    "trait.spirit"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You critically hit an enemy this turn.",
+  "needsEngineSupport": true
+}

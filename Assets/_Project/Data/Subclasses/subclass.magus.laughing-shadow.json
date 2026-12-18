@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.laughing-shadow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Laughing Shadow",
+  "description": "You are always a step ahead with spell and blade. In Arcane Cascade you gain +5 feet of status Speed (+10 unarmored), and a Strike against an off-guard foe with your other hand completely empty raises the stance's extra damage to 3 (5 with weapon specialization, 7 with greater). Conflux spell: dimensional assault. Studious spells: blur, ghostly weapon, translocate.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.dimensional-assault"
+}

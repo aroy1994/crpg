@@ -1,0 +1,14 @@
+{
+  "id": "feat.talisman-esoterica",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Talisman Esoterica",
+  "description": "You can bind your charms into talismans. Each day during preparations, make two temporary talismans of item level no higher than half your level, from formulas you know (all common talismans of your level or lower, no formula book needed). They lose their magic at your next preparations.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

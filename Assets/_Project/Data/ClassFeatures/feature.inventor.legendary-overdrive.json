@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.legendary-overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Legendary Overdrive",
+  "description": "Your Crafting proficiency rises to legendary, and the extra damage from a successful or critically successful Overdrive rises by 3 instead of 2.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.hasted-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hasted Assault",
+  "description": "You learn the hasted assault conflux spell.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 14,
+  "featType": "class",
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.hasted-assault"
+  }
+}

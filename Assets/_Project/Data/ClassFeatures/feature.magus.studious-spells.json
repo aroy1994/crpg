@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.studious-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Studious Spells",
+  "description": "Some helpful spells flow straight into your stance: after casting a studious spell, you can use Arcane Cascade as a free action as your next action that turn. Your studious spells are gecko grip and your hybrid study's 7th-level spell; at 11th level add haste and its 11th-level spell, and at 13th level fly and its 13th-level spell. They go into your spellbook for free.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

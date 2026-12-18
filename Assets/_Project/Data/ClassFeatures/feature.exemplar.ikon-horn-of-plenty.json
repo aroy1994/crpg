@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-horn-of-plenty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Horn of Plenty",
+  "description": "Keepsake. A worn container of 1 Bulk that holds only potions and elixirs and opens only by its own powers. Each day it makes one temporary elixir of life (or another elixir or potion you know of your level or lower), two at 8th level and three at 16th. Immanence: you can draw and drink from it in one action. Transcendence, Feed the Masses (1 action): you draw a consumable and drink it, but its effect goes to a willing ally within 60 feet; healing can be split between you.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

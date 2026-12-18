@@ -1,0 +1,19 @@
+{
+  "id": "feat.lock-on",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lock On",
+  "description": "You mark a foe; if your next action Commands your construct, it gets +2 circumstance to attack that foe this turn (+3 with a 2-action Command, +4 if you are legendary in Crafting).",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.construct"
+    }
+  ],
+  "needsEngineSupport": true
+}

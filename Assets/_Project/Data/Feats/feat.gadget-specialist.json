@@ -1,0 +1,19 @@
+{
+  "id": "feat.gadget-specialist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gadget Specialist",
+  "description": "You learn three gadget formulas and make two temporary gadgets for free at each daily preparation (more as your Crafting improves).",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

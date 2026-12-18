@@ -1,0 +1,19 @@
+{
+  "id": "feat.sanguivolent-roots",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sanguivolent Roots",
+  "description": "Overflow. Blood-drinking roots fill a 15-foot burst within 120 feet: living enemies take 3d6 piercing damage (basic Fortitude), and creatures there who aren't your enemies heal half the highest damage dealt (enemies with void healing take it as vitality damage). They last until the end of your next turn; the first Sustain each round repeats it. Damage +1d6 every 2 levels after 8th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.plant",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

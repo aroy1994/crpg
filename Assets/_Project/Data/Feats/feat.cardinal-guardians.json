@@ -1,0 +1,13 @@
+{
+  "id": "feat.cardinal-guardians",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cardinal Guardians",
+  "description": "When an apparition or vessel spell hits a creature or it fails its save against one, until the end of your next turn spells from your other apparitions gain +2 status to spell attacks against it and it takes -2 status to saves against them.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

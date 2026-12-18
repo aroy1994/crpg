@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.inventor-weapon-mastery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventor Weapon Mastery",
+  "description": "Your proficiency with simple and martial weapons and unarmed attacks rises to master.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feature.kineticist.elemental-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Blast",
+  "description": "You hurl or swing raw element at one creature: a melee or ranged impulse attack against its AC. Pick one of your elements and one of its damage types: air 1d6 electricity or slashing, 60 feet; earth 1d8 bludgeoning or piercing, 30 feet; fire 1d6 fire, 60 feet; metal 1d8 piercing or slashing, 30 feet; water 1d8 bludgeoning or cold, 30 feet; wood 1d8 bludgeoning or vitality, 30 feet. A melee blast adds your Strength to damage, and the 2-action version adds a status bonus to damage equal to your Constitution. Double damage on a critical hit. The blast gains one more damage die at 5th level and every 4 levels after (5th, 9th, 13th, 17th). A non-physical damage type adds its trait.",
+  "traits": [
+    "trait.attack",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "classId": "class.kineticist",
+  "actions": "1-2"
+}

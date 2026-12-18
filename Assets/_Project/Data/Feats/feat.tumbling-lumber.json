@@ -1,0 +1,17 @@
+{
+  "id": "feat.tumbling-lumber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tumbling Lumber",
+  "description": "Logs roll down a 10-foot-wide, 30-foot line, flattening ordinary difficult terrain: 2d8 bludgeoning damage (Reflex; half on a success). A creature that fails is also pushed out of the line; on a critical failure it takes double and falls prone. Damage +1d8 every 3 levels after 4th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

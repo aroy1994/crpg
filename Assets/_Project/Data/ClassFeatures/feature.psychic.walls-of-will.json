@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.walls-of-will",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Walls of Will",
+  "description": "Your Will proficiency rises to master, and when you succeed at a Will save you critically succeed instead.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.armor-in-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor in Earth",
+  "description": "Stone covers you as armor for 10 minutes (Dismiss to end): medium armor using your best armor proficiency, AC +4, Dex cap +1, check penalty -2, Speed -10 feet, Strength +3, Bulk 1, plate group, with its armor specialization effect. Your worn armor's bonuses and runes are suppressed, though runes that could apply are copied onto the stone. At 3rd level it becomes heavy armor with AC +5 and the bulwark trait.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

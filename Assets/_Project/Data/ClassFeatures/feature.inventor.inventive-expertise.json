@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.inventive-expertise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventive Expertise",
+  "description": "Your inventor class DC proficiency rises to expert.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

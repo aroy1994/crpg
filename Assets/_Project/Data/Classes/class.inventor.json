@@ -1,0 +1,392 @@
+{
+  "id": "class.inventor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inventor",
+  "description": "A tinkerer who builds what others call impossible. Inventors fight with one great invention, an armor suit, a clockwork companion or a rebuilt weapon, and push it into overdrive or let it blow up on purpose.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "startingKit": "build.quickstart-inventor",
+  "keyAttributeOptions": [
+    "intelligence"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.crafting"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "innovation",
+      "name": "Innovation",
+      "level": 1
+    },
+    {
+      "key": "initial-modification",
+      "name": "Initial Modification",
+      "level": 1
+    },
+    {
+      "key": "breakthrough-modification",
+      "name": "Breakthrough Modification",
+      "level": 7
+    },
+    {
+      "key": "offensive-boost",
+      "name": "Offensive Boost",
+      "level": 9
+    },
+    {
+      "key": "revolutionary-modification",
+      "name": "Revolutionary Modification",
+      "level": 15
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.inventor.overdrive",
+        "feature.inventor.innovation",
+        "feature.inventor.explode",
+        "feature.inventor.peerless-inventor",
+        "feature.inventor.inventor-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "grantedFeats": [
+        "feat.inventor",
+        "feat.shield-block"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "skill.crafting",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.inventor.expert-overdrive",
+        "feature.inventor.reconfigure"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.inventor.inventor-weapon-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "skill.crafting",
+          "rank": "master"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.inventor.breakthrough-innovation",
+        "feature.inventor.master-overdrive",
+        "feature.inventor.reflex-expertise",
+        "feature.inventor.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.inventor.inventive-expertise",
+        "feature.inventor.offensive-boost"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.inventor.medium-armor-expertise",
+        "feature.inventor.resolve"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.inventor.alertness",
+        "feature.inventor.complete-reconfiguration",
+        "feature.inventor.inventor-weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "skill.crafting",
+          "rank": "legendary"
+        }
+      ],
+      "features": [
+        "feature.inventor.greater-weapon-specialization",
+        "feature.inventor.legendary-overdrive",
+        "feature.inventor.revolutionary-innovation"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "master"
+        },
+        {
+          "key": "fortitude",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.inventor.inventive-mastery",
+        "feature.inventor.juggernaut"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.inventor.infinite-invention",
+        "feature.inventor.medium-armor-mastery"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.summoner-spellcasting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summoner Spellcasting",
+  "description": "Your bond lets a little of your eidolon's magic flow into you. You cast spells of its tradition spontaneously from your repertoire, with five cantrips and two slots of each rank you can cast (one at a new rank's first level), using Charisma.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

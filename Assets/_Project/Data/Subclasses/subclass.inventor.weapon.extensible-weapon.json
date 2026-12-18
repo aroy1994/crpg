@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.weapon.extensible-weapon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extensible Weapon",
+  "description": "Melee only. It gains reach, or 10 more feet of reach if it already had it.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "revolutionary-modification"
+}

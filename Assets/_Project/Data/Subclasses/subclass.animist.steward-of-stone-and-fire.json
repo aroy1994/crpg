@@ -1,0 +1,45 @@
+{
+  "id": "subclass.animist.steward-of-stone-and-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Steward of Stone and Fire",
+  "description": "A hot-tempered, long-memoried spirit of volcanoes, scalding springs, deep places and old rock. Apparition skills: Mountain Lore and Volcano Lore. Apparition spells: cantrip ignition, rank 1 interposing earth, rank 2 exploding earth, rank 3 fireball, rank 4 wall of fire, rank 5 wall of stone, rank 6 petrify, rank 7 volcanic eruption, rank 8 earthquake, rank 9 falling stars. Vessel spell: earth's bile. Avatar form (supreme incarnation): Blood of Planets: Speed 50 feet, burrow Speed 50 feet, ignoring difficult and greater difficult terrain; avalanche of molten stone (reach 15 feet, versatile B) 6d10+6 fire; cleansing eruption (fire, range 120 feet) 6d6+6 fire.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.ignition"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.fireball"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.wall-of-fire"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.wall-of-stone"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.petrify"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.volcanic-eruption"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.earthquake"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.falling-stars"
+    }
+  ],
+  "initialFocusSpell": "spell.earths-bile"
+}

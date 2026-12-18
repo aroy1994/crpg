@@ -1,0 +1,15 @@
+{
+  "id": "feat.rapid-assessment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapid Assessment",
+  "description": "You size up the enemy at once. When you roll initiative, attempt a check to Recall Knowledge about one creature you can see.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

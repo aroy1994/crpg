@@ -1,0 +1,14 @@
+{
+  "id": "feature.thaumaturge.implements-interruption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implement's Interruption",
+  "description": "Your weapon sees the opening and guides your hand. Make a Strike with your weapon implement against the triggering creature (it must be in your reach, or within 10 feet for a ranged weapon). On a critical hit you disrupt the action. This Strike ignores and doesn't add to your multiple attack penalty.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.magical"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "reaction",
+  "trigger": "The target of your Exploit Vulnerability uses a concentrate, manipulate or move action, or leaves a square during a move action (you must be holding your weapon implement)."
+}

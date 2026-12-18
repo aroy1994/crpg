@@ -1,0 +1,11 @@
+{
+  "id": "subclass.thaumaturge.lantern",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lantern",
+  "description": "A lantern, torch or other light that shows what hides. Initiate: you can light or douse it with a thought; lit, it sheds magical bright light in a 20-foot emanation (dim light beyond) that can counteract magical darkness, and you and allies in it get +1 status to visual Perception for things in the light and to Recall Knowledge about creatures in it. You also get a secret check to notice traps, haunts and hidden doors that come into the light. Adept: 30-foot light that shows invisible creatures as ripples (still concealed). Intensify: the light doubles; against the target of your Exploit Vulnerability the bonuses become +2, it takes -2 status to Deception and Stealth and can't be concealed in the light. Paragon: 40-foot light that sees through illusions and shape changes.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": []
+}

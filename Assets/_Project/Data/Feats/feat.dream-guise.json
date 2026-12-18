@@ -1,0 +1,22 @@
+{
+  "id": "feat.dream-guise",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dream Guise",
+  "description": "While your psyche is unleashed, you step into a willing ally's space and you both take on one blended appearance, then one of you Strides. Foes can't tell you apart (DC 11 flat check to target the right one) until either of you acts.",
+  "traits": [
+    "trait.illusion",
+    "trait.occult",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.psychic.wandering-reverie"
+    }
+  ],
+  "needsEngineSupport": true
+}

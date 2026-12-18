@@ -1,0 +1,68 @@
+{
+  "id": "spell.earths-bile",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Earth's Bile",
+  "description": "Your apparition is molten rock given will. When you cast it and the first time you Sustain it each round, choose a 10-foot burst within 30 feet: each creature there takes 1d4 fire and 1d4 bludgeoning damage plus 1 persistent fire damage (basic Reflex; a success avoids the persistent damage).",
+  "traits": [
+    "trait.animist",
+    "trait.earth",
+    "trait.fire",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 10
+  },
+  "defense": "basic reflex",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The fire and bludgeoning damage each increase by 1d4, and the persistent fire damage by 1."
+    }
+  ],
+  "effect": {
+    "damage": [
+      {
+        "dice": "1d4",
+        "type": "fire"
+      },
+      {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      }
+    ],
+    "persistent": {
+      "dice": "1",
+      "type": "fire"
+    },
+    "heighten": [
+      {
+        "step": "+2",
+        "damage": [
+          {
+            "dice": "1d4",
+            "type": "fire"
+          },
+          {
+            "dice": "1d4",
+            "type": "bludgeoning"
+          }
+        ],
+        "persistent": "1"
+      }
+    ]
+  },
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Only the casting's blast is modelled; repeating it in a new burst on the first Sustain each round, and the once-a-round vessel limit, are left out."
+}

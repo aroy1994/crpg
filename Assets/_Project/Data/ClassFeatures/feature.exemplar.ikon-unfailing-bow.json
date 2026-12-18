@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-unfailing-bow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unfailing Bow",
+  "description": "Keepsake. A ranged weapon guided as if by fate. Immanence: 1 extra spirit damage per weapon damage die, or 1d4 per die on a critical hit. Transcendence, Arrow Splits Arrow (1 action; your previous action was a Strike with it): Strike the same target, keeping the earlier d20 result (penalties still apply, and a natural 1 or 20 doesn't shift the degree).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

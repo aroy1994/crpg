@@ -1,0 +1,19 @@
+{
+  "id": "feat.maguss-analysis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magus's Analysis",
+  "description": "You size up how a creature fights: Recall Knowledge about it (+1 circumstance if you hit it with a Strike this turn), then recharge your Spellstrike. The creature is then immune to this for a day.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

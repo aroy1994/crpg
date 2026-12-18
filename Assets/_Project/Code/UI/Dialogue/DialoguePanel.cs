@@ -152,11 +152,12 @@ namespace Crpg.UI.Dialogue
             _panel.Add(body);
             _panel.RegisterCallback<ClickEvent>(_ => { if (IsWaitingOnLine) Continue(); });
             // The dream vignette covers the whole screen (behind the panel and the windows). A-2: one smooth radial
-            // gradient (a generated texture stretched to the screen) instead of the old stepped rings.
+            // gradient (a generated texture stretched to the screen) instead of the old stepped rings. PT-1: it is now
+            // the Mark's cold (DreamFrost): the veil, frost creeping in from the edges, fading in and out with MarkChill.
             _vignette = UiKit.Box("dream-vignette");
             _vignette.pickingMode = PickingMode.Ignore;
             _vignette.style.display = DisplayStyle.None;
-            _vignette.style.backgroundImage = new StyleBackground(DreamVignette.Texture);
+            _frost = new DreamFrost(_vignette);
 
             (root.parent ?? root).Insert(0, _vignette);
             root.Add(_panel);
@@ -211,6 +212,7 @@ namespace Crpg.UI.Dialogue
 
         private void LateUpdate()
         {
+            _frost?.Update(Crpg.Unity.Story.MarkChill.Amount, Crpg.Unity.Story.MarkChill.Shimmer, _dreamOn);
             if (_worldName == null)
             {
                 return;
@@ -234,9 +236,22 @@ namespace Crpg.UI.Dialogue
         }
 
         private VisualElement _vignette;
+        private DreamFrost _frost;
+        private bool _dreamOn;
 
         /// <summary>True while the dream presentation shows (tests and screenshots look at it).</summary>
-        public bool ShowingDream => _vignette != null && _vignette.style.display == DisplayStyle.Flex;
+        public bool ShowingDream => _vignette != null && _dreamOn;
+
+        /// <summary>PT-1: a dream holds the Mark's cold for as long as it lasts (the overlay follows it in LateUpdate).</summary>
+        private void SetDream(bool dream)
+        {
+            if (dream != _dreamOn)
+            {
+                Crpg.Unity.Story.MarkChill.Hold(dream);
+            }
+
+            _dreamOn = dream;
+        }
 
         private void Start()
         {
@@ -357,7 +372,7 @@ namespace Crpg.UI.Dialogue
             _panel.style.visibility = Visibility.Hidden;
             var dream = _controller != null && _controller.IsDream;
             _panel.EnableInClassList("dialogue-panel--dream", dream);
-            _vignette.style.display = dream ? DisplayStyle.Flex : DisplayStyle.None;
+            SetDream(dream);
             return YarnTask.CompletedTask;
         }
 
@@ -365,7 +380,7 @@ namespace Crpg.UI.Dialogue
         {
             _panel.style.display = DisplayStyle.None;
             _panel.RemoveFromClassList("dialogue-panel--dream");
-            _vignette.style.display = DisplayStyle.None;
+            SetDream(false);
             _shown = new List<ShownOption>();
             _rollers = null;
             IsWaitingOnLine = false;
@@ -378,6 +393,8 @@ namespace Crpg.UI.Dialogue
             if (IsMarkLine)
             {
                 Crpg.Game.Story.HintEvents.Raise(Crpg.Data.HintData.MarkWhisper);
+                // PT-1: the Mark speaking brings a touch of its cold with it (a dream already holds it all the way).
+                Crpg.Unity.Story.MarkChill.Touch(4f, 0.55f);
             }
 
             var speaker = IsMarkLine ? MarkSpeaker : line.CharacterName ?? string.Empty;
@@ -641,7 +658,7 @@ namespace Crpg.UI.Dialogue
             _panel.EnableInClassList("dialogue-panel--dream", dream);
             if (_vignette != null)
             {
-                _vignette.style.display = dream ? DisplayStyle.Flex : DisplayStyle.None;
+                SetDream(dream);
             }
 
             _portrait.style.display = string.IsNullOrEmpty(speaker) || dream ? DisplayStyle.None : DisplayStyle.Flex;

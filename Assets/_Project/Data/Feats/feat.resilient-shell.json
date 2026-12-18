@@ -1,0 +1,14 @@
+{
+  "id": "feat.resilient-shell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resilient Shell",
+  "description": "Your eidolon gains resistance 5 to physical damage (6 at 17th level).",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

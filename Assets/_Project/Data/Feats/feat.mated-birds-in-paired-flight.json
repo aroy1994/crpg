@@ -1,0 +1,15 @@
+{
+  "id": "feat.mated-birds-in-paired-flight",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mated Birds in Paired Flight",
+  "description": "Keepsake (one or two thrown weapons, even two separate keepsakes). Immanence: both weapons gain the returning rune while you hold one. Transcendence, Rejoin in Flight (2 actions): two thrown Strikes at one target in both weapons' first range increment, counting as two attacks for your multiple attack penalty but applied only after both.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 10,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

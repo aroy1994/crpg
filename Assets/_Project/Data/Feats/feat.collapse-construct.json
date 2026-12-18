@@ -1,0 +1,21 @@
+{
+  "id": "feat.collapse-construct",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collapse Construct",
+  "description": "Your construct folds into a wheeled carrying case that can't act, or unfolds again.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate",
+    "trait.modification"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.construct"
+    }
+  ],
+  "needsEngineSupport": true
+}

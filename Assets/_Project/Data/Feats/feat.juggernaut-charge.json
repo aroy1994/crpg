@@ -1,0 +1,16 @@
+{
+  "id": "feat.juggernaut-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Juggernaut Charge",
+  "description": "You charge and drag a foe along. Stride; if you end in melee reach of an enemy, Strike it, then Stride again. If the Strike hit and dealt damage, the enemy moves with you, the same direction and distance as your second Stride.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wearing medium or heavy armor.",
+  "needsEngineSupport": true
+}

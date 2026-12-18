@@ -1,0 +1,17 @@
+{
+  "id": "feat.beasts-of-slumbering-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beasts of Slumbering Steel",
+  "description": "Large metal mounts appear under up to five willing Medium or smaller creatures within 30 feet, who can mount at once. Each rider picks one of four forms (80-foot land Speed, or 30-foot land plus 60-foot climb, fly or swim) and can switch with 1 action. Mounts have AC 40, Fort and Ref +30, Will +25, 180 HP, many immunities, and can't attack.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

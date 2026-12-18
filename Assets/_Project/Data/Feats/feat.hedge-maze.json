@@ -1,0 +1,20 @@
+{
+  "id": "feat.hedge-maze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hedge Maze",
+  "description": "Overflow. Up to ten hedges (10 by 5 feet, 15 feet tall) grow in a 30-foot square within 120 feet, giving standard cover, counting as difficult terrain, Climb DC 15, until the end of your next turn (Sustain up to 1 minute). Over 10 minutes you can grow a hedge cottage that lasts 12 hours.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.overflow",
+    "trait.plant",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

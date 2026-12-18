@@ -1,0 +1,19 @@
+{
+  "id": "subclass.kineticist.dual-gate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual Well",
+  "description": "Your well opens onto two elements that balance each other. You channel two kinetic elements and pick one 1st-level impulse feat of each, using the extra class feat slots this choice gives at 1st level. (Choosing the second element needs engine support; until then only the element choice below is recorded.)",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "gate",
+  "levels": [
+    {
+      "level": 1,
+      "featSlots": [
+        "class",
+        "class"
+      ]
+    }
+  ]
+}

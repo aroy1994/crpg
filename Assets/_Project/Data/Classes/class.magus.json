@@ -1,0 +1,591 @@
+{
+  "id": "class.magus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magus",
+  "description": "A warrior who studies spells to drive them through a blade. Magi prepare a few arcane spells from a spellbook and deliver them in the same blow as a weapon Strike.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "hitPoints": 8,
+  "startingKit": "build.quickstart-magus",
+  "keyAttributeOptions": [
+    "strength",
+    "dexterity"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.arcana"
+    ],
+    "additionalSkills": 2,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "hybrid-study",
+      "name": "Hybrid Study",
+      "level": 1
+    }
+  ],
+  "spellcasting": {
+    "type": "prepared",
+    "tradition": "arcane",
+    "attribute": "intelligence",
+    "spellbook": true,
+    "spellbookStart": {
+      "cantrips": 8,
+      "spells": 5,
+      "curriculumSpells": 0,
+      "spellsPerLevel": 2,
+      "curriculumSpellsPerNewRank": 0
+    },
+    "slots": [
+      {
+        "level": 1,
+        "cantrips": 5,
+        "ranks": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "cantrips": 5,
+        "ranks": [
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2
+        ]
+      },
+      {
+        "level": 5,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 6,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 7,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 9,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 10,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 11,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 12,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 13,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 14,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 15,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 16,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 17,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "level": 18,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 19,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 20,
+        "cantrips": 5,
+        "ranks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "spellcasting",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.magus.magus-spellcasting",
+        "feature.magus.spellstrike",
+        "feature.magus.arcane-cascade",
+        "feature.magus.hybrid-study",
+        "feature.magus.conflux-spells"
+      ],
+      "featSlots": [
+        "ancestry"
+      ]
+    },
+    {
+      "level": 2,
+      "features": [
+        "feature.magus.magus-feats"
+      ],
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.magus.reflex-expertise",
+        "feature.magus.weapon-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "features": [
+        "feature.magus.studious-spells",
+        "feature.magus.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "expert"
+        },
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.magus.expert-spellcaster",
+        "feature.magus.perception-expertise",
+        "feature.magus.twofold-will"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.magus.medium-armor-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.magus.weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.magus.greater-weapon-specialization",
+        "feature.magus.spell-tempered-body"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "spellcasting",
+          "rank": "master"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.magus.master-spellcaster",
+        "feature.magus.medium-armor-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "features": [
+        "feature.magus.double-spellstrike"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.greater-weapon-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Weapon Specialization",
+  "description": "Your weapon specialization damage becomes 4 if expert, 6 if master and 8 if legendary.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

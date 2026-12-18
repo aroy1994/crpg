@@ -1,0 +1,18 @@
+{
+  "id": "subclass.thaumaturge.chalice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chalice",
+  "description": "A cup, goblet, gourd or bowl that slowly fills, a sign of healing and life. Initiate: you gain Drink from the Chalice. Adept: if you or an ally within 30 feet takes piercing or slashing damage from a critical hit, or bleed damage, drinking before the end of your next turn gives twice your level in temporary HP on a sip and 5 HP per level when drained. Intensify: within 30 feet of the target of your Exploit Vulnerability, a sip adds temporary HP equal to your level and a drain heals twice your level more. Paragon: draining also lowers clumsy, enfeebled, frightened, stupefied and stunned (by value) by 1, drained by 1 once a day, and tries to counteract poisons, diseases and curses.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.thaumaturge.drink-from-the-chalice"
+      ]
+    }
+  ]
+}

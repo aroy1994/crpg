@@ -1,0 +1,14 @@
+{
+  "id": "feat.guarded-advance-guardian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guarded Advance",
+  "description": "You inch forward with great care. Raise a Shield and Step twice, in any order.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

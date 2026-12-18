@@ -53,12 +53,14 @@ namespace Crpg.Game.Combat.Spells
         /// <summary>How far the spell reaches: its range in feet, 5 feet for touch, or 0 for spells centred on the caster.</summary>
         public static float RangeFeet(SpellData spell, SpellNumbers numbers)
         {
+            // HH-5: a touch spell whose data also says "rangeFeet": 0 still reaches an adjacent creature.
+            var touch = string.Equals(spell.Range, "touch", StringComparison.OrdinalIgnoreCase);
             if (numbers.RangeFeet.HasValue)
             {
-                return numbers.RangeFeet.Value;
+                return touch ? Math.Max(numbers.RangeFeet.Value, TouchReachFeet) : numbers.RangeFeet.Value;
             }
 
-            return string.Equals(spell.Range, "touch", StringComparison.OrdinalIgnoreCase) ? TouchReachFeet : 0f;
+            return touch ? TouchReachFeet : 0f;
         }
 
         /// <summary>The spell's area as a shape the engine can place, or null for targeted spells (and walls, which it can't yet).</summary>

@@ -1,0 +1,17 @@
+{
+  "id": "feat.glider-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glider Form",
+  "description": "Your eidolon glides down 5 feet and up to 25 feet forward each action it spends gliding.",
+  "traits": [
+    "trait.eidolon",
+    "trait.evolution",
+    "trait.move",
+    "trait.summoner"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

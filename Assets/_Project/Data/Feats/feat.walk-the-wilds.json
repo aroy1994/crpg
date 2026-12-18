@@ -1,0 +1,13 @@
+{
+  "id": "feat.walk-the-wilds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Walk the Wilds",
+  "description": "You add animal form to your apparition spell repertoire. When darkened forest form turns you into an animal form creature, you can Sustain it up to 5 minutes.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "subclass.thaumaturge.amulet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Amulet",
+  "description": "A lucky charm worn for protection: a coin, a carved sign, a hare's foot. Initiate: you gain Amulet's Abeyance. Adept: the protected creature also picks one damage type from the attack and gains resistance 5 to it until the start of your next turn (10 from 15th level). Intensify: +2 status bonus to AC and saves against the target of your Exploit Vulnerability. Paragon: Amulet's Abeyance protects you and every ally within 15 feet, each gaining both resistances.",
+  "traits": [],
+  "classId": "class.thaumaturge",
+  "choice": "implement",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.thaumaturge.amulets-abeyance"
+      ]
+    }
+  ]
+}

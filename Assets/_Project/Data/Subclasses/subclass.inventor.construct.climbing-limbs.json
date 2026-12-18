@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.construct.climbing-limbs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Climbing Limbs",
+  "description": "Your construct gains a climb Speed equal to half its land Speed.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "breakthrough-modification"
+}

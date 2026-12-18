@@ -1,0 +1,24 @@
+{
+  "id": "feat.officers-medical-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Officer's Medical Training",
+  "description": "You were taught field triage. You become trained in Medicine (or in another skill of your choice if you already were) and can use Intelligence instead of Wisdom for Medicine checks. You gain Battle Medicine.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 1,
+  "featType": "class",
+  "requirements": "You can prepare at least three tactics.",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "skill.medicine",
+      "rank": "trained"
+    }
+  ],
+  "grantsFeats": [
+    "feat.battle-medicine"
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feat.targeting-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Targeting Strike",
+  "description": "When you damage a foe with Guiding Shot or Set-up Strike, the next creature other than you to attack it before the start of your next turn deals extra precision damage equal to your Intelligence modifier.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.guiding-shot"
+        },
+        {
+          "feat": "feat.set-up-strike"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

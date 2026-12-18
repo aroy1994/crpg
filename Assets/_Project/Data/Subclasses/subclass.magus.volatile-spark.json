@@ -1,0 +1,11 @@
+{
+  "id": "subclass.magus.volatile-spark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Volatile Spark",
+  "description": "You fire spells through a gun. You can Spellstrike with a firearm against a target within its first range increment, a concussive firearm makes the spell use the target's weakest resistance, and Reloading Cascade lets you enter the stance and reload in one action. Conflux spell: booming blast. Studious spells: entangling flora, earthbind, seal fate. Firearms only: hidden unless firearms are turned on.",
+  "traits": [],
+  "classId": "class.magus",
+  "choice": "hybrid-study",
+  "initialFocusSpell": "spell.booming-blast"
+}

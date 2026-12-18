@@ -1,0 +1,13 @@
+{
+  "id": "feat.raise-haft",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raise Haft",
+  "description": "You block with the haft of a big weapon. Two-handed weapons you wield gain the parry trait; if one already has it, its parry bonus to AC is +2.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

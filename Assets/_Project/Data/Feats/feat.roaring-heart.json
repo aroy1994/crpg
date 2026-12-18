@@ -1,0 +1,18 @@
+{
+  "id": "feat.roaring-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Roaring Heart",
+  "description": "You Stride twice and can Shove up to two creatures you pass next to. Then you and allies in a 30-foot emanation gain temporary HP until your next turn: half your level if you Shoved one enemy successfully, your level if you Shoved both.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.wandering"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are attuned to an apparition that teaches Mountain Lore.",
+  "needsEngineSupport": true
+}

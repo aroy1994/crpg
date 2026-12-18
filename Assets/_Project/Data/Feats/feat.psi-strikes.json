@@ -1,0 +1,16 @@
+{
+  "id": "feat.psi-strikes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psi Strikes",
+  "description": "Right after casting a spell or unleashing your psyche, you charge one weapon or unarmed attack to deal an extra 1d6 force damage until the end of the turn, or until your psyche subsides if it is unleashed.",
+  "traits": [
+    "trait.mindshift",
+    "trait.psychic"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per turn",
+  "needsEngineSupport": true
+}

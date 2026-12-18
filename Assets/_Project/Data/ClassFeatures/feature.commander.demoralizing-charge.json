@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.demoralizing-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Demoralizing Charge",
+  "description": "Expert tactic. Up to two squadmates in your banner's aura Stride toward a foe as a free action and, if adjacent, Strike it as a reaction. A foe hit makes a Will save against your class DC or becomes frightened 1 (frightened 2 on a critical failure). If both hit the same foe, it saves once after both attacks at a -1 circumstance penalty (-2 if both hit, -3 if both hit and one was a critical hit).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

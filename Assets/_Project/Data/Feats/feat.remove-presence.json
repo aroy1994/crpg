@@ -1,0 +1,17 @@
+{
+  "id": "feat.remove-presence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Remove Presence",
+  "description": "A new amp for a targeted psi cantrip: a foe it hits (or that fails its save) loses all sense of you, leaving you undetected by it for 1 minute or until you act against it.",
+  "traits": [
+    "trait.amp",
+    "trait.illusion",
+    "trait.mental",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

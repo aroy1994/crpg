@@ -186,7 +186,9 @@ namespace Crpg.Tests.EditMode.Data
             var used = new HashSet<string>(Registry.OfType<ClassData>().SelectMany(c => c.Levels.SelectMany(l => l.Features.Select(f => c.Id + "|" + f)))
                 .Concat(Registry.OfType<SubclassData>().SelectMany(s => s.Levels.SelectMany(l => l.Features.Select(f => s.ClassId + "|" + f)))));
 
-            foreach (var feature in Registry.OfType<ClassFeatureData>().Where(f => f.GrantedByFeat == null || !Registry.TryGet<FeatData>(f.GrantedByFeat, out _)))
+            // HH-5: a commander's tactics (folio) and an exemplar's keepsakes (ikons) are picked, not granted at a level; the picks are engine work (engine-gaps.md).
+            foreach (var feature in Registry.OfType<ClassFeatureData>().Where(f => f.GrantedByFeat == null || !Registry.TryGet<FeatData>(f.GrantedByFeat, out _))
+                .Where(f => f.Traits == null || !f.Traits.Contains("trait.tactic") && !f.Traits.Contains("trait.ikon")))
             {
                 Assert.IsTrue(used.Contains(feature.ClassId + "|" + feature.Id), $"{feature.Id} isn't granted by {feature.ClassId}");
             }

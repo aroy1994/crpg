@@ -1,0 +1,14 @@
+{
+  "id": "feat.fused-staff",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fused Staff",
+  "description": "You fuse a magic staff into your weapon each day. The weapon gains the staff's spells and abilities and the better of both items' fundamental runes.",
+  "traits": [
+    "trait.arcane",
+    "trait.magus"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

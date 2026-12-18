@@ -1,0 +1,14 @@
+{
+  "id": "feat.ever-vigilant-senses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ever-Vigilant Senses",
+  "description": "Your eidolon gains +2 circumstance to Perception, can only be flanked by higher-level foes, sees invisible things as concealed, and gets a secret check against illusions within 30 feet.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

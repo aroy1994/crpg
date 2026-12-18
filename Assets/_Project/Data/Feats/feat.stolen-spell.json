@@ -1,0 +1,16 @@
+{
+  "id": "feat.stolen-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stolen Spell",
+  "description": "Once every 10 minutes, when you completely foil a foe's spell, you may cast that spell yourself once before the end of your next turn, and its caster is off-guard to a Spellstrike carrying it.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You critically succeed at a save against an enemy's spell, or an enemy critically fails a spell attack against you.",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

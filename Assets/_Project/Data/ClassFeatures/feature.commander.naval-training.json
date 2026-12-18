@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.naval-training",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Naval Training",
+  "description": "Mobility tactic. You and every squadmate gain a 20-foot swim Speed until the end of your next turn. While this tactic is prepared, you can use Warfare Lore instead of Athletics to Swim.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

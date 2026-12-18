@@ -1,0 +1,16 @@
+{
+  "id": "feat.purify-element",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Purify Element",
+  "description": "You cleanse up to 1 cubic foot of one of your elements within 30 feet, removing pollution and anything foreign mixed into it. A magical or alchemical impurity such as a poison or curse is counteracted with your class DC - 10; if that fails, you can never purify that impurity.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

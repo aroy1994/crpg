@@ -1,0 +1,18 @@
+{
+  "id": "feat.energy-interceptor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Energy Interceptor",
+  "description": "You can Intercept an Attack when an ally would take acid, cold, electricity, fire or sonic damage, not only physical damage.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.guardian.intercept-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

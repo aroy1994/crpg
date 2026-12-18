@@ -1,0 +1,19 @@
+{
+  "id": "feat.remake-the-world",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Remake the World",
+  "description": "Once a day you create the effect of a common divine spell of 8th rank or lower (or one you have access to), taking its usual actions, using your class DC (and class DC - 10 for attacks and counteracting). It can't be dispelled or counteracted.",
+  "traits": [
+    "trait.divine",
+    "trait.exemplar"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.strike-rivers-seize-winds"
+    }
+  ],
+  "needsEngineSupport": true
+}

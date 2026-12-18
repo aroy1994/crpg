@@ -1,0 +1,15 @@
+{
+  "id": "feat.compliant-gold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Compliant Gold",
+  "description": "Keepsake (melee weapon). You can shrink it to a negligible trinket and grow it back as you draw or stow it. Immanence: it gains reach (or 10 extra feet of reach if it already had it). Transcendence, Topple the Pillar of Heaven (2 actions): it stretches impossibly, dealing 6d8 damage of the weapon's type to all creatures in a 60-foot line (basic Reflex against your class DC), +1d8 at 14th level and every 2 levels after.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 12,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

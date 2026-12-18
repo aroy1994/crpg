@@ -1,0 +1,70 @@
+{
+  "id": "subclass.psychic.the-oscillating-wave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Oscillating Wave",
+  "description": "You move heat in and out of the world, and must balance it: once you add energy (fire) with a granted spell or standard psi cantrip, the next one must remove it (cold), and back again; Refocus resets the balance. Your frostbite reaches 120 feet and your ignition 60 feet (or 10-foot reach in melee); each gains an amp. Unique psi cantrips: thermal stasis, then entropic wheel and redistribute potential.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "conscious-mind",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.frostbite"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.ignition"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.thermal-stasis"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.breathe-fire"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.blazing-bolt"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.fireball"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.ice-storm"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.howling-blizzard"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.volcanic-eruption"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.arctic-rift"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.falling-stars"
+    }
+  ],
+  "levels": [
+    {
+      "level": 6,
+      "features": [
+        "feature.psychic.deeper-psi-cantrip"
+      ]
+    },
+    {
+      "level": 10,
+      "features": [
+        "feature.psychic.deepest-psi-cantrip"
+      ]
+    }
+  ]
+}

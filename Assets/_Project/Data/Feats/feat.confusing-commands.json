@@ -1,0 +1,21 @@
+{
+  "id": "feat.confusing-commands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Confusing Commands",
+  "description": "You bark orders in your enemies' own voices and turns of phrase. Each foe in your banner's aura must succeed at a Will save against your class DC or be confused for 1 round (2 rounds on a critical failure). A foe that succeeds is immune for 1 day.",
+  "traits": [
+    "trait.commander",
+    "trait.auditory",
+    "trait.mental"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "feat": "feat.deceptive-tactics"
+    }
+  ],
+  "needsEngineSupport": true
+}

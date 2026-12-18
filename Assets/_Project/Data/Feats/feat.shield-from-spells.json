@@ -1,0 +1,18 @@
+{
+  "id": "feat.shield-from-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield from Spells",
+  "description": "You can use Shield from Arrows against ranged spell attacks and other ranged attacks, not only physical ranged Strikes.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-from-arrows"
+    }
+  ],
+  "needsEngineSupport": true
+}

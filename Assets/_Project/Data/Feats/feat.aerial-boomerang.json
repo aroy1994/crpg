@@ -1,0 +1,17 @@
+{
+  "id": "feat.aerial-boomerang",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aerial Boomerang",
+  "description": "A blade of wind tears along a 60-foot line, dealing 2d4 slashing damage (basic Reflex against your class DC). It spins in the last square until the end of your next turn, cutting any creature that ends its turn there. On your next turn you can spend 1 action (concentrate) to call it back along a line to you with the same effect, ending the impulse; you must be within 60 feet of it with line of effect. Damage +1d4 every 2 levels after 1st.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

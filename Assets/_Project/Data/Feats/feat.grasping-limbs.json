@@ -1,0 +1,14 @@
+{
+  "id": "feat.grasping-limbs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grasping Limbs",
+  "description": "Your eidolon gains Grab on one of its unarmed attacks with the grapple trait.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

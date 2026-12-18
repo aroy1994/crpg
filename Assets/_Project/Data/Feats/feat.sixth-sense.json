@@ -1,0 +1,14 @@
+{
+  "id": "feat.sixth-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sixth Sense",
+  "description": "You sense the lingering thoughts of spirits. While exploring you get a secret check to notice haunts and spirit beings without Searching, even through up to 5 feet of solid matter within 30 feet, and a spirit you notice becomes hidden to you rather than undetected.",
+  "traits": [
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

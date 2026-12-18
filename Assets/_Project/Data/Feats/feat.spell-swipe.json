@@ -1,0 +1,19 @@
+{
+  "id": "feat.spell-swipe",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Swipe",
+  "description": "You Spellstrike two adjacent foes in your reach with one sweep, rolling separate Strikes; the spell affects each one you hit if it could take several targets.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "3",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

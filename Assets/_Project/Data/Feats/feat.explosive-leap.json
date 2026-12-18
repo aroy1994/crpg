@@ -1,0 +1,17 @@
+{
+  "id": "feat.explosive-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Explosive Leap",
+  "description": "A downward blast launches you up to 30 feet in any direction. You must land on solid ground or fall after your next action. A construct innovation can use this instead of you.",
+  "traits": [
+    "trait.fire",
+    "trait.inventor",
+    "trait.move",
+    "trait.unstable"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

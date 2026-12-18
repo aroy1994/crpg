@@ -1,0 +1,16 @@
+{
+  "id": "feat.shield-wallop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Wallop",
+  "description": "You knock the sense out of foes with your shield. Make a shield bash, shield boss or shield spikes Strike; if it hits and deals damage, the target is stupefied 1 until the start of your next turn (stupefied 2 on a critical hit). With a tower shield or another shield that gives more AC when you Take Cover, it is stupefied 2 instead (3 on a critical hit).",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a shield.",
+  "needsEngineSupport": true
+}

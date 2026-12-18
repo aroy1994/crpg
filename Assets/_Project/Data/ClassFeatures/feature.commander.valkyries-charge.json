@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.valkyries-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Valkyrie's Charge",
+  "description": "Legendary tactic, once per day. Every squadmate in your banner's aura regains 80 Hit Points (healing); any knocked out by damage can Stand and pick up dropped weapons as a free action. Then each can Stride up to twice their Speed toward a foe as a free action and Strike it as a reaction if it's in reach.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "3"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feat.sand-snatcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sand Snatcher",
+  "description": "A Small or Medium figure of sand with grasping arms rises within 30 feet and can flank. It can Grapple an adjacent creature up to one size larger, using your impulse attack roll and your multiple attack penalty, and Escapes use your class DC. It lasts until the end of your next turn (Sustain up to 1 minute); each Sustain lets it Grapple again or move 20 feet. Large at 10th level, Huge at 14th.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

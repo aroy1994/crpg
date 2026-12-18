@@ -1,0 +1,18 @@
+{
+  "id": "feat.rattle-the-earth",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rattle The Earth",
+  "description": "Overflow. You make an earthquake (as the spell) in a 60-foot cone or an emanation the size of your aura, leaving you and your space unharmed. Its fissures are 10 feet deep and the collapse flat check DC is 4 higher; at 16th level 20 feet deep and 2 higher; at 20th the spell's own numbers.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

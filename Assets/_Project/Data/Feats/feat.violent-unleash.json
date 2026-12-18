@@ -1,0 +1,16 @@
+{
+  "id": "feat.violent-unleash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Violent Unleash",
+  "description": "Right after unleashing your psyche, a shock wave bursts from you: 2d6 force damage to every creature in a 20-foot emanation (basic Reflex save), rising by 1d6 at 5th level and every 2 levels after.",
+  "traits": [
+    "trait.mindshift",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.devotion-phantom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devotion Phantom",
+  "description": "A spirit that stayed to guard someone, and now guards you. Occult; Medium or Small; Con +3, Int +0, Wis +0, Cha +0; darkvision; Speed 25 feet. Initial: Dutiful Retaliation, a reaction Strike against a foe within 15 feet who hits you, even out of its reach. Symbiosis: Steadfast Devotion, +2 circumstance to saves against mental effects and successes become critical successes. Transcendence: a 20-foot aura that soaks 6 damage from each ally hit, at half the cost to your HP.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "occult",
+  "trainedSkills": [
+    "skill.medicine",
+    "skill.occultism"
+  ]
+}

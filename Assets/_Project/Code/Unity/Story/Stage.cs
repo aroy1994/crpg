@@ -246,6 +246,49 @@ namespace Crpg.Unity.Story
             };
             Instance._flash = 1f;
             Instance._flashSpeed = 1f / Mathf.Max(0.05f, seconds);
+            if (color == "violet")
+            {
+                // PT-1: the Mark's violet is its cold too: frost at the edges, the scene greying, a cold rush.
+                MarkChill.Touch(seconds + 2.5f, 0.75f);
+            }
+        }
+
+        /// <summary>PT-1: plays a generated story sound (see <see cref="Crpg.Game.Audio.SoundSynth"/>): blast, rockfall, cold-rush, cold-release.</summary>
+        public static void Sound(string name) => Crpg.Unity.Audio.SynthSounds.Play(name);
+
+        /// <summary>PT-1: the party is knocked off its feet (the blast): each figure falls backwards.</summary>
+        public static void PartyFall() => PartyDown(true, false);
+
+        /// <summary>PT-1: the party lies where it is, at once (the screen is black: waking on the floor).</summary>
+        public static void PartyLie() => PartyDown(true, true);
+
+        /// <summary>PT-1: the party gets back up; the conversation waits while they do.</summary>
+        public static IEnumerator PartyGetUp(float seconds)
+        {
+            PartyDown(false, false);
+            for (var t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                yield return null;
+            }
+        }
+
+        private static void PartyDown(bool down, bool snap)
+        {
+            var party = FindAnyObjectByType<PartyController>();
+            if (party == null)
+            {
+                return;
+            }
+
+            foreach (var member in party.Members)
+            {
+                var figure = member != null ? member.GetComponentInChildren<Crpg.Unity.Art.FigureAnimator>() : null;
+                if (figure != null)
+                {
+                    // The fall backwards (the second death clip) reads as thrown by the blast.
+                    figure.SetStoryDown(down, snap, 1);
+                }
+            }
         }
 
         public static IEnumerator Fade(float to, float seconds)

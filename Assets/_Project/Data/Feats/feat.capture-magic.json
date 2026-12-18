@@ -1,0 +1,20 @@
+{
+  "id": "feat.capture-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Capture Magic",
+  "description": "When you resist a harmful spell, you snatch its power: you enter Arcane Cascade using that spell's damage type, with +2 status to the stance's damage and resistance until the end of your next turn.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You succeed at your save against an enemy's harmful spell, or an enemy fails a spell attack against you with one.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.arcane-cascade"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "feature.thaumaturge.ring-bell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ring Bell",
+  "description": "Your bell rings out and unsettles the foe; the target must be within 30 feet. Against a spell: it makes a Fortitude save against your class DC or is stupefied 1 until the end of your next turn (stupefied 2 on a critical failure); it doesn't roll to lose the spell, but the stupefied penalty applies to that spell. Against a Strike: it makes a Will save against your class DC or becomes your choice of enfeebled 1 or clumsy 1 until the end of your next turn (2 on a critical failure).",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.auditory",
+    "trait.magical",
+    "trait.manipulate",
+    "trait.sonic"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "reaction",
+  "trigger": "The target of your Exploit Vulnerability makes a Strike or Casts a Spell that would affect you or an ally (you must be holding your bell)."
+}

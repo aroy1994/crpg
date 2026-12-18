@@ -1,0 +1,23 @@
+{
+  "id": "feat.trespass-teleportation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trespass Teleportation",
+  "description": "You follow your quarry anywhere. You teleport with it, arriving at the same direction and distance from it as before (or the nearest open space). Allies sharing your weakness through Share Weakness or Ubiquitous Weakness within 120 feet can spend their reactions to come too.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.occult",
+    "trait.teleportation"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "The target of your Exploit Vulnerability uses a teleportation effect within 120 feet of you.",
+  "requirements": "You are benefiting from Exploit Vulnerability.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

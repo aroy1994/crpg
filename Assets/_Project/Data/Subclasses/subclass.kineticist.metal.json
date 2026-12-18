@@ -1,0 +1,10 @@
+{
+  "id": "subclass.kineticist.metal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Metal",
+  "description": "Your kinetic element is metal. Blast: 1d8 piercing or slashing, range 30 feet. Impulse junction: pick acid, electricity or piercing; until the start of your next turn, a creature that touches you or hits you with an unarmed or non-reach melee attack takes half your level (minimum 1) of that damage. Well junctions: critical blast adds 1d6 persistent bleed (or untyped rust damage to metal creatures); resistance to electricity and metal; enemies in your aura take -1 status to attacks with metal and to AC if metal-armored or metal; skill junction Crafting with Quick Repair.",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "element"
+}

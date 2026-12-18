@@ -1,0 +1,14 @@
+{
+  "id": "feat.nimble-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Form",
+  "description": "Your eidolon's multiple attack penalty with agile unarmed attacks is -3 and -6.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

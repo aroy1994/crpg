@@ -1,0 +1,15 @@
+{
+  "id": "feat.taunting-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Taunting Strike",
+  "description": "Your blow demands attention. Make a Strike; hit or miss, you Taunt the target, and the Taunt gains the visual trait.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

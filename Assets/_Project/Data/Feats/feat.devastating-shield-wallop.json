@@ -1,0 +1,19 @@
+{
+  "id": "feat.devastating-shield-wallop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devastating Shield Wallop",
+  "description": "When you Shield Wallop, the target then makes a Fortitude save against your class DC (with a -2 circumstance penalty if you use a tower shield or similar). Critical success: nothing more. Success: off-guard to you until the end of the turn. Failure: knocked prone. Critical failure: prone and stunned 1.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-wallop"
+    }
+  ],
+  "needsEngineSupport": true
+}

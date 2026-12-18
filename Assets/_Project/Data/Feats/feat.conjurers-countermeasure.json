@@ -1,0 +1,21 @@
+{
+  "id": "feat.conjurers-countermeasure",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conjurer's Countermeasure",
+  "description": "You learn the conjurer's countermeasure conflux spell.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.conflux-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.conjurers-countermeasure"
+  }
+}

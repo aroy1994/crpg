@@ -1,0 +1,19 @@
+{
+  "id": "feat.ravel-of-thorns",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ravel of Thorns",
+  "description": "Stance. Thorny vines cover surfaces in your aura: a creature starting its turn there takes a -10-foot circumstance penalty to Speed while it stays, and the thorns are hazardous terrain (2 piercing per square entered, doubled if any square is soil or water). They regrow where you are at the end of your turn if you move. Damage +1 every 4 levels after 4th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.plant",
+    "trait.primal",
+    "trait.stance",
+    "trait.wood"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

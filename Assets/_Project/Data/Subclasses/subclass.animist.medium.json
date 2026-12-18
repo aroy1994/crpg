@@ -1,0 +1,33 @@
+{
+  "id": "subclass.animist.medium",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium",
+  "description": "You are an open door for many apparitions, though you rarely bind deeply to one. Invocations: invocation of unity (1st, Relinquish Control), dual invocation (9th), invocation of synchronization (17th).",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "practice",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.animist.invocation-of-unity"
+      ],
+      "grantedFeats": [
+        "feat.relinquish-control"
+      ]
+    },
+    {
+      "level": 9,
+      "features": [
+        "feature.animist.dual-invocation"
+      ]
+    },
+    {
+      "level": 17,
+      "features": [
+        "feature.animist.invocation-of-synchronization"
+      ]
+    }
+  ]
+}

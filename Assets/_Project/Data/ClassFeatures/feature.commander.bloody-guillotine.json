@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.bloody-guillotine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloody Guillotine",
+  "description": "Legendary tactic, once per day. Up to three squadmates in your banner's aura Stride up to half their Speed at a foe you name as a free action, then Trip or Strike it as a reaction. The first time a prone foe takes damage from one of these Strikes, it must succeed at a Fortitude save against your class DC or die (death, incapacitation). Foes who see it fall make a Will save or are sickened 1 for 1 round (sickened 2 on a critical failure).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

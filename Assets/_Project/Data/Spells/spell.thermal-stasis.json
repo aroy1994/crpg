@@ -1,0 +1,32 @@
+{
+  "id": "spell.thermal-stasis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thermal Stasis",
+  "description": "You hold a creature's warmth steady, giving it resistance 2 to fire and resistance 2 to cold. Amp: the protection lasts 1 minute.",
+  "traits": [
+    "trait.concentrate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "targets": "1 creature",
+  "duration": "until the start of your next turn",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "Each resistance rises by 2."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs temporary resistances on a target."
+}

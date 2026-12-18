@@ -1,0 +1,12 @@
+{
+  "id": "feature.summoner.act-together",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Act Together",
+  "description": "Once a round, you and your eidolon move as one: one of you takes an action or activity costing as many actions as you spend on Act Together (1 to 3), and the other takes a single action.",
+  "traits": [
+    "trait.summoner",
+    "trait.tandem"
+  ],
+  "classId": "class.summoner"
+}

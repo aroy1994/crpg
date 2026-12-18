@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.master-spellcaster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Spellcaster",
+  "description": "Your spell attack modifier and spell DC proficiency rise to master.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.the-shattered-mountain-weeps",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Shattered Mountain Weeps",
+  "description": "Overflow. A sphere of rock bursts over a 20-foot burst within 120 feet: 9d10 bludgeoning damage (basic Fortitude), and creatures that fail fall prone. For 1 minute rocks keep falling, making the area difficult terrain and dealing 3d10 bludgeoning to creatures that end a turn there. At 20th level the damage is 10d10 and 4d10.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

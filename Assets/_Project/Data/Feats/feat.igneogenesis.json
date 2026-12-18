@@ -1,0 +1,18 @@
+{
+  "id": "feat.igneogenesis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Igneogenesis",
+  "description": "You raise a permanent stone object filling up to one 5-foot cube adjacent to you on solid ground; if made under you or a willing creature, it lifts you onto it. Using it again returns the earlier stone to its first form. Spending 1 hour makes a permanent, non-magical object. Every 3 levels after 4th you can add another adjoining cube.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.manipulate",
+    "trait.primal"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

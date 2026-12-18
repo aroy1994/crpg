@@ -1,0 +1,18 @@
+{
+  "id": "feat.unrivaled-analysis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unrivaled Analysis",
+  "description": "When you use Rapid Assessment, you can attempt up to four Recall Knowledge checks about creatures you can see.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.rapid-assessment"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.crowned-in-tempests-fury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crowned in Tempest's Fury",
+  "description": "Stance. A crown of lightning settles on your brow. A creature that enters or ends its turn in your aura takes 2d12 electricity damage. You gain a 20-foot fly Speed (or Cyclonic Ascent's flight if you have it), a +10-foot status bonus to all Speeds, and your air Elemental Blasts deal an extra 1d12 electricity damage.",
+  "traits": [
+    "trait.air",
+    "trait.electricity",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

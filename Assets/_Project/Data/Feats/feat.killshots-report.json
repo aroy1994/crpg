@@ -1,0 +1,23 @@
+{
+  "id": "feat.killshots-report",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Killshot's Report",
+  "description": "When your Spellstrike drops a foe, its spell jumps to another target within 10 feet. Firearms only: hidden unless firearms are turned on.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your Spellstrike reduces an enemy to 0 HP.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    },
+    {
+      "subclass": "subclass.magus.volatile-spark"
+    }
+  ],
+  "needsEngineSupport": true
+}

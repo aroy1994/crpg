@@ -1,0 +1,19 @@
+{
+  "id": "feat.ubiquitous-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ubiquitous Weakness",
+  "description": "When you choose mortal weakness, any number of allies within 30 feet with whom you've built a bond over days also trigger that weakness with their Strikes until your Exploit Vulnerability ends.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.manipulate"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.share-weakness"
+    }
+  ],
+  "needsEngineSupport": true
+}

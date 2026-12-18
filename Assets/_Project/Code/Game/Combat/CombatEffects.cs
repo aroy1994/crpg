@@ -83,6 +83,9 @@ namespace Crpg.Game.Combat
 
         /// <summary>A-3: ignores difficult terrain while it lasts (Agile Feet, Unimpeded Stride); see <see cref="CombatEffect.TerrainIgnore"/>.</summary>
         TerrainIgnore,
+
+        /// <summary>HH-5: the owner was taunted by the source (a guardian): its attacks on anyone else take −1.</summary>
+        Taunted,
     }
 
     /// <summary>
@@ -272,7 +275,8 @@ namespace Crpg.Game.Combat
         {
             return attacker.Effects
                 .Where(e => e.Kind == CombatEffectKind.AttackPenaltyAgainstSource && e.Source == target && e.Holds(attacker))
-                .Select(e => new Modifier(e.Name, e.Value, ModifierType.Circumstance));
+                .Select(e => new Modifier(e.Name, e.Value, ModifierType.Circumstance))
+                .Concat(ClassMovesHH5.TauntPenalty(attacker, target));
         }
 
         /// <summary>Modifiers to a statistic (Perception, Reflex) from effects on the owner.</summary>

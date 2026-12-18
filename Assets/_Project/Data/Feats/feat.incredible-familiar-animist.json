@@ -1,0 +1,18 @@
+{
+  "id": "feat.incredible-familiar-animist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Familiar",
+  "description": "Your spirit familiar can take six familiar or master abilities each day instead of four.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.enhanced-familiar"
+    }
+  ],
+  "needsEngineSupport": true
+}

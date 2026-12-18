@@ -1,0 +1,37 @@
+{
+  "id": "spell.distortion-lens",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distortion Lens",
+  "description": "A floating lens bends space. Your and your allies' ranged attacks through it reach 10 feet farther, and foes' attacks through it need 10 feet more range. You can move it when you Sustain it. Amp: it lasts 1 minute fixed in place; allies pass through it for free and it is difficult terrain for foes.",
+  "traits": [
+    "trait.concentrate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 5
+  },
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+3",
+      "description": "The range change grows by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Range-changing zone."
+}

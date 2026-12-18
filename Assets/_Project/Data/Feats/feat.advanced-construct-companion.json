@@ -1,0 +1,18 @@
+{
+  "id": "feat.advanced-construct-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Construct Companion",
+  "description": "Your construct companion becomes advanced, and even without a Command it can use 1 action each round to Stride or Strike.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "You have a construct companion."
+    }
+  ],
+  "needsEngineSupport": true
+}

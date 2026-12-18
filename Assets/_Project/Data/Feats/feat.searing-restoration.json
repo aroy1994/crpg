@@ -1,0 +1,18 @@
+{
+  "id": "feat.searing-restoration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Searing Restoration",
+  "description": "A small, carefully tuned explosion seals wounds: you or an adjacent living creature regains 1d10 HP (+1d10 at 3rd level and every 2 levels after) and may roll at once to end one source of persistent bleeding.",
+  "traits": [
+    "trait.fire",
+    "trait.healing",
+    "trait.inventor",
+    "trait.manipulate",
+    "trait.unstable"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "feat.meteoric-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Meteoric Spellstrike",
+  "description": "You make a ranged Spellstrike, and every creature on the line between you and the target takes damage equal to twice the spell's rank.",
+  "traits": [
+    "trait.arcane",
+    "trait.magus"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "classFeature": "feature.magus.spellstrike"
+    },
+    {
+      "subclass": "subclass.magus.starlit-span"
+    }
+  ],
+  "needsEngineSupport": true
+}

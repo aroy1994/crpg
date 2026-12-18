@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.pop-drop-and-lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pop, Drop and Lock",
+  "description": "Master tactic, once per 10 minutes. Up to three squadmates in your banner's aura with the same foe in reach each make one reaction against it: one Strikes, one Trips and one Grapples, in any order.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

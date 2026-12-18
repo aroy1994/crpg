@@ -1,0 +1,14 @@
+{
+  "id": "feature.kineticist.extract-element",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extract Element",
+  "description": "You pull elemental matter out of a creature within 30 feet that has one of your elements' traits or is made of one: 2d4 untyped damage, Fortitude against your class DC. On a success it takes half damage and, for 5 minutes or until your aura ends, your impulses ignore its immunity to their element, its resistances to them (immunity becomes resistance equal to its level), and it takes a -1 circumstance penalty to AC and saves against them. Failure as success with full damage; critical failure double damage. You can't extract from the same creature again while its matter is in your aura.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "classId": "class.kineticist",
+  "actions": "1"
+}

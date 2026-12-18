@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.summoner-feats",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Summoner Feats",
+  "description": "At 2nd level and every even level after it, you gain a summoner class feat.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

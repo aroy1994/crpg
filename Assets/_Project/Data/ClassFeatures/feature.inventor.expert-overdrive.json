@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.expert-overdrive",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expert Overdrive",
+  "description": "Your Crafting proficiency rises to expert, and the extra damage from a successful or critically successful Overdrive rises by 1.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.strain-mind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strain Mind",
+  "description": "Once an hour, with no Focus Points left, you can still amp a psi cantrip by paying in Hit Points: you lose four times the cantrip's rank.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You cast a psi cantrip.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

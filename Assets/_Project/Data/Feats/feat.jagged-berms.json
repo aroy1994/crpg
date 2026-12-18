@@ -1,0 +1,20 @@
+{
+  "id": "feat.jagged-berms",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Jagged Berms",
+  "description": "Overflow; composite (earth and wood). Up to six earth mounds fill squares within 120 feet, giving cover (AC 10, Hardness 10, 20 HP each; difficult terrain when destroyed), with wooden stakes on the sides you choose that deal 2d6 piercing to creatures entering those squares. They last indefinitely; using it again ends the last ones. Every 2 levels after 6th: +10 HP and +1d6 damage.",
+  "traits": [
+    "trait.composite",
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

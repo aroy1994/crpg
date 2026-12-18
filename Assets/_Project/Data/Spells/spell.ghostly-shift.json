@@ -1,0 +1,34 @@
+{
+  "id": "spell.ghostly-shift",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ghostly Shift",
+  "description": "You slip partly out of phase, gaining resistance 2 to all damage except force. Amp: once a round while moving you can pass through one creature's space, dealing it 2d6 force damage (basic Fortitude save).",
+  "traits": [
+    "trait.concentrate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "duration": "sustained up to 1 minute",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistance rises by 1 (amped: the force damage rises by 1d6)."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deeper psi cantrip: minimum rank 3 (psychic level 6). Resistance to all damage except force."
+}

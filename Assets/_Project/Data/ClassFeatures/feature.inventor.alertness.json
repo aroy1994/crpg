@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.alertness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alertness",
+  "description": "Your Perception proficiency rises to expert.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

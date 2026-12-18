@@ -1,0 +1,33 @@
+{
+  "id": "spell.thunderous-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thunderous Strike",
+  "description": "You swing your big weapon and the air booms. Make a melee Strike with it; each creature in a 15-foot cone takes 2 sonic damage (basic Fortitude save) and is knocked prone on a critical failure. Your Strike's target must be in the cone. Casting it recharges your Spellstrike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.magus",
+    "trait.sonic",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You wield a melee weapon in two hands.",
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The sonic damage rises by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Delivered by the magus itself: needs a Strike inside a spell."
+}

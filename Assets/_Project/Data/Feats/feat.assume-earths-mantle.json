@@ -1,0 +1,18 @@
+{
+  "id": "feat.assume-earths-mantle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Assume Earth's Mantle",
+  "description": "Stance. Rock armors your body: you become Large (reach +5 feet), climb earth and stone at your land Speed, gain +1 circumstance to Fortitude saves and +2 against being shoved, tripped or knocked prone, and your Strength becomes +4 (or gains a +1 item bonus if already +4). You can Dismiss it. It combines with Armor in Earth if you have that impulse.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

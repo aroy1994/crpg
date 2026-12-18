@@ -1,0 +1,15 @@
+{
+  "id": "subclass.summoner.beast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Beast",
+  "description": "The living force of the wild in the shape of a great beast. Primal; Medium; Con +3, Int -1, Wis +1, Cha +0; low-light vision; Speed 25 feet. Initial: Beast's Charge (2 actions), Stride twice then Strike, +1 circumstance to hit if it moved at least 20 feet in a straight line. Symbiosis: Primal Roar, one Intimidation check to Demoralize every foe that hears it. Transcendence: Whirlwind Maul, a melee Strike against up to four foes in reach.",
+  "traits": [],
+  "classId": "class.summoner",
+  "choice": "eidolon",
+  "tradition": "primal",
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.nature"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "subclass.psychic.the-distant-grasp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Distant Grasp",
+  "description": "You move things with your mind. Your telekinetic hand can carry 1 Bulk (2 at rank 3, 3 at rank 7) and its amp shoves a Medium or smaller creature with a spell attack against its Fortitude DC and slows it by 10 feet. Your telekinetic projectile reaches 60 feet, and its amp pushes the target 5 feet (10 on a critical hit) and adds 2d6 per rank instead of 1d6. Unique psi cantrips: telekinetic rend, then vector screen and dancing blade.",
+  "traits": [],
+  "classId": "class.psychic",
+  "choice": "conscious-mind",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.telekinetic-hand"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.telekinetic-projectile"
+    },
+    {
+      "rank": 0,
+      "spell": "spell.telekinetic-rend"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.telekinetic-maneuver"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.gravity-well"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.fly"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.telekinetic-haul"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.implosion"
+    }
+  ],
+  "levels": [
+    {
+      "level": 6,
+      "features": [
+        "feature.psychic.deeper-psi-cantrip"
+      ]
+    },
+    {
+      "level": 10,
+      "features": [
+        "feature.psychic.deepest-psi-cantrip"
+      ]
+    }
+  ]
+}

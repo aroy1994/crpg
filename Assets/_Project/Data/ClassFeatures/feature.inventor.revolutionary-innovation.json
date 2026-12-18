@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.revolutionary-innovation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revolutionary Innovation",
+  "description": "You add a revolutionary modification to your innovation (or an initial or breakthrough one). Your Explode can now be a 15-foot emanation.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

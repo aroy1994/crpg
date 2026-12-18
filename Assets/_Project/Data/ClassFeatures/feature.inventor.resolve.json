@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.resolve",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resolve",
+  "description": "Your Will proficiency rises to master, and when you succeed at a Will save you critically succeed instead.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

@@ -138,6 +138,9 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>Extra AC modifiers (Twin Feint's second attack: off-guard).</summary>
         protected virtual IEnumerable<Modifier> ExtraArmorClassModifiers(Combatant actor, Combatant target) => Enumerable.Empty<Modifier>();
 
+        /// <summary>HH-5: damage bonuses of a Strike variant (the 2-action Elemental Blast's Constitution).</summary>
+        protected virtual IEnumerable<Modifier> ExtraDamageModifiers(Combatant actor, Combatant foe) => Enumerable.Empty<Modifier>();
+
         /// <summary>Hook to change the rolled damage after doubling (a bomb's splash, which isn't doubled).</summary>
         protected virtual DamageRollResult AdjustDamage(DamageRollResult damage, Combatant actor, Combatant foe) => damage;
 
@@ -323,6 +326,12 @@ namespace Crpg.Game.Combat.Actions
                 yield return new Modifier("Point Blank Stance", 2, ModifierType.Circumstance);
             }
 
+            // HH-5: class bonuses (Implement's Empowerment, a personal antithesis) and the variant's own.
+            foreach (var modifier in ExtraDamageModifiers(actor, foe).Concat(ClassMovesHH5.StrikeDamageModifiers(actor, Weapon, foe)))
+            {
+                yield return modifier;
+            }
+
             // HH-1: flat extra damage held by a state (Rage's +2 to melee Strikes).
             foreach (var effect in actor.Effects.Where(e => e.Kind == CombatEffectKind.StrikeDamage && e.Dice == null && e.Value != 0 && (!e.MeleeOnly || !Weapon.IsRanged) && e.Holds(actor)))
             {
@@ -442,6 +451,7 @@ namespace Crpg.Game.Combat.Actions
                 }
 
                 parts.AddRange(StrikeRiders.ExtraParts(Weapon));
+                parts.AddRange(ClassMovesHH5.StrikeExtraParts(actor, Weapon));
                 parts.AddRange(actor.Effects.Where(e => e.Kind == CombatEffectKind.StrikeDamage && e.Dice != null).Select(e => new DamagePart(e.Dice, e.DamageType)));
 
                 // Precision Edge: extra precision damage the first time each round it hits its hunted prey.

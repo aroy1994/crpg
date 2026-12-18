@@ -1,0 +1,16 @@
+{
+  "id": "feat.rapid-spark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rapid Spark",
+  "description": "You Shift Immanence as a free action.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

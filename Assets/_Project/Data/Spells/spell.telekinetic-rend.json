@@ -1,0 +1,36 @@
+{
+  "id": "spell.telekinetic-rend",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Telekinetic Rend",
+  "description": "Your mind tears at two small patches of space. Everyone in either burst takes 1d6 bludgeoning or 1d6 slashing damage (your pick), with a basic Fortitude save; a creature in both bursts is hit only once. Amp: the bursts deal both 1d6 bludgeoning and 1d6 slashing, and a creature that critically fails is stunned 1.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "other",
+    "text": "two 5-foot bursts that don't overlap"
+  },
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 1d6. Amped: both damage types rise by 1d6 and you add a third burst."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Two (amped: three) separate 5-foot bursts and a damage-type choice; amp adds a second damage type and stun on a critical failure."
+}

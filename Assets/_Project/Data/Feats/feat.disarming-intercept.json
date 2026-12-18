@@ -1,0 +1,20 @@
+{
+  "id": "feat.disarming-intercept",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disarming Intercept",
+  "description": "You catch a blade in your armor and twist it away. After Intercepting the Attack, try to Disarm the weapon used; you don't need a free hand, and you add your armor's potency rune value as an item bonus to the Athletics check.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You Intercept an Attack made with a melee weapon by a creature adjacent to you.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.guardian.intercept-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

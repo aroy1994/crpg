@@ -1,0 +1,28 @@
+{
+  "id": "feat.full-automation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Full Automation",
+  "description": "You are permanently quickened; the extra action depends on your innovation (move, Command, or Strike).",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.inventor.armor"
+        },
+        {
+          "subclass": "subclass.inventor.construct"
+        },
+        {
+          "subclass": "subclass.inventor.weapon"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

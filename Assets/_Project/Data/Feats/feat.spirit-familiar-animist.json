@@ -1,0 +1,13 @@
+{
+  "id": "feat.spirit-familiar-animist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit Familiar",
+  "description": "At your daily preparations you can give one attuned apparition a little of your life so it takes physical shape as your familiar, with the spirit trait. If the familiar is destroyed you lose that apparition's other gifts until your next preparations, and dispersing the apparition destroys the familiar.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

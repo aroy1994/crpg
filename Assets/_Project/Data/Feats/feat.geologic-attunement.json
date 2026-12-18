@@ -1,0 +1,18 @@
+{
+  "id": "feat.geologic-attunement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Geologic Attunement",
+  "description": "Stance. You feel through the earth, gaining imprecise tremorsense within your kinetic aura, and once per round you can Point Out a creature you sense this way as a free action. At 13th level the tremorsense is precise.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

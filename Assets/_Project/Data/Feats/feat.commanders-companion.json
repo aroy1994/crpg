@@ -1,0 +1,16 @@
+{
+  "id": "feat.commanders-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Commander's Companion",
+  "description": "A young animal companion serves you. You can fix your banner to its harness or saddle, and then your banner's effects come from its space even when you aren't riding it. It always counts as one of your squadmates without using up a place. When you Command it, it also gains a reaction it can spend only to answer your tactics before the end of your turn.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 1,
+  "featType": "class",
+  "choice": {
+    "kind": "animalCompanion"
+  },
+  "needsEngineSupport": true
+}

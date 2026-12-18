@@ -1,0 +1,11 @@
+{
+  "id": "feature.summoner.greater-eidolon-specialization",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Eidolon Specialization",
+  "description": "Your eidolon's weapon specialization damage becomes 4 if expert, 6 if master and 8 if legendary.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "classId": "class.summoner"
+}

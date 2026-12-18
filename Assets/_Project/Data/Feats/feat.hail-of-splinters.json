@@ -1,0 +1,18 @@
+{
+  "id": "feat.hail-of-splinters",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hail of Splinters",
+  "description": "Overflow. Splinters fly in a 30-foot cone: 1d4 piercing damage and 1d4 persistent bleed damage (basic Reflex). Each damage +1d4 every 2 levels after 1st.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

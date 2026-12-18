@@ -1,0 +1,15 @@
+{
+  "id": "feat.seven-colored-cosmic-bridge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Seven-Colored Cosmic Bridge",
+  "description": "Keepsake (melee weapon). Immanence: after a successful Strike you can teleport to an empty spot within 10 feet as a free action. Transcendence, Fleeting Arc through Heaven and Earth (3 actions; light, spirit, teleportation): a rainbow deals 9d6 spirit damage and 9d6 of the weapon's damage type to enemies in a 60-foot cone (basic Fortitude), and you can teleport to any point in the cone.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 18,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

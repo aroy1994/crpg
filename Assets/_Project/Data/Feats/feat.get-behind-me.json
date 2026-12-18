@@ -1,0 +1,18 @@
+{
+  "id": "feat.get-behind-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Get Behind Me!",
+  "description": "When you Intercept an Attack, you can move the ally up to 10 feet if they're willing, staying within your reach, not through obstacles, and away from the attack's source if possible. This doesn't trigger reactions.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.guardian.intercept-attack"
+    }
+  ],
+  "needsEngineSupport": true
+}

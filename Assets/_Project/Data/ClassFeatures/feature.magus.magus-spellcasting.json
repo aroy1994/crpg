@@ -1,0 +1,11 @@
+{
+  "id": "feature.magus.magus-spellcasting",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magus Spellcasting",
+  "description": "You prepare arcane spells from your spellbook each morning, drawing sigils with your weapon or calling out words of power as battle cries. You have five cantrips and two slots of each spell rank you can cast (one at a new rank's first level), and your spell attack and DC use Intelligence. Your spellbook starts with eight arcane cantrips and five 1st-rank spells, and you add two spells each level.",
+  "traits": [
+    "trait.magus"
+  ],
+  "classId": "class.magus"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.exploding-bullet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Exploding Bullet",
+  "description": "You load your firearm with a round of fire or sonic magic, giving the shot the scatter 5-foot trait (or +1 status to its splash). Firearms only: hidden unless firearms are turned on.",
+  "traits": [
+    "trait.arcane",
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.volatile-spark"
+    }
+  ],
+  "needsEngineSupport": true
+}

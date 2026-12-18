@@ -1,0 +1,13 @@
+{
+  "id": "feat.constant-levitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Constant Levitation",
+  "description": "You are always under a fly spell, and while your psyche is unleashed your fly Speed gains a +10-foot status bonus.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

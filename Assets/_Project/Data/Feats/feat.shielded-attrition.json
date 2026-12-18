@@ -1,0 +1,15 @@
+{
+  "id": "feat.shielded-attrition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shielded Attrition",
+  "description": "You draw fire so your friends can move. Raise your Shield, then you may Stride up to half your Speed, which triggers reactions as normal. Every enemy that could have reacted to your move can't react to your allies' movement until the start of your next turn, whether it reacted or not.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a shield.",
+  "needsEngineSupport": true
+}

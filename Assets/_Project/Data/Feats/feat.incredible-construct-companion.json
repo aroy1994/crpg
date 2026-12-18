@@ -1,0 +1,18 @@
+{
+  "id": "feat.incredible-construct-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Construct Companion",
+  "description": "Your construct companion becomes incredible, improving all its attributes.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.advanced-construct-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

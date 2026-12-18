@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armor Innovation",
+  "description": "Your invention is a suit of medium armor bristling with gadgets. Pick a power suit (+5 AC, Dex cap +1, check penalty -2, -5 feet Speed, Strength 3, 2 Bulk, composite) or a subterfuge suit (+2 AC, Dex cap +4, check penalty -1, no Speed penalty, Strength 0, 1 Bulk, composite). Anyone else is untrained in it.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "innovation"
+}

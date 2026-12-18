@@ -1,0 +1,16 @@
+{
+  "id": "feat.shield-from-arrows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield from Arrows",
+  "description": "You put your shield in the path of a missile. The adjacent ally gains a +4 circumstance bonus to AC against the attack.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An adjacent ally is targeted by a physical ranged Strike.",
+  "requirements": "You can see the attacker, you aren't off-guard, and your shield is raised.",
+  "needsEngineSupport": true
+}

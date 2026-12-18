@@ -1,0 +1,30 @@
+{
+  "id": "feat.rejoice-in-solstice-storm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rejoice in Solstice Storm",
+  "description": "A storm of the four seasons spirals out from you: 5d8 damage in a 30-foot emanation (basic Reflex), +1d8 at 10th level and every 2 levels after. The area splits into four seasonal cones, each with its own damage type and its own effect on a critical failure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.divine",
+    "trait.exemplar",
+    "trait.manipulate"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.exemplar.whose-cry-is-thunder"
+        },
+        {
+          "subclass": "subclass.exemplar.dancer-in-the-seasons"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

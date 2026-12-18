@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.shields-up",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shields Up!",
+  "description": "Offensive tactic. Every squadmate in your banner's aura can Raise a Shield as a reaction (or ready a parry weapon, or cast the shield cantrip if they have it).",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

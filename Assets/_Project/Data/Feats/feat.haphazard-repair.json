@@ -1,0 +1,15 @@
+{
+  "id": "feat.haphazard-repair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Haphazard Repair",
+  "description": "You slap your innovation back together, Repairing it almost at once without setting it on a flat surface, as long as you are next to it and have a repair kit.",
+  "traits": [
+    "trait.inventor",
+    "trait.unstable"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

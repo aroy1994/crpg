@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pack": "base",
+  "id": "build.quickstart-inventor",
+  "name": "Hobb Kettlewright",
+  "description": "Quick-start inventor: a human tinker whose rebuilt longsword is spiked, sprung and only slightly likely to explode.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.athletics",
+  "backgroundId": "background.tinker",
+  "classId": "class.inventor",
+  "subclassIds": [
+    "subclass.inventor.weapon",
+    "subclass.inventor.weapon.hampering-spikes"
+  ],
+  "boosts": {
+    "ancestry": [
+      "intelligence",
+      "strength"
+    ],
+    "background": "intelligence",
+    "backgroundFree": "strength",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "strength",
+      "constitution",
+      "dexterity"
+    ]
+  },
+  "trainedSkills": [
+    "skill.arcana",
+    "skill.diplomacy",
+    "skill.medicine",
+    "skill.society",
+    "skill.thievery",
+    "skill.intimidation",
+    "skill.nature",
+    "skill.stealth"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.tamper"
+  ],
+  "weapons": [
+    "item.longsword"
+  ],
+  "armor": "item.hide-armor",
+  "shield": "item.steel-shield",
+  "gear": [
+    "item.minor-healing-potion",
+    "item.repair-toolkit"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.4",
+    "hair": "hair.short",
+    "skinColor": "#b98a66",
+    "hairColor": "#8a4a2a",
+    "eyeColor": "#3a6a5a",
+    "clothingColor": "#6a4a2a"
+  },
+  "portrait": "portrait.placeholder-4"
+}

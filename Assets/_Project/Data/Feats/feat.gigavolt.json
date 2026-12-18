@@ -1,0 +1,18 @@
+{
+  "id": "feat.gigavolt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gigavolt",
+  "description": "Your Megavolt bounces off walls at angles you pick until it reaches its full length, still hitting each creature only once.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.megavolt"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.covering-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Covering Stance",
+  "description": "Your presence shields those beside you. At the end of each of your turns in this stance, one adjacent ally gains lesser cover until the start of your next turn, as long as they stay next to you. If you Intercept an Attack meant for that ally, they can Step as a free action afterward.",
+  "traits": [
+    "trait.guardian",
+    "trait.stance"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

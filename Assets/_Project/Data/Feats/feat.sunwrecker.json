@@ -1,0 +1,15 @@
+{
+  "id": "feat.sunwrecker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sunwrecker",
+  "description": "Keepsake (weapon). Immanence: a critical hit casts 2nd-rank darkness on the target. Transcendence, Break the Sun's Legs (2 actions; cold, concentrate, darkness): you cut the brightest light, bringing 9th-rank darkness to a 120-foot burst around you for 1 minute and gaining greater darkvision while it lasts.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 18,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

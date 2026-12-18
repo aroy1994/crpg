@@ -1,0 +1,17 @@
+{
+  "id": "feat.spell-crash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spell Crash",
+  "description": "With your Spellstrike charged, you expend a prepared spell and slam the ground: a 15-foot burst, 30-foot cone or 60-foot line deals 1d10 force damage per spell rank (basic Reflex save), with a push or trip for weapons with those traits. Your Spellstrike is spent.",
+  "traits": [
+    "trait.arcane",
+    "trait.force",
+    "trait.magus"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "Your Spellstrike is charged and you have a spell prepared in a slot.",
+  "needsEngineSupport": true
+}

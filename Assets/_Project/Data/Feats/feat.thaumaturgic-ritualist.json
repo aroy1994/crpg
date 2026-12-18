@@ -1,0 +1,14 @@
+{
+  "id": "feat.thaumaturgic-ritualist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thaumaturgic Ritualist",
+  "description": "You know rituals well. You gain a +2 circumstance bonus to primary checks to perform a ritual, and you learn two uncommon rituals of rank no higher than half your level, plus another at 8th level and every 4 levels after.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.uncommon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

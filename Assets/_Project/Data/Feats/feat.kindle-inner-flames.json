@@ -1,0 +1,18 @@
+{
+  "id": "feat.kindle-inner-flames",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kindle Inner Flames",
+  "description": "Stance. You and allies in your aura shed embers: +1 status bonus to Reflex saves and Acrobatics, a free Step once per round, and after a move action their Strikes deal 2 extra fire damage until the end of that turn. At 12th level the bonus is +2 and the Strikes gain the flaming rune instead.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

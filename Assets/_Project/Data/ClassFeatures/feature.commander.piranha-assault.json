@@ -1,0 +1,13 @@
+{
+  "id": "feature.commander.piranha-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Piranha Assault",
+  "description": "Master tactic, once per 10 minutes. Choose a creature in your banner's aura. For 1 minute, your squadmates' attacks ignore an amount of its resistance equal to your level.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

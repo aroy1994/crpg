@@ -1,0 +1,17 @@
+{
+  "id": "feat.spike-skin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spike Skin",
+  "description": "A willing creature you touch grows spiky, hardened skin for up to 10 minutes: resistance 4 to physical damage (not adamantine), and creatures that hit it with unarmed or non-reach melee attacks take 2 piercing damage. Each time it takes physical damage the duration drops by 1 minute. It is then immune for 1 hour. Resistance and damage +2 every 2 levels after 8th.",
+  "traits": [
+    "trait.earth",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

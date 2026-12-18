@@ -1,0 +1,17 @@
+{
+  "id": "feat.deceptive-tactics",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deceptive Tactics",
+  "description": "War is the art of trickery. You can use Warfare Lore instead of Deception to Create a Diversion or Feint, and your Warfare Lore rank counts as your Deception rank for feats that change those actions. You gain Lengthy Diversion.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 1,
+  "featType": "class",
+  "requirements": "You can prepare at least three tactics.",
+  "grantsFeats": [
+    "feat.lengthy-diversion"
+  ],
+  "needsEngineSupport": true
+}

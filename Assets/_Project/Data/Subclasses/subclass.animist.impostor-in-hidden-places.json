@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.impostor-in-hidden-places",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impostor in Hidden Places",
+  "description": "A whispering spirit of forgotten corners that hoards secrets and brings bad luck to those who disturb it, though a trusted host finds it a sly ally. Apparition skills: Fortune-Telling Lore and Underworld Lore. Apparition spells: cantrip telekinetic hand, rank 1 ill omen, rank 2 invisibility, rank 3 veil of privacy, rank 4 liminal doorway, rank 5 strange geometry, rank 6 mislead, rank 7 planar palace, rank 8 disappearance, rank 9 phantasmagoria. Vessel spell: discomfiting whisper. Avatar form (supreme incarnation): Whisper Hiding in Shadows: Speed 50 feet, fly Speed 50 feet; shadowed touch (reach 15 feet, versatile cold) 6d10+6 void; whisper of despair (range 120 feet) 6d6+6 void.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.telekinetic-hand"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.ill-omen"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.invisibility"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.veil-of-privacy"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.liminal-doorway"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.strange-geometry"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.mislead"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.planar-palace"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.disappearance"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.phantasmagoria"
+    }
+  ],
+  "initialFocusSpell": "spell.discomfiting-whisper"
+}

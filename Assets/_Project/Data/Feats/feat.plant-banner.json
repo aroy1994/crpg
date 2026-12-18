@@ -1,0 +1,15 @@
+{
+  "id": "feat.plant-banner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plant Banner",
+  "description": "You drive your banner into the ground to hold the line. Plant it in a corner of your square: each ally in a 30-foot burst around it gains 4 temporary Hit Points for 1 round (8 at 4th level, and 4 more every 4 levels after), renewed whenever they start a turn in the burst. While it's planted you signal tactics only by voice, its emanations become bursts 10 feet larger, and its pole or weapon gains Hardness equal to your level + your Intelligence modifier. Use the action again next to it to pull it up; an enemy next to it can pull it out with an Interact action, cutting off its benefits until you get it back.",
+  "traits": [
+    "trait.commander",
+    "trait.manipulate"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

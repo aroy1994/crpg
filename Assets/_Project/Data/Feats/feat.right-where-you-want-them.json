@@ -1,0 +1,19 @@
+{
+  "id": "feat.right-where-you-want-them",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Right Where You Want Them",
+  "description": "You can Reposition or Shove a foe up to 10 feet on a success and 15 feet on a critical success.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

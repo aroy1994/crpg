@@ -1,0 +1,16 @@
+{
+  "id": "feat.eternity-incinerating-blaze",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternity-Incinerating Blaze",
+  "description": "Keepsake (weapon); always on: a critical hit gives the target doomed 1 (or raises its doomed value by 1), and a creature whose dying limit falls to 0 this way turns to ash. Transcendence, Burn out of Time (2 actions; spirit, void): Strike one creature for an extra 3d8 spirit and 3d8 void damage; if it drops to 0 HP it is erased from the recent past, and anyone it killed within the last round returns with 5d8 HP.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon",
+    "trait.void"
+  ],
+  "level": 18,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

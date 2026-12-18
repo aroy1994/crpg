@@ -1,0 +1,38 @@
+{
+  "id": "feat.emotional-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Emotional Surge",
+  "description": "While your psyche is unleashed, your feelings surge. You gain a +2 status bonus to attack rolls and skill checks until the start of your next turn.",
+  "traits": [
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.psychic.emotional-acceptance"
+    }
+  ],
+  "actionRules": {
+    "duration": "startOfNextTurn",
+    "requiresState": [
+      "feature.psychic.unleash-psyche"
+    ],
+    "bonuses": [
+      {
+        "targets": [
+          "attack",
+          "skill"
+        ],
+        "type": "status",
+        "value": 2
+      }
+    ],
+    "log": "{0}'s emotions surge."
+  }
+}

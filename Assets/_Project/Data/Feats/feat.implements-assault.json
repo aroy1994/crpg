@@ -1,0 +1,16 @@
+{
+  "id": "feat.implements-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implement's Assault",
+  "description": "Your implement drives your weapon in a storm of blows. Strike each enemy within 30 feet; your multiple attack penalty rises only after all of them. With a melee weapon, it flies to the far targets and returns to your hand (or falls at your feet if your hands are full).",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.magical"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You are holding an implement.",
+  "needsEngineSupport": true
+}

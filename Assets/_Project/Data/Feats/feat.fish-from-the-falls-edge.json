@@ -1,0 +1,20 @@
+{
+  "id": "feat.fish-from-the-falls-edge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fish from the Falls' Edge",
+  "description": "You send your spark to the falling creature: it doesn't die, regains 5d8 HP and gains a +1 status bonus to AC and saves for 1 round. You lose your keepsakes' immanence until the start of your next turn, when the spark returns to a keepsake of your choice.",
+  "traits": [
+    "trait.divine",
+    "trait.exemplar",
+    "trait.healing",
+    "trait.vitality"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A living creature within 30 feet would die.",
+  "frequency": "once per day",
+  "requirements": "Your spark is filling one of your keepsakes.",
+  "needsEngineSupport": true
+}

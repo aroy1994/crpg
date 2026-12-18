@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.defensive-retreat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Retreat",
+  "description": "Mobility tactic. You call a careful withdrawal: every squadmate in your banner's aura can Step up to three times as a free action. Each Step must take them away from at least one foe they can see, and may bring them closer to a foe only if that's the only way to safety.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

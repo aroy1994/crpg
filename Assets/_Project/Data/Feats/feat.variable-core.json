@@ -1,0 +1,14 @@
+{
+  "id": "feat.variable-core",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Variable Core",
+  "description": "Your innovation's core runs on acid, cold or electricity instead of fire, changing the damage of Explode and of explosions that harm you.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

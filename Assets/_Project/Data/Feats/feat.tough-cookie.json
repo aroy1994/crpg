@@ -1,0 +1,16 @@
+{
+  "id": "feat.tough-cookie",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tough Cookie",
+  "description": "Badly hurt, you dig in. You gain temporary Hit Points equal to half your maximum Hit Points for 1 minute.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per day",
+  "requirements": "You are at half your maximum Hit Points or less.",
+  "needsEngineSupport": true
+}

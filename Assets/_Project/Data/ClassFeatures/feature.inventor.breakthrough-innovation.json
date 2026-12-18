@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.breakthrough-innovation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Breakthrough Innovation",
+  "description": "You add a breakthrough modification to your innovation (or another initial modification, if you prefer). Your Explode can now be a 10-foot emanation.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

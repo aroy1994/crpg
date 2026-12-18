@@ -1,0 +1,20 @@
+{
+  "id": "spell.extend-boost",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extend Boost",
+  "description": "If your next action is casting boost eidolon or reinforce eidolon, roll the skill of your eidolon's tradition against a standard DC for your level. Critical success: it lasts 4 rounds. Success: 3 rounds. Failure: 1 round, and this spell costs no Focus Point.",
+  "traits": [
+    "trait.concentrate",
+    "trait.spellshape",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "free",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

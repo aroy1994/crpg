@@ -1,0 +1,18 @@
+{
+  "id": "feat.complete-the-heros-journey",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Complete the Hero's Journey",
+  "description": "You Spark Transcendence through the third keepsake, but instead of its usual effect it casts the 3-action heal or harm, heightened to half your level rounded up.",
+  "traits": [
+    "trait.exemplar",
+    "trait.healing",
+    "trait.transcendence"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "requirements": "You have Sparked Transcendence through at least two different keepsakes in the last 10 minutes, and your spark is now in a third.",
+  "needsEngineSupport": true
+}

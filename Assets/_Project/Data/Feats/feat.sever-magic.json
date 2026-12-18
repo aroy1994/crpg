@@ -1,0 +1,17 @@
+{
+  "id": "feat.sever-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sever Magic",
+  "description": "You rub an undone charm on your weapon and cut through a spell. Strike an enemy; if you hit and deal damage, try to counteract one spell on it, with a counteract rank of half your level (rounded up) and a modifier of your class DC - 10.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.arcane",
+    "trait.esoterica"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are holding an implement.",
+  "needsEngineSupport": true
+}

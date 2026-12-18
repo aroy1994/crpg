@@ -1,0 +1,53 @@
+{
+  "id": "subclass.animist.monarch-of-the-fey-courts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monarch of the Fey Courts",
+  "description": "A vain, proud fey spirit of places where the fair folk once ruled. It favors hosts who love beauty and ambition alike, and never forgives bad manners. Apparition skills: Art Lore and Fey Lore. Apparition spells: cantrip tangle vine, rank 1 charm, rank 2 create food, rank 3 enthrall, rank 4 suggestion, rank 5 hallucination, rank 6 dominate, rank 7 mask of terror, rank 8 uncontrollable dance, rank 9 unfathomable song. Vessel spell: nymph's grace. Avatar form (supreme incarnation): Queen of the Winter Court: Speed 50 feet, fly and swim Speed 50 feet; queen's caress (reach 15 feet, agile) 6d10+6 mental; monarch's spite (mental, range 120 feet, versatile cold) 6d6+6 mental.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.tangle-vine"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.charm"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.create-food"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.enthrall"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.suggestion"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.hallucination"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.dominate"
+    },
+    {
+      "rank": 7,
+      "spell": "spell.mask-of-terror"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.uncontrollable-dance"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.unfathomable-song"
+    }
+  ],
+  "initialFocusSpell": "spell.nymphs-grace"
+}

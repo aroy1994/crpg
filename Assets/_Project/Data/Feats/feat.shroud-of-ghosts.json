@@ -1,0 +1,15 @@
+{
+  "id": "feat.shroud-of-ghosts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shroud of Ghosts",
+  "description": "Keepsake (worn). Transcendence, Skirt the Underworld (2 actions; concentrate, illusion, incapacitation): you become invisible for 1 round and Fly up to your Speed; each enemy you pass next to must succeed at Fortitude or be blinded for 1 minute (permanently on a critical failure), and each one blinded adds a round of invisibility. Undead are immune.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 16,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.clear-as-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clear as Air",
+  "description": "Bent light makes you invisible until the end of your next turn, and you can Sustain it; a hostile action ends it after that action. Using it again within 10 minutes makes you only concealed. At 10th level a hostile action makes you concealed rather than ending it, and at 16th hostile actions no longer matter.",
+  "traits": [
+    "trait.air",
+    "trait.illusion",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

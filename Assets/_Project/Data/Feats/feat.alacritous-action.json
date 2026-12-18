@@ -1,0 +1,14 @@
+{
+  "id": "feat.alacritous-action",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alacritous Action",
+  "description": "Your eidolon's Speed rises by 10 feet.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

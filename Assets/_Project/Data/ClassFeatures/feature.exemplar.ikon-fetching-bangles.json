@@ -1,0 +1,13 @@
+{
+  "id": "feature.exemplar.ikon-fetching-bangles",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fetching Bangles",
+  "description": "Keepsake. Worn bracers that sparkle with your charm. Immanence: in a 10-foot emanation, an enemy trying to move away from you must succeed at a Will save against your class DC or its move action is disrupted. Transcendence, Embrace of Destiny (1 action; mental, spirit): an enemy within 20 feet must succeed at a Will save or be pulled straight to a square next to you.",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "classId": "class.exemplar",
+  "actions": "1"
+}

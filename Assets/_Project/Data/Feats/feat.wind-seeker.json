@@ -1,0 +1,18 @@
+{
+  "id": "feat.wind-seeker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind Seeker",
+  "description": "You add aerial form to your apparition spell repertoire, and you gain +1 status to Acrobatics in an aerial form that sets your Acrobatics. If you are attuned to the stalker in darkened boughs, its darkened forest form can also take aerial form's bat and bird shapes.",
+  "traits": [
+    "trait.animist"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.walk-the-wilds"
+    }
+  ],
+  "needsEngineSupport": true
+}

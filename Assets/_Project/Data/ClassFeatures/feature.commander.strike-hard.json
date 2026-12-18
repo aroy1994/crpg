@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.strike-hard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strike Hard!",
+  "description": "Offensive tactic. You point a squadmate in your banner's aura at the enemy, and they make a Strike as a reaction.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "2"
+}

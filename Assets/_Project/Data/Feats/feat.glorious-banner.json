@@ -1,0 +1,13 @@
+{
+  "id": "feat.glorious-banner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glorious Banner",
+  "description": "Your banner is a sight to stir the heart. Its aura becomes a 60-foot emanation (an 80-foot burst when planted), the bonus against fear rises to +2, and you and allies in it gain a +1 status bonus to AC, Fortitude and Reflex saves. Foes in the aura who can see the banner take a -2 status penalty to Will saves.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

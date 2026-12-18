@@ -1,0 +1,22 @@
+{
+  "id": "feat.dazzling-block",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dazzling Block",
+  "description": "When you Shield Block, a flash of color fills a 15-foot cone: creatures save against Fortitude or are dazzled, or blinded briefly on a failure.",
+  "traits": [
+    "trait.light",
+    "trait.magus",
+    "trait.visual"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You use Shield Block.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.sparkling-targe"
+    }
+  ],
+  "needsEngineSupport": true
+}

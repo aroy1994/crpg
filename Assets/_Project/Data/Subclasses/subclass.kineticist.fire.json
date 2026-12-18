@@ -1,0 +1,10 @@
+{
+  "id": "subclass.kineticist.fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fire",
+  "description": "Your kinetic element is fire. Blast: 1d6 fire, range 60 feet. Impulse junction: the impulse's fire damage dice grow one size. Well junctions: critical blast adds 1d6 persistent fire (plus your gate attenuator's item bonus); resistance to cold and fire; enemies in your aura gain weakness to your fire impulses equal to half your level (minimum 1); skill junction Intimidation with Intimidating Glare.",
+  "traits": [],
+  "classId": "class.kineticist",
+  "choice": "element"
+}

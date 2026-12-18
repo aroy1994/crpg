@@ -1,0 +1,13 @@
+{
+  "id": "feat.ammunition-thaumaturgy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ammunition Thaumaturgy",
+  "description": "You can Interact to reload a weapon with the hand that holds your implement.",
+  "traits": [
+    "trait.thaumaturge"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

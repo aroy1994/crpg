@@ -1,0 +1,41 @@
+{
+  "id": "subclass.animist.lurker-in-devouring-dark",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lurker in Devouring Dark",
+  "description": "A cold spirit of wrecks, icebergs and deep black water. Apparition skills: Ocean Lore and Sailing Lore. Apparition spells: cantrip caustic blast, rank 1 grim tendrils, rank 2 acid grip, rank 3 aqueous orb, rank 4 grasp of the deep, rank 5 wall of ice, rank 6 frost pillar, rank 7 hungry depths, rank 8 arctic rift, rank 9 implosion. Vessel spell: devouring dark form. Avatar form (supreme incarnation): Tentacles from the Dark: Speed 70 feet, swim Speed 70 feet; grasping tentacles (reach 30 feet) 6d10+6 bludgeoning plus Grab.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.caustic-blast"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.grim-tendrils"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.acid-grip"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.aqueous-orb"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.wall-of-ice"
+    },
+    {
+      "rank": 8,
+      "spell": "spell.arctic-rift"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.implosion"
+    }
+  ],
+  "initialFocusSpell": "spell.devouring-dark-form"
+}

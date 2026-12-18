@@ -1,0 +1,40 @@
+{
+  "id": "spell.vector-screen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vector Screen",
+  "description": "A rippling telekinetic screen catches arrows, bolts and sling stones that pass through it, and larger thrown weapons take a -2 circumstance penalty to hit through it. Amp: the screen lasts 1 minute, you can Dismiss it, and you can hurl the caught missiles back with telekinetic projectile.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.psychic",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "traditions": [
+    "occult"
+  ],
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "60 feet",
+  "rangeFeet": 60,
+  "area": {
+    "shape": "line",
+    "sizeFeet": 10
+  },
+  "duration": "until the start of your next turn",
+  "heightened": [
+    {
+      "step": "5",
+      "description": "The screen is 20 feet long."
+    },
+    {
+      "step": "6",
+      "description": "The screen is 20 feet long, also hampers spell attacks, and gives standard cover against areas passing through it."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Deeper psi cantrip: minimum rank 3 (psychic level 6). Needs a line-shaped barrier that blocks ammunition."
+}

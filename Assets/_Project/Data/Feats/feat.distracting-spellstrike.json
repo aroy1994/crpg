@@ -1,0 +1,22 @@
+{
+  "id": "feat.distracting-spellstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distracting Spellstrike",
+  "description": "With a free hand, you Feint against your target just before the Strike of a Spellstrike, adding your Arcane Cascade damage to the Deception check if you are in the stance.",
+  "traits": [
+    "trait.magus"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "subclass": "subclass.magus.laughing-shadow"
+    },
+    {
+      "classFeature": "feature.magus.spellstrike"
+    }
+  ],
+  "needsEngineSupport": true
+}

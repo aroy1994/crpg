@@ -1,0 +1,25 @@
+{
+  "id": "spell.reinforce-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reinforce Eidolon",
+  "description": "You shore up your eidolon's defenses: +1 status bonus to AC and saves, and resistance to all damage equal to half the spell's rank (minimum 1). It can have boost eidolon or reinforce eidolon, not both.",
+  "traits": [
+    "trait.concentrate",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "your eidolon",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

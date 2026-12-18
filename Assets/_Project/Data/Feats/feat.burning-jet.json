@@ -1,0 +1,17 @@
+{
+  "id": "feat.burning-jet",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Burning Jet",
+  "description": "Flame propels you: you Stride up to 40 feet in a straight line, ignoring difficult terrain and without triggering reactions. At 6th level the Stride can be 60 feet, or you can Leap up to 40 feet in any direction; at 10th you hover after the Leap until the end of your next turn and stay aloft if you use Burning Jet again next turn.",
+  "traits": [
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

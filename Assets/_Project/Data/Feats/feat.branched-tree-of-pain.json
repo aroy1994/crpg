@@ -1,0 +1,15 @@
+{
+  "id": "feat.branched-tree-of-pain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Branched Tree of Pain",
+  "description": "Keepsake (piercing or slashing weapon). Immanence: a 19 on the die that would succeed is a critical success. Transcendence, Plant Thirty Barbs (1 action; death): Strike; on a hit, barbs in the target deal two weapon damage dice the first time it uses a move action each turn, for 1d4 rounds; if it dies with them inside, they burst into a thorn thicket (greater difficult terrain, piercing damage equal to half your level per square entered).",
+  "traits": [
+    "trait.exemplar",
+    "trait.ikon"
+  ],
+  "level": 18,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

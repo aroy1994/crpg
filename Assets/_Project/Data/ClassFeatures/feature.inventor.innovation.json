@@ -1,0 +1,11 @@
+{
+  "id": "feature.inventor.innovation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Innovation",
+  "description": "You built one marvellous invention, your innovation: a suit of armor, a construct companion or a weapon. It starts with one initial modification and grows with breakthrough and revolutionary modifications at 7th and 15th level. Your constructs are wood, iron and brass, never the old stone of the Elder Age.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "classId": "class.inventor"
+}

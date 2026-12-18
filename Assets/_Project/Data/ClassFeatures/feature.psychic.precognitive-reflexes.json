@@ -1,0 +1,11 @@
+{
+  "id": "feature.psychic.precognitive-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precognitive Reflexes",
+  "description": "Flashes of the next moment keep you out of harm's way. Your Reflex proficiency rises to expert.",
+  "traits": [
+    "trait.psychic"
+  ],
+  "classId": "class.psychic"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.negate-damage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Negate Damage",
+  "description": "Your armor's prepared devices reduce the damage by 15 (50 with the unstable version).",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You would take damage.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.armor"
+    }
+  ],
+  "needsEngineSupport": true
+}

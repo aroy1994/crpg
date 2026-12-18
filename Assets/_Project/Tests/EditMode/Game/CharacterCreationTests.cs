@@ -204,7 +204,7 @@ namespace Crpg.Tests.EditMode.Game
             draft.SetAncestry("ancestry.halfling");
             Assert.IsFalse(draft.HeritageOptions.Any(h => h.Id == "heritage.observant-halfling"));
             Assert.IsFalse(draft.ClassOptions.Any(c => c.Id == "class.wizard"), "wizard is a companion class");
-            CollectionAssert.AreEquivalent(new[] { "class.alchemist", "class.barbarian", "class.bard", "class.champion", "class.cleric", "class.druid", "class.fighter", "class.investigator", "class.monk", "class.oracle", "class.ranger", "class.rogue", "class.sorcerer", "class.swashbuckler", "class.witch" }, draft.ClassOptions.Select(c => c.Id));
+            CollectionAssert.AreEquivalent(new[] { "class.alchemist", "class.barbarian", "class.bard", "class.champion", "class.cleric", "class.druid", "class.fighter", "class.investigator", "class.monk", "class.oracle", "class.ranger", "class.rogue", "class.sorcerer", "class.swashbuckler", "class.witch", "class.kineticist", "class.animist", "class.exemplar", "class.guardian", "class.thaumaturge", "class.commander", "class.magus", "class.psychic", "class.inventor" }, draft.ClassOptions.Select(c => c.Id));
         }
 
         [Test]

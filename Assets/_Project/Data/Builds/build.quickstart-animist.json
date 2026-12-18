@@ -1,0 +1,54 @@
+{
+  "id": "build.quickstart-animist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wenna Reedmoor",
+  "description": "Quick-start animist: a halfling herb-gatherer from the reedbeds who sings to the hot springs' spirit and lets it speak back through her.",
+  "ancestryId": "ancestry.halfling",
+  "heritageId": "heritage.hillock-halfling",
+  "backgroundId": "background.herbalist",
+  "classId": "class.animist",
+  "subclassIds": [
+    "subclass.animist.liturgist",
+    "subclass.animist.steward-of-stone-and-fire"
+  ],
+  "boosts": {
+    "ancestry": [
+      "constitution"
+    ],
+    "background": "wisdom",
+    "backgroundFree": "constitution",
+    "key": "wisdom",
+    "free": [
+      "wisdom",
+      "constitution",
+      "dexterity",
+      "charisma"
+    ]
+  },
+  "trainedSkills": [
+    "skill.occultism",
+    "skill.medicine",
+    "skill.diplomacy"
+  ],
+  "feats": [
+    "feat.halfling-luck"
+  ],
+  "weapons": [
+    "item.staff"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.1",
+    "hair": "hair.wild",
+    "skinColor": "#c9a07a",
+    "hairColor": "#5a3a1a",
+    "eyeColor": "#4a6a3a",
+    "clothingColor": "#4a5a3a"
+  },
+  "portrait": "portrait.placeholder-5"
+}

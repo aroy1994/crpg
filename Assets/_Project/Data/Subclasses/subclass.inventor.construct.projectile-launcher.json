@@ -1,0 +1,10 @@
+{
+  "id": "subclass.inventor.construct.projectile-launcher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Projectile Launcher",
+  "description": "A mounted launcher gives your construct a ranged unarmed attack dealing 1d4 bludgeoning or piercing damage.",
+  "traits": [],
+  "classId": "class.inventor",
+  "choice": "initial-modification"
+}

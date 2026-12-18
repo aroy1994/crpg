@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.coordinating-maneuvers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Coordinating Maneuvers",
+  "description": "Offensive tactic. One squadmate in your banner's aura can Step as a free action; if they end next to a foe, they can try to Reposition it as a reaction.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

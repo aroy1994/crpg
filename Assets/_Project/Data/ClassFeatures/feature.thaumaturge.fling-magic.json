@@ -1,0 +1,15 @@
+{
+  "id": "feature.thaumaturge.fling-magic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fling Magic",
+  "description": "You hurl the energy stored in your wand at a target within 60 feet: 3d4 damage of your wand's type (cold, electricity or fire) with a basic Reflex save against your class DC, plus 1d4 at 3rd level and every 2 levels after. You can overcharge it to roll d6s instead of d4s; after that you can't overcharge again until the end of your next turn.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.concentrate",
+    "trait.magical",
+    "trait.manipulate"
+  ],
+  "classId": "class.thaumaturge",
+  "actions": "2"
+}

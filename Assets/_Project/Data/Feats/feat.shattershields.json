@@ -1,0 +1,18 @@
+{
+  "id": "feat.shattershields",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shattershields",
+  "description": "Stance. Four metal plates orbit you: you and allies in your aura gain +1 circumstance to AC, and when one of you would take physical damage from an attack a plate absorbs up to its Hardness of 5 (breaking if the damage is higher). A 1-action concentrate replaces broken plates. Hardness +1 every 2 levels after 12th.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.metal",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

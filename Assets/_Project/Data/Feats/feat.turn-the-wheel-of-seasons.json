@@ -1,0 +1,18 @@
+{
+  "id": "feat.turn-the-wheel-of-seasons",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Turn the Wheel of Seasons",
+  "description": "Overflow. For 4 rounds a 100-foot cube within 1,000 feet passes through the seasons, one per turn from a season you pick: spring gives allies 20 temporary HP and safe recovery checks, summer sunlight dazzles enemies on a successful Reflex save or blinds them on a failure, autumn conceals everything and slows enemies 1 unless they succeed at Fortitude, and winter deals 5d6 cold damage to enemies (basic Reflex) plus 2d6 persistent cold on a failure.",
+  "traits": [
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal",
+    "trait.wood"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

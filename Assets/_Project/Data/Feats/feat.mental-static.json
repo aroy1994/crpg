@@ -1,0 +1,18 @@
+{
+  "id": "feat.mental-static",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mental Static",
+  "description": "When you critically succeed at a Will save against a creature's mental effect, your mind lashes back for mental damage equal to your level.",
+  "traits": [
+    "trait.mental",
+    "trait.nonlethal",
+    "trait.occult",
+    "trait.psychic"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You critically succeed at a Will save against a mental effect from a creature.",
+  "needsEngineSupport": true
+}

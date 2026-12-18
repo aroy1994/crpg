@@ -1,0 +1,16 @@
+{
+  "id": "feat.flow-of-war",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flow of War",
+  "description": "Battle instinct takes over: you are quickened until the end of your turn, and the extra action can only Strike or Stride.",
+  "traits": [
+    "trait.exemplar"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

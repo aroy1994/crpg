@@ -1,0 +1,23 @@
+{
+  "id": "feat.apparition-cloud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Apparition Cloud",
+  "description": "Your familiar bursts into spirit shards: you are concealed from the attack, and until the start of your next turn the familiar can't be targeted and the squares around you are difficult terrain for enemies. The familiar re-forms at the start of your next turn.",
+  "traits": [
+    "trait.animist",
+    "trait.misfortune",
+    "trait.wandering"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You are targeted by an attack.",
+  "requirements": "Your familiar is next to you or in your space.",
+  "prerequisites": [
+    {
+      "feat": "feat.spirit-familiar-animist"
+    }
+  ],
+  "needsEngineSupport": true
+}

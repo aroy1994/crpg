@@ -1,0 +1,25 @@
+{
+  "id": "spell.boost-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Boost Eidolon",
+  "description": "You strengthen your link and your eidolon hits harder: +2 status bonus to damage with its unarmed attacks, or 2 per weapon damage die (up to +8) if its Strikes roll more dice. It can have boost eidolon or reinforce eidolon, not both; the newer one replaces the other.",
+  "traits": [
+    "trait.concentrate",
+    "trait.summoner",
+    "trait.uncommon"
+  ],
+  "rank": 0,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "targets": "your eidolon",
+  "duration": "1 round",
+  "durationSeconds": 6,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a manifested eidolon (shared HP and actions); not built yet."
+}

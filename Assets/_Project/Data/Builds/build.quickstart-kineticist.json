@@ -1,0 +1,57 @@
+{
+  "id": "build.quickstart-kineticist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tamsin Coalbrook",
+  "description": "Quick-start kineticist: a dwarf miner's daughter from the Anvilcrag seams who was born with fire in her and learned to let it out on purpose.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.miner",
+  "classId": "class.kineticist",
+  "subclassIds": [
+    "subclass.kineticist.single-gate",
+    "subclass.kineticist.fire"
+  ],
+  "boosts": {
+    "ancestry": [
+      "dexterity"
+    ],
+    "background": "wisdom",
+    "backgroundFree": "constitution",
+    "key": "constitution",
+    "free": [
+      "constitution",
+      "dexterity",
+      "wisdom",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.intimidation",
+    "skill.athletics",
+    "skill.crafting"
+  ],
+  "feats": [
+    "feat.unburdened-iron",
+    "feat.flying-flame",
+    "feat.scorching-column",
+    "feat.burning-jet"
+  ],
+  "weapons": [
+    "item.dagger"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.3",
+    "hair": "hair.braided",
+    "skinColor": "#b98a68",
+    "hairColor": "#8a3a1a",
+    "eyeColor": "#c07a2a",
+    "clothingColor": "#5a3a2a"
+  },
+  "portrait": "portrait.placeholder-2"
+}

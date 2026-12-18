@@ -1,0 +1,16 @@
+{
+  "id": "feat.all-in-your-head",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "All in your Head",
+  "description": "While your psyche is unleashed, you refuse to believe in the fire or poison coming for you: you roll a Will save instead of the Fortitude or Reflex save, without the benefits of walls or fortress of will.",
+  "traits": [
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You're about to attempt a Fortitude or Reflex save.",
+  "needsEngineSupport": true
+}

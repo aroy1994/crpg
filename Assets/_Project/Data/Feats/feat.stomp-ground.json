@@ -1,0 +1,14 @@
+{
+  "id": "feat.stomp-ground",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stomp Ground",
+  "description": "You stamp hard enough to shake the ground. Each creature in a 5-foot emanation makes a Reflex save against your class DC: unaffected on a critical success, off-guard until the end of your turn on a success, prone on a failure, and prone with 1d6 bludgeoning damage on a critical failure.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.peerless-mascot-companion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peerless Mascot Companion",
+  "description": "Your companion becomes a specialized animal companion; it can take the peerless mascot specialization. A peerless mascot carries a 30-foot aura with your banner's benefits (a single 60-foot aura if your banner is fixed to it, or 100 feet with Glorious Banner), gains +2 Intelligence and +1 Wisdom, becomes an expert in Warfare Lore, speaks one language you know, gains 20 more Hit Points (25 at 18th level, 30 at 20th) and gets climb and swim Speeds equal to its best Speed.",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.battle-hardened-companion"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.you-failed-to-account-for-this",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "You Failed to Account for… This!",
+  "description": "When a creature attacks you, you pull out an absurd gadget, and the attack targets your Crafting DC instead of your AC.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature you can see targets you with an attack against your AC.",
+  "needsEngineSupport": true
+}

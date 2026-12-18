@@ -1,0 +1,22 @@
+{
+  "id": "feat.collapse-armor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collapse Armor",
+  "description": "Your armor folds into a compact satchel, or unfolds back onto you, in a single action. Folded, it weighs 1 Bulk less.",
+  "traits": [
+    "trait.inventor",
+    "trait.manipulate",
+    "trait.modification"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wearing your armor innovation, or holding it in both hands folded up.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.inventor.armor"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.all-shall-end-in-flames",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "All Shall End in Flames",
+  "description": "Overflow. White fire fills a 30-foot burst within 500 feet or a 30-foot emanation: 13d6 fire damage (basic Reflex), and creatures reduced to 0 HP die and turn to ash. If it kills you, you return at the start of your next turn with HP equal to double your level. 15d6 at 20th level.",
+  "traits": [
+    "trait.death",
+    "trait.fire",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.overflow",
+    "trait.primal"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

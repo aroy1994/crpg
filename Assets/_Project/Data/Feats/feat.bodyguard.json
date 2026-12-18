@@ -1,0 +1,13 @@
+{
+  "id": "feat.bodyguard",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bodyguard",
+  "description": "You swear to guard one ally above all. During daily preparations choose an ally as your charge (you can change it with 10 minutes' effort). When your taunted enemy acts against your charge, its penalty is -2 instead of -1.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.twin-eidolon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twin Eidolon",
+  "description": "When you Manifest your Eidolon, you can become its double until it leaves, using its statistics except your Intelligence, Wisdom and Charisma.",
+  "traits": [
+    "trait.polymorph",
+    "trait.summoner"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.air-shroud",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Air Shroud",
+  "description": "Stance. Turbulent air fills your kinetic aura: it gives breathable air to creatures inside, ranged attacks whose path passes through it take a -1 circumstance penalty, and it is difficult terrain for flyers other than you.",
+  "traits": [
+    "trait.air",
+    "trait.impulse",
+    "trait.kineticist",
+    "trait.primal",
+    "trait.stance"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

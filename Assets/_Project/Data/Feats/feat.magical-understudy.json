@@ -1,0 +1,14 @@
+{
+  "id": "feat.magical-understudy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Magical Understudy",
+  "description": "Your eidolon can Cast a Spell and learns two cantrips of its tradition as innate spells.",
+  "traits": [
+    "trait.evolution",
+    "trait.summoner"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

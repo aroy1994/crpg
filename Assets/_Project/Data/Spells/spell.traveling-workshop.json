@@ -1,0 +1,37 @@
+{
+  "id": "spell.traveling-workshop",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Traveling Workshop",
+  "description": "Your apparition guides your hands and gives you ghostly tools. You are trained in Crafting and Thievery and have an alchemist's toolkit, repair kit and thieves' toolkit that vanish if they leave you. Cast over 10 minutes outside combat, it lasts 8 hours and adds an alchemist's lab and a forge; things you Craft this way vanish soon after they leave your hands, and you can't Earn Income with it.",
+  "traits": [
+    "trait.animist",
+    "trait.manipulate",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "sustained up to 1 minute, or 8 hours",
+  "durationSeconds": 60,
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "Expert in Crafting and Thievery."
+    },
+    {
+      "step": "5",
+      "description": "Master in Crafting and Thievery."
+    },
+    {
+      "step": "9",
+      "description": "Legendary in Crafting and Thievery."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Vessel spell: can't be cast or Sustained twice in the same round. Mostly exploration and downtime; needs temporary skill proficiency and conjured tools."
+}

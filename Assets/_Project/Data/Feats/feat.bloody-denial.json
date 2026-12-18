@@ -1,0 +1,15 @@
+{
+  "id": "feat.bloody-denial",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bloody Denial",
+  "description": "You hit hard enough to stop a foe's responses. Make a Strike; on a hit the foe makes a Fortitude save against your class DC, one step worse if you critically hit. Critical success: unaffected. Success: it can't use reactions against an ally you choose until the start of your next turn. Failure: it can't use reactions at all until then. Critical failure: as failure, and stunned 1.",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

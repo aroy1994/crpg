@@ -1,0 +1,13 @@
+{
+  "id": "feat.flexible-transmogrification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flexible Transmogrification",
+  "description": "Each day your eidolon gains one evolution feat of 6th level or lower, chosen at daily preparations.",
+  "traits": [
+    "trait.summoner"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

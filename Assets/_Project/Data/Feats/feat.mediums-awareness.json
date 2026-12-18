@@ -1,0 +1,16 @@
+{
+  "id": "feat.mediums-awareness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medium's Awareness",
+  "description": "Your apparitions keep watch: +2 status bonus to Perception to Seek and to Perception for initiative, rising to +3 at 12th level and +4 at 20th.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.wandering"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

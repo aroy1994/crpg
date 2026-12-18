@@ -1,0 +1,37 @@
+{
+  "id": "subclass.animist.vanguard-of-roaring-waters",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vanguard of Roaring Waters",
+  "description": "A restless spirit of rapids, breakers, undertows and reefs, wherever water turns violent. It loves chaos and bores easily. Apparition skills: Mountain Lore and River Lore. Apparition spells: cantrip rousing splash, rank 1 hydraulic push, rank 2 mist, rank 3 crashing wave, rank 4 hydraulic torrent, rank 5 control water, rank 6 personal ocean, rank 7 dancing fountain, rank 8 whirlpool, rank 9 wrathful storm. Vessel spell: river carving mountains. Avatar form (supreme incarnation): River that Splits the World: Speed 50 feet, swim Speed 70 feet; parting mountains (reach 15 feet, versatile S, water) 6d10+6 bludgeoning; crash into the sea (range 120 feet, versatile P, water) 6d6+6 bludgeoning.",
+  "traits": [],
+  "classId": "class.animist",
+  "choice": "apparition",
+  "grantedSpells": [
+    {
+      "rank": 1,
+      "spell": "spell.hydraulic-push"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.mist"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.crashing-wave"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.hydraulic-torrent"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.control-water"
+    },
+    {
+      "rank": 9,
+      "spell": "spell.wrathful-storm"
+    }
+  ],
+  "initialFocusSpell": "spell.river-carving-mountains"
+}

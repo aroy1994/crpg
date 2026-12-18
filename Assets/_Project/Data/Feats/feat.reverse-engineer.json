@@ -1,0 +1,19 @@
+{
+  "id": "feat.reverse-engineer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reverse Engineer",
+  "description": "You are a master at taking things apart. You can use Crafting instead of Thievery to Disable a Device or Pick a Lock.",
+  "traits": [
+    "trait.inventor"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.shatter-space",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shatter Space",
+  "description": "A new amp for a psi cantrip of 2 or more actions: you or one target is wrapped in torn space, an aura up to 20 feet that deals 1d6 slashing per spell rank (basic Reflex save) to creatures starting or entering it until your next turn; a critical failure knocks them prone.",
+  "traits": [
+    "trait.amp",
+    "trait.psychic"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

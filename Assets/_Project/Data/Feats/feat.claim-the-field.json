@@ -1,0 +1,19 @@
+{
+  "id": "feat.claim-the-field",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Claim the Field",
+  "description": "You hurl your banner out to claim ground. You Plant the Banner at any corner within the first range increment of the thrown weapon it's tied to. While it's planted this way, an enemy trying to damage or remove it must succeed at a Will save against your class DC or fail; on a critical failure it's fleeing for 1 round (incapacitation, mental).",
+  "traits": [
+    "trait.commander"
+  ],
+  "level": 6,
+  "featType": "class",
+  "requirements": "Your banner is tied to a thrown weapon.",
+  "prerequisites": [
+    {
+      "feat": "feat.plant-banner"
+    }
+  ],
+  "needsEngineSupport": true
+}

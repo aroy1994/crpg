@@ -1,0 +1,15 @@
+{
+  "id": "feat.clobber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clobber",
+  "description": "You knock a foe flying. Strike with one extra weapon damage die. If you hit and deal damage, you automatically Shove the target (with the critical success effect if you critically hit), and then it falls prone. This counts as two attacks for your multiple attack penalty.",
+  "traits": [
+    "trait.guardian"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wearing medium or heavy armor.",
+  "needsEngineSupport": true
+}

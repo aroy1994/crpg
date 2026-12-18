@@ -1,0 +1,14 @@
+{
+  "id": "feat.built-in-tools",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Built-In Tools",
+  "description": "You build up to two tool kits (2 Bulk at most) into your innovation, so you can use them as if worn whenever you are wielding, wearing or next to it.",
+  "traits": [
+    "trait.inventor",
+    "trait.modification"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.unsteadying-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unsteadying Strike",
+  "description": "Your blow leaves a foe easy to push around. Make a melee Strike at a foe in reach. If it succeeds, until the start of your next turn the foe takes a -2 circumstance penalty to its Fortitude DC against Grapple, Reposition and Shove and to its Reflex DC against Disarm.",
+  "traits": [
+    "trait.commander",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

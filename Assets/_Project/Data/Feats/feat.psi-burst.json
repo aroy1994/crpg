@@ -1,0 +1,19 @@
+{
+  "id": "feat.psi-burst",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Psi Burst",
+  "description": "Once a round while your psyche is unleashed, you slam a creature within 30 feet with raw force for 1d4 bludgeoning damage (basic Reflex save), rising by 1d4 at 3rd level and every 2 levels after.",
+  "traits": [
+    "trait.concentrate",
+    "trait.mindshift",
+    "trait.occult",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

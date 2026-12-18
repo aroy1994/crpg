@@ -1,0 +1,16 @@
+{
+  "id": "feat.proud-nail",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Proud Nail",
+  "description": "A foe who ignores you pays for it. Make a melee Strike against your taunted enemy; on a hit it deals one extra weapon damage die (two from 10th level, three from 18th).",
+  "traits": [
+    "trait.guardian",
+    "trait.flourish"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your taunted enemy is off-guard because it didn't target you or include you in an area.",
+  "needsEngineSupport": true
+}

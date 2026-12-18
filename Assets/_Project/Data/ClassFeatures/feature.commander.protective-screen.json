@@ -1,0 +1,14 @@
+{
+  "id": "feature.commander.protective-screen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Protective Screen",
+  "description": "Mobility tactic. One squadmate Strides as a reaction straight toward another squadmate in your banner's aura. If they end adjacent, that second squadmate's spells and ranged attacks don't trigger reactions until the end of their next turn or until they're no longer adjacent to the first.",
+  "traits": [
+    "trait.commander",
+    "trait.tactic",
+    "trait.brandish"
+  ],
+  "classId": "class.commander",
+  "actions": "1"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "subclass.exemplar.the-mournful",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Mournful",
+  "description": "Root epithet. You are trained in Diplomacy. You carry the weight of those who fell so others can smile. After you Spark Transcendence, one enemy within 30 feet that saw it is dazzled until the start of your next turn (emotion, mental), then immune for 10 minutes.",
+  "traits": [],
+  "classId": "class.exemplar",
+  "choice": "root-epithet",
+  "trainedSkills": [
+    "skill.diplomacy"
+  ]
+}

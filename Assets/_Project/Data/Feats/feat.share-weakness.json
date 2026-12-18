@@ -1,0 +1,22 @@
+{
+  "id": "feat.share-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Weakness",
+  "description": "You hand an adjacent ally a keepsake of yours, and their Strikes trigger your mortal weakness just as yours do, until your Exploit Vulnerability ends or you Share Weakness again.",
+  "traits": [
+    "trait.thaumaturge",
+    "trait.esoterica",
+    "trait.manipulate"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are using mortal weakness.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.thaumaturge.exploit-vulnerability"
+    }
+  ],
+  "needsEngineSupport": true
+}

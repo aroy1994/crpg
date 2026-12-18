@@ -1,0 +1,338 @@
+{
+  "id": "class.kineticist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Kineticist",
+  "description": "You were born with an element moving in you: fire, earth, air, water, metal or wood, flowing up through your inner well. The old faith calls such people weather-children, and the Greenwardens sometimes take them in. You hurl your element at foes, shape it around you and grow its power instead of learning spells; primal magic is tolerated where a lord allows it.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-kineticist",
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "constitution"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.nature"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "gate",
+      "name": "Inner Well",
+      "level": 1
+    },
+    {
+      "key": "element",
+      "name": "Element",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.kineticist.kinetic-gate",
+        "feature.kineticist.kinetic-aura",
+        "feature.kineticist.channel-elements",
+        "feature.kineticist.impulses",
+        "feature.kineticist.elemental-blast",
+        "feature.kineticist.base-kinesis",
+        "feature.kineticist.kineticist-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.kineticist.extract-element",
+        "feature.kineticist.will-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "features": [
+        "feature.kineticist.gates-threshold"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        },
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.kineticist.kinetic-durability",
+        "feature.kineticist.kinetic-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.kineticist.second-gates-threshold",
+        "feature.kineticist.perception-expertise"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.kineticist.kinetic-quickness",
+        "feature.kineticist.reflow-elements",
+        "feature.kineticist.weapon-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.kineticist.third-gates-threshold",
+        "feature.kineticist.light-armor-expertise",
+        "feature.kineticist.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "legendary"
+        },
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.kineticist.greater-kinetic-durability",
+        "feature.kineticist.kinetic-mastery"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "features": [
+        "feature.kineticist.fourth-gates-threshold",
+        "feature.kineticist.double-reflow"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "legendary"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.kineticist.final-gate",
+        "feature.kineticist.kinetic-legend",
+        "feature.kineticist.light-armor-mastery"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

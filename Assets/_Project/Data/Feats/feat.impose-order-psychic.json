@@ -1,0 +1,21 @@
+{
+  "id": "feat.impose-order-psychic",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impose Order",
+  "description": "While your psyche is unleashed, you refuse to let chance decide. Until the end of your turn, your damage dice count as their average rounded up instead of being rolled.",
+  "traits": [
+    "trait.fortune",
+    "trait.psyche",
+    "trait.psychic"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.psychic.precise-discipline"
+    }
+  ],
+  "needsEngineSupport": true
+}

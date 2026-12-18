@@ -1,0 +1,17 @@
+{
+  "id": "feat.circle-of-spirits",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Circle of Spirits",
+  "description": "With a thought you call another of your attuned apparitions forward to be your primary apparition. Your focus pool holds as many points as you have focus spells or attuned apparitions, whichever is more (maximum 3).",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.concentrate"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

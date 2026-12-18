@@ -1,0 +1,19 @@
+{
+  "id": "feat.forests-heart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forest's Heart",
+  "description": "Stance. Roots and vines fight for you: you can make unarmed attacks with them for 4d8 bludgeoning damage (brawling group; finesse, grapple, reach 30 feet). They don't gain striking runes but use the item bonus and property runes of handwraps you wear.",
+  "traits": [
+    "trait.animist",
+    "trait.apparition",
+    "trait.divine",
+    "trait.stance",
+    "trait.wandering"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are attuned to an apparition that teaches Forest Lore or Herbalism Lore.",
+  "needsEngineSupport": true
+}
