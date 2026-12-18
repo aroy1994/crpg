@@ -1,0 +1,16 @@
+{
+  "id": "bark.silver-high",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver's up",
+  "description": "GG-5 draft: overheard while the assayer's board is high.",
+  "lines": [
+    "Seen the board? Silver's up again.",
+    "A good week to be digging, for once.",
+    "If the price holds I'll have the roof mended by Frostfall."
+  ],
+  "requiresFlags": [
+    "flag.silver-high"
+  ],
+  "requiresNotFlags": []
+}

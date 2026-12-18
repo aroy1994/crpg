@@ -117,6 +117,8 @@ Fletch: Orders were orders. Vettel paid double for that wall. What do you want, 
 -> \[Leverage\] Tobs won't testify while you're holding his secret. <<if flag("flag.m5-tobs-leverage")>> #line:c2_testify_locked
     Tobs: Testify? With what you're holding over me? No. Not for you. Pick something else.
     <<jump C2_Fletch_Again>>
+-> \[Tally\] We followed you home. This was under your blanket. <<if has_item("item.fletch-tally") and not flag("flag.m5-tobs-leverage")>> #line:c2_tally
+    <<jump C2_Tally>>
 -> Do what you need to, Tobs. #line:c2_revenge
     <<jump C2_Revenge>>
 -> Go, then. Run, if that's what you need. #line:c2_walk
@@ -129,6 +131,23 @@ title: C2_Fletch_Again
     <<jump C2_Revenge>>
 -> Go, then. Run, if that's what you need. #line:c2_walk_again
     <<jump C2_Run>>
+===
+
+title: C2_Tally
+---
+// GG-4: the follow route's consequence. Fletch's own tally names him; Tobs needn't stand alone.
+<<set_flag flag.c2-fletch-tally-shown true>>
+<<take_item item.fletch-tally>>
+Fletch looks at the tally sheet, and at the door, and does his sums.
+Fletch: Vettel's hand. Her figures. I only lit what she paid for. You'll tell them that. You'll tell them I came quiet.
+Tobs: He came quiet. I'll say it. I'll say the rest as well.
+Sergeant Ada Moss takes Fletch out in irons, the tally in her coat. Tobs follows to give his statement, standing straighter than you've seen him.
+<<set_flag flag.c2-testify true>>
+<<set_flag flag.m5-tobs-witness true>>
+<<standing companion.tobias-underhill 10>>
+<<standing standing.law-chaos 5>>
+<<standing faction.deepdelve-compact 5>>
+<<jump C2_Done>>
 ===
 
 title: C2_Testify

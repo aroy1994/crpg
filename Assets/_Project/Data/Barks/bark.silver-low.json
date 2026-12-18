@@ -1,0 +1,16 @@
+{
+  "id": "bark.silver-low",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver's down",
+  "description": "GG-5 draft: overheard while the assayer's board is low.",
+  "lines": [
+    "The board's down again. Hardly worth the lamp oil.",
+    "They pay less every week and call it the market.",
+    "Somebody's buying cheap. Wonder who."
+  ],
+  "requiresFlags": [
+    "flag.silver-low"
+  ],
+  "requiresNotFlags": []
+}

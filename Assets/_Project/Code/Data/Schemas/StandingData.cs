@@ -100,14 +100,17 @@ namespace Crpg.Data
         /// <summary>GG-0 to GG-4: what watchers see and hear, and sneaking (settings.stealth).</summary>
         public StealthSettingsData Stealth { get; set; }
 
+        /// <summary>GG-5 to GG-7: prices, stock, haggling, costs of living and the bank (settings.economy).</summary>
+        public EconomySettingsData Economy { get; set; }
+
         /// <summary>Every section, so the "exactly one" rule doesn't need a new term for each section added.</summary>
-        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp, CombatWorld, Stealth };
+        private object[] Sections => new object[] { Standing, Saves, HeroPoints, Exploration, Ending, RestNotes, NightBefore, Languages, WorldLife, Holdings, Activities, Comfort, Soundscape, CompanionLives, Camp, CombatWorld, Stealth, Economy };
 
         public override IEnumerable<string> CheckFields()
         {
             if (Sections.Count(s => s != null) != 1)
             {
-                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives, camp, combatWorld or stealth)";
+                yield return "a settings file needs exactly one section (standing, saves, heroPoints, exploration, ending, restNotes, nightBefore, languages, worldLife, holdings, activities, comfort, soundscape, companionLives, camp, combatWorld, stealth or economy)";
             }
 
             foreach (var problem in Languages?.Check() ?? Enumerable.Empty<string>())
@@ -131,6 +134,11 @@ namespace Crpg.Data
             }
 
             foreach (var problem in Stealth?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
+            foreach (var problem in Economy?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;
             }

@@ -2874,6 +2874,8 @@ title: Ask_OsricPenn_More
 
 title: Ask_OsricPenn_Menu
 ---
+-> (The House's bank.)
+    <<jump GG7_Bank>>
 -> Ask about the counting-house. <<if topic_open("topic.penn.the-counting-house")>>
     <<topic_heard topic.penn.the-counting-house>>
     Master Osric Penn: Glass in the windows and honest ledgers. People find it reassuring, or they ought to.

@@ -1,0 +1,70 @@
+// GG-4: stealth routes through the story (draft text). The spots and triggers are data (settings.stealth.json
+// "routes"); each node holds its own consequence.
+
+title: GG4_ListenVane
+---
+// Under Sir Garrick's window at the Lucky Strike, after dark. Learning this way costs no Mark favour, but only a
+// sneaking listener hears it through.
+<<if not sneaking()>>
+    Two voices behind the shutters, low and easy. Standing here in plain sight, someone would ask what you're doing.
+    <<stop>>
+<<endif>>
+<<if flag("flag.gg4-heard-vane")>>
+    The shutters are dark now. Whatever was said is said.
+    <<stop>>
+<<endif>>
+You press close to the wall under the shutters, and keep very still.
+Sir Garrick: Thorne's notes are worth more each week the mine stays shut. Penn will sell me the rest by the new moon.
+Captain Harrow: And the Compact? They won't sit quiet forever.
+Sir Garrick: They'll sit quiet as long as the hill does. Did your army man ever ask where his kegs went?
+Captain Harrow: He asked. I paid him to stop asking. Nobody will trace that powder to Blackwood colours.
+Sir Garrick: See that nobody does. Now go to bed, Edwin. You smell of the tap room.
+A chair scrapes. You're back in the dark of the lane before the shutter opens.
+<<set_flag flag.gg4-heard-vane true>>
+<<set_flag flag.m4-vane-slipped true>>
+<<set_flag flag.m4-harrow-whispered true>>
+<<journal quest.unwritten-door "I listened under Sir Garrick's window. He wants the valley cheap, with the mine shut, and his captain, Edwin Harrow, bought the blasting powder off the books.">>
+===
+
+title: GG4_FletchTent
+---
+// The borrowed tent Nab Fletch slept in, found by following him there unseen.
+<<if flag("flag.gg4-fletch-tally-taken")>>
+    The tent is as you left it, and so is Fletch, snoring.
+    <<stop>>
+<<endif>>
+<<if not sneaking()>>
+    A borrowed tent, and inside it a man snoring off his ale. Walking up to it like this would wake him.
+    <<stop>>
+<<endif>>
+A borrowed tent. Fletch sleeps on his back with his boots on and one hand on his purse.
+-> Feel under the blanket, slowly. #check:thievery:16 #line:gg4_fletch_search
+    <<if check_passed()>>
+        Under the blanket, folded small, is a tally sheet. Kegs, fuse, and a column of coin, in a soldier's square hand.
+        <<set_flag flag.gg4-fletch-tally-taken true>>
+        <<give_item item.fletch-tally>>
+        <<journal quest.c2-what-we-buried "I followed Nab Fletch to his tent and took a tally sheet from under his blanket. It's Vettel's hand, and it shows what he was paid to light.">>
+    <<else>>
+        He snorts and rolls over onto the blanket. You'll have to come back another night.
+    <<endif>>
+-> Leave him be. #line:gg4_fletch_leave
+===
+
+title: GG4_AshenSees
+---
+// The Ashen inquisitor out walking after dark catches sight of the Mark. The party could have kept out of his way.
+<<camera_to_party 1.0>>
+Inquisitor Rook: A late walk. And a bare hand, I think.
+Inquisitor Rook: The Ashen keep the nights for exactly this. Show it to me.
+-> It's a burn. From the mine. #check:deception:18 #line:gg4_ashen_lie
+    <<if check_passed()>>
+        Inquisitor Rook: A burn. Of course. Keep it covered, then. Burns frighten people.
+    <<else>>
+        Inquisitor Rook: That's no burn. I'll remember this night.
+        <<suspicion 2>>
+    <<endif>>
+-> Walk away from him. #line:gg4_ashen_walk
+    Inquisitor Rook: Walk, then. I know your face now.
+    <<suspicion 1>>
+<<set_flag flag.gg4-ashen-saw-mark true>>
+===

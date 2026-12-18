@@ -18,6 +18,15 @@ namespace Crpg.Data
         /// <summary>DD-3: buys things the Touch has warped (to burn them). Every other merchant refuses them.</summary>
         public bool BuysTouched { get; set; }
 
+        /// <summary>GG-6: the keeper's level, for the haggling DC (GM Core level-based DCs).</summary>
+        public int Level { get; set; } = 1;
+
+        /// <summary>GG-6: the goods (economy goods IDs) the keeper buys from the party; empty: the kinds of things the shop sells.</summary>
+        public List<string> Buys { get; set; } = new List<string>();
+
+        /// <summary>GG-5: the person who keeps the shop (person.*), whose opinion moves prices.</summary>
+        public string Keeper { get; set; }
+
         public override IEnumerable<ContentReference> References()
         {
             return base.References()

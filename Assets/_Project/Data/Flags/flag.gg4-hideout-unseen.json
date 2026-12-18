@@ -1,0 +1,10 @@
+{
+  "id": "flag.gg4-hideout-unseen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crept into the hideout",
+  "description": "GG-4: the party reached Vettel's crew in the Deep Works unseen.",
+  "type": "bool",
+  "default": false,
+  "setBy": "StealthStoryDirector (route hideout-unseen)"
+}

@@ -117,6 +117,8 @@ namespace Crpg.Unity.World
             }
 
             TownEvents.Sync(party);
+            Crpg.Game.Trade.Economy.UpdateSilverMood(party, Crpg.Game.Trade.Economy.Settings(Crpg.Unity.Content.ContentSource.Registry));
+            Crpg.Game.Trade.Bank.CheckDue(party, Crpg.Game.Trade.Economy.Settings(Crpg.Unity.Content.ContentSource.Registry));
             EventsOn = TownEvents.Showing(party, scene);
             if (EventsOn.Count == 0 || EventsOn.All(e => e.Pickpocket == null))
             {

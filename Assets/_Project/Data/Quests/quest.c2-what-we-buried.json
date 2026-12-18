@@ -34,6 +34,13 @@
           "text": "Find Nab Fletch at the Lucky Strike",
           "where": "The Lucky Strike, the big inn in the Diggings, north-east of the market.",
           "completeOnFlag": "flag.c2-fletch-found"
+        },
+        {
+          "id": "follow-fletch",
+          "text": "Or follow Nab Fletch home at night, unseen, and see what he keeps",
+          "where": "He drinks at the Lucky Strike until late, then sleeps in a borrowed tent.",
+          "optional": true,
+          "completeOnFlag": "flag.gg4-fletch-tally-taken"
         }
       ]
     }

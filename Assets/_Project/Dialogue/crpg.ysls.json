@@ -770,6 +770,52 @@
       "language": "csharp",
       "documentation": "FF-12: the camp scene ends with the party going to sleep.",
       "parameters": []
+    },
+    {
+      "yarnName": "bank_deposit",
+      "definitionName": "bank_deposit",
+      "language": "csharp",
+      "documentation": "GG-7: put coin in the bank (copper); the fee comes off what's held.",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "bank_withdraw",
+      "definitionName": "bank_withdraw",
+      "language": "csharp",
+      "documentation": "GG-7: take coin out of the bank (copper).",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "bank_borrow",
+      "definitionName": "bank_borrow",
+      "language": "csharp",
+      "documentation": "GG-7: borrow from the House (copper), repaid with a flat charge by a set day.",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ]
+    },
+    {
+      "yarnName": "bank_repay",
+      "definitionName": "bank_repay",
+      "language": "csharp",
+      "documentation": "GG-7: clear the loan, from the purse and then the bank.",
+      "parameters": []
     }
   ],
   "functions": [
@@ -1036,6 +1082,26 @@
       "parameters": [],
       "return": {
         "type": "string"
+      }
+    },
+    {
+      "yarnName": "sneaking",
+      "definitionName": "sneaking",
+      "language": "csharp",
+      "documentation": "GG-4: true while the party is sneaking (Sneak mode).",
+      "parameters": [],
+      "return": {
+        "type": "bool"
+      }
+    },
+    {
+      "yarnName": "night",
+      "definitionName": "night",
+      "language": "csharp",
+      "documentation": "GG-4: true from 9 in the evening to 5 in the morning.",
+      "parameters": [],
+      "return": {
+        "type": "bool"
       }
     },
     {
@@ -1764,6 +1830,62 @@
       ],
       "return": {
         "type": "bool"
+      }
+    },
+    {
+      "yarnName": "banked",
+      "definitionName": "banked",
+      "language": "csharp",
+      "documentation": "GG-7: copper the bank holds for the party.",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "owed",
+      "definitionName": "owed",
+      "language": "csharp",
+      "documentation": "GG-7: copper owed on the loan (0: none).",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "loan_limit",
+      "definitionName": "loan_limit",
+      "language": "csharp",
+      "documentation": "GG-7: the most the House lends at the party's level (copper).",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "loan_due",
+      "definitionName": "loan_due",
+      "language": "csharp",
+      "documentation": "GG-7: days until the loan is due (0: none, or past due).",
+      "parameters": [],
+      "return": {
+        "type": "number"
+      }
+    },
+    {
+      "yarnName": "coins",
+      "definitionName": "coins",
+      "language": "csharp",
+      "documentation": "GG-7: a copper amount in the vale's coin names (\"2 crowns 5 pennies\").",
+      "parameters": [
+        {
+          "name": "copper",
+          "type": "number",
+          "documentation": ""
+        }
+      ],
+      "return": {
+        "type": "string"
       }
     }
   ]

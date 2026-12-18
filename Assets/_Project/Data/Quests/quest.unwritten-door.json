@@ -160,6 +160,13 @@
           "text": "Rest before going deeper",
           "where": "The Lucky Strike in the Diggings, or the Grey Company campfire in the Outskirts.",
           "completeOnFlag": "flag.m4-dreamt"
+        },
+        {
+          "id": "listen-vane",
+          "text": "Or listen under Sir Garrick's window after dark, sneaking",
+          "where": "His rooms at the Lucky Strike, from nine in the evening.",
+          "optional": true,
+          "completeOnFlag": "flag.gg4-heard-vane"
         }
       ],
       "experience": 400
@@ -186,6 +193,13 @@
           "where": "Tobs waits at the Grey Company camp, in the Outskirts.",
           "completeOnFlag": "flag.m5-tobs-resolved",
           "optional": true
+        },
+        {
+          "id": "slip-in",
+          "text": "Slip into the hideout unseen (sneak; they keep a watch, and most sleep at night)",
+          "where": "The Hollow Banner hideout in the Deep Works.",
+          "optional": true,
+          "completeOnFlag": "flag.gg4-hideout-unseen"
         }
       ],
       "experience": 250

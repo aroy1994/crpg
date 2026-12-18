@@ -7,7 +7,13 @@ title: M5_Vettel
 ---
 <<set_flag flag.m5-vettel-met true>>
 <<camera_to vettel 1.2 0>>
-Sergeant Vettel: That's far enough. Sit if you like. We've nothing to offer but water, and plenty of that.
+<<if flag("flag.gg4-hideout-unseen")>>
+    // GG-4: the party crept in unseen. Vettel knows what that means about her watch.
+    You're inside the ring of lantern light before anyone looks up. Vettel's hand goes to her blade, too late, and she knows it.
+    Sergeant Vettel: Well. Nobody on the door heard a thing. That tells me what I need to know about my door.
+<<else>>
+    Sergeant Vettel: That's far enough. Sit if you like. We've nothing to offer but water, and plenty of that.
+<<endif>>
 Sergeant Vettel: Mags Vettel. Late of His Grace of Ravensmoor's Second Foot, turned off unpaid after the war. You'll be the one Thorne sent.
 <<if in_party("companion.tobias-underhill")>>
     She looks past you, at Tobs, for one long second. He looks at the floor.
@@ -25,6 +31,14 @@ Sergeant Vettel: So. You can't let us walk out the front, and we can't stay here
         <<jump M5_VettelSurrenders>>
     <<else>>
         Sergeant Vettel: Thorne's justice. No. I've seen lords' justice.
+        <<jump M5_VettelRefuses>>
+    <<endif>>
+-> \[Unseen\] You never heard us come. Think what else you'd miss. Put them down. <<if flag("flag.gg4-hideout-unseen")>> #check:intimidation:14 #line:m5_vettel_unseen
+    <<if check_passed()>>
+        Sergeant Vettel: No. No, I wouldn't hear the next one either. All right. All right.
+        <<jump M5_VettelSurrenders>>
+    <<else>>
+        Sergeant Vettel: Quiet feet don't make a hard heart. Try again with a blade.
         <<jump M5_VettelRefuses>>
     <<endif>>
 -> Put your swords down. Now. Or I put you down. #check:intimidation:18 #line:m5_vettel_intimidate

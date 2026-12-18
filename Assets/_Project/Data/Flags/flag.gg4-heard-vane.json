@@ -1,0 +1,10 @@
+{
+  "id": "flag.gg4-heard-vane",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Listened under Vane's window",
+  "description": "GG-4: the party overheard Sir Garrick and Captain Harrow after dark.",
+  "type": "bool",
+  "default": false,
+  "setBy": "GG4_ListenVane"
+}

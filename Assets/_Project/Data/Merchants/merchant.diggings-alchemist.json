@@ -4,6 +4,14 @@
   "pack": "base",
   "name": "Fennick's Alchemicals",
   "description": "T-9: a Diggings alchemist who sells to miners and anyone else: bombs, mutagens and elixirs up to level 3. U-1: Fennick trained at the Collegium and still buys its spare scrolls, so the shop keeps a few arcane ones.",
+  "keeper": "person.fennick",
+  "level": 2,
+  "buys": [
+    "herbs",
+    "healing",
+    "alchemy",
+    "game"
+  ],
   "stock": [
     "item.alchemists-fire-lesser",
     "item.acid-flask-lesser",

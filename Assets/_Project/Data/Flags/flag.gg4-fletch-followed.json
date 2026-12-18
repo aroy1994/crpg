@@ -1,0 +1,10 @@
+{
+  "id": "flag.gg4-fletch-followed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Followed Nab Fletch",
+  "description": "GG-4: the party followed Nab Fletch to his tent unseen.",
+  "type": "bool",
+  "default": false,
+  "setBy": "StealthStoryDirector (route follow-fletch)"
+}

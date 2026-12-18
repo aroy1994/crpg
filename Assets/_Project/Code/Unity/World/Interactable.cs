@@ -173,6 +173,14 @@ namespace Crpg.Unity.World
         /// U-3: brightens the object (and its children) while the pointer is over it, so the player can tell it can be
         /// used. A property block on each renderer, so shared materials are never changed.
         /// </summary>
+        /// <summary>GG-4: sets one up at run time (a stealth route's listening spot), as the scene builders do in the editor.</summary>
+        public void Configure(InteractableKind newKind, string newName, string node)
+        {
+            kind = newKind;
+            displayName = newName;
+            yarnNode = node;
+        }
+
         public void SetHovered(bool on)
         {
             if (on == Hovered)

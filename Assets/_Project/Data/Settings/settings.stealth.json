@@ -13,13 +13,34 @@
     "rainSightScale": 0.6,
     "fogSightScale": 0.4,
     "surfaces": [
-      { "surface": "mud", "hearingFeet": 10 },
-      { "surface": "straw", "hearingFeet": 15 },
-      { "surface": "dirt", "hearingFeet": 20 },
-      { "surface": "mine", "hearingFeet": 25 },
-      { "surface": "wood", "hearingFeet": 30 },
-      { "surface": "stone", "hearingFeet": 30 },
-      { "surface": "cobble", "hearingFeet": 35 }
+      {
+        "surface": "mud",
+        "hearingFeet": 10
+      },
+      {
+        "surface": "straw",
+        "hearingFeet": 15
+      },
+      {
+        "surface": "dirt",
+        "hearingFeet": 20
+      },
+      {
+        "surface": "mine",
+        "hearingFeet": 25
+      },
+      {
+        "surface": "wood",
+        "hearingFeet": 30
+      },
+      {
+        "surface": "stone",
+        "hearingFeet": 30
+      },
+      {
+        "surface": "cobble",
+        "hearingFeet": 35
+      }
     ],
     "defaultHearingFeet": 20,
     "rainHearingScale": 0.6,
@@ -36,8 +57,16 @@
     "purseCopperMin": 8,
     "purseCopperMax": 60,
     "homeLockGrade": "simple",
-    "wokenHouseholdLines": ["Who's down there?", "Someone's at the door!", "Out! Get out of my house!"],
-    "caughtPickpocketLines": ["Hands off!", "Thief! That's my purse!", "Keep your fingers to yourself."],
+    "wokenHouseholdLines": [
+      "Who's down there?",
+      "Someone's at the door!",
+      "Out! Get out of my house!"
+    ],
+    "caughtPickpocketLines": [
+      "Hands off!",
+      "Thief! That's my purse!",
+      "Keep your fingers to yourself."
+    ],
     "walkNoiseDc": 10,
     "runNoiseDc": 5,
     "fightHeardFeet": 60,
@@ -48,9 +77,111 @@
     "townsfolkWatchFeet": 90,
     "suspiciousCue": "audio.sfx.notice-suspicious",
     "alertCue": "audio.sfx.notice-alert",
-    "suspiciousLines": [ "Who's there?", "Hm?", "Did you hear that?", "Something moved." ],
-    "searchingLines": [ "Show yourself.", "I know someone's there.", "Come out, now." ],
-    "giveUpLines": [ "Rats, likely.", "Just the wind.", "Nothing. Getting jumpy." ],
-    "alertLines": [ "There!", "Intruders!", "Over here!" ]
+    "suspiciousLines": [
+      "Who's there?",
+      "Hm?",
+      "Did you hear that?",
+      "Something moved."
+    ],
+    "searchingLines": [
+      "Show yourself.",
+      "I know someone's there.",
+      "Come out, now."
+    ],
+    "giveUpLines": [
+      "Rats, likely.",
+      "Just the wind.",
+      "Nothing. Getting jumpy."
+    ],
+    "alertLines": [
+      "There!",
+      "Intruders!",
+      "Over here!"
+    ],
+    "routes": [
+      {
+        "id": "hideout-unseen",
+        "kind": "unseen",
+        "scene": "Mine_DeepWorks",
+        "encounter": "encounter.mine-banner-hideout",
+        "feet": 60,
+        "requiresNot": [
+          "flag.m5-vettel-met"
+        ],
+        "flag": "flag.gg4-hideout-unseen"
+      },
+      {
+        "id": "listen-vane",
+        "kind": "listen",
+        "scene": "Silverdell",
+        "spot": "silverdell.lucky-strike",
+        "offset": [
+          1.5,
+          0,
+          1
+        ],
+        "name": "Shuttered window",
+        "node": "GG4_ListenVane",
+        "from": 21,
+        "to": 23,
+        "requiresNot": [
+          "flag.gg4-heard-vane"
+        ],
+        "quest": "quest.unwritten-door",
+        "journal": "Sir Garrick and his captain talk late in his rooms at the Lucky Strike. Someone quiet under the window might hear what they don't say to me."
+      },
+      {
+        "id": "follow-fletch",
+        "kind": "follow",
+        "scene": "Silverdell",
+        "person": "person.nab-fletch",
+        "from": 22,
+        "to": 1,
+        "requires": [
+          "flag.c2-doors-done"
+        ],
+        "flag": "flag.gg4-fletch-followed",
+        "feet": 40,
+        "seconds": 15,
+        "quest": "quest.c2-what-we-buried",
+        "journal": "Nab Fletch never sleeps in the same place twice. If I followed him home at night without being seen, I might learn what he keeps there."
+      },
+      {
+        "id": "fletch-tent",
+        "kind": "listen",
+        "scene": "Silverdell",
+        "spot": "silverdell.home-tent",
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "name": "Fletch's borrowed tent",
+        "node": "GG4_FletchTent",
+        "from": 23,
+        "to": 6,
+        "requires": [
+          "flag.gg4-fletch-followed"
+        ],
+        "requiresNot": [
+          "flag.gg4-fletch-tally-taken"
+        ]
+      },
+      {
+        "id": "ashen-night",
+        "kind": "avoid",
+        "scene": "Silverdell",
+        "person": "person.matthias-rook",
+        "node": "GG4_AshenSees",
+        "from": 21,
+        "to": 23,
+        "requiresNot": [
+          "flag.gg4-ashen-saw-mark"
+        ],
+        "flag": "flag.gg4-ashen-saw-mark",
+        "quest": "quest.unwritten-door",
+        "journal": "Inquisitor Rook walks the streets after dark. With the Mark showing, I'd do well to cover it or keep out of his sight."
+      }
+    ]
   }
 }

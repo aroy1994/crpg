@@ -69,6 +69,9 @@ namespace Crpg.Game.Saves
         /// <summary>DD-5: thefts seen and still to be noticed (missing in older saves: none).</summary>
         public Crpg.Game.Theft.TheftState Thefts { get; set; }
 
+        /// <summary>GG-5: shops' stock, the bank and loans (null in older saves: full shops, nothing banked).</summary>
+        public Crpg.Game.Trade.TradeState Trade { get; set; }
+
         /// <summary>FF-2: whom the party has met and what townsfolk remember (missing in older saves: nobody met).</summary>
         public Crpg.Game.World.PeopleMemoryState People { get; set; }
 

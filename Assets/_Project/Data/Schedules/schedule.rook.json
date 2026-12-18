@@ -59,12 +59,25 @@
     },
     {
       "from": 20,
-      "to": 22,
+      "to": 21,
       "activity": "tavern",
       "spots": [
         "silverdell.lucky-strike"
       ],
       "where": "at a corner table in the Lucky Strike, listening"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "activity": "patrol",
+      "spots": [
+        "silverdell.chapel-steps",
+        "silverdell.green",
+        "silverdell.main-street-mid",
+        "silverdell.well"
+      ],
+      "where": "walking the streets after dark, for the Ashen",
+      "outdoors": true
     },
     {
       "from": 22,

@@ -190,6 +190,9 @@ namespace Crpg.Game.Dialogue
 
         public bool MarkVisible() => Party.MarkVisible;
 
+        /// <summary>GG-4: from 9 in the evening to 5 in the morning (after-hours routes).</summary>
+        public bool Night() => Crpg.Game.Sneaking.EncounterRoutines.InSpan(Crpg.Game.Exploration.TimeOfDay.HourOfDay(Party.Clock.Minutes), 21, 5);
+
         public const string DeceptionSkill = "skill.deception";
 
         /// <summary>mark_hidden(): true when onlookers can't see the Mark (it doesn't show yet, content hid it, or clothes cover it).</summary>
@@ -790,6 +793,27 @@ namespace Crpg.Game.Dialogue
 
         /// <summary>Coin in copper (100 cp is 1 gp).</summary>
         public int Copper => Party.Purse.Copper;
+
+        private Crpg.Data.EconomySettingsData Economy => Crpg.Game.Trade.Economy.Settings(Party.Registry);
+
+        private int PartyLevel => Party.Members.Count == 0 ? 1 : Party.Members.Max(m => m.Level);
+
+        /// <summary>GG-7: the bank. Each reports what happened (or why not).</summary>
+        public void BankDeposit(int copper) => Report(Crpg.Game.Trade.Bank.Deposit(Party, copper, Economy) ?? $"The House holds {Crpg.Game.Inventory.Purse.Format(Party.Trade.Banked)} of yours.");
+
+        public void BankWithdraw(int copper) => Report(Crpg.Game.Trade.Bank.Withdraw(Party, copper) ?? $"Received {Crpg.Game.Inventory.Purse.Format(copper)}.");
+
+        public void BankBorrow(int copper) => Report(Crpg.Game.Trade.Bank.Borrow(Party, copper, PartyLevel, Economy) ?? $"Borrowed {Crpg.Game.Inventory.Purse.Format(copper)}; {Crpg.Game.Inventory.Purse.Format(Party.Trade.Owed)} due in {Economy.LoanDays} days.");
+
+        public void BankRepay() => Report(Crpg.Game.Trade.Bank.Repay(Party) ?? "The loan is cleared.");
+
+        public int Banked() => Party.Trade.Banked;
+
+        public int Owed() => Party.Trade.Owed;
+
+        public int LoanLimit() => Crpg.Game.Trade.Bank.LoanLimit(PartyLevel, Economy);
+
+        public int LoanDue() => Party.Trade.DueDay <= 0 ? 0 : (int)Math.Max(0, Party.Trade.DueDay - Party.Clock.Day);
 
         public void GiveCopper(int copper)
         {

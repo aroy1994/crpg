@@ -1,0 +1,10 @@
+{
+  "id": "flag.gg4-fletch-tally-taken",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Took Fletch's tally",
+  "description": "GG-4: the party took the tally sheet from Fletch's tent.",
+  "type": "bool",
+  "default": false,
+  "setBy": "GG4_FletchTent"
+}

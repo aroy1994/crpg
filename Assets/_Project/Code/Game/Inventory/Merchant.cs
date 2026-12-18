@@ -33,7 +33,29 @@ namespace Crpg.Game.Inventory
 
         /// <summary>Why this merchant won't buy the item, or null when it will.</summary>
         public string WhyNotBuy(ItemData item) =>
-            item != null && !BuysTouched && item.Traits != null && item.Traits.Contains(TouchedTrait) ? $"{Name} won't touch it. The chapel takes such things, to burn." : null;
+            item != null && !BuysTouched && item.Traits != null && item.Traits.Contains(TouchedTrait) ? $"{Name} won't touch it. The chapel takes such things, to burn." : Refuses?.Invoke(item);
+
+        /// <summary>GG-6: the keeper's own refusals (what they've no use for, or won't trade after a theft); null: none.</summary>
+        public Func<ItemData, string> Refuses { get; set; }
+
+        /// <summary>GG-5: the whole price factor for an item (story, stock, opinion, haggle, inside the limit). When set it
+        /// replaces <see cref="PriceFactor"/> and <see cref="ItemFactor"/>, which it already folds in.</summary>
+        public Func<ItemData, double> BuyFactor { get; set; }
+
+        /// <summary>GG-5: the factor on what the keeper pays (null: the rules' half price).</summary>
+        public Func<ItemData, double> SellFactor { get; set; }
+
+        /// <summary>GG-5: how many are left (null: endless), and what happens on a sale to the party.</summary>
+        public Func<ItemData, int> Left { get; set; }
+
+        public Action<ItemData> Sold { get; set; }
+
+        /// <summary>GG-6: this visit's haggles, by item ID (a price shift; tried once per item per visit).</summary>
+        public System.Collections.Generic.Dictionary<string, double> Haggles { get; } = new System.Collections.Generic.Dictionary<string, double>();
+
+        /// <summary>What the keeper pays for a whole stack now.</summary>
+        public int SellPriceOf(ItemData item, int quantity = 1) =>
+            SellFactor == null ? SellPrice(item, quantity) : (int)Math.Floor(SellPrice(item, quantity) * SellFactor(item));
 
         /// <summary>U-1: what the shop lists, one row each; a scroll offer names its spell.</summary>
         public IReadOnlyList<MerchantOffer> Offers { get; }
@@ -64,7 +86,7 @@ namespace Crpg.Game.Inventory
 
         /// <summary>This keeper's price for the party.</summary>
         public int PriceOf(ItemData item, int quantity = 1) =>
-            (int)Math.Round(BuyPrice(item, quantity) * PriceFactor * (ItemFactor?.Invoke(item.Id) ?? 1));
+            (int)Math.Round(BuyPrice(item, quantity) * (BuyFactor?.Invoke(item) ?? PriceFactor * (ItemFactor?.Invoke(item.Id) ?? 1)));
 
         /// <summary>FF-15: a factor for one item (market day's cheaper food); null for none.</summary>
         public Func<string, double> ItemFactor { get; set; }
@@ -92,6 +114,10 @@ namespace Crpg.Game.Inventory
             }
 
             var item = offer.Item;
+            if (Left != null && Left(item) <= 0)
+            {
+                return $"{Name} has sold out of {offer.Name}.";
+            }
 
             if (!purse.CanAfford(PriceOf(item)))
             {
@@ -105,6 +131,7 @@ namespace Crpg.Game.Inventory
             }
 
             purse.TrySpend(PriceOf(item));
+            Sold?.Invoke(item);
             return null;
         }
 
@@ -116,7 +143,7 @@ namespace Crpg.Game.Inventory
                 throw new InvalidOperationException($"{item} isn't carried by this character.");
             }
 
-            purse.Add(SellPrice(item.Item, item.Quantity));
+            purse.Add(SellPriceOf(item.Item, item.Quantity));
         }
     }
 

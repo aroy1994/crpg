@@ -6,6 +6,7 @@ title: S2_Offer
 ---
 <<declare $s2_pressed = false>>
 <<declare $s2_rule5 = false>>
+<<declare $s2_clerk_told = false>>
 <<set_flag flag.s2-offered true>>
 Master Brack: You again. I've been thinking about that man with the Raven silver. I can't stop.
 Master Brack: I saw the numbers on Master Penn's desk. The Lady's notes, all of them, and a price beside each.
@@ -39,6 +40,18 @@ title: S2_Desk
 <<endif>>
 <<if flag("flag.s2-ledger-taken")>>
     The drawer is as you left it.
+    <<stop>>
+<<endif>>
+<<if night() and sneaking()>>
+    // GG-4: after hours, sneaking. No clerk, no hurry, and nobody to say who it was.
+    Penn's back room, dark and empty. The clerk went home hours ago. Nobody will hear a drawer.
+    -> Work the drawer open in the dark, slowly. Take the ledger. #line:s2_desk_night
+        <<pass_time 20>>
+        <<set_flag flag.s2-ledger-stolen true>>
+        <<set_flag flag.gg4-ledger-night true>>
+        It takes a while by feel alone, but nobody comes. The red ledger is under a false bottom, wrapped in oilcloth.
+        <<jump S2_Ledger>>
+    -> Leave it for now. #line:s2_desk_night_leave
     <<stop>>
 <<endif>>
 Penn's back room. A locked desk, and through the door the scratch of the clerk's pen.
@@ -85,6 +98,12 @@ title: S2_Penn
 // Penn's hub once the party has the ledger.
 Osric Penn: Ah. You have the look of someone who's been reading. Close the door, would you?
 Osric Penn: Let me guess. You found a little red book. And now you'd like something.
+<<if flag("flag.gg4-ledger-night") and not $s2_clerk_told>>
+    <<set $s2_clerk_told to true>>
+    // GG-4: the night theft's consequence. Penn blamed the only other key holder.
+    Osric Penn: I put my clerk on the road for losing it, you know. Twelve years with me. He swore he'd never touched it.
+    Osric Penn: I suppose he was telling the truth. Well. That's done now.
+<<endif>>
 -> I'm taking this to Lady Thorne. #line:s2_expose
     <<jump S2_Expose>>
 -> Keep quiet costs fifty crowns. And you'll owe me. <<if not $s2_pressed>> #line:s2_blackmail

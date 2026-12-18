@@ -16,6 +16,13 @@
           "text": "Steal or copy Penn's ledger",
           "where": "House Fennimore's counting-house, on the north side of the Diggings.",
           "completeOnFlag": "flag.s2-ledger-taken"
+        },
+        {
+          "id": "night",
+          "text": "Or come back after dark, sneaking, when the clerk has gone home",
+          "where": "Penn's back room, in the counting-house.",
+          "optional": true,
+          "completeOnFlag": "flag.gg4-ledger-night"
         }
       ],
       "nextStageWhenDone": "penn"

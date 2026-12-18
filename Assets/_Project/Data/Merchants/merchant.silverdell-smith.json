@@ -4,6 +4,12 @@
   "pack": "base",
   "name": "Ironvein Smithy",
   "description": "T-9: the Diggings smithy, kept by Durgan Ironvein, Brunna's cousin (X-5: was Dunstan's Forge). Arms and armor for levels 1-3, ammunition, and the one rune the smith can set (a +1 weapon potency rune).",
+  "keeper": "person.durgan-ironvein",
+  "level": 3,
+  "buys": [
+    "scrap",
+    "tools"
+  ],
   "stock": [
     "item.longsword",
     "item.shortsword",

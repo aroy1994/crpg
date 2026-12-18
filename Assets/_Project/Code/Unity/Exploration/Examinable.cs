@@ -19,7 +19,22 @@ namespace Crpg.Unity.Exploration
         public string Text { get; private set; }
 
         /// <summary>What the hint box shows.</summary>
-        public string Line => string.IsNullOrEmpty(DisplayName) ? Text : DisplayName + ": " + Text;
+        public string Line => (string.IsNullOrEmpty(DisplayName) ? Text : DisplayName + ": " + Text) + BoardLine();
+
+        /// <summary>GG-5: a live board (the assayer's silver price), or null.</summary>
+        public string Board { get; private set; }
+
+        private string BoardLine()
+        {
+            var party = Crpg.Unity.Session.GameSession.PartyForScene();
+            if (Board != "silver" || party == null)
+            {
+                return string.Empty;
+            }
+
+            var price = Crpg.Game.Trade.Economy.SilverPrice(party, Crpg.Game.Trade.Economy.Settings(Crpg.Unity.Content.ContentSource.Registry));
+            return $" The board reads {Crpg.Game.Inventory.Purse.Format(price)} a pound for good ore.";
+        }
 
         /// <summary>Hangs every examine line for this scene on its object. Returns the ids it couldn't place.</summary>
         public static List<string> BindAll(ContentRegistry registry)
@@ -45,6 +60,7 @@ namespace Crpg.Unity.Exploration
                 examinable.LineId = line.Id;
                 examinable.DisplayName = line.Name;
                 examinable.Text = line.Text;
+                examinable.Board = line.Board;
                 if (target.GetComponentInChildren<Collider>() == null)
                 {
                     // Something to right-click: a box around what can be seen.

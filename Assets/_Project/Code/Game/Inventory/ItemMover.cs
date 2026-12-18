@@ -192,7 +192,7 @@ namespace Crpg.Game.Inventory
             }
 
             Detach(source, places);
-            places.Purse.Add(Merchant.SellPrice(source.Item.Item, source.Item.Quantity));
+            places.Purse.Add(places.Merchant.SellPriceOf(source.Item.Item, source.Item.Quantity));
             return null;
         }
 

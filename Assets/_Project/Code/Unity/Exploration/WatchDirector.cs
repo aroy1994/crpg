@@ -191,6 +191,11 @@ namespace Crpg.Unity.Exploration
                 host.AddComponent<SensesDebugOverlay>();
             }
 
+            if (host.GetComponent<Crpg.Unity.Story.StealthStoryDirector>() == null)
+            {
+                host.AddComponent<Crpg.Unity.Story.StealthStoryDirector>(); // GG-4
+            }
+
             return host.GetComponent<WatchDirector>() ?? host.AddComponent<WatchDirector>();
         }
 

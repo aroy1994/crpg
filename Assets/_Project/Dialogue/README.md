@@ -127,6 +127,8 @@ highest-priority eligible dream plays once, in the dream presentation (dark viol
 - `suspicion_stage()`: 0 Unaware (0-24), 1 Curious (25-49), 2 Suspicious (50-74), 3 Hunting (75+).
 - `<<hide_mark true>>` / `<<hide_mark false>>`: content covers or uncovers the Mark (for example, after a Deception that worked).
   Worn items with `hidesMark` (gloves, a high collar) cover it too. `mark_visible()` tells you whether it shows.
+- `sneaking()` (GG-4): true while the party is in Sneak mode. `night()`: true from 9 in the evening to 5 in the morning.
+- `<<bank_deposit c>>`, `<<bank_withdraw c>>`, `<<bank_borrow c>>`, `<<bank_repay>>` (GG-7): the House Fennimore bank, in copper. `banked()`, `owed()`, `loan_limit()`, `loan_due()` read it; `coins(c)` writes copper in coin names.
 - What covers it depends on the stage (B-7, `mustCover` in settings.standing): at Spreading and Marked it's on the hand
   and wrist, so gloves are enough; from Claimed it reaches the neck, so it takes gloves **and** a high collar or hood.
 - `mark_hidden()`: true when onlookers can't see it (it doesn't show yet, content hid it, or clothes cover it).

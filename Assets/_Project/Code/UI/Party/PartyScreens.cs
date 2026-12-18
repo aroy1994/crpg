@@ -550,6 +550,36 @@ namespace Crpg.UI.Party
             OpenSide();
         }
 
+        /// <summary>GG-5: the open shop's data (null for a shop without any).</summary>
+        public Crpg.Data.MerchantData ShopData { get; private set; }
+
+        /// <summary>GG-6: tries a haggle on one item, once per visit; says how it went.</summary>
+        public string Haggle(Crpg.Data.ItemData item, string skillId)
+        {
+            var shop = Places.Merchant;
+            if (shop == null || ShopData == null || shop.Haggles.ContainsKey(item.Id))
+            {
+                return "You've had your say on that one.";
+            }
+
+            var settings = Crpg.Game.Trade.Economy.Settings(ContentSource.Registry);
+            var haggler = SelectedMember;
+            var result = Crpg.Game.Trade.Economy.Haggle(haggler, skillId, ShopData.Level, Crpg.Unity.Exploration.ExplorationController.Instance?.Roller ?? new Crpg.Rules.Dice.RandomDiceRoller());
+            shop.Haggles[item.Id] = Crpg.Game.Trade.Economy.HaggleShift(result.Degree, settings);
+            if (skillId == Crpg.Game.Trade.Economy.IntimidationSkill && !string.IsNullOrEmpty(ShopData.Keeper))
+            {
+                Party.People.Remember(ShopData.Keeper, "rude");
+            }
+
+            return result.Degree switch
+            {
+                Crpg.Rules.Checks.DegreeOfSuccess.CriticalSuccess => $"{haggler.Name} talks the price well down.",
+                Crpg.Rules.Checks.DegreeOfSuccess.Success => $"{haggler.Name} gets a little off.",
+                Crpg.Rules.Checks.DegreeOfSuccess.CriticalFailure => $"{haggler.Name} offends the keeper. The price goes up.",
+                _ => "The keeper won't budge.",
+            };
+        }
+
         public void OpenMerchant(string merchantName, string[] stockIds, string merchantId = null)
         {
             var figure = merchantName;
@@ -569,6 +599,13 @@ namespace Crpg.UI.Party
             var marketScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             var shopper = Party;
             Places.Merchant.ItemFactor = id => Crpg.Game.World.TownEvents.FoodFactor(shopper, marketScene, id);
+            // GG-5 and GG-6: stock that runs out, prices that move with the story, haggling, what the keeper buys.
+            ShopData = string.IsNullOrEmpty(merchantId) ? null : registry.TryGet<Crpg.Data.MerchantData>(merchantId, out var economyShop) ? economyShop : null;
+            if (ShopData != null)
+            {
+                Crpg.Game.Trade.ShopEconomy.Wire(Places.Merchant, ShopData, shopper, registry, Places.Merchant.PriceFactor, Places.Merchant.ItemFactor);
+            }
+
             _side.TalkNode = Crpg.Unity.World.TalkRoute.For(null, figure).Node ?? Crpg.Unity.World.TalkRoute.For(null, merchantName).Node;
             _side.ShowMerchant(Places.Merchant);
             OpenSide();

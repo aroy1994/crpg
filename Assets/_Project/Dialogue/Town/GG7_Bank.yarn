@@ -1,0 +1,44 @@
+// GG-7: House Fennimore's bank at the counting-house, through Master Penn (draft text). The House never writes
+// its charge down as anything but "the House's terms"; Penn says the rest out loud.
+
+title: GG7_Bank
+---
+<<if standing("faction.house-fennimore") < -20>>
+    Master Osric Penn: The House has closed its books to you. I'm sorry. Truly.
+    <<stop>>
+<<endif>>
+Master Osric Penn: The House holds {coins(banked())} of yours.
+<<if owed() > 0 and loan_due() > 0>>
+    Master Osric Penn: And you owe the House {coins(owed())}, due in {loan_due()} days.
+<<elseif owed() > 0>>
+    Master Osric Penn: And you owe the House {coins(owed())}. It was due. The House notices such things.
+<<endif>>
+<<jump GG7_Bank_Menu>>
+===
+
+title: GG7_Bank_Menu
+---
+-> Leave a crown with the House. <<if copper() >= 100>>
+    <<bank_deposit 100>>
+    Master Osric Penn: Two pennies in the hundred for the keeping. Safer than under a floorboard.
+    <<jump GG7_Bank_Menu>>
+-> Leave ten crowns with the House. <<if copper() >= 1000>>
+    <<bank_deposit 1000>>
+    <<jump GG7_Bank_Menu>>
+-> Take a crown out. <<if banked() >= 100>>
+    <<bank_withdraw 100>>
+    <<jump GG7_Bank_Menu>>
+-> Take it all out. <<if banked() > 0>>
+    <<bank_withdraw {banked()}>>
+    <<jump GG7_Bank_Menu>>
+-> Ask for a loan. <<if owed() == 0 and loan_limit() > 0>>
+    Master Osric Penn: The House will lend you up to {coins(loan_limit())}. A tenth on top, and thirty days to pay. Miss the day and the House remembers.
+    -> Borrow it.
+        <<bank_borrow {loan_limit()}>>
+    -> Not today.
+    <<jump GG7_Bank_Menu>>
+-> Clear the loan. <<if owed() > 0>>
+    <<bank_repay>>
+    <<jump GG7_Bank_Menu>>
+-> That's all.
+===

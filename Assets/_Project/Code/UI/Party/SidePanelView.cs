@@ -116,6 +116,33 @@ namespace Crpg.UI.Party
                 }, "side-talk"));
             }
 
+            // GG-5 and GG-6: what the keeper says about prices, and a robbed keeper's refusal.
+            var shopData = _screens.ShopData;
+            var party = _screens.Party;
+            if (shopData != null)
+            {
+                var settings = Crpg.Game.Trade.Economy.Settings(Crpg.Unity.Content.ContentSource.Registry);
+                foreach (var note in Crpg.Game.Trade.Economy.Holding(party, settings).Where(e => !string.IsNullOrEmpty(e.Note)).Select(e => e.Note).Distinct().Take(2))
+                {
+                    _body.Add(UiKit.Label(note, "muted"));
+                }
+
+                var refused = Crpg.Game.Trade.ShopEconomy.Refuses(shopData, party);
+                if (refused != null)
+                {
+                    _body.Add(UiKit.Label(refused, "muted"));
+                    _body.Add(UiKit.Button($"Make amends ({Purse.Format(settings.AmendsCopper)})", () =>
+                    {
+                        _screens.Say(Crpg.Game.Trade.ShopEconomy.MakeAmends(shopData, party, Crpg.Unity.Content.ContentSource.Registry) ?? "The keeper takes the coin, and nods.");
+                        _screens.RefreshAll();
+                    }, "side-amends"));
+                    _body.Add(UiKit.Label("Party money: " + party.Purse, "gold"));
+                    return;
+                }
+
+                _body.Add(UiKit.Label($"Restocks in {Crpg.Game.Trade.Economy.DaysToRestock(party, shopData.Id, settings)} day(s). Haggle once per item: Diplomacy, Deception or Intimidation (DC {Crpg.Game.Trade.Economy.HaggleDc(shopData.Level)}).", "muted"));
+            }
+
             var list = new ScrollView();
             list.AddToClassList("side-list");
             list.userData = DropTarget.Sell();
@@ -128,9 +155,26 @@ namespace Crpg.UI.Party
                 row.Add(UiKit.Label(offer.Name, "item-name"));
                 var price = _merchant.PriceOf(item);
                 row.Add(UiKit.Label(price == 0 ? "free" : Purse.Format(price), "item-extra"));
+                var left = _merchant.Left?.Invoke(item);
+                if (left != null)
+                {
+                    row.Add(UiKit.Label(left > 0 ? $"{left} left" : "sold out", "item-extra"));
+                }
+
                 var buy = UiKit.Button("Buy", () => Take(ItemSource.InShop(offer)));
-                buy.SetEnabled(_screens.Party.Purse.CanAfford(_merchant.PriceOf(item)));
+                buy.SetEnabled(_screens.Party.Purse.CanAfford(_merchant.PriceOf(item)) && left != 0);
                 row.Add(buy);
+                if (shopData != null && !_merchant.Haggles.ContainsKey(item.Id))
+                {
+                    foreach (var (label, skill) in new[] { ("Haggle", "skill.diplomacy"), ("Bluff", "skill.deception"), ("Lean on", "skill.intimidation") })
+                    {
+                        row.Add(UiKit.Button(label, () =>
+                        {
+                            _screens.Say(_screens.Haggle(item, skill));
+                            _screens.RefreshAll();
+                        }, "side-haggle"));
+                    }
+                }
                 _screens.Tip.Attach(row, () => InventoryView.Describe(item));
                 _screens.Drag.MakeDraggable(row, () => ItemSource.InShop(offer));
                 list.Add(row);

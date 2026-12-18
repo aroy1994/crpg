@@ -56,5 +56,8 @@ namespace Crpg.Data
 
         /// <summary>One to three sentences in the setting's voice.</summary>
         public string Text { get; set; }
+
+        /// <summary>GG-5: a live board read after the line ("silver": the assayer's price for ore); null for none.</summary>
+        public string Board { get; set; }
     }
 }

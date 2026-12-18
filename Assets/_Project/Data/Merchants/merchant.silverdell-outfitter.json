@@ -4,6 +4,13 @@
   "pack": "base",
   "name": "Hesketh's Wares",
   "description": "Nell Hesketh's general goods stall in the Silverdell market: clothing, travel gear and the small tools miners go through quickly. X-5: was Maren's Outfitters; silverdell-life.md names the keeper.",
+  "keeper": "person.nell-hesketh",
+  "level": 1,
+  "buys": [
+    "tools",
+    "food",
+    "game"
+  ],
   "stock": [
     "item.work-gloves",
     "item.high-collared-coat",

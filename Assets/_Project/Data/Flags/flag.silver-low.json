@@ -1,0 +1,10 @@
+{
+  "id": "flag.silver-low",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silver price low",
+  "description": "GG-5: set while the assayer's board is well below its usual price; miners' barks read it.",
+  "type": "bool",
+  "default": false,
+  "setBy": "Economy.UpdateSilverMood (the town state director)."
+}

@@ -56,6 +56,10 @@ namespace Crpg.Data
         /// <summary>After giving up a search, the watcher stays wary (wider view) for this long.</summary>
         public double WarySeconds { get; set; } = 90;
 
+        /// <summary>GG-4: the stealth routes through the story (each with its own consequence in the Yarn it opens).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<StealthRouteData> Routes { get; set; } = new List<StealthRouteData>();
+
         /// <summary>GG-3, Steal: a purse in a pocket or on a belt is closely kept, +5 to the DC (Player Core).</summary>
         public int PickpocketPocketBonus { get; set; } = 5;
 
@@ -132,6 +136,16 @@ namespace Crpg.Data
 
         public IEnumerable<string> Check()
         {
+            foreach (var problem in Routes.SelectMany(r => r.Check()))
+            {
+                yield return problem;
+            }
+
+            if (Routes.Select(r => r.Id).Distinct().Count() != Routes.Count)
+            {
+                yield return "stealth: route ids are unique";
+            }
+
             if (SightFeet <= 0 || CloseFeet < 0 || DefaultHearingFeet < 0 || Surfaces.Any(s => s.HearingFeet < 0 || string.IsNullOrWhiteSpace(s.Surface)))
             {
                 yield return "stealth: distances are above 0, and every surface needs a name";
@@ -171,5 +185,104 @@ namespace Crpg.Data
         public string Surface { get; set; }
 
         public double HearingFeet { get; set; }
+    }
+
+    /// <summary>
+    /// GG-4: one stealth route through the story. Kinds: "listen" puts a spot to click (a window, a tent) by a routine
+    /// spot during the hours; "follow" is earned by keeping near a person, sneaking and unnoticed, while they walk;
+    /// "unseen" by getting close to an encounter's figures while none of them has noticed; "avoid" starts a scene when a
+    /// person catches the party out (in the hours, when the Mark shows).
+    /// </summary>
+    public sealed class StealthRouteData
+    {
+        public const string Listen = "listen";
+        public const string Follow = "follow";
+        public const string Unseen = "unseen";
+        public const string Avoid = "avoid";
+
+        public static readonly IReadOnlyCollection<string> Kinds = new[] { Listen, Follow, Unseen, Avoid };
+
+        public string Id { get; set; }
+
+        public string Kind { get; set; }
+
+        public string Scene { get; set; }
+
+        /// <summary>follow and avoid: the person's id (person.*).</summary>
+        public string Person { get; set; }
+
+        /// <summary>unseen: the encounter's id.</summary>
+        public string Encounter { get; set; }
+
+        /// <summary>listen: the routine spot it stands by, and an offset from it [x, y, z] in metres.</summary>
+        public string Spot { get; set; }
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<float> Offset { get; set; } = new List<float>();
+
+        /// <summary>listen: what the spot is called under the pointer.</summary>
+        public string Name { get; set; }
+
+        /// <summary>listen and avoid: the Yarn node it opens.</summary>
+        public string Node { get; set; }
+
+        /// <summary>The hours it's open (wrapping past midnight); equal: always.</summary>
+        public int From { get; set; }
+
+        public int To { get; set; }
+
+        /// <summary>Flags that must all be set first, and flags that must not be.</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> Requires { get; set; } = new List<string>();
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<string> RequiresNot { get; set; } = new List<string>();
+
+        /// <summary>follow and unseen: the flag set when it's done; avoid: the flag set once it fires (once only).</summary>
+        public string Flag { get; set; }
+
+        /// <summary>follow and unseen: how near (feet).</summary>
+        public float Feet { get; set; } = 30f;
+
+        /// <summary>follow: how long the party must keep after them (seconds).</summary>
+        public float Seconds { get; set; } = 15f;
+
+        /// <summary>A journal note added to this quest when the route is first open (the alternative, shown).</summary>
+        public string Quest { get; set; }
+
+        public string Journal { get; set; }
+
+        public IEnumerable<string> Check()
+        {
+            if (string.IsNullOrEmpty(Id) || !((IList<string>)Kinds).Contains(Kind) || string.IsNullOrEmpty(Scene))
+            {
+                yield return $"route {Id}: needs an id, a kind ({string.Join(", ", Kinds)}) and a scene";
+            }
+
+            if ((Kind == Listen || Kind == Avoid) && string.IsNullOrEmpty(Node))
+            {
+                yield return $"route {Id}: a {Kind} route opens a Yarn node";
+            }
+
+            if ((Kind == Follow || Kind == Avoid) && string.IsNullOrEmpty(Person))
+            {
+                yield return $"route {Id}: a {Kind} route names a person";
+            }
+
+            if (Kind == Unseen && string.IsNullOrEmpty(Encounter))
+            {
+                yield return $"route {Id}: an unseen route names an encounter";
+            }
+
+            if (Kind == Listen && string.IsNullOrEmpty(Spot))
+            {
+                yield return $"route {Id}: a listen route stands by a routine spot";
+            }
+
+            if ((Kind == Follow || Kind == Unseen || Kind == Avoid) && string.IsNullOrEmpty(Flag))
+            {
+                yield return $"route {Id}: needs a flag";
+            }
+        }
     }
 }

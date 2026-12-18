@@ -1,0 +1,69 @@
+{
+  "id": "settings.economy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prices, stock and money",
+  "description": "GG-5 to GG-7. Every shop price starts at the item's rules price (Player Core / GM Core Price; sold for half, art, gems and raw materials at full) and moves with the story, scarcity, the keeper's opinion and haggling, together never more than maxSwing either way. Food and lodging in town keep their own FF-5 prices (settings.comfort, dell-valley-numbers section 2). Haggling DCs use GM Core's level-based DCs. Every swing, stock count, haggle shift, bank fee and loan term here is a ruling (a draft for the owner).",
+  "economy": {
+    "maxSwing": 0.25,
+    "restockDays": 3,
+    "stockByType": {
+      "weapon": 2,
+      "armor": 1,
+      "shield": 2,
+      "gear": 6,
+      "consumable": 4,
+      "rune": 1,
+      "magicItem": 1
+    },
+    "defaultStock": 3,
+    "scarceAt": 1,
+    "scarcityFactor": 1.1,
+    "goods": [
+      { "id": "food", "items": [ "item.rations", "item.food-" ] },
+      { "id": "tools", "items": [ "item.pick", "item.light-pick", "item.greatpick", "item.lantern-", "item.oil", "item.torch", "item.candle", "item.rope" ] },
+      { "id": "healing", "items": [ "item.healing-potion-", "item.minor-healing-potion", "item.elixir-of-life-", "item.healers-toolkit" ] },
+      { "id": "herbs", "items": [ "item.herb-", "item.dried-herbs" ] },
+      { "id": "game", "items": [ "item.game-", "item.fish-" ] },
+      { "id": "scrap", "items": [ "item.scrap-iron" ], "types": [ "weapon", "armor", "shield" ] },
+      { "id": "alchemy", "types": [ "consumable" ] }
+    ],
+    "events": [
+      { "id": "blast-shortage", "flag": "flag.m1-blast", "notFlag": "flag.m7-done", "goods": "food", "factor": 1.2, "supply": 0.5, "silver": 0.85, "note": "Since the blast the carts come slow up the Gorge road." },
+      { "id": "blast-tools", "flag": "flag.m1-blast", "notFlag": "flag.m2-entered-mine", "goods": "tools", "factor": 0.9, "supply": 1, "silver": 1, "note": "Nobody's buying picks with the mine shut." },
+      { "id": "mine-reopened", "flag": "flag.m7-done", "goods": "tools", "factor": 1.15, "supply": 0.6, "silver": 1.2, "note": "Every miner in the valley wants a new pick and a lamp." },
+      { "id": "quiet-sleep", "flag": "flag.s3-offered", "notFlag": "flag.s3-done", "goods": "healing", "factor": 1.2, "supply": 0.5, "silver": 1, "note": "With the sleepers, every family wants a draught by the bed." },
+      { "id": "blackwood-debts", "flag": "flag.m2-thorne-met", "notFlag": "flag.m7-council", "goods": "all", "factor": 1.05, "supply": 1, "silver": 0.9, "note": "Blackwood's men buy up every note in town. People are careful with coin." },
+      { "id": "after-the-council", "flag": "flag.m7-council", "goods": "all", "factor": 0.95, "supply": 1, "silver": 1.05, "note": "Since the council, folk are spending again." },
+      { "id": "market-day", "flag": "flag.event-market-day", "goods": "food", "factor": 1, "supply": 1.5, "silver": 1, "note": "Market day: the farm carts are in." }
+    ],
+    "silverBase": 20,
+    "silverMoodShare": 0.1,
+    "haggleCriticalSuccess": -0.1,
+    "haggleSuccess": -0.05,
+    "haggleFailure": 0,
+    "haggleCriticalFailure": 0.05,
+    "friendStanding": 20,
+    "friendFactor": 0.95,
+    "coldStanding": -20,
+    "coldFactor": 1.1,
+    "living": [
+      { "id": "living.bed", "name": "A bed for the night", "copper": 10, "per": "night", "source": "Player Core services: bed for one, 1 sp" },
+      { "id": "living.floor", "name": "Floor space by the fire", "copper": 3, "per": "night", "source": "Player Core services: floor space, 3 cp" },
+      { "id": "living.private-room", "name": "A private room for two", "copper": 80, "per": "night", "source": "Player Core services: private room for two, 8 sp" },
+      { "id": "living.square-meal", "name": "A square meal", "copper": 3, "per": "meal", "source": "Player Core cuisine: square meal, 3 cp" },
+      { "id": "living.poor-meal", "name": "A poor meal", "copper": 1, "per": "meal", "source": "Player Core cuisine: poor meal, 1 cp" },
+      { "id": "living.stabling", "name": "Stabling", "copper": 2, "per": "night", "source": "Player Core services: stabling, 2 cp a day" },
+      { "id": "living.bathhouse", "name": "The bathhouse", "copper": 2, "per": "visit", "source": "draft" },
+      { "id": "living.tithe", "name": "A tithe at St. Wendel's", "copper": 5, "per": "visit", "source": "draft (optional; standing with the church)" },
+      { "id": "living.collegium-licence", "name": "The Collegium licence", "copper": 200, "per": "year", "source": "setting (2 crowns a year; arcane casters only)" }
+    ],
+    "bankFee": 0.02,
+    "loanLimitByLevel": [ 0, 500, 1000, 2000, 3000, 4500, 6500, 9000, 13000, 18000, 25000, 35000, 50000, 70000, 100000, 140000, 200000, 280000, 400000, 600000, 900000 ],
+    "loanCharge": 0.1,
+    "loanDays": 30,
+    "missedPaymentLoss": 10,
+    "bankFaction": "faction.house-fennimore",
+    "amendsCopper": 100
+  }
+}

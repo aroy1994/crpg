@@ -143,6 +143,9 @@ namespace Crpg.Game.Party
         /// <summary>DD-5: what the party has stolen and who knows.</summary>
         public Crpg.Game.Theft.TheftLedger Thefts { get; } = new Crpg.Game.Theft.TheftLedger();
 
+        /// <summary>GG-5 to GG-7: shops' stock, the bank and loans.</summary>
+        public Crpg.Game.Trade.TradeLedger Trade { get; } = new Crpg.Game.Trade.TradeLedger();
+
         /// <summary>FF-2: whom the party has met, and what each townsperson remembers of them.</summary>
         public Crpg.Game.World.PeopleMemory People { get; } = new Crpg.Game.World.PeopleMemory();
 

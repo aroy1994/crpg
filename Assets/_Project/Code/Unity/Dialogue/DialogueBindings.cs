@@ -82,6 +82,16 @@ namespace Crpg.Unity.Dialogue
             // T-4: story feats (the Mark's gifts) and coin.
             Command(runner, "grant_feat", (Action<string>)(id => api().GrantStoryFeat(id)));
             Command(runner, "give_copper", (Action<int>)(copper => api().GiveCopper(copper)));
+            // GG-7: the bank.
+            Command(runner, "bank_deposit", (Action<int>)(copper => api().BankDeposit(copper)));
+            Command(runner, "bank_withdraw", (Action<int>)(copper => api().BankWithdraw(copper)));
+            Command(runner, "bank_borrow", (Action<int>)(copper => api().BankBorrow(copper)));
+            Command(runner, "bank_repay", (Action)(() => api().BankRepay()));
+            Function(runner, "banked", (Func<int>)(() => api().Banked()));
+            Function(runner, "owed", (Func<int>)(() => api().Owed()));
+            Function(runner, "loan_limit", (Func<int>)(() => api().LoanLimit()));
+            Function(runner, "loan_due", (Func<int>)(() => api().LoanDue()));
+            Function(runner, "coins", (Func<int, string>)(copper => Crpg.Game.Inventory.Purse.Format(copper)));
             Command(runner, "pay_copper", (Action<int>)(copper => api().PayCopper(copper)));
             Command(runner, "return_stolen", (Action)(() => api().ReturnStolen()));
             Command(runner, "theft_settled", (Action)(() => api().TheftSettled()));
@@ -118,6 +128,8 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "pc_saint", (Func<string>)(() => api().PlayerSaint));
             Function(runner, "pc_tradition", (Func<string>)(() => api().PlayerTradition));
             Function(runner, "mark_visible", (Func<bool>)(() => api().MarkVisible()));
+            Function(runner, "sneaking", (Func<bool>)(() => Crpg.Game.Sneaking.SneakMode.On));
+            Function(runner, "night", (Func<bool>)(() => api().Night()));
             Function(runner, "topic_open", (Func<string, bool>)(id => api().TopicOpen(id)));
             Function(runner, "topic_new", (Func<string, bool>)(id => api().TopicNew(id)));
             Function(runner, "talks", (Func<string, bool>)(id => api().Talks(id)));
