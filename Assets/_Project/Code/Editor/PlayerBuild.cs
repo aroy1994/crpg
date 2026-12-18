@@ -95,6 +95,8 @@ namespace Crpg.Editor
             BuildWindows(folder, false);
             var readme = File.ReadAllText(Path.Combine("docs", "release", "README.txt")).Replace("{version}", Application.version);
             File.WriteAllText(Path.Combine(folder, "README.txt"), readme);
+            // HH-15: the launcher passes -logFile; the start-up freeze has only ever happened without it.
+            File.Copy(Path.Combine("docs", "release", "Start CRPG.cmd"), Path.Combine(folder, "Start CRPG.cmd"), true);
             var licences = Directory.CreateDirectory(Path.Combine(folder, "Licenses")).FullName;
             File.Copy(Path.Combine("LICENSES", "ORC-NOTICE.md"), Path.Combine(licences, "ORC-NOTICE.md"), true);
             foreach (var ofl in Directory.GetFiles(Path.Combine("Assets", "_Project", "UI", "Fonts"), "OFL-*.txt"))
