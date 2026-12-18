@@ -10,7 +10,12 @@ namespace Crpg.Data
     /// </summary>
     public sealed class AnimalSetData : ContentItem
     {
-        public static readonly IReadOnlyCollection<string> Kinds = new[] { "chicken", "dog", "cat", "crow", "horse", "goat" };
+        public static readonly IReadOnlyCollection<string> Kinds = new[]
+        {
+            "chicken", "dog", "cat", "crow", "horse", "goat",
+            // FF-1: the valley's wildlife.
+            "sparrow", "heron", "owl", "squirrel", "fish", "frog", "moths", "fox", "deer",
+        };
 
         public string Scene { get; set; }
 

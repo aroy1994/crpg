@@ -137,17 +137,27 @@ namespace Crpg.Unity.World
             LightLamps(clockMinutes);
         }
 
+        private long _litMinute = long.MinValue;
+
         private void LightLamps(long clockMinutes)
         {
-            var lit = TimeOfDay.LampsLit(clockMinutes);
-            if (_lit != lit)
+            // FF-1: each household's windows light as it comes home and go dark at its bedtime (by the building's name).
+            // Checked once a clock minute.
+            if (clockMinutes == _litMinute)
             {
-                _lit = lit;
-                foreach (var lamp in lampsLit)
+                return;
+            }
+
+            _litMinute = clockMinutes;
+            _lit = TimeOfDay.LampsLit(clockMinutes);
+            foreach (var lamp in lampsLit)
+            {
+                if (lamp != null)
                 {
-                    if (lamp != null)
+                    var on = Crpg.Game.World.Nature.WindowLit(lamp.name, clockMinutes);
+                    if (lamp.activeSelf != on)
                     {
-                        lamp.SetActive(lit);
+                        lamp.SetActive(on);
                     }
                 }
             }

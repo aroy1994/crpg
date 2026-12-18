@@ -30,7 +30,8 @@ namespace Crpg.Unity.World
         private void Update()
         {
             var t = (Time.time * speed * Mathf.PI * 2f) + _phase;
-            var angle = degrees * ((0.7f * Mathf.Sin(t)) + (0.3f * Mathf.Sin((t * 2.3f) + 1.1f)));
+            // FF-1: signs, banners, cloth and laundry swing as hard as the wind blows.
+            var angle = degrees * NatureDirector.SwayScale * ((0.7f * Mathf.Sin(t)) + (0.3f * Mathf.Sin((t * 2.3f) + 1.1f)));
             transform.localRotation = _rest * Quaternion.AngleAxis(angle, axis);
         }
     }

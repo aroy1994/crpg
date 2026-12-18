@@ -15,6 +15,11 @@ namespace Crpg.Unity.World
     /// </summary>
     public sealed class WeatherDirector : MonoBehaviour
     {
+        /// <summary>FF-1: the scene's weather (the nature director reads what is showing).</summary>
+        public static WeatherDirector Instance { get; private set; }
+
+        private void Awake() => Instance = this;
+
         /// <summary>How much of the sun gets through (1: all). Read by the scene's lighting each frame.</summary>
         public static float SunFactor { get; private set; } = 1f;
 
@@ -261,6 +266,11 @@ namespace Crpg.Unity.World
 
         private void OnDestroy()
         {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+
             SunFactor = 1f;
             AmbientFactor = 1f;
             Greyness = 0f;

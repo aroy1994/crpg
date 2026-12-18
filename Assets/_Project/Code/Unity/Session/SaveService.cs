@@ -312,6 +312,31 @@ namespace Crpg.Unity.Session
             return state;
         }
 
+        /// <summary>
+        /// FF-1: Silverdell's four home rooms were built off to the east at x 86 to 110, where FF-0's valley now has Mine
+        /// Hill; they moved 80 m further east. A save made inside one (0.1.6 and the first 0.1.7) still finds its room.
+        /// </summary>
+        public static Vector3 MovedRoom(Vector3 at)
+        {
+            if (SceneManager.GetActiveScene().name != SceneNames.Silverdell)
+            {
+                return at;
+            }
+
+            foreach (var x in new[] { 90f, 106f })
+            {
+                foreach (var z in new[] { 14f, 30f })
+                {
+                    if (Mathf.Abs(at.x - x) <= 3.6f && Mathf.Abs(at.z - z) <= 2.6f && at.y < 1.5f)
+                    {
+                        return at + new Vector3(80f, 0f, 0f);
+                    }
+                }
+            }
+
+            return at;
+        }
+
         /// <summary>Puts the party and camera where a loaded save had them (called as the play scene starts).</summary>
         public static void ApplyScene(SceneState state, PartyController controller, IsometricCameraRig rig)
         {
@@ -326,14 +351,14 @@ namespace Crpg.Unity.Session
                 var saved = state.Positions.FirstOrDefault(p => p.BuildId == party.Members[view.Slot].Build.Id);
                 if (saved != null)
                 {
-                    view.Agent.Warp(new Vector3(saved.X, saved.Y, saved.Z));
+                    view.Agent.Warp(MovedRoom(new Vector3(saved.X, saved.Y, saved.Z)));
                     view.transform.rotation = Quaternion.Euler(0f, saved.Yaw, 0f);
                 }
             }
 
             if (rig != null && state.Camera != null)
             {
-                rig.LookAt(new Vector3(state.Camera.X, state.Camera.Y, state.Camera.Z));
+                rig.LookAt(MovedRoom(new Vector3(state.Camera.X, state.Camera.Y, state.Camera.Z)));
                 rig.Distance = state.Camera.Zoom;
             }
         }

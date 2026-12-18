@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Crpg.Game.Exploration;
 using Crpg.Unity.Exploration;
@@ -481,6 +482,13 @@ namespace Crpg.Unity.Art
             }
 
             var light = AreaLookLight.FromRow(mixed);
+            var followsClock = !_heldTime.HasValue && Enumerable.Range(0, shares.Length).Any(i => shares[i] > 0f && looks.Entries[i]?.Look != null && looks.Entries[i].Look.FollowsClock);
+            if (followsClock && Application.isPlaying && Crpg.Unity.World.NatureDirector.Instance != null)
+            {
+                // FF-1: the sun crosses the sky by the clock, and the moon's phase sets the night's light.
+                Crpg.Unity.World.NatureDirector.AdjustLight(light, clockMinutes);
+            }
+
             Current = light;
             var stack = AreaLookBlend.StackWeights(_profileShares);
             for (var i = 0; i < _volumes.Count; i++)

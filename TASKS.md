@@ -2932,8 +2932,45 @@ Screenshots: `docs/screenshots/FF-0-1` (top-down overview) to `FF-0-13`. The scr
 2. The existing town layout leaves no room for the Silverrun between Old Dell and the Diggings, so the river goes round the north and west. Is that OK?
 3. The graveyard's shrine and lychgate are placeholders (the old kit's walls and a gate) until models are made.
 
-## [ ] FF-1 Nature that lives
-Spec "FF-1". **Result:**
+## [x] FF-1 Nature that lives
+Spec "FF-1". **Result:** The Dell valley now lives through the day, in Leaffall. The rules are plain C# (`Game/World/Nature.cs`) and every number is in `settings.world-life.json` under `nature`.
+- **Autumn.** About two thirds of the broadleaf trees in Silverdell and on the Burnt Mill road have turned gold or rust; a third stay green. Yews, pines, hedges and dead trees keep their colour. The rebuild step `NatureAssets` gives each tree a recoloured copy of its leaf material (in `Art/Generated/Autumn`), so nothing runs at play time. Leaf litter lies under the trees: 414 patches in Silverdell and 32 on the road, using the bot leaf-litter and leaf-pile models. Leaves fall near trees, more of them in wind.
+- **Mist and frost.** Mist lies on the river from 4:30 to 9:30, thicker in fog or rain. Frost whitens ground and grass on early mornings from day 18.
+- **Sky and light.** The sun swings across the valley from sunrise (6:30) to sunset (18:15), low and pinker at either end. Cloud shadows drift over the ground on fair days; they are off on Low quality and at night. At night the light follows the moon's phase (full on day 5, which is 7 Leaffall). The camera never shows the sky, so there is no moon or stars to see, only their light.
+- **Lit windows.** Windows light house by house as people come home (18:00 to 20:30) and go dark at bedtime (21:30 to 23:30). Some light again before dawn. The chapel stays lit all night, and the Lucky Strike until 1:30.
+- **Wind.** One wind moves grass, trees, banners, cloth, smoke, laundry and falling leaves together. It gusts and veers, and blows hardest in storms.
+- **Wildlife.** New Blender models (`Tools/Blender/Models/wildlife/wildlife.py`, 394 to 1,028 triangles, previews in `Tools/Blender/Previews/wildlife/`): crow, sparrow, owl, chicken, heron, squirrel, fish and frog. Silverdell has:
+  - crows on the fields and the graveyard;
+  - sparrows round the town;
+  - herons wading the Silverrun;
+  - an owl at the chapel and one in the Dellwood (out only at night);
+  - squirrels in the trees;
+  - fish that leap from the river;
+  - frogs that hop into the water;
+  - moths round lamps at night.
+
+  Each animal keeps its hours and reacts to the party: birds fly off, squirrels run, frogs dive. The tailings ponds have no wildlife, since the lore says no birds.
+- **A fix to FF-0.** The four home rooms had been built off to the east at x 90 to 106, which is now Mine Hill, so FF-0's ground had buried them. They moved 80 m east, with their five pickups. A save made inside one (0.1.6 or earlier 0.1.7) still finds its room on load.
+- **Checks:**
+  - EditMode 71/71, including the new `NatureTests`.
+  - PlayMode 23/23, including the new `NatureSceneTests`: birds by day and the owl by night, a crow lifting off as the party comes, wind, mist and falling leaves, the sun's swing. `BlenderTownSceneTests` now walks to doors on the valley's real ground height.
+  - Grounding check: 0 problems.
+  - Frame rate in the 0.1.7 build, 1080p, 0 errors:
+
+    | Scene | Medium | 1% low |
+    |---|---|---|
+    | Silverdell | 185 | 95 |
+    | Burnt Mill | 222 | 64 |
+
+    Silverdell on High has 140 average with a 1% low of 35. High isn't in the budget, but it's worth watching.
+- **Screenshots:** `FF-1-1` to `FF-1-6` are the time-lapse (6:00, 9:00, 12:00, 15:00, 18:00, 22:00). `FF-1-7` shows crows on the strips, `FF-1-8` the heron, `FF-1-9` the Dellwood in autumn, and `FF-1-10` the street at 20:00 with lamps and windows lit.
+- **New IDs:** none (the animal groups are data entries in `animals.silverdell.json`). New text: none shown to players.
+- **Missing models.** There are no Meshy animals in `_incoming`, so these are placeholder blocks behind the developer switch: fox, deer, dog, cat, horse and goat.
+
+**For the owner:**
+1. Full moon on day 5 (7 Leaffall) is a draft date. Should the moon follow a story beat?
+2. Frost starts on day 18 of the story. Is that the right feel for Leaffall in the Dell?
+3. Would you like reference pictures for the wildlife? Silhouettes of a Dell heron and a Dellwood owl would help most.
 
 ## [ ] FF-2 People with lives (deep NPC simulation)
 Spec "FF-2". **Result:**

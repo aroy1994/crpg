@@ -38,16 +38,40 @@
       "z": 0.0
     },
     {
+      "id": "walk.miners-lamp",
+      "name": "Miner's Lamp",
+      "x": 7.0,
+      "z": -1.6
+    },
+    {
       "id": "trigger.m6-arrive",
       "name": "M6_Arrive",
       "x": 9.0,
       "z": 0.0
     },
     {
+      "id": "walk.blast-thrown-crate",
+      "name": "Blast-Thrown Crate",
+      "x": 10.0,
+      "z": 4.6
+    },
+    {
       "id": "person.scratched-rings",
       "name": "Scratched Rings",
       "x": 10.6,
       "z": 2.4
+    },
+    {
+      "id": "walk.miners-satchel",
+      "name": "Miner's Satchel",
+      "x": 15.0,
+      "z": -10.4
+    },
+    {
+      "id": "walk.sealed-niche-jar",
+      "name": "Sealed Niche Jar",
+      "x": 15.0,
+      "z": 10.6
     },
     {
       "id": "person.words-at-the-wardens-alcove",
@@ -60,6 +84,18 @@
       "name": "Warden's Mask",
       "x": 16.0,
       "z": 12.4
+    },
+    {
+      "id": "walk.candle-stub",
+      "name": "Candle Stub",
+      "x": 16.4,
+      "z": 2.6
+    },
+    {
+      "id": "walk.lucky-silver-charm",
+      "name": "Lucky Silver Charm",
+      "x": 18.6,
+      "z": 11.0
     },
     {
       "id": "encounter.breach-wandering-touched",
@@ -80,10 +116,22 @@
       "z": 13.1
     },
     {
+      "id": "walk.frost-rimed-tin-cup",
+      "name": "Frost-Rimed Tin Cup",
+      "x": 24.0,
+      "z": -8.6
+    },
+    {
       "id": "person.magister-aurelian-vance",
       "name": "Magister Aurelian Vance",
       "x": 28.4,
       "z": 10.2
+    },
+    {
+      "id": "walk.frost-cracked-mug",
+      "name": "Frost-Cracked Mug",
+      "x": 30.0,
+      "z": -11.0
     },
     {
       "id": "encounter.breach-touched",
@@ -104,10 +152,40 @@
       "z": 11.2
     },
     {
+      "id": "walk.bent-lamp-hook",
+      "name": "Bent Lamp Hook",
+      "x": 34.0,
+      "z": -4.0
+    },
+    {
+      "id": "walk.touched-rats-hoard",
+      "name": "Touched Rats' Hoard",
+      "x": 36.0,
+      "z": 6.4
+    },
+    {
+      "id": "walk.banner-scouts-pack",
+      "name": "Banner Scout's Pack",
+      "x": 39.4,
+      "z": -8.6
+    },
+    {
+      "id": "walk.dropped-chalk",
+      "name": "Dropped Chalk",
+      "x": 39.5,
+      "z": 9.6
+    },
+    {
       "id": "trigger.m6-vigil",
       "name": "M6_Vigil",
       "x": 42.0,
       "z": 0.0
+    },
+    {
+      "id": "walk.saints-token",
+      "name": "Saint's Token",
+      "x": 46.6,
+      "z": -1.6
     },
     {
       "id": "trigger.m6-vigilafter",
@@ -128,10 +206,40 @@
       "z": 0.0
     },
     {
+      "id": "walk.tinderbox",
+      "name": "Tinderbox",
+      "x": 52.6,
+      "z": 1.5
+    },
+    {
       "id": "trigger.m6-horror",
       "name": "M6_Horror",
       "x": 55.0,
       "z": 0.0
+    },
+    {
+      "id": "walk.cracked-tally-box",
+      "name": "Cracked Tally Box",
+      "x": 58.6,
+      "z": 4.0
+    },
+    {
+      "id": "walk.sleepers-bundle",
+      "name": "Sleeper's Bundle",
+      "x": 60.0,
+      "z": -10.6
+    },
+    {
+      "id": "walk.waterskin",
+      "name": "Waterskin",
+      "x": 60.4,
+      "z": 9.6
+    },
+    {
+      "id": "walk.whetstone",
+      "name": "Whetstone",
+      "x": 64.0,
+      "z": -9.4
     },
     {
       "id": "trigger.m6-wardchoice",
@@ -152,10 +260,34 @@
       "z": 0.0
     },
     {
+      "id": "walk.tarnished-ring-coin",
+      "name": "Tarnished Ring-Coin",
+      "x": 72.0,
+      "z": -10.6
+    },
+    {
+      "id": "walk.stoppered-vial",
+      "name": "Stoppered Vial",
+      "x": 76.0,
+      "z": -3.6
+    },
+    {
       "id": "person.rings-over-the-door",
       "name": "Rings over the Door",
       "x": 77.6,
       "z": 3.6
+    },
+    {
+      "id": "walk.frost-rimed-sack",
+      "name": "Frost-Rimed Sack",
+      "x": 79.5,
+      "z": -11.4
+    },
+    {
+      "id": "walk.gallery-medicine-bag",
+      "name": "Gallery Medicine Bag",
+      "x": 79.5,
+      "z": 12.0
     }
   ],
   "exits": [

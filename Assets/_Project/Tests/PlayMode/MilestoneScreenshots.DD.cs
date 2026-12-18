@@ -71,7 +71,7 @@ namespace Crpg.Tests.PlayMode
                     var party = late ? BreachStorySceneTests.IntoTheBreach() : MainQuestTownSceneTests.AfterTheOpening();
                     party.Clock.Advance(Crpg.Game.Exploration.TimeOfDay.MinutesUntilHour(party.Clock.Minutes, hour));
                     // Optional 9th field: comma-separated actions: "weather:rain", "alt", "open:<wo id>".
-                    var actions = f.Length > 8 ? System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(f[8].Split(','), a => a.Trim())) : new System.Collections.Generic.List<string>();
+                    var actions = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(System.Linq.Enumerable.SelectMany(System.Linq.Enumerable.Skip(f, 8), field => field.Split(',')), a => a.Trim()));
                     var weather = actions.Find(a => a.StartsWith("weather:"));
                     party.WeatherOverride = weather == null ? (Crpg.Game.World.WeatherKind?)null : (Crpg.Game.World.WeatherKind)Enum.Parse(typeof(Crpg.Game.World.WeatherKind), weather.Substring(8), true);
                     // Optional 9th field "dev": the developer switch on (DD-10's placeholder animals).
@@ -103,6 +103,14 @@ namespace Crpg.Tests.PlayMode
                     var rig = Object.FindAnyObjectByType<IsometricCameraRig>();
                     Assert.IsNotNull(rig, scene + " has the game camera");
                     rig.Distance = zoom;
+                    // FF-1: "look:<x> <z>" (its own field) points the camera there (the party stands off, so the animals stay put).
+                    if (actions.Find(a => a.StartsWith("look:")) is string lookAt)
+                    {
+                        var xz2 = lookAt.Substring(5).Split(new[] { ' ', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                        rig.SetFollowTarget(null);
+                        rig.LookAt(new Vector3(float.Parse(xz2[0], CultureInfo.InvariantCulture), 0f, float.Parse(xz2[1], CultureInfo.InvariantCulture)));
+                    }
+
                     yield return new WaitForSeconds(6f);
                     // FF-0: "overview" looks straight down on the whole Dell valley, every part of it drawn.
                     if (actions.Contains("overview"))

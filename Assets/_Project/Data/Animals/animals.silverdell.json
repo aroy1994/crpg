@@ -3,21 +3,382 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "Silverdell's animals",
-  "description": "DD-10: chickens, dogs, cats, crows, horses and goats about Silverdell. No models yet (Meshy Wave 5): placeholders, developer switch only.",
+  "description": "DD-10: chickens, dogs, cats, crows, horses and goats about Silverdell. FF-1: the valley's wildlife (Blender models in Art/Generated/Wildlife: chickens, crows, sparrows, heron, owl, squirrels, fish, frogs; moths are particles). Dogs, cats, horses, goats, the fox and the deer have no models yet (Meshy): placeholders, developer switch only.",
   "scene": "Silverdell",
   "groups": [
-    { "id": "chickens-old-dell-yard", "kind": "chicken", "at": [-20, -9], "count": 5, "radius": 3.5 },
-    { "id": "chickens-diggings", "kind": "chicken", "at": [33, -13], "count": 4, "radius": 3 },
-    { "id": "chickens-mill", "kind": "chicken", "at": [-43, -6], "count": 3, "radius": 2.5 },
-    { "id": "dog-tavern", "kind": "dog", "at": [13, 4], "count": 1, "radius": 4 },
-    { "id": "dog-camp", "kind": "dog", "at": [24, -24], "count": 1, "radius": 5 },
-    { "id": "dog-old-dell", "kind": "dog", "at": [-26, -2], "count": 1, "radius": 6 },
-    { "id": "cat-bakery", "kind": "cat", "at": [-44, -1], "count": 1, "radius": 1.5 },
-    { "id": "cat-chapel", "kind": "cat", "at": [-19, 14], "count": 1, "radius": 2 },
-    { "id": "crows-mill-roof", "kind": "crow", "at": [-46, -2], "count": 3, "radius": 1.5 },
-    { "id": "crows-assay-roof", "kind": "crow", "at": [32, 4], "count": 2, "radius": 1.2 },
-    { "id": "horse-stable", "kind": "horse", "at": [11, 4.8], "count": 1, "radius": 0.5, "tethered": true },
-    { "id": "horses-camp", "kind": "horse", "at": [33, -33], "count": 2, "radius": 0.8, "tethered": true },
-    { "id": "goats-old-dell", "kind": "goat", "at": [-47, -15], "count": 2, "radius": 4 }
+    {
+      "id": "chickens-old-dell-yard",
+      "kind": "chicken",
+      "at": [
+        -20,
+        -9
+      ],
+      "count": 5,
+      "radius": 3.5,
+      "model": "Wildlife/chicken"
+    },
+    {
+      "id": "chickens-diggings",
+      "kind": "chicken",
+      "at": [
+        33,
+        -13
+      ],
+      "count": 4,
+      "radius": 3,
+      "model": "Wildlife/chicken"
+    },
+    {
+      "id": "chickens-mill",
+      "kind": "chicken",
+      "at": [
+        -43,
+        -6
+      ],
+      "count": 3,
+      "radius": 2.5,
+      "model": "Wildlife/chicken"
+    },
+    {
+      "id": "dog-tavern",
+      "kind": "dog",
+      "at": [
+        13,
+        4
+      ],
+      "count": 1,
+      "radius": 4
+    },
+    {
+      "id": "dog-camp",
+      "kind": "dog",
+      "at": [
+        24,
+        -24
+      ],
+      "count": 1,
+      "radius": 5
+    },
+    {
+      "id": "dog-old-dell",
+      "kind": "dog",
+      "at": [
+        -26,
+        -2
+      ],
+      "count": 1,
+      "radius": 6
+    },
+    {
+      "id": "cat-bakery",
+      "kind": "cat",
+      "at": [
+        -44,
+        -1
+      ],
+      "count": 1,
+      "radius": 1.5
+    },
+    {
+      "id": "cat-chapel",
+      "kind": "cat",
+      "at": [
+        -19,
+        14
+      ],
+      "count": 1,
+      "radius": 2
+    },
+    {
+      "id": "crows-mill-roof",
+      "kind": "crow",
+      "at": [
+        -46,
+        -2
+      ],
+      "count": 3,
+      "radius": 1.5,
+      "model": "Wildlife/crow"
+    },
+    {
+      "id": "crows-assay-roof",
+      "kind": "crow",
+      "at": [
+        32,
+        4
+      ],
+      "count": 2,
+      "radius": 1.2,
+      "model": "Wildlife/crow"
+    },
+    {
+      "id": "horse-stable",
+      "kind": "horse",
+      "at": [
+        11,
+        4.8
+      ],
+      "count": 1,
+      "radius": 0.5,
+      "tethered": true
+    },
+    {
+      "id": "horses-camp",
+      "kind": "horse",
+      "at": [
+        33,
+        -33
+      ],
+      "count": 2,
+      "radius": 0.8,
+      "tethered": true
+    },
+    {
+      "id": "goats-old-dell",
+      "kind": "goat",
+      "at": [
+        -47,
+        -15
+      ],
+      "count": 2,
+      "radius": 4
+    },
+    {
+      "id": "crows-fields",
+      "kind": "crow",
+      "at": [
+        -46,
+        -50
+      ],
+      "count": 7,
+      "radius": 11,
+      "model": "Wildlife/crow"
+    },
+    {
+      "id": "crows-graveyard",
+      "kind": "crow",
+      "at": [
+        -21,
+        44
+      ],
+      "count": 2,
+      "radius": 4,
+      "model": "Wildlife/crow"
+    },
+    {
+      "id": "sparrows-square",
+      "kind": "sparrow",
+      "at": [
+        -8,
+        -4
+      ],
+      "count": 4,
+      "radius": 4,
+      "model": "Wildlife/sparrow"
+    },
+    {
+      "id": "sparrows-tavern",
+      "kind": "sparrow",
+      "at": [
+        14,
+        -1
+      ],
+      "count": 3,
+      "radius": 3,
+      "model": "Wildlife/sparrow"
+    },
+    {
+      "id": "sparrows-bakery",
+      "kind": "sparrow",
+      "at": [
+        -41,
+        2
+      ],
+      "count": 3,
+      "radius": 2.5,
+      "model": "Wildlife/sparrow"
+    },
+    {
+      "id": "heron-silverrun-west",
+      "kind": "heron",
+      "at": [
+        -77.5,
+        20
+      ],
+      "count": 1,
+      "radius": 5,
+      "model": "Wildlife/heron"
+    },
+    {
+      "id": "heron-silverrun-north",
+      "kind": "heron",
+      "at": [
+        40,
+        55.5
+      ],
+      "count": 1,
+      "radius": 6,
+      "model": "Wildlife/heron"
+    },
+    {
+      "id": "owl-chapel",
+      "kind": "owl",
+      "at": [
+        -22,
+        19
+      ],
+      "count": 1,
+      "radius": 1,
+      "model": "Wildlife/owl"
+    },
+    {
+      "id": "owl-dellwood",
+      "kind": "owl",
+      "at": [
+        -98,
+        -40
+      ],
+      "count": 1,
+      "radius": 2,
+      "model": "Wildlife/owl"
+    },
+    {
+      "id": "squirrels-dellwood",
+      "kind": "squirrel",
+      "at": [
+        -100,
+        -50
+      ],
+      "count": 3,
+      "radius": 9,
+      "model": "Wildlife/squirrel"
+    },
+    {
+      "id": "squirrels-orchard",
+      "kind": "squirrel",
+      "at": [
+        -48,
+        -79
+      ],
+      "count": 2,
+      "radius": 7,
+      "model": "Wildlife/squirrel"
+    },
+    {
+      "id": "squirrel-graveyard",
+      "kind": "squirrel",
+      "at": [
+        -24,
+        44
+      ],
+      "count": 1,
+      "radius": 4,
+      "model": "Wildlife/squirrel"
+    },
+    {
+      "id": "fish-silverrun-west",
+      "kind": "fish",
+      "at": [
+        -82,
+        -20
+      ],
+      "count": 2,
+      "radius": 8,
+      "model": "Wildlife/fish"
+    },
+    {
+      "id": "fish-silverrun-north",
+      "kind": "fish",
+      "at": [
+        10,
+        57
+      ],
+      "count": 3,
+      "radius": 12,
+      "model": "Wildlife/fish"
+    },
+    {
+      "id": "fish-silverrun-bend",
+      "kind": "fish",
+      "at": [
+        -62,
+        54
+      ],
+      "count": 2,
+      "radius": 8,
+      "model": "Wildlife/fish"
+    },
+    {
+      "id": "frogs-wood-bank",
+      "kind": "frog",
+      "at": [
+        -85,
+        -70
+      ],
+      "count": 3,
+      "radius": 5,
+      "model": "Wildlife/frog"
+    },
+    {
+      "id": "frogs-clearspring",
+      "kind": "frog",
+      "at": [
+        -92,
+        36
+      ],
+      "count": 2,
+      "radius": 3,
+      "model": "Wildlife/frog"
+    },
+    {
+      "id": "moths-lucky-strike",
+      "kind": "moths",
+      "at": [
+        17,
+        4
+      ],
+      "count": 6,
+      "radius": 0.8
+    },
+    {
+      "id": "moths-chapel",
+      "kind": "moths",
+      "at": [
+        -22,
+        16.5
+      ],
+      "count": 4,
+      "radius": 0.7
+    },
+    {
+      "id": "moths-river",
+      "kind": "moths",
+      "at": [
+        -81,
+        4
+      ],
+      "count": 8,
+      "radius": 3
+    },
+    {
+      "id": "fox-dellwood",
+      "kind": "fox",
+      "at": [
+        -89,
+        -62
+      ],
+      "count": 1,
+      "radius": 8
+    },
+    {
+      "id": "deer-woods-edge",
+      "kind": "deer",
+      "at": [
+        -92,
+        -72
+      ],
+      "count": 3,
+      "radius": 6
+    }
   ]
 }

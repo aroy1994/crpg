@@ -78,6 +78,9 @@ Shader "Crpg/World/Ground"
             float _Edge, _EdgeWidth, _Fade;
         CBUFFER_END
 
+        // FF-1: frost on cold dawns (0 none, 1 white), set by NatureDirector.
+        float _CrpgFrost;
+
         // A 4x4 ordered-dither threshold, the same pattern as Crpg/World/Painted.
         void DitherClip(float4 positionCS, float fade)
         {
@@ -295,6 +298,7 @@ Shader "Crpg/World/Ground"
                 float drift = (macroA * 0.6 + macroB * 0.4) - 0.5;
                 albedo *= 1.0 + 2.0 * _MacroStrength * drift;
                 albedo *= lerp(float3(1.0, 1.0, 1.0), lerp(float3(0.95, 1.0, 1.06), float3(1.05, 1.0, 0.94), macroB), saturate(_MacroStrength * 4.0));
+                albedo = lerp(albedo, float3(0.74, 0.78, 0.82), _CrpgFrost * 0.6 * saturate(normalWS.y * 1.5 - 0.5));
 
                 normalTS = normalize(normalTS + float3(0.0, 0.0, 0.0001));
                 float3 bumpedWS = normalize(tangentWS * normalTS.x + bitangentWS * normalTS.y + normalWS * normalTS.z);

@@ -32,10 +32,46 @@
   "places": [],
   "points": [
     {
+      "id": "walk.pump-crews-toolbox",
+      "name": "Pump Crew's Toolbox",
+      "x": 2.8,
+      "z": -3.0
+    },
+    {
       "id": "spawn.deep-from-upper",
       "name": "deep.from-upper",
       "x": 4.0,
       "z": 0.0
+    },
+    {
+      "id": "walk.pump-mans-lantern",
+      "name": "Pump Man's Lantern",
+      "x": 7.0,
+      "z": 2.6
+    },
+    {
+      "id": "walk.pump-mans-pipe",
+      "name": "Pump Man's Pipe",
+      "x": 11.5,
+      "z": -3.6
+    },
+    {
+      "id": "walk.shaft-landing-crate",
+      "name": "Shaft Landing Crate",
+      "x": 12.6,
+      "z": 1.5
+    },
+    {
+      "id": "walk.waterskin",
+      "name": "Waterskin",
+      "x": 33.0,
+      "z": 5.0
+    },
+    {
+      "id": "walk.dropped-copper",
+      "name": "Dropped Copper",
+      "x": 34.0,
+      "z": 10.4
     },
     {
       "id": "encounter.mine-flooded-gallery",
@@ -50,10 +86,52 @@
       "z": 7.0
     },
     {
+      "id": "walk.saints-token",
+      "name": "Saint's Token",
+      "x": 40.0,
+      "z": -9.8
+    },
+    {
+      "id": "walk.pump-mans-tin-cup",
+      "name": "Pump Man's Tin Cup",
+      "x": 47.6,
+      "z": 10.0
+    },
+    {
+      "id": "walk.sump-crews-crate",
+      "name": "Sump Crew's Crate",
+      "x": 48.6,
+      "z": -9.0
+    },
+    {
+      "id": "walk.lucky-silver-charm",
+      "name": "Lucky Silver Charm",
+      "x": 56.0,
+      "z": 1.5
+    },
+    {
+      "id": "walk.dropped-copper-2",
+      "name": "Dropped Copper",
+      "x": 62.6,
+      "z": -1.6
+    },
+    {
+      "id": "walk.cutthroats-pack",
+      "name": "Cutthroat's Pack",
+      "x": 66.6,
+      "z": -3.4
+    },
+    {
       "id": "person.a-broken-tablet",
       "name": "A Broken Tablet",
       "x": 66.9,
       "z": 4.2
+    },
+    {
+      "id": "walk.lamp-oil",
+      "name": "Lamp Oil",
+      "x": 68.4,
+      "z": 8.4
     },
     {
       "id": "person.a-letter-in-a-bedroll",
@@ -68,16 +146,46 @@
       "z": 0.0
     },
     {
+      "id": "walk.tin-cup",
+      "name": "Tin Cup",
+      "x": 70.0,
+      "z": 6.0
+    },
+    {
+      "id": "walk.bone-dice",
+      "name": "Bone Dice",
+      "x": 70.2,
+      "z": -3.6
+    },
+    {
+      "id": "walk.scouts-chalk",
+      "name": "Scout's Chalk",
+      "x": 71.0,
+      "z": -24.6
+    },
+    {
       "id": "trigger.m5-vettelafter",
       "name": "M5_VettelAfter",
       "x": 72.0,
       "z": 0.0
     },
     {
+      "id": "walk.paymasters-coin-box",
+      "name": "Paymaster's Coin Box",
+      "x": 73.0,
+      "z": 13.0
+    },
+    {
       "id": "person.evidence-table",
       "name": "Evidence Table",
       "x": 73.2,
       "z": 16.9
+    },
+    {
+      "id": "walk.whetstone",
+      "name": "Whetstone",
+      "x": 73.6,
+      "z": -6.0
     },
     {
       "id": "spawn.deep-from-breach",
@@ -96,6 +204,66 @@
       "name": "vettel",
       "x": 74.0,
       "z": 2.0
+    },
+    {
+      "id": "walk.candle-stub",
+      "name": "Candle Stub",
+      "x": 75.0,
+      "z": -14.0
+    },
+    {
+      "id": "walk.vettels-kit-bag",
+      "name": "Vettel's Kit Bag",
+      "x": 75.6,
+      "z": -8.4
+    },
+    {
+      "id": "walk.banner-food-stores",
+      "name": "Banner Food Stores",
+      "x": 77.2,
+      "z": -6.4
+    },
+    {
+      "id": "walk.purse-of-road-tolls",
+      "name": "Purse of Road Tolls",
+      "x": 77.6,
+      "z": 8.4
+    },
+    {
+      "id": "walk.ink-and-paper",
+      "name": "Ink and Paper",
+      "x": 78.4,
+      "z": 13.4
+    },
+    {
+      "id": "walk.candle-stub-2",
+      "name": "Candle Stub",
+      "x": 79.0,
+      "z": 15.2
+    },
+    {
+      "id": "walk.scouts-pack",
+      "name": "Scout's Pack",
+      "x": 79.5,
+      "z": -25.4
+    },
+    {
+      "id": "walk.sergeants-strongbox",
+      "name": "Sergeant's Strongbox",
+      "x": 80.0,
+      "z": 6.6
+    },
+    {
+      "id": "walk.escape-gear-sack",
+      "name": "Escape Gear Sack",
+      "x": 80.6,
+      "z": 0.4
+    },
+    {
+      "id": "walk.vettels-potion",
+      "name": "Vettel's Potion",
+      "x": 81.5,
+      "z": 8.6
     }
   ],
   "exits": [

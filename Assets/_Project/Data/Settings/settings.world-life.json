@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "pack": "base",
   "name": "A lived-in world",
-  "description": "Batch 12: the numbers for looting, theft, weather and townsfolk life, tunable without code.",
+  "description": "Batch 12: the numbers for looting, theft, weather and townsfolk life, tunable without code; FF-1: nature (sun, moon, wind, mist, frost, leaves, animal hours).",
   "worldLife": {
     "weather": {
       "changeEveryHours": 3,
@@ -62,6 +62,95 @@
         "Hands off. I know your face now.",
         "I saw that. So did the saints."
       ]
+    },
+    "nature": {
+      "fullMoonDay": 5,
+      "moonCycleDays": 29.53,
+      "newMoonLight": 0.35,
+      "sunriseHour": 6.5,
+      "sunsetHour": 18.25,
+      "sunSwingDegrees": 40,
+      "lowSunPitch": 12,
+      "windByWeather": [
+        0.35,
+        0.5,
+        0.75,
+        0.1
+      ],
+      "gust": 0.3,
+      "gustSeconds": 9,
+      "windBearing": 60,
+      "windVeer": 25,
+      "cloudShadowSize": 90,
+      "cloudShadowSpeed": 3,
+      "cloudShadowByWeather": [
+        0.35,
+        0.2,
+        0.1,
+        0
+      ],
+      "mistFromHour": 4.5,
+      "mistToHour": 9.5,
+      "mistByWeather": [
+        0.7,
+        0.85,
+        0.4,
+        1
+      ],
+      "frostFromDay": 18,
+      "frostToHour": 9,
+      "leafShares": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "leavesPerTree": 0.25,
+      "animalHours": {
+        "crow": [
+          6.5,
+          18.5
+        ],
+        "sparrow": [
+          6.5,
+          18
+        ],
+        "heron": [
+          6,
+          19
+        ],
+        "squirrel": [
+          7,
+          17.5
+        ],
+        "fish": [
+          6,
+          20
+        ],
+        "owl": [
+          19,
+          5.5
+        ],
+        "frog": [
+          19,
+          5
+        ],
+        "moths": [
+          19,
+          1
+        ],
+        "fox": [
+          17,
+          21
+        ],
+        "deer": [
+          5,
+          9.5
+        ],
+        "chicken": [
+          6,
+          19
+        ]
+      }
     }
   }
 }

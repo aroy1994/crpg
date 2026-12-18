@@ -22,6 +22,72 @@
   "places": [],
   "points": [
     {
+      "id": "walk.spent-arrows",
+      "name": "Spent Arrows",
+      "x": -14.0,
+      "z": -10.0
+    },
+    {
+      "id": "walk.bundle-of-wild-herbs",
+      "name": "Bundle of Wild Herbs",
+      "x": -12.0,
+      "z": 2.0
+    },
+    {
+      "id": "walk.spilled-food",
+      "name": "Spilled Food",
+      "x": -9.6,
+      "z": -8.6
+    },
+    {
+      "id": "walk.carters-pipe",
+      "name": "Carter's Pipe",
+      "x": -7.6,
+      "z": -3.0
+    },
+    {
+      "id": "walk.taken-carts-load",
+      "name": "Taken Cart's Load",
+      "x": -4.6,
+      "z": -5.0
+    },
+    {
+      "id": "walk.votive-candle",
+      "name": "Votive Candle",
+      "x": -4.0,
+      "z": -13.0
+    },
+    {
+      "id": "walk.wayside-shrine-box",
+      "name": "Wayside Shrine Box",
+      "x": -3.2,
+      "z": -11.6
+    },
+    {
+      "id": "walk.torn-purse",
+      "name": "Torn Purse",
+      "x": -3.0,
+      "z": 3.4
+    },
+    {
+      "id": "walk.lookouts-sack",
+      "name": "Lookout's Sack",
+      "x": -2.0,
+      "z": 8.0
+    },
+    {
+      "id": "walk.dropped-copper",
+      "name": "Dropped Copper",
+      "x": -1.6,
+      "z": -7.6
+    },
+    {
+      "id": "walk.sergeants-tent-chest",
+      "name": "Sergeant's Tent Chest",
+      "x": -0.6,
+      "z": -3.2
+    },
+    {
       "id": "spawn.burntmill-road",
       "name": "burntmill.road",
       "x": 0.0,
@@ -34,6 +100,36 @@
       "z": 0.0
     },
     {
+      "id": "walk.saints-token",
+      "name": "Saint's Token",
+      "x": 1.6,
+      "z": 4.0
+    },
+    {
+      "id": "walk.deserters-pack",
+      "name": "Deserter's Pack",
+      "x": 2.0,
+      "z": -1.6
+    },
+    {
+      "id": "walk.lookouts-pouch",
+      "name": "Lookout's Pouch",
+      "x": 2.6,
+      "z": 12.6
+    },
+    {
+      "id": "walk.dropped-waterskin",
+      "name": "Dropped Waterskin",
+      "x": 3.0,
+      "z": -9.0
+    },
+    {
+      "id": "walk.deserters-tin-cup",
+      "name": "Deserter's Tin Cup",
+      "x": 4.0,
+      "z": -4.4
+    },
+    {
       "id": "encounter.s4-burnt-mill",
       "name": "encounter.s4-burnt-mill",
       "x": 5.0,
@@ -44,6 +140,54 @@
       "name": "Sergeant Bea Holloway",
       "x": 5.0,
       "z": -0.6
+    },
+    {
+      "id": "walk.millers-lantern",
+      "name": "Miller's Lantern",
+      "x": 5.0,
+      "z": 6.4
+    },
+    {
+      "id": "walk.road-toll-purse",
+      "name": "Road Toll Purse",
+      "x": 6.2,
+      "z": 0.8
+    },
+    {
+      "id": "walk.whetstone",
+      "name": "Whetstone",
+      "x": 6.4,
+      "z": -5.0
+    },
+    {
+      "id": "walk.scorched-crate",
+      "name": "Scorched Crate",
+      "x": 6.6,
+      "z": 5.4
+    },
+    {
+      "id": "walk.charred-coins",
+      "name": "Charred Coins",
+      "x": 8.6,
+      "z": 7.5
+    },
+    {
+      "id": "walk.millers-strongbox",
+      "name": "Miller's Strongbox",
+      "x": 10.0,
+      "z": 4.0
+    },
+    {
+      "id": "walk.toll-strongbox",
+      "name": "Toll Strongbox",
+      "x": 10.2,
+      "z": -3.2
+    },
+    {
+      "id": "walk.fishing-tackle",
+      "name": "Fishing Tackle",
+      "x": 10.6,
+      "z": -7.0
     }
   ],
   "exits": [

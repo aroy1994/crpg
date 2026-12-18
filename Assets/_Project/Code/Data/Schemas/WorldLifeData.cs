@@ -52,8 +52,16 @@ namespace Crpg.Data
         /// <summary>DD-5: taking things that belong to someone.</summary>
         public TheftSettingsData Theft { get; set; } = new TheftSettingsData();
 
+        /// <summary>FF-1: sun and moon, wind, cloud shadows, mist, frost, autumn leaves and wildlife hours.</summary>
+        public NatureSettingsData Nature { get; set; } = new NatureSettingsData();
+
         public IEnumerable<string> Check()
         {
+            foreach (var problem in Nature?.Check() ?? Enumerable.Empty<string>())
+            {
+                yield return problem;
+            }
+
             foreach (var problem in Theft?.Check() ?? Enumerable.Empty<string>())
             {
                 yield return problem;

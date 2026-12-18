@@ -149,8 +149,13 @@ namespace Crpg.Tests.PlayMode
                 for (var step = 0; step < (reach > 0f ? 8 : 1); step++)
                 {
                     var offset = Quaternion.Euler(0f, step * 45f, 0f) * new Vector3(0f, 0f, reach);
+                    // FF-0: the valley has hills, so the walk ends on the ground under the place (the lowest thing there,
+                    // not a roof or a crown), not at sea level.
                     var near = new Vector3(to.x + offset.x, 0f, to.z + offset.z);
-                    if (NavMesh.SamplePosition(near, out var hit, 1f, NavMesh.AllAreas) && hit.position.y < 0.3f
+                    var hits = Physics.RaycastAll(near + (Vector3.up * 60f), Vector3.down, 120f, ~0, QueryTriggerInteraction.Ignore);
+                    var ground = hits.Length > 0 ? hits.Min(h => h.point.y) : 0f;
+                    near.y = ground;
+                    if (NavMesh.SamplePosition(near, out var hit, 1f, NavMesh.AllAreas) && hit.position.y < ground + 0.3f
                         && NavMesh.CalculatePath(from, hit.position, NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete)
                     {
                         return true;

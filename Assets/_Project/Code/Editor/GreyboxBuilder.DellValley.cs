@@ -451,6 +451,8 @@ namespace Crpg.Editor
             var renderer = go.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
+            // FF-1: fish rise from it, frogs hop into it, the heron wades in it, mist lies on it.
+            go.AddComponent<Crpg.Unity.World.WaterSurface>();
         }
 
         /// <summary>The river can't be waded: not walkable along its length, except under the bridges' decks.</summary>

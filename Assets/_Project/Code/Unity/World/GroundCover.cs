@@ -156,7 +156,17 @@ namespace Crpg.Unity.World
             Shader.SetGlobalFloat(FadeBandId, Mathf.Min(8f, radius * 0.2f));
             // Wind picks up with the weather (WeatherDirector's greyness: overcast, rain, fog).
             var grey = WeatherDirector.Greyness;
-            Shader.SetGlobalVector(WindId, new Vector4(0.8f, 0.6f, 0.1f + (0.18f * grey), 1.1f + (0.9f * grey)));
+            if (NatureDirector.Instance != null)
+            {
+                // FF-1: the one wind that moves everything outdoors.
+                var way = NatureDirector.WindDirection;
+                var strength = NatureDirector.WindStrength;
+                Shader.SetGlobalVector(WindId, new Vector4(way.x, way.y, 0.05f + (0.3f * strength), 0.8f + (1.4f * strength)));
+            }
+            else
+            {
+                Shader.SetGlobalVector(WindId, new Vector4(0.8f, 0.6f, 0.1f + (0.18f * grey), 1.1f + (0.9f * grey)));
+            }
 
             GeometryUtility.CalculateFrustumPlanes(cam, _planes);
             var rp = new RenderParams(_material)

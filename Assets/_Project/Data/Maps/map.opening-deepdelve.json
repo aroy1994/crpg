@@ -44,6 +44,30 @@
       "z": -2.0
     },
     {
+      "id": "walk.mess-tent-crate",
+      "name": "Mess Tent Crate",
+      "x": -30.0,
+      "z": 5.6
+    },
+    {
+      "id": "walk.heel-of-bread",
+      "name": "Heel of Bread",
+      "x": -28.2,
+      "z": 6.0
+    },
+    {
+      "id": "walk.ore-wagon-toolbox",
+      "name": "Ore Wagon Toolbox",
+      "x": -25.0,
+      "z": -7.4
+    },
+    {
+      "id": "walk.miners-tin-cup",
+      "name": "Miner's Tin Cup",
+      "x": -21.0,
+      "z": 3.6
+    },
+    {
       "id": "trigger.opening-arrival",
       "name": "Opening_Arrival",
       "x": -19.0,
@@ -54,6 +78,12 @@
       "name": "opening.coombs",
       "x": -18.0,
       "z": 1.2
+    },
+    {
+      "id": "walk.whetstone",
+      "name": "Whetstone",
+      "x": -17.0,
+      "z": 8.4
     },
     {
       "id": "person.foreman-jory-coombs",
@@ -98,6 +128,18 @@
       "z": 3.0
     },
     {
+      "id": "walk.dropped-waterskin",
+      "name": "Dropped Waterskin",
+      "x": 22.4,
+      "z": 0.6
+    },
+    {
+      "id": "walk.hoist-sack",
+      "name": "Hoist Sack",
+      "x": 22.8,
+      "z": -4.3
+    },
+    {
       "id": "trigger.opening-injuredminer",
       "name": "Opening_InjuredMiner",
       "x": 23.0,
@@ -110,16 +152,64 @@
       "z": 0.0
     },
     {
+      "id": "walk.bone-dice",
+      "name": "Bone Dice",
+      "x": 28.0,
+      "z": 1.2
+    },
+    {
+      "id": "walk.lamp-oil-flask",
+      "name": "Lamp-Oil Flask",
+      "x": 34.6,
+      "z": -3.8
+    },
+    {
+      "id": "walk.coins-in-the-rat-nest",
+      "name": "Coins in the Rat Nest",
+      "x": 36.0,
+      "z": 2.6
+    },
+    {
       "id": "encounter.opening-rat",
       "name": "encounter.opening-rat",
       "x": 36.0,
       "z": 3.0
     },
     {
+      "id": "walk.first-aid-satchel",
+      "name": "First-Aid Satchel",
+      "x": 38.0,
+      "z": -5.0
+    },
+    {
+      "id": "walk.snapped-luck-token",
+      "name": "Snapped Luck Token",
+      "x": 39.0,
+      "z": -3.6
+    },
+    {
+      "id": "walk.old-working-supply-crate",
+      "name": "Old Working Supply Crate",
+      "x": 41.4,
+      "z": 4.4
+    },
+    {
+      "id": "walk.candle-stub",
+      "name": "Candle Stub",
+      "x": 50.4,
+      "z": 1.4
+    },
+    {
       "id": "trigger.opening-collapse",
       "name": "Opening_Collapse",
       "x": 51.0,
       "z": 0.0
+    },
+    {
+      "id": "walk.shift-strongbox-key",
+      "name": "Shift Strongbox Key",
+      "x": 54.6,
+      "z": 1.5
     },
     {
       "id": "marker.collapse-dust",
@@ -132,6 +222,24 @@
       "name": "collapse",
       "x": 57.5,
       "z": 0.0
+    },
+    {
+      "id": "walk.gallery-tool-crate",
+      "name": "Gallery Tool Crate",
+      "x": 62.6,
+      "z": -5.6
+    },
+    {
+      "id": "walk.guttering-candle",
+      "name": "Guttering Candle",
+      "x": 63.6,
+      "z": -3.8
+    },
+    {
+      "id": "walk.cutters-chalk",
+      "name": "Cutter's Chalk",
+      "x": 66.0,
+      "z": 4.6
     },
     {
       "id": "spawn.opening-gallery",
@@ -156,6 +264,24 @@
       "name": "carvings-split",
       "x": 68.0,
       "z": 7.6
+    },
+    {
+      "id": "walk.miners-snap-basket",
+      "name": "Miner's Snap Basket",
+      "x": 68.6,
+      "z": -6.2
+    },
+    {
+      "id": "walk.cutters-tin-cup",
+      "name": "Cutter's Tin Cup",
+      "x": 69.6,
+      "z": 4.4
+    },
+    {
+      "id": "walk.spilled-coins",
+      "name": "Spilled Coins",
+      "x": 73.4,
+      "z": 0.2
     }
   ],
   "exits": []

@@ -60,10 +60,82 @@
       "z": 0.0
     },
     {
+      "id": "walk.lamp-oil-flask",
+      "name": "Lamp-Oil Flask",
+      "x": 6.0,
+      "z": 3.6
+    },
+    {
       "id": "person.rules-of-the-deep",
       "name": "Rules of the Deep",
       "x": 6.6,
       "z": -5.2
+    },
+    {
+      "id": "walk.shift-pay-strongbox",
+      "name": "Shift Pay Strongbox",
+      "x": 7.6,
+      "z": -3.4
+    },
+    {
+      "id": "walk.gate-crews-tool-crate",
+      "name": "Gate Crew's Tool Crate",
+      "x": 11.6,
+      "z": 1.8
+    },
+    {
+      "id": "walk.spare-lamp-chest",
+      "name": "Spare Lamp Chest",
+      "x": 12.6,
+      "z": -2.6
+    },
+    {
+      "id": "walk.candle-stub",
+      "name": "Candle Stub",
+      "x": 19.0,
+      "z": 0.8
+    },
+    {
+      "id": "walk.cutters-chisel",
+      "name": "Cutter's Chisel",
+      "x": 22.0,
+      "z": -1.2
+    },
+    {
+      "id": "walk.lucky-silver-charm",
+      "name": "Lucky Silver Charm",
+      "x": 29.6,
+      "z": 0.8
+    },
+    {
+      "id": "walk.scattered-coins",
+      "name": "Scattered Coins",
+      "x": 36.6,
+      "z": -1.6
+    },
+    {
+      "id": "walk.cutters-satchel",
+      "name": "Cutter's Satchel",
+      "x": 36.8,
+      "z": 2.6
+    },
+    {
+      "id": "walk.muckers-store-crate",
+      "name": "Mucker's Store Crate",
+      "x": 39.0,
+      "z": -27.0
+    },
+    {
+      "id": "walk.saints-token",
+      "name": "Saint's Token",
+      "x": 39.8,
+      "z": 27.6
+    },
+    {
+      "id": "walk.miners-tin-cup",
+      "name": "Miner's Tin Cup",
+      "x": 40.6,
+      "z": 2.4
     },
     {
       "id": "trigger.m3-tobs",
@@ -84,6 +156,36 @@
       "z": -32.0
     },
     {
+      "id": "walk.miners-tin-cup-2",
+      "name": "Miner's Tin Cup",
+      "x": 42.0,
+      "z": 28.0
+    },
+    {
+      "id": "walk.rat-gnawed-crust",
+      "name": "Rat-Gnawed Crust",
+      "x": 43.0,
+      "z": -18.0
+    },
+    {
+      "id": "walk.prop-setters-sack",
+      "name": "Prop-Setter's Sack",
+      "x": 43.0,
+      "z": 14.0
+    },
+    {
+      "id": "walk.spare-torch",
+      "name": "Spare Torch",
+      "x": 43.0,
+      "z": 18.6
+    },
+    {
+      "id": "walk.candle-end",
+      "name": "Candle End",
+      "x": 43.0,
+      "z": 22.6
+    },
+    {
       "id": "encounter.mine-vermin-nest",
       "name": "encounter.mine-vermin-nest",
       "x": 44.0,
@@ -102,10 +204,40 @@
       "z": 31.0
     },
     {
+      "id": "walk.bone-dice",
+      "name": "Bone Dice",
+      "x": 44.6,
+      "z": -27.6
+    },
+    {
+      "id": "walk.rat-gnawed-pouch",
+      "name": "Rat-Gnawed Pouch",
+      "x": 45.6,
+      "z": -2.6
+    },
+    {
+      "id": "walk.pewter-mug",
+      "name": "Pewter Mug",
+      "x": 45.6,
+      "z": 34.6
+    },
+    {
       "id": "encounter.mine-wandering-vermin",
       "name": "encounter.mine-wandering-vermin",
       "x": 46.0,
       "z": 6.0
+    },
+    {
+      "id": "walk.night-shift-strongbox",
+      "name": "Night-Shift Strongbox",
+      "x": 47.3,
+      "z": -31.0
+    },
+    {
+      "id": "walk.lamp-oil",
+      "name": "Lamp Oil",
+      "x": 47.3,
+      "z": -29.0
     },
     {
       "id": "person.a-note-in-a-pasty-tin",
@@ -114,10 +246,64 @@
       "z": 33.4
     },
     {
+      "id": "walk.splintered-crate",
+      "name": "Splintered Crate",
+      "x": 49.0,
+      "z": 2.6
+    },
+    {
+      "id": "walk.letter-home",
+      "name": "Letter Home",
+      "x": 49.8,
+      "z": 31.2
+    },
+    {
+      "id": "walk.the-crews-snap-basket",
+      "name": "The Crew's Snap Basket",
+      "x": 50.4,
+      "z": 28.4
+    },
+    {
+      "id": "walk.a-miners-hidden-tin",
+      "name": "A Miner's Hidden Tin",
+      "x": 51.0,
+      "z": 26.6
+    },
+    {
+      "id": "walk.signal-whistle",
+      "name": "Signal Whistle",
+      "x": 60.0,
+      "z": 1.0
+    },
+    {
+      "id": "walk.tucked-away-potion",
+      "name": "Tucked-Away Potion",
+      "x": 68.6,
+      "z": 3.6
+    },
+    {
+      "id": "walk.saboteurs-pack",
+      "name": "Saboteur's Pack",
+      "x": 70.6,
+      "z": -4.4
+    },
+    {
+      "id": "walk.saboteurs-purse",
+      "name": "Saboteur's Purse",
+      "x": 71.0,
+      "z": 6.4
+    },
+    {
       "id": "encounter.mine-saboteurs",
       "name": "encounter.mine-saboteurs",
       "x": 72.0,
       "z": -2.0
+    },
+    {
+      "id": "walk.notched-iron-key",
+      "name": "Notched Iron Key",
+      "x": 73.2,
+      "z": -4.6
     },
     {
       "id": "spawn.upper-from-deep",
@@ -142,6 +328,12 @@
       "name": "Cracked Shaft",
       "x": 78.0,
       "z": 3.4
+    },
+    {
+      "id": "walk.saboteurs-stores",
+      "name": "Saboteurs' Stores",
+      "x": 79.0,
+      "z": -5.0
     }
   ],
   "exits": [

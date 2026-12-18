@@ -15,10 +15,10 @@ namespace Crpg.Editor
         /// <summary>(home id, name, street door, room centre, furnishing style).</summary>
         internal static readonly (string id, string name, Vector3 door, Vector3 room, string style)[] SilverdellHomes =
         {
-            ("home.coombs", "The Coombs Home", new Vector3(-16f, 0f, -6.5f), new Vector3(90f, 0f, 30f), "family"),
-            ("home.gerta-stone", "Gerta Stone's House", new Vector3(-52f, 0f, -6.5f), new Vector3(106f, 0f, 30f), "widow"),
-            ("home.diggings-shack", "A Diggings Shack", new Vector3(42f, 0f, -3.5f), new Vector3(90f, 0f, 14f), "shack"),
-            ("home.old-hamm", "Old Hamm's Cottage", new Vector3(-30f, 0f, 5f), new Vector3(106f, 0f, 14f), "cottage"),
+            ("home.coombs", "The Coombs Home", new Vector3(-16f, 0f, -6.5f), new Vector3(170f, 0f, 30f), "family"),
+            ("home.gerta-stone", "Gerta Stone's House", new Vector3(-52f, 0f, -6.5f), new Vector3(186f, 0f, 30f), "widow"),
+            ("home.diggings-shack", "A Diggings Shack", new Vector3(42f, 0f, -3.5f), new Vector3(170f, 0f, 14f), "shack"),
+            ("home.old-hamm", "Old Hamm's Cottage", new Vector3(-30f, 0f, 5f), new Vector3(186f, 0f, 14f), "cottage"),
         };
 
         private static void SilverdellHomeRooms(GameObject env, GameObject lights)

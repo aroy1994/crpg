@@ -208,6 +208,12 @@ namespace Crpg.Unity.Exploration
                 gameObject.AddComponent<Crpg.Unity.World.WeatherDirector>();
             }
 
+            // FF-1: the sun's path, the moon, the wind, cloud shadows, falling leaves, mist and frost, under open sky.
+            if (Crpg.Game.World.WeatherRules.Settings(ContentSource.Registry).OutdoorScenes.Contains(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+            {
+                Crpg.Unity.World.NatureDirector.Ensure(gameObject);
+            }
+
             // DD-6: examine lines hang on their objects.
             foreach (var id in Examinable.BindAll(Registry))
             {

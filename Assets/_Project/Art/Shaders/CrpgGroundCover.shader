@@ -34,6 +34,8 @@ Shader "Crpg/World/GroundCover"
         CBUFFER_END
 
         float4 _GroundCoverWind;
+        // FF-1: frost on cold dawns (0 none, 1 white), set by NatureDirector.
+        float _CrpgFrost;
         float4 _GroundCoverFocus;
         float _GroundCoverFadeBand;
 
@@ -151,7 +153,7 @@ Shader "Crpg/World/GroundCover"
                 DitherClip(input.positionCS, input.color.a);
 
                 SurfaceData surface = (SurfaceData)0;
-                surface.albedo = input.color.rgb;
+                surface.albedo = lerp(input.color.rgb, half3(0.78, 0.82, 0.86), _CrpgFrost * 0.7);
                 surface.specular = half3(0, 0, 0);
                 surface.smoothness = 0.12;
                 surface.occlusion = 1.0;

@@ -25,6 +25,8 @@ namespace Crpg.Editor
             report.AddRange(Blender2Ground.BuildMaterials(notes));
             report.AddRange(notes);
             AssetDatabase.SaveAssets();
+            // FF-1: the creatures', leaves', moths' and mist's materials.
+            Art.NatureAssets.EnsureMaterials();
             report.Add("== Area looks ==");
             AreaLookBuilder.Build();
             report.Add("built (see Logs/area-look-build.txt)");
@@ -41,6 +43,8 @@ namespace Crpg.Editor
             // The rebuild brings back the old character materials (ArtLookTests): convert them again.
             Art.ArtLookConverter.Convert();
             report.Add("art look converted");
+            // FF-1: autumn: the broadleaf trees turn (green, gold, rust) and drop leaf litter.
+            report.AddRange(Art.NatureAssets.ApplyToScenes());
             // DD-11: new sounds go into the audio library; DD-7: every scene's props checked for floating and sinking.
             AudioLibraryBuilder.Build();
             report.Add("audio library rebuilt");
