@@ -1,0 +1,13 @@
+{
+  "id": "audio.ambience.woods",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Woods",
+  "description": "The Dellwood: leaves, birds, a creaking bough, water somewhere below.",
+  "kind": "ambience",
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/woods_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 3
+}

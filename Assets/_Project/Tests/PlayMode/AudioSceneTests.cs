@@ -36,7 +36,8 @@ namespace Crpg.Tests.PlayMode
             var director = AudioDirector.Instance;
             Assert.IsNotNull(director);
             Assert.That(director.CurrentMusic, Is.EqualTo(AudioIds.MusicTownDay).Or.EqualTo(AudioIds.MusicTownDusk));
-            Assert.AreEqual("audio.ambience.town", director.CurrentAmbience);
+            // FF-9: after the opening it is night, so the town sounds like the town by night.
+            Assert.That(director.CurrentAmbience, Does.StartWith("audio.ambience.town"));
 
             // An effect that isn't there (or whose clips aren't imported) is silent, never an error.
             AudioDirector.Play(AudioIds.MarkWhisper, Vector3.zero);

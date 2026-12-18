@@ -1,0 +1,19 @@
+{
+  "id": "settings.soundscape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soundscape settings",
+  "description": "FF-9: night hours for night ambience and music, how much quieter music is at night, the crowd murmur that swells with the people near the party, and how far music and ambience sit under a conversation.",
+  "soundscape": {
+    "nightStartsHour": 21,
+    "nightEndsHour": 5,
+    "nightMusicVolume": 0.6,
+    "crowdCue": "audio.place.crowd",
+    "crowdRange": 14,
+    "crowdFrom": 3,
+    "crowdFull": 10,
+    "crowdVolume": 1,
+    "crowdNightVolume": 0.5,
+    "dialogueDuck": 0.5
+  }
+}

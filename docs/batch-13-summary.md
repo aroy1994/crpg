@@ -121,3 +121,10 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
 - Faint footprints in wet ground and frost, fading.
 - New IDs: none. New settings: `animation.idle` in settings.world-life. New asset: `Art/Resources/Prints/Footprint.mat`.
 
+## FF-9: Sound and music with depth
+- Five new ambience loops (town by night, fields, woods, riverside, mine hillside) built from sources already on the laptop; areas use them by place and by night.
+- Night music is quieter; the graveyard has none on purpose.
+- A wordless crowd murmur swells with the people near.
+- Music, ambience and the crowd step back while someone speaks.
+- New IDs: `audio.ambience.town-night`, `audio.ambience.fields`, `audio.ambience.woods`, `audio.ambience.riverside`, `audio.ambience.mine-hill`, `audio.place.crowd`, `settings.soundscape`. New area fields `ambienceNight`, `musicNight`.
+

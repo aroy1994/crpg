@@ -1,0 +1,13 @@
+{
+  "id": "audio.place.crowd",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crowd murmur",
+  "description": "Many people talking at once, no words to make out. Swells with how many people are near.",
+  "kind": "place",
+  "clips": [
+    "Assets/_Project/Audio/Processed/place/crowd_01.ogg"
+  ],
+  "volume": 0.45,
+  "fade": 3
+}

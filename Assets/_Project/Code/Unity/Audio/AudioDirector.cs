@@ -186,8 +186,10 @@ namespace Crpg.Unity.Audio
             _nextCheck = Time.unscaledTime + CheckEvery;
             Watch(GameSession.Party);
             var area = CurrentArea();
+            var night = IsNight();
             SetMusic(MusicChooser.Choose(Situation(area)));
-            SetAmbience(area?.Ambience);
+            SetAmbience(night && !string.IsNullOrEmpty(area?.AmbienceNight) ? area.AmbienceNight : area?.Ambience);
+            Mood(night);
         }
 
         // ---- Music and ambience ----
@@ -207,6 +209,8 @@ namespace Crpg.Unity.Audio
                 Override = MusicOverride ?? SceneMusic(),
                 AreaMusic = area?.Music,
                 AreaMusicDusk = area?.MusicDusk,
+                AreaMusicNight = area?.MusicNight,
+                Night = IsNight(),
                 ClockMinutes = GameSession.Party?.Clock.Minutes ?? 0,
                 InCombat = combat != null && combat.InCombat,
                 Threat = threat,
@@ -287,14 +291,89 @@ namespace Crpg.Unity.Audio
             _speeds[_ambience] = Speed(cue);
         }
 
+        // ---- FF-9: night, the crowd, and sitting under talk ----
+
+        private AudioSource _crowd;
+        private float _crowdTarget;
+        private float _nightScale = 1f;
+
+        /// <summary>FF-9: people near the party now (the crowd murmur follows it), for tests.</summary>
+        public int PeopleNear { get; private set; }
+
+        /// <summary>FF-9: the crowd murmur's volume now, for tests.</summary>
+        public float CrowdVolume => _crowd != null ? _crowd.volume : 0f;
+
+        /// <summary>FF-9: the share music, ambience and crowd play at now (lower while someone speaks), for tests.</summary>
+        public float Duck { get; private set; } = 1f;
+
+        private static SoundscapeSettingsData Soundscape =>
+            ContentSource.Registry?.OfType<SettingsData>().Select(s => s.Soundscape).FirstOrDefault(s => s != null) ?? new SoundscapeSettingsData();
+
+        private static bool IsNight()
+        {
+            var party = GameSession.Party;
+            return party != null && Soundscape.IsNight((int)(party.Clock.Minutes % Crpg.Game.Party.PartyClock.MinutesPerDay / 60));
+        }
+
+        /// <summary>Night music is quieter; the crowd murmur swells with the people near.</summary>
+        private void Mood(bool night)
+        {
+            var settings = Soundscape;
+            _nightScale = night ? (float)settings.NightMusicVolume : 1f;
+            var cue = Cue(settings.CrowdCue);
+            if (_crowd == null)
+            {
+                _crowd = MakeSource("Crowd", AmbientGroup, true);
+            }
+
+            PeopleNear = CountPeopleNear((float)settings.CrowdRange);
+            var share = (float)settings.CrowdShare(PeopleNear) * (float)settings.CrowdVolume * (night ? (float)settings.CrowdNightVolume : 1f);
+            _crowdTarget = cue == null ? 0f : share * (float)cue.Volume;
+            if (_crowdTarget > 0f && !_crowd.isPlaying)
+            {
+                _crowd.clip = NextClip(cue);
+                if (_crowd.clip != null)
+                {
+                    _crowd.volume = 0f;
+                    _crowd.Play();
+                }
+            }
+        }
+
+        /// <summary>Townsfolk (any human figure not in the party) within range of the leader.</summary>
+        private static int CountPeopleNear(float range)
+        {
+            var leader = FindAnyObjectByType<Crpg.Unity.Movement.PartyController>()?.Members.FirstOrDefault();
+            if (leader == null)
+            {
+                return 0;
+            }
+
+            var at = leader.transform.position;
+            return FindObjectsByType<Animator>(FindObjectsSortMode.None)
+                .Count(a => a.isActiveAndEnabled && a.isHuman && a.GetComponentInParent<Crpg.Unity.Movement.PartyMember>() == null
+                    && (a.transform.position - at).sqrMagnitude <= range * range);
+        }
+
         private readonly Dictionary<AudioSource, float> _targets = new Dictionary<AudioSource, float>();
         private readonly Dictionary<AudioSource, float> _speeds = new Dictionary<AudioSource, float>();
 
         private void Fade(float deltaTime)
         {
+            // FF-9: while someone speaks in a conversation, everything under it steps back.
+            Duck = Mathf.MoveTowards(Duck, DialogueController.IsAnyOpen && !DialogueController.Active.IsDream ? (float)Soundscape.DialogueDuck : 1f, deltaTime * 1.5f);
+            if (_crowd != null)
+            {
+                _crowd.volume = Mathf.MoveTowards(_crowd.volume, _crowdTarget * Duck, 0.3f * deltaTime);
+                if (_crowd.volume <= 0f && _crowdTarget <= 0f && _crowd.isPlaying)
+                {
+                    _crowd.Stop();
+                }
+            }
+
             foreach (var source in _targets.Keys.ToList())
             {
-                var target = _targets[source];
+                var target = _targets[source] * Duck * (_music != null && System.Array.IndexOf(_music, source) >= 0 ? _nightScale : 1f);
                 source.volume = Mathf.MoveTowards(source.volume, target, _speeds[source] * deltaTime);
                 if (target <= 0f && source.volume <= 0f && source.isPlaying)
                 {

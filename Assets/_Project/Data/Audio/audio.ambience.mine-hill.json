@@ -1,0 +1,13 @@
+{
+  "id": "audio.ambience.mine-hill",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mine hillside",
+  "description": "The mine hill: wind over the spoil, the winding gear creaking, picks echoing up from the workings.",
+  "kind": "ambience",
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/mine-hill_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 3
+}

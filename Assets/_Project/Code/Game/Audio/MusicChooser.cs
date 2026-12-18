@@ -11,6 +11,12 @@ namespace Crpg.Game.Audio
         /// <summary>The area's evening music, or null to keep <see cref="AreaMusic"/> all day.</summary>
         public string AreaMusicDusk { get; set; }
 
+        /// <summary>FF-9: the area's night music, or null to keep the dusk (or day) music through the night.</summary>
+        public string AreaMusicNight { get; set; }
+
+        /// <summary>FF-9: it is night by the soundscape settings' hours.</summary>
+        public bool Night { get; set; }
+
         /// <summary>Minutes on the party clock (the hour picks day or dusk).</summary>
         public long ClockMinutes { get; set; }
 
@@ -55,6 +61,11 @@ namespace Crpg.Game.Audio
             if (situation.InCombat)
             {
                 return IsHardFight(situation.Threat) ? AudioIds.MusicSevereCombat : AudioIds.MusicCombat;
+            }
+
+            if (situation.Night && !string.IsNullOrEmpty(situation.AreaMusicNight))
+            {
+                return situation.AreaMusicNight;
             }
 
             return IsDusk(situation.ClockMinutes) && !string.IsNullOrEmpty(situation.AreaMusicDusk) ? situation.AreaMusicDusk : situation.AreaMusic;

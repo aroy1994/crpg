@@ -1,0 +1,13 @@
+{
+  "id": "audio.ambience.town-night",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Town by night",
+  "description": "Silverdell after dark: wind in the eaves, a dog far off, a pot or a door from the tavern now and then.",
+  "kind": "ambience",
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/town-night_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 3
+}

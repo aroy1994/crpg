@@ -6275,6 +6275,644 @@
      }
     }
    ]
+  },
+  {
+   "out": "ambience/town-night_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       120,
+       700
+      ],
+      "seed": 121,
+      "swells": 4,
+      "swell_hz": 0.07,
+      "depth": 0.85
+     },
+     "level": -29
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       700,
+       2200
+      ],
+      "seed": 122,
+      "swells": 3,
+      "swell_hz": 0.05,
+      "depth": 0.95
+     },
+     "level": -41
+    },
+    {
+     "src": "x:rubberduck-creature-sfx/barking_02.ogg",
+     "peak": -10,
+     "gain": -8,
+     "steps": [
+      [
+       "speed",
+       0.9
+      ],
+      [
+       "lowpass",
+       1400
+      ],
+      [
+       "reverb",
+       {
+        "decay": 2,
+        "mix": 0.6,
+        "seed": 123
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 44,
+      "seed": 124,
+      "speed": [
+       0.85,
+       1
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:rubberduck-100-sfx/dishes_03.ogg",
+     "peak": -24,
+     "steps": [
+      [
+       "lowpass",
+       1100
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.4,
+        "mix": 0.6,
+        "seed": 125
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 44,
+      "seed": 126,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak2.ogg",
+     "peak": -26,
+     "steps": [
+      [
+       "speed",
+       0.6
+      ]
+     ],
+     "scatter": {
+      "count": 2,
+      "over": 44,
+      "seed": 127
+     }
+    }
+   ]
+  },
+  {
+   "out": "ambience/fields_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "trim": [
+      44,
+      90
+     ],
+     "level": -30,
+     "steps": [
+      [
+       "highpass",
+       1200
+      ]
+     ]
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       1800,
+       5500
+      ],
+      "seed": 131,
+      "swells": 5,
+      "swell_hz": 0.12,
+      "depth": 0.9
+     },
+     "level": -42
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       150,
+       800
+      ],
+      "seed": 132,
+      "swells": 4,
+      "swell_hz": 0.08,
+      "depth": 0.8
+     },
+     "level": -33
+    }
+   ]
+  },
+  {
+   "out": "ambience/woods_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "trim": [
+      0,
+      46
+     ],
+     "level": -25
+    },
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       2000,
+       6500
+      ],
+      "seed": 141,
+      "swells": 5,
+      "swell_hz": 0.15,
+      "depth": 0.9
+     },
+     "level": -41
+    },
+    {
+     "src": "x:pro-sensory-river/river_mastered_0.mp3",
+     "trim": [
+      60,
+      106
+     ],
+     "level": -41,
+     "steps": [
+      [
+       "lowpass",
+       1200
+      ]
+     ]
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak2.ogg",
+     "peak": -20,
+     "steps": [
+      [
+       "speed",
+       0.55
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.6,
+        "mix": 0.4,
+        "seed": 142
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 5,
+      "over": 44,
+      "seed": 143,
+      "speed": [
+       0.8,
+       1.1
+      ],
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "ambience/riverside_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "src": "x:pro-sensory-river/river_mastered_0.mp3",
+     "trim": [
+      0,
+      46
+     ],
+     "level": -25
+    },
+    {
+     "src": "x:tinyworlds-forest-ambience/Forest_Ambience.mp3",
+     "trim": [
+      20,
+      66
+     ],
+     "level": -36,
+     "steps": [
+      [
+       "highpass",
+       2000
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "out": "ambience/mine-hill_01.ogg",
+   "kind": "ambience",
+   "channels": 2,
+   "bitrate": 96000,
+   "length": 40,
+   "loop": 5,
+   "layers": [
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 46,
+      "band": [
+       120,
+       700
+      ],
+      "seed": 151,
+      "swells": 4,
+      "swell_hz": 0.07,
+      "depth": 0.85
+     },
+     "level": -28
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_000.ogg",
+     "peak": -18,
+     "steps": [
+      [
+       "lowpass",
+       2000
+      ],
+      [
+       "reverb",
+       {
+        "decay": 3,
+        "mix": 0.7,
+        "seed": 152
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 10,
+      "over": 44,
+      "seed": 153,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "src": "x:kenney-impact-sounds/Audio/impactMining_001.ogg",
+     "peak": -20,
+     "steps": [
+      [
+       "lowpass",
+       1600
+      ],
+      [
+       "reverb",
+       {
+        "decay": 3,
+        "mix": 0.7,
+        "seed": 154
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 6,
+      "over": 44,
+      "seed": 155,
+      "speed": [
+       0.9,
+       1.1
+      ],
+      "gain": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/creak3.ogg",
+     "peak": -18,
+     "steps": [
+      [
+       "speed",
+       0.45
+      ],
+      [
+       "lowpass",
+       1500
+      ]
+     ],
+     "scatter": {
+      "count": 4,
+      "over": 44,
+      "seed": 156,
+      "speed": [
+       0.9,
+       1
+      ],
+      "gain": [
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kenney-rpg-audio/Audio/metalLatch.ogg",
+     "peak": -22,
+     "steps": [
+      [
+       "speed",
+       0.7
+      ],
+      [
+       "reverb",
+       {
+        "decay": 1.5,
+        "mix": 0.5,
+        "seed": 157
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 44,
+      "seed": 158,
+      "gain": [
+       -6,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "out": "place/crowd_01.ogg",
+   "kind": "place",
+   "channels": 1,
+   "bitrate": 64000,
+   "length": 24,
+   "loop": 3,
+   "layers": [
+    {
+     "synth": {
+      "type": "noise",
+      "seconds": 28,
+      "band": [
+       250,
+       900
+      ],
+      "seed": 161,
+      "swells": 6,
+      "swell_hz": 0.4,
+      "depth": 0.8
+     },
+     "level": -36
+    },
+    {
+     "src": "in:kokoro/samples/01_narrator.wav",
+     "peak": -16,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       180
+      ],
+      [
+       "lowpass",
+       650
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.9,
+        "mix": 0.5,
+        "seed": 170
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 26,
+      "seed": 180,
+      "speed": [
+       0.85,
+       1.15
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kokoro/samples/02_wren.wav",
+     "peak": -16,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       180
+      ],
+      [
+       "lowpass",
+       650
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.9,
+        "mix": 0.5,
+        "seed": 171
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 26,
+      "seed": 181,
+      "speed": [
+       0.85,
+       1.15
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kokoro/samples/03_tobs.wav",
+     "peak": -16,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       180
+      ],
+      [
+       "lowpass",
+       650
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.9,
+        "mix": 0.5,
+        "seed": 172
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 26,
+      "seed": 182,
+      "speed": [
+       0.85,
+       1.15
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kokoro/samples/04_vance.wav",
+     "peak": -16,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       180
+      ],
+      [
+       "lowpass",
+       650
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.9,
+        "mix": 0.5,
+        "seed": 173
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 26,
+      "seed": 183,
+      "speed": [
+       0.85,
+       1.15
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    },
+    {
+     "src": "in:kokoro/samples/05_rook.wav",
+     "peak": -16,
+     "steps": [
+      [
+       "reverse"
+      ],
+      [
+       "highpass",
+       180
+      ],
+      [
+       "lowpass",
+       650
+      ],
+      [
+       "reverb",
+       {
+        "decay": 0.9,
+        "mix": 0.5,
+        "seed": 174
+       }
+      ]
+     ],
+     "scatter": {
+      "count": 3,
+      "over": 26,
+      "seed": 184,
+      "speed": [
+       0.85,
+       1.15
+      ],
+      "gain": [
+       -9,
+       0
+      ]
+     }
+    }
+   ]
   }
  ]
 }

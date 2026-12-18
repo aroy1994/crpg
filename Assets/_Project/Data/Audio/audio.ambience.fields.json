@@ -1,0 +1,13 @@
+{
+  "id": "audio.ambience.fields",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fields",
+  "description": "The dell fields: birds high up, wind through the stubble.",
+  "kind": "ambience",
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/fields_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 3
+}

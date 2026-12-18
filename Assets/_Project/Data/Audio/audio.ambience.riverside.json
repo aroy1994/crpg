@@ -1,0 +1,13 @@
+{
+  "id": "audio.ambience.riverside",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Riverside",
+  "description": "The Silverrun: the river close by, birds along the bank.",
+  "kind": "ambience",
+  "clips": [
+    "Assets/_Project/Audio/Processed/ambience/riverside_01.ogg"
+  ],
+  "volume": 0.5,
+  "fade": 3
+}

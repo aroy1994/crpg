@@ -48,6 +48,12 @@ namespace Crpg.Data
         /// <summary>U-6: the ambience loop under the music (audio.ambience.*).</summary>
         public string Ambience { get; set; }
 
+        /// <summary>FF-9: the ambience at night (the soundscape settings' night hours), if different; empty keeps the day one.</summary>
+        public string AmbienceNight { get; set; }
+
+        /// <summary>FF-9: the music at night, if different from dusk's; it plays quieter (the soundscape settings).</summary>
+        public string MusicNight { get; set; }
+
         /// <summary>
         /// BB-3: what the ground is, for footsteps: "stone", "wood" or "dirt" (dirt covers grass); DD-11 adds "mud", "straw", "cobble" and "mine". Empty:
         /// dirt under the open sky, stone under a roof.
@@ -118,7 +124,7 @@ namespace Crpg.Data
                 }
             }
 
-            foreach (var (field, id) in new[] { ("music", Music), ("musicDusk", MusicDusk), ("ambience", Ambience) })
+            foreach (var (field, id) in new[] { ("music", Music), ("musicDusk", MusicDusk), ("ambience", Ambience), ("ambienceNight", AmbienceNight), ("musicNight", MusicNight) })
             {
                 if (!string.IsNullOrEmpty(id))
                 {

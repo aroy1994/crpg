@@ -37,14 +37,24 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 07963df41ab883d2eb7f467d2990b738, type: 3}
   - path: Assets/_Project/Audio/Processed/ambience/chapel_01.ogg
     clip: {fileID: 8300000, guid: 67c034d59d367cf6454b64c07eb6800a, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/fields_01.ogg
+    clip: {fileID: 8300000, guid: ad9a8c18fb888804c9d9f310fe546f02, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/mine-hill_01.ogg
+    clip: {fileID: 8300000, guid: 8a43d886c3fc55642be1ffe096d84a8a, type: 3}
   - path: Assets/_Project/Audio/Processed/ambience/mine_01.ogg
     clip: {fileID: 8300000, guid: d524a6fa261a8638e3f3c4f1d0bad20a, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/riverside_01.ogg
+    clip: {fileID: 8300000, guid: 45ee82cded4cdb14bb79295574620831, type: 3}
   - path: Assets/_Project/Audio/Processed/ambience/road_01.ogg
     clip: {fileID: 8300000, guid: 831647014d4cb0cb1a18fd0ba4f98824, type: 3}
   - path: Assets/_Project/Audio/Processed/ambience/tavern_01.ogg
     clip: {fileID: 8300000, guid: d47b58abb3d89d1402e574bf71971e5e, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/town-night_01.ogg
+    clip: {fileID: 8300000, guid: 30b5ac8cd52daf04aa8382899eb240ad, type: 3}
   - path: Assets/_Project/Audio/Processed/ambience/town_01.ogg
     clip: {fileID: 8300000, guid: 7b0c9fbf44a6db49489a6b2b28615d93, type: 3}
+  - path: Assets/_Project/Audio/Processed/ambience/woods_01.ogg
+    clip: {fileID: 8300000, guid: 1fef1452312f11f4baae50f8bac02d65, type: 3}
   - path: Assets/_Project/Audio/Processed/music/breach_01.ogg
     clip: {fileID: 8300000, guid: 7c34ae6c1837a4d7a613fe9da032f263, type: 3}
   - path: Assets/_Project/Audio/Processed/music/breach_02.ogg
@@ -53,6 +63,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 8f8fa2f801a631657cde3b694ee32007, type: 3}
   - path: Assets/_Project/Audio/Processed/place/bakery_01.ogg
     clip: {fileID: 8300000, guid: 21ed50be8943e824ca8b3d3e9737b014, type: 3}
+  - path: Assets/_Project/Audio/Processed/place/crowd_01.ogg
+    clip: {fileID: 8300000, guid: 894e17b5f998e5744aeff2750547f393, type: 3}
   - path: Assets/_Project/Audio/Processed/place/dogs_01.ogg
     clip: {fileID: 8300000, guid: 4b08fa154d4848948a3a6cfd8ddea440, type: 3}
   - path: Assets/_Project/Audio/Processed/place/fire_01.ogg
