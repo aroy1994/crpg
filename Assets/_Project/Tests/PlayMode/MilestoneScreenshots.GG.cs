@@ -51,6 +51,8 @@ namespace Crpg.Tests.PlayMode
                 GameSession.Clear();
                 party = BreachStorySceneTests.IntoTheBreach();
                 party.WeatherOverride = WeatherKind.Clear;
+                party.Flags.Set("flag.m4-vane-visited", true);
+                party.Flags.Set("flag.m4-vane-refused", true);
                 party.Purse.Add(5000);
                 yield return MainQuestTownSceneTests.Go(SceneNames.Silverdell, "silverdell.chapel");
                 OpeningSceneTests.Warp(new Vector3(36f, 0f, -1f));

@@ -310,8 +310,21 @@ namespace Crpg.Tests.PlayMode
             var marker = Object.FindObjectsByType<Crpg.Unity.Combat.EncounterMarker>(FindObjectsSortMode.None).Single(m => m.EncounterId == "encounter.opening-rat");
             var combat = Object.FindAnyObjectByType<Crpg.Unity.Combat.CombatController>();
             Assert.IsFalse(GameSession.Party.Flags.GetBool(Crpg.Unity.Combat.CombatController.FirstFightDoneFlag), "a new game hasn't fought yet");
-            OpeningSceneTests.Warp(marker.transform.position + new Vector3(6f, 0f, 0f));
-            yield return OpeningSceneTests.WaitFor(() => combat.InCombat, "the rat spotting the party", 10f);
+            // GG-0: noticing depends on light and the senses now (the cave is dark), so if the rat hasn't seen the
+            // party in a few seconds the hero attacks it, as clicking it does. Either way the first fight is the player's.
+            OpeningSceneTests.Warp(marker.transform.position + new Vector3(3f, 0f, 0f));
+            var waited = Time.realtimeSinceStartup;
+            while (!combat.InCombat && Time.realtimeSinceStartup - waited < 3f)
+            {
+                yield return null;
+            }
+
+            if (!combat.InCombat)
+            {
+                combat.StartCombat("The party attacks the giant rat.", marker);
+            }
+
+            yield return OpeningSceneTests.WaitFor(() => combat.InCombat, "the fight with the rat", 10f);
             combat.Brain = new OpeningSceneTests.PassiveBrain();
             combat.StartClickHoldSeconds = 0f; // Z-2: this test clicks at once; the start-of-fight hold has its own check
             Assert.AreEqual(Crpg.Game.Combat.CombatSide.Party, combat.Encounter.Active.Side, "the party acts first in the first fight");

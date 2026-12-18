@@ -122,7 +122,13 @@ namespace Crpg.UI.Story
 
         private static void ShowTip(VisualElement near, string pageId, UnityEngine.Vector3 position)
         {
-            var root = near.panel?.visualTree;
+            // The document's own root, not the panel's tree, so the tip picks up the game's style sheet and font.
+            var root = near;
+            while (root?.parent != null && root.parent != near.panel?.visualTree)
+            {
+                root = root.parent;
+            }
+
             var text = Definition(pageId);
             if (root == null || text == null)
             {
