@@ -1749,6 +1749,22 @@
       "return": {
         "type": "string"
       }
+    },
+    {
+      "yarnName": "pc_is",
+      "definitionName": "pc_is",
+      "language": "csharp",
+      "documentation": "FF-13: the player character is this ancestry, heritage, background, class or saint, or the Mark shows at stage N (mark.N). Tag the option #pc:<id> so it shows [Dwarf] and the like.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "documentation": "ancestry.*, heritage.*, background.*, class.*, saint.* or mark.N"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      }
     }
   ]
 }

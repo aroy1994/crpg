@@ -113,6 +113,7 @@ namespace Crpg.Unity.Dialogue
             Function(runner, "suspicion_stage", (Func<float>)(() => api().SuspicionStage()));
             Function(runner, "mark_forbidden", (Func<bool>)(() => api().MarkForbidden()));
             Function(runner, "pc_background", (Func<string>)(() => api().PlayerBackground));
+            Function(runner, "pc_is", (Func<string, bool>)(id => api().PlayerIs(id)));
             Function(runner, "pc_class", (Func<string>)(() => api().PlayerClass));
             Function(runner, "pc_saint", (Func<string>)(() => api().PlayerSaint));
             Function(runner, "pc_tradition", (Func<string>)(() => api().PlayerTradition));

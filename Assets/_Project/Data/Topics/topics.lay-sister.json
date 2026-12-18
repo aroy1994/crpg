@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.lay-sister.acolyte-stores",
+      "subject": "the chapel stores, as one who's kept them",
+      "lines": [
+        "You've counted candles for a priest before, I can tell by how you look at the shelf. The wax is short. Someone's taking it.",
+        "Tallow from Hesketh's is half the price and twice the smoke. Tell Nell I sent you."
+      ],
+      "unlock": [],
+      "identity": "background.acolyte",
+      "closes": true,
+      "remember": "mem.lay-sister.stores-kind"
+    },
+    {
       "id": "topic.lay-sister.town-talk",
       "subject": "what people are saying",
       "lines": [],

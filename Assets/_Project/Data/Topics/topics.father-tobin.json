@@ -77,6 +77,54 @@
       "closes": true
     },
     {
+      "id": "topic.tobin.acolyte-rites",
+      "subject": "the rites, one servant of the altar to another",
+      "lines": [
+        "You know the short rite, then. Good. I've buried nine with it and I'm running out of breath for the long one.",
+        "If I'm called away, say it for me at the gate. You'll be heard."
+      ],
+      "unlock": [],
+      "identity": "background.acolyte",
+      "closes": true,
+      "remember": "mem.father-tobin.rites-confided"
+    },
+    {
+      "id": "topic.tobin.scholar-records",
+      "subject": "the chapel records",
+      "lines": [
+        "A reader. The parish books go back two hundred years. The oldest ones name the hill differently. A word I can't read.",
+        "If you can read it, tell me. Quietly."
+      ],
+      "unlock": [],
+      "identity": "background.scholar",
+      "closes": true,
+      "remember": "mem.father-tobin.records-confided"
+    },
+    {
+      "id": "topic.tobin.elf-saints",
+      "subject": "the saints, as elves tell them",
+      "lines": [
+        "Do your people keep St. Wendel? Ah. Under another name. Older. Of course.",
+        "Don't tell Brother Rook. He'd only want to argue about which name is right."
+      ],
+      "unlock": [],
+      "identity": "ancestry.elf",
+      "closes": true,
+      "remember": "mem.father-tobin.elf-names-confided"
+    },
+    {
+      "id": "topic.tobin.wendel-dead",
+      "subject": "blessing the dead at the graveyard",
+      "lines": [
+        "A cleric of the Delver. Then the dead of the mine are yours as much as mine. Bless them at the gate, will you?",
+        "Nine names. I've carved them all. Say them all."
+      ],
+      "unlock": [],
+      "identity": "saint.wendel",
+      "closes": true,
+      "remember": "mem.father-tobin.wendel-kind"
+    },
+    {
       "id": "topic.tobin.town-talk",
       "subject": "what people are saying",
       "lines": [],

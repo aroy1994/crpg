@@ -64,6 +64,18 @@
       ]
     },
     {
+      "id": "topic.brunna.dwarf-compact",
+      "subject": "Compact business, in the old tongue",
+      "lines": [
+        "You speak it with a mountain accent. Good. Then hear it plain. The Compact will not go back down until the props are honest.",
+        "And if a dwarf asks you why, tell them Brunna said so. It will save you a long argument."
+      ],
+      "unlock": [],
+      "identity": "ancestry.dwarf",
+      "closes": true,
+      "remember": "mem.brunna-ironvein.compact-confided"
+    },
+    {
       "id": "topic.brunna.town-talk",
       "subject": "what people are saying",
       "lines": [],

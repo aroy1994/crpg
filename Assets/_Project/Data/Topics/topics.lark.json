@@ -45,6 +45,19 @@
       "sets": "flag.found-lark-den"
     },
     {
+      "id": "topic.lark.urchin-ways",
+      "subject": "the back ways through town",
+      "lines": [
+        "You ran streets too? Then you know the drain under the counting-house goes all the way to the stream.",
+        "Don't tell the watch. Don't tell anyone. It's mine."
+      ],
+      "unlock": [],
+      "identity": "background.street-urchin",
+      "closes": true,
+      "remember": "mem.lark.ways-kind",
+      "sets": "flag.ff13-drain-known"
+    },
+    {
       "id": "topic.lark.town-talk",
       "subject": "what people are saying",
       "lines": [],

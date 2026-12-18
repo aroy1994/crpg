@@ -34,6 +34,18 @@
       "unlock": []
     },
     {
+      "id": "topic.wilmot-gorse.veteran-campaigns",
+      "subject": "the old campaigns",
+      "lines": [
+        "Which company? Ha! We were across the river from each other at the ford. You were the ones with the good boots.",
+        "Hale keeps the old roll. Ask him about the dead at the ford. He'll give you a cup for remembering."
+      ],
+      "unlock": [],
+      "identity": "background.succession-war-veteran",
+      "closes": true,
+      "remember": "mem.wilmot-gorse.campaigns-kind"
+    },
+    {
       "id": "topic.wilmot-gorse.town-talk",
       "subject": "what people are saying",
       "lines": [],

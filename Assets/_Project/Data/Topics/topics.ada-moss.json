@@ -74,6 +74,30 @@
       "closes": true
     },
     {
+      "id": "topic.ada.guard-watch",
+      "subject": "the watch rota, guard to guard",
+      "lines": [
+        "You've stood a gate before. You'll know three of mine are asleep by the second bell.",
+        "The Diggings gate is the weak one. If you hear the bar go after midnight, it's not my people opening it."
+      ],
+      "unlock": [],
+      "identity": "background.guard",
+      "closes": true,
+      "remember": "mem.ada-moss.rota-confided"
+    },
+    {
+      "id": "topic.ada.fighter-drill",
+      "subject": "drilling her guards",
+      "lines": [
+        "You fight. Properly. Would you drill my lot one morning? They'd listen to someone who isn't me.",
+        "I can't pay much. I can owe you."
+      ],
+      "unlock": [],
+      "identity": "class.fighter",
+      "closes": true,
+      "remember": "mem.ada-moss.drill-kind"
+    },
+    {
       "id": "topic.ada.town-talk",
       "subject": "what people are saying",
       "lines": [],

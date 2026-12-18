@@ -42,6 +42,18 @@
       "unlock": []
     },
     {
+      "id": "topic.barnaby.urchin-cellar",
+      "subject": "the Lucky Strike's cellar door",
+      "lines": [
+        "You've the look of someone who knows which cellar doors don't lock. Mine doesn't. Don't make me regret saying so.",
+        "Stay out of it and I'll stand you a bowl of stew on the house."
+      ],
+      "unlock": [],
+      "identity": "background.street-urchin",
+      "closes": true,
+      "remember": "mem.barnaby-crook.cellar-kind"
+    },
+    {
       "id": "topic.barnaby.rumours",
       "subject": "rumours",
       "lines": [],

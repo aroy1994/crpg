@@ -42,6 +42,18 @@
       "unlock": []
     },
     {
+      "id": "topic.hettie.elf-years",
+      "subject": "how long elves remember",
+      "lines": [
+        "You must have seen this valley before the mine, then. Was it pretty?",
+        "My gran used to say elves came down for the apple blossom. Nobody's come for it in forty years."
+      ],
+      "unlock": [],
+      "identity": "ancestry.elf",
+      "closes": true,
+      "remember": "mem.hettie-larch.years-confided"
+    },
+    {
       "id": "topic.hettie.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -44,6 +44,18 @@
       ]
     },
     {
+      "id": "topic.nell.merchant-margins",
+      "subject": "margins and the trade",
+      "lines": [
+        "A trader! Then you'll understand why lamp oil costs what it costs. Merrow road's not safe, so the carters charge danger money.",
+        "Bring me a cart that came through clean and I'll pay you for the route."
+      ],
+      "unlock": [],
+      "identity": "background.merchant",
+      "closes": true,
+      "remember": "mem.nell-hesketh.margins-confided"
+    },
+    {
       "id": "topic.nell.town-talk",
       "subject": "what people are saying",
       "lines": [],

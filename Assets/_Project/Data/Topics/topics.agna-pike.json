@@ -54,6 +54,43 @@
       "unlock": []
     },
     {
+      "id": "topic.pike.elf-herbs",
+      "subject": "the old names for herbs",
+      "lines": [
+        "You call feverfew by a name I've only read. Tell me the others. I'll write them down.",
+        "In trade, take a salve. You'll need it before I need your names."
+      ],
+      "unlock": [],
+      "identity": "ancestry.elf",
+      "closes": true,
+      "remember": "mem.agna-pike.herbs-kind",
+      "sets": "flag.ff13-herb-names"
+    },
+    {
+      "id": "topic.pike.cleric-sick",
+      "subject": "the sick in the Diggings",
+      "lines": [
+        "You can heal? Then come to Shack Lane with me tomorrow. There's a cough there my herbs won't touch.",
+        "I'll owe you. The Diggings will owe you more."
+      ],
+      "unlock": [],
+      "identity": "class.cleric",
+      "closes": true,
+      "remember": "mem.agna-pike.sick-kind"
+    },
+    {
+      "id": "topic.pike.mark-hand",
+      "subject": "the cold in your hand",
+      "lines": [
+        "Show me. Hm. That's not frost and it's not burn. I've no salve for it.",
+        "Keep it warm. And keep it covered. Some here would call it a sign."
+      ],
+      "unlock": [],
+      "identity": "mark.2",
+      "closes": true,
+      "remember": "mem.agna-pike.mark-confided"
+    },
+    {
       "id": "topic.pike.town-talk",
       "subject": "what people are saying",
       "lines": [],

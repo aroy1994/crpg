@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.faith-thatcher.farmhand-byre",
+      "subject": "the sick cow in the byre",
+      "lines": [
+        "Bloat, I think. You'd know it if you saw it.",
+        "You would? Then come look. Feverfew from Agna, and walk her slow. Thank you."
+      ],
+      "unlock": [],
+      "identity": "background.farmhand",
+      "closes": true,
+      "remember": "mem.faith-thatcher.byre-kind"
+    },
+    {
       "id": "topic.faith-thatcher.town-talk",
       "subject": "what people are saying",
       "lines": [],

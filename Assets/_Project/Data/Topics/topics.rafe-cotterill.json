@@ -55,6 +55,18 @@
       "closes": true
     },
     {
+      "id": "topic.rafe.hunter-wood",
+      "subject": "the game in the Dellwood",
+      "lines": [
+        "You've set a line before. You can tell my snares from the Banners' ones, can't you? Mine are honest. Theirs have wire.",
+        "Deer are thin this year. Something's moving them off the ridge."
+      ],
+      "unlock": [],
+      "identity": "background.hunter",
+      "closes": true,
+      "remember": "mem.rafe-cotterill.hunter-confided"
+    },
+    {
       "id": "topic.rafe.town-talk",
       "subject": "what people are saying",
       "lines": [],

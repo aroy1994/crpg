@@ -43,6 +43,30 @@
       "unlock": []
     },
     {
+      "id": "topic.gerta.dwarf-mourning",
+      "subject": "the mourning stone",
+      "lines": [
+        "You'll know to set a stone, not flowers. No one here does.",
+        "Brannoc's stone is by the gate. If you pass, touch it. That's all."
+      ],
+      "unlock": [],
+      "identity": "ancestry.dwarf",
+      "closes": true,
+      "remember": "mem.gerta-stone.mourning-kind"
+    },
+    {
+      "id": "topic.gerta.cleric-grave",
+      "subject": "the rites for the dwarf dead",
+      "lines": [
+        "Will you say the words for Brannoc? Father Tobin did his best, but he says them for humans.",
+        "Say it short. He liked things short."
+      ],
+      "unlock": [],
+      "identity": "class.cleric",
+      "closes": true,
+      "remember": "mem.gerta-stone.rites-kind"
+    },
+    {
       "id": "topic.gerta.town-talk",
       "subject": "what people are saying",
       "lines": [],

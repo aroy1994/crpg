@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-assay-read",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "assay read",
+  "description": "FF-13: Master Brack showed a scholar that the deep-gallery silver is worked metal, melted down.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

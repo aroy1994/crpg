@@ -83,6 +83,18 @@
         "So he's measuring for the coffin. Good. Now I know."
       ],
       "closes": true
+    },
+    {
+      "id": "topic.thorne.noble-houses",
+      "subject": "the houses, as one born to one",
+      "lines": [
+        "Then you know what a Free Lord's word costs when the bank holds the paper. Nothing, by spring.",
+        "Your family's name may open doors at Fennimore that mine has closed. Use it, if you can stand to."
+      ],
+      "unlock": [],
+      "identity": "background.minor-noble",
+      "closes": true,
+      "remember": "mem.elinor-thorne.houses-confided"
     }
   ]
 }

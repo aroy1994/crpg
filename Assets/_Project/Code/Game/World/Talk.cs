@@ -61,6 +61,12 @@ namespace Crpg.Game.World
                 return false;
             }
 
+            // FF-13: some things are only said to a dwarf, a miner, a cleric of St. Wendel...
+            if (!string.IsNullOrEmpty(topic.Identity) && !Identity.Matches(party, topic.Identity))
+            {
+                return false;
+            }
+
             foreach (var tag in topic.Unlock)
             {
                 if (tag == TalkUnlockData.Friendly)

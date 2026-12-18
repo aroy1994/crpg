@@ -68,6 +68,30 @@
       "closes": true
     },
     {
+      "id": "topic.hamm.miner-shifts",
+      "subject": "the old shifts",
+      "lines": [
+        "Miner's hands. I'd know them in the dark. Which seam?",
+        "Then you'll know the deep gallery breathes wrong. It's been breathing wrong since spring. I told Coombs. He knew."
+      ],
+      "unlock": [],
+      "identity": "background.miner",
+      "closes": true,
+      "remember": "mem.old-hamm.shifts-confided"
+    },
+    {
+      "id": "topic.hamm.mark-seen",
+      "subject": "the mark he keeps looking at",
+      "lines": [
+        "I saw one like that, once. On a man who came up from the old adit forty years back.",
+        "He didn't live long. I'm sorry. You asked."
+      ],
+      "unlock": [],
+      "identity": "mark.2",
+      "closes": true,
+      "remember": "mem.old-hamm.mark-confided"
+    },
+    {
       "id": "topic.hamm.town-talk",
       "subject": "what people are saying",
       "lines": [],

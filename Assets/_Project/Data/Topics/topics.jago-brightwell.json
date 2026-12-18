@@ -47,6 +47,18 @@
       "remember": "mem.jago-brightwell.confided"
     },
     {
+      "id": "topic.jago.guard-pay",
+      "subject": "a guard's pay",
+      "lines": [
+        "You know what a watchman gets. Ha. Then you know why some of the lads take a coin to look the other way.",
+        "Not me. Not yet. Ask me again after the Saints' Days."
+      ],
+      "unlock": [],
+      "identity": "background.guard",
+      "closes": true,
+      "remember": "mem.jago-brightwell.pay-confided"
+    },
+    {
       "id": "topic.jago.town-talk",
       "subject": "what people are saying",
       "lines": [],

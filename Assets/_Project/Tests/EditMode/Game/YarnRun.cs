@@ -170,7 +170,7 @@ namespace Crpg.Tests.EditMode.Game
         public ValueTask<int> HandleOptions(Yarn.OptionSet options, CancellationToken token)
         {
             Step();
-            var shown = options.Options.Select(o => (option: o, text: Text(o.Line.ID, o.Line.Substitutions))).ToList();
+            var shown = options.Options.Select(o => (option: o, text: Tagged(o.Line.ID, Text(o.Line.ID, o.Line.Substitutions)))).ToList();
             foreach (var (option, text) in shown)
             {
                 Offered.Add(option.IsAvailable ? text : "(unavailable) " + text);
@@ -284,6 +284,7 @@ namespace Crpg.Tests.EditMode.Game
             library.Fn("suspicion_stage", (Func<float>)(() => Api.SuspicionStage()));
             library.Fn("mark_forbidden", (Func<bool>)(() => Api.MarkForbidden()));
             library.Fn("pc_background", (Func<string>)(() => Api.PlayerBackground));
+            library.Fn("pc_is", (Func<string, bool>)(id => Api.PlayerIs(id)));
             library.Fn("pc_class", (Func<string>)(() => Api.PlayerClass));
             library.Fn("pc_saint", (Func<string>)(() => Api.PlayerSaint));
             library.Fn("pc_tradition", (Func<string>)(() => Api.PlayerTradition));
@@ -347,6 +348,13 @@ namespace Crpg.Tests.EditMode.Game
         }
 
         private void Fn(string name, Delegate function) => _functions[name] = function;
+
+        /// <summary>FF-13: an option tagged #pc:&lt;id&gt; shows "[Dwarf]" before its text, as the dialogue panel does.</summary>
+        private string Tagged(string id, string text)
+        {
+            var who = Compiled.StringTable.TryGetValue(id, out var info) ? info.metadata?.FirstOrDefault(m => m.StartsWith("pc:", StringComparison.Ordinal)) : null;
+            return who == null ? text : Api.IdentityTag(who.Substring(3)) + " " + text;
+        }
 
         private static string Text(string id, string[] substitutions)
         {

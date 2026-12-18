@@ -106,6 +106,17 @@ namespace Crpg.Tests.PlayMode
                         party.Swap(party.FindCompanion(id), null, true);
                     }
 
+                    // FF-13: "pc:<id>" (repeatable): the hero is this ancestry, background, class or saint (dialogue reads the build's ids).
+                    foreach (var pc in actions.FindAll(a => a.StartsWith("pc:")))
+                    {
+                        var id = pc.Substring(3);
+                        var build = party.MainCharacter.Build;
+                        if (id.StartsWith("ancestry.")) build.AncestryId = id;
+                        if (id.StartsWith("background.")) build.BackgroundId = id;
+                        if (id.StartsWith("class.")) build.ClassId = id;
+                        if (id.StartsWith("saint.")) build.SaintId = id;
+                    }
+
                     // FF-12: "join:<companion slug>" (repeatable): the companion is in the party.
                     foreach (var join in actions.FindAll(a => a.StartsWith("join:")))
                     {

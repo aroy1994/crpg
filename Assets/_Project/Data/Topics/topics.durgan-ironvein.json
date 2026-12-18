@@ -44,6 +44,30 @@
       "unlock": []
     },
     {
+      "id": "topic.durgan.dwarf-forge",
+      "subject": "the forge, kin to kin",
+      "lines": [
+        "Your blade's been sharpened by a human. I can tell from here. Leave it with me a night.",
+        "No charge. Kin don't pay at my anvil."
+      ],
+      "unlock": [],
+      "identity": "ancestry.dwarf",
+      "closes": true,
+      "remember": "mem.durgan-ironvein.forge-kind"
+    },
+    {
+      "id": "topic.durgan.fighter-steel",
+      "subject": "the steel you carry",
+      "lines": [
+        "You hold that like you've used it. Not for show. Let me see the edge.",
+        "Good steel, bad care. I'll put it right. A fighter's blade shouldn't be in this state."
+      ],
+      "unlock": [],
+      "identity": "class.fighter",
+      "closes": true,
+      "remember": "mem.durgan-ironvein.steel-kind"
+    },
+    {
       "id": "topic.durgan.town-talk",
       "subject": "what people are saying",
       "lines": [],

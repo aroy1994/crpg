@@ -44,6 +44,30 @@
       "unlock": []
     },
     {
+      "id": "topic.lettice.cleric-blessing",
+      "subject": "a blessing for her sons",
+      "lines": [
+        "You'd say the words over my boys? Father Tobin did, but he was so tired.",
+        "Thank you. Say their names. Hob and Davey. Thank you."
+      ],
+      "unlock": [],
+      "identity": "class.cleric",
+      "closes": true,
+      "remember": "mem.lettice-ashworth.blessing-kind"
+    },
+    {
+      "id": "topic.lettice.wendel-lamp",
+      "subject": "St. Wendel's lamp",
+      "lines": [
+        "The Delver's priest. Will you light his lamp for my boys? It needs a priest's hand.",
+        "Thank you. They'll see their way now."
+      ],
+      "unlock": [],
+      "identity": "saint.wendel",
+      "closes": true,
+      "remember": "mem.lettice-ashworth.lamp-kind"
+    },
+    {
       "id": "topic.lettice.town-talk",
       "subject": "what people are saying",
       "lines": [],

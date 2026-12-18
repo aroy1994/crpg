@@ -45,6 +45,18 @@
       "unlock": []
     },
     {
+      "id": "topic.prudence.noble-manners",
+      "subject": "the manor's housekeeping",
+      "lines": [
+        "You know how a house runs, I can tell. The Lady's silver is going out one spoon a week. To pay the guard.",
+        "She'd be ashamed I told you. I'm ashamed she has to."
+      ],
+      "unlock": [],
+      "identity": "background.minor-noble",
+      "closes": true,
+      "remember": "mem.prudence-eastley.silver-confided"
+    },
+    {
       "id": "topic.prudence.town-talk",
       "subject": "what people are saying",
       "lines": [],

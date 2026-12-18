@@ -44,6 +44,19 @@
       "unlock": []
     },
     {
+      "id": "topic.brack.scholar-assay",
+      "subject": "the assay, scholar to scholar",
+      "lines": [
+        "You've read Hollin's tables? Then look. The silver from the deep gallery is too pure. That isn't ore. That's worked metal, melted down.",
+        "I haven't written that anywhere. I'd like to keep my hands."
+      ],
+      "unlock": [],
+      "identity": "background.scholar",
+      "closes": true,
+      "remember": "mem.ludo-brack.assay-confided",
+      "sets": "flag.ff13-assay-read"
+    },
+    {
       "id": "topic.brack.town-talk",
       "subject": "what people are saying",
       "lines": [],

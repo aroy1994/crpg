@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.nettle-tumblebank.halfling-hens",
+      "subject": "the hens and the Tumblebank family",
+      "lines": [
+        "You're not a Tumblebank, are you? From down the Merrow side? No? Shame. We'd have had you for supper.",
+        "Have an egg. Have two. Wilber won't miss them."
+      ],
+      "unlock": [],
+      "identity": "ancestry.halfling",
+      "closes": true,
+      "remember": "mem.nettle-tumblebank.hens-kind"
+    },
+    {
       "id": "topic.nettle-tumblebank.town-talk",
       "subject": "what people are saying",
       "lines": [],

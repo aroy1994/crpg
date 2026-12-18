@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.dewberry-goodbody.halfling-kitchen",
+      "subject": "the Lucky Strike's kitchen",
+      "lines": [
+        "Finally, somebody tall enough to reach the crocks and short enough to understand why I don't.",
+        "There's a pie in the warming oven with your name on it. Not literally. I'm out of letters."
+      ],
+      "unlock": [],
+      "identity": "ancestry.halfling",
+      "closes": true,
+      "remember": "mem.dewberry-goodbody.kitchen-kind"
+    },
+    {
       "id": "topic.dewberry-goodbody.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-powder-mixed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "powder mixed",
+  "description": "FF-13: Fennick told a scholar the blasting powder was mixed in the valley, not bought from Merrow.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

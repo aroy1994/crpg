@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-herb-names",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "herb names",
+  "description": "FF-13: Agna Pike learned the old elven herb names from the party.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

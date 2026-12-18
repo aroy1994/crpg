@@ -60,6 +60,30 @@
       "closes": true
     },
     {
+      "id": "topic.kell.acolyte-doubt",
+      "subject": "doubt, novice to novice",
+      "lines": [
+        "Did you ever doubt? In the house where you trained?",
+        "I do. Every night since Brother Rook came. Thank you for not laughing."
+      ],
+      "unlock": [],
+      "identity": "background.acolyte",
+      "closes": true,
+      "remember": "mem.brother-kell.doubt-confided"
+    },
+    {
+      "id": "topic.kell.sorcerer-licence",
+      "subject": "the Collegium's licence",
+      "lines": [
+        "You cast without study. Brother Rook would call that a crime. The Collegium would call it unlicensed.",
+        "I'd call it a gift. But don't let either of them hear you say so."
+      ],
+      "unlock": [],
+      "identity": "class.sorcerer",
+      "closes": true,
+      "remember": "mem.brother-kell.licence-confided"
+    },
+    {
       "id": "topic.kell.town-talk",
       "subject": "what people are saying",
       "lines": [],

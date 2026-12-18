@@ -80,7 +80,8 @@ namespace Crpg.Tests.EditMode.Game
 
             var full = sets.Where(s => s.Topics.Count(t => !t.Rumours) >= 4).ToList();
             Assert.That(full.Count, Is.GreaterThanOrEqualTo(30), "about thirty people with four to eight topics");
-            Assert.That(full.All(s => s.Topics.Count <= 8), Is.True);
+            // FF-13: topics only one kind of character gets (a miner, a dwarf) don't crowd anyone's menu.
+            Assert.That(full.All(s => s.Topics.Count(t => string.IsNullOrEmpty(t.Identity)) <= 8), Is.True);
 
             var townsfolk = Registry.OfType<PersonData>().Where(p => p.Scene == "Silverdell").ToList();
             var without = townsfolk.Where(p => sets.All(s => s.Person != p.Id)).Select(p => p.Id).ToList();

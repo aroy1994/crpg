@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.jem-tarrow.merchant-deals",
+      "subject": "a deal between professionals",
+      "lines": [
+        "Ah, one of us. Then let's not waste time. I've got a crate nobody's asked about, and I'm not asking either.",
+        "Keep away from anything with a raven stamped on it. That's free advice. The last I'll give."
+      ],
+      "unlock": [],
+      "identity": "background.merchant",
+      "closes": true,
+      "remember": "mem.jem-tarrow.deals-confided"
+    },
+    {
       "id": "topic.jem-tarrow.town-talk",
       "subject": "what people are saying",
       "lines": [],

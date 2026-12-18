@@ -26,6 +26,31 @@
       "unlock": []
     },
     {
+      "id": "topic.wilber-tumblebank.guard-night",
+      "subject": "the night watch at the Diggings gate",
+      "lines": [
+        "Another night-watch face! Then you know the trick. Count the carts in and count them out.",
+        "Two came in last week that never went out. I told Sergeant Moss. She wrote it down. That's all."
+      ],
+      "unlock": [],
+      "identity": "background.guard",
+      "closes": true,
+      "remember": "mem.wilber-tumblebank.carts-confided"
+    },
+    {
+      "id": "topic.wilber-tumblebank.halfling-gate",
+      "subject": "a halfling on the gate",
+      "lines": [
+        "They put me on the gate because nobody thinks a halfling's watching. They're wrong.",
+        "Three nights ago a man with a raven ring went through the Diggings gate at the second bell. I didn't stop him. I'm one halfling."
+      ],
+      "unlock": [],
+      "identity": "ancestry.halfling",
+      "closes": true,
+      "remember": "mem.wilber-tumblebank.raven-confided",
+      "sets": "flag.ff13-raven-ring"
+    },
+    {
       "id": "topic.wilber-tumblebank.town-talk",
       "subject": "what people are saying",
       "lines": [],

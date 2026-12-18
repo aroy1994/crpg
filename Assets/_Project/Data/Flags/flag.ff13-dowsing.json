@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-dowsing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "dowsing",
+  "description": "FF-13: Dunstan Pole told a sorcerer the pull under the hill is strongest by the old adit.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

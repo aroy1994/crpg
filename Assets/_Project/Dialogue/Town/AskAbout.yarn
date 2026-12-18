@@ -76,6 +76,15 @@ title: Ask_ElinorThorne_Menu
     Lady Elinor Thorne: My son. The Ravensmoor campaign. Eighteen.
     She says no more.
     <<jump Ask_ElinorThorne_Menu>>
+-> Ask about the surveyor's stakes. <<if topic_open("topic.thorne.the-stakes")>>
+    <<topic_heard topic.thorne.the-stakes>>
+    Lady Elinor Thorne: So he's measuring for the coffin. Good. Now I know.
+    <<jump Ask_ElinorThorne_Menu>>
+-> Ask about the houses, as one born to one. <<if topic_open("topic.thorne.noble-houses")>> #pc:background.minor-noble
+    <<topic_heard topic.thorne.noble-houses>>
+    Lady Elinor Thorne: Then you know what a Free Lord's word costs when the bank holds the paper. Nothing, by spring.
+    Lady Elinor Thorne: Your family's name may open doors at Fennimore that mine has closed. Use it, if you can stand to.
+    <<jump Ask_ElinorThorne_Menu>>
 -> Prudence is worried about the plate. She thinks there's a thief. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
     Lady Elinor Thorne: Prudence. Of course she's counting. I'll sit down with her tonight. Thank you for coming to me and not the street.
     <<remember person.elinor-thorne mem.elinor-thorne.missing-plate-kind>>
@@ -135,6 +144,11 @@ title: Ask_PrudenceEastley_Menu
 -> Who could be taking the plate? <<if topic_open("topic.prudence.silver-plate") and quest_state("quest.favour-missing-plate") == "not_started">>
     Prudence Eastley: If I knew I'd have their ears. The girl's honest. The dogs don't eat silver. Find out for me, quietly.
     <<quest_start quest.favour-missing-plate>>
+    <<jump Ask_PrudenceEastley_Menu>>
+-> Ask about the manor's housekeeping. <<if topic_open("topic.prudence.noble-manners")>> #pc:background.minor-noble
+    <<topic_heard topic.prudence.noble-manners>>
+    Prudence Eastley: You know how a house runs, I can tell. The Lady's silver is going out one spoon a week. To pay the guard.
+    Prudence Eastley: She'd be ashamed I told you. I'm ashamed she has to.
     <<jump Ask_PrudenceEastley_Menu>>
 -> It's accounted for. Nobody's stealing. <<if quest_state("quest.favour-missing-plate") == "active" and flag("flag.favour-missing-plate-known")>>
     Prudence Eastley: Accounted for. Hm. Then I'll stop counting it. There's soup in the kitchen any day you want it.
@@ -223,6 +237,20 @@ title: Ask_AdaMoss_Menu
     <<topic_heard topic.ada.town-talk>>
     Sergeant Ada Moss: {rumour(dice(1000))}
     <<jump Ask_AdaMoss_Menu>>
+-> Ask about snares in the wood. <<if topic_open("topic.ada.snares")>>
+    <<topic_heard topic.ada.snares>>
+    Sergeant Ada Moss: Cotterill. Of course. I'll have to fine him, and he can't pay, and then I'll have to do something worse. Next time, maybe don't tell me.
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about the watch rota, guard to guard. <<if topic_open("topic.ada.guard-watch")>> #pc:background.guard
+    <<topic_heard topic.ada.guard-watch>>
+    Sergeant Ada Moss: You've stood a gate before. You'll know three of mine are asleep by the second bell.
+    Sergeant Ada Moss: The Diggings gate is the weak one. If you hear the bar go after midnight, it's not my people opening it.
+    <<jump Ask_AdaMoss_Menu>>
+-> Ask about drilling her guards. <<if topic_open("topic.ada.fighter-drill")>> #pc:class.fighter
+    <<topic_heard topic.ada.fighter-drill>>
+    Sergeant Ada Moss: You fight. Properly. Would you drill my lot one morning? They'd listen to someone who isn't me.
+    Sergeant Ada Moss: I can't pay much. I can owe you.
+    <<jump Ask_AdaMoss_Menu>>
 -> I caught three children opening the miller's sluice. <<if quest_state("quest.favour-mill-sluice") == "active" and flag("flag.favour-mill-sluice-found")>>
     Sergeant Ada Moss: Children. Saints. Fine. They'll sweep the watch-house for a week. Their mothers won't thank you.
     <<give_copper 10>>
@@ -292,6 +320,11 @@ title: Ask_JagoBrightwell_Menu
     <<topic_heard topic.jago.town-talk>>
     Jago Brightwell: {rumour(dice(1000))}
     <<jump Ask_JagoBrightwell_Menu>>
+-> Ask about a guard's pay. <<if topic_open("topic.jago.guard-pay")>> #pc:background.guard
+    <<topic_heard topic.jago.guard-pay>>
+    Jago Brightwell: You know what a watchman gets. Ha. Then you know why some of the lads take a coin to look the other way.
+    Jago Brightwell: Not me. Not yet. Ask me again after the Saints' Days.
+    <<jump Ask_JagoBrightwell_Menu>>
 -> (Show him Col's letter.) <<if quest_state("quest.favour-col-letter") == "active">>
     Jago Brightwell: Let's see, then. "Are you safe? Ma is well. I'm sorry about the war." ...That's all?
     He hands it back and doesn't look at you.
@@ -346,6 +379,11 @@ title: Ask_UrselGill_Menu
 -> Ask about what people are saying. <<if topic_open("topic.ursel.town-talk")>>
     <<topic_heard topic.ursel.town-talk>>
     Ursel Gill: {rumour(dice(1000))}
+    <<jump Ask_UrselGill_Menu>>
+-> Ask about the raven badges. <<if topic_open("topic.ursel.veteran-raven")>> #pc:background.succession-war-veteran
+    <<topic_heard topic.ursel.veteran-raven>>
+    Ursel Gill: You were in the war. Then you've seen that raven before. On Blackwood's riders, at the end.
+    Ursel Gill: Seeing it on letters in this town makes my teeth ache.
     <<jump Ask_UrselGill_Menu>>
 -> Your spear. Redeemed. <<if quest_state("quest.favour-ursel-spear") == "active" and flag("flag.favour-ursel-spear-have")>>
     Ursel Gill: ...That's my spear. You paid Tarrow for my spear.
@@ -409,6 +447,11 @@ title: Ask_ColBeckett_Menu
 -> Is there anything I can do for you? <<if topic_open("topic.col.his-brother") and topic_new("topic.col.his-brother") == false and quest_state("quest.favour-col-letter") == "not_started">>
     Col Beckett: There's a letter. To my brother. If Jago saw me hand it to Felix he'd read it out on the Rows. Would you slip it in his bag?
     <<quest_start quest.favour-col-letter>>
+    <<jump Ask_ColBeckett_Menu>>
+-> Ask about Ravensmoor, where he's from. <<if topic_open("topic.col.human-ravensmoor")>> #pc:ancestry.human
+    <<topic_heard topic.col.human-ravensmoor>>
+    Col Beckett: You know the moor? Scarsby's two days north. My mam still lives there.
+    Col Beckett: If you're going that way, tell her I'm eating. I'm not, but tell her.
     <<jump Ask_ColBeckett_Menu>>
 -> Goodbye.
 ===
@@ -477,6 +520,30 @@ title: Ask_FatherTobin_Menu
     <<topic_heard topic.tobin.town-talk>>
     Father Tobin: {rumour(dice(1000))}
     <<jump Ask_FatherTobin_Menu>>
+-> Ask about Copley's slate. <<if topic_open("topic.tobin.copley-slate")>>
+    <<topic_heard topic.tobin.copley-slate>>
+    Father Tobin: Simkin Copley. I buried an empty coffin for him, the year I came. I'll set this where the lamp falls on it. Thank you.
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about the rites, one servant of the altar to another. <<if topic_open("topic.tobin.acolyte-rites")>> #pc:background.acolyte
+    <<topic_heard topic.tobin.acolyte-rites>>
+    Father Tobin: You know the short rite, then. Good. I've buried nine with it and I'm running out of breath for the long one.
+    Father Tobin: If I'm called away, say it for me at the gate. You'll be heard.
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about the chapel records. <<if topic_open("topic.tobin.scholar-records")>> #pc:background.scholar
+    <<topic_heard topic.tobin.scholar-records>>
+    Father Tobin: A reader. The parish books go back two hundred years. The oldest ones name the hill differently. A word I can't read.
+    Father Tobin: If you can read it, tell me. Quietly.
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about the saints, as elves tell them. <<if topic_open("topic.tobin.elf-saints")>> #pc:ancestry.elf
+    <<topic_heard topic.tobin.elf-saints>>
+    Father Tobin: Do your people keep St. Wendel? Ah. Under another name. Older. Of course.
+    Father Tobin: Don't tell Brother Rook. He'd only want to argue about which name is right.
+    <<jump Ask_FatherTobin_Menu>>
+-> Ask about blessing the dead at the graveyard. <<if topic_open("topic.tobin.wendel-dead")>> #pc:saint.wendel
+    <<topic_heard topic.tobin.wendel-dead>>
+    Father Tobin: A cleric of the Delver. Then the dead of the mine are yours as much as mine. Bless them at the gate, will you?
+    Father Tobin: Nine names. I've carved them all. Say them all.
+    <<jump Ask_FatherTobin_Menu>>
 -> Kell has written to the Ash House. I thought you should know. <<if quest_state("quest.favour-kell-letter") == "active">>
     Father Tobin: Has he. ...Thank you. I'll talk to him tonight. Gently. He's not wrong to want to go towards the dark. Only to go alone.
     <<set_flag flag.kell-letter-told true>>
@@ -535,6 +602,20 @@ title: Ask_BrotherKell_Menu
 -> Is there something you need? <<if topic_open("topic.kell.ashen") and topic_new("topic.kell.ashen") == false and quest_state("quest.favour-kell-letter") == "not_started">>
     Brother Kell: A letter. To the Ash House. If I give it to Felix myself, Father will hear. Would you?
     <<quest_start quest.favour-kell-letter>>
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about the Hoar Stone. <<if topic_open("topic.kell.hoar-stone")>>
+    <<topic_heard topic.kell.hoar-stone>>
+    Brother Kell: You left bread at a heathen stone. In this week of all weeks. I'll pray for you. Quietly, so Brother Rook doesn't hear me need to.
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about doubt, novice to novice. <<if topic_open("topic.kell.acolyte-doubt")>> #pc:background.acolyte
+    <<topic_heard topic.kell.acolyte-doubt>>
+    Brother Kell: Did you ever doubt? In the house where you trained?
+    Brother Kell: I do. Every night since Brother Rook came. Thank you for not laughing.
+    <<jump Ask_BrotherKell_Menu>>
+-> Ask about the Collegium's licence. <<if topic_open("topic.kell.sorcerer-licence")>> #pc:class.sorcerer
+    <<topic_heard topic.kell.sorcerer-licence>>
+    Brother Kell: You cast without study. Brother Rook would call that a crime. The Collegium would call it unlicensed.
+    Brother Kell: I'd call it a gift. But don't let either of them hear you say so.
     <<jump Ask_BrotherKell_Menu>>
 -> (Read his letter aloud, and laugh.) <<if quest_state("quest.favour-kell-letter") == "active">>
     Brother Kell goes red to the ears, takes the letter back and says nothing at all.
@@ -598,6 +679,22 @@ title: Ask_OldHamm_Menu
 -> Ask about what people are saying. <<if topic_open("topic.hamm.town-talk")>>
     <<topic_heard topic.hamm.town-talk>>
     Old Hamm: {rumour(dice(1000))}
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about Simkin's slate. <<if topic_open("topic.hamm.copley-slate")>>
+    <<topic_heard topic.hamm.copley-slate>>
+    Old Hamm: Give it here.
+    Old Hamm: Twice, I'll read it. Once for me, once for his ma. She's gone too, now.
+    Old Hamm: Take it to Father Tobin. It ought to be in the chapel, not in a hole. Not in my pocket either.
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about the old shifts. <<if topic_open("topic.hamm.miner-shifts")>> #pc:background.miner
+    <<topic_heard topic.hamm.miner-shifts>>
+    Old Hamm: Miner's hands. I'd know them in the dark. Which seam?
+    Old Hamm: Then you'll know the deep gallery breathes wrong. It's been breathing wrong since spring. I told Coombs. He knew.
+    <<jump Ask_OldHamm_Menu>>
+-> Ask about the mark he keeps looking at. <<if topic_open("topic.hamm.mark-seen")>> #pc:mark.2
+    <<topic_heard topic.hamm.mark-seen>>
+    Old Hamm: I saw one like that, once. On a man who came up from the old adit forty years back.
+    Old Hamm: He didn't live long. I'm sorry. You asked.
     <<jump Ask_OldHamm_Menu>>
 -> Is there something I can do for the nine? <<if topic_new("topic.hamm.lamp-room") == false and quest_state("quest.favour-hamm-lamps") == "not_started">>
     Old Hamm: Their lamps are on the hooks, cold. Somebody ought to clean them and light them, one night. Bodvar has the key. He won't do it himself. He can't.
@@ -683,6 +780,11 @@ title: Ask_BrunnaIronvein_Menu
     <<topic_heard topic.brunna.town-talk>>
     Brunna Ironvein: {rumour(dice(1000))}
     <<jump Ask_BrunnaIronvein_Menu>>
+-> Ask about Compact business, in the old tongue. <<if topic_open("topic.brunna.dwarf-compact")>> #pc:ancestry.dwarf
+    <<topic_heard topic.brunna.dwarf-compact>>
+    Brunna Ironvein: You speak it with a mountain accent. Good. Then hear it plain. The Compact will not go back down until the props are honest.
+    Brunna Ironvein: And if a dwarf asks you why, tell them Brunna said so. It will save you a long argument.
+    <<jump Ask_BrunnaIronvein_Menu>>
 -> Gerta Stone wants to go home. Could the widows' fund carry her, as the Compact's custom? <<if quest_state("quest.favour-road-home") == "active" and !flag("flag.favour-road-home-fare")>> #check:diplomacy:16 #line:ask_check_1
     <<if check_passed()>>
         Brunna Ironvein: The Compact's custom. Yes. That's the way to put it; she'd throw it back at me any other way. Here's the fare. Tell her it's owed.
@@ -734,6 +836,16 @@ title: Ask_DurganIronvein_Menu
 -> Ask about what people are saying. <<if topic_open("topic.durgan.town-talk")>>
     <<topic_heard topic.durgan.town-talk>>
     Durgan Ironvein: {rumour(dice(1000))}
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about the forge, kin to kin. <<if topic_open("topic.durgan.dwarf-forge")>> #pc:ancestry.dwarf
+    <<topic_heard topic.durgan.dwarf-forge>>
+    Durgan Ironvein: Your blade's been sharpened by a human. I can tell from here. Leave it with me a night.
+    Durgan Ironvein: No charge. Kin don't pay at my anvil.
+    <<jump Ask_DurganIronvein_Menu>>
+-> Ask about the steel you carry. <<if topic_open("topic.durgan.fighter-steel")>> #pc:class.fighter
+    <<topic_heard topic.durgan.fighter-steel>>
+    Durgan Ironvein: You hold that like you've used it. Not for show. Let me see the edge.
+    Durgan Ironvein: Good steel, bad care. I'll put it right. A fighter's blade shouldn't be in this state.
     <<jump Ask_DurganIronvein_Menu>>
 -> Lettice Ashworth's money, for the boys' stone. All of it. <<if quest_state("quest.favour-lettice-stones") == "active">>
     Durgan Ironvein: (counting) All there. Good. The mason owes me. Will and Tam Ashworth, in good grey stone, by spring.
@@ -815,6 +927,16 @@ title: Ask_GertaStone_Menu
     <<topic_heard topic.gerta.town-talk>>
     Gerta Stone: {rumour(dice(1000))}
     <<jump Ask_GertaStone_Menu>>
+-> Ask about the mourning stone. <<if topic_open("topic.gerta.dwarf-mourning")>> #pc:ancestry.dwarf
+    <<topic_heard topic.gerta.dwarf-mourning>>
+    Gerta Stone: You'll know to set a stone, not flowers. No one here does.
+    Gerta Stone: Brannoc's stone is by the gate. If you pass, touch it. That's all.
+    <<jump Ask_GertaStone_Menu>>
+-> Ask about the rites for the dwarf dead. <<if topic_open("topic.gerta.cleric-grave")>> #pc:class.cleric
+    <<topic_heard topic.gerta.cleric-grave>>
+    Gerta Stone: Will you say the words for Brannoc? Father Tobin did his best, but he says them for humans.
+    Gerta Stone: Say it short. He liked things short.
+    <<jump Ask_GertaStone_Menu>>
 -> Does a carter go to Anvilcrag? <<if topic_new("topic.gerta.going-home") == false and quest_state("quest.favour-road-home") == "not_started">>
     Gerta Stone: That's what I'm asking you. I won't go begging to Brunna. Find out if a carter goes that way, if you've legs.
     <<quest_start quest.favour-road-home>>
@@ -887,6 +1009,15 @@ title: Ask_BodvarFlintwell_Menu
 -> Ask about what people are saying. <<if topic_open("topic.bodvar.town-talk")>>
     <<topic_heard topic.bodvar.town-talk>>
     Bodvar Flintwell: {rumour(dice(1000))}
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about the beech by the path. <<if topic_open("topic.bodvar.the-beech")>>
+    <<topic_heard topic.bodvar.the-beech>>
+    Bodvar Flintwell: He cut it. I held the lamp.
+    <<jump Ask_BodvarFlintwell_Menu>>
+-> Ask about the props in the new gallery. <<if topic_open("topic.bodvar.miner-props")>> #pc:background.miner
+    <<topic_heard topic.bodvar.miner-props>>
+    Bodvar Flintwell: A human who knows props. Rare. The new gallery props were cut a hand short. Somebody saved silver and spent lives.
+    Bodvar Flintwell: Don't say I said so. Say you saw it.
     <<jump Ask_BodvarFlintwell_Menu>>
 -> Old Hamm wants the nine lamps lit. May I have the lamp-room key? <<if quest_state("quest.favour-hamm-lamps") == "active" and !flag("flag.favour-hamm-lamps-key")>>
     Bodvar Flintwell: ...Here. Bring it back before dawn.
@@ -995,6 +1126,16 @@ title: Ask_RafeCotterill_Menu
     <<topic_heard topic.rafe.town-talk>>
     Rafe Cotterill: {rumour(dice(1000))}
     <<jump Ask_RafeCotterill_Menu>>
+-> Ask about your snares. <<if topic_open("topic.rafe.your-snares")>>
+    <<topic_heard topic.rafe.your-snares>>
+    Rafe Cotterill: Then I'll say nothing about you either. Have a rabbit, when there's one to spare. And thank you.
+    He glances at the door before he says it.
+    <<jump Ask_RafeCotterill_Menu>>
+-> Ask about the game in the Dellwood. <<if topic_open("topic.rafe.hunter-wood")>> #pc:background.hunter
+    <<topic_heard topic.rafe.hunter-wood>>
+    Rafe Cotterill: You've set a line before. You can tell my snares from the Banners' ones, can't you? Mine are honest. Theirs have wire.
+    Rafe Cotterill: Deer are thin this year. Something's moving them off the ridge.
+    <<jump Ask_RafeCotterill_Menu>>
 -> The loan. Can I help? <<if topic_new("topic.rafe.loan") == false and quest_state("quest.favour-rafe-loan") == "not_started">>
     Rafe Cotterill: Talk to Penn. A month's delay, that's all. He won't hear it from a miner.
     <<quest_start quest.favour-rafe-loan>>
@@ -1100,6 +1241,15 @@ title: Ask_HesterCoombs_Menu
     <<topic_heard topic.hester.town-talk>>
     Hester Coombs: {rumour(dice(1000))}
     <<jump Ask_HesterCoombs_Menu>>
+-> Ask about Jory's letters on the beech. <<if topic_open("topic.hester.the-beech")>>
+    <<topic_heard topic.hester.the-beech>>
+    Hester Coombs: Shift one. He never told me he'd carved it. Will you show Pip? He should see his father's hand somewhere that isn't a grave.
+    <<jump Ask_HesterCoombs_Menu>>
+-> Ask about the pit, as one who's worked it. <<if topic_open("topic.hester.miner-pit")>> #pc:background.miner
+    <<topic_heard topic.hester.miner-pit>>
+    Hester Coombs: You dug beside Jory, didn't you? He talked about you. Said you were the only one who ever checked his props twice.
+    Hester Coombs: He kept a second lamp under the north gallery steps. Nobody else knew. Maybe you'll find it.
+    <<jump Ask_HesterCoombs_Menu>>
 -> Goodbye.
 ===
 
@@ -1146,6 +1296,16 @@ title: Ask_LetticeAshworth_Menu
 -> Ask about what people are saying. <<if topic_open("topic.lettice.town-talk")>>
     <<topic_heard topic.lettice.town-talk>>
     Lettice Ashworth: {rumour(dice(1000))}
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about a blessing for her sons. <<if topic_open("topic.lettice.cleric-blessing")>> #pc:class.cleric
+    <<topic_heard topic.lettice.cleric-blessing>>
+    Lettice Ashworth: You'd say the words over my boys? Father Tobin did, but he was so tired.
+    Lettice Ashworth: Thank you. Say their names. Hob and Davey. Thank you.
+    <<jump Ask_LetticeAshworth_Menu>>
+-> Ask about St. Wendel's lamp. <<if topic_open("topic.lettice.wendel-lamp")>> #pc:saint.wendel
+    <<topic_heard topic.lettice.wendel-lamp>>
+    Lettice Ashworth: The Delver's priest. Will you light his lamp for my boys? It needs a priest's hand.
+    Lettice Ashworth: Thank you. They'll see their way now.
     <<jump Ask_LetticeAshworth_Menu>>
 -> I could carry the wages to Durgan for you. <<if topic_new("topic.lettice.stones") == false and quest_state("quest.favour-lettice-stones") == "not_started">>
     Lettice Ashworth: It's all in the pillow. Every penny they brought home that last month. Don't you open it.
@@ -1278,6 +1438,11 @@ title: Ask_BarnabyCrook_Menu
     <<topic_heard topic.barnaby.rumours>>
     Barnaby Crook: {rumour(dice(1000))}
     <<jump Ask_BarnabyCrook_Menu>>
+-> Ask about the Lucky Strike's cellar door. <<if topic_open("topic.barnaby.urchin-cellar")>> #pc:background.street-urchin
+    <<topic_heard topic.barnaby.urchin-cellar>>
+    Barnaby Crook: You've the look of someone who knows which cellar doors don't lock. Mine doesn't. Don't make me regret saying so.
+    Barnaby Crook: Stay out of it and I'll stand you a bowl of stew on the house.
+    <<jump Ask_BarnabyCrook_Menu>>
 -> Put one of Sybil Yeadon's pies on your counter, and eat it in front of everyone. <<if quest_state("quest.favour-sybil-pies") == "active">>
     Barnaby Crook: In front of everyone. Ha! Go on, then. ...Mm. That's better than Dewberry's. Don't tell her.
     By Wendelsday there's a queue at the Yeadons' stall.
@@ -1338,6 +1503,11 @@ title: Ask_HumphreyRaine_Menu
     <<topic_heard topic.humphrey.town-talk>>
     Humphrey Raine: {rumour(dice(1000))}
     <<jump Ask_HumphreyRaine_Menu>>
+-> Ask about the cards up his sleeve. <<if topic_open("topic.humphrey.rogue-cards")>> #pc:class.rogue
+    <<topic_heard topic.humphrey.rogue-cards>>
+    Humphrey Raine: Oh. You saw that. You'd only see that if you did it yourself.
+    Humphrey Raine: Professional courtesy, then. I'll stay out of your marks if you stay out of mine.
+    <<jump Ask_HumphreyRaine_Menu>>
 -> Sergeant Gorse thinks he knows you. <<if quest_state("quest.favour-gorse-face") == "active" and topic_new("topic.humphrey.second-foot") == false>>
     Humphrey Raine: Does he. Then he knows I was a drummer, and he knows which side. Tell him or don't. I'll play either way.
     <<set_flag flag.favour-gorse-face-known true>>
@@ -1391,6 +1561,11 @@ title: Ask_NellHesketh_Menu
 -> Ask about what people are saying. <<if topic_open("topic.nell.town-talk")>>
     <<topic_heard topic.nell.town-talk>>
     Nell Hesketh: {rumour(dice(1000))}
+    <<jump Ask_NellHesketh_Menu>>
+-> Ask about margins and the trade. <<if topic_open("topic.nell.merchant-margins")>> #pc:background.merchant
+    <<topic_heard topic.nell.merchant-margins>>
+    Nell Hesketh: A trader! Then you'll understand why lamp oil costs what it costs. Merrow road's not safe, so the carters charge danger money.
+    Nell Hesketh: Bring me a cart that came through clean and I'll pay you for the route.
     <<jump Ask_NellHesketh_Menu>>
 -> A warm coat, child's size. (1 sp) <<if quest_state("quest.favour-lark-coat") == "active" and !flag("flag.favour-lark-coat-have") and copper() >= 10>>
     <<pay_copper 10>>
@@ -1453,6 +1628,11 @@ title: Ask_LudoBrack_Menu
     <<topic_heard topic.brack.town-talk>>
     Master Ludo Brack: {rumour(dice(1000))}
     <<jump Ask_LudoBrack_Menu>>
+-> Ask about the assay, scholar to scholar. <<if topic_open("topic.brack.scholar-assay")>> #pc:background.scholar
+    <<topic_heard topic.brack.scholar-assay>>
+    Master Ludo Brack: You've read Hollin's tables? Then look. The silver from the deep gallery is too pure. That isn't ore. That's worked metal, melted down.
+    Master Ludo Brack: I haven't written that anywhere. I'd like to keep my hands.
+    <<jump Ask_LudoBrack_Menu>>
 -> You look like a man who can't leave his shop. <<if quest_state("quest.favour-brack-weights") == "not_started">>
     Ludo Brack: Edda checks my weights every Wendelsday. I can't leave, not with certain people counting things. Would you carry them? Honestly, I mean.
     <<quest_start quest.favour-brack-weights>>
@@ -1504,6 +1684,16 @@ title: Ask_Fennick_Menu
     <<topic_heard topic.fennick.town-talk>>
     Fennick: {rumour(dice(1000))}
     <<jump Ask_Fennick_Menu>>
+-> Ask about reagents and their sources. <<if topic_open("topic.fennick.scholar-reagents")>> #pc:background.scholar
+    <<topic_heard topic.fennick.scholar-reagents>>
+    Fennick: You know your salts. Then you'll know this is the wrong colour for blasting powder from Merrow. Somebody mixed this themselves.
+    Fennick: I'll swear to that before Lady Thorne, if it comes to it.
+    <<jump Ask_Fennick_Menu>>
+-> Ask about the power in your blood. <<if topic_open("topic.fennick.sorcerer-blood")>> #pc:class.sorcerer
+    <<topic_heard topic.fennick.sorcerer-blood>>
+    Fennick: You don't use a book. Interesting. Do you know where it comes from? Most don't.
+    Fennick: Be careful near the deep gallery. Old things answer old blood.
+    <<jump Ask_Fennick_Menu>>
 -> Goodbye.
 ===
 
@@ -1550,6 +1740,11 @@ title: Ask_HettieLarch_Menu
 -> Ask about what people are saying. <<if topic_open("topic.hettie.town-talk")>>
     <<topic_heard topic.hettie.town-talk>>
     Hettie Larch: {rumour(dice(1000))}
+    <<jump Ask_HettieLarch_Menu>>
+-> Ask about how long elves remember. <<if topic_open("topic.hettie.elf-years")>> #pc:ancestry.elf
+    <<topic_heard topic.hettie.elf-years>>
+    Hettie Larch: You must have seen this valley before the mine, then. Was it pretty?
+    Hettie Larch: My gran used to say elves came down for the apple blossom. Nobody's come for it in forty years.
     <<jump Ask_HettieLarch_Menu>>
 -> You and Jennet Carrow and the washing stone. Can I help? <<if quest_state("quest.favour-washing-stone") == "not_started">>
     Hettie Larch: You can tell her it's mine. Or find another stone that isn't a heap of silt. Either.
@@ -1625,6 +1820,11 @@ title: Ask_SybilYeadon_Menu
     <<topic_heard topic.sybil.town-talk>>
     Sybil Yeadon: {rumour(dice(1000))}
     <<jump Ask_SybilYeadon_Menu>>
+-> Ask about the moor tracks. <<if topic_open("topic.sybil.hunter-moor")>> #pc:background.hunter
+    <<topic_heard topic.sybil.hunter-moor>>
+    Sybil Yeadon: You read ground, I can see it. The moor's full of boot prints that go nowhere this month. Men waiting.
+    Sybil Yeadon: I'll sell you birds cheaper than the market. Hunters stick together.
+    <<jump Ask_SybilYeadon_Menu>>
 -> Your pies smell good. Why is nobody buying? <<if quest_state("quest.favour-sybil-pies") == "not_started">>
     Sybil Yeadon: Because I'm from the moor, and the moor blew up their mine. Apparently. Somebody they trust would have to be seen eating one.
     <<quest_start quest.favour-sybil-pies>>
@@ -1688,6 +1888,11 @@ title: Ask_Lark_Menu
 -> Ask about what people are saying. <<if topic_open("topic.lark.town-talk")>>
     <<topic_heard topic.lark.town-talk>>
     Lark: {rumour(dice(1000))}
+    <<jump Ask_Lark_Menu>>
+-> Ask about the back ways through town. <<if topic_open("topic.lark.urchin-ways")>> #pc:background.street-urchin
+    <<topic_heard topic.lark.urchin-ways>>
+    Lark: You ran streets too? Then you know the drain under the counting-house goes all the way to the stream.
+    Lark: Don't tell the watch. Don't tell anyone. It's mine.
     <<jump Ask_Lark_Menu>>
 -> Durgan Ironvein needs an apprentice. <<if quest_state("quest.favour-durgan-apprentice") == "active" and !flag("flag.favour-durgan-apprentice-lark")>>
     Lark: No. ...How much does he pay?
@@ -1757,6 +1962,21 @@ title: Ask_AgnaPike_Menu
     <<topic_heard topic.pike.town-talk>>
     Goodwife Agna Pike: {rumour(dice(1000))}
     <<jump Ask_AgnaPike_Menu>>
+-> Ask about the old names for herbs. <<if topic_open("topic.pike.elf-herbs")>> #pc:ancestry.elf
+    <<topic_heard topic.pike.elf-herbs>>
+    Goodwife Agna Pike: You call feverfew by a name I've only read. Tell me the others. I'll write them down.
+    Goodwife Agna Pike: In trade, take a salve. You'll need it before I need your names.
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about the sick in the Diggings. <<if topic_open("topic.pike.cleric-sick")>> #pc:class.cleric
+    <<topic_heard topic.pike.cleric-sick>>
+    Goodwife Agna Pike: You can heal? Then come to Shack Lane with me tomorrow. There's a cough there my herbs won't touch.
+    Goodwife Agna Pike: I'll owe you. The Diggings will owe you more.
+    <<jump Ask_AgnaPike_Menu>>
+-> Ask about the cold in your hand. <<if topic_open("topic.pike.mark-hand")>> #pc:mark.2
+    <<topic_heard topic.pike.mark-hand>>
+    Goodwife Agna Pike: Show me. Hm. That's not frost and it's not burn. I've no salve for it.
+    Goodwife Agna Pike: Keep it warm. And keep it covered. Some here would call it a sign.
+    <<jump Ask_AgnaPike_Menu>>
 -> Goodbye.
 ===
 
@@ -1798,6 +2018,20 @@ title: Ask_WillThatcher_Menu
     <<topic_heard topic.will.town-talk>>
     Will Thatcher: {rumour(dice(1000))}
     <<jump Ask_WillThatcher_Menu>>
+-> Ask about the stakes in the strips. <<if topic_open("topic.will.the-stakes")>>
+    <<topic_heard topic.will.the-stakes>>
+    Will Thatcher: Lot fourteen? For valuation? That's my strip and my father's strip. I'll have every farmer in Old Dell at that counting-house door by noon.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about the strips and the soil. <<if topic_open("topic.will.farmhand-strips")>> #pc:background.farmhand
+    <<topic_heard topic.will.farmhand-strips>>
+    Will Thatcher: You've had a plough in your hands. You know what a valuer's stake means, then. It means they're counting what's mine as theirs.
+    Will Thatcher: Help with the hay one morning and I'll owe you more than coin.
+    <<jump Ask_WillThatcher_Menu>>
+-> Ask about Old Dell families. <<if topic_open("topic.will.human-valley")>> #pc:ancestry.human
+    <<topic_heard topic.will.human-valley>>
+    Will Thatcher: You've the look of the valley. Whose are you? No matter. Any Old Dell blood is welcome at my table.
+    Will Thatcher: The Thatchers have held these strips since before the first shaft. We'll hold them after the last one.
+    <<jump Ask_WillThatcher_Menu>>
 -> Goodbye.
 ===
 
@@ -1838,6 +2072,14 @@ title: Ask_NicolasColdwell_Menu
 -> Ask about what people are saying. <<if topic_open("topic.nicolas.town-talk")>>
     <<topic_heard topic.nicolas.town-talk>>
     Nicolas Coldwell: {rumour(dice(1000))}
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about the cart in the ditch. <<if topic_open("topic.nicolas.the-cart")>>
+    <<topic_heard topic.nicolas.the-cart>>
+    Nicolas Coldwell: My cousin's cart? In the ditch? Then the Banners have the horse and I have no flour. Thank you for telling me. I'll send the boys down for the salt before the rain gets it.
+    <<jump Ask_NicolasColdwell_Menu>>
+-> Ask about the fox's earth. <<if topic_open("topic.nicolas.the-fox")>>
+    <<topic_heard topic.nicolas.the-fox>>
+    Nicolas Coldwell: A fox. Of course it was a fox. I'll tell the green it wasn't the children, and I'll tell it loud.
     <<jump Ask_NicolasColdwell_Menu>>
 -> Anything wrong at the mill? <<if quest_state("quest.favour-mill-sluice") == "not_started">>
     Nicolas Coldwell: Someone opens my sluice at night. Every morning the race is dry and the wheel's sulking. Catch them for me.
@@ -1927,6 +2169,11 @@ title: Ask_DewberryGoodbody_Menu
 -> Ask about what people are saying. <<if topic_open("topic.dewberry-goodbody.town-talk")>>
     <<topic_heard topic.dewberry-goodbody.town-talk>>
     Dewberry Goodbody: {rumour(dice(1000))}
+    <<jump Ask_DewberryGoodbody_Menu>>
+-> Ask about the Lucky Strike's kitchen. <<if topic_open("topic.dewberry-goodbody.halfling-kitchen")>> #pc:ancestry.halfling
+    <<topic_heard topic.dewberry-goodbody.halfling-kitchen>>
+    Dewberry Goodbody: Finally, somebody tall enough to reach the crocks and short enough to understand why I don't.
+    Dewberry Goodbody: There's a pie in the warming oven with your name on it. Not literally. I'm out of letters.
     <<jump Ask_DewberryGoodbody_Menu>>
 -> Anything you need for the kitchen? <<if quest_state("quest.favour-dewberry-trout") == "not_started">>
     Dewberry Goodbody: Trout. Three good ones. From above the mine, mind; what comes out of the grey water tastes of pennies.
@@ -2035,6 +2282,11 @@ title: Ask_DunstanPole_Menu
     <<topic_heard topic.dunstan-pole.town-talk>>
     Dunstan Pole: {rumour(dice(1000))}
     <<jump Ask_DunstanPole_Menu>>
+-> Ask about dowsing for silver. <<if topic_open("topic.dunstan-pole.sorcerer-dowsing")>> #pc:class.sorcerer
+    <<topic_heard topic.dunstan-pole.sorcerer-dowsing>>
+    Dunstan Pole: You feel it too? The pull, under the hill? Everyone laughs when I say it.
+    Dunstan Pole: Then you're not laughing. Good. It's strongest by the old adit, west of the Diggings.
+    <<jump Ask_DunstanPole_Menu>>
 -> Goodbye.
 ===
 
@@ -2113,6 +2365,11 @@ title: Ask_EzraCoyle_Menu
     <<topic_heard topic.ezra-coyle.town-talk>>
     Ezra Coyle: {rumour(dice(1000))}
     <<jump Ask_EzraCoyle_Menu>>
+-> Ask about work for a miner without a shift. <<if topic_open("topic.ezra-coyle.human-work")>> #pc:ancestry.human
+    <<topic_heard topic.ezra-coyle.human-work>>
+    Ezra Coyle: You're not Compact, so you won't take my place. Good. Then I can tell you the truth. The Compact gets the shifts. We get the shacks.
+    Ezra Coyle: If the mine opens and it's the same as before, there'll be a fight. I'd rather it wasn't with you.
+    <<jump Ask_EzraCoyle_Menu>>
 -> Goodbye.
 ===
 
@@ -2145,6 +2402,11 @@ title: Ask_FaithThatcher_Menu
 -> Ask about what people are saying. <<if topic_open("topic.faith-thatcher.town-talk")>>
     <<topic_heard topic.faith-thatcher.town-talk>>
     Faith Thatcher: {rumour(dice(1000))}
+    <<jump Ask_FaithThatcher_Menu>>
+-> Ask about the sick cow in the byre. <<if topic_open("topic.faith-thatcher.farmhand-byre")>> #pc:background.farmhand
+    <<topic_heard topic.faith-thatcher.farmhand-byre>>
+    Faith Thatcher: Bloat, I think. You'd know it if you saw it.
+    Faith Thatcher: You would? Then come look. Feverfew from Agna, and walk her slow. Thank you.
     <<jump Ask_FaithThatcher_Menu>>
 -> Goodbye.
 ===
@@ -2299,6 +2561,11 @@ title: Ask_HobbTwins_Menu
     <<topic_heard topic.hobb-twins.town-talk>>
     The Hobb Twins: {rumour(dice(1000))}
     <<jump Ask_HobbTwins_Menu>>
+-> Ask about locks and picks. <<if topic_open("topic.hobb-twins.rogue-locks")>> #pc:class.rogue
+    <<topic_heard topic.hobb-twins.rogue-locks>>
+    The Hobb Twins: You've got clever fingers. We sell picks. Not to everyone. You're not everyone.
+    The Hobb Twins: Half price, because you'll know if we cheat you.
+    <<jump Ask_HobbTwins_Menu>>
 -> Goodbye.
 ===
 
@@ -2331,6 +2598,11 @@ title: Ask_JemTarrow_Menu
 -> Ask about what people are saying. <<if topic_open("topic.jem-tarrow.town-talk")>>
     <<topic_heard topic.jem-tarrow.town-talk>>
     Jem Tarrow: {rumour(dice(1000))}
+    <<jump Ask_JemTarrow_Menu>>
+-> Ask about a deal between professionals. <<if topic_open("topic.jem-tarrow.merchant-deals")>> #pc:background.merchant
+    <<topic_heard topic.jem-tarrow.merchant-deals>>
+    Jem Tarrow: Ah, one of us. Then let's not waste time. I've got a crate nobody's asked about, and I'm not asking either.
+    Jem Tarrow: Keep away from anything with a raven stamped on it. That's free advice. The last I'll give.
     <<jump Ask_JemTarrow_Menu>>
 -> That Grey Company spear on the wall. Whose was it? <<if quest_state("quest.favour-ursel-spear") == "not_started">>
     Jem Tarrow: The watchwoman's. Gill. Pawned it for her sister's sake, and here it hangs. Eight silver and it's yours.
@@ -2393,6 +2665,11 @@ title: Ask_KitVarley_Menu
     <<topic_heard topic.kit-varley.town-talk>>
     Kit Varley: {rumour(dice(1000))}
     <<jump Ask_KitVarley_Menu>>
+-> Ask about your bow and hers. <<if topic_open("topic.kit-varley.hunter-bow")>> #pc:background.hunter
+    <<topic_heard topic.kit-varley.hunter-bow>>
+    Kit Varley: Yew, and a hunter's nock on it. Not a soldier's. I can tell.
+    Kit Varley: There's a buck on the east ridge that's beaten me twice. If you take him, bring me the story.
+    <<jump Ask_KitVarley_Menu>>
 -> Goodbye.
 ===
 
@@ -2425,6 +2702,11 @@ title: Ask_LaySister_Menu
 -> Ask about what people are saying. <<if topic_open("topic.lay-sister.town-talk")>>
     <<topic_heard topic.lay-sister.town-talk>>
     The Lay Sister: {rumour(dice(1000))}
+    <<jump Ask_LaySister_Menu>>
+-> Ask about the chapel stores, as one who's kept them. <<if topic_open("topic.lay-sister.acolyte-stores")>> #pc:background.acolyte
+    <<topic_heard topic.lay-sister.acolyte-stores>>
+    The Lay Sister: You've counted candles for a priest before, I can tell by how you look at the shelf. The wax is short. Someone's taking it.
+    The Lay Sister: Tallow from Hesketh's is half the price and twice the smoke. Tell Nell I sent you.
     <<jump Ask_LaySister_Menu>>
 -> Goodbye.
 ===
@@ -2525,6 +2807,11 @@ title: Ask_NettleTumblebank_Menu
     <<topic_heard topic.nettle-tumblebank.town-talk>>
     Nettle Tumblebank: {rumour(dice(1000))}
     <<jump Ask_NettleTumblebank_Menu>>
+-> Ask about the hens and the Tumblebank family. <<if topic_open("topic.nettle-tumblebank.halfling-hens")>> #pc:ancestry.halfling
+    <<topic_heard topic.nettle-tumblebank.halfling-hens>>
+    Nettle Tumblebank: You're not a Tumblebank, are you? From down the Merrow side? No? Shame. We'd have had you for supper.
+    Nettle Tumblebank: Have an egg. Have two. Wilber won't miss them.
+    <<jump Ask_NettleTumblebank_Menu>>
 -> Goodbye.
 ===
 
@@ -2557,6 +2844,11 @@ title: Ask_OrrinShaw_Menu
 -> Ask about what people are saying. <<if topic_open("topic.orrin-shaw.town-talk")>>
     <<topic_heard topic.orrin-shaw.town-talk>>
     Orrin Shaw: {rumour(dice(1000))}
+    <<jump Ask_OrrinShaw_Menu>>
+-> Ask about who comes and goes by the stables. <<if topic_open("topic.orrin-shaw.rogue-stables")>> #pc:class.rogue
+    <<topic_heard topic.orrin-shaw.rogue-stables>>
+    Orrin Shaw: You move quiet. Like the ones who come at night for the grey horse.
+    Orrin Shaw: They pay me not to see. I'd rather you knew than nobody.
     <<jump Ask_OrrinShaw_Menu>>
 -> Durgan wants an apprentice. Interested? <<if quest_state("quest.favour-durgan-apprentice") == "active">>
     Orrin Shaw: The forge? I'm for the Grey Company, me. Spears, not horseshoes.
@@ -2781,6 +3073,15 @@ title: Ask_QuinceHayward_Menu
     <<topic_heard topic.quince-hayward.town-talk>>
     Quince Hayward: {rumour(dice(1000))}
     <<jump Ask_QuinceHayward_Menu>>
+-> Ask about the fox's earth. <<if topic_open("topic.quince.the-fox")>>
+    <<topic_heard topic.quince.the-fox>>
+    Quince Hayward: Feathers and a whole wing? That's my grey goose. And I called Lark a thief to her face. I'll be buying that child a pie.
+    <<jump Ask_QuinceHayward_Menu>>
+-> Ask about grafting the old trees. <<if topic_open("topic.quince-hayward.farmhand-graft")>> #pc:background.farmhand
+    <<topic_heard topic.quince-hayward.farmhand-graft>>
+    Quince Hayward: Grafting! Somebody young who knows a whip from a cleft. The old pippins need it doing before frost.
+    Quince Hayward: Take a jug of the cider. A grafter never pays for cider on my land.
+    <<jump Ask_QuinceHayward_Menu>>
 -> Trouble in the orchard? <<if quest_state("quest.favour-quince-ditch") == "not_started">>
     Quince Hayward: Grey water off the hill, every wet week, sitting round my bottom row. A short ditch would take it. My back won't.
     <<quest_start quest.favour-quince-ditch>>
@@ -2960,6 +3261,16 @@ title: Ask_WilberTumblebank_Menu
     <<topic_heard topic.wilber-tumblebank.town-talk>>
     Wilber Tumblebank: {rumour(dice(1000))}
     <<jump Ask_WilberTumblebank_Menu>>
+-> Ask about the night watch at the Diggings gate. <<if topic_open("topic.wilber-tumblebank.guard-night")>> #pc:background.guard
+    <<topic_heard topic.wilber-tumblebank.guard-night>>
+    Wilber Tumblebank: Another night-watch face! Then you know the trick. Count the carts in and count them out.
+    Wilber Tumblebank: Two came in last week that never went out. I told Sergeant Moss. She wrote it down. That's all.
+    <<jump Ask_WilberTumblebank_Menu>>
+-> Ask about a halfling on the gate. <<if topic_open("topic.wilber-tumblebank.halfling-gate")>> #pc:ancestry.halfling
+    <<topic_heard topic.wilber-tumblebank.halfling-gate>>
+    Wilber Tumblebank: They put me on the gate because nobody thinks a halfling's watching. They're wrong.
+    Wilber Tumblebank: Three nights ago a man with a raven ring went through the Diggings gate at the second bell. I didn't stop him. I'm one halfling.
+    <<jump Ask_WilberTumblebank_Menu>>
 -> Goodbye.
 ===
 
@@ -2996,6 +3307,11 @@ title: Ask_WilmotGorse_Menu
 -> Ask about what people are saying. <<if topic_open("topic.wilmot-gorse.town-talk")>>
     <<topic_heard topic.wilmot-gorse.town-talk>>
     Sergeant Wilmot Gorse: {rumour(dice(1000))}
+    <<jump Ask_WilmotGorse_Menu>>
+-> Ask about the old campaigns. <<if topic_open("topic.wilmot-gorse.veteran-campaigns")>> #pc:background.succession-war-veteran
+    <<topic_heard topic.wilmot-gorse.veteran-campaigns>>
+    Sergeant Wilmot Gorse: Which company? Ha! We were across the river from each other at the ford. You were the ones with the good boots.
+    Sergeant Wilmot Gorse: Hale keeps the old roll. Ask him about the dead at the ford. He'll give you a cup for remembering.
     <<jump Ask_WilmotGorse_Menu>>
 -> Something on your mind, Sergeant? <<if quest_state("quest.favour-gorse-face") == "not_started">>
     Sergeant Wilmot Gorse: That fiddler at the Strike. I know that face. Can't place it. It's driving me mad. Find out for me.

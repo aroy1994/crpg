@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.ezra-coyle.human-work",
+      "subject": "work for a miner without a shift",
+      "lines": [
+        "You're not Compact, so you won't take my place. Good. Then I can tell you the truth. The Compact gets the shifts. We get the shacks.",
+        "If the mine opens and it's the same as before, there'll be a fight. I'd rather it wasn't with you."
+      ],
+      "unlock": [],
+      "identity": "ancestry.human",
+      "closes": true,
+      "remember": "mem.ezra-coyle.shifts-confided"
+    },
+    {
       "id": "topic.ezra-coyle.town-talk",
       "subject": "what people are saying",
       "lines": [],

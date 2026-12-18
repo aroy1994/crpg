@@ -707,6 +707,12 @@ namespace Crpg.Game.Dialogue
         /// depend on who the player is.</summary>
         public string PlayerBackground => Party.MainCharacter?.Build.BackgroundId ?? string.Empty;
 
+        /// <summary>FF-13: pc_is(id): the player character is this ancestry, heritage, background, class or saint, or the Mark shows at stage N ("mark.N").</summary>
+        public bool PlayerIs(string id) => Crpg.Game.World.Identity.Matches(Party, id);
+
+        /// <summary>FF-13: the tag an identity option shows ("[Dwarf]").</summary>
+        public string IdentityTag(string id) => Crpg.Game.World.Identity.Tag(Party.Registry, id);
+
         public string PlayerClass => Party.MainCharacter?.Build.ClassId ?? string.Empty;
 
         public string PlayerSaint => Party.MainCharacter?.Build.SaintId ?? string.Empty;

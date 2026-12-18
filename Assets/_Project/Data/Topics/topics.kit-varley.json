@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.kit-varley.hunter-bow",
+      "subject": "your bow and hers",
+      "lines": [
+        "Yew, and a hunter's nock on it. Not a soldier's. I can tell.",
+        "There's a buck on the east ridge that's beaten me twice. If you take him, bring me the story."
+      ],
+      "unlock": [],
+      "identity": "background.hunter",
+      "closes": true,
+      "remember": "mem.kit-varley.bow-kind"
+    },
+    {
       "id": "topic.kit-varley.town-talk",
       "subject": "what people are saying",
       "lines": [],

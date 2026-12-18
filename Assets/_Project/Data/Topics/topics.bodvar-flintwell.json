@@ -59,6 +59,18 @@
       "closes": true
     },
     {
+      "id": "topic.bodvar.miner-props",
+      "subject": "the props in the new gallery",
+      "lines": [
+        "A human who knows props. Rare. The new gallery props were cut a hand short. Somebody saved silver and spent lives.",
+        "Don't say I said so. Say you saw it."
+      ],
+      "unlock": [],
+      "identity": "background.miner",
+      "closes": true,
+      "remember": "mem.bodvar-flintwell.props-confided"
+    },
+    {
       "id": "topic.bodvar.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -78,6 +78,11 @@ namespace Crpg.Data
             {
                 yield return new ContentReference(topic.Id + " leads", topic.Leads, typeof(QuestData));
             }
+
+            foreach (var topic in Topics.Where(t => !string.IsNullOrEmpty(t?.Identity) && !t.Identity.StartsWith("mark.")))
+            {
+                yield return new ContentReference(topic.Id + " identity", topic.Identity, typeof(ContentItem));
+            }
         }
     }
 
@@ -110,6 +115,12 @@ namespace Crpg.Data
 
         /// <summary>Once heard, the topic is gone from the menu (Lady Thorne won't speak of her son twice).</summary>
         public bool Closes { get; set; }
+
+        /// <summary>
+        /// FF-13: who may ask: an ancestry, heritage, background, class or saint id, or "mark.N" (null for anyone). The
+        /// menu shows the option with that item's name as a tag ("[Miner] Ask about...").
+        /// </summary>
+        public string Identity { get; set; }
 
         /// <summary>The answer is a town rumour drawn at random (<see cref="TalkSettingsData.Rumours"/>).</summary>
         public bool Rumours { get; set; }

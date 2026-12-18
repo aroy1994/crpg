@@ -46,6 +46,31 @@
       ]
     },
     {
+      "id": "topic.fennick.scholar-reagents",
+      "subject": "reagents and their sources",
+      "lines": [
+        "You know your salts. Then you'll know this is the wrong colour for blasting powder from Merrow. Somebody mixed this themselves.",
+        "I'll swear to that before Lady Thorne, if it comes to it."
+      ],
+      "unlock": [],
+      "identity": "background.scholar",
+      "closes": true,
+      "remember": "mem.fennick.powder-confided",
+      "sets": "flag.ff13-powder-mixed"
+    },
+    {
+      "id": "topic.fennick.sorcerer-blood",
+      "subject": "the power in your blood",
+      "lines": [
+        "You don't use a book. Interesting. Do you know where it comes from? Most don't.",
+        "Be careful near the deep gallery. Old things answer old blood."
+      ],
+      "unlock": [],
+      "identity": "class.sorcerer",
+      "closes": true,
+      "remember": "mem.fennick.blood-confided"
+    },
+    {
       "id": "topic.fennick.town-talk",
       "subject": "what people are saying",
       "lines": [],

@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-raven-ring",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "raven ring",
+  "description": "FF-13: Wilber Tumblebank told a fellow halfling of a raven-ringed man at the Diggings gate.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

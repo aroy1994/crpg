@@ -42,6 +42,9 @@ namespace Crpg.UI.Dialogue
     public sealed class DialoguePanel : DialoguePresenterBase
     {
         public const string MarkTag = "mark";
+
+        /// <summary>FF-13: "#pc:background.miner" on an option.</summary>
+        public const string IdentityTagPrefix = "pc:";
         /// <remarks>Z-4 (R5-24): the name shows without brackets ("[The Mark]" stays the tag on the Mark's options).</remarks>
         public const string MarkSpeaker = "The Mark";
 
@@ -476,6 +479,13 @@ namespace Crpg.UI.Dialogue
         private ShownOption Describe(DialogueOption option)
         {
             var text = option.Line.TextWithoutCharacterName.Text;
+            // FF-13: an option only this character gets says why ("[Dwarf]", "[Miner]").
+            var who = option.Line.Metadata?.FirstOrDefault(m => m.StartsWith(IdentityTagPrefix, StringComparison.Ordinal));
+            if (who != null)
+            {
+                text = Api.IdentityTag(who.Substring(IdentityTagPrefix.Length)) + " " + text;
+            }
+
             DialogueCheck check;
             try
             {

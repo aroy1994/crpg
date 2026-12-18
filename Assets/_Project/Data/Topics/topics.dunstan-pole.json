@@ -26,6 +26,19 @@
       "unlock": []
     },
     {
+      "id": "topic.dunstan-pole.sorcerer-dowsing",
+      "subject": "dowsing for silver",
+      "lines": [
+        "You feel it too? The pull, under the hill? Everyone laughs when I say it.",
+        "Then you're not laughing. Good. It's strongest by the old adit, west of the Diggings."
+      ],
+      "unlock": [],
+      "identity": "class.sorcerer",
+      "closes": true,
+      "remember": "mem.dunstan-pole.pull-confided",
+      "sets": "flag.ff13-dowsing"
+    },
+    {
       "id": "topic.dunstan-pole.town-talk",
       "subject": "what people are saying",
       "lines": [],

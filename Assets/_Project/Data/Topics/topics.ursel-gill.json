@@ -44,6 +44,19 @@
       ]
     },
     {
+      "id": "topic.ursel.veteran-raven",
+      "subject": "the raven badges",
+      "lines": [
+        "You were in the war. Then you've seen that raven before. On Blackwood's riders, at the end.",
+        "Seeing it on letters in this town makes my teeth ache."
+      ],
+      "unlock": [],
+      "identity": "background.succession-war-veteran",
+      "closes": true,
+      "remember": "mem.ursel-gill.raven-confided",
+      "sets": "flag.ff13-raven-badge"
+    },
+    {
       "id": "topic.ursel.town-talk",
       "subject": "what people are saying",
       "lines": [],

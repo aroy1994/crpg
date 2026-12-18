@@ -45,6 +45,18 @@
       ]
     },
     {
+      "id": "topic.humphrey.rogue-cards",
+      "subject": "the cards up his sleeve",
+      "lines": [
+        "Oh. You saw that. You'd only see that if you did it yourself.",
+        "Professional courtesy, then. I'll stay out of your marks if you stay out of mine."
+      ],
+      "unlock": [],
+      "identity": "class.rogue",
+      "closes": true,
+      "remember": "mem.humphrey-raine.cards-confided"
+    },
+    {
       "id": "topic.humphrey.town-talk",
       "subject": "what people are saying",
       "lines": [],

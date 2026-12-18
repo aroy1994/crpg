@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-coombs-lamp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "coombs lamp",
+  "description": "FF-13: Hester told the party of Jory Coombs's spare lamp under the north gallery steps.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

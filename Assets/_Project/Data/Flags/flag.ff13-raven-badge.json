@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-raven-badge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "raven badge",
+  "description": "FF-13: Ursel Gill told a veteran the raven seal was Blackwood's badge in the war.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

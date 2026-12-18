@@ -44,6 +44,18 @@
       ]
     },
     {
+      "id": "topic.col.human-ravensmoor",
+      "subject": "Ravensmoor, where he's from",
+      "lines": [
+        "You know the moor? Scarsby's two days north. My mam still lives there.",
+        "If you're going that way, tell her I'm eating. I'm not, but tell her."
+      ],
+      "unlock": [],
+      "identity": "ancestry.human",
+      "closes": true,
+      "remember": "mem.col-beckett.home-kind"
+    },
+    {
       "id": "topic.col.town-talk",
       "subject": "what people are saying",
       "lines": [],

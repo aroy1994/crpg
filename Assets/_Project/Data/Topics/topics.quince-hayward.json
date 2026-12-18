@@ -39,6 +39,18 @@
       "closes": true
     },
     {
+      "id": "topic.quince-hayward.farmhand-graft",
+      "subject": "grafting the old trees",
+      "lines": [
+        "Grafting! Somebody young who knows a whip from a cleft. The old pippins need it doing before frost.",
+        "Take a jug of the cider. A grafter never pays for cider on my land."
+      ],
+      "unlock": [],
+      "identity": "background.farmhand",
+      "closes": true,
+      "remember": "mem.quince-hayward.graft-kind"
+    },
+    {
       "id": "topic.quince-hayward.town-talk",
       "subject": "what people are saying",
       "lines": [],

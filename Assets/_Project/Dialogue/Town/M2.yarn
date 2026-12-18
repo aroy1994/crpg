@@ -368,6 +368,16 @@ Captain Hale: You want an escort into the Deepdelve. Fifteen crowns for one good
         Captain Hale: Fifteen. I've got men to feed, and none of them eat words.
         <<jump M2_HaleNoDeal>>
     <<endif>>
+-> I held the ford against Blackwood. Ten, soldier to soldier. <<if pc_is("background.succession-war-veteran") and copper() >= 1000>> #pc:background.succession-war-veteran #line:ff13_hale_veteran
+    <<pay_copper 1000>>
+    <<set_flag flag.m2-paid-company true>>
+    <<standing individual.captain-hale 5>>
+    Captain Hale: The ford. Saints. Ten it is, and a cup after, if we live.
+-> Ten crowns, and I'll fight in your line myself if it comes to it. <<if pc_is("class.fighter") and copper() >= 1000>> #pc:class.fighter #line:ff13_hale_fighter
+    <<pay_copper 1000>>
+    <<set_flag flag.m2-paid-company true>>
+    <<standing individual.captain-hale 2>>
+    Captain Hale: You've the shoulders for it. Ten. Don't make me collect on that.
 -> I can't pay that. #line:m2_hale_cant
     <<jump M2_HaleNoDeal>>
 <<jump M2_HaleWren>>
@@ -464,6 +474,10 @@ Hettie Larch: Sheets, shirts and secrets, love. A penny for the first two. The t
         Hettie Larch: And I'll keep hearing it, for free, while you pay. Come back with pennies.
         <<stop>>
     <<endif>>
+-> I grew up behind washing lines like these. You know I'm good for it. <<if pc_is("background.street-urchin")>> #pc:background.street-urchin #line:ff13_hettie_urchin
+    Hettie Larch: Ha! One of the lane kids, grown up. Go on then, this one's free.
+-> A penny's for strangers. Here's what I'll trade you instead. <<if pc_is("background.merchant")>> #pc:background.merchant #line:ff13_hettie_merchant
+    Hettie Larch: A trader. Fine, fine. You'll owe me a bolt of Merrow linen, mind.
 -> Never mind. #line:m2_hettie_leave
     <<stop>>
 Hettie Larch: I do Master Penn's shirts. Fennimore's man. Beautiful linen. Ink on every cuff.
@@ -515,6 +529,13 @@ Osric Penn: Lady Thorne's new investigator. How exciting. House Fennimore is alw
         <<set_flag flag.m2-penn-refused true>>
         Osric Penn: Fennimore's ledgers are as private as a confessional. More, in fact. Priests gossip.
     <<endif>>
+-> My family has banked with Fennimore for three generations. Shall I write to your masters? <<if pc_is("background.minor-noble")>> #pc:background.minor-noble #line:ff13_penn_noble
+    <<standing individual.osric-penn -2>>
+    Osric Penn: There's no need to involve the House. None at all.
+    <<jump M2_PennTalks>>
+-> I've read ledgers like yours. Ink on the cuffs, debts in the grate. <<if pc_is("background.merchant")>> #pc:background.merchant #line:ff13_penn_merchant
+    Osric Penn: Ah. A professional. Then we can skip the dance.
+    <<jump M2_PennTalks>>
 -> Nine people died. Tell me, or I'll tell the whole town you wouldn't. #check:intimidation:15 #line:m2_penn_intimidate
     <<if check_passed()>>
         Osric Penn: There's no need for that. None at all. Very well.

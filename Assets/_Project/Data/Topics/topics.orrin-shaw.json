@@ -26,6 +26,19 @@
       "unlock": []
     },
     {
+      "id": "topic.orrin-shaw.rogue-stables",
+      "subject": "who comes and goes by the stables",
+      "lines": [
+        "You move quiet. Like the ones who come at night for the grey horse.",
+        "They pay me not to see. I'd rather you knew than nobody."
+      ],
+      "unlock": [],
+      "identity": "class.rogue",
+      "closes": true,
+      "remember": "mem.orrin-shaw.night-confided",
+      "sets": "flag.ff13-grey-horse"
+    },
+    {
       "id": "topic.orrin-shaw.town-talk",
       "subject": "what people are saying",
       "lines": [],

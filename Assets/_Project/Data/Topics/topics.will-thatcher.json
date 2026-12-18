@@ -53,6 +53,30 @@
       "closes": true
     },
     {
+      "id": "topic.will.farmhand-strips",
+      "subject": "the strips and the soil",
+      "lines": [
+        "You've had a plough in your hands. You know what a valuer's stake means, then. It means they're counting what's mine as theirs.",
+        "Help with the hay one morning and I'll owe you more than coin."
+      ],
+      "unlock": [],
+      "identity": "background.farmhand",
+      "closes": true,
+      "remember": "mem.will-thatcher.farmhand-kind"
+    },
+    {
+      "id": "topic.will.human-valley",
+      "subject": "Old Dell families",
+      "lines": [
+        "You've the look of the valley. Whose are you? No matter. Any Old Dell blood is welcome at my table.",
+        "The Thatchers have held these strips since before the first shaft. We'll hold them after the last one."
+      ],
+      "unlock": [],
+      "identity": "ancestry.human",
+      "closes": true,
+      "remember": "mem.will-thatcher.dell-kind"
+    },
+    {
       "id": "topic.will.town-talk",
       "subject": "what people are saying",
       "lines": [],

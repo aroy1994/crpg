@@ -54,6 +54,19 @@
       "closes": true
     },
     {
+      "id": "topic.hester.miner-pit",
+      "subject": "the pit, as one who's worked it",
+      "lines": [
+        "You dug beside Jory, didn't you? He talked about you. Said you were the only one who ever checked his props twice.",
+        "He kept a second lamp under the north gallery steps. Nobody else knew. Maybe you'll find it."
+      ],
+      "unlock": [],
+      "identity": "background.miner",
+      "closes": true,
+      "remember": "mem.hester-coombs.pit-confided",
+      "sets": "flag.ff13-coombs-lamp"
+    },
+    {
       "id": "topic.hester.town-talk",
       "subject": "what people are saying",
       "lines": [],

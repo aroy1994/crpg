@@ -26,6 +26,18 @@
       "unlock": []
     },
     {
+      "id": "topic.hobb-twins.rogue-locks",
+      "subject": "locks and picks",
+      "lines": [
+        "You've got clever fingers. We sell picks. Not to everyone. You're not everyone.",
+        "Half price, because you'll know if we cheat you."
+      ],
+      "unlock": [],
+      "identity": "class.rogue",
+      "closes": true,
+      "remember": "mem.hobb-twins.locks-kind"
+    },
+    {
       "id": "topic.hobb-twins.town-talk",
       "subject": "what people are saying",
       "lines": [],

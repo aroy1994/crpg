@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-drain-known",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "drain known",
+  "description": "FF-13: Lark showed a fellow street child the drain under the counting-house.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

@@ -156,3 +156,16 @@ New IDs: content type `TownStates` (11 `townstate.silverdell.*`), 38 `bark.wren.
   - Yarn commands `camp_cook`, `camp_watch`, `camp_tend`, `camp_talk_played`, `camp_sleep`; functions `camp_kind`, `camp_talk`.
 - New text (draft): `Dialogue/Camp/Camp.yarn`.
 - Placeholder: until real sitting clips arrive, the party kneels at the fire.
+
+## FF-13: Who you are matters
+- Dialogue options now depend on who the player character is: ancestry, background, class, saint, or how far the Mark shows.
+  - In Yarn, the condition is `pc_is("<id>")` and the option is tagged `#pc:<id>`. The game shows a small tag before the option, made from the item's own name ("[Dwarf]", "[Miner]", "[Cleric]", "[The Mark]").
+  - Townsfolk topics take a new `identity` field, so a topic opens only for that character.
+- 59 tagged options in all. Every background, release ancestry and player class has at least 3. There are 2 for clerics of St. Wendel and 2 for the Mark at stage 2.
+  - 53 are townsfolk topics. Examples: a dwarf talks Compact business with Brunna; a miner hears from Hester Coombs where Jory kept his spare lamp; a cleric blesses Lettice Ashworth's sons; a sorcerer hears about the Collegium licence from Brother Kell; a scholar reads the assay with Master Brack.
+  - 6 are on the main quest (M2): a veteran or a fighter gets Captain Hale's escort for ten crowns; a street urchin or a merchant gets Hettie's gossip with no check; a minor noble or a merchant opens Penn with no check.
+  - Effects: a check skipped, a price lowered, information, a story flag, or a memory that warms the person.
+- Fixed in passing: FF-10's 12 found-story topics were in the data but missing from `AskAbout.yarn`, so they never showed in game. The FF-13 generator now adds every missing topic, and a test checks that every topic can be asked.
+- New IDs: Yarn function `pc_is`; 53 `topic.*` identity topics; 9 flags `flag.ff13-*` (coombs-lamp, assay-read, powder-mixed, drain-known, raven-badge, herb-names, raven-ring, grey-horse, dowsing).
+- New text (draft): the identity topic lines in `Data/Topics`, and 6 options in `M2.yarn` (line IDs `ff13_*`).
+- Not done: the world-building chat's identity doc hasn't arrived, so all of this is drafted per rule 4. Heritages are supported but have no options yet. Favour options are left for that doc.

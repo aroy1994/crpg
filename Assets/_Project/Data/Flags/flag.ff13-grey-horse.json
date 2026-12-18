@@ -1,0 +1,10 @@
+{
+  "id": "flag.ff13-grey-horse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "grey horse",
+  "description": "FF-13: Orrin Shaw told a rogue about the night riders who take the grey horse.",
+  "type": "bool",
+  "default": false,
+  "setBy": "FF-13 identity topic (Dialogue/Town/AskAbout.yarn)."
+}

@@ -42,6 +42,18 @@
       "unlock": []
     },
     {
+      "id": "topic.sybil.hunter-moor",
+      "subject": "the moor tracks",
+      "lines": [
+        "You read ground, I can see it. The moor's full of boot prints that go nowhere this month. Men waiting.",
+        "I'll sell you birds cheaper than the market. Hunters stick together."
+      ],
+      "unlock": [],
+      "identity": "background.hunter",
+      "closes": true,
+      "remember": "mem.sybil-yeadon.moor-kind"
+    },
+    {
       "id": "topic.sybil.town-talk",
       "subject": "what people are saying",
       "lines": [],
