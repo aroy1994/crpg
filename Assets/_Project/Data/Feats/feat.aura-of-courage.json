@@ -1,0 +1,21 @@
+{
+  "id": "feat.aura-of-courage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Courage",
+  "description": "You stand firm and others stand with you. Whenever you become frightened, the value is 1 lower, and at the end of your turn each ally in your aura reduces its frightened value by 1.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    },
+    {
+      "text": "holy sanctification"
+    }
+  ],
+  "needsEngineSupport": true
+}

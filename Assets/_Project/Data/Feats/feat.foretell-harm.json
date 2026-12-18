@@ -1,0 +1,18 @@
+{
+  "id": "feat.foretell-harm",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foretell Harm",
+  "description": "You glimpse more pain in your target's future. At the start of its next turn it takes damage equal to twice the spell's rank, of the same type, as some small mishap befalls it. It is then immune for 24 hours.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per round",
+  "requirements": "Your previous action was to Cast a non-cantrip spell that dealt damage.",
+  "needsEngineSupport": true
+}

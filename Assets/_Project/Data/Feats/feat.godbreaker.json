@@ -1,0 +1,23 @@
+{
+  "id": "feat.godbreaker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Godbreaker",
+  "description": "You fling your foe 20 feet into the air, leap after it and make an unarmed Strike. Each time you hit you can repeat this up to twice more, 20 feet higher each time, keeping your hold. If any Strike misses, the technique ends and you both fall, taking falling damage. If all three hit, you slam it into the ground for your unarmed Strike damage plus falling damage, landing unhurt beside it with your hold intact.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "3",
+  "requirements": "You have a creature grabbed or restrained.",
+  "prerequisites": [
+    {
+      "feat": "feat.crushing-grab"
+    },
+    {
+      "feat": "feat.whirling-throw"
+    }
+  ],
+  "needsEngineSupport": true
+}

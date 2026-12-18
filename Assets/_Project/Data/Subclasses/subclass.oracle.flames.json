@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.flames",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flames",
+  "description": "Fire, the heart of the hearth and the sun, burns within you. Domains: dust, fire, star, sun. Curse of engulfing flames: while cursebound you are on fire, taking persistent fire damage equal to your cursebound value with any fire resistance suppressed, and you shed light like a torch. The flames die down while you Refocus or are unconscious.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.acrobatics"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.ignition"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.breathe-fire"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.blazing-bolt"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.fireball"
+    }
+  ],
+  "initialFocusSpell": "spell.incendiary-aura",
+  "advancedFocusSpell": "spell.whirling-flames",
+  "greaterFocusSpell": "spell.flaming-fusillade",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.foretell-harm"
+      ]
+    }
+  ]
+}

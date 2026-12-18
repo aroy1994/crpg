@@ -1,0 +1,21 @@
+{
+  "id": "feat.aura-of-righteousness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Righteousness",
+  "description": "Your aura blunts unholy power and keeps the unholy from slipping away. You and allies in it gain resistance 5 to unholy spells, Strikes and other effects, and if a teleportation effect would take an unholy creature out of your aura, the aura tries to counteract it using your devotion spells' rank and DC.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    },
+    {
+      "text": "holy sanctification"
+    }
+  ],
+  "needsEngineSupport": true
+}

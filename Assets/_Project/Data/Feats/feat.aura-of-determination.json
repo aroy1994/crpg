@@ -1,0 +1,18 @@
+{
+  "id": "feat.aura-of-determination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Determination",
+  "description": "Your aura guards against powers that twist mind and body. You and allies in it gain a +1 status bonus to saves against mental, morph and polymorph effects.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    }
+  ],
+  "needsEngineSupport": true
+}

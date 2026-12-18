@@ -1,0 +1,28 @@
+{
+  "id": "feat.knowledge-of-shapes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knowledge of Shapes",
+  "description": "Inspiration pushes your spells past their usual bounds. You use Reach Spell or Widen Spell as a free action.",
+  "traits": [
+    "trait.cursebound",
+    "trait.oracle",
+    "trait.spellshape"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.reach-spell"
+        },
+        {
+          "feat": "feat.widen-spell"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

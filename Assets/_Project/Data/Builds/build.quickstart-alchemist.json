@@ -1,0 +1,66 @@
+{
+  "id": "build.quickstart-alchemist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pell Marrow",
+  "description": "Quick-start alchemist: a human apothecary's apprentice with a powder licence, a satchel of vials and a habit of throwing them.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.religion",
+  "backgroundId": "background.herbalist",
+  "classId": "class.alchemist",
+  "subclassIds": [
+    "subclass.alchemist.bomber"
+  ],
+  "boosts": {
+    "ancestry": [
+      "intelligence",
+      "dexterity"
+    ],
+    "background": "constitution",
+    "backgroundFree": "intelligence",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.arcana",
+    "skill.medicine",
+    "skill.society",
+    "skill.stealth",
+    "skill.thievery",
+    "skill.acrobatics",
+    "skill.diplomacy"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.far-lobber"
+  ],
+  "weapons": [
+    "item.crossbow",
+    "item.dagger"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.bolts",
+    "item.alchemists-toolkit",
+    "item.alchemists-fire-lesser",
+    "item.alchemists-fire-lesser",
+    "item.acid-flask-lesser",
+    "item.elixir-of-life-minor"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.2",
+    "hair": "hair.short",
+    "skinColor": "#d9a77c",
+    "hairColor": "#4a3020",
+    "eyeColor": "#5a6a4a",
+    "clothingColor": "#4a5a3a"
+  },
+  "portrait": "portrait.placeholder-7"
+}

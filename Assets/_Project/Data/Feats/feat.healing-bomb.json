@@ -1,0 +1,14 @@
+{
+  "id": "feat.healing-bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Healing Bomb",
+  "description": "You can add a foaming catalyst to an elixir of life so it can be thrown. As an Interact action you throw it at a creature within 20 feet, which is affected as if it drank it; each living creature adjacent to it regains Hit Points equal to the elixir's number of healing dice.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

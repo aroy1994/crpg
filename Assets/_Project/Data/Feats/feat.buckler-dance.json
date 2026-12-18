@@ -1,0 +1,20 @@
+{
+  "id": "feat.buckler-dance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Buckler Dance",
+  "description": "You keep your buckler spinning toward every attack, and count as having it raised as long as you meet Raise a Shield's requirements.",
+  "traits": [
+    "trait.stance",
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding a buckler.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

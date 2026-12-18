@@ -85,6 +85,36 @@ namespace Crpg.Game.Combat.Actions
                 yield return HuntPreyAct;
             }
 
+            // HH-4: the Player Core 2 classes' level-1 moves.
+            if (combatant.Features.Contains(ClassMoves.FlurryOfBlows))
+            {
+                yield return new FlurryOfBlowsAction();
+            }
+
+            if (combatant.Features.Contains(ClassMoves.ConfidentFinisher))
+            {
+                foreach (var weapon in combatant.HeldWeapons.Where(ClassMoves.PreciseWeapon))
+                {
+                    yield return new ConfidentFinisherAction(weapon);
+                }
+            }
+
+            if (combatant.Features.Contains(ClassMoves.DeviseAStratagem))
+            {
+                yield return new DeviseAStratagemAction();
+            }
+
+            if (combatant.Features.Contains(ClassMoves.QuickAlchemy) && ResourcePoolsMax(combatant) > 0)
+            {
+                var types = combatant.SubclassIds.Contains(ClassMoves.Bomber)
+                    ? new[] { Rules.Damage.DamageTypes.Acid, Rules.Damage.DamageTypes.Cold, Rules.Damage.DamageTypes.Electricity, Rules.Damage.DamageTypes.Fire }
+                    : new[] { Rules.Damage.DamageTypes.Acid };
+                foreach (var type in types)
+                {
+                    yield return new VialBombAction(VialBombAction.Vial(type), combatant);
+                }
+            }
+
             foreach (var action in combatant.StateActions)
             {
                 yield return action;
@@ -177,5 +207,7 @@ namespace Crpg.Game.Combat.Actions
 
             return actions;
         }
+
+        private static int ResourcePoolsMax(Combatant combatant) => Reactions.ResourcePools.Max(combatant, ClassMoves.VersatileVials);
     }
 }

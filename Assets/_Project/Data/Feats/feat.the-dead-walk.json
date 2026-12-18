@@ -1,0 +1,28 @@
+{
+  "id": "feat.the-dead-walk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Dead Walk",
+  "description": "Two ghostly warriors appear within 30 feet and each Strike an adjacent enemy using your spell attack modifier, dealing 4d6 spirit damage. They can flank with each other and with your side, and vanish when your next turn starts. At cursebound 2 three warriors come, and at cursebound 3 four.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.oracle.ancestors"
+        },
+        {
+          "subclass": "subclass.oracle.battle"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

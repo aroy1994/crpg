@@ -1,0 +1,10 @@
+{
+  "id": "subclass.barbarian.superstition",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Superstition",
+  "description": "You distrust magic to the bone. Learning or casting a spell, or using an item that casts one, is anathema to you; if you do, you lose this instinct's abilities and feats until you spend a day of downtime recentering yourself. While raging you gain a +2 status bonus to saves against magic, and your Rage damage is 3, or 4 against a creature you've seen cast a spell in the last hour. When you Rage, you also regain Hit Points equal to the temporary Hit Points it gave you (once every 10 minutes). If you willingly accept a magical effect while raging, you are frightened 1 and can't drop below frightened 1 while it lasts. Specialization (7th): Rage damage becomes 7, or 8 against spellcasters you've seen (13 or 16 with greater weapon specialization). Raging resistance: all damage from spells of two traditions you choose (arcane and occult, arcane and primal, divine and occult, or divine and primal).",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct"
+}

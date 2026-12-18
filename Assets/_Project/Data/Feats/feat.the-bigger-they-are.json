@@ -1,0 +1,15 @@
+{
+  "id": "feat.the-bigger-they-are",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "The Bigger They Are",
+  "description": "You dart around a creature at least one size larger than you, using Tumble Through on it with these results. Success: you pass through its space as difficult terrain, and if you make it through, it gains weakness to your precision damage equal to half your level against your next attack this turn. Critical success: the weakness lasts until the end of your turn. Failure: you stop and trigger reactions as if leaving your starting square. Critical failure: as failure, and you fall prone. If you lack the Speed to get through, it counts as a failure.",
+  "traits": [
+    "trait.bravado",
+    "trait.swashbuckler"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

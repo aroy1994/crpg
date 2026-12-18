@@ -1,0 +1,16 @@
+{
+  "id": "feat.guardians-deflection-swashbuckler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guardian's Deflection",
+  "description": "You knock the blow aside, giving your ally a +2 circumstance bonus to AC against it, which downgrades the hit as the trigger requires. You gain panache until the end of your next turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An ally within your melee reach is hit by an attacker you can see, and a +2 circumstance bonus to its AC would turn a critical hit into a hit or a hit into a miss.",
+  "requirements": "You wield a single one-handed melee weapon and have your other hands free.",
+  "needsEngineSupport": true
+}

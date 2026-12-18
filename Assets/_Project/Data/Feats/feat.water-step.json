@@ -1,0 +1,13 @@
+{
+  "id": "feat.water-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Water Step",
+  "description": "You can Stride across water and other surfaces that can't hold your weight, as long as you don't end your movement on one.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

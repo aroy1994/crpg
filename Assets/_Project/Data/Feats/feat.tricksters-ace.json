@@ -1,0 +1,16 @@
+{
+  "id": "feat.tricksters-ace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trickster's Ace",
+  "description": "You keep a contingency up your sleeve. During daily preparations, set a trigger (as for Ready) and choose a spell of 4th rank or lower from any tradition that can target one creature, including you, with no cost and a casting time of 10 minutes or less. When the trigger happens, the spell takes effect on you alone. Overly complicated triggers may fail. It is then spent until your next preparations.",
+  "traits": [
+    "trait.concentrate",
+    "trait.investigator"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "The trigger you set during your daily preparations happens.",
+  "needsEngineSupport": true
+}

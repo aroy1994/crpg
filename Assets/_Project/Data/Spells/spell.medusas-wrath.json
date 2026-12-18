@@ -1,0 +1,21 @@
+{
+  "id": "spell.medusas-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Medusa's Wrath",
+  "description": "Your blow carries a petrifying curse. Make an unarmed Strike. On a hit the target is slowed 1 (slowed 2 on a critical hit) and attempts a Fortitude save at the end of each of its turns, an incapacitation effect: a failure adds 1 to the slowed value (2 on a critical failure) and a success removes 1. If the slow ever leaves it unable to act, it turns to stone for good. The spell ends when it is petrified or the slow is gone.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 8,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that makes a Strike, and a growing slow that ends in petrification."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.swashbuckler.opportune-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Opportune Riposte",
+  "description": "You make the most of a foe's fumble: make a melee Strike against it, or try to Disarm it of the weapon it used.",
+  "classId": "class.swashbuckler",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "actions": "reaction",
+  "trigger": "An enemy within your reach critically fails a Strike against you."
+}

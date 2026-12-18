@@ -1,0 +1,13 @@
+{
+  "id": "feat.craft-philosophers-stone",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Craft Philosopher's Stone",
+  "description": "Your research has borne its greatest fruit. You learn the formula for the philosopher's stone.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

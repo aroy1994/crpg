@@ -1,0 +1,13 @@
+{
+  "id": "feat.clotting-elixirs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clotting Elixirs",
+  "description": "Your healing brews thicken the blood. A living creature that drinks one of your infused healing elixirs can at once attempt a DC 10 flat check to end any persistent bleed damage.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

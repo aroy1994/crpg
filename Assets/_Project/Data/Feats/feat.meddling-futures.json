@@ -1,0 +1,16 @@
+{
+  "id": "feat.meddling-futures",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Meddling Futures",
+  "description": "You open yourself to whatever spirit answers. Roll 1d4. Your next action must be the kind that spirit likes, and it helps; any other action needs a DC 6 flat check or is lost. 1 warrior: a Strike, with +1 status to hit and +2 status to damage (+6 at cursebound 3). 2 adept: a Perception check or skill action, with a +1 status bonus (+2 at cursebound 3). 3 sage: Cast a Spell, with a status bonus to its damage or healing equal to its rank (rank + 3 at cursebound 3). 4 wanderer: a Stride (or Fly, Climb or Burrow), with a +10-foot status bonus to Speed (+20 at cursebound 3).",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

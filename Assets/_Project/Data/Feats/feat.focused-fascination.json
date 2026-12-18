@@ -1,0 +1,18 @@
+{
+  "id": "feat.focused-fascination",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Focused Fascination",
+  "description": "When you use Fascinating Performance in a fight against a single target, a success is enough to fascinate it rather than a critical success.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.fascinating-performance"
+    }
+  ],
+  "needsEngineSupport": true
+}

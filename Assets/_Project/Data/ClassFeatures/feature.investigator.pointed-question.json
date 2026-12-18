@@ -1,0 +1,16 @@
+{
+  "id": "feature.investigator.pointed-question",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pointed Question",
+  "description": "You ask a question that charms or needles a non-allied creature you can see. Attempt a Diplomacy check against its Will DC; it is then immune for 1 hour. Critical success: it must answer directly (though not necessarily truthfully), you gain a +4 circumstance bonus to your Perception DC if it Lies, and its body language leaves it off-guard to your stratagem Strike before the end of your turn. Success: as critical success, but the bonus is +2. Failure: it can refuse to answer. Critical failure: it can refuse, and its attitude toward you worsens by one step.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.investigator",
+    "trait.linguistic",
+    "trait.mental"
+  ],
+  "classId": "class.investigator",
+  "actions": "1"
+}

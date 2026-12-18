@@ -1,0 +1,17 @@
+{
+  "id": "feat.friendly-toss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Friendly Toss",
+  "description": "You hurl a friend into the fight. Pick up an adjacent ally your size or smaller and throw them to an empty space you can see within 30 feet. The movement doesn't trigger reactions, and they land on their feet unhurt. If they land within reach of an enemy, they can use their reaction to make a melee Strike against it.",
+  "traits": [
+    "trait.barbarian",
+    "trait.manipulate",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are adjacent to an ally and have at least one hand free.",
+  "needsEngineSupport": true
+}

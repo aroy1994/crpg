@@ -1,0 +1,18 @@
+{
+  "id": "feat.empiricists-eye",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Empiricist's Eye",
+  "description": "One look from you says enough. Your Point Out loses the auditory trait, so allies don't need to hear you, and a creature you Point Out is off-guard to your allies until the start of your next turn. If you have Blind-Fight, your allies gain its benefits against a creature made off-guard this way.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.empiricism"
+    }
+  ],
+  "needsEngineSupport": true
+}

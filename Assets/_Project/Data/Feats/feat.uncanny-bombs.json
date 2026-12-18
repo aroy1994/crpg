@@ -1,0 +1,18 @@
+{
+  "id": "feat.uncanny-bombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Uncanny Bombs",
+  "description": "Your bombs find their mark. They have a 60-foot range increment, the circumstance bonus to AC a target gets from cover is 1 lower against them, and you automatically succeed at the flat check to hit a concealed target.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.far-lobber"
+    }
+  ],
+  "needsEngineSupport": true
+}

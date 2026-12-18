@@ -1,0 +1,22 @@
+{
+  "id": "subclass.investigator.forensic-medicine",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forensic Medicine",
+  "description": "Bodies tell you what criminals hoped to hide: bruises, breaks, blood and the insects that come after. You're trained in Medicine and gain the Forensic Acumen and Battle Medicine feats. When your Battle Medicine succeeds, the target regains extra Hit Points equal to your level, and is immune to your Battle Medicine for only 1 hour instead of 1 day.",
+  "traits": [],
+  "classId": "class.investigator",
+  "choice": "methodology",
+  "trainedSkills": [
+    "skill.medicine"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.battle-medicine",
+        "feat.forensic-acumen"
+      ]
+    }
+  ]
+}

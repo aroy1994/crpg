@@ -1,0 +1,25 @@
+{
+  "id": "feat.lie-detector",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lie Detector",
+  "description": "You read the sweat and the stammer. You gain a +1 circumstance bonus to Sense Motive and to your Perception DC against Lies. Once you know someone lied to you, you gain a +1 circumstance bonus to your next Deception, Diplomacy, Intimidation or Performance check against them within 1 minute (or +1 to your investigation bonus if that applies).",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.investigator.empiricism"
+        },
+        {
+          "subclass": "subclass.investigator.interrogation"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

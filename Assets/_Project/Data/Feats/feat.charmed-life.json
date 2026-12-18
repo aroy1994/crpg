@@ -1,0 +1,21 @@
+{
+  "id": "feat.charmed-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Charmed Life",
+  "description": "Luck finds you when it counts. You gain a +2 circumstance bonus to the save, and if you succeed you gain panache until the end of your next turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You attempt a saving throw, before you roll.",
+  "prerequisites": [
+    {
+      "attribute": "charisma",
+      "minimum": 2
+    }
+  ],
+  "needsEngineSupport": true
+}

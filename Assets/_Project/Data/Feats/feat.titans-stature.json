@@ -1,0 +1,18 @@
+{
+  "id": "feat.titans-stature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Titan's Stature",
+  "description": "You grow larger still. When you use Giant's Stature, you can become Huge instead, gaining 10 feet of reach if you were Medium or smaller.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.giants-stature"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.lethal-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lethal Finisher",
+  "description": "You strike for a vital organ. Make a Strike; on a hit, instead of your precise strike finisher damage the target attempts a Fortitude save against your class DC, one degree worse if you critically hit. It takes 6 precision damage on a critical success, 6d6 on a success, 12d6 on a failure and 18d6 on a critical failure.",
+  "traits": [
+    "trait.death",
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "text": "precise strike 6d6"
+    }
+  ],
+  "needsEngineSupport": true
+}

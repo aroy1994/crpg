@@ -1,0 +1,24 @@
+{
+  "id": "feat.shooting-stars-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shooting Stars Stance",
+  "description": "You take a stance for throwing shuriken at blinding speed. While in it, you can use shuriken with monk feats and abilities that normally need unarmed attacks.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.monastic-weaponry"
+    }
+  ],
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

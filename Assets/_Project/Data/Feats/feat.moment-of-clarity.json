@@ -1,0 +1,16 @@
+{
+  "id": "feat.moment-of-clarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moment of Clarity",
+  "description": "You hold your rage back for a breath to think straight. Until the end of this turn, you can use concentrate actions even if they lack the rage trait.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

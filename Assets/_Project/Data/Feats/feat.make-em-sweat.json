@@ -1,0 +1,18 @@
+{
+  "id": "feat.make-em-sweat",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Make 'em Sweat",
+  "description": "Your questions rattle a suspect. When your Pointed Question succeeds, the target is also frightened 1 (frightened 2 on a critical success). This part is an emotion and fear effect; the rest of Pointed Question still works on targets immune to fear.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.interrogation"
+    }
+  ],
+  "needsEngineSupport": true
+}

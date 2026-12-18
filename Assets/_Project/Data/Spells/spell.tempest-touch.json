@@ -1,0 +1,32 @@
+{
+  "id": "spell.tempest-touch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tempest Touch",
+  "description": "Icy churning water clings to the creature you touch, dealing 1d4 bludgeoning and 1d4 cold damage with a Fortitude save. Critical success: no effect. Success: half damage and a -5-foot circumstance penalty to its Speeds until the end of your next turn. Failure: full damage and a -10-foot penalty. Critical failure: double damage and a -10-foot penalty.",
+  "traits": [
+    "trait.cold",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon",
+    "trait.water"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 creature",
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The bludgeoning and cold damage each rise by 1d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs mixed damage types with a speed penalty that is circumstance rather than status."
+}

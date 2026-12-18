@@ -1,0 +1,23 @@
+{
+  "id": "spell.access-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Access Lore",
+  "description": "You sift divine knowledge for one subject. Choose a Lore skill: for the duration your rank in it equals your rank in oracle spellcasting.",
+  "traits": [
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a temporary Lore proficiency."
+}

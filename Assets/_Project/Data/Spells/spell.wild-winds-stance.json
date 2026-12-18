@@ -1,0 +1,23 @@
+{
+  "id": "spell.wild-winds-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wild Winds Stance",
+  "description": "You take a stance of rushing wind. You can make wind crash Strikes as ranged Strikes up to 30 feet (1d6 bludgeoning; brawling; agile, nonlethal, propulsive, unarmed) that ignore concealment and all cover, and you gain a +2 circumstance bonus to AC against ranged attacks.",
+  "traits": [
+    "trait.air",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.stance",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "until you leave the stance",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that starts a stance with its own ranged unarmed attack."
+}

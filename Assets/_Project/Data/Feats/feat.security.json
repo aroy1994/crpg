@@ -1,0 +1,18 @@
+{
+  "id": "feat.security",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Security",
+  "description": "Your protection follows an ally. You can cast shields of the spirit with 2 actions instead of 1 to give one ally in your aura a spirit shield of its own: for 1 minute it gets the spell's benefits even outside your aura and with your shield lowered. A new companion shield ends the old one.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.shields-of-the-spirit"
+    }
+  ],
+  "needsEngineSupport": true
+}

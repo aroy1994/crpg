@@ -1,0 +1,19 @@
+{
+  "id": "feat.great-cleave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Great Cleave",
+  "description": "Your weapon keeps going. When your Cleave also drops its target to 0 Hit Points, you can keep making melee Strikes, each against a creature adjacent to the last one you hit, until a Strike fails to drop its target or no such creature is left.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.cleave"
+    }
+  ],
+  "needsEngineSupport": true
+}

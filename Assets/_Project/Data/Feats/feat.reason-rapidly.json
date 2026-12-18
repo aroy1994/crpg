@@ -1,0 +1,14 @@
+{
+  "id": "feat.reason-rapidly",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reason Rapidly",
+  "description": "Your mind races through the clues. You use up to five Recall Knowledge actions at once, though abilities or free actions that normally trigger on Recall Knowledge don't trigger for these.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

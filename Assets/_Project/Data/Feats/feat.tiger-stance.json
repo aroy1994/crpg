@@ -1,0 +1,20 @@
+{
+  "id": "feat.tiger-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tiger Stance",
+  "description": "You crouch like a tiger and strike with tiger claws (1d8 slashing; brawling; agile, finesse, nonlethal, unarmed). A critical hit that deals damage also causes 1d4 persistent bleed damage. While your Speed is at least 20 feet, you can Step 10 feet instead of 5.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.wolf-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wolf Stance",
+  "description": "You drop low and bite with your hands like a wolf. You can make wolf jaw attacks (1d8 piercing; brawling; agile, backstabber, finesse, nonlethal, unarmed), which also gain the trip trait against a foe you're flanking.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

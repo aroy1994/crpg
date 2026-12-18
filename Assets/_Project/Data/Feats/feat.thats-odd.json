@@ -1,0 +1,13 @@
+{
+  "id": "feat.thats-odd",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "That's Odd",
+  "description": "When you enter a new place, such as a room or passage, you notice one thing that's out of place, if there is one, though not why, and never something obvious or a creature. You can Pursue a Lead about it even if you did so less than 10 minutes ago. Coming back to a place doesn't usually give you anything new unless much has changed.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

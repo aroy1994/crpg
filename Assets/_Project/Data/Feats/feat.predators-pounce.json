@@ -1,0 +1,22 @@
+{
+  "id": "feat.predators-pounce",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predator's Pounce",
+  "description": "You cross the ground in a blur and pounce. Stride up to your Speed, then make a Strike.",
+  "traits": [
+    "trait.barbarian",
+    "trait.flourish",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored or wearing light armor.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.animal"
+    }
+  ],
+  "needsEngineSupport": true
+}

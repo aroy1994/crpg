@@ -1,0 +1,15 @@
+{
+  "id": "feat.knockback-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knockback Strike",
+  "description": "Make an unarmed Strike. If it hits, you also try to Shove the target, using the same multiple attack penalty as the Strike; the Shove doesn't add to your penalty.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.shake-it-off",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shake It Off",
+  "description": "You turn your rage on your own weakness. Lower your frightened value by 1, and attempt a Fortitude save to shake off sickness as if you'd spent an action retching: on a critical success lower sickened by 3, on a success by 2, and on a failure by 1 (no change on a critical failure).",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

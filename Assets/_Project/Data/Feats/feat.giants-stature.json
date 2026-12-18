@@ -1,0 +1,23 @@
+{
+  "id": "feat.giants-stature",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant's Stature",
+  "description": "You swell to enormous size. You become Large, your reach grows by 5 feet, and you are clumsy 1 until your rage ends. Your gear grows with you.",
+  "traits": [
+    "trait.barbarian",
+    "trait.polymorph",
+    "trait.primal",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are Medium or smaller.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.giant"
+    }
+  ],
+  "needsEngineSupport": true
+}

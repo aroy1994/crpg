@@ -1,0 +1,18 @@
+{
+  "id": "feat.impossible-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Riposte",
+  "description": "You can also use Opportune Riposte when a foe outside your reach critically fails an attack roll against you. Against a ranged attack, your Strike turns the attack back: compare your roll to the attacker's AC, and on a hit deal your Strike's damage with the attack's damage type.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.swashbuckler.opportune-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

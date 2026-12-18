@@ -1,0 +1,19 @@
+{
+  "id": "feat.deitys-domain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Saint's Domain",
+  "description": "You carry one of your saint's aspects. Choose one of your saint's domains; you gain its initial domain spell as a devotion spell, which adds a Focus Point to your pool.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "choice": {
+    "kind": "domain"
+  },
+  "focusSpell": {
+    "from": "domain",
+    "which": "initial"
+  }
+}

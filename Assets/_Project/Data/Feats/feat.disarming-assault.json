@@ -1,0 +1,22 @@
+{
+  "id": "feat.disarming-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disarming Assault",
+  "description": "You hit hard enough to knock a weapon loose. Make a melee Strike; if it hits, you can also attempt an Athletics check to Disarm that enemy.",
+  "traits": [
+    "trait.barbarian",
+    "trait.flourish",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

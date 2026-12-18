@@ -1,0 +1,20 @@
+{
+  "id": "spell.battlefield-persistence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battlefield Persistence",
+  "description": "Nothing turns you aside in battle. You gain a +2 status bonus to the save, and against an incapacitation effect you count as 2 levels higher.",
+  "traits": [
+    "trait.concentrate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You are about to attempt a saving throw.",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a reaction spell that boosts a save before the roll."
+}

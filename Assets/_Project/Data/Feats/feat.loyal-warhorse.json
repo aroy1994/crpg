@@ -1,0 +1,18 @@
+{
+  "id": "feat.loyal-warhorse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Loyal Warhorse",
+  "description": "Your bond with your mount cannot be broken. Your Faithful Steed becomes a mature animal companion, and it never attacks you, even under magical compulsion.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.faithful-steed"
+    }
+  ],
+  "needsEngineSupport": true
+}

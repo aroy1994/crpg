@@ -1,0 +1,19 @@
+{
+  "id": "feat.mercy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mercy",
+  "description": "Your touch soothes body or mind. You can cast lay on hands on a living creature with 2 actions instead of 1; if you do, you can try to counteract one condition on it. Choose a mercy when you take this feat: body (blinded, dazzled, deafened, enfeebled, sickened), grace (clumsy, grabbed, paralyzed) or mind (fleeing, frightened, stupefied). You can take this feat up to three times, choosing a different mercy each time.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.lay-on-hands"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

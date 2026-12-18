@@ -1,0 +1,18 @@
+{
+  "id": "feat.aura-of-life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Life",
+  "description": "Your aura holds back the void. You and allies in it gain resistance 5 to void damage and a +1 status bonus to saves against void effects.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    }
+  ],
+  "needsEngineSupport": true
+}

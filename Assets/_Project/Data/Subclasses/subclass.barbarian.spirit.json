@@ -1,0 +1,10 @@
+{
+  "id": "subclass.barbarian.spirit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit",
+  "description": "Spirits stir around you, and your rage is a kind of possession by them. When you Rage you can raise your Rage damage to 3 and make it spirit damage; if you do, your attacks gain the effects of a ghost touch rune and your Rage gains the divine and spirit traits. Specialization (7th): spirit Rage damage becomes 7 (13 with greater weapon specialization). Raging resistance: void damage, and all damage from the attacks and abilities of undead.",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct"
+}

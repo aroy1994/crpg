@@ -1,0 +1,18 @@
+{
+  "id": "feat.ongoing-strategy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ongoing Strategy",
+  "description": "You study everyone all the time. A Strike for which you didn't Devise a Stratagem still deals precision damage equal to your number of strategic strike dice, if the weapon would have qualified for Intelligence with a stratagem.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.investigator.strategic-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

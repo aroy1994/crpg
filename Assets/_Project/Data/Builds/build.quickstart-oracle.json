@@ -1,0 +1,65 @@
+{
+  "id": "build.quickstart-oracle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Edda Starling",
+  "description": "Quick-start oracle: a human tavern-keeper's daughter whom the night sky would not leave alone, and who now carries its stars and its curse.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.medicine",
+  "backgroundId": "background.barkeep",
+  "classId": "class.oracle",
+  "subclassIds": [
+    "subclass.oracle.cosmos"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma",
+      "constitution"
+    ],
+    "background": "charisma",
+    "backgroundFree": "constitution",
+    "key": "charisma",
+    "free": [
+      "charisma",
+      "constitution",
+      "wisdom",
+      "dexterity"
+    ]
+  },
+  "trainedSkills": [
+    "skill.society",
+    "skill.survival",
+    "skill.intimidation"
+  ],
+  "feats": [
+    "feat.cooperative-nature"
+  ],
+  "spells": [
+    "spell.divine-lance",
+    "spell.vitality-lash",
+    "spell.shield",
+    "spell.stabilize",
+    "spell.guidance",
+    "spell.heal",
+    "spell.bless",
+    "spell.command"
+  ],
+  "weapons": [
+    "item.staff"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.4",
+    "hair": "hair.long",
+    "skinColor": "#e8c8a8",
+    "hairColor": "#1a1a2a",
+    "eyeColor": "#6a7aa0",
+    "clothingColor": "#2a3a5a"
+  },
+  "portrait": "portrait.placeholder-6"
+}

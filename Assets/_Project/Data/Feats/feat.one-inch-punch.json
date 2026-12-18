@@ -1,0 +1,19 @@
+{
+  "id": "feat.one-inch-punch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One-Inch Punch",
+  "description": "You pour everything into one tight blow. Make an unarmed Strike; on a hit it deals one extra weapon damage die if you spent 2 actions, or two if you spent 3. The extra dice double at 10th level and triple at 18th.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2-3",
+  "prerequisites": [
+    {
+      "classFeature": "feature.monk.expert-strikes"
+    }
+  ],
+  "needsEngineSupport": true
+}

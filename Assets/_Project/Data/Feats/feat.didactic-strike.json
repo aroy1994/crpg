@@ -1,0 +1,18 @@
+{
+  "id": "feat.didactic-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Didactic Strike",
+  "description": "You show everyone the weak spot. When you use Shared Stratagem, you can choose up to 10 allies; the foe is off-guard to each one's first attack before your next turn, and each one's first hit deals an extra 2d6 precision damage.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shared-stratagem"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.awesome-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Awesome Blow",
+  "description": "Your Knockback can flatten a foe. When you use Knockback, attempt an Athletics check against the target's Fortitude DC. Critical success: the critical success effects of a Shove and then a Trip. Success: the success effects of a Shove and then a Trip. Failure: just the normal Knockback.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.knockback"
+    }
+  ],
+  "needsEngineSupport": true
+}

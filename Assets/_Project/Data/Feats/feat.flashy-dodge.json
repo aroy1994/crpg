@@ -1,0 +1,23 @@
+{
+  "id": "feat.flashy-dodge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flashy Dodge",
+  "description": "You slip aside with a flourish, gaining a +2 circumstance bonus to AC against the attack. If it misses, you gain panache until the end of your next turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature you can see targets you with an attack.",
+  "requirements": "You aren't encumbered.",
+  "reaction": {
+    "triggers": [
+      "targeted"
+    ],
+    "target": "self",
+    "armorClassBonus": 2
+  },
+  "needsEngineSupport": true
+}

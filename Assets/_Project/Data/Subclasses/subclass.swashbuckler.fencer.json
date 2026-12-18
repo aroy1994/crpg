@@ -1,0 +1,13 @@
+{
+  "id": "subclass.swashbuckler.fencer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fencer",
+  "description": "You move with care, feinting and drawing foes into bad attacks. You are trained in Deception, and Create a Diversion and Feint gain the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.deception"
+  ]
+}

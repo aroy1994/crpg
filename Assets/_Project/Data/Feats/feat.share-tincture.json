@@ -1,0 +1,19 @@
+{
+  "id": "feat.share-tincture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Tincture",
+  "description": "You use Quick Tincture, and the item stays potent until the start of your next turn; you can then Interact to pass it to another creature, and if you throw it to them, the throw always succeeds. You still need a versatile vial.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.alchemical-sciences"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.sticky-bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sticky Bomb",
+  "description": "You can add a sticky additive to a bomb so it keeps burning. A creature hit by it also takes persistent damage of the same type as, and equal to, the bomb's listed splash damage (added to any persistent damage the bomb already deals).",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

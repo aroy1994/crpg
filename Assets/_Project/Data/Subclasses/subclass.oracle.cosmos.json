@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.cosmos",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cosmos",
+  "description": "The sun, moon and stars pull at you and lend you their power. Domains: darkness, moon, star, nothingness. Curse of the sky's call: you grow light and insubstantial. While cursebound you are enfeebled equal to your cursebound value and take that much as a status penalty to saves and DCs against forced movement.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.nature"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.light"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.dizzying-colors"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.darkness"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.moon-frenzy"
+    }
+  ],
+  "initialFocusSpell": "spell.spray-of-stars",
+  "advancedFocusSpell": "spell.interstellar-void",
+  "greaterFocusSpell": "spell.moonlight-bridge",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.oracular-warning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.furious-sprint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Sprint",
+  "description": "You charge in a straight line. Stride up to five times (eight if you spend 3 actions), all in a straight line. You can swap any Stride for a Balance, using Athletics instead of Acrobatics against the same DC.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2-3",
+  "needsEngineSupport": true
+}

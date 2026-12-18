@@ -1,0 +1,9 @@
+{
+  "id": "feature.alchemist.alchemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemy",
+  "description": "You understand how reagents react and can make alchemical items. You gain Alchemical Crafting and recognise any alchemical item you have the formula for. Your formula book starts with two common 1st-level alchemical formulas of your choice plus those from Alchemical Crafting and your research field, and you add two common formulas of any level you can make each time you level up. Each day during your preparations (advanced alchemy), you make up to 4 + your Intelligence modifier alchemical consumables from your book, of your level or lower, with no check, cost or lab needed (an alchemist's toolkit is enough). They are infused: they lose their power at your next daily preparations.",
+  "traits": [],
+  "classId": "class.alchemist"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.battle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battle",
+  "description": "The forces of war fill you with strength and a soldier's instincts. Domains: destruction, might, protection, zeal. Curse of the mortal warrior: you smell of steel and hear distant battle. Cursebound 1: weakness 2 to damage from spells, and any resistance or immunity to spells is suppressed. 2: -1 status penalty to saves against spells. 3: the weakness equals your level. 4: the penalty becomes -2.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.athletics"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.shield"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.sure-strike"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.telekinetic-maneuver"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.weapon-storm"
+    }
+  ],
+  "initialFocusSpell": "spell.weapon-trance",
+  "advancedFocusSpell": "spell.battlefield-persistence",
+  "greaterFocusSpell": "spell.revel-in-retribution",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.oracular-warning"
+      ]
+    }
+  ]
+}

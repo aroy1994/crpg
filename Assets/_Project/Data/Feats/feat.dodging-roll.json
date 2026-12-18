@@ -1,0 +1,21 @@
+{
+  "id": "feat.dodging-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dodging Roll",
+  "description": "You roll clear at the last instant. You Step and gain resistance to all the triggering damage equal to your level, or your level plus your Dexterity modifier if the Step takes you out of the area.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You take damage from an area effect that allows a Reflex save.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

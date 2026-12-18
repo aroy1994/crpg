@@ -1,0 +1,33 @@
+{
+  "id": "spell.shadows-web",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow's Web",
+  "description": "Grasping darkness bursts out of you, dealing 14d4 void damage to each creature in the area, with a Fortitude save. Success: half damage and enfeebled 1 for 1 round. Failure: full damage and enfeebled 2 for 1 round. Critical failure: double damage, stunned 1, enfeebled 2 for 1 round, and immobilized for 1 round or until it Escapes. Critical success: no effect.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 7,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "requirements": "You are in clinging shadows stance.",
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 30
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 2d4."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs the stance requirement and an Escape-able immobilize."
+}

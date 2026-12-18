@@ -1,0 +1,18 @@
+{
+  "id": "feat.improved-knockback",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Knockback",
+  "description": "Your successful Shoves push 5 feet farther (10 feet farther on a critical success), and you can follow that much farther too. A creature pushed into another creature or an obstacle takes 1d6 bludgeoning damage per 5 feet it couldn't move, and so does what it hit.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.knockback-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

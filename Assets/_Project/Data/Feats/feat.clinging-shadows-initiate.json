@@ -1,0 +1,22 @@
+{
+  "id": "feat.clinging-shadows-initiate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clinging Shadows Initiate",
+  "description": "You learn the clinging shadows stance qi spell, wrapping your limbs in sticky smoke. Entering the stance costs a Focus Point, but its shadow grasp Strikes don't.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.clinging-shadows-stance"
+  },
+  "needsEngineSupport": true
+}

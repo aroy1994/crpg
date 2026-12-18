@@ -1,0 +1,21 @@
+{
+  "id": "feat.advanced-revelation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Revelation",
+  "description": "Your mystery reveals more of itself. You learn its advanced revelation spell.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "initial revelation spell"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "advanced"
+  }
+}

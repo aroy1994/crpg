@@ -1,0 +1,18 @@
+{
+  "id": "feat.stunning-blows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stunning Blows",
+  "description": "When both Strikes of your Flurry of Blows target the same creature and either one hits and deals damage, you can try to stun it: it must succeed at a Fortitude save against your class DC or be stunned 1 (stunned 3 on a critical failure). This is an incapacitation effect.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.monk.flurry-of-blows"
+    }
+  ],
+  "needsEngineSupport": true
+}

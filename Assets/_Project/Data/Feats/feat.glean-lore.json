@@ -1,0 +1,16 @@
+{
+  "id": "feat.glean-lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glean Lore",
+  "description": "You reach into divine knowledge for answers. Roll a secret Religion check at a DC like Recall Knowledge, harder for topics far from your mystery. Critical success: you learn the truth or a useful clue. Success: two pieces of information, one true and one false, and you don't know which. Failure: one false piece. Critical failure: two false pieces.",
+  "traits": [
+    "trait.divine",
+    "trait.oracle",
+    "trait.secret"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

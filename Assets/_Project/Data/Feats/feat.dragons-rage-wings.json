@@ -1,0 +1,21 @@
+{
+  "id": "feat.dragons-rage-wings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon's Rage Wings",
+  "description": "Dragon wings in your dragon's colors burst from your back. While raging, you have a fly Speed equal to your land Speed. If you are flying when the rage ends, you sink gently and land on your feet unharmed. The action gains your dragon's tradition trait.",
+  "traits": [
+    "trait.barbarian",
+    "trait.morph",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.dragon"
+    }
+  ],
+  "needsEngineSupport": true
+}

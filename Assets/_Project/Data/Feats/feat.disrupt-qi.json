@@ -1,0 +1,15 @@
+{
+  "id": "feat.disrupt-qi",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Disrupt Qi",
+  "description": "You strike the pressure points that carry life. Make an unarmed Strike; if it damages a living creature, that creature takes 2d6 persistent void damage (3d6 from 18th level) and is enfeebled 1 until the persistent damage ends.",
+  "traits": [
+    "trait.monk",
+    "trait.void"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

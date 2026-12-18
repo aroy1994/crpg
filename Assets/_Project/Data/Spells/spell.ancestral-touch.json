@@ -1,0 +1,69 @@
+{
+  "id": "spell.ancestral-touch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Touch",
+  "description": "Your touch makes a creature see and feel the ancestors around you. It takes 2d4 mental damage with a Will save: no effect on a critical success, half damage on a success, full damage and frightened 1 on a failure, double damage and frightened 2 on a critical failure.",
+  "traits": [
+    "trait.emotion",
+    "trait.fear",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 living creature",
+  "defense": "will",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "effect": {
+    "target": "enemy",
+    "onlyCreatures": "living",
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "mental"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.frightened",
+        "value": 1,
+        "lasting": true
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.frightened",
+        "value": 2,
+        "lasting": true
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
+}

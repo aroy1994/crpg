@@ -1,0 +1,13 @@
+{
+  "id": "subclass.swashbuckler.gymnast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gymnast",
+  "description": "You shove, trip and wrestle your foes about with bold feats of strength. You are trained in Athletics, and Grapple, Reposition, Shove and Trip gain the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.athletics"
+  ]
+}

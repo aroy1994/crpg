@@ -1,0 +1,18 @@
+{
+  "id": "feat.advanced-efficient-alchemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Efficient Alchemy",
+  "description": "Your morning batches grow larger again. Advanced alchemy makes up to 8 + your Intelligence modifier items a day, or 10 + your Intelligence modifier from 16th level.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.efficient-alchemy"
+    }
+  ],
+  "needsEngineSupport": true
+}

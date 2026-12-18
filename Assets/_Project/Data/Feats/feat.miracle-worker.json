@@ -1,0 +1,14 @@
+{
+  "id": "feat.miracle-worker",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Miracle Worker",
+  "description": "You can bring back the freshly dead. You can give a major or true elixir of life to a creature dead for no more than 2 rounds; it returns to life with 1 Hit Point and wounded 1.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 18,
+  "featType": "class",
+  "frequency": "once every 10 minutes",
+  "needsEngineSupport": true
+}

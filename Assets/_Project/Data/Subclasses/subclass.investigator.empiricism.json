@@ -1,0 +1,27 @@
+{
+  "id": "subclass.investigator.empiricism",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Empiricism",
+  "description": "Everything comes down to the evidence. You're trained in one Intelligence-based skill of your choice, and you gain the That's Odd feat and the Expeditious Inspection free action.",
+  "traits": [],
+  "classId": "class.investigator",
+  "choice": "methodology",
+  "trainedOneOf": [
+    "skill.arcana",
+    "skill.crafting",
+    "skill.occultism",
+    "skill.society"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.investigator.expeditious-inspection"
+      ],
+      "grantedFeats": [
+        "feat.thats-odd"
+      ]
+    }
+  ]
+}

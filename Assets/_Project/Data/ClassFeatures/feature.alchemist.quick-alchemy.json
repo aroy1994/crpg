@@ -1,0 +1,13 @@
+{
+  "id": "feature.alchemist.quick-alchemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Alchemy",
+  "description": "You mix what you need on the spot. Either spend a versatile vial to make one alchemical consumable of your level or lower from your formula book, which stays potent until the start of your next turn, or make a short-lived quick vial usable only as a bomb or for your research field's vial option, which lasts until the end of this turn. Effects from Quick Alchemy items that would last longer than 10 minutes last 10 minutes.",
+  "traits": [
+    "trait.alchemist",
+    "trait.manipulate"
+  ],
+  "classId": "class.alchemist",
+  "actions": "1"
+}

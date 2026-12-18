@@ -1,0 +1,23 @@
+{
+  "id": "feat.leading-dance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Leading Dance",
+  "description": "You sweep a foe into your dance with a Performance check against its Will DC. Success: you both move 5 feet the same way, staying adjacent, without triggering its reactions (its movement is forced). Critical success: 10 feet. Failure: you can move 5 feet alone, triggering reactions as normal. Critical failure: you fall prone.",
+  "traits": [
+    "trait.bravado",
+    "trait.move",
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are adjacent to an enemy.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.performance",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

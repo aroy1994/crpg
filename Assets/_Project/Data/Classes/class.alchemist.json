@@ -1,0 +1,349 @@
+{
+  "id": "class.alchemist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemist",
+  "description": "A brewer of elixirs, poisons and things that go bang. Alchemists prepare a satchel of concoctions each morning and mix more on the spot in the middle of a fight.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-alchemist",
+  "hitPoints": 8,
+  "keyAttributeOptions": [
+    "intelligence"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.crafting"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "research-field",
+      "name": "Research Field",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.alchemical-bombs",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.alchemist.alchemy",
+        "feature.alchemist.versatile-vials",
+        "feature.alchemist.quick-alchemy",
+        "feature.alchemist.research-field",
+        "feature.alchemist.alchemist-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ],
+      "grantedFeats": [
+        "feat.alchemical-crafting"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "features": [
+        "feature.alchemist.field-discovery",
+        "feature.alchemist.powerful-alchemy"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.alchemical-bombs",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.alchemist.alchemical-weapon-expertise",
+        "feature.alchemist.will-expertise"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        },
+        {
+          "key": "perception",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.alchemist.alchemical-expertise",
+        "feature.alchemist.double-brew",
+        "feature.alchemist.perception-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.alchemist.advanced-vials",
+        "feature.alchemist.chemical-hardiness"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.alchemist.greater-field-discovery",
+        "feature.alchemist.medium-armor-expertise",
+        "feature.alchemist.weapon-specialization"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "reflex",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.alchemical-bombs",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.alchemist.alchemical-weapon-mastery",
+        "feature.alchemist.explosion-dodger"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.alchemist.abundant-vials",
+        "feature.alchemist.alchemical-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.alchemist.medium-armor-mastery"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "subclass.alchemist.mutagenist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mutagenist",
+  "description": "You chase strange changes of body and mind. Formulas: two common 1st-level mutagens. Field benefit: when you use a mutagen, you gain temporary Hit Points equal to your Intelligence modifier plus half your level, for 1 minute or until the mutagen ends, at most once a minute. Field vials: drinking a versatile vial suppresses one mutagen's drawback for 1 minute. Discovery (5th): if you dislike a Fortitude save while a mutagen affects you, you can end the mutagen to reroll (fortune). Advanced vials (11th): drinking a field vial also gives physical resistance equal to half your level for as long. Greater discovery (13th): you can benefit from two mutagens at once, keeping both drawbacks.",
+  "traits": [],
+  "classId": "class.alchemist",
+  "choice": "research-field"
+}

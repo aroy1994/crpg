@@ -1,0 +1,18 @@
+{
+  "id": "feat.armament-paragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Armament Paragon",
+  "description": "Add animated, greater fearsome, grievous, keen and greater vitalizing to your blessed armament's runes (and greater astral and greater brilliant if you have Radiant Armament). You can swap the chosen rune with a single action (concentrate, divine), though this doesn't restore limited uses.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.blessed-armament"
+    }
+  ],
+  "needsEngineSupport": true
+}

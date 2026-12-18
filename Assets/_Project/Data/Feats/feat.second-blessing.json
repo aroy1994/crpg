@@ -1,0 +1,18 @@
+{
+  "id": "feat.second-blessing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Second Blessing",
+  "description": "Your service earns another boon. Choose a second blessing of the devoted, different from your first, and gain its benefits.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.blessing-of-the-devoted"
+    }
+  ],
+  "needsEngineSupport": true
+}

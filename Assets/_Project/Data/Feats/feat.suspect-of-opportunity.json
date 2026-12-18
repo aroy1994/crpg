@@ -1,0 +1,20 @@
+{
+  "id": "feat.suspect-of-opportunity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Suspect of Opportunity",
+  "description": "When a stranger attacks, you make it part of your case: you use Person of Interest on it, within that feat's usual limit.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature you don't know to be tied to your investigations takes a hostile action against you in combat.",
+  "prerequisites": [
+    {
+      "feat": "feat.person-of-interest"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.surgical-shock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surgical Shock",
+  "description": "A few precise jabs leave a foe reeling. Attempt a Medicine check against the Fortitude DC of a target in your reach. Critical success: it is clumsy 3 or stupefied 3 (your choice) until the end of your next turn, then immune for 1 hour. Success: as critical success, but clumsy 2 or stupefied 2. Failure: you gain a +1 circumstance bonus to your next attack action against it this turn. Critical failure: no effect, and you trigger reactions as if you had used a manipulate action.",
+  "traits": [
+    "trait.attack",
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.forensic-medicine"
+    }
+  ],
+  "needsEngineSupport": true
+}

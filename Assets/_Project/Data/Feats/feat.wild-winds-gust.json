@@ -1,0 +1,23 @@
+{
+  "id": "feat.wild-winds-gust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wild Winds Gust",
+  "description": "You release a great crescent of wind. Make a wind crash Strike against every creature in a 30-foot cone or 60-foot line of your choice. They all count toward your multiple attack penalty, but the penalty only rises after the last one.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are in Wild Winds Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.wild-winds-initiate"
+    }
+  ],
+  "needsEngineSupport": true
+}

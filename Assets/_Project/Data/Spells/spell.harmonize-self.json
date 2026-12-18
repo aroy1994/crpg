@@ -1,0 +1,28 @@
+{
+  "id": "spell.harmonize-self",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harmonize Self",
+  "description": "You heal yourself one of two ways: you regain 8 Hit Points, or you try to counteract one poison or disease affecting you.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.monk",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 2,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing rises by 8."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs flat self-healing that heightens by 8, and the choice to counteract an affliction instead."
+}

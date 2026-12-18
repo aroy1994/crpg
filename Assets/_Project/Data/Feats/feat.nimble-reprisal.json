@@ -1,0 +1,18 @@
+{
+  "id": "feat.nimble-reprisal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nimble Reprisal",
+  "description": "You can deliver Retributive Strike from farther off. You can make it a ranged Strike against an enemy in range and in your aura, and if the enemy is just outside your reach (no more than 5 feet beyond it), you can Step as part of the reaction to bring it into reach before a melee Strike.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.justice"
+    }
+  ],
+  "needsEngineSupport": true
+}

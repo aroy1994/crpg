@@ -1,0 +1,25 @@
+{
+  "id": "feature.investigator.quick-tincture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Tincture",
+  "description": "You spend one of your versatile vials to brew an alchemical elixir or tool of your level or lower from your formula book, with no cost or check. It is infused and stays potent only until the end of this turn. You make versatile vials equal to your Intelligence modifier during your daily preparations.",
+  "traits": [
+    "trait.investigator",
+    "trait.manipulate"
+  ],
+  "classId": "class.investigator",
+  "actions": "1",
+  "resource": {
+    "id": "resource.versatile-vial",
+    "name": "Versatile vials",
+    "counts": [
+      {
+        "level": 1,
+        "count": 0
+      }
+    ],
+    "addAttribute": "intelligence",
+    "refill": "day"
+  }
+}

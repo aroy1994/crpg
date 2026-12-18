@@ -1,0 +1,21 @@
+{
+  "id": "feat.giants-lunge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant's Lunge",
+  "description": "You stretch out to hit foes beyond your normal reach. Until your rage ends, your melee weapons and unarmed attacks have 10-foot reach. This doesn't extend weapons that already have the reach trait, but it does add to reach from your size, such as Giant's Stature.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.giant"
+    }
+  ],
+  "needsEngineSupport": true
+}

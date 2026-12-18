@@ -1,0 +1,13 @@
+{
+  "id": "subclass.swashbuckler.braggart",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Braggart",
+  "description": "You boast, taunt and needle your foes until they crack. You are trained in Intimidation, and Demoralize gains the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.intimidation"
+  ]
+}

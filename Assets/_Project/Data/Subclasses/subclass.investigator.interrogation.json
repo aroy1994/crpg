@@ -1,0 +1,24 @@
+{
+  "id": "subclass.investigator.interrogation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interrogation",
+  "description": "People open up to you, through charm or sheer persistence. You're trained in Diplomacy and gain the No Cause for Alarm feat. You can Pursue a Lead while you Make an Impression, if you ask about the creature or the subject of your talk, and you gain the Pointed Question action.",
+  "traits": [],
+  "classId": "class.investigator",
+  "choice": "methodology",
+  "trainedSkills": [
+    "skill.diplomacy"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.investigator.pointed-question"
+      ],
+      "grantedFeats": [
+        "feat.no-cause-for-alarm"
+      ]
+    }
+  ]
+}

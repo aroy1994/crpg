@@ -1,0 +1,63 @@
+{
+  "id": "build.quickstart-investigator",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tamsin Rook",
+  "description": "Quick-start investigator: a human coroner's clerk from Kingsbridge who reads a body like a ledger and a fight like a puzzle.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.thievery",
+  "backgroundId": "background.acolyte",
+  "classId": "class.investigator",
+  "subclassIds": [
+    "subclass.investigator.forensic-medicine"
+  ],
+  "boosts": {
+    "ancestry": [
+      "intelligence",
+      "dexterity"
+    ],
+    "background": "intelligence",
+    "backgroundFree": "dexterity",
+    "key": "intelligence",
+    "free": [
+      "intelligence",
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.acrobatics",
+    "skill.arcana",
+    "skill.crafting",
+    "skill.deception",
+    "skill.diplomacy",
+    "skill.occultism",
+    "skill.stealth",
+    "skill.nature"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.known-weaknesses"
+  ],
+  "weapons": [
+    "item.rapier",
+    "item.hand-crossbow"
+  ],
+  "armor": "item.leather-armor",
+  "gear": [
+    "item.bolts",
+    "item.healers-toolkit"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.2",
+    "hair": "hair.tied",
+    "skinColor": "#c99a74",
+    "hairColor": "#2a1a10",
+    "eyeColor": "#3a3a3a",
+    "clothingColor": "#3a3a4a"
+  },
+  "portrait": "portrait.placeholder-7"
+}

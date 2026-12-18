@@ -1,0 +1,13 @@
+{
+  "id": "feat.monastic-weaponry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monastic Weaponry",
+  "description": "Your school taught you its weapons. You gain access to uncommon monk weapons and become trained in simple and martial monk weapons, rising with your unarmed rank. You can use melee monk weapons with monk feats and abilities that need unarmed attacks, unless they name one specific attack, and you get their critical specialization effects when you get them for unarmed attacks. An agile or finesse weapon you have familiarity with also counts as a monk weapon for you.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.takedown-expert",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Takedown Expert",
+  "description": "You're trained to bring suspects in alive. You can use your Intelligence modifier on attack stratagem Strikes with a one-handed club-group weapon (such as a club or staff), and those Strikes gain strategic strike. You can also make any Strike nonlethal without the usual -2 penalty.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

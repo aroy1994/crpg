@@ -1,0 +1,14 @@
+{
+  "id": "feat.spiritual-sense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Sense",
+  "description": "You can feel spirits. While exploring, even when not Searching, the GM rolls secret checks for you to find haunts, spirits and beings made of spirit; within 30 feet you can notice spirits inside solid objects (up to 5 feet deep). A spirit you notice this way becomes hidden to you rather than undetected.",
+  "traits": [
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

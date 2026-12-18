@@ -1,0 +1,352 @@
+{
+  "id": "class.barbarian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Barbarian",
+  "description": "A warrior who fights in a fury. Barbarians shrug off wounds, hit harder than anyone while their rage lasts, and draw that rage from a deep instinct that shapes how they fight.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-barbarian",
+  "hitPoints": 12,
+  "keyAttributeOptions": [
+    "strength"
+  ],
+  "skillTraining": {
+    "trained": [
+      "skill.athletics"
+    ],
+    "additionalSkills": 3,
+    "addIntelligence": true
+  },
+  "subclassChoices": [
+    {
+      "key": "instinct",
+      "name": "Instinct",
+      "level": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "expert"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "trained"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.light",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "trained"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.barbarian.rage",
+        "feature.barbarian.quick-tempered",
+        "feature.barbarian.instinct",
+        "feature.barbarian.barbarian-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "features": [
+        "feature.barbarian.furious-footfalls"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.barbarian.brutality"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.barbarian.juggernaut",
+        "feature.barbarian.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "reflex",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.barbarian.raging-resistance",
+        "feature.barbarian.reflex-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.barbarian.mighty-rage"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "fortitude",
+          "rank": "legendary"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.light",
+          "rank": "expert"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.martial",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.barbarian.greater-juggernaut",
+        "feature.barbarian.medium-armor-expertise",
+        "feature.barbarian.weapon-mastery"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "proficiencies": [
+        {
+          "key": "will",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.barbarian.greater-weapon-specialization",
+        "feature.barbarian.indomitable-will"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.barbarian.perception-mastery",
+        "feature.barbarian.revitalizing-rage"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "armor.light",
+          "rank": "master"
+        },
+        {
+          "key": "armor.medium",
+          "rank": "master"
+        },
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.barbarian.armor-mastery",
+        "feature.barbarian.devastator"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

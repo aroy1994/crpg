@@ -1,0 +1,15 @@
+{
+  "id": "feat.whodunnit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whodunnit?",
+  "description": "You narrow down the culprit. When you Pursue a Lead and find a larger mystery, you can ask the GM two yes-or-no questions about the clue that started it (the GM can answer immaterial if a yes or no would mislead or not help): was it left by a creature with a trait you name; was it left within the last hour; within the last day; was whoever left it in a heightened emotional state; did anyone try to hide it? You can't use this twice on the same lead.",
+  "traits": [
+    "trait.investigator",
+    "trait.uncommon"
+  ],
+  "level": 8,
+  "featType": "class",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

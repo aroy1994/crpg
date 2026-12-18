@@ -1,0 +1,15 @@
+{
+  "id": "feat.unbalancing-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unbalancing Finisher",
+  "description": "You leave your foe reeling. Make a melee Strike; if it hits and deals damage, the target is off-guard until the end of your next turn.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

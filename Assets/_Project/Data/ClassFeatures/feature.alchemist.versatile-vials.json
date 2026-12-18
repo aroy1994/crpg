@@ -1,0 +1,21 @@
+{
+  "id": "feature.alchemist.versatile-vials",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Versatile Vials",
+  "description": "During your daily preparations you make versatile vials, up to 2 + your Intelligence modifier, which is also the most you can hold. A vial can be thrown as a bomb, turned into another item with Quick Alchemy, or used as your research field allows. When you have fewer than your maximum, every 10 minutes of exploring lets you gather reagents for 2 more. Vials are infused and spoil at your next daily preparations.",
+  "traits": [],
+  "classId": "class.alchemist",
+  "resource": {
+    "id": "resource.versatile-vial",
+    "name": "Versatile vials",
+    "counts": [
+      {
+        "level": 1,
+        "count": 2
+      }
+    ],
+    "addAttribute": "intelligence",
+    "refill": "day"
+  }
+}

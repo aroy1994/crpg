@@ -1,0 +1,18 @@
+{
+  "id": "feat.portentous-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Portentous Spell",
+  "description": "Strange lights and fumes trail your casting. If your next action is to Cast a Spell, creatures using reactions triggered by it take a -2 circumstance penalty to attack rolls and skill checks for those reactions, and creatures your spell attack hits or that fail its save are fascinated with you until your next turn begins.",
+  "traits": [
+    "trait.manipulate",
+    "trait.mental",
+    "trait.oracle",
+    "trait.spellshape",
+    "trait.visual"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

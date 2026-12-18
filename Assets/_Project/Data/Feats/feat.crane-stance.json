@@ -1,0 +1,29 @@
+{
+  "id": "feat.crane-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crane Stance",
+  "description": "You hold your arms out like a crane's wings. You gain a +1 circumstance bonus to AC, but your only Strikes are crane wing attacks (1d6 bludgeoning; brawling; agile, finesse, nonlethal, unarmed). Jumps get easier too: High Jump and Long Jump DCs drop by 5, and a Leap carries you 5 feet farther or 2 feet higher.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "circumstance",
+        "value": 1
+      }
+    ]
+  },
+  "needsEngineSupport": true
+}

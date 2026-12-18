@@ -1,0 +1,13 @@
+{
+  "id": "feat.acute-scent",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acute Scent",
+  "description": "Your anger sharpens your nose. While raging, you have imprecise scent out to 30 feet.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

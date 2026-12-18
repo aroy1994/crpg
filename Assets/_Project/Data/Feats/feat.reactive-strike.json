@@ -1,0 +1,21 @@
+{
+  "id": "feat.reactive-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reactive Strike",
+  "description": "You punish a foe that drops its guard within your reach. Make a melee Strike against it. A critical hit against a manipulate action disrupts that action. The Strike doesn't take or add to your multiple attack penalty.",
+  "traits": [
+    "trait.barbarian",
+    "trait.champion",
+    "trait.commander",
+    "trait.exemplar",
+    "trait.guardian",
+    "trait.magus",
+    "trait.swashbuckler"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.thousand-visions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thousand Visions",
+  "description": "Countless glimpses of the next moment show you everything within 30 feet for 1 minute. There you need no flat check to target concealed creatures, hidden creatures don't make you off-guard, and targeting a hidden creature needs only a DC 5 flat check. Beyond 30 feet the visions crowd out your senses, which become imprecise.",
+  "traits": [
+    "trait.cursebound",
+    "trait.oracle",
+    "trait.prediction"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

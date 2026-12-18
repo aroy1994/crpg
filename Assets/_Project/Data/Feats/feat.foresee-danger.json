@@ -1,0 +1,16 @@
+{
+  "id": "feat.foresee-danger",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Foresee Danger",
+  "description": "You see every way the blow could land and avoid them all. The attack roll is compared to your Perception DC instead of your AC. This spares you penalties to AC, but not the conditions behind them (an off-guard target still suffers sneak attack).",
+  "traits": [
+    "trait.concentrate",
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature you can see targets you with an attack.",
+  "needsEngineSupport": true
+}

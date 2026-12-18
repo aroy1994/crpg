@@ -1,0 +1,19 @@
+{
+  "id": "feat.collateral-thrash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Collateral Thrash",
+  "description": "You beat one foe against another. When you Thrash, choose another enemy adjacent to the one you hold; it also takes your Thrash damage (basic Reflex save against your class DC).",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.thrash"
+    }
+  ],
+  "needsEngineSupport": true
+}

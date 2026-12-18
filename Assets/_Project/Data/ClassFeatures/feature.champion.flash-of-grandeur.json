@@ -1,0 +1,14 @@
+{
+  "id": "feature.champion.flash-of-grandeur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flash of Grandeur",
+  "description": "Commanding light bursts from you around your foe. Your ally gains resistance to the triggering damage equal to 2 + your level, and the attacker is affected by revealing light until the end of your next turn. Relentless (9th): the enemy also takes persistent spirit damage equal to your Charisma modifier and can't recover from it while the revealing light lasts. Exalted (11th): every other enemy in your aura is also caught by revealing light for 1 round.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy damages your ally, and both are in your champion's aura."
+}

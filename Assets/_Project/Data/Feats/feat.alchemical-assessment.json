@@ -1,0 +1,19 @@
+{
+  "id": "feat.alchemical-assessment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Assessment",
+  "description": "You size up alchemical items at a glance. You can Identify Alchemy on an alchemical item you hold as a single action instead of 10 minutes.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.crafting",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

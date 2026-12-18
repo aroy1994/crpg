@@ -1,0 +1,13 @@
+{
+  "id": "feat.diverse-mystery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diverse Mystery",
+  "description": "You touch a second mystery. Choose an initial or advanced revelation spell from another mystery. It is cursebound for you, and casting it also gives you that mystery's cursebound 1 effects on top of your own curse. You can't cast it if that curse would clash with yours, have no effect on you, or would do either once the casting ends.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

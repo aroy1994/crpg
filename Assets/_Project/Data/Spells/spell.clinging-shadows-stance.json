@@ -1,0 +1,23 @@
+{
+  "id": "spell.clinging-shadows-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clinging Shadows Stance",
+  "description": "You take a stance of clinging smoke. You can make shadow grasp Strikes (1d4 void; brawling; agile, grapple, reach, unarmed), and you gain a +2 circumstance bonus to Grapple and to the DC for creatures to Escape you.",
+  "traits": [
+    "trait.manipulate",
+    "trait.monk",
+    "trait.shadow",
+    "trait.stance",
+    "trait.uncommon"
+  ],
+  "rank": 4,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "until you leave the stance",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that starts a stance with its own unarmed attack."
+}

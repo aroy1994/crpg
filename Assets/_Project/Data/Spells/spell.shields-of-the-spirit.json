@@ -1,0 +1,29 @@
+{
+  "id": "spell.shields-of-the-spirit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shields of the Spirit",
+  "description": "You Raise your Shield, and ghostly shields drift around the allies in your champion's aura until the start of your next turn or until you lower your shield. Each ally in the aura (not you) gains a +1 status bonus to AC, and each time an enemy attacks such an ally, the enemy takes 1d4 spirit damage, hit or miss. Allies who leave the aura lose the benefit; allies who enter gain it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.sanctified",
+    "trait.spirit",
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "requirements": "You are wielding a shield.",
+  "duration": "until the start of your next turn",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The spirit damage rises by 1d4."
+    }
+  ],
+  "needsEngineSupport": true
+}

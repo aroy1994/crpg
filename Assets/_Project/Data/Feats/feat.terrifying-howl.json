@@ -1,0 +1,16 @@
+{
+  "id": "feat.terrifying-howl",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Terrifying Howl",
+  "description": "You let out a bloodcurdling howl. Attempt to Demoralize each enemy within 30 feet, with no penalty for those who don't share your language. Each target is then immune to your Terrifying Howl for 1 minute.",
+  "traits": [
+    "trait.auditory",
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

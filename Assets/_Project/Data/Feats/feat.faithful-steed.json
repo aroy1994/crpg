@@ -1,0 +1,13 @@
+{
+  "id": "feat.faithful-steed",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Faithful Steed",
+  "description": "A young animal companion serves you as a mount, usually a horse or another companion that can carry you. If you are holy or unholy, so are your mount and its Strikes.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

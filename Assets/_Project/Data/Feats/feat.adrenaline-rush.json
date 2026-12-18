@@ -1,0 +1,14 @@
+{
+  "id": "feat.adrenaline-rush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Adrenaline Rush",
+  "description": "Your fury lends you astonishing strength. While raging, your encumbered and maximum Bulk limits rise by 2, and you gain a +1 status bonus to Athletics checks to lift heavy things, Escape and Force Open.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

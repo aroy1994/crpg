@@ -1,0 +1,16 @@
+{
+  "id": "feat.come-and-get-me",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Come and Get Me",
+  "description": "You leave yourself open on purpose. Until your rage ends, you are off-guard and damage rolls against you gain a +2 circumstance bonus. A creature that hits you is off-guard to you until the end of your next turn, and if you hit it before then you gain temporary Hit Points equal to your Constitution modifier (double on a critical hit), lasting until your rage ends.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

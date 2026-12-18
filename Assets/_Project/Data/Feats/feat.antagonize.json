@@ -1,0 +1,13 @@
+{
+  "id": "feat.antagonize",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Antagonize",
+  "description": "When you Demoralize a creature, its frightened value can't drop below 1 at the end of its turns until it takes a hostile action against you or spends a full round unable to sense you.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

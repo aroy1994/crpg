@@ -1,0 +1,13 @@
+{
+  "id": "feat.mutant-physique",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mutant Physique",
+  "description": "Your physical mutagens go further. Bestial: you add the mutagen's item bonus to Intimidation, and your claws and jaws gain a bigger damage die and deadly d10. Juggernaut: resistance to physical damage equal to half your level. Quicksilver: you can Step up to 10 feet and squeeze through spaces as if one size smaller. If two mutagens affect you, you get both benefits.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.lead-investigator",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lead Investigator",
+  "description": "You spend 1 minute briefing up to four allies on one of your open investigations. They gain your Pursue a Lead circumstance bonus to checks for it until you drop that lead or for 1 day, but none of its other benefits.",
+  "traits": [
+    "trait.exploration",
+    "trait.investigator"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.clue-them-all-in"
+    }
+  ],
+  "needsEngineSupport": true
+}

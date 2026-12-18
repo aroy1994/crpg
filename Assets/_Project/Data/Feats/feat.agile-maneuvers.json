@@ -1,0 +1,19 @@
+{
+  "id": "feat.agile-maneuvers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Agile Maneuvers",
+  "description": "Your Disarm, Grapple, Reposition, Shove and Trip take a smaller multiple attack penalty: -4 and -8 even with a non-agile weapon, or -3 and -6 with an agile one while you have panache.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

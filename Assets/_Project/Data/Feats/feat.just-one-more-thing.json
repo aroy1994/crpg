@@ -1,0 +1,16 @@
+{
+  "id": "feat.just-one-more-thing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Just One More Thing",
+  "description": "One more question might save it. Reroll the failed check and use the new result; if the target is part of one of your investigations, double your investigation bonus on the reroll. The target is immune for 1 day. You can also use this after failing (not critically) to Lie, Gather Information, Make an Impression or Coerce, taking half the time you spent on it (at least 1 more round) instead of 1 action.",
+  "traits": [
+    "trait.fortune",
+    "trait.investigator"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a Demoralize, Feint or Request that failed but did not critically fail.",
+  "needsEngineSupport": true
+}

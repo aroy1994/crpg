@@ -1,0 +1,30 @@
+{
+  "id": "spell.flaming-fusillade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flaming Fusillade",
+  "description": "You call down an endless barrage of flame. You cast ignition as part of this spell, and for the duration ignition takes you 1 action instead of 2.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "9",
+      "description": "Ignition also gains a status bonus to damage equal to this spell's rank."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that casts another and changes its cost."
+}

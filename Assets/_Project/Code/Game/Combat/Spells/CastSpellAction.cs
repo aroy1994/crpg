@@ -63,7 +63,7 @@ namespace Crpg.Game.Combat.Spells
                     return ActionTargetKind.None;
                 }
 
-                return effect.Target == SpellEffectData.Enemy || (effect.Target == SpellEffectData.Creature && effect.Damage.Count > 0) ? ActionTargetKind.Enemy : ActionTargetKind.Ally;
+                return effect.Target == SpellEffectData.Enemy || (effect.Target == SpellEffectData.Creature && effect.Damage.Count > 0 && effect.Healing == null && effect.HealingBonus == 0) ? ActionTargetKind.Enemy : ActionTargetKind.Ally;
             }
         }
 

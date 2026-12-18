@@ -1,0 +1,20 @@
+{
+  "id": "feat.animal-skin",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal Skin",
+  "description": "Your skin thickens into a beast's hide when you rage. Your unarmored defense rank rises to expert. While raging and unarmored, you gain a +2 item bonus to AC (+3 once you have greater juggernaut) with a Dexterity cap of +3; this bonus stacks with potency runes on explorer's clothing, mystic armor or bands of force.",
+  "traits": [
+    "trait.barbarian",
+    "trait.morph",
+    "trait.primal"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.animal"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,54 @@
+{
+  "id": "build.quickstart-barbarian",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hrodna Flintfist",
+  "description": "Quick-start barbarian: a dwarf hill-clan warrior whose ancestors still mutter at her shoulder, and who settles arguments with a greataxe.",
+  "ancestryId": "ancestry.dwarf",
+  "heritageId": "heritage.rock-dwarf",
+  "backgroundId": "background.warrior",
+  "classId": "class.barbarian",
+  "subclassIds": [
+    "subclass.barbarian.spirit"
+  ],
+  "boosts": {
+    "ancestry": [
+      "strength"
+    ],
+    "background": "strength",
+    "backgroundFree": "constitution",
+    "key": "strength",
+    "free": [
+      "strength",
+      "constitution",
+      "dexterity",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.acrobatics",
+    "skill.survival",
+    "skill.medicine"
+  ],
+  "feats": [
+    "feat.unburdened-iron",
+    "feat.sudden-charge"
+  ],
+  "weapons": [
+    "item.greataxe"
+  ],
+  "armor": "item.hide-armor",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.broad",
+    "head": "head.5",
+    "hair": "hair.braided",
+    "skinColor": "#b07850",
+    "hairColor": "#6a3a1e",
+    "eyeColor": "#3b2a1a",
+    "clothingColor": "#5a4a3a"
+  },
+  "portrait": "portrait.placeholder-4"
+}

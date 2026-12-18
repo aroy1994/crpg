@@ -1,0 +1,31 @@
+{
+  "id": "feat.waters-of-creation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Waters of Creation",
+  "description": "A gentle ring of living water ripples out 15 feet, restoring 5d6 Hit Points to creatures in it. It heals 1d6 more at 12th level and every 2 levels after, and at cursebound 3 the dice become d8s.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.healing",
+    "trait.oracle",
+    "trait.vitality",
+    "trait.water"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.oracle.life"
+        },
+        {
+          "subclass": "subclass.oracle.tempest"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

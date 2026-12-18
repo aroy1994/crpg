@@ -1,0 +1,15 @@
+{
+  "id": "feat.furious-finish",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Finish",
+  "description": "You spend the rest of your rage on one last blow. Make a Strike; if it hits, it gains a circumstance bonus to damage equal to the rounds left in your Rage (at most 10). Your Rage then ends at once, and you are fatigued until you rest for at least 10 minutes.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

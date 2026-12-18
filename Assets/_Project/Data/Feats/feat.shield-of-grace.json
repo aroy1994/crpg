@@ -1,0 +1,18 @@
+{
+  "id": "feat.shield-of-grace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield of Grace",
+  "description": "You protect an ally with shield and body both. When you Shield Block for an ally, you can split the damage left after the block evenly between the two of you.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-warden"
+    }
+  ],
+  "needsEngineSupport": true
+}

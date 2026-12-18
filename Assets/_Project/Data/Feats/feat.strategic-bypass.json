@@ -1,0 +1,13 @@
+{
+  "id": "feat.strategic-bypass",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strategic Bypass",
+  "description": "You plan around armor and toughness. A Strike that used your stratagem roll ignores resistance equal to your Intelligence modifier, against each resistance that applies.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

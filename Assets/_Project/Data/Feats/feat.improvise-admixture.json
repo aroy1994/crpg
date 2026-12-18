@@ -1,0 +1,18 @@
+{
+  "id": "feat.improvise-admixture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improvise Admixture",
+  "description": "You scrape together fresh vials from the dregs in your toolkit. Attempt a Crafting check against a standard DC for your level. Critical success: regain 3 versatile vials. Success: 2. Failure: 1. Critical failure: none. You can't go over your maximum.",
+  "traits": [
+    "trait.alchemist",
+    "trait.concentrate",
+    "trait.manipulate"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per day",
+  "requirements": "You have fewer than your maximum versatile vials and are holding or wearing an alchemist's toolkit.",
+  "needsEngineSupport": true
+}

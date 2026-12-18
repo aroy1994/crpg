@@ -1,0 +1,13 @@
+{
+  "id": "feat.solid-lead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Solid Lead",
+  "description": "You never lose sight of the main case. Once a day, when you drop a lead by Pursuing another, you can mark the dropped one as your solid lead for the day; you can switch back to it any number of times with a single action (concentrate), ending one of your current leads. At your next daily preparations you can keep the solid lead or clear it.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

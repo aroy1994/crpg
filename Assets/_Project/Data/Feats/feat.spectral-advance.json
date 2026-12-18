@@ -1,0 +1,25 @@
+{
+  "id": "feat.spectral-advance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spectral Advance",
+  "description": "You gain the spectral advance devotion spell, which carries you to a foe past anything in the way.",
+  "traits": [
+    "trait.champion",
+    "trait.concentrate",
+    "trait.divine",
+    "trait.teleportation"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.blessed-swiftness"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.spectral-advance"
+  },
+  "needsEngineSupport": true
+}

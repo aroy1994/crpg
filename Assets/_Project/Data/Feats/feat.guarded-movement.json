@@ -1,0 +1,13 @@
+{
+  "id": "feat.guarded-movement",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Guarded Movement",
+  "description": "You keep your guard up as you move, gaining a +4 circumstance bonus to AC against reactions your movement triggers.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

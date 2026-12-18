@@ -1,0 +1,16 @@
+{
+  "id": "feat.renewed-vigor",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Renewed Vigor",
+  "description": "You catch your breath in the middle of the fight. You gain temporary Hit Points equal to half your level plus your Constitution modifier, or your full level plus your Constitution modifier if you made an attack action this turn. They last until your rage ends.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

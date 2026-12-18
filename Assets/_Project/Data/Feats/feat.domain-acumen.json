@@ -1,0 +1,14 @@
+{
+  "id": "feat.domain-acumen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Domain Acumen",
+  "description": "Pick one of your mystery's domains whose initial domain spell you don't have. You gain that spell as a revelation spell. You can take this feat more than once, picking a different domain each time.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 2,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

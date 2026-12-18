@@ -1,0 +1,35 @@
+{
+  "id": "spell.incendiary-aura",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incendiary Aura",
+  "description": "You wrap yourself in a smouldering aura. Whenever a creature in it takes fire damage, it catches fire and takes 2d4 persistent fire damage.",
+  "traits": [
+    "trait.aura",
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "emanation",
+    "sizeFeet": 10
+  },
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The persistent damage rises by 1d4 and the aura by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs an aura that reacts to fire damage taken inside it."
+}

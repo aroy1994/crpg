@@ -1,0 +1,15 @@
+{
+  "id": "feat.divine-grace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Grace",
+  "description": "You call on your saint's grace and gain a +2 circumstance bonus to the save.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You attempt a save against a spell and haven't rolled yet.",
+  "needsEngineSupport": true
+}

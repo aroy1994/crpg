@@ -1,0 +1,22 @@
+{
+  "id": "spell.shrink-the-span",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shrink the Span",
+  "description": "The distance before you seems to fold. You teleport up to your Speed to a spot you can see.",
+  "traits": [
+    "trait.manipulate",
+    "trait.monk",
+    "trait.teleportation",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "see text",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs teleport movement for spells."
+}

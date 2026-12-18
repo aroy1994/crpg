@@ -1,0 +1,13 @@
+{
+  "id": "feat.diamond-fists",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Diamond Fists",
+  "description": "Your body hardens as you fight. Your unarmed attacks gain the forceful and deadly d10 traits; an attack that already had one or both increases its weapon damage die by one step instead.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

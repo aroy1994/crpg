@@ -1,0 +1,18 @@
+{
+  "id": "feat.iron-repercussions",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Repercussions",
+  "description": "Defying your Iron Command leaves a lasting wound. Before the enemy chooses whether to kneel, you can make its mental damage persistent instead (same amount).",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.obedience"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.second-wind",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Second Wind",
+  "description": "You can rage a second time, but it costs you afterward. When you Rage, you can gain its temporary Hit Points even if you would normally have to wait. If you do, you are fatigued once that rage ends, until you rest for 10 minutes.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

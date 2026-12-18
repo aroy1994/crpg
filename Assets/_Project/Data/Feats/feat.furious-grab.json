@@ -1,0 +1,16 @@
+{
+  "id": "feat.furious-grab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Grab",
+  "description": "You seize a foe while it reels from your blow. The enemy you just hit becomes grabbed by you, as if you had succeeded at a Grapple.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a successful Strike, and you have a hand free or that Strike used a weapon with the grapple trait.",
+  "needsEngineSupport": true
+}

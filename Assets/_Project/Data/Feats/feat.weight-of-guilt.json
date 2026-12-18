@@ -1,0 +1,18 @@
+{
+  "id": "feat.weight-of-guilt",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weight of Guilt",
+  "description": "Guilt fogs the minds of those who refuse you. When an enemy refuses your Glimpse of Redemption, you can make it stupefied 2 instead of enfeebled 2, for the same duration.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.redemption"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.shattering-blows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shattering Blows",
+  "description": "You break things with ease. While raging, your melee Strikes ignore the first 5 points of an object's Hardness (10 once you have devastator).",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

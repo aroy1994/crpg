@@ -1,0 +1,21 @@
+{
+  "id": "feat.focused-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Focused Shot",
+  "description": "You calm your mind before you loose. Make a ranged weapon Strike against a target in your first range increment, ignoring its concealment and all cover.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Monastic Archer Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.monastic-archer-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

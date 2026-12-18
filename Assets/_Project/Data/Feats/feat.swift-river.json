@@ -1,0 +1,15 @@
+{
+  "id": "feat.swift-river",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift River",
+  "description": "You flow free like water, ending one status penalty to your Speed or one immobilized or slowed condition on you.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn ends while you have a status penalty to your Speed or are immobilized or slowed.",
+  "needsEngineSupport": true
+}

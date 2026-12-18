@@ -1,0 +1,15 @@
+{
+  "id": "feat.resounding-blow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Resounding Blow",
+  "description": "You ring the foe's head like a bell. Make a melee Strike; if it hits and deals damage, the target is deafened until the start of your next turn (for 1 minute on a critical hit).",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a melee weapon that deals bludgeoning damage.",
+  "needsEngineSupport": true
+}

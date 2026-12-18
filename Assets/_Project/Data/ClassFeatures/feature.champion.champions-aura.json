@@ -1,0 +1,13 @@
+{
+  "id": "feature.champion.champions-aura",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Champion's Aura",
+  "description": "A 15-foot aura of divine presence surrounds you (aura, divine). Followers of your saint inside it know you for a champion. Your champion's reaction and many champion abilities use it as their range. You can suppress or restore it with a single action (concentrate), and it ends while you are unconscious.",
+  "traits": [
+    "trait.champion",
+    "trait.concentrate"
+  ],
+  "classId": "class.champion",
+  "actions": "1"
+}

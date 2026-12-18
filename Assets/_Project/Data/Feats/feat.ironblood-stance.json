@@ -1,0 +1,20 @@
+{
+  "id": "feat.ironblood-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ironblood Stance",
+  "description": "You stand like unyielding iron. You can make iron sweep attacks (1d8 bludgeoning; brawling; nonlethal, parry, sweep, unarmed), and you gain resistance 2 to all damage, rising to 3 at 12th level, 4 at 16th and 5 at 20th.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "feat.roll-the-bones-of-fate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Roll the Bones of Fate",
+  "description": "You cast bones to read and bend what comes next; a new roll ends the last one's effects. Roll 1d4. 1 good: you or an ally within 30 feet rolls twice on the next attack roll or skill check and takes the higher (fortune). 2 bad: one creature you can see within 30 feet must succeed at a Will save against your spell DC or roll twice on its next attack roll or skill check of at least one action and take the lower (misfortune). 3 mixed: both. 4 cursed: every creature within 30 feet rolls twice on its next such roll, taking the lower if the higher die is odd and the higher if it's even.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle",
+    "trait.prediction"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.oracle.bones"
+        },
+        {
+          "subclass": "subclass.oracle.lore"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

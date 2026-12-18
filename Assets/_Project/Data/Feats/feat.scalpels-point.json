@@ -1,0 +1,18 @@
+{
+  "id": "feat.scalpels-point",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scalpel's Point",
+  "description": "You know anatomy well enough to open a vein. When you critically hit with an attack that used your stratagem roll and deals piercing or slashing damage, the target also takes 1d6 persistent bleed damage.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.forensic-medicine"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.divine-wall",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Wall",
+  "description": "You use your shield to hem enemies in. While you wield a shield, every space adjacent to you is difficult terrain for your enemies.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "requirements": "You are wielding a shield.",
+  "needsEngineSupport": true
+}

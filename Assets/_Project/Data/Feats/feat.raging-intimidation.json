@@ -1,0 +1,13 @@
+{
+  "id": "feat.raging-intimidation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raging Intimidation",
+  "description": "Your fury terrifies your foes. While raging, your Demoralize and Scare to Death actions gain the rage trait, so you can use them. As soon as you qualify for the Intimidating Glare and Scare to Death skill feats, you gain them.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

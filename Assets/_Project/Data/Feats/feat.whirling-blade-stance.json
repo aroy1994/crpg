@@ -1,0 +1,24 @@
+{
+  "id": "feat.whirling-blade-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirling Blade Stance",
+  "description": "Your qi binds you to your monk weapons. Melee monk weapons with the finesse trait you wield gain thrown 10 feet (unless they already throw farther). After a thrown Strike with one, you can keep attacking with it from where it struck, measuring range and cover from the last target, and at the end of your turn it flies back to you in a straight line, dropping if something solid blocks it.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.monastic-weaponry"
+    }
+  ],
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

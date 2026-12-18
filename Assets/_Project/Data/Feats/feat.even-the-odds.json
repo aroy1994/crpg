@@ -1,0 +1,17 @@
+{
+  "id": "feat.even-the-odds",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Even the Odds",
+  "description": "Surrounded, you flash a confident grin and gain panache until the end of your turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "frequency": "once per 10 minutes",
+  "requirements": "You are being flanked.",
+  "needsEngineSupport": true
+}

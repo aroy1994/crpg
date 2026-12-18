@@ -1,0 +1,21 @@
+{
+  "id": "feat.contagious-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Contagious Rage",
+  "description": "Your fury spreads like fire. You can use Share Rage any number of times in a rage, and allies you share it with can take on your instinct ability and its weapon specialization ability (not the greater one), along with your instinct's restrictions.",
+  "traits": [
+    "trait.auditory",
+    "trait.barbarian",
+    "trait.rage",
+    "trait.visual"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.share-rage"
+    }
+  ],
+  "needsEngineSupport": true
+}

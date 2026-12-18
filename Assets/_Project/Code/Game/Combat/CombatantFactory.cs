@@ -27,7 +27,8 @@ namespace Crpg.Game.Combat
 
         public static Combatant FromBuild(BuiltCharacter built, ContentRegistry registry, int order)
         {
-            var combatant = new Combatant(built.Build.Id, built.Character, CombatSide.Party, WithFist(built.Weapons, registry).Select(CombatWeapon.From), order)
+            var combatant = new Combatant(built.Build.Id, built.Character, CombatSide.Party, WithFist(built.Weapons, registry).Select(CombatWeapon.From)
+                .Select(w => w.Id == FistId && built.Character.Features.Contains(ClassMoves.PowerfulFist) ? ClassMoves.WithPowerfulFist(w) : w), order)
             {
                 Shield = built.Shield != null ? new CombatShield(built.Shield.Id, built.Shield.Name, built.Shield.AcBonus, built.Shield.Hardness, built.Shield.HitPoints, built.Shield.BreakThreshold) : null,
                 HasHealersToolkit = built.HasGear(HealersToolkitId),
@@ -36,6 +37,7 @@ namespace Crpg.Game.Combat
             combatant.HeldWeaponIds = DefaultHeld(combatant);
             combatant.Vision = Exploration.Lighting.VisionOf(built.Build, registry);
             combatant.CompanionTypeId = AnimalCompanions.TypeOf(built, registry)?.Id;
+            combatant.SubclassIds.UnionWith(built.Build.SubclassIds);
             combatant.HuntersEdge = built.Build.SubclassIds.FirstOrDefault(s => s == HuntPrey.Flurry || s == HuntPrey.Precision || s == HuntPrey.Outwit);
             var caster = new Crpg.Game.Spells.Spellcaster(built, registry);
             if (caster.IsCaster || caster.Focus.HasPool)

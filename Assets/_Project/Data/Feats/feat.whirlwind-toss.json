@@ -1,0 +1,20 @@
+{
+  "id": "feat.whirlwind-toss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirlwind Toss",
+  "description": "You swing a held foe through everything around you and fling it away. You Thrash, with Collateral Thrash hitting every other enemy adjacent to you; then you can throw the grabbed creature 10 feet, where it lands prone. An enemy adjacent to both of you saves and takes damage only once.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "feat": "feat.collateral-thrash"
+    }
+  ],
+  "needsEngineSupport": true
+}

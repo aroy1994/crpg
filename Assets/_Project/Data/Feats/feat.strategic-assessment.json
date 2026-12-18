@@ -1,0 +1,13 @@
+{
+  "id": "feat.strategic-assessment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Strategic Assessment",
+  "description": "You learn a foe's strengths by watching it move. The first time you hit a creature with a Strike that used your stratagem roll, the GM tells you one thing: its highest weakness, its highest resistance, its lowest save, or one immunity it has.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

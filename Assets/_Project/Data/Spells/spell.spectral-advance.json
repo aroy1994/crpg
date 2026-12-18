@@ -1,0 +1,22 @@
+{
+  "id": "spell.spectral-advance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spectral Advance",
+  "description": "You become a flash of spirit and rush a foe. Stride to a space adjacent to an enemy (Stride twice if you cast it with 2 actions), or Fly if you can, or have your mount move if you're riding. The movement doesn't trigger reactions, ignores difficult and greater difficult terrain, and while moving you (or your mount) have resistance to all damage equal to your level.",
+  "traits": [
+    "trait.concentrate",
+    "trait.polymorph",
+    "trait.spirit",
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2
+  ],
+  "needsEngineSupport": true
+}

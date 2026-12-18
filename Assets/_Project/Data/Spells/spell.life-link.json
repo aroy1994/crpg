@@ -1,0 +1,41 @@
+{
+  "id": "spell.life-link",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life Link",
+  "description": "You bind your life to another's. The target regains 1d4 Hit Points, and the first time each round it takes damage, that damage drops by 3 and you lose 3 Hit Points instead (or the full damage, if less); your loss can't be reduced in any way. It ends if you fall unconscious, and you can Dismiss it.",
+  "traits": [
+    "trait.healing",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature other than you",
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "3",
+      "description": "2 targets, 3d4 healing, and up to 5 damage shared."
+    },
+    {
+      "step": "6",
+      "description": "3 targets, 6d4 healing, and up to 10 damage shared."
+    },
+    {
+      "step": "9",
+      "description": "4 targets, 9d4 healing, and up to 15 damage shared."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs damage sharing between caster and target."
+}

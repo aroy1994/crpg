@@ -1,0 +1,18 @@
+{
+  "id": "feat.unimpeded-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unimpeded Step",
+  "description": "Your saint clears the way. Your ally's Step from Liberating Step ignores difficult and greater difficult terrain, narrow surfaces and uneven ground; with exalted reaction, so does everyone else's Step.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.liberation"
+    }
+  ],
+  "needsEngineSupport": true
+}

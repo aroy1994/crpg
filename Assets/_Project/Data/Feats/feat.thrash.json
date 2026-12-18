@@ -1,0 +1,16 @@
+{
+  "id": "feat.thrash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thrash",
+  "description": "You slam around a foe you are holding. An enemy you have grabbed or restrained takes bludgeoning damage equal to your Strength modifier plus your weapon specialization damage plus your Rage damage (basic Fortitude save against your class DC).",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have an enemy grabbed or restrained.",
+  "needsEngineSupport": true
+}

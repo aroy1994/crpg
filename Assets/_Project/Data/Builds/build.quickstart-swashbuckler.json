@@ -1,0 +1,56 @@
+{
+  "id": "build.quickstart-swashbuckler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tam Merriweather",
+  "description": "Quick-start swashbuckler: a halfling river-barge rascal who learned to fence in Avonmere back alleys and never stops talking.",
+  "ancestryId": "ancestry.halfling",
+  "heritageId": "heritage.nomadic-halfling",
+  "backgroundId": "background.gambler",
+  "classId": "class.swashbuckler",
+  "subclassIds": [
+    "subclass.swashbuckler.braggart"
+  ],
+  "boosts": {
+    "ancestry": [
+      "charisma"
+    ],
+    "background": "dexterity",
+    "backgroundFree": "charisma",
+    "key": "dexterity",
+    "free": [
+      "dexterity",
+      "constitution",
+      "charisma",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.athletics",
+    "skill.diplomacy",
+    "skill.performance",
+    "skill.thievery"
+  ],
+  "feats": [
+    "feat.halfling-luck",
+    "feat.youre-next"
+  ],
+  "weapons": [
+    "item.rapier"
+  ],
+  "armor": "item.leather-armor",
+  "shield": "item.buckler",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.slender",
+    "head": "head.3",
+    "hair": "hair.wild",
+    "skinColor": "#d8b08a",
+    "hairColor": "#8a4a1a",
+    "eyeColor": "#3a5a3a",
+    "clothingColor": "#8a2a2a"
+  },
+  "portrait": "portrait.placeholder-2"
+}

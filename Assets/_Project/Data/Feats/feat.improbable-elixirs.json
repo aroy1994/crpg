@@ -1,0 +1,13 @@
+{
+  "id": "feat.improbable-elixirs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improbable Elixirs",
+  "description": "You can brew what others think only magic can do. Choose potions of 9th level or lower, as many as your Intelligence modifier (at least 1); you gain formulas to make them as alchemical elixirs, using alchemical reagents in place of magical components and your alchemist's toolkit or lab in place of other tools. The choice is permanent.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

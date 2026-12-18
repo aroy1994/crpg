@@ -1,0 +1,16 @@
+{
+  "id": "feat.whirling-throw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirling Throw",
+  "description": "You hurl the creature you're holding. Roll Athletics against its Fortitude DC, with a -2 or -4 circumstance penalty if it's one or more sizes larger than you, or a +2 or +4 bonus if it's smaller. On a success you throw it up to 10 feet plus 5 feet per point of Strength modifier, dealing your Strength modifier plus 1d6 bludgeoning damage per 10 feet thrown (thrown into a wall, count the full distance you could have thrown it); on a critical success it also lands prone. On a failure it stays put, and on a critical failure it also slips free of your hold.",
+  "traits": [
+    "trait.attack",
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a creature grabbed or restrained.",
+  "needsEngineSupport": true
+}

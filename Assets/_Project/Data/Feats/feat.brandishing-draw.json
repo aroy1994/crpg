@@ -1,0 +1,14 @@
+{
+  "id": "feat.brandishing-draw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brandishing Draw",
+  "description": "You draw a weapon and attack in one motion: Interact to draw it, then Strike with it or use a one-action finisher with it, meeting that finisher's usual requirements.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

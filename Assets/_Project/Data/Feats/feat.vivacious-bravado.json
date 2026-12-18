@@ -1,0 +1,22 @@
+{
+  "id": "feat.vivacious-bravado",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vivacious Bravado",
+  "description": "Your swagger dulls the pain. You gain temporary Hit Points equal to your level plus your Charisma modifier until your next turn begins.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You gained panache this turn.",
+  "actionRules": {
+    "duration": "startOfNextTurn",
+    "tempHp": {
+      "perLevel": 1,
+      "attribute": "charisma"
+    }
+  },
+  "needsEngineSupport": true
+}

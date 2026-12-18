@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-mercy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Mercy",
+  "description": "Your mercy can lift more. Add to your mercies: body (drained, slowed; stunned at 16th level), grace (immobilized, restrained, slowed; petrified at 12th, stunned at 16th) and mind (confused, controlled, slowed; doomed and stunned at 16th).",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.mercy"
+    }
+  ],
+  "needsEngineSupport": true
+}

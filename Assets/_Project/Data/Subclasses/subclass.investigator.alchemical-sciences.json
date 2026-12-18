@@ -1,0 +1,24 @@
+{
+  "id": "subclass.investigator.alchemical-sciences",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Sciences",
+  "description": "You read a scene through its stains, residues and fluids, and brew tinctures to help your cases. You're trained in Crafting and gain Alchemical Crafting. Your formula book holds two common 1st-level elixirs or tools of your choice plus those from Alchemical Crafting, and you learn one more common elixir or tool formula each level. You make versatile vials each day equal to your Intelligence modifier and gain the Quick Tincture action.",
+  "traits": [],
+  "classId": "class.investigator",
+  "choice": "methodology",
+  "trainedSkills": [
+    "skill.crafting"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.investigator.quick-tincture"
+      ],
+      "grantedFeats": [
+        "feat.alchemical-crafting"
+      ]
+    }
+  ]
+}

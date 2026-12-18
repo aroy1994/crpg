@@ -1,0 +1,18 @@
+{
+  "id": "feat.paradoxical-mystery",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Paradoxical Mystery",
+  "description": "Your mystery shifts from day to day. At each daily preparation, choose a basic or advanced domain spell from one of your mystery's domains or another domain you can reach, or an initial or advanced revelation spell of another mystery. You know it as a revelation spell until your next preparations.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.greater-revelation"
+    }
+  ],
+  "needsEngineSupport": true
+}

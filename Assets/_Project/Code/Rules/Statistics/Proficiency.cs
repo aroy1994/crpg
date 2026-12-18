@@ -84,6 +84,9 @@ namespace Crpg.Rules.Statistics
         public const string MartialWeapons = "weapon.martial";
         public const string AdvancedWeapons = "weapon.advanced";
 
+        /// <summary>HH-4: the alchemist's own training in alchemical bombs (Player Core 2).</summary>
+        public const string AlchemicalBombs = "weapon.alchemical-bombs";
+
         /// <summary>The favored weapon of the character's saint (clerics). Ranks only for now; see the backlog.</summary>
         public const string DeityFavoredWeapon = "weapon.deity-favored";
 

@@ -1,0 +1,15 @@
+{
+  "id": "feat.vexing-tumble",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vexing Tumble",
+  "description": "You Stride up to half your Speed and roll one Acrobatics check, compared in turn to the Reflex DC of each enemy whose reach you start in or enter. Success: your movement doesn't trigger its reactions. Critical success: also, it is off-guard to you until the end of your turn. Critical failure: you stop as you enter its reach, or don't move at all if you started there.",
+  "traits": [
+    "trait.bravado",
+    "trait.swashbuckler"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

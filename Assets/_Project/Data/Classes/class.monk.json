@@ -1,0 +1,282 @@
+{
+  "id": "class.monk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monk",
+  "description": "A lay brother or sister of the abbeys, trained in an old open-hand discipline that turns body and breath into weapons. Monks fight unarmored with fists, kicks and stances; qi drawn as divine power makes a monk a servant of the Church, while occult qi is heresy and the abbeys deny it exists.",
+  "traits": [],
+  "playerSelectableFrom": 1,
+  "startingKit": "build.quickstart-monk",
+  "hitPoints": 10,
+  "keyAttributeOptions": [
+    "strength",
+    "dexterity"
+  ],
+  "skillTraining": {
+    "additionalSkills": 4,
+    "addIntelligence": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "proficiencies": [
+        {
+          "key": "perception",
+          "rank": "trained"
+        },
+        {
+          "key": "fortitude",
+          "rank": "expert"
+        },
+        {
+          "key": "reflex",
+          "rank": "expert"
+        },
+        {
+          "key": "will",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "trained"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "trained"
+        },
+        {
+          "key": "armor.unarmored",
+          "rank": "expert"
+        },
+        {
+          "key": "class-dc",
+          "rank": "trained"
+        }
+      ],
+      "features": [
+        "feature.monk.flurry-of-blows",
+        "feature.monk.powerful-fist",
+        "feature.monk.monk-feats"
+      ],
+      "featSlots": [
+        "ancestry",
+        "class"
+      ]
+    },
+    {
+      "level": 2,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 3,
+      "features": [
+        "feature.monk.incredible-movement",
+        "feature.monk.mystic-strikes"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 4,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 5,
+      "proficiencies": [
+        {
+          "key": "weapon.unarmed",
+          "rank": "expert"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "expert"
+        },
+        {
+          "key": "perception",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.monk.expert-strikes",
+        "feature.monk.perception-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 6,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 7,
+      "features": [
+        "feature.monk.path-to-perfection",
+        "feature.monk.weapon-specialization"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 8,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 9,
+      "proficiencies": [
+        {
+          "key": "class-dc",
+          "rank": "expert"
+        }
+      ],
+      "features": [
+        "feature.monk.metal-strikes",
+        "feature.monk.monk-expertise"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 10,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    },
+    {
+      "level": 11,
+      "features": [
+        "feature.monk.second-path-to-perfection"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 12,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 13,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.unarmed",
+          "rank": "master"
+        },
+        {
+          "key": "weapon.simple",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.monk.graceful-mastery",
+        "feature.monk.master-strikes"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 14,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 15,
+      "features": [
+        "feature.monk.greater-weapon-specialization",
+        "feature.monk.third-path-to-perfection"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "attributeBoosts": 4,
+      "skillIncreases": 1
+    },
+    {
+      "level": 16,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 17,
+      "proficiencies": [
+        {
+          "key": "armor.unarmored",
+          "rank": "legendary"
+        },
+        {
+          "key": "class-dc",
+          "rank": "master"
+        }
+      ],
+      "features": [
+        "feature.monk.adamantine-strikes",
+        "feature.monk.graceful-legend"
+      ],
+      "featSlots": [
+        "ancestry"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 18,
+      "featSlots": [
+        "class",
+        "skill"
+      ]
+    },
+    {
+      "level": 19,
+      "features": [
+        "feature.monk.perfected-form"
+      ],
+      "featSlots": [
+        "general"
+      ],
+      "skillIncreases": 1
+    },
+    {
+      "level": 20,
+      "featSlots": [
+        "class",
+        "skill"
+      ],
+      "attributeBoosts": 4
+    }
+  ]
+}

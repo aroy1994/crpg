@@ -1,0 +1,18 @@
+{
+  "id": "feat.eternal-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eternal Elixir",
+  "description": "Your body holds on to small changes. When you drink one of your infused elixirs of half your level or lower with a duration of 1 minute or more, you can make it last indefinitely, even past Quick Alchemy's 10-minute limit. Doing this with another elixir ends the previous one.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.extend-elixir"
+    }
+  ],
+  "needsEngineSupport": true
+}

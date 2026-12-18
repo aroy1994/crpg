@@ -1,0 +1,15 @@
+{
+  "id": "feat.wounded-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wounded Rage",
+  "description": "Pain wakes your fury. You Rage.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You take damage and are able to Rage.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "subclass.champion.justice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Justice",
+  "description": "Holy or unholy. You uphold the law in your saint's name and punish those who break it. Edicts: obey the law and respect rightful authority. Anathema: cheat or take advantage of others. Your champion's reaction is Retributive Strike.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.retributive-strike"
+      ]
+    }
+  ]
+}

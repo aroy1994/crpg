@@ -1,0 +1,18 @@
+{
+  "id": "feat.shield-paragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield Paragon",
+  "description": "Your shield is a vessel of your saint's protection. Your chosen shield is always raised while you wield it. If it would be destroyed, it vanishes into your saint's keeping instead and returns fully repaired at your next daily preparations; until then you can spend 1 minute to bless another shield in its place.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.blessed-shield"
+    }
+  ],
+  "needsEngineSupport": true
+}

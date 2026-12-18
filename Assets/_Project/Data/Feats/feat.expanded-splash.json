@@ -1,0 +1,13 @@
+{
+  "id": "feat.expanded-splash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expanded Splash",
+  "description": "You throw bombs to burst wide. A splash bomb's splash can hit everything within 10 feet of the target instead of 5, and if you do so its splash damage gains a status bonus equal to your Intelligence modifier (this stacks with the bomber discovery that sets splash to your Intelligence modifier).",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

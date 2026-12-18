@@ -1,0 +1,15 @@
+{
+  "id": "feat.blaze-of-revelation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blaze of Revelation",
+  "description": "You push past the limits of your curse. For 1 minute you overflow with divine power and can cast one revelation spell each turn without spending Focus Points. When the minute ends, those spells end and you attempt a DC 40 Fortitude save: unaffected on a critical success, drained 2 on a success or drained 4 on a failure (unremovable until your next preparations), or death on a critical failure.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "requirements": "You are cursebound 4.",
+  "needsEngineSupport": true
+}

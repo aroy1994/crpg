@@ -1,0 +1,22 @@
+{
+  "id": "feat.shadows-web",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shadow's Web",
+  "description": "You learn the shadow's web qi spell, flinging a wave of grasping darkness from your body.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.clinging-shadows-initiate"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.shadows-web"
+  },
+  "needsEngineSupport": true
+}

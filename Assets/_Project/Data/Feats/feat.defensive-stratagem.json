@@ -1,0 +1,13 @@
+{
+  "id": "feat.defensive-stratagem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Stratagem",
+  "description": "Studying a foe shows you how to avoid it. When you Devise a Stratagem, you can choose a defensive stratagem after rolling: you can't Strike the target until the start of your next turn, but you gain a +1 circumstance bonus to all defenses against its effects until then.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.brutal-bully",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brutal Bully",
+  "description": "You leave bruises when you shove people around. While raging, when you succeed at a Disarm, Grapple, Reposition, Shove or Trip against an enemy, it takes bludgeoning damage equal to your Strength modifier (added to the damage of a critical Trip).",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

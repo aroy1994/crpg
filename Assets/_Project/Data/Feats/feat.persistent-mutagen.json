@@ -1,0 +1,18 @@
+{
+  "id": "feat.persistent-mutagen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Persistent Mutagen",
+  "description": "Once per day, when you consume an infused mutagen, you can make it last until your next daily preparations, even past the 10-minute limit of Quick Alchemy.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.extend-elixir"
+    }
+  ],
+  "needsEngineSupport": true
+}

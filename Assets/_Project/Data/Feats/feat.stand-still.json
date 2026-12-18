@@ -1,0 +1,23 @@
+{
+  "id": "feat.stand-still",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stand Still",
+  "description": "You lash out at a foe trying to slip away, making a melee Strike against it. If it's a critical hit and the trigger was a move action, you disrupt that action.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach uses a move action or leaves a square during a move action it's using.",
+  "reaction": {
+    "triggers": [
+      "move"
+    ],
+    "target": "any",
+    "actorInReach": true,
+    "strike": true
+  },
+  "needsEngineSupport": true
+}

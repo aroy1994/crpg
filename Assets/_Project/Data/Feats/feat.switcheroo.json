@@ -1,0 +1,16 @@
+{
+  "id": "feat.switcheroo",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Switcheroo",
+  "description": "You try to trade places with an adjacent enemy by Repositioning it, with these results. Critical success: you swap places and it becomes the attack's target. Success: as critical success, but it has lesser cover against the attack and you lose panache. Failure: you lose panache. Critical failure: you are off-guard against the attack and lose panache.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You are targeted by a ranged attack.",
+  "requirements": "You are adjacent to an enemy and have panache.",
+  "needsEngineSupport": true
+}

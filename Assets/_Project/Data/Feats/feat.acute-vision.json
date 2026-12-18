@@ -1,0 +1,13 @@
+{
+  "id": "feat.acute-vision",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Acute Vision",
+  "description": "Rage sharpens your eyes. While you are raging, you have darkvision.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

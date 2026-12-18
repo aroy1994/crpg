@@ -1,0 +1,15 @@
+{
+  "id": "feat.cheat-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cheat Death",
+  "description": "You dodge the reaper by a hair. You stay at 1 Hit Point and gain panache, but become doomed 1 (or 1 more). This doom can't be reduced or ignored and fades after 10 minutes.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You take damage that would reduce you to 0 Hit Points.",
+  "needsEngineSupport": true
+}

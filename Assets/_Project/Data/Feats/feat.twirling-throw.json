@@ -1,0 +1,20 @@
+{
+  "id": "feat.twirling-throw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Twirling Throw",
+  "description": "Make a thrown weapon Strike with no penalty for the second or third range increment. Unless you critically fail, the weapon spins back to your hand.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.flying-blade"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "spell.moonlight-bridge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Moonlight Bridge",
+  "description": "You raise a 10-foot-wide bridge of moonlight up to 120 feet long, straight or angled up or down by as much as 45 degrees. It has AC 10, Hardness 30 and 60 HP and is immune to everything but force, spirit and ghost-touch Strikes. You and your allies walk on it; anyone else passes through. It blocks physical and incorporeal attacks through it. You can Dismiss it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.light",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "20 feet longer, 20 more HP, and up to 5 feet wider."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Exploration and terrain effect."
+}

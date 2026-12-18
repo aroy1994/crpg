@@ -1,0 +1,22 @@
+{
+  "id": "feat.spirits-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirit's Wrath",
+  "description": "You call up a spirit wisp that rushes a foe within 120 feet. It makes a melee attack using your martial weapon proficiency bonus plus your Strength modifier plus a +2 item bonus, with your circumstance and status bonuses and penalties. A hit deals 4d8 spirit damage plus your Constitution modifier (no Rage or specialization damage); a critical hit deals double and makes the target frightened 1. It counts toward your multiple attack penalty.",
+  "traits": [
+    "trait.attack",
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.spirit"
+    }
+  ],
+  "needsEngineSupport": true
+}

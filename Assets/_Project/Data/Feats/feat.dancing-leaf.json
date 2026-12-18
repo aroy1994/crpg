@@ -1,0 +1,13 @@
+{
+  "id": "feat.dancing-leaf",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dancing Leaf",
+  "description": "You move as lightly as a leaf. Your Leaps and successful High Jumps and Long Jumps carry you 5 feet farther, and falling damage ignores any distance you fall while next to a wall.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

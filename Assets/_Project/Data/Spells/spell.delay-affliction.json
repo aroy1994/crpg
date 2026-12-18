@@ -1,0 +1,32 @@
+{
+  "id": "spell.delay-affliction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Delay Affliction",
+  "description": "A surge of healing pushes back an affliction. The target regains 3d8 Hit Points, and you try to counteract one affliction you know it has; on a success its effects are held off for 1 hour rather than cured. The target is then immune to this spell for 1 day.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing rises by 1d8 and you can hold off one more affliction."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs suspending afflictions."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.aura-of-faith",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Faith",
+  "description": "Your conviction spreads. Each willing ally in your aura adds the holy trait (if you're holy) or the unholy trait (if you're unholy) to its Strikes.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "holy or unholy sanctification"
+    }
+  ],
+  "needsEngineSupport": true
+}

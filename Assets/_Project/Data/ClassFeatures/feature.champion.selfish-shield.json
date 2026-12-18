@@ -1,0 +1,14 @@
+{
+  "id": "feature.champion.selfish-shield",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Selfish Shield",
+  "description": "You look after yourself first. You gain resistance to the triggering damage equal to 2 + half your level, and your Strikes against the attacker deal 1 extra spirit damage until the end of your next turn (2 at 9th level, 3 at 16th). Relentless (9th): if your Charisma modifier is +3 or more, the resistance becomes your Charisma modifier + half your level. Exalted (11th): every enemy in your aura takes a -1 status penalty to attack rolls against you until the start of your next turn.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy in your champion's aura damages you."
+}

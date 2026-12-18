@@ -1,0 +1,15 @@
+{
+  "id": "feat.read-disaster",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Read Disaster",
+  "description": "You spend 10 minutes reading omens of what could go wrong, gaining the effects of augury but learning only of danger: \"good\" becomes \"nothing\" and \"mixed\" becomes \"bad\". At legendary Religion it takes 1 minute.",
+  "traits": [
+    "trait.exploration",
+    "trait.oracle",
+    "trait.prediction"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

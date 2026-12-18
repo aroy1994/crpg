@@ -1,0 +1,18 @@
+{
+  "id": "subclass.champion.grandeur",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grandeur",
+  "description": "Holy only. The splendour of the bright heavens moves you, and you hold yourself up as their example. Edicts: set a shining example, enjoy and share the beauty around you, keep yourself clean and well kept. Anathema: soil yourself by dealing with fiends and unholy powers. Your champion's reaction is Flash of Grandeur.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.flash-of-grandeur"
+      ]
+    }
+  ]
+}

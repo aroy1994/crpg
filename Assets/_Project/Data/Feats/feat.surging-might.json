@@ -1,0 +1,16 @@
+{
+  "id": "feat.surging-might",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Surging Might",
+  "description": "If your next action is to Cast a Spell, all its spirit, vitality and void damage (persistent and ongoing damage included) ignores resistance up to your level. Immunities still apply.",
+  "traits": [
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.spellshape"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

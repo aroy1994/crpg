@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.ancestors",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestors",
+  "description": "The voices of those who came before speak to you, whether you welcome them or not. Domains: death, duty, family, soul. Curse of ancestral meddling: while cursebound, the spirits jostle for your body and you are clumsy equal to your cursebound value.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.society"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.guidance"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.ill-omen"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.ghostly-carrier"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.dreaming-potential"
+    }
+  ],
+  "initialFocusSpell": "spell.ancestral-touch",
+  "advancedFocusSpell": "spell.ancestral-defense",
+  "greaterFocusSpell": "spell.ancestral-form",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.whispers-of-weakness"
+      ]
+    }
+  ]
+}

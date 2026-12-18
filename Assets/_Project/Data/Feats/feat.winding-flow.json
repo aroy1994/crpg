@@ -1,0 +1,15 @@
+{
+  "id": "feat.winding-flow",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Winding Flow",
+  "description": "You use two different actions from Stand, Step and Stride, in either order.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per round",
+  "needsEngineSupport": true
+}

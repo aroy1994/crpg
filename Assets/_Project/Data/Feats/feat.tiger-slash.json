@@ -1,0 +1,20 @@
+{
+  "id": "feat.tiger-slash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tiger Slash",
+  "description": "You rake with both hands. Make a tiger claw Strike with two extra weapon damage dice (three from 14th level), and you can push the target 5 feet as if you'd Shoved it. On a damaging critical hit, add your Strength modifier to the tiger claw's persistent bleed damage.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are in Tiger Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.tiger-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

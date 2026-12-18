@@ -1,0 +1,21 @@
+{
+  "id": "spell.champions-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Champion's Sacrifice",
+  "description": "You bind yourself to an ally and take what was meant for them. Everything the hit or failed save would do to the ally happens to you instead (a critical failure against a blast means you take double damage). Your own resistances, immunities and other protections don't help, though the ally's apply first.",
+  "traits": [
+    "trait.manipulate",
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "reaction",
+  "trigger": "An ally is hit by a Strike, or fails a save against an effect that doesn't affect you.",
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "the triggering ally",
+  "needsEngineSupport": true
+}

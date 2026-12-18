@@ -1,0 +1,10 @@
+{
+  "id": "subclass.alchemist.chirurgeon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Chirurgeon",
+  "description": "You heal with alchemy. Formulas: two common 1st-level healing elixirs, such as lesser antidote, lesser antiplague or minor elixir of life. Field benefit: you can use your Crafting rank and modifier in place of Medicine's, for checks and prerequisites. Field vials: a versatile vial can heal a living creature by its initial damage, drunk or thrown at a willing creature within 20 feet as an Interact action; used this way it loses acid and splash and gains coagulant and healing. Discovery (5th): your infused healing elixirs also give temporary Hit Points equal to your Intelligence modifier for 1 minute. Advanced vials (11th): coagulant doesn't apply when a field vial heals a creature at half its Hit Points or fewer. Greater discovery (13th): any elixir of life you make with Quick Alchemy heals the maximum.",
+  "traits": [],
+  "classId": "class.alchemist",
+  "choice": "research-field"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "subclass.barbarian.fury",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fury",
+  "description": "Your rage comes from somewhere deep and personal, and you use it however you like. Your Rage damage is 3 instead of 2, and you gain an extra 1st-level barbarian feat. Specialization (7th): your Rage damage becomes 7 (13 with greater weapon specialization). Raging resistance: physical damage from weapons, but not from unarmed attacks or other sources.",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct",
+  "levels": [
+    {
+      "level": 1,
+      "featSlots": [
+        "class"
+      ]
+    }
+  ]
+}

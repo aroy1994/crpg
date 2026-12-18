@@ -1,0 +1,36 @@
+{
+  "id": "spell.thunderburst",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Thunderburst",
+  "description": "A blast of wind and a crack of thunder deal 2d6 bludgeoning and 2d6 sonic damage, with a Fortitude save: no effect on a critical success, half on a success, full damage and deafened for 1 minute on a failure, double damage and deafened for 1 hour on a critical failure.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.sonic",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "100 feet",
+  "rangeFeet": 100,
+  "area": {
+    "shape": "burst",
+    "sizeFeet": 20
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "Each damage type rises by 2d6 and the burst by 5 feet."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs area growth when heightened."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.investigator.devise-a-stratagem",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devise a Stratagem",
+  "description": "Once a round, you study a creature you can see and plan your move: roll a d20 now, then choose. Attack stratagem: your first Strike against it before the start of your next turn uses that roll instead of a new one (fortune), and you can add your Intelligence modifier to the attack instead of Strength or Dexterity, as long as a melee or thrown weapon is agile or finesse. Skill stratagem: you can't Strike it until the start of your next turn, but you gain +1 circumstance to your next Intelligence-, Wisdom- or Charisma-based skill check or Perception check involving it (or +1 to your investigation bonus if that applies). It's a free action if the creature is tied to one of your open investigations.",
+  "traits": [
+    "trait.concentrate",
+    "trait.investigator"
+  ],
+  "classId": "class.investigator",
+  "actions": "1"
+}

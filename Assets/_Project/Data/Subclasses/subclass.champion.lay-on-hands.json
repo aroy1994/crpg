@@ -1,0 +1,11 @@
+{
+  "id": "subclass.champion.lay-on-hands",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lay on Hands",
+  "description": "Your devotion spell is lay on hands, which heals a living creature with a touch or burns an undead one. Take it only if your saint grants healing (every saint but St. Morwen).",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "devotion-spell",
+  "initialFocusSpell": "spell.lay-on-hands"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.mega-bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mega Bomb",
+  "description": "You can add a powerful explosive to a bomb. Throwing it is a 2-action activity, not a Strike or attack: it bursts in a 30-foot burst within 60 feet, and every creature in it takes damage as if it were the main target (basic Reflex save), plus the bomb's extra main-target effects on a failure. Nothing splashes beyond the burst.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist",
+    "trait.manipulate"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

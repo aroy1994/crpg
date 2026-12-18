@@ -1,0 +1,22 @@
+{
+  "id": "spell.ancestral-defense",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Defense",
+  "description": "An ancestor steadies your mind. Roll the Will save twice and use the better result.",
+  "traits": [
+    "trait.fortune",
+    "trait.manipulate",
+    "trait.mental",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [],
+  "castTime": "reaction",
+  "trigger": "You are about to attempt a Will save.",
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a reaction spell that rolls a save twice."
+}

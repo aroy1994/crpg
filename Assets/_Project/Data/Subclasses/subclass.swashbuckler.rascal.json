@@ -1,0 +1,21 @@
+{
+  "id": "subclass.swashbuckler.rascal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rascal",
+  "description": "You aren't above a dirty trick to get the upper hand. You are trained in Thievery and gain Dirty Trick, and Dirty Trick gains the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.thievery"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.dirty-trick"
+      ]
+    }
+  ]
+}

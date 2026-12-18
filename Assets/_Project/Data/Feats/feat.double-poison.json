@@ -1,0 +1,13 @@
+{
+  "id": "feat.double-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Double Poison",
+  "description": "You can put two infused injury poisons on one weapon (not ammunition), each at least 2 levels below yours, applying them one at a time. They merge into one poison using the lower DC and fewer stages, virulent only if both were. If they use different saves, you choose one. Each stage combines both poisons' effects with the longer interval.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.crane-flutter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crane Flutter",
+  "description": "You sweep an arm into the attack's path. Your Crane Stance bonus to AC becomes +3 against it, and if it misses and the attacker is within your reach, you can make a crane wing Strike against it at a -2 penalty.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An attacker you can observe targets you with an attack.",
+  "requirements": "You are in Crane Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.crane-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.implausible-purchase",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Implausible Purchase",
+  "description": "Somehow you always have it. You can use Prescient Planner even after you've already bought goods, and as a single action that includes drawing the item. Five times a day you can also use it to pull out a common consumable up to 6 levels below yours.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.predictive-purchase"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.barbarian.quick-tempered",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick-Tempered",
+  "description": "Your temper is always close to the surface. When you roll initiative, you can Rage as a free action, as long as you aren't encumbered or wearing heavy armor.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "classId": "class.barbarian",
+  "actions": "free",
+  "trigger": "You roll initiative."
+}

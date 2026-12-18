@@ -1,0 +1,15 @@
+{
+  "id": "feat.dastardly-dash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dastardly Dash",
+  "description": "You Stride up to half your Speed, and at any point you can try to Trip, or use Dirty Trick if you have it, on one foe you pass within reach of.",
+  "traits": [
+    "trait.flourish",
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

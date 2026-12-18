@@ -1,0 +1,22 @@
+{
+  "id": "feat.sunder-spell",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sunder Spell",
+  "description": "You hack at magic itself. Make a melee Strike against a creature, object or spell manifestation (a magical wall or guardian; things without an AC usually have AC 10). If it hits, you can try to counteract one spell or magical effect on the target, using your attack roll as the counteract check and half your level (rounded up) as the counteract rank. Hit or miss, the target is immune to your Sunder Spell for 24 hours.",
+  "traits": [
+    "trait.attack",
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.superstition"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.gifted-power",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gifted Power",
+  "description": "You gain an extra spell slot of your highest rank, usable only to cast one of your mystery's granted spells heightened to that rank. Spells from divine access or Mysterious Repertoire can use it too.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

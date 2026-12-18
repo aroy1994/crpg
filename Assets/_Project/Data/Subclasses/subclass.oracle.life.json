@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.life",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life",
+  "description": "You feel the flow of life through every living thing, and you spend your own to share it. Domains: death, healing, pain, soul. Curse of outpouring life: magical healing on you restores less, a penalty equal to your level (minimum 1) times your cursebound value.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.medicine"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.vitality-lash"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.soothe"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.false-vitality"
+    },
+    {
+      "rank": 5,
+      "spell": "spell.grisly-growths"
+    }
+  ],
+  "initialFocusSpell": "spell.life-link",
+  "advancedFocusSpell": "spell.delay-affliction",
+  "greaterFocusSpell": "spell.life-giving-form",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.nudge-the-scales"
+      ]
+    }
+  ]
+}

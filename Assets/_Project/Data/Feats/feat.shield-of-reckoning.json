@@ -1,0 +1,27 @@
+{
+  "id": "feat.shield-of-reckoning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shield of Reckoning",
+  "description": "You guard your ally and strike back at once. Use Shield Block to protect your ally and also use your champion's reaction against the attacker. A reaction you gain specifically for Shield Block or for your champion's reaction can pay for this.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy's attack against an ally triggers both your Shield Block and your champion's reaction.",
+  "frequency": "once per round",
+  "prerequisites": [
+    {
+      "feat": "feat.shield-warden"
+    },
+    {
+      "subclass": "subclass.champion.blessed-shield"
+    },
+    {
+      "classFeature": "feature.champion.champions-reaction"
+    }
+  ],
+  "needsEngineSupport": true
+}

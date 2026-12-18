@@ -1,0 +1,18 @@
+{
+  "id": "feat.swift-retribution",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Retribution",
+  "description": "Wrongdoing spurs you to divine speed. When an enemy triggers your champion's reaction, you are quickened on your next turn, and can use the extra action only to move toward that enemy or Strike it.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-reaction"
+    }
+  ],
+  "needsEngineSupport": true
+}

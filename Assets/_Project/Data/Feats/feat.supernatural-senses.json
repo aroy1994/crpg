@@ -1,0 +1,26 @@
+{
+  "id": "feat.supernatural-senses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Supernatural Senses",
+  "description": "Your nose guides you when your eyes fail. While raging, the flat check to target a concealed foe is DC 3 for you, and DC 9 for a hidden one.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.acute-scent"
+        },
+        {
+          "text": "scent"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

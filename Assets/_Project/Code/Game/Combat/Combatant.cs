@@ -141,6 +141,21 @@ namespace Crpg.Game.Combat
         /// <summary>HH-1: once-a-turn abilities already used this turn (cleared when its turn begins).</summary>
         public ISet<string> TurnUses { get; } = new HashSet<string>();
 
+        /// <summary>HH-4: the character's subclasses (a swashbuckler's style, an alchemist's research field).</summary>
+        public ISet<string> SubclassIds { get; } = new HashSet<string>();
+
+        /// <summary>HH-4: the swashbuckler's panache, and the round after which it lapses (from a failed bravado), if any.</summary>
+        public bool Panache { get; set; }
+
+        public int? PanacheEndsAfterRound { get; set; }
+
+        /// <summary>HH-4: the investigator's stratagem: the foe, the d20 already rolled (0 once used) and the round.</summary>
+        public Combatant StratagemTarget { get; set; }
+
+        public int StratagemRoll { get; set; }
+
+        public int StratagemRound { get; set; } = -1;
+
         /// <summary>HH-1 (G5): reactions from feat and feature data.</summary>
         public List<Reactions.IReaction> DataReactions { get; } = new List<Reactions.IReaction>();
 
@@ -296,6 +311,11 @@ namespace Crpg.Game.Combat
             TurnUses.Clear();
             TurnStrikes.Clear();
             Prey = null;
+            Panache = false;
+            PanacheEndsAfterRound = null;
+            StratagemTarget = null;
+            StratagemRoll = 0;
+            StratagemRound = -1;
             PreyPrecisionRound = -1;
             StateEndedRound.Clear();
             EscapeFumbled = false;

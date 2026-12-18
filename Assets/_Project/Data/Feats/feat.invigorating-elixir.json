@@ -1,0 +1,14 @@
+{
+  "id": "feat.invigorating-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invigorating Elixir",
+  "description": "You can mix a soothing salve into a healing elixir. It can be drunk even by someone who normally couldn't (such as a sickened creature), and it tries to counteract one effect making the drinker clumsy, enfeebled, sickened or stupefied (their choice), using half your level rounded up as the rank and your class DC - 10 as the modifier. It can't counteract curses, diseases or a creature's natural state, and the drinker is immune to this additive for 10 minutes.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

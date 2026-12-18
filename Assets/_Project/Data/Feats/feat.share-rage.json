@@ -1,0 +1,18 @@
+{
+  "id": "feat.share-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Share Rage",
+  "description": "You stir an ally's anger to match yours. One willing creature within 30 feet gains the effects of the Rage action, except that it can still use concentrate actions. It gets none of the extras from your instinct or feats.",
+  "traits": [
+    "trait.auditory",
+    "trait.barbarian",
+    "trait.rage",
+    "trait.visual"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You haven't used this since you last started raging.",
+  "needsEngineSupport": true
+}

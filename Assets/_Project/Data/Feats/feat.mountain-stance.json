@@ -1,0 +1,29 @@
+{
+  "id": "feat.mountain-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain Stance",
+  "description": "You root yourself like a mountain. Your only Strikes are falling stone attacks (1d8 bludgeoning; brawling; forceful, nonlethal, unarmed). You gain a +4 item bonus to AC and a +2 circumstance bonus to defenses against being shoved, tripped, repositioned or otherwise forced to move, but you add no Dexterity to AC and your Speeds drop by 5 feet. The item bonus stacks with potency runes on your clothing and with magic that sets your armor's bonus.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored and touching the ground.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "item",
+        "value": 4
+      }
+    ]
+  },
+  "needsEngineSupport": true
+}

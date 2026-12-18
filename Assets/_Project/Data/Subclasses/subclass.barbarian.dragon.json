@@ -1,0 +1,10 @@
+{
+  "id": "subclass.barbarian.dragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon",
+  "description": "You call on the fury of a dragon of the far north. Choose its breath, which also sets its tradition: bludgeoning or poison (primal), poison or mental (occult), fire or spirit (divine), force or mental (arcane). When you Rage you can raise your Rage damage to 4 and make it your dragon's breath type; if you do, your Rage gains that tradition's trait. Specialization (7th): that draconic Rage damage becomes 8 (16 with greater weapon specialization). Raging resistance: piercing and your dragon's breath type.",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.enjoy-the-show",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Enjoy the Show",
+  "description": "You play to the crowd to show how little a foe matters. When you Perform, you can target one creature within 30 feet and use these results instead, with Perform gaining the bravado, auditory and linguistic traits: on a success it takes a -1 circumstance penalty to attacks against anyone but you until the end of its next turn (-2 on a critical success); on a critical failure it gains a +1 circumstance bonus to attacks against you for that time.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.greater-revelation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Revelation",
+  "description": "You reach the deeper secrets of your mystery and learn its greater revelation spell.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "initial revelation spell"
+    }
+  ],
+  "focusSpell": {
+    "from": "subclass",
+    "which": "greater"
+  }
+}

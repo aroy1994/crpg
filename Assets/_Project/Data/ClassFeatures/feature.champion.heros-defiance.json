@@ -1,0 +1,12 @@
+{
+  "id": "feature.champion.heros-defiance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hero's Defiance",
+  "description": "You can keep fighting while your faith lasts. You gain the hero's defiance devotion spell.",
+  "traits": [],
+  "classId": "class.champion",
+  "focusSpells": [
+    "spell.heros-defiance"
+  ]
+}

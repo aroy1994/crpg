@@ -1,0 +1,18 @@
+{
+  "id": "feat.auspicious-mount",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Auspicious Mount",
+  "description": "Your steed grows wise and strange. It becomes a specialized animal companion, and can take the auspice specialization: it takes on the look and nature of your saint's servants (holy or unholy to match), its Intelligence modifier rises by 2 and Wisdom by 1, it becomes expert in Religion and learns their tongue, it gains 20 more Hit Points (25 at 18th level, 30 at 20th; 5 more again if holy or unholy, along with weakness 5 to the opposite), and it grows wings with a fly Speed equal to its land Speed.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.imposing-destrier"
+    }
+  ],
+  "needsEngineSupport": true
+}

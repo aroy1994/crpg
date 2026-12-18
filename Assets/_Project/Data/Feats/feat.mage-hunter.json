@@ -1,0 +1,21 @@
+{
+  "id": "feat.mage-hunter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mage Hunter",
+  "description": "You turn your hatred of magic on a caster. Make a melee Strike against a creature you saw Cast a Spell. If it hits and deals damage, the target is stupefied 1 (stupefied 2 on a critical hit) until the start of your next turn.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You've seen the target Cast a Spell.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.superstition"
+    }
+  ],
+  "needsEngineSupport": true
+}

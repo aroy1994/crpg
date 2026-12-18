@@ -1,0 +1,32 @@
+{
+  "id": "feature.barbarian.rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rage",
+  "description": "You let your fury take over. You gain temporary Hit Points equal to your level plus your Constitution modifier, and while raging your melee Strikes deal 2 extra damage (only 1 extra with an agile weapon or unarmed attack). While raging you can't use concentrate actions unless they have the rage trait, though you can still Seek. The rage lasts 1 minute, until the fight ends or until you fall unconscious, and you can't end it early. You can't start a rage while fatigued or already raging, and after a rage ends you can't gain temporary Hit Points from Rage again for 1 minute.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.mental"
+  ],
+  "classId": "class.barbarian",
+  "actions": "1",
+  "actionRules": {
+    "duration": "minute",
+    "oncePerFight": true,
+    "blockedByConditions": [
+      "condition.fatigued"
+    ],
+    "strikeDamage": {
+      "value": 2,
+      "meleeOnly": true,
+      "type": "untyped"
+    },
+    "tempHp": {
+      "perLevel": 1,
+      "attribute": "constitution"
+    },
+    "log": "{0} flies into a rage."
+  }
+}

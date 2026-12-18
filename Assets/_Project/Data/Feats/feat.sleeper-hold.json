@@ -1,0 +1,16 @@
+{
+  "id": "feat.sleeper-hold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sleeper Hold",
+  "description": "You press on nerve points. Attempt to Grapple the creature, but on a success it is clumsy 1 until the end of its next turn, and on a critical success it falls unconscious for 1 minute, staying on its feet and keeping hold of what it carries.",
+  "traits": [
+    "trait.incapacitation",
+    "trait.monk"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a creature grabbed or restrained.",
+  "needsEngineSupport": true
+}

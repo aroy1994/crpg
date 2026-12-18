@@ -1,0 +1,15 @@
+{
+  "id": "feat.bleeding-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bleeding Finisher",
+  "description": "Make a slashing or piercing Strike. On a hit the target also takes persistent bleed damage equal to your precise strike finisher damage.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

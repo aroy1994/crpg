@@ -1,0 +1,16 @@
+{
+  "id": "feat.plot-the-future",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plot the Future",
+  "description": "Over 10 minutes of thought, you predict how something will turn out. Choose a goal, activity or event you expect within a week; you learn whether it is highly likely, somewhat likely, somewhat unlikely or highly unlikely, plus one piece of advice that could make it more or less likely, as you prefer.",
+  "traits": [
+    "trait.concentrate",
+    "trait.investigator",
+    "trait.prediction",
+    "trait.uncommon"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

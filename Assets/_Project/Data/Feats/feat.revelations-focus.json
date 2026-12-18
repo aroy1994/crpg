@@ -1,0 +1,13 @@
+{
+  "id": "feat.revelations-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revelation's Focus",
+  "description": "When you Refocus, you regain all your Focus Points instead of 1.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

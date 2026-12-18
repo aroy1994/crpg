@@ -1,0 +1,18 @@
+{
+  "id": "feat.affliction-mercy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Affliction Mercy",
+  "description": "You can grant the mercy of recuperation: a 2-action lay on hands can try to counteract an affliction (usually a curse, disease or poison) instead of a condition.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.mercy"
+    }
+  ],
+  "needsEngineSupport": true
+}

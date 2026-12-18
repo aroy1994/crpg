@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-security",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Security",
+  "description": "With your shield raised, the ally with your companion shield gets your shield's bonus to AC too, and you can Shield Block for that ally when it meets the trigger, using your shield's statistics and taking the damage on your shield.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.security"
+    }
+  ],
+  "needsEngineSupport": true
+}

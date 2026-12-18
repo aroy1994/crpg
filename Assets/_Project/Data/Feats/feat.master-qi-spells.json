@@ -1,0 +1,19 @@
+{
+  "id": "feat.master-qi-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Master Qi Spells",
+  "description": "Your qi is near its peak. You gain medusa's wrath or touch of death as a qi spell. You can take this feat again for the other spell.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

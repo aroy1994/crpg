@@ -1,0 +1,30 @@
+{
+  "id": "spell.tempest-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tempest Form",
+  "description": "You turn to air, water or mist (gaining the air, water or both traits). You and your armor become shapeless: you lose item bonuses to AC and use unarmored defense, gain resistance 10 to physical damage and immunity to precision damage, slip through cracks and don't breathe. You can't cast spells, activate items or use attack or manipulate actions except as this spell allows. Air: fly 20 feet, invisible in the air, and a 2-action gust of wind. Mist: fly 20 feet, and creatures targeted through you are concealed. Water: swim 20 feet, invisible in water, and an action to charge yourself so melee attackers take 1d6 electricity damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.polymorph",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "sustained up to 1 minute",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistance rises by 5 and the charged water damage by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs battle forms (G4)."
+}

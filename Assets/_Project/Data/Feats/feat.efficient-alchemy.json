@@ -1,0 +1,18 @@
+{
+  "id": "feat.efficient-alchemy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Efficient Alchemy",
+  "description": "You scale your recipes into bigger batches. Advanced alchemy makes up to 6 + your Intelligence modifier items a day, and when you Craft alchemical consumables in downtime you can make twice as many per batch with no extra setup (the reagents per item stay the same).",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.alchemist.alchemy"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "subclass.champion.desecration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desecration",
+  "description": "Unholy only (uncommon; in Westerland, only a hidden champion of St. Morwen). You take what you want whoever it hurts, and you foul everything pure you touch. Edicts: corrupt or subvert what is pure or holy, sow doubt in those who hold to purity. Your champion's reaction is Selfish Shield.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.selfish-shield"
+      ]
+    }
+  ]
+}

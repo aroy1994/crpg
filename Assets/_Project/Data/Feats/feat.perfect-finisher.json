@@ -1,0 +1,16 @@
+{
+  "id": "feat.perfect-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Finisher",
+  "description": "You pour your panache into one flawless attack. Make a Strike, rolling twice and keeping the better result.",
+  "traits": [
+    "trait.finisher",
+    "trait.fortune",
+    "trait.swashbuckler"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

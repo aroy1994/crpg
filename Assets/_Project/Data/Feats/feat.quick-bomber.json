@@ -1,0 +1,14 @@
+{
+  "id": "feat.quick-bomber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quick Bomber",
+  "description": "Your bombs sit ready in easy pouches. Interact to draw a bomb or versatile vial, or use Quick Alchemy to make a bomb, then Strike with it. If you make more than one bomb, you can throw only one of them with this action.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

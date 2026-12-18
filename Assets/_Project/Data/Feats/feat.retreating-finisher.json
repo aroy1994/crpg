@@ -1,0 +1,15 @@
+{
+  "id": "feat.retreating-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retreating Finisher",
+  "description": "You attack without dropping your guard. Make a melee Strike; if it fails (not critically), you Step as a free action.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

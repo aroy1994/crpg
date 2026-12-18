@@ -1,0 +1,21 @@
+{
+  "id": "feat.furious-vengeance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Vengeance",
+  "description": "A crushing blow only feeds your fury. Make a melee Strike against the attacker.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy within your melee reach critically hits you with a melee Strike.",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.fury"
+    }
+  ],
+  "needsEngineSupport": true
+}

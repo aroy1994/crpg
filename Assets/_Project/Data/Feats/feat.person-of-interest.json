@@ -1,0 +1,15 @@
+{
+  "id": "feat.person-of-interest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Person of Interest",
+  "description": "Sometimes a new suspect walks in mid-case. Choose a creature you can see that you don't know to be tied to any of your investigations; for the next minute, you can Devise a Stratagem against it as a free action.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

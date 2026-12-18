@@ -1,0 +1,24 @@
+{
+  "id": "feat.dirty-trick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dirty Trick",
+  "description": "You tie a foe's laces together, yank its hat over its eyes or loosen its belt. Roll Thievery against its Reflex DC. On a success it is clumsy 1 for 1 round; on a critical success it stays clumsy 1 until it spends an Interact action to fix the problem. On a critical failure you trip yourself and fall prone.",
+  "traits": [
+    "trait.attack",
+    "trait.general",
+    "trait.manipulate",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "actions": "1",
+  "requirements": "You have a hand free and an opponent within melee reach.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.thievery",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

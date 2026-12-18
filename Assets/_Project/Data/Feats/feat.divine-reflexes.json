@@ -1,0 +1,13 @@
+{
+  "id": "feat.divine-reflexes",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Reflexes",
+  "description": "At the start of each of your turns you gain an extra reaction, usable only for your champion's reaction.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

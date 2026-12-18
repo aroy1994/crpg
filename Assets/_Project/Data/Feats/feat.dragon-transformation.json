@@ -1,0 +1,24 @@
+{
+  "id": "feat.dragon-transformation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Transformation",
+  "description": "You become a Large dragon, with the effects of a 6th-rank dragon form, but you keep your own AC and attack modifier, add your Rage damage, and use your class DC for its breath. Its temporary Hit Points add to those from your rage, and dismissing the form gains the rage trait. At 18th level you gain +20 feet to its fly Speed, +12 damage on its Strikes and +14 damage on its breath.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.polymorph",
+    "trait.primal",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "feat": "feat.dragons-rage-wings"
+    }
+  ],
+  "needsEngineSupport": true
+}

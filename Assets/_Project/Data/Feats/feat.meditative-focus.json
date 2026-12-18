@@ -1,0 +1,18 @@
+{
+  "id": "feat.meditative-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Meditative Focus",
+  "description": "When you Refocus, you regain all your Focus Points instead of 1.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

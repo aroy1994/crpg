@@ -1,0 +1,13 @@
+{
+  "id": "feat.directional-bombs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Directional Bombs",
+  "description": "You can aim a bomb's splash. Instead of splashing every square around the target, a splash bomb can spray a 15-foot cone in a direction you choose, starting from a square of the target's space (20 feet with Expanded Splash or similar).",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

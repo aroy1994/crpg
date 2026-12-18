@@ -1,0 +1,35 @@
+{
+  "id": "spell.whirling-flames",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whirling Flames",
+  "description": "Whirling flames engulf up to two separate 5-foot bursts, dealing 5d6 fire damage with a basic Reflex save.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "area": {
+    "shape": "other",
+    "text": "up to two 5-foot bursts that don't overlap"
+  },
+  "defense": "basic reflex",
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The damage rises by 3d6 and you can add one more 5-foot burst."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs several separate burst areas."
+}

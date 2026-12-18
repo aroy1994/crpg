@@ -1,0 +1,18 @@
+{
+  "id": "feat.greater-cruelty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Greater Cruelty",
+  "description": "Your corruption can wreck mind or reflexes instead. When you use Cruelty, you can choose clumsy or stupefied instead of enfeebled, with the same value, before the target saves.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.cruelty"
+    }
+  ],
+  "needsEngineSupport": true
+}

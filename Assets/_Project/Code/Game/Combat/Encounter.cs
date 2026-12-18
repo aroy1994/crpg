@@ -493,6 +493,7 @@ namespace Crpg.Game.Combat
             var report = actor.Creature.EndTurn(Roller, persistentDamage: !_delayedTurn.Remove(actor));
             CombatEffects.Tick(Combatants, actor, atStart: false);
             LogPersistent(actor, report);
+            ClassMoves.OnTurnEnded(this, actor);
 
             // A round passes for a creature's afflictions at the end of its turn. Party members' afflictions follow
             // the party clock instead (it moves 6 seconds a round in a fight), so they aren't counted twice.

@@ -1,0 +1,29 @@
+{
+  "id": "feat.trial-by-skyfire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Trial by Skyfire",
+  "description": "Burning bolts rain in a 10-foot emanation around you for 1 minute, dealing 2d6 fire damage (basic Reflex) to every creature in it, you included, at the end of each of your turns. You can't Dismiss it, but you can Sustain to hold it off for a round, and it stops while you're unconscious. If you reach cursebound 3 or 4 during it, it grows to 15 feet and 4d6.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.fire",
+    "trait.oracle"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.oracle.cosmos"
+        },
+        {
+          "subclass": "subclass.oracle.flames"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

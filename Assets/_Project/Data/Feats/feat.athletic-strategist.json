@@ -1,0 +1,19 @@
+{
+  "id": "feat.athletic-strategist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Athletic Strategist",
+  "description": "Your plans include joints and leverage. You can use your attack stratagem roll for a Disarm, Grapple, Reposition, Shove or Trip instead of a Strike, using Intelligence instead of Strength unless the weapon you use wouldn't qualify for Intelligence with a stratagem. The roll goes to whichever of these attacks you make first.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

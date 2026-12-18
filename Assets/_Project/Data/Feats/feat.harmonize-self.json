@@ -1,0 +1,22 @@
+{
+  "id": "feat.harmonize-self",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Harmonize Self",
+  "description": "You learn the harmonize self qi spell, which mends your body or fights off a poison or disease.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.harmonize-self"
+  },
+  "needsEngineSupport": true
+}

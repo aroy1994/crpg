@@ -56,6 +56,7 @@ namespace Crpg.Game.Combat.Actions
             var dc = foe.Creature.GetStatistic(StandardStatistics.Will).Dc;
             var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(IntimidationSkill, extra), dc, CombatEffects.SkillRoll);
             foe.DemoralizedBy.Add(actor.Id);
+            ClassMoves.OnBravado(encounter, actor, ClassMoves.Braggart, check.Degree);
             var frightened = check.Degree == DegreeOfSuccess.CriticalSuccess ? 2 : check.Degree == DegreeOfSuccess.Success ? 1 : 0;
             if (frightened > 0)
             {

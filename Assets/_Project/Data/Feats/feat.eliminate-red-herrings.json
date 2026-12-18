@@ -1,0 +1,13 @@
+{
+  "id": "feat.eliminate-red-herrings",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Eliminate Red Herrings",
+  "description": "You rarely chase false leads. When you critically fail a Recall Knowledge check about a question from one of your open investigations, you fail instead.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

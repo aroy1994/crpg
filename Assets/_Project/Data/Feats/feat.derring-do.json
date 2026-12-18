@@ -1,0 +1,14 @@
+{
+  "id": "feat.derring-do",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Derring-Do",
+  "description": "When you already have panache, you roll twice and keep the higher result on checks that get your stylish combatant bonus.",
+  "traits": [
+    "trait.fortune",
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

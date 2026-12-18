@@ -1,0 +1,18 @@
+{
+  "id": "feat.precise-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Precise Finisher",
+  "description": "When Confident Finisher fails, it deals your full precise strike damage instead of half.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.swashbuckler.confident-finisher"
+    }
+  ],
+  "needsEngineSupport": true
+}

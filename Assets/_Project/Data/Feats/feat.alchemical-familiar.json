@@ -1,0 +1,13 @@
+{
+  "id": "feat.alchemical-familiar",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Familiar",
+  "description": "You bring to life a small creature made of reagents and a drop of your blood. You gain a familiar with the construct ability; it doesn't need the tough ability first and doesn't count toward its usual limit. It uses your Intelligence modifier for its Perception, Acrobatics and Stealth.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

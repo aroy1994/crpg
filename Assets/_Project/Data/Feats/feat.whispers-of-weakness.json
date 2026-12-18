@@ -1,0 +1,16 @@
+{
+  "id": "feat.whispers-of-weakness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Whispers of Weakness",
+  "description": "Voices tell you how to bring a creature within 60 feet low. You learn its weaknesses, if any, and which of its saves is lowest, and you gain a +2 status bonus to your next attack roll (or skill check that is part of an attack action) against it before the end of your turn. It is then immune for 1 day.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

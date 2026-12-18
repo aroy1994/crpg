@@ -1,0 +1,34 @@
+{
+  "id": "feat.blessed-counterstrike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blessed Counterstrike",
+  "description": "You turn on the enemy who set off your reaction. Make a weapon or unarmed Strike against it with one extra weapon damage die. If it hits, until the start of your next turn the target has weakness equal to half your level to Strikes by you and your allies.",
+  "traits": [
+    "trait.champion",
+    "trait.flourish"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "An enemy triggered your champion's reaction since the end of your last turn.",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.champion.grandeur"
+        },
+        {
+          "subclass": "subclass.champion.justice"
+        },
+        {
+          "subclass": "subclass.champion.liberation"
+        },
+        {
+          "subclass": "subclass.champion.redemption"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

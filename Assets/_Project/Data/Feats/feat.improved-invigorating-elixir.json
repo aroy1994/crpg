@@ -1,0 +1,19 @@
+{
+  "id": "feat.improved-invigorating-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Improved Invigorating Elixir",
+  "description": "Your invigorating elixirs can treat more. Choose physical (blinded, deafened, drained, paralyzed, slowed) or mental (confused, controlled, fleeing, frightened, paralyzed, slowed) and add those conditions to the list it can counteract. You can take this feat a second time for the other list.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.invigorating-elixir"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

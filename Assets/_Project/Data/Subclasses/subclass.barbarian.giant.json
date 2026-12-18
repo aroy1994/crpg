@@ -1,0 +1,10 @@
+{
+  "id": "subclass.barbarian.giant",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Giant",
+  "description": "Your rage gives you the strength of a giant. You can wield weapons made for a Large creature (if you're Small or Medium), and you start with one such common weapon of up to 9 gp for free. While wielding an oversized weapon, your Rage damage is 6, but you are clumsy 1 and can't remove that condition while you hold it. Specialization (7th): Rage damage with an oversized weapon becomes 10 (18 with greater weapon specialization). Raging resistance: bludgeoning, plus your choice of cold, electricity or fire.",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct"
+}

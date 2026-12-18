@@ -1,0 +1,8 @@
+{
+  "id": "feature.oracle.oracular-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oracular Curse",
+  "description": "Drawing on raw divine power has a price. The first time you use a cursebound ability you become cursebound 1, and each later cursebound ability raises the value by 1 after it resolves, up to cursebound 2 (3 from 11th level, 4 from 17th). At your maximum you can't use cursebound abilities. Your mystery says what each step does to you. Refocusing lowers the value by 1, and nothing else can ease the curse.",
+  "classId": "class.oracle"
+}

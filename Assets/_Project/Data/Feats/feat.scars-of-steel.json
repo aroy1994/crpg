@@ -1,0 +1,22 @@
+{
+  "id": "feat.scars-of-steel",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scars of Steel",
+  "description": "You tense against a terrible blow and take some of the sting out of it. You gain resistance to the triggering attack equal to your Constitution modifier plus half your level.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An opponent critically hits you with an attack that deals physical damage.",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.fury"
+    }
+  ],
+  "needsEngineSupport": true
+}

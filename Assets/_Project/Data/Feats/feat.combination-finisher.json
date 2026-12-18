@@ -1,0 +1,13 @@
+{
+  "id": "feat.combination-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combination Finisher",
+  "description": "Your finisher Strikes take a smaller multiple attack penalty: -4 (-3 agile) as the second attack and -8 (-6 agile) as the third or later.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

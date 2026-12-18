@@ -1,0 +1,15 @@
+{
+  "id": "feat.swaggering-initiative",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swaggering Initiative",
+  "description": "You stroll into the fight. You gain a +2 circumstance bonus to initiative and can Interact to draw a weapon. If you act first, you gain panache.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You're about to roll initiative.",
+  "needsEngineSupport": true
+}

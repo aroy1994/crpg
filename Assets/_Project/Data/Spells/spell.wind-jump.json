@@ -1,0 +1,29 @@
+{
+  "id": "spell.wind-jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind Jump",
+  "description": "You gain a fly Speed equal to your Speed, but you must end each turn on solid ground or fall.",
+  "traits": [
+    "trait.air",
+    "trait.concentrate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 5,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "6",
+      "description": "At the end of your turn you can try a DC 30 Acrobatics check to catch hold of the air; on a success you don't fall."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs flight in fights."
+}

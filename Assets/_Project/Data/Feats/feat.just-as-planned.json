@@ -1,0 +1,16 @@
+{
+  "id": "feat.just-as-planned",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Just As Planned",
+  "description": "You calculate the next move in a blink. If your next action is to Devise a Stratagem, roll its d20 twice and take the higher result.",
+  "traits": [
+    "trait.fortune",
+    "trait.investigator"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per hour",
+  "needsEngineSupport": true
+}

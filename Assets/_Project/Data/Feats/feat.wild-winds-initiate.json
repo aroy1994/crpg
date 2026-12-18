@@ -1,0 +1,22 @@
+{
+  "id": "feat.wild-winds-initiate",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wild Winds Initiate",
+  "description": "You learn the wild winds stance qi spell, letting you strike from a distance. Entering the stance costs a Focus Point, but its wind crash Strikes don't.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.wild-winds-stance"
+  },
+  "needsEngineSupport": true
+}

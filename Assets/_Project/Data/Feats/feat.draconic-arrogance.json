@@ -1,0 +1,19 @@
+{
+  "id": "feat.draconic-arrogance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Draconic Arrogance",
+  "description": "Nothing turns you from your purpose once the fight is on. While raging, you gain a +2 status bonus to saves against emotion effects.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.dragon"
+    }
+  ],
+  "needsEngineSupport": true
+}

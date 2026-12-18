@@ -1,0 +1,19 @@
+{
+  "id": "feat.incredible-luck",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Incredible Luck",
+  "description": "When you use Charmed Life, roll the save twice (with the +2 bonus) and keep the better result.",
+  "traits": [
+    "trait.fortune",
+    "trait.swashbuckler"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.charmed-life"
+    }
+  ],
+  "needsEngineSupport": true
+}

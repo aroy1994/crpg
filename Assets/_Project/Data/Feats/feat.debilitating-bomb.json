@@ -1,0 +1,14 @@
+{
+  "id": "feat.debilitating-bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Debilitating Bomb",
+  "description": "You can add a crystal additive to a bomb that hampers its target. Choose dazzled, deafened, off-guard, or a -5-foot status penalty to Speeds; if the bomb hits, the target must succeed at a Fortitude save against your class DC (even if someone else throws it) or suffer that until the start of your next turn.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

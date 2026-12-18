@@ -1,0 +1,19 @@
+{
+  "id": "feat.furious-bully",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Furious Bully",
+  "description": "You throw your weight around. While raging, you gain a +2 circumstance bonus to Athletics checks for attack actions.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

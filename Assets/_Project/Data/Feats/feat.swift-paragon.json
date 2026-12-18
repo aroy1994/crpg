@@ -1,0 +1,18 @@
+{
+  "id": "feat.swift-paragon",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Swift Paragon",
+  "description": "You and your allies move as swiftly as judgment. An ally who starts a move action in your aura doesn't trigger reactions with it. You are permanently quickened, and can use the extra action only to Step or Stride (or Fly, if you can). If you start your turn riding your animal companion, your mount can be quickened instead.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.blessed-swiftness"
+    }
+  ],
+  "needsEngineSupport": true
+}

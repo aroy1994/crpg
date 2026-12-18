@@ -1,0 +1,9 @@
+{
+  "id": "feature.investigator.on-the-case",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "On the Case",
+  "description": "You treat each adventure as a case to crack. You gain Pursue a Lead (exploration, concentrate): spend 1 minute studying a detail you think belongs to a bigger mystery; if it does, you can open an investigation into a question you name, after which you can't Pursue a Lead again for 10 minutes. You keep two investigations open at once (a third replaces one, which you can't reopen until your next daily preparations), and you gain a +1 circumstance bonus to Perception and skill checks that help answer an open investigation's question. You also gain Clue In (reaction, once per 10 minutes): when someone else attempts a check that could help one of your investigations, they gain your investigation bonus to it.",
+  "traits": [],
+  "classId": "class.investigator"
+}

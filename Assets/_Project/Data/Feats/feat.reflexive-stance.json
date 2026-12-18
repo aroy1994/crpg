@@ -1,0 +1,15 @@
+{
+  "id": "feat.reflexive-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflexive Stance",
+  "description": "You fall into a stance without thinking, using an action that has the stance trait.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You roll initiative.",
+  "needsEngineSupport": true
+}

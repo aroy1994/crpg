@@ -1,0 +1,21 @@
+{
+  "id": "feat.inner-strength",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inner Strength",
+  "description": "You draw on your anger to push through weakness. Reduce your enfeebled value by 1.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.spirit"
+    }
+  ],
+  "needsEngineSupport": true
+}

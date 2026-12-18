@@ -1,0 +1,22 @@
+{
+  "id": "spell.weapon-trance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Weapon Trance",
+  "description": "The calm of battle settles on you. For the duration, your proficiency with martial weapons equals your proficiency with simple weapons.",
+  "traits": [
+    "trait.concentrate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a temporary proficiency change."
+}

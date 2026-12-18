@@ -1,0 +1,16 @@
+{
+  "id": "feat.revivifying-mutagen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revivifying Mutagen",
+  "description": "You burn off a mutagen to mend yourself. You regain 1d6 Hit Points for every 2 levels you have, and the mutagen ends at once.",
+  "traits": [
+    "trait.alchemist",
+    "trait.concentrate"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are under the effects of a mutagen.",
+  "needsEngineSupport": true
+}

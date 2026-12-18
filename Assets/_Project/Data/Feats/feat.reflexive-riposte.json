@@ -1,0 +1,18 @@
+{
+  "id": "feat.reflexive-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Reflexive Riposte",
+  "description": "At the start of each of your turns you gain an extra reaction usable only for Opportune Riposte.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.swashbuckler.opportune-riposte"
+    }
+  ],
+  "needsEngineSupport": true
+}

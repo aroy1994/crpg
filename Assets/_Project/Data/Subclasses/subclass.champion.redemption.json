@@ -1,0 +1,18 @@
+{
+  "id": "subclass.champion.redemption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Redemption",
+  "description": "Holy only. You long for everyone to live at peace and try to redeem those others would kill or write off. Edicts: try to redeem wrongdoers, show compassion whatever someone's rank. Anathema: kill a thinking foe without first giving it a chance to repent. Your champion's reaction is Glimpse of Redemption.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.glimpse-of-redemption"
+      ]
+    }
+  ]
+}

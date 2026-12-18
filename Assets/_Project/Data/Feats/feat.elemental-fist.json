@@ -1,0 +1,18 @@
+{
+  "id": "feat.elemental-fist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elemental Fist",
+  "description": "Your inner upheaval can carry an element. Besides its usual damage types, you can make its extra damage electricity (air), bludgeoning (earth or wood), fire (fire), slashing (metal) or cold (water), and the spell gains that element's trait.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 2,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

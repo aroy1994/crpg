@@ -1,0 +1,15 @@
+{
+  "id": "feat.vicious-evisceration",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vicious Evisceration",
+  "description": "You maim your foe. Make a melee Strike; if it hits and deals damage, the target is drained 1 (drained 2 on a critical hit).",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

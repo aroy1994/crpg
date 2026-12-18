@@ -1,0 +1,13 @@
+{
+  "id": "feat.crushing-grab",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Crushing Grab",
+  "description": "When you successfully Grapple a creature, you can also deal it bludgeoning damage equal to your Strength modifier, and you can make that damage nonlethal at no penalty.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

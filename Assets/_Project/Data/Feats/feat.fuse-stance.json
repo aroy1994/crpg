@@ -1,0 +1,18 @@
+{
+  "id": "feat.fuse-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fuse Stance",
+  "description": "You merge two stances you know into one of your own and give it a name. Entering it gives you everything from both, requirements and limits included; if both grant special attacks you have them all, but a stance that limits you to one attack still does. If the limits clash, the GM decides which apply or rules the pair can't be fused.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "at least two stances"
+    }
+  ],
+  "needsEngineSupport": true
+}

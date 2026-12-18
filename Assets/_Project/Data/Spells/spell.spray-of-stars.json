@@ -1,0 +1,73 @@
+{
+  "id": "spell.spray-of-stars",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spray of Stars",
+  "description": "You fling a shower of tiny shooting stars, dealing 2d4 fire damage with a Reflex save: no effect on a critical success, half damage and dazzled for 1 round on a success, full damage and dazzled for 3 rounds on a failure, double damage and dazzled for 1 minute on a critical failure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fire",
+    "trait.light",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "reflex",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d4."
+    }
+  ],
+  "effect": {
+    "damage": [
+      {
+        "dice": "2d4",
+        "type": "fire"
+      }
+    ],
+    "outcomes": [
+      {
+        "on": [
+          "success"
+        ],
+        "condition": "condition.dazzled",
+        "rounds": 1
+      },
+      {
+        "on": [
+          "failure"
+        ],
+        "condition": "condition.dazzled",
+        "rounds": 3
+      },
+      {
+        "on": [
+          "criticalFailure"
+        ],
+        "condition": "condition.dazzled",
+        "rounds": 10
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "damage": [
+          {
+            "dice": "1d4"
+          }
+        ]
+      }
+    ]
+  }
+}

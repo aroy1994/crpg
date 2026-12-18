@@ -1,0 +1,13 @@
+{
+  "id": "feat.detectives-readiness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Detective's Readiness",
+  "description": "On a case, you watch for your suspect's tricks. Your Pursue a Lead investigation bonus applies to saves (and save DCs) against creatures and effects tied to the question of an open investigation, and you can Clue In an ally's save against them.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

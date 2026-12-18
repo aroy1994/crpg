@@ -1,0 +1,15 @@
+{
+  "id": "feat.stunning-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stunning Finisher",
+  "description": "Make a melee Strike. If it hits, the foe attempts a Fortitude save against your class DC (an incapacitation effect): on a success it can't use reactions until its next turn, on a failure it is stunned 1, and on a critical failure stunned 3.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

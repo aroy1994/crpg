@@ -1,0 +1,13 @@
+{
+  "id": "feat.far-lobber",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Far Lobber",
+  "description": "You can throw a long way. Your alchemical bombs have a 30-foot range increment instead of 20 feet.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

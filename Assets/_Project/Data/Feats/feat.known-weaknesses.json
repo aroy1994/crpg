@@ -1,0 +1,13 @@
+{
+  "id": "feat.known-weaknesses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Known Weaknesses",
+  "description": "When you Devise a Stratagem, you can also attempt a Recall Knowledge check about the target before you roll the d20. On a critical success, you spot a weakness and tell your allies: each gains a +1 circumstance bonus to their next attack roll against it before the start of your next turn (and so do you, if you choose an attack stratagem).",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

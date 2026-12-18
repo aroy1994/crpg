@@ -1,0 +1,16 @@
+{
+  "id": "feat.silencing-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Silencing Strike",
+  "description": "A blow to the mouth leaves your foe gasping. Make a melee Strike; if it hits, the enemy attempts a Fortitude save against your class DC. Success: no effect. Failure: it is stunned 1 and its voice is ragged, so it must succeed at a DC 11 flat check to use linguistic actions or cast spells that aren't subtle. Critical failure: as failure, but stunned 3.",
+  "traits": [
+    "trait.barbarian",
+    "trait.incapacitation",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.underworld-investigator",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Underworld Investigator",
+  "description": "You know how the criminal world works, from the inside or out. You become trained in Underworld Lore, and your Pursue a Lead investigation bonus also applies to Thievery checks made to investigate a case, like lifting a clue or picking the lock on a safe.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

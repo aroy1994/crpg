@@ -1,0 +1,24 @@
+{
+  "id": "feature.champion.retributive-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Retributive Strike",
+  "description": "You shield an ally and hit back. The ally gains resistance to all the triggering damage equal to 2 + your level, and if the enemy is within your reach you make a melee Strike against it. Relentless (9th): if your Strike hits, the target takes persistent spirit damage equal to your Charisma modifier. Exalted (11th): each ally in your aura who has the enemy in melee reach can spend a reaction to Strike it at a -5 penalty.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy damages your ally, and both are in your champion's aura.",
+  "reaction": {
+    "triggers": [
+      "damage"
+    ],
+    "target": "ally",
+    "rangeFeet": 15,
+    "resistanceFlat": 2,
+    "resistancePerLevel": 1,
+    "strike": true
+  }
+}

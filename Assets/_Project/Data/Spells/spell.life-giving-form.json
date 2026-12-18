@@ -1,0 +1,32 @@
+{
+  "id": "spell.life-giving-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Life-Giving Form",
+  "description": "You become a beacon of life, shining like a torch. You gain resistance 5 to precision damage and weakness 5 to void damage, and your unarmed Strikes deal 1d4 extra vitality damage. With an Interact action you can heal a living creature 6d8 Hit Points (not yourself), or let one that touches you be healed the same; each creature can be healed this way once a minute. Creatures hurt by vitality that touch you or hit you with a non-reach melee or unarmed attack take 3d4 vitality damage. You can Dismiss it.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.light",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon",
+    "trait.vitality"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing rises by 1d8 and the vitality damage, resistance and weakness each by 1."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a form with a touch-heal action."
+}

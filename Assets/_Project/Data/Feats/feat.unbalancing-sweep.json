@@ -1,0 +1,15 @@
+{
+  "id": "feat.unbalancing-sweep",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unbalancing Sweep",
+  "description": "You sweep around yourself, knocking foes away or off their feet. Choose up to three enemies within reach and either Shove all of them or Trip all of them, rolling a separate Athletics check for each. Each attempt counts toward your multiple attack penalty, but the penalty only rises after all of them.",
+  "traits": [
+    "trait.barbarian",
+    "trait.flourish"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "3",
+  "needsEngineSupport": true
+}

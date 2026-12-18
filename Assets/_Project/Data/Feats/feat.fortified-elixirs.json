@@ -1,0 +1,13 @@
+{
+  "id": "feat.fortified-elixirs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Fortified Elixirs",
+  "description": "Your cures work hard but burn out fast. A creature under one of your infused antidotes or antiplagues can reroll a failed Fortitude save against a poison (antidote) or disease (antiplague), without the item bonus, and the elixir then ends (fortune).",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

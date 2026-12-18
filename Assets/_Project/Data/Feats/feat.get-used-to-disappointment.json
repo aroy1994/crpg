@@ -1,0 +1,22 @@
+{
+  "id": "feat.get-used-to-disappointment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Get Used to Disappointment",
+  "description": "You rub it in with a smug grin and Demoralize that creature. Whatever happens, it is then immune for 1 minute.",
+  "traits": [
+    "trait.bravado",
+    "trait.swashbuckler"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "requirements": "Your turn begins, and a creature within 30 feet failed an attack roll or skill check against you on its last turn.",
+  "prerequisites": [
+    {
+      "proficiency": "skill.intimidation",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

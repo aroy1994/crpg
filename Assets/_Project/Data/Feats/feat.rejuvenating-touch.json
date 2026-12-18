@@ -1,0 +1,18 @@
+{
+  "id": "feat.rejuvenating-touch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Rejuvenating Touch",
+  "description": "Your healing lingers. An ally who regains Hit Points from your lay on hands gains 10 temporary Hit Points at once and again at the start of each of its turns for the next 10 rounds, each lasting until the start of its next turn. This ends if the ally falls unconscious.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.lay-on-hands"
+    }
+  ],
+  "needsEngineSupport": true
+}

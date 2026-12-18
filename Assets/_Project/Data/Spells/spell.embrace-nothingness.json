@@ -1,0 +1,23 @@
+{
+  "id": "spell.embrace-nothingness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embrace Nothingness",
+  "description": "You empty yourself of substance. You gain physical resistance equal to your level and move at half Speed in any direction, up and down included. You are concealed while moving and invisible outside your turn and on your turn until you take a move action, and you can pass through solid objects up to 2 feet thick.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 9,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs free-direction movement, invisibility rules and passing through walls."
+}

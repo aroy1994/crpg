@@ -1,0 +1,23 @@
+{
+  "id": "feat.peerless-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Peerless Form",
+  "description": "Your body is so well kept that time stops wearing at it: you no longer age, though you still die when your time comes. You gain a +2 status bonus to Fortitude and Will saves.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "effects": [
+    {
+      "type": "modifier",
+      "value": 2,
+      "bonusType": "status",
+      "targets": [
+        "fortitude",
+        "will"
+      ]
+    }
+  ]
+}

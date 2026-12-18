@@ -1,0 +1,22 @@
+{
+  "id": "feat.wind-jump",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wind Jump",
+  "description": "You learn the wind jump qi spell, riding the air as you leap.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.wind-jump"
+  },
+  "needsEngineSupport": true
+}

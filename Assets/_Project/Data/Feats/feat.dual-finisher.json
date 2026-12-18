@@ -1,0 +1,16 @@
+{
+  "id": "feat.dual-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dual Finisher",
+  "description": "You split your attack between two foes: one melee Strike with each weapon, each at a different foe, with -2 on the second if its weapon isn't agile. Your multiple attack penalty rises only after both.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You wield a melee weapon in each hand.",
+  "needsEngineSupport": true
+}

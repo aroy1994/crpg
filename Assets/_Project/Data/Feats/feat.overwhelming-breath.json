@@ -1,0 +1,21 @@
+{
+  "id": "feat.overwhelming-breath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Overwhelming Breath",
+  "description": "You time your breath to your qi. If your next action is to Cast a monk spell with no duration, the spell and any Strikes it lets you make ignore physical damage resistance up to your level.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk",
+    "trait.spellshape"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

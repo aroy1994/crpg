@@ -1,0 +1,18 @@
+{
+  "id": "feat.immortal-techniques",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Immortal Techniques",
+  "description": "The first time each round you use an action with both the monk and stance traits, you gain 20 temporary Hit Points until the start of your next turn.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.master-of-many-styles"
+    }
+  ],
+  "needsEngineSupport": true
+}

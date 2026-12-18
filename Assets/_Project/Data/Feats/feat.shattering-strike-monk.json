@@ -1,0 +1,14 @@
+{
+  "id": "feat.shattering-strike-monk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shattering Strike",
+  "description": "You strike with calm, total force. Make an unarmed Strike that ignores the target's resistances and treats its Hardness as half.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

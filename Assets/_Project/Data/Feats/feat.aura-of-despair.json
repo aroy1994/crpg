@@ -1,0 +1,22 @@
+{
+  "id": "feat.aura-of-despair",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Aura of Despair",
+  "description": "Foes near you can't shake their terror. Enemies in your aura take a -1 circumstance penalty to saves against fear, and an enemy that ends its turn in your aura can't reduce its frightened value below 1.",
+  "traits": [
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    },
+    {
+      "text": "unholy sanctification"
+    }
+  ],
+  "needsEngineSupport": true
+}

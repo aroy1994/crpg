@@ -1,0 +1,19 @@
+{
+  "id": "feat.flurry-of-maneuvers",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flurry of Maneuvers",
+  "description": "Either or both attacks of your Flurry of Blows can be a Grapple, Reposition, Shove or Trip instead of a Strike.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.mysterious-repertoire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mysterious Repertoire",
+  "description": "You can keep one spell from another tradition's list in your repertoire and cast it as a divine spell. You can swap it like any other known spell, but only one such spell at a time.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

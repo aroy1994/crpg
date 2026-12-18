@@ -1,0 +1,27 @@
+{
+  "id": "feat.scouring-rage",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Scouring Rage",
+  "description": "Your anger bursts out of you as you start to rage. Each enemy within 20 feet takes damage equal to your level, of the same type as your Rage damage this time (basic Fortitude save against your class DC).",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You Rage.",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.barbarian.dragon"
+        },
+        {
+          "subclass": "subclass.barbarian.spirit"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

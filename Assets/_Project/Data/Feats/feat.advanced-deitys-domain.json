@@ -1,0 +1,24 @@
+{
+  "id": "feat.advanced-deitys-domain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Saint's Domain",
+  "description": "You have glimpsed the deeper secrets of your saint's domain. You gain the advanced domain spell of the domain you chose with Saint's Domain as a devotion spell.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.deitys-domain"
+    }
+  ],
+  "choice": {
+    "kind": "domain"
+  },
+  "focusSpell": {
+    "from": "domain",
+    "which": "advanced"
+  }
+}

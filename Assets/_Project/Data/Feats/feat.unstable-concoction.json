@@ -1,0 +1,14 @@
+{
+  "id": "feat.unstable-concoction",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Unstable Concoction",
+  "description": "You can add a volatile liquid to an alchemical consumable whose initial effect uses dice, making each of those dice one size larger. Only the initial effect grows (not unarmed damage from a mutagen or persistent damage). Whoever activates it must succeed at a DC 10 flat check or take acid damage equal to the item's level.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 10,
+  "featType": "class",
+  "needsEngineSupport": true
+}

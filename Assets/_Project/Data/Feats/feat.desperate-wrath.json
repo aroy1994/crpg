@@ -1,0 +1,16 @@
+{
+  "id": "feat.desperate-wrath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desperate Wrath",
+  "description": "Being beaten only makes you reckless. You gain a +2 circumstance bonus to attack rolls, but take a -1 penalty to AC and saves, until your rage ends or you are back above half your Hit Points.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins and you have half your maximum Hit Points or fewer.",
+  "needsEngineSupport": true
+}

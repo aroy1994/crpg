@@ -1,0 +1,66 @@
+{
+  "id": "spell.touch-of-the-void",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touch of the Void",
+  "description": "Your touch carries the void. A living creature takes 1d6 void damage (basic Fortitude save) and, if it fails, a -2 status penalty to AC for 1 round. A willing undead creature instead regains 6 Hit Points, and if that is you, you also gain a +2 status bonus to damage rolls for 1 round.",
+  "traits": [
+    "trait.manipulate",
+    "trait.void",
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "range": "touch",
+  "rangeFeet": 0,
+  "targets": "1 willing undead creature or 1 living creature",
+  "defense": "basic fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The healing rises by 6 and the damage to the living by 1d6."
+    }
+  ],
+  "effect": {
+    "target": "creature",
+    "healingHarms": "living",
+    "healingBonus": 6,
+    "damage": [
+      {
+        "dice": "1d6",
+        "type": "void"
+      }
+    ],
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "status",
+        "value": -2,
+        "rounds": 1,
+        "on": [
+          "failure",
+          "criticalFailure"
+        ]
+      }
+    ],
+    "heighten": [
+      {
+        "step": "+1",
+        "healingBonus": 6,
+        "damage": [
+          {
+            "dice": "1d6"
+          }
+        ]
+      }
+    ]
+  },
+  "engineNotes": "the +2 status bonus to damage when an undead caster heals itself is left out"
+}

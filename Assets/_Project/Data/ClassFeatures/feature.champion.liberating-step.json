@@ -1,0 +1,14 @@
+{
+  "id": "feature.champion.liberating-step",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Liberating Step",
+  "description": "You free an ally from what holds them. If they took damage, they gain resistance to it equal to 2 + your level. They can then attempt a new save against one effect grabbing, restraining, immobilizing or paralyzing them, or Escape one as a free action, and then Step as a free action if they can move. Relentless (9th): an enemy that was holding your ally that way takes persistent spirit damage equal to your Charisma modifier. Exalted (11th): you and every other ally in your aura can also Step as a free action.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy damages, grabs or restrains your ally, and both are in your champion's aura."
+}

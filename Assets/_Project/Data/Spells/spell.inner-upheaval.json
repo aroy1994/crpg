@@ -1,0 +1,26 @@
+{
+  "id": "spell.inner-upheaval",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Inner Upheaval",
+  "description": "You drive your qi into your blows. Make an unarmed Strike or a Flurry of Blows (still limited to one flourish a turn). The Strikes gain a +1 status bonus to hit and deal 1d6 extra damage of your choice of force, spirit, vitality or void, picked for each Strike.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "heightened": [
+    {
+      "step": "+4",
+      "description": "The extra damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that makes Strikes (or a Flurry of Blows) with a bonus and chosen extra damage."
+}

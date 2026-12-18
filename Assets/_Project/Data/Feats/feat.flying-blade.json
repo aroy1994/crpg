@@ -1,0 +1,18 @@
+{
+  "id": "feat.flying-blade",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flying Blade",
+  "description": "Your precise strike damage also applies to ranged Strikes with agile or finesse thrown weapons within their first range increment, and you can use such a thrown Strike for Confident Finisher and other finishers that benefit from precise strike.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.swashbuckler.precise-strike"
+    }
+  ],
+  "needsEngineSupport": true
+}

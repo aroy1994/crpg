@@ -1,0 +1,17 @@
+{
+  "id": "feat.predictive-purchase",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Predictive Purchase",
+  "description": "You always seem to have the right thing on you. You gain the Prescient Planner and Prescient Consumable feats, and you can use Prescient Planner as a 2-action activity (taking off your pack and drawing the item) rather than 1 minute.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 6,
+  "featType": "class",
+  "grantsFeats": [
+    "feat.prescient-planner",
+    "feat.prescient-consumable"
+  ],
+  "needsEngineSupport": true
+}

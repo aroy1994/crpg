@@ -123,6 +123,9 @@ namespace Crpg.Game.Combat.Actions
         /// <summary>False for Strikes outside the turn's attack sequence (Reactive Strike).</summary>
         protected virtual bool UsesMultipleAttackPenalty => true;
 
+        /// <summary>HH-4: a swashbuckler's finisher (precise strike's dice instead of its flat damage).</summary>
+        public virtual bool IsFinisher => false;
+
         /// <summary>Extra reach for this Strike (Lunge).</summary>
         protected virtual float ReachBonusFeet => 0f;
 
@@ -171,6 +174,11 @@ namespace Crpg.Game.Combat.Actions
                 return $"{foe.Name} is out of the fight.";
             }
 
+            if (actor.TurnUses.Contains(ClassMoves.FinishedThisTurn))
+            {
+                return "No more attacks after a finisher this turn.";
+            }
+
             // P-1: the fist is always listed; like a free-hand weapon it needs a hand that isn't holding anything.
             if (Weapon.Id == CombatantFactory.FistId && !actor.HasFreeHand)
             {
@@ -212,6 +220,10 @@ namespace Crpg.Game.Combat.Actions
             }
 
             attackModifiers.AddRange(ExtraAttackModifiers(actor, target));
+            if (ClassMoves.HasStratagemAgainst(encounter, actor, target) && ClassMoves.StratagemWeapon(Weapon) && ClassMoves.IntelligenceInstead(actor, Weapon) is Modifier smart)
+            {
+                attackModifiers.Add(smart);
+            }
 
             // HH-1 (G6), sweep: +1 circumstance once this weapon already attacked a different target this turn.
             if (Weapon.HasTrait(CombatWeapon.SweepTrait) && actor.TurnStrikes.Any(s => s.WeaponId == Weapon.Id && s.Target != target))
@@ -346,7 +358,17 @@ namespace Crpg.Game.Combat.Actions
 
             var targeted = encounter.RaiseReactions(new ReactionTrigger(ReactionTriggerKind.Targeted, actor, foe));
             var preview = Preview(encounter, actor, foe, targeted.ArmorClassModifiers);
-            var check = CombatEffects.Roll(encounter, actor, preview.Attack, preview.ArmorClass.Dc, CombatEffects.AttackRoll);
+            // HH-4: Devise a Stratagem's d20 stands in for the first Strike's roll against that foe this round.
+            var stratagem = ClassMoves.HasStratagemAgainst(encounter, actor, foe);
+            var strategicInt = stratagem && ClassMoves.StratagemWeapon(Weapon) && ClassMoves.IntelligenceInstead(actor, Weapon) != null;
+            var check = stratagem
+                ? preview.Attack.Roll(new ScriptedDiceRoller(actor.StratagemRoll), preview.ArmorClass.Dc)
+                : CombatEffects.Roll(encounter, actor, preview.Attack, preview.ArmorClass.Dc, CombatEffects.AttackRoll);
+            if (stratagem)
+            {
+                details.Add($"Uses the stratagem's roll of {actor.StratagemRoll}.");
+                actor.StratagemRoll = 0;
+            }
             if (!Weapon.IsRanged && check.Degree.IsSuccess())
             {
                 // Reactive Shield: the shield's bonus may still turn the hit aside.
@@ -389,6 +411,25 @@ namespace Crpg.Game.Combat.Actions
                     {
                         parts.Add(new DamagePart(edge, Weapon.Profile.DamageType));
                         details.Add($"Precision edge: +{edge} precision (hunted prey).");
+                    }
+                }
+
+                // HH-4: precise strike (swashbuckler, with panache) and Strategic Strike (investigator, with Intelligence).
+                var preciseFlat = ClassMoves.PreciseStrikeFlat(actor, Weapon, IsFinisher);
+                var preciseDice = IsFinisher && actor.Features.Contains(ClassMoves.PreciseStrike) ? ClassMoves.PreciseStrikeAmount(actor.Creature.Level) : 0;
+                var strategicDice = strategicInt && actor.Features.Contains(ClassMoves.StrategicStrike) ? ClassMoves.StrategicStrikeDice(actor.Creature.Level) : 0;
+                if (!foe.Creature.Defenses.IsImmuneToPrecision)
+                {
+                    if (preciseFlat > 0)
+                    {
+                        parts.Add(new DamagePart(new DiceExpression(0, 0, preciseFlat), Weapon.Profile.DamageType));
+                        details.Add($"Precise strike: +{preciseFlat} precision.");
+                    }
+
+                    foreach (var (dice, label) in new[] { (preciseDice, "Precise strike"), (strategicDice, "Strategic Strike") }.Where(d => d.Item1 > 0))
+                    {
+                        parts.Add(new DamagePart(new DiceExpression(dice, 6), Weapon.Profile.DamageType));
+                        details.Add($"{label}: +{dice}d6 precision.");
                     }
                 }
 

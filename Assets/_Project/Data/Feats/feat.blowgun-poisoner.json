@@ -1,0 +1,13 @@
+{
+  "id": "feat.blowgun-poisoner",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Blowgun Poisoner",
+  "description": "You are deadly with a poisoned dart. Your blowgun Strikes deliver injury poisons even if resistance stops their damage, and a critical hit with a poisoned dart makes the target's first save against the poison one degree worse (misfortune). Shooting while hidden or undetected doesn't automatically reveal you: attempt a Stealth check against the target's Perception DC, and on a success you are hidden.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

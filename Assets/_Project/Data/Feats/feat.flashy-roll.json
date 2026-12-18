@@ -1,0 +1,18 @@
+{
+  "id": "feat.flashy-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flashy Roll",
+  "description": "You can also use Flashy Dodge before a Reflex save, adding its bonus to the save. When the attack fails or the save succeeds, you can Stride up to 10 feet (or Fly or Swim, if you can) as part of the reaction, which then gains the move trait.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.flashy-dodge"
+    }
+  ],
+  "needsEngineSupport": true
+}

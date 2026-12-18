@@ -1,0 +1,15 @@
+{
+  "id": "feat.mobile-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mobile Finisher",
+  "description": "You Stride and then Strike. You can Burrow, Climb, Fly or Swim instead of Striding if you have that Speed.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

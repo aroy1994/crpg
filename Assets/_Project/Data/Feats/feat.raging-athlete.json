@@ -1,0 +1,19 @@
+{
+  "id": "feat.raging-athlete",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Raging Athlete",
+  "description": "No wall or river slows your fury. While raging, you gain a climb Speed and a swim Speed equal to your land Speed, the DCs of your High Jumps and Long Jumps drop by 10, and a successful Long Jump carries you 10 feet farther. Your Leap reaches 5 feet up, or 15 feet across (20 feet if your Speed is 30 feet or more).",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

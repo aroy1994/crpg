@@ -1,0 +1,18 @@
+{
+  "id": "feat.domain-fluency",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Domain Fluency",
+  "description": "Pick one of your mystery's domains whose initial domain spell you have. You gain its advanced domain spell as a revelation spell.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.domain-acumen"
+    }
+  ],
+  "needsEngineSupport": true
+}

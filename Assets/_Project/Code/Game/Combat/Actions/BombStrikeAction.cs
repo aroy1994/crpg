@@ -18,7 +18,7 @@ namespace Crpg.Game.Combat.Actions
     /// success (added to the hit's damage, not doubled), other creatures within 5 feet on a success or critical success.
     /// A hit also brings persistent damage (doubled on a critical) and the bomb's effect.
     /// </summary>
-    public sealed class BombStrikeAction : StrikeAction
+    public class BombStrikeAction : StrikeAction
     {
         public const string StrongArmFeatId = "feat.strong-arm";
         public const int StrongArmExtraFeet = 10;
@@ -46,11 +46,17 @@ namespace Crpg.Game.Combat.Actions
         {
             var bomb = item.Bomb;
             var dice = bomb.Damage != null ? DiceExpression.Parse(bomb.Damage) : new DiceExpression(0, 0);
-            var profile = new WeaponProfile(item.Name, ProficiencyKeys.MartialWeapons, isRanged: true, itemBonus: bomb.AttackBonus, damageDice: dice, damageType: bomb.DamageType ?? DamageTypes.Bludgeoning)
+            // Alchemical bombs are martial weapons; alchemists are trained in them by their own proficiency (Player Core 2).
+            var key = thrower?.Creature is Character c && c.Proficiencies[ProficiencyKeys.AlchemicalBombs] > c.Proficiencies[ProficiencyKeys.MartialWeapons]
+                ? ProficiencyKeys.AlchemicalBombs : ProficiencyKeys.MartialWeapons;
+            var profile = new WeaponProfile(item.Name, key, isRanged: true, itemBonus: bomb.AttackBonus, damageDice: dice, damageType: bomb.DamageType ?? DamageTypes.Bludgeoning)
                 .WithIdentity(item.Id, item.Traits);
             var range = bomb.RangeIncrementFeet + (thrower != null && thrower.Feats.Contains(StrongArmFeatId) ? StrongArmExtraFeet : 0);
             return new CombatWeapon(item.Id, profile, range);
         }
+
+        /// <summary>The Strike's own checks, for variants that replace the item check (a versatile vial).</summary>
+        protected string BaseWhyNot(Encounter encounter, Combatant actor, ActionTarget target) => base.WhyNot(encounter, actor, target);
 
         public override string WhyNot(Encounter encounter, Combatant actor, ActionTarget target)
         {

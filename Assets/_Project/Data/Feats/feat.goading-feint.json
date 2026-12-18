@@ -1,0 +1,19 @@
+{
+  "id": "feat.goading-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Goading Feint",
+  "description": "Your feints bait foes into wild swings. When you Feint, you can choose these results instead of the usual ones (and then other Feint boosts don't apply): on a success the target takes a -2 circumstance penalty to its next attack against you before the end of its next turn, and on a critical success to all its attacks against you until then.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

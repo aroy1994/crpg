@@ -1,0 +1,16 @@
+{
+  "id": "feat.tangle-of-battle",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangle of Battle",
+  "description": "Your brutal hit drags the foe in close. Attempt to Grapple the triggering enemy.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You critically hit an adjacent enemy.",
+  "needsEngineSupport": true
+}

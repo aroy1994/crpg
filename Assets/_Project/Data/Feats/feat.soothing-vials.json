@@ -1,0 +1,18 @@
+{
+  "id": "feat.soothing-vials",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Soothing Vials",
+  "description": "Your healing vials also calm the mind. When a living creature under a mental effect regains Hit Points from one of your versatile vials, it can attempt a new Will save, with a +1 item bonus, to end one mental effect of its choice.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.alchemist.chirurgeon"
+    }
+  ],
+  "needsEngineSupport": true
+}

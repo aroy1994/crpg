@@ -1,0 +1,15 @@
+{
+  "id": "feat.prevailing-position",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Prevailing Position",
+  "description": "You drop your stance to protect yourself, gaining a +4 circumstance bonus to AC against the attack or to the Reflex save.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "While in a stance, you are targeted by an attack or attempt a Reflex save against a damaging effect.",
+  "needsEngineSupport": true
+}

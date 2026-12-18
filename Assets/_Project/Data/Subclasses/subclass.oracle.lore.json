@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.lore",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lore",
+  "description": "Knowledge pours into you whether you ask for it or not. You are also trained in one Lore skill of your choice. Domains: knowledge, magic, secrecy, truth. Curse of torrential knowledge: you take a status penalty to Perception and Will saves equal to your cursebound value; at cursebound 4 you also can't speak or communicate and are stupefied 1, though you can still cast spells.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.occultism"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.read-aura"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.mindlink"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.hypercognition"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.never-mind"
+    }
+  ],
+  "initialFocusSpell": "spell.brain-drain",
+  "advancedFocusSpell": "spell.access-lore",
+  "greaterFocusSpell": "spell.dread-secret",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.whispers-of-weakness"
+      ]
+    }
+  ]
+}

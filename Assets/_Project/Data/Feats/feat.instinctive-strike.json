@@ -1,0 +1,25 @@
+{
+  "id": "feat.instinctive-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instinctive Strike",
+  "description": "You strike by smell as well as sight. When you make a melee Strike against a foe you're sensing by scent, you skip the flat check for it being concealed or hidden.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.acute-scent"
+        },
+        {
+          "text": "scent"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.pernicious-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pernicious Poison",
+  "description": "You can add a toxic additive to an alchemical poison so it splashes the target. If the target succeeds at its first save against the poison, it still takes poison damage equal to the poison's level; a critical success avoids it.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

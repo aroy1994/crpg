@@ -1,0 +1,18 @@
+{
+  "id": "feat.supreme-invigorating-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Supreme Invigorating Elixir",
+  "description": "Your invigorating elixirs count your level as 2 higher for counteracting, can also counteract petrified and stunned, and can target a disease whatever conditions it causes.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.invigorating-elixir"
+    }
+  ],
+  "needsEngineSupport": true
+}

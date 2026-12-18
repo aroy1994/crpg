@@ -1,0 +1,15 @@
+{
+  "id": "feat.stumbling-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stumbling Finisher",
+  "description": "Make a Strike. On a hit the foe staggers back 5 feet, or 10 feet on a critical hit.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.wolf-drag",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wolf Drag",
+  "description": "You tear a foe off its feet. Make a wolf jaw Strike with the fatal d12 trait; if it hits, the target falls prone.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are in Wolf Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.wolf-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

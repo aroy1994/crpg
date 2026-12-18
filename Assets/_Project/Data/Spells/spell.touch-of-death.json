@@ -1,0 +1,30 @@
+{
+  "id": "spell.touch-of-death",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touch of Death",
+  "description": "Make a melee unarmed Strike. If it hits a living target, at any time in the next month you can spend 1 action (auditory, concentrate) to speak a killing word, and the target attempts a Fortitude save. Critical success: it survives, the spell ends and it is immune for a day. Success: stunned 1 and 40 damage, the spell ends, immune for a day. Failure: stunned 3 and 80 damage; the spell lasts, but it can't be killed by this spell for a day. Critical failure: it dies. Casting the spell again ends any earlier one.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 8,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "defense": "fortitude",
+  "duration": "1 month",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 10 on a failure and 5 on a success."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a Strike spell with a delayed death word."
+}

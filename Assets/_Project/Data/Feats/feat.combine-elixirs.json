@@ -1,0 +1,14 @@
+{
+  "id": "feat.combine-elixirs",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Combine Elixirs",
+  "description": "You can add a whole second elixir to one you make, spending an extra versatile vial. The second must be of the same level or lower and something you could make with Quick Alchemy. Drinking the mix gives both effects.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

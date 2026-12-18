@@ -1,0 +1,18 @@
+{
+  "id": "feat.sunder-enchantment",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sunder Enchantment",
+  "description": "Your Sunder Spell can break enchanted items too. Instead of a spell, you can try to counteract an unattended magic item or one of the target's magic items; on a success it becomes an ordinary item for 10 minutes. This always fails against artifacts, intelligent items and items of similar power.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.sunder-spell"
+    }
+  ],
+  "needsEngineSupport": true
+}

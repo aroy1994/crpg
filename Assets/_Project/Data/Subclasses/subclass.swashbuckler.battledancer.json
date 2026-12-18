@@ -1,0 +1,21 @@
+{
+  "id": "subclass.swashbuckler.battledancer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Battledancer",
+  "description": "A fight is a performance to you, and your movements hold every eye. You are trained in Performance and gain Fascinating Performance, and Perform gains the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.performance"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.fascinating-performance"
+      ]
+    }
+  ]
+}

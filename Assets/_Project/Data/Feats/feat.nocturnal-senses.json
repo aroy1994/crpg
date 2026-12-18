@@ -1,0 +1,19 @@
+{
+  "id": "feat.nocturnal-senses",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nocturnal Senses",
+  "description": "Your senses grow keener in a rage. While raging, low-light vision becomes darkvision for you, and an imprecise scent reaches 60 feet.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "low-light vision or scent"
+    }
+  ],
+  "needsEngineSupport": true
+}

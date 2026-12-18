@@ -1,0 +1,29 @@
+{
+  "id": "spell.ancestral-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ancestral Form",
+  "description": "You become an invisible, half-real spirit like your ancestors. You gain resistance 10 to all damage except force, spirit and ghost-touch Strikes (doubled against non-magical damage and Strikes with precision damage), and a fly Speed equal to your land Speed. You can't move through solid objects but can float through tiny gaps. You can't Cast Spells (only Sustain them), activate items, or use attack or manipulate actions.",
+  "traits": [
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "duration": "sustained up to 1 minute",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+2",
+      "description": "The resistance rises by 5."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a form with flight, invisibility and action limits."
+}

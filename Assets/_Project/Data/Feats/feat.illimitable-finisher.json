@@ -1,0 +1,16 @@
+{
+  "id": "feat.illimitable-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Illimitable Finisher",
+  "description": "Your attacks flow without end. Step and use a one-action finisher whose Strike gains the bravado trait. If that wins back your panache, you can use another finisher as part of this action, despite the usual ban on attacks after a finisher.",
+  "traits": [
+    "trait.finisher",
+    "trait.flourish",
+    "trait.swashbuckler"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.expand-aura",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expand Aura",
+  "description": "You push your saint's presence outward. Your champion's aura becomes 30 feet until the start of your next turn; from 10th level it lasts 1 minute, and from 16th level until you Dismiss it.",
+  "traits": [
+    "trait.champion",
+    "trait.concentrate"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.champions-aura"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "spell.interstellar-void",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Interstellar Void",
+  "description": "You wrap a foe in the cold of the void between stars. It takes 3d6 cold damage (basic Fortitude save) now and again the first time each round you Sustain the spell, and it is fatigued while the spell lasts.",
+  "traits": [
+    "trait.cold",
+    "trait.concentrate",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 creature",
+  "defense": "basic fortitude",
+  "duration": "sustained up to 1 minute",
+  "sustained": true,
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs repeat damage on Sustain."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "feat.lighter-than-air",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lighter than Air",
+  "description": "While you are cursebound you gain the effects of fly, with a +10-foot status bonus to your fly Speed at cursebound 3 or more.",
+  "traits": [
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 14,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.water-walker"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.epiphany-at-the-crossroads",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Epiphany at the Crossroads",
+  "description": "At the edge of death, a vision comes to you with the effects of augury. Then you lose the dying condition (gaining or raising wounded as usual), regain Hit Points equal to twice your level, and can Stand.",
+  "traits": [
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "Your turn begins.",
+  "frequency": "once per day",
+  "requirements": "You are unconscious and dying.",
+  "needsEngineSupport": true
+}

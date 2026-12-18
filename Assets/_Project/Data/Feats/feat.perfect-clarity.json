@@ -1,0 +1,18 @@
+{
+  "id": "feat.perfect-clarity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Clarity",
+  "description": "You burn your whole rage to get it right. Reroll the triggering roll with a +2 circumstance bonus and keep the better result, then stop raging.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.rage"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fail or critically fail an attack roll or a Will save.",
+  "needsEngineSupport": true
+}

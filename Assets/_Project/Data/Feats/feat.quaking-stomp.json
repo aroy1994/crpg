@@ -1,0 +1,17 @@
+{
+  "id": "feat.quaking-stomp",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Quaking Stomp",
+  "description": "You stamp the ground hard enough to make it shake, with the effects of an earthquake spell.",
+  "traits": [
+    "trait.barbarian",
+    "trait.manipulate",
+    "trait.rage"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per 10 minutes",
+  "needsEngineSupport": true
+}

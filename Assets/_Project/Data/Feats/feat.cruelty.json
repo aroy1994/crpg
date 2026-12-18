@@ -1,0 +1,18 @@
+{
+  "id": "feat.cruelty",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cruelty",
+  "description": "Your corrupting touch saps strength. You can cast touch of the void on a living creature with 2 actions instead of 1; if you do, it is enfeebled 1 for 1 minute on a failed save (enfeebled 2 on a critical failure).",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.touch-of-the-void"
+    }
+  ],
+  "needsEngineSupport": true
+}

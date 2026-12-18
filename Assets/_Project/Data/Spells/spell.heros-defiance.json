@@ -1,0 +1,20 @@
+{
+  "id": "spell.heros-defiance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Hero's Defiance",
+  "description": "With a defiant shout, healing surges through you just before the blow lands: you regain 6d8+20 Hit Points. If that keeps the attack from dropping you to 0, you don't fall unconscious or start dying. You can't use this again until you Refocus or make your daily preparations, and it doesn't work against death effects or anything that would leave no remains.",
+  "traits": [
+    "trait.concentrate",
+    "trait.healing",
+    "trait.vitality",
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "rank": 10,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castTime": "free",
+  "trigger": "An attack would bring you to 0 Hit Points.",
+  "needsEngineSupport": true
+}

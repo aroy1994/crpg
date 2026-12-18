@@ -1,0 +1,14 @@
+{
+  "id": "feature.champion.glimpse-of-redemption",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Glimpse of Redemption",
+  "description": "Your foe sees a vision of what it could be and must choose. If it repents, your ally takes none of the triggering damage. If it refuses (or is mindless or can't repent), your ally gains resistance to the triggering damage equal to 2 + your level, and afterward the enemy is enfeebled 2 until the end of its next turn. Relentless (9th): a refusing enemy also takes persistent spirit damage equal to your Charisma modifier. Exalted (11th): if it refuses, you can give the resistance, reduced by 2, to yourself and every ally in your aura instead.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy damages your ally, and both are in your champion's aura."
+}

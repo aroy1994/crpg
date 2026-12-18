@@ -1,0 +1,13 @@
+{
+  "id": "feat.divine-health",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Health",
+  "description": "Your faith keeps sickness at bay. You gain a +2 status bonus to saves against diseases and poisons and to flat checks to end persistent poison damage, and allies in your aura gain a +1 status bonus to the same. A success on such a save counts as a critical success for you; with sacred body, a critical failure on one counts as a failure.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

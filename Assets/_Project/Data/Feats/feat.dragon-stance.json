@@ -1,0 +1,20 @@
+{
+  "id": "feat.dragon-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon Stance",
+  "description": "You fight with sweeping kicks like a dragon's tail. You can make dragon tail attacks (1d10 bludgeoning; brawling; backswing, nonlethal, unarmed), and when you Stride you ignore the first square of difficult terrain.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

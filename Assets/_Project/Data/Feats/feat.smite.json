@@ -1,0 +1,15 @@
+{
+  "id": "feat.smite",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smite",
+  "description": "You mark one enemy you can see for destruction. Until the start of your next turn, your Strikes against it gain a +3 status bonus to damage (+4 with a weapon or unarmed attack you're a master with); if you are holy or unholy and it has the opposite trait, the bonus is +4 (+6 as a master). Each time it takes a hostile action against you or an ally, the mark lasts until the end of its next turn. Using Smite again ends the old mark.",
+  "traits": [
+    "trait.champion",
+    "trait.concentrate"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

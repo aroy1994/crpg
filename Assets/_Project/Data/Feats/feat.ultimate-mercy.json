@@ -1,0 +1,18 @@
+{
+  "id": "feat.ultimate-mercy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ultimate Mercy",
+  "description": "Your mercy reaches past death. When you use Mercy, you can target a creature that died since your last turn; it returns to life with 1 Hit Point and wounded 1, then gains lay on hands' other benefits. This can't undo death from disintegration or a death effect.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.mercy"
+    }
+  ],
+  "needsEngineSupport": true
+}

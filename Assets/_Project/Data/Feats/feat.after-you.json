@@ -1,0 +1,15 @@
+{
+  "id": "feat.after-you",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "After You",
+  "description": "You let your foes go first to show how little they worry you. You don't roll initiative but go last, and you gain panache. If several characters go last, ties resolve as normal, enemies before heroes.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You're about to roll initiative.",
+  "needsEngineSupport": true
+}

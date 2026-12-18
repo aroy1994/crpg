@@ -1,0 +1,17 @@
+{
+  "id": "feat.impossible-technique",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impossible Technique",
+  "description": "You do the impossible. If an attack hit you, the enemy rerolls it and keeps the lower result; if you failed a save, you reroll it and keep the higher result.",
+  "traits": [
+    "trait.fortune",
+    "trait.monk"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy's attack hits you, or you fail a save against an enemy's ability.",
+  "requirements": "You aren't armored or fatigued.",
+  "needsEngineSupport": true
+}

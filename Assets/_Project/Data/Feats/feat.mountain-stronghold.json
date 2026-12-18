@@ -1,0 +1,35 @@
+{
+  "id": "feat.mountain-stronghold",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain Stronghold",
+  "description": "You draw on the earth to turn blows aside, gaining a +2 circumstance bonus to AC until your next turn begins. With this feat, Mountain Stance lets you add up to +1 Dexterity to your AC instead of +0.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Mountain Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.mountain-stance"
+    }
+  ],
+  "actionRules": {
+    "requiresState": [
+      "feat.mountain-stance"
+    ],
+    "duration": "startOfNextTurn",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "circumstance",
+        "value": 2
+      }
+    ]
+  },
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.advanced-monastic-weaponry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Monastic Weaponry",
+  "description": "You treat advanced monk weapons as martial monk weapons for your proficiency.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.monastic-weaponry"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "feat.cobra-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cobra Stance",
+  "description": "You coil tight, hands poised like fangs. Your only Strikes are cobra fang attacks (1d4 piercing; brawling; agile, deadly d10, finesse, unarmed, venomous: 1 persistent poison damage on a hit). You gain a +1 circumstance bonus to Fortitude saves and your Fortitude DC, and poison resistance equal to half your level.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight",
+    "bonuses": [
+      {
+        "targets": [
+          "fortitude"
+        ],
+        "type": "circumstance",
+        "value": 1
+      }
+    ]
+  },
+  "needsEngineSupport": true
+}

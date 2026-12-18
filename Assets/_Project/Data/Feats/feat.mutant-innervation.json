@@ -1,0 +1,13 @@
+{
+  "id": "feat.mutant-innervation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mutant Innervation",
+  "description": "Your mental mutagens go further. Cognitive: you add its item bonus to Deception, Diplomacy, Intimidation, Medicine, Nature, Performance, Religion and Survival, and can speak mind to mind with creatures within 60 feet who share a language. Serene: detection, revelation and scrying effects of 9th rank or lower find nothing on you or your gear. Silvertongue: you ignore circumstance penalties to Deception, Diplomacy, Intimidation and Performance, and anyone listening understands you as if you spoke their language. If two mutagens affect you, you get both benefits.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 14,
+  "featType": "class",
+  "needsEngineSupport": true
+}

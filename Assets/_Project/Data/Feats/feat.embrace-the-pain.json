@@ -1,0 +1,16 @@
+{
+  "id": "feat.embrace-the-pain",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Embrace the Pain",
+  "description": "You ignore the wound and seize what caused it. Attempt an Athletics check to Grapple the attacker or to Disarm it of the weapon it hit you with.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach damages you with a melee attack.",
+  "needsEngineSupport": true
+}

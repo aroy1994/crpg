@@ -1,0 +1,22 @@
+{
+  "id": "feat.conduit-of-void-and-vitality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Conduit of Void and Vitality",
+  "description": "You pour your curse's unstable power into the simplest divine magic. You cast a 3-action heal or harm, spending the slot as usual. One creature it heals regains 1d8 times your cursebound value more Hit Points, or one creature it harms takes that much more damage.",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "Heal or harm is one of your signature spells, and you have a slot to cast it.",
+  "prerequisites": [
+    {
+      "classFeature": "feature.oracle.mystery"
+    }
+  ],
+  "needsEngineSupport": true
+}

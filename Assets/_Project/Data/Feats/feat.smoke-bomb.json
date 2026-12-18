@@ -1,0 +1,14 @@
+{
+  "id": "feat.smoke-bomb",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Smoke Bomb",
+  "description": "You can add a tarry additive to a bomb so it bursts into smoke. Besides its normal effect, it fills a 10-foot burst, centred on a corner of the target's space (or where it lands) of your choice, for 1 minute or until strong wind clears it. Creatures inside are concealed, and everything else is concealed to them.",
+  "traits": [
+    "trait.additive",
+    "trait.alchemist"
+  ],
+  "level": 2,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spell.qi-form",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Qi Form",
+  "description": "You take on a glowing form of pure qi. You gain a fly Speed equal to your land Speed. Choose force, spirit, vitality or void: your Strikes deal 1d6 extra damage of that type, and a 5-foot corona around you deals 2d6 of it to creatures that start their turn inside; you can Sustain to grow it to 30 feet or shrink it back. The corona sheds light and tries once a day to counteract darkness it touches. Your attacks lose the nonlethal trait, and you take a -2 status penalty to saves against emotion effects but gain +2 against other mental effects.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk",
+    "trait.polymorph",
+    "trait.uncommon"
+  ],
+  "rank": 9,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "duration": "1 minute",
+  "durationSeconds": 60,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs flight, a damaging aura and form rules."
+}

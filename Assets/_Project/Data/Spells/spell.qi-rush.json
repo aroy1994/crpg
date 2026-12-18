@@ -1,0 +1,20 @@
+{
+  "id": "spell.qi-rush",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Qi Rush",
+  "description": "Your qi speeds you into a blur. You move twice, any mix of Strides and Steps, and you are concealed during the movement and until your next turn begins.",
+  "traits": [
+    "trait.concentrate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 1,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs a spell that moves its caster twice and conceals them until their next turn."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.flamboyant-leap",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flamboyant Leap",
+  "description": "You Leap, High Jump or Long Jump and use a one-action finisher at any point in the air (not one with its own movement), then drop to the ground, landing unhurt if the fall is no higher than your jump. High and Long Jumps here use the Long Jump DCs and reach up to twice your Speed.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You can use a finisher.",
+  "prerequisites": [
+    {
+      "feat": "feat.flamboyant-athlete"
+    }
+  ],
+  "needsEngineSupport": true
+}

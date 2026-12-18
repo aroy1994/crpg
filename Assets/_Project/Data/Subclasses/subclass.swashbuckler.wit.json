@@ -1,0 +1,21 @@
+{
+  "id": "subclass.swashbuckler.wit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wit",
+  "description": "You are friendly, clever and quick with a joke that leaves foes off balance. You are trained in Diplomacy and gain Bon Mot, and Bon Mot gains the bravado trait for you.",
+  "traits": [],
+  "classId": "class.swashbuckler",
+  "choice": "style",
+  "trainedSkills": [
+    "skill.diplomacy"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.bon-mot"
+      ]
+    }
+  ]
+}

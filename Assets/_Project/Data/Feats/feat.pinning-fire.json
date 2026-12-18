@@ -1,0 +1,15 @@
+{
+  "id": "feat.pinning-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Pinning Fire",
+  "description": "You aim for clothing and loose gear. If both shots hit, the target must succeed at a Reflex save against your class DC or be pinned in place, immobilized until it or a creature next to it succeeds at a DC 10 Athletics check to pull the shafts free. Creatures that are incorporeal, liquid or otherwise able to slip free aren't held.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You use Flurry of Blows to make two ranged piercing weapon Strikes against the same target.",
+  "needsEngineSupport": true
+}

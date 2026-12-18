@@ -1,0 +1,18 @@
+{
+  "id": "feat.projectile-snatching",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Projectile Snatching",
+  "description": "When Deflect Projectile stops an attack, you catch the missile and throw it back as part of the same reaction, making a ranged Strike at the attacker with the original attack's range increment and effects.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.deflect-projectile"
+    }
+  ],
+  "needsEngineSupport": true
+}

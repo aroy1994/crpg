@@ -1,0 +1,18 @@
+{
+  "id": "feat.radiant-armament",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Radiant Armament",
+  "description": "Your blessed armament shines brighter. Add the astral and brilliant runes to its list (and the holy or unholy rune if you share that sanctification). You can swap the chosen rune with a 10-minute activity (concentrate, divine, exploration), though this doesn't restore limited uses.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 10,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.blessed-armament"
+    }
+  ],
+  "needsEngineSupport": true
+}

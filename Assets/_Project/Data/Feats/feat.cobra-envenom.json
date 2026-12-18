@@ -1,0 +1,26 @@
+{
+  "id": "feat.cobra-envenom",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cobra Envenom",
+  "description": "You loosen your joints and lunge. Make a cobra fang Strike with 5 extra feet of reach; on a hit, its venomous persistent poison damage becomes 1d4 per weapon damage die. With this feat, Cobra Stance's Fortitude bonus becomes +2.",
+  "traits": [
+    "trait.monk",
+    "trait.poison"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "frequency": "once per minute",
+  "requirements": "You are in Cobra Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.cobra-stance"
+    },
+    {
+      "proficiency": "weapon.unarmed",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

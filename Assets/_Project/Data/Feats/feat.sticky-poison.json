@@ -1,0 +1,13 @@
+{
+  "id": "feat.sticky-poison",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Sticky Poison",
+  "description": "Your poisons cling to the blade. If a Strike with a poisoned weapon would use up the poison without the target saving (because of resistance or a critical failure), a DC 5 flat check keeps it on the weapon. After a successful Strike, a DC 17 flat check keeps the weapon poisoned until the end of your next turn.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 6,
+  "featType": "class",
+  "needsEngineSupport": true
+}

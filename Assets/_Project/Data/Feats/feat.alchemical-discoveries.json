@@ -1,0 +1,18 @@
+{
+  "id": "feat.alchemical-discoveries",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Discoveries",
+  "description": "You spend extra time in the lab. You learn two elixir or tool formulas each level instead of one, and you can make one more versatile vial a day if you are expert in Crafting, two more if master, three more if legendary.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 4,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.investigator.alchemical-sciences"
+    }
+  ],
+  "needsEngineSupport": true
+}

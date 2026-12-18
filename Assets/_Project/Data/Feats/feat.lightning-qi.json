@@ -1,0 +1,20 @@
+{
+  "id": "feat.lightning-qi",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Lightning Qi",
+  "description": "If your next action is to cast a qi spell of 2 or more actions, it takes 1 fewer action (minimum 1).",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "feat.gruesome-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Gruesome Strike",
+  "description": "You make the most of your reaction's wound. Strike the creature that triggered your champion's reaction; if it hits, the extra damage from your reaction is doubled and the target must succeed at a Fortitude save against your class DC or be drained 1. Either way, it is immune to your Gruesome Strike for 24 hours.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your Strikes currently deal extra damage from your champion's reaction.",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.champion.desecration"
+        },
+        {
+          "subclass": "subclass.champion.iniquity"
+        },
+        {
+          "subclass": "subclass.champion.obedience"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

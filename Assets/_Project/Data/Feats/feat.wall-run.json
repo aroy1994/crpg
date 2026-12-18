@@ -1,0 +1,14 @@
+{
+  "id": "feat.wall-run",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Wall Run",
+  "description": "You Stride up to your Speed, starting on level ground, and can run up walls at full Speed. If you finish off the ground, you fall after your next action or at the end of your turn, unless you Grab an Edge. With Water Step, you can also run up flimsy walls and falling water.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

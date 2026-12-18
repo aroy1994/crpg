@@ -1,0 +1,66 @@
+{
+  "id": "build.quickstart-champion",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Edric Vane",
+  "description": "Quick-start champion: a human Knight of the Bridge sworn to St. Aldric, who stands between the weak and whoever means them harm.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.medicine",
+  "backgroundId": "background.guard",
+  "classId": "class.champion",
+  "subclassIds": [
+    "subclass.champion.justice",
+    "subclass.champion.lay-on-hands"
+  ],
+  "saintId": "saint.aldric",
+  "boosts": {
+    "ancestry": [
+      "strength",
+      "charisma"
+    ],
+    "background": "strength",
+    "backgroundFree": "charisma",
+    "key": "strength",
+    "free": [
+      "strength",
+      "constitution",
+      "charisma",
+      "wisdom"
+    ]
+  },
+  "trainedSkills": [
+    "skill.diplomacy",
+    "skill.society"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.deitys-domain"
+  ],
+  "weapons": [
+    "item.longsword"
+  ],
+  "armor": "item.chain-mail",
+  "shield": "item.steel-shield",
+  "gear": [
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.1",
+    "hair": "hair.tied",
+    "skinColor": "#d8b08a",
+    "hairColor": "#3a2a1a",
+    "eyeColor": "#3a5a8a",
+    "clothingColor": "#6a6a7a"
+  },
+  "portrait": "portrait.placeholder-5",
+  "featChoices": [
+    {
+      "feat": "feat.deitys-domain",
+      "values": [
+        "domain.protection"
+      ]
+    }
+  ]
+}

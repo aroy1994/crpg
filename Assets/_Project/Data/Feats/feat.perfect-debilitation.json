@@ -1,0 +1,13 @@
+{
+  "id": "feat.perfect-debilitation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Perfect Debilitation",
+  "description": "Your debilitating bombs almost never fail. A target avoids the Debilitating Bomb condition only on a critical success.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feat.flying-kick",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flying Kick",
+  "description": "You Leap, High Jump or Long Jump, and if you end next to a foe you make an unarmed Strike against it, even in midair. Then you drop to the ground; if the fall is no higher than your jump, you land on your feet unhurt.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

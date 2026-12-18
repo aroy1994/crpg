@@ -1,0 +1,13 @@
+{
+  "id": "feat.extend-elixir",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extend Elixir",
+  "description": "Your own elixirs last longer in you. When you consume one of your infused elixirs with a duration of 1 minute or more, its duration doubles (still no more than 10 minutes if made with Quick Alchemy).",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 12,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "feat.stumbling-feint",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stumbling Feint",
+  "description": "When you use Flurry of Blows, you can Feint as a free action just before the first Strike. If the Feint succeeds, the target is off-guard against both Strikes of the flurry rather than just your next attack.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "requirements": "You are in Stumbling Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.stumbling-stance"
+    },
+    {
+      "proficiency": "skill.deception",
+      "rank": "expert"
+    }
+  ],
+  "needsEngineSupport": true
+}

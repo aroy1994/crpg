@@ -1,0 +1,18 @@
+{
+  "id": "feat.oracular-providence",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oracular Providence",
+  "description": "You gain a second 10th-rank spell slot.",
+  "traits": [
+    "trait.oracle"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.oracle.oracular-clarity"
+    }
+  ],
+  "needsEngineSupport": true
+}

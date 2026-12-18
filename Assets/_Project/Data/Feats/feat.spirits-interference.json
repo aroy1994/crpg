@@ -1,0 +1,21 @@
+{
+  "id": "feat.spirits-interference",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spirits' Interference",
+  "description": "Watchful spirits swirl around you, knocking missiles aside. Until your rage ends, a ranged attack against you misses unless the attacker succeeds at a DC 5 flat check.",
+  "traits": [
+    "trait.barbarian",
+    "trait.divine",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.spirit"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "feat.revitalizing-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Revitalizing Finisher",
+  "description": "Your swagger lifts your friends. Make a Strike. On a hit, you and all allies within 30 feet gain temporary Hit Points equal to half your level; on a failure, only you do.",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feature.champion.iron-command",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iron Command",
+  "description": "You order the foe who hurt you to kneel. It chooses: kneel, dropping prone as a free action, or refuse, taking 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 12th, 5d6 at 16th, 6d6 at 19th). Either way, your Strikes against it deal 1 extra spirit damage until the end of your next turn (2 at 9th, 3 at 16th). Relentless (9th): a refusing enemy also takes persistent spirit damage equal to your Charisma modifier. Exalted (11th): every other enemy in your aura must also kneel or take the minimum of that mental damage.",
+  "traits": [
+    "trait.champion",
+    "trait.divine",
+    "trait.emotion",
+    "trait.mental"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy in your champion's aura damages you."
+}

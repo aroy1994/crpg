@@ -1,0 +1,21 @@
+{
+  "id": "feat.align-qi",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Align Qi",
+  "description": "Your qi settles your body as you cast. You regain Hit Points equal to your level plus your Wisdom modifier.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You Cast a Spell that has the monk trait.",
+  "frequency": "once per hour",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

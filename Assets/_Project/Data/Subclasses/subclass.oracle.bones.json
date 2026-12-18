@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.bones",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bones",
+  "description": "You understand death and the restless dead, perhaps because you have brushed against the grave yourself. Domains: death, decay, undeath, vigil. Curse of living death: your body slowly decays. Cursebound 1: weakness 2 to vitality and void damage, both can hurt you, and resistance or immunity to them is suppressed. 2: -1 status penalty to Fortitude saves. 3: the weakness becomes 5 + your level. 4: the penalty becomes -2.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.medicine"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.void-warp"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.grim-tendrils"
+    },
+    {
+      "rank": 2,
+      "spell": "spell.false-vitality"
+    },
+    {
+      "rank": 3,
+      "spell": "spell.ghostly-weapon"
+    }
+  ],
+  "initialFocusSpell": "spell.soul-siphon",
+  "advancedFocusSpell": "spell.armor-of-bones",
+  "greaterFocusSpell": "spell.claim-undead",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.nudge-the-scales"
+      ]
+    }
+  ]
+}

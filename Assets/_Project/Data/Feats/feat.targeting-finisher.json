@@ -1,0 +1,15 @@
+{
+  "id": "feat.targeting-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Targeting Finisher",
+  "description": "Choose a part of your foe and Strike. If you hit and deal damage, it suffers until the end of your next turn: arm, enfeebled 2; head, stupefied 2; legs, a -10-foot status penalty to its Speeds. On a critical hit, a lesser version also lasts 1 minute (enfeebled 1, stupefied 1 or -5 feet).",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

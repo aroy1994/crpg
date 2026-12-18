@@ -1,0 +1,16 @@
+{
+  "id": "feat.follow-up-assault",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Follow-up Assault",
+  "description": "A miss only makes you swing harder. Make a Strike with the same weapon, which gains the backswing and forceful traits for this Strike.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a melee Strike that missed.",
+  "needsEngineSupport": true
+}

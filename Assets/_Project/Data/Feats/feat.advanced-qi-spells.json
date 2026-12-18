@@ -1,0 +1,19 @@
+{
+  "id": "feat.advanced-qi-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Advanced Qi Spells",
+  "description": "Your control of qi deepens. You gain qi blast or shrink the span as a qi spell. You can take this feat again for the other spell.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

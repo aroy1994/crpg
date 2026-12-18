@@ -1,0 +1,16 @@
+{
+  "id": "feat.impaling-thrust",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impaling Thrust",
+  "description": "You run the foe through and pin it. Make a melee Strike with a piercing weapon. If it hits and deals damage, the target is grabbed until it Escapes, you attack with that weapon again, or you let go of it. When it is free, it takes persistent bleed damage equal to the weapon's number of damage dice.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a melee weapon that deals piercing damage.",
+  "needsEngineSupport": true
+}

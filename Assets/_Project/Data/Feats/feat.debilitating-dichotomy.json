@@ -1,0 +1,18 @@
+{
+  "id": "feat.debilitating-dichotomy",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Debilitating Dichotomy",
+  "description": "You share a glimpse of the contradictions behind your curse. You and one creature within 30 feet each take 9d6 mental damage with a basic Will save; you get one degree better than you roll, and the target is stunned 1 on a critical failure. The damage rises by 3d6 at 10th level and every 2 levels after.",
+  "traits": [
+    "trait.concentrate",
+    "trait.cursebound",
+    "trait.divine",
+    "trait.mental",
+    "trait.oracle"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

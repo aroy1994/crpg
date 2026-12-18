@@ -1,0 +1,22 @@
+{
+  "id": "feat.dragons-rage-breath",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Dragon's Rage Breath",
+  "description": "You breathe out your dragon's power in a 30-foot cone, dealing 1d6 damage per level of your dragon's breath type to each creature in it (basic Reflex save against your class DC). The action gains your dragon's tradition trait.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "2",
+  "frequency": "once per 10 minutes",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.dragon"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.knockback",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Knockback",
+  "description": "Your swing drives the enemy back. You push it 5 feet as if you had succeeded at a Shove, and you can follow it as normal.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "Your last action was a successful Strike.",
+  "needsEngineSupport": true
+}

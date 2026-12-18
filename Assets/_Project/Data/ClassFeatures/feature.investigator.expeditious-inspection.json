@@ -1,0 +1,12 @@
+{
+  "id": "feature.investigator.expeditious-inspection",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Expeditious Inspection",
+  "description": "You take in your surroundings in a flash. Recall Knowledge, Seek or Sense Motive. You can do this once every 10 minutes.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "classId": "class.investigator",
+  "actions": "free"
+}

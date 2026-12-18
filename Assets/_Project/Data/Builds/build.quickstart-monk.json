@@ -1,0 +1,56 @@
+{
+  "id": "build.quickstart-monk",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brother Aldous Wrenfield",
+  "description": "Quick-start monk: a human lay brother of Greywater Abbey who guards the hospice road with his bare hands.",
+  "ancestryId": "ancestry.human",
+  "heritageId": "heritage.skilled-human",
+  "heritageSkill": "skill.athletics",
+  "backgroundId": "background.acrobat",
+  "classId": "class.monk",
+  "subclassIds": [],
+  "boosts": {
+    "ancestry": [
+      "dexterity",
+      "wisdom"
+    ],
+    "background": "dexterity",
+    "backgroundFree": "constitution",
+    "key": "dexterity",
+    "free": [
+      "dexterity",
+      "constitution",
+      "wisdom",
+      "strength"
+    ]
+  },
+  "trainedSkills": [
+    "skill.religion",
+    "skill.stealth",
+    "skill.medicine",
+    "skill.intimidation"
+  ],
+  "feats": [
+    "feat.cooperative-nature",
+    "feat.crane-stance"
+  ],
+  "weapons": [
+    "item.sling"
+  ],
+  "armor": "item.explorers-clothing",
+  "gear": [
+    "item.sling-bullets",
+    "item.minor-healing-potion"
+  ],
+  "appearance": {
+    "body": "body.average",
+    "head": "head.2",
+    "hair": "hair.short",
+    "skinColor": "#c99a74",
+    "hairColor": "#4a3a2a",
+    "eyeColor": "#5a4a3a",
+    "clothingColor": "#6a5a3a"
+  },
+  "portrait": "portrait.placeholder-4"
+}

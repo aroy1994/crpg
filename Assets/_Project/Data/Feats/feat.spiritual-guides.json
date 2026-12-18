@@ -1,0 +1,22 @@
+{
+  "id": "feat.spiritual-guides",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Spiritual Guides",
+  "description": "The spirits that whisper around you sometimes give good advice. Reroll the triggering check and keep the new result, even if it's worse.",
+  "traits": [
+    "trait.barbarian",
+    "trait.fortune"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fail (but don't critically fail) a Perception check or a skill check.",
+  "frequency": "once per day",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.spirit"
+    }
+  ],
+  "needsEngineSupport": true
+}

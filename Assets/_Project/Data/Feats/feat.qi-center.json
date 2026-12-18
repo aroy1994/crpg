@@ -1,0 +1,23 @@
+{
+  "id": "feat.qi-center",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Qi Center",
+  "description": "You center yourself and cast a one-action qi spell with the stance trait without spending a Focus Point.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per minute",
+  "prerequisites": [
+    {
+      "feat": "feat.master-of-many-styles"
+    },
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

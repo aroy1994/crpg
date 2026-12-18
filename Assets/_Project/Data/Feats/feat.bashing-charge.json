@@ -1,0 +1,21 @@
+{
+  "id": "feat.bashing-charge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bashing Charge",
+  "description": "You go through obstacles rather than around them. Stride twice. Once during the movement, if you pass through or end next to a door, window, fence, wall or similar barrier, you can try to Force Open it with Athletics at a +1 circumstance bonus; if you fail, your movement stops at the barrier.",
+  "traits": [
+    "trait.barbarian",
+    "trait.flourish"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

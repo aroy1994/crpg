@@ -1,0 +1,20 @@
+{
+  "id": "feat.tangled-forest-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangled Forest Stance",
+  "description": "You spread your arms like twisted branches. You can make lashing branch attacks (1d8 slashing; brawling; agile, finesse, nonlethal, unarmed). While you can act, each enemy in your reach that tries to move away must succeed at a Reflex save, Acrobatics check or Athletics check against your class DC or be immobilized for that action; you can choose to let it go.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

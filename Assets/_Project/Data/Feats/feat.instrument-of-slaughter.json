@@ -1,0 +1,28 @@
+{
+  "id": "feat.instrument-of-slaughter",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instrument of Slaughter",
+  "description": "Your weapon thirsts. When you critically hit an enemy with a Strike carrying the extra damage from your champion's reaction, it also takes persistent bleed damage equal to two of the weapon's damage dice.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.champion.desecration"
+        },
+        {
+          "subclass": "subclass.champion.iniquity"
+        },
+        {
+          "subclass": "subclass.champion.obedience"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "feat.heal-mount",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Heal Mount",
+  "description": "Your devotion pours into your mount. When you cast lay on hands on your Faithful Steed, it restores 10 Hit Points, plus 10 more per heightened rank, instead of the usual amount.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 8,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.faithful-steed"
+    },
+    {
+      "subclass": "subclass.champion.lay-on-hands"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feature.monk.flurry-of-blows",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flurry of Blows",
+  "description": "You make two unarmed Strikes in one action. Your multiple attack penalty applies to them as usual, and if both hit the same creature, their damage is added together before its resistances and weaknesses. As a flourish, you can use it only once a turn.",
+  "classId": "class.monk",
+  "traits": [
+    "trait.flourish",
+    "trait.monk"
+  ],
+  "actions": "1"
+}

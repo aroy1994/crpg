@@ -1,0 +1,19 @@
+{
+  "id": "feat.ongoing-selfishness",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ongoing Selfishness",
+  "description": "Your ego guards you a little longer. After you use Selfish Shield, you keep resistance to further damage from that enemy until the end of that turn, equal to half your Selfish Shield resistance.",
+  "traits": [
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.desecration"
+    }
+  ],
+  "needsEngineSupport": true
+}

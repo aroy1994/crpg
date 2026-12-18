@@ -1,0 +1,16 @@
+{
+  "id": "feat.mystery-conduit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mystery Conduit",
+  "description": "If your next action is to Cast a Spell of 5th rank or lower with no duration, it uses no spell slot.",
+  "traits": [
+    "trait.cursebound",
+    "trait.oracle",
+    "trait.spellshape"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "free",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "spell.qi-blast",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Qi Blast",
+  "description": "You release your qi in a cone of force. With 1 action it is a 15-foot cone dealing 2d6 force damage; with 2 actions a 30-foot cone dealing 3d6; with 3 actions a 60-foot cone dealing 4d6. Each creature in it attempts a Fortitude save: no effect on a critical success, half damage on a success, full damage and pushed 5 feet on a failure, double damage and pushed 10 feet on a critical failure.",
+  "traits": [
+    "trait.concentrate",
+    "trait.force",
+    "trait.manipulate",
+    "trait.monk",
+    "trait.uncommon"
+  ],
+  "rank": 3,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    1,
+    2,
+    3
+  ],
+  "area": {
+    "shape": "cone",
+    "sizeFeet": 15
+  },
+  "defense": "fortitude",
+  "heightened": [
+    {
+      "step": "+1",
+      "description": "The damage rises by 1d6, or 2d6 if you used 2 or 3 actions."
+    }
+  ],
+  "needsEngineSupport": true,
+  "engineNotes": "Needs push on failed saves and different heightening per action count."
+}

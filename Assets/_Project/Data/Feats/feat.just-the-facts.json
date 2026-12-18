@@ -1,0 +1,18 @@
+{
+  "id": "feat.just-the-facts",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Just the Facts",
+  "description": "Your research is never wrong. You are permanently quickened and can use the extra action to Recall Knowledge. Your Recall Knowledge checks aren't secret, their result is one degree better, you know which information from them is false (such as from Dubious Knowledge), and you know when false information an ally shares with you is wrong.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 20,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.thorough-research"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.regurgitate-mutagen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Regurgitate Mutagen",
+  "description": "You turn a mutagen inside you into a spray of stomach acid at a creature within 30 feet. It takes 1d6 acid damage per 2 levels you have (basic Reflex save against your class DC) and is sickened 1 on a failure (sickened 2 on a critical failure). The mutagen ends.",
+  "traits": [
+    "trait.alchemist",
+    "trait.manipulate"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are under the effects of a mutagen.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.monastic-archer-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Monastic Archer Stance",
+  "description": "You take up the archer's discipline of your school. Your only Strikes are with longbows, shortbows or monk bows, and you can use Flurry of Blows with them. Monk feats and abilities that need unarmed attacks work with these bows within half the first range increment, unless they need one specific Strike. When you take this feat you become trained in those bows, and your rank with them rises with expert and master strikes.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are unarmored and wielding a longbow, a shortbow or a monk bow.",
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

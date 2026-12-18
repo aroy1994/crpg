@@ -1,0 +1,13 @@
+{
+  "id": "feat.flexible-studies",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Flexible Studies",
+  "description": "You keep notes on a little of everything. During your daily preparations, you can cram one subject and become trained in a skill of your choice until your next preparations. This temporary training can't count as a prerequisite for anything permanent, like a skill increase or feat.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feat.cleave",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Cleave",
+  "description": "Your swing carries through one foe and into the next. Make a melee Strike against the second enemy.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 6,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "Your melee Strike reduces an enemy to 0 Hit Points, and another enemy is adjacent to it.",
+  "needsEngineSupport": true
+}

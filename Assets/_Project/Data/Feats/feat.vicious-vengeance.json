@@ -1,0 +1,19 @@
+{
+  "id": "feat.vicious-vengeance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vicious Vengeance",
+  "description": "Your foes always suffer more than you. The damage the enemy takes from Destructive Vengeance gains a circumstance bonus equal to the reaction's number of damage dice (not your own damage or the later extra damage).",
+  "traits": [
+    "trait.champion",
+    "trait.uncommon"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.iniquity"
+    }
+  ],
+  "needsEngineSupport": true
+}

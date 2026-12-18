@@ -1,0 +1,16 @@
+{
+  "id": "feat.desperate-prayer",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Desperate Prayer",
+  "description": "You cry out to your saint for help. You gain 1 Focus Point that you can spend only on a devotion spell, and lose it if you don't spend it this turn.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You begin your turn with no Focus Points.",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

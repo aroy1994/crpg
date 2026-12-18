@@ -1,0 +1,42 @@
+{
+  "id": "subclass.oracle.tempest",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tempest",
+  "description": "The fury of wind and wave pounds in your heart. Domains: air, cold, lightning, water. Curse of inclement headwinds: the weather turns against you. Cursebound 1: electricity weakness 2, you count as wearing metal against electricity, and electricity resistance or immunity is suppressed. 2: -2 circumstance penalty to your ranged attacks. 3: the weakness becomes 5 + your level. 4: -10-foot status penalty to all your Speeds.",
+  "traits": [],
+  "classId": "class.oracle",
+  "choice": "mystery",
+  "trainedSkills": [
+    "skill.nature"
+  ],
+  "grantedSpells": [
+    {
+      "rank": 0,
+      "spell": "spell.electric-arc"
+    },
+    {
+      "rank": 1,
+      "spell": "spell.thunderstrike"
+    },
+    {
+      "rank": 4,
+      "spell": "spell.hydraulic-torrent"
+    },
+    {
+      "rank": 6,
+      "spell": "spell.chain-lightning"
+    }
+  ],
+  "initialFocusSpell": "spell.tempest-touch",
+  "advancedFocusSpell": "spell.thunderburst",
+  "greaterFocusSpell": "spell.tempest-form",
+  "levels": [
+    {
+      "level": 1,
+      "grantedFeats": [
+        "feat.foretell-harm"
+      ]
+    }
+  ]
+}

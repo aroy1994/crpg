@@ -1,0 +1,16 @@
+{
+  "id": "feat.divine-aegis",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Divine Aegis",
+  "description": "You raise a ward that shuts out other magic but lets the divine through. Until your next turn begins, you gain a +1 circumstance bonus to saves against magical effects that aren't divine and a -1 circumstance penalty to saves against divine ones.",
+  "traits": [
+    "trait.divine",
+    "trait.oracle"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You attempt a save against a magical effect, before you roll.",
+  "needsEngineSupport": true
+}

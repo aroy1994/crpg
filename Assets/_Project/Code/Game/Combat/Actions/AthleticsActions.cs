@@ -85,6 +85,7 @@ namespace Crpg.Game.Combat.Actions
             var dc = foe.Creature.GetStatistic(Defense);
             var check = CombatEffects.Roll(encounter, actor, actor.Creature.GetStatistic(AthleticsSkill, extra), dc.Dc, CombatEffects.SkillRoll);
             actor.Creature.Turn.RecordAttack();
+            ClassMoves.OnBravado(encounter, actor, ClassMoves.Gymnast, check.Degree);
             var details = new List<string> { "Athletics: " + CombatLog.DescribeCheck(check, DefenseLabel) };
             var result = Resolve(encounter, actor, foe, check.Degree, details);
             var summary = $"{actor.Name} tries to {Name} {foe.Name}: {CombatLog.DescribeDegree(check.Degree)}{(result.Text == null ? "." : ", " + result.Text + ".")}";

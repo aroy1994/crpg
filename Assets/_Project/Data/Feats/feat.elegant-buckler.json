@@ -1,0 +1,13 @@
+{
+  "id": "feat.elegant-buckler",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Elegant Buckler",
+  "description": "You angle your buckler cleverly. Raising a buckler gives you +2 to AC instead of +1, and while it's raised, a creature that critically misses you with a Strike gives you panache until the end of your next turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "needsEngineSupport": true
+}

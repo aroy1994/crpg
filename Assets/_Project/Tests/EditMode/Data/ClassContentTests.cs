@@ -182,7 +182,9 @@ namespace Crpg.Tests.EditMode.Data
         [Test]
         public void EveryClassFeature_IsUsedByItsOwnClass()
         {
-            var used = new HashSet<string>(Registry.OfType<ClassData>().SelectMany(c => c.Levels.SelectMany(l => l.Features.Select(f => c.Id + "|" + f))));
+            // Features come from the class's own levels or from its subclasses' levels (a champion's cause reaction).
+            var used = new HashSet<string>(Registry.OfType<ClassData>().SelectMany(c => c.Levels.SelectMany(l => l.Features.Select(f => c.Id + "|" + f)))
+                .Concat(Registry.OfType<SubclassData>().SelectMany(s => s.Levels.SelectMany(l => l.Features.Select(f => s.ClassId + "|" + f)))));
 
             foreach (var feature in Registry.OfType<ClassFeatureData>().Where(f => f.GrantedByFeat == null || !Registry.TryGet<FeatData>(f.GrantedByFeat, out _)))
             {

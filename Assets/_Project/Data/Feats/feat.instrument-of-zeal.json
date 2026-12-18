@@ -1,0 +1,41 @@
+{
+  "id": "feat.instrument-of-zeal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Instrument of Zeal",
+  "description": "Divine power floods your weapon. When you critically hit with Blessed Counterstrike or Retributive Strike, the attack deals one extra weapon damage die and the target is slowed 1 on its next turn.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "anyOf": [
+        {
+          "feat": "feat.blessed-counterstrike"
+        },
+        {
+          "subclass": "subclass.champion.justice"
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "subclass": "subclass.champion.grandeur"
+        },
+        {
+          "subclass": "subclass.champion.justice"
+        },
+        {
+          "subclass": "subclass.champion.liberation"
+        },
+        {
+          "subclass": "subclass.champion.redemption"
+        }
+      ]
+    }
+  ],
+  "needsEngineSupport": true
+}

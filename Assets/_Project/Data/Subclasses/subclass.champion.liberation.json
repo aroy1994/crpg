@@ -1,0 +1,18 @@
+{
+  "id": "subclass.champion.liberation",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Liberation",
+  "description": "Holy or unholy. You want every person free of chains and of rules forced on them. Edicts: oppose slavery and tyranny, defend others' freedom to choose, respect the choices people make for their own lives. Anathema: force or threaten someone into acting, or take part in slavery or tyranny. Your champion's reaction is Liberating Step.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.liberating-step"
+      ]
+    }
+  ]
+}

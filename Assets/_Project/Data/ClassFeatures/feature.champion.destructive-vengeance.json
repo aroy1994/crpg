@@ -1,0 +1,14 @@
+{
+  "id": "feature.champion.destructive-vengeance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Destructive Vengeance",
+  "description": "Blood answers blood. You take 1d6 more damage from the trigger and deal 1d6 spirit damage to the attacker (2d6 at 5th level, 3d6 at 9th, 4d6 at 12th, 5d6 at 16th, 6d6 at 19th). Until the end of your next turn, your Strikes against it deal 2 extra spirit damage (4 at 9th, 6 at 16th). Relentless (9th): an enemy hurt by the reaction's damage also takes persistent spirit damage equal to your Charisma modifier. Exalted (11th): every other enemy in your aura takes half the damage you dealt the attacker.",
+  "traits": [
+    "trait.champion",
+    "trait.divine"
+  ],
+  "classId": "class.champion",
+  "actions": "reaction",
+  "trigger": "An enemy in your champion's aura damages you."
+}

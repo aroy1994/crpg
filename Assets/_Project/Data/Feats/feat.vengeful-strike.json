@@ -1,0 +1,22 @@
+{
+  "id": "feat.vengeful-strike",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Vengeful Strike",
+  "description": "You answer a blow with one of your own. Make a melee Strike against the attacker. If its attack was a critical success, you can use this as a free action instead.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "A creature within your reach succeeds at an attack against you.",
+  "requirements": "You are under the effect of Come and Get Me.",
+  "prerequisites": [
+    {
+      "feat": "feat.come-and-get-me"
+    }
+  ],
+  "needsEngineSupport": true
+}

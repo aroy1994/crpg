@@ -1,0 +1,11 @@
+{
+  "id": "subclass.champion.shields-of-the-spirit",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Shields of the Spirit",
+  "description": "Your devotion spell is shields of the spirit: when you raise your shield, ghostly shields guard the allies in your aura.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "devotion-spell",
+  "initialFocusSpell": "spell.shields-of-the-spirit"
+}

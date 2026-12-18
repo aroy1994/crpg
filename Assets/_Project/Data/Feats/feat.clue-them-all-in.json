@@ -1,0 +1,13 @@
+{
+  "id": "feat.clue-them-all-in",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Clue Them All In",
+  "description": "You brief the whole team at once. When you Clue In, every ally attempting the same check for one of your investigations gains the bonus; in a fight, they must make the check within 1 round.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 8,
+  "featType": "class",
+  "needsEngineSupport": true
+}

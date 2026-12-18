@@ -1,0 +1,14 @@
+{
+  "id": "feat.qi-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Qi Spells",
+  "description": "You learn to shape your qi into magic. You gain inner upheaval or qi rush as a qi spell (a focus spell), and a focus pool of 1 Focus Point. The first time you gain a qi spell you choose whether your qi is divine or occult, and you become trained in spell attacks and spell DCs using Wisdom. You can take this feat again for the other spell.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 1,
+  "featType": "class",
+  "repeatable": true,
+  "needsEngineSupport": true
+}

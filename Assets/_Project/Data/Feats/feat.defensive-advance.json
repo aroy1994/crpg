@@ -1,0 +1,16 @@
+{
+  "id": "feat.defensive-advance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Defensive Advance",
+  "description": "You charge in behind your shield. Raise your Shield and Stride. If you end within melee reach of an enemy, you can make a melee Strike against it. You can Burrow, Climb, Fly or Swim instead of Striding if you have that movement.",
+  "traits": [
+    "trait.champion",
+    "trait.flourish",
+    "trait.guardian"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

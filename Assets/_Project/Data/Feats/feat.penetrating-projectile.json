@@ -1,0 +1,17 @@
+{
+  "id": "feat.penetrating-projectile",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Penetrating Projectile",
+  "description": "Your shot tears through everything in its path. Make a ranged Strike with a piercing ranged or thrown weapon against each creature in a 30-foot line, using one projectile and ignoring cover from creatures. Roll damage once for all hits. Each attack counts toward your multiple attack penalty, but it rises only after all of them.",
+  "traits": [
+    "trait.barbarian",
+    "trait.flourish",
+    "trait.rage"
+  ],
+  "level": 16,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are wielding a ranged or thrown weapon that deals piercing damage.",
+  "needsEngineSupport": true
+}

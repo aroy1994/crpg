@@ -1,0 +1,22 @@
+{
+  "id": "feat.plummeting-roll",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Plummeting Roll",
+  "description": "You can drop from great heights and come up rolling. You gain Cat Fall, and a reaction: when you fall at least 10 feet and take no damage, you land on your feet and Stride up to half your Speed.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "proficiency": "skill.acrobatics",
+      "rank": "trained"
+    }
+  ],
+  "grantsFeats": [
+    "feat.cat-fall"
+  ],
+  "needsEngineSupport": true
+}

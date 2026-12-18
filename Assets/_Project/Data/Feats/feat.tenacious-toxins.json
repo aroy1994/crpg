@@ -1,0 +1,13 @@
+{
+  "id": "feat.tenacious-toxins",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tenacious Toxins",
+  "description": "Your poisons last longer than your victims. The maximum duration of poisons you make grows by the length of their stage 1 interval, up to double their normal maximum.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 4,
+  "featType": "class",
+  "needsEngineSupport": true
+}

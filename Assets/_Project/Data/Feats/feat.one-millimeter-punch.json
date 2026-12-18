@@ -1,0 +1,18 @@
+{
+  "id": "feat.one-millimeter-punch",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "One-Millimeter Punch",
+  "description": "When One-Inch Punch damages a target, you can send it flying: it attempts a Fortitude save against your class DC. On a success it's pushed 5 feet, on a failure 10 feet, and on a critical failure 10 feet for each action you spent on the punch.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 16,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.one-inch-punch"
+    }
+  ],
+  "needsEngineSupport": true
+}

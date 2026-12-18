@@ -1,0 +1,20 @@
+{
+  "id": "feat.ironblood-surge",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Ironblood Surge",
+  "description": "You brace every muscle. You gain your iron sweep's parry bonus (+1 circumstance to AC until your next turn starts), and for the same time your Ironblood Stance resistance becomes your Strength modifier if that's higher.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Ironblood Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.ironblood-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

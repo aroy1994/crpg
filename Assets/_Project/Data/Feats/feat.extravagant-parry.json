@@ -1,0 +1,27 @@
+{
+  "id": "feat.extravagant-parry",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Extravagant Parry",
+  "description": "You parry with flair. You gain a +1 circumstance bonus to AC until your next turn begins, or +2 if you have a hand free or a parry weapon; you lose it if you stop meeting the requirement. If a creature misses you with a Strike while you have the bonus, you gain panache until the end of your next turn.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are wielding one or more one-handed weapons.",
+  "actionRules": {
+    "duration": "startOfNextTurn",
+    "bonuses": [
+      {
+        "targets": [
+          "ac"
+        ],
+        "type": "circumstance",
+        "value": 1
+      }
+    ]
+  },
+  "needsEngineSupport": true
+}

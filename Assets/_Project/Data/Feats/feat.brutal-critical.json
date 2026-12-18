@@ -1,0 +1,13 @@
+{
+  "id": "feat.brutal-critical",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brutal Critical",
+  "description": "Your critical hits are savage. A critical hit with a melee Strike adds one more weapon damage die (on top of deadly or fatal), and the target takes persistent bleed damage equal to two of those dice.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 18,
+  "featType": "class",
+  "needsEngineSupport": true
+}

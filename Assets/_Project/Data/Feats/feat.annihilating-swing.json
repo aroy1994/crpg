@@ -1,0 +1,14 @@
+{
+  "id": "feat.annihilating-swing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Annihilating Swing",
+  "description": "Pure destruction. Make a melee Strike that ignores all of the target's resistances. Against a solid, unattended object or surface (up to a 5-foot cube of something bigger), you destroy it outright if it has Hardness 20 or less and isn't magical; if it's a magic item or spell effect, you try to counteract it with your attack bonus at counteract rank 10, destroying it on a success unless its Hardness is over 20 or it is an artifact or something just as tough.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 20,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

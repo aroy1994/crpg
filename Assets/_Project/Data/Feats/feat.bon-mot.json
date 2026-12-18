@@ -1,0 +1,26 @@
+{
+  "id": "feat.bon-mot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Bon Mot",
+  "description": "You fire off a sharp quip at a foe within 30 feet and roll Diplomacy against its Will DC. On a success it takes a -2 status penalty to Perception and Will saves for 1 minute (-3 on a critical success); it can end the penalty early by spending an action on a retort. On a critical failure your joke falls flat and you take the penalty yourself for 1 minute or until your next successful Bon Mot.",
+  "traits": [
+    "trait.auditory",
+    "trait.concentrate",
+    "trait.emotion",
+    "trait.general",
+    "trait.linguistic",
+    "trait.mental",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.diplomacy",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

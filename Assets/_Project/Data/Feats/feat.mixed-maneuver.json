@@ -1,0 +1,20 @@
+{
+  "id": "feat.mixed-maneuver",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mixed Maneuver",
+  "description": "You blend two maneuvers into one motion. Choose two of Grapple, Reposition, Shove and Trip and attempt both, against the same creature or different ones, applying your multiple attack penalty only after both are done.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "prerequisites": [
+    {
+      "proficiency": "skill.athletics",
+      "rank": "master"
+    }
+  ],
+  "needsEngineSupport": true
+}

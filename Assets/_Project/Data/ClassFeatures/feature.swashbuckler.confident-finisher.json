@@ -1,0 +1,13 @@
+{
+  "id": "feature.swashbuckler.confident-finisher",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Confident Finisher",
+  "description": "With panache, you make a graceful finishing Strike. Even if it fails (but not a critical failure), it deals half your precise strike damage to the target, of the weapon's damage type. Like any finisher, it spends your panache, and afterward you can't use attack actions for the rest of your turn.",
+  "classId": "class.swashbuckler",
+  "traits": [
+    "trait.finisher",
+    "trait.swashbuckler"
+  ],
+  "actions": "1"
+}

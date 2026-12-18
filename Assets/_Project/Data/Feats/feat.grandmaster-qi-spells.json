@@ -1,0 +1,19 @@
+{
+  "id": "feat.grandmaster-qi-spells",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Grandmaster Qi Spells",
+  "description": "You reach a mastery of body and spirit few ever touch. You gain embrace nothingness or qi form as a qi spell. You can take this feat again for the other spell.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 18,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "feat": "feat.qi-spells"
+    }
+  ],
+  "repeatable": true,
+  "needsEngineSupport": true
+}

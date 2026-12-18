@@ -1,0 +1,18 @@
+{
+  "id": "subclass.champion.obedience",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Obedience",
+  "description": "Holy or unholy. The world has an order and everyone has their proper place in it. Edicts: enforce rightful hierarchies, topple false ones, lead when you're best suited to it. Anathema: let someone beneath you hold power over you or lead you. Your champion's reaction is Iron Command.",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.iron-command"
+      ]
+    }
+  ]
+}

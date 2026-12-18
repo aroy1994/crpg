@@ -1,0 +1,15 @@
+{
+  "id": "feat.alter-admixture",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alter Admixture",
+  "description": "Over 10 minutes, you turn an item you made with advanced alchemy into a similar item: one bomb into another, an elixir into another, or a poison into another. You must know the new formula, and it must be of the same level or lower. It stays infused and lasts as long as the original would have.",
+  "traits": [
+    "trait.alchemist",
+    "trait.exploration"
+  ],
+  "level": 8,
+  "featType": "class",
+  "requirements": "You are holding or wearing an alchemist's toolkit.",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "feat.brilliant-flash",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Brilliant Flash",
+  "description": "Your light shakes the foe. When you use Flash of Grandeur, the attacker is also off-guard for 1 round.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 1,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "subclass": "subclass.champion.grandeur"
+    }
+  ],
+  "needsEngineSupport": true
+}

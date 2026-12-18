@@ -1,0 +1,10 @@
+{
+  "id": "subclass.alchemist.toxicologist",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Toxicologist",
+  "description": "You work with poisons and venoms. Formulas: two common 1st-level poisons. Field benefit: you can apply an injury poison to a weapon you hold or ammunition you carry as a single action, drawing or brewing it as part of that action, and your infused poisons can affect creatures immune to poison, dealing acid instead where that's worse for them. Field vials: your vials deal poison damage, and you can coat a weapon or ammunition with one so the first hit before the end of your turn adds the vial's initial damage. Discovery (5th): poison resistance equal to half your level. Advanced vials (11th): a vial used as a poison also deals persistent poison damage equal to its splash damage. Greater discovery (13th): a creature that fails its first save against your infused injury poison sprays it onto an adjacent creature of the attacker's choice.",
+  "traits": [],
+  "classId": "class.alchemist",
+  "choice": "research-field"
+}

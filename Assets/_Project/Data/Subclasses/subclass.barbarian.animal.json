@@ -1,0 +1,10 @@
+{
+  "id": "subclass.barbarian.animal",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animal",
+  "description": "The fury of a wild predator fills you. Choose an animal: ape, bear, bull, cat, deer, frog, shark, snake or wolf. While raging you gain its natural attacks (a 1d10 jaws, fist, horn, antler or fangs attack, and for the bear, cat and frog a second, agile 1d6 attack), in the brawling group and with the animal's traits such as grapple, shove or trip, but you can't use weapons. Your Rage gains the morph and primal traits. Specialization (7th): your animal attacks' damage dice grow one size and their Rage damage becomes 5 (12 with greater weapon specialization). Raging resistance: piercing and slashing.",
+  "traits": [],
+  "classId": "class.barbarian",
+  "choice": "instinct"
+}

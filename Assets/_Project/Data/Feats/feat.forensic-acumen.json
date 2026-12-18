@@ -1,0 +1,20 @@
+{
+  "id": "feat.forensic-acumen",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forensic Acumen",
+  "description": "You know how to read a body for the cause of death or injury. You can do a forensic examination in half the usual time (at least 5 minutes), and if it succeeds you can at once attempt a follow-up Recall Knowledge check with a +2 circumstance bonus, about something you found (often a Crafting check on a poison or weapon, or Medicine on a disease) or about the kind of creature you examined.",
+  "traits": [
+    "trait.general",
+    "trait.skill"
+  ],
+  "level": 1,
+  "featType": "skill",
+  "prerequisites": [
+    {
+      "proficiency": "skill.medicine",
+      "rank": "trained"
+    }
+  ],
+  "needsEngineSupport": true
+}

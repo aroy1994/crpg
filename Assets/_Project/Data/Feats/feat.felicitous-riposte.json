@@ -1,0 +1,14 @@
+{
+  "id": "feat.felicitous-riposte",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Felicitous Riposte",
+  "description": "When you make an Opportune Riposte, roll the attack twice and keep the better result.",
+  "traits": [
+    "trait.fortune",
+    "trait.swashbuckler"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

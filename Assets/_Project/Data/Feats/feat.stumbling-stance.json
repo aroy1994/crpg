@@ -1,0 +1,25 @@
+{
+  "id": "feat.stumbling-stance",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Stumbling Stance",
+  "description": "You sway and stagger like a drunk, hiding real blows among false openings. You gain a +1 circumstance bonus to Feint, and your only Strikes are stumbling swing attacks (1d8 bludgeoning; brawling; agile, backstabber, finesse, nonlethal, unarmed). When a foe hits you with a melee Strike, it is off-guard to your next stumbling swing before the end of your next turn.",
+  "traits": [
+    "trait.monk",
+    "trait.stance"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "proficiency": "skill.deception",
+      "rank": "trained"
+    }
+  ],
+  "actionRules": {
+    "stance": true,
+    "duration": "fight"
+  },
+  "needsEngineSupport": true
+}

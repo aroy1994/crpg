@@ -1,0 +1,16 @@
+{
+  "id": "feat.forestall-curse",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Forestall Curse",
+  "description": "You hold your curse back. If your next action is a cursebound ability, your cursebound value doesn't rise.",
+  "traits": [
+    "trait.concentrate",
+    "trait.oracle"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "free",
+  "frequency": "once per day",
+  "needsEngineSupport": true
+}

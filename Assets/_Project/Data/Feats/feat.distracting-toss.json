@@ -1,0 +1,16 @@
+{
+  "id": "feat.distracting-toss",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Distracting Toss",
+  "description": "You flip one weapon into the air and throw another. Feint a creature within 30 feet, even out of melee reach; if it becomes off-guard, that applies to your thrown attacks. Whatever happens, you then draw a thrown weapon and make a thrown Strike at it. With a free hand you catch the tossed weapon, unless the Feint critically failed and it lands at your feet.",
+  "traits": [
+    "trait.bravado",
+    "trait.flourish",
+    "trait.swashbuckler"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "2",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "feat.alchemical-revivification",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Alchemical Revivification",
+  "description": "The brews in your blood refuse to let you die. If you die while at least one elixir affects you, at the start of your next turn you are affected by an elixir of rejuvenation, then a true elixir of life, then your choice of a major bestial, juggernaut or quicksilver mutagen, with none of your usual extras. Every other compound in you goes inert, and this can't happen again for 1d4 hours.",
+  "traits": [
+    "trait.alchemist"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

@@ -22,7 +22,7 @@ namespace Crpg.Tests.EditMode.Game
     {
         private static ContentRegistry Registry => TestContent.Loaded.Registry;
 
-        public static readonly string[] Classes = { "class.bard", "class.druid", "class.ranger", "class.witch" };
+        public static readonly string[] Classes = { "class.bard", "class.druid", "class.ranger", "class.witch", "class.alchemist", "class.barbarian", "class.champion", "class.investigator", "class.monk", "class.oracle", "class.swashbuckler" };
 
         private static BuildData Kit(string classId)
         {
@@ -87,7 +87,7 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             Assert.GreaterOrEqual(wins, 1, $"{classId} wins a fight. Last lost: {lastLog}");
-            CollectionAssert.IsNotEmpty(used, $"{classId} used a class action");
+            CollectionAssert.IsNotEmpty(used, $"{classId} used a class action. {Diagnose(classId)}");
         }
 
         private static (bool Ended, bool Won, string Log) Fight(string classId, int seed, List<string> used)
@@ -110,9 +110,14 @@ namespace Crpg.Tests.EditMode.Game
                 if (active == hero)
                 {
                     // The class's own move first: Hunt Prey, Command an Animal, or a focus spell or cantrip of its own.
-                    var own = OwnMove(encounter, hero, rat);
-                    if (own != null && encounter.Perform(own.Value.Action, own.Value.Target, out _) != null)
+                    for (var tries = 0; tries < 3 && encounter.IsActive && encounter.Active == hero; tries++)
                     {
+                        var own = OwnMove(encounter, hero, rat);
+                        if (own == null || encounter.Perform(own.Value.Action, own.Value.Target, out _) == null)
+                        {
+                            break;
+                        }
+
                         used.Add(own.Value.Action.Name);
                     }
 
@@ -180,6 +185,35 @@ namespace Crpg.Tests.EditMode.Game
             caster.PrepareDaily(prep);
         }
 
+        private static string Diagnose(string classId)
+        {
+            var build = Kit(classId);
+            build.Level = 1;
+            var hero = CombatantFactory.FromBuild(CharacterFactory.Create(build, Registry), Registry, 0);
+            var rat = CombatantFactory.FromCreature(Registry.Get<CreatureData>("creature.giant-rat"), "creature.giant-rat#1", 1, CombatSide.Enemies, Registry);
+            rat.Position = new GroundPoint(0, 5);
+            var encounter = new Encounter(new List<Combatant> { hero, rat }, new FakeTerrain(), new RandomDiceRoller(1));
+            encounter.Registry = Registry;
+            encounter.Start("diagnose");
+            return "Caster: " + (hero.Caster != null) + "; " + string.Join("; ", CastSpellAction.For(hero).Select(c => c.Name + ":" + c.TargetKind + ":" + (c.WhyNot(encounter, hero, ActionTarget.For(c.TargetKind == ActionTargetKind.Enemy ? rat : hero)) ?? "ok")))
+                + "; actions: " + string.Join(", ", CombatActions.For(hero).Select(a => a.Name));
+        }
+
+        /// <summary>The class's own moves (and, for a swashbuckler without panache, the bravado that earns it).</summary>
+        private static bool IsClassMove(Combatant hero, ICombatAction action)
+        {
+            return action is RangerHuntPreyAction || action is CommandCompanionAction || action is FlurryOfBlowsAction || action is ConfidentFinisherAction
+                || action is DeviseAStratagemAction || action is VialBombAction || action is FeatDataStateAction
+                || (action is DemoralizeAction && hero.Features.Contains(ClassMoves.Panache) && !hero.Panache);
+        }
+
+        private static int Priority(ICombatAction action)
+        {
+            return action is FeatDataStateAction || action is DeviseAStratagemAction || action is RangerHuntPreyAction ? 0
+                : action is DemoralizeAction ? 1
+                : action is ConfidentFinisherAction || action is FlurryOfBlowsAction ? 2 : 3;
+        }
+
         private static (ICombatAction Action, ActionTarget Target)? OwnMove(Encounter encounter, Combatant hero, Combatant foe)
         {
             if (foe.IsRemoved)
@@ -188,7 +222,7 @@ namespace Crpg.Tests.EditMode.Game
             }
 
             var candidates = new List<(ICombatAction, ActionTarget)>();
-            foreach (var action in CombatActions.For(hero).Where(a => a is RangerHuntPreyAction || a is CommandCompanionAction))
+            foreach (var action in CombatActions.For(hero).Where(a => IsClassMove(hero, a)).OrderBy(Priority))
             {
                 candidates.Add((action, action.TargetKind == ActionTargetKind.Enemy ? ActionTarget.For(foe) : ActionTarget.None));
             }

@@ -1,0 +1,23 @@
+{
+  "id": "feat.animalistic-brutality",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Animalistic Brutality",
+  "description": "You lean further into your beast. Until your rage ends, the unarmed attack from your animal instinct gains your choice of backswing, forceful, parry, razing or sweep. You can use this only once per rage.",
+  "traits": [
+    "trait.barbarian",
+    "trait.concentrate",
+    "trait.morph",
+    "trait.primal",
+    "trait.rage"
+  ],
+  "level": 8,
+  "featType": "class",
+  "actions": "1",
+  "prerequisites": [
+    {
+      "subclass": "subclass.barbarian.animal"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": "feat.mountain-quake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Mountain Quake",
+  "description": "You stamp and the ground shakes. Creatures on the ground within 20 feet take damage equal to your Strength modifier (minimum 0), with a basic Fortitude save against your class DC, and fall prone on a failure. You can't do it again for 1d4 rounds. With this feat, Mountain Stance lets you add up to +2 Dexterity to your AC.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Mountain Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.mountain-stronghold"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "feat.triangle-shot",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Triangle Shot",
+  "description": "You nock three arrows at once and make three ranged Strikes against one target, each at your current multiple attack penalty and an extra -2. They count as two attacks for your penalty, and their damage is combined against resistances and weaknesses. Stunning Blows works with this as it would with a flurry, and if all three hit, the target takes 3d6 persistent bleed damage.",
+  "traits": [
+    "trait.concentrate",
+    "trait.fortune",
+    "trait.monk"
+  ],
+  "level": 18,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You are in Monastic Archer Stance, wielding a bow you can use with it.",
+  "prerequisites": [
+    {
+      "feat": "feat.monastic-archer-stance"
+    },
+    {
+      "feat": "feat.stunning-blows"
+    }
+  ],
+  "needsEngineSupport": true
+}

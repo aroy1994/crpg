@@ -1,0 +1,13 @@
+{
+  "id": "feat.deadly-grace",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Deadly Grace",
+  "description": "Your agile and finesse melee weapons hit harder. Those with the deadly trait double its dice on a critical hit, and those without it gain deadly d8.",
+  "traits": [
+    "trait.swashbuckler"
+  ],
+  "level": 16,
+  "featType": "class",
+  "needsEngineSupport": true
+}

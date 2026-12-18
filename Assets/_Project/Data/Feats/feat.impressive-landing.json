@@ -1,0 +1,15 @@
+{
+  "id": "feat.impressive-landing",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Impressive Landing",
+  "description": "You hit the ground like a boulder. Treat the fall as 10 feet shorter and land on your feet. The ground in a 5-foot emanation becomes difficult terrain, and each creature in it takes 5 bludgeoning damage and is off-guard until the start of its next turn.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 10,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "You fall at least 10 feet and land on a solid surface.",
+  "needsEngineSupport": true
+}

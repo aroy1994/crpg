@@ -1,0 +1,16 @@
+{
+  "id": "feat.no-escape",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "No Escape",
+  "description": "A foe that tries to back away finds you right on top of it. Stride up to your Speed after the enemy, keeping it within your reach the whole way until it stops or you've used your full Speed. You can Burrow, Climb, Fly or Swim instead if you have that kind of movement.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 2,
+  "featType": "class",
+  "actions": "reaction",
+  "trigger": "An enemy within your reach tries to move away from you.",
+  "needsEngineSupport": true
+}

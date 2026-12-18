@@ -1,0 +1,20 @@
+{
+  "id": "feat.oracular-warning",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oracular Warning",
+  "description": "A premonition lets you shout a warning. Each ally within 20 feet gains a +2 status bonus to the initiative roll and temporary Hit Points equal to half your level for 1 minute. The bonus is +3 if you are cursebound 2 and +4 if cursebound 3.",
+  "traits": [
+    "trait.auditory",
+    "trait.cursebound",
+    "trait.divine",
+    "trait.emotion",
+    "trait.mental",
+    "trait.oracle"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "free",
+  "trigger": "You are about to roll initiative.",
+  "needsEngineSupport": true
+}

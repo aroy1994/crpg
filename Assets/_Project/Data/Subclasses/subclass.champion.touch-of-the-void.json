@@ -1,0 +1,11 @@
+{
+  "id": "subclass.champion.touch-of-the-void",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Touch of the Void",
+  "description": "Your devotion spell is touch of the void, which harms a living creature with a touch or mends an undead one. Take it only if your saint grants harm (St. Morwen).",
+  "traits": [],
+  "classId": "class.champion",
+  "choice": "devotion-spell",
+  "initialFocusSpell": "spell.touch-of-the-void"
+}

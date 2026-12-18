@@ -1,0 +1,28 @@
+{
+  "id": "spell.claim-undead",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Claim Undead",
+  "description": "You seize control of an undead creature. It (or whoever controls it) attempts a Will save. Success: it is stunned 1 and confused for 1 round. Failure: you control it, and it (or its old master) can try a new save at the end of each of its turns, ending the spell on a success and leaving it stunned 1 and confused for 1 round. Critical failure: as failure, but it gets a new save only when you give an order against its nature. Critical success: no effect. It ignores plainly suicidal orders.",
+  "traits": [
+    "trait.concentrate",
+    "trait.incapacitation",
+    "trait.manipulate",
+    "trait.oracle",
+    "trait.uncommon"
+  ],
+  "rank": 6,
+  "isFocus": true,
+  "rarity": "uncommon",
+  "castActions": [
+    2
+  ],
+  "range": "30 feet",
+  "rangeFeet": 30,
+  "targets": "1 undead creature",
+  "defense": "will",
+  "duration": "10 minutes",
+  "durationSeconds": 600,
+  "needsEngineSupport": true,
+  "engineNotes": "Needs control of enemy creatures."
+}

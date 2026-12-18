@@ -1,0 +1,16 @@
+{
+  "id": "feat.form-lock",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Form Lock",
+  "description": "You force a shapechanged foe back toward its true form. Attempt an Athletics check to counteract one polymorph effect on the creature you hold (the GM picks at random if you can't tell them apart). The target is then immune for 1 day.",
+  "traits": [
+    "trait.attack",
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You have a foe grabbed or restrained.",
+  "needsEngineSupport": true
+}

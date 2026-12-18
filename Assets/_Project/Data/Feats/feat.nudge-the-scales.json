@@ -1,0 +1,18 @@
+{
+  "id": "feat.nudge-the-scales",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Nudge the Scales",
+  "description": "You tip the balance of life and death to heal one creature within 30 feet, living or undead, for 2 + twice your level Hit Points. At daily preparations you can also side with life (vitality heals you as normal) or with death (you gain void healing, so void effects heal you instead).",
+  "traits": [
+    "trait.cursebound",
+    "trait.divine",
+    "trait.healing",
+    "trait.oracle",
+    "trait.spirit"
+  ],
+  "level": 1,
+  "featType": "class",
+  "actions": "1",
+  "needsEngineSupport": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "feat.champions-sacrifice",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Champion's Sacrifice",
+  "description": "You can take others' suffering on yourself. You gain the champion's sacrifice devotion spell.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "text": "you aren't unholy"
+    }
+  ],
+  "focusSpell": {
+    "from": "spell",
+    "spell": "spell.champions-sacrifice"
+  },
+  "needsEngineSupport": true
+}

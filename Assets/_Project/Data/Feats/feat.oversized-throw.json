@@ -1,0 +1,16 @@
+{
+  "id": "feat.oversized-throw",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Oversized Throw",
+  "description": "You rip up a rock, log, table or cart, of your size or one size smaller and light enough to lift, and hurl it. Make a ranged Strike with it as a simple thrown weapon dealing 1d10 bludgeoning damage with a 20-foot range increment (2d10 once you have weapon specialization, 3d10 with greater weapon specialization). The object takes as much damage as it would deal on a hit, whatever the result.",
+  "traits": [
+    "trait.barbarian",
+    "trait.rage"
+  ],
+  "level": 4,
+  "featType": "class",
+  "actions": "2",
+  "requirements": "You have at least one hand free.",
+  "needsEngineSupport": true
+}

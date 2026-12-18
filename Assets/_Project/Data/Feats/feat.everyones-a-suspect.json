@@ -1,0 +1,13 @@
+{
+  "id": "feat.everyones-a-suspect",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Everyone's a Suspect",
+  "description": "You keep notes on how to take down everyone, friends included. After at least 1 minute interacting with a creature, you automatically Pursue a Lead with it as the subject. You can hold any number of these, and Pursuing a new lead never drops them.",
+  "traits": [
+    "trait.investigator"
+  ],
+  "level": 20,
+  "featType": "class",
+  "needsEngineSupport": true
+}

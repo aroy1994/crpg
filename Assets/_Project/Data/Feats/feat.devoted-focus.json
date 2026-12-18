@@ -1,0 +1,18 @@
+{
+  "id": "feat.devoted-focus",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Devoted Focus",
+  "description": "Your devotion runs deep. When you Refocus, you refill your whole focus pool.",
+  "traits": [
+    "trait.champion"
+  ],
+  "level": 12,
+  "featType": "class",
+  "prerequisites": [
+    {
+      "classFeature": "feature.champion.devotion-spells"
+    }
+  ],
+  "needsEngineSupport": true
+}

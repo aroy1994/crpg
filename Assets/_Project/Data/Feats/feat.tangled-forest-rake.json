@@ -1,0 +1,20 @@
+{
+  "id": "feat.tangled-forest-rake",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Tangled Forest Rake",
+  "description": "Make a lashing branch Strike. If it hits and deals damage, you can Reposition the target up to 10 feet, even through your own space.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 14,
+  "featType": "class",
+  "actions": "1",
+  "requirements": "You are in Tangled Forest Stance.",
+  "prerequisites": [
+    {
+      "feat": "feat.tangled-forest-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

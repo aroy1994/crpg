@@ -1,0 +1,22 @@
+{
+  "id": "feat.return-fire",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Return Fire",
+  "description": "When you deflect an arrow with Deflect Projectile, you can fit it to your own bow and shoot it back as part of the same reaction, making a ranged Strike.",
+  "traits": [
+    "trait.monk"
+  ],
+  "level": 6,
+  "featType": "class",
+  "requirements": "You are in Monastic Archer Stance, wielding a bow and with a hand free.",
+  "prerequisites": [
+    {
+      "feat": "feat.deflect-projectile"
+    },
+    {
+      "feat": "feat.monastic-archer-stance"
+    }
+  ],
+  "needsEngineSupport": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "feat.invulnerable-rager",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Invulnerable Rager",
+  "description": "Even heavy armor can't hold your fury in. You become trained in heavy armor, and whenever a barbarian class feature raises your medium armor rank, your heavy armor rank rises with it (expert at 13th level, master at 19th). You can use Quick-Tempered in heavy armor.",
+  "traits": [
+    "trait.barbarian"
+  ],
+  "level": 8,
+  "featType": "class",
+  "effects": [
+    {
+      "type": "proficiency",
+      "key": "armor.heavy",
+      "rank": "trained"
+    },
+    {
+      "type": "proficiency",
+      "key": "armor.heavy",
+      "rank": "expert",
+      "minLevel": 13
+    },
+    {
+      "type": "proficiency",
+      "key": "armor.heavy",
+      "rank": "master",
+      "minLevel": 19
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "subclass.champion.iniquity",
+  "schemaVersion": 1,
+  "pack": "base",
+  "name": "Iniquity",
+  "description": "Unholy only (uncommon; in Westerland, only a hidden champion of St. Morwen). You are faithless and cruel, and you delight in crushing hope. Edicts: destroy whatever offends or blocks you, exploit others, cheat and steal. Anathema: bind yourself to any law but your saint's. Your champion's reaction is Destructive Vengeance.",
+  "traits": [
+    "trait.uncommon"
+  ],
+  "classId": "class.champion",
+  "choice": "cause",
+  "levels": [
+    {
+      "level": 1,
+      "features": [
+        "feature.champion.destructive-vengeance"
+      ]
+    }
+  ]
+}
