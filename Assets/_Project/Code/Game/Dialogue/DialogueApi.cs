@@ -724,7 +724,7 @@ namespace Crpg.Game.Dialogue
         public bool MarkForbidden()
         {
             var build = Party.MainCharacter?.Build;
-            if (build == null || build.ClassId != "class.cleric" || string.IsNullOrEmpty(build.SaintId))
+            if (build == null || !Crpg.Data.ClassData.FollowsSaint(Party.Registry, build.ClassId) || string.IsNullOrEmpty(build.SaintId))
             {
                 return false;
             }

@@ -8,6 +8,7 @@
   "playerSelectableFrom": 1,
   "hitPoints": 8,
   "startingKit": "build.quickstart-cleric",
+  "choosesSaint": true,
   "startingKitUsesFavoredWeapon": true,
   "keyAttributeOptions": [ "wisdom" ],
   "skillTraining": {

@@ -381,7 +381,7 @@ namespace Crpg.Game.World
 
             var strikes = party.Flags.GetInt(PartyState.AnathemaStrikesFlag);
             var own = party.MainCharacter?.Build;
-            if (strikes > 0 && own != null && own.ClassId == "class.cleric" && own.SaintId == saintId &&
+            if (strikes > 0 && own != null && ClassData.FollowsSaint(party.Registry, own.ClassId) && own.SaintId == saintId &&
                 party.Registry.TryGet<SaintData>(saintId, out var saint) && saint.ForbidsMarkBargains)
             {
                 party.Activities.LastResult = string.Empty;
@@ -400,7 +400,7 @@ namespace Crpg.Game.World
 
                 party.Clock.SetImmune(BlessingImmunity, member.Build.Id, party.Clock.Minutes + PartyClock.MinutesPerDay);
                 blessedAny = true;
-                var twice = member.Build.ClassId == "class.cleric" && member.Build.SaintId == saintId;
+                var twice = ClassData.FollowsSaint(party.Registry, member.Build.ClassId) && member.Build.SaintId == saintId;
                 if (blessing.HealsLevel)
                 {
                     member.Character.Heal(member.Character.Level * (twice ? 2 : 1));

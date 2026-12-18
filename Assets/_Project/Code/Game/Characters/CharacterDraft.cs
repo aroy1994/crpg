@@ -200,7 +200,8 @@ namespace Crpg.Game.Characters
 
         public SaintData Saint => SaintId != null ? _registry.Get<SaintData>(SaintId) : null;
 
-        public bool IsCleric => Class?.Id == "class.cleric";
+        /// <summary>HH-1 (G12): the class chooses a saint in creation (the name stays from when only clerics did).</summary>
+        public bool IsCleric => Class?.ChoosesSaint == true;
 
         // ---------- choices that reset what depends on them ----------
 

@@ -42,6 +42,16 @@ namespace Crpg.Data
         /// </summary>
         public bool StartingKitUsesFavoredWeapon { get; set; }
 
+        /// <summary>
+        /// HH-1 (G12): the class follows a saint, chosen in creation (cleric; later the champion). A saint's anathema,
+        /// its shrine blessings and its dialogue checks follow this flag instead of a class ID.
+        /// </summary>
+        public bool ChoosesSaint { get; set; }
+
+        /// <summary>True if the class with this ID follows a saint (false for unknown IDs).</summary>
+        public static bool FollowsSaint(ContentRegistry registry, string classId) =>
+            classId != null && registry != null && registry.TryGet<ClassData>(classId, out var data) && data.ChoosesSaint;
+
         [JsonProperty(Required = Required.Always)]
         public List<ClassLevelData> Levels { get; set; }
 
